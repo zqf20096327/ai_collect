@@ -131,6 +131,8 @@ chrome-agent 'myproject-0[2]' Page.navigate '{"url": "https://example.com"}'
 
 **Quote the pattern.** Your shell expands an unquoted glob before chrome-agent sees it, and zsh aborts the command outright when nothing in the working directory matches (`zsh: no matches found: myproject-*`).
 
+`stop` deletes a browser's profile only when the browser is gone. One that hangs is asked, then terminated in order; if it, or any process on its profile, still runs after at most half a minute, `stop` says so, exits with 1, and the browser stays listed with its profile and any sign-in in it.
+
 A literal name is never treated as a pattern, so `chrome-agent stop myproject-01` cannot sweep up `myproject-02`. Because `stop --target` closes one tab, combining it with a pattern that matches several instances is refused.
 
 ## Tab Completion
@@ -282,7 +284,7 @@ Two things go wrong when AI agents launch browsers on a workstation. A headed wi
 
 **Who counts as an agent.** A launch or restore is an agent's when it comes from inside an agent session: chrome-agent looks for an agent CLI (`claude`, `codex`) among the launching command's parent processes, and for the environment those CLIs export (`CLAUDECODE`, `CODEX_THREAD_ID`, `AI_AGENT`, ...). Both Claude Code and Codex are recognized with no setup. `chrome-agent launch` typed in your own terminal has neither, so it behaves as it always has. Detection was chosen over a variable each agent launcher must remember to set (the failure being guarded against is exactly a forgotten step) and over a virtual default for everyone (your own `launch` should open where you can see it). For another harness, `CHROME_AGENT_OWNER_PID=<its pid>` marks its launches as an agent's, owned by that process; `CHROME_AGENT_DISPLAY=virtual|desktop` sets the default display for anyone.
 
-**Off your screen: a managed virtual display.** An agent's browser -- launched or restored -- opens on a virtual X display (Xvfb) that chrome-agent starts itself on the first free display from `:100`, shares between every agent browser while it is up, and removes once the last browser on it is gone. It is an ordinary headed Chrome, so sites see nothing unusual (unlike `--headless`); screenshots, input and CDP work the same. A small keeper process per display checks every 2 seconds whether any process still runs on that display -- which catches a browser however it ended: `stop`, a closed window, a crash, a kill -- and stops the Xvfb after two idle checks (never within 30 seconds of a launch claiming it, so a browser still starting is safe). (Xvfb's own `-terminate` is no help: it exits on any connection closing, even a bare probe.) An agent that already runs on a virtual display (`DISPLAY=:95` with an Xvfb behind it) keeps using it. An agent's `restore` -- by name, `--all`, `--here` or `--as` -- puts the session on the managed display whatever it was saved on: the user's desktop, or a particular Xvfb, whose recorded number then plays no part (it only matters when you restore it yourself). A headless snapshot stays headless. If Xvfb is not installed, an agent launch fails and says how to install it rather than falling back to your screen. Linux only; elsewhere the default stays the desktop.
+**Off your screen: a managed virtual display.** An agent's browser -- launched or restored -- opens on a virtual X display (Xvfb) that chrome-agent starts itself on the first free display from `:100`, shares between every agent browser while it is up, and removes once the last browser on it is gone. Only your own account of the computer can enter it; before, every account could see and operate the browsers on it. It is an ordinary headed Chrome, so sites see nothing unusual (unlike `--headless`); screenshots, input and CDP work the same. A small keeper process per display checks every 2 seconds whether any process still runs on that display -- which catches a browser however it ended: `stop`, a closed window, a crash, a kill -- and stops the Xvfb after two idle checks (never within 30 seconds of a launch claiming it, so a browser still starting is safe). (Xvfb's own `-terminate` is no help: it exits on any connection closing, even a bare probe.) An agent that already runs on a virtual display (`DISPLAY=:95` with an Xvfb behind it) keeps using it. An agent's `restore` -- by name, `--all`, `--here` or `--as` -- puts the session on the managed display whatever it was saved on: the user's desktop, or a particular Xvfb, whose recorded number then plays no part (it only matters when you restore it yourself). A headless snapshot stays headless. If Xvfb is not installed, an agent launch fails and says how to install it rather than falling back to your screen. Linux only; elsewhere the default stays the desktop.
 
 **Onto your screen when you need it.** `launch --display desktop` (or `restore --display desktop`) opens on your desktop -- e.g. so you can sign in to a site yourself. `chrome-agent move <instance> --to desktop` brings a running browser onto your screen and `--to virtual` takes it off again, keeping its name, port, tabs, logins and cookies: a browser cannot change X display while it runs, so this is `save --stop` and `restore` in one step, through a snapshot that is deleted once the browser is back (it needs the snapshot key, see below).
 
@@ -429,6 +431,8 @@ Reading stays allowed: screenshots, the accessibility tree, layout boxes, URLs, 
 - In a text field with a `maxlength` that is already full, a corrected typo can erase a character that was there before. Use `--typo-rate 0` or `paste` for such fields.
 - Scrolling does not bring a control into view by itself: scroll, then look for the control again.
 - The browser on a virtual display has no real window focus, so focus is emulated for the page.
+- An Xvfb started by hand with exactly the options chrome-agent uses and a key file named after its number is taken for one of chrome-agent's: `restore` then uses any managed display instead of that number.
+- An X server that runs in a container but shares its socket file with this computer is not seen as a virtual display: a launch then opens on a display of chrome-agent's own.
 
 ## Python API
 
@@ -459,6 +463,18 @@ chrome-agent launch --no-window-border  # no marker
 
 The marker is suppressed automatically when running `--headless` (no visible window), with `--quiet-page` (see Quiet-Page Mode), or with `--fingerprint` (the in-page marker is page-observable, and stealth is the point on the sites where fingerprinting is used).
 
+## WebGL
+
+On a virtual display, Chrome gives pages no WebGL (3D graphics). Pages that draw with it stay empty, and some sites refuse such a browser. Turn it on for one launch:
+
+```bash
+chrome-agent launch --webgl software
+```
+
+It is off by default. [Chromium's own page](https://chromium.googlesource.com/chromium/src/+/main/docs/gpu/swiftshader.md) says of this software drawing: "SwiftShader is a high security risk due to JIT-ed code running in Chromium's GPU process", and that turning it on "is not intended for running untrusted content". So use it only for a site that needs it, in a throwaway browser with no signed-in session. chrome-agent does not remember it: a saved session comes back without WebGL.
+
+`--webgl card` draws with the graphics card instead. It is not recommended: it overrides Chrome's list of graphics drivers it does not trust.
+
 ## Browser Fingerprinting
 
 For sites that detect automated browsers, launch with a fingerprint profile:
@@ -480,7 +496,7 @@ chrome-agent launch --fingerprint profile.json
 
 Spoofs the user agent (HTTP header and JavaScript), viewport, language, and timezone via Chrome launch flags -- persistent across navigations, with no JavaScript injection.
 
-It deliberately does **not** patch `navigator.webdriver`, `navigator.platform`, `navigator.vendor`, or `window.chrome`. An empirical detection audit found those JS overrides are each independently detectable and make the browser *more* detectable, not less: they flip bot.sannysoft.com's WebDriver test from pass to fail (the override makes `navigator.webdriver` an own property) and raise CreepJS's headless score. A plain CDP-attached Chrome already reports the native `navigator.webdriver === false` and keeps the genuine `window.chrome` shape, so the cleanest profile is one that leaves the JS environment untouched. A profile's `platform`/`vendor` should match the host OS (they are retained in the schema but not spoofed). Note that WebRTC can still leak the real IP regardless of profile.
+It deliberately does **not** patch `navigator.webdriver`, `navigator.platform`, `navigator.vendor`, or `window.chrome`. An empirical detection audit found those JS overrides are each independently detectable and make the browser *more* detectable, not less: they flip bot.sannysoft.com's WebDriver test from pass to fail (the override makes `navigator.webdriver` an own property) and raise CreepJS's headless score. A plain CDP-attached Chrome already reports the native `navigator.webdriver === false` and keeps the genuine `window.chrome` shape, so the cleanest profile is one that leaves the JS environment untouched. A profile's `platform`/`vendor` should match the host OS (they are retained in the schema but not spoofed). A profile does not hide your address: that takes a proxy (see Using a Proxy).
 
 Headless mode has one giveaway that has nothing to do with fingerprinting: Chrome puts `HeadlessChrome/` in the User-Agent (`...HeadlessChrome/151.0.0.0 Safari/537.36`), and some sites block on that string alone. A profile's `userAgent` replaces it. For a lighter fix, derive the ordinary UA from a running headless instance and relaunch with only that flag:
 
@@ -491,6 +507,23 @@ chrome-agent launch --headless -- "--user-agent=$UA"
 ```
 
 Derived this way, the version and platform always match the installed Chrome; a hardcoded UA drifts out of step on the next update, and a UA claiming a different version than the browser is its own signal.
+
+## Using a Proxy
+
+Chrome flags after `--` go to Chrome, a proxy among them:
+
+```bash
+chrome-agent launch -- --proxy-server=http://HOST:PORT
+```
+
+An HTTP proxy carries no UDP, so Chrome's WebRTC would go round it, and a page could read your computer's own public address. When you name a proxy (`--proxy-server`, `--proxy-pac-url` or `--proxy-auto-detect`), chrome-agent therefore adds `--webrtc-ip-handling-policy=disable_non_proxied_udp`, which keeps WebRTC to the proxy. Versions before 0.9.1 did not: upgrade if you use a proxy.
+
+What this does not cover:
+
+- **Traffic you allow to go direct.** With `--proxy-bypass-list`, or a `direct://` entry in the proxy list, Chrome reaches those addresses without the proxy, and WebRTC over TCP may do the same.
+- **Local addresses.** Chrome always opens `localhost` and link-local (`169.254.x.x`) addresses without the proxy. They do not leave your own network.
+- **`--no-proxy-server` beside a proxy flag.** Chrome then goes direct, but WebRTC stays restricted, so a call or a WebRTC test may fail. Leave the proxy flag out instead.
+- **Your own `--webrtc-ip-handling-policy`.** It replaces the one chrome-agent adds.
 
 ## For AI Agents
 

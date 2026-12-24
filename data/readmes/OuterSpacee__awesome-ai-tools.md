@@ -20,11 +20,11 @@
 
 | Area | Categories |
 |---|---|
-| **Everyday** | [Chat & Assistants](#ai-chat--assistants) `16` · [Search Engines](#ai-search-engines) `10` · [Productivity](#ai-productivity) `16` · [Writing & Content](#ai-writing--content) `13` · [Browser Extensions](#ai-browser-extensions) `7` |
-| **Creative** | [Image Generation](#ai-image-generation) `19` · [Video Generation](#ai-video-generation) `20` · [Audio & Music](#ai-audio--music) `13` · [Design & UI](#ai-design--ui) `11` |
-| **Coding and agents** | [Coding Tools](#ai-coding-tools) `26` · [Agent Frameworks](#ai-agent-frameworks) `19` · [MCP Servers & Tools](#mcp-servers--tools) `19` · [Workflow Automation](#ai-workflow-automation) `9` · [Development Frameworks](#ai-development-frameworks) `12` |
+| **Everyday** | [Chat & Assistants](#ai-chat--assistants) `16` · [Search Engines](#ai-search-engines) `11` · [Productivity](#ai-productivity) `16` · [Writing & Content](#ai-writing--content) `14` · [Browser Extensions](#ai-browser-extensions) `7` |
+| **Creative** | [Image Generation](#ai-image-generation) `19` · [Video Generation](#ai-video-generation) `21` · [Audio & Music](#ai-audio--music) `13` · [Design & UI](#ai-design--ui) `11` |
+| **Coding and agents** | [Coding Tools](#ai-coding-tools) `27` · [Agent Frameworks](#ai-agent-frameworks) `19` · [MCP Servers & Tools](#mcp-servers--tools) `19` · [Workflow Automation](#ai-workflow-automation) `9` · [Development Frameworks](#ai-development-frameworks) `13` |
 | **Models and infrastructure** | [Open Source LLMs](#open-source-llms) `13` · [Model Serving & Inference](#model-serving--inference) `10` · [RAG & Vector Databases](#rag--vector-databases) `10` · [Self-Hosted AI Solutions](#self-hosted-ai-solutions) `12` · [APIs & Platforms](#ai-apis--platforms) `11` |
-| **Data, safety, learning** | [Data & Analytics](#ai-data--analytics) `9` · [Security](#ai-security) `6` · [Learning Resources](#ai-learning-resources) `9` |
+| **Data, safety, learning** | [Data & Analytics](#ai-data--analytics) `9` · [Security](#ai-security) `7` · [Learning Resources](#ai-learning-resources) `9` |
 
 If the list saves you time, a star helps other people find it.
 
@@ -95,6 +95,7 @@ AI-powered coding assistants, IDEs, and development tools.
 | [Codegen](https://codegen.com) | Large-scale codebase refactoring agent | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [OpenHands](https://github.com/OpenHands/OpenHands) | Open-source autonomous software engineering agent | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) ![Web](assets/access/web.svg) |
 | [Goose](https://github.com/aaif-goose/goose) | Extensible open-source local AI agent for engineering tasks | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) ![CLI](assets/access/cli.svg) |
+| [ProPR](https://github.com/integry/propr) | Run parallel agents in Docker and Git worktrees to turn issues into PRs | ![Free tier](assets/access/free-tier.svg) ![Open source](assets/access/open-source.svg) ![Web](assets/access/web.svg) |
 | [ThreeNative Studio](https://threenative.com/studio/) | Chat with an AI agent to build 3D Three.js games with live preview | ![Paid](assets/access/paid.svg) ![Web](assets/access/web.svg) |
 
 <p align="right"><a href="#contents">Back to top</a></p>
@@ -157,6 +158,7 @@ Text-to-video, image-to-video, and AI video editing tools.
 | [HeyGen](https://www.heygen.com) | AI avatar videos and video translation | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [Synthesia](https://www.synthesia.io) | AI presenter videos for training and marketing | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [iArt](https://www.iart.ai/) | Motion graphics from prompts, refined via chat edits and exported as video | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
+| [Magic Hour](https://magichour.ai) | Browser studio for generating and editing video, images and audio | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 
 ### Open Source / Self-Hosted
 
@@ -215,6 +217,7 @@ AI tools for writing, editing, content creation, and copywriting.
 | [Sudowrite](https://sudowrite.com) | AI creative/fiction writing assistant | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [ImagineYourBook](https://www.imagineyourbook.com/) | Drafts a full-length book from one brief, with Word and EPUB export | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [Lex](https://lex.page) | Minimalist AI-enhanced writing editor | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
+| [Akii: SEO & AI Search Optimizer](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer) | Claude Code plugin for SEO audits, content planning, and JSON-LD | ![Free](assets/access/free.svg) ![CLI](assets/access/cli.svg) ![Open source](assets/access/open-source.svg) |
 
 <p align="right"><a href="#contents">Back to top</a></p>
 
@@ -231,6 +234,7 @@ AI-powered search engines and research tools.
 | [Brave AI Search](https://search.brave.com) | Privacy-focused AI search | ![Free](assets/access/free.svg) ![Web](assets/access/web.svg) |
 | [Exa](https://exa.ai) | AI-native search API for developers | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [Tavily](https://tavily.com) | Search API built specifically for AI agents | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
+| [Keenable](https://keenable.ai) | Web search and page fetch API for AI agents, with SDKs, a CLI and an MCP server | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [Elicit](https://elicit.com) | AI research assistant for academic papers | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [IdeaHunter](https://ideahunter.today) | Startup idea research and validation for founders | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [Consensus](https://consensus.app) | AI search through scientific papers | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
@@ -374,6 +378,7 @@ Libraries and frameworks for building AI/ML applications.
 | [PEFT](https://github.com/huggingface/peft) | Parameter-efficient fine-tuning methods | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) |
 | [Vercel AI SDK](https://github.com/vercel/ai) | TypeScript toolkit for building AI apps and agents | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) |
 | [Langfuse](https://github.com/langfuse/langfuse) | Open-source LLM observability, evals and prompt management | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) ![Web](assets/access/web.svg) |
+| [Agnost AI](https://agnost.ai) | Evals for production AI agents, built from real conversations and OTel traces | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 
 <p align="right"><a href="#contents">Back to top</a></p>
 
@@ -477,6 +482,7 @@ AI-powered security tools and AI security testing.
 | [LLM Guard](https://github.com/protectai/llm-guard) | Security toolkit for LLM interactions | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) |
 | [Guardrails AI](https://github.com/guardrails-ai/guardrails) | Input/output validation for LLMs | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) |
 | [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | NVIDIA's toolkit for safe LLM apps | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) |
+| [Ironheights](https://github.com/Frank-Masciopinto/ironheights) | Rule-based pre-install scanner for AI agent skills and MCP tools (CLI + MCP) | ![Free](assets/access/free.svg) ![Open source](assets/access/open-source.svg) ![CLI](assets/access/cli.svg) |
 | [Lakera Guard](https://lakera.ai) | Real-time AI content security | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 | [Snyk](https://snyk.io) | AI-powered code security scanning | ![Free tier](assets/access/free-tier.svg) ![Web](assets/access/web.svg) |
 

@@ -8,6 +8,7 @@
 <div align="center">
 
 [![Paper](https://img.shields.io/badge/Advanced%20Science-2026-1D4ED8.svg)](https://doi.org/10.1002/advs.78271)
+[![Interpretability paper](https://img.shields.io/badge/GRL-accepted%20Dec%202026-1D4ED8.svg)](https://doi.org/10.1029/2026GL125726)
 [![arXiv](https://img.shields.io/badge/arXiv-2409.05369-B31B1B.svg)](https://arxiv.org/abs/2409.05369)
 [![Live forecast](https://img.shields.io/badge/%F0%9F%A4%97%20Space-live%20forecast-FFD21E.svg)](https://huggingface.co/spaces/LonghaoWang/CAS-Canglong)
 [![Model](https://img.shields.io/badge/%F0%9F%A4%97%20Model-CAS--Canglong--SST%200.25%C2%B0-FFD21E.svg)](https://huggingface.co/LonghaoWang/CAS-Canglong-SST)
@@ -18,6 +19,8 @@
 [![Stars](https://img.shields.io/github/stars/GISWLH/CAS-Canglong?style=social)](https://github.com/GISWLH/CAS-Canglong/stargazers)
 
 **English** · [简体中文](README_zh.md)
+
+[Forecast](#-latest-forecast-cas-canglong-025-ensemble--16-months) · [Interpretability](#-interpretability-what-drives-a-forecast) · [Verification](#-out-of-sample-verification) · [Products](#-forecast-products) · [Quick start](#-quick-start) · [Papers](#-papers) · [Citation](#-citation)
 
 </div>
 
@@ -33,6 +36,11 @@ live on the [Hugging Face Space](https://huggingface.co/spaces/LonghaoWang/CAS-C
 
 ## 📢 News
 
+- **2026-12-23** · 🔍 **[Interpretability tools released](#-interpretability-what-drives-a-forecast)**: exact grouped SHAP
+  and module sensitivity experiments, with an animated guide.
+- **2026-12-15** · 🎉 Our interpretability paper, *Decoupling driving features and air–sea interactions in large AI-based
+  weather models*, is accepted by *Geophysical Research Letters*. The
+  [DOI](https://doi.org/10.1029/2026GL125726) becomes active on publication.
 - **2026-11-23** · 🚀 **[CAS-Canglong 0.25° & 0.25° Ensemble updated](https://huggingface.co/LonghaoWang/CAS-Canglong-SST)**:
   updated native 0.25° 16-month global SST and 32-member ensemble forecast model in a single `.tar.gz` checkpoint. In
   strictly out-of-sample evaluation, it sweeps **NMME 44/44 (100%)** and **CMA 16/16** across all 8 paper regions,
@@ -69,6 +77,41 @@ The [Space](https://huggingface.co/spaces/LonghaoWang/CAS-Canglong) provides int
 (SST, SST anomaly, top-quintile probability, and 32-member ensemble spread `σ`), 12 regional outlooks, and NetCDF/CSV
 downloads. Regenerate both figures without a GPU: `python scripts/plot_global_outlook.py` and
 `python scripts/plot_latest_forecast.py`.
+
+## 🔍 Interpretability: what drives a forecast?
+
+Our second paper, accepted by *Geophysical Research Letters*, opens up the model. The tools are now part of this
+repository as `canglong.interpret`. Both replace inputs with their monthly climatology and watch how the forecast changes.
+
+**Grouped SHAP** splits one forecast fairly among the eight input variables. It runs all 2⁸ = 256 combinations, so the
+values are exact, and they add up to the full forecast minus the climatology forecast.
+
+<a href="https://raw.githack.com/GISWLH/CAS-Canglong/main/docs/interpret/index.html"><img src="assets/readme/interpret_shap.webp" width="100%" alt="Animation: a small azure dragon explains SHAP. Eight inputs feed the model; inputs are swapped for climatology; all 256 combinations are run; each input's average effect becomes a bar; the bars add up to the full forecast. Toy numbers."></a>
+
+**Sensitivity experiments** switch off one module at a time: ocean, atmosphere or energy. The drop in the forecast is
+that module's contribution.
+
+<a href="https://raw.githack.com/GISWLH/CAS-Canglong/main/docs/interpret/index.html"><img src="assets/readme/interpret_sens.webp" width="100%" alt="Animation: the dragon freezes the ocean, atmosphere and energy modules at climatology in turn. The three drops are scaled to 100 percent, then compared with the total change; the difference is interaction between modules. Toy numbers."></a>
+
+👉 **[Open the interactive version](https://raw.githack.com/GISWLH/CAS-Canglong/main/docs/interpret/index.html)** to switch the inputs yourself. The animations use a toy ocean with invented
+numbers, not results of the paper.
+
+```bash
+pip install "canglong[paper,plot] @ git+https://github.com/GISWLH/CAS-Canglong.git"
+canglong-explain demo                                   # both tools on the toy ocean, no weights or GPU
+canglong-explain shap --checkpoint canglong3_0005_600ep_base.tar --data normalized_data.pt \
+    --ocean-mask ocean_mask.npy --targets 2016-05:2022-12 --out results/shap
+canglong-explain summary results/shap                   # summary.csv and summary.png
+```
+
+| Tool | Python | Command | Forward passes per month |
+|---|---|---|---:|
+| Grouped SHAP, 8 variables | `exact_group_shapley` | `canglong-explain shap` | 256 |
+| Sensitivity, 3 modules (S0–S3, Sclim) | `leave_one_group_out` | `canglong-explain sensitivity` | 5 |
+
+Both functions accept any gridded PyTorch model. The [guide](docs/interpretability.md) covers the method, the options,
+the cost and how to read the results. **Status:** the tools follow the protocol described in the paper, but running them
+does not reproduce the percentages in its Figures 3a and 4a.
 
 ## 📊 Out-of-Sample Verification
 
@@ -185,6 +228,9 @@ u = wp.forecast("canglong", ["t2m", "tp", "z500", "msl"], "6w")
 | Path | Content |
 |---|---|
 | [`canglong/`](canglong) | Standalone **CAS-Canglong 0.25°** & **0.25° Ensemble** PyTorch implementation (`v2.py` + `load_canglong_v2`) |
+| [`canglong/interpret/`](canglong/interpret) | Interpretability tools: grouped SHAP, sensitivity experiments and the `canglong-explain` command |
+| [`docs/`](docs) | [Interpretability guide](docs/interpretability.md) and the source of the [interactive explanation](https://raw.githack.com/GISWLH/CAS-Canglong/main/docs/interpret/index.html) |
+| [`tests/`](tests) | Tests of the interpretability tools (`pytest`) |
 | [`scripts/`](scripts) | `infer_v26.py` (0.25° deterministic & 32-member ensemble CLI), `plot_global_outlook.py`, `plot_latest_forecast.py` |
 | [`hf_space/`](hf_space) | Source of the live [Hugging Face Space](https://huggingface.co/spaces/LonghaoWang/CAS-Canglong) (Gradio app, asset builder, deploy script) |
 | [`notebook/`](notebook) | Original *Advanced Science* paper notebooks ([model.ipynb](notebook/model.ipynb), [Infer.ipynb](notebook/Infer.ipynb), [Figure.ipynb](notebook/Figure.ipynb)) |
@@ -193,6 +239,9 @@ u = wp.forecast("canglong", ["t2m", "tp", "z500", "msl"], "6w")
 
 ## 📚 Papers
 
+- Wang, L., Zhang, Y., Zhang, X., Tang, Z., & Wang, X. (2027). Decoupling driving features and air–sea interactions in
+  large AI-based weather models. *Geophysical Research Letters*, 54, e2026GL125726. Accepted, in press.
+  [doi:10.1029/2026GL125726](https://doi.org/10.1029/2026GL125726)
 - Wang, L., Zhang, X., Leung, L. R., Chiew, F. H. S., AghaKouchak, A., Ying, K., & Zhang, Y. (2026). Improved skills for
   predicting sub-seasonal to seasonal global sea surface temperature. *Advanced Science*, e78271.
   [doi:10.1002/advs.78271](https://doi.org/10.1002/advs.78271)
@@ -205,6 +254,8 @@ u = wp.forecast("canglong", ["t2m", "tp", "z500", "msl"], "6w")
 
 ## 📖 Citation
 
+For the model and its forecasts:
+
 ```bibtex
 @article{wang2026canglong,
   title   = {Improved Skills for Predicting Sub-Seasonal to Seasonal Global Sea Surface Temperature},
@@ -214,6 +265,21 @@ u = wp.forecast("canglong", ["t2m", "tp", "z500", "msl"], "6w")
   year    = {2026},
   pages   = {e78271},
   doi     = {10.1002/advs.78271}
+}
+```
+
+For the interpretability tools:
+
+```bibtex
+@article{wang2027decoupling,
+  title   = {Decoupling Driving Features and Air--Sea Interactions in Large {AI}-Based Weather Models},
+  author  = {Wang, Longhao and Zhang, Yongqiang and Zhang, Xuanze and Tang, Zixuan and Wang, Xian},
+  journal = {Geophysical Research Letters},
+  year    = {2027},
+  volume  = {54},
+  pages   = {e2026GL125726},
+  doi     = {10.1029/2026GL125726},
+  note    = {In press}
 }
 ```
 

@@ -10,6 +10,10 @@
 
 Prepared and maintained by the **Founder** of Outcome School: [Amit Shekhar](https://x.com/amitiitbhu)
 
+## I teach at Outcome School
+
+- [AI Engineering and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning)
+
 ---
 
 ## How to take the challenge

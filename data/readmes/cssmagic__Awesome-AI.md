@@ -120,6 +120,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [TokenMost](https://tokenmost.com/en.html) — a directory of free AI API quotas, trial credits, and discounts. Browse by provider to see eligibility, claim instructions, and when an offer was last checked. Offers are marked as verified, pending review, or expired. No sign-up needed.
 * [MeetNewAI](https://meetnewai.com/free-tokens#credit-sample) — filter free API offers by region and verification requirements. A worked Groq example shows how to estimate daily calls when both request and token limits apply.
 * [API Latency Test](https://apilatencytest.com/) — a free web tool for measuring time to first token (TTFT), output speed, and streaming delays on OpenAI-compatible and Anthropic APIs. No sign-up required. Live tests use your API key and may incur provider charges. The developer recommends a temporary key with a low quota. [MIT-licensed source](https://github.com/renyuanhang415-gif/apilatencytest).
+* [AIModels.sh](https://aimodels.sh/) — a directory of text, coding, image, video, audio, and reasoning models. Compare token prices, context windows, open-weight licenses, and release dates.
 
 
 
@@ -249,6 +250,7 @@ A curated guide to using and building with AI, covering large language models (L
 	* [Trodden](https://github.com/pzzaworks/trodden) — scan coding agent logs for failed file lookups and record the correct paths for future sessions. MIT-licensed Rust CLI.
 	* [Byheart](https://github.com/pzzaworks/byheart) — flag imports a coding agent added without looking them up and check them against installed packages. MIT-licensed Rust CLI.
 	* [Unsaid](https://github.com/pzzaworks/unsaid) — compare responses to the same prompt across coding agents or repeated runs to identify decisions the prompt leaves open. MIT-licensed Rust CLI.
+	* [Memory Cloud](https://www.memcloud.app) — save project decisions and preferences in the cloud and reuse them across devices in Claude Code, Codex, and Cursor. Reading or writing memories via MCP requires signing in or providing a device token. The [client, CLI, MCP server, and plugins](https://github.com/DomiAi2026/memory-cloud) are open source under Apache 2.0. The hosted service is closed source.
 
 
 
@@ -431,7 +433,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [OOTDiffusion](https://github.com/levihsu/OOTDiffusion) — an open-source virtual try-on model. [Online demo](https://huggingface.co/spaces/levihsu/OOTDiffusion).
 * [TryOffDiff](https://github.com/rizavelioglu/tryoffdiff) — an open-source virtual try-off model that reconstructs a standalone product image of a garment from a photo of someone wearing it. [Online demo](https://huggingface.co/spaces/rizavelioglu/tryoffdiff).
 * [Hang a Masterpiece](https://hangamasterpiece.com/your-room) — a free AI assistant that suggests public-domain paintings, frames, and layouts. Upload a room photo to preview the artwork to scale, or describe your space without a photo. Framed prints cost extra and shipping excludes China.
-* [WeFork AI](https://wefork.ai/) — create, play, and remix 2D/3D HTML5 and WebGL browser games through natural-language chat. Playing all community games is free with no account required; creating and one-click forking games in the browser studio includes a free tier.
+* [WeFork AI](https://wefork.ai/) — play public 2D and 3D games for free in a desktop or mobile browser. Sign in to create games by chatting with AI or remix games whose creators allow it.
 
 This list is updated regularly.
 
@@ -512,6 +514,7 @@ This list is updated regularly.
 * [Unblur Image](https://unblurimage.io/) — upload a blurry photo for AI sharpening. Without signing up, you can export one watermark-free 1K image per day for free. [Credit packs](https://unblurimage.io/pricing) start at $4.99 and unlock 2K and 4K exports and batches of up to 10 photos. A separate [non-AI sharpener](https://unblurimage.io/unblur-image-without-ai) runs in your browser without uploading photos.
 * [Offline GIF Editor](https://offlinegifeditor.com/) — crop and compress animated GIFs for free in your browser without signing up or uploading files. The optional AI portrait cutout tool downloads the U²-Net model on first use and runs it locally. Export to MP4, WebP or APNG.
 * [PixGT](https://www.pixgt.cn) — upload product photos to create lifestyle images and short videos. Show clothing and accessories on different models and change their poses. Sign up for a free trial.
+* [cv.cm Depth Map Generator](https://cv.cm/en/depth-map/) — turn a photo into a depth map in your browser with Depth Anything V2 Small. Download a grayscale or color PNG at the photo’s size for ControlNet, Blender displacement, or 3D photo effects. The model (about 25–100 MB) downloads once, and the photo is not uploaded. Free, no sign-up. Depth is relative, not in meters.
 * AI background removal: [Four free AI background removers, with a surprising fourth pick (in Chinese)](https://www.cssmagic.net/blog/wx/56).
 
 ### Writing and Presentations
@@ -551,7 +554,4 @@ This list is updated regularly.
 * [QuestionPunk](https://www.questionpunk.com/) — combine survey questions with voice or text interviews and ask follow-ups based on each response. Generate reports and cross-tabulations to compare groups. A free plan is available. Voice interviews and AI analysis use your allowance. Its MCP integration lets you create and publish surveys and view results in Claude or ChatGPT.
 * [GetYouTubeTranscript](https://getyoutubetranscript.com/) — read and copy existing YouTube captions for free without signing in. With a free account, download plain text (TXT) or timestamped subtitles (SRT or VTT). AI summaries and answers cost 1 credit each. Transcribing videos without captions costs 3 credits per minute. The $5 monthly plan includes 1,000 credits. The website, Chrome extension, REST API, and MCP server share a [credit balance](https://getyoutubetranscript.com/pricing).
 * [YouTube Transcripts API](https://apify.com/johnvc/YoutubeTranscripts) — an unofficial tool for fetching timestamped captions from YouTube videos and Shorts in bulk via REST or Apify’s MCP server. Returns JSON for analysis by language models. Requires an Apify account and charges per successful video.
-* [TranscriptFetch](https://transcriptfetch.com/) — get timestamped transcripts of YouTube, TikTok and Instagram videos via the API or hosted MCP server. New accounts get 50 free credits once. Fetching existing captions costs 1 credit per video. For videos without captions, AI transcription runs by default and costs 1 credit per 5 minutes of audio, rounded up. Failed requests are free.
-* [Lansy Notetaker](https://lansy.ai/desk) — record calls on macOS or Windows without a bot joining. Review decisions, task owners and deadlines, or ask Claude or ChatGPT for timestamped quotes. Get 50 meetings free and earn up to 50 more by completing in-app tasks.
-* [Google Lens OCR](https://apify.com/getascraper/google-lens-ocr) — a third-party Apify tool that extracts text from images, screenshots and scanned PDFs using Google Lens. It returns bounding boxes for words, lines and paragraphs and can translate the text. Use the REST API or Apify’s MCP server with an Apify account. Billed per image processed.
-* [Plainprobe URL to Markdown](https://apify.com/plainprobe/url-to-markdown) — convert public web pages, PDFs, Word documents, PowerPoint slides and
+* [TranscriptFetch](https://transcriptfetch.com/) — get timestamped transcripts of YouTube, TikTok and Instagram videos via the API or hosted MCP server. New accounts get 50 free credits once. Fetching existing captions costs 1 credit per video. For videos wit

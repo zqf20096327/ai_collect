@@ -4,6 +4,8 @@
 
 **Free and open source karaoke software for playing and creating stem-based karaoke files from your own music**
 
+[Open Creator in your browser](https://creator.loukai.com/) to process local audio or preview and download a Stem MP4. Model files download on demand. Your song stays on your device. See the [hosting guide](docs/OFFSITE-CREATOR.md).
+
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![React 19](https://img.shields.io/badge/React-19-blue)](https://react.dev/)
 [![Electron 44](https://img.shields.io/badge/Electron-44-blue)](https://www.electronjs.org/)
@@ -83,6 +85,7 @@ The first launch downloads Electron once into a per-user cache (`~/.cache/loukai
 - **Advanced Mixer**: Per-stem gain control, routing, and effects
 - **Preset Management**: Save and load mixer presets
 - **Lyrics Editor**: Edit lyrics line-by-line with timing adjustments
+  - In the Lyrics tab, choose **Check line timing** to compare current and suggested boundaries using the vocal stem. If two lines meet during a sung phrase, choose **Hear the transition** to check the pause between them. Apply or undo both lines together. Review the next boundary again after correcting a shared line. Nothing is written until you save. For lines with word timings, applying also scales the word intervals to fit. The review skips overlapping lines, duets and backing parts.
 - **Song Metadata Editor**: Update title, artist, album, and other metadata
 
 ### Developer Features

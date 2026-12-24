@@ -196,6 +196,14 @@ Login and captcha pages punish anything that flashes, reloads or clicks like a s
 
 Rule: on login and captcha pages use one quiet session, solve the captcha for the owner on their own trusted machine, and never flash or reload the page. `bb-login` and `vault-fill` read their settings (vault host, phone, mail API, text-sender script) from environment variables or `~/.config/browser-agent/login.env`, which is git-ignored; `bb-login --help` lists the keys.
 
+### Refs mode (opt-in): `bb-refs`
+
+The normal tools return about 100 tokens a page. When a busy page keeps making click-by-text miss, `bb-refs` gives every button and link a ref you click by ref, using [agent-browser](https://github.com/vercel-labs/agent-browser) in the broker's own hidden tab (1,400-2,900 tokens a page). Nothing else changes: it is a separate command and the defaults stay as they are.
+
+- `bb-refs <owner> open <url>` opens a hidden broker tab and prints its refs; `snap`, `click @e12`, `fill @e3 <text>`, `press Enter`, `diff`, `url`, `close`.
+- agent-browser connects with `--cdp` to the broker's own CDP proxy as an ordinary browser-level client, so the broker shows it only the one tab it opens (hidden, same human-activity and store-pacing gates) and closes that tab when the session ends. Never a page socket (those are not filtered, so agent-browser could pick another tab), never `--auto-connect`, `--profile` or a browser of its own; `open` stops unless agent-browser sees only its own blank tab. Cookie, state, auth, tab, eval and network commands are refused. Install: `npm install -g agent-browser@0.45.1`, then link `broker/bb-refs` next to the other `bb-*` commands.
+- `bb-refs <owner> close` ends the session and releases the lease. Always run it when the job is done.
+
 ### Agent rules
 
 Learned the hard way on 2026-11-07 (clicks hung for minutes in a hidden tab, two jobs opened the same site twice, and the human was told to press buttons his screen did not have). Every agent that drives a tab follows these:

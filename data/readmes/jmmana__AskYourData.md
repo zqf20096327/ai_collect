@@ -34,7 +34,7 @@ AskYourData is an AI chat that **reasons about your question, asks for what is m
 </div>
 
 > [!NOTE]
-> **v1.3.0 is released; the SDKs are in beta.** The app is usable end to end ([Project status](#project-status)). The three client SDKs first shipped on 2026-12-10 as `0.1.0b1` / `0.1.0-beta.1`; the registries list the latest beta. There is no prebuilt Docker image: clone the repository and Compose builds it. The documentation in [`docs/`](docs/README.md) is written in Spanish.
+> **v1.4.1 is released; the SDKs are in beta.** The app is usable end to end ([Project status](#project-status)). The three client SDKs first shipped on 2026-12-10 as `0.1.0b1` / `0.1.0-beta.1`; the registries list the latest beta. There is no prebuilt Docker image: clone the repository and Compose builds it. The documentation in [`docs/`](docs/README.md) is written in Spanish.
 
 ## Why it exists
 
@@ -69,14 +69,10 @@ curl -s http://localhost:8080/api/v1/health
 ```
 
 ```json
-{"status":"ok","version":"1.3.0"}
+{"status":"ok","version":"1.4.1"}
 ```
 
 Open <http://localhost:8080> and sign in with that email and password. On first use, as the administrator, you will see **"Load sample data?"**: pick **Ventas (demo)** (7 tables) or **Comercio omnicanal (demo)** (26 tables) and press load. It takes a few seconds, uses no internet (the fictional data is generated on your server) and creates the data source with its semantic model and roles. Prefer scripts or an unattended deploy? Run `POST /api/v1/demos/omnicanal` or set `ASKYOURDATA_DEMO=true|ventas|omnicanal` in `.env` (empty = no demo). To answer, it needs an AI provider: add one under **Providers** (Claude, ChatGPT, Gemini, Ollama...), then ask *"How much did I sell?"*; the agent asks for the period and you answer *"This month"*. The SDKs do not include the demo: it lives in the server image. More: [demo guide](docs/DEMO.md) (in Spanish).
-
-![AskYourData answering "How much did I sell?" on the demo, in the Spanish interface](docs/assets/demo.gif)
-
-*A capture of the demo: the question, the period clarification and the answer with its reasoning and SQL in view.*
 
 No API key for a provider? Run [Ollama](https://ollama.com) on your machine (`ollama pull qwen2.5:7b`) and add it with the URL `http://host.docker.internal:11434`. Compose also has profiles for PostgreSQL, a bundled Ollama and observability; see the header of [`docker-compose.yml`](docker-compose.yml).
 
@@ -156,6 +152,10 @@ The full threat model, the privacy levels and **what AskYourData does not guaran
 
 ## How it works
 
+![A tour of AskYourData on the demo, in the Spanish interface: question, period clarification, reasoning, answer, chart, SQL, diagram, dashboard and audit log](docs/assets/demo.en.gif)
+
+*Recorded in the app, in its Spanish interface, with the omnichannel demo and `gemma4:31b`: from the question to the answer, the SQL, the diagram, a dashboard and the audit log.*
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-flow-dark.png">
   <img alt="Flow: question, reasoning, safe SQL, result, answer." src="docs/assets/banner-flow-light.png" width="100%">
@@ -172,11 +172,17 @@ flowchart LR
     VE --> BU["Build the SQL<br/>from your catalog, no AI"]
     BU --> GU{"SQL guard<br/>sqlguardllm"}
     FR --> GU
-    GU -->|"rejected"| RP["Repair once<br/>free SQL only"]
+    GU -->|"rejected"| RP["Repair with the AI<br/>free SQL only, limited attempts"]
     RP --> GU
     GU -->|"rejected for good"| ER["Error with the reason"]
-    GU --> EX[("Run on your database<br/>read-only user")]
+    GU -->|"catalog SQL"| EX[("Run on your database<br/>read-only user")]
+    GU -->|"free SQL"| CH{"Check the figure<br/>period · values · grouping"}
+    CH -->|"does not answer the question"| RP
+    CH -->|"value not in the database"| CL
+    CH --> EX
     EX --> AN["Answer<br/>checked against the result"]
+    AN --> AU["Audit log<br/>question, SQL and what the AI received"]
+    AN --> TA["Save the question<br/>and see it on a dashboard, no AI"]
 ```
 
 <picture>
@@ -337,7 +343,7 @@ The Python package needs `"httpx<1"` for now: pip's `--pre` also accepts `httpx 
 
 ## Project status
 
-AskYourData is in **active development**. [v1.3.0](https://github.com/jmmana/AskYourData/releases/tag/v1.3.0) is released, and the main flow works end to end: sign in, load a sample dataset of your choice (Ventas or the 26-table omnichannel one), connect an AI provider (local Ollama included), chat with a streamed answer, a semantic model with roles, audit and metrics. Each task is an issue with a goal, verifiable acceptance criteria, files and size.
+AskYourData is in **active development**. [v1.4.1](https://github.com/jmmana/AskYourData/releases/tag/v1.4.1) is released, and the main flow works end to end: sign in, load a sample dataset of your choice (Ventas or the 26-table omnichannel one), connect an AI provider (local Ollama included), chat with a streamed answer, a semantic model with roles, audit and metrics. Each task is an issue with a goal, verifiable acceptance criteria, files and size.
 
 | Milestone | Delivers | State |
 |---|---|---|
@@ -351,15 +357,18 @@ AskYourData is in **active development**. [v1.3.0](https://github.com/jmmana/Ask
 
 ### Tests
 
-Last full local run on 2026-12-10 (counts have grown since; CI runs everything on every PR):
+All of them run in [CI](https://github.com/jmmana/AskYourData/actions/workflows/ci.yml) on every change. To run them locally:
 
-| Suite | Result |
-|---|---|
-| Backend (`pytest`) | 1537 passed, 179 skipped (the multi-engine tests, which need real PostgreSQL, MySQL and SQL Server servers) |
-| Frontend (`vitest`) | 183 passed |
-| Embedded widget (`vitest`) | 14 passed |
+| Suite | From | Command |
+|---|---|---|
+| Backend | `backend/` | `uv run pytest` |
+| Golden questions, with recorded AI answers | `backend/` | `uv run python -m app.eval.recorded` |
+| Interface | `frontend/` | `pnpm test` and, with a browser, `pnpm test:e2e` |
+| Embedded chat | `embed/` | `pnpm test` |
 
-The browser (Playwright) suites and the multi-engine integration tests run in [CI](https://github.com/jmmana/AskYourData/actions/workflows/ci.yml).
+The tests against real PostgreSQL, MySQL and SQL Server are skipped locally when there are no servers; CI always runs them.
+
+**Accuracy with a real AI.** With `gemma4:31b`, on 2026-12-24 and in one run, the omnichannel demo got 102 of 102 questions right and "Ventas" got 142 of 143. The AI varies between runs. How it is measured: [evals/README.md](evals/README.md).
 
 ## Documentation
 

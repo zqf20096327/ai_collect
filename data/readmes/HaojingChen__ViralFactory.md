@@ -1,6 +1,7 @@
 <div align="center">
 
-<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/banner.jpg" alt="ViralFactory: pick a skill, get a video" width="100%"></a>
+<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/readme/promo.webp" alt="The ViralFactory film: pick a skill, get a video" width="100%"></a><br>
+<sub><a href="https://haojingchen.github.io/ViralFactory/">Watch the 35-second film with sound</a>. The clips in it come from films made with the built-in skills.</sub>
 
 Viral-video skills for your coding agent: a topic in, a finished MP4 out, made on your own computer.<br>
 Saw a video you like? Turn its form into a skill and share it.
@@ -37,9 +38,6 @@ Saw a video you like? Turn its form into a skill and share it.
 
 </div>
 
-<a href="https://haojingchen.github.io/ViralFactory/"><img src="docs/assets/readme/reel.webp" alt="A cut from the example films: charts, maps, rankings and history stories in portrait and landscape" width="100%"></a>
-<p align="center"><sub>A cut from the example films, all made by the built-in skills and narrated in Chinese. <a href="https://haojingchen.github.io/ViralFactory/">Watch them with sound on the project page.</a></sub></p>
-
 ## ViralFactory
 
 ViralFactory gives your coding agent (Codex, Claude Code) a set of **video skills**. Pick one, hand it a topic, a script, your own voice or a folder of photos and clips, and the agent writes, finds pictures, narrates and draws every shot on your own computer. You get an MP4 in portrait or landscape, and a project you can keep editing.
@@ -66,7 +64,7 @@ Keep a clip's shots, timing, camera and sound, and put your own characters in it
 
 <table>
 <tr>
-<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol.mp4"><img src="docs/assets/readme/skills/recast-nol.webp" alt="Animated short: original above, recast below" width="100%"></a><br><b>Animated short</b><br><sub>22 s · 5 shots · 2 characters</sub></td>
+<td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-nol-suit.mp4"><img src="docs/assets/readme/skills/recast-nol-suit.webp" alt="Animated short: original above, recast below" width="100%"></a><br><b>Animated short</b><br><sub>65 s · 19 shots · 2 characters</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-cxk.mp4"><img src="docs/assets/readme/skills/recast-cxk.webp" alt="Stage and interview: original above, recast below" width="100%"></a><br><b>Stage and interview</b><br><sub>59 s · 9 shots · 1 character</sub></td>
 <td width="33%" align="center" valign="top"><a href="https://haojingchen.github.io/ViralFactory/media/films/recast-mj.mp4"><img src="docs/assets/readme/skills/recast-mj.webp" alt="Live concert: original above, recast below" width="100%"></a><br><b>Live concert</b><br><sub>50 s · 27 shots · 1 character</sub></td>
 </tr>
@@ -140,13 +138,17 @@ python3 scripts/vf.py skill install my-style.zip              # on the other sid
 
 ## What a video costs
 
-| | Making the film | Your agent's usage, on a $20 plan |
-|---|---|---|
-| **Every skill except Recast**, 40 s to 3 min | **$0**: voice, music, pictures and rendering are free | **about 5¢** for a plain run, **about 20¢** with several rounds of rewriting |
-| **Recast**, on your own GPU | **$0**: about 4 GPU-hours for a fast-cut 96-second film (141 shots) | **about 35–80¢** for that film, made twice; less for a short clip |
-| **Recast**, hosted video model | **about $1.5–8.5 per 30 seconds**, before redos | as above |
+Voice, music, pictures and rendering are free. You pay only for your agent's usage:
 
-Agent usage is measured on films we made with Claude Opus, then converted to a $20-a-month Claude plan, taking the plan as worth about $1,200 of API usage a month. That is a user estimate, not an official figure, and it assumes you use the plan fully. Paying by API key instead, the same films cost about $3, $10–13 and $20–45. Hosted prices are Runway's list prices in December 2026 ($0.05–0.28 per second); other models differ. Before a paid recast, the agent prices the whole plan, with a reserve for redos, and asks first.
+| | Claude, $20 plan | DeepSeek V4.1 Flash API |
+|---|---|---|
+| **One video**, plain run | about 5¢ | about 6¢ |
+| **One video**, several rewrites | about 20¢ | about 25¢ |
+| **Recast**, 96 seconds, 141 shots | about 35–80¢ | about 45¢–$1 |
+
+Recast also needs a video model: free on your own GPU, or about $1.5–8.5 per 30 seconds hosted. The agent quotes the price and asks first.
+
+<sub>Converted from our own usage: Claude on a $20 plan, DeepSeek at its off-peak API price.</sub>
 
 ## Quick start
 

@@ -1,8 +1,8 @@
 # mlops-duke-aipi
 ## MLOps for AI and ML
 
-* Syllabus for Artificial Intelligence for Product Innovation Master of Engineering: https://ai.meng.duke.edu/degree
-* [AIPI 561: Operationalizing AI (MLOPs)](https://ai.meng.duke.edu/courses#operations-core)
+* Syllabus for Artificial Intelligence for Product Innovation Master of Engineering: https://masters.pratt.duke.edu/ai/
+* AIPI 561: Operationalizing AI (MLOPs)
 * May 9th to August 4th
 
 ### Course Description
@@ -36,7 +36,7 @@ As educators and learners, we must share a commitment to diversity and equity, r
 ## Syllabus
 ### Date: May 9 – August 4, 2023
 ### Optional Weekly Sync:  Friday, ET TBD Zoom recorded
-* [Contact & Bio](https://datascience.duke.edu/noah-gift)
+* [Contact & Bio](https://noahgift.com)
 * [Rubric](https://noahgift.github.io/cloud-data-analysis-at-scale/rubric)
 
 ## Week by Week Schedule

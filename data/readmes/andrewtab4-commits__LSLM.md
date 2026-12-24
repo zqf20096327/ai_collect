@@ -40,23 +40,22 @@ weights**, and that changes what a model can be for everyone:
 * **For hardware** — because the weights stay small while the knowledge lives on disk, the same set
   of skills and knowledge needs **far less RAM/VRAM** than an equivalent model that memorizes it all.
 
-### Status and roadmap
+### The model
 
-| Version | Model | State |
-|---|---|---|
-| LSLM beta | IBM Granite 4.2 3B (Apache 2.0), fine-tuned with the LSLM adapter ([NoMusic/LSLM-beta](https://huggingface.co/NoMusic/LSLM-beta)) | works now |
-| **LSLM 1** | LSLM's own model, ~253M parameters, trained from scratch to read, reason and answer from the text it is given, not to memorize facts ([NoMusic/LSLM-1](https://huggingface.co/NoMusic/LSLM-1)) | **this release** |
-| **LSLM 2** | own model, ~500M parameters | next |
-| **LSLM 3** | own model, ~1B parameters | later: needs far more compute, so it will depend on funding and donations |
-| **LSLM 4** | own model, ~3B parameters, many languages | the long-term goal |
+**LSLM 1** — the current model, ~253M parameters, trained from scratch to read, reason and answer
+from the text it is given, not to memorize facts: **[NoMusic/LSLM-1](https://huggingface.co/NoMusic/LSLM-1)**.
+The installer downloads it from there (see `install.json`).
 
-LSLM 1 replaces the Granite beta: a ~253M model trained from scratch for this exact task. Alone it
-memorizes almost nothing (0% on held-out facts); inside LSLM's environment — with the search tool and
-the knowledge packs — it answers 70% correctly, beating a 600M baseline (1%) and a 321M baseline
-(56%). One comparison makes the idea clearest: **LSLM 1 (253M) *with* its packs scores 70%, while
-a 1.7B model *without* packs scores 48%** — a model 6.7× smaller, given the packs, outdoes a much
-larger model relying on memory alone. The earlier beta (Granite + adapter) raised correct answers
-from 72% to 92% on 150 held-out questions; LSLM 1 keeps the same app and packs, with its own model.
+Alone it memorizes almost nothing (0% on held-out facts); inside LSLM's environment — with the search
+tool and the knowledge packs — it answers 70% correctly, beating a 600M baseline (1%) and a 321M
+baseline (56%). One comparison makes the idea clearest: **LSLM 1 (253M) *with* its packs scores 70%,
+while a 1.7B model *without* packs scores 48%**.
+
+### What the app does — and does not do
+
+The app **does not search for the model**. It only declares the tools and executes the call the model
+makes: whether to search, what to query and what to cite is decided by the model itself. (In the first
+release the app ran the first search itself; that crutch has been removed.)
 
 The closest published work is **KLLMs** (arXiv:2607.12831) — "knowledgeless" models pretrained with
 named entities anonymized. The difference: KLLMs remove knowledge by anonymizing entities and offer
@@ -66,7 +65,7 @@ puts it back through **swappable packs**, which is the whole point.
 ### Support
 
 LSLM is funded by one person out of pocket. If you find it useful, you can help fund the next
-versions (LSLM 2 and LSLM 3 need rented GPUs): **[lslm.netlify.app](https://lslm.netlify.app)**.
+training runs: **[lslm.netlify.app](https://lslm.netlify.app)**.
 
 **Have compute to spare?** If you can provide compute — rented GPUs (H100, 5090, or anything
 modern), spare GPU time, or a donation toward the next training run — please get in touch:
@@ -102,7 +101,7 @@ model ──► answer with [1][2] citations ──► web page (sources open th
 ```
 
 * `app/packs.py` — pack format and search (SQLite FTS5/BM25, plus a boost for articles named in the question). A pack is read from disk on demand, so its size barely affects RAM.
-* `app/agent.py` — the loop: tool call → search → passages → answer. Rules for the model are in `SYSTEM`.
+* `app/agent.py` — the loop: the model decides to call a tool → the app runs the search → passages → the model answers. Rules for the model are in `SYSTEM`. The app never searches on its own.
 * `app/llm.py` — starts `llama-server` and talks to its OpenAI-style API (streaming, tool calls).
 * `app/server.py`, `app/web/index.html` — the local web app (Python standard library only).
 * `run.py` — starts everything. Settings: `config.json` (optional, see `config.example.json`).

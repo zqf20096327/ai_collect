@@ -25,6 +25,7 @@
 
 **Newcomer paths**
 
+- 📖 *I want to read the documentation*: the [wiki](https://github.com/DA3M0/Cheetah/wiki) — the full docs, synced from the repository on every push, searchable and always current. The offline way: everything lives in [`docs/`](#developer-documentation--contributing) inside the clone.
 - 👤 *I just want to run a model*: follow the [beginner tutorial](#beginner-tutorial) — five steps, ~10 minutes.
 - 🧑‍💻 *I want to contribute*: [CONTRIBUTING.md](CONTRIBUTING.md) → [docs/CODEBASE.md](docs/CODEBASE.md) (repository map) → pick a task in §3.
 - 📜 *What changed per version*: [CHANGELOG.md](CHANGELOG.md).
@@ -49,16 +50,18 @@ This section walks a new user from a clean machine to the first generated respon
 
 ### 1. Install Cheetah
 
-**The one-command path (recommended)** — the installer provisions a minimal
+**The one-command path (recommended, BETA)** — the installer provisions a minimal
 Rust toolchain itself (the rustc + cargo + rust-std component tarballs from
 the official dist, no rustup), detects your platform and CPU tier (the
 x86_64 extension tiers — AVX2 / AVX-VNNI / AVX-512 / AVX-512-VNNI, highest
 first), builds the machine-optimal binary and installs it to `~/.local/bin`.
-Linux (x86_64 / aarch64) and macOS (Intel / Apple Silicon): the CPU-native
-build everywhere — aarch64 is the portable scalar today, with the installer
-probing which of the ARM instruction tiers (fp16/dotprod/i8mm/sve) the cpu
-would take once they unlock in 1.6.1+. The mac GPU story (MoltenVK) and the
-Windows installer are separate follow-ups (issue #16).
+The only prerequisites: a C compiler and curl or wget.
+
+> **Installer status: beta.** The Linux paths (x86_64 / aarch64) are
+> CI-verified on every push; **macOS is structured but not yet verified
+> end to end** (the hosted-runner verification is pending — report what
+> you hit as an issue), and **Windows has no installer yet** (follow the
+> build-from-source path; the guided installer is tracked in issue #16).
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/DA3M0/Cheetah/main/install.sh | sh
@@ -476,12 +479,15 @@ The startup banner prints the backend capability list per architecture (`backend
 
 ### Developer documentation & contributing
 
+The documentation lives in two forms with one source: the [wiki](https://github.com/DA3M0/Cheetah/wiki) is the browsable view (synced from this repository on every push), and the files below are the **offline source of truth** — they version with the code and travel with every clone.
+
 - [CONTRIBUTING.md](CONTRIBUTING.md) — start here: build/test commands, step-by-step contribution workflows, the debugging toolbox, and the error-message cheat sheet.
 - [docs/CODEBASE.md](docs/CODEBASE.md) — repository map: every file's role, request data flows, module index, environment surface, test matrix, and the invariants that must not break.
 - [docs/ANT_MEMORY.md](docs/ANT_MEMORY.md) — Ant memory manager and the native backend: file formats, the parameter-resolution chain, the residency planner, page-level tier control, SIMD kernels, the comparison-test infrastructure, and the add-a-family checklist.
 - [docs/REGISTRY.md](docs/REGISTRY.md) — the model resolution layer: architecture → chat template / backend capability / family constants, backend selection, and how to add an architecture, family, or backend.
 - [docs/MCP.md](docs/MCP.md) — MCP, both directions: the built-in `POST /mcp` server endpoint, client configuration, the agentic loop, streaming hold-back, and testing.
 - [docs/REDUCTIONS_VALIDATION.md](docs/REDUCTIONS_VALIDATION.md) — reduction operators vs the PyTorch reference: fixture method, deviation tables (max/argmax bit-exact; sum/mean at f32 rounding noise), and reproduction steps.
+- [docs/PARITY.md](docs/PARITY.md) — the HF-reference parity harness: the tiny-fixture generator, the committed references, the precision contract (2.4e-7 measured vs PyTorch), and the envelopes.
 - [docs/BENCHMARKS.md](docs/BENCHMARKS.md) — cheetah vs llama.cpp: the benchmark protocol, the ratio tables (the CPU/Vulkan/memory-limits), and the findings ledger.
 - [docs/CAPABILITIES.md](docs/CAPABILITIES.md) — the capability-feature system: the per-domain architecture (image today; audio/video as the 2.0 lanes) and the policy.
 - [docs/MODEL_REGISTRATION.md](docs/MODEL_REGISTRATION.md) — registering a model family, step by step: the shape classification, the three registration tiers, the fused-checkpoint handling, and the validation workflow.

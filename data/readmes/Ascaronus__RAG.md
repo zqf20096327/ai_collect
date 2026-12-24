@@ -50,13 +50,13 @@ These are example queries, not preloaded content or generated answers. The resul
 
 | Source | Searchable content |
 |---|---|
-| **Development platforms** | GitHub, GitLab, Bitbucket, Azure DevOps — repository code and configuration files, issues and pull requests |
-| **Trackers and knowledge bases** | YouTrack (including PDF/Office attachments), Jira, Confluence, Linear, Notion — issues, pages and technical documentation |
+| **Development platforms** | GitHub, GitLab, Bitbucket, Azure DevOps, Gitea — repository code and configuration files, issues and pull requests |
+| **Trackers and knowledge bases** | YouTrack (including PDF/Office attachments), Jira, Confluence, Linear, Notion, ServiceNow — issues, pages, technical documentation and knowledge base articles |
 | **Test management** | Kiwi TCMS, Qase, TestRail — test cases and test runs |
 | **Logs and incidents** | Configured local log files, Grafana Loki, Sentry — log entries and error reports |
 | **Search and databases** | Elasticsearch, OpenSearch, PostgreSQL, MySQL — index documents and database schemas |
 | **Files and storage** | Local files, Obsidian, S3 / MinIO, Nextcloud, SharePoint, Google Drive — text/code files, PDF and Office documents |
-| **Messaging** | Slack, Microsoft Teams, Discord, Telegram — channel and chat messages (one document per channel- or chat-day) |
+| **Messaging** | Slack, Microsoft Teams, Discord, Telegram, Mattermost — channel and chat messages (one document per channel- or chat-day; Mattermost — one document per message) |
 | **Web** | Web pages from an allowlist and RSS / Atom — page text and feed items |
 
 Each source is enabled with its own environment variables; the full source list with per-source configuration details is in [docs/SOURCES.md](docs/SOURCES.md). Only configured sources are indexed. You can add your own connector without rewriting the search engine. You can also group sources into separate knowledge bases and filter searches by project or knowledge base.
@@ -84,7 +84,7 @@ The search combines meaning-based matching with keyword matching, including file
 |---|---|
 | Hybrid, multilingual search | Finds both conceptual matches and exact terms (BM25), combines rankings (RRF), and considers file paths and titles. The default model supports English, Russian and Serbian, among other languages. |
 | File relationships and reranking | Search can take relationships between files into account and optionally refine the relevance of retrieved results with a reranker. |
-| Measurable search quality | Ranking parameters were tuned on a labeled set of 172 queries; evaluation tools and benchmarks are included. |
+| Measurable search quality | Ranking parameters are calibrated on a labeled set of 234 queries; evaluation tools and benchmarks are included. |
 | Automatic indexing | Checks for changes every five minutes by default, reprocesses only changed content and preserves progress through failures. The interval and active hours, including overnight windows, are configurable. |
 | Automatic deduplication | Identical text is not embedded twice; stale copies are cleaned up from the index. |
 | Adaptive text splitting | An optional mode tries to split code and documents at natural boundaries rather than in the middle of a function or section. |
@@ -108,8 +108,8 @@ The search combines meaning-based matching with keyword matching, including file
 | Multi-tenancy and quotas | Per-tenant index isolation behind `RAG_TENANT_ISOLATION` ([ADR-0001](docs/adr/0001-per-tenant-index-isolation.md)), per-principal rate limits and token quotas, and per-tenant backup tooling (`python -m rag.backup`). Off by default. |
 | REST, MCP and SDKs | Connect AI agents and custom applications: the MCP server exposes 13 tools, 2 resources and 2 prompts ([MCP guide](docs/MCP.md)); Python and TypeScript clients and ready-to-use configuration snippets come from the management API. |
 | Qdrant or SQLite | Use Qdrant as the default vector store or choose SQLite for smaller installations, subject to its limitations. |
-| Swappable search components | Embedding backends (the local model or an external OpenAI-compatible API), the reranker and document processors sit behind provider interfaces and a registry, so a component can be replaced without touching the search core. Document formats (ODF, RTF, EPUB, images through an external OCR endpoint) plug in the same way. Details: [docs/PROVIDERS.md](docs/PROVIDERS.md). |
-| Unified document pipeline | PDF, Office (DOCX/XLSX/PPTX), ODF, RTF and EPUB feed one text pipeline: document metadata (title, author, dates) becomes searchable, PDF pages carry markers, and Excel formulas are extracted together with cached values; scanned pages and embedded Word images are recognized through an optional external OCR endpoint. Details: [docs/INDEXING.md](docs/INDEXING.md). |
+| Swappable search components | Embedding backends (the local model or an external OpenAI-compatible API), the reranker and document processors sit behind provider interfaces and a registry, so a component can be replaced without touching the search core. Document formats (ODF, RTF, EPUB, images through an OCR endpoint) plug in the same way. Details: [docs/PROVIDERS.md](docs/PROVIDERS.md). |
+| Unified document pipeline | PDF, Office (DOCX/XLSX/PPTX), ODF, RTF and EPUB feed one text pipeline: document metadata (title, author, dates) becomes searchable, PDF pages carry markers, and Excel formulas are extracted together with cached values; scanned pages and embedded Word images are recognized through an optional OCR endpoint — any external service or the bundled local Tesseract sidecar (compose profile `ocr`). Details: [docs/INDEXING.md](docs/INDEXING.md). |
 | Distributed indexing | Multiple indexing workers can share source processing when needed. |
 | Management and observability | Service and resource management APIs, audit logs, metrics, notifications, backups and restore. See the management section below. |
 

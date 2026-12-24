@@ -1,0 +1,121 @@
+# LocalGameTranslator — 单文件就地展开的本地无审查游戏翻译工具
+
+[![CI Tests](https://github.com/SELER33/LocalGameTranslator/actions/workflows/ci.yml/badge.svg)](https://github.com/SELER33/LocalGameTranslator/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/SELER33/LocalGameTranslator)](https://github.com/SELER33/LocalGameTranslator/releases)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
+> **一个 23 MB 的独立 EXE，放进任意空文件夹双击即可“像基地车一样就地展开”整套本地翻译工作站。**
+> 无需配置 Python / CUDA 环境，不往 C 盘或注册表写垃圾文件；全部翻译均在你的电脑本地离线完成，**无内容审查、无拒答、无字数收费、不上传任何文本**。
+
+---
+
+## 为什么选择它？
+
+- **单文件就地展开（基地车模式）**
+  下载单个 `GameTranslator.exe` 放入任意空文件夹并运行，点击「一键展开部署」，程序会自动检测你的显卡（NVIDIA / AMD / Intel 或纯 CPU）与当前分区可用磁盘空间，从最快节点拉取对应加速组件与本地翻译模型，并全部安放在当前文件夹内。界面内置**防误触三连击进入的「迁移 / 卸载」管理面板**，支持一键转移硬盘、极速打包便携转移包或安全卸载，零系统残留。
+- **纯本地离线 · 无审查、无拒答、零隐私外泄**
+  默认内置专用翻译模型 `HY-MT1.5-1.8B`，100% 运行在本机硬件上：
+  - **无云端内容审查**：对口语对白、激烈冲突、成人向剧情均正常直译，不会出现在线大模型常见的“抱歉，我无法翻译此类内容”拒答或篡改语义；
+  - **完全离线隐私**：文本不出本机，不依赖联网账号，也没有 Token 费用与调用频率限制；
+  - **高速吃满显存**：自动按本机空闲显存分配并发与短句微打包（主流笔记本显卡约 2,000~3,500 句/分钟，几万字作品几分钟翻完）。
+- **省心的自动识别与保护机制**
+  自动识别作品第一源语言（英 / 日 / 韩 / 俄等），跳过自带的多语副包与程序代码，严格保护变量与排版标签不被译坏；内置断点续传，随时暂停不丢进度。
+- **参照 MTool 工作流开发，完整兼容其翻译文件**
+  既支持对常见作品直接一键「提取原文 → 本地翻译 → 写入无损中文补丁」，也完整兼容 MTool 导出的 `ManualTransFile.json`（`{原文: 译文}`）格式，可无缝衔接外部导出与回填流程。
+
+---
+
+## 推荐硬件与预留空间
+
+| 使用档位 | 适用配置 | 展开后实际占用 | 推荐预留磁盘空间 |
+| :--- | :--- | :--- | :--- |
+| **标准高精度（推荐）** | NVIDIA 显卡（CUDA，≥ 6 GB 显存）+ `Q8_0` 模型 | 约 3.5 GB（首次解压峰值 ~4.1 GB） | **至少 5 GB** |
+| **轻量 / 核显 / CPU** | AMD / Intel 显卡（Vulkan）或纯 CPU + `Q4_K_M` 模型 | 约 1.6 GB（首次解压峰值 ~1.9 GB） | **至少 3 GB** |
+
+> 提示：所有模型、推理引擎、断点缓存与译文输出均严格存放在 `GameTranslator.exe` 所在文件夹内，请将该文件夹放在预留空间充足的磁盘分区（无需放 C 盘）。首次部署前程序会自动检测当前分区可用空间，空间不足时会提前中文提示。
+
+---
+
+## 三步快速上手
+
+前往 [Releases 页面](https://github.com/SELER33/LocalGameTranslator/releases) 下载最新版 **`GameTranslator.exe`**（仅此一个文件）：
+
+1. **就地展开环境（仅首次）**
+   将 `GameTranslator.exe` 放进一个预留空间充足的空白文件夹双击打开 → 点击 **「一键展开部署」**，等待自动匹配显卡、检测磁盘空间并完成组件与模型展开。
+2. **开始翻译（两种方式任选）**
+   - **一键全自动**：在第 3 栏选择目标作品文件夹 → 点击 **「一条龙汉化（提取→翻译→打补丁）」**，完成后直接启动即可游玩。
+   - **导入 JSON 翻译**：将已导出的 `ManualTransFile.json`（或其他 `{原文: 原文}` JSON）放入 `00_input\` 或直接浏览选中 → 点击 **「开始翻译」**，译文输出在 `50_output\*.zh.json`，可一键安装无损补丁或按原格式导回 MTool。
+3. **随时无损还原**
+   补丁默认不破坏原文件并自动备份，随时可在软件内点击 **「卸载补丁」** 或运行目标目录下的 `uninstall_zh_patch.bat` 一键恢复原版。
+
+### 展开后的目录一览（严格自包含在程序目录内）
+```text
+你的文件夹/
+├── GameTranslator.exe   # 主程序（基地车核心）
+├── 00_input/            # 待翻译原文 JSON
+├── 10_model/            # 本地翻译模型权重（HY-MT1.5）
+├── 20_env/              # 自动匹配的本地显卡加速引擎与运行缓存
+├── 40_work/             # 按文件隔离的翻译断点缓存
+├── 50_output/           # 译文 .zh.json 与便携补丁包
+├── 60_logs/             # 翻译报告、抽样对照与异常复核清单
+├── config.json          # 运行配置
+└── glossary.json        # 自定义人名/专有名词术语表
+```
+
+---
+
+## 内置实用功能
+
+- **硬盘迁移 / 便携打包 / 一键卸载（三连击防误触）**：在主界面第 1 栏右侧**连续点击 3 次「迁移 / 卸载...」**进入管理窗口：
+  - **一键跨盘迁移**：跳过临时缓存，将程序、模型、加速引擎与译文直接无损复制到新硬盘/新文件夹，免去重新下载；
+  - **极速打包转移包（`.zip`）**：以 0 压缩率 + ZIP64 在 5~10 秒内打成单个便携包，拷进 U 盘或换电脑解压即用；
+  - **白名单安全卸载**：严格按白名单清理本工具文件，绝不误删桌面/下载区其他个人文件；默认保留 `50_output\` 译文与 `glossary.json` 术语表，也支持彻底清除。
+- **译文校对与一键热更新**：内置轻量校对窗口，支持按「异常警告 / 占位符问题 / 疑似未翻 / 关键字」快速筛查修改，改完一键热更新到目标目录，无需重新翻译。
+- **版本升级增量翻译**：作品发布新版本时，在第 2 栏选入旧版 `.zh.json`，自动复用全部旧译文，仅翻译新增和改动句子，几秒完成升级。
+- **上下文增强模式**：可选开启「说话人 + 前文滑窗」模式，提升人物口吻、称谓与长剧情连贯性。
+- **自定义术语表**：在 `glossary.json` 中固定人名、地名与固定短语，保持全文称呼统一。
+- **可选外接 API 混合模式**：默认 100% 本地离线；有进阶需求的用户也可选配本地 Ollama / LM Studio 或其他 OpenAI 兼容接口，仅对极少数本地校验失败的疑难句做二段精修（`hybrid`）或全程外接（`external`）。
+- **内置使用说明**：软件右上角随时可打开「使用说明书」与「支持类型说明」。
+
+---
+
+## 支持的作品格式与兼容范围
+
+- **开箱即用一条龙（提取 + 本地翻译 + 无损补丁 · 全引擎黑体锚定）**：Ren'Py、RPG Maker MV / MZ、TyranoBuilder、Twine / SugarCube、Kirikiri / KAG（未加密剧本）、Wolf RPG（已解包数据）、**Unity（Mono / IL2CPP，兼容 Unity 6）**。
+  - **Unity 原生全链路**：纯 Python 直接只读提取 `.bundle` / `data.unity3d` / `.assets` / `Assembly-CSharp.dll` / `global-metadata.dat`；打补丁时自动识别 Mono/IL2CPP、x64/x86 与 Unity 版本号，按需拉取经 SHA-256 强校验的官方 `BepInEx` + `XUnity.AutoTranslator 5.6.4` 缓存至 `20_env\unity_runtime\`，自动保留原有 Mod、写入纯离线黑体配置（`OverrideFont=SimHei` + `FallbackFontTextMeshPro=SimHei` 或 `20_env\fonts\` 中匹配版本的黑体 TMP SDF 资源包），并按清单精准无损卸载。
+- **提取与专用格式导出**：RPG Maker XP / VX / VX Ace（无损读取并导出外挂黑体挂钩脚本与词典）。
+- **通用文件兼容**：所有其他引擎或加密封包，只要通过 MTool 等工具导出为标准 `{原文: 原文}` JSON，均可导入本工具高速离线翻译。
+
+---
+
+## 安全与开源透明
+
+- **下载文件强校验**：展开部署时内置官方 `llama.cpp` 与 `HY-MT1.5` 的 SHA-256 校验白名单，任何文件校验不通过立即删除拒绝运行，解压全程防路径穿越。
+- **本机操作安全**：所有读写均限制在目标目录范围内；卸载补丁与卸载工作区均严格按白名单执行，完整支持中文/日文等非英文路径。
+- **云端公开可重现构建**：每次发布均由 GitHub Actions 从公开源码直接编译生成 `GameTranslator.exe` 并附带 `SHA256SUMS.txt` 与构建流水线溯源链接（无 UPX 加壳，显著减少杀毒软件误报）。
+
+---
+
+## 开发者：源码运行、命令行与自行编译
+
+```bat
+:: 安装依赖并启动图形界面（亦可直接双击根目录 Launch.bat）
+pip install -r requirements.txt
+python app_entry.py
+
+:: 命令行常用示例（源码与打包版 EXE 参数一致）
+python app_entry.py --cli --scan-only
+python app_entry.py --cli --extract-from "<目标目录>"
+python app_entry.py --cli --reuse-from "50_output\old.zh.json" --context-mode
+GameTranslator.exe --cli --extract-from "<目标目录>"
+
+:: 运行全部单元测试
+python -m unittest discover -s tests -v
+
+:: 从源码重现单文件 EXE（Nuitka 原生编译，无 UPX）
+pip install nuitka zstandard ordered-set
+python build_exe.py --version 1.5.1.0
+```
+
+## 许可协议
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（SPDX: `LicenseRef-MITNC-1.0`，源自 [`the-shop/mitnc`](https://github.com/the-shop/mitnc)）。在保留 MIT 宽松使用、修改、分发与商用权限的基础上，明确排除 Anthropic, PBC 及其关联方与 Claude 相关系统/训练管线的任何使用权。

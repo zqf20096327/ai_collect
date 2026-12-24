@@ -5,6 +5,10 @@
   Boot it on a GPU machine and it comes up serving models.
 </p>
 
+<p align="center">
+  <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
 ---
 
 ModelOS is an operating system built for models, written in Rust. It has no
@@ -16,9 +20,12 @@ HTTP/SSE requests with tokenization, batching and GPU launch all on one core.
 
 Give it a GPU, on bare metal or in a KVM guest with the GPU passed through,
 and boot it. It is designed for OS-level RSI (recursive self-improvement).
+An agent (a program that changes the system on its own) can change three
+things on the running system: parameters, policies, and the OS itself as a new
+whole OS image. Each change can be undone.
 
 <p align="center">
-  <img src="docs/architecture.svg" alt="ModelOS architecture" width="860">
+  <img src="docs/architecture.svg" alt="RSI loop of four stages joined in a circle. Faster OS, so models run faster: a Control Interface over HTTP, with a Tuning API and a Policy Loader, changes 16 pluggable OS Units, and GPU Boot replays a recording of the NVIDIA driver's boot steps without Linux or CUDA. Faster Models, so the agent thinks faster: requests go through a polled NIC and one owner core to the GPU command queues, and all models share VRAM and RAM. Faster Agent, so OS trials start sooner: a tuning agent and other clients send requests, read results and propose the next change. Faster OS Debugging, so the OS improves sooner: a change controller records the undo, applies the change, evaluates it on real traffic, then keeps or undoes it, and can also replace the whole OS image. The first two stages run in ring 0; the last two run outside ModelOS." width="100%">
 </p>
 
 ## Highlights
@@ -107,6 +114,19 @@ for models:
   from disk to RAM to VRAM by DMA, so the memory a Linux stack spends on a
   CUDA context, a caching allocator and a page-cache copy of the weights goes
   to the model.
+- **Kernel modules → Units.** Each OS module is a Unit that declares its
+  dependencies and what can change at run time; an application can register
+  as a Unit too; see
+  [Design goals](#design-goals).
+- **Per-subsystem knobs → one tuning API.** One HTTP interface lists and
+  changes parameters across modules, including parameters that policies
+  register; see [Design goals](#design-goals).
+- **In-place edits → reversible changes.** The change controller writes
+  the undo steps before each change and rolls the change back if it fails or
+  performs poorly; see [Design goals](#design-goals).
+- **Reinstalling the OS → replacing the image while it runs.** The same
+  change controller can swap in a new whole OS image and undo it; see
+  [Design goals](#design-goals).
 
 ```text
   HTTP/SSE ─▶ polled NIC ─▶ TCP ─▶ HTTP ─▶ tokenizer ─▶ Request ─┐
@@ -119,6 +139,152 @@ for models:
 One OS-wide budget spans every model on the machine: each model holds an
 equal floor of VRAM and RAM, the rest is lent by demand, idle models park to
 RAM, and wakes follow the deadlines of the requests waiting for them.
+
+## Design goals
+
+Here are three of the design goals of ModelOS.
+
+### 1. Make everything pluggable, in the style of DSH
+
+**Goal.** Every part of the OS is a plugin, in the style of
+[DSH (DeepSeek Harness)](https://github.com/deepseek-ai/deepseek-harness),
+which makes each part of an application a plugin that can be reloaded at
+run time.
+
+**Why.** In an ordinary kernel, an agent cannot easily tell what it may
+change. With plugins, one change lands in one Unit (a self-contained OS
+module).
+
+**Today.** The 16 OS modules are Units that declare dependencies and what
+can change at run time, listed over HTTP. Parameters and the code of the
+scheduling and Instance (one running model) policies change at run time.
+Any other change, including a new design of memory management, the disk
+reader, networking or the GPU driver, reaches the running machine as a new
+whole OS image, which the change controller installs and can undo.
+
+### 2. Make side effects fully reversible
+
+**Goal.** When an optimization experiment performs poorly or fails, the
+system can roll its state back with nothing lost.
+
+**Why.** An agent runs many experiments, and many of them make things worse
+or fail. It can only keep trying on a serving machine if every experiment
+can be undone.
+
+**Today.** The change controller, a program outside the kernel, writes the
+undo steps first, applies the change, measures it on real traffic, and keeps
+it or undoes it in reverse order. After a crash it undoes the change on
+restart. In host tests, 116 trials each restored all 58 values. Parameters
+and policy code are restored. For a new OS image the undo is a checkpoint of
+the machine, or, where QEMU cannot save a device (for example a passed-through
+GPU), a restart into the installed image. Tokens already sent, finished DMA
+transfers, and evicted cache entries cannot be taken back.
+
+### 3. One tuning interface for all modules
+
+**Goal.** All modules share one interface for their parameters. The
+parameters and policies of external models can also register with the OS.
+Everyone calls the same API and declares the range of each parameter. This
+makes it easy for an agent to tune parameters jointly across kernel modules,
+and across the kernel and user applications.
+
+**Why.** On Linux, disk, network, and scheduler settings each have their own
+interface (sysctl, sysfs, ethtool). Settings also affect each other: faster
+disk reads add network load. Tuning one setting alone hides this.
+
+**Why external parameters register.** A scheduling policy, or a placement
+policy that decides whether a model's data sits in VRAM, RAM, or on disk, is
+compiled outside the kernel, yet its constants affect the same PCIe, VRAM,
+and network. Unregistered, an agent cannot see them and must recompile the
+policy for every value it tries. Registered, they share the kernel's table,
+limit checks, and undo. Registering is optional.
+
+**Today.** One HTTP interface lists all 58 parameters; if one value in a
+request is invalid, the whole request is rejected. Disk, network,
+Instance, scheduler and memory parameters, `policy.<name>` parameters and
+`owner.<name>` parameters can all be changed through it.
+
+**How to tune jointly.**
+
+1. Read the whole table with a GET.
+2. Send values for several modules in one POST.
+3. Measure on real traffic.
+4. Keep the change or undo it.
+
+```sh
+curl --data 'disk.read_lanes=2&net.ingress=8&owner.pacing_divisor=4&policy.pcie=64' "$MODELOS_URL/modelos/control/tuning/7"
+```
+
+`policy.pcie` exists when the sample policy `os/policy-sample` is loaded.
+
+**Across the kernel and user applications.** An application registers
+itself as a Unit in the change controller with a Python plugin (`--plugin`)
+and declares its own parameters and policies. One trial then changes the OS
+and the application together and undoes both if the result is bad. The two
+sides are applied in order.
+
+## Changing a running system
+
+The commands below try a new configuration on a live ModelOS server and return
+to the old one unless the result is clearly better. Run them from the
+repository root against an active Instance (a running model) that is receiving
+traffic.
+
+```sh
+export MODELOS_URL=http://127.0.0.1:8000  # address of the running server
+export BOOT_ID=boot-1  # any name you choose; use a new one after every boot
+curl "$MODELOS_URL/modelos/control/tuning/7"
+curl --data 'disk.read_lanes=2&net.ingress=8&owner.pacing_divisor=4' "$MODELOS_URL/modelos/control/tuning"
+python3 -m eval.evolve run --url "$MODELOS_URL" --instance 7 --journal "$HOME/modelos-trial-$BOOT_ID.json" --session "$BOOT_ID" --seconds 30 --cycles 4
+python3 -m eval.evolve rollback-all --url "$MODELOS_URL" --instance 7 --journal "$HOME/modelos-trial-$BOOT_ID.json" --session "$BOOT_ID"
+```
+
+- **The two `curl` lines:** the first lists every setting of Instance 7 with
+  its current value and range; the second changes three settings in one
+  request. This direct change is not in the journal, so `rollback-all` does not
+  undo it; to undo it, send the old values again.
+- **`run`:** four rounds, each measuring traffic for 30 seconds, making a
+  change, measuring for another 30 seconds, and keeping or undoing the change.
+- **`rollback-all`:** undoes every change that `run` kept, using the journal
+  file of undo records.
+
+The instance number (7 above) comes from `/modelos/control/stats`, and the
+session is any name you choose, renewed after every boot. Some effects cannot
+be undone: tokens already sent, DMA transfers already finished, and cache
+entries already evicted.
+
+Details are in the [server API](os/server/README.md#joint-runtime-tuning) and
+the [eval guide](eval/README.md#reversible-unit-trials).
+
+### Trying a whole OS image
+
+Start the server with `MODELOS_WARM=1`; `$evidence` is the evidence directory
+that `tools/serve.py` prints at start. Passing the server's private device with
+`--device` adds the Unit `image` with the action `replace`. The device is part
+of the journal's identity, so pass it from the first controller command after a
+boot on.
+
+```sh
+./modelos build --warm
+echo "[[[\"image\", \"replace\", {\"candidate\": \"$(git rev-parse HEAD)\"}]]]" > plan.json
+python3 -m eval.evolve run --url "$MODELOS_URL" --instance 7 --journal "$HOME/modelos-trial-$BOOT_ID.json" --session "$BOOT_ID" --device "$evidence/guest/warm.bin" --image-timeout 300 --plan plan.json --settle 30
+python3 -m eval.evolve rollback --url "$MODELOS_URL" --instance 7 --journal "$HOME/modelos-trial-$BOOT_ID.json" --session "$BOOT_ID" --device "$evidence/guest/warm.bin" --image-timeout 300   # or commit
+```
+
+- **`build --warm`:** builds the new image.
+- **`echo … > plan.json`:** writes a plan that replaces the image with the
+  current commit.
+- **`run`:** records the undo, publishes the image, measures live traffic on
+  it, and keeps it or undoes it.
+- **`rollback` or `commit`:** undoes the new image or keeps it.
+
+If the new image crashes, or the controller itself dies, `recover` with the
+same arguments finishes the undo without an answer from the guest. An image
+change is a trial of its own and is not combined with other changes. Loaded
+policies, live parameter values and open connections do not move to the new
+image; tune it in later trials. Details are in the
+[eval guide](eval/README.md#trying-a-whole-os-image) and the
+[platform guide](os/platform/README.md#undoing-an-update).
 
 ## Models
 
@@ -257,6 +423,15 @@ as in the steps above.
 - **Machines:** the numbers above run ModelOS as the operating system of a KVM
   guest that owns the RTX 5090 through VFIO; the image also carries a UEFI
   boot path for physical machines.
+- **Runtime changes.** One API for disk, network, Instance, scheduler
+  and memory parameters; Units, including applications registered with
+  `--plugin`, and reversible trials of parameters and policies; and replacing
+  the whole OS image while it runs through the same change controller, with
+  rollback to the old image. Image
+  replacement is also allowed on a guest with a passed-through GPU; if a
+  replacement fails there, the machine restarts into the installed image,
+  because QEMU cannot save the GPU's state. Image replacement is tested in KVM
+  guests without a GPU.
 - **Against llama.cpp on Qwen3-8B:** 1.19× its throughput at 16 concurrent
   requests (1,118 against 936 tokens a second); at one request llama.cpp is
   1.13× faster (98.5 against 87.0 tokens a second) and streams its first token

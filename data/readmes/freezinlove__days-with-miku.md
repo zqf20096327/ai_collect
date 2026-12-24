@@ -37,7 +37,7 @@ Miku 作为**主 Agent**，负责规划任务和核对结果。多个**子 Agent
 
 ### Windows 安装版
 
-1. [点击下载 Windows 安装包（64 位）](https://github.com/freezinlove/days-with-miku/releases/download/v0.1.0/Days-with-Miku-Setup-0.1.0-x64.exe)。
+1. 打开[最新发行页](https://github.com/freezinlove/days-with-miku/releases/latest)，在 Assets 中下载以 `-x64.exe` 结尾的 Windows 64 位安装包。
 2. 双击下载好的文件，按提示安装。
 3. 打开 Days with Miku，在 **设置 → 模型** 里[添加模型服务](#配置模型)，就可以和 Miku 聊天了。
 
@@ -66,7 +66,7 @@ npm run desktop
 
 - **初音未来**　[Crypton Future Media, INC.](https://piapro.jp/license/character_guideline)　·　**Miku V4 模型**　[ISAO](https://booth.pm/ja/items/5381802)
 - **头像、表情与应用图标原画**　[miratsu（みらつ）](https://x.com/miratsu169)
-- **桌面布偶 Fufu**　[revsworks · Hatsune Miku Plushie](https://sketchfab.com/3d-models/hatsune-miku-plushie-22e25b5fbd444102a175c088e14eb541)
+- **桌面布偶 fufu**　[revsworks · Hatsune Miku Plushie](https://sketchfab.com/3d-models/hatsune-miku-plushie-22e25b5fbd444102a175c088e14eb541)
 - **背景音乐**　[39ch · STUDY WITH MIKU](https://karent.jp/artist/pp000964)
 
 ## 许可证

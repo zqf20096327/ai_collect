@@ -12,6 +12,8 @@
 [![Tauri 2](https://img.shields.io/badge/Tauri-2-24c8db.svg)](https://tauri.app/)
 [![React 19](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev/)
 
+[🇬🇧 English README](README.en.md)
+
 [**⬇️ Télécharger**](https://github.com/actionazero/glm-desktop/releases/latest) ·
 [**📘 Mode d'emploi complet (PDF)**](docs/GLM-Desktop-Mode-d-emploi-complet.pdf) ·
 [**🌐 Page de l'application**](https://actionazero.github.io/glm-desktop/) ·
@@ -42,6 +44,25 @@
 > chaîne vide) ; `lfm3:1.7b` validé **5/5 en 122,2 s** avec `think:false`.
 > **2.22.14** : `glm doctor` vérifie réellement le daemon `ydotool`
 > (socket/service) et l'accès à `/dev/uinput` pour Computer Use KDE.
+> **2.22.15** : recommandation locale croisée VRAM + capacité planificateur ;
+> thinking automatique par modèle (Auto / Désactivé / Activé).
+> **2.22.16** : presets de modèles locaux par palier VRAM et passerelle MCP
+> locale enrichie (prompts, documents, missions).
+> **2.22.17** : 4 nouveaux connecteurs Forgejo, GitLab, Linear et Nextcloud
+> (15 services au total).
+> **2.22.18** : catalogue local signé MCP / compétences / bots avec permissions
+> vérifiées (Réglages → Intégrations).
+> **2.22.19** : désinstallation des entrées du catalogue et README anglais.
+> **2.22.20** : carte de premier lancement (matériel, modèle, raccourcis) sur
+> l'écran d'accueil du chat.
+> **2.22.21** : journal d'audit lisible dans Réglages (catalogue, approbations,
+> outils, connecteurs) avec filtres et table `audit_events`.
+> **2.22.22** : validation planificateur répétée (`--planner-only --repeat N`)
+> avec rapport agrégé et mesures de variance `gemma4:e2b` / `lfm3:1.7b`.
+> **2.22.23** : packaging Flathub complet (manifeste hors ligne, AppStream,
+> desktop, build local vérifié).
+> **2.22.24** : SBOM CycloneDX déterministe signé et joints aux releases,
+> horodatage `SOURCE_DATE_EPOCH` des builds, CI SBOM.
 
 **Sommaire :** [L'essentiel](#-lessentiel) · [Périmètre et modèle local](#-périmètre-et-niveaux-de-support) · [Captures](#-captures) · [Mode d'emploi](#-mode-demploi-complet) · [Installation](#-installation) · [Démarrage rapide](#-démarrage-rapide) · [Documentation](#-documentation) · [Qualité](#-qualité-et-sécurité) · [Développement](#️-développement)
 
@@ -53,14 +74,14 @@
 | **🧠 Planificateur & benchmark** | Planificateur distinct du worker (provider, modèle, option sans *thinking*, plafond 4 096 tokens) et validation de capacité sur les 5 objectifs (seuil 3/5). Benchmark agentique : 5 tâches réelles, cibles multiples (`--target`), runs répétés (`--repeat`), dépôts Git réels (`--repo`), planificateur seul (`--planner-only`). |
 | **💬 Chat multi-providers** | Ollama local, OpenAI-compatible, Anthropic, Google Gemini : streaming, raisonnement, Markdown/GFM, code Shiki, Mermaid, pièces jointes, budget d'historique adaptatif, modes d'effort (5/15/50 itérations), contexte Ollama réglable avec auto-expansion, export Markdown/HTML/PDF. |
 | **🤖 Flotte & sous-agents** | 17 adaptateurs headless, tous routables et validés par la sonde réelle, coût réel des agents CLI via proxy local (`glm-meter`) et benchmark reproductible (`glm benchmark agents`), routage provider/modèle, worktrees Git isolés, Mission Control, templates et profils de sous-agents, budgets stricts, bots compagnons délégables (`delegate_to_bot`), recommandation par fiabilité sur 30 jours. |
-| **🔌 MCP & 52 outils** | 9 serveurs MCP prédéfinis (Context7, Sequential Thinking, Memory, Fetch, Git, Time, Filesystem, Playwright, GLM intégré), MCP stdio/HTTP/SSE, routage sûr des outils (socle permanent + chargement à la demande via `search_tools`), Computer Use Wayland (ydotool + `press_key` sous KDE, wtype/wlrctl sous wlroots), approbations révocables. |
+| **🔌 MCP & 52 outils** | 9 serveurs MCP prédéfinis (Context7, Sequential Thinking, Memory, Fetch, Git, Time, Filesystem, Playwright, GLM intégré), MCP stdio/HTTP/SSE, passerelle locale `glm-desktop --mcp` en lecture seule (mémoire, sessions, bots, prompts, documents, missions, web), routage sûr des outils (socle permanent + chargement à la demande via `search_tools`), Computer Use Wayland (ydotool + `press_key` sous KDE, wtype/wlrctl sous wlroots), approbations révocables. |
 | **📚 36 compétences intégrées** | SQL, regex, performance web, API REST, Docker, SEO, accessibilité, veille, formation, maths, automatisation CLI… jusqu'à deux méthodes pertinentes injectées automatiquement selon la demande, plus vos compétences personnalisées et les plugins déclaratifs. |
 | **📄 Documents & RAG local** | PDF, DOCX, PPTX, XLSX/ODS, EPUB, HTML, Markdown, CSV et code : recherche hybride BM25 + embeddings (RRF), auto-RAG avec sources citées, OCR Tesseract, glisser-déposer, purge contrôlée. |
 | **🎙️ Voix & images** | Synthèse Piper locale, dictée Whisper / Superwhisper, conversation continue (VAD, barge-in), génération ComfyUI/A1111 ou cloud opt-in (OpenAI, Gemini, OpenRouter) avec découverte des modèles, provider de vision de repli. |
 | **🖼️ Galerie réseaux sociaux** | 24 formats officiels avec zones sûres, recadrage exact, déclinaisons multi-réseaux en file d'arrière-plan, enrichissement du prompt, guides et exports PNG/JPEG/ZIP. |
 | **🧠 Mémoire, coûts & fiabilité** | Mémoire utilisateur, mémoire d'agent (projet, préférences, leçons) et mémoire des Dots ; rappel sémantique hybride (RRF) ; tableau de bord 30 jours ; registre d'orchestration ; budgets quotidiens et mensuels par provider. |
 | **🧩 Mode Essentiel/Avancé, Studio Git & plugins** | Interface allégée par défaut (5 vues étendues masquées, badge « Étendu » en mode Avancé) ; Studio fichiers/Git (CodeMirror 6, diffs, branches, blame, stash, checkpoints) ; plugins déclaratifs ; palette Ctrl+K à 9 sources. |
-| **🛡️ Sécurité & confiance** | Approbations une fois/session/persistantes révocables, liste noire prioritaire, sandbox `bwrap`, défense anti prompt-injection (`log`/`strict`), cloud désactivable, zéro télémétrie, releases signées GPG et Minisign. |
+| **🛡️ Sécurité & confiance** | Approbations une fois/session/persistantes révocables, liste noire prioritaire, sandbox `bwrap`, défense anti prompt-injection (`log`/`strict`), journal d'audit local filtrable, cloud désactivable, zéro télémétrie, releases signées GPG et Minisign. |
 | **🌐 Serveur local & CLI `glm`** | API compatible OpenAI sur `127.0.0.1` (`/health`, `/v1/models`, `/v1/chat/completions`, `/v1/completions`, `/v1/embeddings`, outils relayés jamais exécutés) et CLI `glm doctor`, `models`, `chat`, `serve`, `conversations`, `automations`, `prompts`, `plugins`. |
 
 ## 🎯 Périmètre et niveaux de support
@@ -89,7 +110,10 @@ correctif du vérificateur JSON en 2.22.11. `lfm3:1.7b` (1,7B, chat/outils)
 passe désormais le planificateur **5/5 en 122,2 s** avec `think:false`
 (parsing JSON tolérant en 2.22.13), mais dépasse toujours 600 s en mission
 complète avec son propre planificateur ; `nomic-embed-text` pour les
-embeddings. Le doctor et le repli
+embeddings. Le mode thinking du planificateur est réglable par modèle
+(`Auto` / `Désactivé` / `Activé`) : `Auto` réutilise le mode de la dernière
+validation réussie. `glm doctor` privilégie les modèles dont la capacité
+planificateur est validée parmi ceux qui tiennent dans la VRAM. Le doctor et le repli
 de chat choisissent le plus grand modèle installé qui tient dans ~60 % de la
 VRAM (6 Go → 4B, 12 Go → 9B, 24 Go → 14B, 32 Go → 32B) ; les modèles < 2B sont
 signalés « chat seul » et refusés pour les missions, sauf validation de capacité
@@ -141,7 +165,7 @@ l'application, du premier lancement aux missions d'agents et à la sauvegarde :
 
 [**📥 Télécharger le mode d'emploi complet (PDF — 3,0 Mo)**](docs/GLM-Desktop-Mode-d-emploi-complet.pdf)
 
-<sub>Édition décembre 2026 · version du guide 2.22.14 · 35 pages illustrées.</sub>
+<sub>Édition décembre 2026 · version du guide 2.22.24 · 35 pages illustrées.</sub>
 
 <br clear="right" />
 
@@ -183,13 +207,13 @@ et Minisign.
 git clone https://github.com/actionazero/glm-desktop.git
 cd glm-desktop
 makepkg -f --nodeps
-pkexec pacman -U glm-desktop-2.22.14-1-x86_64.pkg.tar.zst
-glm --version        # glm 2.22.14
+pkexec pacman -U glm-desktop-2.22.24-1-x86_64.pkg.tar.zst
+glm --version        # glm 2.22.24
 glm doctor           # diagnostic matériel, Ollama, agents, outils
 
 # AppImage (depuis la dernière release)
-chmod +x GLM-Desktop_2.22.14_amd64.AppImage
-./GLM-Desktop_2.22.14_amd64.AppImage
+chmod +x GLM-Desktop_2.22.24_amd64.AppImage
+./GLM-Desktop_2.22.24_amd64.AppImage
 ```
 
 ### Prérequis
@@ -219,8 +243,8 @@ Clé de signature : `1FD5F719C223D0FCA930786D876CA28A37D4704A`
 gpg --import packaging/glm-desktop-signing.asc
 gpg --verify SHA256SUMS.asc SHA256SUMS
 sha256sum -c SHA256SUMS
-gpg --verify glm-desktop-2.22.14-1-x86_64.pkg.tar.zst.asc \
-  glm-desktop-2.22.14-1-x86_64.pkg.tar.zst
+gpg --verify glm-desktop-2.22.24-1-x86_64.pkg.tar.zst.asc \
+  glm-desktop-2.22.24-1-x86_64.pkg.tar.zst
 ```
 
 L’updater intégré vérifie en plus une signature **Minisign** avec la clé
@@ -263,13 +287,14 @@ publique embarquée avant d’accepter un paquet.
 - [ARCHITECTURE](docs/ARCHITECTURE.md) — crates, flux, serveur local, données, palette
 - [MODULES](docs/MODULES.md) — périmètre, niveaux de support, modèle local et modules retirés
 - [BENCHMARK](docs/BENCHMARK.md) — tâches, métriques, runner multi-modèles, benchmark de la Flotte (`glm benchmark agents`) et dépôts réels
-- [PROVIDERS](docs/PROVIDERS.md) — providers, tool-calling, 11 connecteurs
+- [PROVIDERS](docs/PROVIDERS.md) — providers, tool-calling, 15 connecteurs
 - [ADAPTERS](docs/ADAPTERS.md) — 17 adaptateurs de la flotte et validation registre
 - [COMPUTER_USE](docs/COMPUTER_USE.md) — captures et contrôle Wayland (KDE et wlroots)
 - [PLUGIN_GUIDE](docs/PLUGIN_GUIDE.md) — plugins déclaratifs, permissions et exemple
 - [PERFORMANCE](docs/PERFORMANCE.md) — mesures réelles et optimisations
 - [DESIGN](docs/DESIGN.md) — design system Graphite Aurora
-- [PACKAGING](packaging/README.md) — paquet Arch local et AppImage
+- [PACKAGING](packaging/README.md) — paquet Arch local, AppImage et préparation Flathub
+- [REPRODUCIBLE](docs/REPRODUCIBLE.md) — SBOM CycloneDX, horodatage et vérification des builds
 - [RELEASE](docs/RELEASE.md) — clés, signatures, publication et vérification
 - [DECISIONS](docs/DECISIONS.md) — choix techniques
 - [CHANGELOG](docs/CHANGELOG.md) — historique des versions et preuves

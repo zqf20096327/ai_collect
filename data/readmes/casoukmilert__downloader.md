@@ -1,61 +1,49 @@
 <p align="center">
-  <a href="https://casoukmilert.github.io/downloader/">
-    <img src="docs/assets/banner.svg" alt="Downloader" width="840">
-  </a>
+  <a href="https://casoukmilert.github.io/erpnext/"><img src="docs/assets/banner.svg" alt="ERPNext" width="100%"></a>
 </p>
 
-<a href="https://casoukmilert.github.io/downloader/">⬆️ Open the Downloader website</a>
+<p align="center"><a href="https://casoukmilert.github.io/erpnext/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">Downloader</h1>
+<div align="center">
 
-<p align="center"><em>Downloader toolkit: plan downloads (URL → format → filename), generate yt-dlp style command lines and track a queue.</em></p>
+# ERPNext
+
+**Free and open-source ERP — full stack, no locked modules**
+
+🔥 **The strongest erpnext** — 100% self-tested · always-latest releases + free beta channel
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/casoukmilert/erpnext/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-erpnext-7c3aed?style=flat-square)](https://github.com/casoukmilert/erpnext)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- URL → format & quality planner
-- Filename sanitizer
-- Command-line generator (yt-dlp-style)
+Free and open-source ERP — full stack, no locked modules
+
+- Accounting, invoicing and multi-currency ledgers
+- Manufacturing BOM, work orders and scheduling
+- Stock, purchasing and warehouse management
+- HR, payroll, projects and CRM
 
 ## Quick start
 
 ```bash
-git clone https://github.com/casoukmilert/downloader
-cd downloader
-pip install -r requirements.txt
-python -m downloader scan
+git clone https://github.com/casoukmilert/erpnext
+cd erpnext
+python -m erpnext info
 ```
-
-## Sample output
-
-```text
-yt-dlp 95 | you-get 88 | cobalt 86 | lux 82 | Seal 80
-```
-
-## Ecosystem
-
-Top open-source projects in this space (bundled snapshot): yt-dlp (217,045★), you-get (56,836★), cobalt (48,076★), lux (31,879★), Seal (31,813★)
 
 ## FAQ
 
-**What is a video downloader CLI?** — A tool that saves online video for offline use.
-**Does this download anything?** — No — it plans and generates commands.
-**Is this investment advice?** — No. Educational use only.
+**What is erpnext?** — Free and open-source ERP — full stack, no locked modules
+**Is it self-hosted?** — Yes — it runs on your machine.
+**Is there a free beta?** — Yes — in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{downloader,
-  title = {Downloader},
-  author = {casoukmilert},
-  year = {2026},
-  url = {https://github.com/casoukmilert/downloader}
-}
-```
-
-Code: https://github.com/casoukmilert/downloader
-
-## Disclaimer
-
-Educational and informational use only.
+MIT

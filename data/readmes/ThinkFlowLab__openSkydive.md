@@ -38,6 +38,11 @@ https://github.com/user-attachments/assets/86c48cc8-d33d-4a9b-8b21-6c6cd51c13e8
 
 ## Download
 
+**Upgrading from 0.3.1 or earlier?** Install the first release that includes `latest.json` (or a later signed
+release) manually. On Apple silicon Macs, copy the app to Applications and grant Jiuwen CUA its permissions again.
+For subsequent signed updates on Apple silicon and Windows x64, choose **Settings → Updates → Install and restart**.
+**Download** remains available for a manual install, including on Linux.
+
 Use the installer for your computer. It includes the desktop agent. **You don't need to clone the
 repository or install developer tools.** After installing, follow [Quick start](#quick-start).
 
@@ -82,7 +87,7 @@ replace the old app. Keep your settings and saved keys. Back up any local builds
 | System | Install and launch |
 | --- | --- |
 | macOS 14 or later, Apple silicon | Open the DMG, drag **openSkydive** into **Applications**, then open it from there. If macOS blocks this build, click **Done**, then **System Settings → Privacy & Security → Open Anyway**. [Screenshots](docs/install.md#macos-could-not-verify-openskydive) |
-| Windows x64 | Run the setup EXE, then open **openSkydive** from Start. For a SmartScreen warning on the verified installer, choose **More info → Run anyway**. If unavailable, check [Smart App Control](docs/install.md#smart-app-control-on-windows). |
+| Windows x64 (Windows 10 version 2004, build 19041 or later, .NET Framework 4.8) | Run the setup EXE, then open **openSkydive** from Start. For a SmartScreen warning on the verified installer, choose **More info → Run anyway**. If unavailable, check [Smart App Control](docs/install.md#smart-app-control-on-windows). |
 | Linux x64, Debian or Ubuntu | Use an X11 desktop with system Python 3.11–3.14. Run `sudo apt install ./openSkydive-Linux.deb`, then launch `/usr/bin/openskydive` as your regular user. [Linux requirements](docs/linux.md) |
 
 The Mac build has no Apple notarization and the Windows installer is unsigned. Keep system protections enabled.
@@ -138,9 +143,9 @@ Setup skips steps you've already completed. Reopen it from **Permissions and key
 <details>
 <summary><b>Talk to the agent while it works (macOS and Windows, preview)</b></summary>
 
-Open **Voice** in the bar, choose **Gemini** or **GPT Realtime** and select **Use this key** or
+Open **Settings → Voice**, choose **Gemini** or **GPT Realtime** and select **Use this key** or
 enter that provider's key and choose **Save key**. Click **Download** if prompted to install both local
-speech models. Allow microphone access and choose **Turn on cloud voice** if it is off.
+speech models. Then click the microphone in the bar and allow access to it.
 Gemini can start listening when the bar opens once configured. Cloud voice sends speech to its provider,
 even with a local desktop model. Choose **Dictation** to keep cloud voice off.
 
@@ -358,11 +363,13 @@ Details for OpenAI Skydive are from OpenAI's [access guide](https://learn.chatgp
 - **[Four modes](docs/using.md#modes).** Act does the task with the app in front. Background does it without bringing
   the app to the front. Dry run shows each step and clicks nothing, then offers to run it for real. Guide shows you each step to do yourself.
 - **Asks before risky steps.** Before sending, deleting or paying, the agent tries to ask and waits for you. It misses
-  some. For a hard guarantee, turn on *Ask before every click or keystroke*.
+  some. For a hard guarantee, turn on *Ask before every click or keystroke*. Input to a terminal or a similar app is
+  always asked about, except a terminal in a web page or a remote desktop, and a script opened by double-clicking it.
   [How sure is "asks first"?](docs/using.md#how-sure-is-asks-first)
 - **Stop and pause.** Esc Esc stops the task. In Act mode, touching the mouse or keyboard pauses it, unless you turn
-  that off. While the agent is clicking or typing, a brief touch may not count. If you keep going, it pauses when that
-  step ends.
+  that off. While the agent is clicking or typing, a brief touch may not count: keep moving the mouse for about half a
+  second to pause it there and then. On Linux (X11), a key, a click or the wheel does so too. In the other cases (keys,
+  clicks and the wheel on Windows and macOS, moving the mouse during a step that drags, Wayland) it pauses when that step ends, if you keep going.
 - **[Change course mid-task](docs/using.md#change-course-mid-task).** Type "not 30, make it 20" while it works.
 - **[Private mode](docs/private-mode.md).** The agent works in one app you pick. openSkydive checks each step's
   code before it runs. Code written to get past the check could still reach another app.
@@ -473,30 +480,30 @@ flowchart TB
 | Spoken tasks done right | 17 of 21 | 17 of 21 |
 | Wrong runs that said "done" | 1 of 4 | 3 of 4 |
 
-These are test runs on one Mac on 22 December 2026. We expect the app to be slower. Early start was on in the tests and is off by
-default. The tests also left out the 0.5 s that the app waits after each end-to-end action. [Agent architecture](docs/architecture.md) explains both designs, their limits and an experiment that runs
+These are test runs on one Mac on 22 December 2026. We expect the app to be slower. In the tests a task started
+before the sentence was over (early start), which the app no longer does. The tests also left out the 0.5 s that the app waits after each end-to-end action, and the 1.2 s or more that it now waits after each picture, so end-to-end may no longer be the faster one. [Agent architecture](docs/architecture.md) explains both designs, their limits and an experiment that runs
 fully on the Mac.
 
 ## What leaves your computer
 
 - **Your model provider** gets your task, and the screenshots and accessibility text of the apps the agent works
-  in. With Ollama or LM Studio, model calls stay on your computer. With **Streaming** picked in Settings, Google gets these
-  instead.
+  in. Outside Private mode it also gets the names of running apps, and of installed apps when an app is not found.
+  With Ollama or LM Studio, model calls stay on your computer. With **Streaming** picked in Settings, Google gets these
+  instead, and with **Qwen Omni (realtime)**, Alibaba Cloud does. Both get a long window's text in parts, the later ones when
+  the model asks for them.
 - **Dictation** turns your voice into text on your Mac on macOS. On Windows, the speech recognition may send your audio
   to Microsoft.
 - **Cloud voice** with Gemini starts when you open the bar, once you have given the app a Gemini key and downloaded the speech
-  models, unless **Dictation** is picked under **Voice** (settings saved by an earlier version may have it picked). Without them, and with the other providers, it is off until you turn it on. A voice you left on starts again with the bar. It sends your speech to the provider you choose: Google, OpenAI,
+  models, unless **Dictation** is picked in **Settings → Voice** (settings saved by an earlier version may have it picked). Without them, and with the other providers, it is off until you turn it on. A voice you left on starts again with the bar. It sends your speech to the provider you choose: Google, OpenAI,
   OpenRouter (which passes it on to OpenAI) or Alibaba Cloud. With **Local ASR + Chat**, which you set up yourself, your speech
   becomes text on your computer and the text goes to the chat server you chose, not the sound. Google also gets a task's result and its approval questions, to read them aloud, unless you mute it.
-  If you turn on **Start while I am still speaking** (off by default), your model provider also gets your words while you
-  speak and no task runs, also words meant for somebody else.
   Pictures of your screen go with it only if you turn that on. The GPT-Live preview, which you start from a
   checkout, sends the microphone's sound all the time it is connected.
 - **Other agents through MCP** are off by default. They get step titles, questions and results, which can name what
   is on your screen. An agent that drives also gets the screenshots and text its steps return.
   Whatever they get also goes to their own model provider.
 - **GitHub** gets one request at launch and once a day, to check for updates, and one when you click **Check now**. You can turn the daily check off. A new version is downloaded only when you click **Install and restart** or **Download**.
-- **Your keys** go only to the provider they belong to.
+- **Your keys** go only to the provider they belong to, or to the gateway you set ([models](docs/models.md)).
 
 **Text the agent types is kept on your computer in plain text, passwords included.** The computer-use driver writes it to
 `.computer-use/logs` in your user folder, in Private mode too. The log also keeps the code of every step, and the titles
@@ -599,7 +606,7 @@ from [CITATION.cff](CITATION.cff).
              Tsvirka, Zakhar and Singh, Shashank and Sirata, Aleh},
   title   = {{openSkydive}: An Open-Source Desktop Overlay for Computer-Use Agents},
   year    = {2026},
-  version = {0.3.0},
+  version = {0.3.2},
   url     = {https://github.com/ThinkFlowLab/openSkydive}
 }
 ```

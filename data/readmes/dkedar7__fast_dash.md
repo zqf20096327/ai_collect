@@ -155,6 +155,7 @@ Inputs (parameter type → UI component):
 | `datetime.date` | Date picker |
 | `datetime.datetime` | Date-and-time picker |
 | `PIL.Image.Image` | Image upload |
+| `pd.DataFrame` | CSV upload; your function gets a DataFrame |
 | `Literal["a", "b"]` | Single-select dropdown |
 | `enum.Enum` subclass | Single-select dropdown |
 | `Annotated[int, range(0, 100)]` | Slider |
@@ -204,7 +205,7 @@ The package exports ready-to-use Fast Dash components you can pass directly as `
 | `DateInput`, `DateRange` | input | Single date / date range picker |
 | `DateTimeInput` | input | Date-and-time picker |
 | `ColorInput` | input | Color picker, returns hex |
-| `Upload`, `UploadImage` | input | File / image upload |
+| `Upload`, `UploadImage` | input | File / image upload (`Upload` passes a `data:<mime>;base64,...` string) |
 | `Graph`, `Image`, `Table`, `Markdown` | output | Plotly chart, image, DataFrame table, rendered Markdown |
 | `Chat` | output | Streaming chat history (with `stream=True`) |
 | `Download` | output | Triggers a browser download |

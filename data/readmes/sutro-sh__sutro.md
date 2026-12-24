@@ -242,6 +242,28 @@ print(results)
 
 ![Prototyping Job Result](./assets/terminal-4.png)
 
+### Short video Functions
+
+Use one original H.264 MP4 per row (`avc1`, 8-bit limited-range `yuv420p`).
+Clips can be up to 5 MiB, 10 seconds, 600 frames and 1080p.
+The model sees up to eight timestamped stills, without audio.
+For local clips, pass a list of dictionaries so the SDK can upload each
+distinct `Video` once. Batch requires a published native Qwen 3.5 or Qwen 4 selection.
+
+```python
+import sutro as so
+
+row = {"clip": so.Video.from_path("package.mp4"), "line": "A"}
+answer = so.run_function("package-check", row)
+job_id = so.batch_run_function("package-check", data=[row])
+```
+
+`Video.from_bytes(data, "video/mp4")`, `Video.from_url(https_url)` and
+`Video.from_name(stored_name)` are also supported in row lists. For a remote
+table, put an HTTPS URL in the video column instead of a stored name.
+Split larger workloads to
+stay under the job's media budget (256 MiB, including retained JPEGs).
+
 ## Download large Batch results
 
 SDK **0.2.0** gives result URL preparation a separate total deadline of
@@ -353,6 +375,29 @@ Use `unpack_json=False` to retain the original output strings. These options
 apply equally to cached and freshly fetched results.
 
 ## More SDK Patterns
+
+### Native Qwen 4 Batch
+
+On deployments that enable native Qwen 4 35B A3B, use `qwen-4-35b-a3b` for
+thinking off or `qwen-4-35b-a3b-thinking` for high effort. The model ID fixes
+the mode, including on retries. Use one generation per row and omit effort
+overrides. The 32,768-token context includes the output reservation.
+
+```python
+import sutro as so
+
+job_id = so.infer(
+    data=["The parcel arrived with a torn seal.", "The box was intact."],
+    model="qwen-4-35b-a3b",
+    system_prompt="Classify the parcel as damaged or intact.",
+    sampling_params={"n": 1, "max_tokens": 512},
+    stay_attached=False,
+)
+results = so.await_job_completion(job_id)
+```
+
+Use `batch_run_function` with the published Function name for MP4 rows.
+Qwen 4 on Modal is a separate, hosted selection with no native Batch route.
 
 ### Multi-model comparison
 

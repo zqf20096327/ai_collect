@@ -30,11 +30,34 @@ If HashCortx is useful to you, a [star on GitHub](https://github.com/Hash-7777/H
 <img alt="Version 5.0.0" src="https://img.shields.io/badge/v5.0.0-2d333b?style=flat-square">
 <a href="https://github.com/Hash-7777/HashCortX/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/Hash-7777/HashCortX/total?style=flat-square&label=downloads&color=2d333b&labelColor=2d333b&logo=github&logoColor=c9d1d9"></a>
 
+<a href="https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/awards/desktop-apps-dark.svg"><img src="docs/assets/awards/desktop-apps-light.svg" width="138" height="172" alt="Number 1, Desktop apps: repository of the month, TiniX, Aug 2026"></picture></a>
+<a href="https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/awards/tauri-apps-dark.svg"><img src="docs/assets/awards/tauri-apps-light.svg" width="138" height="172" alt="Number 2, Tauri apps: repository of the week, TiniX, Oct 2026"></picture></a>
+<a href="https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/awards/egypt-and-language-models-dark.svg"><img src="docs/assets/awards/egypt-and-language-models-light.svg" width="280" height="172" alt="Number 3, Egypt: repository of the week, TiniX, Oct 2026. Number 4, Language models: repository of the month, TiniX, Aug 2026"></picture></a>
 <br>
+<a href="https://github.com/Hash-7777?tab=achievements&amp;achievement=starstruck"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/awards/starstruck-dark.svg"><img src="docs/assets/awards/starstruck-light.svg" width="138" height="172" alt="Starstruck: bronze badge, GitHub"></picture></a>
+<a href="https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/awards/nodejs-dark.svg"><img src="docs/assets/awards/nodejs-light.svg" width="138" height="172" alt="Number 7, Node.js: repository of the month, TiniX, Aug 2026"></picture></a>
+<a href="https://trendshift.io/repositories/36185"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/awards/all-languages-and-javascript-dark.svg"><img src="docs/assets/awards/all-languages-and-javascript-light.svg" width="280" height="172" alt="Number 7, All languages: repository of the day, Trendshift, Oct 2026. Number 21, JavaScript: repository of the day, Trendshift, May 2026"></picture></a>
 
-<a href="https://trendshift.io/repositories/36185?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-36185" target="_blank" rel="noopener noreferrer"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/trending-flames.svg"><img src="docs/assets/trending-flames-light.svg" width="250" height="104" alt=""></picture></a><br>
-<a href="https://trendshift.io/repositories/36185?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-36185" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/36185/daily" alt="HashCortX on Trendshift, repository of the day across all programming languages" width="250" height="55"/></a><br>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/trending-caption.svg"><img src="docs/assets/trending-caption-light.svg" width="250" height="40" alt="Trending across all programming languages"></picture>
+<details>
+<summary>All thirteen awards</summary>
+
+| | For | When and from |
+| --- | --- | --- |
+| **#1** | Desktop applications | [Month · 7 August 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#2** | Tauri apps | [Month · 7 August 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#2** | Tauri apps | [Month · 15 August 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#2** | Tauri apps | [Week · 10 October 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#2** | Desktop applications | [Week · 10 October 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#3** | Egypt | [Week · 10 October 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#4** | Large language models | [Month · 7 August 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#4** | Desktop applications | [Month · 15 August 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#6** | Large language models | [Week · 10 October 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#7** | All programming languages | [Day · October 2026 · Trendshift](https://trendshift.io/repositories/36185) |
+| **#7** | Node.js | [Month · 7 August 2026 · TiniX](https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements) |
+| **#21** | JavaScript | [Day · 23 May 2026 · Trendshift](https://trendshift.io/repositories/36185) |
+| **Bronze** | Starstruck | [GitHub](https://github.com/Hash-7777?tab=achievements&achievement=starstruck) |
+
+</details>
 
 </div>
 

@@ -46,14 +46,14 @@ The [command line guide](rust/cli/README.md) lists every command, tool and setti
 - It lists every clone you have used freeCG in.
 - Any branch or tag in the clone works. freeCG reads it from Git and leaves your files alone. The first visit indexes it, and later visits reuse that.
 - Checkouts on disk include your uncommitted edits, and the page follows them as you save.
-- With `--server PORT` it also lists the repositories of your [team server](rust/cli/README.md#dashboard).
+- With `--server HOST:PORT` it also lists the repositories of your [team server](rust/cli/README.md#dashboard).
 - Only this machine can reach the page, and only with the private address.
 
 ## Why freeCG
 
 freeCG started from Google's [SpannerCG](https://github.com/cloudspannerecosystem/spannercg), which itself grew out of [CodeGraph](https://github.com/colbymchenry/codegraph). The tables below compare them.
 
-**The links are right.** freeCG follows imports, scopes and types. We checked the links of all three tools against the compiler or type checker of each language, on 137 projects and with the same rule for each:
+**The links are right.** freeCG follows imports, scopes and types. We checked the links of all three tools against the compiler or type checker of each language, on 207 projects and with the same rule for each:
 
 | Language (projects) | Judge | freeCG correct | SpannerCG correct | CodeGraph correct | freeCG found | SpannerCG found | CodeGraph found |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -73,16 +73,41 @@ freeCG started from Google's [SpannerCG](https://github.com/cloudspannerecosyste
 | Objective-C (2) | clang | **99.7%** | 86.5% | 94.6% | **96.3%** | 61.6% | 63.2% |
 | PHP (5) | PHPStan | **99.9%** | 94.9% | 99.2% | **99.5%** | 79.6% | 85.8% |
 | Ruby (5) | calls seen while its tests run | **99.9%** | 85.3% | 96.6% | **96.2%** | 26.3% | 25.1% |
-| Elixir (5, not in the 137) | Elixir compiler | **99.9%** | not indexed | not indexed | **98.8%** | not indexed | not indexed |
-| Lean 4 (9, not in the 137) | Lean compiler | **99.3%** | not indexed | not indexed | **88.7%** | not indexed | not indexed |
+| Lua (4) | lua-language-server | **99.8%** | 86.8% | 98.4% | **95.9%** | 69.0% | 69.0% |
+| Luau (5) | luau-lsp | **99.6%** | 64.8% | 69.1% | **99.1%** | 28.9% | 28.9% |
+| Elixir (5) | Elixir compiler | **99.9%** | not indexed | not indexed | **98.8%** | not indexed | not indexed |
+| Haskell (5) | GHC | **99.6%** | not indexed | not indexed | **98.6%** | not indexed | not indexed |
+| PowerShell (5) | parser and `Get-Command` of PowerShell | **99.9%** | not indexed | not indexed | **99.4%** | not indexed | not indexed |
+| Bash (5) | calls seen while its tests run | **99.5%** | not indexed | not indexed | **97.5%** | not indexed | not indexed |
+| Perl (8) | what Perl binds while the tests run | **99.7%** | not indexed | not indexed | **91.3%** | not indexed | not indexed |
+| Jupyter notebooks (5) | pyright on the cells | **99.9%** | not indexed | not indexed | **99.5%** | not indexed | not indexed |
+| HTML and CSS (6) | parsers of pages, sheets and scripts | **99.96%** | not indexed | not indexed | **99.2%** | not indexed | not indexed |
+| Emacs Lisp (5) | Emacs | **99.8%** | not indexed | not indexed | **89.2%** | not indexed | not indexed |
+| Maven builds (5) | Maven | **99.7%** | not indexed | not indexed | **96.3%** | not indexed | not indexed |
+| Gradle builds (3) | Gradle | **100%** | not indexed | not indexed | **99.1%** | not indexed | not indexed |
+| Lean 4 (9) | Lean compiler | **99.3%** | not indexed | not indexed | **88.7%** | not indexed | not indexed |
 
 Also compared: [CodeGraphContext](baseline/codegraphcontext/README.md), by the same rule, and [Egent Code Plexus](baseline/ecp/README.md), by an easier one because its links have no line.
 
-"Correct" is the share of a tool's links that the judge confirms. "Found" is the share of the judge's links between a project's functions, types and files that the tool has. freeCG leads on both in every language, and finds at least 90% in each except Lean. That also holds for the projects that we never tuned for: the lowest there is Ruby with 92%.
+"Correct" is the share of a tool's links that the judge confirms. "Found" is the share of the judge's links between a project's functions, types and files that the tool has. freeCG leads on both in every language, and finds at least 90% in each except Lean and Emacs Lisp. For the projects that we never tuned for it holds too, with one exception: Catalyst in Perl has 58%. The next is Ruby with 92%.
 
 Some code picks what to call only while it runs, for example by a name from a file. No index can link that, so freeCG adds a short note to the answer instead of staying silent.
 
+Lua and Luau are judged by language servers, because neither has a compiler that names declarations. Four of the nine projects were not used to improve the resolver, except that one of them showed a crash. They gave [99.6% correct and 96.9% found for Lua, 99.0% and 98.3% for Luau](baseline/accuracy/README.md#lua-and-luau).
+
 Only freeCG indexes Elixir. Two of its five projects were used to build it. The other three gave [99.96% correct and 98.5% found](baseline/accuracy/README.md#elixir) with the first build.
+
+Only freeCG indexes Haskell. Two of its five projects were used to build it. The other three gave [99.2% correct and 98.6% found](baseline/accuracy/README.md#haskell) with the first build.
+
+Only freeCG indexes shell scripts. For Bash the judge sees only the lines that the tests ran, so many links have no answer. One project per language was scored once and never used for a fix. They gave [100% correct and found for PowerShell, 100% and 99.8% for Bash](baseline/accuracy/README.md#powershell-and-bash).
+
+Only freeCG indexes Perl. Seven of its eight projects were used to build it. The eighth, Catalyst, was scored once before a last fix. It gave [98.9% correct and only 58% found](baseline/accuracy/README.md#perl), because the framework hands its context `$c` to the code without a class. Expect the same in other programs on such a framework. Subs that a program makes while it runs, such as the keywords of Dancer2, are not indexed and not counted.
+
+Only freeCG indexes Jupyter notebooks, HTML and CSS. A page links to the files that it loads and to the classes, ids and functions in them. If several style sheets of the page declare a class, it links to [each of them](baseline/accuracy/README.md#notebooks-and-pages). Generated pages and minified files stay out.
+
+Only freeCG indexes Emacs Lisp. Two of its five projects were scored once and never used for a fix. They gave [99.7% correct and 97.4% found](baseline/accuracy/README.md#emacs-lisp). The total is below 90% because of one file of a macro library, whose examples are arguments of a macro that does not say if they are code. freeCG leaves those out.
+
+Only freeCG links the modules of Maven and Gradle builds, so an agent can ask what depends on a module. It also has tasks, version catalogs and properties. Three projects were scored once and never used for a fix: [100% correct in all of them, 100% found in ZooKeeper, 96.8% in quarkus-http and 97.5% in detekt](baseline/accuracy/README.md#builds-of-maven-and-gradle). A property that a Maven profile declares again can stay without a link. Dependencies that a loop over modules adds are not found and not counted.
 
 Only freeCG indexes Lean 4. How much it finds depends on the project, [from 68% to 98%](baseline/accuracy/README.md#lean): it leaves out names that only Lean itself can work out while it checks a proof. If you have built the project with Lake, freeCG takes those from the files that the compiler left, for every file that has not changed since. The table is without a build. All of Mathlib (9,428 files) is indexed in about 30 seconds.
 
@@ -192,7 +217,7 @@ flowchart TB
 
 | Part | Job |
 | --- | --- |
-| [`cli`](rust/cli) | Commands, MCP server, ranking, reports |
+| [`cli`](rust/cli) | Commands, MCP server, [language server for editors](rust/cli/README.md#use-it-from-an-editor), ranking, reports |
 | [`extraction`](rust/extraction) | Parsing and linking for each language |
 | [`worktrees`](rust/worktrees), [`overlay`](rust/overlay) | Shared commits and private edits |
 | [`sqlite`](rust/sqlite), [`postgres`](rust/postgres) | Storage |
@@ -203,8 +228,8 @@ Storage and graph traversal sit behind [one interface](rust/contracts), so a new
 
 ## What it does not do yet
 
-- **Other languages.** 44 languages are indexed. For VB.NET, most links to fields and constants are left out. In Java, Kotlin and Scala, a call whose type comes from a library outside the repository stays unlinked.
-- **Very large repositories.** Memory grows with the source: Mathlib needs 2.2 GB and VS Code 2.6 GB. From 1.1 on, a repository with over 100,000 files and several gigabytes of source needs about 14 GB, where 1.0 ran out of memory at 42 GB. An edit there takes 1 to 2 seconds if the files are Lean, but in other languages freeCG links everything again. Use [`exclude`](rust/cli/README.md#project-settings) for large folders of data. VS Code (21,743 files) takes 27 s and 2.6 GB of memory to index, and 1 GB of disk. An answer after an edit takes 2.4 s and up to 3.6 GB there, and 4 s for the first edit after a start. In a repository of 3,600 files it takes 0.3 s.
+- **Other languages.** 53 languages are indexed. HCL files of Terragrunt, Packer and Nomad are read like Terraform, but no compiler has checked their links. For VB.NET, constants are linked in their own file only, as in C#, and most links to fields are left out. In Java, Kotlin and Scala, a call whose type comes from a library outside the repository gets a link only if a build has [downloaded the jar](rust/extraction/README.md#library-jars) on this machine.
+- **Very large repositories.** Memory grows with the source: Mathlib needs 2.2 GB and VS Code 2.0 GB. From 1.1 on, a repository with over 100,000 files and several gigabytes of source needs about 14 GB, where 1.0 ran out of memory at 42 GB. An edit there takes 1 to 2 seconds if the files are Lean, but in other languages freeCG links everything again. Use [`exclude`](rust/cli/README.md#project-settings) for large folders of data. VS Code (21,743 files) takes 27 s and 2.0 GB of memory to index, and 1 GB of disk. An answer after an edit takes 2.4 s and up to 3.6 GB there, and 4 s for the first edit after a start. In a repository of 3,600 files it takes 0.3 s.
 
 [The progress tracker](PROGRESS.md) has the current state, including results that went against us.
 
@@ -215,8 +240,6 @@ Found a wrong or missing link? [Open an issue](https://github.com/getfreecg/free
 ```sh
 cargo test --manifest-path rust/Cargo.toml --locked --workspace --all-features
 ```
-
-SpannerCG, the TypeScript program freeCG started from, stays in this repository as the reference to compare with. [REFERENCE.md](REFERENCE.md) explains how to run it.
 
 ## Origins and licence
 

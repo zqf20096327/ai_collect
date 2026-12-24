@@ -11,7 +11,7 @@ Every method is reduced to its working mechanism, graded honestly on how strong 
 <p>
   <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue?style=flat-square" alt="License: Apache-2.0"></a>
-  <img src="https://img.shields.io/badge/version-0.26.0-blue?style=flat-square" alt="Version 0.26.0">
+  <img src="https://img.shields.io/badge/version-0.27.1-blue?style=flat-square" alt="Version 0.27.1">
   <a href="#-conformance-what-advanced-gold-tier-means"><img src="https://img.shields.io/badge/tier-advanced%20(Gold)-B8860B?style=flat-square" alt="Conformance tier: advanced (Gold)"></a>
   <a href="#-the-catalog"><img src="https://img.shields.io/badge/frameworks-66-brightgreen?style=flat-square" alt="Frameworks: 66"></a>
   <a href="#-tools-meta-skills"><img src="https://img.shields.io/badge/tools-4-brightgreen?style=flat-square" alt="Tools: 4"></a>
@@ -62,7 +62,7 @@ Three things make it different from a list of mental models:
 | **Composable** - skills chain into recipes, passing a compressed artifact at each step | A pile of unrelated one-offs |
 | **Honest about misuse** - every skill names where it misleads ("when NOT to use this") | A cargo-cult checklist |
 
-**Relationship to [`pm-skills`](https://github.com/product-on-purpose/pm-skills):** sibling library, no technical coupling. `thinking-framework-skills` helps decide *what* to work on and *why* it is sound; `pm-skills` helps execute *how*. They compose; neither depends on the other.
+**Self-contained:** this library needs no other plugin or skill library, and no skill sends you to one.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -77,7 +77,7 @@ Three things make it different from a list of mental models:
 /plugin install thinking-framework-skills@product-on-purpose
 ```
 
-All 66 frameworks (plus the 4 tools and 9 recipes) become available immediately, invocable by name (for example `/think-premortem`). Already installed? Run `/plugin marketplace update product-on-purpose`, then restart Claude Code, to pick up a new release.
+All 66 frameworks (plus the 4 tools and 9 recipes) become available immediately, invocable by name (for example `/think-premortem`). Already installed? In a terminal, run `claude plugin marketplace update product-on-purpose` and then `claude plugin update thinking-framework-skills@product-on-purpose`, and restart Claude Code to pick up a new release. `claude plugin list` shows the installed version.
 
 **Cross-agent (Cursor, Copilot, Cline, and others via the open [skills CLI](https://github.com/vercel-labs/skills)):**
 
@@ -403,7 +403,7 @@ Browse them on the [live site](https://thinking-framework-skills.productonpurpos
 | If you want to... | Start here |
 |---|---|
 | Get unstuck or decide, now | The [**Framework Advisor**](https://thinking-framework-skills.productonpurpose.com/tools/think-framework-advisor/) - describe your situation, get a plan |
-| See real decisions worked prompt-to-artifact (incl. the cross-library tfs -> pm-skills handoff) | The [**Showcase**](https://thinking-framework-skills.productonpurpose.com/showcase/) |
+| See real decisions worked prompt-to-artifact | The [**Showcase**](https://thinking-framework-skills.productonpurpose.com/showcase/) |
 | See one quick worked example of every framework | The [**Samples**](https://thinking-framework-skills.productonpurpose.com/samples/) shelf |
 | Browse by the job you need done | [Explore by job](https://thinking-framework-skills.productonpurpose.com/explore/by-job/) |
 | See only the strong-evidence methods | [Explore by evidence](https://thinking-framework-skills.productonpurpose.com/explore/by-evidence/) |
@@ -465,13 +465,13 @@ Two Gold checks are **not applicable** here, and the library says so rather than
 
 ## 📊 Project status
 
-`v0.26.0` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
+`v0.27.1` - **public and growing.** The library grows additively, and evidence grades are refreshed as the research does. User-facing highlights live in [`RELEASE-NOTES.md`](RELEASE-NOTES.md); the full technical history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ### At a glance
 
 |  |  |
 |---|---|
-| **Current version** | [v0.26.0](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.26.0) |
+| **Current version** | [v0.27.1](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.1) |
 | **Frameworks** | 66, across 12 cognitive-operation families (59 core + 7 contested lenses) |
 | **Tools** | 4 meta-skills (a router, two applicators, the research engine) |
 | **Recipes** | 9 (skill chains shipped as workflow components), each runnable as a slash command |
@@ -525,6 +525,8 @@ Full detail in [`CHANGELOG.md`](CHANGELOG.md); curated highlights in [`RELEASE-N
 
 | Version | Highlights |
 |---|---|
+| [**0.27.1**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.1) | Patch. The library is self-contained: no skill, library page, worked example or engine instruction sends a user to another library. Three skills and nine Showcase examples changed, and nine "not shipped" verdicts were checked again without pm-skills as a reason and hold. No eval ran. No governing-tier changes; catalog stays 59 core + 7 contested. |
+| [**0.27.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.27.0) | Minor. The stakeholder power-interest grid is documented at C and not built, which brings the library to 166 evaluated methods. Every method with a page is linked in `evaluated.json` and `llms-full.txt`, and the gate fails if a new Framework Library page would lack its link. On the docs site, wide diagrams scroll on a small screen instead of shrinking, and the What's new page lists its releases. No eval ran. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.26.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.26.0) | Minor. The docs site shows what the library evaluated: the map is an evidence atlas of all 165 evaluated methods, every framework page opens with a method label that gives "Do not use when" equal weight, 29 skill pages list the methods folded into them, and each recipe page shows its chain as a relay. Wave 5 adds fifteen registry rows and no skill. No eval ran. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.25.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.25.0) | Minor. The first fresh routing run under the final `none` key (395 of 396 top-1, 0 false fires on 401) is on the trust page with its limits. `structured-self-critique` is admitted as a fold, and `think-red-team-light` gains an optional seed list of seven questions graded P. No governing-tier changes; catalog stays 59 core + 7 contested. |
 | [**0.24.0**](https://github.com/product-on-purpose/thinking-framework-skills/releases/tag/v0.24.0) | Minor. Nine vetted wave-4 fold rows are admitted with full documentation pages, and four skills carry the wording those decisions approved. The `none` answer key is final at 128 no-tool, 73 category and 23 either, and the scorer reads the third answer in its own bucket. No eval ran, so its rescore figures are open-book. No governing-tier changes; catalog stays 59 core + 7 contested. |
@@ -583,7 +585,7 @@ Contributions, ideas, and framework proposals are welcome. The bar is deliberate
 3. Mirror an existing skill's 5-file structure (`SKILL.md`, `evidence/dossier.md`, `references/`, `eval/cases.md`, `skill.meta.yml`).
 4. Run the conformance gate locally (`node scripts/check.mjs`) before opening a PR; CI runs the same gate.
 
-Diagrams follow the pm-skills `utility-mermaid-diagrams` house style. Commit with [Conventional Commits](https://www.conventionalcommits.org/).
+Diagrams follow the house style in [`docs/contributing.md`](docs/contributing.md). Commit with [Conventional Commits](https://www.conventionalcommits.org/).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -603,7 +605,7 @@ Distributed under the **[Apache License 2.0](LICENSE)**. In short: you may use t
 
 <a href="https://github.com/jprisant"><img src="https://img.shields.io/badge/Maintained_by-Jonathan_Prisant-blue?style=for-the-badge&logo=github" alt="Maintained by Jonathan Prisant"></a>
 
-Built and maintained by **Jonathan Prisant** ([@jprisant](https://github.com/jprisant)), a product leader who thinks in systems and gets unreasonably excited about understanding and solving problems. `thinking-framework-skills` is the reasoning sibling to [`pm-skills`](https://github.com/product-on-purpose/pm-skills): one helps you decide *what* to work on and *why* it is sound, the other helps you execute *how*.
+Built and maintained by **Jonathan Prisant** ([@jprisant](https://github.com/jprisant)), a product leader who thinks in systems and gets unreasonably excited about understanding and solving problems. Also the maintainer of [`pm-skills`](https://github.com/product-on-purpose/pm-skills), a separate library that this one does not need.
 
 *If this library has sharpened a decision, or saved you from a bad one, consider starring the repo and sharing it with your team.*
 

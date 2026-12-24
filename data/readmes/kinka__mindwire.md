@@ -116,6 +116,9 @@ npx @kinka/pagewire-relay --port 8010         # MCP 中继（Node ≥ 20）
 - **挂协议**：页面技能对智能体可见。写操作的审批卡发回发起调用的智能体窗口，3 秒内没有 ack 就不执行（fail-closed）。
 - **挂浮层**：悬浮按钮 + 面板，面板里是 `page-sdk.js` 所在那个 MindWire 部署的智能体。iframe 第一次展开才创建，收起只隐藏、不销毁；样式在 closed shadow DOM 里。
 - **找智能体**：智能体地址和允许的 origin 默认取脚本自己的地址。用 `agentUrl` / `allowOrigins` / `agent`（也可以写在脚本的 `data-agent` 上）覆盖。
+- **零服务独立内嵌（同源 `srcdoc` 模式）**：不想单独部署 `console.html` 或申请独立子域名时，传 `consoleUrl`（或脚本的 `data-console`）指向托管好的 `console.js`（本地静态目录或 CDN）。面板第一次展开时才创建同源 `srcdoc` iframe 并异步加载 `console.js`（业务首屏零负担）。此模式与业务页同源，只提供 DOM / 样式 / 运行时隔离，不含跨 origin 安全域隔离。
+- **预设模型与交集筛选**：支持在 `MindWire.init({ llm: { baseUrl, api, model, models, loginAuth, loginUrl } })` 中指定默认模型配置与模型白名单 `models`（跨站模式下若部署方开启 `--lock llm` 则以部署方为准）。`models` 会预填进模型输入框的下拉候选；端点支持 `/v1/models` 时优先只展示两者的**交集**（按配置顺序），端点未实现 `/v1/models`、返回空或无交集时自动回退使用 `models`。
+- **文案与默认场景**：`MindWire.init({ placeholder, welcome, scenes })`、`ConsoleConfig` 与 `defineAgent`（`AgentProfile`）均支持配置输入框占位提示、空态欢迎语与默认场景胶囊，生效优先级为：`MindWire.init` > `ConsoleConfig` > `AgentProfile`。
 - **跨页续跑**：
   - 用户开着面板整页跳转，新页面自动重新展开面板，智能体从 IndexedDB 接上会话、继续上一轮。
   - 跳转类 action 返回 `afterReply`：SDK 先把回执送到智能体，再收起面板、执行跳转。
@@ -348,7 +351,7 @@ mindwire-serve --dist ./dist/www --mount /demo/=./dist/demo --mount /guide/=./di
 
 模型接口的默认值（用户没保存过设置时用，之后以用户自己的设置为准）：
 
-- `--llm-url` / `--llm-api` / `--llm-model`：建议的接口地址、协议、模型名，写进 `config.js` 的 `llm`；自己写控制台入口时直接给 `startConsole({ ..., llm: { baseUrl, api, model, loginAuth, loginUrl } })`。
+- `--llm-url` / `--llm-api` / `--llm-model` / `--llm-models`：建议的接口地址、协议、模型名与备选模型列表（逗号分隔或多次给出），写进 `config.js` 的 `llm`；自己写控制台入口时直接给 `startConsole({ ..., llm: { baseUrl, api, model, models, loginAuth, loginUrl } })`。端点未实现 `/v1/models` 或返回空时，设置页会自动回退使用 `models`。
 - `--llm-login`（`loginAuth`）：接口认浏览器登录态（例如同源网关看 Cookie）。Key 可不填；不填时请求去掉鉴权头，只在同源时带 Cookie（跨站的 Cookie 这类网关本来也不认）。
 - `--llm-login-url`（`loginUrl`）：那个站点的登录页。用户用登录态请求推荐接口被拒（401/403）时，对话里给「去登录」按钮（新标签页打开），登录后回来点「重试」。
 - 接口地址误填成完整请求路径（`…/v1/messages`、`…/v1/responses`、`…/v1/chat/completions`）时会自动去掉；网关没有 `/v1/models` 时「获取列表」会失败，手填模型名即可。

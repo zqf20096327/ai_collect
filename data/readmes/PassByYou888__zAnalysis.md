@@ -1,5 +1,8 @@
 # zAnalysis
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/vision-gauge.html](https://zpascal.net/capability/vision-gauge.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zAnalysis/issues)
+
+
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
 用纯 Pascal 编写的开源科学计算库：数据分析、渲染引擎与统计学习。不依赖任何第三方 Pascal 库，Delphi 与 FPC（Lazarus）双编译器支持，跨平台、可并行计算。
@@ -616,4 +619,5 @@ pmmake demo\Lazarus\Render_Demo\pmmake.pms --build --mode=Release
 <p><img src="demo/Delphi/Industry_Demo/_317_Order_Book/screenshot.jpg" width="300" alt="_317_Order_Book — the order book and what it settles into"><br><sub><b>_317_Order_Book</b> · the order book and what it settles into</sub></p>
 <p><img src="demo/Delphi/Industry_Demo/_318_Patch_Board/screenshot.jpg" width="300" alt="_318_Patch_Board — twenty-four patches, three ways to judge them, one account"><br><sub><b>_318_Patch_Board</b> · twenty-four patches, three ways to judge them, one account</sub></p>
 <p><img src="demo/Delphi/Industry_Demo/_319_Gradation_Tray/screenshot.jpg" width="300" alt="_319_Gradation_Tray — three trays of aggregate, one camera, one gradation curve"><br><sub><b>_319_Gradation_Tray</b> · three trays of aggregate, one camera, one gradation curve</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_320_Rebar_Count/screenshot.jpg" width="300" alt="_320_Rebar_Count — counting the bars in a pile section (VC
+<p><img src="demo/Delphi/Industry_Demo/_320_Rebar_Count/screenshot.jpg" width="300" alt="_320_Rebar_Count — counting the bars in a pile section (VCL)"><br><sub><b>_320_Rebar_Count</b> · counting the bars in a pile section (VCL)</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_321_Fabric_Grade/screenshot.jpg" width="300" alt="_321_Fabric_Grade — grading a roll of cloth (VCL)"><br><sub><b>_321_Fabric_Grad

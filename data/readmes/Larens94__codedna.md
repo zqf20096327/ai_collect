@@ -13,7 +13,7 @@
   <a href="https://doi.org/10.5281/zenodo.19158336"><img src="https://img.shields.io/badge/DOI-zenodo.19158336-blue" alt="DOI"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="License"></a>
   <a href="https://github.com/Larens94/codedna/actions/workflows/ci.yml"><img src="https://github.com/Larens94/codedna/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="docs/languages.md"><img src="https://img.shields.io/badge/languages-11-6366f1" alt="Languages"></a>
+  <a href="docs/languages.md"><img src="https://img.shields.io/badge/languages-13-6366f1" alt="Languages"></a>
   <a href="https://discord.gg/7Fs5J2ua"><img src="https://img.shields.io/badge/discord-join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
 </p>
 
@@ -59,33 +59,49 @@ Prize unlocks at **≥5 valid submissions**. Duration: **1 month**.
 
 ## Install
 
-### Recommended setup — works with every agent
-
-Install the CLI once, then install the instructions and optional hooks for the tool used in this repository:
+### Try it first — changes nothing
 
 ```bash
-pipx install git+https://github.com/Larens94/codedna.git   # requires Python 3.11+; isolated install (avoids global env conflicts)
-codedna install --path . --tools codex --no-wiki-sync     # replace codex using the table below
-codedna init . --no-llm                                   # annotate every auto-detected language
-codedna doctor --path .                                   # confirm the setup
+pipx install git+https://github.com/Larens94/codedna.git   # requires Python 3.11+
+codedna scan .
 ```
 
-`codedna install` creates `.codedna`, installs the Git pre-commit gate, and adds the native instruction file for the selected agent. It preserves existing instruction files and Git hooks instead of overwriting them.
+`codedna scan` lists the files the rest of your project depends on most and that have no written rule. No setup, no API key, no file touched. Works on Python, Go, Java, Kotlin, C#, VB.NET, PHP, Rust, Swift, Ruby and TypeScript/JavaScript, including references inside the same package that need no import.
 
-| Agent/tool | `--tools` value | Installed integration |
-|---|---|---|
-| **Claude Code** | `claude` | `CLAUDE.md` + active hooks |
-| **Codex** | `codex` | cross-vendor `AGENTS.md` |
-| **OpenCode** | `opencode` | `AGENTS.md` + active JS plugin |
-| **Aider** | `aider` | `AGENTS.md`; start with `aider --read AGENTS.md` or configure `read: AGENTS.md` |
-| **Cursor** | `cursor` | `.cursorrules` + active hooks |
-| **GitHub Copilot** | `copilot` | Copilot instructions + active hooks |
-| **Cline** | `cline` | Cline rules + active hooks |
-| **Windsurf** | `windsurf` | `.windsurfrules` (instructions only) |
-| **Roo Code** | `roo` | `.roorules` (instructions only) |
-| **Antigravity** | `agents` | `AGENTS.md` + `.agent/workflows/codedna.md` |
+### Recommended setup — works with every agent
 
-Use multiple values for mixed teams, for example `codedna install --path . --tools claude codex opencode --no-wiki-sync`. Use `--tools all` only when the repository is genuinely edited with every supported tool.
+Two commands. The second one finds the agent you use and sets it up:
+
+```bash
+pipx install git+https://github.com/Larens94/codedna.git   # Python 3.11+
+codedna install
+```
+
+Or paste this to your agent: *"Run `pipx install git+https://github.com/Larens94/codedna.git` and then `codedna install` in this repository."*
+
+From its next session the agent is told the rules of a file, and of the files it imports, while it works. Headers are added file by file as it edits. To add them all at once, run `codedna init . --no-llm`; it touches every source file.
+
+`codedna install` creates `.codedna`, adds the Git pre-commit check, adds a short marked block to the agent's instruction file and merges its hooks into the settings you already have. Your own text and hooks stay. Commits that include a source file without a header are stopped with the command that fixes it; use `--skip-hook` to leave that check out.
+
+| Agent | `--tools` | Instructions | When the rules reach the agent |
+|---|---|---|---|
+| **Claude Code** | `claude` | `CLAUDE.md` | before each edit |
+| **Codex** | `codex` | `AGENTS.md` | before each edit; approve the hooks once in `/hooks` |
+| **Cline** | `cline` | `.clinerules` | when it reads or edits a file, from the next step |
+| **Cursor** | `cursor` | `.cursorrules` | when it reads a file |
+| **GitHub Copilot** | `copilot` | `.github/copilot-instructions.md` | when it reads a file |
+| **Gemini CLI** | `gemini` | `GEMINI.md` | when it reads a file |
+| **OpenCode** | `opencode` | `AGENTS.md` | when it reads a file |
+| **Aider** | `aider` | `AGENTS.md`; start with `aider --read AGENTS.md` | instructions only |
+| **Windsurf** | `windsurf` | `.windsurfrules` | instructions only |
+| **Roo Code** | `roo` | `.roorules` | instructions only |
+| **Antigravity** | `agents` | `AGENTS.md` + `.agent/workflows/codedna.md` | instructions only |
+
+Copilot, Cline and Gemini CLI run project hooks only in folders you trust: accept when they ask.
+
+How this was tested: Claude Code in live sessions. Codex 0.180, Copilot CLI 1.0.129, Cline CLI 3.0.77, Gemini CLI 0.74.1 and OpenCode 1.19.6 with the real program connected to a scripted local model, checking that the rule of an imported file reached the model (it did in all five, and did not without CodeDNA). Cursor follows its documentation and has not been run. Please [report](https://github.com/Larens94/codedna/issues) what you see.
+
+Use multiple values for mixed teams, for example `codedna install --tools claude codex opencode`. Use `--tools all` only when the repository is genuinely edited with every supported tool.
 
 ### Claude Code plugin — interactive alternative
 
@@ -132,7 +148,9 @@ The no-LLM path requires no model API key. Languages are auto-detected: Python, 
 | `codedna update <path>` | Incremental — only annotates files without headers (skips already annotated) |
 | `codedna refresh <path>` | Recalculate `exports:` + `used_by:` via AST/tree-sitter. Zero LLM cost. Preserves `rules:`/`agent:`. |
 | `codedna check <path>` | Coverage report. Exit code 1 if incomplete — works in CI. |
-| `codedna verify <path>` | Detect stale `exports:` and `used_by:` with evidence. Read-only; `--json` for CI. |
+| `codedna verify <path>` | Detect stale `exports:` and `used_by:` with evidence. Read-only; `--json` for CI. `--changed` / `--base <ref>` reports only files changed since a git ref (PR-sized output on large monorepos). `--review-rules` warns when a file's code changed after its `rules:`/`agent:` lines were last touched (git blame, never fails the build). |
+| `codedna scan <path>` | First look, on any repository: ranks the most imported files that have no written rule. `--top N`, `--json`. Read-only, needs no setup. |
+| `codedna context <file>` | Before editing: the file's own `rules:`, the `rules:` of every file it imports and the `Rules:` of each imported symbol, plus the tests linked to those rules. Scans only the file and its imports (sub-second on any repo). `--hook` feeds it to the agent's pre-edit hook. Read-only. |
 | `codedna impact <file-or-symbol>` | Show matching rules and transitive callers before editing. Read-only. |
 | `codedna doctor --path <root>` | Diagnose manifest, adapters, hooks, CI, and lock configuration. Read-only. |
 | `codedna manifest <path>` | Generate `.codedna` project map (Level 0): packages, depends_on, key_files |
@@ -506,9 +524,9 @@ All components are functional and tested — the protocol, CLI, and benchmark ar
 | Area | What works | What's next |
 |---|---|---|
 | **Protocol v0.9** | `exports:` `used_by:` `related:` `rules:` `agent:` `message:` — all fields implemented | `related:` auto-generation via LLM, stale annotation detection |
-| **CLI** | `init` `update` `refresh` `check` `verify` `impact` `doctor` `manifest` `mode` `install` — 13 programming languages | PyPI publish, cross-cutting semantic verification |
+| **CLI** | `init` `update` `refresh` `check` `verify` `impact` `doctor` `manifest` `mode` `install` `context` `scan` — 13 programming languages | PyPI publish, cross-cutting semantic verification |
 | **Benchmark** | 10 Django tasks (DeepSeek +17pp p=0.001), +13pp (Gemini Flash p=0.040) | Placebo condition, effect size, 20+ tasks, 5+ models |
-| **Integrations** | Claude Code plugin, Cursor, Copilot, Cline, OpenCode, Windsurf hooks | VS Code extension, GitHub Action for CI |
+| **Integrations** | Hooks for Claude Code, Codex, Cursor, Copilot, Cline, Gemini CLI, OpenCode; instructions for Aider, Windsurf, Roo Code, Antigravity | VS Code extension, GitHub Action for CI |
 | **Languages** | Python, PHP, TypeScript/JavaScript, Go, Java, Kotlin, Ruby, Rust, C#, VB.NET, Swift + 7 template families | More real-world testing on non-Python projects |
 | **Research** | Multi-agent experiments (98.2% adoption, 1.6x speedup), SWE-bench benchmark | arXiv preprint, placebo + ablation study |
 

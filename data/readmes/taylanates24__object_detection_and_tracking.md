@@ -1,120 +1,128 @@
-# Real-Time Object Detection and Tracking with SORT Algorithm, Kalman Filter and TensorRT
+# Multi-object tracking in video: SORT with a Kalman filter
 
 [![CI](https://github.com/taylanates24/object_detection_and_tracking/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/taylanates24/object_detection_and_tracking/actions/workflows/ci.yml)
-[![core coverage](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftaylanates24%2Fobject_detection_and_tracking%2Fmain%2Fpyproject.toml&query=%24.tool.coverage.report.fail_under&label=core%20coverage&prefix=%E2%89%A5%20&suffix=%25&color=brightgreen)](pyproject.toml)
+[![coverage](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Ftaylanates24%2Fobject_detection_and_tracking%2Fmain%2Fpyproject.toml&query=%24.tool.coverage.report.fail_under&label=coverage&prefix=%E2%89%A5%20&suffix=%25&color=brightgreen)](pyproject.toml)
 
-> **Note:** This project is being rewritten step by step. The original 2023 version is available at the [`v0-legacy`](https://github.com/taylanates24/object_detection_and_tracking/tree/v0-legacy) tag.
+Follows the objects of a video from frame to frame and gives each one an id. The tracker takes the boxes of any detector, predicts every track with a constant velocity Kalman filter and matches by overlap (IoU) with the Hungarian algorithm. It is written for this project from the papers, needs only NumPy and SciPy, and runs on the CPU.
 
-In this repository, a COCO pre-trained YOLOX-x model is finetuned on BDD100K dataset. You can fine-tune any model that can be converted to tensorrt using the mmdetection-to-tensorrt repository. You can find a detailed expalanation about how to fine-tune an mmdetection model on a custom dataset in my medium blogpost:
+Fixing the bugs of the first version (2023) took the total HOTA on 13 synthetic scenes from 64.1 to 88.9, and the new design to 90.1. The scenes catch regressions; they do not measure accuracy on real video.
 
-[Real-Time Object Detection And Tracking With TensorRT, Kalman Filter, and SORT Algorithm: Part 1 Training the Model](https://medium.com/@taylan.ates417311/real-time-object-detection-and-tracking-with-tensorrt-kalman-filter-and-sort-algorithm-part-1-a353143187aa)
+**Status.** The tracker, the video program and their checks run on Python 3.12 and are tested in CI, with stand-in detectors. The YOLOX-x TensorRT detector in `detector.py` has not been run with this version: its Docker image has Python 3.8, which this version does not support. A new TensorRT runner is planned. To run the original program, see [The first version](#the-first-version-2023).
 
-The resulting video, made with the first version:
+## Results on the synthetic scenes
 
-[![Tokyo](https://img.youtube.com/vi/_3Grxz8vKVs/0.jpg)](https://www.youtube.com/watch?v=_3Grxz8vKVs)
+The [synthetic scenes](#accuracy-gate) catch regressions; they do not measure accuracy on real video.
 
+| All 13 scenes, summed | HOTA | IDF1 | MOTA |
+|---|---|---|---|
+| First version | 64.1 | 66.7 | 71.9 |
+| First version with its bugs fixed | 88.9 | 95.3 | 93.5 |
+| This version | 90.1 | 96.2 | 94.0 |
 
+The first version stops with an error in two of the scenes, and nothing is counted as reported from that frame on; its row includes this. Against the fixed first version, the total is up and three scenes are worse:
 
-## Project Structure
+- `false_boxes` (MOTA 94.4 → 86.4): a track now waits a second for its next detection, so a second false box can confirm it, and the lower threshold lets one do so more easily.
+- `jitter` (IDF1 97.5 → 94.5): a track whose object has left waits long enough, and matches loosely enough, to be taken over by a new object. MOTA counts no identity switch for this, IDF1 does. Either old value alone avoids it.
+- `missed`, slightly (IDF1 94.1 → 92.9): the lower threshold.
+
+## Quick start
+
+With Python 3.12; no GPU is needed:
+
 ```bash
-
-object_detection_and_tracking/
-├── README.md
-├── .github/workflows/ci.yml
-├── configs/
-│   ├── _base_/
-│   │    ├── schedules/
-│   │    │   └── schedule_1x.py
-│   │    └── default_runtime.py
-│   ├── yolox_s_8x8_300e_coco.py
-│   └── yolox_x_8x8_300e_coco.py
-├── docker/
-│   └── Dockerfile
-├── docs/
-│   └── baseline.md
-├── evaluation/
-│   ├── baseline.json
-│   ├── bdd100k.py
-│   ├── bdd100k_eval.py
-│   ├── bootstrap.py
-│   ├── drops.py
-│   ├── metrics.py
-│   ├── replay.py
-│   ├── runner.py
-│   ├── scenes.py
-│   └── update.py
-├── scripts/
-│   └── bench_tracker.py
-├── tests/
-│   ├── golden/
-│   ├── regression/
-│   └── test_*.py
-├── tracking/
-│   ├── kalman.py
-│   ├── matching.py
-│   └── tracker.py
-├── LICENSE
-├── constraints.txt
-├── convert_tensorrt.py
-├── detector.py
-├── inference.py
-├── inference.yaml
-├── pyproject.toml
-├── requirements.txt
-├── requirements-dev.txt
-├── requirements-legacy.txt
-└── utils.py
-```
-
-## Getting Started
-To get started, follow these steps:
-
-1- Clone this repository to your local machine.
-
-```
 git clone https://github.com/taylanates24/object_detection_and_tracking.git
-```
-> **Note:** The Docker image is for the [`v0-legacy`](https://github.com/taylanates24/object_detection_and_tracking/tree/v0-legacy) tag only.
-
-2 - Build a docker image and create a container from docker image  (recommended)
-
-```
-docker build -t track:v1 -f docker/Dockerfile .
+cd object_detection_and_tracking
+pip install -r requirements.txt -c constraints.txt
+python -m evaluation.runner
 ```
 
-```
-docker run -v $(pwd):/workspace -it --rm --ipc host track:v1
-```
+The last command runs the tracker on the synthetic scenes and prints HOTA, IDF1 and MOTA for each of them, their mean and their total.
 
-3 - Download my trained YOLOX-x model on BDD100K dataset (32.7 box-AP) in the following link:
+## Use it
 
-[YOLOX-x 32.7 box-AP](https://drive.google.com/file/d/1_7Uu-Z1CWztFx4oymd6gypXsmJQemnN8/view?usp=share_link)
+### The tracker on its own
 
-4 - Download the input video in the following link:
+`tracking.Tracker` takes the detections of one frame at a time. Boxes are `y1, x1, y2, x2`:
 
-[tokyo.mp4](https://drive.google.com/file/d/14MHmg6zaMcg3eqfgvhjzrYSWGczjMwIN/view?usp=share_link)
+```python
+from tracking import Detections, Tracker
 
-5 - Convert the trained mmdetection model to TensorRT:
-
-```
-python3 convert_tensorrt.py --config configs/yolox_x_8x8_300e_coco.py --checkpoint /path/to/checkpoint_file --save_path /save/path --device 'cuda:0' --fp16 True
-
+tracker = Tracker()
+tracks = tracker.update(Detections(boxes, scores, labels), dt=1 / fps)
+shown = tracks.visible(keep_lost=0.1)  # shown.ids, shown.boxes, shown.labels
 ```
 
-6 - Modify the configuration file inference.yaml to match your hyperparameters and input paths.
+`None` in place of the detections means that the detector did not run on the frame.
+
+### With your own detector
+
+A detector is anything with the names of its classes and a `detect` method, the `Detector` protocol of `inference.py`. `run` calls the function you give it with the `detector` section of the config file, once the files are checked. This example finds nothing; replace the body of `detect` with your model:
+
+```python
+import numpy as np
+
+from config import read_config
+from inference import run
+from tracking import Detections
 
 
-7 - Start inference by running the following code :
+class MyDetector:
+    class_names: tuple[str, ...] = ("person", "car")  # the name of every label
 
+    def detect(self, image: np.ndarray) -> Detections:
+        # image: one frame as OpenCV reads it, height x width x 3, blue first
+        boxes = np.zeros((0, 4))  # y1, x1, y2, x2 in pixels
+        scores = np.zeros(0)  # leave out what is below your threshold
+        labels = np.zeros(0, dtype=int)  # indices into class_names
+        return Detections(boxes, scores, labels)
+
+
+run(read_config("inference.yaml"), lambda section: MyDetector())
 ```
-python3 inference.py --infer_cfg inference.yaml
+
+The three keys of the `detector` section must be in the file even if your detector does not use them.
+
+### The program
+
+`inference.py` reads `inference.yaml`, detects and tracks the objects of the input video and, with `save_video: true`, writes a video of the same size and frame rate. Every box is drawn with its class, the id of its track and its score; the colour follows the id, so an object that changes its id changes its colour (ten colours, then they start over). Sound is not copied.
+
+The program stops with a message before it loads the model if a key of the config file is unknown, missing or of the wrong type, if the input video cannot be opened, or if the output could not be written: the folder is not there, there is no right to write, or the output is the input video. At the end it logs how many frames it read and the mean time to detect, track and draw one, and it warns about detections that the tracker could not use and about a video that ended before the number of frames its header states.
+
+Set the paths of the model and the video in `inference.yaml`; a relative path is taken from the folder you run the program in. Run as a script, `python inference.py --infer_cfg inference.yaml`, the program uses the TensorRT detector of `detector.py` (see Status above).
+
+### Export the model to ONNX
+
+`export/yolox.py` is the YOLOX network, written for this project; it loads a checkpoint of mmdetection, and no code of mmdetection is needed. With Python 3.12, on the CPU:
+
+```bash
+pip install -r requirements-export.txt -c constraints.txt
+python -m export.to_onnx --checkpoint model.pth --output model.onnx
+python -m export.to_fp16 --input model.onnx --output model_fp16.onnx \
+    --model models/yolox_x.yaml --image frame.jpg
 ```
 
-## The Algorithm
+The exported model takes `images` (1, 3, height, width) and returns `boxes` (1, n, 4), `x1, y1, x2, y2` in input pixels, and `scores` (1, n, classes).
+
+The second command writes an FP16 copy for TensorRT 11, which takes the precision from the model. The decoding of the boxes stays FP32. The image is a picture like those the model will see: the converter runs the model on it to find the values that FP16 cannot hold.
+
+`detection.detector.ModelDetector` is the detector for such a model: it prepares the image, runs the model and turns the outputs into detections. What a model takes and gives is written in a file, `models/yolox_x.yaml` for this one. The part that runs the model is not written yet, so the program does not use this detector.
+
+### Average precision
+
+`evaluation/detection_ap.py` measures an exported model on images whose labels are in the COCO format, with pycocotools and the classes matched by their names:
+
+```bash
+python -m evaluation.detection_ap --model models/yolox_x.yaml --onnx model.onnx \
+    --labels labels.json --images images
+```
+
+It refuses the official validation split unless `--official-val` is given. It runs the model with ONNX Runtime on the CPU, so it is slow on large sets.
+
+## How it works
 
 The papers and repositories behind this code are listed under [Credits](#credits).
 
-The detector is a TensorRT module of YOLOX-x. For every frame, `tracking.Tracker`:
+The detector of `inference.py` is a TensorRT module of YOLOX-x. For every frame, `tracking.Tracker`:
 
 1. predicts where every track is now, with a constant velocity Kalman filter;
 2. matches the detections with the predicted boxes by intersection over union (IoU), with the Hungarian algorithm; a pair below `iou_threshold` is not a match;
@@ -134,18 +142,6 @@ The settings are in the `tracker` section of `inference.yaml`:
 
 The frame rate is read from the video, and a video without one is refused. Times are counted in whole frames; a time that ends half way between two frames counts the shorter way, so at 5 frames per second the default `keep_lost` of 0.1 seconds draws no lost box. A config file of the first version is refused with a message, because the same names count in other units.
 
-The tracker can be used on its own. Boxes are `y1, x1, y2, x2`:
-
-```python
-from tracking import Detections, Tracker
-
-tracker = Tracker()
-tracks = tracker.update(Detections(boxes, scores, labels), dt=1 / fps)
-shown = tracks.visible(keep_lost=0.1)  # shown.ids, shown.boxes, shown.labels
-```
-
-`None` in place of the detections means that the detector did not run on the frame.
-
 ### Design
 
 The tracker was designed and written for this project. "First version" is the code at the [`v0-legacy`](https://github.com/taylanates24/object_detection_and_tracking/tree/v0-legacy) tag.
@@ -161,35 +157,11 @@ The tracker was designed and written for this project. "First version" is the co
 | Lost boxes | not covered | drawn until the track is removed | drawn for 0.1 seconds | how long to remember a track and how long to show a guess are different questions |
 | Class | not covered | of the last detection | weighted majority of all detections | a detector changes its mind from frame to frame |
 
-### Results on the synthetic scenes
-
-The [synthetic scenes](#accuracy-gate) catch regressions; they do not measure accuracy on real video.
-
-| All 13 scenes, summed | HOTA | IDF1 | MOTA |
-|---|---|---|---|
-| First version | 64.1 | 66.7 | 71.9 |
-| First version with its bugs fixed | 88.9 | 95.3 | 93.5 |
-| This version | 90.1 | 96.2 | 94.0 |
-
-The first version stops with an error in two of the scenes. Against the fixed first version, the total is up and three scenes are worse:
-
-- `false_boxes` (MOTA 94.4 → 86.4): a track now waits a second for its next detection, so a second false box can confirm it, and the lower threshold lets one do so more easily.
-- `jitter` (IDF1 97.5 → 94.5): a track whose object has left waits long enough, and matches loosely enough, to be taken over by a new object. MOTA counts no identity switch for this, IDF1 does. Either old value alone avoids it.
-- `missed`, slightly (IDF1 94.1 → 92.9): the lower threshold.
-
-If you want a more detailed explanation of Kalman Filter, TensorRT, SORT algorithm, Hungarian algorithm and how to fine-tune an mmdetection model on BDD100K dataset, you can read my blog posts on Medium. You can find example codes and reading lists as well. They describe the first version.
-
-1) [Real-Time Object Detection And Tracking With TensorRT, Kalman Filter, and SORT Algorithm: Part 1 Training the Model](https://medium.com/@taylan.ates417311/real-time-object-detection-and-tracking-with-tensorrt-kalman-filter-and-sort-algorithm-part-1-a353143187aa)
-
-2) [Real-Time Object Detection And Tracking With TensorRT, Kalman Filter, and SORT Algorithm: Part 2 Converting The Model to TensorRT and Inference](https://medium.com/@taylan.ates417311/real-time-object-detection-and-tracking-with-tensorrt-kalman-filter-and-sort-algorithm-part-2-b3c02379d38a)
-
-3) [Real-Time Object Detection And Tracking With TensorRT, Kalman Filter, and SORT Algorithm: Part 3 Kalman Filter and SORT Algorithm](https://medium.com/@taylan.ates417311/real-time-object-detection-and-tracking-with-tensorrt-kalman-filter-and-sort-algorithm-part-3-433d810ebc44)
-
 ## Checks
 
-Every pull request and every push to `main` runs lint, format, type and test checks ([workflow](.github/workflows/ci.yml)). A pull request may change the golden files in `tests/golden/data` only if its title is a `fix`, `feat` or `test` one. A [closed pull request](https://github.com/taylanates24/object_detection_and_tracking/pull/14) shows each check failing on purpose.
+Every pull request and every push to `main` runs lint, format, type and test checks ([workflow](.github/workflows/ci.yml)). A pull request may change the golden files in `tests/golden/data` only if its title is a `fix`, `feat` or `test` one. A [closed pull request](https://github.com/taylanates24/object_detection_and_tracking/pull/14) shows each check failing on purpose. The tests that need PyTorch run in a second job, `export`.
 
-The coverage badge is not a measured value. It is the minimum that CI enforces for the tracker core, the `tracking/` package.
+The coverage badge is not a measured value. It is the minimum that CI enforces for the tracker core (`tracking/`), the detector (`detection/`) and the program: `config.py`, `config_checks.py`, `drawing.py`, `inference.py` and `video.py`.
 
 The title rule of the golden files also covers the accuracy baseline, `evaluation/baseline.json`.
 
@@ -199,12 +171,12 @@ To run the checks locally, with Python 3.12:
 pip install -r requirements-dev.txt -c constraints.txt
 pre-commit run --all-files   # lint, format and types
 coverage run -m pytest       # tests
-coverage report              # threshold of the tracker core
+coverage report              # threshold of the tracker and the program
 ```
 
 ### Accuracy gate
 
-CI runs the tracker on small synthetic scenes and compares HOTA, IDF1 and MOTA with the recorded values. The scenes catch regressions; they do not measure accuracy on real video. Objects move on simple paths and the detector errors are random, so the scores cannot be compared with published benchmarks.
+CI runs the tracker on small synthetic scenes and compares HOTA, IDF1 and MOTA with the recorded values. Objects move on simple paths and the detector errors are random, so the scores cannot be compared with published benchmarks.
 
 - A test fails if a score is not the recorded one, higher or lower. `python -m evaluation.update` records the new values and prints them next to the old ones.
 - A pull request that records a lower score, in any scene, in the total or in the mean, needs a line `Accuracy drop: <reason>` in its description.
@@ -212,6 +184,48 @@ CI runs the tracker on small synthetic scenes and compares HOTA, IDF1 and MOTA w
 A [closed pull request](https://github.com/taylanates24/object_detection_and_tracking/pull/19) shows the gate stopping a change that lowers the accuracy: the first run fails the accuracy test; the second one, with the new values recorded, fails because no reason is given.
 
 The metrics are implemented in `evaluation/metrics.py` and compared with [TrackEval](https://github.com/JonathonLuiten/TrackEval). The `trackeval` package on PyPI is a release of the [kovalp/TrackEval](https://github.com/kovalp/TrackEval) fork, not of the original author; it is not a dependency, and `tests/test_metrics.py` says how to run the comparison with it.
+
+## Project structure
+
+```
+tracking/              the tracker: Kalman filter, matching, the life of the tracks
+detection/             the detector for exported models
+export/                the YOLOX network, its export to ONNX and the FP16 copy
+models/                what each model takes and gives
+evaluation/            accuracy: synthetic scenes, metrics, recorded values, BDD100K evaluation, detector AP
+tests/                 golden files, regression tests of old bugs, unit and end-to-end tests
+inference.py           the program: detect, track and draw frame by frame
+config.py, video.py, drawing.py    its config file, its video files and its drawing
+config_checks.py       the checks of the keys and values of a YAML file
+detector.py            the TensorRT model of YOLOX
+convert_tensorrt.py    converts an mmdetection checkpoint to TensorRT
+inference.yaml         settings of the tracker, the detector and the video
+configs/               mmdetection configs of the model
+scripts/               CPU speed measurement of the tracker part
+docker/                the environment of the first version
+docs/                  the measured state of the first version
+```
+
+## The first version (2023)
+
+The code of 2023 is at the [`v0-legacy`](https://github.com/taylanates24/object_detection_and_tracking/tree/v0-legacy) tag, with its own README and Dockerfile. The image was not built during the rewrite, and the default paths in that code expect the repository at `/workspaces/detection_and_tracking`, while the `docker run` command of its README mounts it at `/workspace`.
+
+Its detector is a YOLOX-x, pre-trained on COCO and fine-tuned on BDD100K:
+
+- [the trained checkpoint](https://drive.google.com/file/d/1_7Uu-Z1CWztFx4oymd6gypXsmJQemnN8/view?usp=share_link)
+- [the input video, `tokyo_1.mp4`](https://drive.google.com/file/d/14MHmg6zaMcg3eqfgvhjzrYSWGczjMwIN/view?usp=share_link)
+
+The resulting video, made with the first version:
+
+[![Tokyo](https://img.youtube.com/vi/_3Grxz8vKVs/0.jpg)](https://www.youtube.com/watch?v=_3Grxz8vKVs)
+
+If you want a more detailed explanation of Kalman Filter, TensorRT, SORT algorithm, Hungarian algorithm and how to fine-tune an mmdetection model on BDD100K dataset, you can read my blog posts on Medium. You can find example codes and reading lists as well. They describe the first version.
+
+1) [Real-Time Object Detection And Tracking With TensorRT, Kalman Filter, and SORT Algorithm: Part 1 Training the Model](https://medium.com/@taylan.ates417311/real-time-object-detection-and-tracking-with-tensorrt-kalman-filter-and-sort-algorithm-part-1-a353143187aa)
+
+2) [Real-Time Object Detection And Tracking With TensorRT, Kalman Filter, and SORT Algorithm: Part 2 Converting The Model to TensorRT and Inference](https://medium.com/@taylan.ates417311/real-time-object-detection-and-tracking-with-tensorrt-kalman-filter-and-sort-algorithm-part-2-b3c02379d38a)
+
+3) [Real-Time Object Detection And Tracking With TensorRT, Kalman Filter, and SORT Algorithm: Part 3 Kalman Filter and SORT Algorithm](https://medium.com/@taylan.ates417311/real-time-object-detection-and-tracking-with-tensorrt-kalman-filter-and-sort-algorithm-part-3-433d810ebc44)
 
 ## Credits
 
@@ -225,6 +239,8 @@ Papers:
 
 3) [BoT-SORT: Robust Associations Multi-Pedestrian Tracking](https://arxiv.org/abs/2206.14651)
 
+4) [YOLOX: Exceeding YOLO Series in 2021](https://arxiv.org/abs/2107.08430), the network in `export/yolox.py`
+
 Repositories:
 
 The first version of this project (`v0-legacy`) adapted code from these repositories. The tracker in `tracking/` was designed and written for this project from the papers above.
@@ -234,5 +250,7 @@ The first version of this project (`v0-legacy`) adapted code from these reposito
 2) [abewley/sort](https://github.com/abewley/sort) (GPL-3.0): the SORT implementation by the authors of the paper. The function in `process.py` of the first version that assigned detections to trackers closely followed the structure of the one there.
 
 The program still uses code from [open-mmlab/mmdetection](https://github.com/open-mmlab/mmdetection/tree/v2.28.1) (Apache-2.0): the model configs in `configs/` and the handling of the model output in `detector.py` are copied or adapted from version 2.28.1. The licence text is in [configs/LICENSE](configs/LICENSE).
+
+`export/yolox.py` was written for this project. Its layer names and structure follow the YOLOX of mmdetection, so that the checkpoints of mmdetection load into it; it contains no code of mmdetection.
 
 `docker/Dockerfile` is partly adapted from the one in [grimoire/mmdetection-to-tensorrt](https://github.com/grimoire/mmdetection-to-tensorrt) (Apache-2.0). The licence file of that project, with its own copyright line, is in [docker/LICENSE](docker/LICENSE).

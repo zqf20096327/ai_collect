@@ -15,7 +15,12 @@ TF-IDF, SVD and top-K cosine neighbours behind a Django app, with a training pip
 
 </div>
 
-![Movie Recommendation System](./assets/images-for-readme/Header.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/images-for-readme/Header-dark.png">
+    <img src="assets/images-for-readme/Header.png" alt="Movie Recommendation System. Similar films by genre, keywords and plot. Fifty neighbours for each of 26,000 films." width="100%">
+  </picture>
+</p>
 
 ## Contents
 
@@ -65,7 +70,12 @@ A 6,248-movie demo model is committed in `demo_model/`, so a fresh clone or a fr
 
 ## How it works
 
-![Architecture](./assets/images-for-readme/Architecture.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/images-for-readme/Architecture-dark.png">
+    <img src="assets/images-for-readme/Architecture.png" alt="Movie recommender architecture: offline training filters TMDB films, turns them into vectors and saves 50 neighbours per film to a model directory, which a Django app reads to show 15 similar films." width="900">
+  </picture>
+</p>
 
 **Training (offline)**
 
@@ -364,3 +374,5 @@ The MIT licence covers this project's own source code, not the movie data.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+There is a longer write-up of this project on [my portfolio](https://inboxpraveen.github.io/projects/project-3.html).

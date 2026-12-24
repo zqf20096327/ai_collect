@@ -412,7 +412,7 @@ All other tools need no credentials.
 bun install          # deps
 bun run typecheck    # tsc --noEmit
 bun run build        # ESM bundle → dist/index.js
-bun run test         # regression + benchmark suite (803 checks)
+bun run test         # regression + benchmark suite (818 checks)
 bun run compile      # single static binary → dist/blitzstrike
 ```
 
@@ -433,7 +433,7 @@ number you can re-run, not a claim.
 - **Attack-vector taxonomy** (`list_attack_vectors` / `attack_vectors`) — a
   master reference of 34 attack-vector categories (588 vectors) so a driving
   agent can map the *entire* attack surface, not just the obvious sinks.
-- **Regression suite** — `bun run test` runs 803 checks covering finding
+- **Regression suite** — `bun run test` runs 818 checks covering finding
   lifecycle, evidence integrity, CVSS math, taint tracing, dedup, report
   integrity, and benchmark invariants. CI runs it on every push.
 

@@ -13,7 +13,7 @@ go install github.com/knowsuchagency/mcp2cli/v4@latest
 mcp2cli --version
 ```
 
-Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.4.2` to pin a release.
+Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.4.7` to pin a release.
 
 To build from a checkout instead:
 
@@ -214,6 +214,9 @@ mcp2cli --mcp-stdio "node server.js" --env API_KEY=sk-... --env DEBUG=1 \
   search --query "test"
 ```
 
+A server should print only JSON-RPC messages to stdout. Banners and log lines
+that end up there are passed on to stderr.
+
 When a tool parameter's schema allows `null`, `--help` marks it `(or null)` and
 `--name null` sends JSON `null`, for example to clear a value. To send the text
 `"null"` instead, use `--req-json '{"name": "null"}'`.
@@ -331,6 +334,10 @@ mcp2cli --spec ./api.yaml --base-url http://localhost:8000 --list
 # Swagger 2.0 specs work the same way
 mcp2cli --spec https://petstore.swagger.io/v2/swagger.json get-pet-by-id --pet-id 1
 ```
+
+A parameter that the spec declares with JSON `content` in place of a `schema` is sent as one JSON document, so `--filter '{"age":3}'` arrives as `filter={"age":3}`.
+
+A request goes to the first of the `servers` of its operation, then of its path, then of the document, and `--base-url` replaces all of them. `--auth-header` values are sent with the request even when that server is on another host. OAuth tokens are only sent to the host of a remote spec or of `--base-url`.
 
 ### GraphQL mode
 

@@ -3,10 +3,10 @@
 # Awesome AI [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
 **A curated, hand-checked list of AI tools, MCP servers, agent skills and open models.**
-604 entries in 15 categories, 600 with a copy-paste setup command.
+615 entries in 15 categories, 619 with a copy-paste setup command.
 
-[![Entries](https://img.shields.io/badge/entries-604-6366f1?style=flat-square)](#-contents)
-[![Setup commands](https://img.shields.io/badge/setup%20commands-600-0ea5e9?style=flat-square)](SECURITY.md)
+[![Entries](https://img.shields.io/badge/entries-615-6366f1?style=flat-square)](#-contents)
+[![Setup commands](https://img.shields.io/badge/setup%20commands-619-0ea5e9?style=flat-square)](SECURITY.md)
 [![MCP server](https://img.shields.io/badge/MCP-server-84cc16?style=flat-square)](#-use-this-list-from-your-ai)
 [![Updated twice a week](https://img.shields.io/github/last-commit/YusufStar/awesome-ai?style=flat-square&label=updated)](CHANGELOG.md)
 [![Stars](https://img.shields.io/github/stars/YusufStar/awesome-ai?style=flat-square&color=f59e0b)](https://github.com/YusufStar/awesome-ai)
@@ -16,7 +16,7 @@
 
 [🌐 **Browse the website**](https://awesome-ai.yusufstar.com) · [🔌 Connect your AI](#-use-this-list-from-your-ai) · [📰 Changelog](CHANGELOG.md) · [🤝 Contribute](CONTRIBUTING.md) · [💖 Sponsor](https://github.com/sponsors/YusufStar)
 
-<sub>Last updated: 2026-12-21 · Every link checked by hand and by a weekly link checker.</sub>
+<sub>Last updated: 2026-12-24 · Every link checked by hand and by a weekly link checker.</sub>
 
 </div>
 
@@ -111,8 +111,8 @@ The server is read-only: it returns commands, and your agent shows them to you b
 | 🔎 | [Search & Research](#search--research) | 7 |
 | ✍️ | [Writing & Productivity](#writing--productivity) | 9 |
 | 🧑‍💻 | [Coding Agents & IDEs](#coding-agents--ides) | 25 |
-| 🔌 | [MCP Servers](#mcp-servers) | 171 |
-| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 97 |
+| 🔌 | [MCP Servers](#mcp-servers) | 175 |
+| 🧩 | [Agent Skills & Plugins](#agent-skills--plugins) | 104 |
 | 🤖 | [Agent Frameworks](#agent-frameworks) | 15 |
 | 🧠 | [Open Models & Local AI](#open-models--local-ai) | 19 |
 | 🛠️ | [LLM Developer Tools](#llm-developer-tools) | 20 |
@@ -323,6 +323,8 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - Codex: `codex mcp add browserless --url https://mcp.browserless.io/mcp`
 - [Social Fetch MCP](https://www.socialfetch.dev/docs/integrations/mcp) - Social Fetch's hosted server for public profiles, posts, comments, transcripts and search results from TikTok, Instagram, YouTube, X, Reddit, LinkedIn and other platforms. `Freemium`
   - Claude Code: `claude mcp add --transport http socialfetch https://api.socialfetch.dev/mcp`
+- [AgentQL MCP](https://github.com/tinyfish-io/agentql-mcp) - TinyFish's server that extracts structured data from a web page with AgentQL, given a URL and a description of the fields. `Freemium`
+  - npm: `npm install -g agentql-mcp`
 
 ### Developer Tools & Git
 
@@ -453,6 +455,9 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - Claude Code: `claude mcp add -s local -t stdio laravel-boost php artisan boost:mcp`
   - Codex: `codex mcp add laravel-boost -- php "artisan" "boost:mcp"`
 - [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) - The official WordPress package that exposes a site's registered abilities to AI agents as MCP tools, resources and prompts. `OSS`
+- [Snyk Studio MCP](https://github.com/snyk/studio-mcp) - Snyk's local server, part of the Snyk CLI, that lets agents run code, dependency, IaC, container, secret and SBOM scans and check package health. `Freemium`
+- [Bitrise MCP Server](https://github.com/bitrise-io/bitrise-mcp) - Bitrise's server for its mobile CI/CD API, covering apps, builds, artifacts and workspace members, available hosted with OAuth sign-in or as a local server. `OSS`
+  - Claude Code: `claude mcp add --transport http bitrise "https://mcp.bitrise.io/?toolset=all"`
 
 ### Databases & Data
 
@@ -699,6 +704,9 @@ Model Context Protocol servers that connect AI agents to browsers, code hosts, d
   - pip: `pip install mcp-contextforge-gateway`
 - [Docker MCP Gateway](https://github.com/docker/mcp-gateway) - Docker CLI plugin that runs MCP servers in isolated containers behind a single gateway. `OSS`
   - Docker: `docker mcp gateway run`
+- [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) - Official MCP extension, SDK and Agent Skills for building interactive UIs such as charts, forms and dashboards that render inline in Claude, ChatGPT, VS Code and other hosts. `OSS`
+  - Claude Code: `/plugin marketplace add modelcontextprotocol/ext-apps`
+  - Claude Code: `/plugin install mcp-apps@modelcontextprotocol-ext-apps`
 
 **[⬆ back to top](#-contents)**
 
@@ -863,6 +871,28 @@ Skill packs, plugins, subagents and rule files that teach coding agents new work
   - npx: `npx skills add astronomer/agents --skill '*'`
   - Claude Code: `claude plugin marketplace add astronomer/agents`
   - uvx: `uvx astro-airflow-mcp --transport stdio`
+- [Salesforce Skills](https://github.com/forcedotcom/sf-skills) - Salesforce's skills and plugins for building on the platform with agents, covering Agentforce, Apex, Flow, SOQL, Lightning Web Components, objects and permission sets. `OSS`
+  - npx: `npx skills add forcedotcom/sf-skills`
+- [AMD Skills](https://github.com/amd/skills) - AMD's Agent Skills for running and optimizing AI on its hardware, from local AI on Ryzen AI to ROCm debugging, Quark quantization, kernel profiling and LLM serving on Instinct GPUs. `OSS`
+  - npx: `npx skills add amd/skills`
+- [Dataverse Skills](https://github.com/microsoft/Dataverse-skills) - Microsoft's Agent Skills for building, querying and managing Dataverse and Dynamics 365 Finance and Operations environments through the Dataverse MCP server and CLIs. `OSS`
+  - npx: `npx skills add microsoft/Dataverse-skills -s "*"`
+  - Claude Code: `/plugin install dataverse@claude-plugins-official`
+  - Codex: `codex plugin add dataverse@openai-curated`
+- [Redis Agent Skills](https://github.com/redis/agent-skills) - Redis's Agent Skills for data structures, connections, search and vector similarity, semantic caching, clustering and security, plus Redis Iris agent memory and routing. `OSS`
+  - npx: `npx skills add redis/agent-skills`
+  - Claude Code: `/plugin install redis-development@claude-plugins-official`
+- [Qdrant Skills](https://github.com/qdrant/skills) - Qdrant's Agent Skills for engineering decisions in vector search, such as quantization, sharding, tenant isolation, hybrid search and model migration. `OSS`
+  - npx: `npx skills add qdrant/skills`
+  - Claude Code: `/plugin marketplace add qdrant/skills`
+  - Claude Code: `/plugin install qdrant@qdrant`
+- [Sanity Agent Toolkit](https://github.com/sanity-io/agent-toolkit) - Sanity's hosted MCP server, Agent Skills and plugins for working with Sanity projects, content modeling, SEO and experimentation. `OSS`
+  - Claude Code: `claude mcp add Sanity -t http https://mcp.sanity.io --scope user`
+  - Codex: `codex mcp add Sanity --url https://mcp.sanity.io`
+  - npx: `npx skills add sanity-io/agent-toolkit`
+- [Runway Dev Skills](https://github.com/runwayml/skills) - Runway's plugin of skills and an MCP server for building video, image and audio generation into apps with the Runway API, model routers, recipes and real-time avatars. `OSS`
+  - Claude Code: `claude plugin marketplace add runwayml/skills`
+  - Claude Code: `claude plugin install runway-api@runway-dev`
 
 ### Skill Managers & Directories
 
@@ -1008,54 +1038,4 @@ SDKs and frameworks for building your own agents, and agents that drive a browse
   - uv: `uv tool install crewai`
 - [Mastra](https://github.com/mastra-ai/mastra) - TypeScript framework for agents, workflows, RAG and evals. `OSS`
   - npm: `npm create mastra@latest`
-- [Pydantic AI](https://github.com/pydantic/pydantic-ai) - Type-safe Python agent framework from the Pydantic team. `OSS`
-  - pip: `pip install pydantic-ai`
-  - uv: `uv add pydantic-ai`
-- [Google ADK](https://github.com/google/adk-python) - Google's Agent Development Kit for building, evaluating and deploying agents in Python. `OSS`
-  - pip: `pip install google-adk`
-- [AI SDK](https://github.com/vercel/ai) - Vercel's TypeScript toolkit for LLM apps and agents with a unified provider API. `OSS`
-  - npm: `npm install ai`
-- [smolagents](https://github.com/huggingface/smolagents) - Hugging Face's minimal library for agents that think in code. `OSS`
-  - pip: `pip install "smolagents[toolkit]"`
-
-### Browser & Computer-Use Agents
-
-- [Comet](https://www.perplexity.ai/comet) - Perplexity's AI browser with a built-in assistant that summarizes pages, navigates sites and completes tasks. `Free`
-- [Claude in Chrome](https://claude.com/chrome) - Chrome extension that lets Claude read, click, type and fill forms in your signed-in browser. `Paid`
-- [Dia](https://www.diabrowser.com) - AI-first browser from The Browser Company that answers questions and works across your tabs; AI features need a paid plan after a 14-day trial. `Freemium`
-- [Browser Use](https://github.com/browser-use/browser-use) - Python library that lets LLM agents control a real browser to complete web tasks. `OSS`
-  - pip: `pip install 'browser-use==1.0.12'`
-  - uv: `uv add 'browser-use==1.0.12'`
-- [Stagehand](https://github.com/browserbase/stagehand) - Browserbase's SDK mixing code and natural-language actions for browser automation. `OSS`
-  - pnpm: `pnpm add @browserbasehq/stagehand 'zod@~4.4.3'`
-  - pip: `pip install stagehand`
-- [Claude Computer Use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) - Claude API tool for controlling a desktop through screenshots, mouse and keyboard. `Paid`
-
-**[⬆ back to top](#-contents)**
-
-## 🧠 <a name="open-models--local-ai"></a>Open Models & Local AI
-
-Open-weight models and the tools to run them on your own hardware.
-
-### Open-Weight Model Families
-
-- [Qwen](https://qwen.ai) - Alibaba's open-weight LLM and multimodal family, latest Qwen4 (Qwen4-35B-A3B, Dec 2026) and Qwen3.8 series. `OSS`
-  - Ollama: `ollama run qwen4`
-- [DeepSeek](https://www.deepseek.com) - Open-weight MoE reasoning and chat models, latest DeepSeek-V4.1-Flash and V4-Pro. `OSS`
-  - Ollama cloud: `ollama run deepseek-v4.1-flash:cloud`
-- [Mistral AI Models](https://mistral.ai/models) - French lab's open-weight models including Mistral Large 4 (1T MoE), Timestral and multimodal embeddings. `OSS`
-  - Ollama cloud: `ollama run mistral-large-4:cloud`
-- [Gemma](https://ai.google.dev/gemma) - Google's lightweight open models, latest Gemma 4 (E2B to 31B) plus MedGemma 2 and EmbeddingGemma 2 variants. `OSS`
-  - Ollama: `ollama run gemma4`
-- [gpt-oss](https://openai.com/open-models) - OpenAI's open-weight reasoning models gpt-oss-120b and gpt-oss-20b. `OSS`
-  - Ollama: `ollama run gpt-oss`
-- [Llama](https://www.llama.com) - Meta's open-weight model family, latest Llama 4 Scout and Maverick (no new Llama weights since 2025-04). `Free`
-  - Ollama: `ollama run llama4`
-- [Kimi](https://huggingface.co/moonshotai) - Moonshot AI's open-weight agentic MoE models, latest Kimi K3.1 Pro. `OSS`
-  - Ollama cloud: `ollama run kimi-k3.1-pro:cloud`
-- [GLM](https://huggingface.co/zai-org) - Z.ai's open-weight GLM models for coding and agents, latest GLM-5.3. `OSS`
-  - Ollama cloud: `ollama run glm-5.3:cloud`
-
-### Local Inference & Serving
-
-- [Ollama](https://ollama.com) - Command-line tool and local server for downloading and running op
+- [Pydantic AI](https:/

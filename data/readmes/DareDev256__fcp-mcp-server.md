@@ -118,6 +118,25 @@ words landed early, by 0.6 s ten minutes into a clip. They land on the frame now
 you used them at those rates. And a clip whose sound you detached in Final Cut Pro 13 was black and silent in previews
 and missing from exports; both halves are read now. Details in [CHANGELOG.md](CHANGELOG.md).
 
+## New in 0.51.0
+
+**Multicam, synchronized and title clips stay in line.** Editing a storyline that holds one used to leave it behind while
+the clips after it moved. Now everything shifts together, and beat markers land on any clip. If you cut one of those with
+an earlier version, check it for overlaps. Details in [CHANGELOG.md](CHANGELOG.md).
+
+## New in 0.50.0
+
+**Disconnected clips stay put.** Final Cut Pro 13 can disconnect a clip from the storyline so it holds its place in time.
+Every editing tool here now respects that, and names what it kept. Splitting a clip or cutting silence also no longer
+repeats the B-roll connected to it. Details in [CHANGELOG.md](CHANGELOG.md).
+
+## New in 0.49.0
+
+**Snapping cuts to beats keeps your timeline whole.** `mark.snap_to_beats` now rolls each storyline cut: one clip gains
+the frames the other gives up, sound included, so nothing after it moves and the length stays the same. A cut it cannot
+roll exactly is left alone and named. By [@lukeye1215](https://github.com/lukeye1215). This changes the tool's output;
+details in [CHANGELOG.md](CHANGELOG.md).
+
 ## New in 0.45.0
 
 **Ask for the project you have open.** `watch.fetch_open_project` presses `File > Export XML` for you, saves the file
@@ -392,7 +411,7 @@ curve actions, imported into Final Cut Pro 12.4 without warnings. See
 |-----------|--------------------|
 | FCPXML format | reads v1.8 – v1.14, and 1.15 in part (below) · writes v1.13 (modified files keep their source version) |
 | Final Cut Pro | **for Mac** 10.4+ through 12.4. 13.0 (2026-11-18, FCPXML 1.15): one export, edit and import round trip passed on a generated test clip (a marker and a speed change, 2026-12-03). From 0.37.2 a new speed keeps a retimed clip's frame sampling; in the one `vsa-motion-blur` test Final Cut changed it to `nearest-neighbor` on import. Captions, retake cuts and a J-cut opened in 13.0.1 (2026-12-23). Camera footage is not yet checked · flat `.fcpxml` and `.fcpxmld` bundles (sidecars preserved). Final Cut Pro for iPad has no documented FCPXML import or export, so it is not supported |
-| Python | 3.10, 3.11, 3.12 |
+| Python | 3.10 to 3.15 |
 | MCP protocol | Spec versions are dates; the installed `mcp` SDK negotiates one. `mcp` 1.28.1 speaks up to 2025-11-25 and `mcp` 2.3.0 up to 2026-07-28, the current spec (checked 2026-11-12). Tasks, elicitation by `InputRequiredResult` and skills over MCP need 2026-07-28, so `mcp` 2.x; on 1.x elicitation still works over `elicitation/create` |
 | `mcp` SDK | 1.21.1 through 2.x — both the decorator API and the `add_request_handler` API that replaced it. CI tests the declared floor and 2.x on every push |
 | **Export targets** | |
@@ -494,7 +513,7 @@ Want to try builds before they ship? Say so in the email — pre-release wheels 
 
 ## Status & Contributing
 
-**Actively maintained** — live-verified against FCP 12.2, with external contributions already merged and credited: [@mikegrant25](https://github.com/mikegrant25) (sandbox security fix, #6), [@RossKeddy](https://github.com/RossKeddy) (reported the `preview_render` output-path bypass, [GHSA-wcpc-pq5j-rgff](https://github.com/DareDev256/fcp-mcp-server/security/advisories/GHSA-wcpc-pq5j-rgff), fixed in 0.36.1), [@jardelapp](https://github.com/jardelapp) (audio duration probing, #7), [@ICeZer0](https://github.com/ICeZer0) (audio enhancements, media replacement and marker editing, #62), [@Bouliw](https://github.com/Bouliw) (Final Cut Pro Trial support, #56), [@AyushPaul26](https://github.com/AyushPaul26) (the 59.94p contact-sheet test, #81), and Marty Hou, documentary editor, who reported the v0.19.2–0.21.0 packaging failure by email. The diagnosis he forwarded was produced with Claude on his own machine, checked against the published artifacts rather than from memory, and held on every point — his words, recorded here the way he asked for them.
+**Actively maintained** — live-verified against FCP 12.2, with external contributions already merged and credited: [@mikegrant25](https://github.com/mikegrant25) (sandbox security fix, #6), [@RossKeddy](https://github.com/RossKeddy) (reported the `preview_render` output-path bypass, [GHSA-wcpc-pq5j-rgff](https://github.com/DareDev256/fcp-mcp-server/security/advisories/GHSA-wcpc-pq5j-rgff), fixed in 0.36.1), [@jardelapp](https://github.com/jardelapp) (audio duration probing, #7), [@ICeZer0](https://github.com/ICeZer0) (audio enhancements, media replacement and marker editing, #62), [@Bouliw](https://github.com/Bouliw) (Final Cut Pro Trial support, #56), [@AyushPaul26](https://github.com/AyushPaul26) (the 59.94p contact-sheet test, #81), [@lukeye1215](https://github.com/lukeye1215) (beat snapping as roll edits, #93), and Marty Hou, documentary editor, who reported the v0.19.2–0.21.0 packaging failure by email. The diagnosis he forwarded was produced with Claude on his own machine, checked against the published artifacts rather than from memory, and held on every point — his words, recorded here the way he asked for them.
 
 PRs welcome. If you're a video editor who codes (or a coder who edits), let's build this together.
 

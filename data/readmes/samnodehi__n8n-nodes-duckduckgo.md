@@ -45,7 +45,7 @@ An n8n community node for DuckDuckGo search. Search the web, find images, discov
 ## 🤔 Why this node?
 
 - **No API key or paid search API required** — uses DuckDuckGo's public search endpoints directly
-- **Works as an n8n AI Agent tool** — attach it to any Agent node; no extra setup needed
+- **Works as an n8n AI Agent tool** — attach it to any Agent node and let the model fill the query ([setup](#-ai-agent-usage))
 - **Four search types in one node** — Web, Image, News, and Video from a single, consistent interface
 - **Clean JSON output designed for automation** — predictable field names, no noise, easy to wire into downstream nodes
 - **A short result set says why** — if the node returns fewer results than you asked for because something stopped it, it warns on the canvas with how many it asked for, how many it got and why, rather than handing back a quietly short list. **Web, News and Video fetch further pages** when you ask for more than the first page holds (in tests, 10–15 results a page for Web and 26–30 for News), following DuckDuckGo's own next-page pointer, dropping results DuckDuckGo repeats across pages, and stopping at five pages to spare your IP's rate limit
@@ -56,6 +56,8 @@ An n8n community node for DuckDuckGo search. Search the web, find images, discov
 ## 📦 Installation
 
 This is a self-hosted n8n node: n8n Cloud does not run community nodes that n8n has not verified. On n8n 3, [set one variable first](#n8n-3-allow-unverified-community-nodes).
+
+**Installing from the n8n interface needs n8n 1.93.0 or later.** On an older version, [see below](#n8n-before-1930).
 
 ### Via n8n Interface (recommended)
 
@@ -79,6 +81,24 @@ n8n's [v3 breaking changes](https://docs.n8n.io/changelog/v30-breaking-changes) 
 ```bash
 npm install n8n-nodes-duckduckgo-search
 ```
+
+### n8n before 1.93.0
+
+We installed version 32.22.1 in a selection of n8n's own Docker images between 1.80.0 and 3.7.4, and ran it there:
+
+| n8n | Result |
+|---|---|
+| 1.93.0 and later | Installs from the n8n interface and runs |
+| 1.85 to 1.92 | The interface answers "Package could not be installed"; the command below works |
+| 1.84 and earlier | Does not load, because these versions lack a part of n8n that the node uses |
+
+Updating n8n is the better way. If you have to stay on 1.85 to 1.92, run this where n8n runs (in a container, as its `node` user), then restart n8n:
+
+```bash
+mkdir -p ~/.n8n/nodes && cd ~/.n8n/nodes && npm install --legacy-peer-deps n8n-nodes-duckduckgo-search
+```
+
+Those versions let npm fetch the newest `n8n-workflow` along with the node, and that one does not build there. The option leaves it out; n8n supplies its own copy.
 
 ---
 
@@ -106,13 +126,17 @@ Searches DuckDuckGo and returns organic web results.
 | `maxResults` | number | 10 | How many results to ask for (1–100). An upper bound, not a promise — DuckDuckGo may simply have fewer. Up to 10 is one request. Above 10, further result pages are requested if the first holds too few, at most five in all, with a pause of one to two seconds before each; a page has held 10–15 results, so five pages are not expected to reach 100, and the node warns when it stops there |
 | `safeSearch` | options | Strict | `Strict`, `Moderate`, or `Off` |
 | `region` | string | wt-wt | Locale code (e.g. `de-de`, `fr-fr`) |
-| `timeFilter` | string | (all time) | **Time Period** in the editor: asks DuckDuckGo to limit the results to pages from `d` (past day), `w` (past week), `m` (past month) or `y` (past year); empty is all time and sends no limit. Pages without a date can be left out too, so the list may be shorter. Unlike News Search, whose Time Period defaults to the past week, Web Search without the option is not limited. Any other value is an error, not an unfiltered search |
-| `useSearchOperators` | boolean | false | Enable advanced operator parsing |
-| `searchOperators` | string | — | Operator string appended to query |
+| `timeFilter` | string | (all time) | **Time Period** in the editor: asks DuckDuckGo to limit the results to pages from `d` (past day), `w` (past week), `m` (past month), `y` (past year), or `custom` (between `dateFrom` and `dateTo`); empty is all time and sends no limit. Pages without a date can be left out too, so the list may be shorter. Unlike News Search, whose Time Period defaults to the past week, Web Search without the option is not limited. Any other value is an error, not an unfiltered search |
+| `dateFrom` | string | — | **From Date**, first day of the range when `timeFilter` is `custom`, for example `2026-01-31`. Required then; ignored otherwise. Of a date with a time only the day counts, as it is written |
+| `dateTo` | string | (today, UTC) | **To Date**, last day of the range when `timeFilter` is `custom`. A date that does not exist, or a From Date after the To Date, is an error |
+| `useSearchOperators` | boolean | false | Shows the Search Operators fields in the editor. Fields that are already filled in are used even when it is off. An invalid value, such as an unsupported File Type, is an error when it is on; when it is off, the search is sent without any of the operators |
+| `searchOperators` | object | — | Operators added to the query, one field each (see [Search Operators](#-search-operators)). Text such as `site:arxiv.org filetype:pdf`, given by an expression, is added as it is |
 | `fetchPageContent` | boolean | false | Fetch each result's page and extract its main text (opt-in; see [Page Content Extraction](#-page-content-extraction)) |
 | `pageContentMaxResults` | number | 3 | How many top results to fetch content for (when enabled) |
 | `pageContentMaxLength` | number | 2000 | Truncate extracted text to N characters (0 = no limit) |
 | `pageContentTimeout` | number | 8000 | Time allowed for each page's whole download, in ms |
+| `pageContentFormat` | string | text | **Output Format** of `pageContent`: `text` or `markdown` (see [Markdown output](#markdown-output)) |
+| `includePageMetadata` | boolean | false | Also return what each fetched page says about itself, such as `pageTitle`, `pageModified` and `pageLanguage` (see [Page Content Extraction](#-page-content-extraction)) |
 
 **Example:**
 
@@ -220,6 +244,8 @@ Searches DuckDuckGo news results.
 | `pageContentMaxResults` | number | 3 | How many top results to fetch content for (when enabled) |
 | `pageContentMaxLength` | number | 2000 | Truncate extracted text to N characters (0 = no limit) |
 | `pageContentTimeout` | number | 8000 | Time allowed for each page's whole download, in ms |
+| `pageContentFormat` | string | text | **Output Format** of `pageContent`: `text` or `markdown` (see [Markdown output](#markdown-output)) |
+| `includePageMetadata` | boolean | false | Also return what each fetched page says about itself, such as `pageTitle`, `pageModified` and `pageLanguage` (see [Page Content Extraction](#-page-content-extraction)) |
 
 **Example:**
 
@@ -324,12 +350,15 @@ Fetches **any URL** (not a search) and extracts its main readable text — usefu
 | `url` | string | required | The page URL to fetch and extract |
 | `pageContentMaxLength` | number | 2000 | Truncate extracted text to N characters (0 = no limit) |
 | `pageContentTimeout` | number | 8000 | Time allowed for the whole download, in ms |
-| `includePageMetadata` | boolean | false | Also return title/author/published/excerpt/siteName when the page is an article |
+| `includePageMetadata` | boolean | false | Also return what the page says about itself: `title`, `author`, `published`, `modified`, `excerpt`, `siteName` and `language`, each only if the page has it. Dates are given as the page writes them |
+| `pageContentFormat` | string | text | **Output Format**: `text` for the words only, or `markdown` to keep headings, lists, tables, code blocks and links (made absolute; pictures are left out). See [Markdown output](#markdown-output) |
 | `pageContentStart` | number | 0 | **Start Character** in the editor: where in the extracted text to begin, to read a long page in pieces |
 
-**Reading a long page in pieces.** When text is left out because of `pageContentMaxLength`, the output has `pageContentNextStart` (give it as `pageContentStart` to get the next piece) and `pageContentLength` (characters in the extracted text; for a page over 2 MB, of the part that was read). A piece with neither `pageContentNextStart` nor `error` is the last one. A piece that is not the last ends with `…`, which is not part of the page, and is normally cut between words: to join pieces, remove the `…` and put a space between them (line breaks at the joins are not kept). Each piece downloads and extracts the page again, so a page that changes between two calls can shift the pieces (a different `pageContentLength` is the sign), and very small pieces mean many downloads; where the whole page fits your model, raising `pageContentMaxLength` or setting it to `0` is simpler. An AI Agent can choose the start itself if Start Character holds `{{ $fromAI('start_character', 'Where to continue reading a long page; 0 for the beginning', 'number', 0) }}`. A start past the end gives an empty `content` and an `error` that names the length.
+**Reading a long page in pieces.** When text is left out because of `pageContentMaxLength`, the output has `pageContentNextStart` (give it as `pageContentStart` to get the next piece) and `pageContentLength` (characters in the extracted text; for a page over 2 MB, of the part that was read). A piece with neither `pageContentNextStart` nor `error` is the last one. A piece that is not the last ends with `…`, which is not part of the page, and is normally cut between words: to join pieces, remove the `…` and put a space between them (line breaks at the joins are not kept; for a text file and for Markdown output, see below, put nothing between them). Each piece downloads and extracts the page again, so a page that changes between two calls can shift the pieces (a different `pageContentLength` is the sign), and very small pieces mean many downloads; where the whole page fits your model, raising `pageContentMaxLength` or setting it to `0` is simpler. An AI Agent can choose the start itself if Start Character holds `{{ $fromAI('start_character', 'Where to continue reading a long page; 0 for the beginning', 'number', 0) }}`. A start past the end gives an empty `content` and an `error` that names the length.
 
 The node reads at most the first 2 MB of a page's HTML. A longer page is read up to there - where the article text normally starts - and the result has `pageContentTruncated: true`. If those 2 MB hold no readable text, `content` is empty and the `error` field says `No readable text in the first 2 MB of the page`.
+
+**What can be read.** Web pages, and files that are text as they are: plain text, Markdown, CSV, JSON, YAML, XML and feeds. A text file is returned unchanged, with its spaces and line breaks, so the pieces of a long one put together without the `…` are the file. Everything else, such as a PDF or an image, gives `Unsupported content type: …`. The encoding is taken from the page (byte order mark, `Content-Type` header, declaration in the document), so pages in Windows-1251, Shift_JIS, GBK and the like are read correctly; UTF-8 is assumed when nothing is declared.
 
 **Sample output:**
 
@@ -370,9 +399,15 @@ Returns DuckDuckGo's **Instant Answer** for a query — a direct answer, a Wikip
     { "text": "…", "url": "https://duckduckgo.com/…" }
   ],
   "type": "A",
+  "entity": "company",
+  "infobox": [
+    { "label": "Founded", "value": "September 25, 2008" }
+  ],
   "sourceType": "instantAnswer"
 }
 ```
+
+`infobox` holds the facts from the box beside the answer, `entity` the kind of thing it is about, and `officialWebsite` the subject's own site. Each is present only when DuckDuckGo sends it; identifiers for other sites (Twitter, IMDb and so on) are left out of `infobox`.
 
 > **Note:** Instant Answers exist only for some queries (entities, definitions, calculations). For general queries the fields may be empty — use Web Search instead.
 
@@ -447,11 +482,11 @@ This uses DuckDuckGo's suggestion endpoint, which needs no VQD token and returns
 
 | Operation | Extra parameters |
 |-----------|-----------------|
-| Web Search | `useSearchOperators`, `searchOperators`, `timeFilter` (`d`, `w`, `m`, `y`), `fetchPageContent` (+ `pageContentMaxResults`, `pageContentMaxLength`, `pageContentTimeout`) |
-| News Search | `timePeriod` (`d`, `w`, `m`, `y`), `fetchPageContent` (+ `pageContentMaxResults`, `pageContentMaxLength`, `pageContentTimeout`) |
+| Web Search | `useSearchOperators`, `searchOperators`, `timeFilter` (`d`, `w`, `m`, `y`, or `custom` with `dateFrom` and `dateTo`), `fetchPageContent` (+ `pageContentMaxResults`, `pageContentMaxLength`, `pageContentTimeout`, `pageContentFormat`) |
+| News Search | `timePeriod` (`d`, `w`, `m`, `y`), `fetchPageContent` (+ `pageContentMaxResults`, `pageContentMaxLength`, `pageContentTimeout`, `pageContentFormat`) |
 | Image Search | `timeFilter` (`Day`, `Week`, `Month`, `Year`), `sizeFilter`, `colorFilter`, `typeFilter`, `layoutFilter`, `licenseFilter` (values in [Image Search](#image-search)) |
 | Video Search | `timeFilter` (`d`, `w`, `m`), `durationFilter` (`short`, `medium`, `long`) |
-| Extract Page Content | `url`, `pageContentMaxLength`, `pageContentTimeout`, `includePageMetadata`, `pageContentStart` |
+| Extract Page Content | `url`, `pageContentMaxLength`, `pageContentTimeout`, `pageContentFormat`, `includePageMetadata`, `pageContentStart` |
 | Instant Answer | `instantAnswerQuery` |
 
 ### Cache Settings
@@ -483,7 +518,7 @@ Cache is in-memory only and is not shared across n8n worker processes or restart
 | `pageContent` | string | Extracted main text of the result page (only when **Fetch Page Content** is enabled; empty for results beyond the fetched top-N) |
 | `pageContentTruncated` | boolean | Present and `true` when `pageContent` was cut to `pageContentMaxLength`, or the page was longer than 2 MB and only its first 2 MB were read |
 | `pageContentError` | string | Present only when the page could not be fetched/parsed (e.g. `HTTP 403`, `Timed out after 8000ms`, `Page took too long to process (over 10 s)`, `Unsupported content encoding: compress`) |
-| `pageTitle` / `pageAuthor` / `pagePublished` / `pageExcerpt` / `pageSiteName` | string | Page metadata — present only when **Include Page Metadata** is enabled and the page is an article |
+| `pageTitle` / `pageAuthor` / `pagePublished` / `pageModified` / `pageExcerpt` / `pageSiteName` / `pageLanguage` | string | Page metadata — present only when **Include Page Metadata** is enabled and the page declares the value |
 
 ### Image Search
 
@@ -517,7 +552,7 @@ When an Image Search with filters finds nothing, the single output item also has
 | `pageContent` | string | Extracted main text of the article page (only when **Fetch Page Content** is enabled; empty for results beyond the fetched top-N) |
 | `pageContentTruncated` | boolean | Present and `true` when `pageContent` was cut to `pageContentMaxLength`, or the page was longer than 2 MB and only its first 2 MB were read |
 | `pageContentError` | string | Present only when the page could not be fetched/parsed |
-| `pageTitle` / `pageAuthor` / `pagePublished` / `pageExcerpt` / `pageSiteName` | string | Page metadata — present only when **Include Page Metadata** is enabled and the page is an article |
+| `pageTitle` / `pageAuthor` / `pagePublished` / `pageModified` / `pageExcerpt` / `pageSiteName` / `pageLanguage` | string | Page metadata — present only when **Include Page Metadata** is enabled and the page declares the value |
 
 ### Video Search
 
@@ -745,21 +780,27 @@ This node supports `usableAsTool: true`, making it available as a tool inside n8
 
 1. Create an **AI Agent** node in your workflow
 2. Add **DuckDuckGo Search** as a connected tool
-3. Configure the default operation and parameters
-4. The agent will invoke the tool autonomously when a search is needed
+3. Choose the operation
+4. **Let the model fill the query:** on the query field (for Extract Page Content, the URL field) click the button *Let the model define this parameter*, or enter this expression. Without it the tool has no input for the model, and every call fails with "Query is required" or searches for the same fixed text
+
+   ```
+   {{ $fromAI('query', 'What to search for', 'string') }}
+   ```
+
+5. The agent calls the tool when it needs a search
 
 **Notes for AI Agent use:**
 
 - Output fields are consistent and predictable, suitable for LLM processing
 - `isFallback: true` on news/video results signals lower-confidence data to downstream logic
 - Specific error messages (VQD missing, 403, parser failure) help agents self-diagnose
-- Some older n8n versions may require the environment variable `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true` to expose community nodes as agent tools
+- Other text and number fields can be left to the model in the same way, for example **Start Character** to read a long page in pieces
 
 ---
 
 ## 🔍 Search Operators
 
-Advanced query operators are supported for **Web Search** only. Enable `useSearchOperators` and the operator string is appended to the query before being sent to DuckDuckGo.
+Advanced query operators are supported for **Web Search** only. Turn on **Use Search Operators**, add the fields you need, and they are added to the query before it is sent to DuckDuckGo. You can also type operators in the query itself.
 
 | Operator | Example | Effect |
 |----------|---------|--------|
@@ -768,8 +809,12 @@ Advanced query operators are supported for **Web Search** only. Enable `useSearc
 | `intitle:` | `intitle:"machine learning"` | Match in page titles |
 | `inurl:` | `inurl:tutorial` | Match in page URLs |
 | `"exact phrase"` | `"transformer architecture"` | Exact phrase match |
-| `-exclude` | `python -snake` | Exclude a term |
-| `OR` | `cat OR dog` | Either term |
+| `-exclude` | `python -snake` | Exclude a term. **Exclude Words** takes several, separated by commas |
+| `-site:` | `python -site:pinterest.com` | Exclude a site; in **Exclude Words**, write `site:pinterest.com` |
+
+These are the operators [DuckDuckGo documents](https://duckduckgo.com/duckduckgo-help-pages/results/syntax/). It says itself that they do not always work fully, and that related results can appear when nothing matches, so check the results if your workflow depends on them.
+
+The node also offers **OR Terms** (`cat OR dog`, which worked when we tried it), In Body, Related, Cache, Define, All In Title, All In URL, All In Text, Location and Language Code. DuckDuckGo does not document these, so they may have no effect or stop working. For a country use the **Region** option instead.
 
 **Example:**
 
@@ -779,7 +824,10 @@ Advanced query operators are supported for **Web Search** only. Enable `useSearc
   "query": "machine learning",
   "webSearchOptions": {
     "useSearchOperators": true,
-    "searchOperators": "site:arxiv.org filetype:pdf"
+    "searchOperators": {
+      "site": "arxiv.org",
+      "filetype": "pdf"
+    }
   }
 }
 ```
@@ -801,10 +849,12 @@ Pass a DuckDuckGo locale code as the `region` parameter. The node does not apply
 | Japan | `jp-jp` |
 | Brazil (Portuguese) | `br-pt` |
 | China | `cn-zh` |
+| Turkey | `tr-tr` |
+| Ukraine | `ua-uk` |
 | Russia | `ru-ru` |
 | Netherlands | `nl-nl` |
 
-Many locale codes are supported. Use `wt-wt` for no regional bias. Region codes follow the DuckDuckGo `kl` parameter format.
+The Region list in the editor holds every region of DuckDuckGo's own menu. Use `wt-wt` for no regional bias. Region codes follow the DuckDuckGo `kl` parameter format; a code that is not in the list can be given with an expression.
 
 ---
 
@@ -886,7 +936,7 @@ DuckDuckGo answered the request with HTTP 429 or 403 (see [Rate limit and refusa
 
 The node has no proxy option. Its search requests are made with axios, which reads the standard proxy environment variables of the n8n process, so a proxy is set where n8n starts (for example `-e HTTPS_PROXY=http://proxy.example:3128` for a container) and applies to every node of that n8n, not to this one alone. A proxy changes the IP address DuckDuckGo sees, which is the address a [bot-detection block](#bot-detection-challenge-rate-limiting) is tied to; a proxy that many people share is blocked sooner, not later.
 
-What was checked (a local test against a loopback HTTP proxy, with axios 1.20.0 and again with 1.22.0, the oldest version the package now accepts; no request reached DuckDuckGo):
+What was checked (a local test against a loopback HTTP proxy, with axios 1.20.0, 1.22.0 and the 1.23.0 that is part of the package; no request reached DuckDuckGo):
 
 | Environment | Request to an `https://` address |
 |---|---|
@@ -905,6 +955,10 @@ DuckDuckGo may have changed its HTML page structure. This means the node's resul
 ### News/video results marked `isFallback: true`
 
 The primary search path failed and the fallback HTML path was used. Results are real but may have less metadata (e.g. no relative time or thumbnail). If high-quality metadata is critical, retry or filter on `isFallback: false`.
+
+### Updating the node fails with "The specified package could not be loaded"
+
+Updating to 32.22.1 inside a running n8n failed from most earlier versions. Update to 32.22.2 or later instead. If the node disappeared after the failed update, uninstall it if it is still listed, restart n8n to be safe, and install it again.
 
 ### Configuration errors
 
@@ -926,17 +980,22 @@ To get **more text**, enable **Fetch Page Content** (available on **Web Search**
 | `pageContentMaxResults` | `3` | Fetch content for the top N results only (controls speed) |
 | `pageContentMaxLength` | `2000` | Truncate each `pageContent` to N characters (`0` = no limit) |
 | `pageContentTimeout` | `8000` | Time allowed for each page's whole download - connecting, redirects and body - in milliseconds |
-| `includePageMetadata` | `false` | Also add `pageTitle` / `pageAuthor` / `pagePublished` / `pageExcerpt` / `pageSiteName` (when the page is an article) |
+| `pageContentFormat` | `text` | `text`, or `markdown` to keep headings, lists, tables, code and links (see [Markdown output](#markdown-output)) |
+| `includePageMetadata` | `false` | Also add what the page says about itself: `pageTitle`, `pageAuthor`, `pagePublished`, `pageModified`, `pageExcerpt`, `pageSiteName`, `pageLanguage` (each only if the page has it) |
 
 **How it works:** extraction is three-tiered — (1) [Mozilla Readability](https://github.com/mozilla/readability) over a lightweight [linkedom](https://github.com/WebReflection/linkedom) DOM pulls the main article text and drops nav/boilerplate; (2) when Readability finds no article, a DOM heuristic removes boilerplate and high link-density blocks (menus not wrapped in `<nav>`); (3) if DOM parsing fails, a dependency-free regex heuristic is the last resort. The result feeds clean text to downstream nodes or AI agents.
 
 Extraction runs in a worker thread, one page at a time, with a 10-second limit per page that is separate from `pageContentTimeout`. Some HTML is slow to parse on purpose or by accident - Readability takes seconds to minutes on a few kilobytes of deeply nested elements, and the regex fallback is quadratic on an unclosed `<script>` flood - so a page that runs over gets `Page took too long to process (over 10 s)` instead of freezing n8n. The worker's heap is capped at 512 MB; a page that runs out of it gets `Page needs too much memory to process`. Other failures inside the worker read `Page could not be processed: …`. If the worker script cannot be loaded at all, extraction runs on the main thread, without the limit, as it did before.
 
+#### Markdown output
+
+With `pageContentFormat: "markdown"` the text comes from the same part of the page, but its structure stays visible: a price table is still a table, a code block keeps its line breaks and language, and links have full addresses that an AI Agent can follow. It costs characters: a page with many links can become much longer, so a limit such as `pageContentMaxLength: 2000` covers less of the page than in plain text. Text files, Markdown files among them, are returned as they are in both formats. A page nested too deeply to convert comes back as plain text.
+
 **Important caveats:**
 
 - ⚠️ **Privacy:** when enabled, the node makes HTTP requests to the **third-party result sites** — not only to DuckDuckGo. It is off by default precisely to preserve the DuckDuckGo-only guarantee.
 - **Speed:** each fetched result is one extra HTTP request. Keep `pageContentMaxResults` small (default 3) for fast workflows.
-- **Resilience:** a page that times out, blocks bots, takes too long to parse, or returns non-HTML does not fail the search — that result gets an empty `pageContent` and a `pageContentError` instead.
+- **Resilience:** a page that times out, blocks bots, takes too long to parse, or is neither a web page nor a text file does not fail the search — that result gets an empty `pageContent` and a `pageContentError` instead.
 - **JavaScript-rendered sites:** pages that render content client-side return little text from a raw fetch. Extracting those needs a headless browser, which is out of scope for this node.
 - **Quality:** Readability handles most article pages cleanly; sites it cannot parse fall back to a DOM/heuristic path that may keep a little navigation text. Page metadata (especially `pageAuthor`) is also extracted heuristically and may occasionally be imprecise. For the highest-quality extraction or summarisation, pipe `pageContent` into a downstream LLM node in your workflow.
 
@@ -1049,7 +1108,7 @@ This is an open-source project. Contributions are welcome:
 
 ## 📄 License
 
-MIT License — see the [LICENSE](LICENSE.md) file for details.
+MIT License — see the [LICENSE](LICENSE.md) file for details. The libraries inside the package keep their own licences, listed in `dist/THIRD_PARTY_LICENSES.txt` of the installed package.
 
 ---
 

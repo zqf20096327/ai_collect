@@ -2,7 +2,7 @@
 
 *Run MLX models visually — no terminal, no Python, no command-line flags.*
 
-[![Platform](https://img.shields.io/badge/platform-macOS%2014.0+-blue)](https://developer.apple.com/macos/)
+[![Platform](https://img.shields.io/badge/platform-macOS%2015.0+-blue)](https://developer.apple.com/macos/)
 [![Swift](https://img.shields.io/badge/Swift-6.3+-orange)](https://swift.org)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-required-333333)](https://developer.apple.com/macos/)
@@ -130,7 +130,7 @@ install in the catalog are the same models your workflows use — no separate se
 ### Updated MLX libraries
 
 - Moved to **mlx-swift 0.33.1**, **mlx-swift-lm 3.33.0**, **swift-transformers 1.4.0** and
-  **mlx-audio-swift 0.2.2**. Building from source now needs Swift 6.3 or later; the app still runs on macOS 14.
+  **mlx-audio-swift 0.2.2**. Building from source now needs Swift 6.3 or later; the app needs macOS 15 or later.
   [`RUNTIME_CHANGES.md`](RUNTIME_CHANGES.md) lists every package version.
 - Models can run slower in Debug builds with this mlx-swift version. Use the Release configuration to judge speed.
 
@@ -335,6 +335,12 @@ and says what happened. Served and in-flow models share one memory budget with r
 accounting, so a load can't be freed while something is still using it, and refusals name who
 holds the model.
 
+### Import a chat model you already have
+
+**Browse → Import…** takes a folder with an MLX chat model, such as one another app downloaded to your Hugging Face cache.
+MLXUI checks the folder first and says why if it can't use it, then copies the model into its own storage; your folder
+stays as it was. An imported model works in Chat and with the Local Server. It isn't available in AI Workflows yet.
+
 ### Local Server — let other apps on your Mac use your models
 
 Turn on **Serve** on any installed chat model's page and other apps on the same Mac can talk to
@@ -346,6 +352,7 @@ use work unchanged:
 | `/v1/chat/completions` · `/v1/models` · `/health` | OpenAI-compatible clients — Xcode's locally hosted provider, OpenCode, Continue, Python, plain `curl` |
 | `/v1/messages` (+ `/count_tokens`) | **Claude Code** (Anthropic Messages dialect) |
 | `/v1/responses` | **Codex** (OpenAI Responses dialect, including `previous_response_id`) |
+| `/mcp` | AI apps that use MCP tools: your served **workflows** |
 
 The **Connect your app** sheet gives a copy-paste setup block for every client, with plain facts
 about the model (usable context on this Mac, whether it can call tools). **Settings → Local
@@ -355,11 +362,16 @@ Server** has the on/off switch, the port, the served models, and a metadata-only
   runs them. Streaming, reasoning (`reasoning_content`, off unless the request asks) and
   `cached_tokens` usage work across the three dialects.
 - **Prompt cache.** Requests that share a prefix (a system prompt, a growing agent
-  conversation) only prefill the new tail. Snapshots live in RAM only, never on disk, and always
-  yield memory to model weights.
+  conversation) only prefill the new tail. Snapshots live in RAM and always yield memory to
+  model weights. An option, off by default, also saves the instructions and tool list an app sends
+  (never the conversation) to this Mac's disk, so its first reply after a restart starts sooner.
 - **No request can freeze your Mac.** Before prefill, a memory-admission check estimates what a
   request needs and either refuses it (`context_too_large_for_memory`), clamps the reply, or
   evicts other idle models first. A prompt past the model's window is a clean `400`.
+- **Workflows as tools (MCP).** Turn on **Serve** on a workflow and Claude Code, Codex and other MCP apps on this Mac can
+  run it: they send text and get text back. The text stands in for the workflow's input file in a temporary copy, so your
+  own files aren't touched. Workflows that use the internet, an online model, code, a person's answer, or anything other
+  than text can't be served, and the switch says why.
 - **Dedicated server mode.** Raise the memory budget, preload and pin every served model so
   the first request doesn't wait for a load. A new **Local Server screen** and Home status card
   show what is loaded, what is pinned and how requests are doing. Starting a flow or chat that
@@ -695,7 +707,7 @@ storage layout, and engine-to-model dispatch.
 
 ### Requirements
 
-- macOS 14.0 (Sonoma) or later
+- macOS 15.0 (Sequoia) or later
 - Apple Silicon (M1 or later)
 - Xcode with Swift 6.3 or later (tested with Xcode 27.3)
 
@@ -778,7 +790,7 @@ In short:
 ### Project conventions
 
 - SwiftUI + `async/await` — no Combine
-- `@Observable` macro for state (macOS 14.0 minimum)
+- `@Observable` macro for state
 - 4-space indent, PascalCase types, camelCase members
 - Keep changes scoped — one model type per PR
 - Build must stay green: open the project in Xcode and use Product → Build (⌘B)
@@ -848,9 +860,11 @@ In short:
 - [x] NuExtract3 document extraction (Run screen + Extract Structured row)
 - [x] Qwen3.5 0.8B Vision, VoxCPM2 4-bit and Inkling 2 Mini
 - [x] mlx-swift 0.33.1 / mlx-swift-lm 3.33.0 / mlx-audio-swift 0.2.2
+- [x] Import an MLX chat model from a folder (Chat and Local Server)
+- [x] Local Server: text workflows as MCP tools (`/mcp`)
 
 ### In progress
-- [ ] Local Server: MCP and served flows, then embeddings/audio endpoints and LAN access
+- [ ] Local Server: files and receipts for served workflows, then embeddings/audio endpoints and LAN access
 - [ ] Visual pipeline builder UI
 - [ ] Improved gated-model auth flow
 

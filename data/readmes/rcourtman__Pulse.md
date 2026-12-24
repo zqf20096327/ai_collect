@@ -23,6 +23,14 @@ alerts you when something needs attention.
   Try the <a href="https://demo.pulserelay.pro">live demo</a> (Proxmox, <a href="https://demo.pulserelay.pro/docker/overview">Docker</a>, Kubernetes, Alerts). No sign-up required.
 </p>
 
+## Who makes Pulse
+
+<img src="docs/images/richard-courtman.webp" alt="Richard Courtman, who makes Pulse" width="120" align="right" />
+
+I'm Richard Courtman. I started Pulse in early 2025 because I kept logging into the Proxmox web UI just to check resource usage. I run it on my own home lab, so I live with every decision I make about it.
+
+I set the direction, decide what reaches you, and answer for everything that ships. If something breaks, it's my problem to fix. Here's [how Pulse is built](docs/AI_TRANSPARENCY.md).
+
 ## Inside Pulse
 
 ### Built-in metric history
@@ -66,7 +74,7 @@ Multi-cluster health, degraded nodes, pods, deployments, storage, and events in 
 ![Kubernetes clusters and workloads](docs/images/pulse-kubernetes.webp)
 
 ### Optional AI & MCP
-[Pulse Patrol](docs/AI.md) checks everything Pulse monitors every few minutes and lists what needs you. It can do more with your own AI provider or a local model. [`pulse-mcp`](cmd/pulse-mcp/README.md#quick-start) lets Claude Code, Codex, or OpenCode [ask what changed overnight](docs/WHAT_HAPPENED_OVERNIGHT.md).
+With your own AI provider or a local model, [Pulse Patrol](docs/AI.md) checks everything Pulse monitors every few minutes and lists what needs you. [`pulse-mcp`](cmd/pulse-mcp/README.md#quick-start) lets Claude Code, Codex, or OpenCode [ask what changed overnight](docs/WHAT_HAPPENED_OVERNIGHT.md).
 
 ![Pulse Patrol attention inbox](docs/images/pulse-patrol.webp)
 
@@ -74,7 +82,7 @@ Multi-cluster health, degraded nodes, pods, deployments, storage, and events in 
 
 ## Install
 
-Single container or Linux service on port `7655` (swap the tag if a [newer release](https://github.com/rcourtman/Pulse/releases/latest) is out). Runs as one Go binary with built-in SQLite history (no external database): recommended baseline is 1-2 vCPU, 1 GiB RAM, and 4 GiB disk (~55 MiB idle RAM, ~200-250 MiB on a typical homelab, `amd64`/`arm64`, see [system requirements](docs/INSTALL.md#system-requirements)).
+Pulse runs as a single container or Linux service on port `7655`, with built-in SQLite history and no external database. Plan for 1-2 vCPU, 1 GiB RAM and 4 GiB disk. A typical homelab uses 200-250 MiB of RAM ([system requirements](docs/INSTALL.md#system-requirements)). If a [newer release](https://github.com/rcourtman/Pulse/releases/latest) is out, change the version in the commands below.
 
 ### Docker
 
@@ -111,7 +119,7 @@ volumes:
 
 ### Proxmox LXC or Linux
 
-Signed installer: downloads, verifies against the pinned `pulse-installer` key, then runs:
+Run this as root, on the Proxmox host to create a new LXC, or on the Linux server itself. It downloads the installer, checks its signature against the pinned `pulse-installer` key, and runs it only if the check passes:
 
 ```bash
 export PULSE_VERSION=v6.11.0
@@ -129,7 +137,14 @@ Also available: [Kubernetes with Helm](docs/KUBERNETES.md) · [Full install guid
 
 ### First run
 
-Open `http://<your-ip>:7655`, paste the one-time token from `docker exec pulse /app/pulse bootstrap-token` (Docker) or `sudo pulse bootstrap-token` (Linux), create your admin account, and add your first system under **Settings → Infrastructure**.
+1. Get the one-time setup token:
+   - Docker: `docker exec pulse /app/pulse bootstrap-token`
+   - Linux: `sudo pulse bootstrap-token`
+   - Proxmox LXC, on the Proxmox host: `pct exec <ctid> -- /usr/local/bin/pulse bootstrap-token`
+2. Open `http://<your-ip>:7655` (for an LXC, the container's address) and paste the token.
+3. Create your admin account and save the credentials, which Pulse shows only once.
+4. Add your first system under **Settings → Infrastructure**.
+5. In **Alerts**, set up a destination and select **Turn on delivery**. A new install sends no notifications until you do.
 
 ### Do you need an agent?
 

@@ -65,13 +65,13 @@ is public in [`backend-patches/`](backend-patches/):
 - **A faster 8-bit mode**: FLUX.2 Klein, Z-Image, MOSS-Image, Krea 2 and Anima run their big matrix products
   in INT8 on the 8 Gen 3, 8 Elite and 8 Elite Gen 5 (MOSS-Image at 8 steps, 1024x1024, Galaxy S25: 62 to 46 seconds; FLUX.2 Klein 9B, Z-Image and Krea 2 too).
   It is the default there; pick NPU in **Run on** for 16-bit.
-- **Drop-in fine-tunes**: a CivitAI DiT checkpoint imports as it is; int8, fp8, ConvRot and mxfp8 files, and 16-bit
-  MOSS-Image and Anima ones, become Q8_0 on the phone, and a self-made GGUF the engine cannot read is repaired on import.
+- **Drop-in fine-tunes**: a CivitAI DiT checkpoint imports as it is; int8, int8 ConvRot, fp8 and mxfp8 files, and 16-bit
+  MOSS-Image and Anima ones, become Q8_0 on the phone, INT4 ConvRot files become Q4_0, and a self-made GGUF the engine cannot read is repaired on import.
 - **LoRA, ControlNet and IP-Adapter chosen per render** on SD 1.5 and SDXL, on an NPU whose models are compiled
   ahead of time (the Swap models, converted with our [npuforge](https://github.com/AbrahamPaulJ/npuforge)).
 - **Diagnose a wrong picture**: it renders again with each part of the NPU moved to the CPU in turn, and the
   one that comes out right names the faulty part on your chip.
-- **A node graph for fingers**: a touch canvas, plugin nodes in JavaScript (QuickJS), and a scheduler that orders
+- **A node graph for fingers**: a touch canvas, and a scheduler that orders
   a graph with several checkpoints so each one loads once.
 
 ## What your phone needs
@@ -82,8 +82,8 @@ pick it, and the app shows which ones your phone can run.
 | chip | runs, among others |
 |---|---|
 | Snapdragon 888 and newer | SD 1.5 |
-| 8 Gen 1, 8+ Gen 1 | Anima and MOSS-Image on the NPU through HexAnima's kernels (being tested on these phones); FLUX.2 Klein 4B and NitroFusion 2 on the GPU |
-| 8 Gen 2, 8s Gen 3, 8s Gen 4 | Z-Image Turbo, NitroFusion 2, FLUX.2 Klein 4B and 9B, Anima Turbo, Iris (not on the 8s chips), MOSS-Image on the 8s chips (slower there than on an 8 Gen 3), Wan 2.2 video on the 8s chips (experimental) |
+| 8 Gen 1, 8+ Gen 1 | Anima, MOSS-Image and short Wan 2.2 Turbo clips on the NPU through HexAnima's kernels (being tested; Wan is experimental); FLUX.2 Klein 4B and NitroFusion 2 on the GPU |
+| 8 Gen 2, 8s Gen 3, 8s Gen 4 | Z-Image Turbo, NitroFusion 2, FLUX.2 Klein 4B and 9B, Anima Turbo, Iris (not on the 8s chips), MOSS-Image (slower than on an 8 Gen 3; experimental on the 8 Gen 2), Wan 2.2 video (experimental) |
 | 8 Gen 3 and newer | SDXL, Qwen Image 2.1, MOSS-Image, FLUX.3 Klein, Wan 2.2 video; Krea 2, Fibo 2.0 Edit and Dev, MiniMax H3 and MiniMax H3 Image with 12 GB of RAM |
 | 8 Elite and newer | all of the above, plus Ideogram 4 (12 GB), FLUX.1 dev and Fill, and Neodragon video |
 | 8 Elite Gen 6 | the DiT models, and since 1.6.424 SD 1.5, SDXL and the other NPU models too (not yet confirmed on one: please report) |
@@ -102,7 +102,7 @@ there. The DiT and video models run on [stable-diffusion.cpp](https://github.com
 with [happyyzy's Hexagon work](https://github.com/happyyzy/stable-diffusion.cpp), on ggml; Music on
 [acestep.cpp](https://github.com/ServeurpersoCom/acestep.cpp), [yue2.cpp](https://github.com/ServeurpersoCom/yue2.cpp) and [audio.cpp](https://github.com/0xShug0/audio.cpp). The Mr.J tab offers
 phone builds by [Mr.J](https://huggingface.co/Mr-J-369), the author of Fancy AI, whose GPU and upscaler patches
-the DiT engine carries too. On a Snapdragon 8 Gen 1 / 8+ Gen 1, Anima and MOSS-Image run on the NPU through
+the DiT engine carries too. On a Snapdragon 8 Gen 1 / 8+ Gen 1, Anima, MOSS-Image and Wan 2.2 Turbo run on the NPU through
 [HexAnima](https://github.com/ayanoby/hexanima) (ayanoby, MIT)'s own Hexagon kernels, built from source and downloaded
 by those phones only. The engine's INT8 and fused-operation speed work learned from [Pixfanthav](https://github.com/Pixfanthav)'s
 [Metheus](https://github.com/Pixfanthav/Kroma) and its engine [Kengine](https://github.com/Pixfanthav/Kengine): we studied its design and wrote our own code. Every engine, model

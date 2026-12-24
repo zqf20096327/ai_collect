@@ -163,16 +163,19 @@ gives what that changes at `pp512`.
 | Qwen3.5-9B | 9.0B | 927.5 | 9.7 | 39.9 (4.1x) | 56.3 (5.8x) |
 | Gemma-4-12B | 11.9B | 927.5 | 6.2 | 26.4 (4.2x) | 36.0 (5.8x) |
 | Phi-4 (14B) | 14.7B | 1028 | 5.4 | 25.7 (4.8x) | 34.8 (6.5x) |
+| Gemma-4-26B-A4B (MoE) | 25.2B | 927.5 | 17.4 | 33.1 (1.9x) | 32.4 (1.9x) |
 | Qwen3.6-27B (hybrid) | 27.3B | 927.5 | 2.6 | 12.0 (4.6x) | 13.0 (5.0x) |
 
 **Conditions:** RK3588, SPLL programmed, CPU governor `performance`, llama.cpp b11539, the default
 `-b` and `-ub`, `taskset 0xf0 -t 4`. The CPU column is [HW sweep 2026-11-29/30] and the NPU columns
-are [HW sweep 2026-11-30]. The CPU backend runs with llama.cpp's weight repack on, and the NPU
-backend with `--repack 0`.
+are [HW sweep 2026-11-30], and Gemma-4-26B-A4B's row is [HW sweep 2026-12-18]. The CPU backend runs
+with llama.cpp's weight repack on, and the NPU backend with `--repack 0`.
 
 The `auto` column is `ROCKET_QUANT_RESIDENT=auto`. It holds every weight
 of the models up to 9 B resident. Of Gemma-4-12B's weights it holds 93-94%, of Phi-4's 70-71% and of
-Qwen3.6-27B's 24%. [TUNING.md](TUNING.md#quantized-weights) gives the other settings.
+Qwen3.6-27B's 24%. On Gemma-4-26B-A4B it gains nothing: the [native-quant](#terms) expert copies
+are reserved first, and `auto` then holds 53-55% of the weights outside the experts.
+[TUNING.md](TUNING.md#quantized-weights) gives the other settings.
 
 ### RAM for prefill speed
 
@@ -241,14 +244,21 @@ faster than 8 threads ([TUNING.md](TUNING.md#cpu-threads)):
 | Phi-4 (14B) | Q4_K_M | 8.3 | 2.7 |
 | DeepSeek-V2-Lite | Q4_K_M | 9.7 | 13.5 |
 | gpt-oss-20b | MXFP4 | 11.3 | 9.1 |
+| Gemma-4-26B-A4B | Q4_K_M | 15.9 | 7.1 |
 | Qwen3.6-27B | Q4_K_M | 15.9 | 1.3 |
 
-**Conditions:** `tg64`, the F16 table's board and series [HW sweep 2026-11-01].
+**Conditions:** `tg64`, the F16 table's board and series [HW sweep 2026-11-01]. Gemma-4-26B-A4B's
+row has SPLL programmed [HW sweep 2026-12-18].
 
 NPU prefill's perplexity agrees with the CPU backend's on every dense model in the tables and on
 DeepSeek-V2-Lite. Wikitext perplexity is not a valid measure for gpt-oss-20b, a reasoning model.
 Its offloaded expert GEMMs measure a mean cosine of 0.9998 against an fp64 CPU reference instead
-[HW sweep 2026-08-27]. [MODELS.md](MODELS.md) gives each model's measured difference, and
+[HW sweep 2026-08-27].
+
+On Gemma-4-26B-A4B, wikitext perplexity is about 30,000 on both backends. Switching the CPU
+backend's repack off moves it 8%, so it cannot resolve the NPU's difference. The NPU backend's KL
+divergence from the CPU backend is 1.06-1.11x that of the CPU backend with its repack off
+[HW sweep 2026-12-18]. [MODELS.md](MODELS.md) gives each model's measured difference, and
 [MOE.md](MOE.md#streamed-stacks) the streamed experts'.
 
 ### Speech models
@@ -506,18 +516,17 @@ llama.cpp and whisper.cpp each clone their own ggml, and the host's log names th
   track. The backend checks the numbering at load and refuses to register.
 
 This backend is checked against `GGML_BACKEND_API_VERSION` 2 and 3, and another version builds
-with a warning. It builds against the ggml of whisper.cpp 1.8.6 through 1.9.5 and of llama.cpp
-b10558 through b11539. llama.cpp moved to version 3 at b11351, and b11351 through b11401 label
+with a warning. It builds against the ggml of whisper.cpp 1.8.6 through 1.9.6 and of llama.cpp
+b10558 through v1.2.0. llama.cpp moved to version 3 at b11351, and b11351 through b11401 label
 that ggml 0.25.3. Read a host's API version from its `ggml/src/ggml-backend-impl.h`, not from
 the ggml version.
 
-ggml 1.0.0, the ggml of llama.cpp v1.0.0, keeps API version 3 but removes three ops. That
-renumbers the ops after them, `MUL_MAT` from 29 to 28. A 1.0.0 host refuses a `.so` built
-against an earlier ggml, and an earlier host refuses a 1.0.0 one. Both log the op-ordinal line
-above, and the cure is to rebuild against the host. The source needs no change: it compiles
-against ggml 1.0.0 with `-DGGML_ROCKET_STRICT_ABI=ON`. Built against a llama.cpp host on ggml
-1.0.0, its `ctest` suite passes on the RK3588's NPU [HW sweep 2026-11-22, llama.cpp
-`56eea9e4`].
+ggml 1.0.0, the ggml of llama.cpp v1.0.0 and whisper.cpp v1.9.6, keeps API version 3 but removes
+three ops. That renumbers the ops after them, `MUL_MAT` from 29 to 28. A 1.0.0 host refuses a
+`.so` built against an earlier ggml, and an earlier host refuses a 1.0.0 one. Both log the
+op-ordinal line above, and the cure is to rebuild against the host. The source needs no change:
+built against llama.cpp v1.2.0 and against whisper.cpp v1.9.6, its `ctest` suite passes on the
+RK3588's NPU [HW sweep 2026-12-23].
 
 If the device appears but runs zero matmuls, the backend was built without a working
 `offload_op`. See [Implementation notes](API.md#implementation-notes).

@@ -6,10 +6,10 @@ and base, and Qwen3.5-35B-A3B; Gemma 4 12B, post-trained and base; OLMo 3 7B at 
 responds to and what it makes the model say: the words and ideas that set it off, the examples where it fired hardest,
 and what pushing it promotes. Besides the MLP neurons and the heads, where attention is gated (Qwen3.5, Olmicro, Olmo
 Hybrid's DeltaNet layers) each head's output channels are units too, OV neurons, and a Gated DeltaNet's memory slots are
-QK neurons. Every unit has an address (`/qwen3-8b/L8/mlp344`, `/gemma-4-12b/L35/Q14`, `/qwen3.5-2b/L10/ov371`,
-`/qwen3.5-2b/L8/qk100`): units in lower case, and blocks, named by the weights they own, in capitals (a softmax layer's
-Q heads, a Gated DeltaNet's V heads and QK heads, a sparse model's experts as `MLP17`). The 3.x and 4.0 addresses
-(`n344`, `a371`, `q100`, `h14`, `e17`, `/attn`, `/query`) redirect to them.
+QK neurons. Every unit has an address (`/qwen3-8b/L8/n344`, `/gemma-4-12b/L35/Q14`, `/qwen3.5-2b/L10/ov371`,
+`/qwen3.5-2b/L8/qk100`): an MLP neuron is `n`, and blocks are in capitals (a sparse model's experts as `N17`, and heads
+by the weights they own: a softmax layer's Q heads, a Gated DeltaNet's V heads and QK heads). Earlier addresses
+(`mlp344`, `MLP17`, `a371`, `q100`, `h14`, `e17`, `/attn`, `/query`) become the new ones.
 
 The readings come from the neuron-lens analysis (weight lenses, top firings, steering checks), with
 labels by Claude Haiku 5.5.
@@ -58,7 +58,8 @@ in with `CLOUDFLARE_API_TOKEN` if set, else with `wrangler login`; `--dry-run` s
 
 By a9lim and treetown. Images and sounds are shown under their collections' licences, listed
 on the site's Credits page. The design is Logprob ([`stdlogits/logprob`](https://github.com/stdlogits/logprob)),
-whose Wix Madefor faces are under the SIL Open Font License.
+whose Wix Madefor faces are under the SIL Open Font License. So is Noto Serif TC, which Daughter's page
+is set in where a device has no Song face ([licence](src/daughter/song-license.txt)).
 
 ## License
 

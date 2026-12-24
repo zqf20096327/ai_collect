@@ -1,7 +1,10 @@
 # Autoencoders with Keras: Image Compression, Denoising, Retrieval and Morphing
 
 <p align="center">
-  <img src="docs/images/banner.png" alt="Autoencoders with Keras: faces compressed to a 32-number code and rebuilt by the decoder" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
+    <img src="docs/images/banner.png" alt="Autoencoders with Keras. Compress, clean up, search and morph images with three Keras models." width="100%">
+  </picture>
 </p>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -101,7 +104,12 @@ frames = interpolate_images(X_test[0], X_test[1], encoder, decoder, n_steps=7)
 
 ## How it works
 
-![Architecture: data loading, the convolutional encoder and decoder with tensor shapes, the three model variants, and the retrieval and morphing applications](docs/images/architecture.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+    <img src="docs/images/architecture.png" alt="Autoencoder architecture: images pass through a convolutional encoder down to a 32-number code and back up through a decoder, with the tensor shape under each block, the three models and the two uses of saved weights." width="900">
+  </picture>
+</p>
 
 An autoencoder is trained to reproduce its input through a narrow middle layer, the code. Because the code is much smaller than the image, the encoder has to keep what matters and the decoder has to rebuild the rest. Training minimises the mean squared error between input and output, so no labels are needed.
 
@@ -180,6 +188,8 @@ If this project helps your work or your teaching, you can support it through [Gi
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+There is a longer write-up of this project on [my portfolio](https://inboxpraveen.github.io/projects/project-11.html).
 
 ## Acknowledgments
 

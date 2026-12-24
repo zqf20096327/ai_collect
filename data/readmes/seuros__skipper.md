@@ -37,10 +37,11 @@ confirm = true   # default: ask before each merge or push
 With `confirm`, every merge and push is put to you through the client (MCP
 elicitation) with exactly what will happen, such as `push master to github,
 origin` or `rebase #6 "chore: release 0.6.0" (release → master)`, and runs only
-if you approve. A client that cannot ask is refused; `confirm = false` lets
-writes run unattended. Even then nothing forces or deletes: `+ref`, `a:b`
-and `-option` refspecs are refused, and a merge is pinned to the head sha it
-was checked at, so a push in between fails it.
+if you approve. So is `git_worktree` with `force`, when that would discard
+something. A client that cannot ask relies on its own approval policy;
+`confirm = false` lets writes run unattended. Even then no push forces or
+deletes: `+ref`, `a:b` and `-option` refspecs are refused, and a merge is
+pinned to the head sha it was checked at, so a push in between fails it.
 
 The destructive operations still exist in the CLIs. To delete a release, an
 agent calls `gh` directly, which your harness can allow or deny with one
@@ -189,6 +190,7 @@ Skipper speaks MCP over stdio. Add it to your client config:
 | `git_add` | git | Stage explicit paths |
 | `git_commit` | git | Commit staged changes, with trailers or amend |
 | `git_branch` | git | Create or delete a local branch |
+| `git_worktree` | git | Add or remove a worktree; removal keeps the branch; confirmed when `force` discards something |
 
 ## Resources
 
@@ -198,6 +200,7 @@ scoped by the workspace's remotes rather than your account.
 | URI | Provider | Contents |
 |-----|----------|----------|
 | `skipper://workspace` | any | The current workspace: working directory, repo root, branch, HEAD, dirty state, remotes (credentials stripped) and the forge each maps to, the current remote marked |
+| `skipper://worktrees` | git | Worktrees, main first: path, head, branch, which is current, lock and stale reasons |
 | `skipper://repo` | Gitea/Forgejo | The repository this workspace's remote points at, trying the current remote, then `origin`, when several match |
 | `skipper://issues/{state}` | GitHub, Gitea/Forgejo | The current remote's last 30 issues in `open`, `closed` or `all` state, latest update first: number, title, state, author, labels, comment count, created and updated times |
 | `skipper://issue/{number}` | GitHub, Gitea/Forgejo | One issue of the current remote: title, state, author, creation time, labels, assignees, the full body and every comment, cleaned like PR comments |

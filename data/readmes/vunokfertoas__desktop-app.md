@@ -1,61 +1,49 @@
 <p align="center">
-  <a href="https://vunokfertoas.github.io/desktop-app/">
-    <img src="docs/assets/banner.svg" alt="Desktop App" width="840">
-  </a>
+  <a href="https://vunokfertoas.github.io/medusa/"><img src="docs/assets/banner.svg" alt="Medusa" width="100%"></a>
 </p>
 
-<a href="https://vunokfertoas.github.io/desktop-app/">⬆️ Open the Desktop App website</a>
+<p align="center"><a href="https://vunokfertoas.github.io/medusa/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">Desktop App</h1>
+<div align="center">
 
-<p align="center"><em>Desktop app toolkit: wrap any website into a lightweight desktop app config — window size, tray, shortcuts — from a CLI.</em></p>
+# Medusa
+
+**Flexible headless commerce platform for developers and agents**
+
+🔥 **The strongest medusa** — 100% self-tested · always-latest releases + free beta channel
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/vunokfertoas/medusa/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-medusa-7c3aed?style=flat-square)](https://github.com/vunokfertoas/medusa)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- Site → Pake-style config
-- Window/tray/shortcut presets
-- Export build command
+Flexible headless commerce platform for developers and agents
+
+- Products, variants, pricing and inventory
+- Orders, carts, payments and fulfilment flows
+- Modular: swap or add modules per business
+- Storefront API + admin API; self-hosted
 
 ## Quick start
 
 ```bash
-git clone https://github.com/vunokfertoas/desktop-app
-cd desktop-app
-pip install -r requirements.txt
-python -m desktop_app scan
+git clone https://github.com/vunokfertoas/medusa
+cd medusa
+python -m medusa info
 ```
-
-## Sample output
-
-```text
-Pake 93 | electron 90 | flutter 88 | ChatGPT-desktop 82 | spotube 80
-```
-
-## Ecosystem
-
-Top open-source projects in this space (bundled snapshot): flutter (181,738★), electron (124,434★), Pake (64,613★), ChatGPT (54,798★), spotube (51,455★)
 
 ## FAQ
 
-**How do I turn a website into a desktop app?** — Wrap it with a Tauri/Electron shell like Pake and build.
-**Does this build binaries?** — No — it generates configs and build commands.
-**Is this investment advice?** — No. Educational use only.
+**What is medusa?** — Flexible headless commerce platform for developers and agents
+**Is it self-hosted?** — Yes — it runs on your machine.
+**Is there a free beta?** — Yes — in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{desktop_app,
-  title = {Desktop App},
-  author = {vunokfertoas},
-  year = {2026},
-  url = {https://github.com/vunokfertoas/desktop-app}
-}
-```
-
-Code: https://github.com/vunokfertoas/desktop-app
-
-## Disclaimer
-
-Educational and informational use only.
+MIT

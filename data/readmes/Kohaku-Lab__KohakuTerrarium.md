@@ -110,7 +110,7 @@ A terrarium composes multiple creatures horizontally through channels, lifecycle
 ### 1. Install KohakuTerrarium
 
 > Installed the desktop app (Windows installer or macOS `.dmg`)? The terminal commands
-> `kt`, `kt-cli` and `kt-tui` come with the app but stay off until you flip one switch —
+> `kt`, `kt-ui` and the others come with the app but stay off until you flip one switch —
 > see [Desktop app](#desktop-app) below.
 
 One line, for your user only, no administrator rights and no Python of your own needed (it downloads about 150 MB and uses about 600 MB on disk):
@@ -129,9 +129,10 @@ At the end it opens `kt setup`, which connects a model and starts your first ses
 
 Builds exist for Linux x64 / arm64 (glibc 2.28 or newer: Debian 10, Ubuntu 20.04, RHEL 8 or later; not Alpine), macOS on Apple silicon, and Windows x64. On anything else, use pip.
 
-Using KohakuTerrarium as a Python library, or already managing your own environment? Install it with pip (only Python 3.12 and newer is tested):
+Using KohakuTerrarium as a Python library, or already managing your own environment? Install it with pip into a virtual environment (only Python 3.12 and newer is tested; current Linux distributions refuse `pip install` outside one):
 
 ```bash
+python3 -m venv kt-venv && . kt-venv/bin/activate    # Windows: py -m venv kt-venv; kt-venv\Scripts\activate
 pip install kohakuterrarium
 # optional extras: pip install "kohakuterrarium[full]"; the kt-ui terminal front end: "kohakuterrarium[ktui]"
 ```
@@ -421,7 +422,7 @@ See [HTTP API](docs/en/reference/http.md), [Serving guide](docs/en/guides/servin
 `kt app` launches the web UI inside a native desktop window (requires `pywebview`).
 
 Installed the desktop app (Windows installer or macOS `.dmg`)? The terminal commands
-`kt`, `kt-cli` and `kt-tui` are off by default. Turn them on with the **Terminal
+`kt`, `kt-ui` and the others are off by default. Turn them on with the **Terminal
 command** switch on the "Set up the desktop app" card shown on first launch, or later
 under **Settings → Desktop → Terminal command**; either one puts the commands on your
 PATH, so open a new terminal afterwards.
@@ -462,7 +463,7 @@ Sessions save to `~/.kohakuterrarium/sessions/` unless disabled.
 ```bash
 kt resume            # pick interactively
 kt resume --last     # resume most recent
-kt resume swe_team   # resume by name prefix
+kt resume "fix the login"   # by title, or a part of it
 ```
 
 The same store powers searchable history:
@@ -592,7 +593,6 @@ Copyright 2024-2026 Shih-Ying Yeh (KohakuBlueLeaf) and contributors.
 ## Community
 - QQ: 1097666427
 - Discord: https://discord.gg/xWYrkyvJ2s
-- Forum: https://linux.do/
 
 ## FAQ
 
@@ -648,4 +648,3 @@ Use `kt run --log-level DEBUG` for detailed logs. Resume or inspect prior work w
 **Where can I get help?**
 - QQ Group: 1097666427
 - Discord: https://discord.gg/xWYrkyvJ2s
-- Forum: https://linux.do/

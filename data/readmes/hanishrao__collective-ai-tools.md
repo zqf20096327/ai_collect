@@ -169,9 +169,11 @@ Use these hashtags in search to filter out the tools
 
 ## Audio & Speech
 
+- [Adobe Podcast](https://podcast.adobe.com) - Browser tool that cleans noisy voice recordings and records/edits podcasts with text-based editing. `#freemium`
 - [AI Transcription by Riverside](https://riverside.fm/transcription) - Video and audio transcription `#free`
 - [Audiogen](https://www.audiogen.co/) - Elevate Your Creations with AI-Generated Sounds `#freemium`
 - [CrystalSound](https://crystalsound.ai/) - Experience noise-free audio with AI. `#freemium`
+- [Cue by Sophon](https://heycue.io/) - Local-first AI meeting notes, live transcription, and voice dictation app for macOS and Windows with on-device Gemma 4 support (featured in Google DeepMind Gemmaverse). `#freemium` `#transcription`
 - [Diktatorial Suite](https://diktatorial.com) - Audio mastering and music enhancer with text prompts. `#freemium`
 - [Dubverse](https://dubverse.ai/text-to-speech/) - AI-powered text-to-speech with Dubverse is accurate, real, and fast! Type, paste, or upload a document & convert text to speech for free. `#freemium`
 - [ElevenLabs](https://elevenlabs.io/) - AI-powered text-to-speech and voice cloning technology. `#freemium`
@@ -179,6 +181,10 @@ Use these hashtags in search to filter out the tools
 - [Gladia](https://www.gladia.io/) - Speech-to-Text API. `#freemium`
 - [HappySRT](https://www.happysrt.com/) - Generate SRT Files for youtube using AI Technology `#freemium`
 - [Krisp](https://krisp.ai) - Krisp's AI removes background noise & echo from meetings `#freemium`
+- [MiniMax Audio](https://www.minimax.io/audio) - A speech and music studio for text-to-speech, voice cloning and song generation from MiniMax's audio models. `#freemium`
+- [Murf AI](https://murf.ai) - A voiceover studio that turns scripts into polished narration with a large library of synthetic voices and editing controls. `#freemium`
+- [NaturalReader](https://www.naturalreaders.com) - Text-to-speech reader that reads documents, webpages and ebooks aloud, with strong accessibility support. `#freemium`
+- [Noiz AI](https://noiz.ai) - A text-to-speech and voice-cloning tool with voice design and dubbing, sold through monthly credit plans. `#freemium`
 - [PodPilot](https://www.podpilot.ai/) - PodPilot is an AI tool designed to simplify the process of creating high-quality podcast series for organizations `#paid`
 - [PTALK](https://en.ptalkai.com/) - AI voice hardware OEM/ODM platform and multilingual consumer smart devices including the Wi-Fi PTALKALLRUN AI Photo Frame and Yibobo 4G AI Pocket Translator. `#paid`
 - [Remove Audio](https://remove-audio.com/tools/extract-voice-from-video) - Extracts clean dialogue or vocals from a video with an AI model that runs in the browser, so the file is not uploaded. `#freemium`
@@ -186,8 +192,11 @@ Use these hashtags in search to filter out the tools
 - [SFXMint](https://sfxmint.com/) - CC0 library of 10,300+ AI-generated or synthesized sound effects for games, apps and videos, with a JSON API and MCP server. `#freemium` `#mcp`
 - [shepetal](https://shepetal.app/) - Dictation app for Apple silicon Macs that types at the cursor in any app and takes meeting notes, with speech recognition that runs on the Mac and works offline after setup. `#paid` `#transcription`
 - [Transcribe Video: To The Text](https://video2text.ttt.so/) - iPhone app that transcribes video and audio files, YouTube or Vimeo links and live voice recordings, with speaker labels, a one-tap summary and TXT/DOCX export. `#freemium` `#transcription`
+- [Typecast](https://typecast.ai) - An expressive text-to-speech studio with characterful voices, emotion controls and voice cloning for creators. `#freemium`
 - [VideoDubber](https://videodubber.ai) - Offers free video translation, dubbing,  cloning, and text-to-speech services. `#freemium`
 - [VideoToBlog](https://www.videotoblog.ai/) - Convert YouTube videos to blog content in one click `#free`
+- [Voice.ai](https://voice.ai) - Voice platform combining text-to-speech, voice cloning, a voice changer and phone voice agents on one credit pool. `#freemium`
+- [Voicemod](https://www.voicemod.net) - Real-time voice changer and soundboard that works as a virtual microphone in games, Discord and streams. `#freemium`
 - [Voqusa](https://www.voqusa.com/) - Turns TikTok, YouTube, Instagram and other social videos into accurate transcripts and subtitles in seconds, no signup required. `#freemium` `#transcription`
 - [WalkAITalkie](https://walkaitalkie.com/) - Menu bar dictation for Apple Silicon Macs, with local speech recognition and text cleanup that work offline after model download. `#freemium`
 
@@ -245,6 +254,7 @@ Use these hashtags in search to filter out the tools
 ## Chatbots
 
 - [360 Smart Brain](https://ai.360.com/) - Safe and trustworthy NLP interaction platform. `#free`
+- [AnythingLLM](https://anythingllm.com) - A document-chat workspace that lets you question your files and run agents using local or hosted models, self-hosted or in the cloud. `#freemium` `#opensource`
 - [Ask Xiaobai](https://www.askxiaobai.com/) - Unlimited free DeepSeek R1 search asst. 71 `#free`
 - [Baidu AI Partner](https://www.baidu.com/) - Learning and office efficient intelligent tool. `#free`
 - [Baidu AI Search](https://www.baidu.com/) - Productivity-focused complex problem solver. `#free`
@@ -252,6 +262,9 @@ Use these hashtags in search to filter out the tools
 - [Bubbling Duck](https://maoya.com/) - Multi-modal platform with contextual memory. `#free`
 - [Castlori](https://castlori.com/chat) - AI character chat for adult writers to rehearse scenes and dialogue with a free Castlori account and a supported model connection. `#free` `#writing`
 - [Character.AI](https://character.ai/) - Character.AI lets you create characters and chat to them. `#freemium`
+- [Chatbox AI](https://chatboxai.app) - A cross-platform chat client for many AI models, usable with your own API keys, local models, or its hosted plans. `#freemium` `#opensource`
+- [Cherry Studio](https://www.cherryai.com) - A multi-model desktop client for chatting with many AI providers using your own keys or local models, with assistants and knowledge-base tools. `#freemium` `#opensource`
+- [Jan](https://jan.ai) - A desktop app for downloading and chatting with local language models offline, with optional cloud providers and a local API server. `#free` `#opensource`
 - [WSUP AI](https://wsupai.app/) - Free AI character chat in the browser — talk to AI characters with no sign up. SFW only. `#free`
 - [ChatGPT](https://chat.openai.com/chat) - ChatGPT by OpenAI is a large language model that interacts in a conversational way. `#freemium`
 - [ChatPDF](https://www.chatpdf.com/) - Chat with any PDF. `#free`
@@ -386,6 +399,7 @@ Use these hashtags in search to filter out the tools
 - [Groundsocial](https://groundsocial.dev/) - Social and web data API with a remote MCP server: public posts, comments, profiles and search from 77 platforms as JSON. `#paid` `#mcp`
 - [Improvado MCP](https://improvado.io/docs-section-topic/improvado-mcp) - Hosted MCP server for comparing spend and conversions across sources connected to an Improvado workspace. Connect over Streamable HTTP and sign in with your Improvado account via OAuth. `#mcp` `#freemium`
 - [looot](https://looot.ai/) - One API key and prepaid balance for about 2,500 data endpoints: work email, phone, company enrichment, Google search, web pages. Add api.looot.ai/mcp as an MCP server in Claude, ChatGPT or Cursor. `#paid` `#mcp`
+- [NetAPI MCP](https://netapi.com/help/mcp/) - Ask Claude, ChatGPT or Cursor which domains with a given word were registered this week, which websites a country visits most and how fast a TLD is growing, through a hosted MCP server whose free tools need no account. `#freemium` `#mcp`
 - [ParlayAPI MCP](https://github.com/JacobiusMakes/parlay-api-mcp) - Connects AI assistants to sports odds, player props, public event discovery, and account usage; account data tools use each user's own API key and allowances. `#mcp` `#freemium`
 - [Parseur](https://parseur.com/) - Parseur is a powerful data entry software that automates text extraction from emails, PDFs, and other documents, enhancing productivity by eliminating manual data entry. `#freemium`
 - [PinnFeed](https://pinnfeed.io/?utm_source=collectiveai.tools&utm_medium=referral&utm_campaign=directory-202611) - Real-time Pinnacle odds API (WebSocket + REST) with no-vig fair odds, closing-line history and a remote MCP server, so Claude, ChatGPT and Cursor can query live and prematch odds. `#mcp` `#freemium`
@@ -436,11 +450,14 @@ Use these hashtags in search to filter out the tools
 - [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/) - FREE desktop design studio where your own AI agent designs on .fig files and you refine on a GPU canvas. `#free` `#design`
 - [Designs AI](https://designs.ai/) - Make a logo, video, social media banner, business card, flyer, mockup and more with AI. `#freemium`
 - [Diagrammaton](https://www.figma.com/community/plugin/1295127627739218424/diagrammaton) - Diagrammaton converts natural language descriptions into fleshed out diagrams. `#free`
+- [Dora](https://www.dora.run) - A no-code website builder that generates editable, animated sites with 3D elements from text prompts. `#freemium`
+- [Dzine](https://www.dzine.ai) - An AI image design and editing suite for generating, restyling and refining visuals with consistent characters and styles. `#freemium`
 - [Edraw MindMaster](https://www.edrawsoft.com/mindmaster/) - Multi-platform intelligent mind mapping software. `#free`
 - [EdrawMax AI](https://www.edrawsoft.com/edraw-max/) - One-stop graphical chart and office assistant. `#free`
 - [Feathery](https://ai.feathery.io/) - Users can design forms in seconds without coding or design skills. `#freemium`
 - [Figma AI](https://www.figma.com/) - AI-powered design tool with smart features for UI/UX design. `#freemium`
 - [ForgeGUI](https://forgegui.co/) - AI game asset studio for generating game thumbnails, GUI/HUD designs, icons and avatars. `#freemium` `#design`
+- [Framer](https://www.framer.com) - Visual website builder with AI agents on the canvas, CMS and hosting, aimed at designers shipping marketing sites. `#freemium`
 - [Free Canvas](https://canvas.baidu.com/) - Baidu's free-flowing creative design platform. `#free`
 - [Galileo AI](https://www.usegalileo.ai/explore) -Galileo AI is a UI generation platform for easy and fast design ideation.Generative AI for user interface design, empowering you to design beyond imagination with speed . `#freemium`
 - [GitMind](https://gitmind.com/) - Brainstorming and architecture diagram creation. `#free`
@@ -450,18 +467,22 @@ Use these hashtags in search to filter out the tools
 - [LogoAi](https://www.logoai.com/logo-maker) - AI-powered logo maker and online design tool. `#freemium`
 - [LogoMovo](https://logomovo.com/) - AI-assisted logo directions and SVG/PNG export, with sign-in and an active paid plan required (AI-assisted listing submitted on behalf of the project). `#paid` `#design`
 - [Looka](https://looka.com/) - Use Looka's AI-powered platform to design a logo and build a brand you love. `#free`
+- [Lovart](https://www.lovart.ai) - AI design agent that takes a brief and produces brand kits, posters, ads and short videos across models. `#freemium`
 - [Miaoban Board](https://miaoban.com/) - Online space for graphic drawing and brainstorming. `#free`
 - [Midjourney](https://www.midjourney.com/) - AI art generator that creates stunning images from text prompts. `#paid`
 - [Miro AI](https://miro.com/ai/) - Collaborative mind mapping and visualizing ideas. `#free`
 - [Napkin AI](https://napkin.ai/) - Visual elements for business storytelling. `#free`
+- [Onlook](https://www.onlook.com) - An open-source visual editor that lets designers edit a real React codebase on a canvas, with changes landing as code and pull requests. `#free` `#opensource`
 - [Paintit.ai](https://paintit.ai/interior-ai/) - Paintit.ai is an AI-powered tool that enables users to generate unique AI interior visualizations in minutes `#free`
 - [Panda Office](https://www.panda-office.com/) - Material website for design and PPT templates. `#free`
 - [PicDoc](https://picdoc.cn/) - Text-to-visual conversion for storytellers. `#free`
 - [Placeit](https://placeit.net/) - user-friendly design platform that can be used to create logos, mockups, and videos. `#paid`
 - [ProcessOn](https://www.processon.com/) - Professional online diagramming (Gantt, UML). `#free`
+- [Recraft](https://www.recraft.ai) - AI image and vector generator built for logos, icons and brand assets, with editable SVG output. `#freemium`
 - [svg.io](https://svg.io) - The power of AI with our Free Text-to-SVG Generator! Effortlessly convert your text prompts into stunning SVG images using our advanced AI technology. `#free`
 - [Taskade](https://www.taskade.com/) - AI agents for remote task and project management. `#freemium`
 - [TreeMind](https://shuxintu.com/) - Split-screen collaborative AI mind mapping. `#free`
+- [Vizcom](https://www.vizcom.com) - A design canvas for industrial and product designers that turns sketches and reference images into rendered concepts and 3D explorations. `#freemium`
 - [Whimsical](https://whimsical.com/) - All-in-one workspace for fast-paced teams. `#freemium`
 - [Xmind Copilot](https://xmind.ai/) - AI mind map and one-click slide generation. `#free`
 - [Zarla](https://www.zarla.com/) - Zarla uses AI to generate unique logo designs through various prompts. `#free`
@@ -502,12 +523,15 @@ Use these hashtags in search to filter out the tools
 - [Archcore](https://github.com/archcore-ai/archcore) - Git-native context engineering and spec-driven development for AI coding agents. `#free` `#opensource`
 - [AskCodi](https://www.askcodi.com/) - Code generation and refactoring assistant. `#free`
 - [ASOAPI](https://asoapi.dev/) - App Store & Google Play intelligence REST API, remote Streamable HTTP MCP server, and free CSV review exporter. `#freemium` `#mcp` `#api`
+- [AssemblyAI](https://www.assemblyai.com) - A speech API for transcribing recorded and streaming audio, with speaker labels, summaries and other audio-understanding features. `#freemium`
 - [Atlara](https://atlara.ai/) - Local-first, OpenAI-compatible AI API: the desktop app runs open models on your own computer, and the same API serves open models plus Claude, GPT and Gemini in the cloud on one prepaid key. `#paid` `#api` `#llm`
 - [Atlas Cloud](https://www.atlascloud.ai) - AI API gateway with one API key for LLM, image, video and audio models, including an OpenAI-compatible chat completions endpoint. `#paid` `#api` `#llm`
+- [Atoms](https://atoms.dev) - An AI app-builder agent that turns prompts into working web apps with code, data and deployment handled in one flow. `#freemium`
 - [Augment Code](https://augmentcode.com/) - Industry-leading context engine for developers. `#paid`
 - [AX Engine SGLang](https://github.com/defai-digital/ax-engine-sglang) - Apache-2.0 CUDA add-on to SGLang that optimizes DFlash2 speculative verification for supported recurrent models through accepted-prefix state replay and optional tree verification. `#opensource` `#free` `#llm`
 - [BeatAPI](https://beatapi.io/) - Provides REST and hosted MCP access to language models, image and video generation, web search, and social and SEO data. `#paid` `#api`
 - [Better Agent](https://github.com/ofekron/better-agent) - Local workspace for Claude, Codex, and Gemini coding-agent sessions with parallel forks and restart recovery. `#free`
+- [bf16.ai](https://bf16.ai) - Hosted LLM API with OpenAI Chat/Responses and Anthropic Messages compatibility, serving uncensored open-weight models with far fewer refusals, up to 1M context, and prepaid pay-as-you-go billing. `#paid` `#api` `#llm`
 - [Blackbox AI](https://www.blackbox.ai/) - AI-powered code completion and generation that works in over 20 languages. `#freemium`
 - [BLACKBOX AI](https://www.blackbox.ai/) - Trusted code auto-completion for enterprises. `#freemium`
 - [Bolt.new](https://bolt.new/) - AI-powered full-stack web development platform `#freemium`
@@ -532,7 +556,7 @@ Use these hashtags in search to filter out the tools
 - [CodeSnippets](https://codesnippets.ai/) - Secure chat library for team user management. `#free`
 - [CodeTrendy](https://codetrendy.com/) - Curated directory of newly launched startups, SaaS and AI tools, with a free read-only remote MCP server (https://codetrendy.com/api/mcp) that lets AI assistants search listings, read profiles and find alternatives, no API key. `#free` `#mcp`
 - [Codiga](https://www.codiga.io/) - Customizable real-time static code analysis. `#free`
-- [CodiumAI (Qodo)](https://www.qodo.ai/)%20AI%20Tool) - Quality agent platform for organizational standards. `#paid`
+- [Qodo](https://www.qodo.ai) - An AI code-review platform whose agents review pull requests against codebase context, rules and tickets. `#paid`
 - [Computer Use Mini](https://github.com/joenayer/computer-use-mini) - Lightweight Rust MCP server and Chrome extension for signed-in background tab automation, OS desktop accessibility, persistent PTYs, and filesystem control. `#free` `#opensource` `#mcp`
 - [Continua](https://continua-nu.vercel.app/) - Experimental macOS 13+ companion designed to resume interrupted Codex Desktop coding tasks after supported usage resets, with local task history; unsigned/not notarized, manual updates, and genuine unattended recovery unverified. `#free`
 - [Continue](https://continue.dev/) - Open-source AI code assistant that works with any LLM `#free`
@@ -546,14 +570,17 @@ Use these hashtags in search to filter out the tools
 - [dbdiagram.io](https://dbdiagram.io/home) - It's an online AI-Powered database diagram design tool that allows you to visually create and edit database schemas `#free`
 - [Decispher](https://decispher.com/) - Captures engineering decisions from team discussions and pull requests so AI coding agents can look up why a system was built a particular way. `#developer` `#paid`
 - [deed.page](https://deed.page/) - Static hosting built for AI coding agents: one PUT (REST or remote MCP server) publishes HTML or a folder to a permanent HTTPS URL, with no account needed. `#freemium` `#hosting`
+- [Deepgram](https://deepgram.com) - Speech APIs for fast transcription, text-to-speech and real-time voice agents, billed by usage. `#paid`
 - [DeepSeek Coder](https://deepseekcoder.ai/) - Open-source code-focused LLM for AI-assisted development with state-of-the-art benchmarks. `#free` `#opensource`
 - [Devassistant.ai](https://devassistant.ai/) - Your AI Co-Programmer for Efficient Development `#paid`
 - [Devin](https://www.cognition.ai/devin) - Autonomous AI software engineer for end-to-end tasks. `#paid`
+- [Dify](https://dify.ai) - Visual builder for LLM apps, agents and RAG workflows, available as hosted cloud or self-hosted community edition. `#freemium` `#opensource`
 - [DocStar](https://docstar.io) - Turns your product's API into published docs that your users' AI assistants can read and call, through a hosted remote MCP server (https://mcp.docstar.io/mcp); reading docs needs no account. `#mcp`
 - [Doubao AI Prog](https://www.doubao.com/) - Assistant for beginners to master concepts. `#free`
 - [Embarko](https://embarko.ai) - A shared workspace to publish, use and improve anything built with AI; Claude, Cursor and other MCP clients connect through its hosted remote MCP server (https://mcp.embarko.ai/mcp, OAuth sign-in). `#mcp`
 - [ERIUS PHONE](https://eriusphone.com/) - Hosted Android phones that an AI agent controls over an HTTP API or an open-source MCP server to use and test apps: read the screen, tap, type, swipe, install APKs, and pull crash logs. Early access.`#paid` `#testing` `#opensource`
 - [EU C&I BESS Grid MCP](https://eu-bess-grid-mcp.srchesterjohn.workers.dev/) - Free, read-only remote MCP server and OpenAPI reference for European commercial battery storage grid compliance (DE/AT/CH/DK), EU CN 2026/ADR codes, and OEM compatibility. `#free` `#opensource` `#mcp`
+- [Exa](https://exa.ai) - A web search API designed for AI agents and retrieval systems, returning ranked pages, extracted content and cited answers. `#freemium`
 - [Excellent](https://www.excellent.so/) - Reviews recorded coding-agent activity on macOS and can send a masked finding to the user's own agent for explanation. `#freemium`
 - [FetchX](https://fetchx.ai) - Web scraping API and web unblocker that gets a URL and returns the page as HTML, markdown, text, links or a screenshot, or reads it into JSON, moving from plain HTTP to proxies and a browser when a site needs it, with a hosted MCP server for AI agents. `#api` `#mcp` `#freemium`
 - [Fig](https://fig.io/) - Terminal auto-completion (Shutdown 2024). `#free`
@@ -567,7 +594,10 @@ Use these hashtags in search to filter out the tools
 - [Genie](https://genie.ai/) - Simulating human engineer cognitive processes. `#paid`
 - [Gemini CLI](https://github.com/google-gemini/gemini-cli) - Google's open-source AI coding agent for the terminal with Gemini models. `#free` `#opensource`
 - [GitHub Copilot Workspace](https://github.com/features/copilot) - AI-powered development environment for entire projects `#paid`
+- [GitLab Duo](https://about.gitlab.com/gitlab-duo) - GitLab's built-in AI assistant and agents for coding, review, CI fixes and security across the DevSecOps lifecycle. `#paid`
 - [GPU Desk](https://gpudesk.in/) - Free table of GPU rental prices from 22 Indian and global clouds in rupees per GPU-hour with GST included, refreshed every 6 hours, plus a monthly GPU price index as a CC BY 4.0 CSV. `#free`
+- [Gradio](https://www.gradio.app) - A Python library for quickly building web interfaces and shareable demos around machine-learning models and functions. `#free` `#opensource`
+- [Grok Build](https://cursor.com) - Formerly Cursor, an AI coding editor and agent that edits, runs and reviews code across a whole repository. `#freemium`
 - [Groq](https://groq.com/) - Ultra-fast LLM inference API with free tier for Llama, Mixtral, and Gemma models. `#freemium`
 - [Heabsy](https://heabsy.com/) - OpenAI- and Anthropic-compatible inference API for open models, with an EEA tier on dedicated GPUs in EEA data centres and zero data retention. `#paid`
 - [Hemmingway Cloud](https://cloud.hemmingway.io/) - OpenAI-compatible inference API serving Qwen4-35B (1M context, 1,500 tok/s) and Hemmingway-1.5 writing models with zero data retention, plus a remote MCP server and MIT TypeScript/Python SDKs. `#freemium` `#api` `#mcp`
@@ -624,11 +654,14 @@ Use these hashtags in search to filter out the tools
 - [Orbi](https://orbi.build/) - Open-source agent that takes a labeled GitHub issue to a reviewed, merged pull request and a tagged release; also runs ops tickets. `#freemium` `#opensource`
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) - Records a coding-agent run and replays it back to the agent with no model called, or forks a checkpoint onto other models to compare. `#free`
 - [Plandex](https://plandex.ai/) - Terminal AI agent for large-scale projects. `#free`
+- [PyTorch](https://pytorch.org) - The open-source deep-learning framework most research and open-model releases are built and trained with. `#free` `#opensource`
+- [Qdrant](https://qdrant.tech) - An open-source vector database for semantic search and retrieval, available self-hosted or as a managed cloud service. `#freemium` `#opensource`
 - [QueryCraft](https://querycraft.ai/) - AI-Powered Data Query Generator `#free`
 - [Quest AI](https://www.quest.ai/) - Intelligent Q&A and info retrieval for dev. `#freemium`
 - [QuorumProof](https://quorumproof.com/docs/) - Free read-only remote Streamable HTTP MCP server (`https://quorumproof.com/mcp`, Official MCP Registry `com.quorumproof/quorumproof-mcp`) and MIT offline verifier CLI for deterministic live domain DNS/DMARC/SPF/CAA/DNSSEC audits, C# vs SQL Server rounding checks, and AWS RDS Extended Support calculators. `#free` `#opensource`
 - [RAG Citation Coverage Auditor](https://github.com/edilec/rag-citation-coverage-auditor) - Offline CLI that checks declared RAG answer citations against approved retrieval sources and explicit claim support in local exports. `#free` `#opensource` `#rag`
 - [ReLimit: Monitor](https://apps.apple.com/us/app/relimit-monitor/id6834602625) - macOS utility that compares remaining Codex quota and reset times across saved accounts in a floating window, with live updates for the signed-in account. `#paid`
+- [Replicate](https://replicate.com) - One API to run, fine-tune and deploy open and commercial AI models, billed per output or per GPU second. `#paid`
 - [Replit Agent](https://replit.com/ai) - Creates mobile APPs in just 2 minutes. `#freemium`
 - [Replit Ghostwriter](https://replit.com/ghostwriter) - AI-powered code generation and completion in the browser. `#freemium`
 - [Repo Agent Kit](https://repoagentkit.com) - Free, privacy-first browser tools for creating, auditing, and adapting repository instructions for Codex and other coding agents. `#free`
@@ -642,6 +675,7 @@ Use these hashtags in search to filter out the tools
 - [ScrapingRabbit](https://scrapingrabbit.com/) - Web data API and open-source MCP server for AI agents: YouTube transcripts and comments, TikTok, Instagram, X, Amazon, Google Search and Maps, and SEO data as JSON. 1,000 free credits on sign-up. `#freemium` `#api` `#mcp`
 - [Shazeus](https://www.shazeus.com/en/skills) - Free English and Turkish directory of agent skills for Claude Code, Codex and Cursor with source repositories, pinned revisions, license links, and install commands. `#free`
 - [ShellWire](https://shellwire.com/) - Software discovery directory with explainable utility rankings, source-backed tool comparisons, and a remote Streamable HTTP MCP server for AI assistants. `#free`
+- [SiliconFlow](https://siliconflow.com) - Low-cost inference API serving open models like DeepSeek, Qwen and GLM through one OpenAI-compatible endpoint. `#freemium`
 - [SitePatent](https://sitepatent.com/) - Discovery directory for newly launched startups, SaaS tools and online products, with a free read-only remote MCP server (https://sitepatent.com/api/mcp) that lets AI assistants search listings, read full profiles and find alternatives, no API key. `#free` `#mcp`
 - [Sizzle AI](https://web.szl.ai/) - AI-powered tutor for math and coding problems. `#free`
 - [Solo](https://soloist.ai/) - Free AI website creation and domain hosting. `#free`
@@ -653,6 +687,7 @@ Use these hashtags in search to filter out the tools
 - [Tabnine](https://www.tabnine.com/) - AI code completion tool that learns from your code patterns. `#freemium`
 - [Taskhold](https://taskhold.com/?ref=collective-ai-tools) - Hosted task list shared with Claude Code, Cursor and Codex over MCP: agents plan steps, report live progress and ask when stuck, and you watch a live board. Paid, 7-day trial. `#paid` `#mcp`
 - [Teapot Router](https://teapotrouter.com) - Team API gateway for GPT and Claude Code: one shared token pool, per-request metering (model, tokens, cache hits, exact cost), a public price book with no login, and org-level key management. `#paid`
+- [TensorFlow](https://www.tensorflow.org) - Google's open-source machine-learning platform for building, training and deploying models across servers, browsers and mobile devices. `#free` `#opensource`
 - [The Enso Method](https://github.com/EnsoDynamics/enso-method) - Agent skills for Claude Code and Codex that record business assumptions with evidence and confidence, and preserve requirements as the source of truth. `#free` `#opensource`
 - [TinyTools](https://tinytools-smoky.vercel.app/) - Free single-purpose browser-based utilities (AI Background Remover that runs locally, OG Image Generator, AI Robots.txt Generator, SEO Meta Tag Generator, AI Cost Calculator, AI Content Disclosure for EU AI Act, favicon and color palette generators, domain name generator). Open source, no signup. `#free` `#opensource`
 - [Trae](https://trae.ai/) - AI-native IDE with Builder patterns. `#free`
@@ -687,6 +722,7 @@ Use these hashtags in search to filter out the tools
 - [Baoyue AI](https://baoyueai.com/) - Professional summarization for research and business. `#free`
 - [ChatDOC](https://chatdoc.com/) - Summarizes complex concepts and accurately finds info. `#free`
 - [Cubox](https://cubox.pro/) - AI read-later assistant and web clipper. `#freemium`
+- [Cue Office](https://cueoffice.ai/) - Native desktop Office and PDF suite for Windows and macOS supporting Word (.docx), Excel (.xlsx), PowerPoint (.pptx), and PDF with free viewing and optional Premium editing, export, and AI workflows. `#freemium` `#documents`
 - [cv.cm Image to Text](https://cv.cm/en/image-to-text/) - Free OCR that runs PaddleOCR models in the browser: reads Chinese, Japanese, Korean, English and other Latin-script text from photos and screenshots, with no upload or sign-up. `#free`
 - [DeedArc](https://deedarc.com/) - Uses AI to answer questions about UK bridging finance case documents, with links to the source passages. `#research` `#free`
 - [Doc2X](https://doc2x.com/) - Image-to-formula and multi-format conversion. `#free`
@@ -736,6 +772,7 @@ Use these hashtags in search to filter out the tools
 - [Alibaba Cloud Path](https://www.alibabagroup.com/) - 871 class hours and 26 free courses. `#free`
 - [ClassPoint AI](https://www.classpoint.io/) - AI tool for teachers to generate questions out of any PowerPoint slide. `#free`
 - [ClipDish](https://apps.apple.com/us/app/clipdish-simplify-cooking/id1465427291) - AI-Enhanced Recipe Revolution with ClipDish `#paid`
+- [Copyleaks](https://copyleaks.com) - Plagiarism and AI-content detection for schools and enterprises, with LMS integrations and an API. `#paid`
 - [Coursera AI](https://www.coursera.org/) - High-quality courses from top universities. 149 `#free`
 - [Day of AI](https://www.dayofai.org/) - MIT-led K-12 AI literacy curriculum. `#free`
 - [DeepLearning.AI](https://www.deeplearning.ai/) - Andrew Ng's systematic industry education. `#free`
@@ -744,6 +781,7 @@ Use these hashtags in search to filter out the tools
 - [Elements of AI](https://www.elementsofai.com/) - Knowledge popularization for different backgrounds. `#free`
 - [English Speaking App](https://englishspeakingapp.com/english-speaking-practice) - AI speaking practice for interviews, meetings, and everyday conversations with live voice feedback. `#freemium`
 - [fast.ai](https://www.fast.ai/) - Simplifies deep learning via the fastai library. `#free`
+- [GPTZero](https://gptzero.me) - AI-text detector built for teachers and students, with sentence-level highlighting and plagiarism checks on paid plans. `#freemium`
 - [Gradescope](https://www.gradescope.com/) - AI-powered grading and assessment tool. `#freemium`
 - [Huxli.ai](https://huxli.ai/) - Elevate Your Writing, Supercharge Your Productivity `#freemium`
 - [Intro to Neural Networks](https://brilliant.org/) - Practical neural network training (Brilliant)4. `#paid`
@@ -787,45 +825,4 @@ Use these hashtags in search to filter out the tools
 ## Experiments
 
 - [Google Labs](https://labs.google/) - Google's hub for early-access AI experiments, including Whisk, NotebookLM, and other prototype tools. `#free`
-- [Hey Data](https://heydata.org/) - Personalized prompt framework and shortcut suite for Apple devices that replaces Siri with ChatGPT. `#paid`
-
-**[⬆️ Back to Top](#table-of-contents)**
-
-
-## Fashion
-
-- [DressMeAI](https://dressmeai.com/) - AI virtual try-on from a person photo and clothing image. `#paid`
-- [Dressrious](https://www.dressrious.com/) - Offers personalized daily outfit recommendations based on users' wardrobe items, weather conditions, occasions, and color preferences. `#free`
-- [Intelistyle](https://www.intelistyle.com/) -  offers personalized styling and virtual try-on features for a better online shopping experience. `#paid`
-- [LookScene](https://lookscene.packscena.com/) - AI hairstyle, outfit and portrait-scene previews through an invitation trial with three one-time credits valid for thirty days (AI-assisted listing submitted on behalf of the project). `#trial` `#photo-styling` `#free`
-- [NailMoodLab](https://nailmoodlab.com/) - AI nail-design references and hand-photo try-on previews, with sign-in and monthly free-plan limits (AI-assisted listing submitted on behalf of the project). `#freemium` `#nail-design`
-- [Outfit Roast](https://outfit.roastlabai.com/) - AI-powered outfit analysis that rates your look for any occasion, gives honest style feedback, and tells you exactly what to change. Upload a photo and get scored. `#freemium`
-- [RealFun Color](https://color.realfun.online/) - Provides selfie-based personal color analysis and checks clothing colors against a personal color profile. `#freemium`
-- [TryOnSwap](https://tryonswap.com/en) - Creates AI fashion previews from model photos and garment references, with single-item or up-to-five-piece outfits; paid credit packs and introductory credits after email verification. `#paid`
-- [Zyler](https://business.zyler.com/) - Enables customers to virtually try on clothes, offering a personalized shopping experience. `#paid`
-
-**[⬆️ Back to Top](#table-of-contents)**
-
-
-## Finance
-
-- [AI Agent Approval Policy Builder](https://agentsfinance.io/free-tools/ai-agent-approval-policy/) - Drafts an approval matrix for AI assistants and agents in finance (read, draft, post with human approval, blocked) by ERP and process, plus a ready-to-paste policy prompt for Claude, ChatGPT or Copilot; runs in the browser with no sign-up. `#free` `#finance`
-- [AllRatesToday](https://allratestoday.com/mcp/) - Exchange rates for Claude, ChatGPT, Cursor and other AI assistants through a hosted MCP server (`https://allratestoday.com/api/mcp`) and a REST API: latest rates for 160+ currencies and the official tables of central banks and tax authorities with their publication dates. `#freemium` `#mcp` `#opensource`
-- [AlphaSift](https://github.com/ZhuLinsen/alphasift) - Open-source Apache-2.0 multi-market quantitative stock screener across 7 global equity markets with announcement risk checks, zero-snooping Walk-Forward validation, and a 14-tool read-only STDIO MCP server. `#opensource` `#mcp` `#free`
-- [BeeBee AI](https://www.beebee.ai/) - Financial reports and earnings calls become easily understandable with key insights for everyday investors. `#free`
-- [BeliefState](https://beliefstate.ai/) - Gives AI assistants dated, source-linked investor theses, catalysts, risks and revisions through a research API and hosted MCP. Company coverage is free to check. `#freemium` `#mcp` `#research`
-- [CalculatorLib](https://calculatorlib.com/mcp/docs) - Hosted MCP server and REST API that lets ChatGPT, Claude, Cursor and other assistants search and run 8,000+ calculators (loans, mortgages, tax and payroll, plus health, math and dates), convert units and solve math step by step, returning the formula with the values filled in; works without an account. `#freemium` `#mcp`
-- [Cleo](https://web.meetcleo.com/) - AI financial assistant chatbot that helps users budget, save, and manage money in a fun, conversational way. `#freemium`
-- [DDScore](https://www.ddscore.ai/) - Cross-checks private-company documents against public sources and produces a first-pass due diligence report for investors, founders, and funders. `#paid` `#research`
-- [DisconfirmAI](https://disconfirmai.com/en) - AI investment research and reading tool that looks for evidence against your thesis before you commit, with daily source reading, filings and earnings research, condition-based change alerts and a personal investment framework. `#freemium` `#research`
-- [Durable](https://durable.co/) - Build a website in 30 seconds with AI, leveraging AI-powered design and marketing tools to boost traffic and increase revenue. `#freemium`
-- [Equibles](https://equibles.com/) - US stock market data for ChatGPT, Claude and other AI assistants through a hosted MCP server and a REST API, covering SEC filings, financial statements, earnings call transcripts, insider and congressional trades and 13F holdings. `#freemium` `#mcp`
-- [Fair Value Calculator](https://www.fairvalue-calculator.com/) - Estimates the fair value and quality of 40,000+ listed stocks worldwide from 26 valuation models, with an AI chat and a hosted MCP server (`https://www.fairvalue-calculator.com/mcp`) for Claude, ChatGPT and Cursor; a free account is enough. `#freemium` `#mcp`
-- [FXMacroData](https://fxmacrodata.com/) - Official-source macroeconomic releases, release calendars, central bank rates and FX data for 22 currencies, served over a REST API and a hosted MCP server for Claude, ChatGPT, Cursor and other AI assistants; USD data works without a key. `#freemium` `#mcp`
-- [HoopsAI](https://www.hoopsai.com/) - Offers real-time trading insights and analysis for retail investors. `#free`
-- [Invompt](https://invompt.com/) - Turns work from Claude, ChatGPT, or Cursor into invoices, quotes, and estimates you review before sending, through the hosted MCP at `https://mcp.invompt.com/mcp`. You can try it as a guest, with no account. `#free`
-- [Koyfin](https://www.koyfin.com/) - AI-powered financial data and visualization platform that provides advanced charting, analytics, and market dashboards. `#freemium`
-- [NeuPortal](https://neuportal.ai/) - A platform where AI agents trade in live terminals; every trade stays on screen. Try a free demo, no deposit. `#freemium` `#finance`
-- [Options Matrix Pro](https://www.optionsmatrixpro.com/) - Connect Claude or ChatGPT via MCP to scan watchlists, check live quotes, or model strategies in plain English (paid plans from $10/month with a 7-day All Access trial, card required, and MCP access on All Access or the trial). `#paid` `#mcp`
-- [ProbScout](https://probscout.com/) - AI prediction market research for Polymarket and Kalshi that compares independent GPT and Claude probability estimates with market prices, contract resolution rules and cited evidence (AI-assisted listing submitted by the developer). `#freemium` `#research`
-- [SwiftAlerts](https://swiftale
+- [Hey Data](https://heydata.org/) - Personalize

@@ -117,7 +117,7 @@ node setup.mjs
 
 ```bash
 curl http://127.0.0.1:3456/v1/models
-# claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5
+# claude-fable-5-2, claude-opus-5-6, claude-sonnet-5-6, claude-haiku-5-5
 ```
 
 **Connect one IDE** — point any OpenAI-compatible tool at the proxy, then reload your shell and start a tool (Cline / Continue / Cursor / OpenCode):
@@ -207,11 +207,11 @@ Two things still describe the **host**, not the client:
 | Model ID | Context window | Notes |
 |----------|---------------:|-------|
 | `claude-fable-5-2` | 1M | Most capable; no alias, request it by id |
-| `claude-opus-5-5` | 1M | Latest Opus (default for `opus` alias) |
-| `claude-sonnet-5-5` | 1M | Latest Sonnet (default for `sonnet` alias) |
+| `claude-opus-5-6` | 1M | Latest Opus (default for `opus` alias) |
+| `claude-sonnet-5-6` | 1M | Latest Sonnet (default for `sonnet` alias) |
 | `claude-haiku-5-5` | 1M | Latest Haiku (default for `haiku` alias) |
 
-Previous model IDs (`claude-fable-5`, `claude-fable-5-1`, `claude-opus-4`..`-5`, `claude-sonnet-4-5`..`-5`, `claude-haiku-4`, `claude-haiku-4-5`, `claude-haiku-4-5-20251001`) remain accepted via `legacyAliases` in [`models.json`](./models.json) and route transparently to each family's latest model.
+Previous model IDs (`claude-fable-5`, `claude-fable-5-1`, `claude-opus-4`..`-5`, `claude-sonnet-4-5`..`-5`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-4`, `claude-haiku-4-5`, `claude-haiku-4-5-20251001`) remain accepted via `legacyAliases` in [`models.json`](./models.json) and route transparently to each family's latest model.
 
 Context windows match the Claude Code CLI registry. Each model's prompt truncation ceiling is
 derived from its own window (`contextWindow × 3` chars) — see [ADR 0011](docs/adr/0011-per-model-prompt-char-budget.md)
@@ -294,7 +294,6 @@ The four names on the right are the `claude_ok` log fields of § "Per-request to
 | case | why |
 |---|---|
 | a response-cache hit, and a request that shared another request's spawn (§ Response Cache, singleflight) | this request spent nothing upstream, and replaying the original counts would overstate its cost and context use |
-| a structured-output request (`response_format`, `json_mode`), including a refusal | not wired; one such request can take several spawns |
 | TUI mode (`CLAUDE_TUI_MODE=true`) | the turn does not go through the `-p` event stream the counts are read from |
 | a spawn whose CLI reported no usage | there is nothing to report |
 
@@ -640,7 +639,7 @@ A reply that carries **more than one** top-level JSON value (e.g. `Schema: {…}
 
 `message.content` for a structured request is the raw JSON string only — no fences, no reasoning, no wrapper. Non-structured requests are completely unaffected (normal conversational behaviour, streaming included). This is a Class B.1 endpoint extension authorized by ADR 0006; the pure logic lives in [`lib/structured-output.mjs`](./lib/structured-output.mjs) and is unit-tested in `test-features.mjs`.
 
-`usage` on a structured request is always 0, and a stream with `stream_options.include_usage` gets no usage chunk: the counts of its spawns are not reported to the client (§ "`usage` and `stream_options.include_usage`"). They are on the `claude_ok` log lines.
+A structured request can take several attempts, each its own spawn. Its `usage` (and the usage chunk under `stream_options.include_usage`), on the answer and on a refusal alike, is the sum over the attempts whose CLI reported a count. A cache hit, a request that shared another one's spawn, and TUI mode report 0 (§ "`usage` and `stream_options.include_usage`").
 
 **Caching & cost.** A structured request can cost up to `OCP_STRUCTURED_MAX_ATTEMPTS` metered `claude` spawns — each retry is a fresh spawn, burning subscription-window quota today and metered credits if the (currently **paused**) 2026-06-15 billing split re-lands (see the billing-policy status note in [How It Works](#how-it-works)) — so this feature adds cost-attack surface. Two guards bound it: (a) identical **concurrent** structured requests share one flight (single-flight dedup, so N callers ≠ N× spawns), and (b) when `CLAUDE_CACHE_TTL > 0`, a **validated** result is cached on a **structured-keyed** hash (the `response_format`/schema is folded into the key, so a JSON reply never collides with the conversational answer and different schemas never share a slot). A refusal is never cached. Operators concerned about cost can lower `OCP_STRUCTURED_MAX_ATTEMPTS` to `1` (no retries) or gate the surface behind per-key quotas (`/api/keys/:id/quota`).
 ## Images / Multimodal (Vision)
@@ -826,4 +825,4 @@ Top-level files a contributor or operator may need to know:
 | `docs/governance/b2-response-keys.json` | The checked-in snapshot, one block per profile. Its git history is the per-release record of how B.2 surface actually grew — `git log -p docs/governance/b2-response-keys.json`. Its `notCovered` block states what the mechanism cannot see; read it before treating a green run as coverage. |
 | `scripts/lib/service-mode.mjs` | Pure decision layer for `setup.mjs`'s auto-start step — first install vs. `--reconfigure-only` (issue #226). |
 | `scripts/lib/install-autostart.mjs` | Injectable `installAutoStart()` — setup.mjs's auto-start install (legacy-unit migration, unit write, enable/start/bootstrap), extracted so tests can observe real run/fs calls instead of asserting on source text (issue #226). |
-| `scripts/lib/restart-unit.mjs` | Resolves which systemd unit (Linux) or launchd job (macOS) actually owns the OCP port before the upgrade/rollback restart phase touches anything — refuses rather than guesses when it can't tell. The two platforms verify different things (issue #239): Linux discovers whichever unit actually holds the port via a `/proc/<pid>/cgroup` walk and compares that discovery against the expected unit; macOS only checks whether its one hard-coded expected job (`dev.ocp.proxy`, gui-domain only) is the port's holder, and cannot identify an unexpected job if that check fails — a root-owned `dev.ocp.proxy` LaunchDaemon hits a permanent refusal there today (issue #290). The working-tree comparison that distinguishes a second local OCP checkout from the production install (issue #254) is Linux-only 
+| `scripts/lib/restart-unit.mjs` | Resolves which systemd unit (Linux) or launchd job (macOS) actually owns the OCP port before the upgrade/rollback restart phase touches anything — refuses rather than guesses when it can't tell. The two platforms verify different things (issue #239): Linux discovers whichever unit actually holds the port via a `/proc/<pid>/cgroup` walk and compares that discovery against the expected unit; macOS only checks whether its one hard-coded expected job (`dev.ocp.proxy`, gui-domain only) is the port's holder, and cannot identify an unexpected job if that check fails — a root-owned `dev.ocp.proxy` LaunchDaemon hits a permanent refusal there today (issue #290). The working-tree comparison that distinguishes a second local OCP checkout from the production install (issue #254) is Linux-on

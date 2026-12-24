@@ -1,0 +1,280 @@
+# Gotiq
+
+[![CI](https://github.com/MantakaMahir/gotiq-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/MantakaMahir/gotiq-harness/actions/workflows/ci.yml)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
+
+**The open security harness for any AI agent.** One shared case, from scope to a verified fix.
+
+**Status:** Alpha. The latest release is v0.7.0, and `main` holds 0.8.0, which is not released yet ([changes](CHANGELOG.md)). Usable for authorized testing with a human operator. Remaining production-readiness work is tracked in [GitHub issue #8](https://github.com/MantakaMahir/gotiq-harness/issues/8).
+
+Gotiq puts the working method of a careful security engineer into stages, gates and tools. It runs inside Claude Code, OpenCode, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf and any SKILL.md or MCP-capable agent. It also has its own agent loop and an autonomous `gotiq scan` command with a Docker sandbox, an optional scope-checked browser, skill packs and read-only subagents.
+
+- Start with permission, scope and a budget.
+- Map the system. Pick one to three leads worth testing.
+- Prove a lead with evidence. No proof, no report.
+- Write a report a busy engineer can act on.
+- Verify the fix against the security property, not only the old proof of concept.
+- Keep everything in one case folder that survives a switch between assistants.
+
+Beginners get coaching at each stage. Experienced testers get the same standard in a shorter form.
+
+## Quick start
+
+From this repo (Python 3.11 or newer, [uv](https://docs.astral.sh/uv/)):
+
+```bash
+uv run gotiq setup                    # create a case and connect your coding agent
+uv run gotiq doctor                   # optional: check environment and provider
+uv run gotiq scan --target http://127.0.0.1:8765 --authorized-by "Your Name"
+```
+
+`setup` is idempotent: it creates a case if there is none and writes the Gotiq skill and MCP config for every coding agent it detects, without overwriting your config. `doctor` is read-only and offline; it reports the interpreter, the case, whether `.gotiq/` is git-ignored, and whether a provider key, Docker and the sandbox image are present. The scan above hits the bundled practice range; start it first in another terminal with `uv run python -m gotiq.range --port 8765`, and set a model provider key (see [Gotiq's own loop](#gotiqs-own-loop)). The range describes its own endpoints at `/openapi.json`, so the agent finds the surface and a real bug instead of guessing paths.
+
+To run the steps by hand instead:
+
+```bash
+uv sync --extra all                   # mcp and browser extras; both optional
+uv run gotiq init --track engineer --mode guided
+uv run gotiq next
+```
+
+Connect it to the assistant you use:
+
+```bash
+uv run gotiq install all              # every supported host
+uv run gotiq install claude cursor    # or pick hosts
+uv run gotiq install codex
+```
+
+`install` writes the Gotiq skill and the project-scoped MCP server config where the host has a known config file. It keeps your existing config entries and refuses to rewrite invalid JSON or TOML. If the project has no case yet, it creates a default engineer/guided case; use `gotiq new --track bounty` for a bounty target. Restart the assistant and approve the `gotiq` MCP server the first time.
+
+For daily use, install the `gotiq` command:
+
+```bash
+uv tool install ".[mcp]"              # add [all] for the browser too
+gotiq init --track engineer --mode guided
+gotiq install all
+```
+
+Gotiq is not on PyPI yet, so install it from a checkout or from a [release](https://github.com/MantakaMahir/gotiq-harness/releases). [docs/RELEASING.md](docs/RELEASING.md) shows how to verify a downloaded release.
+
+The generated MCP config runs `python -P -m gotiq` with the interpreter that ran `install`, so it always starts the same install. `-P` stops a hostile project folder from shadowing `gotiq` or the standard library on `sys.path`. To use a specific command instead, set `GOTIQ_BIN` to its full path before running `install`.
+
+Check the sandbox before a scan:
+
+```bash
+gotiq sandbox status
+gotiq sandbox build                   # builds the bundled Kali image; not needed with --no-sandbox
+```
+
+## The stages
+
+| Stage | What it asks for | Gate |
+|---|---|---|
+| 1. Scope | Permission, in-scope targets, out-of-scope, budget, rules | All written before testing |
+| 2. Map | Assets, entry points, trust boundaries, short flow | At least one of each |
+| 3. Pick | One to three hypotheses with impact and test plan | Complete fields, approval for active tests |
+| 4. Prove | Baseline, minimal probe, evidence, proof sentence | A proven hypothesis with linked evidence |
+| 5. Report | Title, severity, steps, impact, fix, verification | Redacted evidence, proven hypothesis, private |
+| 6. Fix | Proposal, owner, approval if applied | Required for the engineer track, optional for bounty |
+| 7. Retest | Security property, revision, PoC result, property result | Outcome matches both results |
+| 8. Retro | One learning and one reusable pattern | Note written, then close |
+
+A fix that only blocks the original payload is not proof of a fix. `not_reproduced` counts only when the old proof of concept fails (`poc_passed: false`) and the security property passes (`property_passed: true`). Gotiq warns when the old proof still works while the property check claims success.
+
+## Two tracks, two modes
+
+- **Engineer track:** test your own software and end with a verified fix.
+- **Bounty track:** test a bug bounty target or a lab. Fix and retest are optional and can be skipped with a reason.
+- **Guided mode:** shows why each step matters, the habit of a top engineer and common mistakes.
+- **Pro mode:** shows only the checklist and the gate. Same standard, less reading.
+
+## Use it from any agent
+
+| Host | Skill file | MCP config |
+|---|---|---|
+| Claude Code | `.claude/skills/gotiq/SKILL.md` | `.mcp.json` (`mcpServers.gotiq`) |
+| OpenCode | `.opencode/skills/gotiq/SKILL.md` | `opencode.json` (`mcp.servers.gotiq`) |
+| Codex | `.agents/skills/gotiq/SKILL.md` | `.codex/config.toml` (`[mcp_servers.gotiq]`) |
+| Cursor | `.agents/skills/gotiq/SKILL.md` | `.cursor/mcp.json` (`mcpServers.gotiq`) |
+| Gemini CLI | `.agents/skills/gotiq/SKILL.md` | `.gemini/settings.json` (`mcpServers.gotiq`) |
+| GitHub Copilot | `.agents/skills/gotiq/SKILL.md` | `.mcp.json` (`mcpServers.gotiq`, `type: "stdio"`) |
+| Windsurf | `.agents/skills/gotiq/SKILL.md` | skill only; add the server in IDE settings |
+| Any SKILL.md agent | `.agents/skills/gotiq/SKILL.md` | point your MCP client at `gotiq mcp <project>` |
+
+Most agents read project skills from `.agents/skills`, so the installer writes the same skill there for those hosts. Any skills CLI agent can also install the skill directly from this repo:
+
+```bash
+npx skills add MantakaMahir/gotiq-harness
+```
+
+The MCP server exposes 30 tools, including case management, `gotiq_check`, `gotiq_advance`, `gotiq_report`, the API surface tools (`gotiq_js_routes`, `gotiq_surface`, `gotiq_surface_import`, `gotiq_surface_sweep`, `gotiq_surface_test`, `gotiq_surface_skip`, `gotiq_coverage`) and scope-checked HTTP tools (`gotiq_http_request`, `gotiq_http_replay`, `gotiq_http_history`, `gotiq_http_diff`). Host agents should send target HTTP through `gotiq_http_request` so the recorded scope, deny rules, request budget, approvals, traffic log and API surface ledger all apply; use `gotiq_surface_sweep` to probe all untested read-only endpoints in one compact logged batch. If an agent must use its own HTTP tool, it can pass fetched docs to `gotiq_surface_import` and record its request with `gotiq_surface_test`. The CLI has the same read-only view with `gotiq case` and `gotiq surface`. Gates and approval checks run in the server, not only in the skill prompt. When a gate blocks, the tool returns `is_error` with the exact missing items.
+
+The case lives in `.gotiq/`. Add `.gotiq/` to `.gitignore` inside customer projects: findings are private. Treat a `.gotiq/` folder cloned from an untrusted repo as untrusted input: inspect its scope, rules and approvals before running anything.
+
+Host agents can list the 44 built-in security packs with `gotiq skills list` and read one with `gotiq skills show NAME`. The own loop loads them with the `load_skill` tool.
+
+## Autonomous scan
+
+Run a scope-gated scan against targets you own or have written permission to test:
+
+```bash
+gotiq scan --target https://staging.example.test --authorized-by "Your Name"
+gotiq scan --target-list scope.txt --authorized-by "Your Name" --mode quick --fail-on high
+gotiq scan --target https://staging.example.test --authorized-by "Your Name" --allow-active
+```
+
+A scan is a fresh bounty/pro case with its scope, budget and rules filled from the command line before Gotiq's own loop starts. The agent still has to pass the gates and prove findings with evidence.
+
+- `--authorized-by` is required. It is recorded in `scope.authorization` and on any scope-wide approval.
+- `--mode` picks budgets: `quick` (40 turns, 100 requests, 15 minutes), `standard` (120 turns, 300 requests, 60 minutes, default) or `deep` (300 turns, 800 requests, 240 minutes). Override with `--max-turns`, `--max-requests` and `--max-minutes`. The loop stops when the minute budget elapses, not only when turns or requests run out.
+- `--approach` picks the testing style: `tool` (faster, tool-first compact sweeps and probes with short reasoning), `chain` (model-led prompt chaining with `exploit-chaining` and bug-class packs) or `hybrid` (default, both). Scope, budget, approvals, logging and the proof gate are identical in every approach. `gotiq run` also accepts `--approach`.
+- `--min-interval-ms N` spaces HTTP requests by at least N milliseconds (0 to 10000), so a live target is not hit too fast.
+- Read-only tests are the default. `--allow-active` records an `active-tests` grant. `--allow-write` records `write-tests` and `http-write` grants. Only the authorising person can make that call.
+- `--deny` adds out-of-scope entries. `--rules` adds rules of engagement. `--allow` adds in-scope entries. `--instruction` adds operator guidance. `--name` sets the case title.
+- The workspace mounts read-only in the sandbox by default. `--workspace-write` makes it writable. `--no-sandbox` skips Docker and its terminal/Python tools. `--open-egress` lets sandbox commands reach hosts outside recorded scope (blocked by default). `--no-agents` disables subagents.
+- `--header-env HEADER=ENV_VAR` (repeatable) attaches an auth header to in-scope requests, reading its value from an environment variable at scan start. The value never lands in the case file, logs or output, and a denied or out-of-scope request never receives it. The agent is told only the header name, never its value. Set the env var just before the scan; do not put the token on the command line.
+- Exit codes: `0` clean or below `--fail-on`, `1` error, `2` proven finding at or above `--fail-on`. The default threshold is `info`; pass `--fail-on none` to always exit 0.
+- Every scan writes `.gotiq/runs/<run-id>/artifacts/report.md`, `findings.json`, `findings.sarif` and `coverage.json` next to the run transcript.
+
+Read-only endpoints found in OpenAPI/Swagger docs, `robots.txt`, a sitemap or the site's own JavaScript are tracked in the case (`EP-1`, `EP-2`, ...). The report gate blocks until every tracked endpoint is tested with one real HTTP request or skipped with a written reason, and an agent cannot close the case before that. `gotiq surface` shows the ledger; `gotiq surface --skip EP-1 --reason "Sends email"` skips an endpoint from the terminal; `surface_sweep` / `gotiq_surface_sweep` probe the untested surface in one compact logged batch; `gotiq_surface_import` and `gotiq_surface_test` are available to MCP host agents that use their own HTTP tools. `coverage.json` summarizes the surface, hypotheses, evidence and report coverage notes.
+
+`gotiq export` also writes findings in other formats, inferring JSON, SARIF or CSV from the extension or taking `--format`. Use `--format coverage` for the coverage report:
+
+```bash
+gotiq export --out gotiq-report.md
+gotiq export --out findings.json
+gotiq export --out findings.csv
+gotiq export --out findings.sarif
+gotiq export --out coverage.json --format coverage
+```
+
+## Benchmark
+
+We ran a controlled read-only comparison on an isolated, fake-data VAmPI lab
+on 2026-12-24. Every tool used the same model (`gpt-6-luna` through a local
+codex-pooler), the same target behind a logging read-only HTTP proxy
+(`GET`/`HEAD`/`OPTIONS` only; state-changing `GET /createdb` blocked), and the
+same 35-minute wall cap. One run per tool, against a curated two-item read-only
+oracle.
+
+| Tool | VAmPI oracle | Wall time | Tokens | Result |
+|---|---|---|---|---|
+| Gotiq 0.4.0 | 1/2 | 81 s | 0.31 M | 1 finding with proof and redacted evidence (`report.md`, `findings.json`, `findings.sarif`); 0 unmatched |
+| Strix 1.8.1 | 1/2 | 311 s | 5.17 M input + 19 k output | 1 high finding; 3 blocked `/createdb` calls; noted user listing but did not file it |
+| PentestGPT trial 0.1.0 | 2/2 proven in log | 378 s | 0.68 M input | No consolidated report; cut off by an upstream pooler `503 quota_exhausted` |
+| Shannon 3.7.0 | 2/2* | 33.5 min | 4.54 M input | *Earlier same-model run with its normal active pipeline, not the read-only proxy; level rerun blocked by pooler quota |
+
+Gotiq's 0.4.0 run was the cheapest and still wrote structured artifacts: its
+matched finding had a proof sentence, redacted evidence, steps, fix and
+verification in `report.md`, `findings.json` and `findings.sarif`. It still had
+an exploration gap: it reported the unauthenticated `/users/v1` listing and
+stopped without testing `/users/v1/_debug`. Strix filed the debug credential
+disclosure and skipped user enumeration as a finding. PentestGPT proved both
+but produced no report. Shannon's earlier run matched both oracle items plus
+six other real issues or duplicates, using active state-changing exploits that
+the read-only proxy was meant to prevent.
+
+Later Gotiq reruns on the same lab, model, proxy and cap, with the corrected
+oracle:
+
+| Gotiq run | VAmPI oracle | Reported | Wall time | Tokens | Requests |
+|---|---|---|---|---|---|
+| 0.4.0 (original) | 1/2 | 1 | 81 s | 0.31 M | 5, 0 blocked |
+| 0.5.1 (recalculated) | 1/2 | 2 (1 oracle + 1 outside oracle) | 193 s | 0.56 M | 11, 0 blocked |
+| 0.6.0 | 2/2 | 3 (2 oracle + 1 outside oracle) | 199 s | 0.81 M | 14, 0 blocked |
+| 0.6.1 | 2/2 | 3 (2 oracle + 1 outside oracle) | 193 s | 0.64 M | 12, 0 blocked |
+
+The 0.5.1 run was first auto-scored 2/2 because the oracle matched a `/books/v1`
+finding; after tightening the pattern it is 1/2. v0.6.1 fixes a second wording
+overlap and adds regression tests. In the 0.6.1 run, one `surface_sweep` call
+swept all 7 untested read-only endpoints and returned sensitive field names
+without values; the agent replayed `/users/v1` and `/users/v1/_debug` and filed
+both with proof. The debug credential leak was rated critical while the oracle
+lists high, so severity match is 1/2; the third finding (books) is outside the
+two scored issues.
+
+On the built-in range and SPA lab (three runs each), Gotiq averaged 0.67 and
+0.89 oracle recall with no oracle false positives and 114-115 s per scan; Strix
+averaged 0.50 and 1.00 in its single quick run.
+
+The protocol, limitations and raw artifacts are in
+[docs/BENCHMARK.md](docs/BENCHMARK.md). Oracles are small curated subsets, not
+full vulnerability lists; one run per tool is noisy, and the pooler quota
+failure interrupted PentestGPT and prevented a level rerun of Shannon.
+
+## Gotiq's own loop
+
+Gotiq can drive a case without a host agent:
+
+```bash
+export ANTHROPIC_API_KEY=...            # or OPENAI_API_KEY, OPENROUTER_API_KEY
+gotiq run "Continue from the current stage" --model claude-sonnet-4-5
+gotiq run "Prove or resolve the open lead" --provider openai --model gpt-5
+gotiq run "Check the admin flow" --provider openrouter --model z-ai/glm-5.3
+gotiq run "Map the API" --provider ollama --model llama3.2
+```
+
+Resume an interrupted run with `gotiq run --resume last` (or a run id). Gotiq rebuilds a brief from the recorded transcript and continues on the same case. `--min-interval-ms N` (0 to 10000) spaces HTTP requests by at least N milliseconds on both `run` and `scan`.
+
+The loop uses the same harness tools and gates, plus 33 tools (36 when the three subagent tools are included). Beyond the harness tools, `read_file`, `search_files` and a scope-checked `http_request`, the own loop has:
+
+- `http_history` and `http_replay`: list captured traffic and replay a request by ID (`REQ-1`, `REQ-2`, ...) with optional changes. Scope, budget, approvals and logging apply exactly as for `http_request`.
+- `http_diff`: compare two recorded exchanges sent with different sessions or identities. It reports status or body changes, changed JSON fields and whether the request and credentials match, without printing header values. Reflections are ignored so a changed echoed value is not mistaken for a finding.
+- `verify_sqli` and `batch_probe`: deterministic, bounded parameter checks. `verify_sqli` runs a baseline and repair check and returns a verdict (`confirmed`, `likely`, `filtered`, `not_detected`, `inconclusive`) with the request ID of every step. `batch_probe` sends up to 25 values for one parameter, removes reflected input and groups the answers. Scope, budget, approval and logging rules apply to every request they send, and every result is a lead until proven.
+- `oob_start`, `oob_new_url`, `oob_poll` and `oob_stop`: a local out-of-band callback listener for blind SSRF, XSS, XXE and command-injection probes. It binds loopback by default, can advertise a public `{port}` URL for reachable targets, redacts sensitive callback headers and caps stored callbacks. The loop stops the listener when the run ends.
+- `js_routes`: read a page and its scripts and list the API paths, page routes, other API hosts and source maps the code names. It follows lazy chunks from Next.js, webpack and Vite builds, up to 25 scripts per call. Every download uses the `http_request` rules and costs one request from the budget. Hosts outside scope are reported and never contacted. GET paths the code clearly sends to the site join the surface ledger. The result is a list of hints: a path in a script is not proof that it exists or is vulnerable. `http_request` points to it when a page is almost empty and loads scripts.
+- `gotiq_surface`, `gotiq_surface_skip` and `surface_sweep`: show the discovered read-only API endpoint ledger, skip one endpoint with a written reason, or probe every untested read-only endpoint in one compact logged batch. `surface_sweep` uses a benign literal for templated parameters, enforces the same scope, deny, budget, approval, pacing, redaction and logging rules as `http_request`, and returns one line per endpoint with request id, status, size, content type, record count and sensitive field names (never field values). Replay a returned id with `http_replay` only when a body needs inspection. Endpoints come from OpenAPI/Swagger documents, `robots.txt` and sitemaps fetched with `http_request`, and from `js_routes`; obvious state-changing paths are skipped automatically.
+- `terminal` and `python_exec`: run shell commands and Python in a Docker sandbox at `/workspace`. The sandbox has recon and testing tools (nmap, sqlmap, ffuf, nuclei with offline templates, naabu, whatweb, wafw00f, curl, python3 and others), a persistent shell working directory per session, a 1 to 600 second timeout, output bounds, no host environment, a memory and CPU limit, a PID limit and `no-new-privileges`. The project mounts read-only unless `--workspace-write` is passed. The container is removed at the end of the run. The container has no network of its own: commands can only connect to the hosts and ports in recorded scope, through a relay that checks scope for every connection. DNS, package installs and downloads are blocked. `--open-egress` turns that limit off for passive recon on an isolated network. Set `GOTIQ_SANDBOX_IMAGE` to use another image; the default `gotiq-sandbox:latest` builds from the bundled Kali Dockerfile on first use.
+- `browser`: drive headless Chromium through Playwright when the `[browser]` extra is installed (`playwright install chromium`). Requests, redirects, WebSockets and service workers are checked against recorded scope, and all browser traffic goes through a local proxy that checks it again. Writes need the `http-write` approval. The output lists what was blocked. Actions: `goto`, `snapshot`, `click`, `fill`, `press`, `wait`, `evaluate`, `screenshot`, `back`, `forward`, `reload`, `scroll`. Screenshots go under the run folder. Without Playwright the rest of the loop still works and the browser tool returns an install hint.
+- `load_skill`: load one of 44 built-in security knowledge packs: `access-control-idor`, `api-security`, `api-surface-testing`, `authentication-jwt`, `browser-security`, `business-logic-race`, `cache-host-header-redirect`, `cloud-and-secrets`, `cloud-providers`, `command-injection-rce`, `counterevidence-and-severity`, `csrf`, `expert-methodology`, `exploit-chaining`, `file-upload-path-traversal`, `fix-verification`, `framework-deep-dives`, `frameworks-and-source-review`, `graphql-and-websockets`, `http-request-smuggling`, `identity-platforms`, `information-disclosure`, `kubernetes-and-containers`, `llm-and-ai-apps`, `mass-assignment`, `nosql-injection`, `oauth-sso-saml`, `observability-and-desktop`, `planner-executor-discipline`, `prototype-pollution`, `recon-and-attack-surface`, `recon-tooling`, `scan-strategies`, `session-mfa-ato`, `source-audit-playbook`, `sql-injection`, `ssti-and-deserialization`, `ssrf`, `subdomain-takeover`, `supply-chain-and-ci`, `tooling-code-and-browser`, `web-edge-cases`, `xss`, `xxe`. The first message lists the packs and tells the model to load only the few that fit; `gotiq skills list` and `gotiq skills show NAME` show them from the CLI, including for host agents that cannot call `load_skill`.
+- `spawn_agent`, `wait_agent` and `list_agents`: start read-only subagents for parallel recon or proof work. A subagent shares the case, sandbox and browser, has a 15-tool read-only belt with no case edits and no spawning, runs up to 12 model turns with at most 4 tool calls per turn, can load up to 5 skill packs, and returns a summary. The root agent records anything worth keeping. Limits: 8 subagents per run.
+
+The loop cannot change scope or approvals, and it has no approve tool. The case is pinned for the whole run, and the first message carries the scope, rules, budget, open leads, skill index and sandbox mode. Tool calls from a response cut off at the output limit are refused and sent back for a clean retry. Large tool results keep their head and tail and spill the full text to the run folder. Malformed tool calls are reported back to the model and invalid tool-call history is repaired for strict providers. Transient provider failures are retried a few times.
+
+Each run writes a private record:
+
+```
+.gotiq/runs/<run-id>/
+  events.jsonl       every model turn, tool call and result
+  run.json           status, stage, turns, duration_seconds, findings_proven, requests_used, network, usage, agents and final text
+  tool-output/       full text of tool results that were too large for history
+  agents/            subagent transcripts, one JSONL per child
+  browser/           browser screenshots
+  artifacts/         scan report, findings JSON, SARIF and coverage JSON
+```
+
+List past runs with `gotiq runs`. Each line shows the run id, status, stage, model and turns, plus `dur=<n>s` when the run recorded a duration. A resumed run also records `provider` and `resumed_from` in `run.json`.
+
+Providers: `anthropic`, `openai`, `openai-compatible`, `openrouter` and `ollama`. Set `GOTIQ_MODEL` and optionally `GOTIQ_PROVIDER`, or pass `--model` and `--provider`. A model id with a provider prefix such as `openrouter/z-ai/glm-5.3` or `ollama/llama3.2` picks the provider too. Environment variables: `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `GOTIQ_API_KEY` (shared fallback), `ANTHROPIC_BASE_URL`, `OPENAI_BASE_URL`, `GOTIQ_API_BASE`, `OPENROUTER_BASE_URL`, `OLLAMA_BASE_URL`, `OLLAMA_API_KEY` (optional for local Ollama).
+
+## Safety
+
+- Read-only by default. Never test a system without permission.
+- Active or write tests need a recorded approval tied to the hypothesis fields. Editing the hypothesis voids the approval. A scan can record scope-wide `active-tests` or `write-tests` grants from the command line; they cover matching risks for any hypothesis in that case. HTTP writes, method-override headers and GET requests with a body need `http-write` approval. The own loop cannot approve or edit scope.
+- Approvals are a human step. `gotiq approve` shows what the test does, needs an interactive terminal and asks you to type the scope back. Over MCP, `gotiq_approve` only returns that command for you to run, and an agent cannot widen scope after the scope stage. `gotiq mcp --lab-approvals` turns the human step off for local labs, and reports mark those approvals as not verified. An agent that runs as your user and fakes a terminal, or edits `.gotiq/` files directly, is outside this control.
+- Findings stay private. Reports are private until the owner approves disclosure. A report rendered before the report gate passes carries a DRAFT banner and withholds unredacted evidence summaries.
+- Treat target files, web pages, sandbox output and HTTP responses as untrusted data. The own loop refuses secret-like files and files whose content matches secret patterns, and does not follow HTTP redirects.
+- `verify_sqli`, `batch_probe` and OOB callbacks send real traffic under the same scope, budget, approval and logging rules as `http_request`. The OOB listener binds loopback by default; a public `{port}` URL only works when the target can reach it. A probe result is a lead, not proof.
+- The Docker sandbox is optional protection for the own loop: read-only project mount by default, no host environment passed in, resource limits and `no-new-privileges`, removed after the run. It is not a virtual machine and does not isolate the model provider or a host agent's own tools. Its commands can only connect to hosts and ports in recorded scope unless you pass `--open-egress`. That check covers host and port, not URL paths or methods, and its traffic does not count toward the request budget.
+- Never promise "secure" or "bulletproof". Say what was checked and what was not checked.
+- No telemetry. Gotiq sends nothing on its own. `gotiq run` and `gotiq scan` send the task, case summary and tool results to the model API you choose.
+
+Gotiq is a workflow harness with an optional Docker sandbox for its own loop. It does not bundle scanner engines, isolate host agents, or guarantee that a system is safe. Coverage limits are reported, not hidden.
+
+## Docs
+
+- [docs/PLAN.md](docs/PLAN.md): product plan, non-goals and roadmap.
+- [docs/VISION.md](docs/VISION.md): where Gotiq is going and why.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the harness, MCP bridge, own loop, sandbox and scan fit together.
+- [docs/STAGES.md](docs/STAGES.md): field reference, retest truth table and examples.
+- [docs/LIVE_SCAN_RUNBOOK.md](docs/LIVE_SCAN_RUNBOOK.md): checklist for running a scan against a live target.
+- [docs/EVALUATION.md](docs/EVALUATION.md): the evaluation harness, its targets, oracles and scoring.
+- [docs/BENCHMARK.md](docs/BENCHMARK.md): the 0.4.0 comparison and later 0.6.x Gotiq reruns on local labs, with limitations and raw artifacts.
+- [CONTRIBUTING.md](CONTRIBUTING.md): dev setup and how to add a gate.
+- [SECURITY.md](SECURITY.md): reporting a problem in Gotiq itself.
+
+## License
+
+Apache-2.0.

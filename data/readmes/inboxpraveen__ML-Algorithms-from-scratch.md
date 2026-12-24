@@ -1,6 +1,11 @@
 # Machine Learning Algorithms from Scratch
 
-![ML Algorithms from Scratch: 28 algorithms in plain NumPy, with the maths explained next to code you can run](./assets/banner.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+    <img src="assets/banner.png" alt="ML Algorithms from Scratch. 28 algorithms in plain NumPy, each with a runnable demo and a guide to the maths." width="100%">
+  </picture>
+</p>
 
 [![Python](https://img.shields.io/badge/Python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-only-orange.svg)](https://numpy.org/)
@@ -115,7 +120,12 @@ document it in their own guide.
 The numbering is the recommended order, because each algorithm leans on ideas from the ones
 before it. Work through the stages rather than jumping to the famous names at the end.
 
-![Learning path through the 28 algorithms, grouped into five stages, with a panel showing what every algorithm folder contains](./assets/architecture.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.png">
+    <img src="assets/architecture.png" alt="Learning path through 28 machine learning algorithms in five stages, from linear regression to matrix factorization, with the code file and guide found in every folder." width="900">
+  </picture>
+</p>
 
 **Stage 1, Foundations (1-4).** Start with **Linear Regression**: one feature, a closed-form
 solution, and the whole idea of fitting a model to data. **Multiple Regression** generalises
@@ -239,5 +249,7 @@ To cite the repository, use the "Cite this repository" button on GitHub, which r
 
 This project is licensed under the GNU General Public License v3.0. See the
 [LICENSE](LICENSE) file for details.
+
+There is a longer write-up of this project on [my portfolio](https://inboxpraveen.github.io/projects/project-5.html).
 
 Maintained by [@inboxpraveen](https://github.com/inboxpraveen).

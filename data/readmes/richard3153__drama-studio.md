@@ -10,7 +10,7 @@
 
 ---
 
-## 界面一览（当前版本实拍，2026-12-23 · P25 玄幻仙侠）
+## 界面一览（当前版本实拍，2026-12-24 · P25 玄幻仙侠）
 
 十个阶段一屏一岗，左侧竖排导航即流水线顺序，点哪步改哪步，任何一步都可重跑。
 
@@ -19,7 +19,7 @@
 | 🎬 项目 | ![项目中心](docs/screenshots/p25/p25_01_projects.png) | 建项目、选风格，项目卡带题材与一句话描述 |
 | 📝 剧本 | ![剧本工作台](docs/screenshots/p25/p25_02_script.png) | 全局风格锁 / 题材词库 / 画幅 / 光影与颜值层；大纲→分集→剧本→结构化拆解，每步可改可重跑 |
 | 🎭 资产 | ![资产库](docs/screenshots/p25/p25_03_assets.png) | 角色走「三视图+胸像」21:9 长条设计图；场景/道具走设计板。改提示词、换档位、重新渲染都在这 |
-| 🎞️ 分镜 | ![分镜](docs/screenshots/p25/p25_04_storyboard.png) | 镜头卡＝视频的"运动说明书"：首帧/尾帧/视频/质检/超分/转场/重链逐镜可动 |
+| 🎞️ 分镜 | ![分镜](docs/screenshots/p25/p25_04_storyboard.png) | 镜头卡＝视频的"运动说明书"：首帧/尾帧/视频/质检/超分/转场/重链逐镜可动；顶栏「🎬 集数卡」管片头「第 N 集」与片尾「未完待续/全剧终」（程序画卡面，可一键重画） |
 | 🖼️ 画布 | ![无限画布](docs/screenshots/p25/p25_05_canvas.png) | 节点式工作台：拖素材、连线即关系、改参考图不必回分镜页 |
 | 🎙️ 配音 | ![配音](docs/screenshots/p25/p25_06_voice.png) | 按角色锁音色、逐句配 TTS，时间轴按镜显示有没有视频 |
 | 📤 成片 | ![成片](docs/screenshots/p25/p25_08_export.png) | 拼接 + 混音 + 字幕烧录 + BGM 闪避；一键出 mp4 与 SRT |
@@ -36,9 +36,12 @@
 ### 1. 模型档位
 ![配置-模型档位](docs/screenshots/p21/p21_settings_1_models.png)
 
-生图 `img_qwen_image`（qwen_image 13.5G/high）· 生视频 `MiniMax H3 Turbo`（20G，热态 2–4 分钟/条）·
+生图 `img_qwen_image`（qwen_image 13.5G/high）· 普通分镜视频 `MiniMax H3 Turbo`（20G，热态 2–4 分钟/条）·
+**带参考图 `MiniMax H3 ref2va`**（参考图专用底模，22G，见 [#385](#本轮3852026-12-25分镜默认档定死带参考图一律-ref2va其余一律-turbo)）·
 采样模式「标准 flow」+ 位移 8 · 参考生图写实 `img_realvisxl` / 动漫 `img_animaginexl` ·
 口型 `vid_talk_infinitetalk` · 放大「自动 ESRGAN 4x」· H3 长边 960 · LTX 长边 768 · 短镜头优先档 3s。
+两个视频档的分工：**镜头带参考图 → ref2va；不带参考图 → turbo**，转场镜一律 turbo（参考档没有首尾帧输入）。
+配图 `docs/img/ui_h3_ref2va_setting.png` 就是这两个字段当前的样子。
 
 ### 2. LoRA 与加速
 ![配置-LoRA](docs/screenshots/p21/p21_settings_2_lora.png)
@@ -145,13 +148,20 @@ edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男�
 | 1 | 项目 | 建项目、锁风格与题材 | `POST /api/projects`、`PUT /api/projects/{pid}` |
 | 2 | 剧本 | 大纲 → 分集 → 剧本 → 拆解 | `POST /api/projects/{pid}/outline`、`POST /api/episodes/{eid}/breakdown` |
 | 3 | 资产 | 候选确认 → 实体入库 → 设计图 | `POST /api/projects/{pid}/confirm-candidates`、`POST /api/regenerate` |
-| 4 | 分镜 | 首帧 / 尾帧 / 视频 / 质检 | `POST /api/episodes/{eid}/batch-frames`、`POST /api/shots/{sid}/frame` |
+| 4 | 分镜 | 首帧 / 尾帧 / 视频 / 质检 + 集数卡 | `POST /api/episodes/{eid}/batch-frames`、`POST /api/shots/{sid}/frame`、`POST /api/episodes/{eid}/cards` |
 | 5 | 配音 | 锁音色 → 逐句 TTS → SRT | `POST /api/episodes/{eid}/tts` |
 | 6 | 成片 | 拼接 + 混音 + 烧字幕 | `POST /api/episodes/{eid}/export-final` |
 | 7 | 剪辑 | 时间线 / 特效层 / 分轨 / 成片 | `POST /api/episodes/{eid}/edl/render`、`POST /api/episodes/{eid}/tracks/export` |
 | 8 | 交付 | 剪映草稿 / FCPXML / 分轨 | `POST /api/episodes/{eid}/export-jianying`、`/export-fcxpml` |
 
 每一步都是**幂等**的：已完成的产物不会重做，断了从断点续跑。
+
+工程侧的两份索引（改代码/换机器前先看这两份）：
+
+- **[ComfyUI 工作流清单](backend/workflows/README.md)** —— 35 个工作流模板（资产 / 首帧 / 视频 / 三维 / 口播），
+  逐条列出用途、节点数、**依赖的权重文件**、被哪段代码调用。由 `python scripts/gen_workflow_index.py` 从 JSON 里读出，不靠手抄。
+- **[Skill 文档索引](docs/skills_index.md)** —— 本程序内置的专业口径落在哪个模块：漫剧专家团队 14 个角色与合规四层依据、
+  导演思维/导演执法层、分镜语言、制作五条硬规矩、物理与比例守卫、镜头账本。
 
 ---
 
@@ -164,6 +174,16 @@ edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男�
 定妆照走 **21:9 三视图 + 胸像特写**（同一块版里四种角度比例统一，修掉了"三视图和特写比例不一致"的老毛病）；
 场景/道具仍走设计板（主视图 + 多角度 + 材质与光影 + 平面布局 + 信息栏），并在提示词侧强制比例一致。
 服装改到道具板/分镜提示词里控制，表情交给分镜卡，资产板不再兼任表情表。
+
+**角色锚点库。** 每个角色另挂三组各 8 项：**习惯动作 / 常用表情 / 随身配饰**（古今各一套词表，品类互不重复）。
+资产页角色卡点「🎭 锚点」即时生成，分镜页「参考溯源」里点一下就挂到本镜——动作→姿态与手部词、表情→面部肌肉词、
+配饰→多喂一张参考图。三项可任意交叉（"负手缓行 + 讥诮 + 折扇"），用一句话把同一个角色演成不同状态，
+不必为每种状态重做资产。出图通道靠实测定的：表情走 img2img（init=脸裁图），动作/配饰走单图 edit（init=立绘）。
+
+**表情公式库（#382）。** 另备一份《AI 人物表情提示词公式》59 条（七类，每条中文原文 + 英文肌肉串）
++ 11 条通用光影词，**手动点名**用：分镜「🎬 动作」面板的表情字段下可直接挑一条填进去，
+资产页锚点弹窗里可「按条出图」（存成独立一类，不占那 8 项）。它与自动注入的 10 档微表情分工明确——
+自动档管"每镜都塞一点"，公式库管"这一镜要演清楚"。
 
 **提示词引擎。** 风格词库（40 种预设）× 题材词库 × 阶段负面基线，双层正交叠加；按模型家族换方言（Qwen / H3 / WAN）；
 去重瘦身按 token 预算裁切；风格锁前置，物理守卫（雨、火、接触、光照）后置注入。
@@ -182,6 +202,11 @@ edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男�
 **质检（QC）。** 视觉模型（`qwen3-vl:2b`）按镜头卡逐项打分：人数 / 景别 / 道具 / 伪字与载体 / 多余物 / 动作 /
 道具比例 / 身份 / 画风 / 姿势解剖 / 分格 / 手部关键点。失败项翻成**定点修复动作**（`prop_boost` / `neg_boost` /
 `frames_boost` / `reseed` …），而不是一律换种子重掷。
+
+**集数卡（片头 / 片尾）。** 每集自动带两条**真分镜**：`idx=0` 的「剧名 / 第 N 集 / 集名 / 共 M 集」，以及 `idx=max+1` 的
+「未完待续 + 下集提示」或「全剧终」。卡面用 PIL 画（不经过扩散模型——模型写中文必糊成伪字），文案改完点分镜页顶栏
+「重画卡面」即换新；因为是分镜而不是贴片特效，时间轴、字幕、混音天然对齐。非末集/末集按"本集 idx 是否为项目内最大 idx"
+自动判定，补新集后旧卡会自动从「全剧终」改回「未完待续」。
 
 **视频。** H3 Turbo（20G，带原生音频）/ WAN2.1 480P / WAN2.2 首尾帧 Q4 / LTX-2.3 distilled / 无限时长口型；
 镜头间"向后重链"用上一镜尾帧接下一镜首帧；H3 Fun-ControlNet 可用 Previz 深度序列做相机控制。
@@ -203,8 +228,99 @@ RIFE 插帧、音效点、Real-ESRGAN ×2）→ 分轨导出（整体 / 按镜�
 
 - Windows 10/11（本机实测 Win11；Linux 亦可，脚本需换成等价命令）
 - Python **3.13**（`backend/.venv`）、Node 18+（`frontend`）
-- ComfyUI（本机 `D:\Comfy-Desktop\ComfyUI-Installs\ComfyUI`）+ Ollama（`qwen3.5:4b`、`qwen3-vl:2b`）
-- ffmpeg（带 libx264 / eq；本机 `D:\AI分镜\ffmpeg\ffmpeg.exe`）
+- **ComfyUI**（出图出片，默认 `127.0.0.1:8188`）——见下方「ComfyUI 安装与关联」
+- **Ollama**（出文：大纲/剧本/拆解/质检，默认 `127.0.0.1:11434`）——见下方「Ollama 安装与关联」
+- ffmpeg 完整版（需带 libx264 与 eq 滤镜）：`DRAMA_FFMPEG` 指定，否则依次找 `D:\WFMJ\tools\ffmpeg\bin\ffmpeg.exe` → PATH → ComfyUI 自带那份（裁剪版，缺 libx264/eq，成片会失败）
+
+### ComfyUI 安装与关联
+
+**程序不内嵌 ComfyUI**，只当客户端：把 `backend/workflows/*.json` 里的 API 格式工作流改好节点参数，
+POST 到 `/prompt`，再轮询 `/history` 取产物。所以「装好它 + 让它看得到权重」两件事必须手动做一次。
+
+**1. 地址与目录（都能用环境变量覆盖）**
+
+| 配置 | 环境变量 | 默认值 |
+|---|---|---|
+| 服务地址 | `DRAMA_COMFYUI_URL` | `http://127.0.0.1:8188` |
+| ComfyUI 根目录 | `DRAMA_COMFYUI_DIR` | `D:\Comfy-Desktop\ComfyUI-Installs\ComfyUI` |
+| ComfyUI 的 python | `DRAMA_COMFYUI_PYTHON` | `<根目录>\ComfyUI\.venv\Scripts\python.exe` |
+| 额外模型路径 | `DRAMA_EXTRA_MODEL_PATHS` | `D:\Comfy-Desktop\extra_paths.yaml` |
+| input 共享目录 | `DRAMA_COMFYUI_INPUT_DIR` | `D:\Comfy-Desktop\ComfyUI-Shared\input` |
+
+也可以在界面里改：**⚙️ 配置 → 服务**（`comfyui_url` / `comfyui_dir` / `extra_model_paths`）。
+程序会用它拉起 ComfyUI（`adapters/comfy_supervisor.py`，`watchdog.ps1` 也每轮探活），
+启动参数固定为：`ComfyUI\main.py --enable-manager --extra-model-paths-config <extra_paths> --user-directory <根目录>\ComfyUI\user`。
+配置里把 `accel.attention` 改成 `sage` 会追加 `--use-sage-attention`——**前提是已装 `sageattention` 包，否则 ComfyUI 起不来**。
+
+**2. 权重放哪**
+
+- `backend/data/models.yaml`（从 `models.example.yaml` 复制一份）记录**文件名 + 预估显存 + 档位**，程序只传文件名不传绝对路径；
+- 权重文件本身不入库，放在 ComfyUI 能看到的目录（本机是 `D:\Comfy-Desktop\ComfyUI-Shared\models`），
+  再用 `extra_paths.yaml` 挂给 ComfyUI——照抄 [docs/extra_paths.example.yaml](docs/extra_paths.example.yaml) 追加即可；
+- 文件名必须和 `models.yaml` 的 `weight` 完全一致，否则出图报 `Value not in list: unet_name: 'xxx'`；
+- 换机器时先看 [工作流清单](backend/workflows/README.md)：每个工作流用得着哪些权重文件都列在「权重文件」那一列。
+
+**3. 必需的自定义节点**
+
+下面这些不是 ComfyUI 核心，缺了对应工作流直接红：
+
+| 节点包 | 提供的关键节点 | 用在哪 |
+|---|---|---|
+| ComfyUI-Manager | —（启动参数 `--enable-manager`） | 缺失节点一键补装 |
+| ComfyUI-GGUF | `UnetLoaderGGUF` | Qwen-Image 的 `Q5_K_M.gguf` 档 |
+| ComfyUI-WanVideoWrapper | `WanVideoModelLoader` / `WanVideoSampler` / `WanVideoImageToVideoMultiTalk` / `MultiTalkWav2VecEmbeds` | Wan 2.1/2.2 图生视频、口播 |
+| ComfyUI-piFlow | `pi-Flow Scheduler` / `WanFlowVelocity` / `Load LakonLab Adapter` | pi-H3 的 `pi2` / `pi4` / `r2v` / `retake` 四档 |
+| MiniMax H3 节点（本机用的是 `ComfyUI-MiniMaxH3-Easy` 一族） | `MiniMaxH3ImageToVideo` / `MiniMaxH3ReferenceToVideo` / `MiniMaxH3FunControlNetApply` / `MiniMaxH3SigmaShift` / `H3Retake` / `DWD Decode` | H3 主力视频档、Retake、r2v |
+| ComfyUI-RMBG | `BiRefNetRMBG` | 抠图 / 去背景 |
+| comfyui_controlnet_aux | `DepthAnythingV2Preprocessor` / `OpenposePreprocessor` | 深度与姿态约束 |
+| ComfyUI-VideoHelperSuite | `VHS_LoadVideoPath` | 视频抽帧、尾帧续写 |
+| ComfyUI-Easy-Use + comfyui_ipadapter_plus | `easy ipadapterApply` | 场景/首帧的参考锁风格 |
+| ComfyUI-SeedVR2_VideoUpscaler | `SeedVR2*` | 成片超分 |
+| ComfyUI-Hunyuan3DWrapper | `Hunyuan3Dv2Conditioning` / `VoxelToMesh` | 图生 3D 白模（比例校准） |
+| ComfyUI-SAM3DBody | `SAM3DBodyProcess` / `LoadSAM3DBodyModel` | 人体 3D 参考 |
+| ComfyUI-LTXVideo | `LTXVImgToVideoInplace` / `LTXAV*` | LTX-2.3 备选视频路线 |
+| RES4LYF | `CFGOverride` / `ManualSigmas` | 采样参数覆盖 |
+| **本仓库自带** `backend/workflows/custom_nodes/drama_flow_sampling` | `drama_flow_sampling` | 复制到 `ComfyUI/custom_nodes/` 后重启 |
+
+其余节点（`KSampler` / `VAE*` / `SaveImage` / `SaveVideo` / `CreateVideo` / `LoadAudio` / `Flux2*` …）都是 ComfyUI 自带；
+版本太旧会缺 Flux.2 / LTX 的新节点，建议跟着 ComfyUI 主线更新。
+一次装齐之后用 **⚙️ 配置 → ComfyUI →「工作流导入与体检」** 自检：把导出的 API JSON 粘进去，
+它会列出引用的模型与节点、并和本机文件逐个核对（`workflow_import.py`）。
+
+### Ollama 安装与关联
+
+**1. 装完拉模型**
+
+```powershell
+# 装好后默认就在 127.0.0.1:11434；确认活着
+curl http://127.0.0.1:11434/api/tags
+
+ollama pull qwen3.5:4b    # 大纲 / 剧本 / 拆解 / 续写（8G 卡默认档）
+ollama pull qwen3-vl:2b   # 首帧质检的视觉模型（对照镜头卡看画面）
+# 16G 以上显存可再拉 ollama pull qwen3:8b，并把 ollama_model 换成它
+```
+
+**2. 怎么和程序关联**
+
+| 配置 | 环境变量 | 界面位置 | 默认值 |
+|---|---|---|---|
+| 服务地址 | `DRAMA_OLLAMA_URL` | 配置 → 服务 `ollama_url` | `http://127.0.0.1:11434` |
+| 文本模型 | — | `ollama_model` | `qwen3.5:4b` |
+| 质检视觉模型 | — | `qc_model` | `qwen3-vl:2b` |
+| 上卡层数 | — | `ollama_num_gpu` | 留空（Ollama 自动分层）；填 `0` = 纯 CPU |
+
+`ollama_model` 改了**立即生效**（每次调用都读后台配置），不用重启后端；`ollama_url` 改完要重启后端。
+
+**3. 程序内部对 Ollama 的用法（决定了你该怎么调它）**
+
+- 走 `/api/chat`，`stream=false`、`keep_alive=2m`（不长期占显存）、`num_ctx=8192`、`think=false`
+  （qwen3 的思考通道整段吞掉输出预算，老版本 Ollama 不认 `think` 会自动降级重试）；
+- 输出预算按任务给（拆解要出 12–25 镜 JSON，给 `num_predict=12288`），超时按预算自适应（600–3600 s）；
+- 首 token 卡死时踢掉僵尸 runner 重试一次，并给 system 挂 `/no_think` 软开关；
+- **它和 ComfyUI 抢同一张卡**：提交前会先让 GPU（`_comfy_yield`），长视频排队时也会暂停文本任务。
+  8G 卡上要跑视频，建议先 `ollama stop qwen3.5:4b` 把显存让出来；
+- 现场踩过的坑：Ollama 0.40 在部分驱动上拉 `llama-server` 直接崩（`CUDA error: device kernel image is invalid`），
+  把 `ollama_num_gpu` 填 `0` 走纯 CPU 就能让剧本/拆解这些文本环节先跑通。
 
 ### 首次安装
 
@@ -248,6 +364,552 @@ cd backend; .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port
 | `failed` | 真失败，带错误 | 「重试」；同一参数重试仍失败就查 `_server.err.log` |
 
 ---
+
+## 本轮（#385b，2026-12-25）ref2va 也能锁首帧：参考图与 keyframe 共用一条 conditioning
+
+一句话：**「既吃参考图又锁首帧」做成了**。ref2va 底模先出参考图条件（`MiniMaxH3ReferenceToVideo`），
+再用 `MiniMaxH3AddGuide` 把第 0 帧写进**同一条 conditioning** 的 `minimax_keyframes`，两条通路并存。
+`vid_h3_ref2va` 已改走新模板 `video_h3_ref2va_guide.json`：同镜同 seed 下第 0 帧与已审首帧差
+**13.6/255**（#385 的纯参考档是 84.1/255），耗时 **13 分 06 秒/条**。
+
+![首帧锁定对照](docs/img/h3_ref2va_firstframe_lock.png)
+
+### 一、先证一个前提：ref2va 权重到底认不认 keyframe
+
+#385 的结论是"参考档不锁首帧"，但那条链走的是 `MiniMaxH3ReferenceToVideo` —— schema 里
+**根本没有** first_frame / last_frame。到底是"权重不吃 keyframe"还是"模板缺这条输入"，两者后果完全不同。
+于是先搭一份纯 i2v 模板（`video_h3_ref2va_i2v.json` = ref2va 权重 + `MiniMaxH3ImageToVideo` 首尾帧）跑同镜：
+
+| 做法 | 模板 | 第 0 帧与已审首帧差 | 耗时 |
+| --- | --- | --- | --- |
+| turbo 4 步（既有基准） | `video_h3_turbo.json` | 4.5/255 | 4 分 03 秒 |
+| ref2va + 纯参考图（#385） | `video_h3_ref2va.json` | 84.1/255 → 重画 | 15 分 38 秒 |
+| **ref2va + ImageToVideo 首尾帧** | `video_h3_ref2va_i2v.json` | **5.5/255 → 锁住** | 14 分 17 秒 |
+
+结论：**ref2va 权重认 keyframe 通路**，#385 那个"不锁首帧"是模板缺输入，不是权重缺能力。
+（差值的算法：把该片第 0 帧缩放到首帧尺寸后逐像素平均绝对差，0–255 制；turbo 与已审首帧同源
+所以只有 4–5 的 VAE 重建噪声，重画则直接 80+。）
+
+### 二、真正要的形状：参考图 + 首帧锚挂在一条 conditioning 上
+
+读 `comfy_extras/nodes_minimax_h3.py` L182–256：`MiniMaxH3AddGuide` 取
+`positive[0][1].get("minimax_keyframes", [])` **append** 一条 keyframe 后
+`conditioning_set_values` 写回 —— 它作用在**已有**的 conditioning 上，不会清掉参考图 block。
+所以接线是这样：
+
+```
+104 MiniMaxH3ReferenceToVideo   <Picture 1..N> → positive + AV latent
+ └ 120 MiniMaxH3AddGuide(frame_idx=0,   image=110 首帧)
+    └ 121 MiniMaxH3AddGuide(frame_idx=-1, image=111 尾帧)
+       └ 108 BasicGuider → 109 SamplerCustomAdvanced(latent_image=104:1)
+```
+
+同镜实测：第 0 帧差 **5.9/255**、13 分 32 秒/条，参考图 3 张（首帧 / 沈砚三视图 / 场景主图）。
+
+### 三、接进生产链路时踩到的坑：无尾帧时末帧会被拉回首帧
+
+没有真尾帧的镜，`LoadImage@1` 会退回首帧"防空跑"（既有口径）。如果 `121` 还挂在图上，
+等于**末帧也被钉在首帧上**。task 2587 就是这么跑的：
+
+| 帧 | 121 在链（2587） | 摘掉 121（2588） |
+| --- | --- | --- |
+| 第 0 帧 | 7.3 | 13.4 |
+| 第 110 帧 | 126.7（已跑飞成灯笼特写） | 103.6 |
+| 第 123 帧 | **28.2（弹回起手构图）** | **104.7（动作推进到位）** |
+
+![末帧回位对照](docs/img/h3_ref2va_lastframe_ab.png)
+
+修法：无尾帧时把 `121` 从图里摘掉、`BasicGuider.conditioning` 直接吃 `120`。改完重跑一镜（2588），
+末帧不再回位，首帧仍锁住。**这是本轮唯一的真缺陷，只有真跑生产链路才暴露**——探针那两条是手写
+workflow，尾帧一律喂首帧，同样有回位，只是当时没抽末帧看。
+
+### 四、改了哪几处
+
+| # | 位置 | 改动 |
+| --- | --- | --- |
+| 1 | `backend/workflows/video_h3_ref2va_guide.json` | **新增**：ReferenceToVideo + AddGuide@0/@-1，不预置参考图 LoadImage（交给 `video_refs.attach` 注入 200+ 号节点） |
+| 2 | `backend/workflows/video_h3_ref2va_i2v.json` | **新增**：ref2va 权重 + ImageToVideo 首尾帧（对照组，也是"参考图凑不出来"时的退路） |
+| 3 | `shot_service._R2V_TPL` | `vid_h3_ref2va` → `video_h3_ref2va_guide.json`（原来是 `video_h3_ref2va.json`） |
+| 4 | `shot_service.generate_shot_video()` r2v 分支 | 模板里有 `MiniMaxH3AddGuide` 才注入 `LoadImage@0/@1`（其余 r2v 模板没有 LoadImage，硬塞会抛"模板中不存在节点 class_type=LoadImage"）；无尾帧时摘 `121` 并改 Guider 输入 |
+| 5 | `backend/data/models.yaml`（不入库） | ref2va 的 `workflow` / `label` / `weight` 文案对齐到 guide 模板 |
+| 6 | `shot_service._EST` | 进度条文案改成"ref2va 专用底模 + AddGuide 锁首帧" |
+
+### 五、口径、代价与遗留
+
+- **默认档不变**：普通镜仍 `turbo`（4 分钟/条），只有明确要参考图的镜才走 `ref2va`。
+  区别是现在走 ref2va **不再牺牲开场**，硬切点不会因为"开场被重画"而跳。
+- **代价**：13 分钟/条 ≈ turbo 的 3.2 倍。一集 24 镜全开要 5 小时以上，所以"按镜分派"仍然是必要的。
+- **遗留**：ref2va + turbo 4 步 LoRA 是否兼容还没验（雷达待办第 ③ 条）。若兼容，13 分钟可望压到 5 分钟量级，
+  那时"参考档整集默认开"才真正划算。
+- 观察项：2588 这条中后段自己把镜头推成了近景（本镜标注是"推"），推的幅度比 turbo 明显 ——
+  运镜幅度是否需要额外约束，等下一批 3 镜 A/B 再看。
+
+### 六、自检
+
+`backend/_selfcheck385b.py` **25 项全绿**：guide 模板节点拓扑（两只 AddGuide 的 frame_idx / positive /
+latent 引用、Guider 默认吃 121、LoadImage 只有 110/111）、i2v 对照模板、`_R2V_TPL` 映射、
+无尾帧摘 121 的两处代码、`models.yaml` 档位、两份实测产物与两张对照图。
+
+---
+
+## 本轮（#384b，2026-12-25）动作 8 格按新配方补出，以及"续跑＝整批重画"这个真 bug
+
+一句话：**沈砚的习惯动作 8 格已经全部按 #384 的配方（胸像/立绘 init + 固定 seed + edit 带脸特写）
+出齐**；补跑过程中撞上一次整机蓝屏，暴露出"看门狗续跑不是补缺、而是把整批重画一遍"的 bug，已修。
+
+![沈砚习惯动作 8 格](docs/img/charlib_action8_locked.png)
+
+### 一、8 格落盘明细
+
+补跑前只有 `整袖拢手 / 背手而立 / 抱臂而立` 三格是按新配方出的，其余 5 格还是 #381 的旧图
+（脸型、肤色、发际线都不是同一个人）。这一轮把 6 格补齐：
+
+| # | 槽位 | 项 | 最终落盘 | seed | 出图时间 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 01 | 整袖拢手 | `..._01_00004_.png` | 6408111 | 00:15（上一轮） |
+| 2 | 02 | 背手而立 | `..._02_00006_.png` | 6416030 | 00:19（上一轮） |
+| 3 | 03 | 抱臂而立 | `..._03_00007_.png` | 6423949 | 01:32 |
+| 4 | 04 | 拂袖转身 | `..._04_00004_.png` | 6431868 | 01:37 |
+| 5 | 05 | 举壶仰饮 | `..._05_00003_.png` | 6439787 | 01:41 |
+| 6 | 06 | 单膝点地 | `..._06_00005_.png` | 6447706 | 01:45 |
+| 7 | 07 | 单掌竖胸 | `..._07_00005_.png` | 6455625 | 01:56 |
+| 8 | 08 | 拱手作揖 | `..._08_00008_.png` | 6463544 | 02:10 |
+
+单格耗时实测 **252 秒 / 241 秒**（空载 8G 卡，832×1216，edit 通道），和"约 4 分钟/张"的口径一致。
+seed 是 `(角色 ID × 100003 + 槽位 × 7919) % 2^31-1` 派生的：同角色同槽位永远同一个 seed，
+所以"改 denoise 再比一次"才是可控的对比，而不是每次重新抽卡。
+
+### 二、中途撞上一次整机蓝屏（不是代码崩）
+
+| 时间 | 事件 |
+| --- | --- |
+| 01:28 – 01:45 | 续跑 6 格，前 4 格正常出图（`抱臂 / 拂袖 / 举壶 / 单膝`） |
+| **01:46:48** | 整机蓝屏 `0x0000003B`（`c0000005`），任务停在第 5 格 |
+| 01:47:20 | 看门狗（计划任务，SYSTEM）自启，01:47:37 后端就绪、01:49:54 ComfyUI 就绪 |
+| 01:49:54 | 看门狗自动"继续"任务 —— **从第 1 格开始重画**（见下一节） |
+| 01:52 – 02:00 | 人工取消、只按缺的 2 个 key 重提，`单掌竖胸` + `拱手作揖` 493 秒出完 |
+
+蓝屏是这台机器已知的老毛病（8G 显存 + 大模型换页，历史上就 `0x3B / 0x7E / 0x20001`），
+属于内核态，`app/__init__.py` 里那两道守卫（PyYAML C 加速器、httpx SSL 上下文）挡不住 ——
+**用户态崩溃能挡，内核态蓝屏只能靠看门狗自愈**。这条边界值得写进脑子：
+看到一个任务"突然 interrupted 且日志干净"，先看系统日志有没有 `BugCheck`，别急着翻代码。
+
+### 三、真 bug：看门狗的"继续"是整批重画，不是补缺
+
+看门狗对 `character_library` 的续跑方式是 `POST /api/tasks/{id}/retry`，而 `retry` 沿用原
+`params_json` —— 里面的 `redo=true`。但生成侧 `generate_character_library()` **从来不读 `redo`**，
+它只按传进来的 `keys` 逐项重画。两个事实一叠加：
+
+- 任务本来跑 6 格里已出好 4 格，看门狗一"继续"，6 格从头再来；
+- slot 固定 + seed 固定 → 新产物和旧产物**同名**，覆盖前没有任何提示。
+
+实测这一晚看门狗连着触发两次（01:49:54 与 02:00:25），两次都想重画 6 张：
+一次被我取消，一次被我发现后取消。按 4 分钟/张算，白烧约 48 分钟 GPU。
+
+### 四、修法（两处，十来行）
+
+1. `backend/app/api.py` — `retry_task()`：`character_library` 的续跑一律把 `redo` 落成 `false`
+   并写回 `params_json`（"继续"的语义是补缺，不是重来）。
+2. `backend/app/services/asset_service.py` — `generate_character_library()` 里加了补缺分支：
+   `redo=false` 时，若该槽位已有产物文件，直接计入结果并 `continue`，不碰 GPU。
+
+实测（拿一条打断在 2/8 的老任务验证）：`retry` 后 `redo` 自动变 `false`，
+8 格 **8/8 全部跳过，耗时 0 秒**，产物一个字节没动。改之前这条要跑 32 分钟。
+
+### 五、遗留：`拱手作揖` 的雾化重影不是参数问题
+
+第 8 格出来是"整幅半透明 + 双手合十重影"，和其它 7 格明显不同档。同 seed 把 denoise
+从 0.62 降到 0.55 重跑一次（即 `_08_00008_.png`），**结果几乎一模一样**：
+
+![拱手作揖 denoise 对照](docs/img/charlib_salute_dn_ab.png)
+
+结论：缺陷来自**立绘本身的袖口/下摆就是半透明雾化**，edit 通道原样继承，负向词
+（`ghost / afterimage / semi-transparent figure`）压不住。要么接受它当"角色特征"，
+要么回到底层把立绘那件袍子的雾化重画一遍——不属于锚点配方能解决的范围。
+
+---
+
+## 本轮（#385，2026-12-25）分镜默认档定死：带参考图一律 ref2va，其余一律 turbo
+
+一句话：**镜头要参考图就走 `ref2va`（参考图专用底模），不要参考图就走 `turbo`（4 步 LoRA），
+转场镜一律 turbo**。同时把"这档到底值不值"的实测数记进研究雷达，挂成一条待办。
+
+![配置-两个视频档](docs/img/ui_h3_ref2va_setting.png)
+
+### 一、改了哪五处
+
+| # | 位置 | 改动 |
+| --- | --- | --- |
+| 1 | `settings.DEFAULTS` + `backend/data/settings.yaml` | `models.ref_video` = `vid_h3_ref2va`；`models.default_video` 从 `vid_wan21_480p` 改 `vid_h3_turbo` |
+| 2 | `shot_service.REF_VIDEO_MODELS` | 收进 `vid_h3_ref2va` 并**放首位** —— 之前它不在白名单，配置页下拉收不到、单镜接口还会直接拦 |
+| 3 | `api._model_options()` | `ref_video` 组按白名单顺序排序，默认档 ref2va 显示在第一位 |
+| 4 | `shot_service.generate_shot_video()` | 本镜被显式要参考图（`video_refs / r2v`）而档位还停在 turbo 时，**自动升格**到 ref2va |
+| 5 | `shot_service.generate_transition_clip()` | 转场遇到 ref2va/r2v 家族**改派 turbo 模板**（这几个档没有首尾帧输入） |
+
+第 5 条是个存量坑：`VIDEO_WF_BY_MODEL["vid_h3_ref2va"]` 指向 `video_h3_i2v.json`，而那份模板的
+`UNETLoader` 是 **fl2va** 权重 —— 也就是说以前"转场选 ref2va"从来没真跑过 ref2va 底模，跑的是
+25 步 fl2va 全量，比 turbo 慢得多。现在改成明确改派 turbo，并在日志里写明。
+
+### 二、实测：慢 3.9 倍，而且不锁首帧
+
+同一镜（P25 s1）、同一 seed（1234567）、同参数（5 s / 124 帧 / 544×960），只换档位：
+
+| 档位 | task | 耗时 | 起始帧 |
+| --- | --- | --- | --- |
+| `turbo`（纯 i2v，锁首帧） | 2533 | **4 分 03 秒** | 与已审首帧一致：小人跪坐在画面下 1/3 |
+| `ref2va`（参考档） | 2534 | 15 分 38 秒 | 重画成"白衣束发·正中大特写" |
+| `r2v`（fl2va 参考档） | 2531 | 15 分 55 秒 | 同形态，另加一盏灯笼 |
+
+![同镜同 seed 三档对照](docs/img/h3_ref_vs_turbo_s1.png)
+
+原因在架构：ref2va/r2v 走的是 `MiniMaxH3ReferenceToVideo`，schema 里只有 `<Picture i>` 参考图，
+**没有 first_frame / last_frame 输入**。首帧只能当第 1 张参考图，25 步下压不住，构图和服装会被
+重新设计。所以"整集默认开参考档"会直接让开场与已审首帧对不上、硬切点跳。
+
+**当前口径**：默认档位已按你的决定定死（ref2va），但链路只在"这一镜确实要参考图"时才走它；
+按镜分派的细则（多角色同框 / 换装 / 道具锚点镜才用）留在雷达待办里跟踪。
+
+### 三、研究雷达里那条待办
+
+![研究雷达-待办](docs/img/ui_radar_todo385.png)
+
+`backend/data/research/radar.json` 新增 `todo385ref2va`（status `deferred`，适配度 88，列表第一），
+内容是这组实测数 + 三条后续：①按镜类型分派的规则；②给 ref2va 底模另搭一份 ImageToVideo 模板实测
+（ref2va 是否保留 i2v 条件通路未知）；③ref2va + turbo 4 步 LoRA 是否兼容（若兼容，938 s 可望压到约 300 s）。
+`deferred` 条目在下一轮扫描里不会被清掉，正好当"待验证清单"用。
+前端 `source` 映射补了 `todo → 自建待办`，未知 source 也不再显示空白。
+
+### 四、自检
+
+`backend/_selfcheck385.py` 12 项全绿：默认档口径（ref2va / turbo 各就各位）、ref2va 归入 r2v 家族、
+转场改派路径、模板节点（ref2va 无 `LoadImage`、turbo 有两只）、权重名（`minimax_h3_ref2va_pruned_int8_convrot`）。
+
+---
+
+## 本轮（#384，2026-12-24）表情锚点"锁人"修复：胸像 init + 0.58 去噪 + 稳定 seed；公式库改名、一键出整套 59 条
+
+用户拿 #381 的 8 格表情图投诉：**同一角色的表情图，脸型和肤色都不一样，"像换了三个人"**。本轮把这条链
+拆开重做，并顺手把公式库改名、加了一个"整套出图"按钮。
+
+### 一、为什么会"换人"：四个原因叠在一起
+
+| 原因 | 旧做法 | 后果 |
+|---|---|---|
+| init 太小 | 拿「脸锁小裁图」（只带五官，几百像素）放大到 832×1024 当 img2img 底 | 底图信息不足，模型只能自己编 |
+| 去噪太重 | `LIB_EXPR_DENOISE = 0.82` | 重绘 82%，脸型/发际/衣领全被覆盖 |
+| 提示词缺肤色 | 表情分支只拼 `identity/face/hair`，**没拼 `costume`** | 肤色、发色、年纪词没进文本，只靠像素，一重绘就飘（第 1/2 张偏冷白、3/4 偏黄、7 偏红） |
+| seed 随机 | 每张 `random.randint` | 同一张脸无法复现，返修只能靠运气 |
+
+### 二、四处改动（`backend/app/services/asset_service.py`）
+
+1. **init 换成「立绘裁胸像」**：新函数 `_bust_init()` 从正面全身立绘上按"人高 ÷ 7.5 = 头高"量出取景，
+   裁「头 + 颈肩 + 上胸」放大到 832×1024。胸像自带肤色、颈肩、衣领、发际线和原图光影，像素底子给足。
+2. **去噪 0.82 → 0.58**：只重绘眉眼嘴角，骨相和肤色从像素继承。
+3. **肤色进提示词**：表达式分支把 `costume`（含肤色/发色/年纪词）拼进正向串，像素和文本双保险。
+4. **seed 稳定派生**：`(cid × 100003 + slot × 7919) % (2³¹−1)`，同角色同条目的 seed 固定，可以钉住一张脸反复调参对比。
+
+实测（沈砚，P25 角色 64，3 条样本：愤怒瞪眼 / 温柔浅笑 / 愠怒皱眉）——三张同一张脸、同一发际、同一灰麻交领，
+不再出现旧图那种"三种脸型三种肤色"。
+
+![旧 8 格 vs 新 3 条一致性对比](docs/img/charlib_expr_consistency.png)
+
+### 三、59 条全量跑完：同一张脸，但"表情强度"是跷跷板
+
+按「🎬 全套出图」把这套图跑满：59 条全部落库（`kind='expr_lib'`，沈砚 P25 角色 64），总览见下。
+一致性达标——59 张是同一张脸、同一发际、同一灰麻交领，不再是"59 个相似的人"。
+
+![表情公式库 59 条总览](docs/img/charlib_expr_lib_59.png)
+
+但低 denoise 的代价是**表情幅度被压住**：0.58 下"暴躁怒吼""放声大哭"与"平静"差别很小，
+当成生图锚点注入时分不出情绪。做了同条目同 seed 的 A/B（只改重绘幅度）：
+
+![表情强度 A/B](docs/img/charlib_expr_denoise_ab.png)
+
+结论是**不能一刀切**：0.66 对"怒/惊"类收益明显（怒吼那张嘴真开了、眉压下去了），
+但对"大笑"这类反而跑偏（笑没收住，变成龇牙），脸也会略瘦。所以默认仍取 0.58，
+把强度做成可选档（面板上「稳（最像立绘）/ 标准 / 夸张」三档 = 0.52 / 0.58 / 0.66），
+`POST /characters/{cid}/library` 新增 `denoise` 字段，逐条觉得不够再单条调重出。
+
+### 四、四个真 bug（都是这轮跑出来才暴露的）
+
+- **同名函数互相覆盖**：新写的 `_bust_crop(front_path, qw, qh, prefix)` 与文件后部出三视图胸像格的老函数
+  `_bust_crop(im, aspect)` 重名，后定义的把先定义的整个覆盖，运行时直接
+  `takes 2 positional arguments but 4 were given`。现改名 `_bust_init`、并在注释里留档。
+- **全组失败仍报"完成"**：`generate_character_library` 把每条异常 `except` 掉后继续，最后照样
+  `update_progress("完成 0/3")`、任务状态 `done`，界面上看不出来。现在 0 成功会抛错，任务变 `failed` 并给原因。
+- **槽位号撞车**：`slot = _LIB_SLOT.get(lib, {}).get(key, 90 + i)` 里 expr_lib 不在槽位表，
+  `i` 又是**本次任务内**的循环下标，于是每条都落在 90 / 91 / 92……，文件名同为 `..._64_90_0000X_.png`，
+  按 `(cid, slot)` 派生的"固定 seed"也跟着撞。新增 `expression_lib.slot_of()`，按库内固定序号（1–59）取槽位。
+- **启动清尸误杀别的进程**：同端口起了两份后端（旧父子只杀了子进程、父进程还在跑图）时，
+  新进程一 import `main.py` 就无条件把所有 `running` 标成「服务重启导致中断」——正在跑的那条 59 张任务
+  被腰斩在 40/55。现在收尸带时间窗：`started_at` 晚于本进程启动时刻的任务不碰。
+
+### 五、改名 + 一键整套
+
+- 「公式库」→「**表情公式库**」（`LIB_LABELS` + 前端 tab / 取词器 label 一并改）。
+- 锚点弹窗新增「🎬 全套出图（59 条）」：一次把 59 条塞进同一个任务，串行跑完（GPU 本来就是串行锁）。
+  后端 `redo=false` 只补缺项——已出过的会跳过，所以文案写的是"补出未出的 N 条"，不是"全部重出"。
+
+![表情公式库面板：59 条 + 强度三档 + 全套出图](docs/img/ui_expr_lib_sheet.png)
+
+---
+
+## 本轮（#383，2026-12-24）Pika Flex 6 步 × ref2va：接线成功、快 3.1×，但出糊块，两版一并判废
+
+「参考生视频能不能也压到 6 步」这条线接通了：盘上那两份 Pika 蒸馏 LoRA 里，ref2va 那只
+（`pika_h3_flex_ref2va_v1_bf16`）从来没用过，本轮照官方模板 `video_pika_h3_flex_ref2va.json`
+落成新档 `vid_h3_pika6_r2va`（`ref2va_pruned_int8_convrot` 底模 + LoRA 1.0 + `lcm` +
+七断点 `ManualSigmas`，参考图装配与 `vid_h3_ref2va` 共用）。实跑 task 2560：
+**303.0 s 出片，比 int8 的 937.9 s 快 3.1×**，日志「采样 1/6」正常推进。
+
+**但抽帧一看是糊块**：整片只有蓝紫色块与几个深色斑团，没有人形、没有试剑台、没有剑。
+回头抽同镜同 seed 的 `vid_h3_pika6`（fl2va 6 步）——**同样糊，形态一模一样**；而
+`vid_h3_ref2va`（25 步）与 `vid_h3_turbo`（8 步 LoRA / 4 步）在同一台机器、同一只 VAE 上画面正常。
+
+| 假设 | 做法 | 结果 |
+|---|---|---|
+| VAE 不配 | 换官方同款 `minimax_h3_video_vae_int8_convrot` | 3 GB int8 VAE 与 20 GB 底模抢显存，17 分 45 秒没跑完一轮，中断回滚 |
+| 采样器不对 | 换 `res_multistep` | 每步约 7 分钟，6 步要 40+ 分钟，取消 |
+
+结论：Pika Flex 是**满分辨率蒸馏**（官方 1344×768 + `ResolutionSelector`），8G 只能跑 544×960
+（面积约 1/2.4），6 步没有容错空间，直接塌成色块。两档都标 `broken: true`
+（下拉隐藏、点名提交 400），工作流留盘并写了判废说明。想要「参考图 + 快」现阶段只能吃
+`vid_h3_ref2va` 的 ~940 s，或退回无参考图的 `vid_h3_turbo`（437 s）。
+
+![Pika Flex 6 步与正常档的四格对照](docs/img/h3_pika_broken_ab.png)
+
+顺手修了侧车记账：`ManualSigmas` 档原本会把 `steps` 写死 25，改成按 sigma 断点数 - 1 记、
+`scheduler` 记 `manual-sigmas`，否则按原配方区间重拍会走出另一条 sigma 链。
+
+---
+
+## 本轮（#382，2026-12-24）表情提示词公式库：59 条中文公式进库，可取词、可按条出图
+
+把一份《AI 人物表情提示词公式》图表（七大情绪类共 59 条 + 末尾 11 个通用光影词）做成程序里的第三套表情资产：
+**手动点名用**。前两套是 `director_skills.MICRO_EXPRESSION`（自动注入的 10 档微表情，每档压到 22 词）
+和角色锚点库的 8 项常用表情（#381）；这两套都要求"短"，装不下"苹果肌饱满 + 露 6–8 颗牙齿 + 眼尾弯成月牙"这种细度，
+所以公式库单独一份，条目自带中文原文（给人读、对剧本）与英文串（给 CLIP/Qwen 读）。
+
+| 组 | 条数 | 例 |
+|---|---|---|
+| 一 · 愉悦笑意类 | 18 | 元气微笑 · 大笑 · 偷笑 · 傲娇冷笑 · 心动羞涩 · 腹黑笑 · 狡黠坏笑 |
+| 二 · 悲伤情绪类 | 8 | 苦笑 · 委屈瘪嘴 · 隐忍落泪 · 放声大哭 · 怅然叹气 |
+| 三 · 愤怒鄙夷类 | 8 | 假笑 · 愤怒瞪眼 · 暴躁怒吼 · 冷笑嘲讽 · 轻蔑斜睨 |
+| 四 · 惊讶茫然类 | 5 | 惊讶瞪眼 · 错愕失神 · 震惊捂嘴 · 茫然发呆 |
+| 五 · 冷淡疲惫类 | 8 | 高冷面无表情 · 慵懒淡漠 · 困倦打哈欠 · 困倦眯眼 · 慵懒犯困 |
+| 六 · 坚定决绝类 | 3 | 坚定眼神 · 决绝皱眉 · 倔强不服输 |
+| 七 · 复杂细腻情绪类 | 9 | 心虚躲闪 · 忐忑不安 · 怀念怅然 · 警惕戒备 · 故作镇定 · 尴尬抠手 |
+
+英文串照三条硬规矩写：只写**可观测的肌肉与光影**（眉/眼睑/瞳孔/嘴角/颊/下颌 + 光位），不写"他很开心"；
+正向串里**不出现 no / not**（会被当名词画出来，"没有笑意"写成 `warmth absent from the eyes`）；
+头/颈/手位移单独成句（`chin raised` / `head turned to one side`），否则改不动姿势。
+11 个光影词（暖黄漫射光 / 柔光逆光 / 窗边落日柔光 / 冷蓝侧光 / 冷硬顶光 / 分割明暗冷光 / 低饱和灰调 …）
+可整条替换掉公式自带的光影段，主光情绪不变、只换打光。
+
+**三个入口**
+
+1. **分镜「🎬 动作」面板**：表情状态字段下面多一个「📚 从表情公式库挑一条填进来」，
+   按七类筛选或搜中文/英文，点「用这条」就把英文写进 `expression`，保存时随提示词一起重组装。
+2. **资产页「🎭 锚点」→「📚 公式库（59 条）」**：每条右边「✨ 出图」用这个角色的脸单独出一张表情锚点图；
+   出的图存成独立一类（`expr_lib`），**不占** 动作/表情/配饰 那 8 项的名额，已出的条目左侧直接显缩略图、可「🔁 重出」。
+3. **`GET /api/expression-lib?q=`**：整库或关键词过滤（中文标签 / 中文公式 / 英文串都能搜），条目里带 key、分组、中英全文。
+
+出图复用 #381 定下的表情通道（img2img，init=脸锁裁图，denoise 0.82）。实跑一条「苦笑」验证身份与画风都稳：
+同一张脸、同一件灰麻交领，嘴角下撇、眉间收紧、眼神无措——"僵硬弧度"没完全读出来，落在"无奈/委屈"一带，
+其余 58 条尚未逐条实跑，英文串是按肌肉写法改的、不是调过的。
+
+![公式库 · 资产页 59 条可筛可出图](docs/img/ui_expr_lib_sheet.png)
+
+![公式库 · 分镜动作面板取词](docs/img/ui_expr_lib_picker.png)
+
+![实跑：沈砚 · 苦笑](docs/img/charlib_expr_lib_bitter_smile.png)
+
+顺手修的三处：队列去重键把"同是 expr_lib 但 custom 条目不同"的两批判成重复（把条目 key 拼进键）、
+`_LIB_SLOT` 对公式条目无槽位（改用 90+ 号段，不挤占 8 项的 01–08）、
+取词面板一开始做成绝对定位浮层被 modal 的 `overflow` 裁掉（改回行内推入、列表限高 170px）。
+
+---
+
+## 本轮（#381，2026-12-24）角色锚点库：一个角色 8 动作 / 8 表情 / 8 配饰，生图时自由搭配
+
+「角色衣橱」（8 套衣服）之后，角色资产上再挂三组各 8 项：**习惯动作 / 常用表情 / 随身配饰**。
+每一项都是"同一个人的另一种状态"——同一张脸、同一套行头、同一个画风，只换姿势 / 换表情 / 多一件随身物。
+
+| 组 | 古代（仙侠/古装） | 现代 |
+|---|---|---|
+| 习惯动作 8 | 整袖拢手 · 背手而立 · 抱臂而立 · 拂袖转身 · 举壶仰饮 · 单膝点地 · 单掌竖胸 · 拱手作揖 | 双手插兜 · 低头看手机 · 拎领口散热 · 靠墙斜倚 · 抬手伸腰 · 夹烟侧头 · 翘腿而坐 · 回头疾走 |
+| 常用表情 8 | 沉静凝视 · 浅笑 · 压抑怒意 · 震惊 · 悲恸 · 讥诮 · 忍痛 · 柔和（古今共用） | 同左 |
+| 随身配饰 8 | 佩剑 · 折扇 · 酒葫芦 · 玉佩 · 斗笠 · 念珠 · 判官笔 · 铜铃 | 腕表 · 墨镜 · 打火机 · 手机 · 工牌挂绳 · 工具包 · 烟盒 · 耳机 |
+
+同类里品类互不重复，就是为了能交叉搭配：**「负手缓行 + 讥诮 + 折扇」** 这一句就能把角色换成另一个状态去演一场戏。
+
+**怎么用**：资产页角色卡点「🎭 锚点」→ 三标签页、补齐 / 单组重出 / 点图预览；分镜页「参考溯源」里点一下即挂到本镜
+（动作 → 姿态与手部词、表情 → 面部肌肉词、配饰 → 多喂一张参考图），只影响这一镜，点第二下取消。
+面板底部把选中的三项拼成一句英文锚点句，可复制到任意生图提示词里。
+
+**出图通道是这轮最贵的一课**：表情 t2i 怎么喂都换人、动作 img2img 到 0.62 姿势仍纹丝不动、
+双图 edit 会把姿势参考图整张抄走（灰棉袍黑袜皮鞋全带过来）。最后定成两条：**表情 img2img（init=脸裁图）、
+动作/配饰单图 edit（init=立绘，指令要求"原站姿必须完全消失"，负向压掉 ghost/afterimage）**，
+验证表与踩坑写在 [CHANGELOG #381](CHANGELOG.md)。
+
+顺手修掉三个真 bug：队列去重键把动作/表情/配饰三批判成"同一目标"直接取消、锚点面板拼出 `p=undefined`
+导致整排图 422、以及 `EXPR_DENOISE` 与设定卡表情格撞名（以为在跑 0.5、实际一直 0.82）。
+
+![角色锚点库 · 习惯动作](docs/img/ui_library_action.png)
+
+![角色锚点库 · 常用表情](docs/img/ui_library_expression.png)
+
+![角色锚点库 · 随身配饰](docs/img/ui_library_accessory.png)
+
+选三项拼一句（动作 + 表情 + 配饰），一键复制或直接挂到分镜：一次挂载只对本镜生效，点第二下取消。
+
+![锚点组合](docs/img/ui_library_pick.png)
+
+分镜页「参考溯源」里同一个角色的三组图平铺在下面，点一项就挂到本镜（动作那行会显示"本镜已挂：抱臂而立"）：
+
+![分镜页挂锚点](docs/img/ui_shot_anchor_on.png)
+
+下面是实跑的 8 格结果图（同一角色「沈砚」，P25 玄幻仙侠）：
+
+![动作 8 项](docs/img/charlib_action_final.png)
+
+![表情 8 项](docs/img/charlib_expression_final.png)
+
+![配饰 8 项](docs/img/charlib_accessory_final.png)
+
+**照实说的遗留**：动作里的「背手而立」正面看不见手，只能靠肩线辨别；「单掌竖胸」的手举到了齐肩偏侧，
+「拂袖转身」读作单臂横扫；配饰里的「斗笠」仍是双手端着的圆盘形、「判官笔」与「铜铃」形态偏小偏糊。
+8 项之间已能明确区分，但这几项与词条的严格描述仍有落差。
+
+---
+
+## 本轮（#370–#376，2026-12-24）MiniMax-H3 模型包补齐：五项落地，一项实测后默认关
+
+`Comfy-Org/MiniMax-H3` 官方 40 个文件 **535.4 GB**，D 盘只剩 523 GB ——「全量下载」这个前提本身不成立。
+改成按流水线真正缺的环节补 **7 个文件（39.3 GiB）**，逐个接到生成链路上（详见
+[`docs/h3_model_pack.md`](docs/h3_model_pack.md)）。用户口径「7 不要」的三份大权重（union bf16 ×2 +
+`ref2va_pruned_bf16`）已从下载队列摘除。
+
+**① Sol-H3-VAE 解码器 —— 官方说快 2.5×，8G 实测一点也不快，默认关。**
+新增 `services/h3_extras.py`：只找 `VAEDecode` → 顺 `vae` 输入找到那只 `VAELoader` → 换 `vae_name`；
+音频 VAE 与条件编码路径不动，pi-H3 档走 DWD Decode 自动跳过。能「只换一只 VAE」是因为本地这份
+`sol_vae_int8_convrot` 表头里同时含 encoder 116 个 key + `latents_mean/std`。
+
+| 解码器（544×960 / 73 帧 / 只解码） | 耗时 |
+|---|---|
+| 模板自带 `minimax_h3_video_vae_fp16` | **140.8 s** |
+| `minimax_h3_sol_vae_int8_convrot` | **140.9 s**（持平） |
+| `minimax_h3_sol_vae_fp16` | 355.8 s（慢 2.5×） |
+
+瓶颈不在解码层数：8G 上整片非因果解码是权重换页 + PNG 落盘在拖时间。两版解码器输出帧的帧间 PSNR
+只有 28.9 dB（画面确有差异），所以「速度没赚到、画面变了」没有理由默认开 → `models.h3_vae` 默认 **off**。
+
+**② latent 域 3D 放大（`models.h3_upscale`，默认 0=关）**：解码**前**插
+`LatentUpscaleModelLoader` + `MiniMaxH3LatentUpscaleWithModel`，目标尺寸按画幅×倍数向上对齐 32
+（544×960 ×1.5 → 832×1440）。相对「出片后逐帧 Real-ESRGAN」的好处是时序一致（一个 clip 一起算，不逐帧猜细节）。
+**8G 实测不实用**：`1.5` + turbo 4 步同镜跑到 **50 分钟才过「采样 3/4」**（未放大的同镜整条 437 s），
+显存没炸但权重换页在更大激活上反复搬 → 已取消并复位成 `0`，留给 16G 以上或静帧出图。
+
+**③ 官方 10 个镜头语言 embedding（`models.h3_embeds`，默认 auto）**：`MiniMaxH3Tokenizer` 继承
+`SD1Tokenizer`，`clip.tokenize()` 会解析 `embedding:<文件名>`，所以提示词写
+`embedding:minimaxh3_storm_magic` 就等于挂上「雷劫」整套母题（运镜 + 特效 + 光照）。
+`services/h3_embeds.py` 是中英关键词表 → 按优先级命中、最多 2 个；必须挂在提示词清洗**之后**
+（否则被 `clean_video_prompt` 当普通词扔掉），命中写进日志。关键词刻意收紧过：「咒」→「诅咒/咒术/咒印」，
+「定格」→「时间定格/画面定格」——母题挂错等于给模型一条假指令。
+
+**④ 四个新档位**：`vid_h3_pika6`（Pika 6 步蒸馏：int8 底模 + fl2va LoRA 1.0 + `lcm` + `ManualSigmas`
+七断点，**后经抽帧判废**，见下）、`vid_h3_w6a8`（14.89 GB 6bit 底模，`quant_ops` 里注册为 `w6a8_int8`）、
+`vid_h3_r2v` / `vid_h3_ref2va`（参考生视频：前者拿 fl2va 主模型硬吃参考图，后者用本地一直没接的
+`minimax_h3_ref2va_pruned_int8_convrot` 专用底模）。后两档在 `VIDEO_WF_BY_MODEL` 里**登记成
+`video_h3_i2v.json`**：r2v 模板没有 `MiniMaxH3ImageToVideo` 节点，参考图凑不出来时必须能退回纯 i2v，
+否则 `apply_overrides` 找不到节点直接 400。
+
+**⑤ 顺手修掉两处「面板存了等于没存」**：`models.h3_upscale` 是小数，`settings.save()` 只认
+`bool/int/str`，`1.5` 会被截成 `1` 或被「models 只收字符串」丢弃；`ltx_long_side` /
+`ltx_short_shot_max` / `ltx_short_shot_enabled` 在 settings.yaml 与 UI 里都有却不在白名单，保存静默丢弃，
+补进白名单后又因 `DEFAULTS` 缺键 `KeyError`。两处都补齐，`PUT /api/settings` 越界直接 400。
+
+**未验证（照实写）**：`h3_embeds` 的画面效果只做过一次四格对比（`docs/img/h3_embed_ab.png`），
+未做多镜确认；`ref2va_pruned_w6a8`（14.89 GB）下到 2.3 GB 中断、档位未建；
+`ltx_short_shot_*` 只修好了「能存」。（`vid_h3_ref2va` 后来已出片，见 #378；Pika 6 步两档已判废，见 #383。）
+
+### 一镜 A/B 结果（#377，shot 192 / seed 1234567 / 5 s / 124 帧 / 544×960）
+
+| 档位 | 耗时 | 口径 |
+|---|---|---|
+| `vid_h3_turbo` 冷启 | 655.3 s | 含 20 GB int8 底模 staged 的 4 分钟，不能算模型速度 |
+| `vid_h3_pika6` | **413.6 s** | 复用缓存（**该档出的是糊块，见 #383**） |
+| `vid_h3_turbo` 热态 | **437 s** | 公平基线 |
+| `vid_h3_w6a8` | 552.7 s | 含 14.89 GB 权重冷加载；staged 15240 MB（int8 是 19995 MB） |
+
+**结论：Pika 6 步不转默认档**，后来抽帧还发现它出的是糊块、两版都已标 `broken`（见 #383）。
+之前那个「1.58× 加速」是拿 turbo 冷启算出来的，热态一比只有 5%（413.6 vs 437 s）。`vid_h3_w6a8`
+能跑、不更快，价值在省 5 GB 磁盘与 24% 显存。顺带把 `_EST` 耗时文案改成按档位查表 —— 之前
+pika6 / w6a8 / ref2va 全被写成「int8 全量 25 步」，与实际步数不符。
+
+**embedding 解析已查实**：用 ComfyUI 自带 python 调 `load_embed(..., 5120, embed_key="qwen3vl_32b")`，
+10 个文件全部返回 `[N, 5120] bf16`；反向对照（故意写错名字）在最小工作流里**同样 success** ——
+说明「不报错」不能当验证依据，只能靠维度与加载检查。真实出片里提示词无母题词时 `embedding:` 出现 0 次，
+属正确不挂。
+
+## 本轮（#378–#379，2026-12-24）③参考生视频实跑 + 母题手动挂载 + 两个真 bug
+
+**参考图装配本来就通，是侧车骗了我。** `video_refs.collect`(shot 192) 返回 3 张：首帧 → 沈砚三视图 →
+试剑台场景主图；ComfyUI history 里 `ref2v` 模板 + `ref_images` 3~4 张、底模分档正确。
+`vid_h3_r2v` 实测 **954.8 s**（5 s / 124 帧 / 544×960，25 步全量）。
+
+**bug①侧车记错提示词**：`video_prompt` 记的是 `prompt` 变量，而 `<Picture 1>…` 编号说明只拼在
+workflow override 里 —— 拿侧车反查会得出"参考图没生效"的错误结论（本轮就白查一轮）。
+修法：单独留 `_sent_prompt`，r2v 拼完编号后同步，侧车与 `AssetImage.prompt` 都用它；新增 `ref_images`
+字段记录实际张数。
+
+**bug②`len(int)` 在 90% 处废片**：`"ref_images": len(_r2v_refs)` 里 `_r2v_refs` 本来就是 `len(refs)`，
+于是视频已经写完、跑到「后期处理（光影稳定）」90% 时抛 `TypeError`，task 直接 failed，
+两次 16 分钟采样白跑（2530 / 2532）。规矩：写盘语句里只放已算好的标量。
+
+**母题手动挂载（`models.h3_embeds` 三态）**：`auto` / `off` / 点名（`storm_magic`、
+`dark_magic,storm_magic`，最多 2 个，拼错直接 400）。同镜 A/B（同 seed、唯一变量是提示词尾部 33 字符）：
+不挂 → 大全景、剑光一道细光；挂 `storm_magic` → 机位明显推近、剑身爆放射光斑与体积光，
+对比图见 `docs/img/h3_embed_ab.png`。
+
+> 副作用要记住：embedding 自带运镜，会改构图。景别被合成图锁死、或分镜要求大全景的镜头别挂。
+
+## 本轮（#380，2026-12-24）ref2va 的 6bit 版判死：跑得最快，出的是整屏块噪
+
+参考生视频最后一块 `vid_h3_ref2va_w6a8` 实跑（task 2535 / shot 192 / seed 1234567 / 5 s / 124 帧 / 544×960）：
+702 s 走完 25 步、**828.9 s 出片，比 int8 的 937.9 s 还快 12%，显存省 24%** —— 日志、进度、侧车全都正常。
+**但片子是废的**：整屏 8×8 块状彩噪，抽检帧 0/5/30/90/120 全是噪声。
+
+这个坑的可怕之处是「统计看不出来」：噪声帧的相邻像素差只有 6.4–7.2，跟正常帧同量级，程序判不出异常。
+对照三组：int8 ref2va（00010）正常、fl2va w6a8（00006）正常、两个 w6a8 文件采样哈希不同（不是镜像重复发同一个
+文件）→ 问题只在这份 `ref2va_w6a8` 权重与 `MiniMaxH3ReferenceToVideo` 的组合上，根因两说（权重与官方 ref2va
+条件化不匹配 / 该节点没做 w6a8 解量化）未定。
+
+处置做成三层，缺一层下一个人就白等 14 分钟：`models.yaml` 标 `broken: true`（权重留盘不删）→
+前端下拉不再列出（13 档回 12 档）→ 提交接口直接 **400**、`pick_model()` 对老脚本点名抛错。
+证据帧 `docs/img/h3_ref2va_w6a8_broken.png`，**参考生视频一律走 `vid_h3_ref2va`（int8）**。
+
+> 顺带立规矩：视频档验收必须抽帧看图。status=done + 耗时不异常，完全可能是坏片。
+
+## 本轮（#367，2026-12-24）P25 续跑：三道闸拦住"坏图"，一处锁解开"死任务"
+
+玄幻冒烟从「合成图 + 首帧」往「视频 + 配音 + 字幕 + 成片」推进时，卡住的三件事都不是模型不行，
+而是**上一轮机器崩溃在库里留下的假象**。三条修好之后 s2 首帧第一次真正跑起来。
+
+**1. 截断 PNG 混过了魔数校验。** 4 张图（镇魔司使的立绘与脸锁、s4/s7 各一版旧合成图）长度正常、PNG 头正常，
+`PIL` 真解码却报 broken data stream。界面上是「角色卡片黑块」，出图时是 ComfyUI 丢回一句
+`LoadImage 节点失败 av.error.ExternalError … avcodec_receive_frame()`——完全看不出是哪张图坏了。
+现在三道闸：下载回来先真解码（不合格重取）、合成图落盘验收从 `verify()` 换成 `load()`、
+上传参考图前再解一次并把坏文件名直接写进错误（「参考图损坏，需重出该资产：xxx.png」）。
+
+**2. 死任务当门神，同目标新任务发不出去。** s2 首帧连派两轮都被「已合并：同一目标的任务 #2505 在跑」吞掉，
+而 #2505 是崩溃前进程留下的。根因是 watchdog 每 60 秒会给库里所有陌生 running 任务补一笔"心跳"（怕误杀刚派发的），
+等于把尸体判成活人。现在：上个进程创建的 running 一律直接收尸为 `interrupted`（写明原因、可点继续），
+去重判活也先看启动时间、再看心跳。实测重启后 #2505 自动转中断，s2 立刻派出 #2513。
+
+**3. 别名当角色名，preflight 永远红。** 唯一 blocker 是「角色「反派」不在资产库里」——s26 的镜头里写着职能词。
+现在 `resolve_role_aliases()` 会按 `characters.prompt_json.aliases` 把职能词并回真名并回写镜头，
+只有全项目唯一匹配时才自动认领，兜不住的职能词只告警不拦路。
 
 ## 本轮（#365，2026-12-23）玄幻冒烟与修复
 
@@ -1024,6 +1686,7 @@ drama-studio/
 | `docs/director_rules_323.md` | 导演执法 14 条规则 + 5 条网络来源 + 分层关系表 |
 | `docs/queue_concurrency_cfg_320.md` | 轻量通道并发与后台配置 |
 | `docs/healthcheck_318.md` | 全程序自查清单 |
+| `docs/h3_model_pack.md` | MiniMax-H3 模型包：补了哪 7 个文件、五个开关/档位、8G 实测数据与未验证项 |
 | `CHANGELOG.md` | 逐条变更流水（体量大，按需检索） |
 
 ---
@@ -1036,6 +1699,11 @@ drama-studio/
 - 风格锁在 init=场景图的高 denoise 出图里仍可能漂移（本轮补强了负面与正向双保险，长prompt 被裁时优先保风格头）。
 - 任务待办里的"前面还有 N 条"是创建时快照，不随后续执行刷新（措辞问题，不影响排队）。
 - H3 长采样在 8GB 上仍可能崩（20G 底模换页），长镜建议落 960 或改 WAN/LTX 档。
+- `minimax_h3_sol_vae_*` 在 8G 上**不解码提速**（int8 与原 fp16 持平、fp16 慢 2.5×），默认 `off`；16G 以上可试 `auto`。
+- `models.h3_upscale`（latent 域放大）在 8G 上**不实用**（同镜跑到 50 分钟才过 3/4 步，未放大只要 437 s），默认 `0`。
+- `vid_h3_pika6` / `vid_h3_pika6_r2va`（Pika Flex 6 步蒸馏）**已判废**：544×960 竖屏出糊块，需官方 1344×768 满分辨率（#383）。
+- `vid_h3_ref2va` / `vid_h3_r2v` 已整镜实跑（937.9 s / 954.8 s）；`vid_h3_w6a8` 已实测能跑不更快。
+- `vid_h3_ref2va_w6a8` 出 8×8 块噪，已禁用（#380）。
 - 研究雷达只给建议，不会自己改代码；"采用"只是记账。
 
 ---

@@ -146,11 +146,10 @@ that reads plugin commands picks them up: OpenCode, Claude Code, Codex, GitHub
 Copilot CLI, Gemini CLI and Antigravity. Call them as `/memory`, or namespaced as
 `/dbusvn:memory`, depending on the host.
 
-As skills named `dbusvn-memory`, `dbusvn-search`, `dbusvn-learn`, `dbusvn-train`,
-`dbusvn-cleanr`, `dbusvn-clearmemory`, `dbusvn-restore` and `dbusvn-compact`, the
-same set reaches Kimi Code, Devin, Grok Build, Pi, Hermes, Qoder and OpenClaw,
-which list one command per skill. The `dbusvn` skill itself is the protocol, not a
-report.
+As skills named `dbusvn-<command>` (for example `dbusvn-memory`,
+`dbusvn-search`, `dbusvn-scan`, `dbusvn-pack`, `dbusvn-sync`), the same set
+reaches Kimi Code, Devin, Grok Build, Pi, Hermes, Qoder and OpenClaw, which list
+one command per skill. The `dbusvn` skill itself is the protocol, not a report.
 
 Rules-file hosts (Cursor, Windsurf, Cline, Kiro, Goose, Aider, Zed, CodeWhale) have
 no commands; ask in words or run the CLI.
@@ -174,6 +173,14 @@ Code, or any host above, for the real report.
 | `/clearmemory yes` | Delete every record, keep one backup, reset usage to 0% |
 | `/restore` | Show what the backup holds (report only) |
 | `/restore yes` | Put the backup back, replacing current records |
+| `/scan [--json] [--strict]` | Scan memory for tokens, keys, secrets and local absolute paths |
+| `/redact <file> <title>` | Mask sensitive matches in one record as `[REDACTED: <kind>]` |
+| `/pack [file.json] [--project <name>] [--redact]` | Pack the whole store into Downloads for sharing or a new machine |
+| `/sync [file.json] [--prefer local\|incoming]` | One-command update from the newest shared pack in Downloads |
+| `/review` | Report duplicates, conflicts, review flags and low-confidence records |
+| `/distill [yes]` | Preview or merge near-duplicate records into one entry |
+| `/backup [label\|list\|verify <id>\|restore <id> yes]` | Create, list, verify or roll back dated backups |
+| `/integrity` | Check metadata, secrets, symlinks, duplicates and index drift |
 | `/compact` | Write `SESSION_CHECKPOINT.md` for a cheap fresh start |
 
 Six of these also exist as tools, which lets the agent check its own memory
@@ -290,14 +297,36 @@ New `memory.js` commands:
 | `adaptive` | Importance scores and stale/review candidates |
 | `backup [label]`, `backups`, `verify-backup <id>`, `restore-backup <id> --yes` | Dated snapshots with SHA-256 manifests, verification and rollback |
 | `integrity` | Check metadata, secrets, symlinks, temp files, duplicates and index drift |
-| `export <file.json>`, `import <file.json> [--yes]` | Share safe records between agents; secrets and low-confidence records are excluded and imports are deduplicated |
+| `scan [--json] [--strict]`, `redact <file> <title>` | Find records with tokens, keys or local absolute paths; mask one entry in place with a backup, or use `delete <file> <title> --yes` to remove it. `add`/`update` refuse sensitive text unless `--redact` or `--force` |
+| `pack [file.json] [--project <name>] [--redact] [--no-downloads]` | Export the whole store (active + archived) with saved date, confidence, file path, hash, project and anonymous machine id. Without a path it writes a dated `dbusvn-pack-<project>-<date>.json` into your Downloads folder; with a path it writes there and also saves a dated copy in Downloads unless `--no-downloads`. Warns about sensitive records; `--redact` masks them in the package. Prints the `sync` hint for the other machine |
+| `unpack <file.json> [--yes] [--prefer local\|incoming] [--project <name>] [--redact]` | Restore a pack on a new machine or merge into an existing store. Preview by default; records changed on both machines are reported as conflicts (local vs incoming date/confidence/hash) and stay local unless `--prefer incoming`. Warns on project mismatch and never writes outside the store |
+| `sync [file.json] [--prefer local\|incoming] [--project <name>] [--redact] [--dry-run]` | One-command update from shared data: uses the given pack or the newest `dbusvn-pack-*.json` in Downloads, then merges without asking for `--yes`. New records are added, conflicts stay local by default with a warning, a backup is saved first, and `--dry-run` previews only |
+| `export <file.json>`, `import <file.json> [--yes]` | Share safe records between agents; records with tokens, keys or internal paths and low-confidence records are excluded, and imports are deduplicated |
 | `analytics` | Search hit rate, recall injections, feedback counts, top-used records |
 | `index [--force]`, `embed` | Rebuild/sync the SQLite index; refresh embeddings |
 
 Writing holds a directory lock (`.dbusvn.lock`, stale after 60 s), every rewrite
 is atomic, symlinks that resolve outside the store are refused, and `delete`,
-`archive`, `distill`, `import`, `restore-backup` and `/clearmemory` save a dated
-backup under `backups/` before changing anything. `node scripts/benchmark.js`
+`archive`, `distill`, `import`, `restore-backup`, `redact`, `unpack` and
+`/clearmemory` save a dated backup under `backups/` before changing anything.
+`add` and `update` scan for tokens, private keys and local absolute paths
+(`C:\Users\<name>\...`, `/home/<name>/...`, UNC paths) before writing: plain
+writes are refused, `--redact` stores `[REDACTED: <kind>]` instead, and `--force`
+keeps placeholders. `memory.js scan` lists every record that still has a match,
+with ready-to-copy `redact` and `delete` commands; `memory.js redact` masks one
+record in place.
+`pack`/`unpack` move the whole store between laptops: the package carries each
+record's saved date, confidence and relative file path plus the project name,
+export timestamp and an anonymous machine id. `pack` writes to Downloads by
+default (dated filename) and an explicit path still gets a dated copy there;
+the output prints the share hint. On the new machine put the file in Downloads
+and run one command, `memory.js sync`, which picks the newest
+`dbusvn-pack-*.json` there (or pass a path) and merges it. Unpacking on an empty
+store restores the files; merging into an existing store adds new records and
+reports conflicts when another machine changed the same record, showing both
+dates and confidences and keeping the local copy unless `--prefer incoming` is
+passed. `DBUSVN_DOWNLOAD_DIR` overrides the Downloads folder.
+`node scripts/benchmark.js`
 measures indexing, search quality/latency, recall, distillation and backups on a
 synthetic fixture; `node scripts/growth-check.js` covers the v2 layer.
 
@@ -340,7 +369,7 @@ DBUSVN/
 │   ├── memory-index.js           SQLite index, BM25, graph, usage, analytics
 │   ├── memory-embed.js           optional local/remote embeddings
 │   ├── memory-search.js          hybrid ranking and reranking
-│   ├── memory-ops.js             distill, graph, adaptive, export/import, integrity
+│   ├── memory-ops.js             distill, graph, adaptive, pack/unpack, export/import, integrity
 │   ├── benchmark.js              synthetic fixture benchmark
 │   ├── growth-check.js           v2 integration checks
 │   ├── uninstall.js              removal for OpenCode

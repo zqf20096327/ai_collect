@@ -5,7 +5,7 @@
 <a href="https://github.com/imaxisXD/iris/releases/latest/download/Iris.dmg"><img src="docs/images/download.png" width="400" alt="Download Iris for Mac: Apple Silicon, macOS 15 or later."></a>
 <a href="https://github.com/imaxisXD/iris/releases/latest/download/Iris-Setup-x64.exe"><img src="docs/images/download-windows.png" width="400" alt="Download Iris for Windows: free beta, Windows 10 or 11."></a>
 
-<p align="center"><img src="docs/images/demo.gif" width="880" alt="A flower grows beside a chat box and a paper panel unrolls with the fixes marked in pink. Replace is pressed, the message in the box is corrected, and a small note says how to undo it."></p>
+<p align="center"><img src="docs/images/demo.gif" width="880" alt="A flower grows beside a chat box and a paper panel unrolls with four fixes marked in pink. One of them is undone, so “loooove” stays the way it was typed. Replace is pressed, the message in the box is corrected, and a small note says how to undo it."></p>
 
 | | Mac | Windows |
 |---|---|---|
@@ -29,11 +29,11 @@ You can change both in **Settings › Shortcuts**, which also has a practice box
 
 ### Fix, or change the tone
 
-<img src="docs/images/fix.png" alt="The Iris panel on Fix: small corrections marked in pink, the old words struck through, and a Replace button.">
+<img src="docs/images/fix.png" alt="The Iris panel on Fix: small corrections marked in pink, the old words crossed out in blue pencil, and a Replace button.">
 
 Press <kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>G</kbd> (<kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>G</kbd> on Windows) in a text box, or select some of the text first. The panel opens on **Fix**. Press <kbd>Tab</kbd> for the next tone, or a number key to jump to one:
 
-<img src="docs/images/tone.png" alt="The Iris panel on Professional: the same message rewritten in a professional tone, the old words struck through and the new ones in pink.">
+<img src="docs/images/tone.png" alt="The Iris panel on Professional: the same message rewritten in a professional tone, the old words crossed out in blue pencil and the new ones in pink.">
 
 **Professional**, **Friendly**, **Shorter** and **Clearer** are built in, **Funny** is one click away in Settings, and you can add your own ("Customer update: polite, says what happens next").
 

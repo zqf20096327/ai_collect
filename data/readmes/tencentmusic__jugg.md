@@ -25,22 +25,23 @@ Join the Jugg WeChat group to discuss usage and troubleshooting.
 
 ## Quick start
 
-### Option 1: Standalone CLI & AI Agent Skills (Recommended, no IDE required)
+### Option 1: One-line install — CLI, AI Agent Skills & Android Studio plugin (Recommended)
 
 Paste this prompt directly to your AI coding agent:
 
 ```text
-Install Jugg CLI and configure skills/hooks for my installed AI coding agents:
+Install Jugg (CLI, AI agent skills/hooks, and the Android Studio plugin if installed):
 1. Run the official installer (requires Python 3.7+ and JDK 11+):
-   - macOS / Linux: curl -fsSL https://tencentmusic.github.io/jugg/install.sh | sh -s -- --install-skills
-   - Windows (PowerShell): $env:JUGG_INSTALL_SKILLS="1"; irm https://tencentmusic.github.io/jugg/install.ps1 | iex
+   - macOS / Linux: curl -fsSL https://tencentmusic.github.io/jugg/install.sh | sh -s -- --install-skills --install-ide
+   - Windows (PowerShell): $env:JUGG_INSTALL_SKILLS="1"; $env:JUGG_INSTALL_IDE="1"; irm https://tencentmusic.github.io/jugg/install.ps1 | iex
 2. Ensure ~/.local/bin (or %USERPROFILE%\.jugg\bin on Windows) is on PATH.
-3. Verify with `jugg version` and `jugg install-skills --list` and summarize the result.
+3. Verify with `jugg version` and `jugg install-skills --list`.
+4. Summarize what was installed (CLI, skills/hooks, and detected Android Studio plugin status). If a running Android Studio needs a restart for the plugin to take effect—or was skipped because an older Jugg plugin is already loaded—ask me whether you should restart Android Studio (or close it to finish updating the plugin) instead of restarting it automatically.
 ```
 
-Once installed, your AI coding agent or terminal can run `jugg` for incremental compilation, deployment, Android Test, and UI inspection (supports Codex, Claude Code, Gemini / Anti-gravity, CodeBuddy, and Cursor). See the [CLI guide](https://tencentmusic.github.io/jugg/guide/cli) and [Agent Skills](https://tencentmusic.github.io/jugg/capabilities/tools/agent-skills) for details.
+This single download installs the standalone `jugg` CLI, configures skills and hooks for your installed AI coding agents (Codex, Claude Code, Gemini / Anti-gravity, CodeBuddy, and Cursor), and automatically installs the Jugg plugin into detected Android Studio installations (or skips IDE setup cleanly if no Android Studio is installed; omit `--install-ide` / `JUGG_INSTALL_IDE` for CLI-only). See the [CLI guide](https://tencentmusic.github.io/jugg/guide/cli) and [Agent Skills](https://tencentmusic.github.io/jugg/capabilities/tools/agent-skills) for details.
 
-### Option 2: Android Studio / IntelliJ IDEA plugin
+### Option 2: Manual Android Studio / IntelliJ IDEA plugin install (Marketplace / Disk)
 
 1. Install **Jugg** from **Settings/Preferences -> Plugins -> Marketplace** (or install a ZIP from [Releases](https://github.com/tencentmusic/jugg/releases/latest)).
 2. Create or select a **Jugg Run Configuration** (alongside the native App Run Configuration); the first Run establishes a Gradle baseline, and subsequent Runs compile and deploy incrementally.
@@ -82,6 +83,19 @@ See the [compatibility reference](https://tencentmusic.github.io/jugg/reference/
 | Android | 8 to 17 |
 
 Versions outside these ranges may still work, but they can contain compatibility differences that have not yet been covered. Please open an [Issue](https://github.com/tencentmusic/jugg/issues) when you encounter a reproducible problem.
+
+## Unsupported scope & boundaries
+
+Jugg accelerates everyday local development and debugging and does not replace full Gradle builds. The following scenarios are unsupported or outside the incremental path:
+
+- **Non-goals**: Not for production store releases or official signing pipelines (release incremental compilation is experimental and intended for local obfuscated debugging only); non-Gradle build systems and non-Android targets (such as iOS, Desktop, or HarmonyOS NEXT) are not supported.
+- **Devices & runtime**: Devices below Android 8.0 are not supported; Android 8–10 and Android-based HarmonyOS use compatible deployment (requires app restart); JVMTI hot reload is not supported on x86 emulators.
+- **Annotation processors & bytecode transforms**: Built-in incremental support covers selected common entry points (such as DataBinding, ViewBinding, ARouter, ButterKnife, and Hilt entry points); other annotation processors (such as Room) and custom bytecode transforms require a custom compiler adapter or a Gradle build.
+- **Build configuration changes**: Edits to Gradle scripts, dependencies, variants, source sets, or custom Gradle task side effects require a full Gradle build to refresh the baseline.
+- **Changes not applied incrementally**: Deleting resources, `.so` files, or Manifest entries does not trigger a Gradle fallback—old artifacts remain in the installed APK, and a full Gradle build is only needed when removal must actually take effect; edits to core Manifest metadata (such as package or version) also require a full build to take effect.
+- **Android Test**: Incremental test resources, test annotation processors, and Android Test debugging are not currently supported.
+
+See [Limits](https://tencentmusic.github.io/jugg/reference/limits) and [Supported packaging methods](https://tencentmusic.github.io/jugg/troubleshooting/supported-packaging) for details.
 
 ## Privacy, security & contributing
 

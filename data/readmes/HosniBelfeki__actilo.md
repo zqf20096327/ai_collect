@@ -12,7 +12,7 @@
 One Go binary. Any model. Four modes. Safety rules written in code, not in a prompt.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.1-C5F23A?labelColor=0E1014" alt="Version 0.1.1">
+  <img src="https://img.shields.io/badge/version-0.1.2-C5F23A?labelColor=0E1014" alt="Version 0.1.2">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0E1014" alt="Windows, macOS and Linux">
   <a href="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml"><img src="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26%2B-0E1014?logo=go&logoColor=white" alt="Go 1.26+"></a>
@@ -264,6 +264,10 @@ print(actilo.run_and_wait("where is the export button?")["message"])
   }
 }
 ```
+
+[![Actilo MCP server on Glama](https://glama.ai/mcp/servers/HosniBelfeki/actilo/badges/score.svg)](https://glama.ai/mcp/servers/HosniBelfeki/actilo)
+
+Actilo is listed on [Glama](https://glama.ai/mcp/servers/HosniBelfeki/actilo), where you can browse its tools and check its quality score before you install it.
 
 **Protocol.** REST, WebSocket and Server-Sent Events, described in [docs/PROTOCOL.md](docs/PROTOCOL.md) and [protocol/actilo-protocol.v1.json](protocol/actilo-protocol.v1.json).
 

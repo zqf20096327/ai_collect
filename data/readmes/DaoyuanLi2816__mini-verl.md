@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
   <source media="(max-width: 760px)" srcset="docs/banner-mobile.svg">
-  <img src="https://raw.githubusercontent.com/DaoyuanLi2816/mini-verl/main/docs/banner.svg" alt="miniVERL — verl for a single consumer GPU" width="880">
+  <img src="https://raw.githubusercontent.com/DaoyuanLi2816/mini-verl/main/docs/banner.svg" alt="miniVERL — verl for a single GPU" width="880">
   </picture>
 </p>
 
@@ -22,12 +22,13 @@
   <a href="README.zh-CN.md">中文</a>
 </p>
 
-**verl for a single consumer GPU.**
+**verl for a single GPU.**
 
-Run PPO, GRPO and on-policy distillation on one NVIDIA GPU. Bring your verl
+Run PPO, GRPO and on-policy distillation on one NVIDIA GPU — from consumer RTX
+cards and cloud T4/L4 instances to datacenter A100/H100 GPUs. Bring your verl
 configs, train locally, pick up interrupted runs and export your models.
 
-PyPI `v0.16.0` is stable; `main` is development.
+PyPI `v0.17.0` is stable; `main` is development.
 
 ## Your first local experiment
 
@@ -62,8 +63,10 @@ Hydra or quantization dependencies; choose the CUDA PyTorch build separately.
 | You want to… | Start here | Take away |
 | --- | --- | --- |
 | **Train with rewards** | [PPO / GRPO walkthrough](docs/for-verl-users.md) | A trained adapter, reward logs and resumable checkpoints |
+| **Use v0.10 DAPO/GSPO/CISPO + vLLM RL** | [verl v0.10 & modern RL](docs/v010-algorithms.md) | Managed localhost vLLM RL (`2.52x` faster), chunked log-probs (`14.24x` less VRAM), and DAPO/GSPO/CISPO |
 | **Distill a teacher** | [OPD quickstart](docs/opd-quickstart.md) | A student trained on its own rollouts with teacher feedback |
-| **Move to a larger setup** | [Export and hand off](docs/verl-opd-scaleout.md) | PEFT, Parquet and config files, plus a report of remaining setup |
+| **Build custom multi-turn agents** | [Custom interactions & tracking](docs/custom-interactions.md) | Automatic tool-observation loss masking, Countdown/GSM8K RLVR verifiers, and W&B/TensorBoard tracking |
+| **Move to a larger setup** | [Export & cluster scale-out](docs/ecosystem.md) | FP32-verified merged HF weights (`export-merged`) and a multi-GPU `verl` launch bundle (`scale-out`) |
 
 SFT, DPO and offline KD are also available through native recipes.
 [Hardware planning](docs/hardware-planning.md) helps fit a workload to your GPU.
@@ -94,6 +97,43 @@ update four reproduced byte-identical trajectories, adapter and optimizer
 tensors on resume. The SmolLM2-360M/1.7B workload used **1.4961 GiB**.
 [Workload and measurements](docs/verl-opd-reference-workload.md) ·
 [24-cell rollout-backend study](docs/benchmarks/rollout-runtime-v2.md).
+
+Across additional single-GPU architectures (`v0.17.0`), the multi-GPU
+systems suite verified **Tesla T4** (14.6 GiB `sm_75`, auto `fp16`, 4/4 passed
+including 3B NF4 QLoRA GRPO at **3.45 GiB** reserved), **NVIDIA L4** (22.0 GiB
+`sm_89`, `bf16`, 5/5 passed including unquantized 3B BF16 Actor+Critic PPO at
+**6.67 GiB** and 7B NF4 QLoRA GRPO at **9.62 GiB**), and **NVIDIA A100-SXM4-80GB**
+(79.3 GiB `sm_80`, `bf16`, unquantized 7B BF16 GRPO and Actor+Critic PPO at
+**15.14 GiB** reserved with byte-exact resume, alongside honest diagnostics for
+Ampere `sm_80` NF4 OPD replay and Qwen2.5-3B/7B LM-head dimension guarding).
+[Multi-GPU single-GPU coverage](docs/hardware-planning.md#multi-gpu-single-gpu-measurements).
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/multigpu-single-gpu-v1-mobile.svg">
+  <img src="docs/multigpu-single-gpu-v1.svg" alt="Peak reserved VRAM measured across Tesla T4 (fp16), RTX 4080 (bf16), NVIDIA L4 (bf16), and A100-80GB (bf16) from 0.6B to 7B PPO, GRPO, and OPD workloads with byte-exact checkpoint resume.">
+</picture>
+
+On **NVIDIA L4 (22.03 GiB)** (`0.17.1.dev0` / upcoming v0.18), managed localhost
+**vLLM RL rollout** (`sleep_mode=true` + exact HF actor recompute + `verl v0.10.0`
+`rollout_logprobs_mismatch` diagnostics) accelerated `Qwen2.5-1.5B-Instruct`
+GSM8K RL from **97.5 tok/s** (`hf_cached`) to **246.1 tok/s** (**2.52x speedup**,
+`0.77%` logged sampler drift), while chunked `selected_token_log_probs` reduced
+1,024-token peak log-prob VRAM from **1,782.0 MiB to 125.1 MiB (14.24x reduction**,
+`max |diff| = 0.0`). Across three matched GSM8K RLVR arms (512 rollouts/arm,
+`n=100` held-out greedy EM), `grpo_vanilla`, `dr_grpo_vanilla`, and `dapo_gspo`
+rose from **68.0%** baseline to **69.0%** (with `dapo_gspo` peaking at **70.0%**
+at step 4 while shortening responses by 6.4 tokens), followed by verified
+`export-merged` (`fp32_diff=3.76e-5`, `bf16_kl=0.0283`) and 8-GPU `verl v0.10.0`
+`scale-out`. Live multi-architecture L4 smoke verified **Qwen2**, **Qwen3**,
+**Llama**, **Mistral**, and **6.79B OLMoE MoE (NF4, 13.03 GiB)**, plus transparent
+BF16 KL guard diagnostics on **Gemma 3**.
+[L4 RLVR & multi-arch report](docs/rlvr-benchmark.md) ·
+[Colab notebooks & ecosystem](docs/ecosystem.md).
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/rlvr-v018-speed-memory-mobile.svg">
+  <img src="docs/rlvr-v018-speed-memory.svg" alt="NVIDIA L4 measurements showing 2.52x RL rollout speedup with vLLM sleep mode and 14.24x peak VRAM reduction for chunked selected-token log-probs.">
+</picture>
 
 For task outcomes, read the [calculator study](docs/benchmarking.md),
 [RecoveryBench](docs/recoverybench/recoverybench-v1.md),

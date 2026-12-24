@@ -10,16 +10,16 @@
 A private AI assistant that runs entirely on your Android phone.</p>
 
 <p align="center">
-  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.157-alpha"><img alt="Version: 0.1.157-alpha" src="https://img.shields.io/badge/version-0.1.157--alpha-3A563F"></a>
+  <a href="https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.160-alpha"><img alt="Version: 0.1.160-alpha" src="https://img.shields.io/badge/version-0.1.160--alpha-3A563F"></a>
   <a href="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Nido007-cmyk/Nido/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
   <img alt="Platform: Android" src="https://img.shields.io/badge/platform-Android-3A563F">
 </p>
 
 <p align="center">
-  <img src="docs/visual/ui-chat-design.png" alt="Design of the NIDO interface: chat start, an answer with sources, dark theme, and the Emergency tab" width="820">
+  <img src="docs/visual/app-en.png" alt="Five screens of NIDO: the home screen with its mascot, a first-aid guide shown word for word, the offline map following a route, the wardrobe of the mascot, and the security check in Settings" width="820">
 </p>
-<p align="center"><sub>Reference design of the interface the app ships today (not screenshots). The shipped screens can differ in details.</sub></p>
+<p align="center"><sub>Screens of version 0.1.159 on an emulated Android, at phone size.</sub></p>
 
 ## What NIDO is
 
@@ -153,8 +153,8 @@ going.
   Portuguese), downloaded once in Settings › Voice. The text never
   leaves the phone. If Kokoro doesn't fit in memory at that moment or
   fails, the system voice reads instead, from where Kokoro stopped.
-- **Conversation mode** (0.1.150): tap Conversation in the chat and talk
-  to NIDO without touching the screen. It listens, stops when you
+- **Conversation mode** (0.1.150): tap the round button of the empty text
+  box and talk to NIDO without touching the screen. It listens, stops when you
   finish speaking, answers out loud and listens again, never while it
   speaks. It ends when you tap End, say "stop", stay silent twice, leave
   the chat or the app, or when an answer needs a tap.
@@ -186,6 +186,33 @@ going.
   false alarms on everyday sayings. Checked against a list of more than
   13,000 phrases on every change. Plus safer downloads of large models
   and safer restores.
+- **Your language, and the small things** (0.1.160): when you write in
+  Spanish or Portuguese, NIDO tells the model to answer in your
+  language, creative requests included, and a birthday message is
+  written instead of searched. "Tell me what reminders I have" lists
+  them, a question with a written answer stays instant when you ask for
+  two sentences, and NIDO no longer closes during a long answer. Every
+  screen was checked in the three languages: real names for the agent's
+  skills, one name for each thing, guide counts per language and
+  labels written the same way. New in the catalog: LFM3 1.7B for
+  Brazilian Portuguese.
+- **More help in a crisis, and answers you can steer** (0.1.159): more
+  ways of saying a crisis, an overdose or a warning sign now reach the
+  fixed safe text and its guide, in the three languages, and a sick dog
+  or cat is no longer treated as a person. Stopping an answer takes
+  about half as long, you can choose how creative chat answers are, and
+  "Open the full guide" stays when you reopen a chat. Voice reads
+  numbers, signs and medical units right; reminders read dates right;
+  the map finds the zoo before a café named after it, and the chat can
+  tell you which way is north. You can also hide the mascot.
+- **A mascot you can dress, and a simpler app** (0.1.158): NIDO is now
+  a small 3D character that breathes, looks around, waves and falls
+  asleep, and you choose its clothes, its hat, its face, its colors and
+  what it carries. The home screen fits on one screen, and writing takes
+  a single line, with everything else in its "+". Emergency starts with
+  the call button and what is happening; the Library starts with the
+  guides, by topic and with a search box. The San Diego map now reaches
+  Tijuana and Tecate, in one map.
 - **Reminders that ring, and a first day that works** (0.1.157):
   reminders did not ring at their time from 0.1.99 on; now they do,
   with NIDO closed and after restarting the phone. The first-aid guides
@@ -466,8 +493,8 @@ going.
 - **Has an Emergency tab**: your country's emergency numbers, checked
   against official sources (69 countries in the NIDO Local pack), each with
   its source and date. "Call" opens the dialer with the number typed in.
-  Quick guides (CPR, bleeding, choking, burns, earthquake, hurricane) and
-  "describe what's happening" write the question into the chat. First aid
+  Six guides (CPR, bleeding, choking, burns, earthquake, hurricane) answer
+  at one tap, and a box lets you say what is happening. First aid
   questions are answered with the NIDO Essentials guide exactly as written,
   with no AI model in between, even when you ask for a short version (you
   get the start of the guide as written). Describing carbon monoxide
@@ -516,7 +543,7 @@ reading column instead of stretching across the whole width.
 ## Install
 
 1. Download `app-release.apk` from the
-   [v0.1.157-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.157-alpha).
+   [v0.1.160-alpha release](https://github.com/Nido007-cmyk/Nido/releases/tag/v0.1.160-alpha).
 2. Check it against the `app-release.apk.sha256` file published next to it.
 3. Install it on an Android phone (arm64).
 4. On first launch NIDO downloads its language model, between about 0.4

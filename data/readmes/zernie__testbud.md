@@ -29,7 +29,7 @@
 
 <p align="center">
   <strong>Tests for your Claude Code setup: check CLAUDE.md references, test skills, subagents and hooks.</strong><br>
-  For Claude Code. Codex support is in progress.
+  Like ESLint and Jest, for your Claude Code setup. Codex support is in progress.
 </p>
 
 <!-- Rendered from a real run by `node tools/render-audit-image.ts`; a test fails when the audit's output no longer matches it. -->
@@ -130,14 +130,19 @@ Almost nothing. Your CLAUDE.md or AGENTS.md works as it is, and your rules run i
 
 - **Claude Code:** everything.
 - **Codex:** in progress. `lint` and `audit` read AGENTS.md today. Hooks and some skill fields don't work yet. [What works on Codex →](docs/harnesses.md#what-works-on-codex)
-- **Cursor, Gemini, OpenCode and others:** not yet. The core isn't tied to one agent, so each needs one adapter. [Write one →](docs/authoring-an-adapter.md)
+- **GitHub Copilot, Cursor, Gemini, OpenCode and others:** not yet. `audit` and `lint` count such files as skipped, never as problems ([how](docs/harnesses.md#agents-testbud-does-not-support-yet)). Each needs one adapter. [Write one →](docs/authoring-an-adapter.md)
+- **rulesync, Ruler, `npx skills`:** yes. A skill synced to several agents is checked once. [How →](docs/harnesses.md#with-rulesync-ruler-or-npx-skills)
 - **A local model:** `lint` and `test` use no model at all, so whatever model your agent runs doesn't matter. Only `eval`, and the check `audit` asks about, run a model, through your `claude` or `codex` CLI.
 
-Not JavaScript? `npx testbud lint` needs no install and knows 11 linters across Python, Rust, Go, Kotlin, Java, Ruby and CSS.
+Not JavaScript? `npx testbud lint` (after `init`, or with `--harness=`) needs no install and knows 11 linters across Python, Rust, Go, Kotlin, Java, Ruby and CSS.
 
 </details>
 
 [Full FAQ →](docs/faq.md)
+
+## Guides
+
+[Test Claude skills](https://testbud.dev/guides/how-to-test-claude-skills/) · [A skill that doesn't fire](https://testbud.dev/guides/claude-skill-not-triggering/) · [Hooks that don't run](https://testbud.dev/guides/claude-code-hooks-not-working/) · [Claude ignores CLAUDE.md](https://testbud.dev/guides/claude-code-ignores-claude-md/) · [testbud or `claude plugin eval`?](https://testbud.dev/guides/claude-plugin-eval-vs-testbud/) · [testbud or skill-creator?](https://testbud.dev/guides/skill-creator-vs-testbud/) · [All guides](https://testbud.dev/guides/)
 
 ## Docs
 

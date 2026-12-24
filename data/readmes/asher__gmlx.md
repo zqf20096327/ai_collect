@@ -150,15 +150,18 @@ install method, upgrading and
 - [LoRA training](https://asher.github.io/gmlx/lora.html) directly on
   quantized GGUF weights, writing GGUF adapters that can be served
   alongside the base model and mixed per request.
-- [Reinforcement learning (RLVR)](https://asher.github.io/gmlx/rl.html) with
-  Dr.GRPO, GRPO and DAPO (`gmlx rl`) directly over a frozen resident GGUF
-  base, using in-process Python verifiers or persistent subprocess workers.
+- [Reinforcement learning and preference optimization](https://asher.github.io/gmlx/rl.html)
+  with Dr.GRPO, GRPO, DAPO, DPO, and SimPO (`gmlx rl`) directly over a
+  frozen resident GGUF base, supporting in-process Python verifiers,
+  persistent subprocess workers, offline preference pairs, and
+  `--init-adapter` continuation from SFT LoRAs.
 - Offline [distillation](https://asher.github.io/gmlx/distill.html) from a
   larger teacher GGUF into a small student LoRA.
 - [Activation capture and steering](https://asher.github.io/gmlx/capture.html)
-  for linear probing, closed-form LoRA editing on dense and MoE models, and
-  KL divergence drift checks (`gmlx capture`, `gmlx kld`), plus remote fit
-  and codec checks before download (`gmlx validate`). See the
+  for linear probing, llama.cpp-compatible control vectors, closed-form
+  LoRA editing on dense and MoE models, and KL divergence drift checks
+  (`gmlx capture`, `gmlx cvec`, `gmlx kld`), plus remote fit and codec
+  checks before download (`gmlx validate`). See the
   [CLI reference](https://asher.github.io/gmlx/cli.html).
 
 ## Performance

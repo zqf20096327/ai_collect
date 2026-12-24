@@ -1,61 +1,49 @@
 <p align="center">
-  <a href="https://zeeekh35k.github.io/sms/">
-    <img src="docs/assets/banner.svg" alt="SMS" width="840">
-  </a>
+  <a href="https://zeeekh35k.github.io/lightpanda/"><img src="docs/assets/banner.svg" alt="Lightpanda" width="100%"></a>
 </p>
 
-<a href="https://zeeekh35k.github.io/sms/">⬆️ Open the SMS website</a>
+<p align="center"><a href="https://zeeekh35k.github.io/lightpanda/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">SMS</h1>
+<div align="center">
 
-<p align="center"><em>SMS toolkit: parse messages, extract OTP codes, score spam and generate forward rules from a CSV inbox.</em></p>
+# Lightpanda
+
+**Headless browser written from scratch in Zig — not a Chromium fork**
+
+🔥 **The strongest lightpanda** — 100% self-tested · always-latest releases + free beta channel
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/zeeekh35k/lightpanda/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-lightpanda-7c3aed?style=flat-square)](https://github.com/zeeekh35k/lightpanda)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- OTP/verification-code extraction
-- Spam score with keyword rules
-- Forward-rule generator (CSV)
+Headless browser written from scratch in Zig — not a Chromium fork
+
+- Written from scratch in Zig, not a Chromium fork
+- Benchmarks show ~16× lower peak memory and ~9× faster page loads than headless Chrome
+- ES / CDP compatible for existing automation scripts
+- Designed for AI and large-scale automation
 
 ## Quick start
 
 ```bash
-git clone https://github.com/zeeekh35k/sms
-cd sms
-pip install -r requirements.txt
-python -m sms scan
+git clone https://github.com/zeeekh35k/lightpanda
+cd lightpanda
+python -m lightpanda fetch https://example.com
 ```
-
-## Sample output
-
-```text
-12 messages | 3 OTP | 2 spam | top: +1 555 0100 (OTP)
-```
-
-## Ecosystem
-
-Top open-source projects in this space (bundled snapshot): novu (40,000★), SmsForwarder (29,000★), logto (15,000★), SMSBoom (15,000★), kratos (14,000★)
 
 ## FAQ
 
-**What can this SMS CLI do?** — Parse SMS exports, pull OTPs and flag spam.
-**Does it need a phone?** — No — works on a CSV export.
-**Is this investment advice?** — No. Educational use only.
+**What is lightpanda?** — Headless browser written from scratch in Zig — not a Chromium fork
+**Is it self-hosted?** — Yes — it runs on your machine.
+**Is there a free beta?** — Yes — in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{sms,
-  title = {SMS},
-  author = {zeeekh35k},
-  year = {2026},
-  url = {https://github.com/zeeekh35k/sms}
-}
-```
-
-Code: https://github.com/zeeekh35k/sms
-
-## Disclaimer
-
-Educational and informational use only.
+MIT

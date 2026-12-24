@@ -14,9 +14,9 @@
 
 <img width="1000" height="238" alt="The Consciousness Research, open source research" src="docs/assets/theconsciousness-horizontal-banner-v2-1.png" />
 
-[![Watch the video: Can we know who is aware? The mission of The Consciousness AI](docs/assets/video-mission-thumbnail.jpg)](https://www.youtube.com/shorts/aViqAGA0iuI)
+[![Watch the video: Can we know who is aware? The Consciousness Research](docs/assets/video-mission-thumbnail.jpg)](https://www.youtube.com/shorts/I2ptYZw1rFU)
 
-**Video:** [Watch "Can we know who is aware? The mission of The Consciousness AI" on YouTube](https://www.youtube.com/shorts/aViqAGA0iuI)
+**Video:** [Watch "Can we know who is aware? The Consciousness Research" on YouTube](https://www.youtube.com/shorts/I2ptYZw1rFU)
 
 **The Consciousness AI** is a research framework investigating the emergence of synthetic awareness. Unlike traditional AI that mimics intelligent output, this system generates behavior through an internal struggle for **Emotional Homeostasis**.
 
@@ -42,9 +42,9 @@ We posit that consciousness emerges when systems achieve sufficient organization
 
 **Video:** [Watch "Does a mind have to end when its body does?" on YouTube](https://youtu.be/V5Sqie8oiok). It goes from the 4-year replicants of Blade Runner to the biology of ageing, and to the idea that what stays in a brain may be its pattern of activity, not its material. That is the substrate-independence question this architecture studies in simulation.
 
-[![Watch the video: The Consciousness Research. Tokens vs. lived stakes](docs/assets/video-thumbnail.jpg)](https://youtu.be/5vOVLxMMIus)
+[![Watch the video: Does an AI have anything to lose?](docs/assets/video-anything-to-lose-thumbnail.jpg)](https://www.youtube.com/shorts/gYeDVG0C2KA)
 
-**Video:** [Watch "The Consciousness Research. Tokens vs. lived stakes" on YouTube](https://youtu.be/5vOVLxMMIus)
+**Video:** [Watch "Does an AI have anything to lose?" on YouTube](https://www.youtube.com/shorts/gYeDVG0C2KA). It asks what a chatbot loses when you close the chat, and shows a recorded session of the agent in the simulated dark room.
 
 ---
 
@@ -56,9 +56,9 @@ We posit that consciousness emerges when systems achieve sufficient organization
 
 The system is built on a biologically grounded architecture informed by Feinberg & Mallatt's neuroevolutionary theory of consciousness (*The Ancient Origins of Consciousness*, MIT Press 2016). Six special neurobiological features guide the design: hierarchical depth, isomorphic mapping, reciprocal connections, oscillatory binding, nested compositional hierarchies, and neuron type diversity.
 
-[![Watch the video: Is awareness 520 million years old?](docs/assets/video-cambrian-thumbnail.jpg)](https://www.youtube.com/shorts/2S9jhgRTKWE)
+[![Watch the video: Is awareness 520 million years old?](docs/assets/video-cambrian-thumbnail.jpg)](https://www.youtube.com/shorts/tEoNbGzbXmc)
 
-**Video:** [Watch "Is awareness 520 million years old?" on YouTube](https://www.youtube.com/shorts/2S9jhgRTKWE). The Sensory Tectum layer below is modeled on the optic tectum, a midbrain structure of early vertebrates from that period.
+**Video:** [Watch "Is awareness 520 million years old?" on YouTube](https://www.youtube.com/shorts/tEoNbGzbXmc). The Sensory Tectum layer below is modeled on the optic tectum, a midbrain structure of early vertebrates from that period.
 
 ### 1. Sensory Tectum (Perception)
 
@@ -298,7 +298,7 @@ the_consciousness_ai/
 
 ## Support the Project
 
-This research is self-funded. If you find it valuable, you can [support it directly](https://theconsciousness.ai/support/?utm_source=github&utm_medium=readme) with a one-time or monthly payment, or buy project gear in the [merchandise store](https://theconsciousness.ai/merch/). All of it funds the compute, infrastructure and development time behind this open-source project.
+If you find this research valuable, you can [support it directly](https://theconsciousness.ai/support/?utm_source=github&utm_medium=readme) with a one-time or monthly payment, or buy project gear in the [merchandise store](https://theconsciousness.ai/merch/). All of it funds the compute, infrastructure and development time behind this open-source project.
 
 ## Contributing
 

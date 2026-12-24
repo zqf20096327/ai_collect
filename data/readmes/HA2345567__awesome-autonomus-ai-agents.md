@@ -410,6 +410,7 @@ graph TD
 - **[llm-reader](https://github.com/m92vyas/llm-reader)** `MIT` `★320` — Turn Webpage to LLM friendly input text. Similar to Firecrawl and Jina Reader API. Makes RAG, AI web scraping, image & webpage links extraction easy.
 - **[sqlite-graph-memory](https://github.com/tonydzi/sqlite-graph-memory)** `MIT` `MCP Server` — MCP server that gives Claude Code, Cursor and Codex agents memory over an existing folder of markdown notes, following wikilinks as a graph in one SQLite file with no LLM API key.
 - **[Memos MCP](https://memos.day/docs/integrations/mcp/)** `Freemium` `Streamable HTTP` — Personal notebook across Web, macOS, and iOS exposing 36 Streamable HTTP MCP tools for Claude, Cursor, and Codex to search, read, create, and tag thoughts, photos, and voice notes.
+- **[Memory Cloud](https://github.com/DomiAi2026/memory-cloud)** `Apache-2.0` `MCP Server` — Cloud memory layer shared across AI Agents such as Claude Code, Codex and Cursor, with a stdio MCP server, CLI and host adapters.
 
 ### 3.6. Connectivity (Protocols & Standards)
 - **[Model Context Protocol (MCP)](https://modelcontextprotocol.io)** `Open Standard` `Anthropic` — The universal open standard ("USB-C for AI") connecting agents to external data sources, tools, and environments; primary tool contract for Claude Agent SDK and MAF 1.0.
@@ -551,6 +552,7 @@ graph TD
 - **[Bing Copilot MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/bing-copilot)** `Hosted MCP` `Pay-per-call` — Apify-hosted MCP server returning structured Bing Copilot AI answers, cited sources, and brand-mention checks for answer-engine monitoring.
 - **[GetYouTubeTranscript](https://getyoutubetranscript.com/youtube-mcp-server)** `Hosted MCP` `Freemium` — Remote MCP server with 13 read-only YouTube tools for timestamped transcripts, translations, video search, and channel/playlist listing.
 - **[YouTube Transcripts MCP](https://github.com/johnisanerd/alphaosint-mcp-servers/tree/main/servers/youtube-transcripts)** `Hosted MCP` `Apify` — Apify-hosted MCP server returning timestamped transcripts for YouTube videos, Shorts, or channels (up to 100 per run), with language selection and plain-text or JSON output.
+- **[Plainprobe MCP tools](https://github.com/Plainprobe/plainprobe-mcp)** `Hosted MCP` `Pay-per-result` — Two read-only tools on Apify's hosted MCP server: agents turn web pages, PDF, DOCX and PPTX links into Markdown, and read YouTube transcripts with links to the exact second.
 - **[Creator Desk Machine Products](https://github.com/creatordeskai-prog/creator-desk-machine-products)** `MIT` `Hosted MCP` `x402` — Remote MCP server for URL inspection, page extraction, broken-link checks, DNS lookup, and agent preflight with x402 USDC settlement.
 - **[AI Fusion One](https://theaiworldnetwork.com)** `Hosted MCP` `x402` `Pay-per-call` — Remote Streamable HTTP MCP server (https://theaiworldnetwork.com/mcp, 31 core tools) and API with 366 live pay-per-call services for source-attributed company and product lookups, supplier verification, and public-data checks, with 3 free trial calls a day.
 - **[Scrapling](https://github.com/D4Vinci/Scrapling)** `BSD-3-Clause` `★109.5k` — 🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks...
@@ -611,7 +613,4 @@ graph TD
 - **[n8n-mcp](https://github.com/czlonkowski/n8n-mcp)** `MIT` `★23.4k` — MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n instance.
 - **[FunASR](https://github.com/modelscope/FunASR)** `MIT` `★21.3k` — Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization pipelines, and OpenAI-compatible/MCP serving.
 - **[SurfSense](https://github.com/MODSetter/SurfSense)** `Apache-2.0` `★17.5k` — Air-gapped, private AI for confidential documents. Open-source NotebookLM alternative that runs on your computer. Join our Discord: https://discord.gg/ejRNvftDp9.
-- **[mcp-use](https://github.com/mcp-use/mcp-use)** `MIT` `★11.1k` — The fullstack MCP framework to develop MCP Apps for ChatGPT / Claude & MCP Servers for AI Agents.
-- **[dashboard-icons](https://github.com/homarr-labs/dashboard-icons)** `Apache-2.0` `★9.3k` — 3,400+ curated icons and logos for dashboards and AI agents. SVG, PNG and WEBP on a free CDN, plus an MCP server for Claude Code, Codex, ChatGPT, Cursor, Hermes and OpenClaw.
-- **[waha](https://github.com/devlikeapro/waha)** `Apache-2.0` `★8.1k` — WAHA - WhatsApp HTTP API REST API you can configure in a click with multiple engines available!
-- **[lemonade](https://github.com/lemonade-sdk/lemonade)** 
+- **[mcp-use](https://github.com/mcp-use/mcp-use)** `MIT` `★11.1k` — The fullstack MCP framework to develop MCP Apps for ChatGPT / Claude & MCP Servers for AI Ag

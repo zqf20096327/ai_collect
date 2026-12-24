@@ -221,7 +221,7 @@ still has to pass continuous coverage and a mechanical Final Check.
 
 Maintenance pressure grows with the eligible, unmaintained Event Stream
 backlog. Increasing pressure produces progressively stronger internal sleep
-signals; at full pressure, the TUI starts maintenance before accepting another
+signals; at full pressure, the Backend starts maintenance before accepting another
 ordinary Main Agent turn. Progress and Maintainer reasoning stay outside the
 normal conversation and Event Stream.
 
@@ -368,7 +368,7 @@ The Memory Engine is the center of Sema's design, while a shared Backend/Core
 keeps user interfaces replaceable.
 
 ```text
-TypeScript / React / Ink TUI --+
+Electron / React Desktop ------+
                                +--> Windows Named Pipe --> Python Backend/Core
 Telegram Gateway (optional) ---+                              |
                                                               +-- Agent runtime
@@ -380,7 +380,7 @@ Telegram Gateway (optional) ---+                              |
 
 Python owns model execution, tool permissions, persistence, configuration, and
 memory behavior. Clients render structured state and return user choices over
-a JSON-RPC 2.0 boundary. The TUI and optional Telegram Gateway therefore share
+a JSON-RPC 2.0 boundary. The GUI and optional Telegram Gateway therefore share
 the same workspace runtime rather than implementing separate agents.
 
 See [Architecture](docs/architecture.md), the [Code Map](docs/code-map.md), and
@@ -397,12 +397,20 @@ See [Architecture](docs/architecture.md), the [Code Map](docs/code-map.md), and
   mechanical Final Check;
 - dynamic context budgeting and provider-context assembly;
 - background memory work scheduled outside the final-answer critical path;
-- TypeScript, React, and Ink terminal interface;
+- Electron, TypeScript, and React desktop GUI;
 - shared per-workspace Python Backend/Core over a Windows Named Pipe;
-- streaming responses, structured tool calls, confirmation, and permissions;
+- streaming responses, desktop Actions, confirmation, and permissions;
 - project-local persistence, trajectories, undo data, and memory state;
 - optional Telegram remote control and Tavily search; and
 - pytest, Vitest, and isolated external evaluation infrastructure.
+
+### Actions on desktop
+
+Expand **3 actions** to see what Sema did and inspect individual inputs and
+results. **Waiting for you** means Sema needs your decision. You can check
+the command or preview the proposed changes before you answer. The summary
+also flags declined and failed actions. Reopening the window preserves these
+decisions while the same Backend is running.
 
 ## Long-Term Vision
 
@@ -500,8 +508,8 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -c "import tiktoken; tiktoken.get_encoding('cl100k_base')"
-npm --prefix tui ci
-npm --prefix tui run build
+npm --prefix gui ci
+npm --prefix gui run build
 .\install-sema.ps1
 ```
 
@@ -509,8 +517,8 @@ Open a new PowerShell window, reactivate the environment, and run `sema`.
 The PATH script registers the launcher but does not install dependencies or
 activate the Python environment.
 
-Long-term memory additionally requires local copies of `BAAI/bge-m3` and
-`Qwen/Qwen3-Reranker-0.6B`. Model weights are not included in this repository.
+Long-term memory requires a local copy of `BAAI/bge-m3`.
+Model weights are not included in this repository.
 Sema can be started without LTM after the LLM configuration passes its test;
 Event Stream, STM, and Working Memory remain available in that mode.
 
@@ -524,7 +532,8 @@ to run the project.
 - LLM configuration tests make real requests and can also incur charges.
 - Tavily search and Telegram are optional external integrations with their own
   data handling.
-- Embedding and reranking run locally when their models are configured.
+- Embedding runs locally. Rank 2 sends candidate titles and summaries to the
+  configured LLM provider along with recent context or the retrieval target.
 - User configuration, including saved credentials, is stored as plaintext in
   the user-level `~/.sema/config.json`; protect it and never commit it.
 - Runtime state, model weights, caches, and local configuration are excluded
@@ -538,8 +547,8 @@ Run the main test suites from the repository root:
 
 ```powershell
 python -m pytest -q
-npm test --prefix tui
-npm run build --prefix tui
+npm test --prefix gui
+npm run build --prefix gui
 ```
 
 Some integration and model tests require separately configured services or
@@ -550,7 +559,7 @@ environment requirements.
 ## Documentation
 
 - [Installation](docs/installation.md)
-- [TUI](docs/tui.md)
+- [Desktop GUI](docs/gui/README.md)
 - [Architecture](docs/architecture.md)
 - [Code Map](docs/code-map.md)
 - [Tool Calling and Safety](docs/tool-calling.md)
@@ -572,7 +581,7 @@ Original Sema code and documentation are available under the
 their respective licenses and attribution requirements. Model weights and
 downloaded datasets are not covered by Sema's MIT License.
 
-The TUI attribution chain and retained upstream license texts are documented
-in [tui/NOTICES.md](tui/NOTICES.md). Direct install dependencies and their
+The historical attribution chain and retained upstream license texts are documented
+in [GUI shared notices](gui/shared/third-party/TUI-NOTICES.md). Direct install dependencies and their
 license families are summarized in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

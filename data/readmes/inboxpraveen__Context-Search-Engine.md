@@ -8,7 +8,10 @@
 contextsearch is a self-hosted search engine for your own documents. Point it at a folder of PDFs, Word and PowerPoint files, text, Markdown or HTML, and it indexes them, watches them for changes and answers queries with the page, the exact passage and the reasons a result ranked where it did. It combines keyword search (BM25) with semantic search (embeddings), fuses the two, and can rerank the top candidates with a cross-encoder. There is no language model rewriting anything: what you see is what the retrieval found.
 
 <p align="center">
-  <img src="assets/Header.png" alt="contextsearch: files are indexed and watched, keyword and semantic results are fused with RRF, and every result comes back with its passage and the reasons it ranked" width="800" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/Header-dark.png">
+    <img src="assets/Header.png" alt="contextsearch. Keyword and semantic search over your own documents. Every result shows its page and why it ranked." width="100%">
+  </picture>
 </p>
 
 ## What it does
@@ -54,7 +57,10 @@ Or open the UI, go to Sources, add a folder, and start typing.
 ## How a search works
 
 <p align="center">
-  <img src="docs/images/search-pipeline.png" alt="A search request: keyword and semantic retrieval in parallel, fusion, optional cross-encoder rerank, then hits with their evidence" width="900" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/search-pipeline-dark.png">
+    <img src="docs/images/search-pipeline.png" alt="A hybrid search in contextsearch: keyword and semantic search each make a ranked list, the lists are fused, optionally reranked, and assembled into hits that carry their evidence." width="900">
+  </picture>
 </p>
 
 1. The query goes to FTS5 as a keyword search (stemmed, quoted phrases kept, common words dropped) and to each embedding model as a vector. Each retriever returns its top candidates.
@@ -178,3 +184,5 @@ Bug reports, fixes and new readers or embedders are welcome. [CONTRIBUTING.md](C
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+There is a longer write-up of this project on [my portfolio](https://inboxpraveen.github.io/projects/project-1.html).

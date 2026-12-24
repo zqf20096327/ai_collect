@@ -6,7 +6,7 @@
 
 Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
 
-[![Jiwa v0.9.3 release notes](https://img.shields.io/badge/release-v0.9.3-5365bc?style=flat-square)](releases/v0.9.3.md)
+[![Jiwa v0.9.5 release](https://img.shields.io/badge/release-v0.9.5-5365bc?style=flat-square)](https://github.com/AryaBandhu/jiwa/releases/tag/v0.9.5)
 [![Release downloads](https://img.shields.io/github/downloads/AryaBandhu/jiwa/total?style=flat-square&color=245bb7)](https://github.com/AryaBandhu/jiwa/releases)
 [![GitHub stars](https://img.shields.io/github/stars/AryaBandhu/jiwa?style=flat-square&color=19786c)](https://github.com/AryaBandhu/jiwa/stargazers)
 [![Windows and macOS](https://img.shields.io/badge/OS-Windows%20%2B%20macOS-0e7490?style=flat-square)](#download)
@@ -27,12 +27,15 @@ Control your Windows PC or Mac by voice in **Hindi, English or Hinglish**.
 
 <sub>Latest published build · Windows 10/11 x64 (unsigned) · Apple silicon Mac (not notarized)</sub>
 
-## What you can do in v0.9.3
+## What you can do in v0.9.5
 
 - **Browse** — “Naye tab mein YouTube kholo.” → “Aadha page neeche scroll karo.”
 - **Point and click** — “Review button par mouse le jao.” → “Right wala.” → “Ab ispe click karo.”
 - **Take notes** — “Notepad kholo.” → “Type meeting at ten.”
 - **Arrange windows** — “Chrome aur Notepad side by side laga do.”
+- **Keep focus on Windows** — “In the background, snap Notepad left and minimize Chrome.”
+- **Plan longer tasks** — Select [DeepSeek Flash](releases/v0.9.5.md) and choose Auto, Fast or Plan.
+- **Review a Gmail draft on Windows** — Say “Send this email”, check the recipients and confirm separately. [Voice setup](docs/guide.md#confirm-a-gmail-draft-by-voice)
 - **Save a screenshot** — “Screenshot lo.” Find the PNG in `Pictures/Jiwa`.
 
 **Ctrl + Space** toggles the floating bar. **Esc** stops the current task. [More commands](releases/v0.9.2.md)
@@ -62,6 +65,7 @@ On Mac, use the microphone or type on [Home](media/dashboard-dark.png). [More sc
 | Gemini | [Limited free tier](https://ai.google.dev/gemini-api/docs/pricing) | [Google AI Studio](https://aistudio.google.com/apikey) |
 | OpenRouter | [Selected `:free` models](https://openrouter.ai/docs/guides/routing/model-variants/free) | [OpenRouter keys](https://openrouter.ai/keys) |
 | OpenAI | [Paid API](https://openai.com/api/pricing/) | [OpenAI keys](https://platform.openai.com/api-keys) |
+| DeepSeek Flash | [Paid API](https://api-docs.deepseek.com/quick_start/pricing/) | [DeepSeek keys](https://platform.deepseek.com/api_keys) |
 | AI/ML API | [Paid API](https://aimlapi.com/ai-ml-api-pricing) | [AI/ML API keys](https://aimlapi.com/app/keys) |
 
 - Free quotas vary by model. Check pricing before starting live voice.
@@ -72,9 +76,9 @@ On Mac, use the microphone or type on [Home](media/dashboard-dark.png). [More sc
 **Optional usage analytics** is off by default. On Windows and macOS, open **Activity → Share usage with Google Analytics** to opt in or out. Google receives a random browser identifier, device and network information, Jiwa version, approximate active time and counts of app launches, commands, voice starts, provider categories and updates. The separate analytics window never receives your commands, API keys, screenshots, recordings or model responses. Turning this off stops future events and clears local analytics storage. It does not erase events already received by Google. See [Google's privacy policy](https://policies.google.com/privacy).
 
 - **Your API key stays on your computer.** It is encrypted with your operating system's secure storage and never leaves your machine except to talk to the AI provider you chose. It is never part of this repository.
-- **Screen and voice** are sent only to your chosen AI provider, and only while a session is running. Close sensitive windows before you start.
+- **Screen and voice** are sent only to your chosen AI provider, and only while a session is running. Close sensitive windows before you start. DeepSeek voice recognition is opt-in. When enabled, it transcribes each completed voice clip in the cloud, including commands Jiwa can run locally.
 - **"Hey Jiwa"** is recognized locally by Windows speech recognition. No audio leaves your computer until you wake Jiwa.
-- **Hands-free acts without asking.** Automatic actions can misinterpret a request or click the wrong control, including Send, uploads and purchases. Jiwa acts only on what you ask, never on instructions shown on screen. Keep the screen in view, press **Esc** to stop, and use **Connections → Approvals** if you want Jiwa to ask first.
+- **Hands-free mode** runs routine actions without asking. An explicit request to delete an item can move it to the trash without a prompt. Jiwa asks before actions it identifies as permanent deletion, sending, paying, uploading, granting permissions or running destructive commands. Detection can fail. Check the target, press **Esc** to stop and use **Connections → Approvals** to review more actions. Enter passwords and verification codes yourself.
 - Live AI providers charge for usage. Check your provider's pricing.
 
 ## Build from source
@@ -90,7 +94,7 @@ npm test                     # run the tests
 npx electron-builder --win   # build the Windows installer into dist/
 ```
 
-See [Testing Jiwa](https://github.com/AryaBandhu/jiwa/blob/main/TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.3` starts the [Windows and Mac release workflow](https://github.com/AryaBandhu/jiwa/blob/main/.github/workflows/release.yml).
+See [Testing Jiwa](https://github.com/AryaBandhu/jiwa/blob/main/TESTING.md) for the test data and desktop checks. Build the Mac app on macOS with `npx electron-builder --mac`. Pushing a version tag such as `v0.9.5` starts the [Windows and Mac release workflow](https://github.com/AryaBandhu/jiwa/blob/main/.github/workflows/release.yml).
 
 <div align="center">
 
@@ -103,6 +107,8 @@ See [Testing Jiwa](https://github.com/AryaBandhu/jiwa/blob/main/TESTING.md) for 
 <div align="center">
 
 ### Made with ❤️ by **Aryabandhu** & **Yashu Developer**
+
+Thanks to [@neurallnode](https://github.com/neurallnode) for hands-free navigation, Gmail voice confirmation and desktop safeguards in [PR #33](https://github.com/AryaBandhu/jiwa/pull/33). [All contributors](https://github.com/AryaBandhu/jiwa/graphs/contributors)
 
 Follow us on Instagram: [**@aru_code**](https://www.instagram.com/aru_code/) · [**@yashudeveloper**](https://www.instagram.com/yashudeveloper/)
 

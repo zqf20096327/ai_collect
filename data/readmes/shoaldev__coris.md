@@ -41,6 +41,8 @@ Linux; expect bugs and changes between versions. Builds are on the
 - **Editor, search and terminal.** Tabs, splits, search across folders,
   previews of images and Markdown, and language servers that you turn on per
   folder.
+- **Diagrams.** Mermaid drawn in messages, plans and Markdown previews; open one
+  in its own tab to zoom, save or copy it.
 - **Tasks.** Run what your project already defines (Cargo, npm scripts,
   justfile, Makefile and more) and send a failed run's output to the agent.
 - **Timeline.** See a file's commits, agent edits and your own saves in one
@@ -73,7 +75,6 @@ Specified next, not in the app yet; details and order may change:
   for a fix.
 - **Find, replace and hand over.** Replace across folders, open file links from
   the terminal, and send search results to the agent.
-- **Diagrams.** Mermaid drawn in messages, plans and Markdown previews.
 
 ## Install
 
@@ -108,13 +109,13 @@ The script writes only in your home folder:
 
 - `~/.local/coris.app`, the program, replaced as a whole by each update;
 - `~/.local/bin/coris`, a link to it;
-- `~/.local/share/applications/dev.coris.Coris.desktop`, the launcher entry
+- `~/.local/share/applications/dev.shoal.Coris.desktop`, the launcher entry
   with the Coris logo.
 
 To remove Coris:
 
 ```sh
-rm -rf ~/.local/coris.app ~/.local/bin/coris ~/.local/share/applications/dev.coris.Coris.desktop
+rm -rf ~/.local/coris.app ~/.local/bin/coris ~/.local/share/applications/dev.shoal.Coris.desktop
 ```
 
 > [!NOTE]

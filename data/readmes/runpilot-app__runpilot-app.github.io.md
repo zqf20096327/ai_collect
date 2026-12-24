@@ -96,7 +96,7 @@ RunPilot 是一款**免 root 的安卓自动化脚本工具**。
 
 ## 反馈
 
-- 邮箱：[svipl688@foxmail.com](mailto:svipl688@foxmail.com)
+- 邮箱：[runpilot_cn@163.com](mailto:runpilot_cn@163.com)
 - 问题与建议：[提交 Issue](https://github.com/runpilot-app/runpilot-app.github.io/issues)
 
 ---

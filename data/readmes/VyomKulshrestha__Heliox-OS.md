@@ -1,5 +1,13 @@
 # Heliox OS
 
+<p align="center">
+  <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases"><img src="https://img.shields.io/github/v/release/VyomKulshrestha/Heliox-OS?color=00f0ff&label=Release" alt="Latest release"></a>
+  <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases"><img src="https://img.shields.io/github/downloads/VyomKulshrestha/Heliox-OS/total?color=7c6fe0&label=Downloads" alt="Total release downloads"></a>
+  <a href="https://github.com/VyomKulshrestha/Heliox-OS/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VyomKulshrestha/Heliox-OS/ci.yml?label=CI" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/VyomKulshrestha/Heliox-OS?color=blue" alt="MIT license"></a>
+  <a href="https://olud.ai/tool/vyomkulshrestha-heliox-os.html"><img src="https://olud.ai/badge.php?tool=vyomkulshrestha-heliox-os" alt="Heliox OS stars and world-model rank on olud.ai"></a>
+</p>
+
 **Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put
 things back afterwards.**
 
@@ -54,15 +62,6 @@ a local model. What each step does, and which check proves it on which system, i
 </p>
 
 ## What Heliox is
-
-<p align="center">
-  <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases"><img src="https://img.shields.io/github/v/release/VyomKulshrestha/Heliox-OS?style=for-the-badge&color=00f0ff&label=Release" alt="Latest release"></a>
-  <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases"><img src="https://img.shields.io/github/downloads/VyomKulshrestha/Heliox-OS/total?style=for-the-badge&color=7c6fe0&label=Downloads" alt="Total release downloads"></a>
-  <a href="https://github.com/VyomKulshrestha/Heliox-OS/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VyomKulshrestha/Heliox-OS/ci.yml?style=for-the-badge&label=CI" alt="CI status"></a>
-  <a href="https://github.com/sponsors/VyomKulshrestha"><img src="https://img.shields.io/github/sponsors/VyomKulshrestha?style=for-the-badge&color=ea4aaa&label=Sponsor" alt="Sponsor Heliox OS"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/VyomKulshrestha/Heliox-OS?style=for-the-badge&color=blue" alt="MIT license"></a>
-  <a href="https://olud.ai/tool/vyomkulshrestha-heliox-os.html"><img src="https://olud.ai/badge.php?tool=vyomkulshrestha-heliox-os" alt="Heliox OS stars and world-model rank on olud.ai"></a>
-</p>
 
 <p align="center">
   <a href="https://www.helioxos.dev/"><strong>Website</strong></a> •
@@ -191,6 +190,7 @@ No comparison declares a universal winner. See the [transparent cost page](https
 | Focus and reports      | "Start a pomodoro", quiet hours ("focus every weekday from 9 to 12") and "say that again"; "Focus for 45 minutes" holds reminders and the brief and keeps Heliox quiet (approvals still come through), then gives one summary of where the time went; the Today tab adds **This week** and **Export report** (Markdown with every task and its receipt id) |
 | Reminders and recall   | "Remind me in 20 minutes to stretch" or "tomorrow at 9 to send the report" (kept across restarts, spoken when due); "where did you put my report?" from what Heliox moved or saved; **Show what changed** in the undo preview gives a line-by-line diff of each file Heliox wrote |
 | Routines and shortcuts | "Do that every day at 9" turns the last task into a routine that may use only the actions that task used (you confirm on screen); "when I say start work, open VS Code and Slack" creates a voice shortcut; "do that again" repeats the last task with fresh approvals |
+| Screen awareness       | Once you have let Heliox read apps: the name and title of the window in front, and a picture of the screen, every 3 seconds while you are active. The picture is shrunk to 64 by 64 to tell whether anything changed. After a minute with no input and nothing new the interval grows to 30 seconds (60 on battery), and your next key or click brings it back within about a second, where the system reports input. Nothing is looked at before you choose which apps Heliox may read, and no picture is taken while the computer is locked, the display is off, or an app Heliox never reads is in front ([how often](docs/ARCHITECTURE.md#how-often-heliox-looks-at-the-screen)) |
 | Activity timeline      | Opt-in local record of which app and window title were in front, so "what was I working on yesterday afternoon?" gets an answer by voice or chat (and "what did you do today?" is answered from receipts); never pixels or screen text, password managers and private windows skipped |
 | To-do list and habits  | "Add call the bank to my list" / "mark it as done"; "log a workout", "how many workouts this week", "what's my workout streak"; open items and habits show in the Today tab |
 | Watchers and reminders | "Tell me when Chrome closes", "…when my download finishes", "…when my battery is full" (only looks, gives up after a day); "remind me every weekday at 9 to check email"; "remind me to submit my timesheet when I open Outlook" |
@@ -250,6 +250,7 @@ Core guarantees:
 - OS credential stores for API keys; credentials are never written to `.env` or included in plans.
 - Air Handoff is off by default; a paired phone can receive only content explicitly held and dropped to it, never daemon RPC or desktop-control authority. Phone requests are a separate opt-in: they wait for Run on the computer, and only a fixed list of status checks may start without you.
 - Every task that ran actions leaves a signed, hash-chained receipt; the activity timeline is off by default and never stores pixels or screen text.
+- Heliox reads no app by itself until you choose which apps it may read: every app except your list, only the apps on your list, or none for now. The first-run screen asks, with nothing preselected, and **Settings > Live companion** changes it. The choice is checked on every read and holds for Live, screen awareness, the activity timeline, clipboard history, supervision, app reminders, focus heads-ups and what the model is told about the app in front. Once it allows a look, the name and title of the window in front go with your request to the model you chose: they go to the provider with a cloud model, and stay on this computer with a local one unless a cloud provider you also set answers in its place. With none chosen Heliox still does what you ask, and "close this window" and "what app am I in?" still work, because it looks when you ask, once, for that request alone. An install from before v0.18.0 keeps every app except your list, and the record says so. An app Heliox cannot name is not read. Reading the screen covers only the window in front on Windows and macOS, never the windows beside it. Linux cannot picture one window by itself: on X11, with "Every app except these", Heliox reads the screen only while every window on it is one it may read; with "Only these apps", and on Wayland, the screen is not read. Password fields, password managers and what is in Heliox's own window are never read. Each change is written to `live_consent.jsonl` in the data folder, shown in **Settings > Your data**, and can be exported or cleared there. A step you ask for in an app is not governed by this choice.
 - Gesture cursor control is off by default and exits on an open palm, stop control, or disabled setting.
 - Assistance co-adaptation is off by default and stores nothing without a per-purpose consent record. Its data is encrypted with a per-participant key in the OS keyring, and revoking, expiry or erasing deletes the data and the key. It never commits an ambiguous selection by guessing.
 
@@ -308,7 +309,7 @@ Windows contributors can use `setup.ps1`. See [CONTRIBUTING.md](CONTRIBUTING.md)
 ### Connect a local MCP host
 
 Start the Heliox desktop application, then configure an MCP host to launch the
-installed `heliox-mcp` command:
+installed `heliox-mcp` command (`uvx pilot-daemon mcp` runs the same server from the published package):
 
 ```json
 {
@@ -411,8 +412,8 @@ retention_days = 90
 [timeline]
 enabled = false              # app and window-title history for "what was I working on?"
 retention_days = 7
-# Apps Heliox never reads: never recorded here, never read by Live. Edit the list in Settings (Live companion or
-# Activity timeline); a name matches any window whose app name or title contains it, in any case, ".exe" optional.
+# Apps Heliox never reads by itself while [live] app_mode is "except" (with "only", only the apps listed there are). Edit the list
+# in Settings (Live companion or Activity timeline); a name matches any window whose app name or title contains it, in any case, ".exe" optional.
 excluded_apps = ["1password", "bitwarden", "keepass", "lastpass", "dashlane", "keychain access"]
 
 [brief]
@@ -429,10 +430,15 @@ enabled = false              # offer one gentle, code-computed nudge now and the
 [live]
 enabled = false              # always-on companion: notices slips as you type or speak, says so at your pause
 level = "balanced"           # "quiet", "balanced" or "proactive"
-read_focused_text = true     # the field you're typing in (Windows); never password fields
+read_focused_text = true     # the field you're typing in; never password fields. Windows: UI Automation. macOS: needs
+                             # the Accessibility permission. Linux: apps on the accessibility bus (X11 and Wayland)
                              # nor the apps in [timeline] excluded_apps ("Apps Heliox never reads" in Settings)
+app_mode = ""                # what Heliox may read by itself. "except": every app except [timeline] excluded_apps;
+                             # "only": only the apps in only_apps; "none": none for now; "": not chosen yet.
+                             # With the last two, and any other value, it reads nothing
+only_apps = []               # up to 50 names; the window title does not count, only the app's name
 listen_to_speech = true      # check what you say to Heliox, too
-ocr_fallback = false         # read the screen for errors when no field is readable
+ocr_fallback = false         # read the window in front for errors when no field is readable
 personal_timing = true       # learn how long you pause mid-sentence, so it waits for a real break
 grounded_checks = false      # check what you write against your own calendar, to-dos and reminders
 grounded_model = "qwen3.5:4b"  # the local Ollama model that links paraphrases; code does the rest
@@ -562,6 +568,8 @@ Local control uses the separately authenticated stdio bridge documented in
 desktop application.
 
 ## Support Heliox
+
+<a href="https://github.com/sponsors/VyomKulshrestha"><img src="https://img.shields.io/github/sponsors/VyomKulshrestha?color=ea4aaa&label=Sponsor" alt="Sponsor Heliox OS"></a>
 
 Heliox is free and open source. Sponsorship funds the physical validation that software-only CI cannot provide: microphones, cameras, accessibility devices, EEG acquisition hardware, clean-machine release testing, and cross-platform systems.
 

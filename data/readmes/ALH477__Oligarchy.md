@@ -100,7 +100,7 @@ Input Your Birthday—or Pay the Eternal Fee.
 
 The Oligarchy endures.  
 
-**DeMoD IP Blocker still active · DCF tray auto-starts · DSP now optional but unstoppable when armed**
+**DeMoD IP Blocker still active · DCF SDK tools on by default (tray opt-in) · DSP now optional and recommended for pro audio**
 
 ![Oligarchy + ArchibaldOS-DSP](./assets/wallpaper.jpg)
 
@@ -137,7 +137,7 @@ You now wield **Abbey Road monitoring latency**, local agentic AI supremacy, and
 
 ## Pick Your War Machine
 
-One flake, four configurations — each forged to dominate its own silicon. No throne, no favourites; conscript whichever transistors you happen to own:
+One flake, five configurations — each forged to dominate its own silicon. No throne, no favourites; conscript whichever transistors you happen to own:
 
 | Target          | Build                                           | Silicon                                  | War-AI            |
 |-----------------|-------------------------------------------------|------------------------------------------|-------------------|
@@ -145,10 +145,12 @@ One flake, four configurations — each forged to dominate its own silicon. No t
 | `nixos-fw13`    | `nixos-rebuild switch --flake .#nixos-fw13`     | AMD 7040 (Framework 13, iGPU only)       | Ollama + ROCm     |
 | `nixos-intel`   | `nixos-rebuild switch --flake .#nixos-intel`    | Pure Intel iGPU                          | Ollama on CPU     |
 | `nixos-optimus` | `nixos-rebuild switch --flake .#nixos-optimus`  | Intel iGPU + Nvidia dGPU (PRIME offload) | Ollama + CUDA     |
+| `nixos-generic` | `nixos-rebuild switch --flake .#nixos-generic`  | Any other x86_64 desktop or laptop (AMD, Intel, Nvidia) | Detected at install |
+| `nixos-asahi`   | `nixos-rebuild switch --flake .#nixos-asahi`    | Apple Silicon Mac (M1/M2/M3, `aarch64-linux` / Asahi — see [`docs/asahi.md`](docs/asahi.md)) | Ollama on CPU |
 
 Flip one knob — `custom.platform.{gpu,cpu,framework,hasDgpu}` — and the flake re-forges the GPU stack, kernel modules, power policy, and AI acceleration to match. The Nvidia dGPU stays asleep until you summon it for war (`nvidia-offload <cmd>`); CUDA wakes it for the local AI stack. Fill in your disks (and, for Optimus, your PCI bus ids) in `hosts/<target>/hardware-configuration.nix`.
 
-Forking this for your own machine? Set your account name and SSH keys in one place — `custom.user.name` / `custom.user.sshAuthorizedKeys` (`modules/user.nix`) — instead of hunting down every hardcoded username. Booting the installer ISO, run `oligarchy-hw-detect` from a TTY first: it identifies Framework 13 vs 16 (or neither) via DMI, tells you which target above to pick, and offers to pull pending Framework BIOS/EC firmware from LVFS via `fwupdmgr` before you install. The installer itself puts that target on the disk — not plain NixOS — with your disks, language, keyboard and account, and none of the maintainer's keys (`docs/installer.md`). `nixos-fw13` is wired up against upstream `nixos-hardware`'s `framework-13-7040-amd` profile but unverified on real Framework 13 hardware — the maintainer's units are a Framework 16 and a RISC-V cluster.
+Forking this for your own machine? Set your account name and SSH keys in one place — `custom.user.name` / `custom.user.sshAuthorizedKeys` (`modules/user.nix`) — instead of hunting down every hardcoded username. Booting the installer ISO, run `oligarchy-hw-detect` from a TTY first: it identifies Framework 13 vs 16 (or neither) via DMI, probes the CPU, GPUs, battery and touchpad, tells you which target above to pick (`nixos-generic` for anything that is not a Framework), and offers to pull pending Framework BIOS/EC firmware from LVFS via `fwupdmgr` before you install. On a `nixos-generic` install, `sudo oligarchy-hw-detect --write-platform /mnt/etc/nixos/hosts/installed/platform.json` records the detected hardware, and `installer/platform.nix` turns it into `custom.platform.*` (GPU mode `amd`, `intel`, `nvidia`, `nvidia-optimus`, `amd-nvidia` or `auto`, PRIME bus IDs, form factor). The installer itself puts that target on the disk — not plain NixOS — with your disks, language, keyboard and account, and none of the maintainer's keys (`docs/installer.md`). `nixos-fw13` is wired up against upstream `nixos-hardware`'s `framework-13-7040-amd` profile but unverified on real Framework 13 hardware — the maintainer's units are a Framework 16 and a RISC-V cluster.
 
 ## Personas — One Switch, Four War Footings
 
@@ -171,6 +173,38 @@ The crown jewel goes declarative. A **rig** is an effect chain that runs as a JA
 - **Faust `.dsp`** — write the signal processing *as code*, compiled to a JACK client at build time. The seed of the forthcoming Terminus **FX Bazaar**.
 
 Your tone lives in your NixOS config and hot-swaps like a persona. The waybar shows the live round-trip latency; `dsp-bench` proves it.
+
+## DeMoD Desktop Application Suite (`custom.demod`)
+
+Oligarchy packages the DeMoD audio/DSP suite (`demod`, `demod-mixer`, `demod-dsp-studio`, `.desktop` launchers, and `demod-engine` / `demod-rt-autolink` user services) directly from the pinned `archibaldos.inputs.demod` flake input. It is opt-in per host (`custom.demod.enable = false` by default, and off on the live ISO):
+
+```nix
+# Convenient zero-VM default: runs the DeMoD engine locally on the host via PipeWire
+custom.demod.enable = true;
+# custom.demod.engine = "local"; # default
+```
+
+**Recommended for professional audio/DSP work:** pair the isolated **ArchibaldOS DSP VM** (`custom.vm.dsp.enable = true`) with remote engine mode so hard-RT audio processing stays off the desktop scheduler:
+
+```nix
+custom.vm.dsp.enable = true;
+custom.demod = {
+  enable = true;
+  engine = "remote"; # connects over DCF to custom.demod.remoteAddress (default 10.78.0.2:47000)
+};
+```
+
+## Backplane — Agentic Hardware Development (`custom.backplane`)
+
+Oligarchy packages [Backplane](https://github.com/BackplaneWorks/Backplane) (`backplane`, `backplane-app`, `backplane-hub`, `backplane-step2glb`, desktop entry, and icons) as both a standalone package (`nix run .#backplane`, plus a standalone sub-flake in `modules/backplane/`) and an opt-in NixOS module (`custom.backplane.enable = false` by default):
+
+```nix
+custom.backplane = {
+  enable = true;
+  # withKicad = true;        # also install nixpkgs' KiCad
+  # hubService.enable = true; # run backplane-hub as a systemd user service
+};
+```
 
 ## DeMoD Branded Fortress
 
@@ -410,9 +444,11 @@ Every control is a declarative NixOS option, default-off unless noted. See [`doc
 
 1. **Clone the War Chest**:
    ```bash
-   git clone https://github.com/ALH477/DeMoD-Framework16-NIXOS.git
-   cd DeMoD-Framework16-NIXOS
+   git clone https://github.com/ALH477/Oligarchy.git
+   cd Oligarchy
    ```
+
+   Already running another NixOS flake and only want the Oligarchy stack? Import `oligarchy.nixosModules.default` (also exported as `nixosModules.oligarchy`). It is the shared module set every host is built from — `modules/platform.nix`, `configuration.nix`, Home Manager — with no hardware file and no Framework board module, so bring your own `hardware-configuration.nix` and set `custom.platform.*` for your machine.
 
 2. **Prepare Assets**:
    - Drop `wallpaper.jpg` in root (or customize later).
@@ -421,6 +457,8 @@ Every control is a declarative NixOS option, default-off unless noted. See [`doc
    ```bash
    nix build .#iso
    ```
+
+   The ISO is hardware-neutral: no Framework board module, `custom.platform.framework = false`, `gpu = "auto"`, `ahci` for SATA disks and microcode for both AMD and Intel CPUs, so the live session boots on AMD, Intel and Nvidia desktops and laptops. Its installer's default target is `nixos-generic`.
 
    <!-- truth:claim
    id: docs-gate
@@ -436,6 +474,8 @@ Every control is a declarative NixOS option, default-off unless noted. See [`doc
    - Boot → Calamares → pick your silicon on the Target page → conquer disk, encryption, user setup → reboot into victory.
    - What lands is Oligarchy itself, this flake at `/etc/nixos`: `sudo nixos-rebuild switch --flake /etc/nixos#installed`. From a TTY instead: `sudo oligarchy-install --profile <target> --user <you>`. See `docs/installer.md`.
 
+   Building on Windows or macOS? `docker/image-builder/` builds a dedicated install ISO with Docker and a local web wizard at `http://127.0.0.1:8787`; see `docker/image-builder/README.md`.
+
 5. **Existing System Quick Switch** (post-install — pick your silicon):
    ```bash
    cd /etc/nixos
@@ -444,6 +484,7 @@ Every control is a declarative NixOS option, default-off unless noted. See [`doc
    # or:  --flake .#nixos-fw13      (AMD 7040 Framework 13, iGPU only)
    # or:  --flake .#nixos-intel     (pure Intel)
    # or:  --flake .#nixos-optimus   (Intel + Nvidia Optimus; fill in PCI bus ids first)
+   # or:  --flake /etc/nixos#installed   (an ISO install, any target; nixos-generic reads hosts/installed/platform.json)
    ```
 
 6. **Verify the iron curtain** (optional, slow, all need KVM):
@@ -500,7 +541,7 @@ Every control is a declarative NixOS option, default-off unless noted. See [`doc
   - Configurable via `services.oligarchyGreeting`
   
 - **Boot Intro** (auto-plays on tty1 before the display manager):
-  - Rendered once at build time; the cinematic lives at `/etc/demod/boot-intro.mp4`
+  - Rendered once at build time into the Nix store by `services.boot-intro`
   - Tune the spectacle: `theme` (9 palettes), `renderQuality` (fast→ultra), `scanlines`, `scanlineIntensity`, `chromaticAberration`, `grain`
   - `source = "generate"` (FFmpeg from your `soundFile`) or `"file"` (pre-rendered)
   - Config: `services.boot-intro`

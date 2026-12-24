@@ -208,6 +208,11 @@ the rename is **not** something `pip install .` finishes on its own, because `co
 All three clients speak the same MCP stdio contract: run the `comfy-mcp` command as a
 server. Pick your client.
 
+> **Client only takes a URL?** Some clients (AnythingLLM, for one) connect to an MCP server
+> over HTTP instead of launching it. `comfy-mcp` serves Streamable HTTP too: see
+> [Serving over HTTP instead of stdio](#serving-over-http-instead-of-stdio), which includes a
+> Windows PowerShell start command and an AnythingLLM config entry.
+
 > The **server key** (`comfy-mcp` in every snippet below) is just the label your client files
 > these tools under — it is yours to choose, and the `"command"` (`comfy-mcp`) is the only part
 > that has to match the installed console script. Earlier versions of this README used
@@ -1131,4 +1136,4 @@ registry lookup key is `name`, and a job handle is `prompt_id`.
 
 | Tool | Wraps | What it does |
 |---|---|---|
-| `search_templates(query="", limit=25, offset=0, tag="", type="", model="", provider="", exclude_api=False, runnable_only=False)` | `comfy templates ls [--tag/--type/--model/--provider …] [--runnable]` | Find a built-in workflow template: free-text `query` (client-side over name/title/description/tags/models), paged via `limit`/`offset`, narrowed by the `tag`/`type`/`model`/`provider` gallery filters or `exclude_api=True`. `runnable_only=True` adds comfy-cli's `--runnable` filter — only templates every weight for which is already on **this** install (weights only; still validate before running) — which fetches each candidate's workflow to check on its fi
+| `search_templates(query="", limit=25, offset=0, tag="", type="", model="", provider="", exclude_api=False, runnable_only=False)` | `comfy templates ls [--tag/--type/--model/--provider …] [--runnable]` | Find a built-in workflow template: free-text `query` (client-side over name/title/description/tags/models), paged via `lim

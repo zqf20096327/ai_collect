@@ -35,6 +35,11 @@ functions and get the same numbers: every function describes itself in a
 machine-readable schema, and the bundled MCP server lets an agent call it
 directly.
 
+**New to the methods?** Read the free online book
+[*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/),
+in English and [Chinese](https://brycewang-stanford.github.io/statspai-book/zh/), with
+code in Python, Stata and R.
+
 ## Let an agent do the empirical work, and check what it did
 
 An agent can run a hundred regressions and show you one. StatsPAI puts the
@@ -200,7 +205,7 @@ to a published design (`source == "simulated"`), including the
 Callaway–Sant'Anna `mpdta` panel used below; their numbers are not the numbers
 from the original data.
 
-At a glance: 2,278 registered functions across 99 submodules; 1088k LOC (core) + 680k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
+At a glance: 2,278 registered functions across 99 submodules; 1128k LOC (core) + 762k LOC (tests). Run `python scripts/registry_stats.py` to reproduce these numbers.
 
 ---
 

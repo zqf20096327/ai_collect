@@ -7,7 +7,7 @@
 [![Dynamic TOML Badge][version-shield]][version-url]
 [![Ko-Fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/diogogo)
 
-# TTS Audio Suite v6.3.1
+# TTS Audio Suite v6.3.4
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/diogogo)
 
@@ -64,23 +64,23 @@ The optional **Audio.cpp Multi-TTS Engine** connects to the Suite's existing TTS
 
 <!-- AUDIO_CPP_MODEL_TABLE_START -->
 
-> **Catalog snapshot: December 2, 2026 · Audio.cpp v0.9.7.** This is what we’ve documented from the Audio.cpp catalog and model research so far. Your installed runtime may offer newer models or more packages. Being listed does not mean a model or feature has been tested in ComfyUI.
+> **Catalog snapshot: December 23, 2026 · Audio.cpp v0.9.9.** This is what we’ve documented from the Audio.cpp catalog and model research so far. Your installed runtime may offer newer models or more packages. Being listed does not mean a model or feature has been tested in ComfyUI.
 
-This snapshot includes **105 model families and 368 selectable packages**. Here are a few starting points:
+This snapshot includes **113 model families and 406 selectable packages**. Here are a few starting points:
 
-| Model / package                                                                                   | Task      | Original release                                                                                                           | Est. download | Languages          | What it offers                                                                  |
-| ------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------- | ------------- | ------------------ | ------------------------------------------------------------------------------- |
-| [Kokoro 82M Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`kokoro_tts`                              | TTS / SRT | [2025-01-27](<https://huggingface.co/hexgrad/Kokoro-82M/blob/55bb9b01502af2e69d1961bc4c31d45e24ebf4b8/README.md>) (family) | 181 MiB       | 9 listed (family)  | Built-in voices (upstream); No reference audio. Not Suite-tested.               |
-| [PocketTTS English Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`pocket_tts`                       | TTS / SRT | [2026-01-13](<https://kyutai.org/blog/2026-01-13-pocket-tts/>) (family)                                                    | 128 MiB       | 7 listed (family)  | Optional voice cloning.                                                         |
-| [Oruk Fourier 2B (English, local noncommercial use)](docs/AUDIO_CPP_MODELS.md#asr)<br>`qwen3_asr` | ASR       | [2026-11-22](<https://huggingface.co/oruk/oruk-fourier-2b/commit/8c2a8871f130>)                                            | 3.81 GiB      | English            | Word timestamps with optional aligner; Diarization unverified; CC BY-NC 4.0.    |
-| [VibeVoice ASR Streaming 7B Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#asr)<br>`vibevoice_asr_streaming` | ASR       | [2026-09-03](<https://github.com/microsoft/VibeVoice>) (family)                                                            | 9.18 GiB      | 10 listed (family) | Timing unverified; Speaker turns (upstream). Not Suite-tested.                  |
-| [SeedVC-MLX Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#voice-conversion)<br>`seed_vc`                    | VC        | [2024-04-16](<https://github.com/Plachtaa/seed-vc#changelogs>) (family)                                                    | 2.91 GiB      | Language-agnostic  | Converts source audio to match a target voice; target reference audio required. |
+| Model / package | Task | Original release | Est. download | Languages | What it offers |
+| --- | --- | --- | --- | --- | --- |
+| [Kokoro 82M Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`kokoro_tts` | TTS / SRT | [2025-01-27](<https://huggingface.co/hexgrad/Kokoro-82M/blob/55bb9b01502af2e69d1961bc4c31d45e24ebf4b8/README.md>) (family) | 181 MiB | 9 listed (family) | Built-in voices (upstream); No reference audio. Not Suite-tested. |
+| [PocketTTS English Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#tts)<br>`pocket_tts` | TTS / SRT | [2026-01-13](<https://kyutai.org/blog/2026-01-13-pocket-tts/>) (family) | 128 MiB | 7 listed (family) | Optional voice cloning. |
+| [Oruk Fourier 2B (English, local noncommercial use)](docs/AUDIO_CPP_MODELS.md#asr)<br>`qwen3_asr` | ASR | [2026-11-22](<https://huggingface.co/oruk/oruk-fourier-2b/commit/8c2a8871f130>) | 3.81 GiB | English | Word timestamps with optional aligner; Diarization unverified; CC BY-NC 4.0. |
+| [VibeVoice ASR Streaming 7B Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#asr)<br>`vibevoice_asr_streaming` | ASR | [2026-09-03](<https://github.com/microsoft/VibeVoice>) (family) | 9.18 GiB | 10 listed (family) | Timing unverified; Speaker turns (upstream). Not Suite-tested. |
+| [SeedVC-MLX Q8_0 GGUF](docs/AUDIO_CPP_MODELS.md#voice-conversion)<br>`seed_vc` | VC | [2024-04-16](<https://github.com/Plachtaa/seed-vc#changelogs>) (family) | 2.91 GiB | Language-agnostic | Converts source audio to match a target voice; target reference audio required. |
 
 [Browse the full Audio.cpp model tables →](docs/AUDIO_CPP_MODELS.md)
 
 <!-- AUDIO_CPP_MODEL_TABLE_END -->
 
-[Set up Audio.cpp](#optional-audiocpp-setup) · [Browse Audio.cpp's upstream model table](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/README.md#supported-models) · [Check model licenses](https://github.com/0xShug0/audio.cpp/blob/v0.9.7/docs/model_licenses.md)
+[Set up Audio.cpp](#optional-audiocpp-setup) · [Browse Audio.cpp's upstream model table](https://github.com/0xShug0/audio.cpp/blob/v0.9.9/README.md#supported-models) · [Check model licenses](https://github.com/0xShug0/audio.cpp/blob/v0.9.9/docs/model_licenses.md)
 
 ## 🚀 Project Evolution Timeline
 
@@ -209,7 +209,7 @@ Start with the **[New Engine Guide Hub](docs/New%20Engines%20Guides/README.md)**
   - [OmniVoice + Visual Tag Builder](#omnivoice--visual-tag-builder)
   - [VoxCPM - V2, 1.5, and Legacy 0.5B](#voxcpm---v2-15-and-legacy-05b)
   - [Echo-TTS Voice Cloning](#echo-tts-voice-cloning)
-  - [Phoneme Text Normalizer](#phoneme-text-normalizer)
+  - [Text Normalization & Phonemization](#text-normalization--phonemization)
   - [Multiline TTS Tag Editor and Per-Segment Parameter Switching](#multiline-tts-tag-editor-and-per-segment-parameter-switching)
 - [🚀 Quick Start](#-quick-start)
 - [Installation](#installation)
@@ -1221,31 +1221,22 @@ Use [Unified ✏️ ASR Transcribe + SRT Builder](example_workflows/Unified%20�
 </details>
 
 <details>
-<summary><h3>Phoneme Text Normalizer</h3></summary>
+<summary><h3>Text Normalization &amp; Phonemization</h3></summary>
 
-**NEW in v4.10.0**: Universal multilingual text preprocessing node for improved TTS pronunciation quality across languages!
+Use **📝 Text Normalization & Phonemization** under **TTS Audio Suite → Text** to inspect spelling, convert accents or see how eSpeak would pronounce a word. This optional utility outputs a string and works without a speech engine. Existing workflows retain the settings saved under the former name, **Phoneme Text Normalizer**.
 
-* **📝 Phoneme Text Normalizer Node**: Standalone text processing node with multiple normalization methods
-* **🌍 Universal Language Support**: Handles special characters for Polish, German, French, Spanish, Czech, Nordic languages, and more
-* **🔄 Multiple Processing Methods**:
-  - **Pass-through**: No processing (original text)
-  - **Unicode Decomposition**: Converts special characters to base + diacritical marks
-  - **IPA Phonemization**: Full International Phonetic Alphabet conversion using espeak
-  - **Character Mapping**: ASCII fallback for maximum compatibility
-* **🧠 Auto-Language Detection**: Automatically detects input language based on character patterns
-* **🖥️ Cross-Platform Support**: Works on Windows (espeak-phonemizer-windows), Linux/Mac (phonemizer + system espeak)
-* **🔗 Engine Integration**: Compatible with all TTS engines - F5-TTS, ChatterBox, Higgs Audio 2, VibeVoice, IndexTTS-2
+**Try it with a text preview.** Connect `normalized_text` to **Preview as Text**, enter `pão de queijo`, select **IPA Phonemization** and choose **Portuguese**. Run the workflow to see the International Phonetic Alphabet (IPA) transcription. This shows how eSpeak interprets the words. A speech model may pronounce them differently.
 
-**Perfect for:**
+| Method | What to expect |
+| --- | --- |
+| **Pass-through** (default) | Returns the original text for comparison. |
+| **Unicode Decomposition** | Separates supported accents from letters. For example, `ã` becomes `a` plus a combining tilde. They can look identical on screen. |
+| **IPA Phonemization** | Uses eSpeak to transcribe pronunciation. Only this mode uses the language selector. Auto-detect guesses from accented letters and falls back to English. Choose the language explicitly for short phrases. |
+| **Character Mapping** | Simplifies supported spellings, such as `pão` to `pao`. This can change pronunciation or meaning. |
 
-- Improving Polish, German, French pronunciation in F5-TTS
-- Processing multilingual content with special characters
-- Standardizing text input across different TTS engines
-- Converting text to phonemic representation for better synthesis
+**If IPA conversion fails**, the node stops with an error instead of returning decomposed spelling. Check that eSpeak NG and a supported phonemizer are available in your ComfyUI installation. If the error says there was no pronunciation, check the language and try a word or sentence. Errors are visible even with debug output off.
 
-> **⚠️ Experimental Feature**: This is a new experimental feature - user feedback needed to validate pronunciation improvements across different languages. Please test with your target languages and report results!
-
-**📖 Try the workflow**: [F5 TTS integration + 📝 Phoneme Text Normalizer](example_workflows/F5%20TTS%20integration%20+%20📝%20Phoneme%20Text%20Normalizer.json)
+**For speech generation, start with ordinary text.** ChatterBox 23-language and F5-Polish (multi3) already prepare their own input. In our F5-PT-BR tests, splitting accents made pronunciation worse. Only send IPA to a model that explicitly accepts it.
 
 </details>
 
@@ -1750,4 +1741,6 @@ Your support helps maintain and improve this project for the entire community!
 
 ### 🆕 Unified Workflows (v4.5+)
 
-| Workflow                                    | Description                                      | Features                                                                                                                               | Status                 | Files                                                                                  
+| Workflow                                    | Description                                      | Features                                                                                                                               | Status                 | Files                                                                                                                                  |
+| ------------------------------------------- | ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Unified 📺 TTS SRT**                      | Universal SRT processing with all TTS engines    | • ChatterBox/F5-TTS/Higgs Audio 2<br>• Multiple timing modes<br>• Multi-character switching<br>• Overlap SRT support                   | ✅ **New in v4.5**      | [📁 JSON](example_workflows/Unified%20📺%20TTS%2

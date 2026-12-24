@@ -34,9 +34,10 @@ Help me set up local AI using https://github.com/youpi0214/local-llm-lab
 
 Clone the latest published stable release from GitHub at its exact tag,
 never main. Verify the tag commit and version before running code.
-Read AGENTS.md before setup and follow it throughout. Reread it after
-compaction or handoff. Guide me through verified setup for my hardware,
-goals and preferences.
+Read and follow AGENTS.md first. Reread it after compaction or handoff.
+Ask before inspecting my hardware or changing my setup. If cloning is
+blocked, stop and help me get the release. Otherwise, ask one question
+at a time and guide me through verified setup for my goals.
 ```
 
 Prefer to do it yourself? The [onboarding guide](docs/onboarding.md) covers
@@ -99,7 +100,7 @@ Other models may still fit. [See how recommendations work](docs/recommendations.
 | Live deployment | Linux x86-64, NVIDIA Blackwell sm_120 | Inference, clients and benchmark replay on the reference system |
 | Upstream claims | NVIDIA Ada and AMD RDNA 4 | Basalt-Ada and Caldera compatibility screening only |
 | Simulated hardware | Low VRAM, AMD, Apple silicon, CPU-only and reference fixtures | Planner decisions only |
-| [Native client CI](docs/platforms.md) | Ubuntu, Windows and macOS | Discovery, install, terminal and ACP with synthetic replies, rollback |
+| [Native client CI](docs/platforms.md) | Ubuntu, Windows and macOS | Discovery, install, terminal and ACP with synthetic replies, rollback and private-path checks |
 
 To see which profiles have runnable adapters, use `python3 -B -m lab adapters`.
 This checks the installed code without contacting a provider.
@@ -152,6 +153,7 @@ Both examples use fictional data. [Reproduce the demo](docs/benchmark-modes.md#o
 | Connecting a workstation | [Clients](docs/clients.md) · [Networking](docs/networking.md) |
 | Running a benchmark campaign | [Checkpointed campaign](docs/reference-deployment.md#checkpointed-campaign) · [Recovery](docs/recovery.md) |
 | Maintaining the server | [Operations](docs/operations.md) · [Private search](docs/search.md) |
+| Recovering after a symptom | [Aftercare](docs/aftercare.md) |
 | Adopting a linked Basalt service | [Preview, verify and roll back](docs/deployments.md#adopt-a-linked-basalt-service) |
 | Reusing a running installation | [Deployment manager](docs/deployments.md) |
 | Keeping coding local with optional advice | [OpenCode routing](modules/opencode/README.md) |

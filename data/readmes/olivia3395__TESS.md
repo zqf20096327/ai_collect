@@ -15,10 +15,6 @@
   &nbsp;
   <a href="https://github.com/olivia3395/TESS"><img src="https://img.shields.io/badge/GitHub-Code-181717?style=flat-square&logo=github" /></a>
   &nbsp;
-  <a href="https://huggingface.co/datasets/yuyaow/TESS-benchmarks"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dataset-FFD21E?style=flat-square" /></a>
-  &nbsp;
-  <a href="https://huggingface.co/yuyaow/TESS"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-FFD21E?style=flat-square" /></a>
-  &nbsp;
   <a href="#"><img src="https://img.shields.io/badge/Poster-PDF-FF6B35?style=flat-square&logo=adobeacrobatreader&logoColor=white" /></a>
   &nbsp;
   <img src="https://img.shields.io/badge/Python-3.8+-3776AB?style=flat-square&logo=python&logoColor=white" />
@@ -162,7 +158,7 @@ MSE comparison:
 </div>
 
 - Financial datasets: substantial gains under pronounced event-driven non-stationarity.
-- General datasets: best on Electricity and runner-up on Environment, showing stable predictive capability.
+- General datasets: runner-up on Environment, showing stable predictive capability.
 - Overall: up to 29.1% MSE reduction over the strongest baseline.
 
 ## Installation

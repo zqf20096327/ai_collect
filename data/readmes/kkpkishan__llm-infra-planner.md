@@ -12,14 +12,14 @@ LLMcalc answers the questions you actually have before deploying or training a l
 
 - **How much VRAM does this model need?** — broken down by weights, KV cache, activations, gradients, and optimizer states
 - **Which GPU can run it?** — ranked by tier (Budget / Balanced / Performance) with utilization bars
-- **What will it cost on cloud?** — sortable table across AWS, Azure, GCP, Lambda, RunPod, Vast, CoreWeave, Together AI
+- **What will it cost on cloud?** — sortable table across AWS, Azure, GCP, Lambda, RunPod, CoreWeave and Nebius (Vast marketplace snapshots are historical)
 - **How fast will it run?** — tokens/sec estimate using the roofline model, with prefill/decode breakdown
 - **What's the cheapest option per million tokens?** — cost efficiency metric computed automatically
 - **How many concurrent users can it serve?** — capacity planning with SLO-aware TTFT and TPOT targets
 - **What's the on-prem vs cloud TCO?** — full total cost of ownership with breakeven analysis
 - **How do I set up the software stack?** — OS, driver, CUDA, PyTorch, container, and monitoring recommendations
 
-Everything runs in the browser. No backend, no telemetry, no account required.
+The calculator runs in the browser without a backend or account. The web app includes Google Analytics with consent-mode settings.
 <img width="2936" height="1668" alt="image" src="https://github.com/user-attachments/assets/072b10f6-7a8d-4537-ab32-3a06078e0a0a" />
 
 ---
@@ -31,13 +31,12 @@ Everything runs in the browser. No backend, no telemetry, no account required.
 | Mode | What it calculates |
 |---|---|
 | **Inference** | Weights + KV cache + overhead, throughput, cost per token |
-| **Fine-tune** | Weights + activations + gradients + optimizer (LoRA / QLoRA / full) |
-| **Train** | Full pre-training memory with gradient checkpointing |
+| **Train** | Pre-training, full fine-tuning, LoRA, QLoRA and alignment methods. Includes weights, activations, gradients and optimizer state. |
 | **Reverse** | Given a GPU, which models fit? |
 
 ### Calculation Engine
 
-All formulas are pure TypeScript functions with no side effects, independently tested with property-based tests (244 tests across 19 test files).
+The calculation engine is TypeScript. Vitest covers the formulas, store, share links and data pipeline with unit and property-based tests.
 
 | Component | Formula |
 |---|---|
@@ -48,7 +47,9 @@ All formulas are pure TypeScript functions with no side effects, independently t
 | Throughput | `bandwidth_GBs / active_weights_GB × efficiency_factor` |
 | Cost / 1M tokens | `(hourly_cost / (tok_per_sec × 3600)) × 1_000_000` |
 
-Supports MoE (uses active params for throughput, total for VRAM), GQA, MQA, and MLA (DeepSeek compressed KV cache).
+The KV formula above is for conventional attention. Where the checkpoint supplies the fields, LLMcalc accounts for MLA latent dimensions, sliding-window layers, hybrid attention/recurrent layers and fixed-size state. For inference, it reserves the larger of the configured batch at full context or the concurrent requests at average prompt + output length (capped at context). It does not count the same requests twice.
+
+The framework sets the bandwidth-efficiency assumption. Multi-GPU estimates include a communication discount; they are not measured benchmarks. MoE weight memory uses total parameters, while decode uses active parameters when known. The overhead multiplier adds an explicit safety margin. LoRA rank and target projections affect adapter memory; alpha changes adapter scaling, not memory. Token lengths refer to the selected model’s own tokenizer.
 
 ### Precision Options
 
@@ -66,20 +67,20 @@ KV cache precision is set independently from weight precision.
 
 ### Model Database
 
-513 models across 70+ families including Llama, Mistral, Qwen, DeepSeek, Gemma, Phi, Falcon, Cohere, Grok, InternLM, MiniCPM, SmolLM, Starcoder, Yi, and more. Each entry includes full architecture parameters: layers, hidden size, attention heads, KV heads, head dimension, max context length, attention type, and MoE configuration.
+The December 23, 2026 snapshot has **613 model entries across 78 families**, including legacy names retained for existing share links. Examples include Gemma 4 (local/global attention), Nemotron 3 and Jamba (hybrid recurrent/attention), Qwen3.5 (linear/full attention), and Qwen2.5-VL (vision). These are estimates for the modeled decoder, not a guarantee that a serving runtime supports the checkpoint. The catalog date for Hub-sourced entries is the repository creation date, not necessarily the public release date.
 
 ### GPU Database
 
-147 GPUs across 12 vendors:
+150 accelerator and system entries across 12 vendors:
 
 | Vendor | Coverage |
 |---|---|
-| NVIDIA | Consumer (RTX 20/30/40/50 series), Workstation (RTX Ada, RTX Pro), Datacenter (A100, H100, H200, B100, B200, GB200) |
-| AMD | RDNA consumer (RX 7900 XTX), Instinct datacenter (MI300X, MI325X) |
+| NVIDIA | Consumer (RTX 20/30/40/50 series), Workstation (RTX Ada, RTX Pro), Datacenter (A100, H100, H200, Blackwell, Rubin) |
+| AMD | RDNA consumer (RX 7900 XTX), Instinct datacenter (MI300X, MI350X, MI355X, MI455X) |
 | Apple Silicon | M1 through M4 variants (all chip tiers) |
 | Intel | Arc consumer, Gaudi datacenter |
 | Google | TPU v4, v5e, v5p |
-| AWS | Trainium, Inferentia |
+| AWS | Trainium through Trainium3, Inferentia |
 | Cerebras | WSE-2, WSE-3 (wafer-scale) |
 | Groq | LPU |
 | SambaNova | RDU |
@@ -89,7 +90,9 @@ KV cache precision is set independently from weight precision.
 
 ### Cloud Database
 
-37 instances from 8 providers: AWS, Azure, GCP, Lambda, RunPod, Vast, CoreWeave, and Together AI — with on-demand and spot pricing.
+**74 cloud configurations across 8 providers**: AWS, Azure, Google Cloud, Lambda, RunPod, CoreWeave, Nebius and Vast. At this snapshot, **52** have a listed hourly rate, **19** have no comparable public on-demand rate, and **3** are historical. Only listed offers enter cost rankings. Each offer has a source and date, with a reference region when applicable. Per-GPU offers are multiplied by the GPU count once. Serverless per-token prices and reserved-capacity quotes are not on-demand VM-hour prices.
+
+The currency picker converts displayed prices using bundled exchange rates. Prices are stored in USD; editable costs labeled USD stay in USD. Check the provider before buying: spot, region, availability and billing terms can change.
 
 ### Advanced Panels
 
@@ -126,7 +129,7 @@ Flip the calculator: pick a GPU (or enter custom VRAM), set a context length and
 
 ### Shareable URLs
 
-The full calculator state (model, precision, KV precision, context, batch, mode, concurrent users, SLO targets) is encoded in the URL. Share a link and the recipient sees exactly the same configuration.
+Share links include the selected model and GPU, precisions, workload, GPU count and strategy, framework, margin, request settings and training options. Display currency is a local preference. Share a link and the recipient sees exactly the same configuration.
 
 ### Keyboard Shortcuts
 
@@ -163,12 +166,12 @@ The full calculator state (model, precision, KV precision, context, batch, mode,
 |---|---|
 | Framework | React 18 + Vite 5 + TypeScript |
 | Styling | Tailwind CSS 3 + CSS custom properties |
-| State | Zustand + nuqs (URL-as-state) |
+| State | Zustand + validated URL query serializer |
 | Routing | React Router v7 |
 | Search | Fuse.js (fuzzy model search) |
 | Formulas | KaTeX (rendered math) |
 | Charts | Recharts |
-| Tables | TanStack Table v8 |
+| Tables | React tables with client-side sorting and filtering |
 | Icons | Lucide React |
 | Testing | Vitest + fast-check (property-based tests) |
 | Container | Docker (node:20-alpine → nginx:1.27-alpine) |
@@ -245,13 +248,13 @@ Image size is approximately 25 MB.
 src/
 ├── components/
 │   ├── calculator/     # All calculator UI components (50+ components)
-│   ├── feedback/       # Toast, EmptyState, ErrorState, Skeleton
+│   ├── feedback/       # Toast, EmptyState, Skeleton
 │   ├── layout/         # TopBar, ModeTabsBar, PageShell, Footer
-│   └── primitives/     # Button, Input, Slider, Dialog, Popover, etc.
+│   └── primitives/     # Input, Slider, Dialog, Popover, Tooltip
 ├── data/
-│   ├── models.json     # 513 LLM architecture specs
-│   ├── gpus.json       # 147 GPU specs with pricing
-│   ├── cloud.json      # 37 cloud instance pricing entries
+│   ├── models.json     # Generated model specs
+│   ├── gpus.json       # Generated hardware specs
+│   ├── cloud.json      # Generated cloud offers and price provenance
 │   └── meta.json       # Data version and build timestamp
 ├── lib/
 │   ├── formulas/       # Pure calculation kernel (40+ formula modules)
@@ -272,19 +275,22 @@ scripts/
 
 ## Data
 
-All data is static JSON bundled with the app. No runtime API calls are made.
+The browser reads bundled files in `src/data/`. To make changes that survive regeneration, edit the source and run its generator:
 
-- **Models** — sourced from HuggingFace `config.json` files via the ingestion pipeline, with manual overrides for MoE active parameters and MLA compressed dimensions
-- **GPUs** — MSRP / street prices, memory bandwidth, FP16 TFLOPS, TDP
-- **Cloud** — on-demand and spot pricing with `lastPriceUpdate` timestamps
+| Source | Command | Output |
+|---|---|---|
+| `data/models.yml` (Hub IDs), `data/models-override.yml` | `npx tsx scripts/ingest-models.ts` | `src/data/models.json` and `data/.model-cache.json` |
+| `data/hardware.yml` | `npx tsx scripts/refresh-hardware.ts` | `src/data/gpus.json` |
+| `data/cloud-overrides.yml` | `npx tsx scripts/refresh-cloud-prices.ts` | `src/data/cloud.json`, exchange rates and snapshot metadata |
 
-To update data, edit the JSON files in `src/data/` and run `npm run validate` to check schema compliance.
+Run `npm run validate`, `npm test`, `npm run lint` and `npm run build` before committing. The cloud script rebuilds **curated** USD prices; running it is not a new verification of each provider price. Verify the billed configuration, region and unit before changing `lastPriceUpdate`. Omit unpublished hardware power instead of treating it as zero.
 
-To re-ingest models from HuggingFace:
+Model ingestion uses [Hugging Face Hub metadata](https://huggingface.co/docs/hub/api) and checkpoint configs. Set `FULL_REFRESH=true` to ignore the revision cache. Without an authorized `HF_TOKEN`, gated models can refresh public metadata but retain their prior architecture. Unavailable or unsupported candidates are reported separately. A failed network refresh keeps the previous snapshot.
 
-```bash
-npx tsx scripts/ingest-models.ts
-```
+### Sources for this refresh
+
+- Hardware: [NVIDIA Rubin architecture](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/), [Rubin dense compute figures](https://flopper.io/gpu/nvidia-rubin-sxm), [AMD MI350X](https://www.amd.com/en/products/accelerators/instinct/mi350/mi350x.html), [MI355X](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html), [MI455X specification](https://www.dalco.ch/wp-content/uploads/2026/09/MI455X_DATASHEET_5158303_COMPLETE.pdf), and [AWS Neuron Trainium3 architecture](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/about-neuron/arch/neuron-hardware/trainium3.html).
+- Instance rates: [EC2 Instances by Vantage](https://instances.vantage.sh/), [Azure Retail Prices](https://learn.microsoft.com/en-us/rest/api/cost-management/retail-prices/azure-retail-prices), [Google Cloud accelerator-optimized VM totals](https://cloud.google.com/products/compute/pricing/accelerator-optimized), [Lambda](https://lambda.ai/pricing), [RunPod](https://www.runpod.io/pricing), [CoreWeave](https://www.coreweave.com/pricing) and [Nebius](https://nebius.com/prices). Links on the individual offers identify their source.
 
 ---
 

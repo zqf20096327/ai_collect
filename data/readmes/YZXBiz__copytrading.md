@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.16/CopyTrading-0.1.0-beta.16.dmg"><img src="https://img.shields.io/badge/Download_for_macOS-0.1.0--beta.16-1d1d1f?style=for-the-badge&logo=apple&logoColor=white" alt="Download CopyTrading for macOS" height="36"></a>
+  <a href="https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.22/CopyTrading-0.1.0-beta.22.dmg"><img src="https://img.shields.io/badge/Download_for_macOS-0.1.0--beta.22-1d1d1f?style=for-the-badge&logo=apple&logoColor=white" alt="Download CopyTrading for macOS" height="36"></a>
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@ CopyTrading is a macOS app that reads the stock calls traders post on Discord, t
 > **Developer preview.** CopyTrading has not been qualified for live trading. Start with an Alpaca paper account, and see [validation](docs/validation.md) for what has and has not been proven.
 
 <p align="center">
-  <a href="docs/assets/account.png"><img src="docs/assets/account.png" alt="A paper account that is copying: balance and today's change, cash, buying power, what CopyTrading invested and the calls waiting for you, the balance chart beside the account's limits and holdings, and the guru's posts below" width="860"></a>
+  <a href="docs/assets/account.png"><img src="docs/assets/account.png" alt="A paper account that is copying: its balance over the month with each trade on the line, how much of each limit is used, and what it holds, beside a call that waits for an answer" width="860"></a>
 </p>
 
 <details>
@@ -40,16 +40,22 @@ CopyTrading is a macOS app that reads the stock calls traders post on Discord, t
 <br>
 <table>
   <tr>
-    <td width="50%"><a href="docs/assets/guru.png"><img src="docs/assets/guru.png" alt="A guru's page: posts today, win rate, realized and open profit, the realized profit by day against break-even, the best and worst call, and every post on one timeline"></a></td>
-    <td width="50%"><a href="docs/assets/activity.png"><img src="docs/assets/activity.png" alt="Activity: the day's posts, trades, waiting calls and skips with hourly trends, posts per day by outcome, and every post in a searchable table with what came of it in each account"></a></td>
+    <td colspan="2" align="center"><a href="docs/assets/phone.png"><img src="docs/assets/phone.png" width="720" alt="CopyTrading on an iPhone: the balance with a waiting call, each guru with what their sales made, and a slide to sell a stock"></a></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub><b>On your iPhone</b>: your balance, your gurus, and a slide to sell</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/assets/guru.png"><img src="docs/assets/guru.png" alt="A guru's page: what sales on their calls made, a bar for each day, their best and worst call, and every call by day"></a></td>
+    <td width="50%"><a href="docs/assets/calls.png"><img src="docs/assets/calls.png" alt="Calls: the ones waiting for you, then each day's, with what every account did; the open call is told as a conversation beside the list"></a></td>
   </tr>
   <tr>
     <td align="center"><sub><b>A guru</b>: what copying them has made</sub></td>
-    <td align="center"><sub><b>Activity</b>: every post and what came of it</sub></td>
+    <td align="center"><sub><b>Calls</b>: every post and what came of it</sub></td>
   </tr>
   <tr>
-    <td width="50%"><a href="docs/assets/gurus.png"><img src="docs/assets/gurus.png" alt="Gurus compared side by side: posts today, win rate, realized profit with its trend, and open profit"></a></td>
-    <td width="50%"><a href="docs/assets/connections.png"><img src="docs/assets/connections.png" alt="Connections: Discord, the model that reads posts, a paper broker account and a guru, all saved"></a></td>
+    <td width="50%"><a href="docs/assets/gurus.png"><img src="docs/assets/gurus.png" alt="Gurus side by side: what their sales made and how it went, how many won and what is held now, above the latest calls"></a></td>
+    <td width="50%"><a href="docs/assets/connections.png"><img src="docs/assets/connections.png" alt="Connections: Discord, the model that reads posts, a paper broker account and two gurus, with changes ready to apply"></a></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Gurus</b>: compared side by side</sub></td>
@@ -68,9 +74,10 @@ CopyTrading is a macOS app that reads the stock calls traders post on Discord, t
 - **A page for each stock.** Press any ticker to see its daily candles with volume and moving averages, your lots in it, and the guru's calls on it, and sell from there.
 - **Follow the guru's stops.** A stop the guru posts becomes a stop order for the shares CopyTrading bought. On for each account unless you turn it off.
 - **Always live.** Balances, positions, and the balance chart are read from your broker even while copying is paused, held prices update every few seconds, and a fill arrives as a notice in the app. The menu bar shows your balance and today's change.
-- **Calls that need you, in one place.** A call the app should not place on its own (a suggestion, a conditional order, a sell of a buy it never made) waits on the account page with **Copy** and **Skip**, or **Skip all**.
-- **Fast to get around.** ⌘K finds any page, account, guru, post, or action; ⌘1 to ⌘4 open Accounts, Gurus, Activity, and Connections; ⌘, opens Settings. Dark and light themes, one consistent icon set, and motion that settles quickly: figures roll to new values, selections slide, and charts draw in once.
+- **Calls that need you, in one place.** A call the app should not place on its own (a suggestion, a conditional order, a sell of a buy it never made) waits at the top of **Calls** until its trading day ends. One button says exactly what it does ("Sell 0.94 shares at $41.20") and asks you to confirm; **Skip** passes on it.
+- **Fast to get around.** ⌘K finds any page, account, guru, post, or action; ⌘1 to ⌘4 open Accounts, Calls, Gurus, and Connections; J and K walk the calls; ⌘, opens Settings. Dark and light themes, one consistent icon set, and motion that settles quickly: a copied call glides to its day, selections slide, and charts draw in once.
 - **An assistant that cannot trade on its own.** ⌘J answers from your real posts and accounts. Anything that could place an order waits for your approval in the app.
+- **On your iPhone too.** Turn on **Settings > Phone**, scan the code, and add CopyTrading to your Home Screen: your balance, the calls that wait, your stocks, and a slide to buy or sell. It reaches your Mac over your own [Tailscale](https://tailscale.com) network, only for the one phone you pair. There is no server of ours in between, and your keys stay on the Mac. CopyTrading keeps the Mac awake for it, with a closed lid too while plugged in.
 - **Private by design.** Keys are encrypted on your Mac with a key kept in your login Keychain and never shown on screen. The app talks to Discord, your model provider, your broker, GitHub when it checks for updates, and a logo service that is sent only the tickers you hold.
 
 Works with a dozen hosted model services, local models through Ollama, or any OpenAI-compatible address.
@@ -79,7 +86,7 @@ Works with a dozen hosted model services, local models through Ollama, or any Op
 
 You need an Apple silicon Mac running macOS 26 or later.
 
-1. **[Download CopyTrading for macOS](https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.16/CopyTrading-0.1.0-beta.16.dmg)**.
+1. **[Download CopyTrading for macOS](https://github.com/YZXBiz/copytrading/releases/download/v0.1.0-beta.22/CopyTrading-0.1.0-beta.22.dmg)**.
 2. Open the DMG and drag **CopyTrading** into **Applications**.
 3. Open CopyTrading. Preview builds are not yet notarized by Apple, so the first time macOS blocks it: go to **System Settings → Privacy & Security** and choose **Open Anyway**. You only do this once.
 
@@ -111,7 +118,7 @@ Everything is set up in **Settings → Connections**, top to bottom:
 4. **Gurus**: choose the account each guru copies into (its max per stock is the guru's full position), press **Learn from Channel**, and review the playbook it drafts.
 5. Press **Start Copying**. It checks every connection first, and starts only when they all pass.
 
-Every field that needs a key or an ID has a **Where do I find this?** link. Once setup is done, the sidebar keeps to what you use every day: your accounts, your gurus, and Activity.
+Every field that needs a key or an ID has a **Where do I find this?** link. Once setup is done, the icons down the left keep to what you use every day: your accounts, the calls, and your gurus.
 
 ## How it works
 

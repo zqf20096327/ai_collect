@@ -12,7 +12,7 @@
 
 [![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fmorhimi%2Fha-antigravity-app)
 
-Run **Google Antigravity CLI (`agy`)** and **Google Gemini (Pro / Flash)** 24/7 natively inside **Home Assistant OS / Supervised** as an always-on App (Add-on) — complete with **Remote Control**, **Model Context Protocol (MCP)** integration, and a **local REST API bridge (`:8120`)** for multimodal camera, doorbell video, and smart-home automations.
+Run **Google Antigravity CLI (`agy`)** and **Google Gemini / Claude models** 24/7 natively inside **Home Assistant OS / Supervised** as an always-on App (Add-on) — complete with **Remote Control**, **Model Context Protocol (MCP)** integration, and a **local REST API bridge (`:8120`)** for multimodal camera, doorbell video, and smart-home automations.
 
 ---
 
@@ -21,7 +21,7 @@ Run **Google Antigravity CLI (`agy`)** and **Google Gemini (Pro / Flash)** 24/7 
 ### [Google Antigravity (Gemini AI) (`antigravity`)](./antigravity)
 
 - **Local Gemini Multimodal REST API Bridge (`:8120/api/generate`)**:
-  Trigger **Google Gemini** directly from Home Assistant automations (`rest_command` with `response_variable`) using your existing Google Antigravity / Google AI subscription — **no free-tier AI Studio `429` rate limits**. Supports native multimodal analysis of `/media/...` security camera snapshots, doorbell `.mp4` video clips, and audio files, plus structured JSON outputs (`json_schema`), conversation continuity (`conversation_id`), and non-blocking `202 Accepted` event callbacks.
+  Trigger **Google Gemini** directly from Home Assistant automations (`rest_command` with `response_variable`) using your existing Google Antigravity / Google AI subscription — **no free-tier AI Studio `429` rate limits**. Supports native multimodal analysis of `/media/...` security camera snapshots, doorbell `.mp4` video clips, audio files, PDFs, and Office/OpenDocument documents & spreadsheets (`agy >= 1.6.1`, with page/sheet/time-range slicing), plus structured JSON outputs (`json_schema`), conversation continuity (`conversation_id`), and non-blocking `202 Accepted` event callbacks.
 - **24/7 Remote Control Daemon (`agy remote-control`)**:
   Supervised by `s6-overlay` so you can start, monitor, and control autonomous coding and smart-home management sessions from any browser at [antigravity.google.com](https://antigravity.google.com/) or the mobile app (iOS / Android) without keeping your laptop awake.
 - **Native Home Assistant MCP Server Integration (`/api/mcp`)**:
@@ -46,8 +46,8 @@ Many Home Assistant users connect **Google Gemini** using a **Free-Tier Google A
 | **Privacy & Model Training** | ⚠️ **Used to train Google models & subject to human review** (not suitable for home security cameras) | ✅ **Private** (Not used to train models) | ✅ **Private** (Governed by paid/workspace subscription terms & configurable telemetry) |
 | **Cost Model** | Free (`$0`) | Metered per-token billing (can spike if a camera motion loop triggers hundreds of video analyses) | **Included in your flat-rate Google AI / Antigravity subscription** (predictable monthly cost) |
 | **Rate Limits & Reliability** | ❌ Frequent `429 Resource Exhausted` errors on video clips | ✅ High | ✅ **High** (Paid tier priority + built-in async concurrency queue) |
-| **Models Available** | Limited free-tier subset | Per-token pricing (flagship models get expensive fast for video) | **`gemini-4-neon-*`**, **`gemini-4-carbon-*`**, **`gemini-4-hydrogen-*`**, **`gemini-pro-orchestrator*`**, **`claude-sonnet-5-5-*`**, **`claude-opus-5-5-*`** |
-| **Multimodal Media Support** | Requires custom integration or base64 upload | Requires custom integration or base64 upload | **Native `/media/...` file paths** (`.mp4` video clips, `.jpg`/`.png` snapshots, audio) |
+| **Models Available** | Limited free-tier subset | Per-token pricing (flagship models get expensive fast for video) | **`gemini-helium-*`**, **`gemini-4-neon-*`**, **`gemini-4-carbon-*`**, **`gemini-4-hydrogen-*`**, **`gemini-pro-orchestrator*`**, **`claude-sonnet-5-5-*`**, **`claude-opus-5-5-*`** |
+| **Multimodal Media Support** | Requires custom integration or base64 upload | Requires custom integration or base64 upload | **Native file paths** (`.mp4` video clips, `.jpg`/`.png` snapshots, audio, PDFs, Office/OpenDocument docs & spreadsheets) |
 | **Autonomous Smart-Home Agent** | ❌ Prompt-in / Text-out only | ❌ Prompt-in / Text-out only | ✅ **Full 24/7 Agent (`agy remote-control`)** + native Home Assistant **MCP (`/api/mcp`)** & `ha` CLI |
 
 ---
@@ -73,13 +73,13 @@ rest_command:
     url: "http://68eea963-antigravity:8120/api/generate"
     method: POST
     content_type: "application/json"
-    timeout: 120
+    timeout: 130
     payload: >-
       {{
         {
           "prompt": prompt,
           "files": files | default([]),
-          "model": model | default('gemini-4-hydrogen-low'),
+          "model": model | default('gemini-helium-low'),
           "timeout": (timeout | default(120) | int)
         }
         | combine({"effort": effort} if effort is defined else {})
@@ -103,11 +103,11 @@ data:
   prompt: "Describe who is at the front door in one sentence."
   files:
     - "/media/doorbell/latest_clip.mp4"
-  model: "gemini-4-hydrogen-low"
+  model: "gemini-helium-low"
 response_variable: agy_res
 ```
 
-The clean model output is returned in `{{ agy_res['content']['response'] }}`. Port `8120` is internal to the Home Assistant Docker network by default (`http://68eea963-antigravity:8120`, where `68eea963` is the repository URL hash prefix; opt in under **Network** to expose it on your LAN). Single-shot API calls default to `"ephemeral": true` so frequent automations clean up after themselves and do not clutter your interactive conversation history. You can also pass `"ephemeral": false` + `"conversation_id"` for multi-turn context, `"json_schema"` for deterministic structured JSON outputs (`agy_res['content']['structured']`), or `"async": true` + `"event_type"` for non-blocking `202 Accepted` event callbacks. See the full [App Documentation (`antigravity/DOCS.md`)](./antigravity/DOCS.md) for all configuration options and REST API schemas, or [llms.txt](./llms.txt) for a compact AI-agent reference.
+The clean model output is returned in `{{ agy_res['content']['response'] }}`. Port `8120` is internal to the Home Assistant Docker network by default (`http://68eea963-antigravity:8120`, where `68eea963` is the repository URL hash prefix; opt in under **Network** to expose it on your LAN — **do not expose `:8120` to untrusted networks**, as it has no authentication and runs `agy` with full permissions). Single-shot API calls default to `"ephemeral": true` so frequent automations clean up after themselves and do not clutter your interactive conversation history. You can also pass `"ephemeral": false` + `"conversation_id"` for multi-turn context, `"json_schema"` for deterministic structured JSON outputs (`agy_res['content']['structured']`), or `"async": true` + `"event_type"` for non-blocking `202 Accepted` event callbacks. See the full [App Documentation (`antigravity/DOCS.md`)](./antigravity/DOCS.md) for all configuration options and REST API schemas, or [llms.txt](./llms.txt) for a compact AI-agent reference.
 
 ### One-Click Camera / Doorbell Blueprint
 
@@ -127,6 +127,14 @@ After adding the `rest_command` above, import the ready-to-use camera/doorbell n
 2. Find **Google Antigravity (Gemini AI)** in the App Store and click **Install**.
 3. Toggle **Start on boot**, **Watchdog**, and **Show in sidebar**, then click **Start**.
 4. Click **Open Web UI** (or **Antigravity** in the sidebar) to complete the one-time Google Account sign-in. Once signed in, both the `agy remote-control` daemon and the `agy-api` REST server on port `8120` run automatically.
+
+### Beta / Testing Channel
+
+To test upcoming changes side-by-side with the stable app (with isolated `/data`, OAuth session, sidebar tab, and REST API hostname), add the `#beta` branch as a separate repository in Home Assistant:
+
+```text
+https://github.com/morhimi/ha-antigravity-app#beta
+```
 
 ---
 

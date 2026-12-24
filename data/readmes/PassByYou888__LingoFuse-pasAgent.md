@@ -1,10 +1,57 @@
 # pasAgent — Pascal Client for Z-AgentHub (v1 Lineage)
 
+> **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [github.com/PassByYou888/Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/LingoFuse-pasAgent/issues)
+
+简体中文 | [English](readme_en.md)
+
 > **开发理念：以人类为中心，借助 AI 的力量。** 离开 AI 之后，人类仍然可以依靠源码、文档和常规工程流程接手并继续开发。
 
 **LingoFuse-pasAgent 是 Z-AgentHub 的 Pascal 官方客户端与工具提供者仓库（v1 线），已移除自建 Python LLM/Agent 服务体系。**
 
 旧的 `llm_service.py`、`llm_proxy.py`、`mcp_api_tool.py`、`language_middleware.py` 与 Python 绑定副本不再随仓库发布。所有模型调用、多模态、结构化输出、会话、任务编排和 MCP 能力统一连接 [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub)。
+
+---
+
+<!-- z-agenthub-language-fit-start -->
+
+## Pascal v1：老桌面工具不必重写，也能接上 Agent
+
+工厂、诊所和内部团队里，仍有很多 Pascal 工具直接连着串口设备、本地数据库和打印报表。让它们改用另一门语言重写不现实；让 Agent 通过这套已经可信的代码接入，则完全可行。
+
+### v1 客户端让 Pascal 团队能做什么
+
+- 窗体、事件处理和设备代码继续留在 Pascal；把选定动作暴露成原生 LingoFuse 工具，而不是重写应用。
+- 在现有 v1 代码里用 TZAgentHubClient 向 Z-AgentHub 要报表、表单更新或数据库检查，再把结果写回 Pascal。
+- 与 C++、C#、TypeScript、Pascal v3 客户端共享会话，让新的 Web 控制台能和老桌面工具协同。
+
+### 老 Pascal 工具为什么难接
+
+- 多年的事件驱动窗体代码和冗长样板，让每次新集成都比预想多改很多文件。
+- Delphi 与 Free Pascal 方言差异，加上分散的 JSON、HTTP 库，生成的片段经常编不过。
+- 设备和数据库逻辑是有价值、经受过考验的部分，为了接 LLM 把它换掉，等于扔掉最可靠的部分。
+
+### 存量任务：重写风险与 v1 Agent 路径
+
+| 存量任务 | 重写风险 | Pascal v1 路径 |
+| --- | --- | --- |
+| 读取设备状态 | 替换能用的串口代码 | 把现有例程暴露成工具 |
+| 更新窗体 | 在另一套栈里重做 UI | Pascal 应用 Agent 结果 |
+| 打印报表 | 先把数据搬到 Web | 原生报表工具保留 |
+
+### Agent 规划，Pascal 仍然掌控执行
+
+```mermaid
+flowchart TD
+    Operator["操作员说出需求"] --> Hub["Z-AgentHub 规划"]
+    Hub -->|"LingoFuse JSON"| Client["TZAgentHubClient"]
+    Client --> Tool["Pascal v1 工具提供者"]
+    Tool --> Device["串口 / 数据库 / 报表"]
+    Device --> Form["VCL 或 LCL 窗体更新"]
+    Form --> Operator
+    Hub --> Shared["与其他客户端共享会话"]
+```
+
+规划、模型和共享会话归 Z-AgentHub；本 v1 仓库保留原生 Pascal 边界和工具提供者路径。v3 是新的示例线，v1 继续服务现有桌面代码。
 
 ---
 
@@ -142,3 +189,21 @@ v1 与 v3 的差异仅在仓库历史与附带示例；两者都只做客端侧�
 ## 许可证
 
 MIT，见 [LICENSE](LICENSE)。
+
+## 依赖关系与相关项目
+
+- **Z 系关系**：本项目是 LingoFuse / Z-AgentHub 的官方 pas 语言客户端，通过 LingoFuse 统一 JSON 协议与 Z-AgentHub 通信；主项目见 [LingoFuse](https://github.com/PassByYou888/LingoFuse)，平台见 [Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub)。
+- **构建与运行依赖**：按本语言生态的构建清单与 Quick Start 安装运行时和包依赖；依赖清单与版本要求以仓库构建文件为准。
+- **第三方组件**：语言运行时与包管理器依赖不随本仓库打包，保留各自原许可。
+
+## 授权与法律风险自评清单
+
+> 本清单为工程自评，不构成法律意见，也不构成权利无瑕疵担保；使用或分发前请阅读根 `LICENSE`、`THIRD_PARTY_NOTICES.md` 与 `LICENSES/`。
+
+- **根许可**：MIT（见根目录 `LICENSE`）；第三方组件（如有）保留其原许可。
+- **源码再分发**：保留根 `LICENSE`、版权声明、源文件头归属与第三方许可提示；修改第三方文件须保留原声明并注明修改。
+- **二进制与模型分发**：随包附带本仓库的许可与第三方声明；若 Release 附件包含第三方库/模型，按上游要求附带其许可全文与归属。
+- **商业/闭源分发**：可保留版权与许可声明后使用原创部分；如包含 GPL/LGPL/专有第三方文件，须先逐项核对其义务并替换或取得授权。
+- **专利与标准**：如涉及编解码、算法、模型或行业标准，仓库许可不授予专利许可，商业分发前自行做 FTO/专利评估。
+- **无担保**：软件按“现状”提供，不附带适销性、特定用途适用性或不侵权担保，使用风险自担。
+- **结论**：如不能接受上述任一残余风险，请先替换相关组件、取得授权或停止使用/分发。

@@ -166,7 +166,7 @@ The layout for a Lufox skill repository (one or more skills per repo):
 2. **Skills directory** — clone into `~/.claude/skills/<plugin-name>/`; loads as `<plugin-name>@skills-dir`, no marketplace (Claude Code 2.1.157+)
 3. **npx (skills.sh)** — `npx skills add <repo-url> --skill <name>` (skills only: drops hooks, agents, commands, `bin/`)
 4. **Release download** — GitHub Releases (skill files only)
-5. **Composer** — `composer require netresearch/<repo-name>` (PHP projects)
+5. **Composer** — `composer require <vendor>/<repo-name>` (PHP projects; vendor `lufox`, or `netresearch` for an existing package)
 6. **npm** — coordinator + `github:<org>/<repo>` (Node projects)
 
 ### Composer package requirements
@@ -250,19 +250,21 @@ for t in tests/*.py; do python3 "$t" || { echo "FAILED: $t"; rc=1; }; done
 - `agent-evidence.py`: captured ATIF/Claude evidence, completion and failure paths, Unicode, artifact integrity and path confinement.
 - `validate-evals.sh`, `run-ab-evals.sh`: the eval validator on the three eval formats, and the A/B runner's provenance, sampling, gates and argument handling.
 - `fleet-release.sh`, `roll-changelog.sh`, `migrate-licensing.sh`, `release-archive-layout.sh`: the fleet release driver offline, the changelog roll, the licensing migration on throwaway repositories, and the archive layout and contents `release.yml` builds.
-- `usage-text.sh`, `audit-skills.sh`, `renovate-custom-manager.py`: `--help` output of the shipped scripts, `scripts/audit-skills.sh`, and the Renovate regex manager in `renovate.json`.
+- `usage-text.sh`, `pre-commit-hooks.sh`, `audit-skills.sh`, `renovate-custom-manager.py`: `--help` output of the shipped scripts, when the `validate-skill` hook runs, `scripts/audit-skills.sh`, and the Renovate regex manager in `renovate.json`.
+- `run-hook.sh`: the entry point of the pre-commit hooks: the script from `main`, the fallback to the pinned copy, and a commit in a linked worktree.
 - `validate-python-lint.sh`: the "Python lint" step of `validate.yml` on fixture repositories, including the ty type check and its exclusion of `.skill-repo-tools`.
+- `workflow-triggers.py`: the events on which `tests.yml`, `validate.yml` and `eval-validate.yml` run or skip, in this repository and in the caller template, and which copy of the validator `validate.yml` runs.
 
 Each file prints a `FAIL` line naming each check that did not hold, ends with a summary line (except `audit-skills.sh`, whose failure output is its `FAIL` lines), and exits non-zero on any failure. The loop above runs every file and returns non-zero if any of them failed. Some files also print a line for each passing check (`ok`, `PASS` or `[OK]`).
 
-In CI, every push to `main` and every pull request runs Skill Tests (`tests-caller.yml` calls the local `tests.yml`, which runs `tests/**/*.sh` and `tests/**/*.py`, each in its own log group) and Self-test (`self-test.yml`: the validator and manifest tests, this repository validated with the validator from the pull request, version parity, and the full Skill Validation job at ShellCheck severity `style`).
+In CI, every push to `main`, every pull request and every merge group runs Skill Tests (`tests-caller.yml` calls the local `tests.yml`, which runs `tests/**/*.sh` and `tests/**/*.py`, each in its own log group) and Self-test (`self-test.yml`: the validator and manifest tests, this repository validated with the validator from the pull request, version parity, and the full Skill Validation job at ShellCheck severity `style`). On a push by the merge queue, Skill Tests and Skill Validation skip, because the merge group ran them on the same commit.
 
 **Test policy:** a pull request that adds or changes behaviour of a script under `skills/skill-repo/scripts/` or `scripts/`, or of a check in a reusable workflow, adds or updates a test in `tests/` that fails without the change. Passing the existing suite is not enough for new functionality.
 
 ### Dependencies
 
 - **Shipped package:** `composer.json` requires `netresearch/composer-agent-skill-plugin`, which registers the skill in a PHP project; `package.json` declares `@netresearch/agent-skill-coordinator` as a peer dependency for the same job in Node projects. Neither has a lock file: a skill package pins nothing for its consumers (see [AGENTS.md](AGENTS.md)).
-- **Scripts:** Bash, Python 3.11+ standard library, Git and `jq`; PyYAML is optional for `validate-skill.sh`; the fleet driver needs `gh`; `scripts/run-ab-evals.sh` needs the `claude` CLI. None is installed by this repository.
+- **Scripts:** Bash, Python 3.11+ standard library, Git and `jq`; the pre-commit hooks load the check scripts with `curl` and run the pinned copy without it; PyYAML is optional for `validate-skill.sh`; the fleet driver needs `gh`; `scripts/run-ab-evals.sh` needs the `claude` CLI. None is installed by this repository.
 - **CI tools:** third-party GitHub Actions are pinned to commit SHAs. `validate.yml` downloads ShellCheck 0.11.0 and checks its SHA-256, and runs a pinned `ruff` and `pyyaml` 6.0.3 through `uv`; `ty` runs unpinned, at its newest release. bandit and pip-audit are installed with `--require-hashes` from `.github/requirements/*.txt`, compiled from the matching `*.in` file with the `uv pip compile --generate-hashes` command in each file's header. Pre-commit hooks are pinned by `rev:` in `.pre-commit-config.yaml`. `ab-evals-schedule.yml` installs `@anthropic-ai/claude-code` at a fixed version.
 - **Tracking and updates:** Renovate (`renovate.json`: `config:recommended`, pre-commit hooks enabled, the `pip-compile` manager for `.github/requirements/*.txt`, which re-runs each file's header command and so also picks up new transitive dependencies, and a regex manager for the `uvx …@version` and `uv run --with …==version` pins in workflows, tested by `tests/renovate-custom-manager.py`) opens update pull requests; `auto-merge-deps.yml` hands them to the organisation's auto-merge workflow, which merges them after their checks pass. That manager only reads a header of the form `--option=value` that names the `.in` file, so keep it in that shape. The ShellCheck version and checksum and the `pyyaml` and `claude-code` pins have no Renovate rule and are updated by hand.
 - **Selection:** a new dependency is added in a pull request that changes the manifest or workflow that uses it, and is reviewed there, including its licence against the organisation policy below. Dependency review and Composer Audit run on that pull request (see below).
@@ -279,7 +281,7 @@ This repository follows the Lufox organisation policies:
 
 The security assurance case for this repository (threat model, trust boundaries, countermeasures and limits) is in [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md).
 
-Checks that run on every pull request in this repository: Skill Validation (`lint.yml`, the reusable `validate.yml` from `main`: skill structure, plugin manifest sync, markdownlint, yamllint, actionlint, JSON syntax, Composer schema (`composer validate`), ShellCheck, ruff, ty, checkpoint schemas), Self-test, Skill Tests, Eval Validation, npm Pack Smoke, the template drift check, and Security (`security.yml`, for pull requests against `main` or `master`): Betterleaks secret scanning, zizmor on the workflows, dependency review, Composer Audit with an Opengrep SAST scan, and CodeQL. SonarCloud and the DCO check also report on pull requests; they are configured in the repository settings, not in this repository.
+Checks that run on every pull request in this repository: Skill Validation (`lint.yml`, the reusable `validate.yml` from `main`, with `validate-skill.sh` from the pull request: skill structure, plugin manifest sync, markdownlint, yamllint, actionlint, JSON syntax, Composer schema (`composer validate`), ShellCheck, ruff, ty, checkpoint schemas), Self-test, Skill Tests, Eval Validation, npm Pack Smoke, the template drift check, and Security (`security.yml`, for pull requests against `main` or `master`): Betterleaks secret scanning, zizmor on the workflows, dependency review, Composer Audit with an Opengrep SAST scan, and CodeQL. SonarCloud and the DCO check also report on pull requests; they are configured in the repository settings, not in this repository.
 
 ## License
 

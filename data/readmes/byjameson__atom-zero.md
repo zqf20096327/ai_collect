@@ -868,3 +868,10 @@ Full details: <https://github.com/byjameson/atom-zero/blob/main/docs/DONATE.md>
 - Contact: **gokhancava@gmail.com**
 
 Apache-2.0 for code and weights; data attribution in `NOTICE`.
+
+## Compute Supporters
+
+Organizations that provide compute support for Atom Zero:
+
+- [Hessian](https://www.hessian.ai/)
+- [Lium](https://lium.io/)

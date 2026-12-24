@@ -6,9 +6,9 @@
 
 Metheus (formerly Kroma) is an Android app that runs image generation models on the NPU of Snapdragon phones. It can run the image models with their fp16 weights as they are, or in INT8 when you want them faster. Prompts and generated images are never sent outside the phone.
 
-0.12.1 is a beta: it has been checked on only a few phones, so please report what goes wrong.
+0.13.0 is a beta: it has been checked on only a few phones, so please report what goes wrong.
 
-[**Download for Snapdragon**](../../releases/latest) · [**Download for MediaTek**](../../releases/tag/d-v0.1.1) · [**Download for some Galaxy phones**](README-E.md) · [**How it works**](docs/HOW_IT_WORKS.md) · [**Report a problem**](../../issues)
+[**Download for Snapdragon**](../../releases/latest) · [**Download for MediaTek**](../../releases/tag/d-v0.2.0) · [**Download for some Galaxy phones**](README-E.md) · [**How it works**](docs/HOW_IT_WORKS.md) · [**Report a problem**](../../issues)
 
 ![Images made with Metheus](docs/showcase.jpg)
 
@@ -49,11 +49,11 @@ You choose the models to download inside the app, and it shows the size before d
 
 A Snapdragon phone with 12 GB of RAM or more is recommended; phones with 8 GB have not been tested. The image models run on the app's own NPU engine, [Kengine](https://github.com/Pixfanthav/Kengine), without a chip maker's AI runtime or SDK.
 
-Snapdragon 8 Gen 5 phones have trial support on the same engine as the 8 Elite Gen 5. 8s Gen 4 and 8s Gen 3 phones are supported on an INT8-only path for Anima, MOSS-Image, FLUX.2 Klein and Krea 2, and have trial support for Z-Image up to 1408×1408. 7+ Gen 3 and 7 Gen 4 phones have trial support for Anima only, 7 Gen 4 on the INT8-only path. SDXL, the upscaler and YuE2 are not offered on these chips, and Z-Image is not offered on 7+ Gen 3 and 7 Gen 4. The trial chips have not been confirmed on a real phone yet. If you try one, please share the log with Settings → Send the log, whether or not an image was generated.
+Snapdragon 8 Gen 5 phones have trial support on the same engine as the 8 Elite Gen 5. 8s Gen 4 and 8s Gen 3 phones are supported on an INT8-only path for Anima, MOSS-Image, FLUX.2 Klein and Krea 2, and have trial support for Z-Image up to 1408×1408. 7 Gen 4 phones have trial support for the same models on the same path. 7+ Gen 3 phones have trial support for Anima only. SDXL, the upscaler and YuE2 are not offered on these chips, and Z-Image is not offered on 7+ Gen 3. The trial chips have not been confirmed on a real phone yet. If you try one, please share the log with Settings → Send the log, whether or not an image was generated.
 
 Metheus-D, a separate edition, runs Anima Turbo and FLUX.2 Klein 4B Turbo on the NPU of MediaTek Dimensity 9300 series, 9400 series and 9500 series devices (checked on Galaxy tablets with the 9300+, 9400+ and 9500). It is a technical demonstration: see [Metheus-D](README-D.md).
 
-Metheus-E, another separate edition, runs Anima Turbo and FLUX.2 Klein 4B Turbo on the NPU of the Galaxy S26, S26+, Z Flip8, Z Flip7 and S26 FE (the S26 FE is not checked yet). It is a technical demonstration: see [Metheus-E](README-E.md).
+Metheus-E, another separate edition, runs Anima Turbo and FLUX.2 Klein 4B Turbo on the NPU of the Galaxy S26, S26+, Z Flip8, Z Flip7 and S26 FE. It is a technical demonstration: see [Metheus-E](README-E.md).
 
 As far as we know, Metheus is the fastest Android app for generating images on a phone as of December 2026: for the same model, size and steps on the same chip, it is faster than the times other apps publish ([comparison](docs/RELATED-WORK.md)).
 
@@ -115,6 +115,7 @@ Metheus is built on these models and tools. The full list and the complete licen
 * [SDXL 1.0](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0), Stability AI / text encoders: CLIP (OpenAI), OpenCLIP (LAION) / fp16 VAE fix: Ollin Boer Bohan
 * [FLUX.2 Klein](https://huggingface.co/black-forest-labs), Black Forest Labs
 * [MOSS-Image](https://huggingface.co/OpenMOSS-Team), OpenMOSS Team / [HaDeS MOSS Turbo](https://github.com/Devildonia/HaDeS-MOSS-Suite), HaDeS
+* [Mage-Flow](https://huggingface.co/Comfy-Org/Mage-Flow), Microsoft, from the files Comfy-Org publishes / character reference for MOSS-Image: [SnapRef Moss v4](https://huggingface.co/0ppxnhximxr/SnapRef-Moss-v4), ArcAnima
 * [Z-Image](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), Tongyi-MAI / VAE: [FLUX.1 autoencoder](https://huggingface.co/black-forest-labs/FLUX.1-schnell), Black Forest Labs
 * [YuE2](https://huggingface.co/m-a-p), M-A-P
 * Text encoders: [Qwen3, Qwen3-VL, Qwen3.5](https://huggingface.co/Qwen), Alibaba Cloud / VAE: [Qwen-Image VAE](https://huggingface.co/Qwen/Qwen-Image), Alibaba Cloud

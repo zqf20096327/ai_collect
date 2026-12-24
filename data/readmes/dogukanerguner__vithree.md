@@ -48,7 +48,7 @@ npm run dev                    # studio: scrub the timeline, play with audio
 npm run render little-bot      # → out/little-bot.mp4  (1920×1080, 60 fps, with sound)
 ```
 
-Requirements: Node 20+, `ffmpeg` on your PATH, and Chrome or Chromium installed (set `CHROME_PATH` if it lives somewhere unusual).
+Requirements: Node 20+, `ffmpeg` on your PATH, and Chrome or Chromium installed (set `CHROME_PATH` if it lives somewhere unusual; on Windows, Edge is used when there is no Chrome). Linux, macOS and Windows are tested in CI: [Windows setup](docs/getting-started.md#windows).
 
 | | vithree | Remotion | Hyperframes |
 | --- | --- | --- | --- |
@@ -72,6 +72,36 @@ so a coding agent can write one, render stills, look at them and fix its own fra
 
 That prompt, given to Claude Code with nothing but this repo, produced [`films/moonlight.json`](films/moonlight.json): a 28-second film,
 rendered after four rounds of the agent checking its own stills. The file is committed as the agent left it.
+
+### As a Claude Code skill
+
+vithree ships as a skill, so the agent knows how to make a video in any project:
+
+```
+/plugin install vithree --marketplace dogukanerguner/vithree
+```
+
+or copy `skills/vithree` into `~/.claude/skills/`. Then ask for a cartoon or an ad; the skill finds or sets up a
+checkout, writes the JSON, checks stills and renders.
+
+## Cartoon or realistic? Decide first
+
+This choice decides which kit you use, and changing it later means starting again. If the request does not say, ask, or
+say which one you picked.
+
+| | Cartoon | Realistic place | Photoreal product |
+| --- | --- | --- | --- |
+| You get | cel-shaded characters who walk, talk and lip-sync | forest, mountain lake, ocean, city, a planet from orbit | a perfume, can, bottle, box or phone on a light stage |
+| You write | a screenplay (`"cast"`, `"script"`) | code: `createForest`, `createOcean`, `createLandscape`, `createCity`, `createPlanet` | a promo with `"stage": true`, or the `premium` template |
+| Start from | `films/catch.json` | `deep-forest`, `open-water`, `first-light`, `after-dark`, `orbital-dawn` in `src/compositions/` | `templates/premium.json`, `films/asli.json` |
+
+The first two mix: `"set": { "preset": "forest" }` or `"lake"` puts the cartoon cast in a realistic place (`films/forest-friends.json`).
+
+**Not possible:** photoreal people or animals made from code. The built-in cast is a cartoon in any light. For a realistic
+character bring a rigged glTF file ([docs/models.md](docs/models.md)). Say so before you start, not after the render.
+
+**The loop:** `info` (what happens when) → `still` (look at frames) → `sheet` (the whole film in one image) → `lint` (what you
+missed) → `render`. After a small fix, `render --changed` draws only the frames that differ.
 
 ## A film is a screenplay
 
@@ -108,9 +138,18 @@ npm run new my-film        # scaffolds src/compositions/my-film from this templa
 npm run render my-film
 ```
 
-In the studio (`npm run dev`) every step of the screenplay is a block on the timeline: click one to jump to it.
+The studio (`npm run dev`) is a director's timeline: every step, shot and line of the screenplay is a clickable block,
+with frame-accurate keys (`←/→`, `[ ]`, `L` to loop a step, `S` to save a PNG), a searchable film picker, and live reload
+that stays on the frame you were looking at. A mistake in a screenplay is shown with its step number instead of a blank canvas.
 
-<p align="center"><img src="docs/media/studio.jpg" width="86%" alt="The studio with the screenplay's steps on the timeline" /></p>
+Press `E` to edit in the browser: a JSON editor beside the player with completion from the schema, step-level
+errors, one-click add / duplicate / move step, a new-film dialog, and save-to-file that keeps your frame.
+
+Or do not read the JSON at all. In a screenplay film, drag a step's right edge on the timeline to change how long it
+lasts, drag the step to move it, and drag a character in the picture to where it should stand. Each drag is one small
+edit to `films/<name>.json` (the rest of the file is left exactly as it was), and `⌘Z` / `Ctrl+Z` takes it back.
+
+<p align="center"><img src="docs/media/studio.jpg" width="86%" alt="The studio: a character being dragged on the ground, the screenplay's steps on the timeline, and the film's JSON beside the player" /></p>
 
 The script is plain data, so it can be written by hand, generated, or produced by a language model.
 Changing `size: [1080, 1920]` re-frames every shot for vertical video. When the screenplay is not enough,
@@ -131,8 +170,9 @@ real reflections, a physical sky and 70,000 trees — no assets, every pixel com
 **Depth of field** is one line: `stage.fx.dof = { focus, range, max }` in code, or `"dof": true` in a screenplay —
 the focus follows the actor and titles stay sharp.
 
-**Or a city.** `after-dark` is 5,264 buildings in one draw call, with windows generated in the shader, a wet street
-that really reflects, 900 cars and a camera that dives into the avenue. Still no assets.
+**Or a city.** `after-dark` is 4,433 procedurally different buildings in one draw call, in the rain: wet streets that
+stretch the reflections, light cones in the haze, lightning, no assets. The pieces are in the kit: `createCity`,
+`createRain`, `createLightCones`, `createLightning`.
 
 <p align="center"><img src="docs/media/after-dark.jpg" width="100%" alt="After Dark: a procedural city at night" /></p>
 
@@ -148,7 +188,23 @@ a woodblock print, abstract geometry, gold leaf, or a pond in three lights.
 
 <p align="center"><img src="docs/media/looks.jpg" width="100%" alt="Five looks: starry night, great wave, composition, gold leaf, water lilies" /></p>
 
-Five kinds of characters — robot, critter, blob, kid and bird — with hair, hats and colours to tell them apart,
+<p align="center"><img src="docs/media/animals.jpg" width="100%" alt="A dog, a cat and twelve seeded animals: fox, bunny, pig, sheep, bear, mouse, deer" /></p>
+
+Animals walk on four legs and take every action a person does: `dog`, `cat`, and `animal` with a `species` (fox, bunny,
+pig, sheep, bear, cow, mouse, deer) or just a `seed` (`films/fetch.json`).
+
+<p align="center"><img src="docs/media/storybook.jpg" width="100%" alt="Rex and Miso: a narrated storybook with chapter cards" /></p>
+
+<p align="center"><img src="docs/media/accessories.jpg" width="70%" alt="Kids, robots and animals told apart by glasses, scarves, bows, headphones and backpacks" /></p>
+
+Accessories (glasses, scarf, bow, headphones, backpack) tell characters apart; food props are eaten bite by bite;
+`carry` holds a gift in both arms while walking; animals carry in the mouth or on the back.
+
+Tell a story: `narrate` gives a step a narrator's voice and an italic subtitle, `card` is a full-screen chapter card,
+each scene can have its own `music` (`playful`, `gentle`, `upbeat`, `sad`, `tense`), animals `bark`, `meow`, `purr`,
+`moo`…, anyone can `eat`, and moods ease in instead of switching (`films/storybook.json`).
+
+Six kinds of two-legged characters — robot, critter, blob, kid, bird and a creature invented from a seed — with hair, hats and colours to tell them apart,
 and a camera that knows over-the-shoulder shots, orbits, push-ins and a shake for hard landings (`films/new-friend.json`).
 
 <p align="center"><img src="docs/media/new-friend-stills.jpg" width="100%" alt="Stills from A New Friend: two kids and a bird" /></p>
@@ -159,6 +215,11 @@ Films can span several locations and use props that characters pick up and hand 
 <p align="center"><img src="docs/media/the-gift-stills.jpg" width="100%" alt="Stills from The Gift" /></p>
 
 → **[Screenplay reference](docs/screenplay.md)**
+
+<p align="center"><img src="docs/media/beach-day.jpg" width="100%" alt="Beach Day: a robot shivers in the sun, gets an umbrella, and falls over by the ice cream sign" /></p>
+
+`films/beach-day.json` is fifteen steps: a `beach` set, an umbrella that changes hands, a sign with words on it, and
+the actions `shiver`, `think`, `clap`, `laugh`, `fall`, `facepalm` and `shrug`.
 
 ## Ads and social videos
 
@@ -185,8 +246,116 @@ npm run render my-ad
 
 <p align="center"><img src="docs/media/promo-stills.jpg" width="100%" alt="Templates: product launch (wide and reel), app promo, event, testimonial, sale" /></p>
 
-Templates: `product-launch`, `reel`, `app-promo`, `sale`, `testimonial`, `event`. Products: can, bottle, box, phone with app screens, your own image (poster, product photo) or glTF model. Add a logo with `brand.logo`.
+<p align="center"><img src="docs/media/ads-carousel-tour.jpg" width="100%" alt="Carousel with cut-out product photos, and a feature tour with callouts on a phone screen" /></p>
+
+<p align="center"><img src="docs/media/ads-unboxing-comparison-price.jpg" width="100%" alt="An unboxing with confetti, an us-versus-them comparison table, and a price drop with a countdown" /></p>
+
+`"template": "premium"` (or `"stage": true` on any ad with a product) shoots the same JSON on a photographic light
+stage: real glass with liquid, brushed metal, a mirror floor, macro details with a focus pull, a splash.
+
+<p align="center"><img src="docs/media/ads-premium.jpg" width="100%" alt="Two fragrance ads from the premium template, side by side: ASYA, an amber bottle with a brushed gold cap and a splash, and ASLI, a pink cut-glass flacon whose atomiser sprays a fine mist" /></p>
+
+<p align="center"><img src="docs/media/ads-products.jpg" width="100%" alt="Products on the light stage: perfume, cut-glass flacon, serum, lipstick, jar, tumbler with ice, wine, coffee, can, bottle, earbuds and watch" /></p>
+
+Templates: `product-launch`, `reel`, `app-promo`, `sale`, `testimonial`, `event`, `countdown`, `before-after`, `logo-sting`, `carousel`, `feature-tour`, `unboxing`, `comparison`, `price-drop`, `premium`. Products: can, bottle, box, watch, speaker, perfume, flacon, tumbler, jar, lipstick, serum, wine, coffee, earbuds, phone with app screens (drawn, screenshots or screen recordings), your own image (a poster, or a product photo with a transparent background that stands as a cut-out), a video, or a glTF model. Add a logo with `brand.logo`, and share one brand between ads with a kit in `films/brands/`.
 The brands in the examples are made up. → **[Ads and social videos](docs/promo.md)**
+
+## A different look every time
+
+Films should not all look alike. One field picks a whole art direction: palette, patterned wall and floor, title
+typeface, a place, and a build, colour and fabric for every character.
+
+```json
+{ "design": "fiesta", "cast": { "mia": { "kind": "kid" }, "bolt": { "kind": "robot" } }, "script": [ … ] }
+```
+
+<p align="center"><img src="docs/media/designs.jpg" width="100%" alt="Sixteen films that differ only in their design seed" /></p>
+
+Any word or number is a design, and each scene can have its own. Nothing is a fixed asset: characters get their
+proportions, faces, ears, tails and accessories from the seed, rooms are furnished piece by piece, and outdoor
+worlds grow their own climate, trees, horizon and houses.
+
+<p align="center"><img src="docs/media/cast.jpg" width="100%" alt="Characters generated from seeds" /></p>
+<p align="center"><img src="docs/media/worlds.jpg" width="100%" alt="Generated outdoor worlds" /></p>
+<p align="center"><img src="docs/media/rooms.jpg" width="100%" alt="Rooms furnished from seeds" /></p>
+ Underneath is a pattern library you can also use
+piece by piece on walls, floors, clothes, props and ad backgrounds: 41 seeded generators (kilim, seigaiha, truchet,
+terrazzo, tartan, leopard…), the 87 [Hero Patterns](https://heropatterns.com), [GeoPattern](https://github.com/btmills/geopattern),
+motif tilings from more than 1,500 [Phosphor](https://phosphoricons.com) icons, and more than 1,500 palettes from
+[chromotome](https://github.com/kgolid/chromotome), [nice-color-palettes](https://github.com/Jam3/nice-color-palettes)
+and Sanzo Wada's colour combinations.
+
+<p align="center"><img src="docs/media/patterns-make.jpg" width="100%" alt="The built-in pattern generators" /></p>
+
+Ads take a design too (palette, background pattern, floating-shape style), and both films and ads choose from
+25 open typefaces.
+
+→ **[Designs: patterns, palettes, characters and places](docs/patterns.md)**
+
+## Deep forest
+
+<p align="center"><img src="docs/media/deep-forest.jpg" width="100%" alt="Deep Forest: backlit conifers over tall grass, light shafts between trunks, a misty valley from above" /></p>
+
+`deep-forest` is eighteen seconds of a forest at dawn: 93,000 procedurally built trees, wind-blown ferns and grass, light
+shafts through the mist, pollen and a river, all computed from the frame number with no assets. The kit behind it is
+`createForest` (`npm run render deep-forest`, about a minute on an Apple M-series laptop).
+
+### A cartoon in that forest
+
+<p align="center"><img src="docs/media/forest-friends.jpg" width="100%" alt="Forest Friends: a kid, a fox and a robot meet in a misty forest clearing at dawn" /></p>
+
+The screenplay layer works in the realistic places too. `films/forest-friends.json` is one JSON file with one line that says
+where it happens:
+
+```json
+"set": { "preset": "forest", "seed": "moss", "time": "dawn" }
+```
+
+Characters walk on the uneven ground, stand in the forest's light and fog, and the camera keeps out of the trunks. Exposure is
+measured for each shot. In JavaScript, `film({ world: (ctx) => … })` takes a world of your own and `cast: { x: { actor } }` a
+character of your own. → [Realistic worlds](docs/screenplay.md#realistic-worlds), [the world contract](docs/api.md#worlds)
+
+## First snow
+
+<p align="center"><img src="docs/media/first-snow.jpg" width="100%" alt="First Snow: late autumn at the forest edge, the first flakes on a fern and a rock, snow-laden spruces at dawn, a white valley with a freezing river" /></p>
+
+`first-snow` is the same forest going from late autumn to deep winter in eighteen seconds: leaves come down one by one, the
+first flakes settle on ferns and stones, a time-lapse builds snow on every branch, and the river freezes from its banks. The
+season is a set of numbers you can animate: `createForest({ season: 'winter' })`, or `snow`, `leaves`, `autumn` and `ice`
+from 0 to 1. `createPrecipitation()` adds snow, rain, leaves, petals or pollen around the camera
+(`npm run render first-snow`).
+→ [docs/api.md](docs/api.md#forest-seasons-hooks-and-precipitation)
+
+## Amber light
+
+<p align="center"><img src="docs/media/amber-light.jpg" width="100%" alt="Amber Light: a bevelled glass perfume bottle with amber liquid and a brushed gold cap on a wet black table, the name ASYA beside it" /></p>
+
+`amber-light` is sixteen seconds of product film for a perfume that does not exist: dew on bevelled glass with a rack
+focus, a strip light crossing brushed metal, a drop that lands and stops in mid-crown, and a clean hero frame. No assets
+and no simulation: glass, liquid, droplets and the splash are functions of the frame number. The studio behind it is
+`createLightStage()` with its glass, liquid and metal materials (`npm run render amber-light`, about 16 seconds on an
+Apple M-series laptop).
+→ [docs/api.md](docs/api.md#light-stage)
+
+## Orbital dawn
+
+<p align="center"><img src="docs/media/orbital-dawn.jpg" width="100%" alt="Orbital Dawn: a low orbit over broken cloud, the sun's glint on the ocean and the thin blue line of the atmosphere against space" /></p>
+
+`orbital-dawn` is sixteen seconds in orbit around a planet that does not exist: city lights and an aurora on the night
+side, the sun clearing the limb, a low pass over cloud and ocean glint, and the whole globe with its moon coming out
+from behind the night side. No textures and no data: continents, clouds, the atmosphere, the stars and the moon's craters all come from a seed
+and the frame number. `createPlanet()` makes other worlds the same way: desert, ice, or a banded gas giant with rings
+(`npm run render orbital-dawn`, about 25 seconds on an Apple M-series laptop).
+→ [docs/api.md](docs/api.md#planet)
+
+## Open water
+
+<p align="center"><img src="docs/media/open-water.jpg" width="100%" alt="Open Water: dawn over a rolling sea, a navigation buoy, a sailing boat in the sun's glitter path" /></p>
+
+`open-water` is fifteen seconds of dawn at sea with no assets: 44 Gerstner waves in closed form, sky reflection,
+sun glitter, foam, and a buoy and a sailing boat that ride the swell. `createOcean()` gives you the same water and
+tells you the wave height under anything you want to float (`npm run render open-water`).
+→ [docs/models.md](docs/models.md)
 
 ## The one rule
 
@@ -287,43 +456,79 @@ ffmpeg → H.264 (bt709) + AAC → mp4
 Audio takes the same road: your `audio(ctx)` builds a WebAudio graph, an `OfflineAudioContext` renders it,
 and the result is both muxed into the mp4 and analysed per frame (level + 32 FFT bands) for the visuals.
 
-On an Apple M5, the 40-second 1080p60 short (2,400 frames) renders in about 45 seconds with 4 tabs.
+On an Apple M5 with 4 tabs, the 40-second 1080p60 short (2,400 frames) renders in about 50 seconds and a 24-second
+1080p30 cartoon (`catch`, 731 frames) in about 11; a half-size draft of the cartoon takes under 7. `--debug` prints
+where the time went ([render speed](docs/getting-started.md#render-speed)).
 
 ## CLI
 
 ```bash
+vithree dev                                 # the studio
 vithree new    <name> [--template <name>] [--format reel]
 vithree new    <name> [--json | --blank]
 vithree info   <composition> [--json]       # length and, for screenplays, each step's time and frames
 vithree tempo  <audio file>                 # BPM and first beat, for cutting promos on the beat
 vithree voice  <film> [--provider elevenlabs | say | import --from <dir>] [--script] [--force]
-vithree render <composition> [--out out/x.mp4] [--scale 0.5] [--concurrency 4]
+vithree render <composition> [--out out/x.mp4] [--scale 0.5] [--concurrency 4] [--loudness -14|off]
                              [--frames 600-900] [--crf 19] [--preset medium] [--debug]
 vithree still  <composition> --frame 120 [--out frame.png]
 vithree still  <composition> --frame 0,60,120 --out "out/frame-%d.png"
+vithree lint   <composition…> [--json] [--every 1] [--strict]      # problems in picture, text and timing
+vithree render <composition> --changed                            # draw only the frames that differ
+vithree render <composition> --splice out/x.mp4 --frames 600-660   # replace a range you name
 npm test                     # seek-accuracy and determinism checks in headless Chrome
 ```
+
+Inside this repository the same commands are `npm run dev`, `npm run new <name> -- --json`, `npm run render <composition> -- --scale 0.5` and so on.
+
+## Use it in your own folder
+
+You do not have to work inside this repository. Install vithree into any folder and keep your films there:
+
+```bash
+npm install github:dogukanerguner/vithree
+npx vithree new my-film --json          # or --template product-launch
+npx vithree dev                         # preview in the studio
+npx vithree render my-film              # → out/my-film.mp4
+```
+
+Your folder holds `films/*.json` (with `films/music`, `films/assets`, `films/voices`), optional code compositions in
+`compositions/*.js`, and `out/`. The engine, templates, typefaces and bundled music come from the package.
+
+## Typed, without TypeScript
+
+Editor completion and checking for `film()`, `promo()` and the whole API ship in `types/`. Add `// @ts-check` to a
+composition and an unknown action, shot or template is underlined as you type; JSON films get completion and the same
+checks for actions, shots, kinds, sets and misspelt keys from `"$schema"`.
+
+## Render in the cloud
+
+No Node, ffmpeg or Chrome at hand? Fork the repo, edit or add `films/<id>.json` in the browser, then open
+**Actions → Render → Run workflow** and type the film's id. The mp4 is attached to the run. Pull requests that
+change a film get a half-size draft the same way. (GitHub's runners have no GPU, so this is slower than a laptop.)
 
 ## Documentation
 
 - [Getting started](docs/getting-started.md) — your first composition, the studio, rendering
 - [Screenplay reference](docs/screenplay.md) — `film()`: cast, actions, shots, sets, music
 - [Ads and social videos](docs/promo.md) — `promo()`: templates, formats, brand, products
+- [Patterns, palettes and designs](docs/patterns.md) — `"design"`, pattern families, palettes
 - [Cartoon guide](docs/cartoon-guide.md) — building characters, shots, dialogue and music by hand
+- [Models and landscapes](docs/models.md) — glTF models, `createLandscape`, `createOcean`, `createCity`
 - [Roadmap](ROADMAP.md) — where this is going
 - [API reference](docs/api.md) — everything exported from `vithree`
 - [Contributing](CONTRIBUTING.md)
 
 ## Status and limits
 
-vithree is young (v0.15). What is true today:
+vithree is young (v0.19). What is true today:
 
 - Only the WebGL canvas is captured. There is no HTML/CSS layer; text is a canvas texture or real 3D geometry.
-- It is used from this repo (clone and add compositions). It is not published to npm yet.
-- Plain JavaScript; TypeScript types are not written yet.
-- Pixel-exact reproducibility holds on the same machine and GPU driver.
+- It is not on the npm registry yet: clone this repo, or install it from GitHub into a folder of your own (see above).
+- Plain JavaScript. Type declarations for editors ship in `types/`; nothing is compiled.
+- Pixel-exact reproducibility holds on the same machine and GPU driver. Across operating systems it does not, even with the same software renderer: in CI the same four stills from Linux, Windows and macOS differ in 0.07% to 3.4% of their pixels (PSNR 44 to 85 dB), all of them on the edges of text and of small drawn details such as the characters' faces; the rest of the picture is identical.
 - Effects that accumulate state (`AfterimagePass`, physics simulations) do not survive seeking. Use closed-form functions of `frame` instead.
-- Rendering is verified on macOS (Apple Silicon) and, with software GL, in Linux CI (`VITHREE_GL=software` for machines without a GPU; it works, at several seconds per frame). Windows is untested: [reports welcome](https://github.com/dogukanerguner/vithree/issues/5).
+- Rendering is verified on macOS (Apple Silicon) with a GPU, and on every change in CI on Linux, Windows and macOS with software GL (`VITHREE_GL=software` for machines without a GPU; it works, at several seconds per frame). A Windows graphics card has not been tried: [reports welcome](https://github.com/dogukanerguner/vithree/issues/5).
 - Source comments are currently in Turkish.
 
 See the [roadmap](ROADMAP.md) for what comes next.
@@ -336,5 +541,6 @@ See the [roadmap](ROADMAP.md) for what comes next.
 
 ## License
 
-MIT. Simplex noise GLSL by Ian McEwan / Ashima Arts (MIT). Fonts: Inter and JetBrains Mono (SIL OFL).
+MIT. Patterns, palettes, icons and fonts come from open work by others; see [THIRD_PARTY.md](THIRD_PARTY.md).
+Videos that use a `hero:` pattern should credit Hero Patterns by Steve Schoger (CC BY 4.0).
 Built on [three.js](https://threejs.org).

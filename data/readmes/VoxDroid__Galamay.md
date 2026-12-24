@@ -16,6 +16,8 @@
 </p>
 
 <p align="center">
+  <a href="https://voxdroid.github.io/Galamay/"><b>Project page</b></a> &nbsp;&middot;&nbsp;
+  <a href="#see-it-work">See it work</a> &nbsp;&middot;&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;&middot;&nbsp;
   <a href="#what-it-can-do">What it can do</a> &nbsp;&middot;&nbsp;
   <a href="#chat-sites">Chat sites</a> &nbsp;&middot;&nbsp;
@@ -42,6 +44,36 @@ before you allow it.
 > [open an issue](https://github.com/VoxDroid/Galamay/issues) and say which
 > chat site it was.
 
+## See it work
+
+<p align="center">
+<a href="https://voxdroid.github.io/Galamay/#film"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/demo-poster.png" />
+  <img src="docs/images/demo.webp" alt="A recording: Gemini is asked to sort a Downloads folder, Galamay shows the seven changes in the app, they are allowed, Gemini reports what went where, and one button in History takes all seven back" width="100%" />
+</picture></a>
+</p>
+
+A real recording of version 0.4.0 with Gemini, with the waiting cut out. The
+[films on the project page](https://voxdroid.github.io/Galamay/#film) are
+smoother and sharper, and a voice explains each step: this one, a cabin built in
+Blender, and a failing test found and fixed.
+
+<table>
+<tr>
+<td width="50%"><a href="https://voxdroid.github.io/Galamay/#film-blender"><img src="docs/images/film-blender-poster.png" alt="Blender with the snowy cabin that Gemini built: wooden walls, a red roof, a chimney and pine trees" /></a></td>
+<td width="50%"><a href="https://voxdroid.github.io/Galamay/#film-code"><img src="docs/images/film-code-poster.png" alt="The app shows a change to a file before it is made: the old line in red, the new line in green" /></a></td>
+</tr>
+<tr>
+<td>"Build a snowy cabin in Blender."</td>
+<td>"The tests fail. Fix the bug and run them again."</td>
+</tr>
+</table>
+
+![The browser: Gemini has sorted the folder and says which files went where, with Galamay's side panel beside the chat](docs/images/browser-gemini.png)
+
+The extension's side panel stands beside the chat. Galamay's part of the
+conversation is folded away there, and "Show" opens it.
+
 ## What you can ask for
 
 | You write in the chat | What happens |
@@ -56,7 +88,8 @@ before you allow it.
 **Any MCP server.** Programs that offer tools to AI apps through MCP, the
 common way to connect them, work with a chat in your browser too. Blender,
 Roblox Studio, GitHub, Figma and a web browser have their steps ready in
-Settings.
+Settings. A server at an address that asks for a sign-in gets a "Sign in"
+button there (OAuth, in your browser).
 
 **One AI passes work to another.** Galamay is an MCP server itself. A coding
 agent on your computer can send a job to a chat in your browser and read the
@@ -99,11 +132,12 @@ after a restart. Deleted files wait in Galamay's own trash.
 ### It looks the way you like
 
 Lively, still, or simple without any movement; three text sizes; light, dark
-or as your system is set; roomy or compact.
+or as your system is set; roomy or compact. And in fifteen languages: all but
+English were translated by a computer and not checked by native speakers.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-look-dark.png" />
-  <img src="docs/images/app-look-light.png" alt="The Look page in Settings: choices for movement, text size, colours and spacing" width="100%" />
+  <img src="docs/images/app-look-light.png" alt="The Look page in Settings: choices for language, movement, text size and colours" width="100%" />
 </picture>
 
 <p align="center"><img src="docs/images/divider-right.png" alt="" width="100%" /></p>
@@ -114,11 +148,16 @@ or as your system is set; roomy or compact.
 | --- | --- |
 | **Files** | List, search, read, write, edit, move, copy, delete, zip and unzip, compare two files, put back an earlier version, work in notebooks |
 | **Commands** | Run programs in folders where you allow it, show what they print, keep them running, stop them. Each one shows its exact line and its risk first. A command cannot be undone. |
-| **Git** | Status, differences, log, and commits that always ask |
+| **Git** | Status, differences, log, commits, which ask in every mode but Bypass, and a separate worktree for a task |
+| **Hooks** | A program of yours that runs before or after a tool: before, it can stop the call (other chats wait meanwhile); after, it can add a note. It can never allow anything. |
 | **Other programs** | Blender, Roblox Studio, a web browser, GitHub, Figma and more through tool servers (MCP): Settings, Tool servers has the steps for each, and takes any other server too |
-| **The web** | Web pages and web requests, files attached to the chat |
+| **For other programs** | An editor, a desktop chat app or an agent in a terminal that speaks MCP can use Galamay's file and command tools, with the same folders, approvals, History and Undo. Off by default: Settings, For developers. |
+| **The web** | Web search, web pages and web requests, files attached to the chat, and "Attach a page" in the side panel for pages you have open |
+| **A second chat** | The AI in one chat can ask the AI in another open chat for part of the work and gets the answer back. Off until you allow it for both chats; you see the text before it goes, except in Bypass, and the second chat may do no more than the first. |
+| **While you are away** | Messages sent into an open chat at a set time, and word to the AI when a command it left running ends. Off until you set them, never in Bypass, with a daily limit. Chat sites count these like your own messages, and some do not allow automatic use. |
 | **Memory** | Project instruction files, skills, and notes for each folder |
-| **Control** | Four approval modes from asking for everything to asking for nothing, an access level for each chat, and a plan mode in which the AI first says what it wants to do |
+| **Control** | Four approval modes from asking for everything to asking for nothing, an access level for each chat, a plan mode in which the AI first says what it wants to do, and on most sites the chosen model, with an optional pause when it changes |
+| **Languages** | The window, the side panel and the chip on the chat page in English and fourteen other languages (Settings, Look). The AI always gets its instructions in English. |
 | **Care** | Values that look like passwords and keys are masked before they reach a chat. Keys, credentials and browser profiles are blocked even inside a granted folder. |
 
 <p align="center"><img src="docs/images/divider-left.png" alt="" width="100%" /></p>
@@ -170,16 +209,19 @@ folder and press Reload on the extensions page. Firefox has an add-on signed by 
 | Gemini, Google AI Studio, claude.ai, T3 Chat | Passed the long test in full on 2026-12-15 |
 | DeepSeek, Kimi, Mistral Le Chat, OpenRouter | Ran on 2026-12-15 until the site's own limit for free use, which Galamay reports |
 | ChatGPT, Grok | Run by hand on 2026-12-09, not with the long test |
+| Perplexity, Z.ai, Duck.ai | Built from a recording of each page; the long test ran on 2026-12-23 until the site's own limit for free use, which Galamay reports |
+| Qwen | Built from a recording of the page on 2026-12-22 and corrected after its first runs; in the long test on 2026-12-23 five calls at once and ten single steps passed; the read of a long file first stopped at a long result and passed after a correction |
 
 The long test is ten files one step at a time, a 600-line read, five calls in
-one reply, an exact copy, and an edit with its undo. The tools added after it
-have been tested with a stand-in chat only.
+one reply, an exact copy, and an edit with its undo. Most tools added after it
+have been tested with a stand-in chat only; the [roadmap](docs/roadmap.md)
+says which were tried on a real site.
 
 A site can change its page at any time, so Galamay checks the page and says
 when something is not where it expects it. OpenRouter bills messages at the
 price of the room's model. [docs/providers.md](docs/providers.md) has each
-site's known limits, its terms, how to check it by hand, and why Qwen is left
-out.
+site's known limits, its terms, how to check it by hand, and how Qwen's code
+boxes are read.
 
 <p align="center"><img src="docs/images/divider-left.png" alt="" width="100%" /></p>
 
@@ -210,11 +252,13 @@ made when you paired them.
 Every reply from the AI, and everything a tool reads, is treated as
 untrusted. A tool call can only touch folders you granted; a few kinds of
 paths (keys, credentials, browser profiles, Galamay's own data) are blocked
-even inside them; writes need your approval unless you allowed that tool for
-the task, and deletes and overwrites need it every time, as does every
-change once the task has read a file's content. An approval counts
-only for the exact call you were shown. Every change is journaled before it
-is made, so it can be undone, and deleted files go to Galamay's own trash.
+even inside them. In Manual mode, the default, writes need your approval unless
+you allowed that tool for the task, and deletes and overwrites need it every
+time, as does every change once the task has read a file's content. Accept
+edits, Auto and Bypass, which only you can turn on in the app, let more go
+ahead without asking; in Bypass only the clipboard and the screen still ask.
+An approval counts only for the exact call you were shown. Every change is
+journaled before it is made, so it can be undone, and deleted files go to Galamay's own trash.
 A reply from the AI is acted on at most once, and each call in it runs at
 most once, also after the app restarts: the engine records them on disk
 before it acts, and acts on nothing it cannot record. The rules are in [protocol section 7](docs/protocol.md#7-scopes-and-permissions)
@@ -236,7 +280,12 @@ the file tools.
 - **Linux and macOS are new.** Galamay is made and used on Windows. On Linux
   it passes the tests of its engine and of the whole path through a real
   browser; on macOS the tests of its engine, and nobody has used it there for a day's work yet.
-  Screenshots for the AI work on Windows only.
+  Screenshots for the AI take the whole screen there, not a single window, by
+  the system's own program: `screencapture` on macOS, which needs Galamay
+  allowed under Screen Recording, and on Linux `grim`, `gnome-screenshot`,
+  `spectacle`, `scrot`, `maim` or ImageMagick, one of which must be installed.
+  They have not been tried on a real Linux or macOS desktop.
+- **The translations** were made by a computer, not checked by native speakers.
 - **No store listing.** The extension is loaded by hand.
 - **Firefox** is tested in a real Firefox on a mock chat, and by a person on Gemini; not yet on the other chat sites.
 - The project is young. What comes next is in the [roadmap](docs/roadmap.md).
@@ -247,7 +296,7 @@ the file tools.
 
 ### Prerequisites
 
-- **Rust**, edition 2024. The workspace declares `rust-version` 1.85, and the
+- **Rust**, edition 2024. The workspace declares `rust-version` 1.88, and the
   desktop crate 1.92 (Tauri 2.13 needs it), so building the whole workspace
   takes Rust 1.92 or later.
 - **Node.js and pnpm.** The repository pins no version of either. The lockfile
@@ -278,9 +327,16 @@ the file tools.
 | `apps/extension` | The browser extension (TypeScript, Svelte 5, Vite). |
 | `apps/desktop` | The desktop app (Tauri 2, Svelte 5); it hosts the engine. See its [README](apps/desktop/README.md). |
 | `tests/e2e` | End-to-end tests: the real `galamayd`, the real extension in Chromium, a mock chat page and real files. See its [README](tests/e2e/README.md). |
+| `i18n/` | The texts in all languages and the checks on them. See [docs/translating.md](docs/translating.md). |
+| `site/` | The project page. `node site/build.mjs` puts it together in `target/site`. |
+| `scripts/` | Release and licence scripts. |
 | `design/` | The app icon and UI glyphs (Blender sources and exports), the fonts, the arm, the pictures of this page and `tokens.css`. |
 | `docs/protocol.md` | The contract between the parts. |
 | `docs/design.md` | The visual design guidelines. |
+| `docs/providers.md` | The chat sites: how far each is tested and what is known not to work. |
+| `docs/testing.md` | How much of the program the tests go through, and what that number does not say. |
+| `docs/releasing.md` | How a release is made and how an update is trusted. |
+| `docs/roadmap.md` | What is done, what comes next and what waits. |
 | `docs/concept-v2.md`, `docs/concept-v3.md` | Earlier concept documents, kept as history. Where they differ from `docs/protocol.md`, the protocol is right. |
 
 </details>
@@ -289,7 +345,7 @@ the file tools.
 <summary><b>Build and run</b></summary>
 
 Install the JavaScript dependencies once, at the repository root (there is
-no root `package.json`; `pnpm-workspace.yaml` lists `apps/*` and `tests/*`):
+no root `package.json`; `pnpm-workspace.yaml` lists `apps/*`, `tests/*` and `i18n`):
 
 ```
 pnpm install
@@ -312,8 +368,8 @@ grants a folder. The full list is in the
 Extension, in `apps/extension`:
 
 ```
-pnpm build        # production build into dist/production (the ten chat sites)
-pnpm build:dev    # development build into dist/development (the mock chat pages and the ten sites)
+pnpm build        # production build into dist/production (the fourteen chat sites)
+pnpm build:dev    # development build into dist/development (the mock chat pages and the fourteen sites)
 pnpm mock-chat    # serves the mock chat page on http://127.0.0.1:47690
 ```
 
@@ -378,6 +434,9 @@ engine's 47615 to 47624 and the mock chat's 47690 (the extension's tests also
 use 47691). Run one suite at a time, with those ports free; a running Galamay
 app on one of them gets in the way.
 
+How much of the program the tests go through, and what that number does not say,
+is in [docs/testing.md](docs/testing.md).
+
 </details>
 
 <p align="center"><img src="docs/images/divider-left.png" alt="" width="100%" /></p>
@@ -388,6 +447,10 @@ app on one of them gets in the way.
   every wire message, the call format, the text put into the chat, the tools,
   the scope rules, the journal and the task rules. Code follows it.
 - [docs/roadmap.md](docs/roadmap.md) says what is being built and what waits.
+- [docs/providers.md](docs/providers.md) says how far each chat site is tested.
+- [docs/testing.md](docs/testing.md) says how much of the program the tests
+  go through, and what that number does not say.
+- [docs/translating.md](docs/translating.md) is how the languages work.
 - [docs/releasing.md](docs/releasing.md) is how a version is released.
 - [docs/design.md](docs/design.md) covers the icon, colour and type tokens,
   motion, components and glyphs.

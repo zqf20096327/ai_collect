@@ -194,14 +194,14 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | Segurança | 51 |
 | Arquitetura | 40 |
 | Dados | 51 |
-| Desenvolvimento | 110 |
+| Desenvolvimento | 114 |
 | Entrega e CI/CD | 14 |
 | Operação e desempenho | 31 |
 | IA e agentes | 31 |
 | Educação e treinamento | 14 |
-| Produção de conteúdo e mídia | 143 |
+| Produção de conteúdo e mídia | 144 |
 | Produto e gestão de engenharia | 12 |
-| **Total do repositório** | **497** |
+| **Total do repositório** | **502** |
 
 ### Segurança
 
@@ -435,11 +435,15 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | [`code-refactoring-and-safe-restructuring`](skills/code-refactoring-and-safe-restructuring/SKILL.md) | Reestrutura código sem mudar o comportamento: passos pequenos, testes de caracterização, codemods e separação da mudança de funcionalidade. |
 | [`dotnet-csharp-development`](skills/dotnet-csharp-development/SKILL.md) | Constrói e corrige aplicações .NET e C#: nulidade, async, injeção de dependência, EF Core, analisadores e testes. |
 | [`typescript-strict-typing`](skills/typescript-strict-typing/SKILL.md) | Adota TypeScript estrito: opções do tsconfig, remoção de any, estreitamento de tipos e validação nas fronteiras. |
+| [`javascript-framework-creation`](skills/javascript-framework-creation/SKILL.md) | Cria frameworks JavaScript e TypeScript com núcleo, API pública, aplicação de exemplo e primeira publicação automatizada no npm. |
+| [`framework-scaffolding-and-project-generators`](skills/framework-scaffolding-and-project-generators/SKILL.md) | Cria geradores de projetos para frameworks com npm create, templates configuráveis, instalação e testes multiplataforma. |
+| [`javascript-framework-evolution`](skills/javascript-framework-evolution/SKILL.md) | Atualiza frameworks próprios em JavaScript e TypeScript, testa compatibilidade e migrações e automatiza novas versões no npm. |
 | [`python-packaging-and-pyproject`](skills/python-packaging-and-pyproject/SKILL.md) | Descreve, constrói e publica pacotes Python com pyproject.toml, dependências, wheels e publicação confiável. |
 | [`chat-bot-and-messaging-app-development`](skills/chat-bot-and-messaging-app-development/SKILL.md) | Cria bots e apps para Slack, Teams, Discord, Telegram e WhatsApp: eventos, assinatura, permissões, limites e entrega confiável. |
 | [`spreadsheet-modeling-and-automation`](skills/spreadsheet-modeling-and-automation/SKILL.md) | Projeta, audita e automatiza planilhas no Excel e no Google Sheets: estrutura, fórmulas, validação, proteção e scripts. |
 | [`application-error-handling`](skills/application-error-handling/SKILL.md) | Projeta e audita a classificação, a propagação, a retentativa, o registro e a comunicação de erros da aplicação. |
 | [`code-review-and-pr-feedback`](skills/code-review-and-pr-feedback/SKILL.md) | Revisa PRs, implementa feedback aplicável e valida correções por comentário. |
+| [`business-rules-engine-development`](skills/business-rules-engine-development/SKILL.md) | Implementa motor de regras JSON com editor visual, simulação, cache e ativação reversível de versões. |
 | [`spec-to-implementation`](skills/spec-to-implementation/SKILL.md) | Transforma requisitos de funcionalidades novas ou existentes em alterações verificáveis. |
 | [`requirements-discovery-and-solution-design`](skills/requirements-discovery-and-solution-design/SKILL.md) | Define requisitos e valida soluções para funcionalidades novas e fluxos existentes. |
 | [`usability-testing-and-ux-research`](skills/usability-testing-and-ux-research/SKILL.md) | Planeja e conduz testes de usabilidade e pesquisa com usuários e prioriza correções com evidência. |
@@ -674,6 +678,7 @@ Para definir o estilo de escrita, use [brand-voice-and-editorial-style](skills/b
 | [`scientific-graphical-abstract-design`](skills/scientific-graphical-abstract-design/SKILL.md) | Cria e valida resumos gráficos científicos em uma única imagem para periódicos e redes sociais. |
 | [`scientific-poster-and-conference-design`](skills/scientific-poster-and-conference-design/SKILL.md) | Cria e valida pôsteres científicos impressos e e-pôsteres interativos conforme as normas do congresso e os dados da pesquisa. |
 | [`scientific-peer-review-and-rebuttal`](skills/scientific-peer-review-and-rebuttal/SKILL.md) | Elabora pareceres científicos e respostas aos revisores e confere as alterações do manuscrito antes da ressubmissão. |
+| [`qualitative-research-and-thematic-analysis`](skills/qualitative-research-and-thematic-analysis/SKILL.md) | Codifica entrevistas, grupos focais e respostas abertas e vincula temas e interpretações aos trechos originais. |
 | [`scientific-survey-and-questionnaire-design`](skills/scientific-survey-and-questionnaire-design/SKILL.md) | Cria e avalia questionários científicos com pré-testes, escalas, ramificações, pontuação e análise de confiabilidade. |
 | [`research-informed-consent-and-ethics`](skills/research-informed-consent-and-ethics/SKILL.md) | Prepara e revisa TCLE, TALE, materiais acessíveis e documentos para avaliação ética de pesquisas com participantes humanos. |
 | [`research-preregistration-and-study-protocols`](skills/research-preregistration-and-study-protocols/SKILL.md) | Prepara protocolos e pré-registros científicos e compara as análises executadas com o plano registrado. |
@@ -715,9 +720,4 @@ Para definir o estilo de escrita, use [brand-voice-and-editorial-style](skills/b
 | [`crowd-and-traffic-simulation`](skills/crowd-and-traffic-simulation/SKILL.md) | Simula multidões e tráfego urbano em 3D com rotas, grupos, semáforos e verificação de conflitos. |
 | [`pbr-material-and-texture-authoring`](skills/pbr-material-and-texture-authoring/SKILL.md) | Cria materiais PBR e texturas sem emendas, corrige UVs e organiza mapas em bibliotecas reutilizáveis. |
 | [`3d-scene-assembly-and-interoperability`](skills/3d-scene-assembly-and-interoperability/SKILL.md) | Monta cenas 3D, organiza camadas OpenUSD e verifica dependências e perdas na transferência entre ferramentas. |
-| [`cinematic-lighting-and-light-direction`](skills/cinematic-lighting-and-light-direction/SKILL.md) | Planeja e ajusta a iluminação cinematográfica 3D, sombras, reflexos e continuidade entre planos. |
-| [`virtual-camera-and-cinematic-direction`](skills/virtual-camera-and-cinematic-direction/SKILL.md) | Dirige câmeras virtuais 3D com trajetórias, dolly zoom, foco dinâmico e controle de oclusões. |
-| [`cinematic-3d-product-animation`](skills/cinematic-3d-product-animation/SKILL.md) | Anima produtos 3D com giros de 360°, vistas explodidas e sequências de montagem para lojas e campanhas. |
-| [`architectural-visualization-and-interior-design`](skills/architectural-visualization-and-interior-design/SKILL.md) | Modela interiores a partir de plantas e medidas, verifica circulação e cria vistas e passeios virtuais. [Exemplo 3D](examples/archviz/) |
-| [`procedural-city-and-urban-generation`](skills/procedural-city-and-urban-generation/SKILL.md) | Gera cidades 3D com ruas, quarteirões, lotes e edifícios modulares a partir de descrições ou dados geográficos. |
-| [`procedural-terrain-and-environment-generation`](skills/pro
+| [`cinematic-lighting-and-light-dire

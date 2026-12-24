@@ -538,10 +538,12 @@ Checks `wr-core` via `GET /health` and runs each harness/heavy service with `--h
 
 ### Configuration (env vars for docker compose)
 
-**Text cleaning requires Layer B configuration** — the Layer B rewrite is a
-required step for `POST /clean` on text, so the core service needs the rewrite
-backend set up, or text cleaning returns HTTP 400. Image/container metadata
-cleaning works out of the box. For text you must configure the Layer B strategy
+**Text cleaning requires Layer B configuration** — the Layer B rewrite is the
+default step for `POST /clean` on text, so the core service needs the rewrite
+backend set up, or text cleaning returns HTTP 400. A caller that wants the
+deterministic half alone can pass `"options": {"layer_b": false}`; the service
+then runs Layer A only and reports `layer_b: null` with an explanatory note.
+Image/container metadata cleaning works out of the box. For text you must configure the Layer B strategy
 dependencies: `transformers` + `roberta-large` (for the default `mlm` step) and
 the `WATERMARKS_REWRITE_*` LLM config (for the `paraphrase` step):
 
@@ -590,8 +592,10 @@ set -a; . ./.env; set +a; python3 service/scripts/rewrite_text.py /tmp/x.txt -o 
 | `WATERMARKS_CLEAN_STRATEGY_FILE` | `server.py` `/clean` | Path to the Layer B strategy config JSON (default `config/clean_strategy.json`) |
 | `WATERMARKS_GUMBEL_KEY` | `detect_gumbel.py` / `text_detectors.py` | Secret key for keyed-Gumbel (EXP) same-key replay (e.g. `0x…`); preferred over argv — never logged |
 
-**Layer B is required for text cleaning.** `/clean` always applies the default
-strategy (from `config/clean_strategy.json`, `{"default_strategy": "paraphrase@0.8,mlm@0.2"}`) to a text file after Layer A, unless the request passes its own `"strategy"` option (an ordered `tactic@intensity` list). A strategy step is `tactic@intensity`; the `mlm` step needs `transformers` + `roberta-large`, and any LLM step (`paraphrase`, `humanize`, …) needs the `WATERMARKS_REWRITE_*` config. If the required backend/model isn't configured — or no strategy is available — `/clean` **rejects the request with a 400**. Precedence for the config path: `--strategy-config` CLI flag > `WATERMARKS_CLEAN_STRATEGY_FILE` env var > the default `config/clean_strategy.json`.
+**Layer B is the default for text cleaning.** `/clean` applies the default
+strategy (from `config/clean_strategy.json`, `{"default_strategy": "paraphrase@0.8,mlm@0.2"}`) to a text file after Layer A, unless the request passes its own `"strategy"` option (an ordered `tactic@intensity` list). A strategy step is `tactic@intensity`; the `mlm` step needs `transformers` + `roberta-large`, and any LLM step (`paraphrase`, `humanize`, …) needs the `WATERMARKS_REWRITE_*` config. If the required backend/model isn't configured — or no strategy is available — `/clean` **rejects the request with a 400**.
+
+To skip Layer B deliberately, pass `"options": {"layer_b": false}`: the response still runs Layer A, reports `"layer_b": null`, and adds a note that Layer B did not rewrite the text. When `detect_before`/`detect_after` are also enabled, the note names the stage each reading covers — the before reading measures the original input, the after reading measures the Layer A output — instead of claiming statistical watermarks were not measured. Combining `layer_b: false` with `strategy` is rejected (400), so the opt-out is never silently overridden. Precedence for the config path: `--strategy-config` CLI flag > `WATERMARKS_CLEAN_STRATEGY_FILE` env var > the default `config/clean_strategy.json`.
 
 Images publish automatically on `v*` tags via [`.github/workflows/release-images.yml`](.github/workflows/release-images.yml).
 
@@ -1115,7 +1119,7 @@ Layer B makes sense when you specifically want the premium model's **thinking an
 | TIFF (classic + BigTIFF) | IFD tags: XMP, EXIF, GPS, IPTC, MakerNote | Drop tags, zero payloads, keep strips |
 | SVG | `<metadata>`, XMP | Strip blocks |
 | PDF | Byte/XMP + optional tools | **exiftool** then **qpdf**, then **ghostscript** for metadata inside embedded images; each missing tool degrades a different layer (document strip, structural rewrite, embedded images) |
-| DOCX / XLSX / PPTX | docProps / customXml / Office web-extension properties and references | Scrub props, drop customXml and webextensions parts, remove their content-type overrides and dangling relationships; refuse cleaning while an Office owner file is present |
+| DOCX / XLSX / PPTX | docProps / customXml / Office web-extension properties and references | Scrub props, drop customXml and webextensions parts, remove their content-type overrides and dangling relationships; `strip_all_metadata` also blanks the document's own core title, revision, status and language; refuse cleaning while an Office owner file is present |
 | EPUB | OPF metadata, XHTML meta/JSON-LD, embedded media | Scrub OPF, strip XHTML meta, clean media + Layer A (skips encrypted parts) |
 | ODT | meta.xml | Drop generator / AI-ish meta |
 | HTML | meta, JSON-LD, data-ai*, `<!-- -->` comments naming an AI tool or marked AI-generated / C2PA / content credential | Strip tags/attrs/comments |
@@ -1527,12 +1531,4 @@ v0.7.0 brings the Layer B statistical-mark rewrite into the `/clean` service its
 - New `--tactic code`: rewrites comments, docstrings, and string literals, and renames local identifiers while preserving behavior and public API names
 - Structural pass now emits "natural, varied human prose" instead of AI-typical "clear professional style"
 - New `--temperature` (default `0.9`) for both Ollama and OpenAI-compatible backends
-- New `--candidates N`: generates N rewrites and selects the most lexically diverged (bigram Jaccard distance) with a length-drift guard
-- Stronger model hygiene: prefer local open-weight models and avoid any known-watermarked vendor, not just the suspected origin
-- Residual-risk reporting now distinguishes short/highly predictable text (lower risk) from long, high-entropy prose (higher risk)
-- Docs updated in `SKILL.md`, `removal-matrix.md`, and `vendor-notes.md`; tests cover new prompts, divergence scoring, and candidate selection
-
-### [v0.3.0](https://github.com/guillaumemeyer/watermarks-remover/releases/tag/v0.3.0) — optional SynthID pixel scoring
-
-- Optional pixel-domain SynthID scorer via an external [`aloshdenny/reverse-SynthID`](https://github.com/aloshdenny/reverse-SynthID) checkout (`score_synthid.py`); surfaced in `inspect_image.py` / `clean_image.py` with `REVERSE_SYNTHID_DIR` or `--synthid-dir`
-- `setup_synthid.sh` bootstrap (sc
+- New `--candidates N`: generates N rewrites and selects the most lexically diverged (bigram Jaccard distance) with a length-drift gu

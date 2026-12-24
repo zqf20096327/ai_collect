@@ -36,15 +36,17 @@ No account. No proxy server. No extra AI calls. No telemetry. Pure MIT.
 
 We tested `tkr` head-to-head against both bare commands (`raw`) and `rtk` on real tasks and real command output:
 
-| 16 real coding tasks (Gemini API) | Total API Tokens | Cut-off Outputs | Repeated Calls | Accuracy |
-| :--- | ---: | ---: | ---: | ---: |
-| `raw` (no tool) | 332,179 (baseline) | 14 | 5 | 36/43 |
-| `rtk 1.3.0` | 385,186 (16.0% worse) | 12 | 14 | 35/43 |
-| **`tkr`** | **176,106 (47.0% saved)** | **0** | **1** | **38/43** |
+<!-- BEGIN:TKR_README_AGENT_EVAL -->
+| 10 real coding tasks (Gemini API) | Total API Tokens | Output Cut | Cut-off Outputs | Repeated Calls | Accuracy |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `raw` (no tool) | 177,885 (baseline) | 0.0% | 13 | 1 | 23/25 |
+| `rtk` | 307,229 (72.7% worse) | 13.3% | 11 | 3 | 22/25 |
+| **`tkr`** | **111,592 (37.3% saved)** | **87.3%** | **0** | **1** | **22/25** |
 
-- **54.3% fewer total API tokens than `rtk`** on the same 16 tasks, with zero cut-off outputs. [See the full trace (`reports/agent_eval.md`)](./reports/agent_eval.md).
+- **63.7% fewer total API tokens than `rtk`** on the same 10 tasks, with **87.3% raw output cut** and 0 cut-off outputs. [See full `REPORT.md`](./REPORT.md) · [full agent trace (`reports/agent_eval.md`)](./reports/agent_eval.md).
+<!-- END:TKR_README_AGENT_EVAL -->
 - **Latest head-to-head (`rtk 1.4.0` vs `tkr 1.7.0`, 36 identical commands):** `tkr` cut **77.9%** vs `rtk` **36.2%** (**65.3% smaller output**) and kept **52/55 facts** vs `rtk` **49/55**. [Read the report](./reports/agents/GEMINI_HELIUM_TEST.md) or [inspect the raw log](./reports/agents/GEMINI_HELIUM_LOG.md).
-- **78-command benchmark across 13 suites:** **91.5%** combined output cut vs **6.1%** for `rtk 1.3.0`. [Open `REPORT.md`](./REPORT.md) or [jump to the full table](#full-benchmark-and-switching-from-rtk).
+- **Full command-output report:** [Open `REPORT.md`](./REPORT.md) or [jump to the full table](#full-benchmark-and-switching-from-rtk).
 
 ---
 
@@ -97,6 +99,10 @@ Restart your agent. When it runs commands like `cargo test`, `git log`, `gh api`
 | **Claude Code** | `--claude` | `CLAUDE.md` + auto-rewrite hook |
 | **Cursor** | `--cursor` | `tokrim.mdc` + `beforeShellExecution` hook |
 | **OpenAI Codex CLI** | `--codex` | `AGENTS.md` + `PreToolUse` hook (run `/hooks` once in Codex) |
+| **Gemini CLI** | `--gemini-cli` | `GEMINI.md` + `BeforeTool` hook (`~/.gemini/settings.json`) |
+| **GitHub Copilot CLI** | `--copilot` | `copilot-instructions.md` + `preToolUse` hook (`~/.copilot/hooks/tokrim.json`) |
+| **OpenClaw** | `--openclaw` | `AGENTS.md` + native plugin (`~/.openclaw/extensions/tokrim`) |
+| **Cline CLI** | `--cline` | `AGENTS.md` + `PreToolUse` hint hook (`~/.cline/hooks/PreToolUse`) + MCP |
 | **OpenCode** | `--opencode` | `AGENTS.md` + native TS plugin |
 | **Pi** | `--pi` | `~/.pi/agent/AGENTS.md` + native TS extension (`/reload` in Pi) |
 | **Windsurf** | `--windsurf` | `~/.codeium/windsurf/memories/global_rules.md` |
@@ -113,8 +119,10 @@ tkr init --code-mode         # add rules for smaller, batched reads
 tkr init --exclude-rtk       # tell rtk to skip tools that tkr already handles
 tkr init --upgrade-existing  # refresh only the agents you already configured
 tkr init --remove            # cleanly remove tkr rules
-tkr doctor                   # check PATH, hooks, and agent setup
-tkr update                   # upgrade tkr and refresh saved rules
+tkr completions --install    # turn on Tab completion (bash, zsh, fish, PowerShell)
+tkr doctor                   # check PATH, hooks, completions, and agent setup
+tkr doctor --fix             # repair stale rules, rtk exclusions, and completions
+tkr update                   # upgrade tkr and refresh saved rules and completions
 ```
 
 </details>
@@ -127,7 +135,7 @@ Using **Claude Desktop**, **Zed**, **Cline**, or **Windsurf** (clients without `
 tkr mcp init      # auto-detects and configures hook-less MCP clients (Claude Desktop, Zed, Cline, Windsurf)
 ```
 
-`tkr mcp` is a zero-dependency stdio JSON-RPC 2.0 server exposing 3 read-only tools: `run_compact` (allowlist-only, no shell), `recall_raw` (confined to `.raw` spill dir), and `stats`. Hook-capable agents (Claude Code, Codex, Cursor, OpenCode, Pi, Antigravity) are skipped by default because `tkr init` hooks have zero schema token overhead.
+`tkr mcp` is a small built-in local server with 3 read-only tools: `run_compact` (allowlisted commands only, no shell), `recall_raw` (reads only from `.raw` backup files), and `stats`. Agents that already support hooks (Claude Code, Codex, Cursor, OpenCode, Pi, Antigravity) are skipped by default because hooks do not add extra tool text to every message.
 
 ```bash
 tkr mcp init --dry-run            # preview config changes
@@ -169,6 +177,26 @@ tsc: 40 error(s) [TS2345 x40]
 
 ---
 
+## Try it on your own repo first
+
+Not sure if `tkr` will help your codebase? Run `tkr audit` inside any project before changing your agent setup:
+
+```bash
+tkr audit                  # fast read-only check (git, ls, find, rg)
+tkr audit --checks         # add static linters/typecheckers (cargo check, ruff, mypy, go vet, tsc, eslint, oxlint, biome)
+tkr audit --with-tests     # add test suites (runs repo code; may write caches like target/)
+tkr audit --online         # add read-only remote/daemon tools (gh, docker, kubectl)
+tkr audit --sample         # also show a before/after snippet of the biggest saver
+tkr audit --share                # print a Markdown table you can paste anywhere
+tkr audit --share --out audit.md # save the Markdown report to a file
+tkr audit --file build.log # score a saved log, JSON, or HTML file without running commands
+tkr audit -- cargo test    # test-drive any single command side-by-side
+```
+
+It prints raw bytes vs `tkr` bytes, estimated tokens (`bytes / 4`), rough cost savings per 100 passes (use `--rate sonnet`, etc.), a short note on what stayed intact, and any tools it skipped or detected. Default mode does not write `.raw` files, create caches, or touch your `tkr stats` history.
+
+---
+
 ## See your own savings
 
 Run `tkr stats` anytime to see real numbers from your own machine:
@@ -199,30 +227,33 @@ tkr stats --card --svg --rate sonnet --out tokrim-card.svg
 
 *Note on methodology:* **Command output cut** measures how much text `tkr` removes before your agent reads it. **Total API tokens saved** measures the real end-to-end bill across a full chat, including your prompts, replies, and tool definitions that no CLI tool controls.
 
+<!-- BEGIN:TKR_README_BENCH_TABLE -->
 <details>
-<summary>Full 78-command benchmark table (91.5% combined cut vs 6.1% <code>rtk 1.3.0</code>)</summary>
+<summary>Full 83-command benchmark table (90.6% combined cut vs 4.5% <code>rtk</code>)</summary>
 
-| Tool | Commands | Raw Size | `rtk 1.3.0` Cut | **`tkr` Cut** | Report |
+| Tool | Commands | Raw Size | `rtk` Cut | **`tkr` Cut** | Report |
 | :--- | ---: | ---: | ---: | ---: | :--- |
-| **GitHub (`gh`)** | 10 | 292 KB | 3.3% | **83.1%** | [reports/gh.md](./reports/gh.md) |
-| **Web (`curl` & `wget`)** | 7 | 2,159 KB | 0.0% | **94.9%** | [reports/curl_wget.md](./reports/curl_wget.md) |
-| **Kubernetes (`kubectl`)** | 8 | 179 KB | 0.7% | **79.7%** | [reports/kubectl.md](./reports/kubectl.md) |
-| **GitLab (`glab`)** | 7 | 67 KB | 5.1% | **43.3%** | [reports/glab.md](./reports/glab.md) |
-| **Docker (`docker`)** | 7 | 15 KB | 3.3% | **53.4%** | [reports/docker.md](./reports/docker.md) |
-| **Git (`git`)** | 6 | 478 KB | 33.9% | **94.4%** | [reports/git.md](./reports/git.md) |
-| **Python (`pytest`)** | 4 | 1 KB | 53.8% | **93.1%** | [reports/pytest.md](./reports/pytest.md) |
-| **Rust (`cargo`)** | 4 | 43 KB | 24.6% | **94.1%** | [reports/cargo.md](./reports/cargo.md) |
-| **JS/TS Tests (`bun`, `node`)** | 4 | 5 KB | 33.9% | **65.9%** | [reports/jstest.md](./reports/jstest.md) |
-| **JS/TS Checks (`tsc`, `eslint`, `biome`, `prettier`)** | 4 | 34 KB | -0.2% | **92.6%** | [reports/jsdiag.md](./reports/jsdiag.md) |
-| **JS/TS Runners & Bundlers (`npm`, `npx`, `pnpm`, `yarn`, `vite`, `esbuild`, `next`)** | 5 | 3 KB | 1.2% | **51.9%** | [reports/jspkg.md](./reports/jspkg.md) |
-| **Go (`go test`, `go vet`, `go build`)** | 5 | 4 KB | 76.6% | **80.7%** | [reports/go.md](./reports/go.md) |
-| **Python Lint & Env (`ruff`, `mypy`, `pip`, `uv`)** | 5 | 8 KB | 50.0% | **69.0%** | [reports/pytool.md](./reports/pytool.md) |
-| **C/C++ Build & Test (`ninja`, `ctest`)** | 2 | 3 KB | 91.0% | **95.9%** | [reports/cpp.md](./reports/cpp.md) |
-| **Combined** | **78** | **3,293 KB** | **6.1%** | **91.5%** | [REPORT.md](./REPORT.md) |
+| **`gh`** | 10 | 285 KB | 3.3% | **84.0%** | [reports/gh.md](./reports/gh.md) |
+| **`curl_wget`** | 7 | 2,151 KB | 0.0% | **95.1%** | [reports/curl_wget.md](./reports/curl_wget.md) |
+| **`kubectl`** | 8 | 175 KB | 0.7% | **79.7%** | [reports/kubectl.md](./reports/kubectl.md) |
+| **`glab`** | 7 | 54 KB | 6.2% | **24.7%** | [reports/glab.md](./reports/glab.md) |
+| **`docker`** | 7 | 15 KB | 4.0% | **70.9%** | [reports/docker.md](./reports/docker.md) |
+| **`git`** | 6 | 238 KB | 29.2% | **82.8%** | [reports/git.md](./reports/git.md) |
+| **`pytest`** | 4 | 1 KB | 53.7% | **93.2%** | [reports/pytest.md](./reports/pytest.md) |
+| **`cargo`** | 4 | 84 KB | 20.0% | **95.1%** | [reports/cargo.md](./reports/cargo.md) |
+| **`jstest`** | 4 | 5 KB | 33.9% | **65.9%** | [reports/jstest.md](./reports/jstest.md) |
+| **`jsdiag`** | 4 | 34 KB | -0.2% | **92.6%** | [reports/jsdiag.md](./reports/jsdiag.md) |
+| **`jspkg`** | 5 | 3 KB | 1.2% | **51.9%** | [reports/jspkg.md](./reports/jspkg.md) |
+| **`go`** | 5 | 4 KB | 76.6% | **80.7%** | [reports/go.md](./reports/go.md) |
+| **`pytool`** | 5 | 8 KB | 50.0% | **69.0%** | [reports/pytool.md](./reports/pytool.md) |
+| **`cpp`** | 2 | 3 KB | 91.0% | **95.9%** | [reports/cpp.md](./reports/cpp.md) |
+| **`fs`** | 5 | 34 KB | 78.3% | **83.5%** | [reports/fs.md](./reports/fs.md) |
+| **Combined** | **83** | **3,094 KB** | **4.5%** | **90.6%** | [REPORT.md](./REPORT.md) |
 
-Every report records the exact `tkr`/`rtk` version measured. Latest release: **`v1.9.0`**. You can reproduce these numbers with [`scripts/bench/run.py`](./scripts/bench/run.py) or run your own agent comparison with [`.agents/skills/agent-benchmark/SKILL.md`](./.agents/skills/agent-benchmark/SKILL.md) (see [`reports/agents/`](./reports/agents/README.md)).
+Every report records the exact `tkr`/`rtk` version measured. You can reproduce these numbers with `make bench` or run your own agent comparison with `make eval` (see [`.agents/skills/bench-sync/SKILL.md`](./.agents/skills/bench-sync/SKILL.md) and [`reports/agents/`](./reports/agents/README.md)).
 
 </details>
+<!-- END:TKR_README_BENCH_TABLE -->
 
 ---
 
@@ -234,9 +265,9 @@ You can run `tkr` automatically via `tkr init`, or put `tkr` in front of any com
 | :--- | :--- | :--- |
 | **GitHub & GitLab** | `gh`, `glab` | Bot comments, HTML badges, empty API fields, passing CI steps (keeps failing checks, links, and code blocks). |
 | **Web & APIs** | `curl`, `wget -O-` | Navbars, scripts, footers, and empty JSON fields (keeps main content as clean Markdown or valid JSON). |
-| **Git** | `status`, `log`, `diff`, `show`, `branch`, `stash` | Beginner hints, multi-line log stanzas, and giant lockfile diffs. |
+| **Git** | `status`, `log`, `diff`, `show`, `branch`, `stash` | Beginner hints, long multi-line commit blocks, and giant lockfile diffs. |
 | **Rust** | `cargo` (`test`, `build`, `check`, `clippy`, `doc`, `bench`, `fmt --check`) | Long compile lists and passing test noise (keeps suite counts, warnings, and failures). |
-| **JS & TypeScript** | `vitest`, `jest`, `playwright test`, `bun`, `bunx`, `node --test`, `tsc`, `eslint`, `oxlint`, `biome`, `prettier --check`, `oxfmt --check`, `npm`, `npx`, `pnpm`, `yarn`, `vite build`, `esbuild`, `next` | Passing tests, funding notices, repeated errors, and bundler asset dumps. |
+| **JS & TypeScript** | `vitest`, `jest`, `playwright test`, `bun`, `bunx`, `node --test`, `tsc`, `eslint`, `oxlint`, `biome`, `prettier --check`, `oxfmt --check`, `npm`, `npx`, `pnpm`, `yarn`, `vite build`, `esbuild`, `next` | Passing tests, funding notices, repeated errors, and long build output lists. |
 | **Python** | `pytest`, `ruff`, `mypy`, `pip`/`pip3`, `uv` | Passing tests, gutters, download bars, and repeated lint codes (keeps failures and captured `print()`). |
 | **Go** | `go` (`test`, `build`, `vet`, `doc`), `golangci-lint` | Verbose passing logs and no-test packages (keeps `FAIL` logs and exact `file:line:col`). |
 | **Infra & Cloud** | `terraform`/`tofu`, `aws`, `gcloud`, `az` | `Refreshing state...` lines, unchanged attributes, and empty cloud JSON fields. |
@@ -281,7 +312,7 @@ Prefix a command with `TOKRIM_BYPASS=1` or run the bare command directly.
 <details>
 <summary>SSH, Devcontainers, and Remote Agents</summary>
 
-- **SSH / Remote Linux:** install `tkr` on the remote host, then run `tkr init --yes --hook`. Hooks store the full binary path so they work even with minimal non-interactive `PATH`.
+- **SSH / Remote Linux:** install `tkr` on the remote host, then run `tkr init --yes --hook`. Hooks save the full path to `tkr` so they work even with a minimal shell `PATH`.
 - **Antigravity Remote Control:** works out of the box because commands still run locally.
 - **Antigravity Remote Agents (`agy --remote-agent`):** add this to **Project Settings > Environment > Setup script** or `.agents/environment.json`:
   ```json

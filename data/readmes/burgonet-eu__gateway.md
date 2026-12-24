@@ -28,7 +28,7 @@ cloud based LLM providers or self-hosted models via that single entrypoint, it c
 - 🤖 **Provider Management**: Configure multiple LLM providers (OpenAI, Claude, DeepSeek, Ollama, etc.)
 - ⏱️ **Rate Limiting**: Built-in rate limiting with configurable thresholds
 - 🖥️ **Embedded Web UI**: Built-in admin interface for configuration and monitoring
-- 🔒 **PII Protection**: Detect personal data with [piiserver](https://github.com/burgonet-eu/piiserver), then block the request, or replace the data by placeholders and restore it in the response
+- 🔒 **PII Protection**: Detect personal data on your servers, without any other service, then block the request, send it to a model on your servers instead of the cloud, or replace the data by placeholders and restore it in the response
 - 👤 **Single Sign-On**: Admin, auditor and user roles from your identity provider (OpenID Connect)
 - 📈 **Prometheus Metrics**: Built-in Prometheus endpoint for monitoring and alerting
 - 🔐 **Trusted Header Authentication**: Support for authentication via trusted HTTP headers
@@ -42,7 +42,7 @@ Need another feature? Don't hesitate to [send an email](mailto:sebastien.campion
 
 ## Documentation 
 
-The complete documentation is available at [https://burgonet.eu/](https://burgonet.eu/)
+The complete documentation is available at [https://burgonet-eu.github.io/gateway/](https://burgonet-eu.github.io/gateway/)
 
 ## Quickstart 
 
@@ -82,7 +82,9 @@ models:
     parser: "openai"
     disabled_groups: "mammals, birds"
     blacklist_words: "confidential, mycorp"
-    pii_protection_url: "http://127.0.0.1:8001/check-pii-base64"
+    anonymization:              # of the personal data
+      types:
+        CREDITCARDNUMBER: block
     quotas:
       - max_tokens:
           minute: 500
@@ -103,7 +105,7 @@ See the [configuration](docs/configuration.md) and the [admin API](docs/api-refe
 Here is an example of a curl request to the gateway:
 
 ```bash
-curl -X POST http://localhost:6191/echo/chat/completions \
+curl -X POST http://localhost:6191/echo \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -114,11 +116,13 @@ curl -X POST http://localhost:6191/echo/chat/completions \
 
 
 
-PII detection is provided by [piiserver](https://github.com/burgonet-eu/piiserver):
+The Docker image contains what is needed to detect personal data. With the program alone, download it (370 MB):
 
 ```bash
-docker run -p 8001:8000 ghcr.io/burgonet-eu/piiserver
+./download-pii.sh pii      # then set pii_detection.directory in conf.yml
 ```
+
+See [PII protection](https://burgonet-eu.github.io/gateway/pii-protection/).
 
 ### Unified API
 
@@ -139,6 +143,14 @@ for chunk in stream:
 
 Streaming is supported on this API and on the locations of the models.
 
+## Cloud and company integrations
+
+The gateway works with models in Azure, on your own servers or both, and with the accounts and groups of Entra ID, Keycloak or any OpenID Connect provider.
+
+Extensions for **Microsoft Azure** and **Amazon Web Services** are available for pilot projects, with a commercial license and support: the models of Azure OpenAI and Amazon Bedrock without any key to store, with the identity of the machine. See [docs/integrations.md](docs/integrations.md).
+
+**Do you have a project?** Write to Sébastien Campion, [sebastien.campion@foss4.eu](mailto:sebastien.campion@foss4.eu).
+
 ## Development
 
 ```bash
@@ -148,8 +160,9 @@ BURGONET_MODE=dev cargo run -- -c conf.yml      # with a test token: your_token_
 
 ## License
 
-This project is provided under the Commons Clause License Condition v1.0 (see [LICENSE](LICENSE) file for details) and follows the [Fair-code](https://faircode.io) principles.
-The license allows free non-production use. For commercial use or production deployments, please contact the author to discuss licensing options.
+Burgonet Gateway is free software, under the [GNU Affero General Public License](LICENSE), version 3 or later. You can use it in production, for free. If you modify it, you must offer the source code of your version to its users, including those who only use it through a network.
+
+A commercial license, without these obligations, and [extensions](docs/extensions.md) for the clouds are available from the author. See [CONTRIBUTING.md](CONTRIBUTING.md) before you send a change.
 
 ## Author  
 

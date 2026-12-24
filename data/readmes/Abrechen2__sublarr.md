@@ -18,7 +18,7 @@
 
 ---
 
-**[Quick Start](#-quick-start)** · **[Is it for you?](#-is-sublarr-for-you)** · **[Configuration](#️-configuration)** · **[Limitations](#️-known-limitations)** · **[Integrations](#-integrations)** · **[Website](https://sublarr.de)** · **[Docs](https://sublarr.de/docs/)**
+**[Subtitle Studio](docs/SUBTITLE-STUDIO.md)** · **[Quick Start](#-quick-start)** · **[Is it for you?](#-is-sublarr-for-you)** · **[Configuration](#️-configuration)** · **[Limitations](#️-known-limitations)** · **[Integrations](#-integrations)** · **[Website](https://sublarr.de)** · **[Docs](https://sublarr.de/docs/)**
 
 **Community:** [Discord](https://discord.gg/WjatsKzHXz) · [Reddit r/Sublarr](https://www.reddit.com/r/Sublarr/) · [GitHub Issues](https://github.com/Abrechen2/sublarr/issues)
 
@@ -41,6 +41,25 @@ What sets it apart:
 </p>
 
 ---
+
+## New in 2.0 · Subtitle Studio
+
+Start with an episode, an existing subtitle file or a blank track. In **Settings → Subtitles → Subtitle Studio**, enable the workspace and open **Studio** in the sidebar.
+
+1. Choose an audio track and let Whisper draft the dialogue, or open an SRT or ASS file. The Eco profile helps on smaller servers.
+2. Translate the track, compare the two languages and listen to a scene while adjusting the timing on the waveform.
+3. Export a copy. Use ASS to keep styled signs and dialogue on screen together, or SRT for plain text.
+
+[Walk through your first Studio project](docs/SUBTITLE-STUDIO.md)
+
+**Find missed translations.** Select a finding to jump directly to a scene. In this example, the English sentence at 08:12 slipped through translation. You can also check an entire season for similar issues without changing the files.
+
+[![Subtitle Studio flags an English line in German subtitles at 08:12](docs/studio-analysis.png)](docs/SUBTITLE-STUDIO.md)
+
+### More in 2.0
+
+- **AI access via MCP** — go to **Settings → System → AI access via MCP** to download the server and grant each client its own permission. Start with Read. A client with Request repairs can propose a restore, and you approve each file replacement in Sublarr. Studio is optional.
+- **Translation output** — under **Settings → Translation → Output format**, keep the actual source format or choose SRT or ASS. Preview ASS styles before saving. SRT drops ASS positions and effects.
 
 ## 🚀 Quick Start
 
@@ -104,13 +123,18 @@ More: [Scope and limitations](https://sublarr.de/docs/getting-started/scope-and-
 - OCR for PGS/VobSub tracks (Tesseract), Whisper transcription when no text subtitle exists, embedded-stream removal without re-encoding
 - [Subtitle health](https://sublarr.de/docs/user-guide/subtitle-health/) checks and [subtitle repair](https://sublarr.de/docs/user-guide/subtitle-repair/)
 
+### 🎬 Subtitle Studio
+- Optional workspace: draft tracks with Whisper, translate, retime on the waveform and style ASS dialogue on the video
+- Find untranslated lines, missing dialogue and speech gaps, for one scene or a whole season
+- Exports are new ASS or SRT copies beside the video — see the [Studio guide](docs/SUBTITLE-STUDIO.md)
+
 ### 🖥️ Wanted & automation
 - Wanted scanner, event-driven by default (webhooks, manual triggers, file watcher), with an optional periodic fallback
 - Upgrade system that replaces low-quality subtitles when a better one appears; batch search with live progress
 - [Scheduler admin](https://sublarr.de/docs/user-guide/settings/scheduler/) under *Settings → System → Scheduler* (run now, pause, resume, edit trigger)
 
 ### 🌐 Translation
-Off by default. Turn it on in *Settings → Translation* and configure a backend: Ollama, DeepL, LibreTranslate, any OpenAI-compatible endpoint, Google Cloud Translation, Claude, Gemini, DeepSeek, Mistral, ChatGPT, Azure Translator or MyMemory. The result depends on the translation backend and model you choose — use at your own risk. See [Translation](https://sublarr.de/docs/user-guide/translation-llm/).
+Off by default. Turn it on in *Settings → Translation* and configure a backend: Ollama, DeepL, LibreTranslate, any OpenAI-compatible endpoint, Google Cloud Translation, Claude, Gemini, DeepSeek, Mistral, ChatGPT, Azure Translator or MyMemory. The result depends on the translation backend and model you choose — use at your own risk. Choose whether translations keep the source format or are written as SRT or ASS with your own styles. See [Translation](https://sublarr.de/docs/user-guide/translation-llm/).
 
 ---
 
@@ -126,6 +150,7 @@ Off by default. Turn it on in *Settings → Translation* and configure a backend
 |---|---|
 | **Dashboard** | Customizable widget grid — status, queue, recent activity, automation status |
 | **Library** | Series and movies with subtitle progress and bulk actions |
+| **Studio** | Create, translate and check subtitles next to the video (enable it in Settings) |
 | **Wanted** | Missing subtitles with one-click search, failure reasons and retry countdown |
 | **Activity** | Tabs for live queue, history and blacklist (`/queue` and `/history` redirect here) |
 | **Statistics** | Provider success rates, language distribution, quality trends |
@@ -173,6 +198,7 @@ Full reference: [Environment variables](https://sublarr.de/docs/getting-started/
 
 - **Sonarr & Radarr** — add the connection in *Settings → Connections*, then in Sonarr/Radarr add a webhook (*Settings → Connect → Webhook*) to `http://sublarr:5765/api/v1/webhook/sonarr` (or `/radarr`) for *On Import* and *On Upgrade*.
 - **Jellyfin / Emby / Plex / Kodi / Shoko** — add the server in *Settings → Connections*; Sublarr triggers a rescan after each subtitle download. Shoko additionally supplies authoritative AniDB IDs and absolute episode numbers.
+- **AI clients (MCP)** — grant each client its own read, review or repair-request access under *Settings → System → AI access via MCP*; you approve every file change.
 - **Standalone** — point Sublarr at your media folders; new video files are added to the wanted list.
 - **Remote *arr hosts** — when paths differ between hosts, set a [path mapping](https://sublarr.de/docs/user-guide/path-mapping/) in *Settings → Connections*.
 
@@ -199,7 +225,7 @@ Keep backups of your subtitle files before enabling automation.
 
 CI runs on every push to `master`.
 
-- **Blocks the build:** `ruff check` + `ruff format --check`, `pip-audit -r requirements.txt` (no ignored advisories), `bandit` at HIGH severity / HIGH confidence ([`backend/.bandit`](backend/.bandit)), `npm audit --omit=dev --audit-level=high`, custom lint gates (`is_safe_path()` argument order, UI-first config, no `routes` imports in `services`), backend and frontend test suites.
+- **Blocks the build:** `ruff check` + `ruff format --check`, `pip-audit -r requirements.txt` (one ignored advisory with no upstream fix: Pillow `ImageMath`, which Sublarr does not use), `bandit` at HIGH severity / HIGH confidence ([`backend/.bandit`](backend/.bandit)), `npm audit --omit=dev --audit-level=high`, custom lint gates (`is_safe_path()` argument order, UI-first config, no `routes` imports in `services`), backend and frontend test suites.
 - **Reported in the CI job log, non-blocking:** Semgrep, Trivy, bandit findings below the gate, `npm audit` over dev dependencies. Nothing is uploaded to GitHub code scanning.
 
 Report vulnerabilities as described in [SECURITY.md](SECURITY.md).

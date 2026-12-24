@@ -25,7 +25,7 @@ READI is a pip-installable engine that slots into data and ML pipelines: find pe
 
 ### 1. Detect — find PII and PHI in text and tables
 
-40+ identifier types across six locales (US, UK, IT, GR, JP + international) — SSN, IBAN, ICD-9/10/11, DEA numbers, credit cards, VIN, SWIFT and more — combined with pluggable NER extractors (Hugging Face transformers, spaCy, Stanza, Microsoft Presidio) and relation-extraction filtering for messy clinical text.
+40+ identifier types across six locales (US, UK, IT, GR, JP + international) — SSN, IBAN, ICD-9/10/11, DEA numbers, credit cards, VIN, SWIFT and more — combined with pluggable NER extractors (Hugging Face transformers, spaCy, Microsoft Presidio) and relation-extraction filtering for messy clinical text.
 
 ```python
 from risk_assessment.readi.analyzer import READIAnalyzer
@@ -36,7 +36,8 @@ entities = analyzer.detect("John Doe can be reached at john.doe@example.com")
 
 ### 2. Mitigate — mask text, anonymize tables
 
-For free text, a policy-driven masking framework (redaction, tagging, hashing, format-preserving):
+For free text, a policy-driven masking framework (redaction, tagging, hashing,
+format-preserving, and reversible pseudonymization):
 
 ```python
 from risk_assessment.masking import cleanse_dataframe_field
@@ -44,6 +45,43 @@ from risk_assessment.masking.actions import format_preserving_redact, tagging_fa
 
 policy = {"Email": tagging_factory(), "CreditCardNumber": format_preserving_redact}
 cleaned = cleanse_dataframe_field(df, "notes", "./nlp_reports/", transformations=policy)
+```
+
+For screenshots, scans, and DICOM, the optional `image` and `dicom` extras add
+OCR-backed pixel redaction and PS3.15-style header scrubbing. See
+[Image redaction](docs/api/image.md) and [DICOM redaction](docs/api/dicom.md).
+
+For large corpora, `risk_assessment.masking.partition` provides a
+substrate-agnostic contract with ordering, per-partition error handling,
+report aggregation, and pickle-safe worker jobs. See
+[Partitioned masking](docs/api/partition.md).
+
+When authorized re-identification is required, use the encrypted vault. The
+vault key is read from `READI_VAULT_KEY`; access requires an explicit
+authorizer and writes a JSONL audit trail.
+
+```python
+from risk_assessment.masking import (
+    EncryptedFileVault,
+    JsonlAccessLog,
+    ReidentificationService,
+    pseudonymize_factory,
+)
+
+vault = EncryptedFileVault("./vault.json")
+policy = {"Email": pseudonymize_factory(vault)}
+
+
+def authorizer(actor: str, purpose: str, pseudonym: str) -> bool:
+    # Replace with a check against your authenticated identity/role context.
+    return actor == "privacy-officer" and purpose == "data-correction"
+
+
+service = ReidentificationService(
+    vault=vault,
+    authorizer=authorizer,
+    access_log=JsonlAccessLog("./vault-access.jsonl"),
+)
 ```
 
 For tabular data, lattice-based anonymization with formal privacy constraints (k-anonymity, l-diversity, t-closeness) via Mondrian, OLA and FLASH:
@@ -73,13 +111,14 @@ Or with [uv](https://docs.astral.sh/uv/) (10–100x faster): `uv pip install rea
 
 | Optional extra | What it adds |
 |-------|-------------|
-| `stanza` | [Stanza](https://stanfordnlp.github.io/stanza/) NLP extractors. The Python package is Apache 2.0; Stanza can optionally connect to the [Stanford CoreNLP](https://stanfordnlp.github.io/CoreNLP/) Java server, which is GPL-licensed. READI does not use that server bridge, but be aware of the GPL implications if you enable it separately. |
 | `rest` | FastAPI server for the REST API below |
 | `presidio` | Microsoft Presidio analyzer integration |
+| `image` | OCR-backed image redaction (RapidOCR, ONNX Runtime, Pillow) |
+| `dicom` | DICOM header and burned-in pixel redaction (pydicom); combine with `image` for OCR |
 | `dp` | Differential-privacy statistics via diffprivlib (IBM Research) |
 | `dev` | Development tools (pytest, ruff, ty, …) |
 
-Combine freely: `pip install "readi-privacy[stanza,rest]"`.
+Combine freely: `pip install "readi-privacy[presidio,rest]"`.
 
 ---
 

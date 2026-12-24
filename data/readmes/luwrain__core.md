@@ -1,7 +1,8 @@
+[English](README.md) | [Русский](README.ru.md) | [中文](README.zh-CN.md)
+
 # LUWRAIN Core
 
 LUWRAIN Core is the kernel-level foundation of LUWRAIN, an accessibility-first, cross-platform environment for blind and visually impaired people.
-
 LUWRAIN is written in Java and helps developers build applications that are accessible by design.
 This repository contains the shared core, including the area model and the harness infrastructure that turns accessible applications into a native environment for AI.
 
@@ -57,7 +58,6 @@ This loop lets the model do real work inside the environment, read the result an
 ## Tools as actions over the environment
 
 Each tool consists of a specification and an executor.
-
 The specification tells the model what the tool does and which parameters it accepts.
 The executor performs the real action over an area.
 For example, a text-insertion tool receives a line number, a position and the text, then creates and applies a change to the editable content.
@@ -79,13 +79,11 @@ An ordinary editor only needs to provide an ```AreaAiOperations``` implementatio
 ## Threading and safety
 
 The architecture deliberately separates slow model work from fast interface operations.
-
 Model requests run in a background thread through ```Luwrain.executeBkg```.
 This prevents the interface from freezing while waiting for a response.
 
 All area operations run on the UI thread through ```Luwrain.runUiSafely```.
 This matches the strict threading model of LUWRAIN Core: areas cannot be read or modified from arbitrary threads.
-
 Tools such as ```EditAreaAiOperations``` follow the same rule.
 They wrap an action in a task, send it to the UI thread and wait for completion.
 Errors are caught, logged and returned to the model as an exception message.
@@ -96,6 +94,6 @@ This approach keeps the environment consistent while allowing the model to work 
 
 LUWRAIN was designed accessibility-first for blind users.
 LUWRAIN Core keeps that foundation and uses it directly as a harness.
-
 The more areas provide their own tools, the wider the model's capabilities become.
 In LUWRAIN, an accessible application is already an AI-controllable application.
+

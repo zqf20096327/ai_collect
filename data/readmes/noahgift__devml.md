@@ -1,4 +1,3 @@
-[![Codacy Badge](https://api.codacy.com/project/badge/Grade/3e382eedf6424c1282aab4dd13e54c26)](https://www.codacy.com/app/noahgift/devml?utm_source=github.com&utm_medium=referral&utm_content=noahgift/devml&utm_campaign=badger)
 [![CircleCI](https://circleci.com/gh/noahgift/devml.svg?style=svg)](https://circleci.com/gh/noahgift/devml)
 
 # devml
@@ -13,8 +12,6 @@ Key functions:
 
 
 ## Pragmatic AI Labs
-![alt text](https://paiml.com/images/logo_with_slogan_white_background.png)
-
 You can continue learning about these topics by:
 
 *   Buying a copy of [Pragmatic AI: An Introduction to Cloud-Based Machine Learning](https://amzn.to/2LFLVEg)

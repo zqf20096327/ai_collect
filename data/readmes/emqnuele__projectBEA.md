@@ -5,7 +5,7 @@
 <h1 align="center">ProjectBEA</h1>
 
 <p align="center">
-  An always-on AI persona engine for Discord, Telegram, Twitch and Minecraft.<br />
+  An always-on AI persona engine for Discord, Telegram, Twitch, YouTube and Minecraft.<br />
   One loop reads all of them and keeps one memory.
 </p>
 
@@ -19,7 +19,7 @@
 <p align="center">
   <a href="https://github.com/emqnuele/projectBEA/actions/workflows/ci.yml"><img src="https://github.com/emqnuele/projectBEA/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="#run-it-in-docker"><img src="https://img.shields.io/badge/docker-compose%20up-2496ED?logo=docker&logoColor=white" alt="Docker" /></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%20%7C%203.12-blue" alt="Python" /></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue" alt="Python" /></a>
   <a href="pyproject.toml"><img src="https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Femqnuele%2FprojectBEA%2Fmain%2Fpyproject.toml&query=%24.project.version&label=version&color=blue" alt="Version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/emqnuele/projectBEA" alt="License" /></a>
 </p>
@@ -34,7 +34,7 @@ ProjectBEA runs one character, Bea by default, as a long-lived process. It does
 not wait for a request: it takes in what happens on every surface, decides what
 to do, and acts.
 
-- **Input.** Twitch chat, Discord text and voice, Telegram, Minecraft events,
+- **Input.** Twitch and YouTube chat, Discord text and voice, Telegram, Minecraft events,
   donations and notes from the dashboard all become *perceptions* on one bus.
 - **Attention.** Each perception gets a priority. The model reads them as one
   batch and decides which deserve an answer, a tool call or nothing.
@@ -47,8 +47,8 @@ to do, and acts.
 
 ## Quick start
 
-The installer gets `uv` if it is missing, installs the dependencies, builds the
-dashboard and runs the setup wizard.
+One command, and she opens in your browser. Nothing has to be installed first:
+no git, no Node.js, no Python. **Never used a terminal? [Start here](docs/start.md).**
 
 **macOS / Linux**
 
@@ -62,13 +62,13 @@ curl -LsSf https://raw.githubusercontent.com/emqnuele/projectBEA/main/install.sh
 irm https://raw.githubusercontent.com/emqnuele/projectBEA/main/install.ps1 | iex
 ```
 
-The wizard asks what the install is for: a companion, a friend on Discord, a
-Minecraft player or a streamer. The default, **Companion**, is the dashboard and
-her voice with one API key: no OBS, Discord bot or Minecraft server. Abilities
-and the voice can be switched on and off later.
+The page asks for the language, your name and what she should think with, and
+then you are talking. From then on her icon opens her. Discord, Minecraft,
+streaming and everything else are switched on later, from **Abilities**.
 
-In a cloned repository, `uv run bea --setup` (or `make setup`) runs the same
-wizard. Every `make` target is one `uv run` command, so Make is optional.
+Rather the terminal? Put `BEA_SETUP=terminal` before `bash`, or run
+`uv run bea --setup` (`make setup`) in a clone: that wizard walks through every
+choice. Every `make` target is one `uv run` command, so Make is optional.
 
 > [!NOTE]
 > A model key from OpenRouter, OpenAI, Groq, Google AI Studio or Anthropic is
@@ -92,12 +92,13 @@ into your edits the way git merges a branch: you keep the character you wrote
 and still get the changes to the engine's own instructions. Where both touched
 the same lines, yours stays and the incoming version is written beside it.
 
-The dashboard's Maintenance screen does the same, shows when there is a new
-version, and shows the two versions side by side when a file needs your call.
+The dashboard does the same: **Update** appears at the top when there is
+one, and the Maintenance screen shows the two versions side by side when a file
+needs your call. It works without `git` installed.
 
-Updating in place is the only thing here that needs `git` installed. Without it
-she runs exactly the same, and `uv run bea --doctor` tells you what you are
-missing.
+In Docker the command is `make docker-update`, on the machine that runs her. It
+does the same, rebuilds the image while she keeps running, and goes back to the
+previous version by itself if the new one does not start.
 
 **[What it does, and what it refuses to do →](docs/updating.md)**
 
@@ -155,7 +156,7 @@ ordinary packets. The server sees a normal player. Nothing is needed server-side
 
 ## Talk to her
 
-`uv run bea --web`, open **Companion**, and she is there.
+Click her icon, or run `uv run bea --web`, and she is there.
 
 - **See her.** Her model or her pictures beside the conversation, with her
   current expression and a moving mouth. OBS is not needed.
@@ -171,6 +172,33 @@ What you say here is part of the same context and memory as the call and the
 game.
 
 **[How the screen works →](docs/web/frontend.md#the-companion-screen)**
+
+---
+
+## Her voice and her ears
+
+<p align="center">
+  <img src="docs/images/voice-studio.jpg" width="680" alt="The voice studio: a line to say, its waveform, a mood, and two takes from different engines to compare" />
+</p>
+
+Ten voice engines and ten transcribers, all set from the dashboard. Three of each
+run on your own processor, with no GPU and no key.
+
+- **Hear it before you save it.** The studio plays her with the settings on the
+  page. Takes stay in a list, so two voices can be compared and either one put
+  back.
+- **Make a voice nobody else has.** Blend two Kokoro or Supertonic voices, change
+  speed and pitch, add effects, and teach her how names are pronounced.
+- **A voice for each language.** Italian on one engine, Japanese on another; she
+  changes when she changes language.
+- **Names come out right.** Give her the names of your people and games and they
+  are not turned into the nearest ordinary word.
+- **A backup for both.** When an online engine fails, the line is still said and
+  the sentence still heard.
+- **Fit to this PC.** One click times every local engine on your machine and
+  recommends the pair to use.
+
+**[Voices →](docs/modules/tts.md)** · **[Ears →](docs/modules/stt.md)** · **[Languages →](docs/languages.md)**
 
 ---
 
@@ -274,7 +302,10 @@ she cannot enable one herself.
 | **[Discord](docs/skills/discord.md)** | Voice calls and text channels, through a Node.js bot it runs itself |
 | **[Telegram](docs/skills/telegram.md)** | Private chats and groups, polled in-process |
 | **[Twitch](docs/skills/twitch.md)** | Chat read anonymously, no token needed |
+| **[YouTube](docs/skills/youtube.md)** | The live chat of your stream, super chats and members, no key needed |
 | **[Minecraft](docs/skills/minecraft.md)** | A player on a vanilla server: she works on objectives, reads game chat, remembers players |
+| **[Screen](docs/skills/screen.md)** | She sees your screen while you play or work, and comments on it. Off by default |
+| **[Director](docs/skills/director.md)** | Runs the stream: OBS scenes, Twitch polls and predictions, clips of the big moments |
 | **[Donations](docs/skills/donations.md)** | A webhook whose events bypass cooldowns |
 | **[Stream Plan](docs/skills/plan.md)** | Today's objectives, set by the owner; she works through them and ticks them off |
 | **[Memory](docs/skills/memory.md)** | Diary entries and recall, over one SQLite file |
@@ -310,8 +341,7 @@ https://github.com/user-attachments/assets/00991f61-5eed-48cc-aefb-f2f6460120d7
 
 `⌘K` opens the command palette from anywhere.
 
-The dashboard is behind a sign-in: one owner account, created on the first
-visit. The server binds to `127.0.0.1` unless `--host` says otherwise; see
+Her icon signs you in, and a password can be added in Settings. The server binds to `127.0.0.1` unless `--host` says otherwise; see
 [Putting her online](docs/security/online.md) before exposing it.
 
 On stream, the avatar and a text bubble are driven over the OBS WebSocket or a
@@ -327,7 +357,7 @@ Every surface pushes onto one bus, the attention gate assigns priorities, and
 one loop reasons over each batch and acts through tools.
 
 ```
-  discord · telegram · twitch · minecraft · donations · the dashboard
+  discord · telegram · twitch · youtube · minecraft · donations · the dashboard
                           │  perceptions
                           ▼
                   ┌───────────────┐
@@ -373,8 +403,8 @@ Each component sits behind an abstract interface, in
 | Component | Interface | Implementations |
 |---|---|---|
 | **LLM** | `LLMClient` (tool-aware) | OpenRouter, OpenAI, Groq, Google AI Studio, Claude, any OpenAI- or Anthropic-compatible endpoint, local models (Ollama / LM Studio) |
-| **TTS** | `TTSInterface` | EdgeTTS (free, online), Kokoro (local ONNX, English), Orpheus (API), any OpenAI-compatible server |
-| **STT** | `STTInterface` | Local Whisper (faster-whisper, MLX on Apple Silicon), OpenRouter, Groq, any OpenAI-compatible server |
+| **TTS** | `TTSInterface` | Local: Supertonic (one voice in 8 languages), Kokoro, Piper. Online: EdgeTTS (free), ElevenLabs, Cartesia, Deepgram, Gemini, Orpheus, any OpenAI-compatible server |
+| **STT** | `STTInterface` | Local: Parakeet, SenseVoice, Whisper (faster-whisper, MLX on Apple Silicon). Online: OpenRouter, Groq, OpenAI, Deepgram, ElevenLabs Scribe, Mistral Voxtral, any OpenAI-compatible server |
 | **Avatar** | `AvatarInterface` | Images (OBS), 3D model (VRM), VTube Studio |
 | **Caption** | `CaptionInterface` | OBS text source, browser source, off |
 | **OBS** | `OBSInterface` | OBS WebSocket |
@@ -402,7 +432,13 @@ or local and cloud models can be mixed.
 
 Memory embeddings are always local. The default voice (EdgeTTS) and the default
 transcriber (OpenRouter) are online services: to keep everything on your
-machine, also choose Kokoro (English only) and local Whisper.
+machine, also choose Supertonic, Kokoro or Piper for her voice, and Parakeet,
+SenseVoice or local Whisper for her ears.
+
+With a local voice, local ears and her memory she holds about 260 MB of RAM after a
+few turns (Kokoro and Parakeet, on Linux). The models are laid out for your processor
+once and read off the disk after, so their pages go back to whatever needs the room
+([how](docs/performance.md#the-whole-app)).
 
 **[Local setup →](docs/setup.md#7c-local-models-optional)**
 
@@ -437,15 +473,18 @@ BEA_UID=$(id -u) BEA_GID=$(id -g) docker compose up -d
 ```
 
 **What runs in a container:** the dashboard, her memory, Discord (voice
-included, since it travels over the network), Telegram, Twitch and Minecraft.
+included, since it travels over the network), Telegram, Twitch, YouTube and Minecraft.
 
 **Her voice:** press **Hear her here** on the Companion screen and it plays in
 your browser.
 
 **What does not:** her speaking out of your computer's speakers. That needs a
-real audio device. On Linux, uncomment the `devices:` block in
-`docker-compose.yml`. On macOS and Windows, Docker Desktop cannot pass an audio
+real audio device. On Linux, add `/dev/snd` in a
+[`docker-compose.override.yml`](docs/updating.md#your-own-docker-setup). On macOS and Windows, Docker Desktop cannot pass an audio
 device through at all, so if you are streaming with OBS, run her natively.
+
+**Updating:** `make docker-update`, or `./tools/docker-update.sh` without `make`. It
+keeps the prompts you edited, your settings and her memory. **[How →](docs/updating.md#in-docker)**
 
 The compose file publishes the dashboard to `127.0.0.1:8000`, never to
 `0.0.0.0`. OBS lives on the host, so point `obs_host` at `host.docker.internal`.
@@ -460,7 +499,7 @@ and publishes nothing else. **[Putting her online →](docs/security/online.md)*
 `uv run bea --setup` covers all of this. Here it is by hand.
 
 **Prerequisites:** [uv](https://docs.astral.sh/uv/) (it installs Python for
-you), Node.js (20.19+ or 22.12+ for the dashboard, 22.12+ for the Discord bot), OBS Studio with the
+you), Node.js 22.12+ if you want your own (she downloads one when she needs it), OBS Studio with the
 WebSocket server enabled if you are streaming (*Tools -> WebSocket Server
 Settings*), and a virtual audio cable such as
 [VB-Audio Cable](https://vb-audio.com/Cable/) if you want her voice on a
@@ -468,12 +507,12 @@ separate track.
 
 ```bash
 uv sync                    # or: make install
-uv run bea --install-node  # or: make node   (the dashboard and the discord bot)
+uv run bea --install-node  # or: make node   (the dashboard, and the discord bot when it is on)
 uv run bea --setup         # or: make setup  (writes config.json and .env for you)
 ```
 
-The Discord bot is a separate Node program: with the skill on and the bot not
-installed, she never comes online.
+The Discord bot is a separate Node program, installed the first time Discord is
+turned on.
 
 Or by hand, copy `.env.example` to `.env`:
 
@@ -526,7 +565,8 @@ lists everything CI runs.
 > breaks, run `uv run bea --doctor` (or `make doctor`) — or open **Maintenance** in the dashboard
 > and press the button. It runs its checks in the order the pieces depend on
 > each other, stopping at the first thing that would stop her, each failure carrying
-> the exact command that fixes it.
+> the exact command that fixes it. Run it before you go live too: it tells you whether your
+> Twitch, YouTube and Telegram tokens still work.
 
 **[Setup guide →](docs/setup.md)** · **[Configuration →](docs/configuration.md)**
 
@@ -538,6 +578,7 @@ lists everything CI runs.
 |---|---|
 | **A new LLM provider** | One row in `src/modules/llm/providers.py` if it speaks Responses, Chat Completions or Anthropic Messages, plus its config fields, CLI flags and wizard entry |
 | **A new TTS engine** | Implement `TTSInterface`, add its row and builder ([how](docs/languages.md#adding-an-engine)) and its CLI choice |
+| **A new transcriber** | Implement `STTInterface`, add its row in `src/modules/STT/providers.py` and its builder in `factory.py` |
 | **A new skill** | Extend `Skill`, add it to `SKILL_CLASSES` in `src/core/brain.py` |
 | **A new text platform** | Extend `PlatformSkill`; the roster, person cards and attention priorities come with it |
 
@@ -554,6 +595,7 @@ same source.
 | | |
 |---|---|
 | [Architecture](docs/architecture.md) | System design, data flow, the event system |
+| [Start here](docs/start.md) | Installing her and talking to her, for somebody who has never opened a terminal |
 | [Setup & Install](docs/setup.md) | Installation, OBS setup, audio routing |
 | [Configuration](docs/configuration.md) | Every config field, CLI arg and `.env` var |
 | [Command line](docs/cli.md) | `bea config`, `bea skills`, `bea chat`, `bea logs`...: everything the dashboard does, from a terminal |
@@ -562,7 +604,7 @@ same source.
 | [Updating](docs/updating.md) | How an update keeps the prompts you edited |
 | [Skills Overview](docs/skills/overview.md) | The `Skill` API, the registry, every tool |
 | [Modules](docs/modules/llm.md) | [LLM](docs/modules/llm.md) · [TTS](docs/modules/tts.md) · [STT](docs/modules/stt.md) · [Avatar](docs/modules/avatar.md) · [OBS](docs/modules/obs.md) |
-| [Skills](docs/skills/overview.md) | [Memory](docs/skills/memory.md) · [Social](docs/skills/social.md) · [Dream](docs/skills/dream.md) · [Plan](docs/skills/plan.md) · [Discord](docs/skills/discord.md) · [Telegram](docs/skills/telegram.md) · [Twitch](docs/skills/twitch.md) · [Minecraft](docs/skills/minecraft.md) · [Donations](docs/skills/donations.md) · [Monologue](docs/skills/monologue.md) · [Speak](docs/skills/speak.md) · [Web](docs/skills/web.md) |
+| [Skills](docs/skills/overview.md) | [Memory](docs/skills/memory.md) · [Social](docs/skills/social.md) · [Dream](docs/skills/dream.md) · [Plan](docs/skills/plan.md) · [Discord](docs/skills/discord.md) · [Telegram](docs/skills/telegram.md) · [Twitch](docs/skills/twitch.md) · [YouTube](docs/skills/youtube.md) · [Screen](docs/skills/screen.md) · [Director](docs/skills/director.md) · [Minecraft](docs/skills/minecraft.md) · [Donations](docs/skills/donations.md) · [Monologue](docs/skills/monologue.md) · [Speak](docs/skills/speak.md) · [Web](docs/skills/web.md) |
 | [Web](docs/web/api.md) | [API reference](docs/web/api.md) · [Frontend](docs/web/frontend.md) |
 | [Contributing](docs/contributing.md) | Where to start, the invariants, tests, pull requests |
 | [Security](SECURITY.md) | What is in scope, and how to report it privately; [online](docs/security/online.md), [threat model](docs/security/threat-model.md) |

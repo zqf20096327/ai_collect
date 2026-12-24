@@ -27,7 +27,7 @@
 ## Lesson 4: AutoML Computer Vision
 
 * [Lecture:  AutoML](https://github.com/noahgift/edge-computer-vision/blob/master/computer_vision_lecture4.ipynb)
-* [Ludwig example](https://uber.github.io/ludwig/examples/)
+* [Ludwig example](https://ludwig.ai/latest/examples/)
 * [AutoML Tutorial GCP](https://cloud.google.com/vision/automl/docs/tutorial)
 
 ## Lesson 5: Running Computer Vision ML models on the Edge

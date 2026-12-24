@@ -84,7 +84,7 @@ Seedance 2.0 is strongest at multimodal video generation. It handles text, image
 | Total Prompts | **2801** |
 | Categories | **11** |
 | Preview Videos | **1692** |
-| Last Updated | **2026-12-23T03:17:09.699Z** |
+| Last Updated | **2026-12-24T03:18:26.929Z** |
 
 ## 🏷️ Browse by Category
 

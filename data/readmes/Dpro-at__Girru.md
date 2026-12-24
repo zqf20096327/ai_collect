@@ -18,7 +18,7 @@
 
 <p>
   <img src="docs/images/readme/os-android.svg" alt="" width="38" height="22"> Android · Coming soon &nbsp;&nbsp;
-  <img src="docs/images/readme/os-apple.svg" alt="" width="18" height="22"> iPhone · Coming soon
+  <a href="https://apps.apple.com/app/id6847621573"><img src="docs/images/readme/os-apple.svg" alt="" width="18" height="22"> iPhone · App Store</a>
 </p>
 
 ### 🌐 People, AI agents, and computers working together.
@@ -54,11 +54,11 @@ Girru is an open-source workspace that brings your AI agents, projects, tools, a
   <img src="docs/images/readme/slack.png" alt="Slack" title="Slack" width="26" height="26"> &nbsp;&nbsp;
   <img src="docs/images/readme/email.svg" alt="Email" title="Email" width="26" height="26"> &nbsp;&nbsp;
   <img src="docs/images/readme/web-chat.svg" alt="Web chat" title="Web chat" width="26" height="26"> &nbsp;&nbsp;
-  <img src="docs/images/readme/mobile.svg" alt="Mobile companion — roadmap" title="Mobile companion — roadmap" width="26" height="26"> &nbsp;&nbsp;
+  <a href="https://apps.apple.com/app/id6847621573"><img src="docs/images/readme/mobile.svg" alt="iPhone companion — App Store" title="iPhone companion — App Store" width="26" height="26"></a> &nbsp;&nbsp;
   <img src="docs/images/readme/smartwatch.svg" alt="Smartwatch companion — roadmap" title="Smartwatch companion — roadmap" width="26" height="26">
 </p>
 
-*Mobile and smartwatch companions are on the roadmap.*
+*The iPhone app is on the [App Store](https://apps.apple.com/app/id6847621573). Android and smartwatch companions are on the roadmap.*
 
 **Formerly known as Agent Player.**
 
@@ -343,17 +343,19 @@ Thank you to everyone who helps build Girru, from code to translations.
 <!-- contributors:start -->
 <p>
 <a href="https://github.com/9mtm" title="9mtm"><img src="https://avatars.githubusercontent.com/u/45152485?v=4&s=80" width="40" height="40" alt="9mtm"></a>
-<a href="https://github.com/JOEASHE" title="JOEASHE"><img src="https://avatars.githubusercontent.com/u/104248671?v=4&s=80" width="40" height="40" alt="JOEASHE"></a>
+<a href="https://github.com/tamdt131005" title="tamdt131005"><img src="https://avatars.githubusercontent.com/u/191247190?v=4&s=80" width="40" height="40" alt="tamdt131005"></a>
 <a href="https://github.com/shahemtiaj" title="shahemtiaj"><img src="https://avatars.githubusercontent.com/u/92231750?v=4&s=80" width="40" height="40" alt="shahemtiaj"></a>
+<a href="https://github.com/khoipn21" title="khoipn21"><img src="https://avatars.githubusercontent.com/u/129938185?v=4&s=80" width="40" height="40" alt="khoipn21"></a>
+<a href="https://github.com/JOEASHE" title="JOEASHE"><img src="https://avatars.githubusercontent.com/u/104248671?v=4&s=80" width="40" height="40" alt="JOEASHE"></a>
 <a href="https://github.com/assemsabry" title="assemsabry"><img src="https://avatars.githubusercontent.com/u/102242727?v=4&s=80" width="40" height="40" alt="assemsabry"></a>
 <a href="https://github.com/baejungsim591" title="baejungsim591"><img src="https://avatars.githubusercontent.com/u/319909504?v=4&s=80" width="40" height="40" alt="baejungsim591"></a>
-<a href="https://github.com/khoipn21" title="khoipn21"><img src="https://avatars.githubusercontent.com/u/129938185?v=4&s=80" width="40" height="40" alt="khoipn21"></a>
 <a href="https://github.com/samarthputhraya" title="samarthputhraya"><img src="https://avatars.githubusercontent.com/u/260435819?v=4&s=80" width="40" height="40" alt="samarthputhraya"></a>
 <a href="https://github.com/mahdi-taghi" title="mahdi-taghi"><img src="https://avatars.githubusercontent.com/u/106886609?v=4&s=80" width="40" height="40" alt="mahdi-taghi"></a>
 <a href="https://github.com/ardaemirokutan" title="ardaemirokutan"><img src="https://avatars.githubusercontent.com/u/81677791?v=4&s=80" width="40" height="40" alt="ardaemirokutan"></a>
 <a href="https://github.com/afzalsag" title="afzalsag"><img src="https://avatars.githubusercontent.com/u/361239032?v=4&s=80" width="40" height="40" alt="afzalsag"></a>
 <a href="https://github.com/Kiddo4993" title="Kiddo4993"><img src="https://avatars.githubusercontent.com/u/233211146?v=4&s=80" width="40" height="40" alt="Kiddo4993"></a>
 <a href="https://github.com/Goldloli" title="Goldloli"><img src="https://avatars.githubusercontent.com/u/39011904?v=4&s=80" width="40" height="40" alt="Goldloli"></a>
+<a href="https://github.com/jssrom" title="jssrom"><img src="https://avatars.githubusercontent.com/u/154643061?v=4&s=80" width="40" height="40" alt="jssrom"></a>
 <a href="https://github.com/lucaszevan" title="lucaszevan"><img src="https://avatars.githubusercontent.com/u/225019668?v=4&s=80" width="40" height="40" alt="lucaszevan"></a>
 <a href="https://github.com/moamen-ui" title="moamen-ui"><img src="https://avatars.githubusercontent.com/u/23304602?v=4&s=80" width="40" height="40" alt="moamen-ui"></a>
 <a href="https://github.com/RealThanhNguyxn" title="RealThanhNguyxn"><img src="https://avatars.githubusercontent.com/u/274720769?v=4&s=80" width="40" height="40" alt="RealThanhNguyxn"></a>

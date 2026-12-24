@@ -20,7 +20,7 @@
 - **装好就全部就绪**：发完那句话，它会一次性做完——查登录、建看板、设定时、跑第一轮，然后给你一条汇报，你不用再说别的。
 - **默认定时**：安装时它会自己设好每 2 小时跑一次（用平台的定时任务），只在有新的高价值、快截止或待你处理时提醒你；想改就说「改成 4 小时一次」「停掉」。
 - 放进一个专门的 **Space / 项目**，记录和设置都留在里面。
-- 不用先填设置：开局它先查 Google，没登录就直接弹接管让你登录，然后**给你建一个羊毛看板**（统计、A–H 分栏、待你处理、搜索），之后每跑一轮刷新；想改范围随时说一句，比如「只要 AI 和 VPS」。
+- 不用先填设置：开局它先查 Google，没登录就直接弹接管让你登录，然后**给你建一个羊毛看板**（统计、分栏、待你处理、搜索），之后每跑一轮刷新；想改范围随时说一句，比如「只要 AI 和 VPS」。
 - 自动领取需要登录时，它会请你**接管浏览器**，你自己输密码；登录之后一直保留在云电脑里。
 - 第一次在云电脑登录 Google，Google 会让你在手机上点一个数字确认——**它会直接把数字告诉你**，你在手机上点同样的数字就行。
 - 建议用一个专门薅羊毛的账号，不要在云电脑里登录主力邮箱、银行或交易所账号。
@@ -30,7 +30,7 @@
 
 ## 不会卡住：「🙋 待你处理」清单
 
-注册表单它会自己填（姓名邮箱用你 Google 的，生日、性别、职业、公司、用途等按成年人自动生成一套合理资料并固定复用；手机号第一次问你一次，之后复用；地址按 IP 所在城市取一个公共地点）；要**邮箱验证码**的，它会直接去你的 Gmail 取码填上。要登录、付款、绑卡、充值、实名认证、短信验证码、人机验证、连接钱包、签名授权的，AI 不替你做，也**不会停下来等你**：放进「🙋 待你处理」清单，接着领下一条。整批跑完按原因分组给你，要登录的你接管一次全部登好，说「继续领」就行。
+注册表单它会自己填（姓名邮箱用你 Google 的，生日、性别、职业、公司、用途等按成年人自动生成一套合理资料并固定复用；手机号第一次问你一次，之后复用；地址按 IP 所在城市取一个公共地点）；要**邮箱验证码**的，它会直接去你的 Gmail 取码填上。**人机验证**（勾选、图片、文字、滑块、拼图题）它自己解，试 3 次还不过才交给你。要登录、付款、绑卡、充值、实名认证、短信验证码、连接钱包、签名授权的，AI 不替你做，也**不会停下来等你**：放进「🙋 待你处理」清单，接着领下一条。整批跑完按原因分组给你，要登录的你接管一次全部登好，说「继续领」就行。
 
 一人一份，不注册小号，不绕过网站的机器人检测。详见 [`claiming.md`](skills/deal-hunter/references/claiming.md)。
 
@@ -66,8 +66,9 @@ skills/deal-hunter/
   references/sources.md     各类别去哪找、怎么搜
   references/claiming.md    各平台浏览器怎么登录、领取流程、待你处理
   scripts/dashboard.html    看板模板（ledger.py dashboard 生成单文件 HTML 看板）
-  scripts/ledger.py         本地账本：去重、过期归档、领取记录、待你处理清单、A–H 日报（--lang zh|en，只用 Python 标准库）
-  scripts/feeds.py          读任意 RSS / Atom 源
+  scripts/ledger.py         本地账本：去重、过期归档、领取记录、待你处理清单、试用扣费提醒、提醒去重（alerts）、A–H 日报（--lang zh|en，只用 Python 标准库）
+  scripts/feeds.py          读任意 RSS / Atom 源（--grep 关键词过滤）
+tests/                      脚本的冒烟测试：python3 -m unittest discover tests
 .claude-plugin/             Claude Code 插件市场配置
 ```
 
@@ -131,7 +132,7 @@ Local agents claim through your own browser (Claude in Chrome and similar extens
 
 ### What's inside
 
-`PROMPT.md` has the paste-in prompt in Chinese and English. `skills/deal-hunter/` holds `SKILL.md` (bilingual workflow), `references/sources.md` (where to look), `references/claiming.md` (sign-in per platform, claim flow, waiting list), `scripts/dashboard.html` (board template for `ledger.py dashboard`), `scripts/ledger.py` (local ledger, de-dupe, auto-archive, claim log, waiting-for-you list, A–H digest with `--lang zh|en`; Python stdlib only) and `scripts/feeds.py` (RSS/Atom reader).
+`PROMPT.md` has the paste-in prompt in Chinese and English. `skills/deal-hunter/` holds `SKILL.md` (bilingual workflow), `references/sources.md` (where to look), `references/claiming.md` (sign-in per platform, claim flow, waiting list), `scripts/dashboard.html` (board template for `ledger.py dashboard`), `scripts/ledger.py` (local ledger, de-dupe, auto-archive, claim log, waiting-for-you list, trial-billing reminders, once-only alerts (`alerts`), A–H digest with `--lang zh|en`; Python stdlib only) and `scripts/feeds.py` (RSS/Atom reader). `tests/` has stdlib smoke tests: `python3 -m unittest discover tests`.
 
 ### Data sources
 

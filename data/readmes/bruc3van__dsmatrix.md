@@ -5,9 +5,19 @@
 **基于 DeepSeek Harness（`dsh`）的开源企业级桌面客户端与私有化管理平台。**  
 面向组织提供统一身份认证、模型与远程 MCP 服务端代理、周期额度管控、企业知识库、场景包分发（Skill / 插件 / 工具策略）、离线 Python 运行时、三员分立治理、内网更新托管与下载门户，以及防篡改链式审计；在无企业配置的设备上，同一安装包可直接作为个人桌面端运行。
 
-[适用组织与场景](#适用组织与典型场景) · [企业部署与 AI 辅助安装](#企业部署与接入) · [下载安装与个人使用](#下载安装与个人使用) · [前提条件与已知限制](#前提条件与已知限制) · [文档与支持](#文档与支持)
+[社区交流群](#社区交流群) · [适用组织与场景](#适用组织与典型场景) · [企业部署与 AI 辅助安装](#企业部署与接入) · [下载安装与个人使用](#下载安装与个人使用) · [前提条件与已知限制](#前提条件与已知限制) · [文档与支持](#文档与支持)
 
 ![DSMatrix 企业管理控制台概览](docs/images/console-overview.png)
+
+---
+
+## 社区交流群
+
+微信扫码加入 **DSMatrix（DS矩阵）交流群**，交流企业私有化部署、场景包配置、办公 IM 联动与使用反馈：
+
+<img src="docs/images/wechat-group-qr.jpg" alt="DSMatrix 微信交流群" width="220" />
+
+> 二维码 7 天内有效（12 月 31 日前）；如已过期，请提交 [GitHub Issue](https://github.com/bruc3van/dsmatrix/issues) 或发送邮件至 [brucevan@foxmail.com](mailto:brucevan@foxmail.com) 获取最新入群二维码。
 
 ---
 
@@ -17,10 +27,10 @@ DSMatrix 面向对数据安全、成本可控与全员落地有明确要求的�
 
 | 组织诉求 | DSMatrix 对应方案 |
 |---|---|
-| **已认可 Harness 提效，要求私有化部署与数据不出内网**<br>单位已验证 WorkBuddy、DeepSeek Harness 等工具的办公与研发提效价值，需要将业务提示词、技能库、调用明细与审计日志留存在自有服务器与数据库中 | 全栈以 Apache-2.0 协议开源并支持纯内网私有化部署；管理服务端离线打包 74 个 MIT / Apache-2.0 开源 Skill，支持内网托管桌面安装包、Python 运行时与插件源，运行链路无需访问外部 SaaS。 |
+| **已认可 Harness 提效，要求私有化部署与数据不出内网**<br>单位已验证 WorkBuddy、DeepSeek Harness 等工具的办公与研发提效价值，需要将业务提示词、技能库、调用明细与审计日志留存在自有服务器与数据库中 | 核心全栈以 [DSMatrix 开源许可证](LICENSE)（[中文版](LICENSE.zh.md)，基于 Apache-2.0 附加商业条款）开源并支持纯内网私有化部署；管理服务端离线打包 74 个 MIT / Apache-2.0 开源 Skill，支持内网托管桌面安装包、Python 运行时与插件源，运行链路无需访问外部 SaaS。 |
 | **需要面向普通岗位推广，降低逐机配置成本**<br>为非技术员工逐台安装配置 Node.js、Python、办公依赖与 API Key 实施成本高，员工自行搜索下载第三方工具存在安全隐患 | 全员统一分发单一安装包（内置固定版本官方 `@deepseek-ai/dsh` 运行时，Windows x64 / macOS arm64 离线内置签名 `Python 3.12.16` 及办公库），支持企业品牌白标与内网强制升级；员工登录组织账号即进入对应岗位的「企业工作台」。 |
 | **担心普通岗位越权操作或 Agent 失控**<br>向非技术岗位下发 Agent 时，需防范误执行命令行、内网扫描、高危脚本或凭据泄露 | 通过场景包按全员、部门与个人叠加配置岗位工具权限（如「办公安全」禁用终端命令、「严格管控」同时拦截代码执行），结合真实上游密钥不出服务端、单人并发设备限制、静默超时退出与防篡改链式审计日志实现集中管控。 |
-| **需要控制总体拥有成本，替代按人头高价订阅产品**<br>WorkBuddy 等商业产品按账号收费成本较高，员工自行充值报销难以核算且离职后密钥难以回收 | 全部功能开源免费，单位仅按实际算力消耗统一采购上游或私有模型；通过服务端模型/MCP 代理签发单设备密钥，配合四级周期额度（超限可自动降级至高性价比模型）与 UTF-8 CSV 财务对账导出控制预算。 |
+| **需要控制总体拥有成本，替代按人头高价订阅产品**<br>WorkBuddy 等商业产品按账号收费成本较高，员工自行充值报销难以核算且离职后密钥难以回收 | 个人模式及单一组织保留 DSMatrix 品牌标识的私有化部署免费不限人数，单位仅按实际算力消耗统一采购上游或私有模型；通过服务端模型/MCP 代理签发单设备密钥，配合四级周期额度（超限可自动降级至高性价比模型）与 UTF-8 CSV 财务对账导出控制预算。 |
 
 ---
 
@@ -270,16 +280,14 @@ docker compose up -d --build
   不会。企业模式使用独立目录 `~/.dsmatrix/enterprise/dsh`，与个人目录 `~/.dsmatrix/dsh` 及官方 `~/.dsh` 隔离。在组织允许切回个人模式时，原有个人会话与插件保持原样。
 - **如何参与项目贡献？**  
   项目鼓励通过提交 [GitHub Issue](https://github.com/bruc3van/dsmatrix/issues) 参与贡献，包括缺陷报告、功能建议、私有化部署问题与真实岗位使用场景反馈，由维护者统一设计并实现；详见 [参与贡献](CONTRIBUTING.md)。
-- **如何咨询付费支持？**  
-  项目全部功能均按 Apache-2.0 开源。如需私有化部署协助、升级与故障响应、身份源/网关对接或定制集成等付费支持服务，请发送邮件至 [brucevan@foxmail.com](mailto:brucevan@foxmail.com) 联系（具体价格与响应时限以实际约定为准）。
+- **如何咨询商业授权与付费支持？**  
+  DSMatrix 采用 [DSMatrix 开源许可证](LICENSE)（[中文版](LICENSE.zh.md)，基于 Apache-2.0 附加商业条款）：个人模式与单一组织保留 DSMatrix 品牌标识的内部私有化部署免费且不限人数。如需品牌/Logo/徽标白标替换授权、多租户或 OEM 授权、按需商业模块，或私有化部署协助、升级与故障响应等付费支持服务，请发送邮件至 [brucevan@foxmail.com](mailto:brucevan@foxmail.com) 联系（具体范围、价格与响应时限以实际约定为准）。
 
 ### 交流群与联系
 
-欢迎微信扫码加入 **DSMatrix（DS矩阵）交流群**，交流企业私有化部署、场景包配置、办公 IM 联动与使用反馈：
-
-<img src="docs/images/wechat-group-qr.jpg" alt="DSMatrix 微信交流群" width="240" />
-
-> 微信群二维码 7 天内有效（12 月 24 日前）；如已过期，欢迎提交 Issue 或发送邮件至 [brucevan@foxmail.com](mailto:brucevan@foxmail.com) 获取最新入群二维码。
+- 微信交流群：见文首 [社区交流群](#社区交流群) 二维码。
+- 问题反馈与建议：提交 [GitHub Issue](https://github.com/bruc3van/dsmatrix/issues)。
+- 邮件联系：[brucevan@foxmail.com](mailto:brucevan@foxmail.com)。
 
 ### 相关项目与许可证
 
@@ -287,4 +295,4 @@ docker compose up -d --build
 - [DSH Market Pro](https://github.com/bruc3van/dsh-market-pro)：随客户端内置的插件、Skill 与精选 MCP 市场。
 - [awesome-dsh-plugin-pro](https://github.com/bruc3van/awesome-dsh-plugin-pro)：个人模式预置插件索引的数据来源。
 
-本项目以 [Apache-2.0](LICENSE) 许可证开源。本许可证适用于本仓库维护的代码与素材；内置 `@deepseek-ai/dsh` 运行时及第三方组件遵循各自许可证，相关名称和标识归各自权利人所有。
+本项目以 [DSMatrix 开源许可证](LICENSE)（[中文版](LICENSE.zh.md)，基于 Apache-2.0 附加商业条款）开源。本许可证适用于本仓库维护的代码与素材；内置 `@deepseek-ai/dsh` 运行时及第三方组件遵循各自许可证，相关名称和标识归各自权利人所有。

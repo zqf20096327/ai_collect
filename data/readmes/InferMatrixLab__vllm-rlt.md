@@ -2,209 +2,139 @@
   <img src="docs/assets/vllm-rlt-logo.png" alt="vLLM-RLT" width="640">
 </h1>
 
-## All development has moved to [`vllm-rlt-plugin2`](https://github.com/InferMatrixLab/vllm-rlt/tree/vllm-rlt-plugin2)
-
-> [!IMPORTANT]
-> **Use `vllm-rlt-plugin2` for all new work and pull requests.**
-> The branch brings vLLM-RLT's loop-level scheduling into vLLM as a plugin.
-> It uses vLLM's serving stack and KV cache allocator to serve recurrent language
-> models. Its scheduler can batch requests at different loop depths when they are
-> ready to run the same block of layers.
+<p align="center"><strong>Loop-level continuous batching for recurrent language models.</strong></p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2608.09444"><img src="https://img.shields.io/badge/arXiv-2608.09444-b31b1b?style=flat-square&amp;logo=arxiv&amp;logoColor=white" alt="Paper: arXiv 2608.09444"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563eb?style=flat-square" alt="License: Apache 2.0"></a>
-  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.10%2B-3776ab?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python 3.10 or newer"></a>
-  <a href="#contributing"><img src="https://img.shields.io/badge/Contributions-welcome-0d9488?style=flat-square" alt="Contributions welcome"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2563eb?style=flat-square" alt="Apache 2.0"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776ab?style=flat-square" alt="Python 3.11–3.14"></a>
 </p>
 
 <p align="center">
-  <strong>Loop-level continuous batching for recurrent language models.</strong>
+  <a href="#getting-started">Getting Started</a> ·
+  <a href="#supported-models">Supported Models</a> ·
+  <a href="#performance">Performance</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#join-the-community">Community</a>
 </p>
-
-<p align="center">
-  <a href="docs/README.md"><b>Documentation</b></a> ·
-  <a href="#getting-started"><b>Getting Started</b></a> ·
-  <a href="#model-support"><b>Supported Models</b></a> ·
-  <a href="docs/developer-guide.md"><b>Developer Guide</b></a> ·
-  <a href="https://github.com/InferMatrixLab/vllm-rlt/releases"><b>Releases</b></a> ·
-  <a href="#join-the-community"><b>Community</b></a> ·
-  <a href="https://arxiv.org/abs/2608.09444"><b>CDB Paper</b></a>
-</p>
-
----
-
-<a id="whats-new-in-v020"></a>
-
-## Latest News
-
-- **2026/11 — [v0.2.0](https://github.com/InferMatrixLab/vllm-rlt/releases/tag/v0.2.0)**:
-  core runtime refactoring around Stage and Loop, wavefront chunked prefill
-  (WCPB), and experimental token-level decode pipelining. See the
-  [changelog](CHANGELOG.md) for model additions, migration notes, and validation scope.
-
----
 
 ## About
 
-**vllm-rlt** is a standalone inference and serving engine for **recurrent
-language models**. It schedules individual recurrent loops, allowing requests
-at different depths to share a batch instead of waiting for an entire cohort
-to finish. Its engine organization is inspired by vLLM, but it runs independently
-and does not require vLLM to be installed.
+vLLM-RLT is a vLLM plugin for serving language models that repeat a block of
+layers within a token forward. Requests can be ready at different depths,
+finish after different numbers of passes, or be processing different chunks
+of a prompt. Scheduling at loop granularity gives the GPU more
+compatible work to batch across those requests.
 
-<a id="highlights"></a>
-<a id="how-it-works"></a>
+### How RLT Works
 
-### One runtime, pipelined work
+Continuous Depth Batching (CDB) lets requests at different loop depths share
+a batch. RLT dispatches one ready operation at a time. When the Core layout
+is compatible, one dispatch can advance several requests through a shared
+layer block. Each request retains its own depth, intermediate state, and
+KV entries.
 
-- **Stage/Loop architecture.** A stage owns deployment and resources; a loop
-  is a stage-local execution and scheduling unit. Scheduler selects work and
-  applies results; Executor submits execution. Prefill and decode share this
-  runtime structure.
-- **WCPB prefill.** Wavefront chunked prefill exposes loop boundaries so prompt
-  chunks can advance at different recurrent depths. Compatible non-speculative
-  prefill and decode work can share a batch.
-- **Decode pipeline.** Experimental token-level self-speculation advances
-  different tokens at different loop depths while retaining hidden states.
-  Asynchronous execution separates device progress from CPU output delivery.
+<p align="center">
+  <a href="docs/assets/continuous-depth-batching.svg">
+    <img src="docs/assets/continuous-depth-batching.svg" alt="Token-level and RLT operation-level scheduling. The green outline groups two C1 spans with one C0 span for a mixed-depth Core batch." width="960">
+  </a>
+</p>
+
+The green outline marks one eligible Core batch, with R1 and R2 at C1
+and R3 at C0. P is Prelude, C0–C2 are Core passes indexed from zero, and O
+is Coda. The illustration shows relative request progress.
+[Scheduling policy](docs/scheduling-policy.md)
+
+### Architecture
+
+vLLM's EngineCore coordinates the RLT scheduler and the GPU executor.
+The scheduler plans loop operations and commits results, using vLLM for
+physical KV allocation. On the GPU, RLT's worker, runner, and model
+adapters execute the planned spans.
+
+<p align="center">
+  <a href="docs/assets/rlt-architecture.svg">
+    <img src="docs/assets/rlt-architecture.svg" alt="The vLLM-RLT plugin within vLLM. Blue shows RLT components, and gray shows the vLLM entry points and runtime infrastructure." width="960">
+  </a>
+</p>
+
+[Full runtime architecture](docs/architecture.md#runtime-architecture)
+
+## Key Features
+
+- **[Native vLLM Integration](docs/architecture.md#vllm-plugin-integration)** reuses
+  vLLM serving, execution infrastructure, model loading, operators, and KV allocation.
+- **[Loop-Level Continuous Batching](docs/scheduling-policy.md#loop-level-continuous-batching)**
+  admits ready spans between loop operations, so requests can advance independently.
+- **[Operation-Aware Scheduling](docs/scheduling-policy.md#operation-selection)**
+  selects among Prelude, Core, and Coda using readiness, batch capacity, and dispatch age.
+- **[Mixed-Depth Batching](docs/model-runner.md#mixed-depth-batching)** combines
+  compatible Core rows across depths, including eligible prefill and decode work.
+- **[Adaptive Computation](docs/model-recipes.md#adaptive-computation)** supports
+  fixed depth, a request-level decode depth, and learned per-token exit.
+- **[Optimized GPU Execution](docs/model-runner.md#gpu-execution-paths)** covers
+  asynchronous execution, loop CUDA Graphs, packed Core, and Inkling self-speculation.
+
+## Supported Models
+
+| Checkpoint | Platforms | Loop behavior |
+| --- | --- | --- |
+| Inkling-2 Mini (Fixed Loop) | [CUDA SM10x](docs/model-recipes.md#inkling-2-mini-fixed-loop) | Three loops for prefill and decode. |
+| Inkling-2 Mini VarLoop | [CUDA SM10x](docs/model-recipes.md#inkling-2-mini-varloop) | Full-depth prefill and request-level decode depth. |
+| Ouro-1.4B | [CUDA](docs/model-recipes.md#ouro-14b) | Learned per-token exit with KV backfill. |
+| Nemotron-Labs-Dory1.0-4B | [CUDA](docs/model-recipes.md#nemotron-labs-dory10-4b) | Fixed configured depth (`per_loop` or `last_loop` KV); eager loop execution. |
+| Looped Qwen3.8-27B (v3.1) | [CUDA](docs/model-recipes.md#looped-qwen38-27b-v31) | Full-depth prefill and request-level decode depth (`1..T`, default `T=3`) with per-op `FULL_DECODE_ONLY` CUDA Graphs. |
+| ARLoop (0.6B / 1.2B) | [CUDA](docs/model-recipes.md#arloop-06b--12b) | Fixed configured depth (`loop_count`, 3 by default) with AttnRes routing and FULL-decode loop CUDA Graphs. |
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/rlt-loop-pipelines.png">
-    <img src="docs/assets/rlt-loop-pipelines.gif" alt="Conceptual Stage runtime: Scheduler and Executor coordinate WCPB prompt chunks and a separate experimental token-level decode pipeline" width="960">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/inference/inkling-inference.svg#static">
+    <img src="docs/assets/inference/inkling-inference.svg" alt="Inkling serves two prompt chunks and a decode step, first with per-pass KV and then with shared KV." width="960">
   </picture>
 </p>
 
-*Original conceptual animation, not a benchmark or a claim that every mode can
-be combined. [Static illustration](docs/assets/rlt-loop-pipelines.png) ·
-[Animation source](docs/assets/runtime/README.md) ·
-[Architecture](docs/unified_execution.md) ·
-[WCPB](docs/split-prefill-wavefront.md) ·
-[Decode pipeline](docs/async-speculative.md).*
+The animation follows two prompt chunks and one decode step in Inkling.
+[Model-specific execution notes](docs/model-recipes.md#inkling-loop-execution)
 
-Prefill and decode provide complementary pipelined execution paths, connected
-through separate PD stages and KV transfer in supported configurations. PD is
-currently **same-host CUDA** with supported Triton/FA4 paths; it is not a claim
-of universal multi-node or model support. Speculative steps are not included
-in mixed prefill/decode batches.
+## Performance
 
-<a id="features"></a>
-
-### Designed for recurrent inference
-
-- **Depth-aware paged KV cache:** LAST_EXITED and SHARED layouts, with optional
-  prefix reuse, incremental allocation, priorities and preemption.
-- **Adaptive computation:** fixed-depth inference or Ouro's trained early-exit
-  gate, with per-request loop bounds. Changing exit policy can change quality.
-- **Configurable execution:** Torch reference execution, GPU attention backends,
-  CUDA Graphs, and optional asynchronous/speculative paths. An optional native
-  CUDA SiLU-and-Mul operator accelerates the Ouro activation path, with a Torch
-  fallback; it is not a general model-speedup claim.
-- **Offline and online use:** Python API, CLI, and a streaming
-  OpenAI-compatible **completions** endpoint. This is not a chat-completions API.
-
-> [!IMPORTANT]
-> **v0.2.0 is a research/evaluation milestone.** Default execution is synchronous;
-> advanced modes are opt-in and have model-specific constraints. Token-pipeline
-> speculation is experimental. Historical serving measurements have unresolved
-> cross-configuration output-equivalence differences, so they are diagnostic,
-> not equal-quality speedup or production-readiness claims.
+Compare native vLLM full-depth execution with RLT at the same depth to
+measure plugin overhead. Compare both with RLT at variable decode depth
+to study how computation budgets affect latency, throughput, and quality.
+The [performance guide](docs/performance.md) defines the comparison and
+the [benchmark guide](benchmarks/README.md) provides the reproduction commands.
 
 ## Getting Started
 
-Requires **Python 3.10+** and **PyTorch 2.5+**. The commands below install
-`v0.2.0` for NVIDIA CUDA on Linux with compatible CUDA-enabled PyTorch.
+The quickstart installs vLLM `v0.35.0rc0` and the RLT plugin. It shows
+how to download and serve an Inkling-2 Mini checkpoint and then send an
+OpenAI-compatible completion request. The VarLoop example also shows
+how to set the decode loop count for an individual request.
 
-For Ascend NPU on `main`, follow the [PyTorch and Torch-NPU installation steps](docs/recipes/ouro_ascend.md#install-pytorch-and-torch-npu).
-
-```bash
-# Activate your Python environment first.
-git clone --branch v0.2.0 --depth 1 https://github.com/InferMatrixLab/vllm-rlt.git
-cd vllm-rlt
-uv pip install -e .
-vllm-rlt-serve --help
-```
-
-This installs text, serving and Linux Triton dependencies. Standard isolated
-builds use the Torch activation fallback; optional native CUDA compilation
-requires a compatible toolchain. Model weights are downloaded separately.
-No PyPI publication is implied.
-
-- [Installation, first request, Python API, and CLI](docs/launching.md)
-- [HTTP serving and streaming](docs/serving.md).
-  Use a trusted network or secure gateway. The server has no built-in authentication or TLS.
-- [Supported models](#model-support) and [Ouro-Thinking recipe](docs/recipes/ouro_thinking.md)
-- [Configuration and compatibility](docs/runtime.md)
-- [Native CUDA build](docs/launching.md#automatic-native-cuda-build)
-- [Migration from v0.1.0](CHANGELOG.md)
-
-Packed prefill uses `ExecutionConfig.packed_prefill` and the
-`--packed-prefill` / `--no-packed-prefill` flags. Input transfer is controlled
-independently by `use_uva`; see the [selection rules](docs/runtime.md#packed-prefill).
-
-FP8 KV defaults to per-vector scales on Torch/Triton. Experimental native FA4 FP8,
-including Dory sliding attention, uses `flash-attn-4==4.0.0b39` and calibrates
-a fixed scale at startup. See the
-[hardware and calibration requirements](docs/runtime.md#experimental-fa4-static-scale-adapter).
-
-## Model Support
-
-| Checkpoint | Implementation | Platforms | Documented validation scope |
-| --- | --- | --- | --- |
-| Ouro-1.4B | Native Ouro | [CUDA](docs/launching.md)<br>[Ascend](docs/recipes/ouro_ascend.md) | Ascend BF16 full prefill with eager Python execution, paged KV and optional fixed-depth async scheduling. Arbitrary chunked prefill remains unresolved. |
-| Ouro-2.6B | Shared Ouro | [CUDA](docs/launching.md) | Shares the Ouro implementation. [Separate quality and performance qualification](docs/recipes/ouro_thinking.md#6-evidence-and-limitations) remains open. |
-| [Ouro-1.4B-Thinking](docs/recipes/ouro_thinking.md) | Reuses Ouro | [CUDA](docs/launching.md) | Bounded BF16, fixed-four-loop synchronous basic integration |
-| [Ouro-2.6B-Thinking](docs/recipes/ouro_thinking.md) | Reuses Ouro | [CUDA](docs/launching.md) | Bounded BF16, fixed-four-loop synchronous basic integration |
-| Nanbeige4.2-3B | Native Nanbeige | [CUDA](docs/launching.md) | Fixed two-loop inference. [CUDA PD validation](https://github.com/InferMatrixLab/vllm-rlt/pull/77) |
-| Huginn-0125 | Native Huginn | [CUDA](docs/launching.md) | Synchronous fixed-depth, LAST_EXITED KV, CUDA Graph decode core and coda |
-| [NVIDIA-Nemotron-Labs-Dory1.0-4B](docs/dory.md) | Native Dory | [CUDA](docs/launching.md) | Synchronous fixed-loop execution, boundary KV, per-loop and last-loop KV modes, Triton/Torch sliding-window masking, BF16 real-checkpoint agreement at 1/2/4 loops on A100; long context, Graphs/async and reclamation not qualified |
-| Inkling 2 Mini / TML-d24-varloop-research | Shared Inkling 2 Mini | [CUDA SM10x](docs/launching.md#inkling-2-mini) | Uses vLLM Inkling operators, with optional async scheduling, packed prefill, and separate KV and convolution history per pass |
-
-The broader model roadmap is in [RFC #69](https://github.com/InferMatrixLab/vllm-rlt/issues/69).
-
-Huginn uses native checkpoint loading and depth-aware KV for its recurrent
-core, with separate prelude and coda KV. It supports synchronous fixed-depth
-inference and CUDA Graphs for the recurrent core and decode coda.
-
-Huginn does **not** currently support WCPB/mixed staged prefill, asynchronous
-execution, self-speculation, or PD. Feature availability is not equivalent to
-validation of every model/backend/workload combination.
-
-Dory runs the native normalized-GPT stack with attention-bearing input and
-output stages, so its boundary stages own their own KV. Synchronous
-fixed-loop execution is supported for both `per_loop` and `last_loop` KV
-modes. Sliding-window masking exists only in the Torch reference attention
-backend, and WCPB, CUDA Graphs, asynchronous execution, self-speculation,
-prefix reuse and PD are rejected. See the
-[Dory baseline notes](docs/dory.md) for the exact qualified scope.
+[Read the Getting Started guide](docs/getting-started.md).
 
 ## Documentation
 
-Start with the [documentation index](docs/README.md), then explore:
+Once you've sent your first request, start with the serving guide and the
+recipe for your checkpoint. The runtime guides explain how the scheduler,
+GPU worker, and model adapter share responsibility for that request.
+The evaluation guides help measure and diagnose the running service.
 
-| Topic | Guide |
-| --- | --- |
-| Runtime and process boundaries | [Unified architecture](docs/unified_execution.md) |
-| Chunk/depth scheduling | [WCPB prefill](docs/split-prefill-wavefront.md) |
-| Asynchronous block execution and token pipelines | [Self-speculation](docs/async-speculative.md) |
-| Cache ownership and lifetime | [KV walkthrough](docs/kv_cache_walkthrough.md) |
-| Evaluation and measurement | [Accuracy](docs/accuracy.md), [profiling](docs/profiling.md) |
+- [Serving and Configuration](docs/serving.md)
+- [Model Recipes](docs/model-recipes.md) and [Compatibility](docs/compatibility.md)
+- [Architecture](docs/architecture.md), [Scheduling Policy](docs/scheduling-policy.md), and [Model Runner](docs/model-runner.md)
+- [KV Cache](docs/kv-cache.md), [CUDA Graphs](docs/cuda-graphs.md), and [Speculative Decoding](docs/speculative-decoding.md)
+- [Performance and Evaluation](docs/performance.md), [Profiling](docs/profiling.md), and [Troubleshooting](docs/troubleshooting.md)
 
-<a id="performance-baselines"></a>
+[Full documentation index](docs/README.md) · [Examples](examples/README.md) ·
+[Release history](CHANGELOG.md)
 
-**Performance evidence:** the [October 2026 serving report](docs/unified_execution.md#measured-serving-performance)
-records Ouro-1.4B BF16 on B300/FA4, workloads, one- versus two-GPU configurations,
-metric definitions and limitations. Compare matched hardware, workload and
-quality; do not interpret unequal resource budgets or differing output lengths
-as isolated runtime speedups.
+## Roadmap
 
-<a id="roadmap"></a>
-
-For the current architecture and ownership boundaries, see the
-[unified architecture guide](docs/unified_execution.md). Ongoing model and feature
-work is tracked in the [model roadmap](https://github.com/InferMatrixLab/vllm-rlt/issues/69).
-Roadmap proposals are not released capabilities.
+The next priorities are adding adapters for more recurrent architectures,
+qualifying additional GPU and parallel configurations, and publishing
+reproducible performance and quality comparisons. Follow the
+[model and feature roadmap](https://github.com/InferMatrixLab/vllm-rlt/issues/69)
+for proposals and ongoing work.
 
 ## Contributing
 
@@ -214,29 +144,6 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
 Include reproducible configurations, correctness evidence and the scope of
 any measurements. For larger changes, start with a design issue.
 
-## Citation
-
-
-For the CDB method that informs this project, please cite the original paper:
-[Depth-adaptive Inference of Looped Language Models via Continuous Depth
-Batching](https://arxiv.org/abs/2608.09444)
-([PDF](https://arxiv.org/pdf/2608.09444)).
-
-```bibtex
-@misc{schwethelm2026continuousdepthbatching,
-  title = {Depth-adaptive Inference of Looped Language Models via Continuous Depth Batching},
-  author = {Kristian Schwethelm and Daniel R\"{u}ckert and Georgios Kaissis},
-  year = {2026},
-  eprint = {2608.09444},
-  archivePrefix = {arXiv},
-  primaryClass = {cs.LG},
-  url = {https://arxiv.org/abs/2608.09444}
-}
-```
-
-The paper's measurements are separate from the vllm-rlt performance baselines
-linked above.
-
 ## Join the Community
 
 Ask questions, report reproducible problems or discuss designs in
@@ -244,17 +151,15 @@ Ask questions, report reproducible problems or discuss designs in
 You can also join the existing vllm-rlt developer group through WeChat:
 
 <p align="center">
-  <a href="docs/assets/wechat-group-qrcode.jpg">
-    <img src="docs/assets/wechat-group-qrcode.jpg" alt="vllm-rlt WeChat developer group QR code" width="240">
+  <a href="./docs/assets/wechat-community-qr.jpg">
+    <img src="./docs/assets/wechat-community-qr.jpg" alt="vllm-rlt WeChat developer group QR code" width="240">
   </a>
 </p>
 
 ## Acknowledgments
 
-vllm-rlt builds on the published Ouro architecture and
-[Continuous Depth Batching](https://arxiv.org/abs/2608.09444). Its engine and
-Python API organization are inspired by [vLLM](https://github.com/vllm-project/vllm).
-See [NOTICE](NOTICE) for upstream model attribution.
+vLLM-RLT is built on [vLLM](https://github.com/vllm-project/vllm).
+See [NOTICE](NOTICE) for upstream attributions.
 
 ## License
 

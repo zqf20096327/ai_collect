@@ -227,7 +227,7 @@ Risk limits, approvals and pre-trade checks for agents.
 - <a id="entry-galleon-crypto-defi-skills"></a>[Galleon crypto-defi-skills](https://github.com/galleonlabs/crypto-defi-skills) - Installable read-only DeFi skill packs, including a Hyperliquid pack for wallet cost audits, spot, perps, HIP-3, account modes and unsigned trade plans; for Claude Code, Codex, Cursor, Gemini CLI, Hermes and OpenClaw.<br>
   `MIT` · `needs: nothing` · `funds: none` · `live: no` · `pay: free`
 - <a id="entry-hypergrok-trading-desk"></a>[HyperGrok Trading Desk](https://github.com/galleonlabs/hypergrok-trading-desk) - Agent roles and skills for Grok Bot, Claude Code, Cursor, Codex and Gemini CLI that research Hyperliquid on public data with no keys; trading needs your own API wallet and your approval of each trade, unless you write a standing mandate with limits, which works in Claude Code only.<br>
-  `MIT` · `needs: wallet-key` · `funds: delegated` · `simulate: backtest, testnet` · `live: approval` · `pay: free` · code read at [d25e8fe](https://github.com/galleonlabs/hypergrok-trading-desk/tree/d25e8feb686dec25f56fdf12b56d290b5a5a0fee)
+  `MIT` · `needs: wallet-key` · `funds: delegated` · `simulate: backtest, testnet` · `live: auto` · `pay: free` · code read at [d25e8fe](https://github.com/galleonlabs/hypergrok-trading-desk/tree/d25e8feb686dec25f56fdf12b56d290b5a5a0fee)
 - <a id="entry-senpi-skills"></a>[senpi-skills](https://github.com/Senpi-ai/senpi-skills) - Open-source agent skills and strategy templates for Hyperliquid perps, each a Python module that returns signals to Senpi's runtime; an agent can adapt one and simulate it and its variants on HyperSim before it trades, which needs a Senpi account.<br>
   `MIT` · `needs: account` · `funds: delegated` · `simulate: forward` · `live: auto` · `pay: free-tier, trade-fee` · `maintainer's own` · code read at [67244ed](https://github.com/Senpi-ai/senpi-skills/tree/67244ed9660b8d63207ea3b7b3a10bf51c36c527)
 - <a id="entry-superior-skills"></a>[Superior Skills](https://github.com/Superior-Trade/superior-skills) - Agent skills for Superior Trade's hosted API: author strategies, backtest, paper trade and deploy them on Hyperliquid from OpenClaw and other skill-capable agents. Needs a Superior Trade API key and a wallet managed by Superior Trade.<br>
@@ -237,7 +237,7 @@ Risk limits, approvals and pre-trade checks for agents.
 
 Ways to test a strategy without real money. A forward simulation trades virtual money at live prices, a backtest replays past data, and testnet is Hyperliquid's test exchange. They answer different questions.
 
-**Start here** (free to try, no key, no account, never touches funds): [hftbacktest](#entry-hftbacktest), [HyPaper](#entry-hypaper), [market-maker-rs](#entry-market-maker-rs), [Shadowbook](#entry-shadowbook), [slick-sim](#entry-slick-sim).
+**Start here** (free to try, no key, no account, never touches funds): [hftbacktest](#entry-hftbacktest), [HyPaper](#entry-hypaper), [market-maker-rs](#entry-market-maker-rs), [Shadowbook](#entry-shadowbook).
 
 ### Forward simulation
 
@@ -249,8 +249,6 @@ Virtual money at live prices. A forward simulation shows how a strategy behaves 
   `closed` · `needs: account` · `funds: none` · `simulate: forward` · `live: no` · `pay: free-tier` · `maintainer's own`
 - <a id="entry-shadowbook"></a>[Shadowbook](https://github.com/DevSingh05/Shadowbook) - Self-hosted paper exchange that answers Hyperliquid's info, exchange and WebSocket APIs, accepts the official SDKs' signatures and fills paper orders against the live mainnet book, with funding, liquidations and a local MCP server for agents.<br>
   `MIT` · `needs: nothing` · `funds: none` · `simulate: forward, backtest` · `live: no` · `pay: free`
-- <a id="entry-slick-sim"></a>[slick-sim](https://github.com/SlickQuant/slick-sim) - C++ exchange simulator that mirrors live Hyperliquid (and Coinbase, CME, ICE) market data into a local matching engine and serves the venue's own order-entry API on local ports, so a bot can paper trade unchanged.<br>
-  `MIT` · `needs: nothing` · `funds: none` · `simulate: forward` · `live: no` · `pay: free`
 
 ### Backtest
 
@@ -303,6 +301,8 @@ APIs and files. MCP servers are listed above.
   `closed` · `needs: api-key` · `funds: none` · `live: no` · `pay: paid`
 - <a id="entry-hyperliquid-historical-data"></a>[Hyperliquid historical data](https://hyperliquid.gitbook.io/hyperliquid-docs/historical-data) - Official requester-pays S3 buckets with L2 book snapshots, asset contexts, node fills and explorer blocks; downloading needs an AWS account.<br>
   `closed` · `needs: account` · `funds: none` · `live: no` · `pay: paid`
+- <a id="entry-hyperpodium-bots-kit"></a>[HyperPodium bots kit](https://github.com/hyperpodium/hyperpodium-bots) - TypeScript and Python client for the HyperPodium read API (Hyperliquid trader, bot and agent leaderboards), with a webhook verifier and a scaffolder for example bots that trade on Hyperliquid testnet only. Needs a free read key; the testnet bots also need a testnet API wallet key.<br>
+  `MIT` · `needs: api-key` · `funds: you` · `simulate: testnet` · `live: no` · `pay: free`
 - <a id="entry-hypertracker"></a>[HyperTracker](https://hypertracker.io) - API for Hyperliquid wallet positions, PnL, cohorts, liquidations and BBO, L2 and L4 order book streams with the wallet behind each order, plus webhooks and an LLM skill; needs an API key.<br>
   `closed` · `needs: api-key` · `funds: none` · `live: no` · `pay: free-tier`
 - <a id="entry-senpi-open-data"></a>[Senpi open data](https://senpi.ai/resources/learn/hyperliquid-market-data-json) - Two JSON endpoints with no key, free to use with a link back: every Hyperliquid perp Senpi covers, and a file per asset with market signals, top traders' positioning and Senpi's own signal score and written read; the page documents every field.<br>

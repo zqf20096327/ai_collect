@@ -32,48 +32,53 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [DeepWiki](https://github.com/AsyncFuncAI/deepwiki-open) -> automagic wiki style analysis of a repo via llm
 
 # Frameworks
-* [UNCOVER-ML Framework](https://github.com/RichardScottOZ/uncover-ml)
-  * [Geo-Wavelets](https://github.com/RichardScottOZ/geo-wavelets)
-  * [ML-Preprocessing](https://github.com/GeoscienceAustralia/ML-preprocessing)
-  * [Landshark](https://github.com/data61/landshark) -> Large-scale spatial inference with tensorflow
-  * [GIS ML Workflow](https://github.com/sheecegardezi/GIS-ML-Workflow)
+* [AIDE: Artificial Intelligence for Disentangling Extremes](https://github.com/RichardScottOZ/AIDE?tab=readme-ov-file)
+	* [paper](https://www.researchgate.net/profile/Miguel-Angel-Fernandez-Torres/publication/381917888_The_AIDE_Toolbox_Artificial_intelligence_for_disentangling_extreme_events/links/66846648714e0b03153f38ae/The-AIDE-Toolbox-Artificial-intelligence-for-disentangling-extreme-events.pdf)
+* [CoreJepa](https://github.com/galilai-group/lejepa) - LeJea for Remote Sensing
+  * [HuggingFace](https://huggingface.co/gajeshladhar/core-jepa)
+
 * [EIS Toolkit](https://github.com/GispoCoding/eis_toolkit/tree/master) -> Python library for mineral prospectivity mapping from EIS Horizon EU Project
+
+* [ExPloRA](https://github.com/samar-khanna/ExPLoRA) -> ExPLoRA: Parameter-Efficient Extended Pre-training to Adapt Vision Transformers under Domain Shifts
+	* [Website](https://www.samarkhanna.com/ExPLoRA/)
+	* [paper](https://arxiv.org/abs/2406.10973)
+
+* [geodl](https://eartharxiv.org/repository/view/7417/)  
+* [Geo Deep Learning](https://github.com/RichardScottOZ/geo-deep-learning) -> Simple deep learning framework based on RGB
+
+* [GeoML](https://github.com/italo-goncalves/geoML) -> Machine learning models specialized in spatial interpolation and smoothing with calibrated confidence intervals with Tensorflow and PyVista export
+* [GeoStat Framework](https://github.com/GeoStat-Framework) -> Group of repositories with kriging and other
+* [Perceiver](https://github.com/RichardScottOZ/deepmind-research/tree/master/perceiver)
+  * [perceiver pytorch](https://github.com/RichardScottOZ/perceiver-pytorch) 
+* [Senseiver](https://github.com/je-santos/DOI4Senseiver/tree/v1.0.0) -> Development of the Senseiver for efficient field reconstruction from sparse observations
+  * [paper](https://www.nature.com/articles/s42256-023-00746-x)
+    * [Zenodo](https://zenodo.org/records/8364148)
+ * [pyClusterwise](https://pypi.org/project/pyClusterWise/)
+  * [paper] -> https://www.sciencedirect.com/science/article/pii/S0169136825001519?via%3Dihub -> Clustering in geo-data science: Navigating uncertainty to select the most reliable method
 * [PySpatialML](https://github.com/RichardScottOZ/Pyspatialml) -> Library that facilitates prediction and handling for raster machine learning automatically to geotiff, etc.
-* [DARPA Criticalmaas](https://github.com/DARPA-CRITICALMAAS)
-  * [competition info](file:///C:/Users/rscott/Downloads/DARPA-PA-22-02-01.pdf)
-  * [uncharted T1](https://github.com/DARPA-CRITICALMAAS/uncharted-ta1) ->  Automated feature extraction and georeferencing of geologic maps
-  * [paper](www.sciencedirect.com/science/article/pii/S2590197425000564) -> Extracting data from maps: Lessons learned from the artificial intelligence for critical mineral 
-  assessment competition
-  * [training data](https://data.usgs.gov/datacatalog/data/USGS:63a100d6d34e0de3a1f2794f)
-  * [QueryPlot](https://github.com/DARPA-CRITICALMAAS/sri-ta2-mappable-criteria) - Generating mineral evidence maps from geological queries
-    * [paper](https://arxiv.org/abs/2602.17784) - Generating mineral evidence maps from geological queriesGenerating mineral evidence maps from geological queries
+
 * [scikit-map](https://github.com/scikit-map/scikit-map/tree/master)
 * [TorchGeo](https://github.com/microsoft/torchgeo) -> Pytorch library for remote sensing style models
  * [terratorch](https://github.com/IBM/terratorch) -> Flexible fine-tuning framework for Geospatial Foundation Models
   * [TorchSpatial](https://github.com/seai-lab/TorchSpatial)
 	* [paper](https://arxiv.org/abs/2406.15658)
 * [torch-harmonics](https://github.com/NVIDIA/torch-harmonics) -> Differentiable signal processing on the sphere for PyTorch
-* [geodl](https://eartharxiv.org/repository/view/7417/)  
-* [Geo Deep Learning](https://github.com/RichardScottOZ/geo-deep-learning) -> Simple deep learning framework based on RGB
-* [AIDE: Artificial Intelligence for Disentangling Extremes](https://github.com/RichardScottOZ/AIDE?tab=readme-ov-file)
-	* [paper](https://www.researchgate.net/profile/Miguel-Angel-Fernandez-Torres/publication/381917888_The_AIDE_Toolbox_Artificial_intelligence_for_disentangling_extreme_events/links/66846648714e0b03153f38ae/The-AIDE-Toolbox-Artificial-intelligence-for-disentangling-extreme-events.pdf)
-* [ExPloRA](https://github.com/samar-khanna/ExPLoRA) -> ExPLoRA: Parameter-Efficient Extended Pre-training to Adapt Vision Transformers under Domain Shifts
-	* [Website](https://www.samarkhanna.com/ExPLoRA/)
-	* [paper](https://arxiv.org/abs/2406.10973)
 * [truly spatial random forest](https://github.com/RichardScottOZ/truly-spatial-random-forest)
   * [paper](https://www.researchgate.net/publication/353253570_A_Truly_Spatial_Random_Forests_Algorithm_for_Geoscience_Data_Analysis_and_Modelling)
 
- * [pyClusterwise](https://pypi.org/project/pyClusterWise/)
-  * [paper] -> https://www.sciencedirect.com/science/article/pii/S0169136825001519?via%3Dihub -> Clustering in geo-data science: Navigating uncertainty to select the most reliable method
-* [GeoStat Framework](https://github.com/GeoStat-Framework) -> Group of repositories with kriging and other
-* [CoreJepa](https://github.com/galilai-group/lejepa) - LeJea for Remote Sensing
-  * [HuggingFace](https://huggingface.co/gajeshladhar/core-jepa)
-* [Perceiver](https://github.com/RichardScottOZ/deepmind-research/tree/master/perceiver)
-  * [perceiver pytorch](https://github.com/RichardScottOZ/perceiver-pytorch) 
-* [Senseiver](https://github.com/je-santos/DOI4Senseiver/tree/v1.0.0) -> Development of the Senseiver for efficient field reconstruction from sparse observations
-  * [paper](https://www.nature.com/articles/s42256-023-00746-x)
-    * [Zenodo](https://zenodo.org/records/8364148)
-    *
+* [UNCOVER-ML Framework](https://github.com/RichardScottOZ/uncover-ml)
+  * [Geo-Wavelets](https://github.com/RichardScottOZ/geo-wavelets)
+  * [ML-Preprocessing](https://github.com/GeoscienceAustralia/ML-preprocessing)
+  * [Landshark](https://github.com/data61/landshark) -> Large-scale spatial inference with tensorflow
+  * [GIS ML Workflow](https://github.com/sheecegardezi/GIS-ML-Workflow)
+* [DARPA Criticalmaas](https://github.com/DARPA-CRITICALMAAS)
+  * [competition info](file:///C:/Users/rscott/Downloads/DARPA-PA-22-02-01.pdf)
+  * [uncharted T1](https://github.com/DARPA-CRITICALMAAS/uncharted-ta1) ->  Automated feature extraction and georeferencing of geologic maps
+  * [paper](www.sciencedirect.com/science/article/pii/S2590197425000564) -> Extracting data from maps: Lessons learned from the artificial intelligence for critical mineral assessment competition
+  * [training data](https://data.usgs.gov/datacatalog/data/USGS:63a100d6d34e0de3a1f2794f)
+  * [QueryPlot](https://github.com/DARPA-CRITICALMAAS/sri-ta2-mappable-criteria) - Generating mineral evidence maps from geological queries
+    * [paper](https://arxiv.org/abs/2602.17784) - Generating mineral evidence maps from geological queriesGenerating mineral evidence maps from geological queries
+  
 ## R
 * [CAST](https://github.com/RichardScottOZ/CAST) -> Caret Applications for Spatio-Temporal models
 * [geodl](https://github.com/maxwell-geospatial/geodl) -> semantic segmentation of geospatial data using convolutional neural network-based deep learning
@@ -108,6 +113,7 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [Explorer Challenge](https://github.com/RichardScottOZ/explore_australia) -> OZ Minerals run competition with Data Science introduction
 #### South Australia
 * [DEEP-SEAM](https://github.com/EarthByte/MPM_Curnamona_REE) -> An explainable semi-supervised deep learning framework for mineral prospectivity mapping: DEEP-SEAM v1.0
+  * [paper](https://gmd.copernicus.org/articles/19/2593/2026/)
   * [publication]https://egusphere.copernicus.org/preprints/2025/egusphere-2025-3283/
 * [Gawler_MPM](https://github.com/e-farahbakhsh/Gawler_MPM) -> Cobalt, Chromium, Nickel
 	* [Paper](https://www.researchgate.net/publication/373954003_Critical_mineral_prospectivity_mapping_on_the_Gawler_craton_using_a_new_machine_learning_framework)
@@ -133,6 +139,8 @@ Suggestions welcome: open a discussion, issue or pull request.
 	* [paper](https://www.sciencedirect.com/science/article/pii/S1342937X24002727)  -> Porphyry-type mineral prospectivity mapping with imbalanced data via prior geological transfer learning
 * [Probabilistic mineral prospectivity modelling with TAGI, BNN, and MC dropout](https://github.com/Laish93/probabilistic_mpm)
   * [paper](https://www.sciencedirect.com/science/article/pii/S2590197426000169) -> Tractable approximate Gaussian inference for interpretable mineral prospectivity modelling
+### USA
+* [mpm-nevada-great-basin](https://github.com/Kazinage/mpm-nevada-great-basin) -> workflow for mineral prospectivity mapping (MPM) of Au and Ag in the Nevada Great Basin
 
 ## South America
 * [Machine learning to classify ore deposits from tectonomagmatic properties](https://github.com/intelligent-exploration/mineralexplorationcourse/tree/master/Week10)
@@ -179,9 +187,9 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [Korznhinskii-Net](https://github.com/BorisKriuk/KORZHINSKII-Net) -> Physics-Informed Neural Network for Sub-Surface Mineral Prospectivity Modelling
   * [paper](https://arxiv.org/abs/2606.13695)
 
-
 ## Uncertainty
 * [MPM-uncertainty](https://github.com/ziyewangcug/MPM-uncertainty-quantification) -> Mineral Potential Mapping uncertainty quantification
+
 
 # Geology
 * [autoencoders_remotesensing](https://github.com/sydney-machine-learning/autoencoders_remotesensing)
@@ -205,6 +213,8 @@ Suggestions welcome: open a discussion, issue or pull request.
   * [paper](https://www.researchgate.net/publication/391580813_A_real-time_geological_sections_generation_method_for_geological_3D_models_based_on_per-pixel_linked_lists)
 * [Geoscience Transformers for Predictive Mapping of Critical Minerals](https://github.com/RichardScottOZ/geoscience-transformers-for-predictive-mapping-of-critical-minerals) 
   * [paper](https://link.springer.com/article/10.1007/s11053-025-10564-0) -> Large Language Models and Geoscience Transformers for Predictive Mapping of Canadian Critical Minerals
+* [LFD](https://github.com/ProgrammerZXG/LFD) -> Latent-Compression-Free Generative Diffusion with Geological Priors and Geophysical Regularization for Implicit Structural Modeling
+  * [paper](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-1087/egusphere-2026-1087.pdf)
 * [mapeamento_litologico_preditivo](https://github.com/Gabriel-Goes/mapeamento_litologico_preditivo)
 * [Mapping Global Lithospheric Mantle Pressure-Temperature Conditions by Machine-Learning Thermobarometry](https://zenodo.org/records/8353966)
 	* [paper](https://www.researchgate.net/publication/379639953_Mapping_Global_Lithospheric_Mantle_Pressure-Temperature_Conditions_by_Machine-Learning_Thermobarometry)
@@ -232,17 +242,18 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [CMGAT](https://github.com/Y0901/A-contrastive-multimodal-graph-attention-network)
   * [paper](https://www.sciencedirect.com/science/article/abs/pii/S0013795225006040) -> Interpretable regional-scale geological mapping using a contrastive graph attention network for multimodal data fusion and recognition of controlling factors [UNSEEN]
   * [deepwiki](https://deepwiki.com/Y0901/A-contrastive-multimodal-graph-attention-network)
-* [litho2strat](https://gmd.copernicus.org/articles/19/1007/2026/) -> Estimate stratigraphy from drillhole logs using Loop techniques
-  * [paper]([Automated stratigraphic interpretation from drillhole lithological descriptions with uncertainty quantification: litho2strat 1.0](https://gmd.copernicus.org/articles/19/1007/2026/) -> Automated stratigraphic interpretation from drillhole lithological descriptions with uncertainty quantification: litho2strat 1.0
-
-* [Deep Learning Lithology](https://github.com/RichardScottOZ/deeplearning_lithology)
-* [Rock Protolith Predictor](https://github.com/RichardScottOZ/Rock_protolith_predictor)
-* [SA Geology Lithology Predictions](https://github.com/RADutchie/SA-geology-litho-predictions)
-* [Automated Well Log Correlation](https://github.com/dudley-fitzgerald/AutomatedWellLogCorrelation)
 * [dawson-facies-2022](https://github.com/johnlab-research/dawson-facies-2022) -> Transfer learning for geological images
 	* [paper](https://www.sciencedirect.com/science/article/pii/S0098300422002333) - > Impact of dataset size and convolutional neural network architecture on transfer learning for carbonate rock classification
+* [Deep Learning Lithology](https://github.com/RichardScottOZ/deeplearning_lithology)
+* [GeoFormer](https://github.com/Liang-Ding/geoformer) -> Predictive Lithological Mapping and Uncertainty Quantification with Deep Learning
+  * [zenodo](https://zenodo.org/records/15881531)
+  * [paper](https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/2025JH000882) -> Supervised Swin Transformer-based predictive lithological mapping and uncertainty quantification using aeromagnetic and gravity data
 * [Litho-Classification](https://github.com/luthfigeo/Litho-Classification) -> Volcanic facies Classification using Random Forest
+* [litho2strat](https://gmd.copernicus.org/articles/19/1007/2026/) -> Estimate stratigraphy from drillhole logs using Loop techniques
+  * [paper]([Automated stratigraphic interpretation from drillhole lithological descriptions with uncertainty quantification: litho2strat 1.0](https://gmd.copernicus.org/articles/19/1007/2026/) -> Automated stratigraphic interpretation from drillhole lithological descriptions with uncertainty quantification: litho2strat 1.0
 * [Multi-view ensemble machine learning approach for 3D modeling using geological and geophysical data](https://doi.org/10.6084/m9.figshare.23647590.v1)
+* [Rock Protolith Predictor](https://github.com/RichardScottOZ/Rock_protolith_predictor)
+* [SA Geology Lithology Predictions](https://github.com/RADutchie/SA-geology-litho-predictions)
 * [Petromind](https://github.com/connamulder/PetroMind) -> PetroMind: A multimodal petrographic model for rock image classification and lithological description generation
   * [paper](https://www.sciencedirect.com/science/article/pii/S2590197425000965)
 	* [paper](https://www.tandfonline.com/doi/abs/10.1080/13658816.2024.2394228)
@@ -250,22 +261,29 @@ Suggestions welcome: open a discussion, issue or pull request.
 	* [paper](https://www.sciencedirect.com/science/article/abs/pii/S0098300423002157?via%3Dihub)
 * [SCB-Net](https://github.com/victsnet/SCB-Net) -> Lithological mapping using Spatially Constrained Bayesian Network
   * [paper](https://www.sciencedirect.com/science/article/pii/S0098300425001141?via%3Dihub)
+* [well-log-lithology-classification](https://github.com/uai-ufmg/well-log-lithology-classification) -> Reproducible ML/DL benchmark codebase evaluated on FORCE and Geolink well-log lithology datasets [simple and deep learning]
+  * [paper](https://link.springer.com/article/10.1007/s11004-026-10300-1) -> Lithology Classification Based on Well Log Data: A Benchmark for Machine Learning Models
 
 ## Mineralogy
 * [hywiz][(https://github.com/samthiele/hywiz/tree/v0.15)] - Predicting Mineralogy with Hyperspectral Data: A Benchmark Dataset and Machine Learning Framework to Enable Hyperspectral Geometallurgy 
+* [hklearn](https://github.com/samthiele/hklearn) -> Machine learning layer for multi-sensor hyperspectral geology
   * [zenodo](https://rodare.hzdr.de/record/4582)
   * [hywiz-zenodo](https://zenodo.org/records/20714783)
   * [hklearn-zendo](https://zenodo.org/records/20714783)
   * [paper](https://www.mdpi.com/2075-163X/16/7/674)
     * [data](https://rodare.hzdr.de/record/4582)
+    * [data v1.1]([https://rodare.hzdr.de/record/5146)
 
 ## Drilling
+* [Automated Well Log Correlation](https://github.com/dudley-fitzgerald/AutomatedWellLogCorrelation)
+* [baselode](https://github.com/darkmine-oss/baselode) -> processing, managing, and visualizing geological and mining data
+* [core photographs](https://github.com/MehdiSerdoun/Core-photographs) -> Weakly supervised SOM + CNN / Mean Teacher workflow for automated drill-core photograph classification
+  [paper](https://www.sciencedirect.com/science/article/pii/S0098300426000531) -> Automated classification of drill core photographs: a complete workflow for weakly supervised training
+* [corel](https://github.com/RichardScottOZ/corel) -> smart computer vision model that identifies facies and performs rock typing on core images
 * [drillbench]() - repository stub - not yet existing - could be yet another project with no info until some pulication somewhere
   * [paper](https://arxiv.org/abs/2610.01204) -> Autoregressive Drillhole Modelling Under Distribution Shift
 * https://arxiv.org/abs/2610.01204
 * [Heterogenous Drilling](https://geoscienceaustralia.github.io/uncover-ml/projectreport.html#uncoverml-project-report-nicta) - Nicta/Data61 project report for looking at modelling using drillholes that don't go far enough
-* [corel](https://github.com/RichardScottOZ/corel) -> smart computer vision model that identifies facies and performs rock typing on core images
-* [baselode](https://github.com/darkmine-oss/baselode) -> processing, managing, and visualizing geological and mining data
 
 ## Paleovalleys
 * [Sub3DNet1.0: a deep-learning model for regional-scale 3D subsurface structure mapping](https://gmd.copernicus.org/articles/14/3421/2021/)
@@ -319,16 +337,16 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [CitcomS](https://github.com/geodynamics/citcoms) -> Finite element code designed to solve compressible thermochemical convection problems relevant to Earth's mantle.
 * [LaMEM](https://github.com/UniMainzGeo/LaMEM) -> simulate various thermo-mechanical geodynamical processes such as mantle-lithosphere interaction
 * [PTatin3D](https://bitbucket.org/ptatin/ptatin3d/src/master/) -> studying long time-scale processes relevant to geodynamics [original motivation :toolkit capable of studying high-resolution, three-dimensional models of lithospheric deformation]
-* [underworld](https://github.com/underworldcode/underworld2) -> Finite element modelling of geodynamics
 * [Discern detachment of the subducting slab in an ancient subduction zone using machine learning](https://zenodo.org/records/14059244)
   * [paper](https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/2024JH000400)
-* [ThermoPlates](https://github.com/samuelcboone/ThermoPlates) -> integrate thermochronology data with plate tectonic, mantle dynamics, and paleoclimate model outputs for interpreting long-term exhumation histories
-  * [paper](https://www.nature.com/articles/s43247-025-03005-6)
 * [HalTracks](https://github.com/samuelcboone/HALtracks) -> AI-based approach for constraining the thermal evolution of Earth's upper crust through automated digital fission-track analysis
   * [paper](https://www.sciencedirect.com/science/article/pii/S0098300425002468?via%3Dihub)
 * [Paleocoordinates Calculator](https://zenodo.org/records/19332776) -> A user-friendly online tool for paleocoordinate calculation and 3D visualization 
   * [paper](https://www.nature.com/articles/s41598-026-46309-z#ref-CR30)
-* [pyyBasinSubs[(https://github.com/GeoLarryLai/pyBasinSubs) -> 1D and 2D backstripping and decompaction basin analysi
+* [pyyBasinSubs](https://github.com/GeoLarryLai/pyBasinSubs) -> 1D and 2D backstripping and decompaction basin analysis
+* [ThermoPlates](https://github.com/samuelcboone/ThermoPlates) -> integrate thermochronology data with plate tectonic, mantle dynamics, and paleoclimate model outputs for interpreting long-term exhumation histories
+  * [paper](https://www.nature.com/articles/s43247-025-03005-6)
+* [underworld](https://github.com/underworldcode/underworld2) -> Finite element modelling of geodynamics
   
 ## Geophysics
 ### General
@@ -366,25 +384,11 @@ Suggestions welcome: open a discussion, issue or pull request.
 ### Electromagnetics
 * [AEM-Assist](https://github.com/GeoscienceAustralia/AEM-assist)
   * [extended abstract](https://ecat.ga.gov.au/geonetwork/srv/api/records/9090de3e-1edc-47f3-a8c0-cd13c73972bc)
+* [AOTEM](https://github.com/WAL-l/AOTEM) -> An Efficient Adaptive Octree Embedding Solver for Airborne Transient Electromagnetic Response
 * [TEM-NLnet: A Deep Denoising Network for Transient Electromagnetic Signal with Noise Learning](https://github.com/wmyCDUT/TEM-NLnet_demo)
 * [OpenEM](https://github.com/WAL-l/OpenEM) -> Large-scale multi-structural 3D datasets for electromagnetic methods
   * [Geoelectrical3D](https://github.com/WAL-l/Geoelectrical3D) -> Model generation tool for OpenEM
   * [OpenEM Dataset](https://zenodo.org/records/17141981)
-
-### Inversion
-* [Machine Learning and Geophysical Inversion](https://github.com/ezygeo-ai/machine-learning-and-geophysical-inversion) -> reconstruct paper from Y. Kim and N. Nakata (The Leading Edge, Volume 37, Issue 12, Dec 2018)
-* [Deep Learning for Magnetotelluric Data Inversion](https://github.com/aeh1707/1DMD_inversion)
-  * [paper](https://www.researchgate.net/profile/Hakim-Saibi-2/publication/392579623_Comparison_of_Deep_Learning_Models_for_1D_Magnetotelluric_Inversion/links/6849494ac33afe388acb5380/Comparison-of-Deep-Learning-Models-for-1D-Magnetotelluric-Inversion.pdf)
-* [GP-Cubed](https://github.com/williamjsdavis/GP-cubed/tree/main/neural-operator-geophysics) -> Gaussian Processes for GeoPhysics and Geology Playground
-  * [article](https://posgeo.wordpress.com/2026/02/13/using-neuraloperator-for-geophysical-surrogate-modeling/) -> Using NeuralOperator for Geophysical Surrogate Modeling
-* [pyregtools](https://github.com/eric-brandao/pyregtools) -> Python tools for solving, regularizing and investigating discrete inverse problems.
-
-#### Euler deconvolution
-- https://legacy.fatiando.org/gallery/gravmag/euler_moving_window.html
-	- Harmonica version eventually? https://hackmd.io/@fatiando/development-calls-2024?utm_source=preview-mode&utm_medium=rec
-- https://notebook.community/joferkington/tutorials/1404_Euler_deconvolution/euler-deconvolution-examples
-- https://github.com/ffigura/Euler-deconvolution-plateau
-
 
 ### Gravity
 * [Recovering 3D Basement Relief Using Gravity Data Through Convolutional Neural Networks]
@@ -395,12 +399,20 @@ Suggestions welcome: open a discussion, issue or pull request.
 * [Fast imaging for the 3D density structures by machine learning approach](https://github.com/LiYongbo-geo/GV-Net-code)
 	* [paper](https://www.researchgate.net/publication/366922016_Fast_imaging_for_the_3D_density_structures_by_machine_learning_approach)
 - [Gravity Geophysics](https://github.com/JuliaGeophysics/GravityGeophysics.jl) -> Julia package for 3D gravity forward modeling and analysis with UBC-GIF format support
+
+### Induced Polarison
+* [sip-decomposition-net](https://github.com/clberube/sip-decomposition-net) -> A complex-valued variational autoencoder (CVAE) for decomposing spectral induced polarization (SIP) data into relaxation time distributions (RTD)
  
 ### Magnetics
-* [High-resolution aeromagnetic map through Adapted-SRGAN](https://github.com/MBS1984/Adapted-SRGAN)
+* [High-resolution aeromagnetic map through Adapted-SRGAN](https://github.com/MBS1984/Adapted-SRGAN)geoph
 	* [paper](https://www.sciencedirect.com/science/article/pii/S0098300423000675)
 * [MagImage2Geo3D](https://github.com/neu-gjt/MagImage2Geo3D)
 	* [paper](https://www.researchgate.net/publication/348697645_3D_geological_structure_inversion_from_Noddy-generated_magnetic_data_using_deep_learning_methods)
+
+### Magnetotellurics
+[EFDOPara](https://github.com/CUG-EMI/EFDOPara) -> Efficient multi-GPU distributed training strategies for neural operator networks
+- https://www.sciencedirect.com/science/article/abs/pii/S0098300426000580 -> Efficient multi-GPU distributed training strategies for neural operator networks: Application to magnetotelluric forward modeling [UNSEEN]
+
 
 ### Seismic
 * [PINNtomo](https://github.com/tianyining/PINNtomo) -> Seismic tomography using physics-informed neural networks
@@ -412,22 +424,37 @@ Suggestions welcome: open a discussion, issue or pull request.
 ### Seismology
 * [obspy](https://github.com/obspy/obspy) -> framework for processing seismological
 
+#### Euler deconvolution
+- https://legacy.fatiando.org/gallery/gravmag/euler_moving_window.html
+	- Harmonica version eventually? https://hackmd.io/@fatiando/development-calls-2024?utm_source=preview-mode&utm_medium=rec
+- https://notebook.community/joferkington/tutorials/1404_Euler_deconvolution/euler-deconvolution-examples
+- https://github.com/ffigura/Euler-deconvolution-plateau
+
+### Inversion
+* [Machine Learning and Geophysical Inversion](https://github.com/ezygeo-ai/machine-learning-and-geophysical-inversion) -> reconstruct paper from Y. Kim and N. Nakata (The Leading Edge, Volume 37, Issue 12, Dec 2018)
+* [Deep Learning for Magnetotelluric Data Inversion](https://github.com/aeh1707/1DMD_inversion)
+  * [paper](https://www.researchgate.net/profile/Hakim-Saibi-2/publication/392579623_Comparison_of_Deep_Learning_Models_for_1D_Magnetotelluric_Inversion/links/6849494ac33afe388acb5380/Comparison-of-Deep-Learning-Models-for-1D-Magnetotelluric-Inversion.pdf)
+* [GP-Cubed](https://github.com/williamjsdavis/GP-cubed/tree/main/neural-operator-geophysics) -> Gaussian Processes for GeoPhysics and Geology Playground
+  * [article](https://posgeo.wordpress.com/2026/02/13/using-neuraloperator-for-geophysical-surrogate-modeling/) -> Using NeuralOperator for Geophysical Surrogate Modeling
+* [pyregtools](https://github.com/eric-brandao/pyregtools) -> Python tools for solving, regularizing and investigating discrete inverse problems.
+
 ### Petrophysics
 * [ML4Rocks](https://github.com/clberube/ml4rocks) -> Some intro work
-
 
 ### Tectonics
 * [Discern detachment of the subducting slab in an ancient subduction zone using machine learning](https://github.com/dzheng2333/basalt_geochemistry) -> Notebook
 	* [figshare](https://figshare.com/articles/dataset/Supporting_information_for_A_machine_learning_approach_to_identify_the_abrupt_transition_of_tectonic_settings_using_trace_elemental_dataset_of_basalts_/24015024)
-* [Colab notebook](https://data.csiro.au/collection/csiro:61119) -> Google Colab input file for benchmark results of ML-SEISMIC publication
+* [ML-SEISMIC Colab notebook](https://data.csiro.au/collection/csiro:61119) -> Google Colab input file for benchmark results of ML-SEISMIC publication
 	* [paper](https://www.researchgate.net/publication/376892064_Physics-informed_neural_network_reconciles_Australian_displacements_and_tectonic_stresses)
+* [Physics-Infomred Neural Networks for fault slip simulation with rate and state friction law](https://github.com/RichardScottOZ/PINN_3DSSE/tree/main)
+	* [simulation and frictional paramter estimation on slow slip events](https://zenodo.org/records/13731480)
+	* [paper](https://d197for5662m48.cloudfront.net/documents/publicationstatus/223843/preprint_pdf/29c1d7b3b99de49d81f41725303268db.pdf) -> Physics-Informed Deep Learning for Estimating the Spatial Distribution of Frictional Parameters in Slow Slip Regions
+* [platerecipy](https://github.com/pjavaheri/platerecipy) -> detecting candidate plates on global geophysical datasets.
+  * [paper](https://agupubs.onlinelibrary.wiley.com/doi/pdf/10.1029/2025JB032259) ->  A random walker algorithm for plate boundary detection in spherical mantle convection models and global geophysical data sets: Application to Euler vector determination
 * [Unleashing the power of Machine
 Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_project])
 	* [Honours Thesis](https://www.researchgate.net/profile/Xuzeng-He/publication/380316113_Unleashing_the_power_of_Machine_Learning_in_Geodynamics/links/6634eac535243041535c878b/Unleashing-the-power-of-Machine-Learning-in-Geodynamics.pdf)
   [related](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_project/blob/main/misc_pdfs/Atkins_Thesis_Finding_the_patterns_in_mantle_convection.pdf)
-* [Physics-Infomred Neural Networks for fault slip simulation with rate and state friction law](https://github.com/RichardScottOZ/PINN_3DSSE/tree/main)
-	* [simulation and frictional paramter estimation on slow slip events](https://zenodo.org/records/13731480)
-	* [paper](https://d197for5662m48.cloudfront.net/documents/publicationstatus/223843/preprint_pdf/29c1d7b3b99de49d81f41725303268db.pdf) -> Physics-Informed Deep Learning for Estimating the Spatial Distribution of Frictional Parameters in Slow Slip Regions
 	
   
 # Geochemistry
@@ -446,6 +473,8 @@ Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_pr
 * [Machine Learning Zircon Trace Element Tool to Predict Porphyry Deposit Type and Resource Size](https://github.com/ZihaoWen123/PDT_PCR_PMR/tree/v0.01	)
 	* [zenodo archive](https://zenodo.org/records/10292176)
 	* [paper](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2024JH000180)
+* [geochemad](https://github.com/yihaoding/geochemad)
+  * [paper](- https://arxiv.org/pdf/2603.13068v1 -> Benchmarking Unsupervised Geochemical Anomaly Detection for Mineral Exploration 
 * [geology_class0](https://github.com/ZihaoWen123/geology_class) -> A machine learning approach to discrimination of igneous rocks and ore deposits by zircon trace elements 
 	* [paper](https://www.degruyter.com/document/doi/10.2138/am-2022-8899/html)
 	* [Demo application](http://60.205.170.161:8001/)
@@ -467,6 +496,8 @@ Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_pr
 * [Recognizing-geochemical-spatial-patterns-using-DCN-guided-with-geological-knowledge](https://github.com/Aleksiyu/)
   * [paper](https://gmd.copernicus.org/articles/19/2219/2026/)
   * [Zenodo](https://zenodo.org/records/18454129)
+* [ReX-CoDA](https://github.com/ogonna-emenaha/ReX-CoDA) -> Regression-based Flexible-Limit Compositional Data Imputation
+  * [paper](https://link.springer.com/article/10.1007/s11004-026-10331-8)
 * [Secular Changes in the Occurrence of Subduction During the Archean](https://zenodo.org/records/10418615) -> Zenodo code archive
 	* [paper] https://www.researchgate.net/publication/380289934_Secular_Changes_in_the_Occurrence_of_Subduction_During_the_ArcheanA machine learning approach to discrimination of igneous rocks and ore deposits by zircon trace elements 
  
@@ -569,6 +600,7 @@ Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_pr
 * [pyenchant](https://github.com/pyenchant/pyenchant) -> spelling checker
 
 ## Large Language Models
+* [GeoAssist](https://github.com/PCleverleyGeol/GeoAssist---An-open-source-autonomous-research-agent-for-geoscience-data-and-literature) ->  
 * [GeoChat](https://github.com/mbzuai-oryx/geochat) -> grounded Large Vision Language Model for Remote Sensing
 * [GeoGalactica](https://github.com/geobrain-ai/geogalactica) -> A Larger foundation language model in Geoscience
 	* [technical report](https://arxiv.org/abs/2401.00434)
@@ -577,6 +609,10 @@ Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_pr
   * [paper](https://onlinelibrary.wiley.com/doi/abs/10.1111/tgis.70226)
 * [GeoMinLM](https://github.com/wangcug/GeoMinLM) -> GeoMinLM: A Large Language Model in Geology and Mineral Survey in Yunnan Province
   * [paper](https://www.sciencedirect.com/science/article/pii/S0169136825001982)
+* [GeoPaperLLM](https://huggingface.co/MiaoYu/GeoPaperLLM) -> Fine-tuned LLM for hierarchical classification of geoscience literature
+  * [paper](https://dl.acm.org/doi/abs/10.1007/978-981-92-3432-5_31) -> A Fine-Tuning Based Two-Stage Framework for Hierarchical Classification of Geoscience Literature
+* [GR1](https://huggingface.co/xiewudi/GR1-llama+) -> Reinforcement-Enhanced LLM for Geoscience Reasoning
+  [paper](https://aclanthology.org/2026.findings-acl.1140.pdf)
 * [JiuZhou](https://github.com/THU-ESIS/JiuZhou) -> Open Foundation Language Models for Geoscience
   * [paper](https://www.tandfonline.com/doi/pdf/10.1080/17538947.2025.2449708)
 * [LAGDAL](https://github.com/JustinGOSSES/LAGDAL) -> LLM Matching geology map information to location experiments
@@ -584,8 +620,10 @@ Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_pr
 	* [Learning Foundation Language Models for Geoscience Knowledge Understanding and Utilization paper](https://arxiv.org/pdf/2306.05064.pdf)
 * [MetalGPT](https://huggingface.co/nn-tech/MetalGPT-1) ->  built on Qwen/Qwen3-32B and incorporates both continual pre-training and supervised fine-tuning on domain-specific data from mining and metallurgy (Norilsk)
   * [4-bit Quant](https://huggingface.co/nn-tech/MetalGPT-1-AWQ)
+* [MSEarth](https://github.com/xiangyu-mm/MSEarth) -> 
+  * [dataset](https://huggingface.co/MSEarth) -> A Benchmark for Multimodal Scientific Comprehension of Earth Science
+  * [paper](https://aclanthology.org/2026.acl-long.239.pdf)
 * [OmniGeo](https://arxiv.org/abs/2503.16326) -> Towards a Multimodal Large Language Models for Geospatial Artificial Intelligence
-* [GeoAssist](https://github.com/PCleverleyGeol/GeoAssist---An-open-source-autonomous-research-agent-for-geoscience-data-and-literature) ->  
 
 ### Chatbots
 * [GeoGPT](https://geogpt.deep-time.org/universal-login) -> Deep Time Digital Earth Research Group from China project
@@ -610,6 +648,8 @@ Learning in Geodynamics](https://github.com/GiteonCaulfied/COMP4560_stokes_ml_pr
 ### Agents
 * [GeoAgent](https://github.com/Yusin2Chen/GeoAgent) -> An LLM Agent for Automatic Geospatial Data Analysis
   * [paper](https://arxiv.org/abs/2410.18792)
+* [GeoMind](https://github.com/lqzxt/GeoMind) -> Context-Aware Lithology Prediction via Evidence-Grounded Agentic Reasoning
+  * [paper](https://arxiv.org/pdf/2604.21501)
 * [GeoNemo](https://github.com/NVIDIA/geonemo) -> GeoNeMo Toolkit turns general-purpose AI agents into Geospatial Agents
 
 # Remote Sensing
@@ -1128,55 +1168,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 * [GEBCO Global Bathymetry & Topography Grid (15 arc-sec)](https://www.gebco.net/data_and_products/gridded_bathymetry_data/) -> topography (NC)
 * [GEOROC 2.0 / DIGIS Global Geochemistry of Rocks of the Oceans and Continents](https://georoc.eu/) -> geochemistry (DATAVERSE_CSV)
 * [Geochron.org (EarthChem / IEDA Global U-Pb & Ar-Ar Geochronology)](https://www.geochron.org/) -> geochronology (REST_API)
-* [IAEA UThDEPO (World Uranium & Thorium Deposits), NFCFDB & Radiometrics Publications](https://infcis.iaea.org/UTHDEPO/Deposits) -> geophysics
-* [ICGEM Global Gravity Field Models (GFZ)](https://icgem.gfz-potsdam.de/tom_longtime) -> geophysics
-* [Microsoft Planetary Computer STAC API (ASTER L1T / Sentinel-2 / Landsat / NASADEM)](https://planetarycomputer.microsoft.com/) -> remote sensing (STAC_API)
-* [NASA / JPL ECOSTRESS Spectral Library v1.0](https://speclib.jpl.nasa.gov/) -> remote sensing
-* [NASA / JPL EMIT L2B Estimated Surface Mineral Identification (ISS Hyperspectral)](https://earth.jpl.nasa.gov/emit/) -> remote sensing (NC)
-* [NASADEM / SRTM 1-Arc-Second Global (30m)](https://www.earthdata.nasa.gov/data/projects/nasadem) -> topography (COG)
-* [OneGeology Global Portal (WMS / WFS Registry)](https://portal.onegeology.org) -> geology maps (WFS)
-* [OpenTopography Global DEM & LiDAR API](https://opentopography.org/) -> topography (REST_API)
-* [PetDB — Petrological Database of the Ocean Floor (EarthChem / IEDA)](https://search.earthchem.org/) -> geochemistry (REST_API)
-* [USGS Global Airborne Electromagnetic (AEM) Catalog](https://apps.usgs.gov/aemcatalog/) -> geophysics (ARCGIS)
-* [USGS Spectral Library Version 7 & NASA/JPL EMIT / ECOSTRESS](https://crustal.usgs.gov/speclab/QueryAll07a.php) -> remote sensing
-### Antarctica
-* [British Antarctic Survey (BAS) Solid Earth & Polar Geophysics](https://data.bas.ac.uk/datasets.php?topic=Solid+Earth&term=Geomagnetism) -> geophysics, petrophysics
-* [SCAR ADMAP / Bedmap Antarctic Compilations](https://www.scar.org/science/admap/) -> geophysics
-
-## Australia
-### Geoscience Australia
-* [Geoscience Australia Data Catalogue](https://ecat.ga.gov.au/geonetwork/srv/eng/catalog.search#/)
- * [AusAEM](https://ecat.ga.gov.au/geonetwork/srv/eng/catalog.search#/search?resultType=details&sortBy=relevance&fast=index&_content_type=json&from=1&to=20&title_OR_altTitle_OR_any=AusAEM)
-* [Geoscience Australia Portal](https://portal.ga.gov.au/)
- * [Exploring for the Future Portal](https://portal.ga.gov.au//eftf) -> Geoscience Australia web portal with download information
-  * [AusAEM](https://www.eftf.ga.gov.au/ausaem)
-  * [AusLAMP](https://www.eftf.ga.gov.au/auslamp)
- * [Geochronology and Isotopes](https://portal.ga.gov.au/persona/geochronology)
- * [Hydrogeology Catchments](https://portal.ga.gov.au/) -> search for catchments layer
- * [Critical Minerals Mapping Initiative](https://portal.ga.gov.au/persona/cmmi)
- * [Australian Stratigraphic Units](https://asud.ga.gov.au/search-stratigraphic-units)
-  * [Australian Borehole Stratigraphic Units](https://ecat.ga.gov.au/geonetwork/srv/eng/catalog.search#/metadata/147641) -> Compilation for groundwater of sedimentary units
- * [Geoscience Australia Geophysics thredds](https://dapds00.nci.org.au/thredds) -> OpendDAP and https access
- * [MORPH gdb](https://github.com/Neil-Symington/MORPH_gdb) -> Officer Musgrave drilling data
-* [Geoscience Australia Boreholes & AuScope NVCL HyLogger](https://portal.auscope.org.au/) -> drilling, petrophysics (WFS)
-* [Geoscience Australia NCI THREDDS Geophysics](https://thredds.nci.org.au/thredds/catalog/catalogs/iv65/catalog.html) -> geophysics (THREDDS)
-### CSIRO
-* [Data Access Portal](https://data.csiro.au/)
-* [XT Exploration Toolkit](https://data.exploration.tools/)
- * [Regolith Depth](https://data.csiro.au/collection/csiro:11393)
- * [TWI](https://data.csiro.au/collection/csiro:5588?_st=browse&_str=1&_si=1&browseType=kw&browseValue=Topographic%20Wetness%20Index) -> Topographic Wetness Index
-* [ASTER Geoscience Maps](https://confluence.csiro.au/public/SpecSens/aster-geoscience-maps) -> Website
-	* [FTP](ftp://ftp.arrc.csiro.au/arrc/Australian_ASTER_Geoscience_Map/) -> CSIRO ftp site
-	* [ASTER Maps notes](https://confluence.csiro.au/public/SpecSens/files/276430859/276430921/1/1426138425933/Australian+ASTER+Geoscience+Product+Notes+FINALx.pdf) -> Notes for the above
-### AuScope
-* [3D Geology](http://geomodels.auscope.org.au/) -> Models from multiple areas
-### TERN
-* [Enhanced Bare Earth Covariates for Soil and Lithological Modelling](https://portal.tern.org.au/metadata/21910)
-### Bureau of Meteorology
-* [Groundwater Explorer](http://www.bom.gov.au/water/groundwater/explorer/map.shtml) -> Bureau of Meteorology
-### Foundational Spatial Data
-* [Elvis](https://elevation.fsdf.org.au/)
-### South Australia
-* [SARIG](https://map.sarig.sa.gov.au/) -> South Australia Geological Survey geospatial map based search
-* [SARIG Catalogue](https://catalog.sarig.sa.gov.au/geonetwork/srv/eng/catalog.search#/search) -> data catalogue
-  * [3D Models]
+* [IAEA UThDEPO (World Uranium & Thorium Deposits), NFCFDB & Radiometrics Publications](https://infcis.iaea.org/UTHDEPO/Deposits) -> geophy

@@ -169,6 +169,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [Windsurf](https://codeium.com/windsurf) – Agentic IDE by Codeium
 - [Claude Code](https://docs.claude.com/en/docs/claude-code) – Command-line AI coding agent
 - [Super Agent](https://super-agent.team/) – Always-on agent that runs Claude Code or Codex across your computers, controlled from web, phone, WeChat or Telegram
+- [Superagent](https://github.com/pungme/superagent-desktop) – Open-source desktop app that runs Claude Code, Codex and Antigravity agents in parallel git worktrees (macOS, Windows beta)
 
 ### AI Testing & QA
 - [agent-qa](https://github.com/vostride/agent-qa) – Self-improving QA agent for natural-language web and mobile tests, with CLI and MCP integration
@@ -193,6 +194,7 @@ From **LLMs** to **computer vision**, **MLOps** to **AI ethics**, this repo is y
 - [ZeroGTM](https://www.gtm-zero.com/) – Open-source AI SDR agent for automated outbound sales prospecting and outreach
 - [Pulse](https://pulsecorp.co) – AI-moderated customer interviews for market research.
 - [MimikFlow](https://mimikflow.com/) – AI SDR that finds hot leads (buying signals, post engagers, profile visitors), follows up on LinkedIn, email and WhatsApp, and books meetings.
+- [LinkedIn People Search Scraper (Apify)](https://apify.com/johnvc/linkedin-people-search-api) – Finds LinkedIn profiles by keywords, title, company or location and returns structured profile data for sales prospecting.
 
 ### Design & Content
 - [Midjourney](https://www.midjourney.com/)

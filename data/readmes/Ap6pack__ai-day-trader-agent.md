@@ -68,6 +68,20 @@ python -m trader.status
 Then ask Claude, for example: *"Scan my watchlist for day-trade setups"* or
 *"Analyze NVDA for a day trade"*. The day-trader skill guides the rest.
 
+Python 3.11 or newer is required.
+
+### Jev model version
+
+`TYPESAFE_MODEL` is pinned to `jev-1.16.0`, TypeSafe's first long-term-support release
+(supported until at least December 2028). Avoid `jev-latest` for trading: it moves to new
+releases on its own, which shifts the probabilities your `NEWSBOT_*` thresholds are set
+against. The journal records the version behind every signal. Before switching, compare:
+
+```bash
+python -m trader.newsbot replay NVDA --hours 48 --model jev-1.14.0
+python -m trader.newsbot replay NVDA --hours 48 --model jev-1.16.0
+```
+
 ## Review-only mode first
 
 `TRADER_MODE=review` is the default. In this mode the guard blocks every
@@ -89,6 +103,28 @@ order passes only if:
 - fewer than `TRADER_MAX_ORDERS_PER_DAY` orders passed today, and
 - the same symbol and side were reviewed within `TRADER_REVIEW_WINDOW_MINUTES`.
 
+The same rules cover OCO orders (`place_advanced_order`), sized at their higher leg. Any
+other `place_*` tool Robinhood adds is blocked until the guard supports it.
+
+**Options** (`TRADER_ALLOW_OPTIONS=true`) follow the daily limit and these rules:
+
+- Buying to open is sized at price x contracts x 100 and capped like any buy. Closing is
+  not capped. Both need a limit price (a stop price is enough to close).
+- Selling to open is blocked, covered calls and spreads included: the premium does not
+  show how much the position can lose. So are rolls (close first, then open) and exercising.
+- A review is not required, but your approval still is.
+- With `TRADER_ALLOWED_SYMBOLS` set, look the contract up with `get_option_instruments`
+  first: orders name contracts by id only. The guard sees lookups only if the
+  `PostToolUse` matcher in `.claude/settings.json` includes that tool. Claude may not edit
+  that file, so change the matcher yourself, then restart Claude Code:
+
+  ```json
+  "matcher": "mcp__.*[Rr]obinhood.*__(review_.*_order|preview_crypto_order|place_.*_order|exercise_option|get_option_instruments)$",
+  ```
+
+  Until then an options order is blocked while that list is set. The same line also
+  records option and OCO reviews.
+
 Passing the guard does not approve an order: Claude Code still asks you. Any error in
 the guard blocks the order. The project settings also stop Claude's file tools from
 reading `.env` or editing the guard's configuration.
@@ -97,7 +133,7 @@ reading `.env` or editing the guard's configuration.
 Claude Desktop or claude.ai chat are not guarded by this project. Use Claude Code for
 anything that can place an order.
 
-## The news bot (Alpaca paper)
+## The news bot
 
 `python -m trader.newsbot run` streams Alpaca news, judges each headline with Jev and
 applies the `NEWSBOT_*` rules in `.env`: a relevance, materiality and bullish-probability
@@ -108,16 +144,20 @@ new entries near the close. It is long only; bearish signals are journaled as `s
 decisions so they are scored, but never shorted.
 
 - `NEWSBOT_EXECUTION=off` (the default) journals signals without ordering. Set it to
-  `paper` to trade.
-- Order functions refuse to run unless `ALPACA_TRADING_BASE_URL` is
-  `https://paper-api.alpaca.markets` (the default). There is no live mode.
+  `paper` to trade the Alpaca paper account, or `live` to trade real money — which
+  additionally requires the opt-in in [Real money](#real-money-alpaca-live). The mode
+  must match the configured account or `run` refuses to start.
+- Order functions refuse any base URL but `https://paper-api.alpaca.markets` (the
+  default), or `https://api.alpaca.markets` with `ALPACA_LIVE_TRADING=true`. Anything
+  else, including the live host without that flag, refuses every order.
+- A flatten that Alpaca refuses for any position is reported and retried until the close.
 - The Claude Code order guard does not see these orders; the limits live in the bot.
 - `python -m trader.newsbot replay SYMBOL --hours 24` applies the rules to recent
   headlines, never trading or journaling, for tuning thresholds.
-- `run` flattens (cancels open orders, closes every paper position)
-  `NEWSBOT_FLATTEN_MINUTES` before the close, read from Alpaca's clock, so early-close
-  days are covered. `python -m trader.newsbot flatten` does the same by hand or as a
-  cron backup.
+- `run` flattens `NEWSBOT_FLATTEN_MINUTES` before the close, read from Alpaca's clock,
+  so early-close days are covered: on paper it cancels open orders and closes every
+  position; on a live account it closes only the shares the bot itself bought.
+  `python -m trader.newsbot flatten` does the same by hand or as a cron backup.
 - The bot picks its own stocks with `NEWSBOT_SYMBOLS=auto`: every
   `NEWSBOT_UNIVERSE_REFRESH_MINUTES` it rebuilds today's in-play list from Alpaca's
   most-active stocks and top movers (above `TRADER_MIN_PRICE`) plus `TRADER_WATCHLIST`,
@@ -153,6 +193,13 @@ After the close, `trader.autopilot` starts Claude Code unattended (`claude -p`, 
 
 ## Real money (Alpaca live)
 
+> **Not proven with real money.** Two independent reviews found defects in stopping,
+> closing, limits and access. Those listed in
+> [`FINDINGS.md`](tests/regressions/FINDINGS.md) are fixed and tested, but only against
+> a simulated broker.
+> Run on the paper account first, until you have watched it trade, stop and close
+> correctly and the scored results beat simply holding the same stocks.
+
 Everything runs on the Alpaca **paper** account unless you opt in. To trade real money:
 
 ```bash
@@ -182,9 +229,18 @@ no agent can skip them: `ALPACA_LIVE_MAX_ORDER_USD` (default $500 per order),
 (default $200; new buys stop for the day once the account is down that much). Sells
 are never blocked, so you can always get out.
 
-Your own holdings are safe: on a live account the news bot and the autopilot only sell
-and flatten shares they bought that day (tracked by their order ids), never positions
-you already hold, and "close every position" is paper only.
+The daily count is shared by the news bot, the autopilot and the desk ticket: each live
+buy takes its place in `data/live_orders.db` before it is sent. If Alpaca's answer is
+lost, that buy keeps its place for the day, since it may have gone through. The count
+covers one computer: do not trade the same live account from two at once.
+
+Your own holdings are kept out of it: on a live account the news bot and the autopilot
+sell and flatten only shares they bought that day, tracked by their order ids, and "close
+every position" is paper only. Before selling, they cancel their own open orders in that
+symbol, wait until each has finished, recount, and never sell more than the account holds.
+If that does not finish in time nothing is sold, the desk or log says so, and the
+pre-close flatten tries again. This is tested against a simulated broker, not yet against
+a real Alpaca account, so watch the first closes.
 
 Start small, watch the desk, and run `python -m trader.newsbot replay SYMBOL` on recent
 headlines first. Robinhood real-money trading is separate: it goes through Claude Code
@@ -257,13 +313,16 @@ Everything streams live:
   in POSITIONS, route the ticket to it, or have the autopilot record into it.
 - **Market and account**: watchlist, ticker tape and candlestick chart (Alpaca, or
   `DESK_DEMO_MODE=true` for simulated data), news, and the Alpaca paper account's
-  equity, positions and orders (tagged bot, autopilot or manual).
+  equity, positions and orders (tagged bot, autopilot or manual). In demo mode the desk
+  and its autopilot send nothing to Alpaca; local portfolios still work.
 - **Manual ticket**: market orders to the Alpaca paper account, or a fill recorded at the
   last price in a local portfolio. Manual orders are journaled as desk orders, so the
   daily review can tell them apart from the agents'.
 
 It binds to `127.0.0.1`. To open it from another machine set `DESK_TOKEN` and
-`DESK_HOST`; the desk refuses a non-local bind without a token.
+`DESK_HOST`; the desk refuses a non-local bind without a token. Without a token it answers only its own
+page at `localhost` or `127.0.0.1` and refuses requests from other websites open in your
+browser; behind a reverse proxy or another host name, set `DESK_TOKEN`.
 
 Charts are drawn with [TradingView](https://www.tradingview.com/) Lightweight Charts™
 (Apache 2.0, bundled in `static/vendor/lightweight-charts`).
@@ -277,7 +336,7 @@ Charts are drawn with [TradingView](https://www.tradingview.com/) Lightweight Ch
 | `python -m trader.news SYMBOL [--json] [--sample]` | Jev judgments of recent headlines |
 | `python -m trader.sizing --symbol S --side buy --price P --equity E [...]` | Max quantity and stop-loss |
 | `python -m trader.journal decide ...` / `list` / `events` / `pending` / `outcome` / `summary` | Journal |
-| `python -m trader.newsbot run` / `replay SYMBOL [--hours H]` / `flatten` | Autonomous Alpaca paper news bot |
+| `python -m trader.newsbot run` / `replay SYMBOL [--hours H] [--model M]` / `flatten` | Autonomous Alpaca paper news bot |
 | `python -m trader.autopilot score` / `review` / `run` / `check` / `cron` | Claude's scheduled runs |
 | `python -m trader.desk` | Live trading desk at http://127.0.0.1:8000/desk |
 | `python -m trader.analysis SYMBOL [--capital C] [--held N]` | Technical + sentiment + dividend analysis with sizing and risk |

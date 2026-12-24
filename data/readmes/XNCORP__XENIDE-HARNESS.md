@@ -34,12 +34,12 @@ XENIDE is a desktop AI chat client and coding agent for Windows built with Elect
 
 ## Install from Releases (Windows)
 
-1. Download `XENIDE SETUP.exe` (installer) or `XENIDE.exe` (portable) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/XNCORP/XENIDE-HARNESS/releases).
+1. Download `XENIDE-Setup.exe` (recommended installer — fast startup) or `XENIDE.exe` (portable — unpacks on every launch, slower startup) and `SHA256SUMS.txt` from [GitHub Releases](https://github.com/XNCORP/XENIDE-HARNESS/releases).
 2. Verify the SHA-256 checksum and GitHub build provenance attestation:
    ```powershell
-   Get-FileHash ".\XENIDE SETUP.exe" -Algorithm SHA256
+   Get-FileHash ".\XENIDE-Setup.exe" -Algorithm SHA256
    Get-Content ".\SHA256SUMS.txt"
-   gh attestation verify ".\XENIDE SETUP.exe" --owner XNCORP
+   gh attestation verify ".\XENIDE-Setup.exe" --owner XNCORP
    ```
 3. **SmartScreen Note**: Because release binaries are unsigned, SmartScreen shows *"Windows protected your PC"*. Verify the hash matches `SHA256SUMS.txt` (and optional `gh attestation verify`), then click **More info** -> **Run anyway**.
 
@@ -73,7 +73,7 @@ Useful commands:
 Settings live in `xlaude_config.json` inside Electron `userData` (`%APPDATA%\XENIDE` on Windows).
 
 - **API Keys**: Encrypted with OS `safeStorage` (Windows DPAPI). Keys are never returned to the renderer after save and are redacted from logs.
-- **Config Signing**: Security-sensitive fields (`baseUrl`, `permissionRules`, `mcpReadOnlyTools`, `mcpServers`, `permissionMode: auto-all`) are HMAC-signed with `xlaude_config.key`. Tampered or externally edited configs prompt for confirmation on startup.
+- **Config Signing**: Security-sensitive fields (`baseUrl`, `permissionRules`, `mcpReadOnlyTools`, `mcpServers`, `permissionMode: auto-all`, `chatMcpAccessMode: unrestricted`) are HMAC-signed with `xlaude_config.key`. Tampered or externally edited configs prompt for confirmation on startup.
 - **Logs & History**: Written under Electron `userData` (`logs/`, `threads/`, `ide-history/`, `checkpoints/`).
 
 ---
@@ -87,7 +87,7 @@ Settings live in `xlaude_config.json` inside Electron `userData` (`%APPDATA%\XEN
 | `auto-edit` | Allowed inside workspace | Prompts | Prompts | Prompts |
 | `auto-all` | Allowed inside workspace | Allowed (unless denylisted) | Allowed | Allowed only if listed in `mcpReadOnlyTools`; others prompt |
 
-Chat mode has no approval dialog, so Chat MCP only runs tools listed in `mcpReadOnlyTools` when `chatMcpEnabled` is on.
+In Chat mode, when `chatMcpEnabled` is on, `chatMcpAccessMode` controls MCP permissions: `restricted` (default) prompts for approval on every MCP call (including `mcpReadOnlyTools`), while `unrestricted` runs MCP calls without prompting (explicit `deny` rules still block in both modes).
 
 ---
 
@@ -164,8 +164,8 @@ Report vulnerabilities privately via GitHub Security Advisories or xenide.harnes
 
 ## Uninstall & Data Removal
 
-- **Installer (`XENIDE SETUP.exe`)**: Uninstall via Windows Settings -> Apps. The uninstaller asks whether to remove `%APPDATA%\XENIDE` user data (default: **No**).
-- **Portable (`XENIDE.exe`)**: Does not register an uninstaller; remove the portable executable (and `%APPDATA%\XENIDE` if you want to clear settings and history).
+- **Installer (`XENIDE-Setup.exe`)**: Uninstall via Windows Settings -> Apps. The uninstaller asks whether to remove `%APPDATA%\XENIDE` user data (default: **No**). Supports in-app auto-updates from GitHub Releases (`latest.yml` + `XENIDE-Setup.exe.blockmap`) via Settings -> About -> **Check for updates**.
+- **Portable (`XENIDE.exe`)**: Does not register an uninstaller and cannot self-update automatically; checks for updates and opens the GitHub Releases page to download manually. Remove the portable executable (and `%APPDATA%\XENIDE` if you want to clear settings and history).
 
 ---
 

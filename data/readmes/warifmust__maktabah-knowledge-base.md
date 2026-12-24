@@ -16,7 +16,7 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 ### Multi-Book Collections
 
 <details>
-<summary><strong>Sahih al-Bukhari</strong> - Books 1-25 (25 KBs, 1,727 chunks)</summary>
+<summary><strong>Sahih al-Bukhari</strong> - Books 1-30 (30 KBs, 1,954 chunks)</summary>
 
 | ID | Book / Title | Chunks | Release |
 | :--- | :--- | ---: | :--- |
@@ -45,6 +45,11 @@ All KBs use `openai/text-embedding-3-large` (`1024`-dim Cosine) with Arabic + En
 | `sahih-bukhari-23-funerals` | [Book 23: Funerals / Al-Jana'iz (1237-1394)](kbs/hadith/sahih-bukhari-23-funerals/README.md) ([QA](kbs/hadith/sahih-bukhari-23-funerals/QA.md)) | 148 | [`sahih-bukhari-23-funerals-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-23-funerals-v1.0.0) |
 | `sahih-bukhari-24-zakat` | [Book 24: Obligatory Charity Tax / Zakat (1395-1512)](kbs/hadith/sahih-bukhari-24-zakat/README.md) ([QA](kbs/hadith/sahih-bukhari-24-zakat/QA.md)) | 112 | [`sahih-bukhari-24-zakat-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-24-zakat-v1.0.0) |
 | `sahih-bukhari-25-hajj` | [Book 25: Hajj / Pilgrimage (1513-1772)](kbs/hadith/sahih-bukhari-25-hajj/README.md) ([QA](kbs/hadith/sahih-bukhari-25-hajj/QA.md)) | 247 | [`sahih-bukhari-25-hajj-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-25-hajj-v1.0.0) |
+| `sahih-bukhari-26-umrah` | [Book 26: 'Umrah / Minor Pilgrimage (1773-1805)](kbs/hadith/sahih-bukhari-26-umrah/README.md) ([QA](kbs/hadith/sahih-bukhari-26-umrah/QA.md)) | 30 | [`sahih-bukhari-26-umrah-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-26-umrah-v1.0.0) |
+| `sahih-bukhari-27-pilgrims-prevented` | [Book 27: Pilgrims Prevented / Al-Muhsar (1806-1820)](kbs/hadith/sahih-bukhari-27-pilgrims-prevented/README.md) ([QA](kbs/hadith/sahih-bukhari-27-pilgrims-prevented/QA.md)) | 15 | [`sahih-bukhari-27-pilgrims-prevented-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-27-pilgrims-prevented-v1.0.0) |
+| `sahih-bukhari-28-penalty-of-hunting` | [Book 28: Penalty of Hunting / Jaza' as-Sayd (1821-1866)](kbs/hadith/sahih-bukhari-28-penalty-of-hunting/README.md) ([QA](kbs/hadith/sahih-bukhari-28-penalty-of-hunting/QA.md)) | 46 | [`sahih-bukhari-28-penalty-of-hunting-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-28-penalty-of-hunting-v1.0.0) |
+| `sahih-bukhari-29-virtues-of-madinah` | [Book 29: Virtues of Madinah (1867-1890)](kbs/hadith/sahih-bukhari-29-virtues-of-madinah/README.md) ([QA](kbs/hadith/sahih-bukhari-29-virtues-of-madinah/QA.md)) | 24 | [`sahih-bukhari-29-virtues-of-madinah-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-29-virtues-of-madinah-v1.0.0) |
+| `sahih-bukhari-30-fasting` | [Book 30: Fasting / Kitab as-Sawm (1891-2007)](kbs/hadith/sahih-bukhari-30-fasting/README.md) ([QA](kbs/hadith/sahih-bukhari-30-fasting/QA.md)) | 112 | [`sahih-bukhari-30-fasting-v1.0.0`](https://github.com/warifmust/maktabah-knowledge-base/releases/tag/sahih-bukhari-30-fasting-v1.0.0) |
 
 </details>
 

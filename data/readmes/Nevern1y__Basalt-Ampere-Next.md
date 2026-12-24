@@ -7,10 +7,26 @@
 </p>
 
 <p align="center">
-  <a href="#download">Download</a> &nbsp; · &nbsp;
+  <a href="#download"><strong>Download</strong></a> &nbsp; · &nbsp;
   <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
   <a href="docs/compatibility.md">Supported models</a> &nbsp; · &nbsp;
   <a href="docs/building.md">Build from source</a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Nevern1y/Basalt-Ampere-Next/releases/latest">
+    <img src="https://img.shields.io/badge/Windows%20x64-Download-F2662B?style=for-the-badge" alt="Download for Windows x64">
+  </a>
+  &nbsp;
+  <a href="https://github.com/Nevern1y/Basalt-Ampere-Next/releases/latest">
+    <img src="https://img.shields.io/badge/Linux%20x64-Download-F2662B?style=for-the-badge" alt="Download for Linux x64">
+  </a>
+</p>
+
+<p align="center">
+  NVIDIA Ampere GPU (SM 86; Ada SM 89 compiled on Windows, untested locally) &nbsp; · &nbsp;
+  Windows 10+ or Linux x64 &nbsp; · &nbsp;
+  Python 3.12 x64
 </p>
 
 ## Why Basalt Ampere Next?
@@ -19,24 +35,61 @@
 
 Basalt Ampere Next is an independent fork of [Basalt](https://github.com/jesdga95/basalt). We work inside the inference engine, from the CUDA kernels that multiply quantized weights to the scheduler that decides which parts of a model stay on the GPU. The goal is to make large models practical for local chat and coding agents on everyday PCs.
 
-A mixture-of-experts model uses only some of its experts for each token. We keep frequently used experts in VRAM and move others to system RAM, leaving room for the conversation. On a single **RTX 3080 with 10 GB of VRAM**, we ran **Swift Q4**, **Qwen4-35B-A3B NVFP4** and **Inkling 2 Mini** through the native engine.
+A mixture-of-experts model uses only some of its experts for each token. We keep frequently used experts in VRAM and move others to system RAM, leaving room for the conversation.
+
+## Supported models & testing status
+
+Basalt Ampere Next builds **9 native CUDA adapters** (`BASALT_MODELS=all`). Any `.gguf` (`llama.cpp`) or `.safetensors` (`Transformers` CPU) model also runs through the shared launcher.
+
+| Model | Adapter | Key capabilities | Status |
+| :--- | :--- | :--- | :--- |
+| **Qwen4-35B-A3B** | `qwen4exp` | Swift Q4_K, NVFP4 (v3 sidecar), `experts.layout v8`, DFlash2 / MTP, vision | **Verified locally** |
+| **Inkling-2-Mini** | `inkling2` | NVFP4-MX8, dynamic RAM spill, DSpark (`spec=16`), vision, checkpoints | **Verified locally** |
+| **Qwen3.8-Flash-Next** | `qwen4exp` | 262K+ YaRN, MTP, vision, MoE tiering | Compiled · Needs testing |
+| **Qwen3.6-35B-A3B** | `qwen35moe` | 262K, MTP, vision, resident MoE | Compiled · Needs testing |
+| **Qwen3.8-27B** | `qwen35` | 262K, DFlash2 / MTP, vision, dense | Compiled · Needs testing |
+| **Gemma 4** (12B / 26B-A4B / 31B) | `gemma4` | 262K, assistant drafter, F8 scales, vision (26B/31B) | Compiled · Needs testing |
+| **DeepSeek-V4.1-Flash** | `deepseek41` | 1M, DSpark, Engram, DSML tools, vision | Compiled · Needs testing |
+| **Hy4-flash** | `hy4flash` | 1M, DFly2, MLA + sliding window, vision | Compiled · Needs testing |
+| **ERNIE-5.5-Flash** | `ernie55` | 1M, DSpark, HCA + MLA-DSA, XML tools | Compiled · Needs testing |
+| **GLM-5.3-Flash** | `glm5next` | KDA + sparse MLA, next-n drafter | Compiled · Needs testing |
+
+### Tested locally (Windows, RTX 3080 10 GB)
+
+- **Qwen4-35B-A3B** (`qwen4exp`) — Swift Q4_K and public NVFP4 (`e986e975`) via Basalt v3 zero-copy sidecar, `experts.layout v8` mixed-quant kernel parity, DFlash2 and MTP drafting, vision, cancellation, and prefix reuse. MXFP8 is verified on real expert blobs (not full-pack generation yet); Qwen4 STQ still awaits full-weight testing.
+- **Inkling-2-Mini** (`inkling2`) — NVFP4-MX8 with dynamic RAM spill, DSpark (`spec=16`), vision with VRAM return, and checkpoint round-trip verification.
+
+### Compiled, not yet verified on full weights
+
+- **Qwen3.8-Flash-Next** (`qwen4exp`), **Qwen3.6-35B-A3B** (`qwen35moe`), **Qwen3.8-27B** (`qwen35`), **Gemma 4** 12B / 26B-A4B / 31B (`gemma4`), **DeepSeek-V4.1-Flash** (`deepseek41`), **Hy4-flash** (`hy4flash`), **ERNIE-5.5-Flash** (`ernie55`), and **GLM-5.3-Flash** (`glm5next`).
+- These adapters compile cleanly and are checked against published headers, indexes, and unit tests, but have **not** been run locally on full weights on our single RTX 3080 10 GB test bench.
+
+### Planned (not yet native)
+
+- **Mistral 5 Nano**, **Muse Glimmer 1.5**, and full-weight testing for **Qwen4 STQ**.
+
+> [!NOTE]
+> **Community test reports are welcome!** If you run any of the untested models above — or test on other Ampere cards (4–24 GB), Ada (`sm_89`), bare-metal Linux, or dual-GPU setups — please share what you verified (throughput, VRAM/RAM usage, placement, or failed loads) via [**Submit a model or hardware report**](https://github.com/Nevern1y/Basalt-Ampere-Next/issues/new?template=hardware.yml).
+
+See [docs/compatibility.md](docs/compatibility.md) for formats, KV modes, verification commands, and limits.
 
 ## Inside the engine
 
-- **[Memory placement](src/core/)** — measure how much VRAM is actually left after allocation. If the desktop takes more than expected, the Inkling loader can move more experts to RAM before reading the weights.
-- **[CUDA kernels](src/kernels/cuda/)** — work directly on quantized weights and check the results against CPU references. On compatible Qwen4 packs, DFlash2 proposes several tokens for the main model to verify together.
-- **[Conversation reuse](src/models/qwen4exp/)** — reuse matching prompt prefixes and saved model state so a coding agent can return to an earlier branch without processing the whole conversation again.
+- **[Unified GPU memory budget](include/basalt/core/gpu_mem_info.hpp)** — all 9 native adapters and vision encoders share a WDDM/DXGI-aware local VRAM budget, soft host-RAM lock cap, WDDM auto prefill ceiling, and zero-abort MMQ fallback to avoid shared-VRAM paging and startup cache shrinks on ≤12 GB cards.
+- **[Basalt v3 zero-copy sidecar & mixed quants](docs/model-file.md)** — modern packs convert into a lightweight v3 sidecar (~11% of source size instead of duplicating experts) with `experts.layout v8` per-expert mixed quantization and SHA-256 verification.
+- **[Ampere MoE scheduler & CUDA kernels](src/models/qwen4exp/)** — overlapped high-priority PCIe staging, SM-adaptive staging concurrency (`RuntimePolicy`), SSD-vs-RAM aware `LayerCost` scheduling, and calibrated CPU/GPU balance derived automatically from measured hardware limits (no per-GPU hardcoded tables). On compatible Qwen4 packs, DFlash2 and MTP propose multiple tokens verified together.
+- **[Conversation reuse](src/models/qwen4exp/)** — reuse matching prompt prefixes and saved model state so chat and coding agents return to earlier branches without reprocessing the whole conversation.
 
 ## Download
 
-[**v0.2.0-rc1**](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/tag/v0.2.0-rc1) · Release candidate · Python 3.12 x64
+[**v0.2.0-rc2**](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/tag/v0.2.0-rc2) · Latest release candidate · Python 3.12 x64
 
 | Platform | Native CUDA target | Portable package | Checksum |
 | :--- | :--- | :--- | :--- |
-| **Windows x64** | SM 86 · 89 | [**Download ZIP**](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc1/Basalt-Ampere-Next-v0.2.0-rc1-windows-x64.zip) · 561 MiB | [SHA-256](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc1/Basalt-Ampere-Next-v0.2.0-rc1-windows-x64.zip.sha256) |
-| **Linux x64** | SM 86 | [**Download ZIP**](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc1/Basalt-Ampere-Next-v0.2.0-rc1-linux-x64.zip) · 104 MiB | [SHA-256](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc1/Basalt-Ampere-Next-v0.2.0-rc1-linux-x64.zip.sha256) |
+| **Windows x64** | SM 86 · 89 | [**Download ZIP**](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc2/Basalt-Ampere-Next-v0.2.0-rc2-windows-x64.zip) · 561 MiB | [SHA-256](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc2/Basalt-Ampere-Next-v0.2.0-rc2-windows-x64.zip.sha256) |
+| **Linux x64** | SM 86 | [**Download ZIP**](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc2/Basalt-Ampere-Next-v0.2.0-rc2-linux-x64.zip) · 104 MiB | [SHA-256](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/download/v0.2.0-rc2/Basalt-Ampere-Next-v0.2.0-rc2-linux-x64.zip.sha256) |
 
-Extract the ZIP into a new folder. Model weights are separate. For native inference, check the [GPU and driver requirements](docs/platforms.md).
+Extract the ZIP into a new folder. Model weights are separate. For native inference, check the [GPU and driver requirements](docs/platforms.md). Previous releases ([v0.2.0-rc1](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/tag/v0.2.0-rc1), [v0.1.0](https://github.com/Nevern1y/Basalt-Ampere-Next/releases/tag/v0.1.0)) remain available for rollback.
 
 ## Quick start
 

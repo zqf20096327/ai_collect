@@ -9,9 +9,9 @@ The inference engine of the [Metheus](https://github.com/Pixfanthav/Metheus) (fo
 | Model | |
 |---|---|
 | Anima (Cosmos DiT) | the DiT blocks, input and output layers |
-| Krea 2 | the DiT blocks, the text encoder's matrix products |
+| Krea 2 | the DiT blocks, the text fusion layers, the text encoder's matrix products; for editing, the vision encoder |
 | Z-Image Turbo | the DiT blocks, the text encoder's matrix products |
-| MOSS-Image | the DiT blocks, the text encoder's matrix products |
+| MOSS-Image | the DiT blocks, the text refiner, the text encoder's matrix products |
 | FLUX.2 [klein] 4B / 9B | the double and single blocks, the text encoder's matrix products, the VAE encoder and decoder |
 | SDXL | the UNet, the VAE decoder |
 | Qwen-Image VAE | the encoder and the decoder |
@@ -36,7 +36,7 @@ LoRA, LoKr and DoRA are applied at run time or baked into a copy of the weights,
 | v79 | 8 Elite |
 | v81 | 8 Elite Gen 5 (trial: 8 Gen 5) |
 
-The engine uses 8 MB of VTCM. On a chip with 4 MB, the DiT blocks, the text encoders' matrix products and the VAE decoder run; SDXL, the VAE encoders, the upscale and YuE2's audio decoder need 8 MB.
+The engine uses 8 MB of VTCM, and smaller tiles on a chip with 4 MB. SDXL, the upscale and YuE2's audio decoder have not been checked on a 4 MB chip, and Metheus does not offer them there.
 
 ## Layout
 
@@ -49,7 +49,7 @@ yue2/       the YuE2 integration
 
 ## Build
 
-Needs the Android NDK (r28), Zig and Python 3. The Hexagon SDK is not needed.
+Needs the Android NDK (r28), Zig (0.17.1 or newer) and Python 3. The Hexagon SDK is not needed.
 
 ```
 NDK=/path/to/android-ndk ZIG=zig bash tools/build.sh

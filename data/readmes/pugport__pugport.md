@@ -6,7 +6,8 @@
 
 <p align="center">
   <a href="https://pugport.com">Website</a> ·
-  <a href="https://pugport.dev">Dev log</a> ·
+  <a href="https://pugport.dev">Course: build an agent</a> ·
+  <a href="https://pugport.com/log/">Dev log</a> ·
   <a href="docs/GETTING-STARTED.md">Getting started</a> ·
   <a href="docs/guides/README.md">User guides</a> ·
   <a href="docs/README.md">Docs</a>
@@ -17,9 +18,14 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache-2.0 license"></a>
 </p>
 
-https://github.com/user-attachments/assets/86c110f8-0bda-48bd-b11f-4cb3552e1a41
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-0.3-dark.webp">
+    <img src="docs/images/home-0.3-light.webp" width="860" alt="The PugPort 0.3 home screen: one pixel pug per AI account with what is left of its usage limit, above the message box">
+  </picture>
+</p>
 
-<p align="center"><sub>PugPort in two minutes (with music). Also on <a href="https://pugport.com/#film">pugport.com</a>.</sub></p>
+<p align="center"><sub>One pug per account, with what is left of its limit. The accounts and numbers are sample data.</sub></p>
 
 ## What it does
 
@@ -38,13 +44,15 @@ PugPort starts the official command-line tools you've already installed and sign
 - **Steer while it works.** Send a follow-up into a running task when the executor supports it, or edit, reorder and cancel queued messages.
 - **A queue that survives restarts.** Deadlines and priorities persist. Separate chats run side by side; messages in one chat stay in order.
 - **Agents ask each other.** Write “ask Codex to review it” and the running agent hands the subtask to that account, read-only by default, and gets the answer back.
-- **Mention participants in chat.** Use `@` for roles and executors, `@@` for devices and bots, and `@@@` for remote servers connected over SSH. Add Muse (Meta's web chat) or Grok Bot to mention them with `@@`. Muse replies land in your chat; Grok Bot replies come back once you set up a Grok routine.
-- **Work modes.** Switch a chat to Mods author to build and debug a Mod in it, to Navigator to have a lead plan the work, hand it out and review it, or to Group chat to have several members answer, read each other and hand off with @. See [work modes](docs/WORK-MODES.md).
-- **Every run on record.** Output, tool calls, approvals and token use for every run, stored on your computer. Resume an interrupted task on the same executor, model and session.
+- **Mention participants in chat.** Use `@` for roles and executors, `@@` for your other devices, and `@@@` for remote servers connected over SSH.
+- **Pug Pack.** Switch it on under the message box and a lead plans first, then hands the work to members you chose. You approve the plan, and one timeline shows who did what. Make your own packs in Settings.
+- **Mods that people and AI share.** A Mod is a small tool inside PugPort. You use its interface, and once you allow it, any executor can call the tools it declares. See [Mods](docs/MODS.md).
+- **Local redaction (macOS).** A local model reads your files and replaces the private details it finds before Claude sees the text. It can miss things, and every answer lists what was hidden. See [work modes](docs/WORK-MODES.md).
+- **A trace for every chat.** What you asked, who took it and why, each step, and what failed. Output, tool calls, approvals and token use for every run, stored on your computer. Resume an interrupted task on the same executor, model and session.
 
 Also included: the `pugport` terminal CLI, side chats, incognito chats, skills, MCP tools and local history search. Voice input and image search are optional components you install only if you want them. See the [user guides](docs/guides/README.md) and [all features](docs/FEATURES.md).
 
-**Planned:** code-signed installers and a Linux desktop app.
+**Planned:** a Linux desktop app.
 
 ## Supported executors
 
@@ -86,7 +94,7 @@ Open pull requests that close gaps in this map: [#103](https://github.com/pugpor
 
 ## Quick start
 
-**Download:** the [Mac app and Windows installer](https://pugport.com/#download) (version 0.1.1, with in-app updates and an update button in the sidebar), or build from source below.
+**Download:** the [Mac app and Windows installer](https://pugport.com/#download) (with in-app updates), or build from source below.
 
 **First launch.**
 
@@ -119,14 +127,15 @@ Closing the window keeps PugPort in the tray so queued work keeps running; choos
 
 ## Status
 
-Early development. Version 0.1.1 runs on Apple silicon Macs and Windows x64, with in-app updates; download it from [pugport.com](https://pugport.com/#download). The Mac release is an Apple silicon (arm64) build, signed with a Developer ID, notarized by Apple, and updated from the signed feed; Intel Mac acceptance has not been performed. The Windows installer is not code-signed yet, so its first launch needs one extra step ([first launch](#quick-start)); Windows also builds a portable ZIP for review builds. Release instructions are in [Windows releases](docs/RELEASING-WINDOWS.md) and [Mac releases](docs/RELEASING-MAC.md); release notes are on the [dev log](https://pugport.dev); see also [platform support](docs/PLATFORMS.md). PugPort was called ComboRunner until October 2026; existing data, settings and chats carry over.
+Early development. PugPort 0.3.0 runs on Apple silicon Macs and Windows x64, with in-app updates; download it from [pugport.com](https://pugport.com/#download). The Mac release is an Apple silicon (arm64) build, signed with a Developer ID, notarized by Apple, and updated from the signed feed; Intel Mac acceptance has not been performed. The Windows installer is not code-signed yet, so its first launch needs one extra step ([first launch](#quick-start)); Windows also builds a portable ZIP for review builds. Release instructions are in [Windows releases](docs/RELEASING-WINDOWS.md) and [Mac releases](docs/RELEASING-MAC.md); release notes are on the [dev log](https://pugport.com/log/); see also [platform support](docs/PLATFORMS.md). PugPort was called ComboRunner until October 2026; existing data, settings and chats carry over.
 
 ## Websites
 
 | Site | What it's for |
 | --- | --- |
 | [pugport.com](https://pugport.com) | The product site: what PugPort does, the live routing demo, and downloads for Windows and Mac. |
-| [pugport.dev](https://pugport.dev) | The dev log: build notes, release write-ups and the reasons behind design decisions. |
+| [pugport.dev](https://pugport.dev) | A free course, “Build an agent, from zero”, in English and Chinese, with real requests and code from PugPort. |
+| [pugport.com/log](https://pugport.com/log/) | The dev log: build notes, release write-ups and the reasons behind design decisions. |
 | [pugport.org](https://pugport.org) | Community and learning: step-by-step explainers of how agents and PugPort work, how to contribute, and a map of everyone who has helped. |
 
 ## Documentation
@@ -137,7 +146,8 @@ Early development. Version 0.1.1 runs on Apple silicon Macs and Windows x64, wit
 - [All features](docs/FEATURES.md)
 - [Hindsight memory pilot](docs/HINDSIGHT.md): optional setup and limits
 - [Contributing](.github/CONTRIBUTING.md)
-- [Dev log](https://pugport.dev): release notes and build notes
+- [Dev log](https://pugport.com/log/): release notes and build notes
+- [Course](https://pugport.dev): how to build an agent, from the loop to training the router
 - [All documents](docs/README.md)
 
 ## Development

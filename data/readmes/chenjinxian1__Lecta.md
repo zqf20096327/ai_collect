@@ -23,7 +23,7 @@ It was built for students who study in English as a second language, so it has t
   <img src="docs/images/en-reader.png" alt="Reader: slide on the left, AI notes on the right, dictionary popup over a word" width="100%">
 </p>
 
-**New in 0.4.0:** a home page that says what to do today, essay questions, exam sprints, one search for everything, and the source slide beside every question. See the [changelog](CHANGELOG.md).
+**New in 0.5.1:** a usage and cost page. See how many tokens each AI model used, what that cost at the official prices, and what another model would have cost. See the [changelog](CHANGELOG.md).
 
 ## Contents
 
@@ -60,6 +60,7 @@ It was built for students who study in English as a second language, so it has t
 | 🗂️ **Order by course planner** | Upload the course planner or syllabus (PDF, Word, Excel or text). The AI matches each deck to its week, then numbers and names the decks in teaching order ("Lecture 3 · Elasticity"). You check and edit a preview first, and can restore the original names. |
 | 💬 **Ask follow-up questions** | Still unsure after reading the notes? Ask the AI about the slide or paper page, or select a sentence and choose **Ask AI**, then keep asking: follow-ups are a real chat that remembers what you already asked. Answers stay under the notes, and you can add the useful parts to the notes with one click. |
 | 🔑 **Uses the AI you already have** | No API key needed. Use ChatGPT, Claude or Kimi in the browser (Lecta writes the prompt, you paste the reply back), or let an AI assistant such as Claude Code or Codex do the work from this folder. |
+| 💰 **Usage and cost** | See the cost, requests, tokens and cache hits of every AI model, by day, purpose, deck or billed item. Prices come from the official pages and update daily. Compare what the same tokens would cost on another model, set a monthly budget, and export to CSV. |
 | 🔗 **Everything linked** | AI notes, quizzes and words all hang off the same course. Each question links back to its slide. Word-book words are underlined on the slides, and each one lists every slide and question in the course that uses it. |
 | 👆 **Tap any word** | Click a word on the slide, or select a phrase, to see its meaning, British IPA and British audio. Terms that the course itself defines show the course meaning first. The invisible text layer is aligned word by word with the slide, so selections match the original exactly. |
 | 🔎 **Floating dictionary** | A small button in the corner of every page (or press `/`). Type a word for British IPA, audio, meanings and two example sentences, or type a sentence to translate it, English↔Chinese both ways. Save a word to your word book with ☆. Drag the button to either side; turn it off in Settings → Reading. |
@@ -93,6 +94,7 @@ It was built for students who study in English as a second language, so it has t
 | <img src="docs/images/en-word.png" alt="Word details panel"> <br> **Word details.** Where it came from, its review history and **Review this word**. | <img src="docs/images/en-review.png" alt="Flashcard review with four grades"> <br> **Review.** FSRS flashcards; each grade shows its next interval. |
 | <img src="docs/images/en-review-choice.png" alt="Multiple-choice review mode"> <br> **Review modes.** Flashcards, spelling, choice, or definition → word. | <img src="docs/images/en-settings.png" alt="Settings page"> <br> **Settings.** Theme, accent colour, text size, sidebar, word book and AI. |
 | <img src="docs/images/en-marks.png" alt="Marks: highlights with comments and starred pages"> <br> **Marks.** Starred pages, page notes and highlights with comments. | <img src="docs/images/dark.png" alt="Dark mode reader"> <br> **Dark mode.** The same page, easy on the eyes at night. |
+| <img src="docs/images/en-usage.png" alt="Usage and cost: totals, the month against its budget, a daily chart split by model and the table behind it"> <br> **Usage and cost.** What each AI model used and cost, day by day. | <img src="docs/images/en-usage-models.png" alt="The same tokens priced on other models"> <br> **Another model?** The same tokens at every model’s official price. |
 | <img src="docs/images/zh-reader.png" alt="Chinese mode reader"> <br> **中文 mode.** Chinese notes and meanings, English terms kept. | <img src="docs/images/language.png" alt="Language picker"> <br> **First launch.** Choose your study language. |
 
 All screenshots use the original demo courses in this README, not real course material.
@@ -225,13 +227,16 @@ Under every slide's notes there is an **Ask the AI** box. In a paper, the box st
 - **Ask about the page.** Type a question, or pick a suggested one ("Give me a concrete example", "How might this come up in an exam?"). The AI sees the slide text, the speaker notes and the notes already written, so it answers about *this* slide.
 - **Ask about a sentence.** Select text on the slide or paper and choose **Ask AI**. The sentence is quoted in the box; send it without a question to have it explained.
 - **Keep asking.** The box continues the latest conversation on the page, shown as a chat: the AI gets your earlier questions and answers, so "why?" or "give an example of that" just work. **New chat** starts fresh (the AI still knows what you asked on this page before). Older conversations fold away.
-- **Add it to the notes.** Under any answer, **Add to notes** opens a preview: trim the text, choose *key points* or *exam tip*, and see the result before saving. The notes stay yours; nothing is changed until you click **Add**. In a paper this happens by itself: each answer is shortened to a note under the paragraph it belongs to, with the full conversation one click away.
+- **Add it to the notes.** Under any answer, **Add to notes** puts the answer into the notes as it is, with its tables, formulas, diagrams and code. The window shows the result: click a part to leave it out, edit the text with the pencil (tables cell by cell), add a line of your own and choose where it goes. You can edit or remove an addition at any time, and it stays when the notes are generated again. In a paper this happens by itself: each answer is shortened to a note under the paragraph it belongs to, with the full conversation one click away.
+- **Watch it being written.** The answer appears as it is written, and you can stop it at any point. Suggested next questions, **Answer again** and copy sit under it.
+- **Diagrams.** Ask for a drawing, or let the AI decide: flowcharts, structures, curves and timelines appear in the answer. Enlarge one or save it as a PNG.
+- **It looks things up.** With an API key the AI can search the slides of the same course and read other pages before answering. Page numbers in the answer are links.
 - **Any AI mode.** With Claude Code or an API key the answer appears by itself. With a web chatbot, **Ask** copies the question with the page's context, and you paste the answer back.
 - In a paper, method sections show how many questions you asked about them, and the guide's contents bar has a **Q&A** link.
 
 | | |
 |---|---|
-| <img src="docs/images/en-ask.png" alt="A two-turn follow-up conversation under the slide notes"> <br> **Ask.** Conversations under the notes; a follow-up remembers the thread. | <img src="docs/images/en-merge.png" alt="Adding an answer to the slide notes, with a preview"> <br> **Add to notes.** Trim the answer and preview it before it joins the notes. |
+| <img src="docs/images/en-ask.png" alt="An answer with a diagram under the slide notes, and suggested next questions"> <br> **Ask.** Answers can include diagrams; a follow-up remembers the conversation. | <img src="docs/images/en-merge.png" alt="Adding an answer to the slide notes, with a preview"> <br> **Add to notes.** Pick the parts to keep; tables and diagrams stay as they are. |
 
 Your questions also help later: `export` includes them, and new quizzes add a few questions on the points you asked about.
 
@@ -505,7 +510,7 @@ library/
 ```
 
 - **Everything stays on your computer.** By default the server listens on `127.0.0.1` only; `--host tailscale` also lets in your own Tailscale devices (see [All your devices, one private network](#all-your-devices-one-private-network)). **Connect a phone** opens a separate port that only phones you paired can use. Move the `library/` folder to move your data, or set `KEJIAN_LIBRARY` to keep it elsewhere.
-- **What leaves your computer:** slide text (and slide images, if enabled) goes to the AI provider *you* choose when you generate notes or ask a follow-up question, and words you look up go to the dictionary (Youdao; in English mode also [Free Dictionary API](https://dictionaryapi.dev/)). Sentences typed into the floating dictionary go to Youdao's translator, or [MyMemory](https://mymemory.translated.net/) if that fails.
+- **What leaves your computer:** slide text (and slide images, if enabled) goes to the AI provider *you* choose when you generate notes or ask a follow-up question, and words you look up go to the dictionary (Youdao; in English mode also [Free Dictionary API](https://dictionaryapi.dev/)). Sentences typed into the floating dictionary go to Youdao's translator, or [MyMemory](https://mymemory.translated.net/) if that fails. To price your AI usage, Lecta also reads the providers’ public price pages and the European Central Bank’s exchange rates once a day; it sends no key and nothing about you, and you can turn this off on the Usage and cost page.
 - **Copyright.** Lecture slides usually belong to your lecturer or a publisher. Import only material you have the right to use, and **never commit `library/` to a public repository**. It is in `.gitignore` for that reason. The example deck and every screenshot here use original demo content.
 
 ## Project structure

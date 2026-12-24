@@ -248,6 +248,8 @@ Mobile-Agent-v3: Foundamental Agents for GUI Automation
 ### GUI Navigation Benchmark
 MobiFlow: Real-World Mobile Agent Benchmarking through Trajectory Fusion
 
+[ClawBench](https://github.com/reacher-z/ClawBench): A live-web benchmark for GUI and web agents with 283 everyday tasks across 163 production websites, evaluated with request interception and execution traces.
+
 Turing Test on Screen: A Benchmark for Mobile GUI Agent Humanization
 
 PSPA-BENCH: A Personalized Benchmark for Smartphone GUI Agent
@@ -514,6 +516,8 @@ Watch and Learn: Learning to Use Computers from Online Videos
 ### [GUI Agents List](#agentlist)
 2026-12 Deixis: Here, There, Nowhere. Small Multilingual Vision-Language Models That Point, Box, Drag, and Refuse
 
+2026-12 Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget [Paper](https://arxiv.org/abs/2612.00985) [Model](https://huggingface.co/manina-ai/Manina-4B-HD-1.0) [Github](https://github.com/Manina-AI/manina)
+
 2025-10 MLLM as a UI Judge: Benchmarking Multimodal LLMs for Predicting Human Perception of User Interfaces
 
 2025-10 ReInAgent: A Context-Aware GUI Agent Enabling Human-in-the-Loop Mobile Task Navigation
@@ -624,6 +628,7 @@ Watch and Learn: Learning to Use Computers from Online Videos
 | :----------------------------------------------------------- | :----------------------------------------------------------: | :----------------------------------------------------------: |
 | DeixisBench: click, box, drag and absent-target grounding in six languages （2026-12） | 4,860 click, 4,860 box, 360 absent-target and 300 drag items on six generated apps in English, Turkish, German, Japanese, Korean and Simplified Chinese, with exact element boxes, plus a track of four puzzle games with exact solvers. | [Github](https://github.com/EschatiaLabs/Deixis) <br/> [Dataset](https://huggingface.co/datasets/eschatialabs/DeixisBench) <br/> [HomePage](https://deixisai.com) |
 | software-world-model: Do computer-use agents transfer to business software they have never seen? （2026-11） | Agents drive self-hosted Invoice Ninja, Dolibarr, Odoo 17 and Odoo 18; the whole database is diffed after each episode to score success, collateral damage, irreversible changes and false completion, including across the Odoo 17 → 18 upgrade. | [Github](https://github.com/shubhamjoshipromail-svg/software-world-model) <br/> [Write-up](https://github.com/shubhamjoshipromail-svg/software-world-model/blob/main/reports/phase0_writeup.md) |
+| WebsiteBench: Can AI Agents Rebuild Websites through Browser Exploration? （2026-11） | Coding agents explore offline reference websites in a browser and rebuild them as full-stack applications. Hidden tests check visual fidelity, user workflows, and state persistence across 70 websites. | [Github](https://github.com/TIGER-AI-Lab/WebsiteBench) <br/> [HomePage](https://website-bench.com/) <br/> [Harbor Hub](https://hub.harborframework.com/datasets/websitebench/WebsiteBench) |
 | ClawBench: Benchmarking Web Agents on Live Production Websites （2026-04） | 153 everyday web tasks on 144 live production websites across 15 life categories; a submission-interception layer (Chrome extension + CDP) blocks only the final write request so agents run end-to-end on live sites without real-world side effects. | [Github](https://github.com/reacher-z/ClawBench) <br/> [Paper](https://arxiv.org/abs/2604.08523) <br/> [HomePage](https://claw-bench.com) |
 | Next-Gen CAPTCHAs: Leveraging the Cognitive Gap for Scalable and Diverse GUI-Agent Defense （2026-02） | A CAPTCHA generation framework and benchmark for evaluating web GUI agents. | [Github](https://github.com/MetaAgentX/NextGen-CAPTCHAs) <br/> [Paper](https://arxiv.org/abs/2602.09012) |
 | UI-E2I-Synth: Advancing GUI Grounding with Large-Scale Instruction Synthesis （2025-04） | ![image-20250323214650793](figures/UI-E2I-Synth.jpg) | [Github](https://colmon46.github.io/i2e-bench-leaderboard/) <br> [Paper](https://arxiv.org/abs/2504.11257) |

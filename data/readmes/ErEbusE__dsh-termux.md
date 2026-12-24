@@ -16,7 +16,7 @@
   <p><strong>中文</strong> | <a href="README.en.md">English</a></p>
 </div>
 
-基于 Termux 的 `glibc` 运行时直接执行内置的官方 Linux `arm64` Node.js（**无需**安装 Termux 自带的 `nodejs`），完整复用 npm 预编译原生模块，无需端侧编译，仅通过少量精准补丁适配 Android 限制（详见 [PATCHES.md](PATCHES.md)）。
+`dsh-termux` 在 Termux 的 `glibc` 运行时上打包并运行 `dsh`，自带官方 Linux `arm64` Node.js 二进制（**无需**额外执行 `pkg install nodejs`），直接复用 npm 预编译原生模块、无需端侧编译，仅通过少量精准补丁适配 Android 限制（详见 [PATCHES.md](PATCHES.md)）。
 
 ## 快速安装
 
@@ -62,13 +62,13 @@ dsh web --port 3080
 
 ## 日常更新
 
-安装后自带 `dsh update` 命令，无需克隆仓库：
+安装完成后可直接使用 `dsh update` 更新 `dsh`、内置 Node.js 与补丁集：
 
 ```sh
 dsh update                   # 交互选择 npm 版本（自动同步补丁集）
 dsh update -y                # 直接更新到 npm latest
 dsh update -t alpha -y       # 切换到 npm alpha 通道
-dsh update -v 0.3.0-rc.4 -y  # 安装指定版本（仅支持 >= 0.2.2-rc.5）
+dsh update -v 0.4.0-alpha.1 -y  # 安装指定版本（仅支持 >= 0.2.2-rc.5）
 dsh update node              # 更新内置 Node.js 二进制（默认同步项目推荐版本）
 dsh update patches           # 仅刷新并重打补丁集（不下载 npm 包）
 dsh update check             # 查看版本与 Node.js 合规状态（只读）
@@ -84,7 +84,7 @@ dsh update check             # 查看版本与 Node.js 合规状态（只读）
 | `-v, --version VER` | 指定精确的 `dsh` 或 `Node.js` 版本 |
 | `-y, --yes` | 自动确认提示 |
 | `--from PATH` | 配合 `node` 或 `patches` 使用本地目录或归档包（可离线） |
-| `--force` | 配合 `node` 或 `patches`，即使未变更也强制重装/重打 |
+| `--force` | 配合 `node`/`patches` 强制重装/重打；配合 `dsh` 允许降级 |
 
 > `dsh update` 不会自动重启正在运行的 `dsh web`，更新后手动重启即可；若本地 Node.js 低于最低要求，`dsh update` 会提示先升级 Node.js 再继续更新（也可随时执行 `dsh update node`）。
 
@@ -118,6 +118,8 @@ rm -rf ~/.local/opt/dsh-termux
   ```
 - **启动 `dsh web` 没自动打开浏览器？**
   请确保启动时 Termux 处于前台，或手动打开终端打印的 URL；也可使用 `dsh web --no-open`。
+- **在浏览器中点击外部打开文件/文件夹没反应，或提示 `TermuxContentProvider requires allow-external-apps`？**
+  需要两项 Termux 授权（本项目不会自动修改你的系统配置）：① 在系统设置中为 Termux 开启「**显示在其他应用上层（悬浮窗）**」（`SYSTEM_ALERT_WINDOW`），否则 Android 10+ 会拦截后台拉起外部 App；② 在 `~/.termux/termux.properties` 中取消注释 `allow-external-apps = true` 并执行 `termux-reload-settings`，允许外部应用读取 Termux 分享出的文件内容以及通过 `RunCommandService` 跳回 Termux 目标目录会话。此外，安装任意支持的终端文件管理器（如 `pkg install yazi`，共适配 15 款，详见 [PATCHES.md](PATCHES.md)；重启 `dsh web` 后生效，可用 `DSH_TERMUX_FILEMANAGER` 指定偏好或设为 `none` 禁用）即可启用「文件管理器」入口并精准高亮选中目标文件，按 `q` 正常退出后会自动切回浏览器原标签页（可用 `DSH_TERMUX_RETURN_BROWSER` 指定浏览器包名或设为 `none` 关闭）。
 - **更新时 `npm` 超时或报补丁无法应用？**
   弱网下遇 `EIDLETIMEOUT` / `ETIMEDOUT` 可限流并发重试：`npm_config_maxsockets=6 dsh update -y`；若提示补丁无法应用（version drift），说明上游新版改动了被补丁文件，请提交 [Issue](https://github.com/ErEbusE/dsh-termux/issues) 或参考 [PATCHES.md](PATCHES.md) 再生补丁。
 - **提示内置 Node.js 版本不满足要求？**

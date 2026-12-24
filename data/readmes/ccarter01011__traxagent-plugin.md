@@ -197,7 +197,7 @@ TraxAgent is the product behind this plugin. Results can include its own message
 
 ## Agent Security Scan
 
-*A free security audit of your AI agents: 42 checks, ranked fixes, live blocking with `traxagent guard`. Runs on your computer.*
+*A free security audit of your AI agents: 43 checks, ranked fixes, live blocking with `traxagent guard`. Runs on your computer.*
 
 > ### ▶ Try it now: one line, no account, nothing installed
 > ```bash
@@ -294,21 +294,30 @@ Install it once (above), then pick the one that matches where your agents live. 
 
 ### Block attacks as they happen: `traxagent guard`
 
-The scan finds weak settings. The guard stops the moves an attacker steers an agent into, the moment the agent tries them. It's a Claude Code hook that checks every tool call before it runs, locally, and blocks:
+The scan finds weak settings. The guard stops the moves an attacker steers an agent into, the moment the agent tries them. It's a hook for Claude Code, Cursor, Codex, Gemini CLI and GitHub Copilot that checks shell commands and file actions before they run, locally, and blocks:
 
 - reading SSH keys, cloud credentials or `.env` files (`.env.example` is fine)
 - piping a download into a shell (`curl ... | bash`)
 - uploading files or sending environment variables to the network
 - editing startup files, git hooks or the agent's own settings, the usual ways to keep access
 - deleting the home folder or the whole disk
+- turning Guard off, or starting another Claude Code without it. It reads the command, not what a script does once it runs, so a script can still get around it
+- optional: installing a package reported as malicious in the [OSV database](https://osv.dev)
 
 ```bash
-traxagent guard install            # adds the hook to ~/.claude/settings.json, keeps a backup
+traxagent guard install            # Claude Code: adds the hook to ~/.claude/settings.json, keeps a backup
+traxagent guard install --for all  # every one of the five found on this computer; or --for cursor, codex, gemini, copilot
 traxagent guard test Bash "cat ~/.ssh/id_rsa"   # see what it would block
+traxagent guard install --check-packages   # also block packages reported as malicious
+traxagent guard install --team             # paid plan: show your admins that Guard is on and why it blocked something
 traxagent guard uninstall
 ```
 
-Use `--project` to install it for one repo only. Blocks are logged to `~/.traxagent/guard.log`. When you really need a blocked action, run it yourself in a terminal, or start Claude Code with `TRAXAGENT_GUARD=off`. It sends nothing anywhere.
+Use `--project` to install it for one repo only. Blocks are logged to `~/.traxagent/guard.log`. When you really need a blocked action, run it yourself in a terminal, or start your AI tool with `TRAXAGENT_GUARD=off`. It sends nothing anywhere, unless you turn on `--check-packages`, which sends each package name and version to osv.dev, or `--team`, which sends the AI tool, reason, type of action and time of each block to your TraxAgent account, never commands or files.
+
+Text that only mentions a risky command, such as a commit message, a doc being written or a search for `.env`, is allowed. When Guard can't tell text from a command, it applies its rules to all of it. It checks each command on its own, so a script the agent writes in one step and runs in a later one isn't caught.
+
+Restart the AI tool after installing. **Codex needs one more step:** run `/hooks` in Codex and trust the new hook; it skips new hooks until you do. Limits: calls to MCP tools are not checked, Copilot is Mac and Linux only for now, and cloud agents don't use your computer's settings. Tested with the Codex, Gemini, Copilot and Cursor command-line tools; the Cursor, Codex and VS Code apps read the same hook files, but we haven't tested them.
 
 ### After it runs
 
@@ -373,6 +382,7 @@ It looks for the vulnerabilities attackers use against AI agents: credential exp
 | TA-AWS-003 | medium | Bedrock agent with the built-in code interpreter on |
 | TA-AWS-004 | high | AgentCore JWT authorizer with no allowed audience or client |
 | TA-SEC-007 | high | Secret written into an AWS agent template's environment |
+| TA-SEC-008 | critical | Password in a database address, or in a command saved to Claude Code's allow list |
 
 It reads `~/.claude.json`, `~/.claude/settings*.json`, Claude Desktop's config, `~/.cursor/mcp.json`, Windsurf's `~/.codeium/windsurf/mcp_config.json`, Gemini CLI's `~/.gemini/settings.json`, Continue's `~/.continue/config.json`, and in the scanned folder `.mcp.json`, `.claude/settings*.json`, `.cursor/mcp.json`, `.vscode/mcp.json`, `.windsurf/mcp_config.json`, `.gemini/settings.json`, `.env*`, any JSON file with an `mcpServers` key, exported n8n workflow JSON, and AWS Bedrock Agents and AgentCore templates (CloudFormation, SAM, CDK output as JSON or YAML, Terraform `.tf` files, and `.bedrock_agentcore.yaml`). The AWS checks read templates only: there is no AWS connection. To scan a live n8n instead of exported files, run `export N8N_API_KEY=...` then `traxagent scan --n8n-url https://your-n8n --n8n-only`: it makes read-only GET requests to that instance's `/api/v1/workflows` and sends nothing anywhere else.
 

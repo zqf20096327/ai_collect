@@ -55,6 +55,10 @@ HawkEars is distributed under the terms of the [MIT](https://spdx.org/licenses/M
 
 BirdCODE attribution and full license texts are provided in the [third-party notices](install/canada/data/licenses/THIRD-PARTY-NOTICES.md). They are also included in the installed data and BirdCODE checkpoint archive.
 
+The Canadian bird community tables are derived from checklists contributed by eBird participants and provided by the Cornell Lab of Ornithology. The [eBird Terms of Use](install/canada/data/community-v1/terms_of_use.txt) apply to these tables. Include those terms with any redistribution. Commercial use requires prior written permission from the Cornell Lab of Ornithology.
+
+eBird Basic Dataset. Version: EBD_relSep-2024. Cornell Lab of Ornithology, Ithaca, New York. Sep 2024.
+
 ## Installation
 
 HawkEars can use a [CUDA-compatible NVIDIA GPU](https://developer.nvidia.com/cuda/gpus) with a CUDA-enabled PyTorch installation, or Apple Metal acceleration on Apple silicon Macs such as those with M3 or M4 chips. For CPU-based inference in a pip installation, you can install OpenVINO with `pip install openvino` to improve performance.
@@ -287,7 +291,19 @@ By default, labels are generated for birds only. This is because amphibians, mam
 
 ### Location and Date Processing
 
-When possible, you should provide locations and dates to the analyze command. In the simplest case this will filter out bird species that are "too rare" at that location/date. They are considered too rare if their occurrence value falls below the value specified in the min_occurrence config parameter. In some cases, HawkEars uses location and date values to identify a species. For example, if the neural networks identify an Eastern Towhee on the west coast of Canada, HawkEars will switch the ID to Spotted Towhee, since they sound very similar and Eastern Towhee is not found there. There are several ways to provide the location and date, as described [below](#command-line-options).
+In Canada scope, HawkEars uses location and date to filter species whose occurrence falls below `min_occurrence` (default 0.0002). With a location and no usable date, it uses the maximum occurrence over the year. Species without occurrence coverage pass through. Location never changes a detection to another species. When `save_rarities` is enabled, the separate rarity output keeps each filtered species and its score before location filtering. See the [command-line options](#command-line-options) for ways to supply locations and dates.
+
+In Canada scope, any mode that includes HawkEars applies acoustic corrections and species-specific score adjustments. In combined modes these rules use the calibrated ensemble scores. A species with at least 24 frames above 0.85 can receive a boost within 15 seconds of those frames. Modes using only BirdNET, BirdCODE or both skip Canadian heuristics and the low-band classifier.
+
+Set `heuristics_manager: null` under `hawkears` in YAML to disable Canadian heuristics, including the low-band classifier. Occurrence filtering, species selection and songs-only filtering remain independent. Cached scores and raw frame exports are unchanged.
+
+When local occurrence filtering is unavailable or disabled, Canada-scope modes that include HawkEars also check the bird community. These checks use the bundled tables offline and run again on cache hits.
+
+* Within each minute, up to three strongly detected birds can lower a weak, unlikely identification. Each companion needs strong evidence outside the candidate’s vocalization. Birds excluded from output can still provide this evidence.
+* A recording date from metadata, settings or a recognizable filename lets seasonal evidence protect a plausible visitor. Without a date, the annual evidence must be stronger.
+* For selected soundalikes, such as sapsuckers, two or more independent companions must agree on the preferred species. That species must already meet the detection threshold over at least 75% of the competing event. Separate calls can survive. No ID is created from checklist evidence alone.
+
+For example, repeated Eastern Bluebird and Indigo Bunting detections can help resolve simultaneous Yellow-bellied and Red-naped Sapsucker predictions. A Red-naped prediction alone cannot create a Yellow-bellied detection.
 
 ### Specifying Ensemble Size
 
@@ -295,7 +311,7 @@ The `--models` option lets you set the number of models in the main ensemble, fr
 
 ### Enabling or Disabling the Low-band Classifier
 
-HawkEars uses a separate classifier to identify low-frequency Ruffed Grouse and Spruce Grouse sounds. If you aren't interested in those, you can make inference run a little faster by specifying `--no-low-band` to disable the low-band classifier. The low-band classifier is disabled by default for CPU inference and enabled for CUDA or Apple Metal inference. Use `--low-band` to enable it for CPU inference.
+The low-band classifier runs only in Canada scope with HawkEars in the model selection, heuristics enabled and at least one of Ruffed Grouse or Spruce Grouse selected. Its scores can raise the main model score when they reach 0.80 for Ruffed Grouse or 0.85 for Spruce Grouse. These thresholds apply only to the auxiliary classifier. If you aren't interested in those, you can make inference run a little faster by specifying `--no-low-band` to disable the low-band classifier. The low-band classifier is disabled by default for CPU inference and enabled for CUDA or Apple Metal inference. Use `--low-band` to enable it for CPU inference.
 
 ### Filtering for Songs
 
@@ -383,7 +399,7 @@ The following are "flag" options, which are used with no corresponding parameter
 * `--debug`
     * If specified, turn on debug logging.
 * `--low-band`
-    * If specified, enable the low-band classifier used to detect low-frequency Ruffed Grouse drumming and Spruce Grouse wing beats.
+    * Enable the low-band classifier in Canada modes that include HawkEars. Canada modes without HawkEars ignore this flag.
 * `--no-low-band`
     * If specified, disable the low-band classifier used to detect low-frequency Ruffed Grouse drumming and Spruce Grouse wing beats.
 * `--songs-only`

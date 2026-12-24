@@ -96,6 +96,9 @@ Create a new worktree.
 # Create worktree with new branch
 gwq add -b feature/new-ui
 
+# Create new branch from a specific base (default: current HEAD)
+gwq add -b feature/new-ui --base origin/main
+
 # Create from existing branch
 gwq add main
 
@@ -106,7 +109,7 @@ gwq add -i
 gwq add -s feature/new-ui
 ```
 
-**Flags**: `-b` (new branch), `-i` (interactive), `-s` (stay), `-f` (force)
+**Flags**: `-b` (new branch), `--base <ref>` (start point for `-b`), `-i` (interactive), `-s` (stay), `-f` (force)
 
 > **Note**: With shell integration and `cd.launch_shell = false`, `-s` changes the current shell's directory instead of spawning a nested shell. Set `cd.auto_cd_on_add = true` to auto-cd after every `gwq add` without `-s`.
 
@@ -337,8 +340,8 @@ template = "{{.Host}}/{{.Owner}}/{{.Repository}}/{{.Branch}}"
 sanitize_chars = { "/" = "-", ":" = "-" }
 
 [cd]
-launch_shell = false  # Use shell integration instead of launching a new shell
-auto_cd_on_add = false  # Auto-cd after 'gwq add' when shell integration is active
+launch_shell = false # Use shell integration instead of launching a new shell
+auto_cd_on_add = false # Auto-cd after 'gwq add' when shell integration is active
 
 [ui]
 icons = true
@@ -370,16 +373,13 @@ Configure automatic file copying and setup commands per repository. These settin
 [[repository_settings]]
 repository = "~/src/myproject"
 copy_files = ["templates/.env.example", "config/*.json"]
-setup_commands = [
-    "npm install",
-    'echo "{{.Branch}}" > .worktree-branch',
-]
+setup_commands = ["npm install", 'echo "{{.Branch}}" > .worktree-branch']
 basedir = "./worktrees"
 ```
 
 #### `copy_files`
 
-Each entry is a glob (with `**` support) relative to the main repository root, and matches are copied to the same relative path in the new worktree. A match that is a directory is copied recursively. New files get the source file's permissions, subject to the umask. `.git` entries are never copied. Symlinked files are copied as regular files, while symlinked directories are skipped with a warning unless an entry names them literally. Each file is copied at most once, even when several patterns match it.
+Each entry is a glob (with `**` support) relative to the main repository root, and matches are copied to the same relative path in the new worktree. A match that is a directory is copied recursively. New files get the source file's permissions, subject to the umask. `.git` entries are never copied. Symlinked files are copied as regular files, while symlinked directories are skipped with a warning unless an entry names them literally. Nothing is written outside the new worktree: when the branch has a symlink that leads out of it, the copy is skipped with a warning. Each file is copied at most once, even when several patterns match it.
 
 #### Template variables in `setup_commands`
 
@@ -398,16 +398,18 @@ Because commands go through `sh -c`, shell features like `~`, `&&`, pipes, and q
 
 ```toml
 setup_commands = [
-    # Write metadata about the worktree to a local file
-    'printf "branch=%s\npath=%s\n" "{{.Branch}}" "{{.Path}}" > .worktree-info',
-    # Create a per-worktree build directory (quote {{.Path}} in case it has spaces)
-    'mkdir -p "{{.Path}}/build"',
-    # Append a line to a history file so you can audit created worktrees
-    'echo "{{.Branch}} -> {{.Path}}" >> ~/.gwq-history',
+  # Write metadata about the worktree to a local file
+  'printf "branch=%s\npath=%s\n" "{{.Branch}}" "{{.Path}}" > .worktree-info',
+  # Create a per-worktree build directory (quote {{.Path}} in case it has spaces)
+  'mkdir -p "{{.Path}}/build"',
+  # Append a line to a history file so you can audit created worktrees
+  'echo "{{.Branch}} -> {{.Path}}" >> ~/.gwq-history',
 ]
 ```
 
 This matters most for `{{.Path}}` — worktree paths can contain spaces.
+
+Quotes do not make every value safe: a branch named `x$(id)` would run `id` even inside double quotes. When the branch name or the remote URL has a character that is special to the shell (``$ ` " ' \ ; & | < > ( )`` or a control character), commands that use a template variable are skipped with a warning. Commands without variables still run.
 
 Setup commands are a code-execution vector; local `.gwq.toml` files must be trusted before they run (see the trust prompt documentation).
 

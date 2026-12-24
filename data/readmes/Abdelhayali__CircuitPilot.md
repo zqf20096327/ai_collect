@@ -24,7 +24,11 @@ CircuitPilot is an AI-assisted schematic and PCB editor. Describe a circuit in p
 
 Six tools work on the design that is open (press **Tools** in the app). Each keeps its settings in the design.
 
-- **SimPilot**: circuit simulation. The voltage of every net, the current of every supply rail, gain and filter corners of an analog front end, and how the supplies come up. Op-amps and regulators use simple models; a SPICE netlist can be saved for ngspice or LTspice.
+- **SimPilot**: circuit simulation, used like LTspice. Draw a circuit of your own on a sheet (parts, sources, wires) and run it, or simulate the schematic of the project. The voltage of every net, the current of every supply rail, gain and filter corners, time response, a DC sweep, one part stepped through several values, and noise with the parts that cause it. Cursors read any curve. Op-amps and regulators use simple models; a SPICE netlist can be saved for ngspice or LTspice.
+- **SensorPilot**: from a sensor to its front end. Pick ECG electrodes, a photodiode, a microphone, a thermistor or a bridge and say what signal you need: it works out the gain, the filters, the noise, the part values and an amplifier that fits.
+- **PanelPilot**: many copies of the board on one production panel, with V-cuts or break-off tabs and edge rails, the price per board, and the settings to give the fab.
+- **FlexPilot**: flexible boards. Stiffeners under connectors, and a check of every bend: radius, vias, parts and tracks in the bent area, with the folded shape from the side.
+- **IP manager**: your finished chip blocks as a private library on your PC, with versions, files and check results, ready for the next chip.
 - **PowerPilot**: battery life from the parts and the share of time asleep, sampling and transmitting, with the changes that would help most. It can also read a USB current meter.
 - **CostPilot**: cost per unit at 10, 100 and 1000 pieces across parts, board, assembly, case and battery, and which lines drive the cost. Board and assembly figures are estimates.
 - **AppPilot**: a phone or web app for your device under your own name, with live plots, recording and firmware update over BLE.
@@ -42,17 +46,19 @@ ChipPilot designs chips: analog blocks and digital logic, up to a full chip layo
 | Step | What ChipPilot does |
 | --- | --- |
 | Analog blocks | Simulates and sizes a SPICE netlist with ngspice and the foundry's device models: gain, bandwidth, noise, CMRR, PSRR, an ECG signal with hum and offset, supply current, all corners. Targets with pass or fail, a readable schematic, your own tests. Auto-size changes the sizes until every target passes. |
-| Library | 50 analog blocks (op-amps, comparators, ADCs, references, oscillators, on-off keying radio …) and 40 digital blocks (RISC-V microcontroller, UART, SPI, I2C, memories, neural network accelerators …): [the list](docs/CHIP_LIBRARY.md). |
+| Library | 51 analog blocks (op-amps, comparators, ADCs, references, oscillators, on-off keying radio …) and 40 digital blocks (RISC-V microcontroller, UART, SPI, I2C, memories, neural network accelerators …): [the list](docs/CHIP_LIBRARY.md). |
 | Analog and digital together | A test can run your Verilog together with the transistors, for example a complete SAR ADC. |
 | Block layout | Draws the block from its netlist and runs DRC and LVS, then gives you its GDS and LEF to use in the Verilog design. |
-| After layout, corners, yield | Runs the tests again with the resistance and capacitance of the wires, at slow and fast devices, temperatures and supplies, and with random device variation (Monte Carlo) for the yield. |
+| After layout, corners, yield | Runs the tests again with the resistance and capacitance of the wires, at slow and fast devices, temperatures and supplies, and with random device variation (Monte Carlo) for the yield. A specification table puts every target against all of these on one page. |
 | Digital logic | Verilog editor, testbench simulation with waveforms (Icarus Verilog), synthesis, placement and routing with LibreLane (Yosys, OpenROAD, Magic, KLayout). |
 | Full chip | Analog blocks and logic inside one pad ring with bond pads, power ring, metal fill and seal ring; DRC, LVS, antenna, density and timing checks. |
+| Checks on the finished gates | Runs your testbench again on the gates of the build, proves that the gates do the same as your Verilog, and shows the voltage drop of the supply grid as a map. A scan chain for production test can be added to a core block. |
+| Other tools | Ready scripts for Cadence Genus and Innovus or Synopsys Design Compiler and IC Compiler II, an export to Cadence Virtuoso with Spectre and Calibre files, a Tiny Tapeout project, and a rule check for layouts that come back from those tools. |
 | Circuit board and datasheet | Puts the finished chip into a CircuitPilot schematic as a packaged part with the parts it needs around it, and writes its datasheet with the schematics of everything. |
 | To the foundry and back | Bonding diagram for the package, a list of what is missing before tape-out, and a test plan with a test program for a Pico or ESP32; measured values go into the datasheet. |
 | From the phone | Simulate and build on your own PC from the phone, encrypted, through your own GitHub repository. |
 | AI assistant | Writes the netlist, Verilog and tests from a prompt, sizes the circuit until the targets pass, and fixes layout errors. Drive it from the chat or from MCP clients with the `chip_*` tools. Use a local model for a process under NDA. |
-| Your own process | Private process profiles on your PC (models, device names, layout rules, KLayout or Calibre checks), never uploaded: [Process profiles](docs/PROCESS_PROFILE.md). |
+| Your own process | **Add a process** from the files of a foundry kit (timing libraries, LEF, GDS, layer map, device models): core blocks, full chips with IO pads, bond pads and a seal ring, and analog simulation on your PC, nothing uploaded. Plus private process profiles (layout rules, KLayout or Calibre checks): [Process profiles](docs/PROCESS_PROFILE.md). |
 
 Set up is one click: on Windows the app installs the tools into a private WSL instance (no Docker needed); on Mac and Linux it uses Docker. Everything runs on your PC. ChipPilot is in beta: see what is and is not checked yet in the [ChipPilot guide](docs/CHIPPILOT.md#what-is-checked-and-what-is-not).
 

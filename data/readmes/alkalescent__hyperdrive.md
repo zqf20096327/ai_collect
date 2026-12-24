@@ -104,8 +104,8 @@ from DataSource import Polygon, MarketData
 
 # Polygon API token loaded as an environment variable (os.environ['POLYGON'])
 
-symbol = 'TSLA'
-timeframe = '7d'
+symbol = "TSLA"
+timeframe = "7d"
 
 md = MarketData()
 poly = Polygon()
@@ -143,8 +143,8 @@ from DataSource import MarketData
 hist = Historian()
 md = MarketData()
 
-symbol = 'TSLA'
-timeframe = '1y'
+symbol = "TSLA"
+timeframe = "1y"
 
 df = md.get_ohlc(symbol=symbol, timeframe=timeframe)
 
@@ -153,21 +153,29 @@ signals = hist.get_optimal_signals(df[C.CLOSE])
 my_strat = hist.from_signals(df[C.CLOSE], signals)
 
 metrics = [
-    'Total Return [%]', 'Benchmark Return [%]',
-    'Max Drawdown [%]', 'Max Drawdown Duration',
-    'Total Trades', 'Win Rate [%]', 'Avg Winning Trade [%]',
-    'Avg Losing Trade [%]', 'Profit Factor',
-    'Expectancy', 'Sharpe Ratio', 'Calmar Ratio',
-    'Omega Ratio', 'Sortino Ratio'
+    "Total Return [%]",
+    "Benchmark Return [%]",
+    "Max Drawdown [%]",
+    "Max Drawdown Duration",
+    "Total Trades",
+    "Win Rate [%]",
+    "Avg Winning Trade [%]",
+    "Avg Losing Trade [%]",
+    "Profit Factor",
+    "Expectancy",
+    "Sharpe Ratio",
+    "Calmar Ratio",
+    "Omega Ratio",
+    "Sortino Ratio",
 ]
 
 holding_stats = holding.stats()[metrics]
 my_strat_stats = my_strat.stats()[metrics]
 
-print(f'Buy and Hold Strat\n{"-"*42}')
+print(f"Buy and Hold Strat\n{'-' * 42}")
 print(holding_stats)
 
-print(f'My Strategy\n{"-"*42}')
+print(f"My Strategy\n{'-' * 42}")
 print(my_strat_stats)
 
 # holding.plot()
@@ -236,7 +244,7 @@ from Exchange import Binance
 bn = Binance()
 
 # use 45% of your USD account balance to buy BTC
-order = bn.order('BTC', 'USD', 'BUY', 0.45)
+order = bn.order("BTC", "USD", "BUY", 0.45)
 
 pprint(order)
 ```
@@ -284,6 +292,7 @@ hyperdrive/
 ├── .github/workflows/       # CI/CD pipelines
 │   ├── pr.yml              # PR checks + TestPyPI
 │   ├── release.yml         # Release + PyPI
+│   ├── renovate.yml        # Dependency updates
 │   ├── test.yml            # Reusable test workflow
 │   └── *.yml               # Data collection jobs
 └── pyproject.toml          # Project configuration
@@ -352,6 +361,18 @@ Run smoke tests:
 make smoke
 ```
 
+## 🔄 Dependencies
+
+[Renovate](https://docs.renovatebot.com/) keeps the packages and the GitHub Actions current. `.github/workflows/renovate.yml` runs it daily, after each run that passes on one of its branches, and on dispatch. It uses a GitHub App's token (the secrets `RENOVATE_APP_ID` and `RENOVATE_APP_PRIVATE_KEY`), and ends with a notice until both exist. `renovate.json` holds the rules:
+
+- **Schedule**: pull requests open on the 1st of the month (UTC), and rebase and merge on any day
+- **Release Age**: a release waits 7 days, also in a lock refresh (`exclude-newer` in `pyproject.toml`)
+- **Renovate Merges**: minor, patch, and digest updates in one pull request, and those of ruff and ty each in its own, once every check passes
+- **A Person Merges**: majors, AutoGluon, Python's next minor, and the monthly `uv.lock` refresh, which moves the packages behind the model (numpy, pandas, ray, and scikit-learn among them)
+- **Retraining**: AutoGluon refuses a model that another version saved, so its update needs a model trained under the new version. The jobs that train skip Renovate's branches, so test AutoGluon and the lock refresh on a branch of another name
+- **Checks**: Test, Smoke Fresh Install, Release Build, and Script Imports. The jobs that hold credentials skip Renovate's branches
+- **Releases**: an update's commit ends with `[skip release]`, so merging it publishes no version. AutoGluon and Python change what the package requires, so their updates release. Security updates release a patch, and need the repository's Dependabot alerts on
+
 ## 📊 Data Collection
 
 Use the scripts provided in the [`scripts/`](https://github.com/alkalescent/hyperdrive/tree/master/scripts) directory as a reference since they are actually used in production daily.
@@ -367,3 +388,8 @@ Available data collection workflows:
 ## 📄 License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+The packages that pip installs with it keep their own licenses. Two of them ask for more than a notice:
+
+- **vectorbt**: [Apache 2.0 with the Commons Clause](https://github.com/polakowo/vectorbt/blob/master/LICENSE.md), which forbids selling a product or service whose value comes entirely or substantially from it
+- **icosphere**: [LGPL 2.1](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)

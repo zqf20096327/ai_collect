@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.5">
+  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.6">
     <img src="docs/screenshots/og-diffusionbear.webp" alt="DiffusionBear — Local AI Image Studio for Apple Silicon" width="100%">
   </a>
 </p>
 
 <h1 align="center">DiffusionBear</h1>
 
-<p align="center"><strong>v0.5.5</strong> &nbsp;·&nbsp; a local-first image generation studio for Apple Silicon</p>
+<p align="center"><strong>v0.5.6</strong> &nbsp;·&nbsp; a local-first image generation studio for Apple Silicon</p>
 
 <p align="center">
   <a href="https://www.diffusionbear.com"><strong>Website</strong></a> &nbsp;·&nbsp;
@@ -17,16 +17,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.5"><img src="https://img.shields.io/badge/release-v0.5.5-blue" alt="Latest release v0.5.5"></a>
+  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.6"><img src="https://img.shields.io/badge/release-v0.5.6-blue" alt="Latest release v0.5.6"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license"></a>
-  <a href="https://github.com/ml-explore/mlx"><img src="https://img.shields.io/badge/engine-MLX%20%2F%20Metal-orange" alt="Built on MLX / Metal"></a>
+  <a href="https://github.com/ml-explore/mlx?utm_source=diffusionbear.com&amp;utm_medium=website"><img src="https://img.shields.io/badge/engine-MLX%20%2F%20Metal-orange" alt="Built on MLX / Metal"></a>
   <img src="https://img.shields.io/badge/platform-macOS%20Apple%20Silicon-lightgrey" alt="macOS, Apple Silicon only">
   <img src="https://img.shields.io/badge/privacy-100%25%20local%20%C2%B7%20no%20account-7A5AF8" alt="100% local, no account, no token">
 </p>
 
 ## Quick start
 
-1. **Download** [DiffusionBear-0.5.5-arm64.zip](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.5/DiffusionBear-0.5.5-arm64.zip) — or browse the [v0.5.5 release page](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.5) for checksums.
+1. **Download** [DiffusionBear-0.5.6-arm64.zip](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.6/DiffusionBear-0.5.6-arm64.zip) — or browse the [v0.5.6 release page](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.6) for checksums.
 2. **Install:** unzip, drag `DiffusionBear.app` into `/Applications`, then run the one-time Gatekeeper bypass `xattr -cr /Applications/DiffusionBear.app` in Terminal (step-by-step guide below).
 3. **Generate:** launch the app, pick a model in the **Models** tab (weights download once, then the app works 100% offline), type a prompt, hit **Generate**. No account, no cloud, no per-image billing.
 
@@ -35,7 +35,7 @@
 
 **DiffusionBear** — a free macOS studio that runs **Ideogram 4.6 Q4 MLX**, SDXL (and its derivatives), FLUX.1, FLUX.2 Klein 4B/9B, FLUX.3 Klein 5.6B, MOSS-Image SFT 5B, Kromoss 5B, Qwen-Image-2.1 & Edit & Turbo, Krea 2 Turbo, Z-Image-Turbo, Ming-Image 0.2 Design & Design Layer, Jeveration 4B one-pass, RD Flow 64 pixel art, Unlimited-SVG image-to-vector conversion (experimental), Anima Turbo 2B, DreamLite Mobile 0.39B, Bria FIBO 2.0 Edit Turbo and Bria RMBG-3.0 background removal on your Mac's own Metal GPU. No account, no cloud, no per-image billing.
 
-It is built on Apple's [MLX](https://github.com/ml-explore/mlx) framework, so it is
+It is built on Apple's [MLX](https://github.com/ml-explore/mlx?utm_source=diffusionbear.com&utm_medium=website) framework, so it is
 **Apple Silicon only**. There is no CUDA or CPU path — MLX is macOS/Metal
 exclusive.
 
@@ -45,6 +45,30 @@ Made by **[Ouinche](https://www.ouinche.com)** — follow on X:
 — released under the [MIT licence](LICENSE).
 
 DiffusionBear is an independent project and a DiffusionBee alternative. Not affiliated with DiffusionBee.
+
+---
+
+## Video walkthroughs
+
+The full episode series (EP. 00 → EP. 10): install, first generation, editing, layers, LoRAs, fill, agents — each one short, silent-loop friendly, and hosted on **[DiffusionBear.com/tutorial.html](https://www.diffusionbear.com/tutorial.html)** and the [YouTube playlist](https://www.youtube.com/watch?v=0qViIViPmVE&list=PLGCwGVwz_8Cc).
+
+<!--
+  WebM loop slots — embed lightweight loops (105-304 KB each) hosted on the media host,
+  never committed to the repo. One <video> per episode, pattern:
+
+  <video src="https://<media-host>/loops/epNN-<slug>.webm" width="260" autoplay loop muted playsinline></video>
+
+  EP.00 install & first run · EP.01 generate · EP.02 fill · EP.03 references · EP.04 LoRAs
+  EP.05 layers · EP.06 enhancer · EP.07 gallery · EP.08 agents/MCP · EP.09 privacy blur · EP.10 models
+-->
+
+| | | |
+|---|---|---|
+| **EP. 00 — Install & first run** | **EP. 01 — Your first image** | **EP. 02 — Generative Fill** |
+| **EP. 03 — Reference images** | **EP. 04 — LoRAs** | **EP. 05 — Layer decomposition** |
+| **EP. 06 — Prompt enhancer** | **EP. 07 — Gallery & privacy** | **EP. 08 — AI agents / MCP** |
+
+Loops land here as they are published — watch the full narrated versions on the [playlist](https://www.youtube.com/watch?v=0qViIViPmVE&list=PLGCwGVwz_8Cc) in the meantime.
 
 ---
 
@@ -76,10 +100,30 @@ Unedited outputs (WebP-encoded for this page) from the studio, generated locally
 
 ---
 
-## What's new in v0.5.5
+## What's new in v0.5.6
 
-- **LiteCa DiT Residual Caching (`Off` / `Normal` / `Medium` / `Fast`):** opt-in order-1 residual feature caching in **Parameters → Engine** across 7 DiT families (`MOSS`, `Qwen-Image 2.1`, `Qwen-Image Edit`, `Ideogram 4.6`, `FLUX.2-klein`, `FLUX.3-klein`, deterministic `Anima`, `RD Flow 64`), with automatic bypass on `≤ 6`-step distilled runs, DMD2, stochastic samplers (`er_sde`), and Ideogram reference edits. Measured FP16 **Normal** speedups on Apple M1 (16 GB, `512×768`): **Qwen-Image 2.1 (25s)** `291.28 s → 95.60 s` (**×3.05**), **Ideogram 4.6 (20s)** `551.83 s → 183.55 s` (**×3.01**), **FLUX.3-klein (16s)** `176.74 s → 75.42 s` (**×2.34**), **MOSS-Image SFT (25s CFG 3)** `500.93 s → 229.70 s` (**×2.18**), and **FLUX.2-klein 9B (12s)** `241.93 s → 137.36 s` (**×1.76**). See **[diffusionbear.com/liteca-acceleration.html](https://www.diffusionbear.com/liteca-acceleration.html)**.
-- **Shared MOSSFET v2 Enhanced VAE (`wertz6969/MOSSFET`, Apache-2.0):** opt-in deeper 32-channel decoder (+38 extra ResNet blocks `[20, 10, 6, 2]`) in **Advanced Options**. One shared ~890 MB download in `models/mossfet-v2-vae` is automatically reused across all 7 compatible models (`MOSS-Image SFT/Base`, `Kromoss`, `FLUX.2-klein 4B/9B`, `FLUX.3-klein`, `Ideogram 4.6`) in pure MLX with zero telemetry. See **[diffusionbear.com/mossfet-vae.html](https://www.diffusionbear.com/mossfet-vae.html)**.
+<p align="center">
+  <a href="https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.6">
+    <img src="docs/screenshots/0.5.6/056_xmas_announce.webp" alt="DiffusionBear v0.5.6 — Christmas Release" width="100%">
+  </a>
+</p>
+
+- **Ideogram 4.6 Full Upstream Parity (`Ideogram-4.6-dev-code`) & Clean Direct BF16→Q4 Checkpoint:**
+  - **100% unquantized BF16 VAE** (`skip_quantization=True`; all 8 `mid_block.attentions.0.*` bottleneck projections kept in BF16).
+  - **12-step default (`V4_6_TURBO_12`)**, pure-noise upstream edit default (latent-init opt-in via `DIFFUSIONBEAR_IDEOGRAM46_ALLOW_LATENT_INIT=1`), untiled reference encode up to `1536×1536` on `>= 16 GB`, upstream terminal target `t_max ≈ 0.9994472`, and `float32` `rotary_emb.inv_freq`.
+  - **Direct BF16→Q4 `image-model-mixed/` weights** (zero FP8 double-quantization: 43 sensitive DiT layers + `embed_tokens`/`norm` in native BF16; `image-model/` kept intact for v0.5.4/v0.5.5). Measured on 16 GB M1 (`576×768`, 12 steps): outfit edit **skin `c_hf` −9.9%**, **skin `3×3` grain −18.8%**, **bg `c_hf` −6.8%**, **bg `3×3` grain −13.8%**.
+  - MOSSFET v2 auto-bypassed on edits, never silently drop references, precision pixel composite for masked edits, snapback off by default on global/multi-ref edits, and Magic Prompt preserves literal quoted text.
+- **Bit-Exact Lossless Performance Optimizations:** **SDXL CFG `−29.7%`** (`27.71 s → 19.48 s`, identical SHA-256), **FIBO 2.0 Edit Turbo `−14.9%`** (`207.80 s → 176.93 s`, `mean_abs = 0.0`), GPU latent normalization & VAE encode dedup in `staged_mflux`, and **Z-Image `~6%` faster** (selective mflux 0.25 port).
+- **Moebius Erase Tab:** prompt-free object removal in the Gallery Fill brush (FP16 MLX, 226M-param UNet, 20 DDIM steps; **20% mask limit**), plus a **Fill model picker**.
+- **Resilient Downloads & UX:** byte-level download resume & parallel HTTP Range downloads ([DiffusionBear#16](https://github.com/OuincheWinch/DiffusionBear/issues/16)), visible failure reasons, **Unlimited-SVG live progress**, cleaned-up Local API docs (`/docs` + `docs/LOCAL_API.md`), optional LAN Bearer auth, HEX-preserving Prompt Enhancer, and **36 QA-tracked bug fixes**.
+
+<details>
+<summary><strong>Previous releases (v0.5.5 – v0.4.0)</strong></summary>
+
+### What's new in v0.5.5
+
+- **LiteCa DiT Residual Caching (`Off` / `Normal` / `Medium` / `Fast`):** opt-in order-1 residual feature caching in **Parameters → Engine** across 7 DiT families (`MOSS`, `Qwen-Image 2.1`, `Qwen-Image Edit`, `Ideogram 4.6`, `FLUX.2-klein`, `FLUX.3-klein`, deterministic `Anima`, `RD Flow 64`), with automatic bypass on `≤ 6`-step distilled runs, DMD2, stochastic samplers (`er_sde`), and Ideogram reference edits. Measured FP16 **Normal** speedups on Apple M1 (16 GB, `512×768`): **Qwen-Image 2.1 (25s)** `291.28 s → 95.60 s` (**×3.05**), **Ideogram 4.6 (20s)** `551.83 s → 183.55 s` (**×3.01**), **FLUX.3-klein (16s)** `176.74 s → 75.42 s` (**×2.34**), **MOSS-Image SFT (25s CFG 3)** `500.93 s → 229.70 s` (**×2.18**), and **FLUX.2-klein 9B (12s)** `241.93 s → 137.36 s` (**×1.76**). See **[DiffusionBear.com/liteca-acceleration.html](https://www.diffusionbear.com/liteca-acceleration.html)**.
+- **Shared MOSSFET v2 Enhanced VAE (`wertz6969/MOSSFET`, Apache-2.0):** opt-in deeper 32-channel decoder (+38 extra ResNet blocks `[20, 10, 6, 2]`) in **Advanced Options**. One shared ~890 MB download in `models/mossfet-v2-vae` is automatically reused across all 7 compatible models (`MOSS-Image SFT/Base`, `Kromoss`, `FLUX.2-klein 4B/9B`, `FLUX.3-klein`, `Ideogram 4.6`) in pure MLX with zero telemetry. See **[DiffusionBear.com/mossfet-vae.html](https://www.diffusionbear.com/mossfet-vae.html)**.
 - **Active Engine Mode Badges, Sticky Header & Extended Steps:** the header status capsule displays active engine flags (`MLX · FP16 · SSD · LiteCa · Small TE`), improved UI contrast, `Allow extended steps` unlocked up to 50 steps, and Qwen-Image 2.1 native multi-ref Edit (up to 3 references) + RGBA matting.
 - **Ideogram 4.6 Upstream Alignment & Chained Multi-Edit:** Qwen-VL reference spatial positions, `official46-logit` schedule, LAB shade-matched `diff_snapback` enabled by default, diffusers QKV LoRA fusion, and structured JSON prompt enhancer profile.
 - **Reliability, Privacy & Packaging Fixes:** strict family-aware tokenizer validation (`#74`), pre-generation LoRA family and FLUX.2 dimension checks (`#76`), Ming Q4/Q8 quantized weight loading fixes, P0 macOS quarantine `xattr` stripping at all write boundaries (`#78`), global Gallery Privacy Blur (`#83`), fill modal portal & polling race fixes (`#77`, `#80`), exact hex-color preservation in the prompt enhancer (`#81`), symlinked model disk sizing & retained MLX memory peaks (`#82`), PWA icons (`#73`), styled DMG installer (`#75`), and real-DiT functional contract tests.
@@ -124,7 +168,7 @@ This release focuses on **Apple Silicon memory efficiency, M1 compute speedups, 
 - **Seamless Row-Strip VAE Decode (`VAEBlockDecoder.LOW_MEMORY`):** active on FLUX.2, FLUX.3, Z-Image, MOSS/Kromoss, and FIBO 2.0/RMBG-3.0 (plus Qwen 2.1 native strips). At `1024×1024` FP16, cuts VAE peak MLX memory by **-79.0% to -82.3%** (`6,860 MB → 1,442 MB` on FLUX.2-4B; `8,144 MB → 1,443 MB` on FLUX.3-5.6B) with **SSIM ≥ 0.9978** and zero tile seams.
 - **Qwen-Image 2.1 StepCache (`0.25`, `steps >= 16`):** automatically skips redundant denoising steps on long non-turbo runs, saving **-31.6% to -34.4%** wall time across 25–40 steps (`398.98 s → 261.87 s` at 25 steps; `548.74 s → 371.39 s` at 40 steps) at **SSIM ≥ 0.981**.
 - **SSD Stream (`RAM` / `SSD ⚡`, 8 GB Mac mode):** streams Qwen-Image 2.1 weights from SSD instead of holding them in unified memory, cutting peak footprint by **-64.1%** (`11,639.8 MB → 4,181.5 MB`, `SSIM = 1.00000`), qualifying Qwen-Image 2.1 under the 8 GB ceiling.
-- **Opt-in FLUX.2-klein 9B Light Text Encoder (`5.1B Q4-G64`):** [`Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64`](https://huggingface.co/Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64) (**2.57 GiB**, `-73%` disk vs 9.50 GiB BF16). Opt-in download in **Parameters → Engine** (never forced on existing installs), cuts text-encoder peak MLX RAM by **-14.4% to -15.4%**, with isolated prompt-cache keys (`:small9b`).
+- **Opt-in FLUX.2-klein 9B Light Text Encoder (`5.1B Q4-G64`):** [`Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64`](https://huggingface.co/Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64?utm_source=diffusionbear.com&utm_medium=website) (**2.57 GiB**, `-73%` disk vs 9.50 GiB BF16). Opt-in download in **Parameters → Engine** (never forced on existing installs), cuts text-encoder peak MLX RAM by **-14.4% to -15.4%**, with isolated prompt-cache keys (`:small9b`).
 - **Runtime & metrology:** upgraded MLX, Transformers, and mlx-vlm runtime, rebased vendored `mflux` (`6aebc2d6`), and added unified `memory_peaks` / `compute_precision` / `vae_mode` telemetry to generation sidecars.
 
 ### What's new in v0.5.1
@@ -167,8 +211,8 @@ This release adds three engines and a set of smaller improvements.
 - **Open Agentic REST API & Remote Browser Access (`http://127.0.0.1:8001`):**
   drive any installed model, LoRA, Reference Edit, mask, or Virtual Box
   programmatically from local or remote AI agents (`Claude Code`, `Cursor`, `Antigravity`) or scripts — **no cloud tokens, no subscriptions, zero per-image billing** — or generate remotely using **only one web browser** (`Chrome`, `Firefox`, `Opera`, `Safari` on Mac/iPhone/iPad) with managed `dbk_...` keys (`SHA-256`), `Authorization: Bearer` / `X-API-Key`, wildcard bind fail-safe, and `429` queue rate limits. Interactive guide at
-  **[diffusionbear.com/agentic-api.html](https://www.diffusionbear.com/agentic-api.html)**
-  and step-by-step setup in **[docs/parameters-api-guide.md](docs/parameters-api-guide.md)**.
+  **[DiffusionBear.com/agentic-api.html](https://www.diffusionbear.com/agentic-api.html)**
+  and step-by-step setup in **[docs/LOCAL_API.md](docs/LOCAL_API.md)**.
 
 ### What's new in v0.4.5 (beta)
 
@@ -200,18 +244,18 @@ This release adds three engines and a set of smaller improvements.
 
 ### What's new in v0.4.2 (beta)
 
-- **Full support of FIBO 2.0 Edit Turbo MLX 4-bit:** First-ever 4-bit quantized port of Bria AI's state-of-the-art instruction editing model running natively on Apple Silicon via MLX ([Hugging Face: Ouinche/FIBO2-Edit-Turbo-MLX-4bit](https://huggingface.co/Ouinche/FIBO2-Edit-Turbo-MLX-4bit) | [Original Model: briaai/Fibo-2.0-edit-turbo](https://huggingface.co/briaai/Fibo-2.0-edit-turbo)).
+- **Full support of FIBO 2.0 Edit Turbo MLX 4-bit:** First-ever 4-bit quantized port of Bria AI's state-of-the-art instruction editing model running natively on Apple Silicon via MLX ([Hugging Face: Ouinche/FIBO2-Edit-Turbo-MLX-4bit](https://huggingface.co/Ouinche/FIBO2-Edit-Turbo-MLX-4bit?utm_source=diffusionbear.com&utm_medium=website) | [Original Model: briaai/Fibo-2.0-edit-turbo](https://huggingface.co/briaai/Fibo-2.0-edit-turbo?utm_source=diffusionbear.com&utm_medium=website)).
 - **Text-Guided Reference Edit:** High-fidelity single reference editing with natural language prompts in only 4 denoising steps (~85s on M1).
 - **Masked Edit (Precision Inpainting):** Interactive brush painting directly on reference image backdrop in DiffusionBear Studio. Zero variance outside masked area with automated 1.5px Gaussian edge blending and unmasked composite retention.
 - **Multiple References (Multimodal In-Context Editing):** Combine up to 4 reference images (e.g., character portrait + specific dress or object) grounded through the integrated 4-bit Qwen3-VL vision-language encoder.
 - **3-Stage Sequential Memory Management:** Lazy component lifecycle (Qwen3-VL → DiT Transformer → FLUX.2 VAE) keeping resident VRAM strictly below 6.8 GB on 16 GB Apple Silicon.
-- **Visual Showcase & Benchmarks:** Interactive comparison suite, side-by-side comparisons with original Bria outputs, and telemetry report at [diffusionbear.com/fibo.html](https://www.diffusionbear.com/fibo.html).
+- **Visual Showcase & Benchmarks:** Interactive comparison suite, side-by-side comparisons with original Bria outputs, and telemetry report at [DiffusionBear.com/fibo.html](https://www.diffusionbear.com/fibo.html).
 
 ### What's new in v0.4.1 (beta)
 
 - **SDXL Metal Memory Stabilization:** Systematic Metal buffer clearing and working-set memory management (+51.9% suite-wide speedup, 4.25x faster on Juggernaut XL Lightning down to 9.2s).
 - **Generation Pipeline Optimization:** Lossless JIT compilation (`@mx.compile`), sub-second TAESD VAE decoding, and `euler_trailing` timesteps restoring 100% visual parity (&infin; dB PSNR).
-- **Interactive 187-Run Benchmark Arena:** Explore all 17 model configurations with our interactive comparison slider at [diffusionbear.com/benchmark.html](https://www.diffusionbear.com/benchmark.html).
+- **Interactive 187-Run Benchmark Arena:** Explore all 17 model configurations with our interactive comparison slider at [DiffusionBear.com/benchmark.html](https://www.diffusionbear.com/benchmark.html).
 
 ### What's new in v0.4.0 (beta)
 - **Virtual Boxes on the Studio Canvas:** Draw, resize, and label color-coded spatial bounding boxes right on the canvas for **FLUX.3-klein 5.6B** and **MOSS-Image SFT 5B** to position subjects, characters, and exact poster typography without ControlNet.
@@ -238,16 +282,17 @@ This release adds three engines and a set of smaller improvements.
 | **FLUX.2-klein 9B** | FLUX.2 | 4 | 9-billion-parameter flagship DiT with up to 10 reference images, LoRAs, and superior detail. |
 | **FLUX.3-klein 5.6B** | FLUX.3 | 16 | 16-step flow-matching distilled, up to 10 reference images, generative fill, and interactive **Virtual Boxes** on the Studio Canvas. |
 | **Ideogram 4.6 Dev Q4** | Ideogram 4.6 | 10–12 | 8.7B flow-matching DiT with native typography and optional local **Magic Prompt** expansion (`BF16→Q4` affine g64 MLX conversion, ~6.0 GB peak MLX RAM on 16 GB Macs). `Ideogram 4.6 Non-Commercial Model Agreement` license — non-commercial use always allowed; commercial use of weights/outputs only while annual revenue < US$1M. |
-| **Jeveration 4B** *(experimental)* | Jeveration | 1 (one-pass) | One forward pass of a frozen Qwen3.5-4B + rank-256 LoRA answers with 128 joint code tokens decoded by TA-TiTok to a native 512×512 image — no denoising steps, no guidance, no LoRAs/reference. MLX port hosted at [Ouinche/Jeveration-MLX](https://huggingface.co/Ouinche/Jeveration-MLX); backbone q4 in-app on 16 GB (~7–10 s/image on M1). |
+| **Jeveration 4B** *(experimental)* | Jeveration | 1 (one-pass) | One forward pass of a frozen Qwen3.5-4B + rank-256 LoRA answers with 128 joint code tokens decoded by TA-TiTok to a native 512×512 image — no denoising steps, no guidance, no LoRAs/reference. MLX port hosted at [Ouinche/Jeveration-MLX](https://huggingface.co/Ouinche/Jeveration-MLX?utm_source=diffusionbear.com&utm_medium=website); backbone q4 in-app on 16 GB (~7–10 s/image on M1). |
 | **Krea 2 Turbo 13B** | Krea 2 | 4–8 | 13B photorealistic engine with 1 reference image, LoRAs, persistent Q4 text-encoder cache, and auto-applied 4-step distilled LoRA. |
 | **Kromoss 5B** | MOSS | 8 | 4-bit MLX distillation of MOSS with automatic **8-step DMD2 Accelerator LoRA** (`8-steps-dmd2-lora.safetensors`), Virtual Boxes, and pure-MLX staged execution. |
 | **Ming-Image 0.2 Design 24.9B** *(experimental)* | Ming | 12 | #1 open-weight design model on Artificial Analysis (`1,095 Elo`) — 24.9B full stack (16.3B MoE MLLM + 1.5B connector + 6.15B DiT + RGBA VAE) running locally on 16 GB Macs via stripped Swift/MLX helper (`Ouinche/Ming-Image-0.2-Design-MLX-4bit-experimental`, Q4/Q8, BF16 mandatory). MIT license. |
 | **Ming-Image 0.2 Design Layer 24.9B** *(experimental)* | Ming | 12 | RGBA layer decomposition generating a composite plus independent editable transparent layers, browsable directly in the Studio Canvas and Gallery with in-app checkerboard preview & privacy-aware blur. Runs on the validated `512` bucket by default on 16 GB Macs (`1024` bucket opt-in). MIT license. |
+| **Moebius (Erase)** *(utility)* | Moebius | 20 (DDIM) | Prompt-free object removal in **Gallery → Fill → Erase** (226M-parameter UNet, FP16 MLX pipeline, max 20% mask coverage). `HUSTVL 1.0` license; VAE MIT-licensed. |
 | **MOSS-Image SFT 5B** *(+ Base 5B)* | MOSS | 4–8 (DMD) / 25 | Interactive **Virtual Boxes**, reference image, LoRAs, MLX q8-g64 text encoder, and **4-step (`⚡ DMD 4`) / 8-step (`⚡ DMD 8`)** step-distillation adapters (fetched only with your consent). |
 | **Qwen-Image Edit** | Qwen-Image | 8–25 | Instruction-based editing & generative fill with up to 3 reference images, negative prompts and guidance, auto-attached Lightning 4-step LoRA at ≤4 steps, plus 8/15/20/25-step presets. |
 | **Qwen-Image-2.1** | Qwen-Image | 2–25 | 7B single-stream DiT with Qwen3-VL text encoder, 1 reference image, negative prompts, optional **RGBA alpha-channel transparency** in Advanced Settings, and an auto-injected **2-step DMD2 LoRA** (`linoyts/Qwen-Image-2.1-DMD2-2steps`, ~33–50 s). |
 | **Qwen-Image-Turbo-2.1** | Qwen-Image | 4–8 | 8-step distilled Qwen-Image 2.1 variant for 16 GB Macs, with optional **RGBA alpha-channel transparency**, its own 4-step distillation LoRA, and **ControlNet-Union** support (control image + strength in Generate → Advanced, LoRAs supported). |
-| **RD Flow 64** *(experimental)* | RD Flow 64 | 16 (flow steps) | 64×64 pixel-art sprites with an exact per-image palette and transparent background (RGBA), upscaled ×N NEAREST. 271M flow-matching DiT + 27-layer Qwen3-VL prompt reader (q8 in-app on 16 GB, ~8 s load + ~7 s draw at 16 steps on M1). Long plain captions (90–240 words) work best. Weights non-commercial (outputs yours). MLX port at [Ouinche/rd-flow-64-mlx](https://huggingface.co/Ouinche/rd-flow-64-mlx). |
+| **RD Flow 64** *(experimental)* | RD Flow 64 | 16 (flow steps) | 64×64 pixel-art sprites with an exact per-image palette and transparent background (RGBA), upscaled ×N NEAREST. 271M flow-matching DiT + 27-layer Qwen3-VL prompt reader (q8 in-app on 16 GB, ~8 s load + ~7 s draw at 16 steps on M1). Long plain captions (90–240 words) work best. Weights non-commercial (outputs yours). MLX port at [Ouinche/rd-flow-64-mlx](https://huggingface.co/Ouinche/rd-flow-64-mlx?utm_source=diffusionbear.com&utm_medium=website). |
 | **SDXL & Derivatives** *(Juggernaut XL Lightning, RealVisXL V5.0 Lightning / Hyper-SD, Juggernaut XI v11, Pony Diffusion V6 XL, Custom SDXL / Illustrious)* | SDXL | 4–50 | 4-step Lightning (8.19 s median on M1 16 GB) or 20–50 step custom `.safetensors` checkpoints (auto-converted), negative prompts, sampler picker, CLIP Skip, DeepCache, and TAESD fast decode. |
 | **Unlimited-SVG** *(experimental, utility)* | Unlimited-SVG | 1 (one-shot) | Local image-to-SVG vectorization utility (q8 MLX snapshot; **not** a Generate text-to-image model). **How to access:** open any generated or imported image in the **Gallery** or on the **Studio Result Canvas** and click **`Vectorize`** — supports live status/cancellation, raster preview in Gallery, in-app sandboxed SVG viewer, and `.svg` download. |
 | **Z-Image-Turbo 6B** | Z-Image | 6–8 | Compact 6B engine with 1 reference image, LoRAs, fast VAE, crisp architectural geometry, and **ControlNet-Union 2.1** (depth/canny/pose hints, control image + strength in Generate → Advanced; branch downloaded once on first use). |
@@ -276,13 +321,8 @@ This release adds three engines and a set of smaller improvements.
 |---|---|
 | ![DiffusionBear Parameters tab with GPU memory and custom model defaults](docs/screenshots/0.5.5/055_en_parameters_preferences_dark.webp) | ![DiffusionBear Parameters preferences in light mode](docs/screenshots/0.5.5/055_en_parameters_preferences_light.webp) |
 
-| Parameters: API Keys & Remote Access | Parameters: Qwen 2.5 Prompt Enhancer |
-|---|---|
-| ![DiffusionBear Parameters API keys and remote connection](docs/screenshots/0.5.4/054_en_parameters_api_dark.webp) | ![DiffusionBear Parameters Qwen 2.5 prompt enhancer](docs/screenshots/0.5.5/055_en_parameters_enhancer_dark.webp) |
-
-| Models: Detected on Disk | Models: Import from Draw Things / DiffusionBee |
-|---|---|
-| ![DiffusionBear models detected on disk](docs/screenshots/0.5.4/054_en_models_detected_dark.webp) | ![DiffusionBear import from Draw Things and DiffusionBee](docs/screenshots/0.5.4/054_en_models_import_dark.webp) |
+<p align="center"><em>Parameters: Qwen 2.5 Prompt Enhancer</em><br>
+<img src="docs/screenshots/0.5.5/055_en_parameters_enhancer_dark.webp" alt="DiffusionBear Parameters Qwen 2.5 prompt enhancer" width="480"></p>
 
 ---
 
@@ -324,7 +364,7 @@ The **M4 Pro VM** column reports the independent **v0.5.4** run on a virtual App
 
 Sources: [`docs/Comparaison040/benchmark_data.json`](docs/Comparaison040/benchmark_data.json) (M1 v0.5.4 FP16, 297 per-run times) and [`docs/Comparaison040/benchmark_data.m4pro_vm.json`](docs/Comparaison040/benchmark_data.m4pro_vm.json) (M4 Pro VM v0.5.4 native BF16, 297 per-run times).
 
-For the full interactive visual duel arena, per-prompt latency deltas (`-green` / `+red` vs reference), and historical September baselines, visit **[diffusionbear.com/benchmark.html](https://www.diffusionbear.com/benchmark.html)**.
+For the full interactive visual duel arena, per-prompt latency deltas (`-green` / `+red` vs reference), and historical September baselines, visit **[DiffusionBear.com/benchmark.html](https://www.diffusionbear.com/benchmark.html)**.
 
 ### v0.5.5 FP16 + LiteCa Acceleration (Apple M1 16 GB)
 
@@ -339,11 +379,11 @@ Measured on the same **2021 MacBook Pro M1 (16 GB)** with **FP16 + LiteCa** enab
 | **Anima Turbo 2B** | 10 | **34.30 s** | 22.33 – 38.52 s | 34.33 s | Auto-bypassed (`er_sde` stochastic sampler) |
 
 - **Post-fix FP16 Normal showcase (controlled seed `4242`, `512×768`, LiteCa OFF vs Normal):**
-  - **Qwen-Image 2.1 (25s):** `291.28 s → 95.60 s` (**×3.05**, `0.8943` SSIM) · **Ideogram 4.6 Dev Q4 (20s):** `551.83 s → 183.55 s` (**×3.01**, `0.9072` SSIM) · **FLUX.3-klein 5.6B (16s):** `176.74 s → 75.42 s` (**×2.34**, `0.9422` SSIM) · **MOSS-Image SFT 5B (25s CFG 3):** `500.93 s → 229.70 s` (**×2.18**, `0.8988` SSIM) · **FLUX.2-klein 9B (12s):** `241.93 s → 137.36 s` (**×1.76**, `0.8998` SSIM). Full interactive comparisons on **[diffusionbear.com/liteca-acceleration.html](https://www.diffusionbear.com/liteca-acceleration.html)**.
+  - **Qwen-Image 2.1 (25s):** `291.28 s → 95.60 s` (**×3.05**, `0.8943` SSIM) · **Ideogram 4.6 Dev Q4 (20s):** `551.83 s → 183.55 s` (**×3.01**, `0.9072` SSIM) · **FLUX.3-klein 5.6B (16s):** `176.74 s → 75.42 s` (**×2.34**, `0.9422` SSIM) · **MOSS-Image SFT 5B (25s CFG 3):** `500.93 s → 229.70 s` (**×2.18**, `0.8988` SSIM) · **FLUX.2-klein 9B (12s):** `241.93 s → 137.36 s` (**×1.76**, `0.8998` SSIM). Full interactive comparisons on **[DiffusionBear.com/liteca-acceleration.html](https://www.diffusionbear.com/liteca-acceleration.html)**.
 
 ### FP16 & Memory Optimization Highlights (Apple M1 16 GB)
 
-Measured on the same 2021 MacBook Pro M1 (16 GB) at `512×768` (or `1024×1024` for Row-Strip VAE), identical seeds. Full interactive before/after sliders are on **[diffusionbear.com/fp16-acceleration.html](https://www.diffusionbear.com/fp16-acceleration.html)**.
+Measured on the same 2021 MacBook Pro M1 (16 GB) at `512×768` (or `1024×1024` for Row-Strip VAE), identical seeds. Full interactive before/after sliders are on **[DiffusionBear.com/fp16-acceleration.html](https://www.diffusionbear.com/fp16-acceleration.html)**.
 
 | Optimization / Model | Baseline | Optimized | Measured Gain | Parity (SSIM / PSNR) |
 |---|---:|---:|---:|---:|
@@ -362,16 +402,16 @@ Measured on the same 2021 MacBook Pro M1 (16 GB) at `512×768` (or `1024×1024` 
 
 `DiffusionBear.app` is a self-contained macOS application: it bundles the backend, one relocatable Python/MLX runtime, and the studio interface inside one `.app`. **You do not need to install Python, Node, Xcode, or Homebrew.**
 
-**[⬇ Download DiffusionBear for macOS (Apple Silicon)](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.5/DiffusionBear-0.5.5-arm64.zip)** &nbsp;·&nbsp; [v0.5.5 Release Notes & Checksums](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.5)
+**[⬇ Download DiffusionBear for macOS (Apple Silicon)](https://github.com/OuincheWinch/DiffusionBear/releases/download/v0.5.6/DiffusionBear-0.5.6-arm64.zip)** &nbsp;·&nbsp; [v0.5.6 Release Notes & Checksums](https://github.com/OuincheWinch/DiffusionBear/releases/tag/v0.5.6)
 
 | | Detail |
 |---|---|
 | **Requires** | An Apple Silicon Mac (M1 / M2 / M3 / M4 / M5 / M6), **macOS 26.2 or later**, 16 GB unified memory recommended. |
 | **Your files** | Settings, gallery, LoRA registry, and model store live in `~/Library/Application Support/DiffusionBear`. To put the store on an external drive, write an absolute path into `~/Library/Application Support/DiffusionBear/store_path`. |
-| **Model weights** | Downloaded on first use from Hugging Face or [Civitai](https://civitai.com/?ref_code=88C8VEBA) into your local store. After that, the app works 100% offline. |
-| **Package size** | **286.3 MB** arm64 `.zip` → **861 MB** standalone `.app` (pure MLX, no PyTorch or `diffusers`). |
+| **Model weights** | Downloaded on first use from Hugging Face or [Civitai](https://civitai.com/) into your local store. After that, the app works 100% offline. |
+| **Package size** | **285.8 MB** arm64 `.zip` / **311.4 MB** `.dmg` → **859 MB** standalone `.app` (pure MLX, no PyTorch or `diffusers`). |
 
-**SHA-256 (zip):** `6d21ce82c22cfaeb0d32bc4961008bade67ca54bd2eef6349c6ac0f9a38b29a6` · **SHA-256 (dmg):** `a9214216fd27854c72988c5ab028327e0e1e1af82c960e7191ecf28c459844c1` (all checksums recorded in [packaging/ALL_SHA256SUMS](packaging/ALL_SHA256SUMS)).
+**SHA-256 (zip):** `7788d6c29637dbd22a0612696a1034b0652bb8af7a89707485f6b502fc33499c` · **SHA-256 (dmg):** `61fb298f06679e9630cef2df65c80602f9b372770729d116333155bd06ddefde` (all checksums recorded in [packaging/ALL_SHA256SUMS](packaging/ALL_SHA256SUMS)).
 
 ### 🍎 How to Open on First Launch (macOS Gatekeeper Bypass)
 
@@ -385,7 +425,7 @@ Because DiffusionBear is a free, open-source project signed ad-hoc (without a pa
 
 **Follow this one-time 60-second procedure:**
 
-1. **Unzip and move to `/Applications`:** Unzip `DiffusionBear-0.5.5-arm64.zip` and drag **`DiffusionBear.app`** into your **/Applications** folder *(do not launch it from `~/Downloads` or inside the zip)*.
+1. **Unzip and move to `/Applications`:** Unzip `DiffusionBear-0.5.6-arm64.zip` and drag **`DiffusionBear.app`** into your **/Applications** folder *(do not launch it from `~/Downloads` or inside the zip)*.
 2. **Bypass Gatekeeper (choose Option A or Option B):**
    * **Option A — Fastest (Terminal 1-Liner):** Open **Terminal.app**, paste this command, and press Return:
      ```bash
@@ -454,7 +494,7 @@ Three opt-in / instant switches in **Parameters → Engine** (plus two automatic
 |---|---|---|---|
 | **Compute Precision (`BF16` / `FP16 ⚡`)** | `BF16` *(or `FP16` via settings/API)* | Runs MLX compute in `float16` instead of `bfloat16`: **-10% to -67.9%** faster on M1, up to **-1,669 MB** RSS. Overridable per call via `compute_precision` in `POST /api/generate`. | **M1 / M2 Macs** benefit most (M3/M4 have native hardware BF16). **Limitation:** large 13B models (`Krea 2 Turbo`) can show noticeable composition drift in FP16 (`SSIM 0.7247`); switch back to `BF16` for strict parity. |
 | **SSD Stream (`RAM` / `SSD ⚡`)** | `RAM` (Off) | Streams Qwen-Image 2.1 weights on demand from SSD instead of pinning them in RAM: **-64.1% peak footprint** (`11,639.8 MB → 4,181.5 MB`), `SSIM = 1.00000`. | **8 GB Apple Silicon Macs.** **Limitation:** applies to Qwen-Image 2.1 non-edit txt2img runs only (disabled on `qwen-image-edit` reference runs) and requires fast internal NVMe SSD. |
-| **FLUX.2-9B Light Text Encoder (`5.1B Q4-G64`)** | Off (opt-in) | Swaps the 9.50 GiB BF16 Qwen3-8B encoder for [`Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64`](https://huggingface.co/Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64) (**2.57 GiB**, `-73%` disk, **-14.4% to -15.4%** TE peak MLX RAM). Never auto-downloaded. | **8–16 GB Macs** short on RAM or disk. **Limitation:** Q4 dequantization adds **~3.4–3.8 s** on cold prompt-cache misses and slightly shifts secondary object placement (`SSIM 0.47–0.55` vs 8B, equal visual quality). |
+| **FLUX.2-9B Light Text Encoder (`5.1B Q4-G64`)** | Off (opt-in) | Swaps the 9.50 GiB BF16 Qwen3-8B encoder for [`Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64`](https://huggingface.co/Ouinche/flux2-klein-9b-qwen3-te-pruned-5.1b-mlx-q4g64?utm_source=diffusionbear.com&utm_medium=website) (**2.57 GiB**, `-73%` disk, **-14.4% to -15.4%** TE peak MLX RAM). Never auto-downloaded. | **8–16 GB Macs** short on RAM or disk. **Limitation:** Q4 dequantization adds **~3.4–3.8 s** on cold prompt-cache misses and slightly shifts secondary object placement (`SSIM 0.47–0.55` vs 8B, equal visual quality). |
 | **Row-Strip VAE Decode** *(automatic)* | On | Decodes latents in row strips with full-image GroupNorm stats (`VAEBlockDecoder.LOW_MEMORY`): **-79% to -82.3%** VAE MLX peak at `1024×1024`, **SSIM ≥ 0.9978**. | Automatic on FLUX.2, FLUX.3, Z-Image, MOSS/Kromoss, FIBO 2.0/RMBG-3.0, and Qwen 2.1. **Limitation:** ~2–3% decode overhead at small `512×768` frames, huge win at `≥1024px`. |
 | **Qwen StepCache** *(automatic)* | On (`steps >= 16`) | Caches and skips redundant transformer steps (`step_cache_ratio=0.25`) on non-turbo Qwen 2.1 runs: **-31.6% to -34.4%** faster at 25–40 steps, **SSIM ≥ 0.981**. | Automatic for Qwen-Image 2.1 when `steps >= 16` (disabled below 16 steps where 0 steps are skipped, and disabled on Qwen-Edit / ControlNet). |
 
@@ -466,8 +506,8 @@ The **DMD distillation (MOSS)** control in Parameters has four positions:
 | Mode | Adapter used | Schedule |
 |---|---|---|
 | **Auto** *(default)* | follows the step slider: ≤4 steps → 4-step LoRA, ≤8 → 8-step DMD kit, above → none | as the forced mode below; full CFG trajectory above 8 steps |
-| **DMD 4** | lvladikov's 4-step LoRA ([`lvladikov/MOSS-SFT-Distill-4step-LoRA`](https://huggingface.co/lvladikov/MOSS-SFT-Distill-4step-LoRA), `moss_sft_4step_rank_64_lora.safetensors`, rank 64, Apache-2.0) | plain LoRA on the stock sampler, run set to 4 steps at CFG 1 |
-| **DMD 8** | lodestones' 8-step DMD kit ([`lodestones/MOSS-Image-SFT-8-steps-dmd`](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd), Apache-2.0) | CFG-free, engine clamps the run to the 8 dataspace codes |
+| **DMD 4** | lvladikov's 4-step LoRA ([`lvladikov/MOSS-SFT-Distill-4step-LoRA`](https://huggingface.co/lvladikov/MOSS-SFT-Distill-4step-LoRA?utm_source=diffusionbear.com&utm_medium=website), `moss_sft_4step_rank_64_lora.safetensors`, rank 64, Apache-2.0) | plain LoRA on the stock sampler, run set to 4 steps at CFG 1 |
+| **DMD 8** | lodestones' 8-step DMD kit ([`lodestones/MOSS-Image-SFT-8-steps-dmd`](https://huggingface.co/lodestones/MOSS-Image-SFT-8-steps-dmd?utm_source=diffusionbear.com&utm_medium=website), Apache-2.0) | CFG-free, engine clamps the run to the 8 dataspace codes |
 | **Off** | none | full CFG trajectory at the requested steps (~20–45 min) |
 
 The 8-step kit is three files that only work together: a projection **LoRA**, a
@@ -501,7 +541,7 @@ mockups, and spatially arranged layouts straight on your Mac's GPU without cloud
 keys or per-image billing.
 
 **Full interactive guide & copy-paste agent system prompt:**
-**[diffusionbear.com/agentic-api.html](https://www.diffusionbear.com/agentic-api.html)**
+**[DiffusionBear.com/agentic-api.html](https://www.diffusionbear.com/agentic-api.html)**
 &nbsp;·&nbsp; Raw LLM spec:
 [docs/agentic-api-reference.md](docs/agentic-api-reference.md)
 
@@ -550,7 +590,7 @@ curl -s -X POST http://127.0.0.1:8001/api/generate \
   rewriting a prompt never leaves the machine.
 - **No telemetry, no analytics, no network calls at generation time.** Once the
   weights are cached the app works fully offline.
-- Tokens ([Civitai](https://civitai.com/?ref_code=88C8VEBA) API key, Hugging
+- Tokens ([Civitai](https://civitai.com/) API key, Hugging
   Face token — both optional, both only for smoother downloads of gated or
   rate-limited repos) are stored on your disk and sent only to the service they
   belong to.
@@ -563,7 +603,7 @@ exactly what MLX is built to exploit.
 
 ## Model vs model — visual arena
 
-Head-to-head comparisons on original, royalty-free scenes. Explore interactive side-by-side comparison sliders on **[diffusionbear.com/benchmark.html](https://www.diffusionbear.com/benchmark.html)** or view our video write-up at [ouinche.com](https://www.ouinche.com/mlx-diffusion-yet-another-open-source-image-generator-on-apple-silicon/).
+Head-to-head comparisons on original, royalty-free scenes. Explore interactive side-by-side comparison sliders on **[DiffusionBear.com/benchmark.html](https://www.diffusionbear.com/benchmark.html)** or view our video write-up at [ouinche.com](https://www.ouinche.com/mlx-diffusion-yet-another-open-source-image-generator-on-apple-silicon/).
 
 
 ---
@@ -611,7 +651,7 @@ Because DiffusionBear serves its entire React studio interface from the Mac (`12
    - **Opera:** turn **OFF Opera's built-in VPN** for LAN/Tailscale URLs so traffic stays inside your private network.
    - **Safari (macOS / iOS / iPadOS):** pair Tailscale HTTPS (`https://<mac>.ts.net`) or trusted LAN HTTP (`http://<LAN-IP>:8001`), leave **Backend URL empty**, paste your `dbk_...` key, and tap **Test → Save connection** so all calls and `<img>` thumbnails stay strictly same-origin under *Prevent Cross-Site Tracking*. On iPhone/iPad, **Share → Add to Home Screen** creates a full-screen web app with its own `localStorage` (paste the key once inside the Home Screen app too).
 3. **Avoid locking yourself out (`security.json` recovery):** managed `dbk_...` keys are revealed once at creation (stored as SHA-256 hashes) and saved per browser profile (`DiffusionBear.app`, Chrome, Brave, Safari do not share `localStorage`). Save your key in a password manager and click **Use in this browser** before flipping **API mode → ON**. If locked out on your own Mac, edit `~/Library/Application Support/DiffusionBear/data/security.json` (or `backend/data/security.json`) and set `"enabled": false`—your keys stay intact and loopback opens immediately.
-4. **AI agents:** send `Authorization: Bearer $DB_KEY` or `X-API-Key: $DB_KEY` on `/api/*` (`GET /api/version` stays public; `GET` image/upload routes accept `?token=` for `<img>` tags). Full guide: [`docs/parameters-api-guide.md`](docs/parameters-api-guide.md) · [`docs/agentic-api-reference.md`](docs/agentic-api-reference.md).
+4. **AI agents:** send `Authorization: Bearer $DB_KEY` or `X-API-Key: $DB_KEY` on `/api/*` (`GET /api/version` stays public; `GET` image/upload routes accept `?token=` for `<img>` tags). Full guide: [`docs/LOCAL_API.md`](docs/LOCAL_API.md) · [`docs/agentic-api-reference.md`](docs/agentic-api-reference.md).
 
 ---
 
@@ -678,7 +718,6 @@ credential-shaped files and weights, and refuses to ship anything unsafe;
 - [SECURITY.md](SECURITY.md) — security policy and vulnerability reporting
 - [PRIVACY.md](PRIVACY.md) — when the app goes online and what stays local
 - [USER_GUIDE.md](USER_GUIDE.md) — full usage guide
-- [docs/VirtualBox.md](docs/VirtualBox.md) — How Virtual Boxes work
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — open-source dependency and model licence notices
 
 ---
@@ -702,9 +741,9 @@ Scope is in [SECURITY.md](SECURITY.md). Network behaviour and local data are in 
 ## Third-party credits
 
 Native MLX MOSS-Image support is adapted from the experimental
-[`vanch007/mflux`](https://github.com/vanch007/mflux) branch
+[`vanch007/mflux`](https://github.com/vanch007/mflux?utm_source=diffusionbear.com&utm_medium=website) branch
 `feature/moss-image-sft` (commit `b1fe66cc62109f374fe7d713411c589d3810d0c0`),
-which builds on [Filip Strand's mflux](https://github.com/filipstrand/mflux)
+which builds on [Filip Strand's mflux](https://github.com/filipstrand/mflux?utm_source=diffusionbear.com&utm_medium=website)
 under the MIT licence. The vendored adaptation lives in `backend/moss_mlx/`.
 
 MOSS-Image weights are by the OpenMOSS Team (Apache-2.0), converted to MLX Q4 by
@@ -715,17 +754,18 @@ are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Third-Party Models
 
-- **Ming-Image 0.2 Design & Design Layer**: Typography, UI, layout-heavy design generation and RGBA layer decomposition powered by [inclusionAI/Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design) & [inclusionAI/Ming-Image-0.2-Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer) (MIT) via [xocialize/ming-image-swift](https://github.com/xocialize/ming-image-swift) (MIT).
-- **Ideogram 4.6 Dev**: Experimental local MLX Q4 port of [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev) (with optional local Magic Prompt expansion), licensed under the [Ideogram 4.6 Non-Commercial Model Agreement](https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL) — non-commercial use always allowed; commercial use of weights/outputs only while annual revenue < US$1M; no hosted/API offering of the model; otherwise contact [sales@ideogram.ai](mailto:sales@ideogram.ai)).
+- **Ming-Image 0.2 Design & Design Layer**: Typography, UI, layout-heavy design generation and RGBA layer decomposition powered by [inclusionAI/Ming-Image-0.2-Design](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design?utm_source=diffusionbear.com&utm_medium=website) & [inclusionAI/Ming-Image-0.2-Design-Layer](https://huggingface.co/inclusionAI/Ming-Image-0.2-Design-Layer?utm_source=diffusionbear.com&utm_medium=website) (MIT) via [xocialize/ming-image-swift](https://github.com/xocialize/ming-image-swift?utm_source=diffusionbear.com&utm_medium=website) (MIT).
+- **Moebius (Object Erase)**: Prompt-free object removal in Fill → Erase powered by [hustvl/Moebius](https://huggingface.co/hustvl/Moebius?utm_source=diffusionbear.com&utm_medium=website) (HUSTVL, ECCV 2026) under `HUSTVL 1.0` (commercial use permitted; include the license and credit the model and official source when redistributing weights; VAE MIT-licensed).
+- **Ideogram 4.6 Dev**: Experimental local MLX Q4 port of [ideogram-ai/Ideogram-4.6-dev](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev?utm_source=diffusionbear.com&utm_medium=website) (with optional local Magic Prompt expansion), licensed under the [Ideogram 4.6 Non-Commercial Model Agreement](https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL?utm_source=diffusionbear.com&utm_medium=website) — non-commercial use always allowed; commercial use of weights/outputs only while annual revenue < US$1M; no hosted/API offering of the model; otherwise contact [sales@ideogram.ai](mailto:sales@ideogram.ai)).
 - **Unlimited-SVG**: Experimental local image-to-SVG vectorization utility (accessed via the **Vectorize** button in Gallery or on the Studio Result Canvas; experimental q8 MLX snapshot).
 - **MOSS & KROMOSS**: Powered by models from the OpenMOSS Team, licensed under Apache 2.0.
 - **FIBO**: Generation and editing powered by Bria AI's FIBO models, licensed under CC BY-NC 4.0.
 - **DreamLite**: The instant 0.39B mode is powered by carlofkl's DreamLite models, licensed under CC BY-NC 4.0.
 - **Anima**: The 2B anime engine is powered by CircleStone Labs' Anima, under the CircleStone Labs Non-Commercial License (weights non-commercial, outputs commercial; derivative of NVIDIA Cosmos-Predict2 under the NVIDIA Open Model License).
-- **Jeveration**: One-pass 512px text-to-image is powered by [Jeveration](https://huggingface.co/linlinlinlinsdada/Jeveration) (Apache-2.0) — frozen [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) (Apache-2.0) + rank-256 LoRA, [TA-TiTok BL128](https://huggingface.co/turkeyju/tokenizer_tatitok_bl128_vq) decoder (Apache-2.0) and CLIP ViT-L/14-336 text tower (MIT) — ported to MLX in [Ouinche/Jeveration-MLX](https://huggingface.co/Ouinche/Jeveration-MLX).
-- **RD Flow 64**: 64×64 pixel art is powered by [Retro Diffusion's RD Flow 64](https://huggingface.co/Retro-Diffusion/rd-flow-64) (code MIT; weights under the non-commercial RD Flow 64 Model License 1.0 — your outputs are yours, commercial use of outputs allowed) with the first 27 layers of [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) as prompt reader (Apache-2.0) — ported to MLX in [Ouinche/rd-flow-64-mlx](https://huggingface.co/Ouinche/rd-flow-64-mlx).
+- **Jeveration**: One-pass 512px text-to-image is powered by [Jeveration](https://huggingface.co/linlinlinlinsdada/Jeveration?utm_source=diffusionbear.com&utm_medium=website) (Apache-2.0) — frozen [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B?utm_source=diffusionbear.com&utm_medium=website) (Apache-2.0) + rank-256 LoRA, [TA-TiTok BL128](https://huggingface.co/turkeyju/tokenizer_tatitok_bl128_vq?utm_source=diffusionbear.com&utm_medium=website) decoder (Apache-2.0) and CLIP ViT-L/14-336 text tower (MIT) — ported to MLX in [Ouinche/Jeveration-MLX](https://huggingface.co/Ouinche/Jeveration-MLX?utm_source=diffusionbear.com&utm_medium=website).
+- **RD Flow 64**: 64×64 pixel art is powered by [Retro Diffusion's RD Flow 64](https://huggingface.co/Retro-Diffusion/rd-flow-64?utm_source=diffusionbear.com&utm_medium=website) (code MIT; weights under the non-commercial RD Flow 64 Model License 1.0 — your outputs are yours, commercial use of outputs allowed) with the first 27 layers of [Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct?utm_source=diffusionbear.com&utm_medium=website) as prompt reader (Apache-2.0) — ported to MLX in [Ouinche/rd-flow-64-mlx](https://huggingface.co/Ouinche/rd-flow-64-mlx?utm_source=diffusionbear.com&utm_medium=website).
 - **ControlNet branches** (optional, downloaded once on first ControlNet use): FLUX.1-schnell ControlNet-Canny and Z-Image-Turbo ControlNet-Union-2.1 q4 packs from mflux-community (Apache-2.0), and the Qwen-Image-2.1-Turbo ControlNet-Union q4 pack (Qwen Research License, like the Qwen-Image 2.1 base).
-- **MOSSFET v2 Enhanced VAE** (optional shared decoder, downloaded once to `models/mossfet-v2-vae`): [`wertz6969/MOSSFET`](https://huggingface.co/wertz6969/MOSSFET) (Apache-2.0), adding 38 extra ResNet blocks to the shared 32-channel FLUX.2 latent space across MOSS-Image, Kromoss, FLUX.2-klein, FLUX.3-klein, and Ideogram 4.6.
+- **MOSSFET v2 Enhanced VAE** (optional shared decoder, downloaded once to `models/mossfet-v2-vae`): [`wertz6969/MOSSFET`](https://huggingface.co/wertz6969/MOSSFET?utm_source=diffusionbear.com&utm_medium=website) (Apache-2.0), adding 38 extra ResNet blocks to the shared 32-channel FLUX.2 latent space across MOSS-Image, Kromoss, FLUX.2-klein, FLUX.3-klein, and Ideogram 4.6.
 
 ## License & Commercial Model Rights
 
@@ -733,7 +773,7 @@ are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 covers DiffusionBear's source code and the packaged PyTorch-free MLX runtime
 (`torch`, `torchvision`, `torchaudio`, `diffusers`, and `accelerate` are not
 bundled or redistributed). Model weights are never bundled — they are downloaded
-directly from Hugging Face or [Civitai](https://civitai.com/?ref_code=88C8VEBA)
+directly from Hugging Face or [Civitai](https://civitai.com/)
 under their upstream terms. The in-app **⚖ Licences** tab shows full package
 and model terms offline; always verify trademark, copyright, and likeness rights
 before commercial sale:
@@ -741,6 +781,7 @@ before commercial sale:
 | Model | Upstream Licence | Sell generated images? | Weights / API / key conditions |
 |---|---|---|---|
 | **Ming-Image 0.2 Design 24.9B** & **Design Layer 24.9B** *(experimental)* | `MIT` | **Yes** | Permissive MIT commercial use & weights (`inclusionAI`; Swift/MLX helper via `xocialize/ming-image-swift`, MIT) |
+| **Moebius (Object Erase)** *(utility)* | `HUSTVL 1.0` | **Yes** | Commercial use permitted; include licence and credit model & official source when redistributing weights (VAE MIT-licensed) |
 | **Unlimited-SVG** *(experimental, utility)* | `Upstream terms` | **Check upstream** | Experimental image-to-SVG vectorization utility (Gallery / Result Canvas → **Vectorize**); q8 MLX snapshot currently private during validation |
 | **FLUX.2-klein 4B**, **FLUX.1-schnell** | `Apache-2.0` | **Yes** | Permissive commercial use & weights (preserve licence/attribution notices) |
 | **MOSS-Image SFT 5B**, **MOSS-Image Base 5B**, **Kromoss 5B** | `Apache-2.0` | **Yes** | Permissive commercial use & weights |

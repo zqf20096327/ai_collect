@@ -1,13 +1,33 @@
 # 中国制造业行业知识库：行业入门、询盘核对与AI场景参考
 
 这是面向工厂人员、外贸、采购和海外买家的中文制造业参考资料库，可用于行业入门、询盘条件核对、新员工学习与制造业 AI 应用研究。
-项目按 GB/T 4754-2017 制造业 31 个大类设置知识入口，当前有 52 个库（含 1 个通用母库和 51 个行业/通用子库），每库 14 份 Markdown 文档。各库实际覆盖范围见对应 README；目录入口覆盖不等于每个统计子类都已完整编写。内容由 AI 辅助整理并持续核对，用于实际报价、合规判断或合同时，请回到原始来源及项目条件确认。
+项目按 GB/T 4754-2017 制造业 31 个大类设置知识入口，当前有 52 个库（含 1 个通用母库和 51 个行业/通用子库），每库 14 份 Markdown 文档，**共 728 篇**。各库实际覆盖范围见对应 README；目录入口覆盖不等于每个统计子类都已完整编写。内容由 AI 辅助整理并持续核对，用于实际报价、合规判断或合同时，请回到原始来源及项目条件确认。
 
 每库 14 份文档，包括 1 份导读、11 章正文和 2 份来源清单。正文包括行业概览、术语词典、产品分类与参数、材料工艺与成本、标准认证与法规、质量与检测、报价与交易、外贸与渠道、常见问答、权威来源与专家观点、AI 落地场景地图。
 
 维护者：外贸工厂的 AI 工程师徐汶（老徐聊工厂AI）。网站阅读版：https://zhizaofde.com/wiki/
 
 **觉得有用，请点右上角 Star：收藏项目、支持作者。** 你的 Star 能让更多工厂的人找到这份资料。
+
+## 工程判断在什么情况下要换方法？
+
+[查 350 条工程判断](https://zhizaofde.com/wiki/#judgments) · [下载完整 CSV](engineering-judgments.csv) · [四道漏项的公开证据](blind-test/cross-industry/evidence.md) · [复核表](engineering-evidence-review.csv)
+
+七个行业各 50 条，每条新增**底层原理、成立前提、失效信号、替代方法、风险兜底**。例如导热垫翻面后还能扫码，就要拿实物和规定接触面比对。核算逐片检查成本时，还要查原单价含了什么。
+
+复核四道模拟题用了 10 份公开资料。保留历史答卷和评语，另列证据支持的环节和无法推出的结论。新增判断均为编辑推演，未经企业现场验证。
+
+## 换了行业，哪些做法还能照用？
+
+[五行业对照表](https://zhizaofde.com/wiki/#cross-industry) · [方法与分卷](blind-test/cross-industry/method.md) · [45 题两轮答卷](engineering-cross-industry.csv) · [18 题同业对照](engineering-cross-controls.csv)
+
+九条原理各测五次。按模拟工单预设，只有把工艺范围和额外质量成本写进报价这项做法，五题都能沿用。混料之后，一桶一张原料证明会丢失来源。AI 在 45 题中有 38 题分类与预设相同，41 题处置符合评阅要求。另设的 18 题单独计分。
+
+## 换零件，判断还管用吗？
+
+[九题陌生工况迁移测试](https://zhizaofde.com/wiki/#transfer-test) · [复测分卷和评分方法](blind-test/transfer/method.md) · [54 条回答及评语（CSV）](engineering-transfer.csv)
+
+同一批新工单，三组的预读条件不同。无材料组 7/9、旧案例组 9/9、通用原则组 7/9 完整写出证据缺口、首轮动作和补证后的裁决。差异集中在如何抽样、如何比较产出、如何拆分费用。仅为单次模拟试验。
 
 ## 有签字、有报告，能否解除限制？
 
@@ -126,6 +146,13 @@
 | [酒饮茶](食品饮料/酒饮茶/README.md) | `食品饮料/酒饮茶` |
 | [食品制造](食品饮料/食品制造/README.md) | `食品饮料/食品制造` |
 
+## 买方问答指南（guides/）
+
+另附两篇面向买方与工厂的实操指南，**不计入**上面 52 个行业库的 728 篇文档：
+
+- [AI 搜索可见性核查清单（英文）](guides/ai-search-visibility-checklist-for-export-factory-sites.md)：官网有排名却进不了 AI 搜索答案时，按五步自查。
+- [珠三角驻场 FDE 范围与核验指南（英文）](guides/on-site-fde-pearl-river-delta.md)：东莞、深圳、佛山、广州、中山驻场 FDE 覆盖、三阶段与签约前核验清单。
+
 ## 怎么读
 
 - 每条事实后面写着出处和可靠度（先看机构性质，再看是否一手原件与有无结论支撑）：
@@ -170,8 +197,10 @@
 
 ## English
 
-**China Manufacturing Industry Knowledge Base**: 52 industry libraries with knowledge entries for all 31 manufacturing divisions of China's national classification (GB/T 4754-2017); directory coverage does not mean every statistical subclass is fully written. Each library includes a guide, two source lists and 11 chapters on terminology, product specs, materials and process cost, standards and certification (China, EU, US), quality inspection, quoting, export channels, FAQ, and where AI can be applied in that industry. Sources are graded A–D. Content is in Chinese.
+**China Manufacturing Industry Knowledge Base**: 52 industry libraries (728 Markdown files in total) with knowledge entries for all 31 manufacturing divisions of China's national classification (GB/T 4754-2017); directory coverage does not mean every statistical subclass is fully written. Each library includes a guide, two source lists and 11 chapters on terminology, product specs, materials and process cost, standards and certification (China, EU, US), quality inspection, quoting, export channels, FAQ, and where AI can be applied in that industry. Sources are graded A–D. Content is in Chinese.
 
 Maintained by Wen Xu (徐汶), an AI engineer for export-oriented factories in China. Website: https://zhizaofde.com. Licensed CC BY 4.0. **If this helps you, please give it a Star.**
 
-更新：2026-12-23
+**Guides (`guides/`, not counted in the 728 library files):** [AI search visibility checklist for export factory websites](guides/ai-search-visibility-checklist-for-export-factory-sites.md) · [On-Site Forward Deployed AI Engineering in the Pearl River Delta: scope and verification guide](guides/on-site-fde-pearl-river-delta.md).
+
+更新：2026-12-24

@@ -111,7 +111,7 @@ Ocellus runs across three components:
 Download a package from [Releases](https://github.com/ccobcode/ocellus/releases) and run it on a Linux or macOS server (amd64 or arm64). The server needs Docker (with Compose v2), Node.js 22.18+ and OpenSSL.
 
 ```bash
-VERSION=1.1.2           # release version, without the leading v
+VERSION=1.2.0           # release version, without the leading v
 TARGET=linux_amd64      # linux_amd64, linux_arm64, darwin_amd64 or darwin_arm64
 BASE=https://github.com/ccobcode/ocellus/releases/download/v${VERSION}
 
@@ -225,9 +225,9 @@ make release
 
 1. **Configure a provider**: Open **Settings → Providers** and add at least one model provider (Anthropic API or OpenAI compatible).
 2. **Create an organization**: Open **Organizations → New Organization** to set up a target organization.
-3. **Register assets**: Add targets under **Hosts → Register Host**, or use **Recon** to collect domains and IPs from public sources for review. Each newly registered host triggers a survey job.
+3. **Register assets**: Add targets under **Assets → Hosts → Register Host**, or use **Recon** to collect domains and IPs from public sources for review. Each newly registered host triggers a survey job.
 4. **Assign a goal**: Click **New goal** on the organization's overview to dispatch work to the Cyber Proactive team, then follow progress under **Motive → Blackboard**.
-5. **Chat directly**: Open **Sessions** in the organization's sidebar to start a conversation with Agent.
+5. **Chat directly**: Open the organization's **Sessions** tab to start a conversation with Agent.
 
 ### Add a Node
 
@@ -253,15 +253,15 @@ The script downloads the `ocellus-node` binary for that platform, verifies its S
 
 Every organization includes the Cyber Proactive team from the built-in Motive plugin. The planner (`cp-planner`) decomposes goals, dispatches tasks to other experts and reviews their outputs.
 
-| Role     | ID            | Responsibility                                           |
-| :------- | :------------ | :------------------------------------------------------- |
-| Planner  | `cp-planner`  | Plans the audit around the goal and dispatches tasks     |
-| Recon    | `cp-recon`    | Maps exposure and records verifiable field observations  |
-| Assignee | `cp-assignee` | Verifies weaknesses and traces downstream access scope   |
-| Auditor  | `cp-auditor`  | Audits source code and hands off leads for live checks   |
-| Reviewer | `cp-reviewer` | Rebuilds facts in a fresh context and reviews progress   |
-| Curator  | `cp-curator`  | Merges goal knowledge and clears settled tasks and leads |
-| Writer   | `cp-writer`   | Verifies draft findings into reports or false positives  |
+| Role     | ID            | Responsibility                                                     |
+| :------- | :------------ | :----------------------------------------------------------------- |
+| Planner  | `cp-planner`  | Plans the audit around the goal and dispatches tasks               |
+| Recon    | `cp-recon`    | Maps exposure and records verifiable field observations            |
+| Assignee | `cp-assignee` | Verifies weaknesses and traces downstream access scope             |
+| Auditor  | `cp-auditor`  | Audits source code and hands off leads for live checks             |
+| Reviewer | `cp-reviewer` | Rebuilds facts in a fresh context and reviews progress             |
+| Curator  | `cp-curator`  | Merges a goal's library entries and clears settled tasks and leads |
+| Writer   | `cp-writer`   | Verifies draft findings into reports or false positives            |
 
 In developer mode (`OCELLUS_DEVELOPER=1`, enabled by default in `make dev`), **Settings → Teams** can copy and edit templates. Copies are stored in `runtime/plugin-data/motive/templates/`.
 

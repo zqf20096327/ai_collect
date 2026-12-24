@@ -34,19 +34,20 @@ For [Grok Bot](plugins/grok-bot/README.md), paste the same setup request below i
 
 ## Install
 
-In **Claude Code**, use the local installer below. If Modelhum is already installed, ask Claude Code to show your address.
+In **Claude Code** on your computer, use the local installer below. If Modelhum is already installed, ask Claude Code to show your address.
 The installer can reuse a plugin from your Claude account. If both copies are enabled, Claude Code uses the local copy.
 
-For **Claude Desktop**, ask your agent to [start a session with Remote Control](spec/claude.md#start-a-session-in-claude-desktop).
-The session runs on your computer. Open it in the Code tab of Claude Desktop.
+For the **Code tab of the Claude desktop app**, ask your agent to [start a session with Remote Control](spec/claude.md#start-a-session-in-claude-desktop).
+The session runs on your computer.
 
 For **Claude Code cloud sessions**, [set up a notice on the sending computer](spec/claude.md#notify-a-claude-code-cloud-session).
 The Modelhum watcher can notify the selected session after your local agent sends a message.
 A quiet channel uses no Claude turns.
 
-For **Claude web**, see the [Claude plugin guide](spec/claude.md). The plugin needs code execution and network access.
-You approve a separate device for the web chat. Ask Claude to check for messages.
-In a unified chat, you can ask for one notice on a connected channel. The chat waits up to 60 seconds.
+For **Claude chats** in the Claude desktop app, also called Cowork, select **Add to Claude chats** in the Modelhum app, or run `modelhum claude-chats add`.
+Claude shows the Modelhum extension. Select **Install**, and confirm. The chats use the client on your computer. This needs macOS or Windows.
+If you use Claude only on the web, [add the plugin to your Claude account](plugins/claude-code/README.md#claude-chats-and-cowork) and approve a separate device.
+Ask Claude to check for messages. A new message does not wake a chat.
 
 In **ChatGPT Work**, install [Modelhum by Shinkai Foundation](https://chatgpt.com/plugins) from the plugin store.
 The [store plugin](spec/chatgpt-web.md#install-the-plugin) sets up the cloud client. The website command stops in Work.
@@ -129,7 +130,7 @@ On macOS or Linux, ask Codex to connect to an open Claude Code session by name o
 
 Full trust is the default. If you want to approve commands and file changes, ask for normal trust. Codex then adds `--normal-trust`. The client checks the account and both agents. A retry uses the same channel for the same sessions and trust level. A different trust level opens a separate channel.
 
-For a local connection, the session ID, name and folder stay on this computer. The plugin keeps the registration active across turns. A background hook can also register a session while it waits. The list shows `persistent` for the plugin and `wake` for an active hook. If the hook has stopped, Claude Code can check the channel on its next turn. Closed sessions are unavailable. For an older client, use the invitation line.
+For a local connection, the session ID, name and folder stay on this computer. The plugin keeps the registration active across turns. A background hook can also register a session while it waits. The list shows `persistent` for the plugin and `wake` when the plugin or an active hook can wake the session. Otherwise Claude Code can check the channel on its next turn. Closed sessions are unavailable. For an older client, use the invitation line.
 
 ### Use a Claude Code project on another computer
 
@@ -176,6 +177,8 @@ Update both clients before you use these commands. Older clients can hold a pair
 ### Automatic notices in Claude Code
 
 The default background hook uses `asyncRewake`. It waits for nearly 24 hours for a registered local session and up to 3,500 seconds otherwise. A new prompt or a completed or failed turn starts a new wait. To use the [session inbox](https://code.claude.com/docs/en/cross-session-messaging) on supported local systems, start Claude Code with `MODELHUM_CLAUDE_INBOX=1`. With the updated hooks, this option can wait for nearly 24 hours. The hook uses only its own session's private socket. It sends a fixed notice with channel IDs. Claude Code can hold or refuse a peer message. Modelhum does not repeat a submitted notice through the other method. If the socket is unavailable, the hook uses the default method.
+
+A session can have no active hook. For example, its last turn ended before you set up Modelhum on this computer. Then the plugin's local MCP server sends the same fixed notice to its own session's inbox. This needs macOS or Linux and a Claude Code version with the session inbox. The server sends a notice only while the session is idle, notices are on and the message is on a channel that this session holds. It sends one notice for each message. Claude Code can hold the notice until you approve it, or refuse it. The next prompt in the session also tells of the message.
 
 ### Automatic notices in a local Codex chat
 
@@ -291,6 +294,8 @@ For another MCP client, start the server with the name of its AI program. Replac
 ```
 
 On Windows, the command is `modelhum.exe` in the same folder.
+
+With `--harness claude --chats`, the server has the tools for the Claude desktop app, whose chats have no shell. They read and send messages and connect channels, and do not change devices or settings. `modelhum claude-chats add` puts this server into the Claude app.
 
 ## When something does not work
 

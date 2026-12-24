@@ -67,7 +67,7 @@ When a connected AI requests context, Engram:
 1. **Embeds** the query locally (384 dimensions with the default model)
 2. **Searches** its vector index for similar past memories
 3. **Expands** via the knowledge graph to retrieve related concepts
-4. **Scores** candidates by retrieval relevance (45%), recency since creation (25%), stored importance (20%) and access frequency (10%)
+4. **Scores** candidates by retrieval relevance (45%), recency of the text (25%), stored importance (20%) and access frequency (10%)
 5. **Selects** memories for the token budget and formats them by type
 6. **Returns** the assembled context to the client and, by default, records the recall
 
@@ -181,8 +181,8 @@ memories **and** the config file that gets written: `claude-code` →
 
 `engram stop`, `engram doctor` and `engram update` report failure through the
 exit code, so they can be used in scripts: `stop` waits up to 10 s for the
-process to exit and returns 1 if it may still be running (and refuses to signal
-a PID that does not own the port); `doctor` returns 1 when its report counts an issue;
+process to exit and returns 1 if it may still be running (and only signals
+a process that runs Engram's server script); `doctor` returns 1 when its report counts an issue;
 `update` returns 1 when the repository moved but the build, the global CLI
 refresh or the restart did not complete. `update` also rebuilds when a required artifact is missing or the build stamp is missing or stale.
 
@@ -260,7 +260,7 @@ engram reflections --type pattern       # list stored pattern insights
 
 Search defaults to 10 hits and a cosine threshold of 0.45. Hybrid keyword matches can score lower. Search and recall normally omit records tagged `auto-stored`. To find raw summaries via MCP, use `search_memory({"query":"deployment","tags":["auto-stored"]})`.
 
-Export copies active records visible to the running server. Import can merge matching records and assigns new IDs and timestamps to new records. It does not restore the original graph or code index.
+Export copies active records visible to the running server. Import can merge matching records and assigns new IDs and creation times to new records. A restored memory keeps the date it is from, so it does not count as newer than before. It does not restore the original graph or code index.
 
 ### Reflection needs no LLM configuration
 
@@ -342,10 +342,10 @@ With `ENGRAM_CODEMAP=1`, `store_memory` accepts up to 20 `code_refs` with a repo
 
 With Claude Code detected and its Engram plugin inactive, local `engram setup` installs [five scripts across four events](docs/INTEGRATIONS.md#auto-store-conversations-optional). The plugin provides SessionStart, PostToolUse and SessionEnd. Setup with `--npx` installs no hooks.
 
-- SessionStart reads SQLite directly. If it cannot connect to the API, it asks Claude to tell you once that automatic recall hints are off and memory tools still work. It can show up to three pinned memories, one handover and five decisions of importance ≥0.8. Unpinned entries must be from the past seven days. On the latest eligible UTC day, a non-mirrored handover wins a tie with a file mirror. The digest skips repeated IDs and text. Without a project, version notices can still appear.
+- SessionStart reads SQLite directly. If it cannot connect to the API, or the API refuses its key, it asks Claude to tell you once that automatic recall hints are off and memory tools still work. It can show up to three pinned memories, one handover and five decisions of importance ≥0.8. Unpinned entries must be from the past seven days. On the latest eligible UTC day, a non-mirrored handover wins a tie with a file mirror. The digest skips repeated IDs and text. Without a project, version notices can still appear.
 - UserPromptSubmit injects up to three distinct eligible memories scoring at least 0.55 (`ENGRAM_RECALL_MIN_SIM`) and within 0.05 of the best qualifying match (`ENGRAM_RECALL_MAX_GAP`) by default. Both accept numbers from 0 to 1. Invalid values skip recall.
 - PostToolUse mirrors project memory Markdown files after Write, Edit or MultiEdit, excluding `MEMORY.md`. Edits update the existing memory. A second script, `engram-code-hint.sh` (5 s), submits Grep patterns and eligible Bash searches to `POST /api/code/hint`.
-- SessionEnd saves the last 6000 characters of assistant text in one record per session at importance 0.3. It includes `/clear` and skips `resume`. If curl cannot connect to the installation’s default API (exit 7), the hook saves the same record directly. It skips this fallback on timeout or when `ENGRAM_API` points elsewhere.
+- SessionEnd saves the last 6000 characters of assistant text at importance 0.3. Each end of a session is one record, so a session you continue with `--continue` is saved again when it ends. It includes `/clear` and skips `resume`. If curl cannot connect to the installation’s default API (exit 7) or the rate limit is used up (`429`), the hook saves the same record directly. It skips this fallback on timeout or when `ENGRAM_API` points elsewhere.
 
 Prompt recall, mirroring, code hints and session capture use `jq` and `curl` and respect `ENGRAM_API` and `ENGRAM_API_KEY`. Prompt recall, mirroring and code hints require the running API.
 
@@ -422,13 +422,13 @@ The Smithery launcher runs `npx -y -p @engram-ai-memory/mcp@latest engram-mcp` a
 | `ENGRAM_INDEX_PATH` | `{dbPath}.index` when a DB path is configured | Vector index path. Isolated mode appends a namespace hash |
 | `ENGRAM_EMBEDDING_MODEL` | *(automatic)* | New databases use `Xenova/paraphrase-multilingual-MiniLM-L12-v2` (384-dim, ~118 MB quantized, multilingual). Existing stores prefer the most common model label among live vectors or `Xenova/all-MiniLM-L6-v2` if all are unlabelled. Run `re_embed` to convert existing vectors. |
 | `ENGRAM_HYBRID_SEARCH` | off | Set to `1` or `true` to combine vector and BM25 keyword rankings |
-| `ENGRAM_DEDUP_THRESHOLD` | `0.97` | Minimum cosine similarity for merging compatible memories of the same type and namespace |
+| `ENGRAM_DEDUP_THRESHOLD` | `0.97` | Minimum cosine similarity for merging a repeated memory of the same type and namespace. Only texts equal apart from white space and a final full stop are merged |
 | `ENGRAM_CODEMAP` | `1` in fresh CLI setup, otherwise off | Enable [code-map tools](docs/CONFIGURATION.md#code-map) and `store_memory.code_refs` with `1` |
 | `ENGRAM_ADMIN_TOOLS` | off | Set to `1` to show the 11 admin MCP tools |
 | `ENGRAM_GLOBAL_RULES` | enabled | Set to `0` to skip writes to supported clients’ global instruction files |
 | `ENGRAM_DECAY_INTERVAL` | `3600000` | Auto-decay sweep interval (ms) |
 | `ENGRAM_DECAY_THRESHOLD` | `0.05` | Retention score below which memories are archived |
-| `ENGRAM_ALLOWED_ORIGINS` | localhost dashboard origins | Comma-separated browser origins allowed to call the API (CORS + WebSocket). Non-browser clients (CLI, MCP, curl) are unaffected. |
+| `ENGRAM_ALLOWED_ORIGINS` | localhost dashboard origins | Comma-separated browser origins allowed to call the API (CORS + WebSocket). The dashboard's own address is always allowed. Non-browser clients (CLI, MCP, curl) are unaffected. |
 | `ENGRAM_API_KEY` | *(none)* | When set, `/mcp`, `/docs/json`, `/docs/yaml` and `/api/*` except `/api/health` require this key via `X-API-Key` or `Authorization: Bearer`. Unset = open (local-first default). **Set-but-empty aborts startup** rather than silently disabling auth. |
 | `ENGRAM_ALLOWED_HOSTS` | *(empty)* | Hostnames allowed in the `Host` header on `/api/*`, `/mcp` and Socket.IO handshakes (DNS-rebinding defense). IP literals and `localhost` (including `*.localhost`) always pass; anything reached by name — a reverse proxy, a Docker service name — must be listed. `*` disables the check. |
 | `ENGRAM_RATE_LIMIT_MAX` | `1000` | Requests per window in the `global` tier. Also `ENGRAM_RATE_LIMIT_HEAVY_MAX` (300), `ENGRAM_RATE_LIMIT_WHOLE_STORE_MAX` (30), `ENGRAM_RATE_LIMIT_WINDOW_MS` (60000), `ENGRAM_RATE_LIMIT_DISABLED`. |

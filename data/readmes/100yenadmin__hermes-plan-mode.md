@@ -51,6 +51,12 @@ It works on every interactive Hermes surface (CLI, TUI, Desktop and the messagin
 - **One approval for the whole plan.** A card offers: approve and auto-accept edits, approve and review each file
   edit (each `write_file` and `patch`; shell commands keep Hermes' own approvals), or keep planning (Other sends feedback). Approval belongs to the exact plan you saw: if the plan changes, it
   asks again. The classic profile and surfaces without a card use Hermes' own approval prompt.
+- **You see the plan before the card.** Some models' longer messages between two tool calls never reach the chat (Claude
+  Opus 5.5 and newer return only a summary of them). If the plan's text was not in a visible reply, plan mode sends the
+  submitted plan file to the chat itself, in up to 12 messages, and then opens the card. This works on Telegram,
+  Discord, Slack, Mattermost, WhatsApp, Signal, Teams and BlueBubbles with Hermes 0.23 or newer. Elsewhere, or if a message does not
+  arrive, the card is held back once per plan revision and the agent is asked to show the plan. The next card opens
+  either way and says how to read the plan. A short plan that the classic CLI displayed in full counts as seen.
 - **It builds in the same turn** and tracks progress in a todo list. With Allow commits off (the default), terminal
   `git commit` and `git push` stay blocked while the plan runs, unless you ask for a commit. When the plan is done,
   the reply says so in one line.
@@ -748,12 +754,17 @@ Claude Code (Opus 5.5, a different model) is shown for context only:
   while the prompt is still open approves the unchanged submitted revision when it is still the newest tracked file,
   and the prompt's later answer changes nothing. Revised-plan approval requires finishing or dismissing that prompt first.
 - **`/plan` marker.** The plugin detects core's `/plan` prompt in the user's message. A user who types that text only
-  restricts their own session; the model cannot author the user's message. If activation is refused (no session
-  identity, profile mismatch), `/plan` stays prompt-only for that turn. If the hook times out, Hermes continues the
+  restricts their own session; the model cannot author the user's message. If plan mode can't switch on (the folder is
+  read-only, no session identity, profile mismatch), `/plan` stops before the model starts and says "Plan mode is NOT on,
+  because …". Hermes before 0.23 can't stop the turn; there the notice follows the reply, except with `footer: off` or
+  a silent reply. If the hook times out, Hermes continues the
   turn without it, so enforcement may start late (when the delayed call finishes) or not at all for that turn.
 
 ## Known limitations
 
+- **The plan can land beside the card's thread.** When plan mode sends the plan itself, Hermes uses the thread the session
+  started in. In Discord auto-threads through a relay, and in Slack or Mattermost direct messages with changed thread
+  settings, the card can open in another thread of the same conversation.
 - **The agent can skip the approval card** when you say not to ask questions
   ([#19](https://github.com/100yenadmin/hermes-plan-mode/issues/19)); the turn-end `/planmode approve` pointer is the fallback.
 - **Blocked calls are not shown by Hermes while they happen.** When plan mode stops a tool call, Hermes prints nothing
@@ -845,7 +856,7 @@ Claude Code (Opus 5.5, a different model) is shown for context only:
   answer is dropped while the answer is delivered. No footer, approval pointer, blocked-calls line or finish line is
   added on that turn, even when Hermes delivers the answer; the plan itself still advances and finishes as usual.
 - **Other output transforms.** Hermes runs every plugin's `transform_llm_output` but uses only the first returned
-  text. While the footer or the approval pointer shows, another plugin's transformed reply (for example a redactor's)
+  text. While the footer, the approval pointer or the "NOT on" notice shows, another plugin's transformed reply (for example a redactor's)
   may be discarded; set `plan_mode.footer: off` if you rely on one (this also turns off the pointer).
 - **Telegram, Slack and Discord approval text** is a short summary; the full plan comes from the agent's reply or
   `/planmode show`.
@@ -870,8 +881,8 @@ Claude Code (Opus 5.5, a different model) is shown for context only:
   are missing, submit asks through `clarify`, with typed `/planmode approve` as the fallback if clarify is unavailable. The system-prompt hint is skipped where the host
   has no prompt-section API, and typed approval skips `inject_message` where the host has none.
 - Tested in CI against Hermes `v2026.9.14`, `v2026.9.21`, `v2026.9.24` (Python 3.11), `v0.21.6`, `v0.22.7`,
-  `v0.23.0`, `v0.23.3`, `v1.0.8` and a pinned `main` (Python 3.14, the version for which 0.21.6 and newer declare their
-  runtime dependencies). From 0.22, CI installs Hermes with `uv sync --locked`, as Hermes' own CI does.
+  `v0.23.0`, `v0.23.3`, `v1.0.8`, `v1.1.0` and a pinned `main` (Python 3.14, the version for which 0.21.6 and newer
+  declare their runtime dependencies). From 0.22, CI installs Hermes with `uv sync --locked`, as Hermes' own CI does.
 
 ## Works with other plugins
 

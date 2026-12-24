@@ -15,12 +15,12 @@
   <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-notebooks-f37726.svg?logo=jupyter&logoColor=white">
   <a href="#-open-any-notebook-in-colab"><img alt="Open in Colab" src="https://img.shields.io/badge/Open%20in-Colab-f9ab00.svg?logo=googlecolab&logoColor=white"></a>
   <img alt="Runs 100% offline" src="https://img.shields.io/badge/Runs-100%25%20offline-2ea44f.svg">
-  <img alt="389 checkpoints, kernel-tested" src="https://img.shields.io/badge/389%20checkpoints-kernel--tested-8a2be2.svg">
+  <img alt="394 checkpoints, kernel-tested" src="https://img.shields.io/badge/394%20checkpoints-kernel--tested-8a2be2.svg">
   <a href="https://chrisw09.github.io/Python-for-AI-Driven-Automation/"><img alt="Documentation" src="https://img.shields.io/badge/Docs-online-0a507a.svg?logo=sphinx&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <b>134 runnable notebooks · 20 modules · 300+ end-of-lesson exercises · 389 in-lesson checkpoints · 100% offline</b>
+  <b>134 runnable notebooks · 20 modules · 300+ end-of-lesson exercises · 394 in-lesson checkpoints · 100% offline</b>
 </p>
 
 <p align="center">
@@ -57,14 +57,21 @@
 
 ## 🎓 Course slides
 
-These are the lecture decks for **AI-Driven Automation** (Bielefeld School of Business, HSBI). Each deck has a PDF and its LaTeX source. The source carries speaker notes on every content frame: uncomment `\def\WITHNOTES{}` at the top of the `.tex` to build the presenter version. → [`course_slides/`](./course_slides/)
+These are the lecture decks for **AI-Driven Automation** (Bielefeld School of Business, HSBI). Each deck has two halves that are linked with each other:
+
+- **Lecture part:** one idea per slide, large type, few details. This is what is shown in class.
+- **Appendix:** the details in the same order (Part 1 = A, Part 2 = B, …): code, prompts, set-up steps, tables and sources. A small *Details* label on a lecture slide jumps to the matching appendix slide, and a *back* label returns. The last section holds a glossary and a self-test with answers.
+
+The bookmarks of each PDF list every slide with its number, so a single slide is quick to find.
+
+Each deck has a PDF and its LaTeX source. The source carries speaker notes for every slide, with the time it takes and questions for the room: uncomment `\def\WITHNOTES{}` at the top of the `.tex` to build the presenter version. Both decks take their look from [`aida_style.sty`](./course_slides/aida_style.sty), so keep that file next to the `.tex` files, and compile three times so that the links and slide numbers are right. → [`course_slides/`](./course_slides/)
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 **1 · AI-Assisted Coding: From Idea to Working Prototype**<br>
-VS Code, Git, GitHub Copilot and coding agents, then three POCs that build on each other: a Streamlit data app, a FastAPI + SQLite three-tier app, and an XGBoost churn model behind the API.
+VS Code, Git, GitHub Copilot and coding agents, then three POCs that build on each other: a Streamlit data app, a FastAPI + SQLite app with three layers, and an XGBoost churn model behind the API.
 
 📄 [Slides](./course_slides/01_ai_assisted_coding.pdf) · 📝 [LaTeX](./course_slides/01_ai_assisted_coding.tex)
 
@@ -72,7 +79,7 @@ VS Code, Git, GitHub Copilot and coding agents, then three POCs that build on ea
 <td width="50%" valign="top">
 
 **2 · LLMs, RAG &amp; Agentic AI**<br>
-From next-token prediction to tool-using agents: how LLMs work, using them well, risks, RAG, vector databases, and agentic AI. It ends with three hands-on prototypes: a PDF chat, a semantic search, and a support agent.
+From next-token prediction to working agents: how LLMs work, using them well, risks, RAG with vector databases, agents, and the **harness**, the software that turns a model into an agent, with Claude Code (Anthropic), Codex (OpenAI) and Antigravity (Google) compared. It ends with three hands-on prototypes: a PDF chat, a semantic search, and a support agent.
 
 📄 [Slides](./course_slides/02_llms_rag_agentic_ai.pdf) · 📝 [LaTeX](./course_slides/02_llms_rag_agentic_ai.tex)
 
@@ -87,7 +94,7 @@ From next-token prediction to tool-using agents: how LLMs work, using them well,
 - **End to end.** From `print("hello")` to a deployed, scheduled AI automation — no gaps assumed, no steps skipped.
 - **Runs anywhere.** One click into Google Colab, or `pip install` locally. Every notebook runs **100% offline** — no API key, no paid service required.
 - **Learn by doing.** **300+ exercises** — including a deliberate 🐞 debug-me in most lessons — every one shipping with a worked solution and the *reasoning* behind it.
-- **Built for live teaching.** Every lesson is punctuated with short ✋ **Quick exercise** checkpoints (~2 min each) at natural section breaks, so a class can alternate ~20 minutes of instruction with a quick hands-on pause. **389 across the course**, each with a scaffolded starter and a collapsible solution — and every solution has been **executed in a fresh kernel to confirm it runs**.
+- **Built for live teaching.** Every lesson is punctuated with short ✋ **Quick exercise** checkpoints (~2 min each) at natural section breaks, so a class can alternate ~20 minutes of instruction with a quick hands-on pause. **394 across the course**, each with a scaffolded starter and a collapsible solution — and every solution has been **executed in a fresh kernel to confirm it runs**.
 - **Modern, minimal code.** Charts in 1–3 lines (pandas `.plot()`, seaborn, sklearn's built-in plot helpers), pipelines over boilerplate — you learn the way practitioners actually write Python today.
 - **Visual where it counts.** Key ideas — train/test splits, k-fold cross-validation, grid search, RAG pipelines, MCP topology — come with clean diagrams embedded right in the notebooks.
 - **Real business problems.** Churn &amp; CLV, fraud detection, demand forecasting, customer segmentation, RAG assistants, and AI governance — not toy datasets.
@@ -96,7 +103,7 @@ From next-token prediction to tool-using agents: how LLMs work, using them well,
 
 ## ✨ What's new
 
-- **🎓 Course slides.** This adds two lecture decks with full speaker notes. *AI-Assisted Coding: From Idea to Working Prototype* covers VS Code, Copilot, and three POCs built with Streamlit, FastAPI, SQLite and XGBoost. *LLMs, RAG & Agentic AI* runs from next-token prediction to tool-using agents and ends with three LLM prototypes. → [Course slides](#-course-slides)
+- **🎓 Course slides.** This adds two lecture decks with full speaker notes. *AI-Assisted Coding: From Idea to Working Prototype* covers VS Code, Copilot, and three POCs built with Streamlit, FastAPI, SQLite and XGBoost. *LLMs, RAG & Agentic AI* runs from next-token prediction to tool-using agents, explains the harness around them with the products of Anthropic, OpenAI and Google, and ends with three LLM prototypes. Each deck has a broad lecture part and a linked appendix with the details. → [Course slides](#-course-slides)
 - **☕ A new module on Compound AI Evaluation.** *Which pipeline knob actually moved quality — and is the difference real?* Factorial designs over your system's factors, replication vs LLM noise, ANOVA attribution with effect sizes and interactions, cost/quality Pareto frontiers — built by hand, 100% offline, then expressed in a few lines of **[CAFE](https://github.com/fabian-lu/Cafe)** (Compound-AI Factorial Evaluation, [cafe-ai.de](https://cafe-ai.de)). → [Module 18](./18_compound_ai_evaluation/)
 - **🔥 A new PyTorch module — deep learning as full lessons.** Tensors → autograd → the five-step training loop (NB 20); the training craft — the two-curve overfitting diagnostic, dropout & weight decay, early stopping, LR schedules, save/load, a live four-bug clinic (NB 21); then embeddings for categorical data, an honest bake-off vs gradient boosting, a sklearn-style wrapper and model export for serving (NB 22) — all on the course's own churn data, 100% offline (Colab ships PyTorch preinstalled). The Module 5 appendix mini-track (A1–A3) stays as the condensed reference tour. → [Module 6](./06_pytorch/)
 - **🕸️ A new Web Scraping module.** BeautifulSoup fundamentals (`robots.txt`, politeness, pagination), managed scraping with **Firecrawl**, and the **OpenAlex** open scholarly API — the "check for an open API before you scrape" discipline, all runnable 100% offline. → [Module 4](./04_webscraping/)
@@ -104,7 +111,7 @@ From next-token prediction to tool-using agents: how LLMs work, using them well,
 - **📦 A new Containers & Docker module.** What a container actually *is*: images &amp; layers, the overlay filesystem, namespaces &amp; cgroups, and Dockerfile patterns for Python/data-science/GPU workloads — a first-principles mini-book plus a 100% offline lab that rebuilds image layers, the build cache, and OverlayFS in pure Python. The fundamentals deep-dive behind Module 14. → [Module 19](./19_containers_docker/)
 - **🏎️ The fast track now spans the whole course.** 22 trimmed notebooks (~26.5 h): the 14 core essentials plus **8 breadth extensions** mirroring the applied modules — forecasting, model evaluation, industry applications, NLP, deployment, a capstone, and web scraping. → [`fast_track/`](./fast_track/)
 - **🧪 Module quizzes.** Seventeen short multiple-choice quizzes — one for nearly every module — to check what actually stuck. → [`quizzes/`](./quizzes/)
-- **✋ Interactive in-lesson checkpoints, built for live teaching.** Every lesson embeds short ~2-minute *Quick exercise* checkpoints at natural section breaks — **389 across the course** — each with a scaffolded starter and a collapsible solution, **executed in a fresh kernel to confirm it runs**. The lecture → try → reveal rhythm turns any lesson into an interactive class with zero prep. → [How each notebook works](#-how-each-notebook-works)
+- **✋ Interactive in-lesson checkpoints, built for live teaching.** Every lesson embeds short ~2-minute *Quick exercise* checkpoints at natural section breaks — **394 across the course** — each with a scaffolded starter and a collapsible solution, **executed in a fresh kernel to confirm it runs**. The lecture → try → reveal rhythm turns any lesson into an interactive class with zero prep. → [How each notebook works](#-how-each-notebook-works)
 - **🔌 100% offline, end to end.** Every notebook — including the LLM, RAG, agent, and scraping lessons — runs with no API key via a built-in `MockLLM` and offline stand-ins for the heavy libraries.
 
 ---
@@ -212,7 +219,7 @@ New here? [`00c_see_it_work.ipynb`](./00_onboarding/00c_see_it_work.ipynb) is a 
 | `fast_track/` | The fast track — 22 trimmed notebooks (~26.5 h): 14 core essentials + 8 breadth extensions |
 | `quizzes/` | 17 short multiple-choice quizzes — one per content module |
 | `data/` | Sample CSVs (support_ops, api_log, customer_feedback) — disk copies of inline data for `read_csv` practice; see [Datasets](#-datasets) |
-| `course_slides/` | **The lecture decks:** AI-Assisted Coding, and LLMs, RAG &amp; Agentic AI (slides PDF + LaTeX source with speaker notes); see [Course slides](#-course-slides) |
+| `course_slides/` | **The lecture decks:** AI-Assisted Coding, and LLMs, RAG &amp; Agentic AI (lecture part + linked appendix; slides PDF + LaTeX source with speaker notes); see [Course slides](#-course-slides) |
 | `slides/` | Course-overview deck + short companion decks for individual notebooks (NB 27, 49–52) (PDF + LaTeX source) |
 | `scripts/` | Helpers — validate/execute every checkpoint (`test_checkpoints.py`), run every notebook end-to-end, regenerate the hero banner, check NB-number references and relative links |
 | `docs/` | Course-design notes (pedagogical review, module-descriptor coverage) |
@@ -310,7 +317,7 @@ Each checkpoint is a self-contained three-cell block:
 2. **`# ✍️ Your turn`** — a scaffolded starter cell to fill in.
 3. **✅ Solution** — a collapsible answer with a one-line explanation.
 
-There are **389 of these across the course** (3–5 per core lesson, 3 per fast-track lesson, 4 per CI/CD &amp; Django lab, per web-scraping and PyTorch lesson, and in the compound-AI-evaluation lesson), and every code solution has been **executed in a fresh Jupyter kernel to verify it actually runs** (the few file-content solutions — `__init__.py`, pytest, `pyproject.toml` — are validated by inspection). Run the structure-and-syntax check yourself with `python scripts/test_checkpoints.py`, or the full kernel test with `python scripts/test_checkpoints.py --exec`. They run 100% offline like everything else — no API key or network needed. Self-paced learners solve each one as they reach it; instructors use them as the built-in "pause and try" beats of a class. In the conceptual Business-AI lessons (49–52) the middle cell is a short written reflection/decision task instead of code.
+There are **394 of these across the course** (3–5 per core lesson, 3 per fast-track lesson, 4 per CI/CD &amp; Django lab, per web-scraping and PyTorch lesson, and in the compound-AI-evaluation lesson), and every code solution has been **executed in a fresh Jupyter kernel to verify it actually runs** (the few file-content solutions — `__init__.py`, pytest, `pyproject.toml` — are validated by inspection). Run the structure-and-syntax check yourself with `python scripts/test_checkpoints.py`, or the full kernel test with `python scripts/test_checkpoints.py --exec`. They run 100% offline like everything else — no API key or network needed. Self-paced learners solve each one as they reach it; instructors use them as the built-in "pause and try" beats of a class. In the conceptual Business-AI lessons (49–52) the middle cell is a short written reflection/decision task instead of code.
 
 > 🧑‍🏫 **Teaching live?** Lecture for ~20 minutes, then jump to the next ✋ checkpoint and give the room ~2 minutes to try it before you reveal the solution. With 3–4 per lesson, a 90-minute class gets several natural interactive breaks — no prep required.
 

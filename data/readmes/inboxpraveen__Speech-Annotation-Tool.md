@@ -1,7 +1,10 @@
 # Speech Annotation Tool
 
 <p align="center">
-  <img src="docs/images/banner.png" alt="Speech Annotation Tool: folder of audio in, reviewed speech dataset out" width="100%">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png">
+    <img src="docs/images/banner.png" alt="Speech Annotation Tool. A folder of audio in, a reviewed speech dataset out." width="100%">
+  </picture>
 </p>
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -94,7 +97,12 @@ Models download from Hugging Face on first use, or ahead of time from the **Mode
 - ffmpeg for all audio handling, streamed through subprocesses so file size does not matter.
 - Plain HTML, Bootstrap and vanilla JavaScript, all served locally. The app works without internet access once models are downloaded.
 
-![Architecture: pipeline, one Python process, and what is stored on disk](docs/images/architecture.svg)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-dark.png">
+    <img src="docs/images/architecture.png" alt="Speech Annotation Tool architecture: recordings are scanned, chunked, transcribed, reviewed and exported by one Python process that keeps its database, clips and models in one data folder." width="900">
+  </picture>
+</p>
 
 ## Documentation
 
@@ -112,3 +120,5 @@ The tool is free and MIT licensed. If it saves your team time, you can [sponsor 
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+There is a longer write-up of this project on [my portfolio](https://inboxpraveen.github.io/projects/project-4.html).

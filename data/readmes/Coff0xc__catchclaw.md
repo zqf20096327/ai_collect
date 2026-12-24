@@ -12,7 +12,7 @@ A shared MCP service has a vendor advisory. Two company deployments are running 
 
 Open the [browser case viewer file](examples/enterprise/workbench/demo.html) on GitHub, choose **Download raw file**, then open the downloaded HTML file to explore this case and two others. The viewer works offline with the included sample data.
 
-[Run the local Web workbench](examples/enterprise/workbench/README.md) to search the actual Go reports, inspect each case and review changes and follow-up results.
+From the repository’s `go` directory run `go run . risk workbench` and open the printed local URL. Choose **Load sample**, then **Open support-mcp** to see why a repair didn't hold. You can also [import Go reports](examples/enterprise/workbench/README.md) to update cases immediately.
 
 | Question | What you can see today |
 |---|---|
@@ -22,7 +22,7 @@ Open the [browser case viewer file](examples/enterprise/workbench/demo.html) on 
 
 The report shows its evidence. Missing evidence keeps the result pending. A repair recommendation requires a fresh readback and the relevant business checks.
 
-The Go CLI generates and replays reports from read-only imports. Reviewers can open those reports in the local Web workbench. These workflows use synthetic acceptance data. A live pilot requires customer authorization and source exports. Release reviewers can also use the [AI security acceptance workflow](#ai-security-acceptance).
+On **support-mcp**, choose **Verify the repair**, then **Verify with follow-up**. The Go verifier checks the original synthetic exports at each cutoff. Open earlier runs to compare the repair and the rollback while the current case status stays visible. A live pilot requires customer authorization and source exports. Release reviewers can also use the [AI security acceptance workflow](#ai-security-acceptance).
 
 [License](LICENSE) · [Security](SECURITY.md) · [Legal](LEGAL.md) · [CI](https://github.com/Coff0xc/catchclaw/actions/workflows/ci.yml)
 

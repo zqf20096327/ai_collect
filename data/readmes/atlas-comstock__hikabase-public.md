@@ -10,6 +10,10 @@
 
 <img src="docs/images/board-zh.webp" alt="白板上用连线连接的卡片：街道的夏天">
 
+| 预测：概率随观察更新 | AI 会话：围绕一张卡片提问 |
+| --- | --- |
+| <img src="docs/images/predictions-zh.webp" alt="预测页面：初始概率 65%，修订为 72%，下方是判断历史"> | <img src="docs/images/chat-zh.webp" alt="AI 会话页面：用户提问，回答带线索和关联卡片"> |
+
 ## 下载
 
 | 平台 | 文件 | 说明 |
@@ -106,6 +110,10 @@ A local-first reading and knowledge workspace for notes, whiteboards and AI. Bri
 [Download](https://github.com/atlas-comstock/hikabase-public/releases)　·　[Website](https://hikabase.hika.fyi)　·　[Web app](https://app.hika.fyi)　·　[Changelog](https://github.com/atlas-comstock/hikabase-public/blob/master/CHANGELOG.md)　·　[Issues](https://github.com/atlas-comstock/hikabase-public/issues)
 
 <img src="docs/images/board-en.webp" alt="Cards connected by labelled arrows on a whiteboard: Summer on the street">
+
+| Predictions: probability updated by observations | Chat: ask about a card |
+| --- | --- |
+| <img src="docs/images/predictions-en.webp" alt="A prediction page: 65% initially, revised to 72%, with judgment history"> | <img src="docs/images/chat-en.webp" alt="A chat page: a question with an answer, clues and related cards"> |
 
 ## Download
 

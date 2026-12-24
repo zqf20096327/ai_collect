@@ -310,7 +310,16 @@ echo "Where should I go on holiday?" |
 Arr, choose a port city or island, matey, where the sea be calmer.
 ```
 
-With an NVIDIA GPU and `nvcc` add `--backend cuda` to the `train` and `chat` lines.
+With an NVIDIA GPU add `--backend cuda` to the `train` and `chat` lines. It needs
+the NVIDIA driver, a C++ compiler and a download of 671 MB. On Ubuntu and Debian
+run this once:
+
+```
+sudo apt install build-essential python3-venv
+python3 -m venv ~/.frugl-cuda
+~/.frugl-cuda/bin/python3 -m pip install nvidia-cublas-cu12
+```
+
 The guide has [the times](docs/guide.md#the-quick-start-in-detail).
 
 **4. Run it in Ollama.** This writes your model as one GGUF file for
@@ -411,8 +420,8 @@ and I will add it to this list.
 
 ## Limits
 
-- frugl trains small text models such as SmolLM2, Qwen3, Llama 3.2, Gemma 3 and
-  Gemma 4 E2B and E4B.
+- frugl trains small text models such as SmolLM2, Qwen3, Llama 3.2, Gemma 3,
+  Gemma 4, LFM3 and GPT-2.
   The guide lists the [models checked so far](docs/guide.md#models-checked-against-transformers).
 - A model as small as the pirate gets many facts wrong.
 - The big runs were short. The largest full one is Qwen2.5-3B for 5 steps and the

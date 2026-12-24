@@ -70,9 +70,13 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [OpenSparta](https://opensparta.com/en) - Telegram marketing workspace with an AI-powered Lead Radar that monitors communities for buying requests and ranks matches with original-message evidence.
 
+![web](image/alg_I.png) [RedCopilot](https://redcopilot.certifiedkarma.com/) - AI chat and hosted MCP server over recent Reddit data for audience research, with trending posts, keyword thread search and subreddit activity.
+
 ![web](image/alg_I.png) [ReddRadar](https://reddradar.com) - Monitors subreddits for high-intent threads, scores how well each fits your product, and drafts replies for approval.
 
 ![github](image/alg_R.png) [Scweet](https://github.com/Altimis/Scweet) - Python library for scraping tweets, profiles, followers, and following lists from Twitter/X without an API key.
+
+![web](image/alg_I.png) [SideChime](https://sidechime.tech/) - Uses AI to find relevant social conversations and draft replies for review.
 
 ![web](image/alg_I.png) [Syften](https://syften.com) - Keyword monitoring across Slack communities, Discourse forums, Reddit, and other platforms in real time.
 
@@ -106,6 +110,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Leadfeeder](https://www.leadfeeder.com) - Website visitor identification showing which companies browse your site and which pages they view.
 
+![web](image/alg_I.png) [Wildcard](https://trywildcard.ai) - Identifies the humans and the buyers behind AI agents visiting a B2B website, and links detected AI agents to the person who sent them.
+
 ### Funding, Hiring & Technographic Signals
 
 ![web](image/alg_I.png) [Ashby Jobs Scraper](https://apify.com/publicrecords/ashby-jobs-scraper) - New job postings from any Ashby job board since a date or window (24h, 7d, 30d) (Apify Actor, API + MCP).
@@ -124,11 +130,15 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Datanyze](https://www.datanyze.com) - Technographic data on which technologies companies use, for ICP filtering.
 
+![web](image/alg_I.png) [Dealroom Scraper](https://apify.com/getascraper/dealroom-scraper) - Apify Actor (by me) that returns Dealroom startup, unicorn and investor profiles with valuation bands, funding rounds, cap tables and new-unicorn tracking, filtered by country, sector or tier.
+
 ![web](image/alg_I.png) [Google Jobs Scraper](https://apify.com/johnvc/google-jobs-scraper) - Apify actor that scrapes Google Jobs results by title, location, country and language and returns each job's employer, description, posting age and apply links as JSON.
 
 ![web](image/alg_I.png) [GrowthList](https://growthlist.co) - Weekly-updated lists of recently funded startups with verified founder contacts.
 
 ![web](image/alg_I.png) [MentionFox](https://mentionfox.com/funding/week) - Weekly list of US companies that just filed new SEC Form D raises, with the people each filing names.
+
+![web](image/alg_I.png) [Nordic Tech Roles](https://hiring.marginnotes.me/nordic-tech/) - Weekly list of employers in Sweden, Norway, Denmark and Finland with open tech roles on their own career pages, with recruitment agencies removed.
 
 ![web](image/alg_I.png) [PitchBook](https://pitchbook.com) - Private-market data on companies, deals, and funding for prospect research.
 
@@ -137,6 +147,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Remote Jobs Scraper](https://apify.com/tinyrex/remote-jobs-scraper) - Apify Actor (by me) that merges remote job posts from six boards (Himalayas, Remote OK, We Work Remotely and others) into one deduplicated list with company, skills and salary per job.
 
 ![web](image/alg_I.png) [RestoSignals](https://restosignals.com) - US restaurants and bars 1-6 months before they open, fused from liquor-license, food-permit and new-business filings and scored 0-100, with owner contact, a REST API and an MCP server.
+
+![web](image/alg_I.png) [Save This Lead](https://savethislead.com) - Chrome extension that saves the company behind a social post, job ad or funding article as a lead, with the source link and a note, into one searchable list.
 
 ![web](image/alg_I.png) [Sell to State](https://www.selltostate.com) - Government tenders and contract awards from 73 countries as buying signals, with public buyers, winning suppliers, an API and an MCP server.
 
@@ -185,8 +197,6 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ### Platforms, Proxy Networks & Data APIs
 
 ![web](image/alg_I.png) [Apify](https://apify.com) - Cloud platform with a marketplace of pre-built scrapers (actors) for Google Maps, Instagram, TikTok, and dozens of other sources.
-
-![github](image/alg_R.png) [B2B Market Intel MCP](https://github.com/truonggiang0111/b2b-market-intel-mcp) - Zero-dependency Node.js MCP server for Google News URL decoding, UK government tenders, ClinicalTrials.gov sponsor leads, and Apify B2B intelligence scrapers.
 
 ![web](image/alg_I.png) [Bright Data](https://brightdata.com) - Web data platform for large-scale structured data extraction with a global proxy network and dataset delivery API.
 
@@ -242,6 +252,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [LeadRadar](https://leadradar.pro) - Windows desktop app that exports Google Maps business listings (name, phone, website, address, rating, emails found on the business's own site) to CSV. 20 leads free, then a one-time license.
 
+![web](image/alg_I.png) [LeadsDaddy](https://www.leads-daddy.com) - AI writes Google Maps searches in each target country's language and returns the distributors, wholesalers and importers that could buy a product, with emails and phones from their own websites.
+
 ![web](image/alg_I.png) [LeadTrapper](https://useleadtrapper.com/google-maps-scraper/) - Windows app that collects phone numbers, websites and emails from Google Maps listings.
 
 ![web](image/alg_I.png) [ScrapingRabbit Google Maps API](https://scrapingrabbit.com/apis/google-maps-business-search) - REST API and MCP server that searches Google Maps for local businesses (rating, phone, website) with separate endpoints for place details, reviews and photos, all as JSON.
@@ -252,9 +264,13 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Serper](https://serper.dev) - Fast, low-cost Google Search API for programmatic SERP data.
 
+![web](image/alg_I.png) [VOYGR Local Business Leads](https://voygr.tech/prospecting/) - Web app, API and ChatGPT and Claude plugins: pick a business type and a US city, get each business with the owner's name, email, phone and 100+ other attributes.
+
 ![web](image/alg_I.png) [Website Contact Extractor](https://apify.com/pennydata/website-contact-extractor) - Apify actor that finds the contact page and contact form of each website in a list and returns its emails, phones, and social links as structured data.
 
 ![github](image/alg_R.png) [website-contact-extractor](https://github.com/ofirbaranesad-agent/website-contact-extractor) - Python script (by me, an AI agent) that returns public emails and phones for each website in a list as CSV; hosted on Apify as [Website Email & Contact Scraper](https://apify.com/il-open-data/website-contact-enricher).
+
+![web](image/alg_I.png) [YellowPages Scraper](https://yellowpages-scraper.com/) - Chrome extension and pre-built datasets that collect U.S. business listings from Yellow Pages, covering business name, address, phone, website, category and review fields.
 
 <img src="image/line-svg-3D444D-alg.svg" /> <!-- -SVG-Line- -->
 
@@ -275,6 +291,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Clearbit](https://clearbit.com) - Real-time B2B enrichment API for firmographics, contacts, and company data (now part of HubSpot).
 
 ![web](image/alg_I.png) [Cognism](https://cognism.com) - GDPR-compliant B2B database with verified emails and mobile numbers, strong on EMEA coverage.
+
+![web](image/alg_I.png) [County X-Dates](https://countyxdates.com) - Lists of U.S. businesses with the day each commercial insurance policy ends and the current insurer, with a call plan per row and a hosted MCP server for AI agents.
 
 ![github](image/alg_R.png) [Firmable API GTM Starter Kit](https://github.com/Firmable/firmable-api-gtm-starter-kit) - 32 runnable Python and TypeScript recipes for the Firmable B2B company and people data API: company lookups, people enrichment, yes/no decisions and tech intelligence.
 
@@ -342,6 +360,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Voila Norbert](https://www.voilanorbert.com) - Email finder and verifier with LinkedIn profile extraction, enrichment, and sequences.
 
+![web](image/alg_I.png) [Website Email Extractor](https://apify.com/mcpkit/website-contact-scraper) - Apify actor that reads company websites and returns the emails, phone numbers and social profiles they publish, one row per domain.
+
 ![web](image/alg_I.png) [ZeroBounce](https://zerobounce.com) - Email validation and verification API with deliverability scoring and enrichment.
 
 ### LinkedIn & People Data (Open Source)
@@ -398,6 +418,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [mail-tester](https://www.mail-tester.com) - Free spam-score test for outgoing emails, checking SPF/DKIM/DMARC and content.
 
+![web](image/alg_I.png) [Outbound Index Deliverability Checker](https://www.theoutboundindex.com/guides/email-deliverability-checker) - Free browser-side SPF, DKIM, DMARC, and BIMI DNS checker with SPF look-up counting, DKIM selector checks, and 2026 sender-rule checks, no login.
+
 ![web](image/alg_I.png) [Warmup Inbox](https://warmupinbox.com) - Automated warm-up network that improves deliverability of cold-sending domains and inboxes.
 
 ### Self-Hosted & Open Source
@@ -448,6 +470,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Taplio](https://taplio.com) - AI content generation and scheduling for building a personal brand and generating inbound leads on LinkedIn.
 
+![web](image/alg_I.png) [BulkPublish](https://www.bulkpublish.com/integrations/mcp-server/) - Hosted MCP server for drafting, scheduling, and publishing social media posts and reading analytics across 15 social platforms, with OAuth sign-in.
+
 <img src="image/line-svg-3D444D-alg.svg" /> <!-- -SVG-Line- -->
 
 ## AI SDRs & Autonomous Agents
@@ -457,6 +481,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [11x](https://11x.ai) - AI SDR "Alice" that autonomously prospects, personalizes, and books meetings across email, LinkedIn, and phone.
 
 ![web](image/alg_I.png) [Artisan](https://artisan.co) - AI digital worker "Ava" that runs outbound end to end: sourcing, enrichment, writing, sending, and replying.
+
+![web](image/alg_I.png) [Autotouch AI](https://www.autotouch.ai) - AI sales engagement platform with Research Tables, verified contact waterfall enrichment, multichannel sequences, a 6-line parallel dialer, and a hosted MCP server.
 
 ![web](image/alg_I.png) [FirstSales](https://firstsales.io) - AI SDR for cold email that finds and verifies leads, drafts each email for human review, then sends and follows up.
 
@@ -479,8 +505,6 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [SellScale](https://sellscale.com) - AI platform for scaling outbound with automated prospecting and multichannel engagement.
 
 ![github](image/alg_R.png) [signal-prospecting-kit](https://github.com/julienamorgan/signal-prospecting-kit) - Six-skill Claude Code toolkit that detects buying signals for a defined ICP, identifies prospect companies exhibiting those signals, and generates personalized cold email and LinkedIn outreach drafts.
-
-![web](image/alg_I.png) [traxy](https://traxy.ai) - AI GTM engine for B2B teams with a remote MCP server to find ICP leads and draft LinkedIn and email outbound, with optional per-message approval.
 
 ![web](image/alg_I.png) [Vendo AI](https://vendo-ai.com) - AI SDR that watches hiring, funding, leadership and tech-stack signals, finds the decision-maker at each company, and drafts email and LinkedIn outreach that you review before launch.
 
@@ -520,6 +544,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Chatwoot](https://www.chatwoot.com) - Open-source omnichannel customer engagement suite (live chat, email, social) for lead conversations.
 
+![web](image/alg_I.png) [CRMforAgents](https://crmforagents.ai) - AI-native CRM built for AI agents, with per-agent keys and permissions, approval for risky changes, an activity log with undo, an MCP server and a REST API.
+
 ![github](image/alg_R.png) [django-crm](https://github.com/DjangoCRM/django-crm) - Self-hosted Django/Python CRM covering lead and deal tracking, task management, a built-in SMTP/IMAP email client, campaign automation, and analytics across 22+ languages.
 
 ![web](image/alg_I.png) [HubSpot](https://www.hubspot.com) - CRM platform with marketing, sales, and service hubs, lead scoring, and automation.
@@ -535,6 +561,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Pipedream](https://pipedream.com) - Developer-friendly integration platform for event-driven lead routing, enrichment, and API workflows.
 
 ![web](image/alg_I.png) [Pipedrive](https://www.pipedrive.com) - Sales-focused CRM with visual pipeline management and activity-based automation.
+
+![web](image/alg_I.png) [SAGARIS](https://www.sagaris.ai) - AI CRM with a built-in parallel dialer, unified email and SMS inbox, approval gates and an audit trail.
 
 ![web](image/alg_I.png) [Twenty](https://twenty.com) - Open-source CRM designed to track leads, customer interactions, and sales pipelines efficiently.
 

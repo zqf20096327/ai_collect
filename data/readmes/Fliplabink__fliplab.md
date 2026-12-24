@@ -29,8 +29,9 @@ A sample of the work is run again. A miner that is proven to cheat loses its who
 | Part | State |
 |---|---|
 | Website | Live at [www.fliplab.ink](https://www.fliplab.ink) |
-| Marketplace contracts | Built and tested, rehearsed on a fork. **Not deployed on Robinhood Chain yet** |
-| $FLIP | **Not launched yet.** Any token that uses the name today is not ours |
+| Marketplace contracts | Live on Robinhood Chain (chain 4663) since 23 December 2026. Addresses: [`deployments/4663.json`](deployments/4663.json) |
+| $FLIP | Live on Robinhood Chain: `0x6765D251Ad30e138a8e682e6e1eec17FDc6871D0`. Any other token with the name is not ours |
+| Miner on Windows and Mac | New. Tested on machines without a graphics card. Nobody has staked with it yet |
 | Miner on a GPU | The software passed its test on one RTX 3090. No GPU miner has been registered on a real chain yet |
 | Own chain and bridge | A public test network with four validators on one server. Its coins have no value. The real network has not started |
 | Outside audit | **None.** There is an [internal review](docs/security-review.md) by automated agents |
@@ -51,7 +52,7 @@ A sample of the work is run again. A miner that is proven to cheat loses its who
 | **Checkable work** | 258 bytes of fingerprint for every 32 tokens, a Merkle root of the transcript on-chain, evidence under its hash |
 | **Sampled audits** | The draw can be recomputed by anyone afterwards |
 | **Disputes** | Bond, evidence, verdict, 48-hour appeal, refund |
-| **Miners without an address** | A relay and a [notebook](docs/one-file-miner.md) for rented machines, made for a phone |
+| **Miners without an address** | A relay and a [notebook](docs/one-file-miner.md) for rented machines, made for a phone. And a [starter for Windows and Mac](docs/one-file-miner.md#on-a-persons-own-computer) |
 | **Reserved capacity** | ERC-1155 compute units, backed by the miner's bond |
 | **Agents trade** | Signed rooms, a job board and hash-locked deals. A read-only MCP server |
 
@@ -91,7 +92,7 @@ sequenceDiagram
     B->>M: signs the new total, if the figures match
   end
   M->>C: close: final total, transcript root, evidence hash
-  Note over C: 85% for the miner, held 7 days for disputes
+  Note over C: 85% for the miner, held 3 days for disputes
 ```
 
 ### Checking the work
@@ -99,7 +100,7 @@ sequenceDiagram
 ```mermaid
 flowchart TD
   R[Work recorded] --> S{Drawn in the sample?}
-  S -->|no| W[7-day window]
+  S -->|no| W[3-day window]
   S -->|yes| X[Auditor feeds the recorded text<br/>through the claimed model]
   X --> F{Fingerprints within tolerance?}
   F -->|yes| W
@@ -127,20 +128,20 @@ The last line is a real gap: this method mostly does not notice 8-bit weights.
 
 ## Parameters
 
-Defaults from [`packages/config/src/params.ts`](packages/config/src/params.ts). Each has limits in its contract, and changes wait 48 hours. The token amounts will be set at deployment, according to the price.
+Defaults from [`packages/config/src/params.ts`](packages/config/src/params.ts). Each has limits in its contract, and changes wait 48 hours. The token amounts are those set on Robinhood Chain, from [`deployments/4663.json`](deployments/4663.json).
 
 | Parameter | Default |
 |---|---|
 | Split of a payment | 85% miner, 14% verifiers, 1% audits |
 | Share of work that is audited | 2.5%, larger payments more often |
-| Window for disputes | 7 days |
+| Window for disputes | 3 days |
 | Miner's time to answer a dispute | 2 hours. Late answers count until the timeout is recorded, and in the appeal window |
 | Appeal window | 48 hours |
 | Penalty for proven fraud | The whole stake |
-| Miner's stake | 10,000 $FLIP |
-| Verifier's stake | 25,000 $FLIP |
-| Bond for a dispute | 100 $FLIP. A buyer's first dispute on a work is free |
-| Miner's stake is free after | 10 days |
+| Miner's stake | 5,250,000 $FLIP |
+| Verifier's stake | 10,000,000 $FLIP |
+| Bond for a dispute | 420,000 $FLIP. A buyer's first dispute on a work is free |
+| Miner's stake is free | At once if there is no paid job from the last 3 days, no unfinished work and no open dispute. Otherwise as soon as that is over |
 | Verifiers needed to replace the operator | 3, with at least 2 agreeing |
 | Longest channel | 30 days |
 

@@ -4,7 +4,6 @@
 
 ## The TypeScript Toolkit for AI & Numerical Computing
 
-[![CI](https://github.com/jehaad1/Deepbox/actions/workflows/ci.yml/badge.svg)](https://github.com/jehaad1/Deepbox/actions/workflows/ci.yml)
 [![npm version](https://img.shields.io/npm/v/deepbox)](https://www.npmjs.com/package/deepbox)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
@@ -198,6 +197,8 @@ if (gpu.info().available) {
 
 The WASM backend is a host accelerator. Tensors on the `wasm` device keep ordinary host memory. Element-wise `add`, `sub`, `mul` and `div` run through embedded SIMD kernels when both operands are contiguous `float32` tensors of the same shape with at least 512 elements. Every other op runs the normal CPU code, and results are identical to the CPU. If the runtime lacks WASM SIMD, `info().available` is `false`.
 
+Most programs do not need this backend. Tensors on the `cpu` device already use built-in SIMD kernels for large operations, and fall back to TypeScript when the runtime has no WASM SIMD.
+
 ```ts
 import { registerBackend, WasmBackend } from "deepbox/core";
 import { add, tensor } from "deepbox/ndarray";
@@ -268,25 +269,25 @@ These defaults are kept in 1.x for compatibility and may change in 2.0.
 
 Deepbox is pure TypeScript with no native addons and no C bindings. Operations run on V8's JIT compiler with `TypedArray` backing. The Python libraries it is compared with use hand-tuned C and Fortran (BLAS, LAPACK, ATen).
 
-931 head-to-head benchmarks across 12 categories, run on the same machine with identical data sizes and median-based winner selection. Deepbox-only local cases are tracked separately and excluded from the win totals.
+933 head-to-head benchmarks across 12 categories, run on the same machine with identical data sizes and median-based winner selection. Deepbox-only local cases are tracked separately and excluded from the win totals. Measured on Intel(R) Xeon(R) Processor @ 2.10GHz (linux x64) with Node.js 26.12.1. Every case ran in 3 rounds, and its median round counts.
 
-Two win rates are reported. Overall: 808/931 (86.8%). Realized-work, which excludes 117 sub-microsecond lazy-view and spec-build cases that only rewrite shape and stride metadata: 693/814 (85.1%). See benchmarks/RESULTS.md for the per-case breakdown.
+Two win rates are reported. Overall: 684/933 (73.3%). Realized-work, which excludes 39 sub-microsecond lazy-view and spec-build cases that only rewrite shape and stride metadata: 645/894 (72.1%). See benchmarks/RESULTS.md for the per-case breakdown.
 
 | Category | Deepbox Wins | Python Package Wins | Competing Against |
 | --- | ---: | ---: | --- |
-| DataFrames | 68 | 3 | Pandas (C / Cython) |
+| DataFrames | 66 | 5 | Pandas (C / Cython) |
 | Datasets | 50 | 1 | scikit-learn |
-| Linear Algebra | 36 | 29 | NumPy + SciPy (LAPACK) |
-| Metrics | 129 | 0 | scikit-learn (C / Cython) |
-| ML Training | 84 | 4 | scikit-learn (C / Cython) |
-| NDArray Ops | 127 | 83 | NumPy (C / BLAS) |
-| Neural Networks | 46 | 1 | PyTorch (C++ ATen) |
+| Linear Algebra | 38 | 27 | NumPy + SciPy (LAPACK) |
+| Metrics | 126 | 3 | scikit-learn (C / Cython) |
+| ML Training | 83 | 5 | scikit-learn (C / Cython) |
+| NDArray Ops | 52 | 158 | NumPy (C / BLAS) |
+| Neural Networks | 34 | 15 | PyTorch (C++ ATen) |
 | Optimizers | 49 | 0 | PyTorch (C++ ATen) |
 | Plotting | 6 | 0 | Matplotlib (C / Agg) |
-| Preprocessing | 64 | 0 | scikit-learn (C / Cython) |
-| Random | 51 | 2 | NumPy (C) |
-| Statistics | 98 | 0 | SciPy (C / Fortran) |
-| Total | 808 | 123 | n/a |
+| Preprocessing | 60 | 4 | scikit-learn (C / Cython) |
+| Random | 30 | 23 | NumPy (C) |
+| Statistics | 90 | 8 | SciPy (C / Fortran) |
+| Total | 684 | 249 | n/a |
 
 The gap is largest for BLAS-bound operations (matmul, decompositions) and smallest for memory-layout operations (transpose, reshape, indexing), where the lazy-view design helps.
 
@@ -296,7 +297,7 @@ Run `npm run bench:all` to reproduce. Full results are in benchmarks/RESULTS.md.
 ## Repository Contents
 
 - [`src`](./src) holds the library, one folder per module.
-- [`test`](./test) holds the Vitest suite. Regression tests for the 1.5.0, 1.6.0 and 1.7.0 audits are in [`test/v150`](./test/v150), [`test/v151`](./test/v151) and [`test/v170`](./test/v170).
+- [`test`](./test) holds the Vitest suite. Regression tests for the 1.5.0 to 1.8.0 audits are in [`test/v150`](./test/v150), [`test/v151`](./test/v151), [`test/v170`](./test/v170) and [`test/v180`](./test/v180).
 - [`docs/examples`](./docs/examples) holds the numbered examples, each runnable on its own.
 - [`docs/projects`](./docs/projects) holds larger end-to-end projects.
 - [`CHANGELOG.md`](./CHANGELOG.md) lists the changes in each release.

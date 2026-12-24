@@ -1,10 +1,10 @@
 # Giulia
 
-> **Build 249** · v0.4.0 and later unreleased builds (see `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md)) · 2026-12-17 · **Status**: pre-1.0 — APIs may break between minor releases until v1.0.
+> **Build 309** · v0.5.0 (changes in [CHANGELOG.md](CHANGELOG.md)) · 2026-12-24 · **Status**: pre-1.0 — APIs may break between minor releases until v1.0.
 
 ![Giulia monitor interface: page menu, project status with the recent scans opened, dependency graph with edge-kind and fan-in/fan-out filters, and module details with the index details opened](docs/screenshot/new_monitor_04.png)
 
-> **Giulia is the eyes, not the brain.** It analyzes your codebase and serves structured data over REST and MCP. Your LLM client — anything that speaks REST or MCP — is the reasoner. Giulia never calls an LLM, never edits your source, never runs autonomously. In your project folders it writes only its own cache (`.giulia/cache/`); the `mix deps.get` of its xref compile can rewrite `mix.lock`, and the lock is put back as it was once the compile is done.
+> **Giulia is the eyes, not the brain.** It analyzes your codebase and serves structured data over REST and MCP. Your LLM client — anything that speaks REST or MCP — is the reasoner. Giulia never calls an LLM and never edits your source. It acts on its own in one case, only when enabled: the GitHub clones it manages, which it creates, updates, resets to the pushed commit and scans on a schedule. In every other project folder it writes only its own cache (`.giulia/cache/`); the `mix deps.get` of its xref compile can rewrite `mix.lock`, and the lock is put back as it was once the compile is done.
 
 Giulia is a persistent, local-first code intelligence daemon built in Elixir/OTP. It runs as a long-lived background process with multi-project awareness, providing AST-level code intelligence, a Property Graph, runtime BEAM introspection, and semantic search -- via both a REST API and native MCP (Model Context Protocol) integration.
 
@@ -22,6 +22,12 @@ AI coding assistants restart from zero every session. They lose context, re-inde
 - **Deep analysis**: Dependency graphs, blast radius, coupling metrics, and dead code detection -- precomputed and cached, not computed on every query.
 
 ## What It Does
+
+### Projects From GitHub
+
+Give Giulia the address of a GitHub repository, **public or private**, and it clones the repository, scans it and builds its graph. It then checks the branch for new commits every 5 minutes and **updates the graph automatically**: what is pushed is in the answers a few minutes later, with no scan to start by hand. Private repositories are read with a stored access token that is never shown again. Projects are added, updated and removed on a page of the monitor or through the API. Off until enabled: see [Quick Start](#quick-start).
+
+![Projects page: a public and a private repository, both up to date, and the stored tokens by name](docs/screenshot/projects_monitor_01.png)
 
 ### Static Analysis (L1 -- ETS + libgraph)
 
@@ -48,38 +54,118 @@ Giulia ingests output from existing Elixir tools — **Credo, Dialyzer, Sobelow 
 - Git
 - ~7 GB RAM available for containers (worker 4 GB + monitor 2 GB + ArcadeDB ~512 MB). Actual peak depends on codebase size — a 50 k-LOC project comfortably fits; larger codebases may push the worker limit and warrant raising it in `docker-compose.yml`.
 
+### How projects reach Giulia
+
+Giulia reads projects from one folder, `/projects` inside its containers. There are
+two ways to fill it. GitHub clones are the way to start; local folders, the original
+way, stay supported for compatibility with existing installations:
+
+| | GitHub clones (recommended) | Local folders |
+|---|---|---|
+| Where the code comes from | Giulia clones each repository itself | A folder of the host, mounted into the containers |
+| What is analysed | The newest commit pushed to the chosen branch | The files on disk, uncommitted edits included |
+| Kept up to date | Every 5 minutes, or with *Update now* | On request, and automatically for projects in use |
+| Private repositories | Read with a stored access token | Not applicable |
+| Suits | A server, or trying Giulia on a repository | One developer who wants answers about work not pushed yet |
+
+**In both cases a project is named by its path, not by its GitHub address.** This is
+for compatibility: every endpoint, MCP tool and existing client identifies a project by
+`path`, and keeps working unchanged with a clone. The address is given once, when the
+project is added:
+
+```
+https://github.com/example/app  --added as "app"-->  /projects/app
+                                                      ?path=/projects/app
+```
+
+A clone belongs to Giulia: it lives where Giulia runs, has no link to a working copy on
+a developer's machine, and local changes in it are discarded by the next update. Work
+that is not pushed is not in the answers.
+
 ### Build and Start
+
+> **Not for everyone: adding a repository runs its code, and Giulia has no login.**
+> Analysing a project compiles it, inside the worker container. Add only trusted
+> repositories, and keep both ports limited to trusted machines; the compose file
+> publishes them on `127.0.0.1` only. For an installation that clones nothing, see
+> [Local Folders](#local-folders-compatibility).
 
 ```bash
 git clone https://github.com/thatsme/giulia.git
 cd giulia
 
-# Build the Docker image
-docker compose build
+# An empty folder for the clones, beside this checkout
+mkdir ../giulia-projects
+```
 
-# Start worker (port 4000) + monitor (port 4001).
-# GIULIA_PROJECTS_PATH is the host folder mounted at /projects (default: the
-# parent of this checkout). GIULIA_HOST_PROJECTS_PATH is the same folder as
-# clients write it, so host paths in requests are translated to /projects.
-GIULIA_PROJECTS_PATH="$(dirname "$(pwd)")" GIULIA_HOST_PROJECTS_PATH="$(dirname "$(pwd)")" docker compose up -d
+Create a file named `.env` in the checkout with these three lines:
+
+```
+GIULIA_PROJECTS_PATH=../giulia-projects
+GIULIA_MANAGED_PROJECTS=true
+GIULIA_MCP_KEY=<a long random text of your choice>
+```
+
+`GIULIA_MCP_KEY` turns the MCP server on and is the password MCP clients send; without
+it there is no MCP. `openssl rand -hex 24` prints a suitable one.
+
+ArcadeDB is optional for a first try: without it Giulia clones, scans and answers, logs
+that ArcadeDB cannot be reached, and keeps no history of the graph per build. To add it,
+see [ArcadeDB Setup](docs/INSTALLATION.md#arcadedb-setup).
+
+```bash
+# Build the image, start worker (port 4000) + monitor (port 4001)
+docker compose build
+docker compose up -d
 
 # Verify
 curl http://localhost:4000/health
 ```
 
-If a scan answers 422 "Path does not exist or is not a directory", the host-to-container translation is wrong — see [docs/INSTALLATION.md](docs/INSTALLATION.md) for `GIULIA_PROJECTS_PATH` and `GIULIA_HOST_PROJECTS_PATH`.
+### Add a Project
 
-### First Scan
+On the projects page, `http://localhost:4001/ui/projects`: enter the repository address
+and a folder name. Or with the API:
 
 ```bash
+curl -X PUT http://localhost:4000/api/projects/sources/app \
+  -H "Content-Type: application/json" \
+  -d '{"url": "https://github.com/example/app"}'
+
+# "state" goes from cloning to scanning to up_to_date
+curl http://localhost:4000/api/projects/sources
+
+# Get the architect brief (full project awareness in one call)
+curl "http://localhost:4000/api/brief/architect?path=/projects/app"
+```
+
+A private repository needs an access token, stored by name on the same page and chosen
+for the project. See
+[Managed projects](docs/INSTALLATION.md#managed-projects) for tokens and their limits.
+
+Clients that send the path of their own working copy, such as `/home/me/code/app`, work
+too: set `GIULIA_HOST_PROJECTS_PATH=/home/me/code` and it is translated to
+`/projects/app`. The folder name must then be the same, letter case included. The
+answers still describe the clone.
+
+### Local Folders (compatibility)
+
+To analyse working copies on the same machine, uncommitted edits included, leave
+`GIULIA_MANAGED_PROJECTS` unset and mount their parent folder:
+
+```bash
+# GIULIA_PROJECTS_PATH is the host folder mounted at /projects (default: the
+# parent of this checkout). GIULIA_HOST_PROJECTS_PATH is the same folder as
+# clients write it, so host paths in requests are translated to /projects.
+GIULIA_PROJECTS_PATH="$(dirname "$(pwd)")" GIULIA_HOST_PROJECTS_PATH="$(dirname "$(pwd)")" docker compose up -d
+
 # Scan a project (host path, translated to the container path, or /projects/<name>)
 curl -X POST http://localhost:4000/api/index/scan \
   -H "Content-Type: application/json" \
   -d '{"path":"/path/to/your/project"}'
-
-# Get the architect brief (full project awareness in one call)
-curl "http://localhost:4000/api/brief/architect?path=/path/to/your/project"
 ```
+
+If a scan answers 422 "Path does not exist or is not a directory", the host-to-container translation is wrong — see [docs/INSTALLATION.md](docs/INSTALLATION.md) for `GIULIA_PROJECTS_PATH` and `GIULIA_HOST_PROJECTS_PATH`.
 
 ### Wire to your LLM client (MCP)
 
@@ -99,7 +185,7 @@ Add Giulia as an MCP server in your client config (`.mcp.json`):
 }
 ```
 
-Set `GIULIA_MCP_KEY` in your env / compose before starting; the MCP server only loads if it's set. Once wired, your LLM client sees 75 tools — the API's endpoints become tool calls without HTTP plumbing.
+The key is the `GIULIA_MCP_KEY` of the `.env` file ([Build and Start](#build-and-start)). After changing it, run `docker compose up -d` again. Once wired, your LLM client sees 75 tools — the API's endpoints become tool calls without HTTP plumbing.
 
 ## Architecture
 
@@ -142,7 +228,7 @@ LLM client / scripts
 | [docs/INSTALLATION.md](docs/INSTALLATION.md) | Prerequisites, setup, configuration, troubleshooting |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System design, OTP supervision tree, data flow, scan lifecycle, 12 graph-builder passes |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | Per-variable reference for `priv/config/*.json` (scoring and enrichment caps, dispatch patterns, scan roots, OTP checks) and the cache-invalidation contract |
-| [docs/API.md](docs/API.md) | REST API and MCP reference (82 endpoints across 8 categories) |
+| [docs/API.md](docs/API.md) | REST API and MCP reference (86 endpoints across 9 categories) |
 | [docs/REPORT_RULES.md](docs/REPORT_RULES.md) | Standard report-generation procedure for AI agents and humans |
 | [docs/TESTING.md](docs/TESTING.md) | Test environment setup, running tests, conventions |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development workflow, build counter rules, PR process |
@@ -155,7 +241,7 @@ LLM client / scripts
 
 A Phoenix LiveView interface served by the monitor container. It reads the
 worker's index over Erlang distribution and updates itself after every scan,
-without a page reload. A header menu switches between five pages, keeping
+without a page reload. A header menu switches between six pages, keeping
 the selected project.
 
 **Graph page** (`/ui?project=/projects/<name>&focus=<Module>`):
@@ -183,6 +269,8 @@ Every panel folds to its title on a click of the title.
 
 ![Storage page: L2 cache check, L1 against L2 and L3, and L2 compaction](docs/screenshot/storage_monitor_01.png)
 
+**Projects page** (`/ui/projects`): the GitHub repositories the worker clones, updates and scans itself, with their state; add, update now and remove, and the access tokens for private repositories. Off unless `GIULIA_MANAGED_PROJECTS=true` (see [docs/INSTALLATION.md](docs/INSTALLATION.md#managed-projects)).
+
 **Config page** (`/ui/config`): the `priv/config/*.json` files, each marked as the shipped default or a local version, with what a change affects. A file is edited as a form built from it (groups with their descriptions, one field per value, lists one item per line) or as JSON text. *Validate* checks the edit against the shape of the shipped default and the file's own loader; *Save locally* writes it to the override folder (`config.local/` by default) and applies it on both containers without a restart: metrics are recomputed in the background where they depend on the file, and for the files that shape the index the page offers to rescan projects. A form save changes only the text of the edited values, so the local file differs from the default by those values alone. *Back to default* removes the local version.
 
 ![Config page: the configuration files with what a change affects, and scoring.json edited as a form](docs/screenshot/config_scoring_monitor_01.png)
@@ -193,33 +281,26 @@ Giulia can analyze herself. The report below was generated by pointing Giulia's 
 
 **[Giulia Self-Analysis — Build 146 snapshot, PDF](giulia_reports/Giulia_REPORT_2026032411.pdf)** *(early April 2026; regenerate against current HEAD for an up-to-date view — the README header build / version above is the current code, not the report.)*
 
-Highlights from the Build 146 snapshot:
-- 143 modules, 1,471 functions, 1,614 graph vertices, 1,964 dependency edges
-- 729 specs covering 79.9% of public functions, 0 dead code, 0 orphan specs
-- 0 circular dependency cycles, 0 behaviour fractures
-- Context.Store.Query has a 49-module blast radius (34% of codebase within 2 hops)
-- 0 unprotected hubs — all high-fan-in modules have adequate spec coverage
-- Runtime: 120 MB memory, 545 processes, 0 scheduler pressure
-
 ## Project Status
 
 ### Status
 
-- **Version**: v0.4.0; later builds are listed under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), and `GET /health` reports the running build
+- **Version**: v0.5.0; later builds are listed under `[Unreleased]` in [CHANGELOG.md](CHANGELOG.md), and `GET /health` reports the running build
 - **Stability**: pre-1.0 — API contracts may break between minor releases until v1.0.
 - **Tests**: an ExUnit suite of unit, adversarial and integration tests, StreamData properties, and golden fixtures that freeze extraction output; the summary line of a test run gives the current counts ([docs/TESTING.md](docs/TESTING.md)).
 
 ### Capabilities
 
-- **API**: 82 endpoints across 8 categories (core, discovery, index, knowledge, intelligence, runtime, search, monitor)
+- **Projects**: public and private GitHub repositories cloned, scanned and followed automatically, or local folders of the host
+- **API**: 86 endpoints across 9 categories (core, discovery, index, knowledge, intelligence, runtime, search, monitor, projects)
 - **MCP**: native server exposing 75 tools + 5 resource templates, bearer-token auth
 - **Storage**: three-tier (ETS L1 + CubDB L2 + ArcadeDB L3) with startup warm-restore from L2 so `/api/projects` stays populated across `docker compose restart`. L2 cache auto-invalidates on code-tier or config-file edits via the CodeDigest envelope.
 - **Containers**: dual-container (worker + monitor)
-- **Visualization**: monitor interface (Phoenix LiveView on the monitor container: graph, requests, runtime, storage, configuration editing)
+- **Visualization**: monitor interface (Phoenix LiveView on the monitor container: graph, requests, runtime, storage, projects, configuration editing)
 
 ### Design commitments
 
-- **Graph synthesis**: 14 builder passes from AST to graph. Passes 7-11 synthesize edges for runtime-dispatched call sites the static walker can't resolve directly (defprotocol/defimpl, behaviour callbacks, Phoenix router actions, MFA tuples, `&` captures, `apply/3`, `Task.start_link(M, F, A)` form, and unqualified calls resolved through `use M`-injected imports); pass 12 adds the supervision topology; pass 13 credits the calls in `Plug.Router` route bodies, and those made by `plug`, to the module; pass 14 does the same for functions that a project `__using__` injects. Universal mechanisms — no project-specific allowlists.
+- **Graph synthesis**: 14 builder passes from AST to graph. Passes 7-11 synthesize edges for runtime-dispatched call sites the static walker can't resolve directly (defprotocol/defimpl, behaviour callbacks, Phoenix router actions, MFA tuples, `&` captures, `apply/3`, `Task.start_link(M, F, A)` form, and unqualified calls resolved through `use M`-injected imports); pass 12 adds the supervision topology; pass 13 credits the calls in `Plug.Router` route bodies, and those made by `plug`, to the module; pass 14 does the same for functions that a project `__using__` injects.
 - **Cross-store invariants**: the L1↔L2 and L1↔L3 verifiers behind `GET /api/knowledge/verify_l2` and `verify_l3` run in the test suite, with drift-detection tests that tamper L2/L3 state and assert the verifier catches the mismatch.
 - **Dead-code categorization**: every `dead_code` entry classified (`genuine | test_only | library_public_api | uncategorized`) so consumers see actionable vs irreducible residuals at a glance.
 - **External tool enrichment**: pluggable ingestion of Credo, Dialyzer (47-warning catalogue covered), Sobelow and ExCoveralls output attached to graph vertices and surfaced inline in `pre_impact_check` and `dead_code`. Decoupled from source-extraction lifecycle.

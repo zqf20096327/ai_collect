@@ -91,6 +91,7 @@ Last verified 2026-11-16 from each project's docs or repository; the source for 
 | Noveum Trace     | Apache-2.0 SDK; hosted backend        | Not documented         | Not documented | Not documented         | Not documented |
 | Agnost AI        | Closed; MIT SDKs                      | Enterprise plan        | Yes            | Yes                    | Yes            |
 | traceroot        | Apache-2.0, open-core (`ee/`)         | Yes                    | Yes            | Yes                    | Yes            |
+| MemTrace         | MIT                                   | Yes                    | Yes            | Yes                    | Yes            |
 
 - [Langfuse](https://github.com/langfuse/langfuse) - Self-hostable tracing, prompt management, datasets, and evals; ingests OTel as well as its own SDKs; open-core, MIT outside the `ee/` directories.
 - [Arize Phoenix](https://github.com/Arize-ai/phoenix) - Trace viewer and eval workbench that runs locally in a notebook or as a server; source-available under the Elastic License 2.0.
@@ -108,6 +109,7 @@ Last verified 2026-11-16 from each project's docs or repository; the source for 
 - [Agnost AI](https://docs.agnost.ai/online-evals) - Hosted platform that has an LLM judge each finished agent conversation against plain-English rules, labels user intent, and sends Slack or email alerts that can open a fix pull request; ingests OpenTelemetry, the Python and TypeScript conversation SDKs are MIT, the backend is hosted and closed source.
 - [traceroot](https://github.com/traceroot-ai/traceroot) - Self-hostable platform that stores agent traces from OpenTelemetry or its own SDKs, has an LLM judge check finished traces against plain-English detectors, and records dataset eval runs with code and LLM scorers; open-core, Apache-2.0 outside the `ee/` directories.
 - [NeoMundi Python SDK](https://github.com/neomundi-io/neomundi-python-sdk) - Python SDK that verifies the payload hash and signature of an issued LLM measurement record through the hosted NeoMundi backend; the SDK is Apache-2.0, the backend is hosted and metered.
+- [MemTrace](https://github.com/martia-es/memtrace) - Self-hosted OpenTelemetry tracing for AI agents that masks PII at ingestion and scopes access by organization and experiment with RBAC.
 
 ## Trace backends
 
@@ -125,11 +127,13 @@ Telemetry, usage, and cost analysis for CLI coding agents such as Claude Code, C
 - [Claude Code monitoring](https://code.claude.com/docs/en/monitoring-usage) - Claude Code's built-in OpenTelemetry export, turned on with `CLAUDE_CODE_ENABLE_TELEMETRY=1` and an OTLP exporter setting, which sends session, token, and estimated-cost metrics and prompt, API-request, and tool-result events to any OTLP endpoint, plus per-prompt traces when the beta `CLAUDE_CODE_ENHANCED_TELEMETRY_BETA=1` is also set, with prompt and tool content redacted unless you opt in; Claude Code itself is proprietary.
 - [AI Observer](https://github.com/tobilg/ai-observer) - Single-binary OTLP receiver with a DuckDB store and web dashboard for Claude Code, Codex CLI, Gemini CLI, Copilot, and OpenCode telemetry, which can also import past session files and price their token use; MIT.
 - [AgentsView](https://github.com/kenn-io/agentsview) - Local-first session search, analytics, and token-use statistics for the Claude Code, Codex, and other coding-agent session archives on your machine; it analyses the agents you use, not apps you build.
+- [ccdeck](https://github.com/BarganConstantin/ccdeck) - AGPL-3.0 application with a CLI that lists local Claude Code and Codex session states and generates Markdown reports of token usage and estimated cost.
 - [ccusage](https://github.com/ccusage/ccusage) - CLI that reads the local session logs of Claude Code, Codex, OpenCode, and other coding-agent CLIs and reports token use and estimated cost by day, week, month, or session, and for Claude Code by 5-hour billing block; MIT.
 - [Skill Observatory](https://github.com/sunxiuguo/skill-observatory) - Records observed skill-file reads from supported, explicitly selected local Codex sessions.
 - [Verovo](https://github.com/roy-tong/Verovo) - Local CLI, formerly AgentMeasure, whose `check` command reads Codex and Claude Code session logs and reports duplicate records, retry chains, and repeated tool failures, marking what the logs cannot decide as UNPROVABLE; most of its other commands audit AI vendor bills against usage records; MIT.
 - [ranwhat](https://github.com/MatijaMiki/ranwhat) - CLI that reads the session history that Claude Code and 29 other coding agents keep on your machine and reports, after the fact, the risky actions they ran (credential file reads, destructive Git commands and deletes, package publishing) and the secrets left in the transcripts; MIT, with an optional paid hosted plan for syncing findings across machines.
 - [TRACES.md](https://github.com/MaxonT/TRACES.md) - Plain-text, append-only task trace format that an agent writes one line per tool call into, plus a standard-library `traces` CLI that runs a command and records its real exit code, rejects a trace that marks a failed step as ok, and reports failure rates per tool and per command; MIT.
+- [cc-otel-sink](https://github.com/Marcello00921/cc-otel-sink) - Standard-library Python OTLP/HTTP-JSON receiver on 127.0.0.1 that appends the metrics and log events Claude Code exports to one JSONL file per day and signal, starts itself detached from a `SessionStart` hook, and adds up cost and tokens per session from the `api_request` events; it does not decode protobuf; MIT.
 
 ## Evaluation and testing
 
@@ -152,7 +156,6 @@ Telemetry, usage, and cost analysis for CLI coding agents such as Claude Code, C
 - [Agent-Causality](https://github.com/Psionic-labs/Agent-Causality) - Records LangGraph and OpenCode agent runs as event graphs with declared causal parents, so a failing event can be sliced to the earlier events it structurally depends on and agent state rebuilt at any event with a SHA-256 state hash, and decisions recorded through its Python SDK can be replayed with changed inputs to test which ones flip the outcome; AGPL-3.0.
 - [Traigent](https://github.com/Traigent/Traigent) - Python SDK that runs model and parameter configurations of an agent on your eval dataset and reports accuracy, and cost where it can be measured, for each configuration; AGPL-3.0 or a separate commercial license (dual-licensed).
 - [punchtape](https://github.com/neurophant/punchtape) - Runs the declared checks against a coding agent's work itself and records a checksummed finish in a local task journal only when all of them pass.
-- [agent-runtime-integrity-bench](https://github.com/tonydzi/agent-runtime-integrity-bench) - Breaks the four session-memory backends of the openai-agents SDK on purpose (redelivered batches, 200 concurrent appends, close and write-after-close races) and reports pass or fail per check as dated JSON, offline and without an API key; MIT.
 - [agent-inspect](https://github.com/rajudandigam/agent-inspect) - Checks tool use in recorded TypeScript agent runs and reports failures to CI.
 - [agentest](https://github.com/srpadmanabhuni/agentest) - Offline, deterministic checks of recorded OpenTelemetry agent traces in pytest and CI, covering tool calls, approvals and reply claims, with no LLM judge.
 

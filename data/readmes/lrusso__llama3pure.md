@@ -11,8 +11,7 @@ Three inference engines for Llama 3: pure C for desktop systems, pure JavaScript
 - [Running the engine (macOS / Linux / Windows)](#running-the-engine-macos--linux--windows)
 - [Running in Node.js](#running-in-nodejs)
 - [Running in Web Environments](#running-in-web-environments)
-- [Suggested Models and Engines](#suggested-models-and-engines)
-- [Tested Models](#tested-models)
+- [Tested Models and Engines](#tested-models-and-engines)
 - [Special Keys](#special-keys)
 - [Author's Notes](#authors-notes)
 - [Credits](#based-on-the-work-of)
@@ -53,14 +52,16 @@ llama3pure.exe -model Llama3.gguf -chathistory chat.txt
 | -context_size  |    No    | Context window size (capped by the model's own limit).                                                  |          Model's max.          |
 | -temperature   |    No    | Sampling temperature. Higher values produce more varied output.                                         |              0.9               |
 | -top_p         |    No    | Nucleus sampling threshold. Only tokens whose cumulative probability reaches this value are considered. |              0.9               |
-| -top_k         |    No    | Top-K sampling. Only the K most probable tokens are considered at each step.                            |               40               |
+| -top_k         |    No    | Top-K sampling. Only the K most probable tokens are considered at each step. 0 or less: the default.    |               40               |
 | -debug         |    No    | Show detailed model loading and performance logs (including tok/s).                                     |            disabled            |
 
-Sample chat history in [tests.txt](https://github.com/lrusso/llama3pure/blob/main/tests.txt). A message with `"type": "system"` sets the system prompt, taking precedence over `-system_prompt`.
+Sample chat history in [tests.txt](https://github.com/lrusso/llama3pure/blob/main/tests.txt). A message with `"type": "system"` sets the system prompt, taking precedence over `-system_prompt`. The spaces and line breaks around the user and model messages are removed before they are sent to the model.
 
 When the prompt doesn't fit in the context (or in `-max_tokens`), nothing is generated and the engine prints `Context length exceeded: the prompt has N tokens and the limit is M.`
 
 ## Running in Node.js
+
+Both engines run Q8_0 models only.
 
 - Step 1: Load a model
 
@@ -104,14 +105,14 @@ llama3pure({
 | Parameter    |    Type     | Required | Description                                                                                             |         Default Value          |
 | :----------- | :---------: | :------: | :------------------------------------------------------------------------------------------------------ | :----------------------------: |
 | type         |   string    |   Yes    | Must be `load`                                                                                          |               -                |
-| model        | ArrayBuffer |   Yes    | The GGUF model file contents.                                                                           |               -                |
+| model        | ArrayBuffer |   Yes    | The GGUF model file contents (Q8_0).                                                                    |               -                |
 | cbRender     |  function   |    No    | Callback invoked with each generated token as a string.                                                 |               -                |
 | systemPrompt |   string    |    No    | System prompt prepended to every conversation.                                                          | `You are a helpful assistant.` |
 | maxTokens    |   number    |    No    | Maximum number of tokens of a conversation, counting the prompt and the response.                       |       -1 (context size)        |
 | contextSize  |   number    |    No    | Context window size (capped by the model's own limit).                                                  |          Model's max.          |
 | temperature  |   number    |    No    | Sampling temperature. Higher values produce more varied output.                                         |              0.9               |
 | topP         |   number    |    No    | Nucleus sampling threshold. Only tokens whose cumulative probability reaches this value are considered. |              0.9               |
-| topK         |   number    |    No    | Top-K sampling. Only the K most probable tokens are considered at each step.                            |               40               |
+| topK         |   number    |    No    | Top-K sampling. Only the K most probable tokens are considered at each step. 0 or less: the default.    |               40               |
 
 - Step 2: Generate a response
 
@@ -133,10 +134,10 @@ llama3pure({
 })
 ```
 
-| Parameter   |  Type  | Required | Description                                             |
-| :---------- | :----: | :------: | :------------------------------------------------------ |
-| type        | string |   Yes    | Must be `generate`.                                     |
-| chatHistory | array  |   Yes    | Array of message objects representing the conversation. |
+| Parameter   |  Type  | Required | Description                                                                                                                        |
+| :---------- | :----: | :------: | :--------------------------------------------------------------------------------------------------------------------------------- |
+| type        | string |   Yes    | Must be `generate`.                                                                                                                |
+| chatHistory | array  |   Yes    | Array of message objects representing the conversation. The spaces and line breaks around the user and model messages are removed. |
 
 When the prompt doesn't fit in the context (or in `maxTokens`), nothing is generated and `cbRender` isn't called.
 
@@ -146,42 +147,33 @@ Full example in [llama3pure-nodejs-demo.js](https://github.com/lrusso/llama3pure
 
 - Step 1: Load a model
 
-Create the Worker as a module, read the GGUF file as an ArrayBuffer and send it to the worker with type: "load". The ArrayBuffer is transferred (not copied) for performance.
+Create the Worker as a module and send it the GGUF file (Q8_0) with type: "load". The Worker reads the file in pieces, so it is never whole in RAM when the model runs in the GPU.
 
 ```javascript
 const worker = new Worker("llama3pure-js-engine.js", { type: "module" })
-const reader = new FileReader()
 
-reader.onload = (event) => {
-  const arrayBuffer = event.target.result
-  worker.postMessage(
-    {
-      type: "load",
-      model: arrayBuffer,
-      systemPrompt: "You are a helpful assistant.",
-      maxTokens: 256,
-      contextSize: 2048,
-      temperature: 0.9,
-      topP: 0.9,
-      topK: 40,
-    },
-    [arrayBuffer]
-  )
-}
-
-reader.readAsArrayBuffer(file)
+worker.postMessage({
+  type: "load",
+  file: file, // the File chosen in an <input type="file">
+  systemPrompt: "You are a helpful assistant.",
+  maxTokens: 256,
+  contextSize: 2048,
+  temperature: 0.9,
+  topP: 0.9,
+  topK: 40,
+})
 ```
 
-| Parameter    |    Type     | Required | Description                                                                                             |         Default Value          |
-| :----------- | :---------: | :------: | :------------------------------------------------------------------------------------------------------ | :----------------------------: |
-| type         |   string    |   Yes    | Must be `load`                                                                                          |               -                |
-| model        | ArrayBuffer |   Yes    | The GGUF model file contents.                                                                           |               -                |
-| systemPrompt |   string    |    No    | System prompt prepended to every conversation.                                                          | `You are a helpful assistant.` |
-| maxTokens    |   number    |    No    | Maximum number of tokens of a conversation, counting the prompt and the response.                       |       -1 (context size)        |
-| contextSize  |   number    |    No    | Context window size (capped by the model's own limit).                                                  |          Model's max.          |
-| temperature  |   number    |    No    | Sampling temperature. Higher values produce more varied output.                                         |              0.9               |
-| topP         |   number    |    No    | Nucleus sampling threshold. Only tokens whose cumulative probability reaches this value are considered. |              0.9               |
-| topK         |   number    |    No    | Top-K sampling. Only the K most probable tokens are considered at each step.                            |               40               |
+| Parameter    |  Type  | Required | Description                                                                                             |         Default Value          |
+| :----------- | :----: | :------: | :------------------------------------------------------------------------------------------------------ | :----------------------------: |
+| type         | string |   Yes    | Must be `load`                                                                                          |               -                |
+| file         |  File  |   Yes    | The GGUF model file. `model`, an ArrayBuffer with its contents, can be sent instead.                    |               -                |
+| systemPrompt | string |    No    | System prompt prepended to every conversation.                                                          | `You are a helpful assistant.` |
+| maxTokens    | number |    No    | Maximum number of tokens of a conversation, counting the prompt and the response.                       |       -1 (context size)        |
+| contextSize  | number |    No    | Context window size (capped by the model's own limit).                                                  |          Model's max.          |
+| temperature  | number |    No    | Sampling temperature. Higher values produce more varied output.                                         |              0.9               |
+| topP         | number |    No    | Nucleus sampling threshold. Only tokens whose cumulative probability reaches this value are considered. |              0.9               |
+| topK         | number |    No    | Top-K sampling. Only the K most probable tokens are considered at each step. 0 or less: the default.    |               40               |
 
 - Step 2: Generate a response
 
@@ -201,10 +193,10 @@ worker.postMessage({
 })
 ```
 
-| Parameter   |  Type  | Required | Description                                             |
-| :---------- | :----: | :------: | :------------------------------------------------------ |
-| type        | string |   Yes    | Must be `generate`.                                     |
-| chatHistory | array  |   Yes    | Array of message objects representing the conversation. |
+| Parameter   |  Type  | Required | Description                                                                                                                        |
+| :---------- | :----: | :------: | :--------------------------------------------------------------------------------------------------------------------------------- |
+| type        | string |   Yes    | Must be `generate`.                                                                                                                |
+| chatHistory | array  |   Yes    | Array of message objects representing the conversation. The spaces and line breaks around the user and model messages are removed. |
 
 - Step 3: Receiving messages from the Worker
 
@@ -218,6 +210,11 @@ worker.onmessage = function (e) {
 
     case "loaded":
       // Fired once the model is fully loaded and ready
+      break
+
+    case "error":
+      // Fired when the model can't be loaded
+      console.log(data.error)
       break
 
     case "token":
@@ -237,10 +234,13 @@ worker.onmessage = function (e) {
 | :------- | :-------------: | :--------------------------------------------------------------------------------------- |
 | progress |        -        | Emitted during model loading to indicate progress.                                       |
 | loaded   |        -        | Emitted once when the model has been fully loaded and is ready for inference.            |
+| error    | error (string)  | Emitted when the load fails: `read` (the file or the download) or `model` (not usable).  |
 | token    | token (string)  | Emitted for each token as it is generated, enabling real-time streaming of the response. |
 | complete | output (string) | Emitted when generation finishes. Contains the full generated text.                      |
 
 When the prompt doesn't fit in the context (or in `maxTokens`), nothing is generated: `complete` is emitted with `output` set to `null`, together with `promptTokens` (tokens of the prompt) and `tokenLimit` (the limit that was exceeded).
+
+If the Worker is created from a `data:` URL, Safari doesn't let it read files. In that case, or to load a model while it is being downloaded, send `isRemote: true` and `size` (the bytes of the file) instead of `file`. The Worker asks for every piece with `{ type: "read", at, length }`, and the page answers with `{ type: "piece", buffer }`, where `buffer` is the ArrayBuffer of those bytes, or `null` if they couldn't be read.
 
 Try the Web engine [here](https://lrusso.github.io/llama3pure/llama3pure-web-demo.htm).
 
@@ -248,7 +248,7 @@ A standalone version is available [here](https://lrusso.github.io/llama3pure/lla
 
 In both versions, the gear icon opens the settings: the theme (automatic, light or dark) and the context size, which can be chosen until a model is loaded.
 
-## Suggested Models and Engines
+## Tested Models and Engines
 
 | MODEL                                                                                                                                                     |  C  | NODE.JS | WEB |
 | :-------------------------------------------------------------------------------------------------------------------------------------------------------- | :-: | :-----: | :-: |
@@ -256,51 +256,6 @@ In both versions, the gear icon opens the settings: the theme (automatic, light 
 | [Llama-3.2-1B-Instruct-Q8_0.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q8_0.gguf?download=true) | ✅  |   ✅    | ✅  |
 | [Llama-3.2-3B-Instruct-Q8_0.gguf](https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf?download=true) | ✅  |   ✅    | ❌  |
 | [Gemma-3-4b-it-Q8_0.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q8_0.gguf?download=true)                           | ✅  |   ✅    | ❌  |
-
-## Tested Models
-
-| MODEL                                                                                                                                                             |  C  | NODE.JS | WEB |
-| :---------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-: | :-----: | :-: |
-| [Gemma-3-270M-it-Q2_K_L.gguf](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q2_K_L.gguf?download=true)                         | ✅  |   ✅    | ✅  |
-| [Gemma-3-270M-it-Q3_K_M.gguf](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q3_K_M.gguf?download=true)                         | ✅  |   ✅    | ✅  |
-| [Gemma-3-270M-it-Q4_K_M.gguf](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q4_K_M.gguf?download=true)                         | ✅  |   ✅    | ✅  |
-| [Gemma-3-270M-it-Q5_K_M.gguf](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q5_K_M.gguf?download=true)                         | ✅  |   ✅    | ✅  |
-| [Gemma-3-270M-it-Q6_K.gguf](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q6_K.gguf?download=true)                             | ✅  |   ✅    | ✅  |
-| [Gemma-3-270M-it-Q8_0.gguf](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-Q8_0.gguf?download=true)                             | ✅  |   ✅    | ✅  |
-| [Gemma-3-270M-it-F16.gguf](https://huggingface.co/unsloth/gemma-3-270m-it-GGUF/resolve/main/gemma-3-270m-it-F16.gguf?download=true)                               | ✅  |   ✅    | ✅  |
-| [Gemma-3-1B-it-Q2_K_L.gguf](https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q2_K_L.gguf?download=true)                               | ✅  |   ✅    | ✅  |
-| [Gemma-3-1B-it-Q3_K_M.gguf](https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q3_K_M.gguf?download=true)                               | ✅  |   ✅    | ✅  |
-| [Gemma-3-1B-it-Q4_K_M.gguf](https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf?download=true)                               | ✅  |   ✅    | ✅  |
-| [Gemma-3-1B-it-Q5_K_M.gguf](https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q5_K_M.gguf?download=true)                               | ✅  |   ✅    | ✅  |
-| [Gemma-3-1B-it-Q6_K.gguf](https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q6_K.gguf?download=true)                                   | ✅  |   ✅    | ✅  |
-| [Gemma-3-1B-it-Q8_0.gguf](https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q8_0.gguf?download=true)                                   | ✅  |   ✅    | ✅  |
-| [Gemma-3-1B-it-BF16.gguf](https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-BF16.gguf?download=true)                                   | ✅  |   ✅    | ✅  |
-| [Llama-3.2-1B-Instruct-Q3_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q3_K_L.gguf?download=true)     | ✅  |   ✅    | ✅  |
-| [Llama-3.2-1B-Instruct-Q4_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_L.gguf?download=true)     | ✅  |   ✅    | ✅  |
-| [Llama-3.2-1B-Instruct-Q5_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q5_K_L.gguf?download=true)     | ✅  |   ✅    | ✅  |
-| [Llama-3.2-1B-Instruct-Q6_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q6_K_L.gguf?download=true)     | ✅  |   ✅    | ✅  |
-| [Llama-3.2-1B-Instruct-Q8_0.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q8_0.gguf?download=true)         | ✅  |   ✅    | ✅  |
-| [Llama-3.2-1B-Instruct-f16.gguf](https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-f16.gguf?download=true)           | ✅  |   ✅    | ❌  |
-| [Llama-3.2-3B-Instruct-Q3_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q3_K_L.gguf?download=true)     | ✅  |   ✅    | ❌  |
-| [Llama-3.2-3B-Instruct-Q4_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_L.gguf?download=true)     | ✅  |   ✅    | ❌  |
-| [Llama-3.2-3B-Instruct-Q5_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q5_K_L.gguf?download=true)     | ✅  |   ✅    | ❌  |
-| [Llama-3.2-3B-Instruct-Q6_K_L.gguf](https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q6_K_L.gguf?download=true)     | ✅  |   ✅    | ❌  |
-| [Llama-3.2-3B-Instruct-Q8_0.gguf](https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q8_0.gguf?download=true)         | ✅  |   ✅    | ❌  |
-| [Llama-3.2-3B-Instruct-f16.gguf](https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-f16.gguf?download=true)           | ✅  |   ✅    | ❌  |
-| [Gemma-3-4b-it-Q2_K_L.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q2_K_L.gguf?download=true)                               | ✅  |   ✅    | ❌  |
-| [Gemma-3-4b-it-Q3_K_M.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q3_K_M.gguf?download=true)                               | ✅  |   ✅    | ❌  |
-| [Gemma-3-4b-it-Q4_K_M.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf?download=true)                               | ✅  |   ✅    | ❌  |
-| [Gemma-3-4b-it-Q5_K_M.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q5_K_M.gguf?download=true)                               | ✅  |   ✅    | ❌  |
-| [Gemma-3-4b-it-Q6_K.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q6_K.gguf?download=true)                                   | ✅  |   ✅    | ❌  |
-| [Gemma-3-4b-it-Q8_0.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q8_0.gguf?download=true)                                   | ✅  |   ✅    | ❌  |
-| [Gemma-3-4b-it-BF16.gguf](https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-BF16.gguf?download=true)                                   | ✅  |   ✅    | ❌  |
-| [Llama-3-8B-Instruct-Q2_K.gguf](https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q2_K.gguf?download=true)     | ✅  |   ✅    | ❌  |
-| [Llama-3-8B-Instruct-Q3_K_M.gguf](https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q3_K_M.gguf?download=true) | ✅  |   ✅    | ❌  |
-| [Llama-3-8B-Instruct-Q4_K_M.gguf](https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf?download=true) | ✅  |   ✅    | ❌  |
-| [Llama-3-8B-Instruct-Q5_K_M.gguf](https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q5_K_M.gguf?download=true) | ✅  |   ✅    | ❌  |
-| [Llama-3-8B-Instruct-Q6_K.gguf](https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q6_K.gguf?download=true)     | ✅  |   ✅    | ❌  |
-| [Llama-3-8B-Instruct-Q8_0.gguf](https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q8_0.gguf?download=true)     | ✅  |   ✅    | ❌  |
-| [Llama-3-8B-Instruct-fp16.gguf](https://huggingface.co/bartowski/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-fp16.gguf?download=true)     | ✅  |   ✅    | ❌  |
 
 ## Special keys
 
@@ -315,9 +270,11 @@ In both versions, the gear icon opens the settings: the theme (automatic, light 
 
 ## Author's Notes
 
-- Using quantizations below Q4 is generally discouraged because the loss in logic and coherence makes them nearly unusable for most tasks.
+- The C engine gives back to the system the memory that it will not read again while it replies. The saving grows with the length of the conversation in Gemma models: with a prompt of about 1,700 tokens, the memory used by the engine, apart from the model file, peaks at about 20 MB instead of 39 MB. On Windows most of it is kept until the end.
 
-- Due to universal browser memory constraints regarding ArrayBuffer size limits, the Web engine can only read GGUF files up to 2 GB.
+- In Web environments, the whole model runs in the GPU with WebGL 2, or with WebGL 1 when WebGL 2 isn't available. Without both of them, and in Node.js, everything runs in JavaScript. In Chrome, on an Apple M4 Pro, Gemma 3 1B takes about 13 ms per token with WebGL 2 and 15 ms with WebGL 1, instead of 260 ms in JavaScript. While it replies it uses about 170 MB more of RAM with WebGL 2 than in JavaScript, and about 260 MB more with WebGL 1; most of it is released a few seconds later.
+
+- The Web engine reads the GGUF file in pieces, so files of more than 2 GB can be opened when the graphics card has enough memory for the model. Without WebGL, the whole file has to fit in one ArrayBuffer, whose size limit depends on the browser. A download of 2 GB or more also needs a server that accepts range requests.
 
 - There isn't a Python engine because a ported and pure version would be very slow. Using NumPy wouldn't make sense because it uses C under the hood, and for that, there is already a C engine.
 

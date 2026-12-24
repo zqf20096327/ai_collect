@@ -16,7 +16,7 @@ projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 1524 tests in the workspace (1522 passing locally; the 2
+**Current status:** 1584 tests in the workspace (1582 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -206,7 +206,13 @@ cargo run -p va-desktop -- --overlay-demo
 ```
 
 `init` and `run --auto-combo` auto-seed `.ai/model_combo.txt` when it is absent.
-The file is gitignored because it is machine-local configuration.
+The file is gitignored because it is machine-local configuration. A stated
+combo or `.ai/model_knowledge.json` table that cannot bind where it sits
+(at the workspace root, or under a hyphen, case-variant, or backup name
+inside `.ai/`) refuses or fails its doctor check naming the stated file,
+instead of reading as absent beside stated models; the seeded
+`model_combo.example.txt` states an example and stays the absent-combo
+fallback.
 
 ### Liquid Glass surface (default)
 
@@ -239,7 +245,9 @@ visual verdict lands.
 bundle (`.va-sync.jsonl`) carrying your conversations, run metadata, and a
 workspace manifest (paths, sizes, SHA-256 hashes — no file contents unless
 you pass `--include-contents`; secret-denied paths like `.env` are never
-included and are named in the export report). Move the file to another
+included and are named in the export report). The export destination
+refuses inside `.ai/` or at a secret path, and a previous bundle at the
+destination is kept out of its own manifest. Move the file to another
 device by any channel and `sync import <file>` merges it append-only:
 new conversations and runs are added, existing ones gain only what they
 lack, conflicts are stated and the local copy always wins, and importing
@@ -416,7 +424,7 @@ built on the same native GPUI stack. Its six zones are:
 - a flexible editor with tabs, an 8-character block-hash gutter, Code and Diff
   views, and an inline patch preview;
 - a 180px bottom drawer for pinned compiler Problems, Verify Output, and the
-  Harness² c1..c8 overlays;
+  Harness² six-surface overlays;
 - a 390px assistant panel with collapsible Observe / Think / Patch / Verify /
   Judge rows and an interactive composer;
 - a 24px status bar for mode, language lens, `.ai` lock, branch, DAG spend and
@@ -453,12 +461,12 @@ Chat / Architect remains a hard read-only boundary.
 | `reset` | Reset volatile `.ai/` state to pristine template defaults |
 | `up` | Ensure Vibe Router + Vibe Local readiness, report authentication status, and discover LAN workers |
 | `repomap` | Print the token-budgeted, hash-anchored repository symbol map |
-| `graph` | Dependency graph: import/call edges, cycles, dead-code candidates, symbol path, `export-diagram` architecture spec from the workspace manifests (ADR-201, drift-guarded) |
+| `graph` | Dependency graph: import/call edges, cycles, dead-code candidates, symbol path, `export-diagram` architecture spec from the workspace manifests (ADR-201, drift-guarded); `--resolved` serves cached rust-analyzer edges only when every cached edge coheres with the current scan, else it recomputes or falls back to text edges (ADR-389) |
 | `sync export\|import\|inspect` | Local-first sync bundle (beta): conversations, run metadata, workspace manifest in one checksummed file |
 | `diagnose` | Run compiler checks and pinpoint errors to block hashes |
 | `run` | Run the harness execution loop |
 | `prompt <text>` | Run one task in a chosen mode and print the result |
-| `chat` | Interactive read-only architect chat (beta); `chat list\|show\|handoff` inspect persisted conversations |
+| `chat` | Interactive read-only architect chat (beta); `chat list\|show\|handoff` inspect persisted conversations; a conversation file that cannot bind where it sits is stated, never dropped |
 | `tui` / `top` | Launch the terminal dashboard with mode, language, and model selectors |
 | `profile` | Display detected hardware capabilities and storage strategy |
 | `session` | Inspect or mutate the transactional session DAG |
@@ -466,7 +474,7 @@ Chat / Architect remains a hard read-only boundary.
 | `agent` | Agent-facing surface: per-role model map, Router model discovery, structured runs (all with `--json`) |
 | `patch` | Apply a hash-anchored patch by block hash |
 | `blocks` | List block hashes in a file |
-| `harness inspect` | Show the c1..c8 surfaces, per-task overlays, and EXPERIENCE.md lessons |
+| `harness inspect` | Show the six harness surfaces, per-task overlays, and EXPERIENCE.md lessons; an overlay or experience file that cannot bind (wrong name, suffix, or folder) refuses instead of reporting pristine or zero lessons |
 | `computer-use policy` | Print the default Computer Use safety policy (dry-run core) |
 | `computer-use dry-run <plan.json>` | Validate and simulate a Computer Use action batch against the safety policy without touching the OS |
 
@@ -539,8 +547,8 @@ live in `.ai/EXPERIENCE.md`; the trajectory DAG lives in `.ai/session.jsonl`.
 | `judge` | Deterministic gate: slop comments, placeholders, unsafe primitives in production, import-only churn, excessive churn, trailing whitespace, plus language and mode guardrails. One targeted retry, then abort |
 | `sandbox` | Confined command execution with wall-clock timeouts, directory confinement, and bounded output |
 | `tournament` | Multi-branch speculative runner scoring candidates by warnings and line churn, merging the winner into the DAG |
-| `experience` | Harness^2 c1..c8 surfaces with strict reset-to-base, contrastive recovery, and durable `.ai/EXPERIENCE.md` lessons |
-| `components` | The eight modular harness surfaces (`c1..c8`) loaded from `va-core::prompts`, with per-task overlays in `.ai/harness_overlays/<task_id>/` and strict reset-to-base isolation |
+| `experience` | Harness^2 six surfaces with strict reset-to-base, contrastive recovery, and durable `.ai/EXPERIENCE.md` lessons |
+| `components` | The six modular harness surfaces (`c1`..`c5`, `c7`) loaded from `va-core::prompts`, with per-task overlays in `.ai/harness_overlays/<task_id>/` and strict reset-to-base isolation |
 | `recursive` | `Propose -> Probe -> Compose` contrastive loop: zero-overhead fast path, failure/opt-in probing, two-branch DAG fork, and evidence-scored merge |
 | `live_planner` | Real `POST /v1/chat/completions` Boss -> Code -> Verify -> Debug -> Judge loop with Vibe-Link headers and telemetry |
 | `computer_use` | Computer Use action protocol + fail-closed safety policy core: coordinate validation, per-app approval, allowlists, credential/payment takeover, budgets + kill-switch, `DesktopDriver`/`DryRunDriver`, post-action screenshot verification, JSONL audit log (dry-run only, no OS input injection) |
@@ -783,7 +791,10 @@ Put the strongest model on Boss, a coder on Code, a cheap model on Chat:
 
 Set it from the CLI (`roles-set` round-trips through the strict parser, so
 the file on disk is valid by construction) or write the file by hand —
-an invalid file refuses every run, fail-closed:
+an invalid file refuses every run, fail-closed, and so does a stated map
+that cannot bind where it sits (at the workspace root, or under a hyphen,
+case-variant, or backup name inside `.ai/`), instead of doctor certifying
+defaults beside stated models:
 
 ```bash
 vibe-assembly-agent roles-set --role boss --model gpt-5 --effort high
@@ -863,15 +874,17 @@ vibe-assembly-agent recommend code --json    # ranked per-role recommendations, 
 read-only ask; `code` / `web` / `debug` run the full Boss → Code → Verify →
 Debug → Judge loop with the role map applied. Every run gets a stable id and
 streams JSONL events as it works (`--stream-jsonl`); the record, event log,
-and checkpoint live under `.ai/agent_runs/<id>/`, so a run that died
-mid-flight resumes from its last checkpoint instead of restarting:
+checkpoint, and cancel marker live directly in `.ai/agent_runs/` as
+`<id>.json`, `<id>.events.jsonl`, `<id>.session.jsonl`, and `<id>.cancel`
+(a stated run file in any other shape is named as misplaced, never dropped),
+so a run that died mid-flight resumes from its last checkpoint instead of restarting:
 
 ```bash
 vibe-assembly-agent run --task "Add a health endpoint." --mode code --stream-jsonl --json
 vibe-assembly-agent run --file task.md --mode chat --offline-mock --json
 vibe-assembly-agent runs                       # list known runs (+ locked_by: the run holding the workspace lock, if any)
 vibe-assembly-agent status run-9f2c41ab77     # state, step, cost, elapsed, models
-vibe-assembly-agent logs run-9f2c41ab77        # the run's event log
+vibe-assembly-agent logs run-9f2c41ab77        # the run's event log (--json states malformed_lines_skipped when the log held malformed lines)
 vibe-assembly-agent resume run-9f2c41ab77      # continue an interrupted/cancelled/failed run
 vibe-assembly-agent cancel run-9f2c41ab77      # stop a running run
 vibe-assembly-agent runs summary run-9f2c41ab77  # compact digest: what happened, what failed, what is left open
@@ -993,7 +1006,16 @@ invented). `runs summary <id>` returns it for the next run to read.
 
 **Doctor.** `vibe-assembly-agent doctor --json` pre-flights the workspace
 with these checks, by exact `name`: `workspace_initialised`,
-`role_map_valid`, `caps_set`, `depth_sane`, `gate_scope` (which
+`role_map_valid`, `model_combo_valid`, `model_knowledge_valid`
+(the stated offline model files judged by their strict loaders;
+absent passes, a stated file that cannot bind fails),
+`stated_run_environment` (only when a stated VIBE_ASSEMBLY_PROFILE or
+VIBE_ASSEMBLY_EDIT_FORMAT cannot bind, which fails),
+`stated_prompt_registries` (only when a stated `.ai/rules/*.md` rule or
+`.ai/recipes/*.md` recipe cannot bind where it sits or does not parse,
+which fails naming the stated file; both doctors and up judge it),
+`caps_set`,
+`depth_sane`, `gate_scope` (which
 workspace members the canonical gate covers), `gate_toolchain` (the
 gate tools resolve on the gate child's PATH and answer their version
 probe), `router_reachable`, `router_assignment` (assigned
@@ -1014,7 +1036,7 @@ produces them:
 | --- | --- |
 | run result, `runs` rows, `status`, run summary | `resume`, `resume_with_different_model`, `fix_task_then_resume`, `raise_budget_then_resume`, `inspect`, `none_complete` |
 | `doctor` | `init_workspace`, `fix_doctor_check`, `fix_doctor_probe`, `doctor_probe`, `run_task` |
-| `up` | `none_live`, `fix_router_endpoint`, `accept_local_or_start_router`, `start_router_or_offline_mock` |
+| `up` | `none_live`, `fix_router_endpoint`, `fix_prompt_registries`, `fix_run_configuration`, `fix_local_configuration`, `accept_local_or_start_router`, `start_router_or_offline_mock` |
 | `runs` list | `run_task`, `list_runs`, `inspect_run` |
 | plan create/run/step/status/cancel | `run_plan`, `wait`, `submit_step`, `inspect`, `none` |
 | `init --json` | `doctor`, `inspect` |
@@ -1116,7 +1138,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
 `va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **1524 tests (1522 passing locally; 2 pre-existing sandbox
+Current workspace: **1584 tests (1582 passing locally; 2 pre-existing sandbox
 UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
 Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock

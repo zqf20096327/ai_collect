@@ -44,7 +44,7 @@
 
 ## I teach at Outcome School
 
-- [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning)
+- [AI Engineering and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning)
 
 ---
 
@@ -313,6 +313,7 @@ In this step, we will learn how to make LLMs faster and cheaper to run. A demo t
 - [What is Prefill-Decode Disaggregation in LLM Inference?](https://outcomeschool.com/blog/prefill-decode-disaggregation)
 - [How does Model Quantization work?](https://outcomeschool.com/blog/how-does-model-quantization-work)
 - [How does GGUF work?](https://outcomeschool.com/blog/how-does-gguf-work)
+- [Q4 vs Q5 vs Q8: Which Quantization Should You Use?](https://outcomeschool.com/blog/q4-vs-q5-vs-q8-quantization)
 - [How does llama.cpp run LLMs on everyday hardware?](https://outcomeschool.com/blog/how-does-llama-cpp-run-llms-on-everyday-hardware)
 - [How does Ollama work?](https://outcomeschool.com/blog/how-does-ollama-work)
 - [How does vLLM work?](https://outcomeschool.com/blog/how-does-vllm-work)
@@ -417,7 +418,7 @@ FDE interviews usually test three things:
 - **AI system design:** designing a RAG system, an agent, or a voice agent for a given customer problem, with trade-offs on quality, latency, cost, and security. Steps 5 to 13 and the [AI System Design](https://github.com/amitshekhariitbhu/ai-system-design) guide prepare us for this.
 - **Customer scenarios:** a vague business problem is given, and we must ask the right questions, define success, pick an approach, and explain it simply. Step 0 and Step 8 prepare us for this.
 
-Join the [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) program at Outcome School to learn all of these.
+Join the [AI Engineering and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) program at Outcome School to learn all of these.
 
 ### License
 

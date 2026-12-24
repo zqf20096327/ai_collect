@@ -1,61 +1,49 @@
 <p align="center">
-  <a href="https://bharinosha.github.io/ai-image/">
-    <img src="docs/assets/banner.svg" alt="AI Image" width="840">
-  </a>
+  <a href="https://bharinosha.github.io/vibe-trading/"><img src="docs/assets/banner.svg" alt="Vibe-Trading" width="100%"></a>
 </p>
 
-<a href="https://bharinosha.github.io/ai-image/">⬆️ Open the AI Image website</a>
+<p align="center"><a href="https://bharinosha.github.io/vibe-trading/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">AI Image</h1>
+<div align="center">
 
-<p align="center"><em>AI image toolkit: prompt builder, aspect-ratio presets and a prompt-quality checklist for AI image generators.</em></p>
+# Vibe-Trading
+
+**Your personal multi-role trading research desk**
+
+🔥 **The strongest vibe-trading** — 100% self-tested · always-latest releases + free beta channel
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/bharinosha/vibe-trading/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-vibe-trading-7c3aed?style=flat-square)](https://github.com/bharinosha/vibe-trading)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- Aspect ratio presets (1:1, 16:9, 4:5, 9:16)
-- Prompt structure linter
-- Export prompt packs
+Your personal multi-role trading research desk
+
+- Multi-role research desk: macro, fundamentals, quant, risk
+- Strategy backtests on your own data
+- Paper trading with live market data
+- Exports a structured daily research note
 
 ## Quick start
 
 ```bash
-git clone https://github.com/bharinosha/ai-image
-cd ai-image
-pip install -r requirements.txt
-python -m ai_image prompt --subject "product photo" --ratio 16:9
+git clone https://github.com/bharinosha/vibe-trading
+cd vibe-trading
+python -m vibe_trading plan --ticker AAPL
 ```
-
-## Sample output
-
-```text
-16:9 → 1344x768 | style: product photo | tokens: 42
-```
-
-## Ecosystem
-
-Top open-source projects in this space (bundled snapshot): taste-skill (131,000★), open-design (112,000★), PaddleOCR (94,000★), upscayl (54,000★), Deep-Live-Cam (99,000★)
 
 ## FAQ
 
-**What is an AI image prompt?** — The text description + params that guide an image model.
-**Do you call an image API?** — No — it builds prompts and presets only.
-**Is this investment advice?** — No. Educational use only.
+**What is vibe-trading?** — Your personal multi-role trading research desk
+**Is it self-hosted?** — Yes — it runs on your machine.
+**Is there a free beta?** — Yes — in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{ai_image,
-  title = {AI Image},
-  author = {bharinosha},
-  year = {2026},
-  url = {https://github.com/bharinosha/ai-image}
-}
-```
-
-Code: https://github.com/bharinosha/ai-image
-
-## Disclaimer
-
-Educational and informational use only.
+MIT

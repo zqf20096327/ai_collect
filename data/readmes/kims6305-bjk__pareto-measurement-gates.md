@@ -1,5 +1,7 @@
 # pareto-measurement-gates — 자기개선을 채택할지 판정하는 게이트와 그 계측 규율
 
+![pareto-measurement-gates](docs/images/cover.png)
+
 > **EN:** A gate that decides whether to adopt a self-improvement candidate by whether it Pareto-dominates the current system on chosen axes (e.g. misses × false alarms, or quality × cost), plus the measurement discipline behind it: pre-registration, instrument checks and absence proofs.
 
 [English](README.en.md) | **한국어** | [中文](README.zh-CN.md)
@@ -44,6 +46,15 @@ retrieval reranker·audit rule처럼 결과를 바꾸거나 비용을 더하는 
 | 프로브 3표 합의 (Phase 1) | 회수율 90% 유지, 검토부담 38.9%→35.2%, **자동 오탐 0** | 붙이지 않고 **걷어내서** 얻은 파레토 바깥이동 |
 
 ![A/B 실측 판정 차트](docs/ab_verdict_chart.png)
+
+## 한눈에 보는 동작
+
+<img src="docs/tour/tour.gif" alt="개선안을 넣을지 재서 정하기 — 지금 시스템과 후보를 같은 문제로 재고, 정말 나아질 때만 채택한다" width="960">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/tour/map-dark.png">
+  <img src="docs/tour/map-light.png" alt="개선안을 넣을지 재서 정하기 — 지금 시스템과 후보를 같은 문제로 재고, 정말 나아질 때만 채택한다">
+</picture>
 
 ## 3분 요약 (목차)
 

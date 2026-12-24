@@ -1,61 +1,49 @@
 <p align="center">
-  <a href="https://binkljinokef.github.io/claude-code/">
-    <img src="docs/assets/banner.svg" alt="Claude Code" width="840">
-  </a>
+  <a href="https://binkljinokef.github.io/twenty/"><img src="docs/assets/banner.svg" alt="Twenty" width="100%"></a>
 </p>
 
-<a href="https://binkljinokef.github.io/claude-code/">⬆️ Open the Claude Code website</a>
+<p align="center"><a href="https://binkljinokef.github.io/twenty/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">Claude Code</h1>
+<div align="center">
 
-<p align="center"><em>Claude Code toolkit: build CLAUDE.md files, audit skills and generate hook configs from one CLI.</em></p>
+# Twenty
+
+**The open CRM designed for AI**
+
+🔥 **The strongest twenty** — 100% self-tested · always-latest releases + free beta channel
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/binkljinokef/twenty/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-twenty-7c3aed?style=flat-square)](https://github.com/binkljinokef/twenty)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- CLAUDE.md generator
-- Skill audit with checklist
-- Hooks config export
+The open CRM designed for AI
+
+- Contacts, companies, deals and pipelines
+- Custom fields and views without code
+- REST + GraphQL APIs, webhooks, workflows
+- Self-hosted with Docker; also hosted cloud
 
 ## Quick start
 
 ```bash
-git clone https://github.com/binkljinokef/claude-code
-cd claude-code
-pip install -r requirements.txt
-python -m claude_code scan
+git clone https://github.com/binkljinokef/twenty
+cd twenty
+python -m twenty serve --port 3000
 ```
-
-## Sample output
-
-```text
-ECC 94 | karpathy-skills 90 | ponytail 86 | orca 82 | graphify 78
-```
-
-## Ecosystem
-
-Top open-source projects in this space (bundled snapshot): ECC (325,000★), karpathy-skills (242,000★), ponytail (217,000★), orca (198,000★), graphify (163,000★)
 
 ## FAQ
 
-**What is Claude Code?** — Anthropic's terminal coding agent; this CLI manages CLAUDE.md and skills.
-**Do I need an API key?** — No.
-**Is this investment advice?** — No. Educational use only.
+**What is twenty?** — The open CRM designed for AI
+**Is it self-hosted?** — Yes — it runs on your machine.
+**Is there a free beta?** — Yes — in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{claude_code,
-  title = {Claude Code},
-  author = {binkljinokef},
-  year = {2026},
-  url = {https://github.com/binkljinokef/claude-code}
-}
-```
-
-Code: https://github.com/binkljinokef/claude-code
-
-## Disclaimer
-
-Educational and informational use only.
+MIT

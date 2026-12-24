@@ -198,6 +198,44 @@ for that one product rather than entering the cache, so a long prompt does not e
 what decode needs. For up to 8 tokens, the routed experts run as one GEMV launch per
 projection over every (token, expert) pair rather than three launches per expert.
 
+After the initial upload, SHAInet switches the GGUF mappings from sequential to
+normal paging. To trade more host RAM and load time for fewer disk reads during
+decode, there are two independent, **opt-in** settings:
+
+- `SHAINET_QWEN4_EXPERT_RAM_MB` caps page-locked copies of the routed experts
+  in MiB, shared across layers. High expert IDs are copied first because the
+  initial VRAM fill holds the low ones. These copies support asynchronous
+  uploads on a miss. An evicted expert outside the budget still uses the mmap.
+- `SHAINET_QWEN4_PLE_RAM=1` pins the entire n-gram table **in addition** to
+  the expert budget. Its size depends on the GGUF and can exceed 10 GiB.
+
+Leave headroom for the OS and other applications: pinned RAM cannot be paged
+out. The loader logs actual allocations and falls back to mmap on allocation
+failure. Run `SHAINET_SPEC_STATS=1 ./agent /path/to/model.gguf` to see decode
+speed, draft acceptance and expert cache hits after prefill.
+
+With all experts in VRAM or a complete pinned copy of the layer's experts, CUDA
+can select the top eight, update the LRU and fetch missing weights without
+returning router logits to the CPU. The loader reports how many layers qualify.
+For example, with the 15,232 MiB UD-IQ3_S experts and enough free system RAM:
+
+```sh
+LD_LIBRARY_PATH=. SHAINET_QWEN4_EXPERT_RAM_MB=15360 SHAINET_SPEC_STATS=1 \
+  ./agent /path/to/model.gguf
+```
+
+The budget covers **all** experts, not just the ones initially outside VRAM:
+any expert can be evicted later. Partial pinning, older kernels and unsupported
+layouts keep the host router. `SHAINET_QWEN4_DEVICE_ROUTING=0` forces that path
+for comparison without changing the RAM or VRAM budget.
+
+Rebuild with `./build_cuda_kernels.sh` and recompile the agent with
+`--release -Denable_cuda` for device-side sparse block selection and draft
+argmax. Older kernel libraries fall back to host selection. For comparison,
+`SHAINET_QWEN4_QSA_DECODE=0` keeps host block selection. The separate
+`SHAINET_QWEN4_PLE_DECODE=1` uses GPU reductions for short n-gram passes;
+it is off by default because the different rounding can change sampled text.
+
 The file's MTP block drafts one token per step for speculative decoding, the agent's
 and server's default for this model (`SHAINET_SPEC_K` overrides; later drafts are
 kept far less often). Measured on an RTX 4090 Laptop at a 16K context over 256 tokens
@@ -213,7 +251,21 @@ uses a `tool` role, and its `<think>`/`<tool_call>` are control tokens.
 Settings: `SHAINET_MAX_CONTEXT` (default 32768) sizes the KV reserve.
 `SHAINET_QWEN4_RESERVE_MB` and `SHAINET_QWEN4_EXPERT_CACHE_MB` override how VRAM is
 split between the reserve and the experts. `SHAINET_PREFILL_CHUNK` sets the prefill
-slice (default 1024). The vision tower is not loaded.
+slice (default 1024).
+
+**Images in `examples/agent.cr`:** rebuild with `./build_cuda_kernels.sh` and build
+the agent with `-Denable_cuda`. Install ImageMagick 7 (`magick`) for local image
+decoding. Put the matching `mmproj-F16.gguf` from `unsloth/Qwen4-35B-A3B-GGUF`
+beside the model shards or one directory above them, or set `SHAINET_MMPROJ`
+to its path. No second text model or Ollama server is needed.
+
+```text
+/image "screenshots/build error.png" What failed here?
+```
+
+The agent can also call `view_image` on a local PNG, JPEG or WebP using the same
+workspace approvals as `read_file`. The projector runs on demand, up to 1024
+image tokens per file. Follow-up turns reuse the image without reopening the file.
 
 ### Load a HuggingFace Model (SafeTensors)
 

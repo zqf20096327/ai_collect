@@ -42,7 +42,7 @@ The more MCP servers you connect, the messier it gets.
 > **The one thing to do:** replace all your MCP entries with a single one:
 >
 > ```bash
-> claude mcp add --transport http orbit http://127.0.0.1:8080/mcp/discover
+> claude mcp add -s user --transport http orbit http://127.0.0.1:8080/mcp/discover ; claude
 > ```
 
 ## The dashboard
@@ -52,6 +52,14 @@ The more MCP servers you connect, the messier it gets.
 ## Quick start
 
 Needs Node.js 22.13 or newer.
+
+**Just looking?** Start a throwaway gateway with dice, a magic 8-ball and a rocket countdown. No accounts, nothing saved:
+
+```bash
+npx mcp-orbit-gateway demo
+```
+
+**Set it up for real:**
 
 ```bash
 npx mcp-orbit-gateway start                  # dashboard at http://127.0.0.1:8080

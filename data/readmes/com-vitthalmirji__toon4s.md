@@ -177,8 +177,17 @@ if (result.isSuccess()) System.out.println(result.getValue());
 //   1,Ada
 ```
 
-`JToon4s.decode(toon)` returns a `ToonResult<DecodeError, JsonValue>` the same way. A runnable version
-of this example is compiled with the build:
+`JToon4s.decode(toon)` returns a `ToonResult<DecodeError, JsonValue>` the same way.
+
+If you already have JSON text, convert it directly. Both methods also take the options as a second argument:
+
+```java
+JToon4s.encodeJson("{\"id\":1,\"name\":\"Ada\"}").getValue();   // id: 1
+                                                             // name: Ada
+JToon4s.decodeToJson("id: 1\nname: Ada").getValue();         // {"id":1,"name":"Ada"}
+```
+
+A runnable version of these examples is compiled with the build:
 [`JavaQuickstart.java`](./core/src/test/java/io/toonformat/toon4s/JavaQuickstart.java).
 
 ---
@@ -208,7 +217,7 @@ Available flags:
 | `--key-folding <off\|safe>`               | Fold single-key object chains into dotted paths (safe mode respects quoting). |
 | `--flatten-depth <n>`                     | Limit folding depth when `--key-folding safe` (default: unlimited).           |
 | `--expand-paths <off\|safe>`              | Decode dotted keys into nested objects (safe mode keeps quoted literals).     |
-| `--strictness <strict\|lenient>`          | Strict enforces spec errors; lenient tolerates recoverable issues.            |
+| `--strictness <strict\|lenient>`          | Strict enforces spec errors; lenient recovers from wrong counts, repeated keys, uneven indentation, blank lines and skipped levels. |
 | `--optimize`                              | Auto-pick delimiter and folding for token savings (implies `--stats`).        |
 | `--stats`                                 | Print input/output token counts and savings to stderr.                        |
 | `--tokenizer <cl100k\|o200k\|p50k\|r50k>` | Select tokenizer for `--stats` (default `cl100k`).                            |
@@ -319,10 +328,26 @@ also: [Delimiters & headers](./SCALA-TOON-SPECIFICATION.md#delimiters--length-ma
 | `Option[A]`                                                              | `Some(a)` → encode `a`; `None` → `null`.                                                            |
 | `Either[L, R]`                                                           | Encoded as JSON-like objects (`{"Left": ...}`) via product encoding. Consider normalizing upstream. |
 | `Iterable`, `Iterator`, `Array`                                          | Encoded as TOON arrays, falling back to list syntax when not tabular.                               |
-| `Map[String, _]`, `VectorMap`                                            | Preserve insertion order; keys auto-quoted when needed.                                             |
+| `Map[String, _]`, `VectorMap`                                            | Preserve insertion order; keys auto-quoted when needed; two keys with the same text are an error.   |
 | `Product` (case classes / tuples)                                        | Converted through `productElementNames` + `productIterator`.                                        |
 | `Java time` (`Instant`, `ZonedDateTime`, etc.)                           | ISO‑8601 strings, UTC-normalized for deterministic prompts.                                         |
 | `java.sql.Date`, `java.sql.Time`                                         | Local ISO‑8601 values without a time zone: `2024-02-29`, `13:45:30`.                                |
+
+### Transforming values while encoding
+
+`EncodeOptions.replacer` can replace or omit values as they are visited. The callback receives the
+key, value, and a typed path (`PathSegment.Field` / `PathSegment.Index`). Use
+`EncodeReplacement.RawString` when a primitive should be emitted verbatim rather than quoted or
+escaped:
+
+```scala
+val options = EncodeOptions(replacer = Some { (key, value, path) =>
+  if (key == "password") None
+  else Some(EncodeReplacement.Json(value))
+})
+```
+
+Raw strings containing a line beginning with `#` return an `EncodeError`.
 
 Preferred (Scala 3): typed APIs with type classes.
 
@@ -542,11 +567,11 @@ These are conscious design decisions:
 
 - **Numeric domain (spec sections 2 and 4)**: The core models numbers as arbitrary-precision `BigDecimal`, so decoding
   is lossless (the spec's recommended lossless-first policy) and no value is rounded through binary floating point.
-  Numbers are emitted in plain decimal across the entire finite range, including `|n| >= 1e21` and `|n| < 1e-6` where the
-  spec permits, but does not require, exponent notation. This is conformant and deterministic; it differs in form, not
-  value, from JavaScript-based encoders which use exponent outside that range. `NaN` and `+/-Infinity` normalize to
-  `null` (spec section 3). In the Spark integration the schema-aware decode path is lossless and large integers
-  round-trip exactly.
+  Zero and numbers with `1e-6 <= |n| < 1e21` are emitted in plain decimal, as the spec requires. Outside that range the
+  spec permits exponent notation, and the shorter form is used: `1e+1000` instead of 1001 digits, but an exact 30-digit
+  integer stays plain. Earlier versions always used plain decimal, so the text for such numbers changed, but not their
+  value. JSON output follows the same rule. `NaN` and `+/-Infinity` normalize to `null` (spec section 3). In the Spark
+  integration the schema-aware decode path is lossless and large integers round-trip exactly.
 
 - **No mutation**: Immutability with tailrec. Trade: ~20% throughput decrease. Gain: **zero race conditions, zero hidden
   state, composable functions**.
@@ -577,7 +602,7 @@ you will notice (see the [0.4.0 changelog](./CHANGELOG.md#040---2025-12-04)):
 - Length markers: legacy `[#N]` headers are no longer emitted; headers remain `[N]{...}` with delimiter hints (e.g.,
   `[2|]{...}`). Decoders stay lenient toward existing `[#N]` inputs.
 - Row depth: tabular arrays that are the first field in list-item objects now emit rows at depth `+2` (v3 layout).
-  Decoders remain lenient to legacy depths.
+  Decoders expect them there too and reject the old depth `+1`.
 - Path expansion & key folding: available via `--expand-paths safe` and `--key-folding safe`; defaults remain off for
   backward compatibility.
 

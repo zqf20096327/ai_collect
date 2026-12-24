@@ -24,21 +24,22 @@ Keeping up with fast-moving tech and AI news means constantly checking feeds and
 
 | # | Story | Points | Comments | Discussion |
 |:---:|:---|:---:|:---:|:---:|
-| **1** | [Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB](https://github.com/erfanzar/inferrex) | ⭐ 203 | 💬 46 | [HN Thread](https://news.ycombinator.com/item?id=51022963) |
-| **2** | [Beating optimized CUDA with ordinary Rust](https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/) | ⭐ 49 | 💬 6 | [HN Thread](https://news.ycombinator.com/item?id=51025260) |
-| **3** | [Tell HN: Claude Is Stopping My Everything](https://news.ycombinator.com/item?id=51019938) | ⭐ 1319 | 💬 561 | [HN Thread](https://news.ycombinator.com/item?id=51019938) |
-| **4** | [Shellvetica](https://eieio.games/shellvetica/) | ⭐ 17 | 💬 1 | [HN Thread](https://news.ycombinator.com/item?id=51025885) |
-| **5** | [Undocumented Hacker News Features](https://github.com/minimaxir/hacker-news-undocumented) | ⭐ 367 | 💬 107 | [HN Thread](https://news.ycombinator.com/item?id=51022690) |
-| **6** | [Claude 5.6 kills guaranteed JSON outputs and bills you when it fails](https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html) | ⭐ 351 | 💬 113 | [HN Thread](https://news.ycombinator.com/item?id=51022703) |
-| **7** | [The UK Web Archive: continuing our work behind the scenes](https://www.bl.uk/stories/blogs/posts/the-uk-web-archive-continuing-our-work-behind-the-scenes) | ⭐ 79 | 💬 5 | [HN Thread](https://news.ycombinator.com/item?id=51022194) |
-| **8** | [Companies Race to Make Their Cochlear Implants Invisible](https://spectrum.ieee.org/fully-implantable-cochlear-implant-device) | ⭐ 66 | 💬 38 | [HN Thread](https://news.ycombinator.com/item?id=51022222) |
-| **9** | [OSS Scanner: Early results and updates](https://www.anthropic.com/research/oss-scanner-dec-2026) | ⭐ 12 | 💬 3 | [HN Thread](https://news.ycombinator.com/item?id=51025439) |
-| **10** | [Ask HN: Will "AI Safety and Guardrails" ultimately lead us to a dystopia?](https://news.ycombinator.com/item?id=51020354) | ⭐ 418 | 💬 316 | [HN Thread](https://news.ycombinator.com/item?id=51020354) |
+| **1** | [Neutrino-2: Frontier 26B Reasoning in 4.8 GB](https://www.fermionresearch.com/research/neutrino-2/) | ⭐ 398 | 💬 190 | [HN Thread](https://news.ycombinator.com/item?id=51033885) |
+| **2** | [Samsung moves SmartThings API access behind paywall](https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942) | ⭐ 73 | 💬 20 | [HN Thread](https://news.ycombinator.com/item?id=51034783) |
+| **3** | [Shellvetica](https://eieio.games/shellvetica/) | ⭐ 1161 | 💬 153 | [HN Thread](https://news.ycombinator.com/item?id=51025885) |
+| **4** | [New technology can diagnose four deadly diseases in an hour with little blood](https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/) | ⭐ 26 | 💬 17 | [HN Thread](https://news.ycombinator.com/item?id=51035653) |
+| **5** | [We are entering the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html) | ⭐ 746 | 💬 1069 | [HN Thread](https://news.ycombinator.com/item?id=50999769) |
+| **6** | [The PalmPilot was a software wonderland–no app store required](https://www.fastcompany.com/91648185/palmpilot-apps) | ⭐ 173 | 💬 113 | [HN Thread](https://news.ycombinator.com/item?id=51010247) |
+| **7** | [New Inkling Interaction Model](https://thinkingmachines.ai/news/inkling-interaction/) | ⭐ 96 | 💬 16 | [HN Thread](https://news.ycombinator.com/item?id=51011477) |
+| **8** | [Neon vs. Opus: we measured what benchmarks can't tell you](https://devin.ai/blog/neon-vs-opus) | ⭐ 377 | 💬 131 | [HN Thread](https://news.ycombinator.com/item?id=51030851) |
+| **9** | [Ugly (But Fast) Dot Product](https://fedemagnani.github.io/llm/2026/12/07/ugly-but-fast-dot-product.html) | ⭐ 59 | 💬 11 | [HN Thread](https://news.ycombinator.com/item?id=51014394) |
+| **10** | [Show HN: Tracking HN sentiment on AI labs and their models](https://www.adriankrebs.ch/hn-lab-sentiment/) | ⭐ 450 | 💬 205 | [HN Thread](https://news.ycombinator.com/item?id=51026332) |
 
 ---
 
 ## 🗄️ News Archive
 
+- 📅 [2026-12-24](archive/2026-12-24.md)
 - 📅 [2026-12-23](archive/2026-12-23.md)
 - 📅 [2026-12-21](archive/2026-12-21.md)
 - 📅 [2026-12-19](archive/2026-12-19.md)
@@ -52,9 +53,8 @@ Keeping up with fast-moving tech and AI news means constantly checking feeds and
 - 📅 [2026-12-08](archive/2026-12-08.md)
 - 📅 [2026-12-07](archive/2026-12-07.md)
 - 📅 [2026-12-06](archive/2026-12-06.md)
-- 📅 [2026-12-05](archive/2026-12-05.md)
 
-*... and [98 older editions in the archive folder](archive/)*
+*... and [99 older editions in the archive folder](archive/)*
 
 ---
 

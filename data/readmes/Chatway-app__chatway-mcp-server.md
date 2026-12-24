@@ -523,7 +523,7 @@ unattended runs, calls that need approval are refused, and the first sign-in can
 |---|---|
 | Sends a message the customer sees | `send-message` |
 | Changes conversations or contacts in your inbox | `assign-conversation`, `handoff-to-human`, `resolve-conversation`, `unresolve-conversation`, `add-note`, `add-tag`, `remove-tag`, `add-custom-data`, `update-custom-data`, `remove-custom-data` |
-| Sends feedback to the Chatway team | `send-feedback` |
+| Sends feedback to the Chatway team, only after you approve the report | `send-feedback` |
 | Changes Help Center articles or categories | Subject to the granted permissions and plan: create, update, publish, unpublish or delete articles and categories; move articles between categories; reorder categories within a Help Center |
 | Reads Help Center content | List and retrieve the selected Help Centers, categories and articles, including drafts |
 | Reads other account data | List and search conversations, messages, contacts, agents, tags, custom fields and knowledge-base content; check installation status and retrieve the website installation code |

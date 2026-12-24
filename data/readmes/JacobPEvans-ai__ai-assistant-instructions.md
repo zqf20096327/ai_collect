@@ -90,7 +90,6 @@ decisions, and on-demand standards.
 | Assistant | Integration | Notes |
 | --------- | ----------- | ----- |
 | **Claude** | `.claude/` directory | Full command support via Claude Code |
-| **GitHub Copilot** | `.github/copilot-instructions.md` + prompts | Works in VS Code, GitHub.com, Visual Studio |
 | **Gemini** | `.gemini/` directory | Style guide and config support |
 
 ## The Default Workflow

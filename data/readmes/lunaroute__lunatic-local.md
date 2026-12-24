@@ -76,14 +76,14 @@ NVIDIA results show plain decoding first, then speculative decoding (DFlash-2 or
 
 | Task | Model families |
 | :--- | :--- |
-| **Native tool calling** | [Qwen 3.5 / 3.6](recipes/qwen35-qwen36/), [Qwen 3.8](recipes/qwen38-flash-next/), [Qwen4 and Swift-Qwen4](recipes/qwen4-35b-a3b/), [Inkling-2-Mini](recipes/inkling-2-mini/), [Mistral 5 Nano](recipes/nemochonk-95b-a7b/) |
+| **Native tool calling** | [Qwen 3.5 / 3.6](recipes/qwen35-qwen36/), [Qwen 3.8](recipes/qwen38-flash-next/), [Qwen4 and Swift-Qwen4](recipes/qwen4-35b-a3b/), [Inkling-2-Mini](recipes/inkling-2-mini/), [Mistral 5 Nano](recipes/nemochonk-95b-a7b/) ([multi-GPU TP=2/4 recipe](recipes/nemochonk-95b-a7b/nemochonk-95b-a7b-rtx3090.md)) |
 | **Code generation, reasoning, and summaries** | The models above, plus [Nemotron 3 / 3.5](recipes/nemotron-3.5/), [Flint v1.1](recipes/flint-v1.1/), [Muse Glimmer 1.5](recipes/muse-glimmer-1.5/) |
 | **Vision** | [Vision-capable Qwen and Inkling-2-Mini checkpoints](recipes/vision-mmproj-rtx3090.md) with a matching `mmproj` projector |
 | **Calibrated decisions** | Every general-purpose language model above, or the dedicated **Nemotron-3.5-Decision-8B** encoder |
 | **Text translation** | [Tencent Hy-MT3-1.8B](recipes/hy-mt3-1.8b/) |
 | **Speech to text** | [Cohere Transcribe 2.0 Nano and Full](recipes/cohere-transcribe-2.0/), [Whisper Large v3 and Turbo](recipes/whisper-v3/), [Nemotron 3.5 ASR Streaming](recipes/nemotron-3.5-asr/), [Nemotron 3.5 Transcribe 30B](recipes/nemotron-3.5-transcribe/) |
 | **Speaker diarisation** | [Nemotron-3-Diarization](recipes/nemotron-3-diarization/) on Apple Silicon Metal, AMD RDNA 3.5 and Intel Arc Vulkan, and NVIDIA CUDA (`RTX 3090`, `RTX PRO 6000`, `RTX 5090`, `RTX 5060 Ti`): who spoke when, and speaker-labelled transcripts with Cohere Transcribe 2.0 or Nemotron 3.5 ASR ([guide](docs/SPEECH.md#speaker-diarisation)) |
-| **Text to speech** | [Qwen3-TTS-12Hz](docs/SPEECH.md#text-to-speech) 0.6B and 1.7B on Apple Silicon Metal and NVIDIA CUDA, with preset voices (CustomVoice) or a reference recording (Base) ([RTX 3090 recipe](recipes/qwen3-tts-12hz/qwen3-tts-12hz-rtx3090.md)) |
+| **Text to speech** | [Qwen3-TTS-12Hz](docs/SPEECH.md#text-to-speech) 0.6B and 1.7B on Apple Silicon Metal, AMD RDNA Vulkan and NVIDIA CUDA, with preset voices (CustomVoice) or a reference recording (Base) ([RTX 3090 recipe](recipes/qwen3-tts-12hz/qwen3-tts-12hz-rtx3090.md)) |
 
 Use `./lunatic-local catalog` to browse model and quantization presets by hardware. `./lunatic-local probe` estimates which ones fit **your** machine. Neither command downloads weights.
 
@@ -155,7 +155,7 @@ Depending on the model and backend, MTP, DFlash, or DSpark propose several token
 | Intel Arc | Vulkan | Xe2 and Xe3, including Panther Lake |
 | CPU | Native speech kernels | Cohere Transcribe 2.0 and Whisper Large v3 / Turbo on x86-64; Qwen3-TTS has a CPU reference mode |
 
-Support varies by model. For example, Qwen3-TTS GPU acceleration requires Apple Silicon Metal or NVIDIA CUDA (Vulkan falls back to the CPU reference), and Nemotron 3.5 Transcribe 30B requires CUDA or AMD RDNA 3/3.5 Vulkan.
+Support varies by model. For example, Qwen3-TTS GPU acceleration requires Apple Silicon Metal, AMD RDNA Wave32 Vulkan or NVIDIA CUDA (other Vulkan GPUs fall back to the CPU reference), and Nemotron 3.5 Transcribe 30B requires CUDA or AMD RDNA 3/3.5 Vulkan.
 
 ## Quick start
 

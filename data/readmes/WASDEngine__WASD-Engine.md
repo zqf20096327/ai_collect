@@ -8,10 +8,10 @@
 <h3 align="center">The Ultimate Open-Source Harness for AI Game Dev</h3>
 
 <p align="center">
-  WASD Engine bundles
+  WASD Engine lets any AI agent use
   <img src="../packages/gamedev/godot/icon.svg" width="16" height="16" alt=""> <b>Godot Engine</b>
   and <img src="../packages/gamedev/blender/icon.svg" width="16" height="16" alt=""> <b>Blender</b>
-  into a single open-source agent harness, so any AI agent can build complete games.
+  to build complete games in a single open-source agent harness.
 </p>
 
 <p align="center">
@@ -20,6 +20,11 @@
   <a href="https://wasdengine.com">Website</a>
   &nbsp;·&nbsp;
   <a href="#run-from-source">Run from source</a>
+</p>
+
+<p align="center">
+  <b><a href="../docs/user/guide/unreal-engine.md">Unreal Engine</a> is optional.</b>
+  Where offered, the separate download is a fork of Unreal Engine that WASD Engine maintains independently of Epic Games.
 </p>
 
 <p align="center">
@@ -169,7 +174,7 @@ Your players share one world in real time, whether one of them hosts it or WASD 
 
 Ask your agent to "make this game multiplayer for up to 8 friends." It adds online play to your game, and WASD Engine runs the rest: player sign-in, lobbies, the connections between players, and the game servers. Switch modes later without rewriting your multiplayer code.
 
-| **Player-hosted** · Free | **Dedicated servers** · from $5/month |
+| **Player-hosted** · Free | **Dedicated servers** · one included with every paid plan, more from $5/month |
 |---|---|
 | One player hosts a lobby and friends join with a 6-letter code. WASD Engine connects everyone and relays the connection when a network blocks it. Best for 2 to 8 players. | WASD Engine runs your game's server, so players join any time, from about 10 to 100 at once by size. It saves the world, sleeps when nobody plays, wakes in seconds, and keeps hourly backups. |
 
@@ -195,10 +200,11 @@ Choose **With another agent** in the Desktop app's introduction, sign in, and pa
 |---|---|---|---|
 | Open source | Built-in game dev AI | 5x Pro AI usage | 10x Pro AI usage |
 | Free AI credits for experimentation | Generous monthly usage limits | Higher monthly usage limits | Highest monthly usage limits |
-| 2D & 3D assets, music, SFX, and more | AI music, art, and voice generation included | For ambitious creators | For the most ambitious creators |
-| Bring your own AI | Bring your own AI | Bring your own AI | Bring your own AI |
+| 2D & 3D assets, music, SFX, and more | AI music, art, and voice generation included | Medium game server included | Large game server included |
+| Bring your own AI | Small game server included | For ambitious creators | For the most ambitious creators |
+| | Bring your own AI | Bring your own AI | Bring your own AI |
 
-Dedicated game servers cost $5 to $50 a month by size ([compare sizes](https://wasdengine.com/#game-servers)). New accounts join a waitlist while we let people in a few at a time: [sign up](https://wasdengine.com/signup).
+A game server keeps your game's world online, so players can join at any time. You can add more to any plan for $5 to $50 a month each, by size ([compare sizes](https://wasdengine.com/#game-servers)). New accounts join a waitlist while we let people in a few at a time: [sign up](https://wasdengine.com/signup).
 
 ## Under the hood
 

@@ -4,8 +4,6 @@
 ![Managed ML](https://user-images.githubusercontent.com/58792/45260894-08e67a00-b3a8-11e8-941f-e539cb10f8e1.jpg)
 
 ## Pragmatic AI Labs
-![Pragmatic AI Labs](https://paiml.com/images/logo_with_slogan_white_background.png)
-
 These notebooks and tutorials were produced by [Pragmatic AI Labs](https://paiml.com/).  You can continue learning about these topics by:
 
 *   Buying a copy of [Pragmatic AI: An Introduction to Cloud-Based Machine Learning](http://www.informit.com/store/pragmatic-ai-an-introduction-to-cloud-based-machine-9780134863863)
@@ -43,7 +41,7 @@ Course Dates:
   - Part F: [GCP Managed ML & AutoML](https://github.com/noahgift/managed_ml_systems_and_iot/blob/master/PROD_GCP_managed_ml_automl.ipynb)
   - Part G: [Azure Managed ML & AutoML](https://github.com/noahgift/managed_ml_systems_and_iot/blob/master/PROD_AZURE_managed_ml_automl.ipynb)
 
-You can also download notebooks here:  https://github.com/noahgift/managed_ml_systems_and_iot/tree/master/notebooks
+You can also download notebooks here:  https://github.com/noahgift/managed_ml_systems_and_iot
 
 ### References
 
@@ -54,7 +52,7 @@ You can also download notebooks here:  https://github.com/noahgift/managed_ml_sy
 ### Text
 The text content of notebooks is released under the [CC-BY-NC-ND license](https://github.com/noahgift/managed_ml_systems_and_iot/blob/master/license.md)
 
-[![DOI](https://zenodo.org/badge/142620918.svg)](https://zenodo.org/badge/latestdoi/142620918)
+![DOI](https://zenodo.org/badge/142620918.svg)
 
 ### Additional Related Topics from Noah Gift
 

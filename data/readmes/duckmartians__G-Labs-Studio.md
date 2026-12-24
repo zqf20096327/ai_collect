@@ -123,7 +123,7 @@ Mỗi tiêu đề trang mang một **thanh trạng thái** trực tiếp - *Đan
 
 ![Flow Ảnh](docs/screenshots/vi/flow-image.webp)
 
-Tạo ảnh hàng loạt với **Nano Banana Pro / 2 / 2 Lite**. Chọn mô hình, tỷ lệ khung hình và độ phân giải (**1K / 2K / 4K** - 2K/4K dùng bộ nâng cấp của mô hình), đặt số dòng chạy cùng lúc và độ trễ giữa chúng. Dán prompt (hoặc nhập tệp), đính kèm ảnh tham chiếu cho từng dòng (kéo một thư mục và chúng tự khớp theo tên tệp), và dùng `@tên` để kéo nhân vật vào. Công tắc **Hiển thị logo Veo / Gemini** (mặc định tắt) dùng chung với trang Flow Video. **Run** gửi cả danh sách vào hàng đợi. Có 14 tỉ lệ khung hình, từ 8:1 đến 1:8 (gồm 21:9, 3:2, 5:4, 4:5, 2:3).
+Tạo ảnh hàng loạt với **Nano Banana 3 / 2.1 / 2 Lite**. Chọn mô hình, tỷ lệ khung hình và độ phân giải (**1K / 2K / 4K** - 2K/4K dùng bộ nâng cấp của mô hình), đặt số dòng chạy cùng lúc và độ trễ giữa chúng. Dán prompt (hoặc nhập tệp), đính kèm ảnh tham chiếu cho từng dòng (kéo một thư mục và chúng tự khớp theo tên tệp), và dùng `@tên` để kéo nhân vật vào. Công tắc **Hiển thị logo Veo / Gemini** (mặc định tắt) dùng chung với trang Flow Video. **Run** gửi cả danh sách vào hàng đợi. Có 14 tỉ lệ khung hình, từ 8:1 đến 1:8 (gồm 21:9, 3:2, 5:4, 4:5, 2:3).
 
 ### 🎬 Flow Video - Veo &amp; Omni Flash
 

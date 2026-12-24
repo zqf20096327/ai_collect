@@ -87,7 +87,7 @@ There are two modes. Switch between them with **Read turns with Haiku** in `/con
 | Extra model calls | One short Haiku call per turn | None, but the agent spends some of its own tokens calling `record` |
 | Coverage | Catches decisions the agent didn't flag | The agent may leave out what it does not count as a decision, and a subagent without the tool records nothing |
 
-In Haiku mode, Haiku receives the turn's text and the tools it ran (the last 40,000 characters), your first request in the session, the latest approved plan, and the current list.
+In Haiku mode, Haiku receives the turn's text and the tools it ran (the last 40,000 characters), your first request in the session, the latest approved plan, and the current list. It also receives the questions the agent asked with `AskUserQuestion` with your answers, and your last 20 answers and chat messages (each shortened, with the lines a chat message quotes with `>`, or else the end of the agent message it replies to), so that a choice you made is not listed as the agent's decision. Your answers are not shown in the pane.
 
 ## FAQ
 

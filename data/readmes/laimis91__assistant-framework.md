@@ -20,7 +20,7 @@ Start with the [documentation map](docs/README.md) for task-specific guides, [du
 10. **Review Automation** — Evidence-bounded review/fix/re-review with fresh independent passes; further rounds need new evidence, with no cumulative round ceiling
 11. **Skill Creation** — Creates focused instructions, with schemas when a real consumer needs them
 12. **Verification** — Selects proportionate checks and techniques, applies TDD only when appropriate, and assesses whether evidence supports the claim.
-13. **Feasibility Spike** — Answers one feasibility question with a small disposable experiment and a control, returning validated, partial or invalidated without authorizing production changes
+13. **Feasibility Spike** — Answers one feasibility question with a small disposable experiment and a control, returning validated, partial or invalidated, or inconclusive when the test itself failed, without authorizing production changes
 14. **Exploratory UI QA** — Explores a running UI through the available browser tools and reports reproducible issues with severity and tested, not tested and blocked coverage; acceptance stays with the QA Evaluator
 
 ## Install from the marketplace
@@ -84,7 +84,9 @@ A plugin installed only on your computer doesn't reach cloud sessions.
 
 ### Optional instruction block
 
-The skills work without any instruction file. To apply the framework's routing and working rules before a skill loads, paste the block from [docs/instruction-block.md](docs/instruction-block.md) into `~/.claude/CLAUDE.md` or a project's `CLAUDE.md` (Claude Code), or `~/.codex/AGENTS.md` or a project's `AGENTS.md` (Codex). If you set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, use the same file in that folder instead. Nothing writes it for you.
+You don't need this block to use the skills: every rule a skill needs ships with the plugin, and a plugin update never requires a change to your instruction files. If you pasted the block before 0.2.43, replace it once or delete it: the old copy repeats rules that now ship with the skills and goes stale when they change. If you have unattended runs, first put the setup text under [Common guidance and unmatched activities](#common-guidance-and-unmatched-activities) in each run's setup, or keep the new block.
+
+The block adds two things for the time before a skill loads: a reminder to use a matching skill, which helps most in Codex when it lists only skill names, and short working rules for requests no skill matches. How often skills start without it in Claude Code has not been measured. To use it, paste the block from [docs/instruction-block.md](docs/instruction-block.md) into `~/.claude/CLAUDE.md` or a project's `CLAUDE.md` (Claude Code), or `~/.codex/AGENTS.md` or a project's `AGENTS.md` (Codex). If you set `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, use the same file in that folder instead. Nothing writes it for you.
 
 ### Optional C# design rule
 
@@ -281,7 +283,7 @@ Decides what to measure and when to wake someone, for services and for products 
 Triggers on: add monitoring, what should we alert on, too many alerts, we found out from a customer, crash reporting, performance budget, check-up
 
 ### assistant-spike
-Answers one observable feasibility question with the smallest disposable probe outside tracked files. It checks source and docs first, asks once for a probe plan that binds a fresh directory and exact commands (installs, network calls, credentials and real data still ask separately), runs the decisive case plus a control, and returns validated, partial or invalidated with evidence, limits and the consequence for a real build. Its handoff to Workflow authorizes no production change.
+Answers one observable feasibility question with the smallest disposable probe outside tracked files. It checks source and docs first, asks once for a probe plan that binds a fresh directory and exact commands (installs, network calls, credentials and real data still ask separately), runs the decisive case plus a control, and returns validated, partial or invalidated with evidence, limits and the consequence for a real build. A run whose harness or control failed is inconclusive and gets no verdict. Its handoff to Workflow authorizes no production change.
 
 Triggers on: spike, try out, prove whether an approach can work, feasibility experiments that only execution can settle
 
@@ -301,11 +303,33 @@ Decides what to do with an incoming security advisory or vulnerability report: `
 Triggers on: GHSA, CVE report, advisory triage, vulnerability report disposition
 
 ### assistant-review
-Evidence-bounded code review: trivial/small light review uses one fresh pass plus one fresh re-review after a fix, and plan review uses one fresh pass; medium+ audits use one frozen multi-pass batch at the canonical count of two independent narrow passes, plus integration for medium scope and architecture for large scope. Review-fix work normally uses an initial batch, authorized productive correction, and one fresh post-fix re-review batch. Additional rounds require new evidence and a recorded reason, under the same shared task guard. Prioritizes concrete bugs, regressions, risks, and missing tests. In every code review, a defect found in one place is searched for in the rest of the change and its connected code, and the report names changed files that nobody inspected. For a value that the change works out or overwrites in an output, reviewers check that it keeps its order and reaches the right entry. Skill files count as code.
+Evidence-bounded code review: trivial/small light review uses one fresh pass plus one fresh re-review after a fix, and plan review uses one fresh pass; medium+ audits use one frozen multi-pass batch at the canonical count of two independent narrow passes, plus integration for medium scope and architecture for large scope. Review-fix work normally uses an initial batch, authorized productive correction, and one fresh post-fix re-review batch. Additional rounds require new evidence and a recorded reason, under the same shared task guard. Prioritizes concrete bugs, regressions, risks, and missing tests. In every code review, a defect found in one place is searched for in the rest of the change and its connected code, and the report names changed files that nobody inspected. For a value that the change works out or overwrites in an output, reviewers check that it keeps its order and reaches the right entry. A broken case is a finding. When nothing in the project shows whether the case can occur, the report lists it as an open question, with what would settle it. Skill files count as code.
 
-A project can keep its own review rules in a `REVIEW.md`. Code reviews read it from the repository's default branch, never from the change under review. The file in the root can add checks, set how serious something is and leave out paths or topics, but it can't hide or downgrade a security or data-loss problem.
+A project can keep its own review rules in a `REVIEW.md`. Code reviews read it from the repository's default branch, never from the change under review. The file in the root can add checks, set how serious something is and leave out paths or topics, but it can't hide or downgrade a security or data-loss problem. One review uses one commit of that branch from start to end, and the report names it.
 
-Ask for an exhaustive review, or for all findings at once, to repeat the whole report-only code review on the same commit until a review finds nothing new (at least 2 and at most 5 times, unless you set another limit). You get one merged report that says whether the search was exhausted. Give it the findings of an earlier run and it also reports the state of each one. This costs about 2 to 5 ordinary reviews.
+Put checks for one area under a heading of their own. Say when they apply, what to look at and what breaks them:
+
+```markdown
+# Review rules
+
+## Exports
+
+Applies to a change under `export/`, or to a value that ends up in an exported file.
+
+- Follow one row from the input to the file. Compare its fields with the list in `docs/export-format.md`.
+- Breaks the rule: a renamed or moved column that the format list does not have, or a time without its time zone.
+
+## Database changes
+
+Applies to a change that adds or edits a migration.
+
+- Read the migration together with the code of the last release, which still runs while the migration does.
+- Breaks the rule: a column that the last release still reads is dropped or renamed. Rate this must-fix.
+```
+
+The ratings are must-fix, should-fix and nit. Only the file in the root may set one; a `REVIEW.md` in another folder only adds checks for the files in that folder. Each reviewer gets the sections that match its files, word for word. Write the checks in `REVIEW.md` itself: the skill does not take rules from another file that it includes with a line such as `@review-api.md`.
+
+Ask for an exhaustive review, or for all findings at once, to repeat the whole report-only code review on the same commit until a review finds nothing new (at least 2 and at most 5 times, unless you set another limit). You get one merged report that says whether the search was exhausted. Give it the findings of an earlier run and it also reports the state of each one. Add the commit that the earlier run reviewed, and each new finding also says whether it was already there or came with the update. This costs about 2 to 5 ordinary reviews.
 
 Triggers on: review, fresh review, code review, review this, check the code
 
@@ -786,14 +810,40 @@ Codex), which skill text keeps as written.
 
 A run is unattended only when its setup says that nobody is watching the
 session or will answer in it; otherwise every decision stop is asked in chat,
-and the skill descriptions above describe chat. For an unattended run, write in
-its setup the cue that nobody is watching, a selection filter on a label or
-assignee, the owners who approve irreversible actions (by their identity on
-each platform the run reads), the write kinds you authorize, a spend cap and a
-fallback place for posts, as
-[unattended runs](tools/progress/unattended-runs.md#setup) lists them, and name
-the readers of any messaging channel you list and any place that is team-only;
-a channel not named as read only inside the organization is treated as public.
+and the skill descriptions above describe chat. For an unattended run, copy this
+text into its setup and fill it in:
+
+```text
+Nobody is watching this session or will answer in it.
+Before anything else, load an Assistant Framework skill, such as
+assistant-workflow, only to find its references/ folder; read
+operating-guidance.md and unattended-runs.md there and follow them. If that
+skill does not have both files, try another skill of the framework. Do not
+start the skill's own process unless the request matches it. Read both files
+again after a compaction or on resume, before the next external write.
+If you cannot open those files, take no irreversible step and make no external
+write except one post: your question, or a short note that a decision is held,
+saying that the Assistant Framework rules could not be opened. Post it on the
+picked issue, or else the fallback place your instructions name, unless they
+forbid posts. Post nothing when such a post is already open there, or when
+only your own post started this run. When you cannot post, say it in your
+output instead. A delegated worker returns it to its lead and posts nothing.
+Keep secrets and private detail out of all of these, and stop.
+A line below that is blank or still in <brackets> counts as missing.
+Pick: <for example: issues with the label agent, or issues assigned to an account>
+Owners, who approve irreversible actions: <account on each platform>
+Write kinds: <for example: push to the work branch; open and update pull
+requests; comment on the picked issue; change labels, status and fields>
+Label, status and field changes: <exact changes, or which ones start nothing>
+Spend cap: <amount>
+Fallback place for posts: <place, or none>
+Channels only the organization reads: <names, or none>
+Team-only places: <names, or none>
+Optional: <marker line; people whose answers count; extra targets; a plan>
+```
+
+[Unattended runs](tools/progress/unattended-runs.md#setup) explains each line.
+A channel not named as read only inside the organization is treated as public.
 For label, status and field changes, list that write kind, and name the exact
 changes the run may make or say which of them start nothing, one by one or as a
 group; the run asks about every other one. For ordinary triage that can read:
@@ -821,14 +871,15 @@ in the issue; only an owner's reply does. Automation that swaps the label when
 work starts must keep it instead.
 
 For requests no skill matches, the [optional instruction block](#optional-instruction-block)
-carries the short working rules: follow matched skills to their handoff, and
+carries the short working rules: follow matched skills to their handoff, load
+the shipped unattended-run rules when nobody is watching, and
 limit user interruptions to open decisions, risky or external actions, required
 plan approval, a stagnation stop, an instruction it believes is wrong, and the
 final report. Each stop, unlike the final report, leads with the decision and a
 recommendation, or says there is none.
 
 Workflow v16 validates/migrates original v14/v15 authority, retaining original and
-normalized digests, execution, actors, selected TDD and results. Review v10 and
+normalized digests, execution, actors, selected TDD and results. Review v11 and
 five-lens research v5 use the same
 [common task-level stagnation guard](tools/progress/operating-guidance.md).
 Research v5 needs five separate lens agents and a newly created peer reviewer;

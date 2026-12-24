@@ -87,8 +87,8 @@
 2. 执行 npm install -g @oyasmi/pipiclaw；权限失败时不要自行 sudo。
 3. 运行一次 pipiclaw auth status 初始化 ~/.pipiclaw/（默认仅开启本机 Web API Unix Socket，不自动开 TCP 端口或签发密钥）。
 4. 询问我要使用环境变量 API key、自定义 provider（写入 ~/.pipiclaw/models.json，内附示例），还是由我自己运行 pipiclaw auth login 登录订阅账号；不要编造缺失值。
-5. 如果我要接入钉钉，逐项收集 clientId、clientSecret、我自己的钉钉 staffId（写入 allowFrom 白名单）和可选的 cardTemplateId，写入 channel.json 的 dingtalk 段并将 dingtalk.enabled 设为 true。
-6. 配置完成后先询问是否启动。终端对话用 pipiclaw tui（在项目下可加 --cwd .）；常驻服务用 pipiclaw start（或前台 pipiclaw run，默认仅开启本机 Web API Socket；如需 HTTP 接口再显式配置 webapi.tcp 并用 pipiclaw webapi key add 签发密钥）。
+5. 如果我要接入钉钉，逐项收集 clientId、clientSecret、我自己的钉钉 staffId（写入 allowFrom 白名单）和可选的 cardTemplateId，写入 config.jsonc 的 channels.dingtalk 段并将 enabled 设为 true。
+6. 配置完成后先询问是否启动。终端对话用 pipiclaw tui（在项目下可加 --cwd .）；常驻服务用 pipiclaw start（或前台 pipiclaw run，默认仅开启本机 Web API Socket；如需 HTTP 接口再显式配置 channels.webapi.tcp 并用 pipiclaw webapi key add 签发密钥到 state/webapi/keys.json）。体检可用 pipiclaw doctor。
 7. 如实列出做过的操作、修改的文件、验证结果和仍缺少的信息，不要假装成功。
 ```
 
@@ -143,24 +143,24 @@ pipiclaw tui --print "只回复：Pipiclaw 已就绪"
 2. 在应用中添加**机器人**能力，消息接收模式选择 **Stream 模式**并发布。
 3. *（推荐）* 创建一个 AI Card 卡片模板并记录 **`Card Template ID`**，即可获得丝滑的实时流式输出体验（如需桌面端宽屏展示，还需在钉钉控制台按[宽屏卡片配置文档](https://open.dingtalk.com/document/development/configure-widescreen-cards)配置模板，Pipiclaw 默认已开启 `autoLayout`）。
 
-编辑 `~/.pipiclaw/channel.json` 的 `dingtalk` 段，将 `enabled` 改为 `true` 并填入凭据：
+编辑 `~/.pipiclaw/config.jsonc` 的 `channels.dingtalk` 段，将 `enabled` 改为 `true` 并填入凭据：
 
-```json
+```jsonc
 {
-  "dingtalk": {
-    "enabled": true,
-    "clientId": "填入你的 Client ID",
-    "clientSecret": "填入你的 Client Secret",
-    "robotCode": "",
-    "cardTemplateId": "填入卡片模板 ID（可先留空）",
-    "allowFrom": ["填入你的钉钉 staffId"],
-    "allowFromGroup": []
-  },
-  "webapi": {
-    "enabled": true,
-    "socket": true,
-    "tcp": null,
-    "keys": []
+  "$schema": "./state/config.schema.json",
+  "channels": {
+    "dingtalk": {
+      "enabled": true,
+      "clientId": "填入你的 Client ID",
+      "clientSecret": "填入你的 Client Secret",
+      "cardTemplateId": "填入卡片模板 ID（可先留空）",
+      "allowFrom": ["填入你的钉钉 staffId"] // 支持 // 注释备注成员
+    },
+    "webapi": {
+      "enabled": true,
+      "socket": true,
+      "tcp": null
+    }
   }
 }
 ```
@@ -176,20 +176,17 @@ pipiclaw
 
 现在打开手机或桌面钉钉，**直接私聊机器人**，或把它拉进群聊后 **@它** 即可开始对话！建议先发 `/status` 检查状态，再发一句日常指令试试。
 
-### 第 3 步：接入 Claude Code / Codex / Cursor / Antigravity（可选）
+### 第 3 步：开箱内置侦察角色 & 接入外部 Coding Agent（可选）
 
-如果你本机已经安装并登录了 `claude`、`codex`、Cursor 的 `agent` 或 Antigravity 的 `agy`，两行命令就能把它们纳入 Pipiclaw 统一调度：
+新安装默认已自带两个只读无 shell 侦察角色（`scout` 查本地代码/日志、`web-scout` 联网查官方文档），零配置即可直接委派。如果你本机还安装并登录了 `claude`、`codex`、Cursor 的 `agent`、Antigravity 的 `agy` 或 `pi`，一条命令即可探测并按确认纳入 Pipiclaw 统一调度：
 
 ```bash
-mkdir -p ~/.pipiclaw/workspace/sub-agents
-PIPICLAW_PACKAGE_DIR="$(npm root -g)/@oyasmi/pipiclaw"
-
-# 按你实际拥有的账号挑选复制（此处以 Claude、Codex 主力档与只读审查档为例）
-cp "$PIPICLAW_PACKAGE_DIR"/examples/sub-agents/{claude-main,codex-main,codex-review}.md \
-  ~/.pipiclaw/workspace/sub-agents/
+pipiclaw subagents list                          # 查看当前角色与本机已探测到的外部 CLI 模板
+pipiclaw subagents init                          # 核对权限后交互式勾选启用外部角色
+# 或直接按名安装：pipiclaw subagents init claude-main codex-main codex-review
 ```
 
-*(安装包内还附带了 `claude-high`、`codex-high`、`codex-flash`、`cursor-main`、`cursor-high`、`agy-main`、`agy-high`、`glm-high`、`glm-flash`、`pi-scout` 等 13 份示例配置，详见[委派示例说明](https://github.com/oyasmi/pipiclaw/blob/master/examples/sub-agents/README.md)。)*
+*(安装包内附带 14 份外部角色模板，涵盖 `claude-*`、`codex-*`、`cursor-*`、`agy-*`、`pi-*`、`glm-*` 与只读审查档 `codex-review` / `pi-review`，详见[委派示例说明](https://github.com/oyasmi/pipiclaw/blob/master/examples/sub-agents/README.md)。)*
 
 **无需重启**，直接在钉钉或终端发送 `/subagents roles` 看到状态可用后，就能直接用自然语言发号施令了：
 
@@ -207,6 +204,7 @@ cp "$PIPICLAW_PACKAGE_DIR"/examples/sub-agents/{claude-main,codex-main,codex-rev
 ```bash
 pipiclaw start      # 后台启动（日志写入 ~/.pipiclaw/state/logs/daemon.log）
 pipiclaw status     # 查看 PID、运行时长、渠道与日志路径
+pipiclaw doctor     # 一站式只读体检（配置、模型、代理、渠道、权限与外部 CLI）
 pipiclaw restart    # 优雅退出释放锁后重新启动
 pipiclaw stop       # 优雅停止（超时未退可加 --force）
 ```
@@ -238,7 +236,7 @@ pm2 start pipiclaw --name pipiclaw && pm2 save
 
 ### 🤝 3. 内外兼修的多智能体委派与工作树隔离
 
-- **主助手统筹全局**：主助手负责理解你的真实意图、维护上下文并验收结果；查资料、筛日志等轻量活交给毫秒级启动的**内置子智能体**（如 `pi-scout`），跨文件编码与测试迭代交给 **Claude Code / Codex / Cursor / Antigravity**。
+- **主助手统筹全局**：主助手负责理解你的真实意图、维护上下文并验收结果；查资料、筛日志与查官方文档默认自带开箱即用的**内置只读子智能体**（`scout` / `web-scout`），跨文件编码与测试迭代交给 **Claude Code / Codex / Cursor / Antigravity / Pi**。
 - **托管 Git Worktree 与读写租约**：并行写任务可自动分配独立 Git worktree，配合读写租约防止主会话与委派踩踏同一 checkout；外部 Agent 在后台异步跑完即自动带确定性执行摘要回到原频道汇报，支持会话续接与随时 `/subagents cancel`。
 
 ### 🧠 4. 透明、克制、可全文检索的分层记忆
@@ -321,11 +319,11 @@ flowchart LR
 | 命令 | 你什么时候会用到它 |
 |---|---|
 | `/memory [status\|list\|show\|forget\|journal]` | 查看助手记住了哪些规则、翻看某天的工作日记，或用 `forget` 彻底删掉某条记忆 |
-| `/model [模型名或关键词]` | 查看当前模型，或按名称/子串快速切换主力模型 |
-| `/thinking [low\|medium\|high\|cycle...]` | 调整模型的思考推理深度（日常对话调低省时间，复杂排障调高保质量） |
+| `/model [模型名或关键词] [--default]` | 查看当前模型，或按名称/子串切换模型（加 `--default` 保注释写入 `config.jsonc`） |
+| `/thinking [low\|medium\|high\|cycle...] [--default]` | 调整模型的思考推理深度（加 `--default` 保注释写入 `config.jsonc`） |
 | `/compact [保留重点说明]` | 当对话变长时手动压缩上下文，可顺带叮嘱“保留某某结论” |
 | `/session` | 查看当前这段对话的消息轮数与累计用量 |
-| `/reload` | 修改了外部技能（Skills）或配置文件后，免重启热加载生效 |
+| `/reload` | 修改了外部技能（Skills）或配置文件后，免重启热加载生效并回显配置诊断告警 |
 
 ---
 
@@ -335,17 +333,15 @@ Pipiclaw 的所有配置与数据都集中存放在 `~/.pipiclaw/`（可通过�
 
 ```text
 ~/.pipiclaw/
-├── channel.json      # 钉钉机器人凭据、AI Card 模板与 Web API 开关
+├── config.jsonc      # 统一主配置（模型、钉钉/Web API 渠道、联网与任务开关、安全守卫、日志；支持注释与离线 $schema 自动补全）
 ├── auth.json         # 模型登录凭据（通常由 pipiclaw auth login 自动维护）
-├── models.json       # 自定义模型接口（OpenAI 兼容网关、本地模型等）
-├── settings.json     # 默认模型、备用模型切换与全局偏好
-├── tools.json        # 联网搜索/网页抓取（默认关闭，可免 Key 开 DuckDuckGo）等开关
-├── security.json     # 命令、路径与网络访问守卫规则
+├── models.json       # 自定义模型接口（OpenAI 兼容网关、本地模型等，按需编辑）
+├── state/            # 运行状态（含 state/webapi/keys.json 密钥哈希、离线 config.schema.json、日志与用量）
 └── workspace/        # 你的个人化资产：
     ├── SOUL.md       # 定制助手的性格、语气与回复习惯
     ├── AGENTS.md     # 跨项目通用的工作守则与红线要求
     ├── skills/       # 你沉淀的可复用工作流技能（同时支持读取 ~/.agents/skills/）
-    ├── sub-agents/   # 启用的外部 Coding Agent 角色文件
+    ├── sub-agents/   # 启用的外部 Coding Agent 角色文件（默认自带内置 scout / web-scout）
     └── desk-default/ # 默认工位的长期记忆 (memory/)、工作日记 (journal/) 与任务记录 (tasks/)
 ```
 
@@ -375,9 +371,9 @@ Pipiclaw 本身不收取任何中转费用，它直接调用你本机已安装�
 </details>
 
 <details>
-<summary><b>4. 如何开启联网搜索？如何升级版本？</b></summary>
+<summary><b>4. 联网搜索如何调整？如何升级版本？</b></summary>
 
-- **开启联网**：编辑 `~/.pipiclaw/tools.json`，将 `tools.web.enable` 设为 `true` 即可（默认使用免 API Key 的 DuckDuckGo，也支持配置 Parallel、Tavily、Jina、SearXNG 及故障自动回退）。
+- **联网搜索（默认已开启）**：默认使用免 API Key 的 DuckDuckGo；导出 `PARALLEL_API_KEY`、`TAVILY_API_KEY` 或 `JINA_API_KEY` 会自动升级到对应搜索源并保留 DuckDuckGo 备源，也可在 `~/.pipiclaw/config.jsonc` 的 `tools.web` 段切换 SearXNG、设独立代理或设为 `enabled: false` 关闭。
 - **版本升级**：执行 `npm install -g @oyasmi/pipiclaw@latest` 并重启 `pipiclaw` 进程即可，`~/.pipiclaw/` 下的所有记忆与配置都会完好保留。
 </details>
 

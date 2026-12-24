@@ -50,7 +50,7 @@ Add the dependency to your `pom.xml` (check [Maven Central](https://central.sona
 <dependency>
     <groupId>dev.dokimos</groupId>
     <artifactId>dokimos-core</artifactId>
-    <version>0.36.0</version>
+    <version>0.37.2</version>
 </dependency>
 ```
 
@@ -244,14 +244,17 @@ Build custom evaluators by extending `BaseEvaluator`, or use `LLMJudgeEvaluator`
 | `dokimos-langchain4j`   | LangChain4j support for evaluating RAG systems and agents            |
 | `dokimos-spring-ai`     | Spring AI integration using `ChatClient` and `ChatModel` as judges   |
 | `dokimos-spring-ai-agent` | Spring AI Agent integration: evaluate its agents (experimental)     |
-| `dokimos-spring-ai-alibaba` | Spring AI Alibaba graph-agent integration: capture a run as a trace |
-| `dokimos-adk-java`      | Google ADK for Java integration (judges, tasks, RAG, agent traces)   |
-| `dokimos-adk-kotlin`    | Google ADK for Kotlin integration with coroutines and Kotlin DSL     |
+| `dokimos-spring-ai-alibaba` | Spring AI Alibaba graph-agent integration: capture a run as a trace (experimental) |
+| `dokimos-adk-java`      | Google ADK for Java integration (API may still change)               |
+| `dokimos-adk-kotlin`    | Google ADK for Kotlin integration (API may still change)             |
 | `dokimos-koog`          | Koog integration using `AIAgent` as judge.                           |
-| `dokimos-embabel`       | Embabel agent integration: capture a run as a trace (Java 21+)       |
+| `dokimos-embabel`       | Embabel agent integration (Java 21+, experimental)                   |
+| `dokimos-openai`        | OpenAI Java SDK integration (experimental)                           |
 | `dokimos-server`        | Optional API and web UI for tracking experiments over time           |
-| `dokimos-server-client` | Client library for reporting to the Dokimos server                   |
+| `dokimos-server-client` | Client library for reporting to the Dokimos server (experimental)    |
 | `dokimos-mcp-server`    | MCP server exposing evaluation tools to any MCP client               |
+
+See [API stability](https://dokimos.dev/api-stability) for what may still change.
 
 ## Installation
 
@@ -261,7 +264,7 @@ Add the modules you need (check [Maven Central](https://central.sonatype.com/art
 
 ```xml
 <properties>
-    <dokimos.version>0.36.0</dokimos.version>
+    <dokimos.version>0.37.2</dokimos.version>
 </properties>
 
 <dependencies>
@@ -336,7 +339,7 @@ Add the modules you need (check [Maven Central](https://central.sonatype.com/art
 <summary>Gradle</summary>
 
 ```groovy
-def dokimosVersion = '0.36.0' // check Maven Central for the latest version
+def dokimosVersion = '0.37.2' // check Maven Central for the latest version
 
 dependencies {
     implementation "dev.dokimos:dokimos-core:$dokimosVersion"

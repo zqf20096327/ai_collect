@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/leondavi/auto/releases/tag/v0.5.1"><img alt="Download" src="https://img.shields.io/github/v/release/leondavi/auto?color=60a5fa&label=download"></a>
+  <a href="https://github.com/leondavi/auto/releases/tag/v0.5.3"><img alt="Download" src="https://img.shields.io/github/v/release/leondavi/auto?color=60a5fa&label=download"></a>
   <a href="https://github.com/leondavi/auto/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/leondavi/auto/ci.yml?branch=main&label=tests&color=8b5cf6"></a>
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-supported-1f2540">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-1f2540">
 </p>
 
 <p align="center">
-  <a href="https://github.com/leondavi/auto/releases/tag/v0.5.1"><b>Download v0.5.1</b></a> ·
+  <a href="https://github.com/leondavi/auto/releases/tag/v0.5.3"><b>Download v0.5.3</b></a> ·
   <a href="docs/guides/getting-started.md">Get started</a> ·
   <a href="docs/guides/examples.md">Examples</a> ·
   <a href="docs/benchmarks/README.md">Benchmarks</a> ·
@@ -24,7 +24,9 @@
 
 <p align="center">Works with Claude Code, GitHub Copilot, Gemini, Codex or any other agent CLI, with your own sign-in.</p>
 
-An agent is great at one task in one conversation. It struggles when the job is sixty files long, has to pass the tests before it counts, or needs doing again every fifteen minutes. With auto you write the job down once, as a **flow**. auto then runs it on as many files as you like, checks every result with your own tests, retries what fails, and when something breaks, it tells you plainly and picks up from there.
+You've probably seen it happen. You ask an agent to fix "all of them". It does the first six carefully, skims the rest, and says it's done. Nobody ran the tests on file forty. Or the job is small but keeps coming back, every morning or every fifteen minutes, and you're the one who remembers to ask.
+
+An agent is great at one task in one conversation. auto is for everything around that. You write the job down once, as a **flow**. auto then runs it on as many files as you like, with a fresh agent for each file or each small batch. Your own tests decide whether each result counts, not the agent's word. What fails gets retried with the failure in hand, and when something truly breaks, auto tells you plainly and picks up where it stopped, without paying again for what already worked.
 
 ## What it looks like
 
@@ -139,7 +141,7 @@ A timer always has a count, a lifetime (at most 24 hours), one cost cap for all 
 A flow isn't locked into auto. `auto export --to claude` turns your flows into Claude Code slash commands (Copilot, Gemini and Codex too), and one step runs a flow in GitHub Actions:
 
 ```yaml
-- uses: leondavi/auto@v0.5.1
+- uses: leondavi/auto@v0.5.3
   with:
     flow: unittest_to_pytest
     each: true
@@ -150,6 +152,12 @@ A flow isn't locked into auto. `auto export --to claude` turns your flows into C
 ```
 
 See [Flows inside your agents](docs/guides/flows-inside-agents.md) and [Automation and CI](docs/guides/automation-and-ci.md#github-actions).
+
+## Is it for you?
+
+auto earns its keep when the work is **big** (many files, or several steps that hand over to each other), **must be right** (a test or a script can say whether it worked), or **repeats** (every morning, every fifteen minutes, every pull request).
+
+It isn't worth it for a quick one-off. One agent fixing one small bug is cheaper and just as good, and our [benchmarks](#benchmarks) say so. auto adds checks and structure, not smarts.
 
 ## Get started
 
@@ -203,14 +211,15 @@ More in [Creating flows](docs/guides/creating-flows.md) and the [architecture ov
 ## Safe by default
 
 - **Preview first:** `--dry-run` shows the exact prompt and command, and runs nothing.
-- **Only what it needs:** the folders, tools and commands you allow, never your home folder or `~/.ssh`.
+- **Only what it needs:** the folders, tools and commands you allow. Never your home folder, `~/.ssh`, or the agent CLIs' own logins and settings, even if a flow asks.
+- **Nothing leaves through auto:** auto makes no network calls and has no telemetry. Your prompts go only to the agent CLI you already use, with your own sign-in.
 - **Limits you set:** `--max-cost` caps spending, and `--timeout` stops a stuck agent.
 
 More in [Safety and permissions](docs/guides/safety.md).
 
 ## Benchmarks
 
-We measure where auto helps and where it doesn't, on real tasks graded by a hidden check, and publish every run. All runs are on auto 0.4.0 with Claude Code, and every way of working gets the same narrow tools.
+We measure where auto helps and where it doesn't, on real tasks graded by a hidden check, and publish every run, good and bad. The cost, findings, retry and recovery numbers were measured again on auto 0.5.3; the long-job and batch numbers are from 0.4.0. Every way of working gets the same narrow tools.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-longjobs-dark.svg">
@@ -219,31 +228,32 @@ We measure where auto helps and where it doesn't, on real tasks graded by a hidd
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/benchmark-cost-dark.svg">
-  <img src="assets/benchmark-cost-light.svg" alt="Cost per run. Bug fixes: one agent $0.077, subagent $0.184, auto chain $0.190, auto with KAT $0.163, auto continuing the conversation $0.137. Handing off findings: fixer alone $0.037, prose findings $0.040, subagent $0.043, KAT findings $0.033." width="820">
+  <img src="assets/benchmark-cost-light.svg" alt="Cost per run. Bug fixes: one agent $0.076, subagent $0.185, auto chain $0.174, auto with KAT $0.167, auto continuing the conversation $0.138. Handing off findings: fixer alone $0.036, prose findings $0.040, subagent $0.042, KAT findings $0.033." width="820">
 </picture>
 
 | | |
 |---|---|
 | **Long jobs stay focused** | The main agent holds about 25k tokens with auto, against 128k doing every part itself. It gets full marks in 19 of 20 runs against 6 of 20, for no more than subagents cost. |
-| **A follow-up keeps what it knows** | A fixer that continues the investigator's conversation costs $0.137 a fix, 28% less than a fresh agent. |
-| **Retries and resumes don't start over** | A retry in its own conversation costs 31% less than starting fresh, and `auto resume` costs about a fifth of a rerun. |
+| **A follow-up keeps what it knows** | A fixer that continues the investigator's conversation costs $0.138 a fix, 21% less than a fresh agent and 25% less than a subagent. |
+| **Retries and resumes don't start over** | A retry in its own conversation costs 23% less than starting fresh. `auto resume` costs a tenth of rerunning a broken batch and a fifth of restarting a broken chain. |
 | **Small files go faster in groups** | `--batch 10` on 40 config files costs 57% less than one agent per file, and finishes in a third of the time. |
-| **A small job is still cheapest alone** | One agent fixes a small bug for $0.077. auto adds checks, not smarts, so skip it for quick one-offs. |
+| **Checked findings save the next agent work** | With KAT findings the fixer reads 34% less than working alone, and the whole hand-off is the cheapest way, $0.033 a run. |
+| **A small job is still cheapest alone** | One agent fixes a small bug for $0.076. auto adds checks, not smarts, so skip it for quick one-offs. |
 
-New in 0.5.0, the [timer benchmark](docs/benchmarks/timers/README.md): handing a repeated check to a timer cut the main agent's turns from 17–31 to 7–9, and was the cheapest way mid-session. Over 30 and 60 minutes every agent kept checking on schedule, and with a small, fresh context its own loop stayed the cheapest.
+New in 0.5.0, the [timer benchmark](docs/benchmarks/timers/README.md): handing a repeated check to a timer cut the main agent's turns from 17–31 to 6–9, and was the cheapest way mid-session. Over 30 and 60 minutes every agent kept checking on schedule, and with a small, fresh context its own loop stayed the cheapest.
 
 Every task, number and limit: [Benchmarks](docs/benchmarks/README.md).
 
-## What's new in 0.5.1
+## What's new in 0.5.3
 
-Repeated work, without an agent waiting (timers arrived in 0.5.0; 0.5.1 makes them sturdier):
+Eight reviews went through auto, and every finding they reproduced is fixed, with a test. The benchmarks ran again on the result.
 
-- **[Timers](CHANGELOG.md#050-2026-12-22):** `auto <flow> --every 15m --times 8 --max-cost 2` runs a flow again and again, within a count, a lifetime and one cost cap, approved once.
-- **[`auto timer status`, `wait`, `pause`, `resume`, `stop`](CHANGELOG.md#050-2026-12-22):** an agent sees runs done, failed and left, time and money left, and whether a timer was paused, stopped or flushed.
-- **[A Timers tab](CHANGELOG.md#050-2026-12-22)** on the dashboard, and timers in `auto ui` (`t` on the Runs tab).
-- **[0.5.1](CHANGELOG.md#051-2026-12-22):** the 5-timer limit is shared by all your projects and auto now says so (`slots` in `auto timer list --json`); a stopped timer no longer leaves its check running; parallel starts can't pass the limit.
+- **[Safer by default](CHANGELOG.md#053-2026-12-24):** the agent CLIs' own logins and settings (`~/.claude`, `~/.codex`, …) are never shared with an agent, and read-only folders hold under their real path.
+- **[Retries and resumes waste less](CHANGELOG.md#053-2026-12-24):** a retry sees the real first error and starts at the step that failed; `auto resume --continue` reopens the conversation and sends only what went wrong.
+- **[Sharper findings](CHANGELOG.md#053-2026-12-24):** KAT quotes must match whole words, and a link that continues a conversation isn't sent what it already holds.
+- **[Fewer surprises](CHANGELOG.md#053-2026-12-24):** `--dry-run` previews `--each` runs as they'll really run, typos get a "did you mean", and Claude's subagent tokens are counted.
 
-Everything else is in the [CHANGELOG](CHANGELOG.md).
+Timers arrived in [0.5.0](CHANGELOG.md#050-2026-12-22): `auto <flow> --every 15m --times 8 --max-cost 2` runs a flow again and again, within a count, a lifetime and one cost cap, approved once.
 
 ## For AI agents, and contributing
 

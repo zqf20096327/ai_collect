@@ -9,7 +9,7 @@
 Sign in to your sites once and leave Rever open.<br />
 Your coding agent browses them through `revb` and reads the API calls behind each page.
 
-<sub>[한국어](./README.ko.md)</sub>
+<sub>[한국어](./README.ko.md) · [简体中文](./README.zh-CN.md)</sub>
 
 <br />
 
@@ -24,7 +24,7 @@ Your coding agent browses them through `revb` and reads the API calls behind eac
 Rever is a desktop browser that records every request its tabs make. It has two scans.
 
 - **API Scan** drives the site for you and maps every API it reaches, including calls that only fire when you click or type. On a site you do not own, requests that would change data are recorded but never sent. When it ends, a report opens and the APIs it found can be exported as a CLI.
-- **Red Team** checks the site for security holes and writes a findings report. Aggressive probes only run against loopback and lab hosts. A host you have verified you own counts as a lab host.
+- **Red Team** checks the site for security holes and writes a findings report. Aggressive probes only run against loopback and lab hosts. On a host you have verified you own, the app asks before each scan and runs them only if you say yes.
 
 The API Map shows every endpoint a site calls. In the Repeater you edit and send a request and read the response.
 
@@ -65,11 +65,13 @@ Rever opens an HTML report in a new tab. It counts reads and writes apart and sh
 
 <img src="./docs/media/readme/export-run.png" alt="A terminal listing the exported Wikipedia CLI and running its title search command, which returns three matching articles." width="800" />
 
-**Export CLI** in the Scan panel saves `api.json` with one command per endpoint, and `rever`, the binary inside the app, runs them. Or ask your AI agent to build one from `api.json`.
+**Export CLI** in the Scan panel saves `api.json` with one command per endpoint, and `rever`, the binary inside the app, runs them. Or ask your AI agent to build one from `api.json`. It also saves `openapi.json`, the same API in the OpenAPI 3.1 format.
 
 ```bash
 rever api call api.json get-w-restphp-v1-search-title --q Rust --limit 3
 ```
+
+`rever api diff <old> <new>` shows what changed between two exports.
 
 ### What does Google Translate send when you translate a sentence?
 

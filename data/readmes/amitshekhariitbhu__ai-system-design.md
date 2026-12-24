@@ -41,7 +41,7 @@
 
 ## I teach at Outcome School
 
-- [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning)
+- [AI Engineering and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning)
 
 ---
 
@@ -326,7 +326,7 @@ flowchart TD
 
 I am **Amit Shekhar**, Founder @ [Outcome School](https://outcomeschool.com), I have taught and mentored many developers, and their efforts landed them high-paying tech jobs, helped many tech companies in solving their unique problems, and created many open-source libraries being used by top companies. I am passionate about sharing knowledge through open-source, blogs, and videos.
 
-I teach [AI and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) at Outcome School.
+I teach [AI Engineering and Machine Learning](https://outcomeschool.com/program/ai-and-machine-learning) at Outcome School.
 
 Let's get started.
 
@@ -383,7 +383,7 @@ When we use an API like OpenAI, Anthropic, or Google, we send a prompt, and we g
 
 Examples of LLMs: GPT-5.5, Claude Opus 4.8, Gemini 3.5, Llama 4, Mistral.
 
-If we want to go deep into LLM internals - tokenization, positional encodings, Q/K/V matrices, attention, transformer architecture, KV Cache, Paged Attention, Mixture of Experts - the [AI and Machine Learning Program](https://outcomeschool.com/program/ai-and-machine-learning) by Outcome School covers all of these from scratch.
+If we want to go deep into LLM internals - tokenization, positional encodings, Q/K/V matrices, attention, transformer architecture, KV Cache, Paged Attention, Mixture of Experts - the [AI Engineering and Machine Learning Program](https://outcomeschool.com/program/ai-and-machine-learning) by Outcome School covers all of these from scratch.
 
 This is enough recap. Now, let's move to the actual System Design part.
 
@@ -1515,5 +1515,4 @@ It works in two phases:
 Let me tabulate the differences between Vector RAG and Vectorless RAG for your better understanding so that you can decide which one to use based on your use case.
 
 | Vector RAG                                         | Vectorless RAG                                         |
-| -------------------------------------------------- | ------------------------------------------------------ |
-| Needs an embedding
+| -------------------------------------------------- | -----------------------------------------

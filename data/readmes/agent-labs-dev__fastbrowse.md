@@ -429,13 +429,13 @@ Each page a quote was read from is kept as a `capture` artifact in `result.artif
 The quote's `Evidence` names it in `capture_artifact`, and `start` and `end` index into that text. Its `links` lists
 each link inside the quote: the link's `text`, where that text sits as `start` and `end`, and the `href` it leads to.
 
-Captures go where downloads go, so pass `downloads` or `artifact_sink` to keep them past the run. A page fetched over
-HTTP keeps none.
+Captures go where downloads go, so pass `downloads` (`--downloads DIR` on the command line) to keep them. Without it a
+run's files are removed when it ends, so its result lists none of them and leaves `capture_artifact` unset. A page
+fetched over HTTP keeps none.
 
-Secret-safe screenshots used for image reads use the same storage as other browser artifacts: pass `downloads` or
-`artifact_sink` to retain them beyond the run. The default scratch storage is removed on exit, and a sink failure or
-deadline can leave an image unavailable; a result reference is not a durability guarantee. This applies to browser
-pages with screenshot storage, not HTTP-only or other pages whose artifact sink does not support screenshots.
+Secret-safe screenshots used for image reads use the same storage, and are kept and listed on the same terms. A storage
+failure or deadline can leave an image unavailable; a result reference is not a durability guarantee. This applies to
+browser pages with screenshot storage, not HTTP-only or other pages whose artifact sink does not support screenshots.
 
 ### Watching a run
 
@@ -594,6 +594,10 @@ once and may be asked about again. A `Steering` passed as `steering` sends the p
 `await steering.send('use the second address')`. The id it returns appears in a step's `steer_ids`; an id on no step was
 not read before the run ended. The other options are `run_task`'s in camelCase; the
 [SDK README](packages/sdk/README.md) lists them with the error model.
+
+To drive browser actions turn by turn with your own model while fastbrowse keeps its authorization, secret, citation,
+and budget gates, call `fb.openSession(task, options)` and step through `session.act`, `session.done`, `session.giveUp`,
+and `session.close` (see the [SDK README](packages/sdk/README.md#turn-by-turn-sessions)).
 
 There is no binary for musl systems such as Alpine; point `binaryPath` or `FASTBROWSE_BINARY` at your own. The
 macOS binaries are ad-hoc signed, not notarized, and the Windows binary is unsigned. Bun and Deno are untested.

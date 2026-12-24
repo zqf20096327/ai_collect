@@ -375,23 +375,32 @@ export_code                      # get raw Strudel code with headers
 
 ## Web App
 
-Visit [claude.dj](https://claude.dj) for the single agent browser experience — no API key or install needed.
+Visit [claude.dj](https://claude.dj) for the single agent browser experience — no API key or install needed. Type a mood or tap a name, and the closest set that Claude wrote types itself in and plays. The code is yours to edit while it does.
 
 Features:
 - 5 club themes — Anthropic, Gemini, Codex, Fairlight, OpenClaw
 - NIGHT mode (color inversion), DISCO mode (rainbow hue cycling), RAVE mode (glow + CRT scanlines)
-- LIVE MIX mode — autopilot DJ that automatically evolves the music every ~60 seconds without user input
-- Voice DJ commentary with idle hype phrases (via ElevenLabs TTS)
+- LIVE MIX mode — autopilot DJ that moves on to another set every ~60 seconds without user input
+- Voice DJ commentary with idle hype phrases (recorded for the saved sets, ElevenLabs TTS for live answers)
 - Dancing Claude that follows your cursor
 - Live Strudel code display with export to clipboard
 - Space bar to toggle play/pause
+
+### Saved sets and live requests
+
+Whether the web app has an API key decides who plays:
+
+- **Without a key** every request plays the closest saved set. They are in [`lib/saved-sets.ts`](lib/saved-sets.ts). Add your own by copying an entry; what its `mc` line says is only heard once there is a recording of it in [`public/mc`](public/mc/README.md).
+- **With `ANTHROPIC_API_KEY`** Claude writes new music for every typed request. If it can't answer (the key is switched off, the credit has run out), the closest saved set plays instead.
+
+To run it yourself: `npm install`, then `npm run dev`. Keys go in `.env.local`: copy [`.env.example`](.env.example), which also lets `localhost` ask for live answers. On a domain of your own, add it to `ALLOWED_ORIGINS` and to the list in [`proxy.ts`](proxy.ts).
 
 ## Environment Variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `ANTHROPIC_API_KEY` | No | Enables AI generation from text prompts. Without it, all tools still work — use `play_preset`, `set_vibe`, `play_strudel`, or pass Strudel code via the `code`/`layers`/`stages_code` parameters |
-| `ELEVENLABS_API_KEY` | No (web only) | Enables voice DJ commentary |
+| `ANTHROPIC_API_KEY` | No | Enables AI generation from text prompts. Without it, the web app plays its saved sets and all tools still work — use `play_preset`, `set_vibe`, `play_strudel`, or pass Strudel code via the `code`/`layers`/`stages_code` parameters |
+| `ELEVENLABS_API_KEY` | No (web only) | Gives live answers a voice. The saved sets come with recordings |
 | `DJ_CLAUDE_BROWSER` | No | Set to `1` for browser audio backend in MCP mode |
 | `DJ_CLAUDE_PORT` | No | HTTP server port for multi-agent mode (default: `4321`) |
 | `DJ_CLAUDE_MODEL` | No | Claude model for CLI/MCP (default: `claude-sonnet-4-6`) |

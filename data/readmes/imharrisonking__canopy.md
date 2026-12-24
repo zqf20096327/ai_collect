@@ -18,9 +18,9 @@ uv build
 
 The Python distribution is `canopy-geo` because `canopy` is already taken on PyPI. In Python, use `import canopy`.
 
-- `src/canopy/`: reusable data preparation, training, evaluation and visualisation code (zero Dagster or Modal dependencies).
-- `src/workflows/`: Dagster assets/jobs and composed Local/Modal execution backends; see [`src/workflows/README.md`](src/workflows/README.md) and [Workflows](docs/WORKFLOWS.md).
-- `configs/experiments/`: shared versioned experiment TOML files used by the CLI, Dagster (auto-discovered as partitions), and Modal; see [`configs/experiments/README.md`](configs/experiments/README.md).
+- `src/canopy/`: reusable data preparation, training, evaluation, tiled GeoTIFF inference, and visualisation code (zero workflow or Modal dependencies).
+- `src/workflows/`: lightweight `canopy-workflow` CLI, runner, and composed Local/Modal execution backends; see [`src/workflows/README.md`](src/workflows/README.md) and [Workflows](docs/WORKFLOWS.md).
+- `configs/experiments/`: shared versioned experiment TOML files used by the `canopy` CLI, `canopy-workflow`, and Modal; see [`configs/experiments/README.md`](configs/experiments/README.md).
 - `tests/`: package smoke test, unit tests, workflow tests, and real SpaceNet integration tests. CI uses the committed 10 MB fixture; no GPU or full dataset is required.
 - `notebooks/`: future interactive inspection notebooks that use the same manifests and package code as the CLI.
 
@@ -60,7 +60,7 @@ The four tiles cover three 5 km spatial blocks (one train, one test, two validat
 
 ## Prepare a larger SpaceNet 2 snapshot
 
-SpaceNet 2's `PS-RGB/` imagery and `geojson_buildings/` labels for all four AOIs (`AOI_2_Vegas`, `AOI_3_Paris`, `AOI_4_Shanghai`, `AOI_5_Khartoum`) are hosted publicly on `spacenet-dataset.s3.amazonaws.com` (CC BY-SA 4.0). Run the manual `download_raw_data_job` in Dagster (or `modal run src/workflows/backends/modal.py --action download-raw --aois AOI_3_Paris`) to populate `data/raw/<AOI>/` locally or `/mnt/canopy/raw/<AOI>/` on the Modal Volume via concurrent `asyncio` HTTPS downloads — no AWS account or `awscli` required.
+SpaceNet 2's `PS-RGB/` imagery and `geojson_buildings/` labels for all four AOIs (`AOI_2_Vegas`, `AOI_3_Paris`, `AOI_4_Shanghai`, `AOI_5_Khartoum`) are hosted publicly on `spacenet-dataset.s3.amazonaws.com` (CC BY-SA 4.0). Run the manual `canopy-workflow download <experiment>` command (or `modal run src/workflows/backends/modal.py --action download-raw --aois AOI_3_Paris`) to populate `data/raw/<AOI>/` locally or `/mnt/canopy/raw/<AOI>/` on the Modal Volume via concurrent `asyncio` HTTPS downloads — no AWS account or `awscli` required.
 
 Once raw AOIs exist under `data/raw/<AOI>/`, prepare a single- or multi-AOI snapshot into `data/prepared/<dataset.name>/`:
 
@@ -117,29 +117,40 @@ To prevent low-memory or low-CPU machines from swap-thrashing or filling disk on
 
 - Smoke-scale runs (such as the four-tile fixture and `spacenet2-unet-smoke.toml`) and CUDA/MPS runs proceed without interruption.
 - Larger local preparations (`> 32` tiles) require at least 4 GiB available RAM and `max(2.5 × source size, 4 GiB)` free disk space.
-- Larger local CPU training runs (`> 16` tiles, `> 2` epochs, or `base_channels > 8`) require at least 8 GiB available RAM and 4 CPUs; larger local CPU evaluations (`> 16` tiles) require at least 4 GiB available RAM.
-- Pass `--allow-heavy-local` on any of those CLI subcommands (or set `allow_heavy_local: true` in Dagster Launchpad) to override a block intentionally, or run full experiments on Modal.
+- Larger local CPU training runs (`> 16` tiles, `> 2` epochs, or `base_channels > 8`) require at least 8 GiB available RAM and 4 CPUs; larger local CPU evaluations (`> 16` tiles) and very large CPU inference rasters (`> 4,000,000` pixels) require at least 4 GiB available RAM.
+- Pass `--allow-heavy-local` on any of those `canopy` or `canopy-workflow` CLI subcommands to override a block intentionally, or run full experiments on Modal.
 
-### Dagster workflow UI
+### Lightweight workflow CLI (`canopy-workflow`)
 
-To run preparation, staging, training, and validation end-to-end with Dagster (locally on CPU/GPU or remotely on Modal), install the `workflows` extra (which includes `training`) and launch the UI:
+To run preparation, staging, training, and validation end-to-end (locally on CPU/GPU or remotely on Modal), install the `workflows` extra (which includes `training` and `modal`) and use `canopy-workflow`:
 
 ```sh
-uv sync --extra workflows
-uv run --extra workflows dagster dev
+uv sync --locked --extra workflows
+uv run --locked --extra workflows canopy-workflow list
 ```
 
-Every TOML file in `configs/experiments/` is automatically discovered as an **experiment partition** in the UI (`spacenet2-unet-baseline`, `spacenet2-unet-pilot-128`, `spacenet2-unet-pilot-256`, `spacenet2-unet-smoke`, `unet-smoke`). Pick a partition and run:
+Every TOML file in `configs/experiments/` is discovered automatically (`spacenet2-unet-baseline`, `spacenet2-unet-opt-eager`, `spacenet2-unet-pilot-128`, `spacenet2-unet-pilot-256`, `spacenet2-unet-smoke`, `unet-smoke`, plus single-GPU ablation configs):
 
-- **`download_raw_data_job` (manual only):** populates `data/raw/<AOI>/` (or `data/raw/paris-tiny/` for `raw_source = "smoke-fixture"`) locally, or downloads public SpaceNet 2 AOIs directly into `/mnt/canopy/raw/<AOI>/` on a CPU-only Modal worker when `[compute].backend = "modal"`.
-- **`train_and_validate_job`:** checks for an existing prepared snapshot under `data/prepared/<dataset.name>/` (or `/mnt/canopy/datasets/<dataset.name>/` on Modal), otherwise prepares from raw AOIs (failing fast if absent), runs training, and evaluates validation. On Modal, preparation runs on a CPU-only Modal worker and downloads only `manifest.json` and `previews/` locally.
-- **`evaluate_test_job` (manual only):** evaluates the held-out test split once after selection is frozen.
+- **`canopy-workflow download <experiment>` (manual only):** populates `data/raw/<AOI>/` (or `data/raw/paris-tiny/` for `raw_source = "smoke-fixture"`) locally, or downloads public SpaceNet 2 AOIs directly into `/mnt/canopy/raw/<AOI>/` on a CPU-only Modal worker when `[compute].backend = "modal"`.
+- **`canopy-workflow run <experiment>`:** checks for an existing prepared snapshot under `data/prepared/<dataset.name>/` (or `/mnt/canopy/datasets/<dataset.name>/` on Modal), otherwise prepares from raw AOIs (failing fast if absent), runs training, and evaluates validation. Add `--detach` on Modal to run `prepare → train → validation` hands-free in the cloud, then pull finished artifacts with **`canopy-workflow sync runs/<run-id>`**.
+- **`canopy-workflow benchmark <experiment>`:** profiles and benchmarks steady-state training throughput, peak GPU memory, synchronized per-phase latency, and `torch.profiler` operators locally or on Modal (also available provider-neutrally via `canopy benchmark`). See [Single-GPU benchmarking](docs/BENCHMARKING.md) for measurement conventions and Modal A10 results (`spacenet2-unet-opt-eager.toml`: **2.84×** throughput, **9.2 min** vs ~24 min 30-epoch wall-clock).
+- **`canopy-workflow evaluate-test <experiment> --run <path>` (manual only):** evaluates the held-out test split once against an explicit local or Modal Volume run path after selection is frozen.
 
-See [`src/workflows/README.md`](src/workflows/README.md) and [Workflows](docs/WORKFLOWS.md) for asset lineage, CLI execution, run configs, and backend composition.
+```sh
+# Local CPU smoke workflow
+uv run --locked --extra workflows canopy-workflow download spacenet2-unet-smoke
+uv run --locked --extra workflows canopy-workflow run spacenet2-unet-smoke
+
+# Detached Modal GPU workflow + sync
+uv run --locked --extra workflows canopy-workflow run spacenet2-unet-baseline --detach
+uv run --locked --extra workflows canopy-workflow sync runs/<run-id>
+```
+
+See [`src/workflows/README.md`](src/workflows/README.md) and [Workflows](docs/WORKFLOWS.md) for architecture diagrams, flags, and backend composition.
 
 ### Modal account and CLI setup
 
-Cloud GPU runs use [Modal](https://modal.com/) through the [`src/workflows/backends/modal.py`](src/workflows/backends/modal.py) adapter (either via Dagster's `ModalBackend` or directly via `modal run`, calling the same Canopy training and evaluation functions as the local CLI). See the [cloud training plan](docs/CLOUD_TRAINING.md) for pricing, spend guardrails, and the EC2 alternative.
+Cloud GPU runs use [Modal](https://modal.com/) through the [`src/workflows/backends/modal.py`](src/workflows/backends/modal.py) adapter (either via `canopy-workflow` or directly via `modal run`, calling the same Canopy training and evaluation functions as the local CLI). See the [cloud training plan](docs/CLOUD_TRAINING.md) for pricing, spend guardrails, and the EC2 alternative.
 
 1. Create a Modal account, confirm your workspace, and set a monthly usage/spend limit in the Modal dashboard.
 2. Install the `workflows` extra and authenticate the Modal CLI:
@@ -149,7 +160,7 @@ uv sync --extra workflows
 uv run --extra workflows modal setup
 ```
 
-3. Create the persistent version-2 Modal Volume once, then populate raw AOIs directly on Modal (or launch `download_raw_data_job` in Dagster):
+3. Create the persistent version-2 Modal Volume once, then populate raw AOIs directly on Modal (or run `canopy-workflow download spacenet2-unet-baseline`):
 
 ```sh
 uv run --extra workflows modal volume create canopy-spacenet --version=2
@@ -207,6 +218,31 @@ uv run --extra workflows modal volume get canopy-spacenet \
 ```
 
 `best_model.pt` stores the best validation weights; `latest_checkpoint.pt` stores optimizer and RNG state for resuming. Only run `--split test` once after model and threshold selection are frozen. Do not commit downloaded run artifacts.
+
+## Local tiled GeoTIFF inference
+
+Install the lightweight optional `inference` extra (`torch` + `safetensors`, no Modal or workflow deps):
+
+```sh
+uv sync --locked --extra inference
+```
+
+Export a completed training run into a portable weights-only `safetensors` bundle, or pass the training run directory directly to `canopy infer`:
+
+```sh
+uv run --locked --extra inference canopy export-bundle \
+  --run-dir runs/<run-id> \
+  --output-dir models/paris-unet-baseline
+
+uv run --locked --extra inference canopy infer \
+  --image data/raw/paris-tiny/PS-RGB/SN2_buildings_train_AOI_3_Paris_PS-RGB_img1648.tif \
+  --artifact models/paris-unet-baseline \
+  --output-dir runs/infer-paris-img1648 \
+  --device cpu \
+  --min-area-m2 10
+```
+
+Inference writes a georeferenced `mask.tif` (`0/1/255` in the source CRS), RFC 7946 `footprints.geojson` (`EPSG:4326` with metric `area_m2`, `mean_probability`, and `pixel_count`), `quicklook-overlay.png`, and `inference-metadata.json`. See [Local inference](docs/INFERENCE.md) for adapter details, tiling/overlap blending, Python API usage, observed CPU latency, and QGIS inspection instructions.
 
 ## Releases
 

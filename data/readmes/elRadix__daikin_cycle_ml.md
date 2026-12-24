@@ -14,8 +14,8 @@ Home Assistant integration that turns your ESPAltherma sensor or P1/P2 MQTT brid
 
 <!-- GitHub only: build badges and the Marketplace button -->
 <!-- ha-marketplace:exclude-start -->
-[![Version](https://img.shields.io/badge/version-1.42.1-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
-[![Tests](https://img.shields.io/badge/tests-10442-brightgreen.svg)](#quality)
+[![Version](https://img.shields.io/badge/version-1.43.0-orange.svg)](https://github.com/elRadix/daikin_cycle_ml/releases/latest)
+[![Tests](https://img.shields.io/badge/tests-10539-brightgreen.svg)](#quality)
 [![Coverage](https://img.shields.io/badge/coverage-100.00%25-brightgreen.svg)](#quality)
 [![Ruff](https://img.shields.io/badge/ruff-clean-brightgreen.svg)](https://github.com/astral-sh/ruff)
 [![Pylint](https://img.shields.io/badge/pylint-10.00%2F10-brightgreen.svg)](https://pylint.readthedocs.io/)
@@ -306,6 +306,10 @@ v1.36.0 remain under MIT. Full text: [LICENSE](https://github.com/elRadix/daikin
   the German Home Assistant setup and dashboard-card translations in
   [#1416](https://github.com/elRadix/daikin_cycle_ml/pull/1416).
   See the [German card screenshots](docs/assets/releases/v1.42.0/README.md).
+- **[@dariuszsq](https://github.com/dariuszsq)** contributed
+  the Polish Home Assistant setup, alerts, reports and dashboard-card
+  translations in [#1467](https://github.com/elRadix/daikin_cycle_ml/pull/1467).
+  See the [Polish card screenshots](docs/assets/releases/v1.43.0/README.md).
 - **ESPAltherma** and [@raomin](https://github.com/raomin): the data source
   that makes this possible.
 - **Daikin Altherma users** on Tweakers, GitHub and the Home Assistant

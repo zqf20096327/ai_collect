@@ -7,7 +7,7 @@
 
 > **English**: An agent skill that hosts and auto-operates a WeChat Official Account (公众号) end to end — QR-login takeover, daily hotspot topic selection, original writing, licensed real-photo illustration, newspaper-style layout, and scheduled publishing (admin QR confirmation before publish, as WeChat requires). Say “帮我托管微信公众号” in Muse to trigger it.
 >
-> 如果这个 skill 帮你省了时间，欢迎点个 ⭐ Star，让更多运营公众号的人能找到它；用上了也欢迎在 [Discussions](https://github.com/oaze-aigc/wechat-official-account-ops-skill/discussions) 里晒一下你的栏目和日更节奏。
+> 🎉 已达 **67 Star**，感谢大家支持，正在冲 **100 Star**！如果这个 skill 帮你省了时间，欢迎点个 ⭐ Star，让更多运营公众号的人能找到它；用上了也欢迎在 [Discussions](https://github.com/oaze-aigc/wechat-official-account-ops-skill/discussions) 里晒一下你的栏目和日更节奏。
 
 **之前**：每天手动登录公众号后台找热点、写稿、找图、排版、掐点群发，一个人运营公众号像上第二份班。
 **之后**：在 Muse 环境下说一句「帮我托管微信公众号」，Muse 自动托管你的公众号账号（登录态接管、定时群发），skill 负责选题 → 写稿 → 配图 → 排版 → 定时群发的全链路自动发布，发表前的管理员扫码确认由你完成，你再看发后回报。
@@ -106,6 +106,7 @@ Muse 会自动托管账号并按全链路流程走：扫码登录接管 → 核�
 - [wechat-clawbot-bridge-skill](https://github.com/oaze-aigc/wechat-clawbot-bridge-skill) — 把 Muse 接进个人微信（ClawBot），触发词「帮我接微信 ClawBot」
 - [voice-cloning-dubbing-skill](https://github.com/oaze-aigc/voice-cloning-dubbing-skill) — 克隆音色配音，触发词「用克隆音色配音」
 - [github-profile-diy-skill](https://github.com/oaze-aigc/github-profile-diy-skill) — GitHub 主页 DIY，触发词「帮我 DIY GitHub 主页」
+- [quota-stats-dashboard-skill](https://github.com/oaze-aigc/quota-stats-dashboard-skill) — 额度算力统计表，触发词「帮我统计额度」
 
 ## License
 

@@ -93,7 +93,7 @@ curl -fsSL https://raw.githubusercontent.com/doveide/dove/main/install.sh | sh
 Installs to `~/.local` without `sudo` (`~/.local/bin/dove`, desktop entry, and icons) after verifying against the release's `SHA256SUMS`. Re-run to upgrade, append `| sh -s -- --uninstall` to remove, or set `DOVE_VERSION=0.1.2` for a specific release. For a standalone binary, download `dove-<version>-linux-<arch>.AppImage`, `chmod +x` it, and run it. dove uses the system's Vulkan driver and audio (ALSA).
 
 > [!TIP]
-> **First launch:** dove detects installed toolchains and environment keys on startup. Open **Settings › AI and models** (`Ctrl+,`) to connect a provider — environment variables like `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, and `OPENROUTER_API_KEY` work automatically.
+> **First launch:** dove detects installed toolchains and environment keys on startup. Open **Settings › AI and models** (`Ctrl+,`) to connect a provider — environment variables like `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, and `OPENROUTER_API_KEY` work automatically. To update later from any terminal, run `dove update` (or `--check` to check without installing), or use **Check for Updates…** in the Help/App menu, `Ctrl+K`, or the top-bar **Update** pill.
 
 ---
 
@@ -194,7 +194,7 @@ make install          # macOS / Linux (or: cargo xtask install on any OS, includ
 To pull the latest commits and reinstall in one step later:
 
 ```sh
-make update           # or: cargo xtask update
+dove update           # works from any directory (or: make update / cargo xtask update)
 ```
 
 `cargo xtask install` (which `make install` calls) builds a release binary and installs it natively for your OS:
@@ -202,6 +202,8 @@ make update           # or: cargo xtask update
 - **macOS:** wraps `dove.app` in `/Applications` (or `~/Applications`), signs it with a persistent local self-signed certificate so permissions survive rebuilds, and links `dove` onto your `PATH`.
 - **Linux:** atomically installs `dove`, `dove.desktop`, icons, and metainfo under `~/.local` (or `--prefix`).
 - **Windows:** installs `dove.exe` (and `dove.pdb`) under `%LOCALAPPDATA%\Programs\dove`, adds it to user `PATH`, and creates a Start Menu shortcut.
+
+When an older Dove install would shadow the new one on `PATH` (for example, a Windows installer copy in `C:\Program Files\dove`, a macOS Homebrew cask or duplicate `dove.app`, a Linux `install.sh` / AppImage symlink, or an older `cargo install` binary), `make install` removes it automatically (pass `--keep-existing` / `KEEP_EXISTING=1` to skip cleanup) and warns if anything else still shadows `PATH`.
 
 Pass `--native` (`make install NATIVE=1`) to tune `transcribe.cpp` for your CPU, `--with-cli` (`WITH_CLI=1`) to also install `dove-ctl` and `flock`, or run `make uninstall` (`cargo xtask uninstall`) to remove it while keeping your settings and sessions.
 

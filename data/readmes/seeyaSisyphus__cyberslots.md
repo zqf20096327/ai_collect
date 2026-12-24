@@ -196,9 +196,12 @@
 **Prerequisites**: Node.js `>= 22.19` (or `>= 24`) and at least one supported CLI installed locally (`claude` / `codex` / `kimi` / `opencode` / `omp` / `pi` / `dsh` / `agy`, auto-detected on launch).
 
 ```bash
-# Install dependencies and start in dev mode
+# Install dependencies and start in dev mode (HMR)
 npm install
 npm run dev
+
+# Start in frozen mode (HMR disabled)
+npm run dev:frozen
 
 # Build distributable packages
 npm run dist                    # Windows (NSIS installer + Portable zip)
@@ -214,12 +217,14 @@ node scripts/dist.mjs --linux   # Linux (AppImage + deb + tar.gz)
 npm run build               # Build (runs typecheck first)
 npm run typecheck           # Full typecheck
 npx vitest run <file...>    # Targeted unit tests
+npm run test:full           # Full test suite (CI/release; avoid routine local runs)
 npm run scope:check         # Change-scope boundary check
 ```
 
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Contributing guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Architecture & modules: [docs/agents/architecture.md](docs/agents/architecture.md)
+- Agent subsystem guides: [docs/agents/INDEX.md](docs/agents/INDEX.md)
 - Logging spec: [docs/logging.md](docs/logging.md)
 - Repo conventions: [AGENTS.md](AGENTS.md)
 
@@ -234,6 +239,13 @@ npm run scope:check         # Change-scope boundary check
 - `scripts/` — Development, build, packaging, and quality-gate scripts
 - `test/` — Automated tests
 - `docs/` — Architecture, conventions, and feature documentation
+
+## Troubleshooting
+
+- **No engine detected** — Confirm at least one supported CLI is installed, authenticated, and on your `PATH` (`claude`, `codex`, `kimi`, `opencode`, `omp`, `pi`, `dsh`, or `agy`).
+- **Build or startup fails** — Use Node.js `>= 22.19` (or `>= 24`), reinstall dependencies with `npm ci` and `npm ci --prefix mobile`, then run `npm run typecheck` to surface the error.
+- **Need diagnostics** — App logs are written to `userData/logs/` (`main-*.jsonl`, `renderer-*.jsonl`). Redact secrets and private paths before sharing; see [docs/logging.md](docs/logging.md).
+- **Mobile remote cannot connect** — In desktop **Settings → Remote**, confirm remote is enabled and the phone and desktop share a LAN; for cross-network access, self-host the relay in [`resources/relay-server/`](resources/relay-server/).
 
 ## Configuration
 

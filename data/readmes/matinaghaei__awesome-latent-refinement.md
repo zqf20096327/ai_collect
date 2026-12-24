@@ -73,6 +73,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 - **BoD**: "Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.04663-b31b1b.svg)](https://arxiv.org/abs/2611.04663)
 
+- **Inside the Loop: A Mechanistic Study of Looped Transformers on Permutation Traversal**. [![arXiv](https://img.shields.io/badge/arXiv-2610.24135-b31b1b.svg)](https://arxiv.org/abs/2610.24135) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/magnus-sesodia/insidetheloop)
+
 - **InfiLoop**: "Scaling to Tens of Thousands of Test-Time Iterations with Loop-Native Attention Residuals". [![arXiv](https://img.shields.io/badge/arXiv-2610.11570-b31b1b.svg)](https://arxiv.org/abs/2610.11570) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/pixeli99/InfiLoop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Sudoku-yellow.svg)](https://huggingface.co/pengxiang/InfiLoop-Sudoku)
 
 - **PaTh**: "Think Before You Paint: Recursive Latent Reasoning for Diffusion Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.09876-b31b1b.svg)](https://arxiv.org/abs/2610.09876)
@@ -126,6 +128,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 #### 2026
 
+- **Post-Training Loops Do Work in Hybrid LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2612.36244-b31b1b.svg)](https://arxiv.org/abs/2612.36244)
+
 - **Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.25599-b31b1b.svg)](https://arxiv.org/abs/2612.25599) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://zhusq20.github.io/LoopMechanism/)
 
 - **Don't Restart the Loop: Carrying State in Looped Diffusion Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.24815-b31b1b.svg)](https://arxiv.org/abs/2612.24815)
@@ -151,6 +155,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **Learning from Recurrence: Internalizing Depth-Induced Preferences in Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2611.33468-b31b1b.svg)](https://arxiv.org/abs/2611.33468)
 
 - **SwiftLoop**: "Selective Refinement for Adaptive Implicit Reasoning in Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.31481-b31b1b.svg)](https://arxiv.org/abs/2611.31481)
+
+- **GLM-5.4**: "Toward Generalized Coding with Our First Loop Transformer". [![Website](https://img.shields.io/badge/Website-Blog-blue.svg)](https://z.ai/blog/glm-5.4?lang=en) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/zai-org/glm-54)
 
 - **Rectified Looped Transformer**. [![arXiv](https://img.shields.io/badge/arXiv-2611.16265-b31b1b.svg)](https://arxiv.org/abs/2611.16265) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://mushengli.dev/blogs/rectified-looped-transformer/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/Liusuthu/Rectified-Looped-Transformer) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/Liusuthu/rectified-looped-transformer-rlt)
 
@@ -270,6 +276,8 @@ Agents trained with reinforcement learning that exhibit planning-like behavior t
 Studies of how internal compute affects agent performance and generalization.
 
 - **AIC**: "Learning When to Think: Adaptive Internal Computation for Reinforcement Learning". [![arXiv](https://img.shields.io/badge/arXiv-2611.10822-b31b1b.svg)](https://arxiv.org/abs/2611.10822)
+
+- **Looped Actor**: "Depth-Recurrent Reasoning Models for Reinforcement Learning". [![arXiv](https://img.shields.io/badge/arXiv-2609.37432-b31b1b.svg)](https://arxiv.org/abs/2609.37432) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/camail-official/LoopedActor)
 
 - **FlexLoop: Depth-Elastic Looped Policies for Adaptive Test-Time Computation in Deep RL**. [![arXiv](https://img.shields.io/badge/arXiv-2609.34488-b31b1b.svg)](https://arxiv.org/abs/2609.34488)
 

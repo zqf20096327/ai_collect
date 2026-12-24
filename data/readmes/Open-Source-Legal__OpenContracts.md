@@ -237,6 +237,11 @@ The human side of the graph — precise, layout-faithful annotation on PDFs and 
 
 ## Quick Start
 
+### On your own computer
+
+The [desktop app](desktop/README.md) runs OpenContracts for one person on macOS,
+Windows or Linux, without Docker. Releases after v3.1.1 include its installers.
+
 ### Development
 
 ```bash
@@ -341,6 +346,8 @@ See the [pipeline documentation](docs/pipelines/pipeline_overview.md) for detail
 ## Telemetry
 
 OpenContracts collects anonymous usage data to guide development priorities: installation events, feature usage statistics, and aggregate counts. We do not collect document contents, extracted data, user identities, or query contents.
+
+The desktop app and the lite profile send none of this unless `TELEMETRY_ENABLED` is `true`.
 
 **Disable backend telemetry**: Set `TELEMETRY_ENABLED=False` in your Django settings.
 **Disable frontend analytics**: Leave `REACT_APP_POSTHOG_API_KEY` unset in `frontend/public/env-config.js`.

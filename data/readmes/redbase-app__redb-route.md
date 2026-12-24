@@ -1744,6 +1744,16 @@ twice, so the receiving side deduplicates. The full recipe, both routes, is in
 .ValidateAnnotations()
 ```
 
+### A streamed body
+
+A consumer that streams its body (an HTTP request, an S3 object, a file read with `streamBody=true`) hands the route
+a stream that reads forward only. `ValidateXsd`, XPath and JsonPath read such a stream once, into memory, and the
+bytes they read become the body, so the step after them (`.To("file:…")`, for example) still has the whole document;
+the source stream is closed. A stream that can seek is read in place and left at its position. For a large streamed
+body put `.StreamCaching()` before the step: the cache spools to disk past its threshold and can seek, so the body
+stays in the cache instead of a byte array. The XSD check then reads the document as a stream; XPath and JsonPath
+still build the document tree in memory.
+
 ### Multi-file XSD schemas
 
 `ValidateXsdFile(path, targetNamespace, schemaRoot, throwOnFailure)`, `<validateXsd file="…" schemaRoot="…"/>` and
@@ -1855,21 +1865,4 @@ The host's own span (ASP.NET Core) is never written — it belongs to the host. 
 evaluated, when nobody listens or the span is not sampled; a `null` or empty value sets nothing; a value that fails
 to evaluate is skipped and logged at Debug — telemetry does not change the outcome of a message.
 
-The key is checked when the route is built: lowercase, dot-separated (`sap.order.id`), not in the namespaces of the
-engine and the semantic conventions (`redb.`, `messaging.`, `http.`, `rpc.`, `db.`, `exception.`, `otel.`), and not
-a secret's name (`*token*`, `*password*`...). The length of a value is the SDK's limit
-(`OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT`).
-
-> **The value is exported unfiltered.** Never put personal data or credentials in a span attribute. And do not put a
-> business key in baggage instead: baggage travels to every next service, a span attribute stays in the trace.
-
----
-
-## Logging
-
-```csharp
-// Simple log with template
-.Log("Processing order: ${header.orderId}")
-
-// Log with factory
-.Log(e => $"Order {e.In.GetHeader<string>("orderId")} body size: {e.In.Body?.ToStrin
+The key is checked when the route is

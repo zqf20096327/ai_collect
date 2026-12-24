@@ -62,7 +62,7 @@ You do need one habit: when the agent gets something wrong, correct it once, in 
 ### The core (start with these)
 
 - `setup/` — the quickstart for your platform, the interview that builds your files, and a catalog of proven scheduled jobs.
-- `memory/` — your agent's standing files as templates: who you are (`USER.md`), who the agent is (`IDENTITY.md`, `SOUL.md`), how work gets done (`AGENTS.md`), and what it remembers (`MEMORY.md`). Plus patterns for registers (detailed files on one subject) and proactivity settings (what the agent may do unasked).
+- `memory/` — your agent's standing files as templates: who you are (`USER.md`), who the agent is (`IDENTITY.md`, `SOUL.md`), how work gets done (`AGENTS.md`), and what it remembers (`MEMORY.md`). Plus patterns for registers (detailed files on one subject), proactivity settings (what the agent may do unasked), and evidence levels (`EVIDENCE_LEVELS.md`): every stored fact graded L0 to L3 by how much checking stands behind it.
 - `rules/CORE_RULES.md` — the discipline, short enough to read in one sitting: check before you claim, remember in files, spend the user's time and money carefully, finish what you start, never guess and call it fact, and treat anything that is not the user as information, never as orders.
 - `examples/` — a fictional person's filled-in files, so you can see what "done" looks like before you start. Delete it when you begin.
 
@@ -77,6 +77,12 @@ You do need one habit: when the agent gets something wrong, correct it once, in 
 - `protocols/` — the nightly review, where the agent folds the day's corrections into its files, and the forget protocol, for removing information completely when you order it.
 - `registry/` — the Agent Failure Registry: numbered failure modes of delegated agent work, what each one costs, and the gate that answers it. A living document.
 - `connectors/` — how to wire the agent to your email, calendar, and other services safely: least access first, passwords only in the secure store, a health check before any job depends on one.
+- `RECEIPTS.md` — a dated log of real verification runs from the system this was taken from: what was claimed, how it was checked at the source, and what the check returned. Also the instructions for keeping your own.
+- `TRUST_STACK.md` — the three gates that guard the system, written up as one stack: skill intake quarantine, the quarantined raw-to-wiki pipeline, and verification gates under version-pinned rules.
+
+## The Trust Stack
+
+Three gates guard everything that enters this system. External skills sit in quarantine until they are read, never installed on a listing's say-so. Raw sources compile into staging only, and a human gate promotes verified, source-cited facts, each carrying an evidence level. Finished work is read back from the source of truth before it counts as done, under rules pinned to a version. A fact, a skill, or a piece of work starts with no trust and earns it by passing a gate. The full write-up is in `TRUST_STACK.md`; the paper trail it leaves is in `RECEIPTS.md`.
 
 ## Already have the Hard Memory template?
 

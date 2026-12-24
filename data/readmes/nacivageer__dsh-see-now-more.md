@@ -103,6 +103,9 @@
 
 - **悬浮窗**：不切窗口就能聊完、看结论；绑会话，从标题栏点开自动换绑。
 - **窗内收话**：浮窗里打的字直接进绑定会话（relay），切在别的窗口也能接着说。
+- **投递回执**：窗里发出的话显示「发送中 / 已送达 / 发送失败 / 结果待核」。失败或待核带原因时，
+  点胶囊旁的小圆标看说明（超时未确认、保存结果未确认、找不到关联会话等）；提示卡避开消息正文，
+  点别处、Esc、滚轮或收起即关。旧回执没有原因时不显示入口。
 - **主窗镜像**：主窗的对话和模型回复（含图）都进浮窗，关着也照写，启动时回填最近 500 条。
 - **引用**：气泡里选字右键引用，按 Markdown 引用块送回主窗。
 - **历史**：收藏、送达回执、自动清理 3 / 7 / 14 / 30 天分档。
@@ -957,7 +960,7 @@ OCR（Windows 自带识别器，不联网、不下载模型），认出的字随
 |---|---|---|
 | `~/.dsh/see-now.json` | 节奏、模式、绑定会话等偏好 | 读 + 写（切模式/改绑定时） |
 | `~/.dsh/watch-window.json` | 悬浮窗自己的几何、是否隐藏、`capturable`（能不能被截图 / 录屏拍到）、历史窗尺寸 | 读 + 写 |
-| `~/.dsh/see-now/` | 运行数据：`chat.jsonl`（窗里对话）、`delivered.jsonl` / `relay-delivered.json`（投递回执与去重）、`missed.jsonl`、`focus.json`、`turn-state.json`、`region.json`、`images/`（粘贴的图）、`audio/`（听声音的分句 wav）、`relay.log`、`plugin-error.log` | 读写 |
+| `~/.dsh/see-now/` | 运行数据：`chat.jsonl`（窗里对话）、`delivered.jsonl`（投递三态回执：state + reason）、`relay-delivered.json`（投递去重）、`missed.jsonl`、`focus.json`、`turn-state.json`、`region.json`、`images/`（粘贴的图）、`audio/`（听声音的分句 wav）、`relay.log`、`plugin-error.log` | 读写 |
 | `~/.dsh/see-now/restart-bye.wav` | 重启时窗播的那句告别（宿主按当前声音档预渲染；见「声音」一节） | 宿主写、窗读 |
 | `~/.dsh/see-now/cleanup.json` | 自动清理的开关与天数档（`{"enabled": false, "days": 30}`；改档由回顾列表底部那一行写） | 读 + 写 |
 | `~/.dsh/see-now/lift/<日期>/` | 黑听抬头：`log.jsonl`（一条命中一行）+ 「瞥」到的那一帧 PNG（只留 3 天） | 读 + 写 |

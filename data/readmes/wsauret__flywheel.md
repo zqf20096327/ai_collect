@@ -54,7 +54,7 @@ Your goals and constraints stay with the team through implementation and review.
 
 ## Use your included quota first
 
-Connect paid accounts for **Claude, ChatGPT, GitHub Copilot, SuperGrok, OpenCode Go, or omp pass**. Flywheel tries your other eligible accounts before it spends money on extra usage. For example, if two Claude accounts can serve the same model, Flywheel can keep the turn going on the second when the first hits its cap. You never retry by hand.
+Connect paid accounts for **Claude, ChatGPT, GitHub Copilot, SuperGrok, OpenCode Go, or OMP Pass**. Flywheel tries your other eligible accounts before it spends money on extra usage. For example, if two Claude accounts can serve the same model, Flywheel can keep the turn going on the second when the first hits its cap. You never retry by hand.
 
 - **Use quota before it expires.** When the provider reports reset times, Flywheel prefers the account whose included quota expires soonest.
 - **Decide what to pay for.** Subscription overage starts off. Approve prepaid or automatic billing per account and mode in Provider Settings. Authorized paid routes and configured API keys can serve when included quota cannot. On OpenRouter and OpenCode Go, you can also prefer eligible free routes where available.
@@ -85,13 +85,13 @@ Use `/model` to see eligible providers, known prices, and supported effort. Set 
 ## One live session on every screen
 
 <p align="center">
-  <img src="website/public/media/web.png" alt="The Flywheel browser client showing the Link Fixes review" width="71%">
-  <img src="website/public/media/phone.png" alt="The Flywheel phone client showing a question with answer choices" width="20.4%">
+  <img src="website/public/media/web.webp" alt="The Flywheel browser client showing a branch review with agents at work" width="71%">
+  <img src="website/public/media/phone.webp" alt="The Flywheel phone client showing the same chat at the same moment" width="20.4%">
 </p>
 
 Start in the terminal, check a review in the browser, and answer a question from your phone.
 
-- **Local browser.** Run `flywheel web` in your project. With the service running, [remote.flywl.sh/local](https://remote.flywl.sh/local) opens the known projects on that machine.
+- **Local browser.** Run `flywheel web` in your project. In the browser that it opened, [remote.flywl.sh/local](https://remote.flywl.sh/local) opens the known projects on that machine again while the service runs.
 - **Phone or another browser.** In Flywheel, run `/remote` and scan the QR code or open the pairing link. No Flywheel account is needed. The phone can wake a known project or clone a repository using the machine's Git access. Add the app to your Home Screen to retain pairing. Use `flywheel remote devices` to list or revoke paired devices.
 - **Relay.** The hosted relay carries end-to-end encrypted chats, sees routing data, and delivers the phone's client files. Read the [relay privacy details](docs/privacy.md#remote-access) or [run your own relay](relay/README.md#self-hosting-the-relay).
 - **VS Code.** Install the [Flywheel extension](https://marketplace.visualstudio.com/items?itemName=flywheel-core-team.flywheel) to use the same workspace chats and send an error from the lightbulb menu. Opt in to installation on SSH hosts through Microsoft Remote - SSH.

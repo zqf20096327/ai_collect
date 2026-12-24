@@ -10,16 +10,28 @@
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-8b5cf6"></a>
 </p>
 
-<h3 align="center">Learn an app once. Your coding agent then uses it with one tested tool call per task.</h3>
+<h3 align="center">Your AI does the job once. After that, it's one command, no model, $0.</h3>
+
+<p align="center"><sub>For the jobs you repeat, in apps nightskill has learned. $0 is the model cost of each run. Learning a new app uses a model once, and the apps in the hub are ready to install.</sub></p>
 
 nightskill explores a web or desktop app, even one with no API, and writes an MCP server for it: tools such as "add a
-customer" or "export the image", each tested on the real app. Claude Code, Codex, Gemini CLI or any MCP client then makes
-one tool call instead of looping over screenshots.
+customer" or "export the image", each tested on the real app. Claude Code, Codex, Gemini CLI, OpenClaw or any
+MCP client then makes one tool call instead of looping over screenshots.
 
 <p align="center">
-  <img src="docs/videos/flat.gif" alt="A real run, sped up: Claude Code with Haiku 5.5 furnishes an empty 45 square meter flat in Sweet Home 3D with the tools nightskill learned. 18 pieces for 2,992 of 3,000 euro, 20 tool calls, 6.5 minutes, $0.02" width="100%">
-  <br><sub>A real run, sped up. nightskill learned an interior design app from its window, then Claude furnished a flat with its tools, for $0.02. <a href="docs/videos/flat.mp4">The one minute video</a>, <a href="https://melih-unsal.github.io/nightskill/examples/#furnish-a-flat-sweet-home-3d">the numbers</a></sub>
+  <img src="docs/videos/one-command.gif" alt="A real run, sped up: OpenClaw with Haiku 5.5 makes a spending report from HomeBank in LibreOffice Calc once, for $0.007 in 88 seconds. nightskill job save makes one command of it. After a new expense, the command makes the report again with a new row and a new slice in the chart, in 48 seconds, with no model, for $0" width="100%">
+  <br><sub>A real run, sped up. OpenClaw made the report once for $0.007 with Claude Haiku 5.5. Then one command made it again on new data, with no model. <a href="docs/videos/one-command.mp4">The 38 second video</a>, <a href="https://melih-unsal.github.io/nightskill/examples/#done-once-then-one-command">the numbers</a></sub>
 </p>
+
+## Done once, then one command
+
+```bash
+nightskill job save month-report     # what your agent just did, in one app or in several
+nightskill run month-report          # the same again, with no model
+```
+
+The tool calls of a finished job become one command. What was read is read again, so a new expense in HomeBank is a new row in
+the LibreOffice table and a new slice in its chart, for $0. [More on jobs](https://melih-unsal.github.io/nightskill/jobs/).
 
 ## What your agent gets
 
@@ -45,9 +57,13 @@ The tools click through the real app, with no model in them. They are plain file
 ## Try it, no API key needed
 
 ```bash
-pip install "nightskill[demo]"
+uv tool install "nightskill[demo]"
 nightskill demo
 ```
+
+No [uv](https://docs.astral.sh/uv/getting-started/installation/)? `pipx install "nightskill[demo]"` does the same, or `pip` in a
+virtual environment. It needs Python 3.12 or newer, which uv brings along, and no Docker. The first start downloads a
+browser, about 210 MB.
 
 This starts Acme CRM and gives its tools to Claude Code. **Wait until it says "Now ask Claude Code"**, because a session
 opened earlier does not get the tools. Leave it running, and ask in a second terminal:
@@ -56,12 +72,19 @@ opened earlier does not get the tools. Leave it running, and ask in a second ter
 claude "Which Acme CRM customers are leads? Make Linus Torvalds active."
 ```
 
-It needs Python 3.12 or newer and no Docker. The first start downloads a browser, about 340 MB.
+Then make one command of what it did, and run that with no model:
+
+```bash
+nightskill job save leads
+nightskill run leads
+```
+
+No Claude Code? `nightskill run admin_panel_filter_customers_by_status status=Lead` calls a tool without any agent.
 
 ## Learn your own app
 
 ```bash
-pip install "nightskill[lite]"
+uv tool install "nightskill[lite]"
 nightskill init                    # pick a model provider, check the key
 nightskill learn https://your.app --lite --connect claude
 ```
@@ -73,7 +96,7 @@ claude "Add 'buy milk' to my tasks"
 ```
 
 nightskill's own agents do the learning, on the model you pick. Your agent uses the result: `--connect` takes `claude`,
-`codex`, `gemini`, `copilot` or `all`. There is nothing to start or keep open: the tool opens the app in the background when it is first used, and closes it
+`codex`, `cursor`, `gemini`, `copilot`, `openclaw` or `all`. There is nothing to start or keep open: the tool opens the app in the background when it is first used, and closes it
 after half an hour without use. Not sure yet? `-t "export the image as png"` learns only the tasks you name.
 
 ## How it works
@@ -91,6 +114,17 @@ delete it. Afterwards the tools do what you ask your agent for, without a second
 this task?" themselves. `nightskill policy APP` sets what may run.
 [More on how it works](https://melih-unsal.github.io/nightskill/how-it-works/) and on [safety](https://melih-unsal.github.io/nightskill/safety/).
 
+## A whole table, without a model
+
+```bash
+nightskill run homebank_add_transaction --from bank.csv account="Cheque account" --dry-run   # enters nothing yet
+nightskill run homebank_add_transaction --from bank.csv account="Cheque account"             # row by row, with a progress bar
+```
+
+A learned tool runs once for each row of a CSV or Excel file. No model is asked, so it costs nothing however long the table is.
+A row that was entered is never entered again, also after Ctrl-C or a crash. `nightskill ui` does the same in the browser.
+[More on tables](https://melih-unsal.github.io/nightskill/tables/).
+
 ## Compared with screenshots and clicks
 
 | Mirror, rotate, scale, brighten and export a photo in GIMP | Time | Cost | Actions |
@@ -104,6 +138,28 @@ passed. nightskill's time includes starting GIMP; its server has 128 tools, from
 Computer use, browser-use and Playwright MCP have a model decide the steps while the task runs. That is the better choice
 for something you do once. nightskill is for the apps your agent uses again and again.
 
+## The same OpenClaw, 10x cheaper
+
+<p align="center">
+  <img src="docs/videos/openclaw.gif" alt="Two real runs side by side, sped up where the badge says so: the same message to OpenClaw alone and to OpenClaw with nightskill. Both read the spending per category in HomeBank, make a table and a chart in LibreOffice Calc and save a PDF. Alone $0.055, with nightskill $0.005" width="100%">
+  <br><sub>One message to <a href="https://docs.openclaw.ai">OpenClaw</a>, with and without nightskill, same model (Claude Haiku 5.5). <a href="docs/videos/openclaw.mp4">The 44 second video</a></sub>
+</p>
+
+| Median of 3 runs each | OpenClaw alone, with its own `computer` tool | OpenClaw + nightskill |
+| --- | ---: | ---: |
+| Model cost | $0.055 | **$0.005** |
+| Time | 2:09 min | **1:28 min** |
+| Tool calls | 51 | **11** |
+| Right PDF | 3 of 3 | 3 of 3 |
+
+Both get it done. Alone, OpenClaw looks at a picture of the screen before every click; with nightskill it calls tools that were learned
+from the app once. [How it was measured](https://melih-unsal.github.io/nightskill/examples/#one-message-two-apps-openclaw)
+
+```bash
+nightskill install homebank --agent openclaw
+nightskill install libreoffice-calc --agent openclaw
+```
+
 ## Do it once, and it is a tool
 
 <p align="center">
@@ -115,7 +171,7 @@ When you know the one task you want, show it once instead of learning the whole 
 the same tested tool. All three need nightskill once:
 
 ```bash
-pip install "nightskill[lite]"
+uv tool install "nightskill[lite]"
 ```
 
 **nightskill's own agent** (uses the model key from `nightskill init`):
@@ -149,7 +205,7 @@ A lesson takes one to three minutes, most of it testing, and costs less than a c
 
 ## What to know first
 
-- **Learning costs time and money.** 11 of the 16 apps in the hub cost under $0.40 each. GIMP, with 108 tools, took
+- **Learning costs time and money.** Most of the 20 apps in the hub cost under $0.40 each. GIMP, with 108 tools, took
   2 h 16 min and $2.94. Every run stops at its budget ($0.50 unless you change it).
 - **The tools are as fast as the app.** They click through it, so a call takes seconds, not milliseconds. If your app has
   a good API or MCP server, use that.
@@ -160,6 +216,11 @@ A lesson takes one to three minutes, most of it testing, and costs less than a c
   [local model](https://melih-unsal.github.io/nightskill/local-models/). nightskill has no telemetry.
 
 ## More demos
+
+<p align="center">
+  <img src="docs/videos/flat.gif" alt="A real run, sped up: Claude Code with Haiku 5.5 furnishes an empty 45 square meter flat in Sweet Home 3D with the tools nightskill learned. 18 pieces for 2,992 of 3,000 euro, 20 tool calls, 6.5 minutes, $0.02" width="100%">
+  <br><sub>A real run, sped up. nightskill learned an interior design app from its window, then Claude furnished a flat with its tools, for $0.02. <a href="docs/videos/flat.mp4">The one minute video</a>, <a href="https://melih-unsal.github.io/nightskill/examples/#furnish-a-flat-sweet-home-3d">the numbers</a></sub>
+</p>
 
 - **GIMP**, learned by itself in 2 h 16 min for $2.94: 108 tools. Claude then made five remixes of the Mona Lisa.
   [Video](docs/videos/gimp-short.mp4), [numbers](https://melih-unsal.github.io/nightskill/examples/#remix-the-mona-lisa-gimp)
@@ -186,12 +247,15 @@ nightskill record https://your.app --name refund
 
 # Use apps others already learned, or share yours
 nightskill hub search "spreadsheet"
-nightskill install homebank --agent codex     # claude, codex, gemini, copilot or all
+nightskill install homebank --agent codex     # claude, codex, cursor, gemini, copilot, openclaw or all
 nightskill hub publish my-app
+
+# In OpenClaw: one command per app, then ask it in its chat ("Which payees are in HomeBank?")
+nightskill install homebank --agent openclaw
 
 # Keep the tools working when the app changes
 nightskill heal my-app                        # test every tool now and repair the broken ones
-nightskill schedule my-app --at 03:00         # the same, every night
+nightskill schedule my-app --at 03:00         # the same, every night (--notify telegram: a message when something broke)
 
 # Take the tools elsewhere
 nightskill export my-app --as openapi,rest    # OpenAPI, OpenAI or Anthropic tools, Python, a CLI, a REST server
@@ -200,7 +264,7 @@ nightskill badge my-app                       # a "learned by nightskill" badge 
 
 **Connecting an app later.** `--connect claude` gives the tools to Claude Code at the end of `learn`. If you left it out,
 `nightskill install-skills my-app` does the same afterwards: it copies the skills and prints the command that registers
-the tools (`--agent codex`, `gemini`, `copilot` or `all` for other agents).
+the tools (`--agent codex`, `cursor`, `gemini`, `copilot`, `openclaw` or `all` for other agents).
 
 **Updating.** `pip install -U "nightskill[lite]"` is all. The apps you already learned update themselves, without
 learning them again.

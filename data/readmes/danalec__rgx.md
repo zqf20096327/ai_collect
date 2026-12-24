@@ -351,7 +351,7 @@ bash scripts/use-with-dsh.sh --status|--apply|--restore [--rgx PATH] [--harness-
 
 ## License
 
-**Apache-2.0** across every source file in this repository (enforced per-file by SPDX header checks; see [`LICENSE-APACHE`](LICENSE-APACHE), [`NOTICE`](NOTICE), and [`COPYING`](COPYING)).
+**AGPL-3.0-only** for open-source use, or a separate **commercial license** for closed-source/proprietary/SaaS deployments (starting at `v0.9.0`; enforced per-file by SPDX header checks — see [`LICENSE-AGPL-3.0`](LICENSE-AGPL-3.0), [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md), [`NOTICE`](NOTICE), and [`COPYING`](COPYING)).
 
 ## Star history
 

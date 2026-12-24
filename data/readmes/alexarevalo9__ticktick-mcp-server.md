@@ -1,6 +1,8 @@
 # TickTick MCP Server
 
-MCP Server for the TickTick API, enabling task management, project organization, habit tracking, and more.
+[![CI](https://github.com/alexarevalo9/ticktick-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/alexarevalo9/ticktick-mcp-server/actions/workflows/ci.yml)
+
+MCP Server for the TickTick API, enabling AI assistants to manage tasks and projects.
 
 ### Features
 
@@ -127,6 +129,58 @@ MCP Server for the TickTick API, enabling task management, project organization,
     - Inputs:
       - `projectId` (string): Project identifier
     - Returns: void
+
+12. `get_completed_tasks`
+
+    - Get completed tasks across all projects within a date range (see [Known issues](#known-issues))
+    - Inputs:
+      - `from` (string): Start date and time, e.g. "2026-02-19T00:00:00.000+0000"
+      - `to` (optional string): End date and time (default: now)
+      - `limit` (optional number): Maximum number of results (default: 100)
+    - Returns: Array of completed task objects
+
+13. `batch_update_tasks`
+
+    - Create, update and delete several tasks in one request
+    - Inputs (at least one is required):
+      - `add` (optional array): Tasks to create, each with `title` and `projectId`
+      - `update` (optional array): Tasks to update, each with `id` and `projectId`
+      - `delete` (optional array): Tasks to delete, each with `taskId` and `projectId`
+    - Returns: The TickTick API response
+
+14. `get_subtasks`
+
+    - Get all subtasks of a parent task
+    - Inputs:
+      - `parentId` (string): Parent task ID
+      - `projectId` (string): Project that contains the parent task
+    - Returns: Array of task objects matching `TickTickTaskSchema`
+
+15. `get_current_user`
+
+    - Get the authenticated user's profile
+    - Inputs: None
+    - Returns: User object with `id` and `username`
+
+16. `get_inbox_tasks`
+
+    - Get the tasks in the inbox (see [Known issues](#known-issues))
+    - Inputs:
+      - `includeCompleted` (optional boolean): Include completed tasks (default: false)
+    - Returns: Object with the same shape as `get_project_with_data`
+
+## Design decisions
+
+- **One Zod schema per tool.** The same schema describes the tool to the assistant and validates what the assistant sends back, so the two can't drift apart. See [`src/operations`](src/operations).
+- **One request function.** [`ticktickRequest`](src/common/utils.ts) adds the access token, reads the response and turns failures into [typed errors](src/common/errors.ts) with readable messages.
+- **It runs on your machine.** The server uses stdio, so your credentials stay in your own environment. The tradeoff is setup: each person registers a TickTick app and generates a token.
+- **Small tools instead of one large tool.** Each action has its own name and schema, which keeps every call easy to validate. The tradeoff is a longer list for the assistant to choose from.
+- **Subtasks are filtered in the server.** `get_subtasks` fetches the whole project and filters by parent task. It is simple, but it reads more data than it needs on large projects.
+
+## Known issues
+
+- `get_completed_tasks` can fail with an authentication error, because its endpoint doesn't accept OAuth tokens ([#13](https://github.com/alexarevalo9/ticktick-mcp-server/issues/13)).
+- `get_inbox_tasks` can return "Not Found". Calling `get_project_with_data` with `projectId: "inbox"` is a reported workaround ([#12](https://github.com/alexarevalo9/ticktick-mcp-server/issues/12)).
 
 ## Schema References
 
@@ -330,9 +384,18 @@ npx -y @smithery/cli install @alexarevalo9/ticktick-mcp-server --client claude
 Docker build:
 
 ```bash
-docker build -t mcp/ticktick -f src/ticktick/Dockerfile .
+docker build -t mcp/ticktick .
 ```
+
+### Tests
+
+```bash
+npm install
+npm test
+```
+
+The [tests](test/server.test.mjs) build the server, start it over stdio as an MCP client would, and call its tools against a fake TickTick API. They don't need a TickTick account. [GitHub Actions](.github/workflows/ci.yml) runs them on Node.js 22 and 24 for every pull request.
 
 ## License
 
-This MCP server is licensed under the MIT License. This means you are free to use, modify, and distribute the software, subject to the terms and conditions of the MIT License. For more details, please see the LICENSE file in the project repository.
+This MCP server is licensed under the MIT License. This means you are free to use, modify, and distribute the software, subject to the terms and conditions of the MIT License. For more details, see the [LICENSE](LICENSE) file.

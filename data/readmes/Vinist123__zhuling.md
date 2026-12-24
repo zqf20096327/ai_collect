@@ -10,6 +10,8 @@
 [![SpringBoot](https://img.shields.io/badge/SpringBoot-4.1.0-brightgreen.svg)]()
 [![SpringAI](https://img.shields.io/badge/Spring%20AI-2.0-blueviolet.svg)]()
 
+![铸灵 ZhuLing · 铸造 AI 的灵魂](img/zhuling-poster-16x9.png)
+
 ## 📖 项目简介
 
 铸灵（ZhuLing）帮助 Java 开发者**零代码启动 Agent 应用**。只需编写一份 YAML 配置文件，即可获得：
@@ -470,7 +472,7 @@ curl -N -X POST http://localhost:8091/api/v1/chat/stream \
 | Phase 6.5 | 可观测性增强 | ✅ |
 | Phase 6.6 | 多 Agent 运行时基础 | ✅ |
 | Phase 7 | ReAct 模式 | ✅ |
-| Phase 8 | 多 Agent 协同 | ⏳ |
+| Phase 8 | 多 Agent 协同 | ✅ |
 | Phase 9 | 多模态支持 | ⏳ |
 | Phase 10 | 测试与文档 | ⏳ |
 

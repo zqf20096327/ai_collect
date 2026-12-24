@@ -70,7 +70,7 @@ Prerequisites and optional enhancements:
 | Prerequisite | Notes |
 |---|---|
 | Windows 10/11 + WSL 2 + ≥1 distro | `wsl.exe -l -v` shows `VERSION 2`; otherwise run `wsl.exe --install` |
-| DSH `>= 0.3.0-rc.4` | npm `latest` is `0.3.0-rc.4` (checked 2026-12-21), which satisfies the floor; a `dsh --version` still on the `0.2.x` line (a desktop build that has not updated, say) refuses this plugin with `incompatible-version` — the `ctx.execHosts` and fsio seams it needs live on `0.3.0-rc.1` and later (`npm i -g @deepseek-ai/dsh@latest` or `@next`; note that the `@alpha` channel's `0.3.0-alpha.1` is below the floor; or the app's update channel when offered). Check with `dsh --version` before installing |
+| DSH `>= 0.4.0-alpha.1` | The `alpha` dist-tag is currently `0.4.0-alpha.1` (checked 2026-12-23), which satisfies the floor; `latest` and `next` are still the `0.3.0` line and are refused with `incompatible-version`. Install that line with `npm i -g @deepseek-ai/dsh@alpha`, or update the Desktop app to a 0.4 build. Check with `dsh --version` before installing |
 | Optional: systemd + Linger (persistent dev servers) | With the shipped `sessionSandbox: auto`, missing systemd/Linger falls back to per-command `bubblewrap` isolation; to keep background processes alive across commands, set `[boot] systemd=true` in `/etc/wsl.conf`, run `wsl --shutdown`, and run `loginctl enable-linger "$USER"` once |
 | Optional: `inotify-tools` (live file watching) | Not required; falls back to polling when absent |
 
@@ -80,6 +80,8 @@ Notes:
 - Uninstall on the **Plugins** page, then optionally remove `~/.cache/dsh-wsl` in WSL. Details in [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
 Found it useful? A star helps the next person whose PowerShell keeps fighting back; if something breaks, run `npx -y dsh-plugin-wsl-env --bundle doctor.json` and open an issue with that file — the same invitation closes a READY doctor run, and nothing is collected passively.
+
+**New WSL workspaces default to Layer B.** With the official Execution Host bundle enabled, adding a WSL folder through the normal **Add workspace** flow creates a Layer B workspace (`Standard mode (WSL)`); eligible existing Layer A workspaces are migrated once at first launch. Layer A (`Standard mode (WSL compatible)`) remains the mode of existing Layer A sessions and the operator's emergency fallback (`defaultMode: a`); sessions with an invalid mode are repaired when opened (including pre-WSL `standard` and invalid A/B modes). The one-shot migration runs once; skipped or failed workspaces need a manual retry, and rolled-back workspaces can be migrated again from the panel. Ordinary Windows workspaces are not recorded. Without the official bundle the panel shows guidance to enable it while rollback remains available. See [Layer B migration](docs/MIGRATION.md#layer-b-migration).
 
 ## Using it
 
@@ -91,6 +93,8 @@ Open any WSL distro folder as the workspace, e.g. `\\wsl.localhost\ubuntu\home\y
 - **In-distro GUI terminal**: **New terminal** opens a Linux shell in the matching distro and workspace directory.
 - **Dev-server awareness**: listening ports are surfaced in `DSH_WSL_PORTS` so the model can return clickable localhost URLs (forwarded by WSL 2).
 - **Three permission modes**: `read-only`, `workspace-write` (default), and `danger-full-access`; only `danger-full-access` runs unconfined.
+- **Session-mode markers and automatic repair**: the session-header badge, sidebar row, new-session workspace mark and current-session banner show the mode and its provenance, and the **WSL environment** panel shows each workspace's mode, migration state and session-type counts. Opening/resolving a session repairs an invalid mode by cwd; the trigger uses the session's effective/recorded preset (projection, `presetForSession`, header or the default preset), not only a `standard` legacy session. Pre-WSL host sessions move to A or B by cwd, and invalid A/B modes are corrected by cwd too (A on a Windows-local or B-placeholder cwd, B on a WSL UNC or approved path, and so on). The repair appends one `agent-preset/selected`, never rewrites the header (a pre-WSL `standard` session stays `standard`), and preserves the session ID, title and history. A valid A or B session is not converted even when mismatched with its workspace type; the session-header badge and current-session banner show that A/B mismatch visibly, and the sidebar row exposes it in its accessible label/tooltip. Sessions with a running turn, a missing target, a custom preset or `repairLegacySessions: false` are not rewritten automatically; the kill switch also rejects the explicit repair POST. A custom `remoteWorkspaceStore` whose placeholder paths do not carry the recognized suffix layout (`data\client-ui-exec-host\workspaces\<16-hex>\<name>` or `remote-workspaces\<16-hex>\<name>`) is outside B-placeholder detection; see [LIMITATIONS.md](docs/LIMITATIONS.md#layer-b-remote-workspaces).
+- **Default B and approved paths**: new WSL workspaces still default to Layer B; paths approved through `windowsWorkspaces` and `wslWindowsWorkspaces` keep their existing host or A sessions, but an explicit B session there is invalid and is repaired by path (to the host preset on a `windowsWorkspaces` path, to A on a `wslWindowsWorkspaces` path). See [MIGRATION.md](docs/MIGRATION.md#layer-b-migration) and [CONFIGURATION.md](docs/CONFIGURATION.md) for consent, fallback and the full classification.
 - **Sidebar control & diagnostics**: use the **WSL environment** panel to inspect per-distro health and adjust sandbox policies; see [docs/DIAGNOSTICS.md](docs/DIAGNOSTICS.md).
 
 ## Do I need this plugin?
@@ -139,7 +143,8 @@ app level (per process, coordinate-routed)
 ├─ fs-routing: root filesystem (distro UNC -> WSL, drive letters -> host)
 ├─ sandbox-wsl: confines host-plane Git/worktree calls inside the distro
 ├─ auto-preset: binds wsl preset when a session opens a distro folder
-└─ environment-wsl / environment-wsl-config (optional, DSH >= 0.3.0-rc.4): confined ctx.execHosts handles
+├─ session-modes: classifies sessions/workspaces and repairs invalid modes on open
+└─ environment-wsl / environment-wsl-config (optional, DSH >= 0.4.0-alpha.1): confined ctx.execHosts handles
 
 wsl preset (per session)
 ├─ wsl-shell: login shell execution

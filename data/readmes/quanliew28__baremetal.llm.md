@@ -69,7 +69,7 @@ so more people find it.
 
 | | Runs on | What it is |
 |---|---|---|
-| **Bare metal** | Xiaomi POCO F3 (`alioth`, Snapdragon 870) | A freestanding `no_std` kernel, booted into RAM over USB. It uses all 8 CPU cores and draws a chat interface on the screen. You type over USB serial, or by touch if you turn it on. Models are built into the boot image or read, read-only, from a disk image prepared under Android. It never writes to the phone's storage. |
+| **Bare metal** | Xiaomi POCO F3 (`alioth`, Snapdragon 870) | A freestanding `no_std` kernel, booted into RAM over USB. It uses all 8 CPU cores and draws a chat interface on the screen. You type by touch, over USB serial, or on a web page it serves over the USB cable. Models are built into the boot image or read, read-only, from a disk image prepared under Android. It never writes to the phone's storage. |
 | **Android app** | ARM64 Android 8.0+ (API 26+; tested on the POCO F3 only) | A Jetpack Compose chat and benchmark app that calls the same Rust engine through JNI. |
 | **Command line** | Your computer (developed on Apple-silicon macOS) | The `bmllm` tool for running models, benchmarks and checks. |
 | **QEMU** | Any machine with `qemu-system-aarch64` | The bare-metal kernel in an emulated ARM64 machine, with no phone needed. |
@@ -89,9 +89,13 @@ Bare metal on the POCO F3, with how each item was checked:
 | Drawing on the screen (the boot-loader's framebuffer) | Works, on the phone |
 | Typing over USB serial (`tools/alioth-chat.py`) | Works, on the phone |
 | Model inference on all 8 cores | Works, on the phone (10-minute run, 65.5 °C peak, no wrong tokens) |
+| CPU and GPU together | Works, on the phone, for the 27B Loyal model only: 2.1 to 2.9 tok/s against about 1 on the CPU, with the same tokens. Needs the GPU firmware from your own phone, which is not in this repository. The smaller models are as fast or faster on the CPU |
+| Pictures, sounds and spoken replies | Work, on the phone, with LFM3-Omni-2B through the web page. No camera, microphone or loudspeaker: files come from and go to the computer. A picture takes 11 to 14 s to the first word ([report](docs/lfm3/REPORT.md)) |
+| Web page over the USB cable (`bmllm.net=usb`) | Works, on the phone, from macOS: chat, saved chats, model choice. Protected by a six-digit code, over plain HTTP, and reachable only from the computer at the other end |
+| Unplugging the cable | The console and the page come back by themselves; nothing was lost in 25 forced disconnects and 4 by hand |
 | Thermal stop | Works, on the phone: a run was stopped when the temperature rose too fast |
 | Failsafes (`bmllm.failsafe=reset`, `bmllm.deadline`, `bmllm.wdt=on`) | The image builder requires all three unless you override it. With them on, panic, infinite-loop and hang drills returned to Android unaided on the phone (December 2026, recorded in [`docs/deployment.md`](docs/deployment.md); raw logs were not kept) |
-| Touch input | Worked on the phone on 16 December 2026 (tapping through every screen and starting a chat). Off by default; turn it on with `bmllm.touch=on`. Its pin driver has changed since and has not been retested on the phone |
+| Touch input | Works on the phone: typing with two thumbs, scrolling, Stop and every page, last tested on 24 December 2026. Finger to screen in 10 ms at the median and 44 ms at most, in 11 taps during a reply. On by default in the touch interface (`bmllm.mode=tui`), off in every other mode; `bmllm.touch=off` turns it off |
 | Keyboard and touch input in QEMU | Works, emulated (virtio input) |
 
 ## Models
@@ -103,15 +107,35 @@ Bare metal on the POCO F3, with how each item was checked:
 | TinyLlama 1.1B | Q8_0, Q4_0 |
 | TinyStories 15M / 260K | F32, F16, Q8_0, Q4_0 |
 | Granite 3.1 1B-A400M (mixture of experts) | Q8_0, on a computer only |
+| Loyal 6GB (27B ternary, `LoyalAI/loyal-6gb`) | TQ1_0 with Q3_K and Q2_K, on a computer and on the phone (8 GB model), needs about 6.5 GB of RAM |
+| LFM3-Omni-2B (text, pictures, sounds, speech) | Q4_0, with its Q4_0 encoder file; on a computer and on the phone. LFM Open License 1.0, which limits commercial use by larger companies |
 
 Models are standard GGUF files. On the fixed test prompts, the Llama-family
-models produce exactly the same tokens as llama.cpp. Large mixture-of-experts
+models produce exactly the same tokens as llama.cpp. Loyal agrees with its
+patched llama.cpp on 31 of 32 test tokens; the other is a near tie
+([details](docs/phase24/PARITY.md)). Large mixture-of-experts
 models (for example Qwen3-30B-A3B) are not supported. Formats tested per model
 and their evidence status are in
 [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md). Details:
 [`docs/inference.md`](docs/inference.md) and [`models/README.md`](models/README.md).
 
 ## How fast is it?
+
+### On the phone, without Android
+
+POCO F3, measured on 23 and 24 December 2026:
+
+| Model | Runs on | Reading the prompt | Writing the reply |
+|---|---|---:|---:|
+| LFM3-Omni-2B Q4_0 | CPU | 43 to 46 tok/s | 13.9 to 14.8 tok/s |
+| Loyal 27B (ternary) | CPU and GPU | 6.4 to 7.0 tok/s | 2.1 to 2.9 tok/s |
+
+LFM3: four runs of 64 tokens after a 10-token prompt, so its prompt speed is a
+rough number ([report](docs/lfm3/REPORT.md)). Loyal: thirteen runs of 64 tokens
+after a 261-token prompt; the best are from a cool phone, and a long chat on a
+warm one fell to about 1.6 tok/s ([report](docs/phase27/SESSION-15.md)).
+
+### Under Android, against llama.cpp
 
 POCO F3, Android, CPU only, 4 threads, 512-token prompt. llama.cpp is commit
 `5f5aa6d`, built for the same phone. Numbers from December 2026:
@@ -125,6 +149,28 @@ POCO F3, Android, CPU only, 4 threads, 512-token prompt. llama.cpp is commit
 These are single-phone, single-workload results for the two model/prompt cases
 shown, not a general speed claim. On the Qwen3.5 row shown, replies are written
 as fast as llama.cpp or faster; prompts are read at 85% to 93% of its speed.
+
+**At equal CPU clocks llama.cpp was faster.** On 22 December we held all three
+at the same low clocks (614/1056/1190 MHz), with Qwen3.5 0.8B Q4_K_M on the
+four fast cores:
+
+| tok/s | Ours, no Android | Ours, Android | llama.cpp, Android |
+|---|---:|---:|---:|
+| Reading 32 tokens | 68.8 | 70.0 to 70.3 | **75.6** |
+| Reading 128 tokens | 67.6 | 74.1 to 74.2 | **78.4 to 78.7** |
+| Reading 512 tokens | 62.1 | 69.8 to 69.9 | **77.3 to 77.4** |
+| Reading 2,048 tokens | 45.0 | 53.8 to 54.9 | **72.4 to 72.8** |
+| Writing after a short prompt | 20.5 | 21.3 to 21.6 | **24.3 to 25.0** |
+
+llama.cpp's writing speed was measured without a prompt before it, ours after 32
+tokens. Android chose its own memory and cache clocks
+([details](benchmarks/results/alioth-baremetal/phase25-hardware/2026-12-22-fair-short/README.md)).
+
+A newer run of Qwen3.5 0.8B in the Q4_0 format (December 2026) read a
+119-token prompt at 172 to 173 tok/s and wrote 32 tokens at 43.8 and 48.8 tok/s
+(two runs, 4 threads, CPU only, [report](docs/phase27/SESSION-15.md)). It has no
+llama.cpp run beside it, and it is another format than the table's.
+
 On bare metal the CPU clocks are held at fixed, conservative steps with
 temperature limits, so those runs are not directly comparable. A 10-minute
 bare-metal run of Qwen3.5 averaged 26.5 tok/s, peaked at 65.5 °C and produced
@@ -208,11 +254,14 @@ tools/release-gate.sh      # the full release check (clean work tree required)
 ## Known limitations
 
 - Bare metal supports one phone, the POCO F3 (`alioth`). Other phones are untested and unsupported.
-- Touch on bare metal is off by default and needs retesting on the phone after
-  a driver change; USB serial is the default input.
-- CPU only. There is no working GPU or NPU acceleration on bare metal; the
-  optional accelerator integrations are experiments and are not part of the
-  default build.
+- Touch is on by default only in the touch interface (`bmllm.mode=tui`).
+- The GPU helps only the 27B ternary model, and an image with it holds your
+  phone's own firmware, so such images must not be shared. There is no NPU
+  acceleration. The optional accelerator integrations are experiments and are
+  not part of the default build.
+- The phone slows itself down when warm and may pause between long replies.
+- LFM3's picture encoder misses the accuracy limit we set beforehand with its
+  Q4_0 file (4.3 % against 3.6 %); its test answers match the reference.
 - Large mixture-of-experts models (for example Qwen3-30B-A3B) are not supported.
 - Performance results come from one phone and a few workloads; they are not a
   general comparison with llama.cpp.

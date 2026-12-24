@@ -23,7 +23,7 @@ Auth column: `apiKey` free key &nbsp;·&nbsp; `None` no sign-up &nbsp;·&nbsp; `
 | **Text and code** | [LLM / Text Generation](#llm--text-generation) `16` · [Code Generation](#code-generation) `5` · [Summarization / Extraction](#summarization--extraction) `7` · [Translation](#translation) `5` · [Embeddings](#embeddings) `8` |
 | **Images and video** | [Image Generation](#image-generation) `5` · [Image Recognition / Vision](#image-recognition--vision) `6` · [Video Generation](#video-generation) `2` |
 | **Audio** | [Speech-to-Text](#speech-to-text) `9` · [Text-to-Speech](#text-to-speech) `8` · [Music / Audio Generation](#music--audio-generation) `3` |
-| **Platforms and safety** | [Search / RAG](#search--rag) `13` · [Model Hosting / Inference](#model-hosting--inference) `6` · [Multi-Modal Aggregators](#multi-modal-aggregators) `3` · [Moderation / Safety](#moderation--safety) `4` |
+| **Platforms and safety** | [Search / RAG](#search--rag) `14` · [Model Hosting / Inference](#model-hosting--inference) `6` · [Multi-Modal Aggregators](#multi-modal-aggregators) `3` · [Moderation / Safety](#moderation--safety) `4` |
 
 If this saves you money, a star helps other people find it.
 
@@ -209,6 +209,7 @@ If this saves you money, a star helps other people find it.
 | [Serper](https://serper.dev) | Google search results API | 2,500 free queries once, no card | `apiKey` | [Docs](https://serper.dev/playground) |
 | [LangSearch](https://langsearch.com) | Web search API for AI agents | Free plan with all features, daily token allowance | `apiKey` | [Docs](https://docs.langsearch.com) |
 | [Linkup](https://www.linkup.so) | Web search and page fetch API for AI | 4,000 free queries | `apiKey` | [Docs](https://docs.linkup.so) |
+| [Keenable](https://keenable.ai) | Web search and page fetch API for AI agents, with SDKs, a CLI and an MCP server | 100K requests/month, no card | `apiKey` | [Docs](https://docs.keenable.ai) |
 
 <p align="right"><a href="#contents">Back to top</a></p>
 

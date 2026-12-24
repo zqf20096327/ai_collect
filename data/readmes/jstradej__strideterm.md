@@ -6,7 +6,7 @@
 
 ## Features
 
-- **Workspaces** - organize projects into separate workspaces, each with its own terminal tabs, working directory, and settings
+- **Workspaces** - organize projects into separate workspaces, each with its own terminal tabs, working directory, and settings. In **Working directory**, `~` refers to the home folder on the computer running strIDEterm, even when you create the workspace from a phone. Use `~/works/project` on macOS, Linux or Windows. Windows also accepts `~\works\project`.
 - **Tab Templates** - quickly add Shell, Claude Code, Codex, Gemini CLI, GitHub Copilot, OpenCode, Dev Server, Files, and other preset tabs
 - **File Manager** - browse and edit files in a tree, or use [Commander](#files-commander) to work with two folders side by side
 - **Embedded Browser** - open web pages directly in a tab with URL bar and navigation controls
@@ -283,6 +283,8 @@ strIDEterm's built-in MCP servers give supported AI agents access to app capabil
 
 Tabs and the workspace list show live status from programs that send OSC 7501, including Codex. This display is on by default. Turn it off in **Settings → Notifications → Show program status (OSC 7501)**. Status reports alone never trigger notifications, approve requests or finish tasks. Keep agent hooks enabled for those workflows.
 
+Claude Code, Codex and OpenCode tabs also show what the conversation is about, in the tab name, in notifications and in Telegram and phone messages. A tab you named yourself keeps its name and adds the topic in brackets, for example `Backend (Fix the login)`. A tab with a default name shows the topic first, for example `Fix the login (Claude Code)`. `/clear` removes the topic until your next prompt. Gemini CLI and GitHub Copilot tabs keep their name. Turn this off in **Settings → Notifications → Show the agent's topic in tab names and notifications**.
+
 strIDEterm integrates with each supported agent CLI's hook system to capture finished turns and input requests as they happen. New requests and finished agent turns both trigger alerts. Find results in **Ready to review**. Enable **Also notify me about background activity** for routine updates. In **Settings → Agent hooks**, enable **Agent notification hook** and choose **Configure** for each provider you use.
 
 | Provider       | Config location                                                             | Events registered                                                                                                                                                                                                                                                     | Notes                                                                                                                                                                                                                                                                                                                                                    |
@@ -302,6 +304,10 @@ In **Settings → Diagnostics → Notification metrics**, each Codex model reque
 The four hook-based providers share a single notification script (`~/.strideterm/hooks/notify.mjs`) that posts events to a local HTTP endpoint embedded in strIDEterm. The script is written automatically on startup, so you never need to edit it by hand. OpenCode reaches the same endpoint from inside its own process — its plugin reads the `STRIDETERM_NOTIFY_URL` that strIDEterm injects into every terminal session, so an `opencode` started outside strIDEterm sends nothing. Settings also exposes a **Test hook** button that runs an end-to-end probe and reports delivery latency.
 
 **Without hooks** the Task Runner falls back to a silence-based heuristic (8 s default) for all five providers. OSC 133 shell integration only fires when a _shell_ returns to its prompt, so for interactive agent sessions (which never return to a prompt between turns) it doesn't help — hooks carry the primary signal. Hooks are optional but strongly recommended for long Judge reasoning passes where silence timers add up. Use a current CLI for the full event list. Codex handles its own approvals. strIDEterm moves answered requests to Activity when it receives a matching tool result. If you decline a request and the CLI sends no matching outcome, the question can remain visible until the turn ends.
+
+## Search sessions
+
+Select the magnifying glass in the sidebar to search the current profile by workspace, folder, branch, agent or tab title. Enter opens the selected session. Choose **Review task result** to [check completed work and integrate local worktree branches](docs/agent-task-runner.md#find-a-session-and-check-its-result).
 
 ## Search files and issues
 

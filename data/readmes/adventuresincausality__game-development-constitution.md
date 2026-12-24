@@ -6,7 +6,7 @@
 
 **A searchable, evidence-tagged field guide for people and AI making games.**
 
-[Read the public edition](https://adventuresincausality.com/) · [Explore all principles](https://adventuresincausality.com/explore/) · [Open the Unreal 5.8 field manual](https://adventuresincausality.com/unreal/) · [Use it with AI](https://adventuresincausality.com/for-ai/)
+[Read the public edition](https://adventuresincausality.com/) · [Explore all principles](https://adventuresincausality.com/explore/) · [Craft Skills](https://adventuresincausality.com/craft/) · [Unreal 5.8 field manual](https://adventuresincausality.com/unreal/) · [Use it with AI](https://adventuresincausality.com/for-ai/)
 
 The Game Development Constitution turns scattered craft knowledge into 146 bounded, engine-agnostic principles. Each principle explains what to do, why it works, when it applies, when it does not, how it can be implemented, and where credible practitioners disagree.
 
@@ -24,10 +24,15 @@ excludes private game, project, and studio material.
 - a designed PDF and Word field guide for offline reading
 - 30 Unreal Engine 5.8 subsystem skills with focused references and primary-source trails
 - a searchable human Unreal field manual plus JSON, JSONL, and a one-click local AI bundle
+- eight craft workflows with practical checks, optional references, and a separate offline AI bundle
 
 ## Read it your way
 
-New in public edition 1.2: [design a playable level](https://adventuresincausality.com/guide/level-blockout/), from route choices to blockout testing. Read the [source-review notes](CONTENT-REVIEW-2026-09-18.md).
+Public edition 1.3.1 shortens all 38 skill entry points and replaces routine testing checklists with symptom-specific diagnostics. If you use the skills offline, refresh your local copies.
+
+[Craft Skills](https://adventuresincausality.com/craft/) for visual review, combat design and animation, RPG balance, Unreal environments and VFX, Blender asset handoffs, and version-aware Unreal routing. Browse the pages, [download the ZIP](https://adventuresincausality.com/downloads/game-development-craft-skills.zip), or start at [CRAFT_AI_START_HERE.md](CRAFT_AI_START_HERE.md). The 146 principles and 30 Unreal 5.8 subsystem guides remain separate.
+
+For level design, read [design a playable level](https://adventuresincausality.com/guide/level-blockout/) and its [source-review notes](CONTENT-REVIEW-2026-09-18.md).
 
 For an installation-free current copy of all universal principles, [download the principles ZIP](https://adventuresincausality.com/downloads/game-development-principles.zip). It includes Markdown, JSON/JSONL, sources, a manifest, and an AI entry point. The PDF and Word field guides are earlier condensed introductions, not complete current editions.
 
@@ -85,6 +90,7 @@ The content generator validates public scope, references, source records, and ex
 Created and maintained by **Sontlux Sukhavachana** ([@adventuresincausality](https://github.com/adventuresincausality)), with development assistance from Claude and Codex.
 
 Content is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Website code and generation scripts are licensed under the MIT License. See [LICENSE](LICENSE) for details and [CITATION.cff](CITATION.cff) for a ready-to-use citation.
+Adapted portions of Craft Skills retain their MIT notice in [third-party notices](craft-skills/THIRD-PARTY-NOTICES.md).
 
 Unreal Engine and Unreal are trademarks or registered trademarks of Epic Games, Inc. This
 independent resource is not affiliated with or endorsed by Epic Games. See

@@ -1,8 +1,12 @@
-<p align="center">
-  <img width="800" alt="prompture" src="https://github.com/user-attachments/assets/005f8019-b5f0-4128-9605-dd672693c46b" />
+<div align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/prompture-hero.png" />
+    <source media="(prefers-reduced-motion: no-preference)" srcset="docs/screenshots/prompture-hero.webp" />
+    <img width="100%" alt="Prompture — Extract structured JSON, transcribe audio, and search the web with AI agents." src="https://raw.githubusercontent.com/jhd3197/Prompture/main/docs/screenshots/prompture-hero.webp" />
+  </picture>
   <h1 align="center">Prompture</h1>
   <p align="center">Structured JSON extraction from any LLM. Schema-enforced, Pydantic-native, multi-provider.</p>
-</p>
+</div>
 
 <p align="center">
   <a href="https://pypi.org/project/prompture/"><img src="https://badge.fury.io/py/prompture.svg" alt="PyPI version"></a>
@@ -2345,11 +2349,4 @@ Full example walkthrough: [`examples/openai_server_example.md`](examples/openai_
 
 ## prompture-hub: Gateway + Dashboard
 
-Want a UI, or want to let other apps use your provider keys without handing them out? **[prompture-hub](https://github.com/jhd3197/prompture-hub)** is the companion app: a self-hosted gateway and web dashboard built on Prompture.
-
-```
- your apps / Cursor / Claude Code / scripts
-        │  hub-issued keys (ph_…)
-        ▼
- ┌─────────────────────────────┐
- │  prompture-hub              │  dashboard · scoped
+Want a UI, or want to let other apps use your provider keys without hand

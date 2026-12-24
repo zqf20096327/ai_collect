@@ -33,7 +33,7 @@ Pick your setup.
 <summary><b>🪟 Windows, no Python needed</b></summary>
 
 1. Download [`AltyazAI.exe`](https://github.com/demirelmrtcn/AltyazAI/releases/latest/download/AltyazAI.exe) and double-click it. It is a single file with nothing to install.
-2. Install [Ollama](https://ollama.com) for the translation, then run `ollama pull gemma4:e4b`.
+2. Install [Ollama](https://ollama.com) for the translation. The app then offers to download the model (gemma4:e4b, about 9.5 GB): press "İndir".
 3. Have an NVIDIA card? Also download [`AltyazAI-CUDA.zip`](https://github.com/demirelmrtcn/AltyazAI/releases/latest/download/AltyazAI-CUDA.zip) (541 MB) and unzip it next to the exe, so that a `cuda` folder sits beside `AltyazAI.exe`. The GPU is then used automatically. Without it, the app runs on the CPU, more slowly.
 
 The first run downloads the Whisper model, which can take a few minutes.
@@ -47,7 +47,7 @@ You need Apple Silicon (M1 or newer) and macOS 13+.
 
 1. Download [`AltyazAI-macOS.zip`](https://github.com/demirelmrtcn/AltyazAI/releases/latest/download/AltyazAI-macOS.zip) (291 MB), open it and drag `AltyazAI.app` into Applications.
 2. The app is not notarized by Apple, so the first launch is blocked. Open it once, then go to System Settings → Privacy & Security and click **Open Anyway**.
-3. Install [Ollama](https://ollama.com) for the translation, then run `ollama pull gemma4:e4b`.
+3. Install [Ollama](https://ollama.com) for the translation. The app then offers to download the model (gemma4:e4b, about 9.5 GB): press "İndir".
 
 Transcription runs on the Apple GPU through MLX. The first run downloads the Whisper model, which can take a few minutes.
 
@@ -93,7 +93,7 @@ On Windows, `.venv\Scripts\altyazai-gui.exe` opens the app without a console win
 </tr>
 <tr>
 <td valign="top"><b>Get chapters and a summary</b><br>Long videos get chapters, a short summary and the key points of each chapter. Click a chapter on the timeline or in the list to read it.</td>
-<td valign="top"><b>Find your videos again</b><br>"Videolarım" lists every video you processed. Open its summary, play the video, or delete the record.</td>
+<td valign="top"><b>Find your videos again</b><br>"Videolarım" lists every video you processed. Open its summary, watch the video, or delete the record.</td>
 </tr>
 <tr>
 <td width="50%" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/live-dark.png"><img src="docs/images/live-light.png" alt="Live mode" width="400"></picture></td>
@@ -106,7 +106,11 @@ On Windows, `.venv\Scripts\altyazai-gui.exe` opens the app without a console win
 </table>
 
 - **One clean file.** You get a single `.mkv` whose Turkish track can be switched on and off. Video and audio are not re-encoded. The chapters are written into the same file, and the summary stays in the app's own library: nothing else is placed next to your video.
-- **Ask the video.** Type a question under the summary. You get a short Turkish answer with the minutes it is based on; click a minute to open that chapter.
+- **Watch in the app.** With a clickable subtitle list beside the video and, if you like, the English line underneath. Minutes in summaries and answers open the video at that second.
+- **Fix a subtitle.** Correct a wrong line while watching, then press "Videoya yaz" (Write to video); the video is not re-encoded.
+- **Keep live subtitles.** When you stop live mode, the text of what was said is added to "Videolarım"; you can summarise it and ask questions about it. Sound is never saved.
+- **Search all your videos.** Type a word in "Videolarım" to find the minute it was said, or ask one question of all your videos at once.
+- **Ask the video.** Type a question under the summary. You get a short Turkish answer with the minutes it is based on; click a minute to play the video from there.
 - **Resumes.** If a job is interrupted, run the same source again and it continues from the last finished step.
 - **Songs.** When no speech is found, the app searches again for lyrics.
 
@@ -121,6 +125,9 @@ The app's interface is in Turkish. The main labels are:
 | Özet | Summary | Videolarım | My videos |
 | Yeniden dene | Retry | Kaydı sil | Delete the record |
 | Sor | Ask | Sorular | Questions asked so far |
+| İzle | Watch | Düzelt | Correct this line |
+| Kaydet / Kaydetme | Save / Don't save | Özetle | Summarise |
+| İki dil | Both languages | Videoya yaz | Write to video |
 
 ## How it works
 
@@ -169,7 +176,7 @@ If any source fails, the others still run and the exit code is 1.
 - **What is skipped.** Videos shorter than 3 minutes and songs get no chapters or summary.
 - **If the summary fails.** The video is still delivered with its subtitles. Open "Videolarım" and press "Yeniden dene" to try the summary again.
 - **Turning it off.** Set "Bölüm ve özet çıkar" to "Kapalı" in the settings, or add `--ozetsiz` on the command line. A video skipped this way gets an "Özet çıkar" button in "Videolarım".
-- **Asking questions.** Each question is answered on its own; the model does not see earlier ones. Your questions and answers stay listed per video until you close the app. You can't ask while the subtitle queue, a summary or live mode is running. For videos longer than about 40 minutes, Ollama needs `ollama pull embeddinggemma` once; the Claude API does not.
+- **Asking questions.** Each question is answered on its own; the model does not see earlier ones. Your questions and answers stay listed per video until you close the app. You can't ask while the subtitle queue, a summary or live mode is running. For videos longer than about 40 minutes, Ollama needs one more model (embeddinggemma); the app offers it under the question box. The Claude API does not need it.
 - **Where the records are.** Each video has a small JSON record (summary, chapters, translated lines). "Kaydı sil" deletes only that record, never the video.
 
 | System | Library folder |
@@ -177,6 +184,27 @@ If any source fails, the others still run and the exit code is 1.
 | Windows | `%LOCALAPPDATA%\AltyazAI\kutuphane` |
 | macOS | `~/Library/Application Support/AltyazAI/kutuphane` |
 | Linux | `$XDG_DATA_HOME/AltyazAI/kutuphane` (`~/.local/share/AltyazAI/kutuphane` by default) |
+
+</details>
+
+<details>
+<summary><b>🔎 Live recordings and searching all videos</b></summary>
+
+- **What is kept.** Only the text with its times, on your computer. Choose "Kaydetme" (Don't save) under the live controls to keep nothing. Sessions under 30 seconds are not kept.
+- **After a live session.** Press "Özetle" (Summarise) for chapters and a summary, or "Kaydı aç" (Open record) to read the text. If the app closes unexpectedly, the text is recovered the next time you open it.
+- **Searching.** Type in the box at the top of "Videolarım". Accents and upper or lower case do not matter, and both the Turkish and the English lines are searched. Click a result to play the video from there.
+- **Asking all videos.** Type a question and press "Sor" (Ask), or end it with "?" and press Enter. The answer lists the videos and minutes it is based on. The local model can mix up details, so check the source for anything important. With `embeddinggemma` installed it also finds lines that use different words.
+
+</details>
+
+<details>
+<summary><b>▶️ Watching and correcting</b></summary>
+
+- **Opening.** Press "İzle" (Watch) in "Videolarım" or in a summary.
+- **Subtitles.** Turkish, both languages, or off. Click a line in the list to jump to it.
+- **Correcting.** Press "Düzelt", change the Turkish, save. The correction is stored at once; "Videoya yaz" also updates the subtitle inside the `.mkv`. Your corrections are kept if the same video is processed again.
+- **Shortcuts.** Space play/pause, ←/→ 5 s, ↑/↓ volume, F full screen, E correct, Esc back.
+- **No picture?** AV1 videos play only if your graphics card supports them. The app tells you; use "Sistem oynatıcısında aç" (Open in system player). New downloads choose a format other than AV1 when there is one.
 
 </details>
 
@@ -211,7 +239,13 @@ If the working and output folders are on different disks, a `.altyazai-*.part` f
 <details>
 <summary><b>📖 Choosing which terms stay in English</b></summary>
 
-Edit `src/altyazai/glossary.txt`, one term per line. Upper and lower case do not matter. The list is a set of examples: the translator is also told to leave other technical terms alone.
+In the app, open Settings and press "Sözlüğü düzenle" (Edit glossary). One entry per line; upper and lower case do not matter:
+
+- `C#` stays in English.
+- `workshop = atölye` is always translated that way.
+- A line that starts with `#` is a note.
+
+Your entries win over the built-in list (`src/altyazai/glossary.txt`) and apply to videos you process from then on. For longer videos the app also finds the terms that keep coming up and keeps them in English from start to finish.
 
 </details>
 
@@ -252,7 +286,7 @@ The cookies are only passed to yt-dlp. `cookies.txt` carries your login, so neve
 <details>
 <summary><b>The app says Ollama or the model is missing</b></summary>
 
-The app checks the translator before it starts. Make sure Ollama is running and the model is installed: `ollama pull gemma4:e4b`.
+The app checks the translator before it starts. Make sure Ollama is running. If the model is missing, press "İndir" on the main screen, or run `ollama pull gemma4:e4b`.
 
 </details>
 
@@ -280,7 +314,6 @@ Some players in exclusive full screen hide other windows. Use windowed or border
 - Translation quality depends on the model. Small local models make mistakes now and then.
 - Summaries, chapter titles and answers are written by a small local model and can contain mistakes. Check anything important against the video.
 - Lyrics can be misheard under loud music.
-- Live mode is untested on macOS.
 
 ## Project structure
 
@@ -291,16 +324,22 @@ Some players in exclusive full screen hide other windows. Use windowed or border
 src/altyazai/
   cli.py          command line entry point
   gui.py          PySide6 main window (home, settings, queue, drag and drop, summary retry, questions)
+  gui_setup.py    model download card and glossary page
   gui_summary.py  summary and "Videolarım" screens (chapter timeline, list, records)
+  gui_player.py   in-app player (dual subtitles, line list, corrections)
   gui_theme.py    light/dark colours, icons, fonts
   gui_widgets.py  segmented switch, progress bar, queue list, drop screen
   config.py       user settings (JSON), job folder location
   pipeline.py     resolve source -> preflight -> download -> transcribe -> translate -> chapters and summary -> embed, resume, summary retry
   insights.py     chapters, summary and key points from the transcript
   ask.py          questions about a video: answer from the transcript and the sentences it is based on
+  search.py       search and questions across all records
+  edits.py        manual corrections: to the record, then on request to the video
   library.py      one JSON record per video (summary, chapters, lines)
   transcribe.py   Whisper (Windows/Linux: faster-whisper, macOS: mlx-whisper), song pass
   translate.py    translation (Ollama / Claude) and term protection
+  terms.py        recurring terms of one video, kept the same throughout
+  ollama.py       model check and download
   subtitles.py    srt/vtt read and write, line splitting, embedding into mkv
   live.py         live mode: audio -> speech segments -> translation
   capture.py      system audio capture (WASAPI / BlackHole)

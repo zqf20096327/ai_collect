@@ -241,13 +241,24 @@ RocketRide, ZGI, Corsair and Centaur (settings for each in the [integrations gui
 
 LightRAG can use ReadAnyDoc as a parser engine:
 [lightrag-readanydoc](https://github.com/arpitpatel25/ReadAnyDoc/tree/main/integrations/lightrag-readanydoc).
+RAG-Anything can use it through [examples/rag_anything.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/rag_anything.py)
+([setup](https://readanydoc.com/docs/guides/integrations/#rag-anything)).
 Open WebUI can use ReadAnyDoc as its document parser through a one-file adapter:
 [examples/open_webui.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/open_webui.py)
 ([setup](https://readanydoc.com/docs/guides/integrations/#open-webui)). LibreChat can use it for OCR the same way:
 [examples/librechat.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/librechat.py)
 ([setup](https://readanydoc.com/docs/guides/integrations/#librechat)). Papra, DeepTutor and other apps that ask a
 Docling server for Markdown can use [examples/docling_serve.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/docling_serve.py)
-([setup](https://readanydoc.com/docs/guides/integrations/#papra-and-deeptutor-apps-that-call-docling)).
+([setup](https://readanydoc.com/docs/guides/integrations/#papra-and-deeptutor-apps-that-call-docling)). RAGFlow
+([setup](https://readanydoc.com/docs/guides/integrations/#ragflow)), OpenRAG
+([setup](https://readanydoc.com/docs/guides/integrations/#openrag)), RuoYi-Vue-Pro
+([setup](https://readanydoc.com/docs/guides/integrations/#ruoyi-vue-pro)), Tencent's trpc-agent-go
+([setup](https://readanydoc.com/docs/guides/integrations/#trpc-agent-go)) and Haystack's `DoclingServeConverter`
+([setup](https://readanydoc.com/docs/guides/integrations/#haystack)) can use the same file. FastGPT can use
+[examples/fastgpt.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/fastgpt.py) for its enhanced PDF parsing
+([setup](https://readanydoc.com/docs/guides/integrations/#fastgpt)). WeKnora and Dify's MinerU plugin
+can use [examples/mineru_api.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/mineru_api.py)
+([setup](https://readanydoc.com/docs/guides/integrations/#weknora-and-dify-apps-that-call-mineru)).
 
 ### Inside Claude, Cursor and other assistants (MCP)
 

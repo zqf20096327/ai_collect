@@ -4,7 +4,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-2610.28411-b31b1b.svg)](https://arxiv.org/abs/2610.28411)
 [![HuggingFace](https://img.shields.io/badge/🤗%20Hugging%20Face-Model-yellow)](https://huggingface.co/cbica/Brain2Vec)
-
+[![Evaluated on BrainFMBench](https://img.shields.io/badge/evaluated_on-BrainFMBench-2e8b57)](https://www.epics-lab.ca/BrainFMBench/docs/models/brain2vec/)
 </div>
 
 Code for the [Brain2Vec](https://arxiv.org/abs/2610.28411) paper, a 3D foundation model pre-trained on 74,425

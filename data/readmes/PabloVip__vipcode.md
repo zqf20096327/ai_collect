@@ -25,7 +25,7 @@ Escribe lo que quieres hacer («arregla el test que falla», «añade un botón 
 - **💸 Gratis de verdad.** Solo usa modelos gratuitos: nunca pagas nada (salvo que tú pongas una clave de pago, como la de Anthropic para usar Claude). Nada más instalarlo funciona **sin claves ni registro**, con los proveedores que dejan entrar sin cuenta (Kilo Gateway, OVHcloud, LLM7 y Pollinations). Con claves gratuitas de más de 20 proveedores (Gemini, NVIDIA, Cerebras, Mistral, OpenRouter, Groq…) tienes más cupo y mejores modelos.
 - **🔄 No te deja tirado.** Cuando un modelo llega a su límite, falla, está saturado o tarda en empezar a contestar, lo deja en pausa y sigue con otro sin que tengas que hacer nada. Si es todo un proveedor el que no responde, lo aparta entero en vez de esperar a cada modelo. Recuerda las pausas entre sesiones y te dice cuánto te queda de cada plan gratis.
 - **🧠 Conversaciones largas también con modelos pequeños.** Si la conversación ya no cabe en los modelos libres, al de más capacidad le llega un resumen de lo anterior y los últimos mensajes tal cual. La conversación no se pierde: cuando vuelve un modelo en el que cabe entera, la recibe entera. Y aprende de cada respuesta cuántos tokens cuentan de verdad los proveedores, para no mandarle a un modelo lo que no le cabe.
-- **🇪🇸 En español.** La interfaz, los avisos, los mensajes y la documentación. Y con un agente, el **profe**, que te enseña paso a paso para que lo hagas tú, sin tocar tu código.
+- **🇪🇸 En español (y en inglés).** La interfaz, los avisos, los mensajes y la documentación; con `/idioma` cambias de uno a otro. Y con un agente, el **profe**, que te enseña paso a paso para que lo hagas tú, sin tocar tu código.
 - **🔒 Seguro por defecto.** Pregunta antes de editar, ejecutar o salir a internet, enseñando el cambio o el comando entero. No sale de la carpeta del proyecto, no ejecuta lo que traiga un proyecto hasta que confías en él y los programas que arranca no reciben tus claves. `/undo` deshace ficheros y conversación.
 - **🩺 Un catálogo vigilado a diario.** Los planes gratis cambian sin avisar, así que cada día una tarea de GitHub comprueba que los modelos del catálogo siguen contestando y mantiene una conversación de verdad con los gratis: lee ficheros, resume, recuerda y edita. Si algo deja de funcionar, se sabe antes de que te pase a ti.
 - **🧰 Completo.** Agentes y subagentes que trabajan a la vez, comandos y [skills](#skills) propios (con el formato abierto Agent Skills), servidores MCP, errores del servidor de lenguaje después de cada edición, imágenes, conversaciones guardadas también en Markdown, modelos en tu ordenador (Ollama, LM Studio, llama.cpp) y modo sin interfaz para scripts (`vipcode run`).
@@ -38,7 +38,7 @@ Escribe lo que quieres hacer («arregla el test que falla», «añade un botón 
 - [Primeros pasos](#primeros-pasos) · [Proveedores](#proveedores)
 - [Cómo elige el modelo](#cómo-elige-el-modelo)
 - [Conversaciones largas](#conversaciones-largas)
-- [Uso](#uso): [en la interfaz](#en-la-interfaz) · [comandos](#comandos) · [agentes](#agentes) · [conversaciones](#conversaciones) · [cuánto te queda](#cuánto-te-queda)
+- [Uso](#uso): [en la interfaz](#en-la-interfaz) · [comandos](#comandos) · [agentes](#agentes) · [conversaciones](#conversaciones) · [en tu editor](#en-tu-editor) · [cuánto te queda](#cuánto-te-queda)
 - [Personalizar](#personalizar): [configuración](#configuración) · [hooks](#hooks) · [agentes y comandos propios](#agentes-y-comandos-propios) · [skills](#skills) · [instrucciones del proyecto](#instrucciones-del-proyecto)
 - [Seguridad y privacidad](#seguridad-y-privacidad)
 - [Preguntas frecuentes](#preguntas-frecuentes)
@@ -155,6 +155,7 @@ vipcode -c                   # sigue con la última conversación de esta carpet
 vipcode --plan               # empieza con el agente planear (solo lectura)
 vipcode run "tarea"          # hace la tarea sin interfaz y termina (útil en scripts)
 vipcode run --json "tarea"   # igual, con la salida en JSON para scripts y CI
+vipcode acp                  # lo abre tu editor (Zed, JetBrains, Neovim…): mira «En tu editor»
 vipcode limites              # cuánto te queda hoy de cada plan gratis
 vipcode models               # modelos disponibles (refresh busca modelos gratis nuevos)
 vipcode doctor               # comprueba que todo funciona
@@ -167,7 +168,7 @@ Otras opciones: `--resume <id o número>` retoma una conversación concreta de e
 ### En la interfaz
 
 - **Enter** envía. **Alt+Enter** o `\` al final de la línea añade una línea nueva.
-- **@ruta** adjunta un fichero, una carpeta o una imagen (con autocompletado). **Ctrl+V** pega una imagen del portapapeles, y arrastrar una imagen a la terminal también la adjunta.
+- **@ruta** adjunta un fichero, un PDF, una carpeta o una imagen (con autocompletado). De un PDF largo van las primeras páginas, y el agente pide las demás si las necesita. **Ctrl+V** pega una imagen del portapapeles, y arrastrar una imagen a la terminal también la adjunta.
 - **Tab** cambia de agente. **↑/↓** recorren lo que has escrito antes.
 - **Ctrl+P** abre la paleta con todos los comandos; escribe para filtrar.
 - **!comando** lo ejecuta en la terminal sin salir de vipcode (por ejemplo `!git status`). El agente verá la salida con tu siguiente mensaje.
@@ -190,6 +191,12 @@ La barra de abajo enseña el agente, el modelo, cuánto te queda de su plan grat
 - **Zen**: lo justo, sin bienvenida ni bordes y con la barra de abajo mínima.
 - **Criaturas**: como la pantalla completa, con un monstruito de píxeles a la derecha que se inventa al azar. Sale otro con cada respuesta o si lo pinchas, y da saltitos mientras vipcode trabaja (a veces sale uno dorado). En terminales anchas (120 columnas y 32 filas) sale grande y con más detalle. En el Terminal del Mac se pinta con colores de fondo para que no salgan rayas entre las filas, y necesita una ventana de 90 columnas y 28 filas o más.
 
+### Idioma
+
+vipcode está en español y en inglés. De serie va con tu sistema: en español si está en español, catalán, gallego o euskera, o si no hay forma de saberlo; si no, en inglés. **`/idioma es`**, **`/idioma en`** e **`/idioma auto`** lo cambian al momento y se guarda para la próxima vez (o pon `"language"` en tu [configuración](#configuración)). Para una sola vez: `VIPCODE_LANG=es vipcode`.
+
+Solo cambia lo que dice vipcode. La IA contesta en el idioma en que le escribas, las conversaciones que ya tienes se quedan como estaban y las novedades están en español. Los comandos y los agentes valen con los dos nombres en los dos idiomas (`/limites` y `/limits`, `planear` y `plan`), así que nada de lo que tengas guardado deja de funcionar. Si tienes un comando o un agente tuyo con uno de los nombres en inglés, se usa el tuyo.
+
 ### Comandos
 
 | Comando | Qué hace |
@@ -199,6 +206,7 @@ La barra de abajo enseña el agente, el modelo, cuánto te queda de su plan grat
 | `/connect`, `/disconnect`, `/providers` | Añadir, quitar y ver las claves de los proveedores |
 | `/agents`, `/agent <nombre>`, `/planear`, `/programar`, `/profe` | Cambiar de agente |
 | `/undo`, `/redo`, `/diff [all]` | Deshacer y rehacer el último mensaje (ficheros y conversación; solo lo que cambió ese mensaje, sin pisar lo que hayas hecho después); ver los cambios |
+| `/review [rama o commit]` | Busca fallos en tus cambios antes del commit, sin tocar nada: mira [Revisar antes del commit](#revisar-antes-del-commit) |
 | `/commit [mensaje]` | Hace un commit de lo que tienes preparado en git (si no hay nada, te ofrece preparar todos los cambios). La IA propone el mensaje con el estilo de tus últimos commits y tú lo confirmas, lo editas o cancelas; con `/commit <mensaje>` usa el tuyo. No le manda el contenido de los ficheros que suelen guardar claves (`.env`, `*.pem`…), respeta tus hooks de git y nunca hace push. `/undo` no deshace un commit |
 | `/todos` | Lista de tareas del agente |
 | `/skills` | Skills instaladas; elige una para usarla (o escribe `/nombre-de-la-skill tarea`) |
@@ -211,16 +219,29 @@ La barra de abajo enseña el agente, el modelo, cuánto te queda de su plan grat
 | `/bug [qué ha pasado]` | Avisa de un fallo: abre un issue en GitHub con el informe de `/doctor` y las cuentas de `/usage` ya puestos (sin tus claves ni lo que hayas escrito) |
 | `/tutorial` | Aprende lo básico en 5 pasos, en una carpeta de prácticas |
 | `/interfaz` | Elige cómo se ve vipcode: pantalla completa, compacta, zen o criaturas |
+| `/idioma [auto\|es\|en]` | El [idioma](#idioma) de vipcode: español o inglés |
 | `/usage` | Tokens usados, lo gastado en modelos de pago (en la sesión, hoy y en cada modelo) y lo que ha pasado en la conversación: modelos (y cuál ha hecho el trabajo principal, los subagentes y los resúmenes), cambios de modelo, atascos y errores (solo cuentas) |
 | `/procesos [parar [id]]` | Lo que el agente ha dejado en segundo plano, como unas pruebas largas: verlo, pararlo y ver cómo acabaron los que han terminado hace poco |
 | `/mcp [login\|logout <servidor>]`, `/lsp` | Estado de los servidores MCP y de lenguaje; iniciar o cerrar sesión en los MCP que lo piden |
-| `/yolo [on\|off]` | Aprobar todo sin preguntar durante la sesión (menos leer ficheros con secretos, escribir en la configuración de git y usar git en un repositorio que puede ejecutar programas) |
+| `/yolo [on\|off]` | Aprobar todo sin preguntar durante la sesión (menos leer ficheros con secretos, escribir en la configuración de git y usar git en un repositorio que puede ejecutar programas); te dice si los comandos van [aislados](#comandos-aislados) |
 | `/reset-limits` | Olvidar las pausas guardadas (por límites y de los modelos que fallan) |
 | `/update` | Actualizar vipcode |
 | `/init` | Crea o mejora `AGENTS.md` con las instrucciones del proyecto |
-| `/review` | Revisa los cambios sin confirmar (sin tocar nada) |
 | `/hooks` | Los [hooks](#hooks) configurados: comandos que se ejecutan solos |
 | `/config`, `/help`, `/exit` | Rutas de la configuración, ayuda y salir |
+
+### Revisar antes del commit
+
+`/review` busca fallos en lo que tienes sin confirmar: lo preparado, lo que no y los ficheros nuevos que no estén ignorados. `/review main` (o cualquier rama o commit) mira todo lo que ha cambiado desde que te separaste de ahí, también lo que está sin confirmar. Detrás puedes decirle en qué fijarse: `/review main los permisos`.
+
+- **Solo lee.** Lo hace un agente que no puede editar, ejecutar comandos ni salir a internet. Lee también el código de alrededor y quién usa lo que has cambiado.
+- **Pocos fallos y concretos**, los más graves primero, cada uno con su fichero y línea, qué pasa y en qué caso falla. vipcode comprueba que lo que cita existe y descarta lo que no. Si no encuentra nada, lo dice. Aun así puede equivocarse o dejarse algo: no sustituye a tus pruebas.
+- **Al acabar te pregunta si quieres que el agente lo arregle** (todo o lo que tú digas), con los permisos de siempre. También puedes pedírselo después: «arregla el 2».
+- **En un proyecto que no es tuyo no empieza** si su configuración de git ejecuta programas: te dice qué ha encontrado, y con `vipcode trust` lo permites.
+- **No manda el contenido de los ficheros que suelen guardar claves**, ni las claves que reconozca escritas en el código (y te avisa de dónde están). Tampoco mira binarios, ficheros generados como `package-lock.json` ni los que pasan por un filtro de git, y dice cuáles.
+- Si los cambios no caben de una vez en el modelo, va por partes (cuatro como mucho, para no gastar tu cupo) y te dice qué se queda sin revisar. Mira solo la carpeta en la que estás.
+
+En un script: `vipcode run "/review"` o `vipcode run --json "/review main"` (termina con código 1 si no ha podido revisar, no si encuentra fallos). Si prefieres tu propia revisión, crea un [comando](#agentes-y-comandos-propios) que se llame `review`: se usa el tuyo.
 
 ### Agentes
 
@@ -237,6 +258,43 @@ Cada conversación se guarda sola en `~/.vipcode/sessions/`, también en Markdow
 
 Solo se retoman las conversaciones de la carpeta en la que estás: una de otra carpeta trae lo que se hizo allí (rutas, tareas a medias, lo que leyó de ese proyecto) y seguirla aquí lo haría en el sitio equivocado. Si lo intentas, vipcode te dice de qué carpeta es para que vayas a ella.
 
+### En tu editor
+
+`vipcode acp` hace que vipcode funcione dentro de los editores que hablan el [Agent Client Protocol](https://agentclientprotocol.com): Zed, los de JetBrains, Neovim y [otros](https://agentclientprotocol.com/get-started/clients). No lo escribes tú: lo abre el editor. Usa tu configuración y tus claves de siempre (y sin claves también funciona).
+
+**Zed.** Abre la configuración del agente (`agent: open settings` en la paleta de comandos), y en **External Agents** elige **Add Agent** → **Add Custom Agent**. Se abre tu `settings.json`; deja esto:
+
+```json
+{
+  "agent_servers": {
+    "vipcode": { "type": "custom", "command": "vipcode", "args": ["acp"], "env": {} }
+  }
+}
+```
+
+Después, en el panel del agente, empieza una conversación nueva y elige **vipcode** en el menú.
+
+**JetBrains** (IntelliJ, PyCharm, WebStorm…). En el menú de AI Chat, **Add Custom Agent** abre `~/.jetbrains/acp.json`:
+
+```json
+{
+  "agent_servers": {
+    "vipcode": { "command": "vipcode", "args": ["acp"], "env": {} }
+  }
+}
+```
+
+**Neovim y otros.** Con una extensión compatible (en Neovim, por ejemplo, CodeCompanion o avante.nvim), el programa es `vipcode` y su argumento, `acp`.
+
+Si el editor no encuentra `vipcode`, pon en `command` su ruta entera (`which vipcode` te la dice); en Windows, si tampoco así, `node` con la ruta de `dist/index.js` de vipcode delante de `acp`. Detrás de `acp` puedes añadir `--model`, `--agent`, `--plan` o `--yolo`.
+
+- Ves la respuesta en directo, cada herramienta con su estado y cada cambio como un diff. Puedes cancelar, elegir agente y modelo, usar los comandos `/` que tienen sentido en un editor (`/undo`, `/diff`, `/limites`, los tuyos y tus skills) y retomar conversaciones: son las mismas que las de la terminal.
+- **Permisos.** Se piden en el editor, con las mismas reglas que en la terminal. Si no contestas (30 minutos), cancelas o cierras el editor, es que no.
+- **Carpetas con configuración propia.** Con el primer mensaje te cuenta qué cambiaría y te pregunta si la usas; mientras no digas que sí, no la usa.
+- **Servidores MCP del editor.** vipcode los usa también. Reciben solo lo que tengan puesto en el editor, nunca tus claves de vipcode. Si uno se llama igual que otro de tu configuración, vale el tuyo.
+- Trabaja con lo que hay guardado en el disco: guarda antes los cambios que tengas a medias (lo que menciones en el mensaje sí lo recibe como está en pantalla, si el editor lo manda). Los comandos los ejecuta vipcode, no la terminal del editor.
+- Al cerrar el editor se para todo lo que el agente haya dejado en marcha.
+
 ### En scripts y CI
 
 `vipcode run --json "tarea"` escribe en la salida normal (stdout) solo JSON, una línea por cada cosa que pasa ([JSON Lines](https://jsonlines.org/)), sin colores. Los avisos para personas van a la salida de errores (stderr). La última línea es siempre el resultado:
@@ -249,7 +307,7 @@ Solo se retoman las conversaciones de la carpeta en la que estás: una de otra c
 - **answer**: la respuesta final; **model**, el modelo que la dio, y **models**, todos los que han contestado. **tokens**: los que cuentan los proveedores (los que no lo dicen no suman).
 - **sessionId**: para seguir con `vipcode run --resume <id> --json "…"` (`null` si no llegó a guardarse nada).
 
-Antes van los eventos, cada uno con su `type`: `start` (con `sessionId` y `resumed`), `model` (el modelo al que se pregunta, cada vez que cambia), `text` (lo que escribe el modelo en cada paso), `tool_call` (herramienta y `summary`, sus argumentos resumidos), `tool_result` (`isError` y el principio de `output`), `permission`, `todos`, `notice`, `info` y `error`. Las claves van en inglés, como las del `config.json`: son para programas y no cambian aunque cambien los textos de vipcode; los mensajes siguen en español.
+Antes van los eventos, cada uno con su `type`: `start` (con `sessionId` y `resumed`), `model` (el modelo al que se pregunta, cada vez que cambia), `text` (lo que escribe el modelo en cada paso), `tool_call` (herramienta y `summary`, sus argumentos resumidos), `tool_result` (`isError` y el principio de `output`), `permission`, `todos`, `notice`, `info` y `error`. Las claves van en inglés, como las del `config.json`: son para programas y no cambian aunque cambien los textos de vipcode o su idioma. Los mensajes van en el idioma de vipcode: en un script, pon `VIPCODE_LANG=es` (o `en`) para que no dependa del ordenador.
 
 Con `--json` no se puede preguntar nada: lo que necesite permiso y no esté permitido por tus reglas `permission` (o por `--yolo`) se rechaza, igual que con `vipcode run` sin terminal, y sale como un evento `permission` con `"allowed": false`.
 
@@ -289,11 +347,13 @@ La tuya está en `~/.vipcode/config.json`, y un proyecto puede traer la suya en 
 - **order**: modelos que van primero. **disabledProviders**: proveedores que no quieres usar.
 - **providers**: un servidor tuyo compatible con la API de OpenAI (o cambios en los modelos de uno del catálogo).
 - **permission**: `allow`, `ask` o `deny` para `edit`, `bash`, `webfetch`, `mcp` y `secrets` (leer ficheros que suelen guardar claves); en `bash` y `mcp` gana el patrón más concreto. Las reglas `deny` se respetan incluso con `--yolo`. Piénsatelo antes de poner `webfetch` en `allow`: un texto malicioso podría hacer que el modelo mande tus datos a una web sin preguntarte.
+- **sandbox**: `true` para que los comandos del agente vayan [aislados del resto del ordenador](#comandos-aislados) (apagado de serie).
 - **mcp**: servidores MCP locales (`command`) o remotos (`url`); si uno remoto pide iniciar sesión, `/mcp` lo dice y `/mcp login <servidor>` la inicia en el navegador. La sesión se recuerda y se renueva sola, y vipcode nunca abre el navegador ni se registra en un servidor sin que lo pidas. Si un servidor no deja registrarse solo, crea tu aplicación en ese servicio y ponla en `"oauth": { "clientId": "…", "clientSecret": "{env:NOMBRE}", "scope": "…", "callbackPort": 3334 }`; con tu propia cabecera `Authorization` o con `"oauth": false`, vipcode no se mete. Un servidor local no recibe tus variables de entorno (ni tus claves), solo lo imprescindible para arrancar: lo que necesite, ponlo en `environment`. Ahí, en `headers` y en `oauth`, `{env:NOMBRE}` se cambia por esa variable tuya. Sus herramientas se llaman `servidor_herramienta`; si dos acaban con el mismo nombre, la segunda lleva `_2` detrás.
 - **keyless**: `false` para no usar nunca los proveedores sin clave. **checkUpdates**: `false` para no buscar versiones nuevas.
 - **remoteCatalog**: `false` para no descargar las listas de [modelos retirados y con problemas](#seguridad-y-privacidad) (los del catálogo que han desaparecido y los que fallan estos días); entonces vipcode los sigue probando hasta que una versión nueva los quite.
+- **language**: `"auto"` (lo de serie), `"es"` o `"en"`: ver [Idioma](#idioma). La configuración de un proyecto no puede cambiarlo.
 - **interfaz**: la que eliges con `/interfaz` (`completa`, `compacta`, `zen` o `criaturas`). La clásica y la de alto contraste (y el `"fullscreen": false` de antes) ya no existen: si las tenías, vipcode te avisa una vez y usa la pantalla completa.
-- **notify**: si no estás mirando, vipcode te avisa cuando termina una tarea larga y cuando se queda esperando tu permiso. Con `"auto"` (lo de serie) usa la notificación de tu terminal (iTerm2, WezTerm, Ghostty, Windows Terminal, kitty, foot, Konsole y las de GNOME que la admiten) y, en las demás o dentro de tmux o screen, el pitido; `"bell"`, siempre el pitido; `"off"`, nada. Si la terminal dice que la estás mirando, no avisa. **notifyAfterSeconds**: lo que tiene que durar la tarea, y llevar tú sin tocar la terminal, para avisar (30). La notificación solo dice «vipcode: tarea terminada» o «vipcode: espera tu permiso», nunca nada que escriba el modelo.
+- **notify**: si no estás mirando, vipcode te avisa cuando termina una tarea larga y cuando se queda esperando tu permiso. Con `"auto"` (lo de serie) usa la notificación de tu terminal (iTerm2, WezTerm, Ghostty, kitty, foot, Konsole, Warp) y, en las demás o dentro de tmux, screen o zellij, el pitido. En VS Code, Windows Terminal y las de GNOME, las dos cosas, porque no todas sus versiones la enseñan (Windows Terminal, desde la 1.26 y con `"compatibility.allowOSC777": true` en tu perfil); `"bell"`, siempre el pitido; `"off"`, nada. Si la terminal dice que la estás mirando, no avisa. **notifyAfterSeconds**: lo que tiene que durar la tarea, y llevar tú sin tocar la terminal, para avisar (30). La notificación solo dice «vipcode: tarea terminada» o «vipcode: espera tu permiso», nunca nada que escriba el modelo.
 - **firstResponseMs**: cuánto se espera a que una IA empiece a contestar antes de probar otra (40000, unos 40 s; algo más con conversaciones largas). A Gemini se le espera al menos 60 s, porque suele tardar más. No cuenta para los modelos de tu ordenador.
 - **stickyWaitMs**: si el modelo que lleva una tarea se queda sin cupo un rato corto (como mucho esto), vipcode le espera en vez de pasarle la tarea a medias a otro modelo (30000, 30 s; 0 para no esperar nunca). No cambia lo que se espera a un modelo lento en contestar: eso es **firstResponseMs**. Si al final cambia de modelo, el nuevo recibe una nota de relevo con los ficheros ya cambiados y las tareas pendientes.
 - **verifyCode**: si el modelo cambia código y termina sin haber ejecutado nada, o con la comprobación fallando, se le pide una vez que lo compruebe o lo arregle, o que diga claramente cómo ha quedado. `false` para no pedírselo.
@@ -301,7 +361,7 @@ La tuya está en `~/.vipcode/config.json`, y un proyecto puede traer la suya en 
 - **maxCost** y **maxCostPerDay**: tope de gasto en los modelos de pago, en dólares (USD, la moneda en que cobra Anthropic), en cada sesión (desde que abres vipcode hasta que lo cierras) y en el día (desde tu medianoche, sumando todas las ventanas de vipcode); 0 o sin poner, sin tope. Por ejemplo `"maxCost": 2, "maxCostPerDay": 10`. Al 80 % avisa; al llegar, no usa más los de pago (la llamada que estaba en marcha termina). La configuración de un proyecto puede bajarlos, pero no subirlos ni quitarlos, y tampoco cambiar precios. Un modelo de pago sin precio conocido no se usa mientras haya tope.
 - **price** (en un modelo de `providers`): su precio en dólares por millón de tokens, para un servidor tuyo con `"api": "anthropic"` u otro de pago: `{ "input": 3, "output": 15 }`, y si quieres también `cacheWrite`, `cacheWrite1h` y `cacheRead` (si no, 1,25 veces, 2 veces y una décima parte de la entrada, como cobra Anthropic). Los Claude de Anthropic ya lo traen; sin precio, su gasto sale como «coste desconocido».
 
-Variables de entorno: `VIPCODE_HOME` (otra carpeta en lugar de `~/.vipcode`), `VIPCODE_SHELL` (otra shell para los comandos: `pwsh`, `powershell`, `cmd` o un bash), `VIPCODE_BROWSER` (otro navegador) y `VIPCODE_CLIPBOARD` (otro programa para copiar, que reciba el texto por su entrada).
+Variables de entorno: `VIPCODE_HOME` (otra carpeta en lugar de `~/.vipcode`), `VIPCODE_SHELL` (otra shell para los comandos: `pwsh`, `powershell`, `cmd` o un bash), `VIPCODE_BROWSER` (otro navegador), `VIPCODE_CLIPBOARD` (otro programa para copiar, que reciba el texto por su entrada) y `VIPCODE_LANG` (`es` o `en`: el idioma, por encima de la configuración).
 
 ### Hooks
 
@@ -332,10 +392,11 @@ Los hooks son comandos tuyos que vipcode ejecuta solo en ciertos momentos: dar f
 | `afterTool` | Después de usar una herramienta, si ha salido bien | El agente recibe lo que ha escrito el hook junto al resultado (los errores del linter, por ejemplo) | Igual que con 2 |
 | `onFinish` | Cuando el agente da su respuesta final | El agente sigue trabajando con lo que ha escrito el hook (como mucho 3 veces por mensaje tuyo) | Se te avisa |
 
-- **tools**: a qué herramientas se aplica (`edit_file`, `write_file`, `bash`, `read_file`, las de MCP como `github_*`…), con `*` y `|`. Sin poner, a todas.
-- **files**: a qué ficheros, con `*` y `|`; `*.ts` vale para un `.ts` de cualquier carpeta. En `onFinish`, los que ha cambiado el agente con `edit_file` o `write_file` en esa tarea: así `npm test` no se ejecuta cuando solo le has hecho una pregunta.
+- **tools**: a qué herramientas se aplica (`edit_file`, `write_file`, `bash`, `read_file`, las de MCP como `github_*`…), con `*` y `|`. Los de `edit_file` valen también para `multi_edit` (varios cambios de una vez). Sin poner, a todas.
+- **files**: a qué ficheros, con `*` y `|`; `*.ts` vale para un `.ts` de cualquier carpeta. En `onFinish`, los que ha cambiado el agente en esa tarea: así `npm test` no se ejecuta cuando solo le has hecho una pregunta.
 - **timeoutMs**: lo que puede tardar (60 s por defecto, como mucho 10 minutos). Si se pasa, se para con todo lo que haya lanzado y se te avisa.
-- El comando se ejecuta en la carpeta del proyecto, con la misma shell que los comandos del agente (en Windows, Git Bash o PowerShell), y **sin tus claves** en el entorno. Recibe `VIPCODE_HOOK` (el momento), `VIPCODE_TOOL` (la herramienta), `VIPCODE_FILE` (la ruta completa del fichero) y `VIPCODE_ROOT` (la carpeta del proyecto); y por la entrada, en JSON, todo junto: los argumentos de la herramienta (`input`), su resultado (`output`), la respuesta final del agente o los ficheros cambiados (`files`). Pon el fichero entre comillas (`"$VIPCODE_FILE"`; en PowerShell, `$env:VIPCODE_FILE`).
+- El comando se ejecuta en la carpeta del proyecto, con la misma shell que los comandos del agente (en Windows, Git Bash o PowerShell), y **sin tus claves** en el entorno. Recibe `VIPCODE_HOOK` (el momento), `VIPCODE_TOOL` (la herramienta), `VIPCODE_FILE` (la ruta completa del fichero) y `VIPCODE_ROOT` (la carpeta del proyecto); y por la entrada, en JSON, todo junto: los argumentos de la herramienta (`input`), su resultado (`output`), la respuesta final del agente o los ficheros cambiados (`files`). Pon el fichero entre comillas: `"$VIPCODE_FILE"` (en `cmd`, `"%VIPCODE_FILE%"`).
+- **En Windows sin Git Bash**, los hooks van por PowerShell: `"$VIPCODE_FILE"` funciona igual, la entrada se lee con `$input | ConvertFrom-Json`, y en vez de `npm test || exit 2` hay que poner `npm test; if ($LASTEXITCODE) { exit 2 }`. Si el nombre de un fichero lleva `&` u otro carácter que un programa `.cmd` ejecutaría, un hook que lo use no se ejecuta (y si es `beforeTool`, la herramienta tampoco).
 - Lo que escribe se le pasa al agente recortado y sin caracteres de control. `/hooks` enseña los que tienes, y `vipcode doctor` cuántos.
 - Los hooks del proyecto se suman a los tuyos y solo se usan si confías en la carpeta: al preguntarte se enseña cada comando entero. El agente no puede cambiar `vipcode.json` ni `.vipcode/config.json` sin preguntarte, ni con `/yolo`.
 
@@ -408,10 +469,11 @@ Después de cada edición, le pasa al modelo los errores que encuentre el servid
 
 ## Seguridad y privacidad
 
-- **Permisos.** Antes de editar un fichero, ejecutar un comando, salir a internet o usar una herramienta MCP, vipcode pregunta enseñando el comando entero. Solo se aprueban solos unos pocos comandos que no cambian nada (`git status`, `git diff`, `git log`, `ls`…), y nunca si miran fuera del proyecto o pueden ejecutar programas (como `git difftool`). Si la carpeta `.git` del proyecto, o la de un submódulo, puede hacer que git ejecute programas o se conecte al mirarlo (filtros propios, `include`, algunos hooks, un clon parcial…), o no tiene la forma normal (lleva a otra carpeta, tiene enlaces dentro…), se pregunta antes de los comandos con git, también con `/yolo`, y te dice por qué; si te fías, `vipcode trust` lo quita. Con `/yolo` solo se comprueban el repositorio del proyecto y el de las carpetas que el comando nombra de forma sencilla (`cd carpeta`, `git -C carpeta`), no los demás a los que pueda llegar; y se mira lo que git ejecutaría al consultar, no los hooks que ejecute un `git commit` o la conexión de un `git fetch`. Con `--yolo` o `/yolo` se aprueba todo menos lo que tengas en `deny`: úsalo solo en carpetas sin nada que perder.
+- **Permisos.** Antes de editar un fichero, ejecutar un comando, salir a internet o usar una herramienta MCP, vipcode pregunta enseñando el comando entero. Solo se aprueban solos unos pocos comandos que no cambian nada (`git status`, `git diff`, `git log`, `ls`…), y nunca si miran fuera del proyecto o pueden ejecutar programas (como `git difftool`). Si la carpeta `.git` del proyecto, o la de un submódulo, puede hacer que git ejecute programas o se conecte al mirarlo (filtros propios, `include`, algunos hooks, un clon parcial…), o no tiene la forma normal (lleva a otra carpeta, tiene enlaces dentro…), se pregunta antes de los comandos con git, también con `/yolo`, y te dice por qué; si te fías, `vipcode trust` lo quita. Con `/yolo` solo se comprueban el repositorio del proyecto y el de las carpetas que el comando nombra de forma sencilla (`cd carpeta`, `git -C carpeta`), no los demás a los que pueda llegar; y se mira lo que git ejecutaría al consultar, no los hooks que ejecute un `git commit` o la conexión de un `git fetch`. Con `--yolo` o `/yolo` se aprueba todo menos lo que tengas en `deny`: úsalo solo en carpetas sin nada que perder, y mejor con los [comandos aislados](#comandos-aislados).
 - **Lo que trae un proyecto no se ejecuta solo.** vipcode no arranca programas de la carpeta del proyecto (ni servidores de lenguaje de su `node_modules`, ni un `git` o un `rg` que traiga), no lee `AGENTS.md`, agentes, comandos ni skills que sean enlaces a ficheros de fuera, y pregunta siempre, también con `/yolo`, antes de escribir en `.git` (también la de un submódulo o un repositorio dentro de otro), en `.gitmodules` o en la carpeta de hooks (`.husky`, `.githooks` o la de `core.hooksPath`): git ejecuta lo que hay ahí cuando lo usas.
 - **Carpetas en las que confías.** Un proyecto puede traer su propia configuración de vipcode, y eso podría arrancar programas (servidores, [hooks](#hooks)) o mandar tus claves a otro sitio. Por eso vipcode no la usa hasta que confías en la carpeta: te enseña qué cambiaría y te pregunta (`vipcode trust` y `vipcode untrust` lo cambian a mano). Los servidores de lenguaje que ejecutan código de la carpeta también esperan a que confíes en ella, aunque no traiga configuración: en ese caso, usa `vipcode trust`. Solo con esa orden dejas también de recibir preguntas por su `.git`: decir que sí a la configuración al abrir la carpeta no basta. Vale para lo que hay dentro de la carpeta, no para otras a las que se llegue con `cd`. El agente tampoco puede cambiarla sin preguntarte, ni con `/yolo`, y si cambia, se te vuelve a preguntar.
 - **Ficheros e internet.** Solo lee, busca y escribe dentro de la carpeta del proyecto, y no puede leer ni cambiar tus claves ni su configuración. Antes de entrar en una dirección de tu ordenador o de tu red (tu router, `localhost`…) pregunta siempre, aunque tengas `webfetch` en `allow`.
+- **PDF.** Se abren en un proceso aparte que no recibe tus claves, solo puede leer la biblioteca que los entiende (PDF.js, el lector de Firefox) y no puede escribir, lanzar programas ni ejecutar el código que lleven dentro. Se corta a los 20 s, si pasa de 512 MB de memoria o al cerrarse vipcode. No se leen los de más de 50 MB. Con Node 22 y 24 no se le puede cerrar internet del todo (con Node 25 o posterior, sí). Lo que diga un PDF es como lo que diga una web: puede intentar engañar al modelo, y por eso lo que cambia cosas se te pregunta.
 - **Tus claves.** Los servidores MCP y de lenguaje que arranca vipcode no reciben tus claves: si el paquete de uno estuviera comprometido, no podría llevárselas. «Sí siempre a este comando» tampoco vale si el comando escribe en un fichero (`>`) o lleva `$(…)`: eso se pregunta siempre.
 - **Resúmenes.** Los resúmenes de las conversaciones largas los escribe un modelo a partir de todo lo anterior (también de webs o de salidas de comandos), así que van marcados como contexto y no como instrucciones tuyas.
 - **Ficheros con secretos.** Lo que el agente lee se envía al modelo, que puede ser de un proveedor sin cuenta. Por eso `.env`, `.ssh`, `.aws`, `.npmrc`, `*.pem`, `*.key` y otros parecidos no se leen sin preguntar, ni siquiera con `/yolo` (`permission.secrets` lo cambia), y `grep` no enseña lo que contienen. Si los adjuntas tú con `@`, no se pregunta: lo estás pidiendo.
@@ -421,6 +483,40 @@ Después de cada edición, le pasa al modelo los errores que encuentre el servid
 - **Modelos retirados.** Los modelos gratis desaparecen sin aviso. La vigilancia diaria del repositorio publica cuáles del catálogo ya no están en la lista de su proveedor en dos días distintos, para que una lista publicada a medias un día no quite nada (`modelos-retirados.json`, en la release `vigilancia` de GitHub), y vipcode la descarga una vez al día en segundo plano (como mucho 64 KB, con 10 s de tiempo máximo) y se los salta; en `/models` salen como «retirado». La petición no lleva nada tuyo, solo «vipcode/versión» como nombre del programa. Esa lista solo puede **quitar** modelos del catálogo que trae vipcode: nunca añade proveedores, modelos, direcciones ni cabeceras, así que no puede cambiar a dónde van tus datos ni tus claves. Si algo de ella no cuadra (otro formato, una fecha rara, más de 200 modelos), se ignora entera; y si quitaría todos los modelos de un proveedor, más de la cuarta parte del catálogo o todos los que puedes usar, también. Los modelos que hayas puesto tú en `providers` no se quitan nunca. Para no descargarla, pon `"remoteCatalog": false` en la configuración.
 - **Modelos con problemas.** A veces un modelo sigue existiendo pero falla siempre durante unos días. La misma vigilancia publica cuáles son (`modelos-con-problemas.json`, en la misma release), y vipcode descarga esa lista a la vez que la de retirados, con los mismos límites y sin nada tuyo. Solo puede dejar esos modelos **detrás de los demás**: no quita ni añade nada, y no cambia el orden de tus favoritos, del modelo que fijes con `/model` ni de lo que pongas en `order`. Cuando el modelo vuelve a funcionar sale de la lista, y una lista de más de tres días ya no vale. En `/models` lo dice al lado del modelo. `"remoteCatalog": false` también la desactiva.
 - **Planes gratuitos.** Los proveedores sin clave y varios planes gratis pueden guardar lo que les envías o usarlo para entrenar sus modelos. No mandes contraseñas ni código confidencial; para eso usa un modelo local (Ollama, LM Studio) y pon `"keyless": false` en la configuración.
+
+### Comandos aislados
+
+Un comando aprobado puede hacer lo mismo que tú: borrar tu carpeta personal o leer tus claves de SSH. Con `"sandbox": true` en tu `~/.vipcode/config.json`, los comandos que ejecuta el agente (también en segundo plano) van aislados del resto del ordenador. Viene apagado, y lo aconsejamos sobre todo si usas `/yolo`. Es una segunda barrera: los permisos se siguen preguntando igual.
+
+| Sistema | Con qué |
+|---|---|
+| macOS | `sandbox-exec`, que ya viene |
+| Linux y WSL 2 | [bubblewrap](https://github.com/containers/bubblewrap): `sudo apt install bubblewrap` (o dnf, pacman, apk). Si Ubuntu no le deja funcionar, `vipcode doctor` te dice qué hacer |
+| Windows | No se puede: usa WSL 2 |
+
+**Qué hace.** Los comandos solo escriben en el proyecto, en unas cachés aparte y en su propia carpeta de temporales (`$TMPDIR`), que se borra al terminar. No leen lo que suele guardar secretos en tu carpeta personal (`~/.ssh`, `~/.aws`, `~/.npmrc`, `~/.vipcode`, los llaveros, los navegadores, el historial y los ficheros de arranque de la terminal, como `~/.zshrc`…), no reciben tus claves del entorno ni ven las de otros programas, y no pueden hablar con docker, el agente de ssh o tmux. Tampoco cambian lo que se ejecutaría después sin aislar: `.git/config`, los hooks de git, `.gitmodules`, `.husky`, `.githooks` y la configuración de vipcode. Si mientras se ejecuta uno aparece o cambia algo de eso (en Linux no se puede impedir que se cree lo que no había, como un repositorio ya preparado; también puedes haber sido tú en otra terminal), vipcode os avisa a ti y al agente, sin tocarlo. Desde ese momento, `/commit` te pregunta antes de seguir y tus hooks y comandos con git no se ejecutan solos. Si habías dicho que te fías del git de esa carpeta (`vipcode trust`), deja de valer y te lo dice: cuando lo hayas mirado, vuelve a escribirlo. `npm install`, `npm test`, `git commit`, Python o Cargo funcionan como siempre.
+
+**Ajustes.** En vez de `true`, un objeto:
+
+```json
+{ "sandbox": { "network": "local", "write": ["~/otra-carpeta"], "hide": ["~/clientes", ".env"] } }
+```
+
+- **network**: `true` (lo de serie), con internet; `"local"`, solo con este ordenador, para pruebas que arrancan un servidor (en Linux, solo con lo que arranque el propio comando); `false`, sin red (en Linux es igual que `"local"`).
+- **write**: otras carpetas, que ya existan, en las que se puede escribir. **hide**: otras cosas que no se pueden leer.
+- La configuración de un proyecto puede activarlo o endurecerlo (menos red, más cosas en `hide`), nunca relajar la tuya.
+
+**Si algo no funciona aislado,** el agente lo sabe y puede pedir ejecutarlo fuera: se te pregunta siempre, también con `/yolo`. Pasa con `sudo`, `docker`, `ps`, `git push` con tu llavero o tu clave de ssh, `git config`, `git init`, `git clone`, `git submodule update --init`, `git checkout`, `git merge` y `git stash -u` cuando cambian `.husky`, `.githooks`, `.gitmodules` o `vipcode.json`, las ramas que siguen a una remota (se crean, pero sin apuntar a cuál siguen), las dependencias de npm, pip o Cargo que vienen de un repositorio de git, `pnpm` en un proyecto que ya tenías instalado (en uno nuevo guarda los paquetes en `.pnpm-store`, dentro del proyecto), los commits firmados y los navegadores de las pruebas de principio a fin. Y si has pedido aislar y aquí no se puede, no se ejecuta sin más: se te pregunta antes de cada comando (en `vipcode run` sin terminal, se rechaza). `vipcode doctor`, `/config` y `/yolo` dicen cómo van los comandos.
+
+**Qué no protege:**
+
+- **El proyecto.** Un comando puede leerlo entero (también su `.env`, si no lo pones en `hide`), cambiarlo y borrarlo. `/undo` recupera lo que no ignore git.
+- **Lo que ejecutes tú después.** Puede dejar algo en `package.json`, en un `Makefile` o en `.vscode`, y se ejecutará sin aislar cuando lo uses. Lo mismo con los programas del proyecto que ejecute tu configuración de git (un hook que llama a `npm test`) y con lo que leen los servidores de lenguaje y MCP, que van sin aislar. Mira los cambios antes de usarlos.
+- **Tus datos, si hay red.** Con internet, lo que un comando puede leer lo puede enviar, y llega a los servicios de tu ordenador y de tu red (una base de datos sin contraseña, por ejemplo). Los demás ficheros de tu carpeta personal, como tus documentos, se pueden leer: usa `hide`, o `"network": false`.
+- **Repositorios de git escondidos.** vipcode no reconoce uno sin `.git` («bare»), y al buscar los demás no entra en `node_modules`, `dist`, `build`, `target` ni los entornos de Python, ni pasa de 5 carpetas de profundidad o de 3.000 carpetas (los submódulos sí los mira todos): de lo que haya más allá no avisa, y si te fías del git de la carpeta tampoco pregunta. No uses git dentro de una carpeta que haya aparecido ahí ni la prepares para un commit.
+- **Mientras un comando sigue en segundo plano,** puede que vipcode no te avise de lo que prepare hasta que termine o vaya a usar git: antes de usar git tú en otra terminal, páralo. Si a la vez hay algo que has aprobado sin aislar, tampoco avisa, porque puede ser suyo, pero pregunta igual. Y al cerrar vipcode se olvida lo que ha aparecido (la confianza no vuelve): si eran hooks, míralos antes.
+- **Lo que no ejecuta el agente con su herramienta de comandos:** lo que escribes tú con `!`, tus hooks, `/commit` y los servidores MCP y de lenguaje van sin aislar. Un hook que use git sin nombrarlo (`npx lint-staged`, por ejemplo) se ejecuta sin comprobar el repositorio.
+- **Fallos del sistema.** No es una máquina virtual: un fallo de macOS o de Linux puede dejar salir. Para código en el que no confías nada, usa una.
 
 Si encuentras un fallo de seguridad, avísalo en privado como explica [SECURITY.md](SECURITY.md).
 
@@ -442,7 +538,7 @@ Sí, con un modelo en tu ordenador: enciende Ollama, LM Studio o llama.cpp y vip
 Sí. Claude viene en el catálogo: `/connect anthropic` con tu clave (ver [Proveedores](#proveedores)). Cualquier otro servidor compatible con la API de OpenAI se añade en `providers` de la [configuración](#configuración), con su clave en una variable de entorno.
 
 **¿En qué se diferencia de otros agentes como opencode, Aider o Claude Code?**
-Esos agentes usan el modelo que tú elijas, normalmente de pago o con tus propias claves (opencode, por ejemplo, ofrece unos pocos modelos gratis solo dentro de su aplicación). vipcode está hecho para no pagar nunca: junta los planes gratis de muchos proveedores, cambia solo de uno a otro, funciona sin claves y gestiona conversaciones largas con modelos de capacidades muy distintas. Además, todo está en español.
+Esos agentes usan el modelo que tú elijas, normalmente de pago o con tus propias claves (opencode, por ejemplo, ofrece unos pocos modelos gratis solo dentro de su aplicación). vipcode está hecho para no pagar nunca: junta los planes gratis de muchos proveedores, cambia solo de uno a otro, funciona sin claves y gestiona conversaciones largas con modelos de capacidades muy distintas. Además, está en español (y en inglés, si lo prefieres).
 
 **¿Por qué en español?**
 Porque la mayoría de estas herramientas solo hablan inglés, y programar (o aprender a programar) es más fácil en tu idioma. El agente **profe** está pensado justo para aprender.

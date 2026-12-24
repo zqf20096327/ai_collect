@@ -28,6 +28,7 @@
   <a href="https://github.com/ai-guard-dev/eslint-plugin-ai-guard/blob/main/SECURITY.md"><img src="https://img.shields.io/badge/security-policy-orange?style=flat-square" alt="Security Policy"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/ai-guard-dev/eslint-plugin-ai-guard"><img src="https://api.scorecard.dev/projects/github.com/ai-guard-dev/eslint-plugin-ai-guard/badge?style=flat-square" alt="OpenSSF Scorecard"></a>
   <a href="https://www.bestpractices.dev/projects/18352"><img src="https://www.bestpractices.dev/projects/18352/badge" alt="OpenSSF Best Practices"></a>
+  <a href="https://github.com/ai-guard-dev/eslint-plugin-ai-guard/blob/main/SECURITY.md#verifying-a-release"><img src="https://slsa.dev/images/gh-badge-level2.svg" alt="SLSA Build Level 2"></a>
   <a href="https://getaiguard.dev"><img src="https://img.shields.io/badge/website-getaiguard.dev-0ea5e9?style=flat-square" alt="Website"></a>
 </p>
 
@@ -833,8 +834,9 @@ Package checks use OpenSSF data: malicious versions from the [OpenSSF Malicious 
 We welcome contributions, new rule ideas, bug reports, and false-positive reports!
 
 1. Check out our [Contributing Guide](CONTRIBUTING.md) for local setup and testing standards.
-2. Review our [Security Policy](SECURITY.md) to report vulnerabilities responsibly.
-3. Check open issues or submit new ones on our [Issue Tracker](https://github.com/ai-guard-dev/eslint-plugin-ai-guard/issues).
+2. Review our [Security Policy](SECURITY.md) to report vulnerabilities responsibly and to verify a signed release. The [security assurance case](docs/assurance-case.md) covers the threat model and limits.
+3. See [Governance](GOVERNANCE.md) for who maintains AI Guard and how decisions are made, and the [Code of Conduct](CODE_OF_CONDUCT.md).
+4. Check open issues or submit new ones on our [Issue Tracker](https://github.com/ai-guard-dev/eslint-plugin-ai-guard/issues).
 
 ---
 

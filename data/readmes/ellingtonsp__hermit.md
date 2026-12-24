@@ -192,6 +192,11 @@ is answered right there and the bot carries on in its own chat, tapping a card o
 and **×** clears one after confirmation (unless disabled in Settings), including a card too far back for the view to show. Home, the tray and this view use
 the same rule, and the Mac keeps the answered and dismissed cards, so every device agrees.
 
+A card can be for a later day. The bot says which when it sends one, such as a follow-up agreed for January 4, and the
+clock on a card puts any card off to a day you pick. Until 7:00 that morning it sits under **Upcoming**, at the end of
+the page, with no count. Then it joins the rest, and one notification says what came due. The clock on an upcoming card
+changes its day or shows it now. A card past its day says how long it's been overdue. Cards without a day ask at once.
+
 ### Clearing cards fast
 
 A tap on a card never waits for a busy bot. While it works, a card from its current turn steers that turn, a
@@ -275,8 +280,9 @@ its subject, so they come back to the page.
 
 **Prepared work:** in an area with **Prepare drafts and updates** on (area editor), what's open on your side
 of each project is made ready by its bot in its main chat: a mail draft with Send, a CRM change showing the old
-and new values with Approve, an invite, or a question. Each open item is prepared once, nothing at night, ten a
-day per area at most, and nothing is sent until you tap. **Settings → Features → Prepared work** turns it off
+and new values with Approve, an invite, or a question. An item with a date waits until the morning of that day ("in
+January" is January 1), and is prepared again if its date moves later; one without a date is prepared when it comes up. Each open item is otherwise
+prepared once, nothing at night, ten a day per area at most, and nothing is sent until you tap. **Settings → Features → Prepared work** turns it off
 everywhere.
 
 **Working through a deck:** taps on project and area pages never wait. A card from a loaded chat goes the way
@@ -319,6 +325,10 @@ Mail you're only copied on never waits, and a notice gives way to newer mail in 
 an item **Done**, and holding one offers **This is wrong**; the next brief knows, and the Mac keeps count. Separately, every few minutes the
 Mac checks waiting cards against Gmail: a "wrote back" card you've replied to, or a draft you've sent, stops
 waiting everywhere.
+
+Every project's page leads with a **next step**: what to do now and why, with a button that does it and other ways to go
+below. When a project is over, that step is to archive it. A bot asked to prepare something brings back a card, and nothing
+is sent until you approve it. **Settings → Features → Next steps** turns it off.
 
 **Decide** puts to you what only you can settle, one question at a time. Where your mail, cards or notes point to an
 answer it's marked **Suggested**, with why; **Something else** takes your own words. **Ready for your OK** has emails
@@ -1375,9 +1385,3 @@ scripts/preflight.sh --quick          # same, without the iOS build
 
 | Check | Runs in | Covers |
 |---|---|---|
-| `scripts/check-secrets.sh` | Preflight, pre-push, CI | Credential files and secret-shaped text in tracked files |
-| `plugin/hermes-cards/test_cards.py` | Preflight, pre-push, CI | Card rules |
-| `scripts/check-plugin-scan.sh` | Preflight, publishing | Hermes's install scan over the plugin as published, which would block updates on a "caution" |
-| `bridge/test_decisions.py` | Preflight, pre-push, CI | Durable identity, revisions, claims, lifecycle and profile/session isolation |
-| `bridge/test_bridge.py` | Preflight, pre-push, CI | Mail, invitations, chat and inbox summaries and speech, inbox and waiting cards, Live Activities, pushes, connectors, search, calls, growth, helpers, updates, pairing, status bars, mini apps, bot files and Tidings |
-| `HermitTests/` through `scripts/run-ios-tests.sh` | Preflight, CI | App build, card rules, invitation cards, hidden message text, message rendering, Markdown documents, link names, streaming pace, when a summary is due, push environment |

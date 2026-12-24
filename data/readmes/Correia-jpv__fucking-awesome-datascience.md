@@ -664,6 +664,7 @@ These are some Machine Learning and Data Mining algorithms and models help you t
 | [MLEM](https://github.com/iterative/mlem) | 🐶 Version and deploy your ML models following GitOps principles |
 | [MLflow](https://mlflow.org/) | MLOps framework for managing ML models across their full lifecycle |
 | [cleanlab](https://github.com/cleanlab/cleanlab) | Python library for data-centric AI and automatically detecting various issues in ML datasets |
+| [datagrade](https://github.com/ohalukdemirhan/datagrade) | R and Python package that scores the quality of a tabular dataset on the ISO/IEC 25012 data quality model, without needing a data dictionary. |
 | [AutoGluon](https://github.com/autogluon/autogluon) | AutoML to easily produce accurate predictions for image, text, tabular, time-series, and multi-modal data |
 | [Arize AI](https://arize.com/) | Arize AI community tier observability tool for monitoring machine learning models in production and root-causing issues such as data quality and performance drift. |
 | [Aureo.io](https://aureo.io) | Aureo.io is a low-code platform that focuses on building artificial intelligence. It provides users with the capability to create pipelines, automations and integrate them with artificial intelligence models – all with their basic data. |
@@ -1023,5 +1024,4 @@ Below are some Social Media links. Connect with other data scientists!
 | [Erin Bartolo](https://x.com/erinbartolo) | Running with #BigData--enjoying a love/hate relationship with its hype. @iSchoolSU #DataScience Program Mgr. |
 | [Greg Reda](https://x.com/gjreda)  | Working @ _GrubHub_ about data and pandas |
 | [Gregory Piatetsky](https://x.com/kdnuggets) |  KDnuggets President, Analytics/Big Data/Data Mining/Data Science expert, KDD & SIGKDD co-founder, was Chief Scientist at 2 startups, part-time philosopher. |
-| [Hadley Wickham](https://x.com/hadleywickham) |  Chief Scientist at RStudio, and an Adjunct Professor of Statistics at the University of Auckland, Stanford University, and Rice University. |
-| [Hakan Kardas](https://x.com/hakan
+| [Hadley Wickham](https

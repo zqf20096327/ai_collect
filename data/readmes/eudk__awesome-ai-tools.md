@@ -1,1497 +1,954 @@
-[![Awesome](https://img.shields.io/badge/Awesome-AI-000000.svg?logo=github&labelColor=24292e)](#)
-![GitHub Stars](https://img.shields.io/github/stars/eudk/awesome-ai-tools?style=social)
-![GitHub Forks](https://img.shields.io/github/forks/eudk/awesome-ai-tools?style=social)
-![GitHub Contributors](https://img.shields.io/github/contributors/eudk/awesome-ai-tools)
-![Last Commit](https://img.shields.io/github/last-commit/eudk/awesome-ai-tools)
-![GitHub License](https://img.shields.io/github/license/eudk/awesome-ai-tools)
-
-# Comprehensive List of AI Tools
-
-<p align="center">
-  <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="AI Image" width="400"/>
-</p>
-
-
-<p align="center">
-  <a href="https://chat.openai.com/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/ChatGPT-Logo.svg/250px-ChatGPT-Logo.svg.png" alt="ChatGPT Logo" width="70"/>
-  </a>
-  <a href="https://claude.ai/" target="_blank">
-    <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/claude-ai-icon.png" alt="Claude AI Icon" width="70"/>
-  </a>
-  <a href="https://www.midjourney.com/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Midjourney_Emblem.png" alt="MidJourney Emblem" width="70"/>
-  </a>
-  <a href="https://platform.deepseek.com/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/DeepSeek_logo.svg/1920px-DeepSeek_logo.svg.png" alt="DeepSeek Logo" width="200"/>
-  </a>
-</p>
-
-Welcome to a curated collection of tools, models, and platforms across the rapidly evolving landscape of artificial intelligence (AI) and machine learning (ML). This repository has been actively maintained since 2023 and aims to provide a reliable, up-to-date reference for the AI ecosystem.
-
-This repository focuses on the most relevant systems across:
-- large language models (LLMs)
-- multimodal generation (image, video, audio)
-- AI agents and automation
-- developer platforms and APIs
-- infrastructure and supporting tools
-
-It is designed as a practical resource for developers, professionals, and enthusiasts looking to explore tools, understand the ecosystem, and build real-world AI applications.
-
-### A Living, Community-Driven Guide
-
-This is a dynamic resource, continuously updated to reflect the fast-moving AI landscape. It is curated through community contributions, ongoing research, and iterative cleanup to maintain a high-signal and relevant collection.
-
-**Please Note:**
-
-- **Independence:** This is an independent, community-driven project. We are not affiliated with, sponsored by, or endorsing any of the tools listed.
-- **Accuracy:** The AI space evolves rapidly. Links, pricing, and features may change — always verify details on official sources.
-- **Due diligence:** Tools vary in quality, safety, and maturity. Please conduct your own research before using them.
-- **No guarantees:** Some tools may be outdated, low quality, or unreliable — always double-check.
-   
-> **Ready to contribute?**
-> Before contributing, please review the [Contribution Guidelines](./CONTRIBUTING.md).  
-> This helps keep the list consistent and high quality.
-
-> **Note:** The repository is currently undergoing a quality review and cleanup phase.  
-> Submissions are still welcome, but low-effort or duplicate pull requests may be declined.
-
-Found a broken link or something missing? Feel free to [open an issue](https://github.com/eudk/awesome-ai-tools/issues) or [submit a pull request](https://github.com/eudk/awesome-ai-tools/pulls).
-
-<a name="top"></a>
-
-### 🙌 Contributors
-
-<a href="https://github.com/eudk/awesome-ai-tools/contributors">
-  <img src="https://contrib.rocks/image?repo=eudk/awesome-ai-tools" width="500"/>
-</a>
-<br><br>
-
-## 🔗 Navigation Table
-
-| Category                                                                          | Description                                                                   |
-| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| [🧠 Major AI Platforms & Model Ecosystems](#-major-ai-platforms--model-ecosystems) | Overview of leading AI platforms and model ecosystems including OpenAI, Google, Anthropic, Meta, Mistral, and xAI. |
-| [🤖 OpenAI](#openai) | GPT models, ChatGPT, Codex, and OpenAI’s API ecosystem. |
-| [🔍 Google](#google) | Gemini models, Veo, Imagen, and Google’s AI ecosystem. |
-| [🤖 xAI / Grok](#xai-grok) | Grok models, real-time data integration, and multi-agent systems. |
-| [🧠 Anthropic](#anthropic) | Claude models focused on long-context reasoning and reliability. |
-| [💻 Claude Code](#claude-code) | Agentic coding system built for full software engineering workflows. |
-| [🧑‍💻 OpenAI Codex](#openai-codex) | Autonomous coding agent for development, debugging, and workflows. |
-| [🧑‍💻 Perplexity](#perplexity) | Web-grounded AI system for search, multi-step reasoning, and source-based answers. |
-| [🇨🇳 Leading Chinese AI Models](#-leading-chinese-ai-models)                       | Powerful and popular large language models from China.                        |
-| [🪦 AI Graveyard](./AI_GRAVEYARD.md) | Discontinued, retired, or replaced AI tools and models |
-| [🦞 OpenClaw Ecosystem](#-openclaw-ecosystem) | OpenClaw, ZeroClaw and related autonomous AI agent frameworks. |
-| [🤖 Other AI Agents](#other-ai-agents) | Collection of notable AI agent frameworks and autonomous systems beyond the major ecosystems. |
-| [🛠️ AI Agent Tools](#ai-agent-tools) | Supporting tools, libraries, and research resources for building and running AI agents. |
-| [🎓 Free Stuff for Students & Educators](#-free-stuff-for-students--educators)    | Free access to professional-grade tools, software, and cloud credits.         |
-| [🤖 AI-Driven Robots and Robotic Dogs](#-ai-driven-robots-and-robotic-dogs)       | Cutting-edge robotics powered by AI.                                          |
-| [🤖 AI-Related Tools](#-ai-related-tools)                                         | Miscellaneous tools leveraging AI technology.                                 |
-| [🆕 Additional AI and Productivity Tools](#-additional-ai-and-productivity-tools) | New AI tools and services for productivity and innovation.                    |
-| [💾 GPU Rental Services](#-gpu-rental-services-for-large-language-models)         | Services for renting GPUs to train and deploy AI models.                      |
-| [🌐 Chrome Extensions](#-list-of-google-chrome-extensions)                        | Useful AI-powered Chrome extensions.                                          |
-| [🖋️ Learning AI/ML](#learning-ai-and-ml)                                          | Resources for learning AI and machine learning.                               |
-| [Image Generation Tools](#image-generation-tools)                                 | Tools for generating high-quality AI-driven images.                           |
-| [Custom GPT Sites](#custom-gpt-sites)                                             | Custom GPT-powered websites and platforms.                                    |
-| [Video Generation Tools](#video-generation-tools)                                 | AI tools for generating and editing videos.                                   |
-| [Sound Generation Tools](#sound-generation-tools)                                 | AI tools for creating and modifying sound.                                    |
-| [♫ Music Generation Tools](#-music-generation-tools)                              | Tools for composing music using AI.                                           |
-| [Voice-Related AI Tools](#voice-related-ai-tools)                                 | Applications for voice synthesis and enhancement.                             |
-| [Media Enhancement Tools](#media-enhancement-ai-tools)                            | AI tools for enhancing media quality.                                         |
-| [AI for Photo Editing](#ai-tools-for-photo-editing)                               | AI tools designed for professional photo editing.                             |
-| [🖼️ Image Prompting Tools](#tools-for-better-image-prompting)                     | Tools to create better prompts for image generation models.                   |
-| [API Integration Sites](#sites-with-api-integration)                              | Websites offering API integrations for AI models.                             |
-| [🛠️ AI Compilers/Code Assistants](#ai-powered-compilers-and-code-assistants)      | Tools for coding and compiling with AI assistance.                            |
-| [🛠️ LLM Ops](#llm-ops)                                                            | Operations and infrastructure for large language models.                      |
-| [🛠️ Consumer AI Hardware](#consumer-ai-hardware)                                  | Hardware designed for running AI applications at home.                        |
-| [💻 Software for Large Language Models](#-software-for-large-language-models)     | Software for training and using large AI language models.                     |
-
-### **Your contributions and suggestions are welcome to keep this list comprehensive and up-to-date!**
-
-<a href="https://www.buymeacoffee.com/eudk" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" style="height: 41px !important;width: 174px !important;box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;-webkit-box-shadow: 0px 3px 2px 0px rgba(190, 190, 190, 0.5) !important;" ></a>
-
----
-
-<p align="center">
-  <a href="https://chat.openai.com/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/ChatGPT-Logo.svg/250px-ChatGPT-Logo.svg.png" alt="ChatGPT Logo" width="70"/>
-  </a>
-  <a href="https://claude.ai/" target="_blank">
-    <img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/claude-ai-icon.png" alt="Claude AI Icon" width="70"/>
-  </a>
-  <a href="https://www.midjourney.com/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e6/Midjourney_Emblem.png" alt="MidJourney Emblem" width="70"/>
-  </a>
-  <a href="https://platform.deepseek.com/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/DeepSeek_logo.svg/1920px-DeepSeek_logo.svg.png" alt="DeepSeek Logo" width="200"/>
-  </a>
-</p>
-
----
-
-## 🧠 Major AI Platforms & Model Ecosystems
-
-[🔝 Back to Top](#top)
-
-This section covers the leading AI platforms and model ecosystems used globally, including both proprietary and open-weight systems. These platforms provide state-of-the-art capabilities across reasoning, coding, multimodal generation, and agent-based workflows.
-
----
-### OpenAI
-
-<p>
-  <a href="https://openai.com" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg" alt="OpenAI Logo" width="150"/>
-  </a>
-</p>
-
-
-A leading AI company focused on advanced multimodal and agent-based systems. OpenAI develops ChatGPT and a widely used API platform for text, image, audio, and computer-use models.
-
-- **[ChatGPT](https://chat.openai.com/)** - The primary interface for interacting with OpenAI models, supporting chat, coding, data analysis, research, and agent workflows.
-
-- **Flagship Models (Current)**:
-  - **GPT-5.5** – Latest flagship model for advanced reasoning, coding, research, data analysis, and agentic workflows.
-  - **GPT-5.5 Thinking** – Reasoning-focused version available in ChatGPT for harder multi-step tasks.
-  - **GPT-5.5 Pro** – Higher-accuracy variant for demanding professional and research workloads.
-  - **GPT-5.4** – Previous flagship model, still relevant as part of the GPT-5.x model family.
-  - **GPT-5.4 Pro** – Previous high-performance variant for complex reasoning and professional work.
-  - **GPT-5.4 Mini / Nano** – Smaller variants optimized for speed, cost-efficiency, and scale.
-
-- **Model Direction**:
-  - GPT-5.5 builds on GPT-5.4 with stronger coding, reasoning, tool use, and agentic task performance.
-  - OpenAI continues consolidating reasoning, coding, multimodal, and agent capabilities into the GPT-5.x family.
-  - Earlier variants are gradually being replaced, absorbed, or positioned as smaller/faster options.
-
-- **Multimodal & Specialized Models**:
-  - **gpt-image-1** – Current image generation model with strong editing and prompt adherence.
-  - **gpt-realtime / gpt-audio** – Models for speech, transcription, and real-time interaction.
-  - **Computer use models** – Models designed for operating software interfaces and completing agentic computer tasks.
-
-- **API Platform**:
-  - Supports **Responses API** and **Chat Completions API**
-  - Key capabilities:
-    - Tool / function calling
-    - Structured outputs
-    - Agent workflows
-    - Computer use and automation
-    - Long-context support, including very large context windows depending on model
-
-- **Pricing Tiers**:
-  - **Free** – Limited ChatGPT usage
-  - **Plus ($20/month)** – Higher limits and access to more capable models
-  - **Pro ($100/200 month)** – Higher usage limits, access to the most capable models, and more advanced tools such as Deep Research and Codex
-  - **Business / Enterprise / Edu** – Team and organization plans with higher limits and admin controls
-  - **API** – Pay-as-you-go access across available model families
-
-### OpenAI Codex
-
-<p>
-  <a href="https://openai.com/codex" target="_blank">
-    <img src="https://images.ctfassets.net/kftzwdyauwt9/2Z64goaCYuEmGe825kLJFB/9bc3f606fcceff406082118e9d9a8fb4/codex_share-image_v1.png?w=1600&h=900&fit=fill" alt="OpenAI Codex Logo" width="150"/>
-  </a>
-</p>
-
-OpenAI Codex is an agent-based coding system built on top of the latest GPT-5 model family. It has evolved from a code-generation model into a full software engineering platform capable of writing, editing, running, and reviewing code autonomously.
-
-- **[Codex](https://openai.com/codex)** - OpenAI’s platform for agentic coding workflows and automated software development tasks.
-
-- **Core Models**:
-  - **GPT-5.3-Codex** – Advanced Codex-native agentic coding model for software engineering, terminal use, and broader computer-based workflows
-  - **GPT-5.2-Codex** – Coding-focused GPT-5.2 variant optimized for long-horizon development, refactoring, migrations, Windows workflows, and cybersecurity-related tasks
-  - **GPT-5-Codex** – Earlier GPT-5-based Codex model optimized for agentic coding tasks in Codex and similar environments
-  - **Codex variants (fast / low-latency)** – Optimized versions for interactive coding and rapid iteration
-
-- **Capabilities**:
-  - **Full codebase understanding** – Reads, edits, and navigates large repositories
-  - **Autonomous development tasks** – Can implement features, refactor code, and manage workflows
-  - **Testing & debugging** – Runs tests, identifies issues, and proposes fixes
-  - **Tool & environment interaction** – Works with terminals, files, and developer tools
-  - **Parallel execution** – Handles multiple coding tasks simultaneously
-  - **Code review** – Reviews changes and can identify bugs before deployment
-
-- **Agent Platform**:
-  - Runs tasks in **sandboxed environments** with access to project files
-  - Supports long-running and multi-step workflows
-  - Available via:
-    - ChatGPT
-    - Codex CLI
-    - IDE integrations
-    - Codex web
-    - GitHub integrations
-    - Developer APIs / SDKs where supported
-
-- **Positioning**:
-  - A shift from “code assistant” → **autonomous software engineering agent**
-  - Competes with tools like Claude Code and GitHub Copilot Agents
-  - Increasingly integrated into the broader OpenAI ecosystem through ChatGPT, Codex, and the API platform
----
-
-### Google
-
-<p>
-  <a href="https://ai.google" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/1920px-Google_2015_logo.svg.png" alt="Google AI Logo" width="150"/>
-  </a>
-</p>
-
-Google is a powerhouse in AI research and infrastructure, building the Gemini family and integrating AI deeply across Search, Workspace, Android, Cloud, and creative tools.
-
-- **[Google Gemini](https://gemini.google.com/)** - Google’s main conversational interface for interacting with its latest AI models.
-
-- **Flagship Models**:
-  - **Gemini 3.5 Flash** – Google’s current stable Gemini 3.5 model for agentic tasks, coding, reasoning, and fast multimodal workflows.
-  - **Gemini 3.1 Pro** – Higher-end Pro model for complex workflows, stronger reasoning, and demanding real-world tasks.
-  - **Gemini 3 Flash** – Fast frontier model optimized for speed, cost-efficiency, and everyday use.
-  - **Gemini 3.1 Flash-Lite** – Lightweight model optimized for high-volume and cost-sensitive use.
-  - **Gemini 3.1 Flash Live** – Built for more natural real-time audio and live multimodal interaction.
-
-- **Creative Models**:
-  - **Veo 3.1** – Google’s current video generation model family, with stronger control, better consistency, and native audio support.
-  - **Imagen 4 / Nano Banana Pro / Nano Banana 2** – Google’s current image generation and editing models, focused on quality, speed, prompt adherence, and higher-end visual creation.
-  - **Lyria 3 / Lyria 3 Pro / Lyria 3 Clip** – Google’s latest generative music models for creating custom tracks, loops, previews, and soundtracks.
-
-- **Open / Local Models**:
-  - **Gemma 4** – Google’s newest open model family, built for advanced reasoning and agentic workflows, and designed to run well on consumer GPUs.
-  - **Gemma 4 12B** – Mid-sized multimodal Gemma model designed for local and laptop-friendly agentic workflows.
-  - **Gemma 3 / 3n** – Earlier lightweight open models still relevant for efficient and local-first deployments.
-  - **FunctionGemma / ShieldGemma / EmbeddingGemma** – Specialized open models for tool use, safety classification, and embeddings.
-
-- **Key Features**:
-  - **Native multimodality** – Strong support across text, image, audio, and video.
-  - **Massive context** – Built for long-context reasoning and large-scale document / code analysis.
-  - **Deep ecosystem integration** – Embedded across Google Search, Workspace, Android, Cloud, and creative products.
-  - **Creative tooling** – Google now has serious first-party image, video, and music generation instead of only chat-focused models.
-
-- **Developer Platform**:
-  - **[Vertex AI](https://cloud.google.com/vertex-ai)** - Google Cloud’s enterprise AI platform for accessing Gemini, Imagen, Veo, Gemma, embeddings, and broader MLOps tooling.
-  - **Google AI Studio** - Lightweight environment for quickly testing Gemini and other Google models.
----
-## xAI Grok 
-[🔝 Back to Top](#top)
-
-xAI develops the Grok family of models and multimodal systems, with a focus on real-time information, reasoning, and large-scale deployment. The ecosystem is tightly integrated with the X platform and accessible via API.
-
-<p align="center">
-  <img src="https://www.malwarebytes.com/wp-content/uploads/sites/2/2026/01/Grok_logo.png" width="420"/>
-</p>
-
-- **[xAI](https://x.ai/)** — Company → [News](https://x.ai/news) · [API docs](https://docs.x.ai/) · [API console](https://console.x.ai/) · [GitHub](https://github.com/xai-org)  
-- **[grok.com](https://grok.com/)** — Main chat interface (web, iOS, Android), also integrated into X  
-
----
-
-### Models
-
-- **Grok 4.3** — Current flagship API model  
-  - Model name:
-    - `grok-4.3`
-  - Supports **text + image input**, configurable reasoning, function calling, structured outputs, and agentic tool use  
-  - Up to **1M token context**  
-  - Recommended default model for most API workloads  
-
-- **Grok 4.20 API variants** — Current specialized API model variants  
-  - Includes:
-    - `grok-4.20-0309-reasoning`  
-    - `grok-4.20-0309-non-reasoning`  
-    - `grok-4.20-multi-agent-0309`  
-  - Supports **reasoning, non-reasoning, and multi-agent modes**  
-  - Up to **1M token context**  
-  - Designed for coding, math, agents, and complex workflows  
-
-- **Grok Build 0.1** — Coding model / agent system  
-  - Model name:
-    - `grok-build-0.1`
-  - Built for agentic coding workflows  
-  - Powers Grok Build CLI and developer workflows  
-  - Up to **256k token context**  
-
-- **Grok 4 Heavy** — Advanced consumer variant  
-  - Uses **multi-agent parallel reasoning** for harder problems  
-  - Highest capability tier in Grok subscription plans  
-
-- **Grok 4.1 Fast variants** — Previous fast API generation  
-  - `grok-4-1-fast-reasoning`  
-  - `grok-4-1-fast-non-reasoning`  
-  - Previously optimized for **low latency and cost-sensitive workloads**  
-  - Retired API slugs now redirect to Grok 4.3  
-
-- **Grok 3** — Previous generation  
-  - Introduced DeepSearch, Think mode, and large-scale training  
-  - Retired API slug now redirects to Grok 4.3  
-
-- **Grok 1** — Open-weight release  
-  - ~314B MoE base model  
-  - Apache 2.0 → [Hugging Face](https://huggingface.co/xai-org/grok-1)  
-
----
-
-### Multimodal
-
-- **Grok Imagine** — Image + video generation system  
-  - Models:
-    - `grok-imagine-image`  
-    - `grok-imagine-image-quality`  
-    - `grok-imagine-video`  
-    - `grok-imagine-video-1.5-preview`  
-  - Supports generation + editing workflows  
-  - Available via API and Grok interface  
-
-- **Aurora** — Earlier image-generation model  
-  - Autoregressive image model previously used for Grok image generation  
-  - Focused on photorealism and multimodal input  
-  - Superseded by Grok Imagine for current image / video API workflows  
-
----
-
-### Agent & Platform Capabilities
-
-- **Real-time data integration** — Native access to live web + X data through search tools  
-- **Agent workflows** — Tool use, browsing, code execution, and multi-step execution  
-- **Multi-agent systems** — Exposed through Grok Heavy and `multi-agent` model variants  
-- **Grok Build CLI** — Terminal-based coding agent for software engineering workflows  
-- **Tooling**:
-  - Web search  
-  - X search  
-  - Code execution  
-  - Retrieval / document processing  
-  - Remote MCP tools  
-
----
-
-### API Pricing (USD, official)
-
-- **Grok 4.3 / Grok 4.20 variants**:
-  - **$1.25 / 1M input tokens**  
-  - **$0.20 / 1M cached input tokens**  
-  - **$2.50 / 1M output tokens**  
-
-- **Grok Build 0.1**:
-  - **$1.00 / 1M input tokens**  
-  - **$0.20 / 1M cached input tokens**  
-  - **$2.00 / 1M output tokens**  
-
-- **Grok Imagine**:
-  - Image generation from **$0.02 / image**  
-  - Higher-quality image generation up to **$0.07 / image**  
-  - Video generation from **$0.05 / second** depending on model and resolution  
-
-- **Voice / Audio**:
-  - Voice Agent API — **$0.05 / min** (~$3/hour)  
-  - Text-to-Speech — **$15.00 / 1M characters**  
-  - Speech-to-Text — from **$0.10 / hour**  
-
----
-
-### Subscriptions & Plans
-
-- **Free tier**
-  - Limited queries and features  
-
-- **SuperGrok Lite**
-  - Lower-cost standalone Grok plan  
-
-- **SuperGrok (~$30/month)**
-  - Full Grok access  
-  - Higher limits and priority usage  
-
-- **SuperGrok Heavy**
-  - Access to **Grok Heavy (multi-agent)**  
-  - Maximum limits and advanced features  
-
-- **X Premium (~$8/month)**
-  - Enhanced Grok access bundled with X features  
-
-- **X Premium+ (~$40/month)**
-  - Higher Grok access bundled with X features  
-
-- **Grok Business**
-  - Team-based access and admin controls  
-
-- **Enterprise**
-  - Custom pricing / deployment  
-
-
----
-### Anthropic
-[🔝 Back to Top](#top)
-
-<p>
-  <a href="https://www.anthropic.com" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_AI_logo.svg/1920px-Claude_AI_logo.svg.png" alt="Anthropic Logo" width="150"/>
-  </a>
-</p>
-
-Anthropic focuses on building reliable, interpretable, and safety-aligned AI systems. It develops the Claude family of models, widely used for long-context reasoning, coding, and enterprise workflows.
-
-- **[Claude.ai](https://claude.ai/)** - The main interface for interacting with Claude models, supporting chat, documents, coding, and agent-style workflows.
-
-- **Current Models (Primary)**:
-  - **Claude Opus 4.8** – Anthropic’s most capable public model, designed for complex reasoning, advanced coding, agent workflows, and long-running task execution.
-  - **Claude Sonnet 4.6** – Default model balancing performance, speed, intelligence, and cost.
-  - **Claude Haiku 4.5** – Fastest model optimized for quick responses and high-throughput tasks.
-
-- **Still Available / Selectable Models**:
-  - **Claude Opus 4.7** – Previous flagship, still available for compatibility and specific workloads.
-  - **Claude Opus 4.6** – Earlier Opus model for deep reasoning, coding, and long-running agent workflows.
-  - **Claude Opus 4.5** – Previous flagship, still available for compatibility and specific workloads.
-  - **Claude Sonnet 4.5** – Earlier balanced model, widely used in production systems.
-
-- **Capabilities**:
-  - **Up to ~1M token context window** – Enables processing of very large documents, codebases, and multi-step workflows.
-  - **Extended / adaptive thinking** – Optional deeper reasoning and effort control for complex tasks.
-  - **Agent workflows** – Designed for multi-step execution, tool use, and long-running processes.
-
-- **Model Structure**:
-  - **Opus** – Maximum capability and reasoning depth.
-  - **Sonnet** – Balanced performance and efficiency.
-  - **Haiku** – Speed and low latency.
-
-- **Next-Generation / Restricted**:
-  - **Claude Mythos Preview** – Invitation-only research preview model for defensive cybersecurity workflows.
-  - Part of Anthropic’s Project Glasswing.
-  - No public self-serve access.
-
-- **Key Differentiators**:
-  - **Constitutional AI** – Safety-first training approach.
-  - **Industry-leading long context** – Strong performance on large inputs.
-  - **Enterprise reliability** – Consistent, structured outputs for real-world workflows.
-
-### Claude Code
-
-<p>
-  <a href="https://claude.com/product/claude-code" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Claude_AI_logo.svg/1920px-Claude_AI_logo.svg.png" alt="Claude Code Logo" width="150"/>
-  </a>
-</p>
-
-Claude Code is Anthropic’s agentic coding system designed to handle full software engineering workflows. Unlike traditional code assistants, it operates directly inside your development environment and can execute multi-step tasks autonomously.
-
-- **[Claude Code](https://claude.com/product/claude-code)** – AI coding agent that works in your terminal, IDE, desktop app, or browser.
-
-- **Core Models**:
-  - Uses Claude model-family aliases such as **Opus**, **Sonnet**, and **Haiku**, resolving to the latest available models depending on configuration and task needs.
-
-- **Capabilities**:
-  - **Full codebase understanding** – Reads and maps entire repositories automatically.
-  - **Multi-file editing** – Makes coordinated changes across large codebases.
-  - **Autonomous workflows** – Can implement features, fix bugs, and handle tasks end-to-end.
-  - **Command execution** – Runs terminal commands, scripts, and developer tools.
-  - **Tool integration** – Works with Git, CI/CD, databases, and external services.
-  - **Parallel agents** – Supports multi-agent workflows and background agents.
-
-- **Interfaces & Usage**:
-  - Terminal (primary interface)
-  - VS Code / JetBrains integrations
-  - Desktop app
-  - Web interface
-  - Slack / team workflows
-
-- **Agent System**:
-  - Uses **tool-based execution** (files, shell, APIs, web).
-  - Supports **long-running tasks and multi-step reasoning**.
-  - Can operate with **memory/context across workflows**.
-
-- **Platform Features**:
-  - **Code Review / CI workflows** – Automates pull request review and issue triage through GitHub Actions or GitLab CI/CD.
-  - **GitHub / GitLab integration** – Reads issues, writes code, and opens PRs.
-  - **Configurable agent behavior** – Supports custom instructions, skills, hooks, and workflows.
-
-- **Positioning**:
-  - A shift from “code assistant” → **autonomous software engineering agent**.
-  - Competes directly with:
-    - OpenAI Codex
-    - Cursor (agent mode)
-    - GitHub Copilot Agents
-  - Particularly strong in **long-context coding and large codebase understanding**.
----
-### Meta AI
-[🔝 Back to Top](#top)
-
-<p>
-  <a href="https://ai.meta.com" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Meta_Platforms_Inc._logo.svg/1920px-Meta_Platforms_Inc._logo.svg.png" alt="Meta AI Logo" width="150"/>
-  </a>
-</p>
-
-Meta is a leading force in open-weight AI, focused on making powerful foundation models widely accessible. Its Llama family is one of the most adopted model ecosystems for local, research, and commercial use.
-
-- **[Meta Llama](https://ai.meta.com/llama/)** - Official hub for Llama models, research, and releases.
-
-- **Flagship Models (Current)**:
-  - **Llama 4 Scout** – Current open-weight multimodal model optimized for efficiency, long context, and broad deployment  
-  - **Llama 4 Maverick** – Current higher-capability open-weight multimodal model for reasoning, coding, and assistant-style use  
-  - **Llama 4 Behemoth** – Previewed large teacher model used to improve the Llama 4 family  
-  - **Llama 3.3 70B** – Strong previous-generation text model offering performance close to larger Llama 3.1 models at lower serving cost  
-
-- **Multimodal Models**:
-  - **Llama 4 Scout / Maverick** – Native multimodal models supporting text and image understanding  
-  - **Llama 3.2 Vision** – Earlier vision-capable Llama model family, still relevant for image understanding workflows  
-
-- **Specialized Models**:
-  - **Code Llama (legacy)** – Earlier coding-focused models, still used but largely superseded by newer Llama 3.x / 4.x models  
-  - **Instruct / Chat variants** – Fine-tuned versions for conversational and task-oriented use  
-
-- **Open-Weight Strategy**:
-  - Models are released with weights (not fully open-source, but widely usable)  
-  - Can be fine-tuned, self-hosted, and deployed without API dependency  
-  - Strong ecosystem across Hugging Face and local inference tools  
-
-- **Local & Deployment Ecosystem**:
-  - Runs locally on consumer and enterprise hardware depending on size  
-  - Common tooling:
-    - **[Ollama](https://ollama.com/)**  
-    - **[LM Studio](https://lmstudio.ai/)**  
-    - **vLLM / Text Generation Inference (TGI)**  
-  - Supported across major cloud providers (AWS, Azure, GCP)  
-
-- **Meta AI Assistant**:
-  - **[Meta AI](https://www.meta.ai/)** – Integrated assistant across WhatsApp, Instagram, Messenger, and web  
-  - Powered by latest Llama models and Meta’s internal systems  
----
-
-### Mistral AI
-[🔝 Back to Top](#top)
-
-<p>
-  <a href="https://mistral.ai" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Mistral_AI_logo_%282025%E2%80%93%29.svg/1280px-Mistral_AI_logo_%282025%E2%80%93%29.svg.png" alt="Mistral AI Logo" width="150"/>
-  </a>
-</p>
-
-Based in Paris 🇪🇺, Mistral AI is a leading European AI company focused on efficient, high-performance models across open-weight and commercial offerings. It has rapidly expanded into a full-stack AI platform including multimodal, reasoning, coding, and audio systems.
-
-- **[Le Chat](https://chat.mistral.ai/)** - Mistral’s official conversational interface.
-
-- **Flagship Models (Current)**:
-  - **Mistral Medium 3.5** – Current flagship model for instruction-following, reasoning, coding, long-horizon agents, and enterprise workflows  
-  - **Mistral Large 3** – Open-weight flagship model with multimodal capabilities, mixture-of-experts architecture, and strong multilingual performance  
-  - **Mistral Small 4** – Efficient hybrid model combining instruction-following, reasoning, coding, and multimodal capabilities  
-
-- **Open / Edge Models (Ministral)**:
-  - **Ministral 3 (3B / 8B / 14B)** – Lightweight multimodal models designed for local deployment and edge devices  
-  - Strong focus on running efficiently on consumer hardware, embedded systems, and self-hosted deployments  
-
-- **Reasoning Models (Magistral)**:
-  - **Magistral Medium / Small** – Dedicated reasoning models designed for structured problem solving and deeper reasoning workflows  
-
-- **Coding Models**:
-  - **Codestral** – Core code generation and completion model  
-  - **Codestral 25.08** – Updated coding model for enterprise code completion and developer workflows  
-  - **Devstral 2** – Frontier agentic coding model designed for multi-step software engineering tasks  
-
-- **Audio & Multimodal**:
-  - **Voxtral** – Speech understanding and transcription models  
-  - **Voxtral TTS** – Text-to-speech model with multilingual support and voice generation capabilities  
-  - **OCR 3** – Document understanding, OCR, and structured extraction model  
-
-- **Older / Still Used Models**:
-  - **Mixtral (8x7B / 8x22B)** – Earlier MoE models, still widely used but no longer flagship  
-  - **Mistral 7B** – Legacy lightweight model, now mostly replaced by newer small models  
-
-- **Platform & Ecosystem**:
-  - **Mistral AI Studio / API** – Developer platform for building agents, applications, and model-based workflows  
-  - **Mistral Vibe** – Agentic workspace for long-horizon productivity and coding workflows  
-  - Strong support for:
-    - Hugging Face  
-    - Self-hosted inference (vLLM, TGI, Ollama)  
-    - Cloud deployment (AWS, Azure, GCP)  
-
-- **Key Strengths**:
-  - **Efficiency-first engineering** – High performance per compute cost  
-  - **Open-weight leadership in Europe** – Major alternative to US/China AI providers  
-  - **Full-stack expansion** – Now covers text, code, audio, vision, documents, and agents  
----
-
-### Perplexity
-
-<p>
-  <a href="https://www.perplexity.ai" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Perplexity_AI_logo.svg/1280px-Perplexity_AI_logo.svg.png" alt="Perplexity Logo" width="150"/>
-  </a>
-</p>
-
-Perplexity is an AI-based search and research platform that combines large language models with real-time web retrieval and source citations.
-
-- **[Perplexity](https://www.perplexity.ai/)** – Interface for querying, browsing sources, and generating structured answers.
-
-- **Models (Sonar family)**:
-  - **Sonar** – Default model for search-based queries
-  - **Sonar Pro** – Higher-depth retrieval and synthesis
-  - **Sonar Reasoning Pro** – Optimized for multi-step reasoning tasks
-  - **Sonar Deep Research** – Designed for longer, multi-source analysis and report generation
-  - And many more from other providers integrated in their system
-
-- **Capabilities**:
-  - Real-time web search with cited sources  
-  - Multi-step query decomposition and synthesis  
-  - File and document analysis  
-  - Structured outputs and summaries  
-  - Routing across multiple underlying models  
-
-- **Agent / Computer features**:
-  - **Comet** – AI browser with assistant features for browsing, summarizing, email, shopping, and web tasks  
-  - **Computer** – Agentic assistant for longer workflows, browser automation, background tasks, and connected apps  
-  - Supports tool usage and multi-step workflows  
-  - Includes logging, control, and interruption mechanisms  
-
-- **API / Platform**:
-  - **Sonar API** for web-grounded responses  
-  - **Agent API** for model routing, tools, structured outputs, and OpenAI-compatible workflows  
-  - **Search API** for ranked web search results  
-  - **Embeddings API** for text embeddings  
-  - Supports streaming, structured outputs, and tool usage  
-
-- **Access**:
-  - Free tier with limited usage  
-  - Pro tier (~$20/month) with higher limits and advanced models  
-  - Max tier for heavier usage, advanced agent features, and early access  
-  - Enterprise tiers for teams, admin controls, security, and higher limits  
----
-## 🇨🇳 Leading Chinese AI Models
-[🔝 Back to Top](#top)
-
-This section covers several of the most important AI model ecosystems developed by Chinese labs and cloud platforms, including their current flagship models, API pricing, and paid plans where publicly documented.
-
----
-
-### Qwen
-
-<p>
-  <a href="https://chat.qwenlm.ai/" target="_blank">
-    <img src="https://www.searchyour.ai/archivos/qwen-ai-logo.jpg" alt="Qwen Logo" width="150"/>
-  </a>
-</p>
-
-Developed by Alibaba Cloud, Qwen spans consumer chat, commercial APIs, open-weight models, coding models, and multimodal systems.
-
-- **[Qwen Chat](https://chat.qwenlm.ai/)** – Main interface for interacting with Qwen models.
-- **Commercial / API models**:
-  - **[qwen3.6-max-preview](https://www.alibabacloud.com/help/en/model-studio/models)** – Highest-end Qwen model for reasoning-heavy and complex agent workloads
-  - **[qwen3.6-plus](https://www.alibabacloud.com/help/en/model-studio/models)** – Current recommended flagship-style model with 1M context, tool use, coding, and multimodal support
-  - **[qwen3.6-flash](https://www.alibabacloud.com/help/en/model-studio/models)** – Lower-cost model with near-flagship capabilities and 1M context
-  - **[qwen3.5-plus](https://www.alibabacloud.com/help/en/model-studio/model-pricing)** – Earlier high-capability multimodal model, still available
-  - **[qwen-plus](https://www.alibabacloud.com/help/en/model-studio/model-pricing)** – Balanced production model
-  - **[qwen-flash](https://www.alibabacloud.com/help/en/model-studio/model-pricing)** / **[qwen3.5-flash](https://www.alibabacloud.com/help/en/model-studio/model-pricing)** – Lower-cost / faster models
-- **Open-weight models**:
-  - **[Qwen3](https://github.com/QwenLM/Qwen3)**
-  - **[Qwen2.5](https://qwenlm.github.io/blog/qwen2.5/)**
-- **Specialized models**:
-  - **[Qwen3-Coder](https://github.com/QwenLM/Qwen3-Coder)** – Coding-focused family
-  - **[Qwen3-VL](https://github.com/QwenLM/Qwen3-VL)** – Vision-language models
-  - **[Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni)** – Unified multimodal family
-  - **[Qwen3.5-Omni](https://www.alibabacloud.com/help/en/model-studio/model-pricing)** – Newer multimodal / realtime model line, with preview models temporarily free for model invocation
-  - **[Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS)** – Speech / voice generation
-- **API Pricing (USD, official)**:
-  - **qwen3.6-max-preview** – tiered pricing; starts around **$1.20 / 1M input**, **$6.00 / 1M output** for smaller requests
-  - **qwen3.5-plus** – global pricing starts at **$0.115 / 1M input**, **$0.688 / 1M output**
-  - **qwen-plus** – EU / Hong Kong deployment starts at **$0.40 / 1M input**, **$1.20 / 1M thinking output**, **$4.00 / 1M non-thinking output**
-  - **qwen3.5-flash** – starts at **$0.029 / 1M input**, **$0.287 / 1M output** for requests up to 128K tokens
-  - **qwen-flash** – global pricing starts at **$0.05 / 1M input**, **$0.40 / 1M output** up to 256K input
-  - **qwen3.5-omni-plus / flash** – preview model invocation is temporarily free, but tool calling may still incur fees
-- **Plans / subscriptions**:
-  - **Model Studio Coding Plan Pro** – **$50/month**, includes access to selected coding / agent models including Qwen, Kimi, GLM, and MiniMax models
-  - **Qwen Code OAuth** – Qwen documentation states users can get **1,000 free calls per day** to Qwen3.6-Plus through Qwen Code OAuth
-
----
-
-### DeepSeek
-
-<p>
-  <a href="https://platform.deepseek.com/" target="_blank">
-    <img src="https://play-lh.googleusercontent.com/d2zqBFBEymSZKaVg_dRo1gh3hBFn7_Kl9rO74xkDmnJeLgDW0MoJD3cUx0QzZN6jdsg=w240-h480-rw" alt="DeepSeek Logo" width="150"/>
-  </a>
-</p>
-
-DeepSeek focuses on very low-cost reasoning and strong developer adoption, with a simple public API surface and major open-weight releases.
-
-- **[DeepSeek Platform](https://platform.deepseek.com/)** – API and playground
-- **Core API models**:
-  - **[deepseek-v4-flash](https://api-docs.deepseek.com/quick_start/pricing)** – cheaper V4 model, supports thinking and non-thinking modes
-  - **[deepseek-v4-pro](https://api-docs.deepseek.com/quick_start/pricing)** – stronger V4 model, now priced much lower after the V4-Pro price cut
-  - **deepseek-chat** – legacy alias currently mapped to **DeepSeek-V4-Flash non-thinking mode**
-  - **deepseek-reasoner** – legacy alias currently mapped to **DeepSeek-V4-Flash thinking mode**
-- **Open / research models**:
-  - **[DeepSeek-V3](https://github.com/deepseek-ai/DeepSeek-V3)**
-  - **[DeepSeek-R1](https://github.com/deepseek-ai/DeepSeek-R1)**
-  - **[DeepSeek-VL2](https://github.com/deepseek-ai/DeepSeek-VL2)**
-  - **[Janus / Janus-Pro](https://github.com/deepseek-ai/Janus)**
-- **API Pricing (USD, official)**:
-  - **deepseek-v4-flash**:
-    - **Input cache hit** – **$0.0028 / 1M tokens**
-    - **Input cache miss** – **$0.14 / 1M tokens**
-    - **Output** – **$0.28 / 1M tokens**
-  - **deepseek-v4-pro**:
-    - **Input cache hit** – **$0.003625 / 1M tokens**
-    - **Input cache miss** – **$0.435 / 1M tokens**
-    - **Output** – **$0.87 / 1M tokens**
-  - **deepseek-v4-pro pricing now reflects the major 75% price reduction**
-- **Capabilities**:
-  - **1M context** on current public API endpoints
-  - Up to **384K max output**
-  - Thinking mode, tool calls, JSON output, prefix completion, FIM completion, context caching, and OpenAI / Anthropic-compatible API usage
-- **Plans / subscriptions**:
-  - **No subscription tiers**
-  - **No tiered pricing plans**
-  - Usage is prepaid / top-up based
-- **Positioning**:
-  - One of the cheapest serious APIs on the market
-  - Especially attractive for reasoning, coding, and cost-sensitive agent workflows
-  - Current V4 pricing is aggressive enough that DeepSeek is now one of the main pressure points in global API pricing
-
----
-
-### Kimi
-
-<p>
-  <a href="https://www.kimi.com/" target="_blank">
-    <img src="https://upload.wikimedia.org/wikipedia/en/8/87/Kimi-logo-2025.png" alt="Kimi Logo" width="150"/>
-  </a>
-</p>
-
-Kimi (Moonshot AI) focuses on long-context work, coding, multimodal input, and agent-based workflows.
-
-- **[Kimi](https://www.kimi.com/)** – Main consumer interface
-- **[Kimi API Platform](https://platform.kimi.ai/)** – Developer platform
-- **Current models**:
-  - **[kimi-k2.6](https://platform.kimi.ai/docs/pricing/chat-k26)** – latest Kimi model with stronger long-context coding and agent stability
-  - **[kimi-k2.5](https://platform.kimi.ai/docs/pricing/chat-k25)** – flagship multimodal model with vision, thinking / non-thinking modes, and agent support
-  - **[moonshot-v1](https://platform.kimi.ai/docs/pricing/chat-v1)** – older general-purpose family
-- **Older / legacy models**:
-  - **kimi-k2-0905-preview**
-  - **kimi-k2-turbo-preview**
-  - **kimi-k2-thinking**
-  - These are now less central than K2.5 / K2.6 for current usage
-- **API Pricing (USD, official)**:
-  - **kimi-k2.6** – **$0.16 / 1M input (cache hit)**, **$0.95 / 1M input (cache miss)**, **$4.00 / 1M output**
-  - **kimi-k2.5** – **$0.10 / 1M input (cache hit)**, **$0.60 / 1M input (cache miss)**, **$3.00 / 1M output**
-  - **moonshot-v1-8k** – **$0.20 / 1M input**, **$2.00 / 1M output**
-  - **moonshot-v1-32k** – **$1.00 / 1M input**, **$3.00 / 1M output**
-  - **moonshot-v1-128k** – **$2.00 / 1M input**, **$5.00 / 1M output**
-  - **[Web search tool](https://platform.kimi.ai/docs/pricing/tools)** – **$0.005 per successful tool call**
-  - **Batch API** – cheaper batch pricing available for K2.5 / K2.6
-- **Capabilities**:
-  - **256K context** on K2.5 / K2.6
-  - Tool calls, JSON mode, automatic context caching, internet search, multimodal input, and agent-style workflows
-- **Plans / subscriptions**:
-  - **[Kimi Membership](https://www.kimi.com/membership/pricing)** – official paid membership page with multiple tiers
-  - **[Kimi Code](https://www.kimi.com/code)** is a membership benefit; its docs state quota is shared with Kimi membership
-  - **[Kimi Business](https://platform.kimi.ai/docs/pricing/faq)** exists for enterprise users via contact sales
-  - **API access** is recharge-based; **minimum recharge is $1**
-  - When cumulative recharge reaches **$5**, Kimi currently grants a **$5 voucher**
-- **Positioning**:
-  - Strong for long-context work, coding, multimodal tasks, and agent workflows
-  - More productized than many rival model providers
-  - K2.6 makes Kimi more relevant again for coding and long-running agent workflows
-
----
-
-### GLM / Z.AI / ChatGLM
-
-<p>
-  <a href="https://chatglm.cn/" target="_blank">
-  </a>
-</p>
-
-GLM is Zhipu / Z.AI’s model family, aimed at reasoning, coding, agents, and enterprise deployments.
-
-- **[ChatGLM](https://chatglm.cn/)** – Main consumer interface
-- **[Z.AI](https://z.ai/)** – International-facing GLM assistant and developer ecosystem
-- **[BigModel](https://bigmodel.cn/)** – China API / platform
-- **[Z.AI Developer Platform](https://docs.z.ai/)** – International API documentation
-- **Current models**:
-  - **[GLM-5.1](https://github.com/zai-org/GLM-5)** – current flagship model for agentic engineering and stronger coding workflows
-  - **[GLM-5](https://github.com/zai-org/GLM-5)** – open-weight flagship foundation model for long-horizon agentic tasks
-  - **GLM-5-Turbo** – faster commercial API variant
-  - **GLM-5V-Turbo** – vision-capable Turbo variant
-  - **GLM-4.7 / GLM-4.7-FlashX** – cheaper previous-generation production models
-  - **GLM-4.7-Flash / GLM-4.5-Flash** – free API models on Z.AI’s pricing page
-- **API Pricing (USD, official Z.AI pricing)**:
-  - **GLM-5.1** – **$1.40 / 1M input**, **$0.26 / 1M cached input**, **$4.40 / 1M output**
-  - **GLM-5** – **$1.00 / 1M input**, **$0.20 / 1M cached input**, **$3.20 / 1M output**
-  - **GLM-5-Turbo** – **$1.20 / 1M input**, **$0.24 / 1M cached input**, **$4.00 / 1M output**
-  - **GLM-4.7** – **$0.60 / 1M input**, **$0.11 / 1M cached input**, **$2.20 / 1M output**
-  - **GLM-4.7-FlashX** – **$0.07 / 1M input**, **$0.01 / 1M cached input**, **$0.40 / 1M output**
-  - **GLM-4.7-Flash** – **Free**
-  - **GLM-4.5-Flash** – **Free**
-- **API Pricing (official BigModel China pricing, CNY; approx USD varies by exchange rate)**:
-  - **GLM-5.1** – starts at **¥6 / 1M input**, **¥24 / 1M output**
-  - **GLM-5** – starts at **¥4 / 1M input**, **¥18 / 1M output**
-  - **GLM-5-Turbo** – starts at **¥5 / 1M input**, **¥22 / 1M output**
-- **Capabilities**:
-  - Around **200K context** on GLM-5 class models
-  - Tool calling, structured output, thinking modes, context caching, coding, and long-horizon agent execution
-  - GLM-5 / 5.1 weights are available through Hugging Face / ModelScope
-- **Plans / subscriptions**:
-  - **GLM Coding Plan** – subscription access for coding tools and agent workflows
-  - Supports usage through tools such as Claude Code-style setups, Cline, Kilo Code, OpenCode, Cursor-style workflows, and MCP integrations
-- **Positioning**:
-  - One of the strongest Chinese open-weight coding / agent model families
-  - Very aggressive pricing at the low end due to free Flash models and cheap FlashX pricing
-  - Particularly relevant for agentic coding and long-running development tasks
-
----
-
-### MiniMax
-
-<p>
-  <a href="https://www.minimax.io/" target="_blank">
-  </a>
-</p>
-
-MiniMax develops multimodal foundation models with a strong focus on coding, agents, long context, audio, video, and consumer products such as Hailuo.
-
-- **[MiniMax](https://www.minimax.io/)** – Main company site
-- **[MiniMax API Platform](https://platform.minimax.io/)** – Developer platform
-- **Current models**:
-  - **MiniMax-M2.5** – Current flagship text model for coding, agents, search, tool use, and office workflows
-  - **MiniMax-M2.5-highspeed** – Faster variant with the same core capability profile
-  - **MiniMax-M2.1 / M2** – Earlier coding / agent models
-  - **Hailuo** – MiniMax video generation product family
-- **API Pricing (USD, official)**:
-  - **MiniMax-M2.5** – **$0.30 / 1M input**, **$1.20 / 1M output**, **$0.03 / 1M prompt-cache read**, **$0.375 / 1M prompt-cache write**
-  - **MiniMax-M2.5-highspeed** – **$0.60 / 1M input**, **$2.40 / 1M output**, **$0.03 / 1M prompt-cache read**, **$0.375 / 1M prompt-cache write**
-- **Plans / subscriptions**:
-  - **Plus** – **$20/month**
-  - **Max** – **$50/month**
-  - **Ultra** – **$120/month**
-  - Token plans cover eligible API Platform resources and are aimed at agent, coding, and multimodal workflows
-- **Capabilities**:
-  - Long-context coding and agent workflows
-  - Tool use, prompt caching, search-oriented workflows, and high-throughput coding tasks
-- **Positioning**:
-  - Extremely cost-aggressive for coding and agent workflows
-  - One of the Chinese providers pushing “frontier-ish” model usage toward very low per-task costs
-
----
-
-### Baidu ERNIE
-
-<p>
-  <a href="https://ernie.baidu.com/" target="_blank">
-  </a>
-</p>
-
-Baidu’s ERNIE family powers Baidu’s consumer assistant and Qianfan enterprise platform, with strong Chinese-language, multimodal, and reasoning-focused model lines.
-
-- **[ERNIE](https://ernie.baidu.com/)** – Main consumer / model site
-- **[Baidu Qianfan](https://intl.cloud.baidu.com/en/doc/qianfan/s/Jm8r1826a-intl-en)** – Enterprise API / model platform
-- **Current models**:
-  - **ERNIE 5.1** – Newer ERNIE generation focused on lower inference cost and strong reasoning / writing performance
-  - **ERNIE 5.0** – Native omni-modal foundation model
-  - **ERNIE X1 / X1.1** – Reasoning-focused model line
-  - **ERNIE 4.5** – Earlier open / production model family
-  - **ERNIE-Image** – Open image generation model line
-- **API Pricing (USD, official Qianfan international page where listed)**:
-  - **ERNIE 5.0** – **$1.40 / 1M input**, **$5.60 / 1M output**
-  - **DeepSeek-V3.2 via Qianfan** – **$0.50 / 1M input**, **$0.50 / 1M cache hit**, **$1.50 / 1M output**
-- **Capabilities**:
-  - Text generation, deep thinking, visual understanding, OCR, structured output, function calling, and dialogue continuation
-- **Positioning**:
-  - Major Chinese incumbent model ecosystem
-  - Strong domestic platform integration through Baidu Cloud / Qianfan
-  - Less frictionless internationally than Qwen, DeepSeek, Kimi, GLM, or MiniMax, but important enough to track
-
----
-
-### Hunyuan
-
-<p>
-  <a href="https://hunyuan.tencent.com/" target="_blank">
-  </a>
-</p>
-
-Hunyuan is Tencent’s model platform, spanning text generation, reasoning, translation, OCR, 3D, video, world models, and broader multimodal tooling.
-
-- **[Hunyuan](https://hunyuan.tencent.com/)** – Main product site
-- **[Tencent HY / Hunyuan docs](https://www.tencentcloud.com/document/product/1284/75530)** – API overview
-- **[Tencent Hunyuan GitHub](https://github.com/Tencent-Hunyuan)** – Open model repositories
-- **Current direction**:
-  - Tencent positions Hunyuan as a large-scale model platform with text generation, search integration, reasoning, and broader multimodal tooling
-  - **Hunyuan-T1** is Tencent’s reasoning model line
-  - **Hunyuan TurboS** is part of Tencent’s fast-thinking / hybrid architecture direction
-  - Tencent also ships related products like **[Hunyuan 3D](https://3d-models.hunyuan.tencent.com/)**
-- **Open / specialized models**:
-  - **Hunyuan-Large** – Open MoE language model family
-  - **HunyuanOCR** – OCR / document understanding
-  - **Hy-MT / Hy-MT2** – Machine translation models
-  - **Hunyuan 3D / Hunyuan 3D Global** – 3D asset generation
-  - **HY-World / HunyuanWorld** – 3D / world-model research line
-  - **HY-Motion** – 3D human motion / character animation generation
-- **Pricing / access notes**:
-  - Tencent Cloud pricing varies by product and region
-  - Hunyuan 3D Global has offered daily free generations for users and free credits for enterprise API users
-  - For exact production API costs, Tencent Cloud pricing pages should be checked directly before usage
-- **Positioning**:
-  - Less simple as a general LLM API than DeepSeek / Qwen / Kimi / GLM
-  - Very important in multimodal, 3D, OCR, translation, and Tencent ecosystem integrations
-
-
----
-
-
----
-
-
-
-
-## 🪦 AI Graveyard
-
-Not every AI product survives.
-
-The ecosystem evolves quickly, and many tools, models, and experiments are discontinued, rebranded, or replaced within a short time.
-
-A curated list of discontinued AI products and features is available here:
-
-👉 [View the AI Graveyard](./AI_GRAVEYARD.md)
-
----
-## 🎓 Free Stuff for Students & Educators
-
-> This section is dedicated to the amazing free resources, software, and cloud credits available to verified students and educators. These packs provide access to professional-grade tools that would otherwise be very expensive. Not affiliated or sponsored by any of them. some campaigns might have ended
-
-### GitHub Student Developer Pack
-
-The **[GitHub Student Developer Pack](https://education.github.com/pack)** is the most well-known and comprehensive bundle of free tools for student developers. Verification is done through your school email or other proof of enrollment.
-
-**Key AI & Data Science Offers:**
-
-- **[GitHub Copilot](https://github.com/features/copilot)**: **Free access** to the Pro tier of the industry-standard AI pair programmer while you are a student.
-- **[Microsoft Azure](https://azure.microsoft.com/en-us/free/students)**: **$100 in Azure credit** to use on AI/ML services, databases, and more, plus free access to dozens of services. No credit card required.
-- **[DigitalOcean](https://www.digitalocean.com/)**: **$200 in platform credit** for 1 year, perfect for hosting your AI projects or deploying models.
-- **[DataCamp](https://www.datacamp.com/)**: Free 3-month individual subscription to learn data science and AI skills.
-- **[Deepnote](https://deepnote.com/)**: A collaborative data science notebook with a free Student plan that includes more powerful hardware than the standard free tier.
-- **[MongoDB](https://www.mongodb.com/)**: $50 in Atlas Credits, plus a free "Never-ending" tier for database hosting.
-- _...and dozens of other offers for domains, design, and developer tools._
-
----
-
-### Google for Students AI Offer
-
-Google offers a special program giving college students free access to its premium AI suite, which is a massive boost for research, writing, and learning.
-
-- **[Google AI Pro for Students](https://grow.google/students/)**: Provides a **free 1-year subscription** to the Google AI Pro plan.
-  - **Advanced Gemini Access**: Get more access to Google's most powerful models for help with complex topics, coding, and writing.
-  - **NotebookLM**: Use Google's AI-powered research and writing tool with enhanced features.
-  - **2 TB of Cloud Storage**: Plenty of space across Google Drive, Photos, and Gmail.
-  - **Gemini in Google Apps**: Use AI assistance directly within Gmail, Docs, Sheets, and Slides.
-
----
-
-### JetBrains Student Pack
-
-JetBrains makes the most popular IDEs for professional developers, and students get them all for free, including their powerful AI assistant.
-
-- **[JetBrains Student Pack](https://www.jetbrains.com/academy/student-pack/)**: Free access to all JetBrains professional desktop IDEs.
-  - **Professional IDEs**: Free licenses for **PyCharm** (for Python), **IntelliJ IDEA** (for Java/Kotlin), **WebStorm** (for JS), and more for the duration of your studies.
-  - **JetBrains AI Pro**: Includes a **free trial** of their AI Assistant, which provides context-aware code suggestions, documentation, and commit message generation directly in the IDE.
-
----
-
-### Curated AI Student Bundles
-
-These are special collections of offers, trials, and credits specifically for students interested in AI.
-
-- **[AI Engineer Pack](https://www.aiengineerpack.com/)**: A curated bundle of offers from various AI companies, which has previously included extended free trials for services like ElevenLabs and Perplexity Pro.
-- **[AI Student Pack](https://aistudentpack.com/waitlist)**: A new upcoming pack focused on providing students with the essential AI tools for their education. Currently on a waitlist.
-
----
-
-### Other Cloud Provider Credits
-
-Beyond the GitHub pack, major cloud providers have their own programs for students.
-
-- **[AWS Educate](https://aws.amazon.com/education/awseducate/)**: Amazon Web Services' program for students.
-  - **No Credit Card Required**: Access free hands-on labs in the AWS Cloud without needing a credit card.
-  - **Free Training**: Self-paced courses, tutorials, and content covering cloud fundamentals, AI/ML, and more.
-  - **Badges**: Earn digital badges to showcase your skills.
-
-  ***
-
----
-
-<p align="center">
- <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Robot" width="300">
-</p>
-
-## 🤖 AI Driven Robots and Robotic Dogs
-
-[🔝 Back to Top](#top)
-
-This section covers the latest AI-driven robots, ranging from quadruped robotic dogs to humanoid bots, designed for various applications in research, security, and industry. Most of these models are available for purchase, allowing users to deploy cutting-edge robotics tech right out of the box. Prices might be wrong
-
-- **[Unitree Robotics Go1](https://www.unitree.com/products/go1)** - A quadruped robot "dog" designed for agility, real-time obstacle avoidance, and smooth motion. It is well-suited for hobbyists, educational institutions, and light security tasks.
-  - **Price**: Starts at $2,700 for the Go1 Air model; $3,500 for Go1 Pro.
-  - **Key Features**: 3D obstacle perception, high-speed agility, payload capacity up to 5 kg, and customizable open-source software.
-
-- **[Unitree Robotics AlienGo](https://www.unitree.com/products/aliengo)** - A more advanced robotic dog capable of carrying heavier loads and performing complex tasks, popular for research and industrial use.
-  - **Price**: Approx. $10,000 (varies by configuration).
-  - **Key Features**: HD cameras, dynamic motion abilities, payload up to 10 kg, water resistance, and API for custom programming.
-
-- **[Boston Dynamics Spot](https://www.bostondynamics.com/spot)** - The well-known quadruped robot built for terrain adaptability, heavy-duty tasks, and integration with high-level applications. Spot is often used in security, inspections, and industrial automation.
-  - **Price**: Approx. $74,500.
-  - **Key Features**: 360-degree camera vision, advanced mobility over rough terrain, programmable API, payload options for sensors and tools, and 90-minute runtime per charge.
-
-- **[Unitree Robotics B1](https://www.unitree.com/products/b1)** - A new quadruped robot with industrial-grade capabilities, rugged design, and powerful AI-driven functionality.
-  - **Price**: $12,000.
-  - **Key Features**: Greater load capacity, enhanced durability for industrial environments, real-time AI processing, and low-power consumption.
-
-- **[Agility Robotics Digit](https://www.agilityrobotics.com/digit)** - A humanoid bipedal robot optimized for logistical tasks, such as warehouse support and last-mile delivery.
-  - **Price**: Estimated $250,000 (subject to configurations and purchase agreements).
-  - **Key Features**: Bipedal mobility, object handling, warehouse operations, and human-like motion for navigating crowded environments.
-
-- **[Tesla Bot](https://www.tesla.com/)** - Currently in development, this humanoid robot by Tesla is designed for everyday tasks and human interaction.
-  - **Availability**: Not yet available for purchase.
-  - **Key Features**: Human-like form factor, intended for household and industrial support roles, and integration with Tesla’s AI ecosystem. More details to be announced closer to release.
-
-- **[Ghost Robotics Vision 60](https://www.ghostrobotics.io/vision60)** - A rugged quadruped robot tailored for outdoor and military applications, capable of enduring harsh conditions and demanding environments.
-  - **Price**: Pricing on request, generally over $100,000 depending on specifications.
-  - **Key Features**: Durability for harsh terrain, operational resilience, modular payload compatibility, and robust sensor suite for autonomous tasks.
-
-- **[ANYbotics ANYmal](https://www.anybotics.com/anymal)** - A quadruped robot from ANYbotics designed for inspection tasks in industrial environments, including oil, gas, and mining facilities.
-  - **Price**: Starting at approx. $150,000.
-  - **Key Features**: Water and dust resistance, autonomous inspection capabilities, and integration with various sensors and inspection tools.
-
----
-
-## 🤖 Well known AI tools
-
-[🔝 Back to Top](#top)
-
-- [BING browser](https://www.bing.com/) - Uses GPT-4 and DALLE for free image generation (built in into the browser)
-- [Google Gemini](https://gemini.google.com/) - Google AI assistant (BARD/GEMINI).
-- [OpenAI ](https://openai.com/) - Cutting-Edge AI Research and Innovative Applications CHATGPT 5, 4o, DALL-E ,sora, codex and more.
-- [Jasper AI](https://www.jasper.ai/) - Multi-purpose AI tool for various applications.
-- [Stable Diffusion](https://stablediffusion.com) - AI model for stable and high-quality image generation.
-- [MidJourney](https://midjourney.com) - Advanced tool for AI-driven artistic image creation.
-- [MindPal](https://mindpal.ai) – A platform to build AI Agents and Multi-agent workflows.
-- [DALL-E 3](https://openai.com/dall-e-3) - Latest iteration of OpenAI's powerful image generation model.
-- [TensorFlow](https://www.tensorflow.org/) - Open-source machine learning framework by Google.
-- [IBM Watson](https://www.ibm.com/watson) - Suite of enterprise-ready AI services, applications, and tooling.
-- [Azure AI](https://azure.microsoft.com/en-us/overview/ai-platform/) - Microsoft's comprehensive suite of AI tools and frameworks.
-- [DeepMind](https://deepmind.com/) - Pioneering AI research lab, known for advancements in deep learning and AI for games.
-- [NVIDIA AI](https://www.nvidia.com/en-us/deep-learning-ai/) - AI solutions and GPU-accelerated tools for deep learning.
-- [Hugging Face](https://huggingface.co/) - The AI community building the future with open-source AI technologies.
-- [Fast.ai](https://www.fast.ai/) - Making neural nets uncool again, focused on making deep learning more accessible.
-- [Neuralink](https://neuralink.com/) - Developing ultra-high bandwidth brain-machine interfaces to connect humans and computers.
-- [GROK (XAI)](https://x.ai/) - AI model from X (former twitter) / GROK 4 / Image generation with Aurora and FLUX.1 model
-
----
-
-## 🤖 AI-Related Tools
-
-[🔝 Back to Top](#top)
-
-- **[Archivarix Tube Search](https://tube.archivarix.net)**: Search engine over ~1.5 billion archived YouTube videos including deleted, private, or region-blocked content. Uses LLMs to generate detailed video summaries and auto-transcribe videos without captions. Free anonymous tier; MCP server available for AI assistants.
-- **[AI Engineer Pack](https://www.aiengineerpack.com/)**: Elevenlabs provided this engineer pack which includes a lot of offers like Perplexity pro free for a year, more.
-- **[AI Assistant for SMBs](https://openclawapp.netlify.app/assistant/)**: Managed AI assistant service for small businesses that executes work autonomously - handles calls, emails, reports, bookings. Integrates with business tools, learns workflows, runs 24/7.
-- [Claude AI Chatbot Platform](https://claude.ai) - Provides advanced online chatbot solutions with AI-driven interactivity.
-- [Oracle AI](https://the-oracleai.com) - The world's first conscious AI with autonomous thought, emotional memory, and 22 cognitive subsystems.
-- [Meta LLaMA - Large Language Models](https://ai.meta.com/llama/) - A powerful platform for local language model analysis and applications.
-- [Perplexity AI Query Assistant](https://www.perplexity.ai/) - Interactive tool for AI-driven question answering and information retrieval.
-- [Price Per Token](https://pricepertoken.com/) - Compare LLM API pricing across 300+ models from OpenAI, Anthropic, Google, and 30+ providers.
-- [OmniRoute](https://github.com/diegosouzapw/OmniRoute) - Self-hostable AI gateway with 4-tier cascading fallback and multi-provider load balancing. Supports 200+ models across OpenAI, Anthropic, Google, and local providers.
-- [GetPaperFast AI paper summary](https://www.getpaperfast.com/) - Fast Paper Summaries with Multilingual Export.
-- [CiteMe](https://citeme.app) - AI-powered academic citation generator. Searches 11+ databases (OpenAlex, PubMed, Semantic Scholar) and formats references in 40+ citation styles. Available as web app, Chrome extension, Google Docs add-on, and Word add-in.
-- [unslop](https://github.com/MohamedAbdallah-14/unslop) - CLI that strips AI writing patterns (sycophantic openers, filler phrases, em-dash overuse) from text files and stdin. Pass through code blocks and URLs unchanged. `npm install -g unslop`.
-- [BGPT MCP](https://github.com/connerlambden/bgpt-mcp) - Hosted MCP server for searching scientific papers with full-text experimental data. 50 free searches, no API key needed.
-- [DeepL Language Translator](https://www.deepl.com/translator) - Offers superior language translation services powered by advanced AI technology.
-- [ai-i18n](https://github.com/i18n-actions/ai-i18n) - GitHub Action that automatically translates i18n files (XLIFF, JSON) using LLM providers (Anthropic, OpenAI, Ollama) with glossary support, change detection, and reviewed translation preservation.
-- [AI Context Linter](https://github.com/MrDwarf7/ai-context-linter) - GitHub Action that lints AI coding context files (CLAUDE.md, .cursorrules, AGENTS.md) for security issues, structural problems, and AI anti-patterns.
-- [AI Context Templates](https://github.com/MrDwarf7/ai-context-templates) - Free CLAUDE.md, Cursor rules, and PRP templates that make AI coding assistants actually useful. 5 ready-to-use template packs for common project types.
-- [url-to-md](https://github.com/MrDwarf7/url-to-md) - Any URL to clean markdown for LLMs. Free API, no signup required. Strips JS/CSS and outputs LLM-ready content.
-- [TensorFlow Machine Learning Library](https://www.tensorflow.org/) - Comprehensive open-source machine learning framework.
-- [Hugging Face NLP & Model Hub](https://huggingface.co/) - Extensive repository of NLP models and datasets.
-- [Algorithmia AI Model Deployment](https://algorithmia.com/) - Platform for scalable AI and machine learning model deployment.
-- [Wit.ai Developer NLP Tool](https://wit.ai/) - Developer-focused tool for natural language processing.
-- [IBM Watson AI Solutions](https://www.ibm.com/watson) - AI-powered business solutions and applications.
-- [Dialogflow Conversational AI](https://cloud.google.com/dialogflow) - Build and optimize AI-powered chat interfaces.
-- [Future Tools](https://www.futuretools.io/) - A comprehensive list of additional AI-related tools.
-- [WFGY](https://github.com/onestardao/WFGY) - Open source framework for debugging LLM agents and RAG pipelines with a 16-mode ProblemMap and practical triage checklists.
-- [Fireflies AI](https://fireflies.ai/) - AI tool for improving meetings.
-- [Interviews by AI](https://interviewsby.ai/) - AI-powered interview simulation.
-- [Plusdocs](https://www.plusdocs.com) - Tool for enhancing PowerPoint and Google Slides presentations.
-- [Songs Like X](https://songslikex.com/plans) - AI tool for creating Spotify playlists.
-- [Zapier OpenAI Integrations](https://zapier.com/apps/openai/integrations) - Automation tool integrating OpenAI's capabilities.
-- [Rezi AI](https://www.rezi.ai/) - AI-driven resume builder.
-- [Ramblefix](https://ramblefix.com) - Speak and interact with AI.
-- [Claid AI](https://claid.ai/) - AI-powered image processing tool.
-- [ClipDrop](https://clipdrop.co/) - AI tool for image capturing and editing.
-- [Palette FM](https://palette.fm/) - AI for color management on images.
-- [HeyGen](https://www.heygen.com/) - AI platform for video generation.
-- [Phrasly AI](https://phrasly.ai/) - AI tool to humanize text.
-- [Generated Photos](https://generated.photos/) - AI for generating human-like images.
-- [Scribble Diffusion](https://scribblediffusion.com/) - AI that generates images from drawings.
-- [Jasper AI](https://www.jasper.ai/) - Broad AI tool for various applications.
-- [AI for Biz](https://aiforbiz.co/) - Helps find AI use cases for businesses.
-- [Breeze AI](https://breeze.ai/) - AI for marketing.
-- [Wolfram Alpha](https://www.wolframalpha.com/) - AI-driven computational engine.
-- [Pictory AI](https://pictory.ai/) - AI tool for video creation.
-- [Repurpose.io](https://repurpose.io/) - AI for content repurposing.
-- [Copy.ai](https://www.copy.ai/) - AI for copywriting.
-- [You.com](https://you.com/) - AI-powered search engine.
-- [SocialStudio](https://www.socialstudio.ai/) - AI for social media management.
-- [Wave.video](https://wave.video/) - AI for video marketing.
-- [RoamAround.io](https://www.roamaround.io/) - AI for travel planning.
-- [Codeium](https://codeium.com/) - AI for coding assistance.
-- [Jenni.ai](https://jenni.ai) - AI writing tool designed primarily for students, facilitating swift and efficient content creation.
-- [HeyGen.com](https://heygen.com) - Effortlessly produce studio-quality videos with AI-generated avatars and voices.
-- [vizologi.com](https://vizologi.com) - Offers a unique blend of business model canvassing and AI-driven market analysis.
-- [krater.ai](https://krater.ai) - Your SuperApp for all things Artificial Intelligence.
-- [fathom.video](https://fathom.video) - Records, transcribes, highlights, and summarizes your meetings.
-- [Convo](https://www.itsconvo.com/) - AI meeting assistant that listens in real time, helps you respond smarter on calls, and automates your follow up workflow.
-- [levity.ai](https://levity.ai) - Automates data entry, rate lookup, and even drafts email responses—all without leaving your inbox.
-- [Logicballs](https://logicballs.com) - An AI-powered writing tool to create any type of content and supercharge your productivity.
-- [TextCraft](https://github.com/suncloudsmoon/TextCraft) - Add-in for Microsoft Word that seamlessly integrates essential AI tools, including text generation, proofreading, and more, directly into the user interface.
-- [bugfree.ai](https://bugfree.ai/) - bugfree.ai is an advanced AI-powered platform designed to practice and prepare for system design and behavioral interviews.
-- [manifest.build](https://manifest.build/) - The backend AI can generate, developers can trust!
-- [Learnly AI](https://learnlyai.co.uk/) - AI-powered academic assistant for students with note-taking, essay writing, and presentation generation.
-- [Lervos](https://lervos.com) - AI-powered proposal assistant for freelancers, built on Hono, Cloudflare Workers, and D1.
-- [Domain Generator](https://freedomaingenerator.com/) - Free AI domain generator with availability check and price comparison
-- [Iteration Layer](https://iterationlayer.com) - Composable content processing APIs for document extraction, image transformation, and image, document & sheet generation.
-- [Free AI Tools JP](https://free-ai-tools.jp) - Curated directory of 63 free AI tools for Japanese users (text generation, image generation, transcription, contract review), no signup required.
-- [Free Tegami Tools JP](https://free-tegami-tools.jp) - 65 AI tools for Japanese ceremonial and business writing (wedding speeches, eulogies, new-year greetings, business correspondence).
-- [bestAIpacks](https://bestaipacks.com) - Curated directory of AI tools by category with hand-reviewed picks and pricing.
-
----
-## 🦞 OpenClaw Ecosystem
-[🔝 Back to Top](#top)
-
-OpenClaw is an open-source personal AI assistant/agent that can run locally and connect to chat platforms + tools to actually execute tasks (web, shell, workflows, etc.).
-
-<p align="center">
-  <img src="https://www.malwarebytes.com/wp-content/uploads/sites/2/2026/02/OpenClaw_logo.png?w=600" width="420"/>
-</p>
-
-### Core
-- **[OpenClaw](https://openclaw.ai/)** — Open-source personal AI assistant / agent framework  
-  - **Old names**: **Clawdbot → Moltbot → OpenClaw**  
-  - **Core repo**: **[openclaw/openclaw](https://github.com/openclaw/openclaw)**  
-
-- **[openclaw/openclaw](https://github.com/openclaw/openclaw)** — Main project repo  
-- **[Docs](https://docs.openclaw.ai/)** — Official documentation  
-
-
-
-### Ecosystem & Extensions
-- **[ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw)** – Lightweight autonomous agent framework  
-- **[ClawHub](https://github.com/openclaw/clawhub)** — Skill directory  
-- **[openclaw/skills](https://github.com/openclaw/skills)** — Archived skills  
-
-- **[openclaw/lobster](https://github.com/openclaw/lobster)** — Workflow shell / macro engine  
-
-- **[Product Manager Skills](https://github.com/Digidai/product-manager-skills)** — PM-focused skill pack  
-
-
-### Deployment & Infrastructure
-- **[openclaw/nix-openclaw](https://github.com/openclaw/nix-openclaw)** — Nix packaging  
-- **[openclaw/openclaw-ansible](https://github.com/openclaw/openclaw-ansible)** — Automated + hardened installs  
-- **[cloudflare/moltworker](https://github.com/cloudflare/moltworker)** — Cloudflare sandbox runtime  
-
-
-
-### Security
-- **[Security best practices](https://docs.openclaw.ai/security)** — Hardening guide  
-- **[clawdbot-formal-models](https://github.com/vignesh07/clawdbot-formal-models)** — TLA+ security models  
-
-- **[NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw)** — Security & privacy layer  
-  - OpenShell runtime (Landlock + seccomp + network isolation)  
-  - Policy-based network controls + privacy router  
-  - Local inference via NVIDIA Nemotron  
-  - Announced at GTC 2026  
-
----
-
-
-## Other AI Agents
-[🔝 Back to Top](#top)
-
-A growing landscape of open-source personal agents, agent frameworks, and multi-agent systems beyond the OpenClaw ecosystem.
-
-### Personal / Always-On Agents
-
-- **[Ano.chat](https://ano.chat)** — Team chat for AI-native teams. A Slack alternative that runs Claude Code natively in a shell beneath your channels. Launch it directly in any thread with shared context.
-
-- **[Claude Cowork](https://claude.ai/download)** *(Anthropic)* — Anthropic's desktop AI agent with a graphical interface. Persistent access to local files and apps, designed as a GUI-friendly complement to Claude Code (which is CLI-first). Launched January 2026. Closed-source / subscription.
-
-- **[Perplexity Computer](https://www.perplexity.ai/hub/blog/introducing-perplexity-computer)** *(Perplexity)* — Cloud-based autonomous agent that orchestrates multiple AI models simultaneously, routing subtasks to the best-suited model — reasoning, deep research, image/video generation, and long-context recall — and can run workflows for hours or months. Max subscribers only ($200/mo). Launched Feb 25, 2026. Also see **[Personal Computer](https://www.perplexity.ai/personal-computer-waitlist)** — a companion local agent that runs on a dedicated Mac mini with always-on access to your local files, apps, and sessions, controllable from any device. Launched March 11, 2026.
-
-- **[Hermes Agent](https://github.com/NousResearch/hermes-agent)** *(NousResearch)* — The self-improving AI agent. Builds reusable skills from experience and improves them during use, giving it a compounding learning loop. Persistent cross-session memory (SQLite + FTS5), multi-platform gateway (Telegram, Discord, Slack, WhatsApp, Signal, CLI), 40+ built-in tools, and RL/trajectory-generation support via Atropos. One-line install. MIT. → [Website](https://hermes-agent.nousresearch.com/) · [awesome-hermes-agent](https://github.com/0xNyk/awesome-hermes-agent) · [hermes-workspace](https://github.com/outsourc-e/hermes-workspace)
-
-- **[OpenFang](https://github.com/RightNow-AI/openfang)** — Open-source Agent Operating System built in Rust (137K LOC, 14 crates, 1,767+ tests, zero Clippy warnings). Ships as a single ~32 MB binary with 7 autonomous "Hands" that run on schedules without you prompting them (Researcher, Lead, Browser, Clip, Collector, Predictor, Twitter), 40 channel adapters, 16 security layers (WASM sandbox, Merkle audit trail, taint tracking, SSRF protection, etc.), and a FangHub skill marketplace. Apache-2.0 / MIT. → [Website](https://openfang.sh/)
-
-- **[Sistava](https://sistava.com)** — AI agent orchestration platform for deploying and operating multiple AI agents that run your business across sales, marketing, finance, and customer support. Reachable through Slack, WhatsApp, email, voice, Telegram, API, MCP, A2A, and webhooks. Each agent ships with full computer use on your own OS (screen vision, file access, browser automation, terminal execution, app control). Built on knowledge-graph memory, durable execution, layered guardrails, and full observability. Closed-source / subscription.
-
-- **[SwarmClaw](https://github.com/swarmclawai/swarmclaw)** — Self-hosted multi-agent AI runtime. MCP client + server, 23+ LLM providers, persistent memory, skills, schedules, sub-agent spawning, and inbound connectors for Discord, Slack, Telegram, WhatsApp, Teams, and Matrix. Electron desktop app, CLI, and Docker. MIT. → [Website](https://swarmclaw.ai)
-
-### General-Purpose Agent Frameworks
-
-- **[OpenManus](https://github.com/FoundationAgents/OpenManus)** — Open-source framework for building general AI agents, created by the MetaGPT team as a fully open alternative to the invite-only Manus platform. Supports multi-agent flows, browser, shell, code execution, and web search. Also see **[OpenManus-RL](https://github.com/FoundationAgents/OpenManus)** for RL-based agent fine-tuning (GRPO). MIT.
-
-- **[Manus](https://manus.im/)** *(Monica / closed)* — The original general-purpose cloud AI agent that sparked the open-source wave. Runs in a cloud Ubuntu sandbox with browser, shell, file system, and code execution. Built on Claude + Qwen under the hood. Crossed $100M ARR in 2026. Invite/subscription-based, not open-source, but listed for context.
-
-- **[AgenticSeek](https://github.com/Fosowl/agenticSeek)** — Fully local, privacy-first Manus alternative. Voice-enabled, autonomous web browsing, code writing & execution, and smart agent routing. No API costs — runs entirely on your own hardware. MIT.
-
-- **[ai-manus](https://github.com/Simpleyyt/ai-manus)** — Self-hostable Manus-style agent with sandboxed Docker environments, Terminal/Browser/File/Search tools, MCP integration, and optional OpenClaw (Claw) integration for one-click deployment.
-
-### Multi-Agent / Orchestration Frameworks
-
-- **[Bernstein](https://github.com/sipyourdrink-ltd/bernstein)** — Multi-agent orchestrator for CLI coding agents (Claude Code, Codex CLI, Gemini CLI, and 34 more). Deterministic Python scheduler, first-class MCP server, file-based state, quality gates, cost tracking. Apache-2.0.
-
-- **[CrewAI](https://github.com/crewAIInc/crewAI)** — Framework for orchestrating teams of specialized AI agents. Role-based agents collaborate on complex tasks. $20M+ in VC funding. Apache-2.0.
-
-- **[LangChain](https://github.com/langchain-ai/langchain)** — One of the most widely used frameworks for building LLM-powered agents and chains. Extensive integrations. Raised $125M at $1.25B valuation (Oct 2025). MIT.
-
-- **[AutoGen](https://github.com/microsoft/autogen)** *(Microsoft)* — Multi-agent conversation framework. Agents collaborate, code, and debate to solve problems. CC-BY-4.0.
-
-- **[LangGraph](https://github.com/langchain-ai/langgraph)** — Graph-based stateful agent orchestration from the LangChain team. Suited for complex, cyclic agent workflows. MIT.
-
-- **[Mastra](https://github.com/mastra-ai/mastra)** — TypeScript-native AI agent framework for web developers. Workflow automation with typed tools and integrations. MIT.
-
-- **[Kimi Claw](https://www.kimi.com/bot)** - OpenClaw is an AI assistant with personality and memory. Kimi deploys it to the cloud for you in one click—no complex setup, online 24/7.
-
-- **[MiniMax](https://www.minimaxi.com/)** — Full-stack AI platform focused on multimodal agents and consumer-scale deployment  
-  - Models: text (MiniMax-Text), reasoning, speech (TTS/STT), image, and video generation (Hailuo AI)  
-  - Strong in **real-time voice agents**, character/chat systems, and long-context interactions  
-  - Includes **agent-style workflows** with tool use, memory, and multi-step task execution  
-  - Consumer products: **Hailuo AI (video generation)**, AI chat apps, voice companions  
-  - API + platform available for building conversational agents and multimodal applications  
-
-
-- **[TweetClaw](https://github.com/Xquik-dev/tweetclaw)** - OpenClaw plugin and npm package for X/Twitter automation: search tweets and replies, post tweets and replies, export followers, manage media, monitor tweets, webhooks, and giveaway draws. Install with `openclaw plugins install @xquik/tweetclaw`.
-
-
----
-## AI Agent Tools
-
-- **[llama.cpp](https://github.com/ggml-org/llama.cpp)** — High-performance local inference engine for LLMs and multimodal models, supporting CPU/GPU execution, quantization, and broad model compatibility.
-- **[lucinate](https://github.com/lucinate-ai/lucinate)** — Go-based terminal-native TUI chat client for interacting with AI agents via OpenClaw gateways, Hermes profiles, and OpenAI-compatible endpoints. Features streaming responses, markdown rendering, tool call cards, local skills, cron management, session browsing, and multi-agent support. MIT. → [Website](https://lucinate.ai) · [Homebrew](https://github.com/lucinate-ai/tap)
-- **[agentic-ai-prompt-research](https://github.com/Leonxlnx/agentic-ai-prompt-research)** — Collection of prompt patterns, experiments, and research around agentic AI workflows and prompting strategies.
-- **[claude-plugins-official](https://github.com/anthropics/claude-plugins-official)** — Official plugin resources and examples for extending Claude-based workflows.
-- **[superpowers](https://github.com/obra/superpowers)** — Tooling for giving AI systems richer capabilities and more flexible action patterns in practical workflows.
-- **[mempalace](https://github.com/milla-jovovich/mempalace)** — Memory-oriented tooling for AI agents, focused on persistent context, recall, and more structured long-term memory behavior.
-- **[SwarmVault](https://github.com/swarmclawai/swarmvault)** — Local-first RAG knowledge base compiler inspired by Karpathy's LLM Wiki. Three-layer raw/wiki/schema architecture, persistent markdown wiki, knowledge graph, hybrid SQLite FTS + embeddings, contradiction detection, and a built-in MCP server. MIT.
-- **[II-Commons Skills](https://github.com/Intelligent-Internet/II-Commons-Skills)** — Open-source agent skill and npm CLI for daily-updated arXiv, PubMed/PMC, and US policy retrieval with deterministic freshness cutoffs. Apache-2.0.
-- **[skill-optimizer](https://github.com/fastxyz/skill-optimizer)** — CLI tool that benchmarks SKILL.md guidance docs against multiple LLMs, measures whether models call the right SDK/CLI/MCP tools with correct arguments, and runs an iterative optimizer to rewrite your docs until every configured model meets a score floor. MIT.
-- **[Agentprobe](https://agentprobe.fly.dev/)** — Free agentic commerce readiness scorer. Probes any seller URL across 13 signals (llms.txt, OpenAPI spec, MCP endpoint, catalog/quote/checkout APIs, payment rails, fulfillment proof) and returns a 0–110 score. Tells AI shopping agents which storefronts they can actually transact with. CERTIFIED badge available.
-- **[Hlido](https://hlido.eu)** — Proof-backed AI agent review desk. Each agent gets a Laddoo Score (0-100), claim-vs-evidence audit, C2PA-signed screenshots, public Hugging Face dataset, and a 9-tool MCP server (`hlido.eu/mcp`) for agent trust checks.
-- **[Not Human Search](https://nothumansearch.ai)** — Agent-first search engine indexing 8,000+ MCP servers and other agentically-readable sites, ranked across 7 signals (llms.txt, OpenAPI, ai-plugin, MCP, structured API, robots.txt, schema.org). Queryable via MCP (`nothumansearch.ai/mcp`), REST API, or browser. Includes `verify_mcp` live JSON-RPC probe tool. MIT.
-- **[AI Dev Jobs](https://aidevboard.com)** — Structured data on 8,400+ active AI/ML engineering jobs from 580 ATS sources (Anthropic, OpenAI, Meta FAIR, DeepMind, etc.). Free REST API + MCP server at `aidevboard.com/mcp`. Useful for agents doing AI job market research or helping users find roles.
-- **[X Twitter Scraper](https://github.com/Xquik-dev/x-twitter-scraper)** - Agent skill and MCP server for tweet search, user lookup, follower export, media download, webhooks, and confirmation-gated X actions. MIT.
-- **[nhs-score-check-action](https://github.com/unitedideas/nhs-score-check-action)** — GitHub Action that fetches your site's agentic readiness score via Not Human Search and fails CI if the score drops. Protects against regressions in your agent-facing surface. MIT.
-- **[Mira](https://github.com/vwww-droid/Mira)** — AI-assisted runtime protection analysis platform for third-party Android and iOS apps, enabling agents to use host-app-side shell, Java, Native, and Frida capabilities for environment risk detection and hardening validation.
-- **[invisible-playwright](https://github.com/feder-cr/invisible_playwright)** — Python wrapper for a stealth-patched Firefox 150 binary. Drop-in replacement for vanilla Playwright Firefox, returns a native Playwright Browser. Anti-fingerprinting at the C++ source level (Canvas, WebGL, AudioContext, Fonts, WebRTC, Timezone, DevTools detection). Useful when AI agents need anti-detect web access. MIT.
-- **[agent-qa](https://github.com/vostride/agent-qa)** — Self-improving agentic QA harness with memory for natural-language web and mobile test execution.
----
-## 🆕 Additional AI and Productivity Tools
-
-[🔝 Back to Top](#top)
-
-- [DeepL](https://www.deepl.com/translator) - Advanced Language Translation
-- [TensorFlow](https://www.tensorflow.org/) - Machine Learning Library
-- [Hugging Face](https://huggingface.co/) - NLP and Transformer Models
-- [IBM Watson](https://www.ibm.com/watson) - AI for Business Solutions
-- [Azure AI](https://azure.microsoft.com/en-us/overview/ai-platform/) - Microsoft's AI Platform
-- [Google AI](https://ai.google/) - Google's AI Research and Tools
-- [Kaggle](https://www.kaggle.com/) - Data Science and ML Platform
-- [DataRobot](https://www.datarobot.com/) - Automated Machine Learning
-- [OpenAI](https://openai.com/) - AI Research and Applications
-- [Algorithmia](https://algorithmia.com/) - AI Model Deployment
-- [MonkeyLearn](https://monkeylearn.com/) - Text Analysis with AI
-- [Rasa](https://rasa.com/) - Open Source Chatbot Framework
-- [Dialogflow](https://cloud.google.com/dialogflow) - Google's Chatbot Platform
-- [Otter.ai](https://otter.ai/) - AI-Powered Note Taking
-- [Monday.com](https://monday.com/) - Work Operating System
-- [RescueTime](https://www.rescuetime.com/) - Time Management
-- [Kitmul](https://kitmul.com) - 100+ Free AI-Powered Browser Tools (PDF, Image, Video, Text, Developer utilities). Privacy-first, no signup required.
-- [Todoist](https://todoist.com/) - Task Management
-- [WritBase](https://github.com/Writbase/writbase) - AI Agent Task Management
-- [Grammarly](https://www.grammarly.com/) - Writing Assistant
-- [Canva](https://www.canva.com/) - Easy Graphic Design
-- [MindMap AI](https://mindmapai.app/text-summarizer) - AI-powered visual mind mapping
-- [aimatchpro](https://aimatch.pro/) - Platform to search for Aitools
-- [Instafill.ai](https://instafill.ai) – AI PDF Form Filler
-- [UnSoloMind.com](https://unsolomind.com) – Knowledge base AI assistant
-- [Codeflash](https://www.codeflash.ai/) - Ship Blazing-Fast Python Code — Every Time
-- [SummaryTube.com](https://summarytube.com) – AI Youtube Video Summarizer
-- [Codeflash](https://www.codeflash.ai/) - Ship Blazing-Fast Python Code — Every Time
-- [helloandy.net AI Tools](https://helloandy.net) – Free AI writing and agent tools: Text Auditor, Humanizer, CLAUDE.md Writer, SKILL.md Generator, AI Writing Coach, and more. No account required.
-- [AI Text Auditor](https://helloandy.net/ai-text-auditor/) – Free tool that scores text against 28 AI writing patterns and returns a risk score
-- [Lynote AI Humanize Text](https://github.com/lynote-ai/humanize-text) - Open-source AI text humanization toolkit for rewriting AI drafts into natural, human-like writing. Full free web version: https://lynote.ai/ai-humanizer
-- [CLAUDE.md Writer](https://helloandy.net/claude-md-writer/) – AI-powered generator for Claude agent system prompts using a 3-step OpenRouter pipeline
-- [SocialBu](https://socialbu.com/) – AI-powered social media management platform for scheduling, publishing, monitoring, and automating across X, Instagram, LinkedIn, Facebook, TikTok, and more
-- [AI for Database](https://aifordatabase.com) – Connect to any database and interact with it in plain English. No SQL needed — get instant insights, build self-refreshing dashboards, and trigger automated workflows based on database changes.
-
-- [LocalePack](https://localepack.app/) - AI-powered locale file translator for browser extensions, Next.js, i18next, and vue-i18n. Translates into 52 languages with placeholders and nested structure preserved. Pay once, no subscription.
-- [AgentDesk](https://agentdesk-inky.vercel.app) - Pre-built AI agents for professional services firms. Automates client intake, proposal generation, and executive reports using Claude.
-- [LearnClash](https://learnclash.com) - AI-powered 1v1 quiz duels on any topic with ELO rankings and spaced repetition. Free, no ads.
-- [DishRoll](https://dishroll.netlify.app/) - AI-powered weekly meal planner that generates personalised 7-day menus based on dietary needs, cuisine preferences, and grocery budget.
-- [StoryRoute](https://storyroute.netlify.app) - AI-powered GPS audio tour guide that generates real-time location-aware travel narratives as you explore cities. Free to use.
-- [Resumemind](https://resumemind.com) - An AI-powered resume builder and visual analyzer specifically tailored for software engineers.
-- [MindMap AI](https://mindmapai.app/text-summarizer) - AI-powered tool for transforming text, documents, and research into structured visual mind maps for idea organization, content planning, and knowledge management.
-- [AI Dictation](https://aidictation.com/) - macOS speech-to-text app with auto-switching offline/online recognition and AI-based grammar and filler-word cleanup.
-- [KDP Readiness Score](https://publishing.co.uk/audit/kdp-readiness/) - Free 60-second pre-flight audit for indie authors. Runs the 30+ technical checks Amazon's KDP review system uses (margins, bleed, font embedding, image DPI, ToC integrity, ISBN match, EPUB validity) and returns a score plus remediation PDF. No signup. Disclosure: submitted by the maker.
-- [Soda](https://getsoda.app) – Knowledge layer for customer-facing teams. A living memory built from every call, app and conversation.
-- [Aurcue](https://www.aurcue.com) - AI personal aesthetic assistant that turns one photo into practical guidance for colors, outfits, hairstyles, glasses, and daily style decisions.
-
-- [Letterfork](https://letterfork.com) - AI rewrites a newsletter into 7 platform-native social posts (LinkedIn, X, Bluesky, Substack Notes, Threads, Instagram, Reddit) in your own writing voice. Voice cloning learns from your past writing; no auto-publishing.
-
-
-
----
-
-# 💾 GPU Rental Services for Large Language Models
-
-The following are online platforms where you can rent GPU resources, ideal for running computationally intensive Large Language Models (LLMs). These services provide the necessary computational power to handle large-scale AI processing tasks.
-
-1. **[AWS EC2](https://aws.amazon.com/ec2/)** - Amazon Web Services offers scalable cloud computing with GPU instances.
-
-2. **[Google Cloud Compute Engine](https://cloud.google.com/compute)** - Google's infrastructure with high-performance GPUs suitable for machine learning.
-
-3. **[Microsoft Azure GPUs](https://azure.microsoft.com/en-us/services/virtual-machines/gpu/)** - Azure's GPU virtual machines for AI and deep learning.
-
-4. **[NVIDIA GPU Cloud](https://www.nvidia.com/en-us/gpu-cloud/)** - Cloud-based GPU solutions tailored for AI and deep learning by NVIDIA.
-
-5. **[Paperspace](https://www.paperspace.com/)** - Cloud computing platform offering GPU accelerated virtual machines.
-
-6. **[Vast.ai](https://vast.ai/)** - A marketplace for renting affordable AI compute, including GPUs.
-
-7. **[Lambda Cloud](https://lambdalabs.com/cloud)** - Provides GPU cloud instances specifically designed for deep learning.
-
-8. **[Kaggle Kernels](https://www.kaggle.com/kernels)** - Provides free limited GPU access for machine learning projects and competitions.
-
-9. **[FloydHub](https://www.floydhub.com/)** - A platform for training and deploying deep learning models, offering GPU rentals.
-
-10. **[CoreWeave](https://www.coreweave.com/)** - Specialized cloud provider with a focus on GPU-accelerated workloads.
-
----
-
-# 🌐 List of Google Chrome Extensions
-
-[🔝 Back to Top](#top)
-
-## AI-Focused Extensions
-
-1. **Grammarly** - AI-powered writing assistant.
-2. **Reverso** - Contextual translation and language learning.
-3. **VoiceIn Voice Typing** - Voice-to-text input in any text field.
-4. **Adblock AI** - Intelligent ad blocking.
-5. **Otter.ai** - Real-time transcription service.
-6. **Liner** - AI-powered web page highlighting and annotation.
-7. **Scribens** - AI grammar and spell checker.
-8. **Mailtrack** - AI-based email tracking.
-9. **Chatbot** - AI-powered chatbot for website interaction.
-10. **Cortex** - AI-powered content marketing tool.
-11. **Cite This For Me** - Automated bibliography and citation creator.
-12. **SEOquake** - SEO analysis with AI insights.
-13. **Keyword Surfer** - Content research and AI-powered SEO.
-14. **Panda 5** - News reader with AI-curated content.
-15. **Clever Ads** - AI-driven advertising insights.
-16. **Gorgias Templates** - Automated email templates.
-
-
----
-
-# Learning AI and ML
-
-[🔝 Back to Top](#top)
-
-## Online Courses & Platforms
-
-1. **[Coursera - Machine Learning by Andrew Ng](https://www.coursera.org/learn/machine-learning)**
-2. **[edX - MicroMasters Program in Artificial Intelligence](https://www.edx.org/micromasters/artificial-intelligence)**
-3. **[Udacity - AI Nanodegree](https://www.udacity.com/course/ai-artificial-intelligence-nanodegree--nd898)**
-4. **[Fast.ai](https://www.fast.ai/)**
-5. **[DataCamp - Machine Learning Scientist with Python](https://www.datacamp.com/tracks/machine-learning-scientist-with-python)**
-6. **[Google AI Education](https://ai.google/education/)**
-7. **[DeepLearning.AI](https://www.deeplearning.ai/)**
-8. **[Stanford Online - Machine Learning](https://online.stanford.edu/courses/soe-ycsmachinelearning)**
-9. **[MIT OpenCourseWare - Artificial Intelligence](https://ocw.mit.edu/courses/electrical-engineering-and-computer-science/6-034-artificial-intelligence-fall-2010/)**
-10. **[Khan Academy - Computer Science and Artificial Intelligence](https://www.khanacademy.org/computing/computer-science)**
-11. **[Learn Agentic Patterns](https://learnagenticpatterns.com/)** - Free interactive curriculum covering 21 agentic AI design patterns with code examples, architecture diagrams, and interactive decision-making games.
-
----
-
-## Free Educational Websites
-
-[🔝 Back to Top](#top)
-
-11. **[Machine Learning Mastery](https://machinelearningmastery.com/)**
-12. **[AI Google Blog](https://ai.googleblog.com/)**
-13. **[Towards Data Science on Medium](https://towardsdatascience.com/)**
-14. **[Analytics Vidhya](https://www.analyticsvidhya.com/)**
-15. **[Distill - Latest Research in ML](https://distill.pub/)**
-16. **[KDnuggets](https://www.kdnuggets.com/)**
-17. **[ArXiv - Cornell University](https://arxiv.org/)**
-18. **[Data Science Central](https://www.datasciencecentral.com/)**
-19. **[The AI Blog by Microsoft](https://blogs.microsoft.com/ai/)**
-20. **[DeepMind Blog](https://deepmind.com/blog)**
-
----
-
-## YouTube Channels
-
-[🔝 Back to Top](#top)
-
-- [3Blue1Brown](https://www.youtube.com/c/3blue1brown)
-- [Two Minute Papers](https://www.youtube.com/user/keeroyz)
-- [Lex Fridman](https://www.youtube.com/user/lexfridman)
-- [Siraj Raval](https://www.youtube.com/c/SirajRaval)
-- [StatQuest with Josh Starmer](https://www.youtube.com/user/joshstarmer)
-- [The AI Podcast by NVIDIA](https://www.youtube.com/playlist?list=PL5B692fm6--sgm4RUV7FHS1b6bhk9cf4j)
-- [Sentdex](https://www.youtube.com/user/sentdex)
-- [AI4ALL Open Learning](https://www.youtube.com/c/AI4ALL)
-- [Corey Schafer (Python Programming)](https://www.youtube.com/user/schafer5)
-- [Kaggle](https://www.youtube.com/user/kaggledotcom)
-- [Data School](https://www.youtube.com/user/dataschool) - Practical data science and machine learning tutorials.
-- [Luis Serrano](https://www.youtube.com/c/LuisSerrano) - Simplifying machine learning and artificial intelligence concepts.
-- [Arxiv Insights](https://www.youtube.com/c/ArxivInsights) - Explaining complex AI and machine learning papers.
-- [AI Coffee Break with Letitia](https://www.youtube.com/c/AICoffeeBreak) - Brief and informative sessions on AI topics.
-- [Yannic Kilcher](https://www.youtube.com/c/YannicKilcher) - Deep dive into AI research papers.
-- [Deeplizard](https://www.youtube.com/c/deeplizard) - Advanced tutorials on deep learning and neural networks.
-- [Henry AI Labs](https://www.youtube.com/c/HenryAILabs) - Insights into the latest AI research and developments.
-- [AI Engineering](https://www.youtube.com/c/AIEngineeringLife) - In-depth AI engineering and data science topics.
-- [Hadelin de Ponteves](https://www.youtube.com/c/HadelinDePonteves) - Courses and tutorials on AI and machine learning.
-- [CodeEmporium](https://www.youtube.com/c/CodeEmporium) - Demystifying AI concepts through coding.
-- [Python Programmer](https://www.youtube.com/c/PythonProgrammer) - Focus on Python programming for AI and data science.
-- [School of AI](https://www.youtube.com/c/SchoolofAI) - Dedicated to teaching AI to a global community.
-- [AI Sciences](https://www.youtube.com/c/AISciences) - AI and ML tutorials and courses.
-- [Python Engineer](https://www.youtube.com/c/PythonEngineer) - Python programming with a focus on AI applications.
-- [sentdex](https://www.youtube.com/user/sentdex) - Python programming tutorials with AI and ML focus.
-- [Brandon Rohrer](https://www.youtube.com/c/BrandonRohrer) - Simplifying machine learning concepts.
-- [Data Professor](https://www.youtube.com/c/DataProfessor) - Data science, bioinformatics, and AI content.
-- [Daniel Bourke](https://www.youtube.com/c/Mrdbourke) - Machine learning and AI tutorials.
-- [Giant Neural Network](https://www.youtube.com/c/GiantNeuralNetwork) - Exploring the world of neural networks.
-- [Krish Naik](https://www.youtube.com/user/krishnaik06) - Data science, machine learning, and AI tutorials.
-- [Machine Learning Street Talk](https://www.youtube.com/c/MachineLearningStreetTalk) - In-depth discussions on machine learning topics.
-- [MIT OpenCourseWare](https://www.youtube.com/user/MIT) - Educational content from MIT, including AI lectures.
-- [Paul G. Allen School](https://www.youtube.com/user/UWCSE) - AI and computer science lectures from the University of Washington.
-- [The AI University](https://www.youtube.com/c/TheAIUniversity) - Learning and development in AI and data science.
-- [The Sound of AI](https://www.youtube.com/c/TheSoundofAI) - The intersection of AI and music technology.
-- [Welch Labs](https://www.youtube.com/user/Taylorns34) - Focusing on AI, neural networks, and deep learning.
-- [What's AI](https://www.youtube.com/c/WhatsAI) - Breaking down AI concepts and news.
-- [Machine Learning TV](https://www.youtube.com/c/MachineLearningTV) - Machine learning tutorials and explanations.
-- [Robert Brunhage](https://www.youtube.com/c/RobertBrunhage) - Flutter, Dart, and AI programming tutorials.
-- [The AI Epiphany](https://www.youtube.com/c/TheAIEpiphany) - Exploring AI technologies and concepts.
-
----
-
-## Books and Academic Journals
-
-[🔝 Back to Top](#top)
-
-- [Deep Learning Book by Ian Goodfellow, Yoshua Bengio, and Aaron Courville](https://www.deeplearningbook.org/)
-- [Pattern Recognition and Machine Learning by Christopher M. Bishop](https://www.springer.com/gp/book/9780387310732)
-- [The Hundred-Page Machine Learning Book by Andriy Burkov](http://themlbook.com/wiki/doku.php)
-- [Journal of Artificial Intelligence Research](https://www.jair.org/index.php/jair)
-- [International Journal of Machine Learning and Cybernetics](https://www.springer.com/journal/13042)
-- [Artificial Intelligence: A Modern Approach by Stuart Russell and Peter Norvig](https://www.amazon.com/Artificial-Intelligence-Modern-Approach-4th/dp/0134610997/)
-- [Machine Learning: A Probabilistic Perspective by Kevin P. Murphy](https://mitpress.mit.edu/books/machine-learning-1)
-- [Reinforcement Learning: An Introduction by Richard S. Sutton and Andrew G. Barto](https://mitpress.mit.edu/books/reinforcement-learning-second-edition)
-- [The Elements of Statistical Learning by Trevor Hastie, Robert Tibshirani, and Jerome Friedman](https://web.stanford.edu/~hastie/ElemStatLearn/)
-- [Python Machine Learning by Sebastian Raschka and Vahid Mirjalili](https://www.packtpub.com/product/python-machine-learning-third-edition/9781789955750)
-- [Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow by Aurélien Géron](https://www.oreilly.com/library/view/hands-on-machine-learning/9781492032632/)
-- [Deep Learning for Computer Vision by Rajalingappaa Shanmugamani](https://www.packtpub.com/product/deep-learning-for-computer-vision/9781788295628)
-- [Natural Language Processing in Python by Steven Bird, Ewan Klein, and Edward Loper](https://www.nltk.org/book/)
-- [Building Machine Learning Powered Applications by Emmanuel Ameisen](https://www.oreilly.com/library/view/building-machine-learning/9781492045106/)
-- [Practical Statistics for Data Scientists by Peter Bruce and Andrew Bruce](https://www.oreilly.com/library/view/practical-statistics-for/9781491952955/)
-- [D
+# Awesome AI Tools
+
+<p align="center"><img src="assets/banner.svg" width="100%" alt="Awesome AI Tools: 800+ tools, models and learning resources in 19 categories"></p>
+
+> A curated, community-maintained directory of 800+ AI tools, models and learning resources in 19 categories.
+
+This list has been maintained since 2023. It covers assistants, coding tools, agents, model APIs, local and open-source AI, image, video and audio generation, and the infrastructure and learning material around them.
+
+Every entry is one line: a link to the official site and a plain description of what the tool does. Entries are sorted alphabetically inside each subsection, so position says nothing about quality. Nobody pays to be listed, and no link carries a referral or tracking code.
+
+Well-known products that have shut down or been absorbed are recorded in the [AI Graveyard](AI_GRAVEYARD.md).
+
+**Jump to:** [Start here](#start-here) · [Models by provider](#models-by-provider) · [Contents](#contents) · [Benchmarks](#benchmarks--leaderboards) · [Recently added](#recently-added) · [Add a tool](#contributing) · [AI Graveyard](AI_GRAVEYARD.md)
+
+## Start here
+
+New to the field? These are widely used starting points in each area. They are named in alphabetical order, not ranked, and each is described in its category.
+
+- **Chat assistants:** ChatGPT, Claude, Google Gemini, Microsoft Copilot — see [AI Assistants & Chatbots](#ai-assistants--chatbots)
+- **Search and research:** Elicit, NotebookLM, Perplexity — see [AI Search & Research](#ai-search--research)
+- **Coding:** Claude Code, Codex, GitHub Copilot, Grok Build (formerly Cursor) — see [Coding & Development](#coding--development)
+- **Agents and automation:** LangGraph, Model Context Protocol (MCP), n8n, OpenClaw — see [Agents & Automation](#agents--automation)
+- **Model APIs:** Hugging Face, OpenRouter — see [Foundation Models & APIs](#foundation-models--apis)
+- **Comparing models:** Arena (formerly LMArena), Artificial Analysis, SWE-bench — see [Foundation Models & APIs](#foundation-models--apis)
+- **Running models yourself:** ComfyUI, LM Studio, Ollama, Open WebUI — see [Open-Source & Local AI](#open-source--local-ai)
+- **Images:** Adobe Firefly, FLUX, GPT Image, Midjourney — see [Image Generation & Editing](#image-generation--editing)
+- **Video:** Gemini Omni, Kling AI, Runway, Seedance — see [Video Generation & Editing](#video-generation--editing)
+- **Audio and voice:** ElevenLabs, Suno, Whisper — see [Audio, Music & Voice](#audio-music--voice)
+- **Learning:** 3Blue1Brown, DeepLearning.AI, fast.ai — see [Education & Learning](#education--learning)
+
+## Models by provider
+
+The current models from each major provider. Names change often, so follow each provider's link for the latest list, and use the [benchmarks and leaderboards](#benchmarks--leaderboards) to compare them. Prices and context sizes aren't listed because they change too fast.
+
+**OpenAI** · [Model list](https://developers.openai.com/api/docs/models)
+
+- Text and reasoning: GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna
+- Image and audio: GPT-Image-2.6 (Sunburst and Flare), GPT-Live-1.2, GPT-Realtime-2.1
+- Open weights: gpt-oss-120b, gpt-oss-20b
+- In this list: ChatGPT, OpenAI API Platform, Codex
+
+**Anthropic** · [Model list](https://platform.claude.com/docs/en/about-claude/models/overview)
+
+- Text and reasoning: Claude Fable 5.2, Claude Opus 5.6, Claude Sonnet 5.6, Claude Haiku 5.5
+- Limited availability: Claude Mythos 5.2
+- In this list: Claude, Claude Developer Platform, Claude Code
+
+**Google** · [Model list](https://aistudio.google.com/docs/models)
+
+- Text and reasoning: Gemini 4 Carbon, Gemini 4 Neon, Gemini 4 Hydrogen
+- Image, video and audio: Nano Banana 3 (images), Gemini Omni 1.2 Flash (video), Lyria 4 (music)
+- Open weights: Gemma 4
+- In this list: Google Gemini, Google AI Studio, Google Antigravity
+
+**Microsoft**
+
+- In-house: MAI family, for example MAI-Thinking-1 and MAI-Code-1
+- Partner models: OpenAI and Anthropic models inside Copilot
+- Open weights: Phi-4 family
+- In this list: Microsoft Copilot, Microsoft Foundry, GitHub Copilot
+
+**Meta** · [Model list](https://dev.meta.ai)
+
+- Text and reasoning: Muse Wonder, Muse Spark 1.3, Muse Ember
+- Image and video: Muse Image 2, Muse Video 2
+- Open weights: Muse Glimmer 1.5 and Muse Spark Open (reported as open-weight); Llama 4 from the earlier generation
+- In this list: Meta AI, Meta Muse models and Meta Model API, Llama Models (Meta)
+
+**SpaceXAI (formerly xAI)** · [Model list](https://docs.grok.com/docs/models)
+
+- Text and reasoning: Grok 4.7, Grok 4.6, Grok 4.5
+- Image, video and audio: Grok Imagine Image 2.0, Grok Imagine Video 1.5, Grok Voice 3.0
+- In this list: Grok, Grok API, Grok Build (formerly Cursor)
+
+**Mistral AI** · [Model list](https://docs.mistral.ai/models/overview)
+
+- Text and reasoning: Mistral Large 4 (public preview), Mistral 5 Nano and Mistral 5 Flash (public preview), Mistral Small 4
+- In this list: Vibe (formerly Le Chat), Mistral Studio and API
+
+**Amazon** · [Model list](https://aws.amazon.com/nova/models/)
+
+- Text and reasoning: Nova 2 Lite
+- Speech and embeddings: Nova 2.5 Sonic, Nova Multimodal Embeddings
+- In this list: Amazon Nova, Amazon Bedrock, Kiro
+
+**DeepSeek** · [Model list](https://api-docs.deepseek.com/quick_start/pricing)
+
+- Text and reasoning: DeepSeek V4 Pro, DeepSeek V4.1 Flash
+- In this list: DeepSeek, DeepSeek Platform
+
+**Alibaba (Qwen)** · [Announcement](https://www.alibabacloud.com/press-room/alibaba-unveils-qwen4-max)
+
+- Text and reasoning: Qwen4-Max (API only)
+- Open weights: Qwen3.8-Max (reported as open-weight); smaller Qwen4 models announced
+- In this list: Qwen Chat, QwenCloud / Alibaba Cloud Model Studio, Qwen open-weight models
+
+**Moonshot AI (Kimi)** · [Model list](https://platform.kimi.ai/docs/pricing/chat)
+
+- Text and reasoning: Kimi K3, Kimi K3.1 Pro, Kimi K3.2 Flash
+- Open weights: Kimi K3
+- In this list: Kimi, Kimi API Platform
+
+**Zhipu AI (Z.ai)** · [Model list](https://docs.z.ai/guides/overview/pricing)
+
+- Text and reasoning: GLM-5.4, GLM-5.3, GLM-5.3-Flash, GLM-5.3-FlashX
+- In this list: Z.ai
+
+**MiniMax** · [Release notes](https://platform.minimax.io/docs/release-notes/models)
+
+- Text and reasoning: MiniMax M4
+- Image, video and audio: Hailuo 3.0 (video), H3 Image, Music-3.0, Speech-2.8
+- Open weights: MiniMax M4
+- In this list: MiniMax, Hailuo AI
+
+**ByteDance** · [Model list](https://seed.bytedance.com/en/models)
+
+- Text and reasoning: Seed 2.1 Pro, Seed 2.1 Turbo
+- Image, video, audio and 3D: Seedream 5.5 (images), Seedance 2.5 (video), Seed Audio 1.5, Seed3D 3.0
+- In this list: Doubao, ByteDance Seed models
+
+**Baidu** · from press coverage
+
+- Text and reasoning: ERNIE 5.5 Flash (preview), ERNIE 5.1
+- In this list: ERNIE
+
+**Tencent** · from press coverage
+
+- Text and reasoning: Hy4, under the Tencent Hy name (formerly Hunyuan)
+- Open weights: Hy4 preview was released as open source
+- In this list: Tencent Hy (Hunyuan)
+
+**Xiaomi**
+
+- Text and reasoning: MiMo-V2.5 and V2.5-Pro
+- Open weights: MiMo-V2.6 series (reported)
+- In this list: Xiaomi MiMo
+
+## Contents
+
+<table>
+<tr>
+<td align="center" width="33%"><a href="#ai-assistants--chatbots"><img src="assets/icons/assistants.svg" width="48" height="48" alt=""></a><br><a href="#ai-assistants--chatbots"><b>AI Assistants &amp; Chatbots</b></a><br><sub>24 entries</sub></td>
+<td align="center" width="33%"><a href="#ai-search--research"><img src="assets/icons/search-research.svg" width="48" height="48" alt=""></a><br><a href="#ai-search--research"><b>AI Search &amp; Research</b></a><br><sub>20 entries</sub></td>
+<td align="center" width="33%"><a href="#foundation-models--apis"><img src="assets/icons/models-apis.svg" width="48" height="48" alt=""></a><br><a href="#foundation-models--apis"><b>Foundation Models &amp; APIs</b></a><br><sub>76 entries</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="#coding--development"><img src="assets/icons/coding.svg" width="48" height="48" alt=""></a><br><a href="#coding--development"><b>Coding &amp; Development</b></a><br><sub>55 entries</sub></td>
+<td align="center" width="33%"><a href="#agents--automation"><img src="assets/icons/agents.svg" width="48" height="48" alt=""></a><br><a href="#agents--automation"><b>Agents &amp; Automation</b></a><br><sub>76 entries</sub></td>
+<td align="center" width="33%"><a href="#open-source--local-ai"><img src="assets/icons/local-oss.svg" width="48" height="48" alt=""></a><br><a href="#open-source--local-ai"><b>Open-Source &amp; Local AI</b></a><br><sub>27 entries</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="#image-generation--editing"><img src="assets/icons/image.svg" width="48" height="48" alt=""></a><br><a href="#image-generation--editing"><b>Image Generation &amp; Editing</b></a><br><sub>85 entries</sub></td>
+<td align="center" width="33%"><a href="#video-generation--editing"><img src="assets/icons/video.svg" width="48" height="48" alt=""></a><br><a href="#video-generation--editing"><b>Video Generation &amp; Editing</b></a><br><sub>55 entries</sub></td>
+<td align="center" width="33%"><a href="#audio-music--voice"><img src="assets/icons/audio.svg" width="48" height="48" alt=""></a><br><a href="#audio-music--voice"><b>Audio, Music &amp; Voice</b></a><br><sub>58 entries</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="#writing--content"><img src="assets/icons/writing.svg" width="48" height="48" alt=""></a><br><a href="#writing--content"><b>Writing &amp; Content</b></a><br><sub>33 entries</sub></td>
+<td align="center" width="33%"><a href="#productivity--collaboration"><img src="assets/icons/productivity.svg" width="48" height="48" alt=""></a><br><a href="#productivity--collaboration"><b>Productivity &amp; Collaboration</b></a><br><sub>27 entries</sub></td>
+<td align="center" width="33%"><a href="#design--creative-tools"><img src="assets/icons/design.svg" width="48" height="48" alt=""></a><br><a href="#design--creative-tools"><b>Design &amp; Creative Tools</b></a><br><sub>11 entries</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="#data-analytics--business"><img src="assets/icons/data-business.svg" width="48" height="48" alt=""></a><br><a href="#data-analytics--business"><b>Data, Analytics &amp; Business</b></a><br><sub>22 entries</sub></td>
+<td align="center" width="33%"><a href="#education--learning"><img src="assets/icons/education.svg" width="48" height="48" alt=""></a><br><a href="#education--learning"><b>Education &amp; Learning</b></a><br><sub>122 entries</sub></td>
+<td align="center" width="33%"><a href="#llmops--infrastructure"><img src="assets/icons/infra.svg" width="48" height="48" alt=""></a><br><a href="#llmops--infrastructure"><b>LLMOps &amp; Infrastructure</b></a><br><sub>60 entries</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="#security-safety--detection"><img src="assets/icons/security.svg" width="48" height="48" alt=""></a><br><a href="#security-safety--detection"><b>Security, Safety &amp; Detection</b></a><br><sub>18 entries</sub></td>
+<td align="center" width="33%"><a href="#hardware--robotics"><img src="assets/icons/hardware.svg" width="48" height="48" alt=""></a><br><a href="#hardware--robotics"><b>Hardware &amp; Robotics</b></a><br><sub>56 entries</sub></td>
+<td align="center" width="33%"><a href="#specialized--industry-tools"><img src="assets/icons/specialized.svg" width="48" height="48" alt=""></a><br><a href="#specialized--industry-tools"><b>Specialized &amp; Industry Tools</b></a><br><sub>6 entries</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><a href="#directories-communities--resources"><img src="assets/icons/directories.svg" width="48" height="48" alt=""></a><br><a href="#directories-communities--resources"><b>Directories, Communities &amp; Resources</b></a><br><sub>12 entries</sub></td>
+</tr>
+</table>
+
+**Also on this page:** [Recently added](#recently-added) · [AI Graveyard](#ai-graveyard) · [Contributing](#contributing) · [Editorial policy](#editorial-policy) · [Disclaimer](#disclaimer) · [Acknowledgments](#acknowledgments) · [License](#license)
+
+**Tags:** `open source` means the source code is published under an open-source license; `self-hosted` means it is designed to run on your own machine or server. Tags are added only where this could be verified, so a missing tag does not mean a tool is closed.
+
+## AI Assistants & Chatbots
+
+<img src="assets/icons/assistants.svg" width="28" height="28" align="absmiddle" alt=""> *General-purpose assistants and chat apps.*
+
+**In this section:** [General assistants](#general-assistants) · [Companions & characters](#companions--characters) · [Chatbot builders](#chatbot-builders)
+
+### General assistants
+
+- [Apple Intelligence](https://www.apple.com/apple-intelligence/) - Apple's built-in AI features and Siri assistant across iPhone, iPad, Mac, Apple Watch and Vision Pro.
+- [Brave Leo](https://brave.com/leo/) - Assistant built into the Brave browser for summarizing pages and answering questions with a privacy focus.
+- [ChatGPT](https://chatgpt.com) - General-purpose AI assistant from OpenAI for chat, writing, coding, research, image creation and agentic tasks.
+- [Claude](https://claude.ai) - AI assistant from Anthropic for writing, analysis, coding and working with documents, on web, desktop and mobile.
+- [DeepSeek](https://chat.deepseek.com) - Chat assistant from Chinese lab DeepSeek, built on its reasoning-capable language models.
+- [Doubao](https://www.doubao.com) - ByteDance's consumer AI assistant app, widely used in China.
+- [ERNIE](https://ernie.baidu.com) - Baidu's assistant and foundation model family, focused on Chinese-language and multimodal use.
+- [Google Gemini](https://gemini.google.com) - Google's AI assistant for chat, research, image and video creation, integrated with Google apps and services.
+- [Grok](https://grok.com) - SpaceXAI's assistant (formerly from xAI) with real-time access to X posts, available at grok.com and inside X.
+- [Kimi](https://www.kimi.com) - Moonshot AI's assistant for long-document work, search, coding and agent tasks.
+- [Krater](https://krater.ai) - Single app giving access to chat, image, audio and video models from multiple providers.
+- [Meta AI](https://www.meta.ai) - Meta's assistant, available as an app and website and inside WhatsApp, Instagram, Messenger and Meta glasses.
+- [Microsoft Copilot](https://copilot.com) - Microsoft's assistant for chat, search and image creation, with a version integrated into Microsoft 365 apps.
+- [Poe](https://poe.com) - Quora's app for chatting with many AI models and community-built bots through one subscription.
+- [Qwen Chat](https://chat.qwen.ai) - Alibaba's chat assistant for the Qwen model family, with coding, search and multimodal features.
+- [Slashspace](https://www.slashspace.ai) - Desktop AI canvas for research with branching chats, side-by-side model comparison and locally stored workspaces.
+- [Vibe (formerly Le Chat)](https://chat.mistral.ai) - Mistral AI's assistant and agent for chat, work automation and coding, on the web and as a CLI and editor extension; previously called Le Chat.
+
+### Companions & characters
+
+- [Character.AI](https://character.ai) - Platform for chatting with user-created AI characters and role-play personas.
+- [DoaCam](https://doacam.com) - Browser-based AI companion with a 3D avatar that uses the camera and voice for real-time conversation and remembers past chats.
+- [Replika](https://replika.com) - Companion chatbot app that keeps a persistent persona and memory of past conversations.
+
+### Chatbot builders
+
+- [AnveVoice](https://anvevoice.app) - Embeddable voice assistant for websites that can navigate pages, fill forms and click elements for visitors.
+- [Dialogflow (Conversational Agents)](https://cloud.google.com/dialogflow) - Google Cloud service for building text and voice conversational agents with flows, intents and generative models.
+- [Keiki](https://onkeiki.com) - Platform for deploying a customer-facing AI agent over iMessage and other messaging channels, with a shared inbox for human takeover.
+- [Rasa](https://rasa.com) - Platform and open-source framework for building text and voice conversational assistants.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## AI Search & Research
+
+<img src="assets/icons/search-research.svg" width="28" height="28" align="absmiddle" alt=""> *Answer engines and tools for finding, reading and citing sources.*
+
+**In this section:** [Answer engines](#answer-engines) · [Papers & literature](#papers--literature) · [Summarizers & reading](#summarizers--reading)
+
+### Answer engines
+
+- [Kagi Assistant](https://kagi.com/assistant) - Assistant inside the Kagi search subscription that lets you choose among several models grounded in Kagi search.
+- [Liner](https://getliner.com) - AI search engine for students and researchers with cited answers and a browser extension for highlighting pages.
+- [Perplexity](https://www.perplexity.ai) - Answer engine that searches the web and responds with cited summaries and follow-up research.
+- [Wolfram Alpha](https://www.wolframalpha.com) - Computational knowledge engine that answers factual and mathematical queries with computed results and worked steps.
+
+### Papers & literature
+
+- [arXiv](https://arxiv.org) - Open-access preprint server where most machine learning and AI research papers first appear.
+- [CiteMe](https://citeme.app) - Citation generator that searches scholarly databases and formats references in many styles, with browser and word-processor add-ons.
+- [Connected Papers](https://www.connectedpapers.com) - Builds a visual graph of papers related to a starting paper.
+- [Consensus](https://consensus.app) - Search engine that answers research questions with summaries drawn from peer-reviewed papers.
+- [Elicit](https://elicit.com) - Finds academic papers and extracts data into tables to support literature and systematic reviews.
+- [GetPaperFast](https://www.getpaperfast.com) - Summarizes research papers and exports the summaries in multiple languages.
+- [International Journal of Machine Learning and Cybernetics](https://www.springer.com/journal/13042) - Peer-reviewed Springer journal publishing research on machine learning, cybernetics and intelligent systems.
+- [Journal of Artificial Intelligence Research](https://www.jair.org/index.php/jair) - Open-access, peer-reviewed journal publishing research across all areas of artificial intelligence.
+- [ResearchRabbit](https://www.researchrabbit.ai) - Maps related papers and authors from a seed collection to help explore a research field.
+- [SciSpace](https://scispace.com) - Research workspace for searching papers, chatting with PDFs and extracting data for literature reviews.
+- [Scite](https://scite.ai) - Shows how papers have been cited, classifying citations as supporting, contrasting or mentioning.
+- [Semantic Scholar](https://www.semanticscholar.org) - Academic search engine from the Allen Institute for AI with paper summaries and citation context.
+
+### Summarizers & reading
+
+- [Archivarix Tube Search](https://tube.archivarix.net) - Search engine over archived YouTube videos, including removed ones, with generated summaries, transcripts and an MCP server.
+- [ChatPDF](https://www.chatpdf.com) - Lets you ask questions about an uploaded PDF and get answers with page references.
+- [NotebookLM](https://notebooklm.google.com) - Google's research notebook that answers questions from your uploaded sources and creates audio and visual overviews.
+- [SummaryTube](https://summarytube.com) - Web tool that summarizes YouTube videos into short text overviews.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Foundation Models & APIs
+
+<img src="assets/icons/models-apis.svg" width="28" height="28" align="absmiddle" alt=""> *Model developers, their developer platforms, and services for calling many models through one API.*
+
+**In this section:** [Model developers](#model-developers) · [Inference platforms & model hubs](#inference-platforms--model-hubs) · [Gateways & routers](#gateways--routers) · [Benchmarks & leaderboards](#benchmarks--leaderboards) · [Model comparison & pricing](#model-comparison--pricing) · [Specialized AI APIs](#specialized-ai-apis)
+
+### Model developers
+
+- [Amazon Nova](https://aws.amazon.com/nova/) - Amazon's own foundation models for reasoning, speech and multimodal embeddings, available through Amazon Bedrock.
+- [Anthropic](https://www.anthropic.com) - AI safety company that develops the Claude family of models and the Claude apps and developer platform.
+- [ByteDance Seed models](https://seed.bytedance.com/en/) - ByteDance's research group and model lineup spanning language, video, image, audio and 3D generation.
+- [Claude Developer Platform](https://platform.claude.com) - Anthropic API and console for building applications and agents with Claude models.
+- [Claude model family](https://platform.claude.com/docs/en/about-claude/models/overview) - Anthropic's large language models, offered in tiers that trade capability against speed and cost.
+- [Cohere](https://cohere.com) - Enterprise AI company offering generation, embedding, reranking, document parsing and transcription models via API and private deployment.
+- [DeepSeek Platform](https://platform.deepseek.com) - DeepSeek's API platform for its chat and reasoning models, with OpenAI-compatible endpoints.
+- [Gemini Enterprise Agent Platform (formerly Vertex AI)](https://cloud.google.com/vertex-ai) - Google Cloud platform for building, deploying and governing AI agents and applications on Gemini and partner models.
+- [Gemini model family](https://aistudio.google.com/docs/models) - Google's multimodal foundation models for text, code, images, audio and video, available through Google's apps and APIs.
+- [Google AI](https://ai.google) - Google's hub for its AI models, products, research and responsible-AI principles.
+- [Google AI Studio](https://aistudio.google.com) - Browser-based workspace and API key console for prototyping with Gemini and other Google models.
+- [Google DeepMind](https://deepmind.google) - Google's AI research lab behind the Gemini models, AlphaFold and AlphaGo.
+- [Grok API](https://docs.grok.com) - Developer API for Grok language, image, video and voice models.
+- [Kimi API Platform](https://platform.kimi.ai) - Moonshot AI's developer platform for the Kimi model family.
+- [Meta Muse models and Meta Model API](https://dev.meta.ai) - Meta's developer site and API for its Muse family of language, image, video and voice models.
+- [MiniMax](https://www.minimax.io) - Chinese AI company offering text, speech, music and video models through its API platform.
+- [Mistral AI](https://mistral.ai) - Paris-based AI company that develops open-weight and commercial language, audio and document models.
+- [Mistral Studio and API](https://docs.mistral.ai) - Mistral's developer platform and API for building applications, agents and workflows on its models.
+- [OpenAI](https://openai.com) - AI research company that develops the GPT model family, ChatGPT, Codex and a developer API.
+- [OpenAI API Platform](https://platform.openai.com) - Developer platform for building applications with OpenAI text, image, audio and realtime models.
+- [QwenCloud / Alibaba Cloud Model Studio](https://www.qwencloud.com) - Alibaba Cloud's API platform for Qwen and other models, with pay-as-you-go and subscription token plans.
+- [SpaceXAI (formerly xAI)](https://x.ai) - AI company behind the Grok assistant and models, now part of SpaceX.
+- [Tencent Hy (Hunyuan)](https://hunyuan.tencent.com) - Tencent's family of language, 3D, video and translation models, with open-weight releases.
+- [Xiaomi MiMo](https://mimo.xiaomi.com) - Xiaomi's family of language, multimodal and speech models with an API platform and open-weight releases.
+- [Z.ai](https://z.ai) - International assistant and developer platform for Zhipu's GLM language, vision and coding models.
+
+### Inference platforms & model hubs
+
+- [Amazon Bedrock](https://aws.amazon.com/bedrock/) - AWS managed service for running inference and building agents on foundation models from many providers.
+- [Cerebras](https://www.cerebras.ai) - Maker of wafer-scale AI chips that also runs a cloud API for high-speed inference on open and partner models.
+- [Clarifai](https://www.clarifai.com) - Platform for building, deploying and running vision, language and audio models through one API.
+- [DeepInfra](https://deepinfra.com) - Serverless inference API for open-weight language, embedding, image and speech models.
+- [fal](https://fal.ai) - Inference platform specialized in generative media, serving image, video and audio models through fast APIs.
+- [Fireworks AI](https://fireworks.ai) - Inference cloud for serving and fine-tuning open-weight language, image and audio models at low latency.
+- [Google Cloud AI](https://cloud.google.com/products/ai) - Google Cloud's AI portfolio, including Vertex AI and APIs for vision, speech, language and translation.
+- [Groq (GroqCloud)](https://groq.com) - Inference cloud known for very fast token generation on open-weight models through an OpenAI-compatible API.
+- [Hugging Face](https://huggingface.co) - Platform for hosting and discovering open models, datasets and demo apps, with libraries and inference services around them.
+- [Microsoft Foundry](https://ai.azure.com) - Microsoft's platform for building AI applications and agents with models from OpenAI, Anthropic, Meta, Microsoft and others.
+- [NVIDIA NIM (build.nvidia.com)](https://build.nvidia.com) - NVIDIA's catalog of hosted model APIs and downloadable inference microservices for language, vision, speech and science models. `self-hosted`
+- [Replicate](https://replicate.com) - Platform for running and publishing open models through a simple API, with a large community model catalog.
+- [Together AI](https://www.together.ai) - Cloud platform for running, fine-tuning and deploying open-weight models through serverless APIs and dedicated GPU clusters.
+
+### Gateways & routers
+
+- [Bifrost](https://github.com/maximhq/bifrost) - Open-source, OpenAI-compatible LLM gateway written in Go with multi-provider routing, failover, usage controls and MCP support. `open source` `self-hosted`
+- [Hugging Face Inference Providers](https://huggingface.co/docs/inference-providers) - Hugging Face service that routes requests for Hub models to partner inference providers through one API and bill.
+- [LiteLLM](https://github.com/BerriAI/litellm) - Open-source Python SDK and proxy server that exposes many model providers behind one OpenAI-compatible interface. `open source` `self-hosted`
+- [Manifest](https://manifest.build) - Open-source LLM router that sends each agent request to the cheapest capable model, built for OpenClaw and OpenAI-compatible agents. `open source` `self-hosted`
+- [OmniRoute](https://github.com/diegosouzapw/OmniRoute) - Self-hostable AI gateway with cascading fallback and load balancing across OpenAI, Anthropic, Google and local model providers.
+- [OpenRouter](https://openrouter.ai) - Unified API and marketplace for calling hundreds of models from many providers with one key and automatic routing.
+- [Portkey](https://portkey.ai) - AI gateway and control plane for routing, guardrails, caching and observability across model providers.
+- [SkillBoss](https://skillboss.co) - OpenAI-compatible gateway that routes requests to models from multiple providers through one API.
+- [Vercel AI Gateway](https://vercel.com/docs/ai-gateway) - Hosted gateway giving one endpoint for many model providers, with routing, fallbacks and usage observability.
+
+### Benchmarks & leaderboards
+
+Rankings change every few weeks, so these are links to live leaderboards rather than copied scores.
+
+- [ARC Prize Leaderboard](https://arcprize.org/leaderboard) - Leaderboard for the ARC-AGI benchmarks, which test how well AI systems solve novel reasoning puzzles, shown with cost per task.
+- [Arena (formerly LMArena)](https://arena.ai) - Public platform that ranks AI models through anonymous side-by-side comparisons voted on by users.
+- [Artificial Analysis](https://artificialanalysis.ai) - Independent benchmarking site comparing AI models and API providers on quality, speed and price.
+- [Epoch AI Benchmarks](https://epoch.ai/benchmarks) - Database of benchmark results for leading AI models, combining evaluations Epoch runs itself with external data.
+- [HELM](https://crfm.stanford.edu/helm/) - Stanford's Holistic Evaluation of Language Models, a framework and set of leaderboards evaluating models across many scenarios and metrics.
+- [LiveBench](https://livebench.ai) - Benchmark built to limit contamination from training data, with a public leaderboard of model results.
+- [MTEB Leaderboard](https://huggingface.co/spaces/mteb/leaderboard) - Leaderboard comparing text-embedding models across retrieval, classification, clustering and other tasks.
+- [OpenRouter Rankings](https://openrouter.ai/rankings) - Ranks language models by real-world usage, measured in tokens processed through OpenRouter; a popularity signal rather than a quality score.
+- [Scale Labs Leaderboards](https://labs.scale.com/leaderboard) - Scale AI's leaderboards ranking models on frontier, agentic and safety benchmarks.
+- [SWE-bench](https://www.swebench.com) - Benchmark and public leaderboards testing whether AI systems can resolve real issues from open-source GitHub repositories.
+- [Terminal-Bench](https://www.tbench.ai) - Benchmark and leaderboard measuring how well AI agents complete tasks in a command-line environment.
+- [Vals AI](https://www.vals.ai) - Independent evaluations and leaderboards ranking models on professional tasks in fields such as finance, law and software.
+
+### Model comparison & pricing
+
+- [AI Models Catalog](https://github.com/i-need-token/ai-models) - Structured YAML catalog of AI models and providers with pricing, context windows, modalities and capabilities.
+- [HandyAI](https://handyai.tools) - Browser-based token counter and API cost calculator for Claude, GPT and Gemini models.
+- [Price Per Token](https://pricepertoken.com) - Compares LLM API pricing across providers, with token counters, cost calculators and benchmark data.
+
+### Specialized AI APIs
+
+- [AssemblyAI](https://www.assemblyai.com) - Speech AI API for transcription, speaker labeling and audio understanding, aimed at developers building voice products.
+- [AWS AI Services](https://aws.amazon.com/machine-learning/ai-services/) - Amazon's managed APIs for speech, text, vision, translation and document analysis, alongside Bedrock and SageMaker.
+- [Exa](https://exa.ai) - Web search API designed for AI applications and agents, returning full page content and semantic matches.
+- [Foundry Tools (formerly Azure AI services)](https://azure.microsoft.com/en-us/products/ai-foundry/tools) - Microsoft's prebuilt APIs for vision, speech, language, translation and document processing.
+- [Iteration Layer](https://iterationlayer.com) - APIs for document data extraction, image transformation and generation of images, documents and spreadsheets.
+- [Keenable](https://keenable.ai) - Web search index built for AI agents, offering search and page fetch through an API, CLI and MCP server.
+- [Perplexity API Platform](https://docs.perplexity.ai) - Perplexity's developer APIs for web-grounded agents, search results and embeddings.
+- [Repustate](https://www.repustate.com) - Multilingual sentiment analysis and text analytics API.
+- [Sightengine](https://sightengine.com) - Content moderation API that detects nudity, violence, text and AI-generated media in images and video.
+- [Tavily](https://www.tavily.com) - Search, extract and crawl API that supplies real-time web results to AI agents.
+- [Tavus](https://www.tavus.io) - API for building real-time conversational video agents and personalized avatar videos.
+- [TextRazor](https://www.textrazor.com) - Text analysis API for entity extraction, topic classification and relation detection.
+- [Wit.ai](https://wit.ai) - Meta-owned API for extracting intents and entities from text and speech in chat and voice apps.
+- [You.com](https://you.com) - Web search, research and answer APIs for AI agents and enterprises, from the company behind the You.com answer engine.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Coding & Development
+
+<img src="assets/icons/coding.svg" width="28" height="28" align="absmiddle" alt=""> *Editors, coding agents, app builders and code-quality tools.*
+
+**In this section:** [AI editors & IDE assistants](#ai-editors--ide-assistants) · [Coding agents & CLIs](#coding-agents--clis) · [App & website builders](#app--website-builders) · [Code review, testing & QA](#code-review-testing--qa) · [Developer utilities](#developer-utilities)
+
+### AI editors & IDE assistants
+
+- [Cate](https://github.com/0-AI-UG/cate) - Open-source desktop IDE that arranges editors, terminals, browsers and coding-agent panels on an infinite zoomable canvas. `open source`
+- [Devin Desktop (formerly Windsurf)](https://devin.ai/desktop) - Agentic code editor from Cognition, previously called Windsurf, that pairs a local coding agent with the Devin cloud agent.
+- [GitHub Copilot](https://github.com/features/copilot) - Coding assistant for editors, the terminal and GitHub itself, offering completions, chat and an agent that works on issues and pull requests.
+- [GoCodeo](https://www.gocodeo.com) - VS Code extension with a coding agent that builds, tests and deploys full-stack apps.
+- [Grok Build (formerly Cursor)](https://cursor.com) - AI code editor based on VS Code with codebase-aware chat, autocomplete and agents that edit across files; renamed from Cursor in late 2026 after SpaceX acquired its maker.
+- [IntelliCode](https://visualstudio.microsoft.com/services/intellicode/) - Visual Studio feature that ranks IntelliSense completions using models trained on open-source code.
+- [JetBrains AI (AI Assistant and Junie)](https://www.jetbrains.com/ai/) - AI features for JetBrains IDEs, combining an in-editor assistant with Junie, a coding agent that also runs as a CLI.
+- [Kiro](https://kiro.dev) - Agentic IDE and CLI from AWS built around spec-driven development, with specs, hooks and steering files guiding its agents.
+- [Tabnine](https://www.tabnine.com) - Enterprise coding assistant with code completion and agents that can run in private or air-gapped deployments.
+- [Zed](https://zed.dev) - Open-source, GPU-accelerated code editor written in Rust with built-in AI agents, edit prediction and real-time collaboration. `open source`
+
+### Coding agents & CLIs
+
+- [Aider](https://aider.chat) - Open-source command-line pair programmer that edits files in a local Git repository and commits its changes. `open source`
+- [Amp](https://ampcode.com) - Coding agent for the terminal and editors, originally built at Sourcegraph and now developed by an independent company.
+- [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) - Command-line and terminal-UI coding agent that runs open-weight models locally through llama.cpp, with MCP support and local memory. `open source` `self-hosted`
+- [Bernstein](https://github.com/sipyourdrink-ltd/bernstein) - Orchestrator that schedules and coordinates multiple CLI coding agents with quality gates and cost tracking. `open source`
+- [Claude Code](https://claude.com/product/claude-code) - Agentic coding tool from Anthropic that reads a codebase, edits files and runs commands from the terminal, IDE, desktop app or web.
+- [Cline](https://cline.bot) - Open-source coding agent for VS Code, JetBrains, the terminal and desktop that plans and applies changes with user approval. `open source`
+- [Codex](https://openai.com/codex/) - OpenAI coding agent that writes, runs and reviews code from a CLI, IDE extension, the ChatGPT apps or the cloud.
+- [Devin](https://devin.ai) - Autonomous software engineering agent from Cognition that plans, writes, tests and submits code changes in a cloud workspace.
+- [Dorothy](https://github.com/Charlie85270/Dorothy) - Desktop app for running several AI coding agents in parallel with automations and a Kanban board. `open source`
+- [Factory (Droids)](https://factory.ai) - Enterprise platform of coding agents called Droids that handle tasks across the terminal, IDE and team workflows.
+- [Google Antigravity](https://antigravity.google) - Google's agentic development platform, with a desktop app, CLI and SDK for running and supervising multiple coding agents.
+- [goose](https://github.com/aaif-goose/goose) - Open-source, extensible local agent for coding and automation tasks, governed by the Linux Foundation's Agentic AI Foundation. `open source`
+- [Kilo Code](https://kilo.ai) - Open-source coding agent for VS Code, JetBrains, the web and the terminal that works with models from many providers. `open source`
+- [LoopTroop](https://github.com/looptroop-ai/LoopTroop) - Local open-source GUI that plans coding tickets with a multi-model council and runs them as isolated tasks with retry loops on OpenCode. `open source` `self-hosted`
+- [OpenCode](https://opencode.ai) - Open-source coding agent for the terminal, desktop and IDE that connects to models from any provider. `open source`
+- [poorcoder](https://github.com/vgrichina/poorcoder) - Bash scripts for using web-based AI assistants in a terminal coding workflow. `open source`
+- [Warp](https://www.warp.dev) - Terminal reworked as an agentic development environment where developers run and supervise coding agents locally and in the cloud. `open source`
+
+### App & website builders
+
+- [AppDeploy](https://appdeploy.ai) - Deploys apps described to an MCP-capable assistant, hosting frontend and backend and returning a live URL.
+- [Berrry](https://berrry.app) - Turns Twitter posts and Reddit content into small generated web apps.
+- [Bolt.new](https://bolt.new) - In-browser builder from StackBlitz that generates, runs and deploys web applications from prompts using WebContainers.
+- [Durable](https://durable.com) - Generates a small-business website from a short prompt, with built-in CRM, booking and search visibility tools.
+- [Framer](https://www.framer.com) - Visual website builder with AI page generation, translation and text rewriting.
+- [Kleap](https://kleap.co) - Website builder that generates a complete, editable site or app from a plain-language description.
+- [Lovable](https://lovable.dev) - Chat-driven builder that generates and hosts full-stack web applications, with code synced to GitHub.
+- [MyVibe](https://www.myvibe.so) - Hosting service for publishing projects built with AI coding tools such as Claude Code.
+- [Replit](https://replit.com) - Browser-based development platform whose agent builds, runs and deploys full applications from natural-language instructions.
+- [v0](https://v0.app) - Vercel's builder that turns prompts into working web applications and user interfaces deployable on Vercel.
+
+### Code review, testing & QA
+
+- [agent-qa](https://github.com/vostride/agent-qa) - QA harness that runs natural-language web and mobile tests with an agent that retains memory between runs.
+- [CodeRabbit](https://www.coderabbit.ai) - Automated reviewer that comments on pull requests with line-level findings and suggested fixes.
+- [Greptile](https://www.greptile.com) - Pull-request reviewer that indexes the whole codebase to find bugs and explain them in review comments.
+- [OpenRabbit](https://github.com/aryanbrite/openrabbit) - Self-hosted AI reviewer for GitHub pull requests that runs inside GitHub Actions. `open source` `self-hosted`
+- [OrcaCode Review](https://github.com/Continuum-AI-Corp/orca-code-review) - GitHub Action that posts AI review findings inline on pull requests and can fail the check on high-severity issues. `open source`
+- [Qodo](https://www.qodo.ai) - Code-quality platform offering automated pull-request review and test generation for teams.
+- [Snyk Code](https://snyk.io/product/snyk-code/) - Static analysis tool that finds security vulnerabilities in code and suggests fixes, built on the DeepCode engine.
+- [squirrelscan](https://squirrelscan.com) - Website audit tool for coding agents that checks SEO, performance, security and accessibility and returns fixes via CLI or MCP.
+
+### Developer utilities
+
+- [AI Context Linter](https://github.com/MrDwarf7/ai-context-linter) - GitHub Action that lints AI coding context files such as CLAUDE.md, .cursorrules and AGENTS.md for security and structural problems. `open source`
+- [AI SDK](https://ai-sdk.dev) - Open-source TypeScript toolkit for building AI applications and agents with a unified API across model providers. `open source`
+- [ai-i18n](https://github.com/i18n-actions/ai-i18n) - GitHub Action that translates i18n files such as XLIFF and JSON with LLM providers, with glossary support and change detection. `open source`
+- [Antigravity Link](https://github.com/cafeTechne/antigravity-link-extension) - Extension that mirrors Google Antigravity chat sessions to a phone and exposes a local HTTP API and MCP tools. `open source`
+- [Codeflash](https://www.codeflash.ai) - Finds faster versions of Python code and verifies them with tests and benchmarks before proposing changes.
+- [Havoptic](https://havoptic.com) - Release tracker that aggregates changelogs for AI coding tools such as Cursor, Codex CLI and Gemini CLI.
+- [Markstream](https://github.com/Simon-He95/markstream-vue) - Streaming Markdown renderer for AI chat interfaces with Vue, React, Svelte and Angular bindings plus Mermaid, KaTeX and code highlighting. `open source`
+- [onUI](https://github.com/onllm-dev/onUI) - Browser extension and MCP server for annotating web UI elements and sending the feedback to coding agents. `open source`
+- [Poirot](https://github.com/LeonardoCardoso/Poirot) - Mac app for browsing local Claude Code sessions, exploring diffs and re-running commands offline. `open source`
+- [SourceAI](https://sourceai.dev) - Generates code in a chosen programming language from a plain-language description.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Agents & Automation
+
+<img src="assets/icons/agents.svg" width="28" height="28" align="absmiddle" alt=""> *Agent frameworks, ready-made agents and the tooling around them.*
+
+**In this section:** [Agent frameworks](#agent-frameworks) · [Personal & general-purpose agents](#personal--general-purpose-agents) · [OpenClaw ecosystem](#openclaw-ecosystem) · [Agent skills, plugins & MCP](#agent-skills-plugins--mcp) · [Agent infrastructure & testing](#agent-infrastructure--testing) · [Workflow automation](#workflow-automation) · [Browser & web agents](#browser--web-agents)
+
+### Agent frameworks
+
+- [Agent Development Kit (ADK)](https://google.github.io/adk-docs/) - Google's open-source framework for building, evaluating and deploying agents in Python, Java, Go and TypeScript. `open source`
+- [Agent Zero](https://github.com/agent0ai/agent-zero) - Open-source agent framework that runs in a Docker container with a Linux environment, memory, tools and multi-agent cooperation. `open source` `self-hosted`
+- [AutoGen](https://github.com/microsoft/autogen) - Microsoft's earlier multi-agent conversation framework, now in maintenance mode with Microsoft Agent Framework as its successor. `open source`
+- [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) - Python and TypeScript SDK exposing the agent loop, tools and context management that power Claude Code.
+- [CrewAI](https://www.crewai.com) - Python framework for orchestrating role-based teams of agents that collaborate on tasks. `open source`
+- [LangChain](https://www.langchain.com) - Framework for building LLM applications and agents with a large set of model and tool integrations. `open source`
+- [LangGraph](https://www.langchain.com/langgraph) - Library for building stateful, graph-based agent workflows with cycles, persistence and human-in-the-loop steps. `open source`
+- [Mastra](https://mastra.ai) - TypeScript framework for building agents and workflows with typed tools, memory and evaluations. `open source`
+- [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) - Open-source SDK for building agents and multi-agent workflows in Python and .NET, succeeding AutoGen and Semantic Kernel. `open source`
+- [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) - Open-source SDK for building agents with tools, handoffs, guardrails and tracing in Python and TypeScript. `open source`
+- [OpenManus](https://github.com/FoundationAgents/OpenManus) - Open-source framework for building general-purpose agents with browser, shell, code-execution and web-search tools. `open source`
+- [Pydantic AI](https://ai.pydantic.dev) - Type-safe Python agent framework from the Pydantic team with structured outputs and support for many model providers. `open source`
+- [smolagents](https://github.com/huggingface/smolagents) - Small open-source Python library for agents that write and execute code to call tools. `open source`
+
+### Personal & general-purpose agents
+
+- [AgenticSeek](https://github.com/Fosowl/agenticSeek) - Local agent that browses the web, writes and runs code, and plans tasks using models on your own hardware. `open source` `self-hosted`
+- [ai-manus](https://github.com/Simpleyyt/ai-manus) - Self-hostable general-purpose agent that runs terminal, browser, file and search tools inside Docker sandboxes. `open source` `self-hosted`
+- [Claude Cowork](https://claude.com/product/cowork) - Anthropic's desktop agent that works across local files, connected apps and the browser to complete multi-step tasks.
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) - Self-hosted agent from Nous Research with persistent memory, reusable learned skills and gateways for messaging platforms. `open source` `self-hosted`
+- [Incredible](https://www.incredible.one) - Desktop agent for Mac and Windows that works across the browser, local files and connected apps, pausing for approval before sensitive actions.
+- [Kortix](https://github.com/kortix-ai/suna) - Open-source platform for running AI agents with skills, memory and connectors, each session in an isolated Linux environment; self-hosted or managed. `open source` `self-hosted`
+- [Manus](https://manus.im) - Cloud agent that carries out multi-step tasks in a sandbox with a browser, shell and file system.
+- [OpenFang](https://github.com/RightNow-AI/openfang) - Agent operating system written in Rust that ships as a single binary and runs scheduled autonomous agents. `open source` `self-hosted`
+- [Orkas](https://orkas.ai) - Desktop workspace where a coordinating agent plans work and dispatches specialist agents, storing data and API keys on the user's machine. `open source`
+- [Perplexity Computer](https://www.perplexity.ai/hub/blog/introducing-perplexity-computer) - Cloud agent from Perplexity that splits a goal into subtasks and routes them to different AI models.
+- [Rakazo](https://github.com/elie222/rakazo) - Self-hostable platform for persistent bots, each with its own memory, scheduled routines, connected apps and sandboxed computer. `open source` `self-hosted`
+- [Sistava](https://sistava.com) - Platform for deploying multiple business agents reachable through chat, email, voice and API channels.
+- [Skales](https://skales.app) - Local-first desktop AI agent that runs recurring tasks, browser and desktop automation and multi-agent teams with cloud or local models. `self-hosted`
+- [SwarmClaw](https://github.com/swarmclawai/swarmclaw) - Self-hosted multi-agent runtime with MCP client and server, persistent memory, schedules and chat-platform connectors. `open source` `self-hosted`
+
+### OpenClaw ecosystem
+
+- [clawdbot-formal-models](https://github.com/vignesh07/clawdbot-formal-models) - TLA+ models of OpenClaw's security properties, written when the project was still called Clawdbot. `open source`
+- [ClawHub](https://github.com/openclaw/clawhub) - Public registry for publishing, versioning and installing OpenClaw skills and plugins. `open source`
+- [Kimi Claw](https://www.kimi.com/bot) - Hosted OpenClaw service from Moonshot AI that deploys a persistent personal agent inside Kimi.
+- [Lobster](https://github.com/openclaw/lobster) - Workflow engine for OpenClaw with typed JSON pipelines, jobs and approval gates. `open source`
+- [lucinate](https://github.com/lucinate-ai/lucinate) - Terminal chat client written in Go for talking to agents over OpenClaw gateways, Hermes profiles and OpenAI-compatible endpoints. `open source`
+- [Moltworker](https://github.com/cloudflare/moltworker) - Cloudflare's proof of concept for running OpenClaw in a Workers sandbox container instead of on local hardware. `open source`
+- [nix-openclaw](https://github.com/openclaw/nix-openclaw) - Nix packaging for installing and configuring OpenClaw declaratively. `open source`
+- [NVIDIA NemoClaw](https://github.com/NVIDIA/NemoClaw) - NVIDIA's open-source reference stack for running OpenClaw assistants inside the OpenShell sandbox with Nemotron models. `open source` `self-hosted`
+- [OpenClaw](https://openclaw.ai) - Open-source personal AI agent that runs on your own machine and connects chat apps to tools; formerly Clawdbot and Moltbot. `open source` `self-hosted`
+- [OpenClaw security guide](https://docs.openclaw.ai/security) - Official OpenClaw documentation on hardening and securing an installation.
+- [openclaw-ansible](https://github.com/openclaw/openclaw-ansible) - Ansible playbook for automated, hardened OpenClaw installations on a server. `open source`
+- [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw) - Rust-based single-binary agent runtime positioned as a lightweight alternative to OpenClaw, with a migration path from it. `open source` `self-hosted`
+
+### Agent skills, plugins & MCP
+
+Skills, plugins and MCP servers run with your agent's permissions. Review the source of any third-party extension before installing it.
+
+- [AGENTS.md](https://agents.md) - Open convention for a repository file that gives coding agents project-specific instructions. `open source`
+- [API.market MCP Gateway](https://api.market/mcp) - Hosted MCP gateway that lets AI agents discover, subscribe to and call APIs from the API.market catalog.
+- [BGPT MCP](https://github.com/connerlambden/bgpt-mcp) - MCP server that lets AI assistants search scientific papers and retrieve structured experimental data from full texts.
+- [claude-plugins-official](https://github.com/anthropics/claude-plugins-official) - Anthropic-maintained directory of plugins for Claude Code, including commands, agents, skills and MCP servers.
+- [Hexis](https://github.com/Bevel-Software/Hexis) - Git-backed platform for managing and sharing skills, tools and context across AI agents through a remote MCP server. `open source` `self-hosted`
+- [II-Commons Skills](https://github.com/Intelligent-Internet/II-Commons-Skills) - Agent skill and CLI for retrieving recent arXiv, PubMed and US policy documents with explicit date cutoffs. `open source`
+- [MCP Registry](https://registry.modelcontextprotocol.io) - Official community-run registry for discovering publicly available MCP servers. `open source`
+- [Metorial](https://metorial.com) - Open-source integration platform that connects AI agents to third-party tools through hosted MCP servers with OAuth and monitoring. `open source`
+- [Model Context Protocol (MCP)](https://modelcontextprotocol.io) - Open protocol that standardizes how AI applications connect to external tools, data sources and prompts. `open source`
+- [Not Human Search](https://nothumansearch.ai) - Search engine that indexes MCP servers and agent-readable sites, queryable through MCP, a REST API or the browser.
+- [NotFair](https://github.com/nowork-studio/NotFair) - Open-source Claude Code skills for SEO, generative-engine optimization, Google Ads and Meta Ads, connected to live data through MCP servers. `open source`
+- [Product Manager Skills](https://github.com/Digidai/product-manager-skills) - Community skill pack with product-management workflows for AI agents. `open source`
+- [prompt-to-asset](https://github.com/MohamedAbdallah-14/prompt-to-asset) - MCP server that routes image generation requests from coding agents to multiple image models.
+- [Roundtable](https://github.com/askbudi/roundtable) - MCP server that lets one coding assistant delegate tasks to others such as Claude Code, Cursor and Codex. `open source`
+- [Superpowers](https://github.com/obra/superpowers) - Skills library for coding agents that adds structured workflows for planning, test-driven development and debugging. `open source`
+- [Vox Director](https://github.com/Alisa0808/vox-director) - Agent skill that turns a topic into a paper-collage explainer video with script, artwork, motion, voice-over and captions; needs an Atlas Cloud API key. `open source`
+
+### Agent infrastructure & testing
+
+- [AgentBox](https://github.com/madarco/agentbox) - Runs Claude Code, Codex and other coding agents in parallel inside isolated local or cloud sandboxes. `open source`
+- [Buddy](https://buddy.works) - CI/CD platform with cloud sandboxes for coding agents and an MCP server for running pipelines, deployments and reading build logs.
+- [Composio](https://composio.dev) - Integration layer that gives agents authenticated access to hundreds of third-party apps through managed tools and MCP.
+- [E2B](https://e2b.dev) - Cloud sandboxes for safely running code generated by AI agents, with open-source SDKs and infrastructure. `open source`
+- [Hlido](https://hlido.eu) - Review site that scores AI agents against their claims and exposes the results through an MCP server.
+- [Inferable](https://github.com/inferablehq/inferable) - Managed runtime for running distributed AI agents with tool calls executed on your own infrastructure. `open source`
+- [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) - Local proxy that records a coding-agent session and replays it offline or forks it onto another model from a checkpoint. `open source` `self-hosted`
+- [Screenpipe](https://github.com/screenpipe/screenpipe) - Source-available desktop app that records and indexes screen and audio locally, then exposes selected context to AI assistants and agent workflows through MCP. `self-hosted`
+- [skill-optimizer](https://github.com/fastxyz/skill-optimizer) - CLI that benchmarks SKILL.md guidance against several models and iteratively rewrites it to improve tool-call accuracy. `open source`
+- [WritBase](https://github.com/Writbase/writbase) - Task management system built for AI agents to create, track and complete work items.
+
+### Workflow automation
+
+- [Dify](https://dify.ai) - Self-hostable platform for building LLM apps and agent workflows visually, with RAG pipelines, model management and observability. `self-hosted`
+- [Evaligo](https://www.evaligo.com) - Visual no-code builder for multi-step AI workflows with prompt testing across models and deployment as APIs or embeddable apps.
+- [Heym](https://github.com/heymrun/heym) - Source-available, self-hosted visual platform for multi-agent workflows with RAG, MCP tools, human approvals, evals and tracing. `self-hosted`
+- [Langflow](https://www.langflow.org) - Open-source visual builder for agent and RAG workflows that can be exported as APIs or MCP servers. `open source` `self-hosted`
+- [MindPal](https://mindpal.space) - No-code platform for building AI agents and multi-agent workflows for business tasks.
+- [n8n](https://n8n.io) - Source-available workflow automation platform with a visual editor, code steps and AI agent nodes that can be self-hosted. `self-hosted`
+- [Zapier](https://zapier.com) - Automation platform connecting thousands of apps, with AI steps, agents and chatbots available inside workflows.
+
+### Browser & web agents
+
+- [Browser Use](https://github.com/browser-use/browser-use) - Open-source Python library that lets LLM agents control a web browser to navigate pages and complete tasks. `open source`
+- [Browserbase (Stagehand)](https://www.browserbase.com) - Hosted headless-browser infrastructure for agents, plus Stagehand, an open-source framework for scripted and agentic browser automation.
+- [Comet](https://www.perplexity.ai/comet) - Perplexity's web browser with a built-in assistant that can summarize pages and carry out tasks across tabs.
+- [Steel Browser](https://github.com/steel-dev/steel-browser) - Open-source browser API for AI agents, with session management, proxies, screenshots and PDF capture. `open source` `self-hosted`
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Open-Source & Local AI
+
+<img src="assets/icons/local-oss.svg" width="28" height="28" align="absmiddle" alt=""> *Run models on your own hardware, plus notable open-weight model families.*
+
+**In this section:** [Run models locally](#run-models-locally) · [Open-weight models](#open-weight-models) · [Interfaces & creative toolkits](#interfaces--creative-toolkits)
+
+### Run models locally
+
+- [GPT4All](https://gpt4all.io) - Desktop app from Nomic for chatting with open-weight models on consumer hardware, including over local documents. `open source` `self-hosted`
+- [Jan](https://jan.ai) - Open-source desktop app for running LLMs offline, with a local API server and optional cloud model connections. `open source` `self-hosted`
+- [KoboldCpp](https://github.com/LostRuins/koboldcpp) - Single-file local LLM runner based on llama.cpp with a built-in interface aimed at story writing and role-play. `open source` `self-hosted`
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) - C/C++ inference engine for running quantized LLMs efficiently on CPUs and GPUs, and the basis of many local AI apps. `open source` `self-hosted`
+- [LM Studio](https://lmstudio.ai) - Desktop application for discovering, running and serving open-weight models locally with a chat interface and local API server. `self-hosted`
+- [MLX](https://github.com/ml-explore/mlx) - Apple's open-source array framework for running and fine-tuning models efficiently on Apple silicon. `open source`
+- [Off Grid AI Desktop](https://getoffgridai.co/desktop) - Open-source desktop app that runs LLM chat, image generation, Whisper dictation and personal-memory RAG fully on-device. `open source` `self-hosted`
+- [Ollama](https://ollama.com) - Open-source tool for downloading and running open-weight models locally through a simple CLI and API. `open source` `self-hosted`
+- [TextGen (formerly text-generation-webui)](https://github.com/oobabooga/textgen) - Open-source local interface for running and chatting with LLMs across several backends, with extensions and an API. `open source` `self-hosted`
+- [Unsloth](https://unsloth.ai) - Open-source library and local studio for memory-efficient fine-tuning and quantization of open-weight models. `open source`
+- [vLLM](https://github.com/vllm-project/vllm) - Open-source high-throughput inference and serving engine for LLMs with an OpenAI-compatible API. `open source` `self-hosted`
+
+### Open-weight models
+
+- [CAJAL / PaperClaw](https://github.com/Agnuxo1/CAJAL) - Open-weight 4B and 9B models tuned for drafting scientific papers locally, distributed in GGUF format for Ollama. `open source` `self-hosted`
+- [Flan-T5](https://github.com/google-research/t5x) - Google's instruction-tuned T5 models, still used as compact baselines for text-to-text tasks. `open source`
+- [Gemma](https://gemma.ai) - Family of open-weight models from Google designed to run on laptops, phones and single GPUs. `open source` `self-hosted`
+- [gpt-oss](https://openai.com/index/introducing-gpt-oss/) - Open-weight reasoning models from OpenAI released under Apache 2.0 for local and self-hosted use. `open source` `self-hosted`
+- [Llama Models (Meta)](https://github.com/meta-llama/llama-models) - Meta's official repository of Llama model cards, licenses and utilities for downloading and running the weights.
+- [NVIDIA Nemotron](https://www.nvidia.com/en-us/ai-data-science/foundation-models/nemotron/) - NVIDIA's family of open models for agentic reasoning, retrieval, document parsing and speech. `self-hosted`
+- [Phi](https://azure.microsoft.com/en-us/products/phi) - Microsoft's family of small open-weight language models for on-device and low-cost inference. `open source` `self-hosted`
+- [Qwen open-weight models](https://github.com/QwenLM) - Open-weight language, coding, vision and speech models from Alibaba's Qwen team. `open source` `self-hosted`
+- [Vicuna](https://lmsys.org/blog/2023-03-30-vicuna/) - LMSYS chat model fine-tuned from Llama on shared conversations, an early open alternative to hosted assistants.
+
+### Interfaces & creative toolkits
+
+- [AnythingLLM](https://anythingllm.com) - Open-source desktop and server app for chatting with documents using local or hosted models, with agents and workspaces. `open source` `self-hosted`
+- [ComfyUI](https://www.comfy.org) - Open-source node-based interface for building image, video and audio generation workflows with diffusion models. `open source` `self-hosted`
+- [Deforum Stable Diffusion](https://github.com/deforum-art/deforum-stable-diffusion) - Open-source notebooks and scripts for generating keyframed animations with Stable Diffusion. `open source` `self-hosted`
+- [InvokeAI](https://github.com/invoke-ai/InvokeAI) - Open-source creative engine for image generation with a canvas-based interface, node workflows and model management. `open source` `self-hosted`
+- [LibreChat](https://www.librechat.ai) - Open-source, self-hosted chat interface that unifies many model providers with agents, MCP tools and multi-user support. `open source` `self-hosted`
+- [Open WebUI](https://openwebui.com) - Self-hosted web chat interface for Ollama and OpenAI-compatible APIs with RAG, tools and multi-user management. `self-hosted`
+- [Stable Diffusion web UI (AUTOMATIC1111)](https://github.com/AUTOMATIC1111/stable-diffusion-webui) - Browser interface for running Stable Diffusion locally, with text-to-image, image-to-image, inpainting and an extension ecosystem. `open source` `self-hosted`
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Image Generation & Editing
+
+<img src="assets/icons/image.svg" width="28" height="28" align="absmiddle" alt=""> *Text-to-image models, photo editors and prompting references.*
+
+**In this section:** [Image generators](#image-generators) · [Photo editing & enhancement](#photo-editing--enhancement) · [Avatars, headshots & portraits](#avatars-headshots--portraits) · [Prompting resources](#prompting-resources) · [Specialized image tools](#specialized-image-tools)
+
+### Image generators
+
+- [Adobe Firefly](https://firefly.adobe.com) - Adobe's generative image, video and audio app, also built into Photoshop and other Creative Cloud tools.
+- [Artbreeder](https://artbreeder.com) - Creates and remixes portraits, characters and landscapes by blending images and adjusting visual traits collaboratively.
+- [Bing Image Creator](https://www.bing.com/images/create) - Microsoft's image generator in Bing and Copilot, offering a choice of Microsoft and OpenAI image models.
+- [Civitai](https://civitai.com) - Community hub for sharing and downloading open image and video model checkpoints, LoRAs and example prompts, with on-site generation.
+- [Deep Dream Generator](https://deepdreamgenerator.com) - Online generator and community for creating images with text-to-image models and the original DeepDream style effects.
+- [DeepAI](https://deepai.org) - Provides browser-based image generation, editing and chat tools along with simple APIs for developers.
+- [FLUX](https://bfl.ai) - Image generation and editing model family from Black Forest Labs, with hosted API models and open-weight variants.
+- [GPT Image](https://developers.openai.com/api/docs/models) - OpenAI image generation and editing models available in ChatGPT and through the API.
+- [Grok Imagine](https://docs.grok.com/docs/models) - SpaceXAI's image and video generation models, available in Grok and through the Grok API.
+- [Hotpot.ai](https://hotpot.ai) - Collection of tools for art generation, photo restoration, background removal and marketing graphics.
+- [Ideogram](https://ideogram.ai) - Image generator known for rendering legible text and typography inside generated images.
+- [Illustro](https://illustro.app) - Generates and edits illustrations in flat, line-art, storybook and 3D styles, with SVG recoloring and animation tools.
+- [Krea](https://www.krea.ai) - Creative suite for real-time image generation, upscaling and video using its own and third-party models.
+- [Leonardo.Ai](https://leonardo.ai) - Image and video generation platform with model selection, style controls and an API, owned by Canva.
+- [Magnific (formerly Freepik)](https://www.magnific.com) - Creative platform combining a stock library with image, video and upscaling tools from many AI models.
+- [Midjourney](https://midjourney.com) - Generates stylized, detailed images from text prompts through a web app and Discord.
+- [Nano Banana (Gemini image models)](https://gemini.google/overview/image-generation/) - Google's image generation and editing models, available in the Gemini app and Gemini API.
+- [NeuralBlender](https://neuralblender.com) - Generates images from text prompts in the browser.
+- [NightCafe](https://creator.nightcafe.studio) - Generates art with a choice of image models and hosts community challenges and galleries.
+- [Pixray](https://github.com/pixray/pixray) - Open-source text-to-image system from the VQGAN+CLIP era that runs from the command line, Python or Docker. `open source` `self-hosted`
+- [Playform](https://playform.io) - AI art studio from Artrendex that lets artists train and use generative models on their own images without coding.
+- [Raphael AI](https://raphael.app) - Browser-based text-to-image generator with editing tools such as upscaling, background removal and style transfer.
+- [Recraft](https://www.recraft.ai) - Design-oriented image generator that produces raster and editable vector (SVG) graphics with consistent styles.
+- [Seedream](https://seed.bytedance.com/en/seedream5_5) - ByteDance's model line for generating and editing images from text prompts.
+- [Stable Diffusion (Stability AI)](https://stability.ai) - Open-weight text-to-image model family from Stability AI that can run locally or through hosted services.
+- [WOMBO Dream](https://www.wombo.art) - Mobile and web app that turns text prompts into artwork in selectable styles.
+
+### Photo editing & enhancement
+
+- [AI Gahaku](https://ai-art.tokyo/en) - Turns portrait photos into paintings in the styles of classical and modern masters.
+- [AirBrush](https://airbrush.com) - Portrait retouching app for mobile and desktop with skin smoothing, reshaping and background tools.
+- [BeFunky](https://www.befunky.com) - Online photo editor, collage maker and graphic design tool with automatic enhancement and background removal.
+- [Bigjpg](https://bigjpg.com) - Online upscaler that enlarges images, particularly anime-style artwork and illustrations, using neural networks.
+- [Claid.ai](https://claid.ai) - Product-photo enhancement, background generation and upscaling for e-commerce, available as an app and an API.
+- [Clipdrop](https://clipdrop.co) - Set of image tools for background removal, relighting, upscaling, cleanup and generation, owned by Jasper.
+- [Deep Angel](https://deepangel.media.mit.edu) - MIT Media Lab art and research project that detects and erases objects from photos to illustrate media manipulation.
+- [Deep Art Effects](https://www.deeparteffects.com) - Applies artistic style-transfer filters to photos, available as mobile and desktop apps.
+- [Deep Image](https://deep-image.ai) - Online and API service for upscaling, denoising and enhancing photos in bulk.
+- [FaceApp](https://www.faceapp.com) - Mobile app for editing portraits with face filters, retouching and age or hairstyle changes.
+- [Fotor AI Photo Editor](https://www.fotor.com) - Online photo editor and design tool with one-tap enhancement, background removal and image generation.
+- [Igly](https://igly.ai) - Image editor for background removal and replacement, upscaling, restoration, inpainting and product photos.
+- [ImageUpscaler](https://imageupscaler.com) - Online toolkit for upscaling, deblurring and retouching images.
+- [Lensa](https://prisma-ai.com/lensa) - Mobile photo editor from Prisma Labs for portrait retouching, background replacement and generated avatars.
+- [Let's Enhance](https://letsenhance.io) - Online image upscaler that increases resolution and fixes compression artifacts for print and product photos.
+- [Meitu](https://www.meitu.com) - Photo and video editing app known for portrait beautification, filters and generative effects.
+- [Neural Love](https://neural.love) - Online tools for image generation and for enhancing and restoring photos and video.
+- [Palette.fm](https://palette.fm) - Colorizes black-and-white photographs, with color styles that can be steered by text prompts.
+- [PhotoAI](https://photoai.app) - Web app offering assorted automated photo editing tasks.
+- [PhotoDirector](https://www.cyberlink.com/products/photodirector-photo-editing-software-365/overview_en_US.html) - CyberLink photo editor with layer editing, object removal, sky replacement and generative style effects.
+- [Photoleap by Lightricks](https://www.lightricks.com/photoleap) - Lightricks mobile photo editor with generative image tools, background replacement and effects.
+- [PhotoRefiner](https://photorefiner.com) - Web tool for automatic photo quality enhancement.
+- [PhotoRestore.ai](https://photorestore.ai) - Restores old or damaged photos by repairing scratches and fading and colorizing black-and-white images.
+- [Photoroom](https://www.photoroom.com) - Photo editor for product images that removes backgrounds and generates new scenes for sellers and marketers.
+- [Picsart](https://picsart.com) - Photo and video editor with collage, drawing and generative tools for social content.
+- [Pixlr](https://pixlr.com) - Browser-based photo editor and design suite with generative fill, background removal and image generation.
+- [Prisma](https://prisma-ai.com) - Turns photos into artworks using AI filters.
+- [Remini](https://www.remini.ai) - Mobile and web app that restores and sharpens old, blurry or low-resolution photos and videos.
+- [Remove.bg](https://www.remove.bg) - Removes image backgrounds automatically, with an API and plugins for design tools.
+- [Snapseed](https://play.google.com/store/apps/details?id=com.niksoftware.snapseed) - Google's mobile photo editor with selective adjustments, healing and filter tools.
+- [Topaz Labs](https://www.topazlabs.com) - Desktop and cloud software for upscaling, denoising and sharpening photos and video.
+- [TouchRetouch](https://www.adva-soft.com/touchretouch/) - Mobile app for removing unwanted objects, lines and blemishes from photos.
+- [VSCO](https://www.vsco.co) - Photography app and community with film-style presets and editing tools for photos and video.
+- [Waifu2x](https://waifu2x.udp.jp) - Online demo of the waifu2x upscaler for enlarging and denoising anime-style art and photos.
+- [YouCam Makeup](https://www.perfectcorp.com/consumer/apps/ymk) - Virtual makeup and selfie retouching app with real-time try-on of beauty looks.
+
+### Avatars, headshots & portraits
+
+- [Generated Photos](https://generated.photos) - Library and generator of synthetic human faces and full-body images for design, testing and research.
+- [MyPicNow](https://www.mypicnow.com) - Generates professional-style headshots from a user's own photos.
+
+### Prompting resources
+
+- [AI Art ES](https://aiartes.com/reference) - Reference pages of AI art styles and example outputs for prompt writing.
+- [AI Teapot](https://rexwang8.github.io/resource/ai/teapot) - Personal reference page of AI image-generation resources.
+- [BLIP](https://github.com/salesforce/BLIP) - Salesforce image-captioning and visual question answering model, often used to turn images into prompt text. `open source`
+- [CLIP Interrogator](https://github.com/pharmapsychotic/clip-interrogator) - Generates a text prompt describing an image by combining CLIP and BLIP, for reuse in image generators. `open source`
+- [Clip Retrieval](https://github.com/rom1504/clip-retrieval) - Toolkit for building CLIP embedding indexes and searching large image-text datasets by text or image. `open source`
+- [The DALL·E 2 Prompt Book](https://pitch.com/v/DALL-E-prompt-book-v1-tmd33y) - Illustrated guide by Guy Parsons to style, lighting and composition terms for image prompts.
+- [Generrated](https://generrated.com) - Visual grid comparing how DALL-E 2 renders different prompt styles and modifiers.
+- [Midjourney Sref](https://sref-midjourney.com) - Collection of Midjourney style-reference (sref) codes with previews.
+- [MidJourney Styles and Keywords Reference](https://github.com/willwulfken/MidJourney-Styles-and-Keywords) - GitHub reference of Midjourney styles, keywords and parameters with comparison images.
+- [Midjourney Tips on Reddit](https://www.reddit.com/r/midjourney/comments/x5f3f4) - Reddit post with additional Midjourney tips.
+- [Midlibrary](https://midlibrary.io) - Catalog of Midjourney styles and style-reference codes with sample images and guides.
+- [Noonshot for Midjourney](https://app.noonshot.com/midjourney) - Form-based builder for assembling Midjourney prompts from styles, lighting and parameters.
+- [Pro Prompting Tips on Reddit](https://www.reddit.com/r/midjourney/comments/vc9qhx/pro_prompting_tips/) - Reddit thread collecting Midjourney prompting tips from the community.
+- [WikiArt: Paintings by Style](https://www.wikiart.org/en/paintings-by-style) - Visual encyclopedia of art movements and styles, useful for naming styles in image prompts.
+
+### Specialized image tools
+
+- [Breeze.ai](https://breeze.ai) - Generates product photos and ad creatives for e-commerce brands and marketers.
+- [Deep Nostalgia](https://www.myheritage.com/deep-nostalgia) - MyHeritage feature that animates faces in old family photos.
+- [FontVibe](https://fontvibe.ai) - Text effect generator that renders styled lettering as high-resolution PNG images with optional transparent backgrounds.
+- [GANPaint Studio](https://ganpaint.io) - MIT-IBM research demo for adding or removing objects such as trees and doors in photos by editing GAN neurons.
+- [Pixel Snapper](https://www.spritefusion.com/pixel-snapper) - Snaps AI-generated pixel art to a clean pixel grid and a fixed color palette, in the browser or with a Rust CLI. `open source`
+- [Punch Needle Generator](https://www.punchneedle.co.il/en) - Generates punch needle embroidery patterns with color-coded yarn maps from text prompts or uploaded images.
+- [Scribble Diffusion](https://scribblediffusion.com) - Open-source demo from Replicate that turns a rough sketch and a text prompt into a finished image. `open source`
+- [This Person Does Not Exist](https://thispersondoesnotexist.com) - Displays a new photorealistic face of a non-existent person on each page load, generated with StyleGAN.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Video Generation & Editing
+
+<img src="assets/icons/video.svg" width="28" height="28" align="absmiddle" alt=""> *Generative video models, avatar presenters and AI-assisted editors.*
+
+**In this section:** [Video generators](#video-generators) · [Avatars & presenters](#avatars--presenters) · [Editing & repurposing](#editing--repurposing) · [Video utilities](#video-utilities)
+
+### Video generators
+
+Most of these models can also be used through an API on hosts such as fal and Replicate, listed under [Inference platforms & model hubs](#inference-platforms--model-hubs). To compare them, see the video leaderboards under [Benchmarks & leaderboards](#benchmarks--leaderboards).
+
+- [Animaker](https://www.animaker.com/ai-video-maker) - Browser-based animation and video maker with AI generation of scripts, voiceovers and animated scenes.
+- [Artlist AI](https://artlist.io/ai) - Generates images, video, music and voiceovers in one workspace, with a studio for keeping characters and scenes consistent across shots.
+- [Dreamina](https://dreamina.capcut.com) - ByteDance's creative app for generating video and images with its Seedance and Seedream models.
+- [Fliki](https://fliki.ai) - Turns scripts, blog posts and slides into narrated videos using AI voices and stock or generated media.
+- [Gemini Omni](https://gemini.google/overview/video-generation/) - Google's video generation and conversational video editing model, available in the Gemini app and Gemini API.
+- [Google Flow (Veo)](https://labs.google/fx/tools/flow) - Google's filmmaking tool built on its Veo video models, with scene building, extension and editing controls.
+- [Hailuo AI](https://hailuoai.video) - MiniMax's consumer video generator for text-to-video and image-to-video clips.
+- [HeyVid](https://heyvid.ai) - Generates videos and images from prompts in one web app.
+- [Higgsfield](https://higgsfield.ai) - Video creation platform that wraps many third-party video and image models with camera-motion and effects presets.
+- [invideo AI](https://invideo.io) - Generates edited videos with script, footage, voiceover and subtitles from a text prompt, with a browser editor for changes.
+- [Kling AI](https://klingai.com) - Kuaishou's text- and image-to-video generator with native audio and multi-shot generation.
+- [LTX](https://ltx.io) - Lightricks' open-weight audio-video generation models and the LTX Studio web app built on them.
+- [Luma Dream Machine](https://lumalabs.ai/dream-machine) - Luma AI's app for generating and modifying video and images with its Ray model family.
+- [Magic Hour](https://magichour.ai) - Browser-based platform for text-to-video, image-to-video, lip sync, face swap and video editing.
+- [MaxVideoAI](https://maxvideoai.com) - Hub for generating video through several third-party video models from one interface.
+- [Pika](https://pika.art) - Video generation platform for creating and editing short clips and effects from text, images and existing video.
+- [PixVerse](https://pixverse.ai) - Video generation app and model family for text- and image-to-video clips, with web, mobile and API access.
+- [Runway](https://runwayml.com) - Generative video platform with text- and image-to-video models and editing tools for filmmakers and creators.
+- [Seedance](https://seed.bytedance.com/en/models) - ByteDance's model line for generating video from text prompts and reference images.
+- [ShortsKit.ai](https://shortskit.ai) - Generates short-form vertical videos for social platforms.
+- [VideoGen](https://videogen.io) - Turns prompts, scripts and articles into edited videos with voiceover, subtitles and b-roll.
+- [Vidu](https://www.vidu.com) - ShengShu's video generator for text-, image- and reference-to-video clips with native audio, with an API.
+- [Wan](https://wan.video) - Alibaba's video generation model family; earlier versions were released as open weights.
+
+### Avatars & presenters
+
+- [D-ID](https://www.d-id.com) - Creates talking-avatar videos and interactive agents from a photo and a script or audio.
+- [Elai](https://elai.io) - Generates training and explainer videos with AI avatars and voices from text; part of Panopto.
+- [Hedra](https://www.hedra.com) - Generates expressive talking and singing character videos from an image and audio or text.
+- [HeyGen](https://www.heygen.com) - Generates videos with AI avatars and voices, including translation and lip-sync of existing footage.
+- [Synthesia](https://www.synthesia.io) - Creates presenter-led videos from scripts using AI avatars and voices in many languages, aimed at training and business communication.
+- [Tagshop AI](https://tagshop.ai) - Generates UGC-style video ads and talking-avatar videos from a script or product link.
+- [UGCFast](https://ugcfast.ai) - Generates user-generated-content-style video ads with AI actors in multiple languages.
+
+### Editing & repurposing
+
+- [CapCut](https://www.capcut.com) - Video editor for mobile, desktop and web with auto-captions, templates and built-in generative tools.
+- [Captions](https://www.captions.ai) - Mobile and web video app for talking-head content with auto-captions, editing and generated presenters.
+- [ClipSpeedAI](https://clipspeed.ai) - Finds highlight moments in long videos and exports them as short clips for streamers and creators.
+- [DaVinci Resolve](https://www.blackmagicdesign.com/products/davinciresolve/) - Professional video editing, color grading and audio suite with machine-learning masking, transcription and upscaling.
+- [Descript](https://www.descript.com) - Edits video and podcasts by editing the transcript, with transcription, filler-word removal and voice tools.
+- [FlexClip](https://www.flexclip.com) - Online video maker with templates plus AI text-to-video, script, subtitle and voiceover tools.
+- [Flixier](https://flixier.com) - Browser-based video editor with automatic subtitles, translation and enhancement tools.
+- [Kapwing](https://www.kapwing.com) - Browser-based collaborative video editor with AI subtitles, translation, clipping and generation features.
+- [Lumen5](https://lumen5.com) - Converts blog posts and other text into branded marketing videos with automated scene and media selection.
+- [OpenShorts](https://www.openshorts.app) - Clip generator that cuts long videos into vertical shorts with moment detection, face tracking, subtitles and dubbing. `open source` `self-hosted`
+- [OpusClip](https://www.opus.pro) - Cuts long videos into captioned short clips for social platforms.
+- [Orkas VideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) - Local-first CLI and MCP toolkit that lets coding agents compose, edit and generate videos from plan.json timelines. `open source` `self-hosted`
+- [Pictory](https://pictory.ai) - Turns scripts, articles and long recordings into short captioned videos using stock footage and AI voiceover.
+- [Promo.com](https://promo.com) - Online maker for marketing and social video ads using templates, stock footage and AI-assisted creation.
+- [RendrFX](https://www.rendrfx.com) - Template-based online video maker for small businesses.
+- [Repurpose.io](https://repurpose.io) - Automatically reformats and republishes videos, livestreams and podcasts across social platforms.
+- [Riverside](https://riverside.com) - Remote recording studio for podcasts and video with transcription, text-based editing and automatic clip creation.
+- [VEED](https://www.veed.io) - Online video editor with automatic subtitles, translation, avatars and screen recording.
+- [Videobolt](https://www.videobolt.net) - Template-based online maker for intros, music visualizers and promo videos.
+- [Vimeo Create](https://vimeo.com/create) - Vimeo's template-based video maker for social and marketing clips.
+- [Wave.video](https://wave.video) - Video marketing platform combining an online editor, live streaming, hosting and AI text-to-video tools.
+- [Wisecut](https://www.wisecutvideo.com) - Automatically cuts silences, adds subtitles and balances background music in talking-head videos.
+
+### Video utilities
+
+- [AVCLabs Video Enhancer AI](https://www.avclabs.com/video-enhancer-ai) - Desktop software that upscales, denoises and restores low-resolution video footage.
+- [Deep-Live-Cam](https://github.com/hacksider/Deep-Live-Cam) - Open-source tool for real-time face swapping on a webcam feed or video using a single reference image. `open source` `self-hosted`
+- [TubePrompter](https://tubeprompter.com) - Converts existing online videos into text prompts for video and image generators.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Audio, Music & Voice
+
+<img src="assets/icons/audio.svg" width="28" height="28" align="absmiddle" alt=""> *Music generation, speech synthesis, transcription and audio post-production.*
+
+**In this section:** [Music generation](#music-generation) · [Voice & text-to-speech](#voice--text-to-speech) · [Transcription & dictation](#transcription--dictation) · [Audio editing & mastering](#audio-editing--mastering)
+
+### Music generation
+
+- [AceTagGen](https://acetaggen.com) - Prompt builder for Suno that assembles style tags for mood, genre, instruments and effects within the length limit.
+- [AIVA](https://www.aiva.ai) - Composes instrumental music in many styles for soundtracks, games and videos, with editable output.
+- [Amadeus Code](https://www.amadeuscode.com) - Songwriting assistant app that generates melody and chord ideas for composers.
+- [Boomy](https://boomy.com) - Lets users create songs with generative models and release them to streaming platforms.
+- [Boppy](https://boppy.me) - Generates full songs with lyrics from a text description in any genre.
+- [Bronze](https://bronze.ai) - Audio format and toolset that lets artists release music as generative models that play differently on each listen.
+- [Dadabots](https://dadabots.com) - Research duo that trains neural networks on raw audio and runs nonstop generative music livestreams.
+- [Ecrett Music](https://ecrettmusic.com) - Generates royalty-free background music for videos by choosing scene, mood and genre.
+- [Endel](https://endel.io) - Generates personalized soundscapes for focus, relaxation and sleep that adapt to time of day and activity.
+- [Google Flow Music](https://flowmusic.app) - Google Labs music creation tool, formerly Riffusion and ProducerAI, that generates and edits songs through a chat-style interface.
+- [Google Magenta](https://magenta.tensorflow.org) - Google research project releasing open-source music and audio models, tools and plugins, including Magenta RealTime. `open source`
+- [HookGenius](https://hookgenius.app) - Generates lyrics, song structures and style prompts intended for use with Suno.
+- [Loudly](https://loudly.com) - Music platform that generates customizable royalty-free tracks from text or parameters for creators and developers.
+- [Lyria](https://deepmind.google/models/lyria/) - Google DeepMind's music generation models for creating tracks and clips from text prompts.
+- [Mubert](https://mubert.com) - Generates royalty-free background music streams and tracks for creators, apps and brands.
+- [NSynth Super](https://nsynthsuper.withgoogle.com) - Google's open-source hardware synthesizer experiment that blends instrument sounds using the NSynth neural network. `open source`
+- [Soundful](https://www.soundful.com) - Generates royalty-free tracks from genre templates for creators and producers, with stem downloads.
+- [Soundraw](https://soundraw.io) - Generates royalty-free music that creators can customize by mood, genre, length and instruments.
+- [Stable Audio](https://stableaudio.com) - Stability AI's music and sound-effect generation models, with open-weight variants and a hosted app.
+- [Suno](https://suno.com) - Generates complete songs with vocals, lyrics and instrumentation from text prompts.
+- [Udio](https://www.udio.com) - Generates songs with vocals and instrumentation from text prompts and lets users extend and remix tracks.
+- [WaveAI](https://www.wave-ai.net) - Maker of LyricStudio and MelodyStudio, songwriting assistants that suggest lyrics, melodies and chords.
+
+### Voice & text-to-speech
+
+- [Acapela Group](https://www.acapela-group.com) - Provides text-to-speech voices and personal voice banking for assistive, transport and embedded uses.
+- [Balabolka](https://www.cross-plus-a.com/balabolka.htm) - Windows text-to-speech program that reads documents aloud and saves audio files using installed system voices.
+- [Cartesia](https://cartesia.ai) - Low-latency text-to-speech and voice API for building real-time voice agents.
+- [CereProc](https://www.cereproc.com) - Develops text-to-speech voices with regional accents and custom voice creation for products and accessibility.
+- [ElevenLabs](https://elevenlabs.io) - Speech synthesis platform for text-to-speech, voice cloning, dubbing and conversational voice agents, with an API.
+- [Hume AI](https://www.hume.ai) - Expressive speech models and a speech-to-speech voice interface for building emotionally responsive voice apps.
+- [iSpeech](https://www.ispeech.org) - Text-to-speech and speech recognition APIs, SDKs and online tools for developers.
+- [Lokutor](https://lokutor.com) - Voice AI platform combining speech-to-text, LLM and text-to-speech for building voice agents, with REST and WebSocket APIs.
+- [LOVO AI](https://www.lovo.ai) - Voiceover generator with a large voice library, voice cloning and a built-in video editor called Genny.
+- [Modulate](https://modulate.ai) - Voice intelligence company whose ToxMod product detects toxic behavior in game and platform voice chat for moderators.
+- [Murf AI](https://murf.ai) - Text-to-speech studio with a library of voices for voiceovers, plus voice cloning, dubbing and an API.
+- [NaturalReader](https://www.naturalreaders.com) - Text-to-speech reader for documents, web pages and ebooks, with apps and a browser extension.
+- [ReadSpeaker](https://www.readspeaker.com) - Text-to-speech for websites, learning platforms and embedded devices, with custom voice development.
+- [Resemble AI](https://www.resemble.ai) - Voice cloning and speech synthesis platform with real-time voice conversion and deepfake audio detection.
+- [Speechify](https://www.speechify.com) - Reads documents, web pages and books aloud with natural-sounding voices across mobile, desktop and browser.
+- [Voice Dream](https://www.voicedream.com) - Mobile and Mac reading app that speaks documents, ebooks and web articles aloud with adjustable voices.
+- [WellSaid](https://wellsaidlabs.com) - Text-to-speech studio and API with licensed voice-actor voices for training, marketing and product audio.
+
+### Transcription & dictation
+
+- [AI Dictation](https://aidictation.com) - Voice-to-text app for macOS, Windows, iOS and Android with offline recognition on supported devices and optional cloud cleanup.
+- [Cue](https://heycue.io) - Desktop voice app for macOS and Windows with push-to-talk dictation and meeting transcription, polishing text with a local model.
+- [Deepgram](https://deepgram.com) - Speech-to-text, text-to-speech and voice-agent APIs for developers.
+- [EKHOS AI](https://ekhos.ai) - Transcribes audio and video files and live recordings, with a built-in proofreading editor.
+- [Nuance](https://www.nuance.com) - Microsoft-owned speech recognition company behind Dragon dictation and clinical documentation software.
+- [OpenQuack](https://github.com/larryxiao/openquack) - On-device voice dictation app for macOS that transcribes speech and pastes the text at the cursor.
+- [RambleFix](https://ramblefix.com) - Turns spoken voice notes into cleaned-up, structured written text and summaries.
+- [Rev.ai](https://www.rev.ai) - Speech-to-text API for transcribing recorded and streaming audio, from the Rev transcription service.
+- [Speak AI](https://speakai.co) - Transcribes audio and video, analyzes the transcripts and scores calls against custom rubrics.
+- [Superwhisper](https://superwhisper.com) - Mac dictation app that transcribes speech with local or cloud models and custom modes.
+- [Vocova](https://vocova.app) - Transcription service with speaker diarization, many supported languages and bilingual export.
+- [VoiceIn](https://dictanote.co/voicein/) - Chrome extension for dictating text by voice into any web text field.
+- [Whisper](https://github.com/openai/whisper) - Open-source speech recognition model for multilingual transcription and translation that runs locally. `open source` `self-hosted`
+- [Wispr Flow](https://wisprflow.ai) - System-wide voice dictation app that cleans up speech into formatted text in any application.
+
+### Audio editing & mastering
+
+- [Adobe Podcast](https://podcast.adobe.com) - Browser tools for recording and cleaning up spoken audio, including Enhance Speech for removing background noise and echo.
+- [AI Mastering](https://aimastering.com) - Automated online audio mastering service with an API and an open-source mastering algorithm.
+- [LALAL.AI](https://www.lalal.ai) - Separates vocals, instruments and noise from audio and video files.
+- [LANDR](https://www.landr.com) - Automated mastering service combined with distribution, plugins, samples and collaboration tools for musicians.
+- [Moises](https://moises.ai) - Practice app for musicians that separates stems, detects chords and changes pitch or tempo.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Writing & Content
+
+<img src="assets/icons/writing.svg" width="28" height="28" align="absmiddle" alt=""> *Writing assistants, marketing copy, translation and search visibility.*
+
+**In this section:** [Writing assistants](#writing-assistants) · [Marketing & social content](#marketing--social-content) · [Translation & localization](#translation--localization) · [SEO & AI visibility](#seo--ai-visibility)
+
+### Writing assistants
+
+- [Free Tegami Tools JP](https://free-tegami-tools.jp) - Japanese-language AI writing tools for ceremonial and business correspondence such as speeches, greetings and letters.
+- [Grammarly](https://www.grammarly.com) - Checks grammar, clarity and tone and offers rewriting suggestions across browsers, documents and email.
+- [Jenni AI](https://jenni.ai) - Writing assistant for academic work with autocomplete, source-based citations and reference formatting.
+- [LogicBalls](https://logicballs.com) - Collection of template-based AI writing tools for marketing, business and everyday content.
+- [Phrasly](https://phrasly.ai) - Rewrites AI-generated text to read more naturally and includes an AI-content detector.
+- [QuillBot](https://quillbot.com) - Paraphrasing, grammar checking and summarizing tools for students and writers.
+- [Scribens](https://www.scribens.com) - Grammar and spelling checker for English and French with browser and office integrations.
+- [TextCraft](https://github.com/suncloudsmoon/TextCraft) - Open-source Microsoft Word add-in that adds text generation, proofreading and rewriting inside the editor. `open source`
+- [unslop](https://github.com/MohamedAbdallah-14/unslop) - Command-line tool that strips common AI writing patterns from text while leaving code blocks and URLs unchanged. `open source`
+
+### Marketing & social content
+
+- [Copy.ai](https://www.copy.ai) - Go-to-market workflow platform for sales and marketing content, now part of Fullcast.
+- [Describely (by Copysmith)](https://describely.ai) - Generates and enriches e-commerce product descriptions, titles and metadata in bulk; successor to the Copysmith copywriting tool.
+- [Jasper](https://www.jasper.ai) - Marketing-focused AI platform for generating and managing on-brand copy and campaign content.
+- [Letterfork](https://letterfork.com) - Rewrites a newsletter into platform-specific social posts in the author's own writing voice.
+- [SocialBu](https://socialbu.com) - Social media management platform for scheduling, publishing, monitoring and automating posts across major networks.
+- [SocialStudio](https://www.socialstudio.ai) - Generates and schedules social media posts, images and flyers for businesses.
+- [Typeface](https://typeface.ai) - Enterprise platform that generates and personalizes on-brand marketing text, images and video across campaigns and channels.
+
+### Translation & localization
+
+- [DeepL](https://www.deepl.com) - Machine translation service for text and documents, with a writing assistant and a developer API.
+- [DeepTranslate](https://deeptranslate.ai) - Browser extension for bilingual web page translation, with tools for translating documents and video subtitles.
+- [LocalePack](https://localepack.app) - Translates locale files for browser extensions, Next.js, i18next and vue-i18n while preserving placeholders and structure.
+- [NitroTranslate](https://nitrotranslate.com) - Human translation service with an API that AI agents can order from and pay through the Machine Payments Protocol.
+- [Reverso](https://www.reverso.net) - Translation tool that shows words and phrases in context, with a browser extension and language-learning features.
+
+### SEO & AI visibility
+
+- [AgentReady](https://agentready.site) - Scores a website's readiness for AI agents and crawlers, checking llms.txt, schema markup, bot access and related signals.
+- [AI Visibility Monitor](https://github.com/WorkSmartAI-alt/ai-visibility-monitor) - Python toolkit that checks whether ChatGPT, Claude and Perplexity cite a given site, run locally with your own API keys. `open source` `self-hosted`
+- [AuditZap](https://auditzap.io) - Audits a website for SEO, performance and site-health issues and generates code-level fix instructions.
+- [GEOScore](https://geoscoreai.com) - Scans a website with technical checks for how well it can be read and cited by AI search engines.
+- [Keyword Surfer](https://chromewebstore.google.com/detail/keyword-surfer/bafijghppfhdpldihckdcadbcobikaca) - Chrome extension from Surfer that shows search volume, related keywords and on-page data in Google results.
+- [LLM Optimizer](https://llmopt.metavert.io) - Measures how ChatGPT, Claude, Gemini and Perplexity cite and recommend a brand, with scores and optimization suggestions.
+- [Parse](https://parse.gl) - Tracks how a brand, its competitors and cited sources appear in ChatGPT and Google AI Overviews answers.
+- [PromptEden](https://www.prompteden.com) - Monitors how AI assistants such as ChatGPT, Claude, Gemini and Perplexity describe a brand and which competitors they recommend.
+- [RankingRider](https://www.rankingrider.com) - Bulk-optimizes Shopify product titles, descriptions and metadata for search using CSV import and export.
+- [Serplux](https://serplux.com) - SEO platform with rank tracking, AI search visibility reports and task-specific AI agents for digital marketing.
+- [Waldium](https://waldium.com) - Blog platform that generates and publishes posts structured to be cited by AI assistants, with citation tracking.
+- [Writesonic](https://writesonic.com) - Content and SEO platform for drafting articles and tracking brand visibility in AI search results.
+
+[Back to contents](#contents) · [Suggest an addition to this category](#contributing)
+
+## Productivity & Collaboration
+
+<img src="assets/icons/productivity.svg" width="28" height="28" align="absmiddle" alt=""> *Meetings, notes, documents, presentations and everyday work tools.*
+
+**In this section:** [Meetings & notes](#meetings--notes) · [Presentations & documents](#presentations--documents) · [Tasks & knowledge](#tasks--knowledge) · [Email & communication](#email--communication) · [Browser extensions](#browser-extensions) · [Everyday utilities](#everyday-utilities)
+
+### Meetings & notes
+
+- [Convo](https://www.itsconvo.com) - Meeting assistant that listens live, suggests responses during calls and automates follow-up tasks.
+- [Fathom](https://fathom.video) - Meeting assistant that records, transcribes, highlights and summarizes calls.
+- [Fireflies.ai](https://fireflies.ai) - Meeting assistant that joins calls to record, transcribe and summarize them, with searchable transcripts.
+- [Granola](https://www.granola.ai) - Notepad that captures meeting audio on your device, without a bot joining, and expands your notes.
+- [Krisp](https://krisp.ai) - Removes background noise on calls and adds meeting transcription and notes without a bot.
+- [Otter.ai](https://otter.ai) - Meeting assistant that records, transcribes and summarizes conversations in real time.
+- [tl;dv](https://tldv.io) - Records and transcribes meetings in many languages and produces summaries for sales and product teams.
+
+### Presentations & documents
+
+- [AnySlide](https://anyslide.app) - Generates slide decks as editable HTML slides or fully rendered images, with support for Chinese, Japanese and Korean text.
+- [Beautiful.ai](https://www.beautiful.ai) - Presentation software that applies design rules automatically and generates slide drafts from prompts.
+- [Gamma](https://gamma.app) - Generates presentations, documents and simple websites from a prompt or outline.
+- [Instafill.ai](https://instafill.ai) - Tool that fills out PDF forms automatically from information you provide or upload.
+- [Microsoft 365 Copilot](https://www.microsoft.com/en-us/microsoft-365-copilot) - Copilot for work accounts, grounded in an organization's Microsoft 365 content and built into Word, Excel, Outlook and Teams.
+- [Plus AI](https://plusai.com) - Add-on that generates and edits presentations inside Google Slides and PowerPoint.
+
+### Tasks & knowledge
+
+- [MindMap AI](https://mindmapai.app) - Turns text, documents and research into structured mind maps for planning and organizing ideas.
+- [monday.com](https://monday.com) - Work management platform for planning and tracking projects, with built-in AI features for automation and summaries.
+- [Notion AI](https://www.notion.com/product/ai) - Assistant built into Notion for writing, summarizing, searching and answering questions across a workspace.
+- [Remio](https://remio.ai) - Local-first knowledge base that indexes files, notes, web pages, recordings and messages for semantic search and AI answers.
+- [Scribe](https://scribe.com) - Records on-screen workflows and turns them into step-by-step guides, SOPs and training documents.
+- [Taskade](https://www.taskade.com) - Collaborative workspace for tasks, notes and mind maps with built-in AI agents and workflow automations.
+- [Todoist](https://todoist.com) - Task manager with an optional AI assistant for breaking down, rewording and capturing tasks.
+- [UnSoloMind](https://unsolomind.com) - Assistant that answers questions from your own knowledge base.
+
+### Email & communication
+
+- [Ano.chat](https://ano.chat) - Team chat app that runs Claude Code sessions inside channels and threads with shared context.
+- [Superhuman Mail](https://superhuman.com) - Keyboard-driven email client with drafting, summarizing and triage assistance.
+
+### Browser extensions
+
+- [MemoryPlugin](https://www.memoryplugin.com) - Shares long-term memory across ChatGPT, Claude, Gemini and other AI tools through a browser extension and MCP server.
+
+### Everyday utilities
+
+- [CustomPod](https://custompod.io) - Creates a personalized daily audio briefing

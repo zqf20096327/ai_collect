@@ -26,7 +26,7 @@
 | **Linux x86_64** | [Download `rushdrop-linux-x86_64-portable.tar.gz`](https://github.com/northwaterzuma/RushDrop/releases/latest) | Self-contained bundle with static LGPL FFmpeg, Deno & yt-dlp |
 | **macOS ARM64** | [Download `rushdrop-macos-arm64-portable.tar.gz`](https://github.com/northwaterzuma/RushDrop/releases/latest) | Apple Silicon native bundle with static FFmpeg, Deno & yt-dlp |
 
-> **Windows 11 Smart App Control (SAC) notice**: Open-source release binaries are currently unsigned while SignPath OSS signing review is pending. You can inspect all SHA-256 digests in `SHA256SUMS.txt` on the Releases page or build from source.
+> **Windows 11 Smart App Control (SAC) notice**: Open-source release binaries are currently unsigned. You can inspect all SHA-256 digests in `SHA256SUMS.txt` on the Releases page or build from source.
 
 ## Package Managers
 
@@ -114,10 +114,7 @@ RushDrop is free software: you can redistribute it and/or modify it under the te
 
 ## Code signing policy
 
-Windows release binaries are built from this repository's source by GitHub Actions (`.github/workflows/release.yml`) and are code-signed through SignPath.
+Windows release binaries are built from this repository's source by GitHub Actions (`.github/workflows/release.yml`) and are currently **unsigned**. Verify downloads against `SHA256SUMS.txt` on the Releases page, or build from source.
 
-Free code signing provided by SignPath.io, certificate by SignPath Foundation.
-
-- Only binaries built from this repository's own source code in GitHub Actions are submitted for signing.
-- Every release signing request is manually approved by the project maintainer (northwaterzuma) before signing.
-- Team members use multi-factor authentication on GitHub and SignPath.
+- Only binaries built from this repository's own source code in GitHub Actions are published as releases.
+- The maintainer (northwaterzuma) uses multi-factor authentication on GitHub.

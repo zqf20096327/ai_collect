@@ -601,7 +601,7 @@ bun run --cwd packages/server reindex
 ### Running Test Verification Scripts
 A suite of validation scripts is available to test core features and regressions:
 
-* **Duplicate Check Test**: Validates vector distance scoring logic and thresholds for entries and code snippets.
+* **Duplicate Check Test**: Validates dynamic-type embedding similarity against the 92% threshold. Prints `SKIPPED (missing env: GEMINI_API_KEY)` and exits `0` when the key is missing; exits `1` if the assertion fails when set.
   ```bash
   bun run --cwd packages/server test:duplicate
   ```
@@ -645,20 +645,38 @@ A suite of validation scripts is available to test core features and regressions
   ```bash
   bun run --cwd packages/server src/scripts/test-phase1-e2e.ts
   ```
-* **Phase 2 Cross-Encoder Reranker Test (V3)**: Verifies local CPU ONNX runtime execution of the sequence classifier (`bge-reranker-base`) on test documents and sorting logic.
+* **Phase 2 Cross-Encoder Reranker Test (V3)**: Verifies local CPU ONNX runtime execution of the sequence classifier (`bge-reranker-base`). Prints `SKIPPED reranker assertion (RERANKER_ENABLED not true)` and exits `0` unless `RERANKER_ENABLED=true`; exits `1` if the top-ranked document does not match when enabled.
   ```bash
   bun run --cwd packages/server src/scripts/test-phase2-e2e.ts
   ```
-* **Phase 3 Concept Graph Connection Test (V3)**: Verifies directed relationship edge extraction via Gemini and insertion into the database.
+* **Phase 3 Concept Graph Connection Test (V3)**: Verifies directed relationship edge extraction via Gemini and insertion into the database. Link extraction output is logged as `INFORMATIONAL (LLM output is non-deterministic)`.
   ```bash
   bun run --cwd packages/server src/scripts/test-phase3-e2e.ts
   ```
 
+### Code quality gates
+CI runs four offline checks on every push and pull request in [.github/workflows/test.yml](.github/workflows/test.yml). Run the same checks locally:
+```bash
+bun run typecheck
+bun --cwd packages/client build
+bun test packages/server packages/client/src/lib scripts/check-slop.test.ts
+bun run check:slop
+```
+`check:slop` scans server runtime files and `packages/client/src` (excluding tests and `src/scripts`) for `console.log`/`debug`/`info` outside `logger.ts`, explicit `any`, unexplained `@ts-ignore`/`@ts-expect-error`, `TODO`/`FIXME`, and commented-out code statements. Lines ending with `// allow: <reason>` are permitted and counted in the summary.
+
 ### Continuous Integration
-Automated verification runs on every push and pull request via GitHub Actions ([.github/workflows/test.yml](.github/workflows/test.yml)):
-* **Workspace Typecheck**: Validates TypeScript compilation across client and server packages (`bun run typecheck`).
-* **Unit and Regression Test Suite**: Executes `test:duplicate`, `test:failover`, `test:attachments`, `test:health`, `test:clipper`, `test:rls`, `test:ingestion`, and `test:chat`.
-* **CI Environment Limitations**: Offline unit tests (`test:attachments`, `test:health`, `test:clipper`) always run in GitHub Actions. Tests that require API keys or a live Supabase database (`test:duplicate`, `test:failover`, `test:rls`, `test:ingestion`, `test:chat`) automatically skip when secrets or database connectivity are absent in the GitHub runner environment.
+Automated verification runs on every push and pull request via a single GitHub Actions workflow ([.github/workflows/test.yml](.github/workflows/test.yml)):
+* **Always runs (no secrets required)** — `Typecheck, Build, and Offline Tests`:
+  * `bun install --frozen-lockfile`
+  * `bun run typecheck`
+  * `bun --cwd packages/client build`
+  * `bun test packages/server packages/client/src/lib scripts/check-slop.test.ts` (offline unit tests covering server helpers, validation, security, pure client helpers, and the slop guard)
+  * `bun run check:slop` (static slop guard)
+  * `bun run --cwd packages/server test:failover` (offline Groq-to-Gemini failover smoke test)
+* **Skipped without secrets** — `Integration Tests (requires secrets)`:
+  * Runs only when `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `GEMINI_API_KEY` repository secrets are configured (`GROQ_API_KEY` is optional).
+  * Executes `test:duplicate`, `test:rls`, `test:ingestion`, and `test:chat` against the live Supabase project and Gemini API.
+  * When secrets are absent, this job is skipped by GitHub Actions; running any of these scripts locally without the required env vars prints `SKIPPED (missing env: ...)` and exits `0`, whereas assertion failures or runtime errors when env vars are set exit `1`.
 
 ### Deploying the Chrome Extension
 1. Open Google Chrome and go to `chrome://extensions/`.

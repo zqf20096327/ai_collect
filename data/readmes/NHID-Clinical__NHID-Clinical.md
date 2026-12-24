@@ -1,5 +1,15 @@
 # NHID-Clinical
 
+## Published research
+
+**Disclosure Before Data** is the NHID-Clinical research preprint, published December 24, 2026 (Version 3.0).
+
+- **DOI:** [10.5281/zenodo.25588943](https://doi.org/10.5281/zenodo.25588943)
+- **Citation:** Baynard, B. N. (2026). *Disclosure Before Data* (Version 3.0). Zenodo.
+- **Formats:** PDF and DOCX are available from the [Zenodo record](https://doi.org/10.5281/zenodo.25588943).
+
+The preprint presents the research framework, control concepts, design rationale, synthetic evaluation materials and reproducibility documentation. It is a research-stage proposal and reference implementation, not a formally accredited standard, certification, production deployment or independent validation.
+
 **What it is:** an independent research project and open reference implementation for AI agents that call healthcare payers, built around one decision a payer makes on every AI call: may this agent receive this patient's information? It checks that the agent disclosed it is an AI before asking for protected data and, when the provider has issued a signed delegation, who authorized it and for what. It records which patient's record was asked for, refused calls included.\
 **What it is not:** not a standard, not certified, and not deployed or adopted by any payer or provider. Mapped to NIST AI RMF and ISO/IEC 42001, not certified against them.\
 **Stage: Research.** A Tier 0 shadow pilot is available. All figures are self-measured; none has been independently validated.
@@ -271,7 +281,7 @@ Code contributions: [CONTRIBUTING](.github/CONTRIBUTING.md) · [Discussions](htt
 
 **Brianna Baynard**, Independent AI Governance Researcher · IAPP AIGP · CompTIA SecAI+ · CSA TAISE · ISC² CC · B.S. Cybersecurity, WGU (in progress). Background in healthcare payer operations, identity-verification workflows and regulated-data environments; NHID-Clinical grew out of the impersonation-latency problem seen firsthand on live eligibility, claims and prior-authorization lines. Maintained as an open reference implementation for technical review; criticism is welcome.
 
-[LinkedIn](https://www.linkedin.com/in/brianna-baynard) · [X @baynardmalone](https://x.com/baynardmalone) · [X @NHIDClinical](https://x.com/NHIDClinical) · [NIST public comment](https://www.regulations.gov/comment/NIST-2025-0035-0026)
+[Personal profile](https://thankcheeses.github.io/briannabaynard/) · [LinkedIn](https://www.linkedin.com/in/brianna-baynard) · [X @baynardmalone](https://x.com/baynardmalone) · [X @NHIDClinical](https://x.com/NHIDClinical) · [NIST public comment](https://www.regulations.gov/comment/NIST-2025-0035-0026)
 
 **Correction (November 2026):** the NIST public comment NIST-2025-0035-0026 (January 2026) calls NHID-Clinical "an open-source governance standard". That was wrong. NHID-Clinical is an independent research project and open framework, not a standard. The comment is a public record and cannot be edited.
 

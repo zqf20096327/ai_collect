@@ -16,9 +16,8 @@
   <a href="https://github.com/rajveer43/VeloxQuant-MLX/actions/workflows/release.yml"><img src="https://img.shields.io/github/actions/workflow/status/rajveer43/VeloxQuant-MLX/release.yml?branch=master&style=flat-square&label=build&logo=github" alt="Release build status"/></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-0078d4?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+"/>
   <img src="https://img.shields.io/badge/platform-Apple%20Silicon-0078d4?style=flat-square&logo=apple&logoColor=white" alt="Apple Silicon"/>
-  <!-- The tests and changelog badges are rewritten on every release by
-       scripts/sync_release_badges.py. Keep their literal badge URL patterns. -->
-  <img src="https://img.shields.io/badge/tests-6077%20passing-22c55e?style=flat-square" alt="Tests"/>
+  <!-- The changelog badge is rewritten on every release by scripts/sync_release_badges.py. -->
+  <a href="https://github.com/rajveer43/VeloxQuant-MLX/actions/workflows/mlx-tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/rajveer43/VeloxQuant-MLX/mlx-tests.yml?branch=master&style=flat-square&label=MLX%20tests&logo=github" alt="MLX tests status"/></a>
   <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/changelog-0.97.0-64748b?style=flat-square" alt="Changelog"/></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square" alt="MIT License"/></a>
   <a href="https://doi.org/10.5281/zenodo.20647294"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.20647294-1f6feb?style=flat-square" alt="DOI"/></a>
@@ -71,7 +70,9 @@ These are representative measurements, not universal guarantees. Read each cavea
 | Qwen2.5-7B VecInfer throughput | **21.5 vs. 21.0 tok/s** | VecInfer-1bit vs. fp16 in one 200-token-prompt run; other models can lose throughput. |
 | Models validated | **12** | The cross-model throughput table below reports 6 representative models from a 10-model study. |
 
-The full metric table—including RaBitQ, CommVQ, KIVI, and SpectralQuant—plus measurement methodology is in [`BENCHMARK_RESULTS.md`](BENCHMARK_RESULTS.md).
+See the [historical benchmark report](BENCHMARK_RESULTS.md) and the
+[ten-model VecInfer study](figures/vecinfer/_summary/SUMMARY.md) for
+measurement details and limitations.
 
 ## Demo
 
@@ -104,8 +105,7 @@ from veloxquant_mlx import KVCacheBuilder, KVCacheConfig
 model, tokenizer = mlx_lm.load("mlx-community/Mistral-7B-Instruct-v0.3-4bit")
 
 config = KVCacheConfig(method="turboquant_rvq", bit_width_inlier=1, seed=42)
-caches = KVCacheBuilder.for_model(model, config)
-model.make_cache = lambda *_a, **_k: caches
+model.make_cache = lambda *_a, **_k: KVCacheBuilder.for_model(model, config)
 
 response = mlx_lm.generate(
     model,
@@ -257,7 +257,9 @@ The following table is a representative subset of the v0.5.0 10-model VecInfer-v
 - **VecInfer-1bit** provides a higher key-cache compression ratio. It performed well on some strong-GQA models, including Qwen2.5, but throughput degraded substantially on others.
 - The 16× and 7.5× figures describe **key-cache ratios**; values remain fp16. They should not be read as equivalent whole-cache or resident-RAM reductions.
 
-All ten models, additional ratios, historical snapshots, and methodology are documented in [`BENCHMARK_RESULTS.md`](BENCHMARK_RESULTS.md).
+The [ten-model study](figures/vecinfer/_summary/SUMMARY.md) includes the full
+comparison and [raw results](figures/vecinfer/_summary/results_all.json).
+See [`BENCHMARK_RESULTS.md`](BENCHMARK_RESULTS.md) for historical snapshots.
 
 **Benchmark methodology:** throughput figures are end-to-end `mlx_lm.generate` measurements. Throughput can vary between processes on the same machine, so cross-method speed comparisons should use same-process interleaved runs. Quality is evaluated using paired negative log-likelihood (NLL) against fp16, not perplexity alone.
 
@@ -381,7 +383,11 @@ Additional project records:
 | Research provenance | [`CITATIONS.md`](CITATIONS.md) — paper references and documented deviations for the methods. |
 | Release process | Weekly and automated via `python-semantic-release`; every release is gated on the full test suite. See [release guidelines](CONTRIBUTING.md#releases) and [`CHANGELOG.md`](CHANGELOG.md). |
 
-**Maintainership:** The project is maintained by [rajveer43](https://github.com/rajveer43) with one other active contributor. This is a relevant key-person risk for production evaluations; the governance document explains how co-maintainers are added.
+**Maintainership:** The project currently has one active contributor, [rajveer43](https://github.com/rajveer43), who is also the maintainer. This creates a key-person risk for production evaluations. The [governance document](GOVERNANCE.md) explains how contributors can participate and how co-maintainers may be added.
+
+For first contributions, see the [contribution guide](CONTRIBUTING.md).
+The [mentoring notes](docs/MENTORING.md) and [GSoC 2027 ideas draft](docs/GSOC_2027_IDEAS.md)
+describe the project's current mentoring capacity and proposed projects.
 
 Linting, the non-Metal unit suite, and the full MLX/Metal suite run on CI for every PR and push to `master`. The release workflow runs the full suite again as its release gate. Metal tests use a GitHub-hosted macOS runner with a paravirtual Metal device to check correctness, not performance. Performance measurements come from real hardware.
 

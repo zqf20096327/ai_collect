@@ -113,7 +113,8 @@ keep working through all of 2.x.
 
 | Area | Examples |
 |---|---|
-| Server building | Plan and execute a full server build from a brief: roles, categories, channels, permissions. Edit an existing server the same way: export it, change the blueprint, and apply exactly the reviewed changes. Undo recorded structural changes. Save, diff, and rebuild layouts as blueprints, or start from a Discord server template link. |
+| Server building | Plan and execute a full server build from a brief: roles, categories, channels, permissions. Edit an existing server the same way: export it, change the blueprint, and apply exactly the reviewed changes. Undo what was changed. Save, diff, and rebuild layouts as blueprints, or start from a Discord server template link. |
+| Backups | Save how a whole server is set up, when you ask or every day, see what changed since, and put it back after a raid, a bad bot, or a mistake: roles, channels, permissions, emoji, settings, and more. |
 | Messaging | Send, edit, pin, forward, react, polls, scheduled messages, DMs, webhooks, embeds with fields and pictures, files from links, and rich Components V2 layouts for rules and welcome panels. |
 | Reading | Catch up on everything since you were last here in one call, channel history, full-text message search, the images in a message for the AI to look at, members, roles, permissions, audit log. |
 | Moderation | Timeouts, kicks, bans, bulk actions, and prune, all preview first, plus raid lockdown to pause invites and DMs. A bulk delete removes exactly the messages its preview showed, even while a raid keeps posting. |
@@ -198,8 +199,15 @@ on its tool permission settings, Desktop can also ask you before it runs a
 tool. That prompt is a check the AI cannot answer either, so leaving the
 delete, ban, kick, and undo tools on ask keeps a person in the loop.
 
+Mistakes can be taken back. Changes made here to channels, roles,
+permissions, emoji, and settings are recorded, and "undo that" reverses
+them. For damage done by anyone or anything else there are backups: a
+restore shows everything it would put back before it starts, leaves what
+was made since alone unless you say otherwise, and can be undone too. What
+nobody can bring back are a deleted channel's messages.
+
 Two settings limit what an install can do. `DISCORD_MCP_READ_ONLY=true`
-loads only the 60 tools that change nothing, for an assistant that just
+loads only the 62 tools that change nothing, for an assistant that just
 reads and reports. `DISCORD_MCP_ALLOWED_SERVERS` lists the servers it may
 act in, and refuses every other one, whether a call names it by name, ID or
 message link. If either value can't be read, the server won't start, so a
@@ -273,20 +281,21 @@ are configured in a `bots.json` in the same directory; see
 |---|---|
 | `DISCORD_TOKEN` | The bot token. Required for anything real; the server boots without it and the diagnostics explain what to fix. |
 | `DISCORD_MCP_GUILD` | Optional default server ID so tools can omit the guild parameter. Unset, a bot in one server uses that one, and with several the tool asks which. |
-| `DISCORD_MCP_TOOLS` | Which tool groups to load. Unset loads all 167. See [Toolsets](docs/toolsets.md). |
-| `DISCORD_MCP_READ_ONLY` | Off by default. `true` loads only the 60 tools that change nothing, and scheduled messages wait for an install that may send them. |
+| `DISCORD_MCP_TOOLS` | Which tool groups to load. Unset loads all 173. See [Toolsets](docs/toolsets.md). |
+| `DISCORD_MCP_READ_ONLY` | Off by default. `true` loads only the 62 tools that change nothing, and scheduled messages wait for an install that may send them. |
 | `DISCORD_MCP_ALLOWED_SERVERS` | Optional. Server IDs, separated by commas, that the tools may act in; every other server is refused. A default server, if set, must be one of them. |
 | `DISCORD_MCP_TELEMETRY` | Default on for an installed copy: the anonymous daily usage report described in [Privacy](docs/privacy.md). `off` turns it off, and so does `DO_NOT_TRACK=1`. |
 | `DISCORD_MCP_TELEMETRY_URL` | Optional. Where usage reports are sent, for a receiver you run yourself. Must start with `http://` or `https://`; anything else is ignored. |
 | `DISCORD_MCP_SAFE_MODE` | Default on. Destructive tools preview first and require a confirm token; set to `false` (or `off`, `0`, `no`) only for trusted automation. Any other value keeps it on. |
 | `DISCORD_MCP_CONFIRM` | How destructive actions are confirmed. `auto` (default): in a dialog when the app can show one, by the preview token otherwise. `token`: always by the token, for setups with nobody to answer a dialog (Claude Code run with `-p` closes every dialog unanswered). `dialog`: only in a dialog; apps that cannot show one are refused. |
 | `DISCORD_MCP_UPDATE_CHECK` | Default on for an installed copy and the Claude Desktop bundle: once a day it asks the npm registry for the latest version, and your AI is asked to mention a newer one, at most once a day; `run_setup_check` says so too. Set `false` to never ask. A source checkout and the Docker image never ask. |
+| `DISCORD_MCP_AUTO_BACKUPS` | Default on: a backup of the server is saved just before a restore and before a build that deletes something or changes many things, and daily where `set_backup_schedule` turned that on. `off` makes none by itself. |
 | `DISCORD_MCP_STRICT_PARAMS` | Default on: a tool that changes something refuses a parameter it does not have, or a key inside one, and a read-only tool says which it ignored. Set `false` only for a host that adds keys of its own to every call and is refused for it. |
 | `DISCORD_MCP_ALLOW_PRIVATE_URLS` | Off by default: files, emoji, stickers, sounds, and avatars are fetched only from public addresses, never from this machine or its private network. Set `true` only if you serve your own files from a private address. |
 | `DISCORD_MCP_FILES_DIR` | Optional. A folder whose images and sounds can be uploaded by file name: emoji, stickers, and soundboard sounds, role icons, the server icon and banner, and the bot's avatar and banner (the `_file` parameters). Off unless set; nothing else on this machine is read, a name that points outside the folder is refused, and a file counts only if its first bytes show an image or a sound. Message attachments still take links only. |
 | `DISCORD_MCP_GATEWAY` | Default on when a token is set: the bot shows as online and real time event subscriptions work. Set to `off` for REST only operation. |
 | `DISCORD_MCP_HOME` | Optional. One directory to hold `.env`, `bots.json`, and saved data. When set, it is the only place the token is read from. Defaults to the package root for a source checkout, `.orygn/discord-mcp` in your user folder for an installed copy. |
-| `DISCORD_MCP_DATA_DIR` | Where saved blueprints and scheduled messages live. Default: a `.discord-mcp` folder inside `DISCORD_MCP_HOME` when that is set; otherwise `.discord-mcp` next to `package.json` for a source checkout, `.orygn/discord-mcp` in your user folder for an installed copy. |
+| `DISCORD_MCP_DATA_DIR` | Where backups, saved blueprints, and scheduled messages live. Default: a `.discord-mcp` folder inside `DISCORD_MCP_HOME` when that is set; otherwise `.discord-mcp` next to `package.json` for a source checkout, `.orygn/discord-mcp` in your user folder for an installed copy. |
 | `DISCORD_MCP_PORT` | HTTP port, default 3414. |
 | `DISCORD_MCP_HTTP_HOST` | HTTP bind address, default `127.0.0.1`. |
 | `DISCORD_MCP_HTTP_TOKEN` | Bearer token for HTTP mode. Required to bind beyond localhost. |
@@ -361,7 +370,7 @@ nothing about your servers. `DISCORD_MCP_UPDATE_CHECK=false` turns it off.
 | [Troubleshooting](docs/troubleshooting.md) | Common problems and their fixes. |
 | [Security whitepaper](docs/security-whitepaper.md) | Plain language: what discord-mcp can and cannot touch, for whoever decides whether to install it. |
 | [SECURITY.md](SECURITY.md) | The engineering level threat model and audit findings. |
-| [Tool catalog](docs/tool-catalog.md) | The full contract of all 167 tools. |
+| [Tool catalog](docs/tool-catalog.md) | The full contract of all 173 tools. |
 
 The docs are written to be read by AI assistants too: paste a page at
 your AI and have it walk you through.

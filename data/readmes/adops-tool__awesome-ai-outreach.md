@@ -62,9 +62,9 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 
 ![web](image/alg_I.png) [F5Bot](https://f5bot.com) - Keyword alerts for Reddit for brand and product mentions.
 
-![web](image/alg_I.png) [GummySearch](https://gummysearch.com) - Reddit audience research tool for finding communities and conversations.
+![web](image/alg_I.png) [GummySearch](https://gummysearch.com) - Market research tool for finding competitors, distribution channels, and customer feedback (GummySearch 2.0).
 
-![web](image/alg_I.png) [Keyhole](https://keyhole.co) - Real-time keyword, hashtag, and sentiment tracking across social platforms.
+![web](image/alg_I.png) [Keyhole](https://keyhole.co) - Social listening and analytics integrated with Muck Rack for keywords, hashtags, and sentiment.
 
 ![web](image/alg_I.png) [Lead Scorer MCP](https://lead-scorer.com/mcp-server) - Monitors posts and comments on LinkedIn, X, and Reddit, drafts replies, and schedules approved LinkedIn posts.
 
@@ -73,6 +73,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ![web](image/alg_I.png) [Mention](https://mention.com) - Real-time monitoring of brand mentions across web, news, and social media.
 
 ![github](image/alg_R.png) [PRAW](https://github.com/praw-dev/praw) - Python Reddit API Wrapper for building Reddit monitoring and automation workflows.
+
+![web](image/alg_I.png) [RedCopilot](https://redcopilot.certifiedkarma.com/) - AI chat and hosted MCP server over recent Reddit data that shows what a niche is discussing, trending posts per subreddit, and threads matching a keyword.
 
 ![web](image/alg_I.png) [Revenue Scout](https://revenuescout.ai/product/lead-discovery) - Finds public social media conversations about products or services a business offers and drafts replies for review.
 
@@ -84,6 +86,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ![web](image/alg_I.png) [Advanced Web Ranking](https://www.advancedwebranking.com) - Rank tracking suite with AI Overview and LLM visibility monitoring.
 
 ![web](image/alg_I.png) [Ahrefs](https://ahrefs.com) - SEO toolset with Brand Radar for tracking brand mentions in AI-generated search answers.
+
+![web](image/alg_I.png) [AI Overview Scraper (Apify)](https://apify.com/johnvc/Google-AI-Overview-API) - Unofficial scraper that returns the Google AI Overview answer for a query with its cited sources as JSON, for checking which pages and brands get cited.
 
 ![web](image/alg_I.png) [Otterly AI](https://otterly.ai) - Monitors brand visibility and citations in ChatGPT, Perplexity, and Google AI Overviews.
 
@@ -100,13 +104,11 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ## Website Visitor Identification
 *Tools that identify the anonymous companies and people browsing your site to capture high-intent leads.*
 
-![web](image/alg_I.png) [Clearbit](https://clearbit.com) - B2B data platform that reveals and enriches anonymous website visitor profiles.
+![web](image/alg_I.png) [Clearbit](https://clearbit.com) - Clearbit by HubSpot for B2B data enrichment, buyer intent, and website visitor identification.
 
 ![web](image/alg_I.png) [Factors.ai](https://factors.ai) - Identifies website visitors and combines the data with B2B attribution analytics.
 
 ![web](image/alg_I.png) [Lead Forensics](https://www.leadforensics.com) - Identifies anonymous companies visiting a site through reverse IP lookup.
-
-![web](image/alg_I.png) [Leadfeeder](https://www.dealfront.com/leadfeeder) - Identifies anonymous company traffic and scores leads based on on-site engagement.
 
 ![web](image/alg_I.png) [RB2B](https://www.rb2b.com) - Identifies website visitors as verified LinkedIn profiles and pushes them to Slack or CRM in real time.
 
@@ -114,7 +116,7 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 
 ![web](image/alg_I.png) [Visitor Queue](https://visitorqueue.com) - Reverse IP visitor identification with firmographic data, intent scoring, and CRM sync.
 
-![web](image/alg_I.png) [Warmly](https://warmly.ai) - Website visitor identification with live chat and automated outreach workflows.
+![web](image/alg_I.png) [Warmly](https://warmly.ai) - Autonomous revenue agents for B2B GTM: visitor identification, AI chat, lead routing, and outbound orchestration.
 
 ## Contact & Company Data
 *B2B databases and enrichment tools that turn a company name or profile into verified contact data.*
@@ -146,8 +148,6 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ![web](image/alg_I.png) [Unlimited Email Finder](https://unlimitedemailfinder.com) - Finds work email addresses from a name and a company domain, by API, bulk CSV upload or MCP.
 
 ![web](image/alg_I.png) [UpLead](https://www.uplead.com) - B2B contact database with built-in email verification and intent filters.
-
-![web](image/alg_I.png) [Vibe Prospecting](https://www.vibeprospecting.ai/) - Finds and enriches companies and decision-makers using natural-language prompts.
 
 ![web](image/alg_I.png) [Voila Norbert](https://www.voilanorbert.com) - Email finder that looks up addresses from names and company domains.
 
@@ -214,6 +214,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ![web](image/alg_I.png) [Amplemarket](https://www.amplemarket.com) - AI sales platform combining lead discovery, buying signals, and multichannel sequences.
 
 ![web](image/alg_I.png) [Artisan](https://artisan.co) - AI B2B SDR platform (Ava) that consolidates lead data, personalized email writing, and automated booking.
+
+![web](image/alg_I.png) [Autotouch AI](https://www.autotouch.ai) - AI-first B2B sales engagement platform with Research Tables, 5-provider verified email and mobile enrichment, multichannel sequences (email, LinkedIn, 6-line AI parallel dialer) with human-in-the-loop approval before outreach goes out, 2-way Attio & HubSpot sync, and Connected Apps MCP.
 
 ![web](image/alg_I.png) [MimikFlow](https://mimikflow.com) - AI SDR for LinkedIn that finds prospects from buying signals, sends connection requests and follow-ups, handles replies and objections, and books meetings.
 
@@ -302,8 +304,6 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ## AI Voice Agents
 *AI agents that can speak to prospects or handle inbound calls, and platforms for building custom voice assistants.*
 
-![web](image/alg_I.png) [Air.ai](https://www.air.ai) - Autonomous AI call agents that qualify prospects and book meetings end to end.
-
 ![web](image/alg_I.png) [Bland AI](https://bland.ai) - Realistic AI phone calling agents that can handle complex conversations.
 
 ![web](image/alg_I.png) [Retell AI](https://www.retellai.com) - Low-latency platform for building custom AI phone agents.
@@ -346,9 +346,9 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 
 ![web](image/alg_I.png) [Taplio](https://taplio.com) - AI content generation for building a personal brand and generating inbound leads on LinkedIn.
 
-![web](image/alg_I.png) [Warmer.ai](https://warmer.ai) - AI that writes unique email intro lines based on a prospect's website.
+![web](image/alg_I.png) [Warmer.ai](https://warmer.ai) - AI-powered B2B lead enrichment and personalized outreach messages based on prospect and company data.
 
-![web](image/alg_I.png) [Writesonic](https://writesonic.com) - AI writing platform for marketing copy, ads, and SEO content.
+![web](image/alg_I.png) [Writesonic](https://writesonic.com) - AI search visibility and content platform for tracking and improving brand visibility in AI answers (GEO/AEO).
 
 ## Workflow Automation & AI Agents
 *Tools for automating workflows and building AI agents that research, enrich, and run outreach tasks.*

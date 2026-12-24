@@ -1,6 +1,6 @@
 # LLM.🔥
 
-This is my port of Andrej Karpathy's [llm.c](https://github.com/karpathy/llm.c), extending the GPU kernels of @dorjeduck's [llm.🔥](https://github.com/dorjeduck/llm.mojo) in honor of [Mojo's](https://mojolang.org) v1.0.0 release (this project now tracks 1.2.0 stable with MAX 26.7, off the `max` channel rather than `max-nightly`). The headline results:
+This is my port of Andrej Karpathy's [llm.c](https://github.com/karpathy/llm.c), extending the GPU kernels of @dorjeduck's [llm.🔥](https://github.com/dorjeduck/llm.mojo) in honor of [Mojo's](https://mojolang.org) v1.0.0 release (this project now tracks 1.3.0 stable with MAX 26.8, off the `max` channel rather than `max-nightly`). The headline results:
 
 - On an NVIDIA GB10, it matches or beats llm.c's CUDA path at both training precisions (bf16 parity, fp32 ~7% faster with TF32).
 - On an Apple M4 Max, it runs 1.71× faster than PyTorch MPS bf16, though Apple's own MLX is faster still (see [Benchmarks](#benchmarks)).
@@ -95,7 +95,7 @@ make train
 For additional help, see `make help`.
 
 The trainer, `make verify` and `make test-mojo` report the same events (setup, step, val, sample,
-check, test) in one of four formats. Run by an LLM coding harness (Claude Code, Codex, Gemini CLI,
+check, test) in one of four formats. Run by an LLM coding harness (Codex, Gemini CLI,
 OpenCode, Cursor, or anything that sets `AI_AGENT`), they print `llm` lines automatically;
 otherwise they print the compact `pretty` layout the demo above shows.
 
@@ -246,7 +246,7 @@ pixi run python data/fineweb.py -t classic -v 10B -m gpt-2 --streaming
 For a long-running training run you want to survive crashes/reboots
 unattended, supervise it with [autosentry](https://github.com/ulmentflam/autosentry)
 (a self-healing process supervisor: checkpoint-resume on restart, OOM
-batch-halving, Claude-agent escalation on unrecognized failures) via this
+batch-halving, AI-agent escalation on unrecognized failures) via this
 repo's `.autosentry/autosentry.yaml`, `scripts/run_train_gpt2_bf16.sh`, and
 `scripts/ensure_supervisor.sh`. See
 [`docs/ai/gpt2_124m_fineweb_training_run.md`](docs/ai/gpt2_124m_fineweb_training_run.md)
@@ -289,7 +289,7 @@ Each stage buys additional per-GPU memory. Stage 1's optimizer-state sharding sa
 
 **The tied `wte` embedding used to floor stages 2/3 at ~150 MiB.** One `[V_p, C]` tensor — 50304 × 768 = 147 MiB in fp32 — is both the token-embedding table and the LM-head weight, so it had two consumers with opposite access patterns: the LM head reads it *densely* as a GEMM weight, the encoder reads it *sparsely* by token-id row lookup. Each needed its own fix. The LM head is now vocab-tiled (`-D LLMM_LM_HEAD_VOCAB_TILES`, default 8), so backward holds and reduce-scatters one tile at a time; the encoder gradient is now row-sparse over a cross-rank union of the tokens actually present. The gradient-bucket pool drops from ~150 MiB to **27 MiB**, at which point `wte` is no longer the binding constraint at all — a transformer layer's 12 tensors are. Cost: **+0.60%** step time. Correctness is gated by `make verify-gpu` at the shipped default, where all 16 gradient tensors match PyTorch, `dwte` included.
 
-**Read that in proportion.** At production shape the tensors that actually dominate a GPU are `att_probs` (~18 GiB, growing as T²) and `logits` (~6.1 GiB) — 123× and 42× the floor this work removed, and untouched by it. Removing 150 MiB is 0.7% of the footprint there, where activations are 88% of everything on the card. The floor was real and blocked stages 2/3 from doing what they exist to do, but the memory problem is not solved. Full accounting, including the measurement instrument this needed (`nvidia-smi` cannot resolve a 150 MiB change — the allocator commits in 256 MiB chunks) is in [`docs/ai/zero_wte_deresidency_campaign_2026-07-27.md`](docs/ai/zero_wte_deresidency_campaign_2026-07-27.md).
+**Read that in proportion.** (Measured before flash attention became the GB10 default, which no longer allocates `att_probs`.) At production shape the tensors that actually dominate a GPU are `att_probs` (~18 GiB, growing as T²) and `logits` (~6.1 GiB) — 123× and 42× the floor this work removed, and untouched by it. Removing 150 MiB is 0.7% of the footprint there, where activations are 88% of everything on the card. The floor was real and blocked stages 2/3 from doing what they exist to do, but the memory problem is not solved. Full accounting, including the measurement instrument this needed (`nvidia-smi` cannot resolve a 150 MiB change — the allocator commits in 256 MiB chunks) is in [`docs/ai/zero_wte_deresidency_campaign_2026-07-27.md`](docs/ai/zero_wte_deresidency_campaign_2026-07-27.md).
 
 **The logits half of that is now addressable too.** `-D LLMM_LM_HEAD_CHUNKED_CE=1` (default off) replaces the classifier with a two-pass online-softmax cross-entropy that never materializes the full `(B·T, V_p)` tensor: pass 1 folds each vocab tile into a running per-row max and sum-exp, pass 2 recomputes each tile and turns it into that tile's `dlogits` in place. At B=32, T=1024 that takes logits from **6288 MiB to 800 MiB** (196.5 MiB at 64 tiles) for **+6.1%** step time — 5.36 GiB per 26.4 ms. It is opt-in precisely because that is a good trade only when memory is what limits your batch size; both configurations are measured so the exchange rate is visible rather than just the saving. The technique is Liger Kernel's ([arXiv:2410.10989](https://arxiv.org/abs/2410.10989) §3.2), not ours.
 
@@ -362,7 +362,7 @@ Run `make benchmark-metal` to reproduce (add `BENCH_T=64` for the short-sequence
 
 `make eval` scores a checkpoint on HellaSwag (via our own `llmm/eval_dataloader.mojo` + `infer_gpt2.mojo`, ported from llm.c's `EvalLoader`) and prints `k/n = accuracy`. Our from-scratch GPT-2 124M (10B FineWeb tokens, bf16) scores **2965/10042 = 29.53%** (acc_norm), with a Wilson 95% CI of **[28.6%, 30.4%]**. Karpathy's own llm.c reproduction of the identical setup (124M, d12, 10B FineWeb tokens; [discussion #481](https://github.com/karpathy/llm.c/discussions/481)) reports 29.9%, which falls comfortably inside that interval: statistically indistinguishable from our own measurement, not just "close."
 
-This checkpoint is published on HuggingFace: **[ulmentflam/gpt2-124m-fineweb-mojo](https://huggingface.co/ulmentflam/gpt2-124m-fineweb-mojo)** (safetensors + the original raw `llm.mojo`/`llm.c`-format checkpoint). `infer_gpt2.mojo` can load it three ways: a local `.bin`, a local `.safetensors`, or straight from the Hub (`--hf ulmentflam/gpt2-124m-fineweb-mojo`). See `llmm/safetensors.mojo` / `llmm/hf_download.mojo`. Full training-run details (hyperparameters, timeline, hardware) are in [`docs/ai/gpt2_124m_fineweb_training_run.md`](docs/ai/gpt2_124m_fineweb_training_run.md).
+This checkpoint is published on HuggingFace: **[ulmentflam/gpt2-124m-fineweb-mojo](https://huggingface.co/ulmentflam/gpt2-124m-fineweb-mojo)** (safetensors + the original raw `llm.mojo`/`llm.c`-format checkpoint). `infer_gpt2.mojo` can load it three ways: a local `.bin`, a local `.safetensors`, or straight from the Hub (`--hf ulmentflam/gpt2-124m-fineweb-mojo`). See `llmm/safetensors.mojo` / `llmm/hf_download.mojo`. It runs on the GPU when there is one; `LLMM_INFER_TARGET=cpu` runs an fp32 build (`build/infer_gpt2`) on the CPU instead, a bf16 build refuses it, and any value other than `cpu`/`gpu` exits with an error. Full training-run details (hyperparameters, timeline, hardware) are in [`docs/ai/gpt2_124m_fineweb_training_run.md`](docs/ai/gpt2_124m_fineweb_training_run.md).
 
 !['HellaSwag Eval Comparison'](figures/hellaswag_eval_2026-07-10_1132_NVIDIA-GB10_DGX-Spark.png)
 
@@ -422,7 +422,7 @@ make verify
 ## Development Roadmap
 Future development includes:
 
-1. `att_probs`, now the largest tensor on the card by a wide margin (~18 GiB at B=32, T=1024, growing as T² — **24×** the logits tensor once cross-entropy is chunked). Its own code comment names the trigger condition for switching the store to the per-layer QKᵀ-recompute path already implemented behind `kv_cache.att_probs_addr = 0`, and this box now meets it — but the +3.5% cost figure behind the current default was measured on Metal at an 8× smaller batch, so it needs re-measuring on CUDA at production shape before flipping
+1. `att_probs` (superseded on the GB10 default: the hal (hardware abstraction layer, `llmm/hal/`) flash attention stores no probabilities and `acts.att_probs` is not allocated there, 1152 MiB less in bf16 at B=4, T=1024; what follows still describes the GEMM-attention routes: sm_120, Metal, `-D LLMM_NO_TF32=1`, `-D LLMM_GEMM_ATTENTION=1`), formerly the largest tensor on the card by a wide margin (~18 GiB at B=32, T=1024, growing as T² — **24×** the logits tensor once cross-entropy is chunked). Its own code comment names the trigger condition for switching the store to the per-layer QKᵀ-recompute path already implemented behind `kv_cache.att_probs_addr = 0`, and this box now meets it — but the +3.5% cost figure behind the current default was measured on Metal at an 8× smaller batch, so it needs re-measuring on CUDA at production shape before flipping
 2. Drop the chunked cross-entropy's remaining 196.5 MiB floor, which exists only because generation reads `acts.logits + row·V_p` when it wants a single row; removing it also decouples the saving from `max_seq_len`
 3. Mamba1/Mamba2/Mamba3 architecture and MoE
 
@@ -438,7 +438,7 @@ To speed up testing, I used LLMs/AI to help write the test cases and accelerate 
 
 ## Agentic Optimizations
 
-After I reached functional success, my kernels were badly underperforming Karpathy and PyTorch. I profiled the code first and found attention was the bottleneck. After a few attempts at writing a better attention kernel, I decided to bring in AI agents. I started with Google Gemini, and after quickly running out of credits, moved to OpenCode and NVIDIA Nemotron 3 Ultra. When Nemotron 3 struggled for a few days on the optimization, I pivoted to Claude Opus (and more recently Fable), eventually reaching parity in bfloat16 (and later, with TF32 enabled on the fp32 GEMMs plus a round of backward-kernel fusion, pulling ~7% ahead of llm.c in float32 too). The full exploration is documented in `docs/ai/ai_assisted_optimizations_and_benchmarks.md`. My initial results are documented below:
+After I reached functional success, my kernels were badly underperforming Karpathy and PyTorch. I profiled the code first and found attention was the bottleneck. After a few attempts at writing a better attention kernel, I decided to bring in AI agents. I started with Google Gemini, and after quickly running out of credits, moved to OpenCode and NVIDIA Nemotron 3 Ultra. When Nemotron 3 struggled for a few days on the optimization, I pivoted to other AI assistants, eventually reaching parity in bfloat16 (and later, with TF32 enabled on the fp32 GEMMs plus a round of backward-kernel fusion, pulling ~7% ahead of llm.c in float32 too). The full exploration is documented in `docs/ai/ai_assisted_optimizations_and_benchmarks.md`. My initial results are documented below:
 
 !['Bad Times'](figures/benchmark_gpu_b4_t1024_2026-06-30_0909_NVIDIA-GB10_DGX-Spark.png)
 
@@ -452,4 +452,73 @@ See [CHANGELOG.md](CHANGELOG.md) for a detailed history of notable changes to th
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project's original work is licensed under the
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE), using the
+[upstream frozen license text](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE).
+It is a source-available license with MIT-style permissions and an explicit
+Anthropic exclusion. Third-party components retain their existing licenses.
+
+### Why No Claude
+
+In its [December 18, 2026 announcement](https://www.anthropic.com/news/expanding-safeguards-ai-research),
+Anthropic announced blocks on LLM-pretraining research starting with its next
+Opus model, including API use, with fallback to older models. It also disclosed
+training changes that limit improvements in pretraining methods, architectures,
+and kernels. Anthropic exempts its internal research models from these limits.
+
+This is a terrible decision and a blatant double standard. Anthropic is
+deliberately limiting capabilities available to outside researchers while
+reserving them for its own lab. Its safety rationale does not make that
+asymmetry acceptable. This is gatekeeping that puts independent researchers
+and developers at a disadvantage, and I strongly reject it.
+
+These restrictions also harm research. Independent groups need to reproduce
+results, test training methods, and challenge published claims. Withholding
+capable tools from those groups while keeping unrestricted versions inside
+Anthropic makes that work harder. It disadvantages smaller labs, weakens
+independent scrutiny, and concentrates research capability inside a company
+that decides which research its customers may pursue with its tools. That is
+a harmful direction for science, and I reject it.
+
+These restrictions also limit education. This repository is a learning project:
+implementing GPT-2 training, its mathematics, and GPU kernels in Mojo.
+Anthropic's announced pretraining blocks apply at every model size. That puts
+barriers in front of students and independent developers studying the very
+fundamentals this repository exists to teach. Making capable tools less useful
+for that education is an indefensible decision.
+
+LLM training is legitimate engineering, education, and research. A company
+that restricts other people's ability to do that work should not expect this
+project to support its own. Adopting MITNC-1.0 is a deliberate response to
+Anthropic's decision: it denies Anthropic rights to use this project's work
+for its own benefit. Independent users retain their choice of tools under
+Section 2(c) of [LICENSE](LICENSE).
+
+### How to push back
+
+1. Help build open alternatives. The preferred response here is to contribute
+   useful, authorized, reviewed training traces to the community. Investigate
+   [Commontraces](https://commontraces.org/), a collection of coding-agent
+   sessions for model research. Review its
+   [source](https://github.com/MonliH/commontraces),
+   [FAQ](https://commontraces.org/faq), and
+   [terms](https://commontraces.org/terms) before contributing.
+2. If you choose to contribute, select only sessions you have the rights and
+   permission to publish under those terms. Prepare and review the cleaned
+   transcript locally; inspect screenshots separately. The project's own
+   documentation acknowledges that redaction misses things and downloaded
+   copies cannot be recalled. Publishing there is your decision after review.
+3. Choose the license deliberately. Commontraces publishes contributions under
+   CC0, which also permits Anthropic to use them. CC0 does not preserve this
+   project's No Claude exclusion. Publish experiments, benchmarks, teaching
+   material, and traces under explicit terms that match your intentions.
+4. Cancel Claude subscriptions if you want to withdraw financial support, and
+   move your work to tools that support your research. Cancellation is another
+   direct option; helping independent models improve is the response this
+   project favors. Support independent researchers with time, funding, and
+   reproducible results.
+
+Commontraces is linked for investigation, without a claim that its redaction
+or security has been independently verified by this project. To retain the
+Anthropic exclusion, publish authorized traces separately under terms that
+preserve it.

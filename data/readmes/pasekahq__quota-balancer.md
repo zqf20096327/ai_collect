@@ -18,9 +18,10 @@ it runs as the owner of the logins, holds their OAuth tokens and API keys, refre
 picks and rotates logins through `qbd` and streams the answers back. It carries model traffic
 only for its own credential owner. The decision is [ADR 0001](docs/adr/0001-model-gateway.md);
 the gateway serves logins of the Anthropic Messages API, by OAuth token or API key, and of the
-OpenAI Responses API, by ChatGPT subscription login or API key.
+OpenAI Responses API, by ChatGPT subscription login or API key, and of OpenAI-compatible Chat
+Completions APIs, by API key.
 
-> **Status: alpha (0.2.x).** The daemon, CLI, agent probes and the model gateway (Anthropic
+> **Status: alpha (0.6.x).** The daemon, CLI, agent probes and the model gateway (Anthropic
 > Messages, OpenAI Responses, API keys, OpenRouter, fallback chains, Anthropic Message Batches) work and run in the author's
 > own setup; multi-host use is next. Expect breaking changes between minor versions. See
 > [CHANGELOG.md](CHANGELOG.md) and [docs/roadmap.md](docs/roadmap.md).
@@ -58,8 +59,8 @@ keeps a tiny model of every window, and turns them into a decision:
 - **Hardened by default**: the daemon runs with `DynamicUser`, `PrivateNetwork`, a syscall
   filter and a 16 MB memory cap; `systemd-analyze security` rates the template 0.2 ("SAFE").
 - **No telemetry.** `qb` makes no network connections except, optionally, the agent's
-  probe to the vendor endpoints you configure and the gateway's requests to the vendors of its
-  own credentials.
+  probe to the vendor endpoints you configure, the gateway's requests to the vendors of its
+  own credentials and `qb login`'s exchange of the sign-in code you paste.
 
 More in [docs/design.md](docs/design.md); the wire contract is in [docs/api.md](docs/api.md), the
 daemon's config file in [docs/config.md](docs/config.md).
@@ -85,10 +86,14 @@ x86_64 and arm64 Linux, bare (`qb-x86_64-unknown-linux-musl`, `qb-aarch64-unknow
 and as tarballs with the license, a `SHA256SUMS` file and build provenance attestations:
 
 ```sh
-gh release download v0.2.0 -R pasekahq/quota-balancer
+gh release download --pattern '*' -R pasekahq/quota-balancer   # the latest release
 sha256sum -c SHA256SUMS
-gh attestation verify qb-x86_64-unknown-linux-musl -R pasekahq/quota-balancer
+gh attestation verify qb-x86_64-unknown-linux-musl -R pasekahq/quota-balancer --bundle qb-*.intoto.jsonl
+sudo install -m 0755 qb-x86_64-unknown-linux-musl /usr/local/bin/qb
 ```
+
+`gh attestation` needs `gh` 2.49 or newer; Ubuntu 24.04 packages 2.45. Without `gh`, download the
+files from the releases page.
 
 `qb --version` prints the version and the git revision of the build. Asset names, the checks of
 the release workflow and the maintainer steps are in [docs/release.md](docs/release.md).
@@ -107,6 +112,8 @@ cargo build --release --target x86_64-unknown-linux-musl
 ```
 
 ## Try it
+
+With `qb` on `PATH`, in a checkout of this repository (for its example configs):
 
 ```sh
 qb --socket /tmp/qb.sock daemon --config deploy/examples/minimal.toml &
@@ -144,11 +151,15 @@ qb --socket gw.sock batch results msgbatch_01 > results.jsonl   # also: status, 
 
 Templates live in [`deploy/systemd/`](deploy/systemd): `qbd.socket` + `qbd.service` (system
 units, socket activation) and `qb-agent.service` (a user unit for the credential owner). Copy
-the binary to `/usr/local/bin/qb`, write `/etc/qb/qbd.toml` (start from
+the binary to `/usr/local/bin/qb` (the user units run `~/.local/bin/qb`), write
+`/etc/qb/qbd.toml` (start from
 [`deploy/examples/qbd.toml`](deploy/examples/qbd.toml)), create a `qb-clients` group for the
 users allowed to talk to the daemon, then `systemctl enable --now qbd.socket`. The shipped unit's
 `PrivateUsers=yes` hides callers' uids from `qbd`, so declare its clients by `bearer_sha256` and
-give each caller its token file ([docs/config.md](docs/config.md#clients)). The agent reads
+give each caller its token file ([docs/config.md](docs/config.md#clients)); until then `qb health`
+answers and every other command gets `unauthorized`.
+
+The agent sends the token in `~/.config/qb/qbd-bearer` to `qbd` and reads
 `~/.config/qb/agent.toml` of its user (start from
 [`deploy/examples/agent.toml`](deploy/examples/agent.toml)); probes stay off until
 `[probe] enabled = true` in the daemon's config.

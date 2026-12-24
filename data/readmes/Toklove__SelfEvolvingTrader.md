@@ -1,0 +1,270 @@
+<div align="center">
+
+<img src="web/static/logo.svg" alt="Self-Evolving Trader Logo" width="84" height="84" />
+
+# Self-Evolving Trader
+
+**An AI Trading Analysis & Execution Framework Powered by Al Brooks Price Action × Market Microstructure × Counterfactual In-Context Evolution**
+
+**English** | [简体中文](README_zh.md)
+
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.111%2B-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![OpenAI Compatible](https://img.shields.io/badge/LLM-OpenAI%20Compatible-10A37F?logo=openai&logoColor=white)](#2-configure-an-openai-compatible-llm-endpoint)
+[![Binance Futures](https://img.shields.io/badge/Binance-Spot%20%2F%20Testnet%20%2F%20Futures-F0B90B?logo=binance&logoColor=black)](#binance-futures-testnet-and-live-execution)
+[![Tests](https://img.shields.io/badge/Tests-138%20Passed-2ee6b6)](#running-tests)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](LICENSE)
+
+*Standard OpenAI-Compatible API · Zero Hidden Routing · Strict Look-Ahead Bias Prevention · Paper / Binance Testnet / Live Futures*
+
+</div>
+
+---
+
+> [!WARNING]
+> **Risk & Safety Disclaimer**: The system runs in **paper-trading mode (`paper`)** by default and will never send real orders to any exchange. Switching to live Binance USDT-M Futures (`live`) requires typing the explicit confirmation phrase `ENABLE_LIVE_TRADING`, and is guarded by isolated margin, fixed per-trade risk sizing, maximum notional caps, a daily loss circuit breaker, and a one-click Kill Switch. **Cryptocurrency futures trading carries high financial risk. Always validate thoroughly on Binance Futures Testnet before evaluating live deployment.**
+
+---
+
+## Interface Preview
+
+<p align="center">
+  <img src="docs/01_dashboard.png" alt="Main Dashboard: Multi-market monitor, candlesticks with Volume Profile, and real-time streaming AI analysis" width="100%" />
+</p>
+<p align="center"><sub>▲ Main Dashboard: Up to 12 concurrent markets, EMA20 / Support & Resistance zones / Volume Profile (POC) overlays, CVD sub-chart, and real-time SSE AI reasoning</sub></p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/03_cards_evolution.png" alt="Five-regime Experience Card charge bars and one-click parallel backtest trainer" width="100%" /><br/>
+      <sub>▲ Five-regime positive/negative Experience Card progress bars, filtering/muting/snapshot diffs, and one-click multi-threaded training</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/04_exec_and_rules.png" alt="Binance Futures Testnet/Live execution, account reconciliation, token budget circuit breaker, and risk rules" width="100%" /><br/>
+      <sub>▲ Binance USDT-M Futures Testnet / Live execution, real-time balance & position reconciliation, Kill Switch, and risk controls</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>View More: Active Position & Pending Order Management</summary>
+<p align="center">
+  <img src="docs/02_position.png" alt="Position and simulated order management view" width="95%" />
+</p>
+</details>
+
+---
+
+## Core Features
+
+### 1. Al Brooks Price Action × Multi-Dimensional Microstructure
+- **Five Market Cycle Regimes**: Bull Spike, Bear Spike, Bull Channel, Bear Channel, and Trading Range — with automatic **Barbwire** detection that actively triggers `skip` to stay out of choppy low-probability markets.
+- **Dual-Timeframe Alignment & Anti-Look-Ahead**: Higher timeframe (e.g., `1h`) strictly feeds closed candles only for structural bias while the primary timeframe (e.g., `15m`) makes bar-by-bar decisions; supports masking timestamps and symbol names to prevent LLM memorization.
+- **Microstructure Context (Binance Mode)**: WebSocket L2 order book metrics (OBI / OFI / spread), tick-level trade Delta and CVD swing divergence tracking, order book liquidity heatmap, Volume Profile (POC / 70% Value Area), futures open interest, and options metrics (IV / RR25 / PCR).
+- **Long/Short Execution & Structural Stop-Loss**: Bidirectional setups with `preserve_sl` protection to preserve the AI's bar-structure stop-loss instead of blindly tightening it; partial exit at TP1 (50%) while holding the runner to TP2 under the original stop, plus extended targets and reverse-exit trigger orders.
+
+### 2. Counterfactual Attribution & In-Context Evolution
+- **Counterfactual Action Evaluation (`delta_R`)**: After each episode settles, the engine simulates *"taking the action vs. holding (`hold`)"* to compute net return attribution (`delta_R`) and timing edge (`timing_delta_R`), preventing noisy episode-level PnL from being misattributed to individual steps.
+- **Scale-Free Similarity Retrieval & AI Card Curation**: Retrieves positive and negative experience cards ranked by market regime and scale-free Price Action / environment feature similarity; when either side hits capacity, an LLM curates the most representative cases while archiving pruned cards non-destructively.
+- **Visual Experience Card Lifecycle**: Web UI provides an overall charge bar + five-regime positive/negative dual progress bars, one-click historical backtest training (multi-threaded concurrency + deficit-targeted regime sampling + live dual progress bars), filtering by polarity/status/keyword, single-card **mute/restore** and delete, and **JSON snapshot export/import with version Diff**.
+
+### 3. Cost Control & Prompt Prefix Caching
+- **Cache-Friendly Prompt Layout**: Strictly ordered from static to dynamic (`system` → `Experience Cards` → `Higher-Timeframe H1` → `Live Position / ATR / Latest Bars`) to maximize LLM Prompt Caching hit rates.
+- **Trimmed Regime Seeds & Reasoning Control**: The `decide` phase injects only 3 universal seed guides + 1 active-regime guide by default (~45% fewer system tokens); supports `reasoning_effort` (`low / minimal / medium / off`) and `max_tokens` to curb runaway chain-of-thought costs.
+- **Daily Token & USD Budget Circuit Breaker**: Tracks daily token consumption and estimated USD spend in real time, pausing LLM calls automatically once limits are reached.
+
+### 4. Live Terminal, Multi-Market Monitoring & Real Execution
+- **Cyber-Glass Dark Terminal UI**: Lightweight Charts main & sub-panes, heatmap/Volume Profile overlays, real-time SSE streaming of AI reasoning, and an interactive historical episode replayer (`/replay/`).
+- **Multi-Market Monitoring (Up to 12 Feeds)**: Set `MULTI_MARKET_ENABLED=1` to monitor multiple symbols and timeframes concurrently, each with isolated inference state and checkpoint recovery.
+- **Multi-Channel Alerting**: Supports **Feishu (Lark), Telegram Bot, Discord, WeCom, and generic HTTPS Webhooks**, with configurable severity filters (all events / fills & closes only / closes only).
+- **Binance USDT-M Futures Testnet / Live Executor**: Strictly separates Testnet and Live API credentials, calculates position size from fixed USD risk aligned to exchange tick/step precision, automatically places `SL (closePosition)` + `TP1 (50%)` + `TP2 (50%)` protective orders on fill, and includes a daily loss breaker plus one-click Kill Switch.
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart LR
+    subgraph Feeds["Market Data & Microstructure (Read-Only)"]
+        F1["Binance Spot / Futures REST & WS"]
+        F2["MT5 / TradingView (Optional)"]
+        F3["L2 Order Book / Trade Flow / Heatmap / Options"]
+    end
+
+    subgraph Core["Core State Machine & Evolution Engine (Backtest & Live)"]
+        E1["EpisodeRunner<br/>plan → wait → decide → settle"]
+        E2["Rules & ExecutionCosts<br/>Structural SL Protection / Realistic Friction"]
+        E3["Counterfactual Review<br/>Counterfactual delta_R + Triple-Barrier Labels"]
+        E4["Experience Cards<br/>PA Similarity Retrieval / AI Curation / Mute & Diff"]
+    end
+
+    subgraph AI["Standard OpenAI-Compatible LLM"]
+        L1["sim/llm.py<br/>Prefix Caching + Reasoning Control + Budget Breaker"]
+    end
+
+    subgraph Out["Dashboard, Alerts & Execution"]
+        O1["FastAPI + Cyber-Glass Web UI"]
+        O2["Multi-Channel Alerts<br/>Feishu / TG / Discord / WeCom"]
+        O3["Binance Futures Executor<br/>Paper / Testnet / Live + Kill Switch"]
+    end
+
+    Feeds --> E1
+    E1 <--> L1
+    E4 --> L1
+    E1 --> E2 --> E3 --> E4
+    E1 --> O1
+    E1 --> O2
+    E1 --> O3
+```
+
+---
+
+## Quick Start
+
+### 1. Environment Setup (Python 3.10+)
+
+```bash
+git clone https://github.com/Toklove/SelfEvolvingTrader.git
+cd SelfEvolvingTrader
+
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -e ".[dev]"
+```
+
+### 2. Configure an OpenAI-Compatible LLM Endpoint
+
+Copy the environment template and enter your model settings (or configure directly in the Web UI under **Settings → MODEL** and click **Test Connection**):
+
+```bash
+cp .env.example .env
+```
+
+Works with any OpenAI-compatible provider (OpenAI, DeepSeek, OpenRouter, Gemini, local Ollama, vLLM, etc.):
+
+```ini
+OPENAI_BASE_URL=https://api.openai.com/v1
+OPENAI_MODEL=gpt-4o-mini
+OPENAI_API_KEY=sk-your-key-here
+OPENAI_REASONING_EFFORT=low
+
+# Optional: Enable concurrent multi-market monitoring (up to 12 feeds)
+MULTI_MARKET_ENABLED=0
+```
+
+### 3. Launch the Live Trading Dashboard
+
+```bash
+# Linux / macOS (auto-detects .venv and dependencies)
+./start_trader.sh --check          # Environment check only
+./start_trader.sh                  # Start server and open browser
+
+# Windows
+start_trader.bat
+
+# Or start directly via CLI
+self-evolving-trader --host 127.0.0.1 --port 8777
+```
+
+Open `http://127.0.0.1:8777/` in your browser and open the right-hand **Settings** drawer to configure models, risk rules, execution friction, budgets, alerts, and card training in one place.
+
+---
+
+## Backtesting, Batch Card Training & Ablation Evaluation
+
+In addition to the Web UI's one-click training panel, you can run high-throughput batch pipelines via CLI:
+
+```bash
+# 1. Fetch public Binance historical klines (auto-pairs primary + higher timeframe with taker buy volume / CVD)
+trader-fetch --symbol BTCUSDT --interval 15m --days 180 --source binance_spot
+
+# 2. Run a zero-cost engine baseline with the dummy decider (with realistic spread / slippage / fees)
+trader-backtest --symbol BTCUSDT --interval 15m --episodes 20 --decider dummy \
+  --spread-bps 0.5 --slippage-bps 1.5 --commission-bps 4.0
+
+# 3. Multi-threaded training split + deficit-targeted regime sampling to accumulate Experience Cards
+trader-backtest --symbol BTCUSDT --interval 15m --episodes 20 --decider ai \
+  --split train --mode balanced --workers 4 --evolve --sync-viz
+
+# 4. Strict out-of-sample test split (card writes disabled to prevent leakage) for Cards vs. No-Cards ablation
+trader-backtest --symbol BTCUSDT --interval 15m --episodes 15 --decider ai --split test --seed 42
+trader-backtest --symbol BTCUSDT --interval 15m --episodes 15 --decider ai --split test --seed 42 --no-cards
+
+# 5. Generate full performance, cost breakdown, Triple-Barrier diagnostics, and card library report
+trader-report --live
+```
+
+---
+
+## Binance Futures Testnet and Live Execution
+
+1. Switch the data source to **Binance Futures (`binance`)** and confirm your futures account is set to **One-way Mode** on Binance.
+2. **Step 1 — Testnet Validation**:
+   - Create Testnet API keys at [testnet.binancefuture.com](https://testnet.binancefuture.com).
+   - Enter your Testnet key & secret in the Web UI under **Settings → EXEC** and click **Test Connectivity**.
+   - Set execution mode to `testnet`, configure fixed per-trade risk (e.g., `10 USDT`), max notional exposure (e.g., `200 USDT`), `ISOLATED` margin, and low leverage (e.g., `3x`), and verify entries, fills, automatic SL/TP1/TP2 protective orders, and reconciliation logs.
+3. **Step 2 — Live Futures**:
+   - Create a live API key restricted to **Futures Trading only (never enable withdrawals)** and bound to an IP whitelist.
+   - Enter Live credentials, configure the **Daily Loss Circuit Breaker**, and type `ENABLE_LIVE_TRADING` to confirm activation.
+   - Click the red **Emergency Cancel-All + Market Close + Revert to Paper** Kill Switch at any time to flatten exposure immediately.
+
+---
+
+## Docker Deployment (Recommended for 24/7 VPS)
+
+```bash
+cp .env.example .env    # Fill in model & notification settings as needed
+docker compose up -d --build
+```
+
+Binds to `127.0.0.1:8777` by default and persists `./data`, `./knowledge/cards`, `./episodes`, and `./episodes_live` via volume mounts.
+
+---
+
+## Project Structure
+
+```text
+.
+├── sim/                     # Core state machine, risk rules, LLM client, budget breaker, card evolution, backtest & reports
+│   ├── engine.py            # EpisodeRunner (shared backtest/live state machine + counterfactual attribution)
+│   ├── rules.py             # Order risk guardrails (preserve_sl structural stop protection / clamp_sl)
+│   ├── llm.py               # Standard OpenAI-compatible client (streaming, reasoning controls, budget checks)
+│   ├── budget.py            # Daily token & USD spend tracking with automatic circuit breaker
+│   ├── prompt.py            # Prefix-cache-friendly prompt assembly & trimmed regime seeds
+│   ├── cards.py             # Experience card sampling, similarity retrieval, AI curation, mute & snapshot diff
+│   ├── fetch_binance.py     # Paginated public Binance historical kline fetcher with progress bar
+│   ├── runner.py            # Multi-threaded backtester & deficit-targeted regime trainer
+│   └── report.py            # Performance metrics, cost attribution, Triple-Barrier checks & card analytics
+├── microstructure/          # Binance WS L2 order book, trade flow, Volume Profile, options & anti-look-ahead replay
+├── web/                     # FastAPI server, LiveEngine, multi-market manager, executor, notifiers & frontend
+│   ├── server.py            # FastAPI entrypoint (lifespan lifecycle management)
+│   ├── live.py              # Real-time inference engine, intrabar settlement, checkpoint recovery & SSE stream
+│   ├── markets.py           # Concurrent multi-market manager (up to 12 feeds)
+│   ├── binance_exec.py      # Signed Binance USDT-M Futures Testnet / Live executor & risk guardrails
+│   ├── trainer.py           # Background concurrent web trainer with live dual progress bars
+│   ├── notify.py            # Multi-channel notifier (Feishu / Telegram / Discord / WeCom / Webhook)
+│   ├── card_browser.py      # Card charge progress stats & multi-dimensional filtering
+│   └── static/              # Vanilla HTML / CSS / JS cyber-glass dark terminal UI (zero build step)
+├── viz/                     # Interactive historical episode replayer (mounted at /replay/)
+├── knowledge/
+│   ├── seed/                # Al Brooks Price Action & 5-regime reference guides (8 seed files)
+│   └── cards/               # Evolved Experience Cards (per-regime JSONL, gitignored by default)
+├── tests/                   # Unit test suite (138 tests)
+├── Dockerfile               # Container build definition
+└── docker-compose.yml       # One-command Docker Compose orchestration
+```
+
+---
+
+## Running Tests
+
+```bash
+python3 -m pytest -q
+```
+
+---
+
+## Acknowledgements & License
+
+- The Price Action methodology is inspired by **Al Brooks'** *Reading Price Charts Bar by Bar* trilogy. The foundational codebase is refactored and extended from the upstream open-source project [wang3076/Self-Evolving_Trader](https://github.com/wang3076/Self-Evolving_Trader).
+- Licensed under the [GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE).

@@ -24,8 +24,8 @@ habi is in early alpha. Expect missing features and breaking changes.
 
 Current limits:
 
-- Threads in one checkout change the same files; New Thread can make a separate worktree. Only a
-  delegated edit task waits while another turn edits in its checkout.
+- Threads in one checkout change the same files; New Thread can make a separate worktree. A prompt
+  that can edit waits while another turn edits in its checkout.
 - habi makes no worktrees of bare repositories or ones with submodules, and does not commit or push.
 - Native Windows is not tested.
 
@@ -121,8 +121,8 @@ work as aliases. Every rebindable action can be customized in `~/.habi/settings.
 |             | `?` or `/help`                      | Keyboard shortcuts & multiplexer warnings                                                 |
 |             | `Ctrl+,` or `/config` (`/settings`) | Settings                                                                                  |
 |             | `/connect` (`/login`)               | Sign in or manage agent providers                                                         |
-|             | `Ctrl+D` or `/diff`                 | Full diff of the edit at cursor, waiting approval, or latest                              |
-|             | `Ctrl+G`                            | Project git diff pane (`[` `]` file, `n` `p` change, `r` reload)                          |
+|             | `Ctrl+D` or `/diff`                 | Full diff of the edit at cursor, waiting approval, or latest (`[` `]` file)               |
+|             | `Ctrl+G`                            | Project git diff pane (`v` view, `[` `]` file, `n` `p` change, `r` reload)                |
 |             | `Ctrl+T`                            | Running subagents under the prompt (`↑` `↓` choose, `Enter` open, `x` stop, `X` stop all) |
 |             | `/tasks`                            | Every subagent of every thread, running and ended (`Enter` open, `x` stop)                |
 |             | `Ctrl+\` or `/logs`                 | Toggle debug log console                                                                  |
@@ -195,6 +195,7 @@ habi keeps its files in `~/.habi` (set `HABI_HOME` to use another folder):
 - `habi.db`: your threads, groups and queued prompts.
 - `settings.json`: your settings, including `keybindings`, `glyphs`, `density`, `notifyFallback`, and
   `serviceGraceSeconds`.
+- `handoffs/`: what came before in a thread, for the next agent after a switch.
 - `worktrees/`: the worktrees that habi made (set `worktreeRoot` in the settings for another folder).
 - `service.log` & `service.json`: background service log and runtime metadata.
 

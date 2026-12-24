@@ -10,13 +10,16 @@ Highly opinionated, focus on quality vs quantity.
 | [Aglit](https://github.com/Aglit-AI/monorepo) | ★7 | Mac+Windows | CLI+skill | real&nbsp;computers | — | AGPL+Apache (open&nbsp;core) |
 | [computer-use-linux](https://github.com/m3lonxd/computer-use-linux) | ★14 | Linux+Windows+Mac | MCP+CLI+HTTP | local | a11y+pixel | MIT |
 | [computer-use-mini](https://github.com/joenayer/computer-use-mini) | ★5 | Linux+Windows+Mac | MCP+CLI | local | a11y+DOM+pixel | MIT |
+| [DeskHawk](https://github.com/zakky8/deskhawk) | ★2 | Windows | CLI+skill+MCP | local | a11y+OCR | MIT&nbsp;or&nbsp;Apache-2.0 |
 | [deskwright](https://github.com/tristanmuzzu/deskwright) | ★14 | Linux | MCP | local | a11y | Apache |
 | [easi.run](https://github.com/julianosig/easi.run) | ★210 | Chrome | MCP+REST | self-hosted | — | AGPL |
 | [ESP32&nbsp;iPhone&nbsp;Agent](https://github.com/onehumanbeing/esp32-iphone-agent) | ★6,231 | iPhone | — | local&nbsp;real&nbsp;phone | pixel | MIT |
 | [Fazm](https://github.com/mediar-ai/fazm) | ★359 | Mac | voice | — | a11y | MIT |
 | [Glass](https://github.com/Ntarasiuk/glass) | ★285 | Mac+Windows+Linux | MCP | — | pixel+a11y | MIT |
 | [gripui](https://github.com/DO-SAY-GO/gripui) | ★0 | Chrome+Firefox | CLI+MCP | — | structured | Proprietary |
+| [Heliox&nbsp;OS](https://github.com/VyomKulshrestha/Heliox-OS) | ★70 | Windows+Mac+Linux | voice+text+MCP | local | a11y+OCR | MIT |
 | [ibara](https://github.com/MayberryDT/ibara) | ★15 | Linux | MCP | tailscale | — | MIT |
+| [Jester](https://github.com/Projectmonetspace/Jester) | ★1 | Windows+Linux+Mac+Android | app+CLI | local | a11y+pixel | Apache-2.0 |
 | [kumoba](https://github.com/Parassharmaa/kumoba) | ★5 | desktop-VM | CLI+MCP | sandbox | pixel+a11y | Apache |
 | [localdive](https://github.com/EschatiaLabs/localdive) | ★385 | Windows+Mac+Linux | MCP | local | pixel+voice | Apache |
 | [Lookma](https://github.com/liuyoshio/lookma) | ★2 | Mac | MCP+voice | — | a11y | MIT |
@@ -31,6 +34,7 @@ Highly opinionated, focus on quality vs quantity.
 | [optics-framework](https://github.com/mozarkai/optics-framework) | ★605 | mobile+web+TV | MCP | real-devices | pixel | Apache |
 | [PC&nbsp;Place](https://pc.place/guides/e2b-desktop-on-pc-place?utm_source=philfung-awesome-computer-use&utm_campaign=desktop) | — | Linux&nbsp;desktop-VM | REST+MCP+E2B&nbsp;Desktop&nbsp;SDK | cloud | pixel | Proprietary |
 | [POK-Agent](https://github.com/Acekorneya/POK-Agent) | ★6 | Windows | — | — | a11y+OCR | Apache |
+| [Skydiving&nbsp;Windows](https://github.com/morningstarnasser/skydiving-windows) | ★1 | Windows | voice+text | local&nbsp;or&nbsp;cloud | a11y+pixel | MIT |
 | [SpaceO](https://github.com/ParthJadhav/SpaceO) | ★144 | Mac | CLI+MCP | on-device | a11y+vision | MIT |
 | [starfall](https://github.com/isonlycoolie/starfall) | ★2 | Windows+Mac | voice+text | — | a11y | Apache-2.0 |
 | [Swai](https://github.com/shuwei-ai/swai) | ★72 | HarmonyOS | — | on-device | structured+OCR | Apache |
@@ -39,8 +43,10 @@ Highly opinionated, focus on quality vs quantity.
 | [TODO&nbsp;for&nbsp;AI](https://github.com/todoforai/edge) | ★86 | browser | extension | local | — | MIT |
 | [Universal&nbsp;Computer&nbsp;Use](https://github.com/betoxf/universal-computer-use) | ★4 | Mac | MCP | local&nbsp;background | a11y | Apache |
 | [Updraft](https://github.com/supunsandeepa97/updraft) | ★0 | Windows | voice+text | local&nbsp;app,&nbsp;Gemini&nbsp;API&nbsp;key | a11y+pixel | MIT |
+| [Velo](https://github.com/Cogit-prog/velo) | ★0 | Mac+iPad | voice+text | local&nbsp;app,&nbsp;Claude&nbsp;Code | a11y+pixel | MIT |
 | [wechat-mac-rpa](https://github.com/wq19901103wq/wechat-mac-rpa) | ★169 | Mac | — | — | pixel | MIT |
 | [Windive](https://github.com/keinemhier1-sys/windive) | ★0 | Windows | voice+text | local&nbsp;or&nbsp;cloud | a11y+pixel | MIT |
+| [Wingsuit&nbsp;by&nbsp;Dalton](https://github.com/dalton-hq/wingsuit) | ★2 | Mac | voice+text+MCP | local&nbsp;or&nbsp;cloud | a11y+pixel | MIT |
 
 *Number of GitHub stars as of 12/17/2026.*
 

@@ -57,7 +57,7 @@
 
 ## Requirements
 
-- **An OpenAI-compatible endpoint** - Opper or OpenRouter, the two this build is tested against, or any other `/chat/completions` server you point it at.
+- **An OpenAI-compatible endpoint** - Opper, OpenRouter or a local Ollama, which this build is tested against, or any other `/chat/completions` server you point it at.
 - **Windows 10 or newer**, **Linux** (AppImage, X11 and native Wayland), or **macOS 15 or newer** (Apple Silicon and Intel) for prebuilt downloads.
 - **Windows, Linux, or macOS for speech.** On Linux the app reaches PulseAudio and PipeWire through ALSA and needs `libasound2` and `libsndfile1` installed; macOS uses CoreAudio natively.
 
@@ -100,12 +100,13 @@ dotnet run --project src/hakata
 
 ## Providers
 
-Anything that speaks `/chat/completions` works. These two are the ones Hakata is actually tested against:
+Anything that speaks `/chat/completions` works. These are the ones Hakata is actually tested against:
 
 | provider | base URL | model |
 | --- | --- | --- |
 | Opper | `https://api.opper.ai/v3/compat` | `melious/glm-5.3-flash`, `melious/deepseek-v4.1-flash` |
 | OpenRouter | `https://openrouter.ai/api/v1` | `google/gemini-3.8-flash` |
+| Ollama (local) | `http://localhost:11434/v1` | a model you have pulled |
 
 ## Quick start
 
@@ -137,11 +138,19 @@ Hakata runs one instance per profile; a second launch brings the running window 
 | <kbd>Ctrl</kbd>+<kbd>Enter</kbd> | Translate, from anywhere |
 | <kbd>Ctrl</kbd>+<kbd>K</kbd> | Focus the source box |
 | <kbd>Ctrl</kbd>+<kbd>N</kbd> | New translation |
-| <kbd>Ctrl</kbd>+<kbd>,</kbd> | Settings |
-| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Paste |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> | Paste into the source box |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> | Copy the translation |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> | Swap languages |
+| <kbd>Ctrl</kbd>+<kbd>B</kbd> | Toggle the history sidebar |
 | <kbd>Ctrl</kbd>+<kbd>1</kbd>…<kbd>9</kbd> | Jump to preset 1–9 (numpad works too) |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | Next preset |
-| <kbd>Esc</kbd> | Cancel the run, or drop a recording |
+| <kbd>Ctrl</kbd>+<kbd>,</kbd> | Settings |
+| <kbd>Delete</kbd> | Delete the selected history entry |
+| <kbd>Ctrl</kbd>+Click | Re-render audio (bypass the cache) |
+| <kbd>Alt</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>L</kbd> | Star a row / clear search in pickers |
+| <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Q</kbd> | Open Quick Translate popup |
+| <kbd>Ctrl</kbd>+<kbd>I</kbd> | Key nuances |
+| <kbd>Esc</kbd> | Cancel the run, recording, or playback |
 
 On macOS, press <kbd>Cmd</kbd> instead of <kbd>Ctrl</kbd>. The one exception is the global hotkey: it is <kbd>Ctrl</kbd>+<kbd>Option</kbd>+<kbd>T</kbd>.
 

@@ -5,14 +5,15 @@
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/100bb4b0f6744188b86f38464a48da93)](https://app.codacy.com/gh/mokksy/mokksy/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![Codacy Coverage](https://app.codacy.com/project/badge/Coverage/100bb4b0f6744188b86f38464a48da93)](https://app.codacy.com/gh/mokksy/mokksy/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
 [![codecov](https://codecov.io/github/mokksy/mokksy/graph/badge.svg?token=449G80QY5S)](https://codecov.io/github/mokksy/mokksy)
-![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/mokksy/mokksy?utm_source=oss&utm_medium=github&utm_campaign=mokksy%2Fmokksy&color=FF570A&link=https%3A%2F%2Fcoderabbit.ai&label=CodeRabbit+Reviews)
 
 [![Documentation](https://img.shields.io/badge/docs-website-blue)](https://mokksy.dev/)
 [![API Reference](https://img.shields.io/badge/api-reference-blue)](https://mokksy.github.io/mokksy/)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/mokksy/mokksy)
 
-![Kotlin API](https://img.shields.io/badge/Kotlin-2.4-%237F52FF.svg?logo=kotlin&logoColor=white)
+![Node](https://img.shields.io/badge/Node-22.18+-%23339933.svg?logo=nodedotjs&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.13+-%233776AB.svg?logo=python&logoColor=white)
 ![Java](https://img.shields.io/badge/JVM-17-%23ED8B00.svg)
+![Kotlin API](https://img.shields.io/badge/Kotlin-2.4-%237F52FF.svg?logo=kotlin&logoColor=white)
 
 <img src="docs/mokksy-mascot-256.png" alt="Mokksy mascot" width="256" align="right">
 
@@ -87,7 +88,7 @@ Java (no Kotlin runtime needed):
 
 ```java
 try (var mokksy = MokksyServer.start()) {
-    mokksy.openai().chat().model("gpt-4o").userMessageContains("hello").replyText("Hi there");
+    mokksy.openai().chat().model("gpt-6-luna").userMessageContains("hello").replyText("Hi there");
     // point the official OpenAI SDK at mokksy.baseUrl() + "/v1"
 }
 ```
@@ -100,7 +101,7 @@ Java client, and every call that talks to the server is `suspend`:
 // On the JVM, MokksyServer.start() launches one for you.
 val mokksy = MokksyServer.connect("http://127.0.0.1:4242")
 
-mokksy.openai().chat().model("gpt-4o").userMessageContains("stream me") respondsStream {
+mokksy.openai().chat().model("gpt-6-luna").userMessageContains("stream me") respondsStream {
     chunks = listOf("All", " we", " need")
     delayBetweenChunks = 10.milliseconds
 }
@@ -113,9 +114,13 @@ TypeScript:
 ```ts
 const server = await MokksyServer.start(); // runs the mokksy process
 const mokksy = new MokksyClient(server.baseUrl);
-await mokksy.openaiChat().model("gpt-4o").userMessageContains("hello").replyText("Hi there");
+await mokksy.openaiChat().model("gpt-6-luna").userMessageContains("hello").replyText("Hi there");
 server.close();
 ```
+
+The chat builders of OpenAI, Anthropic, Gemini and Ollama implement `ChatApi`, so the same method names work for each
+provider, and in each client. For example, `toolCall(name, arguments)` then `replyToolCalls()` asks for a tool call
+(Python: `tool_call`, `reply_tool_calls`).
 
 Add one dependency; it brings `mokksy-server`, so there is nothing to install:
 
@@ -157,7 +162,7 @@ Python ([guide](python/README.md)):
 
 ```python
 with MokksyServer.start() as mokksy:  # runs the mokksy process
-    mokksy.openai.chat().model("gpt-4o").user_message_contains("hello").reply_text("Hi there")
+    mokksy.openai.chat().model("gpt-6-luna").user_message_contains("hello").reply_text("Hi there")
 ```
 
 In pytest, the `mokksy` fixture gives each test its own scope of a shared server.
@@ -259,7 +264,10 @@ mokksy.withScope { scope ->
 ```
 
 For negative tests, response bodies are sent as supplied. A test can serve truncated JSON with an
-`application/json` content type. Use `register(json)` for the full server schema, including regex paths,
+`application/json` content type. Provider builders do the same with `replyError(200, body, "application/json")`, for example a
+chat completion whose tool call arguments are not valid JSON; the `stream` kind breaks a stream mid-frame or drops the
+connection. Provider replies such as `replyText` keep the provider's wire format, and send values such as a finish
+reason or model as given. Use `register(json)` for the full server schema, including regex paths,
 query parameters, cookies and priority.
 
 ### Isolating tests
@@ -353,15 +361,24 @@ mokksy.openai().chat().userMessageContains("weather")
     .toolCall("get_weather", "{\"city\":\"Tallinn\"}")
     .replyToolCalls();                                  // streaming: replyStream(List.of())
 mokksy.openai().chat().userMessageContains("weather")
-    .matchContains("/messages/[role=tool]/content", "sunny")
+    .toolResultContains("sunny")
     .replyText("It is sunny");
 ```
 
-`anthropic().messages()` has the same methods; match its tool result with `matchContains("", "tool_result")`. The Kotlin
-and TypeScript clients have `toolCall` and `replyToolCalls` too. In raw JSON the field is `"toolCalls": [{"name": "get_weather", "arguments": {...}}]`, with an
+`openai().responses()` replies with `function_call` output items the same way:
+
+```java
+mokksy.openai().responses().userMessageContains("weather")
+    .toolCall("get_weather", "{\"city\":\"Tallinn\"}")
+    .replyToolCalls();                                  // streaming: replyStream(List.of())
+```
+
+`anthropic().messages()`, `gemini().model(...)` and `ollama().chat()` have the same methods, and so do the Kotlin,
+TypeScript and Python clients. In raw JSON the field is `"toolCalls": [{"name": "get_weather", "arguments": {...}}]`, with an
 optional `id`, on `openai.chat`, `anthropic.messages`, `gemini.generate`, `ollama.chat` and their `.stream` kinds
 (Gemini and Ollama send an `id` only when set). Every LLM kind uses the same reply field names: `text`,
-`chunks`, `toolCalls`, `finishReason`, `messageId`, `model`; a kind rejects a field it cannot honour. The finish reason
+`chunks`, `toolCalls`, `finishReason`, `messageId`, `model`; `openai.responses` and its `.stream` kind also take
+`toolCalls`. A kind rejects a field it cannot honour. The finish reason
 defaults to `tool_calls` or `tool_use` (OpenAI, Anthropic); Gemini defaults to `STOP` and Ollama to `stop`.
 
 ### Config file
@@ -376,7 +393,7 @@ stubs:
     path: /v1/chat/completions
     match:
       - path: /model
-        equals: gpt-4o
+        equals: gpt-6-luna
     respond:
       kind: openai.chat
       text: Hello

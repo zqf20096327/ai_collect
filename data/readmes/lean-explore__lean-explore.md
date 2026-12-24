@@ -67,15 +67,16 @@ The hosted endpoint allows 30 POST requests per client IP in any 60-second
 window. Protocol initialization and tool-discovery requests count toward the
 limit, and clients sharing a public IP share the same budget.
 
-Agents should begin with the token-efficient `search_summary` tool, then use
-the per-field retrieval tools for the declarations they need.
+Agents find declarations with `search`, or browse with `search_packages`,
+`list_files`, and `get_file_contents`, then use the per-field retrieval tools
+for the declarations they need.
 All LeanExplore MCP tools are read-only and cannot modify Lean packages or
 external systems.
 
 In Claude Code:
 
 ```text
-/plugin marketplace add justincasher/lean-explore
+/plugin marketplace add lean-explore/lean-explore
 /plugin install lean-explore@lean-explore
 /reload-plugins
 ```
@@ -83,11 +84,15 @@ In Claude Code:
 In Codex:
 
 ```bash
-codex plugin marketplace add https://github.com/justincasher/lean-explore
+codex plugin marketplace add https://github.com/lean-explore/lean-explore
 codex plugin add lean-explore@lean-explore
 ```
 
 Start a new Codex session after installation so the MCP tools are loaded.
+
+For Gemini CLI, run
+`gemini extensions install https://github.com/lean-explore/lean-explore`. The
+[plugin's README](plugins/lean-explore/README.md) covers other apps.
 
 ## Documentation
 

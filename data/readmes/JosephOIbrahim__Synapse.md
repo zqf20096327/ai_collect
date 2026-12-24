@@ -11,9 +11,9 @@ Describe a task in plain words. SYNAPSE builds real nodes that you can inspect a
 
 <br>
 
-<a href="https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.9/SYNAPSE-5.105.9-Setup.exe"><img src="assets/readme/download-windows.svg" alt="Download for Windows" height="64"></a>
+<a href="https://github.com/JosephOIbrahim/Synapse/releases/download/v5.107.0/SYNAPSE-5.107.0-Setup.exe"><img src="assets/readme/download-windows.svg" alt="Download for Windows" height="64"></a>
 
-<sub>v5.105.9 · Houdini 22.0.508 and 22.0.429 · Python 3.13 runtime<br>tags: v5.105.9 is Latest</sub>
+<sub>v5.107.0 · Houdini 22.0.508 and 22.0.429 · Python 3.13 runtime<br>tags: v5.107.0 is Latest</sub>
 
 <br>
 
@@ -44,15 +44,15 @@ Describe a task in plain words. SYNAPSE builds real nodes that you can inspect a
 
 **1. Download and check**
 
-Get [Setup](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.9/SYNAPSE-5.105.9-Setup.exe). In the folder you saved it to, open PowerShell and run:
+Get [Setup](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.107.0/SYNAPSE-5.107.0-Setup.exe). In the folder you saved it to, open PowerShell and run:
 
 ```powershell
-Get-FileHash -LiteralPath ".\SYNAPSE-5.105.9-Setup.exe"
+Get-FileHash -LiteralPath ".\SYNAPSE-5.107.0-Setup.exe"
 ```
 
-If your browser saved it under another name, such as `SYNAPSE-5.105.9-Setup (1).exe`, use that name.
+If your browser saved it under another name, such as `SYNAPSE-5.107.0-Setup (1).exe`, use that name.
 
-Compare the result with the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.105.9/SHA256SUMS.txt). Stop if they don't match.
+Compare the result with the release's [SHA-256 checksum](https://github.com/JosephOIbrahim/Synapse/releases/download/v5.107.0/SHA256SUMS.txt). Stop if they don't match.
 
 <br>
 
@@ -94,13 +94,13 @@ Follow [source installation](docs/getting-started/installation.md#source-install
 ```shell
 git clone https://github.com/JosephOIbrahim/Synapse
 cd Synapse
-git checkout v5.105.9
+git checkout v5.107.0
 ```
 
 To see which commit the tag points at:
 
 ```shell
-git rev-parse 'v5.105.9^{commit}'
+git rev-parse 'v5.107.0^{commit}'
 ```
 
 </details>
@@ -110,7 +110,7 @@ git rev-parse 'v5.105.9^{commit}'
 
 <br>
 
-**The panel.** Setup includes the panel as of v5.105.9, including `/spatial`, the Render footer row and the scene-reading Scatter recipe.
+**The panel.** Setup includes the panel as of v5.107.0, including `/spatial`, the Render footer row and the scene-reading Scatter recipe.
 
 **A key.** In the default local mode SYNAPSE listens on this machine only.
 
@@ -134,18 +134,33 @@ git rev-parse 'v5.105.9^{commit}'
 ```mermaid
 flowchart TD
     accTitle: From a prompt to an inspected result
-    accDescr: You describe a task. SYNAPSE checks each tool the model picks. A permitted tool builds nodes in your scene. A refused tool does not run, and you see the reason. You inspect and edit the result in Houdini.
-    U["You ask"] --> P["SYNAPSE<br/>checks"]
-    P -->|"allowed"| T["Nodes<br/>built"]
+    accDescr: You type a line. SYNAPSE reads it first. A request it knows, such as a scene report, it does itself, and asks you first when it is unsure or risky. Anything else goes to the model, and SYNAPSE checks each tool the model picks. A permitted tool builds nodes in your scene. A refused tool does not run, and you see the reason. You inspect and edit the result in Houdini.
+    U["You type"] --> R["SYNAPSE<br/>reads it"]
+    R -->|"a request it knows"| T["Done in<br/>your scene"]
+    R -->|"unsure or risky"| Q["Asks you<br/>first"]
+    Q -->|"your yes"| T
+    R -->|"anything else"| M["Model picks<br/>a tool"]
+    M --> P["SYNAPSE<br/>checks"]
+    P -->|"allowed"| T
     P -->|"refused"| X["Reason<br/>shown"]
     T --> I["You edit"]
     classDef default fill:#CFCFCF,stroke:#0A0A0A,stroke-width:1.5px,color:#0A0A0A
     classDef synapse fill:#FF7759,stroke:#0A0A0A,stroke-width:2.5px,color:#0A0A0A
-    class P,T,X synapse
+    class R,P,Q,T,X synapse
     linkStyle default stroke:#808080,stroke-width:2px
 ```
 
-<sub>Orange is SYNAPSE. Gray is you.</sub>
+<sub>Orange is SYNAPSE. Gray is you and your model.</sub>
+
+<br>
+
+**Three lines to try**
+
+| Type | What happens |
+|:---|:---|
+| `scene report` | A written list of what is in the scene and what is broken |
+| `put these in a subnet called legs` | Your selected nodes move into one, in one undo step |
+| `cache the sim` | It shows the frames and the folder, then waits for your yes |
 
 <br>
 
@@ -164,7 +179,7 @@ It can inspect the scene, create nodes and materials, set parameters and connect
 
 - It refuses direct Python and VEX execution, Python nodes and Python code parameters. Supported VEX wrangles and their snippet parameters remain available.
 - It refuses explicit TOP cooks (`tops_cook_node`), wedges (`houdini_wedge`) and HDA creation (`houdini_hda_create`).
-- It refuses renders, exports, memory pruning and unknown tools.
+- It refuses renders, exports, memory pruning and unknown tools. A render you type yourself still runs, after two yeses.
 
 Other connected clients can have broader access. Only connect clients you trust.
 
@@ -233,6 +248,7 @@ Each one has a short page with a diagram, something to try, and its limits.
 | Keep requests on this computer | **Local only**, in More |
 | See what nodes do | Select them, then **Identify** |
 | Lay out nodes | Select them, then **Flow** |
+| Do any of this by typing | Type it, such as "local only on". [What it understands](docs/releases/v5.107.0.md#ask-for-it-on-by-default) |
 | Learn what a button does | Press and hold it. Stop is the exception: it always acts |
 | Check a connection | **Connect**, then **Doctor** |
 
@@ -268,13 +284,21 @@ A turn also [stops itself](docs/controls.md#when-a-turn-stops) at a time, round 
 
 ## 05 Reference
 
-### New in 5.105.9
+### New in 5.107.0
 
-**Houdini 22.0.400 is retired.** If you work in 22.0.400, stay on 5.105.8.
+**Type it instead of clicking it.** A typed line now does what a button, form or menu does. Try "scene report", "cache the sim" or "fix the shader". Code reads the line, not the model. Setups such as "add a camera" need `SYNAPSE_SCENE_RECIPES=1` first; until then they go to the model. Anything risky asks first and needs a plain yes.
 
-**Check older Render Farm frames.** In earlier versions a local job could drop KineFX or APEX nodes and still report the frame as complete. If your scene uses either, look at those frames again.
+**It reads every level.** Networks inside networks are read, locked assets included. With a material open, SYNAPSE sees its wiring and names faults such as a data map read as sRGB.
 
-[What's new](docs/releases/v5.105.9.md) · [Earlier releases](docs/whats-new.md)
+**Put these in a subnet.** Select nodes and ask. They move in one undo step, without the model, and every wire is checked. If a material comes from one of them, nothing moves, because Houdini would drop the material. Leave that node out and ask again; its images and math nodes can move.
+
+**It holds before undoing a decision.** When a model's change goes against something you saved, SYNAPSE shows what was decided and why, and waits for your yes.
+
+**It can still misread new wording.** In our last unread test it understood 85 of 120 requests, short of our target of 102.
+
+**A local model can say it made a change when it didn't.** SYNAPSE puts a "Check:" line under most such replies, but not all of them. Look at your scene before you rely on a reply. [All limits](docs/releases/v5.107.0.md#limits).
+
+[What's new](docs/releases/v5.107.0.md) · [Earlier releases](docs/whats-new.md)
 
 <br>
 
@@ -283,7 +307,7 @@ A turn also [stops itself](docs/controls.md#when-a-turn-stops) at a time, round 
 | Page | What it holds |
 |:---|:---|
 | **[Current limits](docs/status.md)** | What works and what needs checking (reviewed for v5.99.0) |
-| **[Latest release notes](docs/releases/v5.105.9.md)** | Every change and limit in this version |
+| **[Latest release notes](docs/releases/v5.107.0.md)** | Every change and limit in this version |
 | **[Versions and tags](TAGS.md)** | Which build is which |
 | **[SideFX help library](docs/studio/SIDEFX_LIBRARY.md)** | Connect Houdini's own help |
 | **[Project memory](docs/architecture/overview.md#project-and-scene-memory)** | What SYNAPSE remembers, and what it doesn't |
@@ -294,9 +318,9 @@ A turn also [stops itself](docs/controls.md#when-a-turn-stops) at a time, round 
 
 ### For developers
 
-**141 tools, two paths.** The count comes from [`TOOL_DEFS`](python/synapse/mcp/_tool_registry.py). Panel requests prefer HTTP `/mcp`. The stdio client goes over WebSocket `/synapse`. The two have different policy and evidence boundaries.
+**142 tools, two paths.** The count comes from [`TOOL_DEFS`](python/synapse/mcp/_tool_registry.py). Panel requests prefer HTTP `/mcp`. The stdio client goes over WebSocket `/synapse`. The two have different policy and evidence boundaries.
 
-CI never runs the tests that need Houdini. Read each [release's evidence](docs/releases/v5.105.9.md) before relying on it.
+CI never runs the tests that need Houdini. Read each [release's evidence](docs/releases/v5.107.0.md) before relying on it.
 
 [Architecture, checks and memory](docs/developers.md) · [MCP setup](docs/mcp/SETUP.md) · [Contributing](CONTRIBUTING.md) · [CI runs](https://github.com/JosephOIbrahim/Synapse/actions/workflows/ci.yml)
 

@@ -250,3 +250,41 @@ The TVCNet SocialToolkit is released as a free tool for nonprofit organizations 
 **[Visit TVCNet.com](https://tvcnet.com)** *Secure Hosting. Human Support. Better Tools.*
 
 </div>
+
+## Sponsors
+
+**TVCNet SocialToolkit** is free because two companies keep the lights on.
+
+<table>
+  <tr>
+    <td width="200" align="center" valign="middle">
+      <a href="https://tvcnet.com/"><img alt="TVCNet" src=".github/sponsors/tvcnet.png" width="180"></a>
+    </td>
+    <td valign="middle">
+      <a href="https://tvcnet.com/"><b>TVCNet</b></a>: <b>Hosting people since 1997. Websites, too.</b> One of the highest-rated WordPress and cPanel hosts in North America.<br>
+      “Ask a Human. Get a Human.”<br><br>
+      <b>Why TVCNet?</b><br>
+      cPanel hosting with LiteSpeed<br>
+      WordPress experts<br>
+      Free website migration and backup restoration<br>
+      24/7 support<br><br>
+      📣 Your posts bring people to your website. We help make sure it is there when they arrive.<br><br>
+      <a href="https://tvcnet.com/"><b>Visit TVCNet →</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td width="200" align="center" valign="middle">
+      <a href="https://hackrepair.com/"><img alt="HackRepair.com" src=".github/sponsors/hackrepair.png" width="180"></a>
+    </td>
+    <td valign="middle">
+      <a href="https://hackrepair.com/"><b>HackRepair.com</b></a>: <b>Who you call when it gets hacked.</b> WordPress hack repair and malware removal by Jim Walker, The Hack Repair Guy.<br><br>
+      <b>Why HackRepair.com?</b><br>
+      Most sites fixed in 2 hours<br>
+      Flat-fee pricing<br>
+      WordPress and plugin upgrades included<br>
+      A real person in San Diego<br><br>
+      🚨 Something showing up on your website that you did not post? Call for a <b>free website security review</b>: <b>(619) 479-6637</b><br><br>
+      <a href="https://hackrepair.com/"><b>Visit HackRepair.com →</b></a>
+    </td>
+  </tr>
+</table>

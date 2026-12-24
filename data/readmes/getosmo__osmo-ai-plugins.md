@@ -31,6 +31,8 @@
   <a href="https://chatgpt.com/plugins/plugin_asdk_app_6ad0ed3277688191b90bd9dafe5d6cd9"><img alt="Add to ChatGPT" src="https://img.shields.io/badge/Add_to-ChatGPT-10a37f?style=for-the-badge"></a>
 </p>
 
+**Tested by BBC News (Dec 2026).** In ["I asked an AI bot to make my phone calls. Here's what happened"](https://www.bbc.com/news/articles/cm0eve81dlxro), BBC News cyber correspondent Joe Tidy wrote: "I tested one called OsmO which works as a plugin through ChatGPT."
+
 ```
 You:   Call the pharmacy on Main Street and ask if they're open until 9 tonight.
 AI:    I'll call Main Street Pharmacy (+1 555 0100) and ask whether they're open until 9 tonight. OK?
@@ -63,7 +65,7 @@ the same answers as text. *Screenshots use sample data.*
 </table>
 
 **New users get 50 free credits** at [getosmo.app/login](https://getosmo.app/login), in the US, Canada,
-the UK and Australia. With signed-in web credits, a connected call to a listed business or toll-free number costs 3 credits. An eligible domestic personal number costs 6 credits when connected. Unanswered calls are free.
+the UK and Australia. With signed-in web credits, every connected call costs 3 credits, to a business or a personal number. Unanswered calls are free.
 
 ## OsmO on iPhone and Android
 
@@ -280,7 +282,7 @@ mcp_servers:
 
 ## What it can and can't do
 
-> With signed-in web credits, a connected call to a listed business or toll-free number costs 3 credits. An eligible domestic personal number costs 6 credits when connected. Unanswered calls are free.
+> With signed-in web credits, every connected call costs 3 credits, to a business or a personal number. Unanswered calls are free.
 
 Guests can call a listed business or customer-care number found by OsmO, up to twice a day. A personal number requires phone sign-in.
 
@@ -329,8 +331,8 @@ Calls come from the OsmO number for your country. The voice AI speaks English, S
 | | |
 |---|---|
 | New users (US, Canada, UK, Australia) | 50 free credits when you sign in at [getosmo.app/login](https://getosmo.app/login). No card. |
-| Listed business or toll-free call | 3 web credits when connected |
-| Eligible domestic personal call | 6 web credits when connected. Up to 5 distinct non-business numbers in 24 hours. |
+| Call to a listed business or toll-free number | 3 web credits when connected |
+| Call to an eligible domestic personal number | 3 web credits when connected. Up to 5 distinct non-business numbers in 24 hours. |
 | A call nobody answers | free |
 | App contact sync and inbound screening | need an OsmO app plan. Signing in to the app ends any free credits you have left. |
 | After the free credits | keep calling with a plan in the OsmO app ([iOS](https://apps.apple.com/us/app/osmo-ai-phone-assistant/id6761623744), [Android](https://play.google.com/store/apps/details?id=com.osmo.aicallassistant)) |

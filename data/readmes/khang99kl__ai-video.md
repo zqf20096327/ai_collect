@@ -1,61 +1,49 @@
 <p align="center">
-  <a href="https://khang99kl.github.io/ai-video/">
-    <img src="docs/assets/banner.svg" alt="AI Video" width="840">
-  </a>
+  <a href="https://khang99kl.github.io/infisical/"><img src="docs/assets/banner.svg" alt="Infisical" width="100%"></a>
 </p>
 
-<a href="https://khang99kl.github.io/ai-video/">⬆️ Open the AI Video website</a>
+<p align="center"><a href="https://khang99kl.github.io/infisical/"><b>⬆ Essential Tutorial Docs</b></a></p>
 
-<h1 align="center">AI Video</h1>
+<div align="center">
 
-<p align="center"><em>AI video toolkit in pure Python: turn a topic into a shot list, scene prompts and a storyboard CSV — no API key.</em></p>
+# Infisical
+
+**Open-source platform for secrets, certificates and identity**
+
+🔥 **The strongest infisical** — 100% self-tested · always-latest releases + free beta channel
+
+[![Version](https://img.shields.io/badge/version-v1.0.0-2f81f7?style=flat-square)](https://github.com/khang99kl/infisical/releases)
+[![License](https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square)](LICENSE)
+[![keyword](https://img.shields.io/badge/keyword-infisical-7c3aed?style=flat-square)](https://github.com/khang99kl/infisical)
+[![Telegram](https://img.shields.io/badge/Telegram-DHSpojia-26A5E4?style=flat-square&logo=telegram&logoColor=white)](https://t.me/DHSpojia)
+
+</div>
 
 ---
 
-## What it does
+## What it is
 
-- Topic → video outline + scene breakdown
-- Shot list, prompts and duration budget
-- Export storyboard JSON/CSV
+Open-source platform for secrets, certificates and identity
+
+- Secrets stored encrypted; injected at runtime, never in code
+- Certificate lifecycle management
+- Identity and access policies per environment
+- CLI + SDK + self-hosted deployment
 
 ## Quick start
 
 ```bash
-git clone https://github.com/khang99kl/ai-video
-cd ai-video
-pip install -r requirements.txt
-python -m ai_video plan --topic "ai agents" --seconds 60
+git clone https://github.com/khang99kl/infisical
+cd infisical
+python -m infisical secrets list
 ```
-
-## Sample output
-
-```text
-60s → 6 scenes | hook 5s | body 40s | cta 15s | 12 shots
-```
-
-## Ecosystem
-
-Top open-source projects in this space (bundled snapshot): MoneyPrinterTurbo (150,000★), VoiceStudio (131,000★), hyperframes (110,000★), Open-Generative-AI (39,000★), Toonflow-app (24,000★)
 
 ## FAQ
 
-**What is an AI video workflow?** — Planning scenes, shots and prompts for AI video generators.
-**Do I need an API key?** — No — the planner runs locally.
-**Is this investment advice?** — No. Educational use only.
+**What is infisical?** — Open-source platform for secrets, certificates and identity
+**Is it self-hosted?** — Yes — it runs on your machine.
+**Is there a free beta?** — Yes — in the Telegram group.
 
-## Citation
+## License
 
-```bibtex
-@software{ai_video,
-  title = {AI Video},
-  author = {khang99kl},
-  year = {2026},
-  url = {https://github.com/khang99kl/ai-video}
-}
-```
-
-Code: https://github.com/khang99kl/ai-video
-
-## Disclaimer
-
-Educational and informational use only.
+MIT

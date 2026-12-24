@@ -1,8 +1,5 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/assets/logo/hibr-wordmark-dark.svg">
-    <img src="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/assets/logo/hibr-wordmark-light.svg" alt="Hibr OCR" width="420">
-  </picture>
+  <img src="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/assets/logo/hibr-wordmark.svg" alt="Hibr OCR" width="420">
 </p>
 
 <p align="center"><b>Hibr OCR: like Ollama, but for OCR.</b><br>Pull, run and compare OCR models locally, in every language.</p>
@@ -13,6 +10,9 @@
   <a href="https://github.com/Alaa-Eldeen-Essam/hibr/releases/latest"><img src="https://img.shields.io/github/v/release/Alaa-Eldeen-Essam/hibr?label=desktop%20app" alt="Desktop app release"></a>
   <a href="https://github.com/Alaa-Eldeen-Essam/hibr/actions/workflows/tests.yml"><img src="https://github.com/Alaa-Eldeen-Essam/hibr/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
   <a href="https://github.com/Alaa-Eldeen-Essam/hibr/blob/main/LICENSE"><img src="https://img.shields.io/badge/licence-Apache--2.0-blue" alt="Apache-2.0"></a>
+  <a href="https://glama.ai/mcp/servers/Alaa-Eldeen-Essam/hibr"><img src="https://glama.ai/mcp/servers/Alaa-Eldeen-Essam/hibr/badges/score.svg" alt="Hibr OCR MCP server on Glama"></a>
+  <a href="https://mcpservers.org/servers/alaa-eldeen-essam/hibr"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org"></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-alaa-eldeen-essam-hibr-7b84deb5"><img src="https://mcp-index.tensorblock.co/v1/servers/github-alaa-eldeen-essam-hibr-7b84deb5/badge.svg" alt="Indexed on TensorBlock MCP Index"></a>
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/Alaa-Eldeen-Essam/hibr/main/docs/hibr.gif" alt="Photo in, text out: a paragraph on a handwritten page from Alexander Graham Bell's 1876 lab notebook is turned line by line into typed text next to it, then copied. Read offline by Hibr OCR" width="900"></p>
@@ -234,7 +234,7 @@ hibr run scan.png -m gemini -f json --raw   # a cloud engine; --raw keeps the pr
 hibr compare scan.png -m surya,glm-ocr,paddle -l ja   # also: -l ar,en, -l hi, -l ru ...
 hibr compare invoice.pdf -m glm-ocr,paddle --fields "invoice number,total"   # the same fields, disagreements first
 hibr corrections on                   # keep the lines you fix in the app as training data; then: export lines.zip, clear, off
-hibr engines                          # every engine, installed or not, with its licence
+hibr engines                          # every engine: ready, or what it still needs, and its licence
 hibr key set gemini                   # a cloud key, typed without echo (also: hibr key list, hibr key rm)
 hibr server url http://localhost:1234/v1   # your own model server (LM Studio here; Ollama is the default)
 hibr server models                    # its models (Ollama: which read images); then -m server:<model>
@@ -278,13 +278,16 @@ settings:
 | `read_document` | The text of an image or PDF, and every line with its pixel box on its page (and which engine `auto` chose, and why) |
 | `find_text` | Every line that contains a word, phrase or number, with its page and box: the agent can show you where it found it |
 | `extract_fields` | The fields it names (an invoice number, a date, a total), each with its page and box, and whether an OCR read found the same text |
-| `list_engines` | The engines ready on this computer and their languages |
+| `list_engines` | Every OCR engine: whether it can read now, what is missing if not (such as the `hibr pull` command), and its languages |
 
 Pages stay on your computer: cloud engines are hidden from the agent unless you start it with `hibr mcp --allow-cloud`.
 `--root <folder>` (repeatable) limits which files it may read. Engines stay loaded between calls.
 
 Setup for each client, step by step: [https://alaa-eldeen-essam.github.io/hibr/ocr-mcp-server.html](https://alaa-eldeen-essam.github.io/hibr/ocr-mcp-server.html). With [uv](https://docs.astral.sh/uv/) you
 can start it without installing: `uvx --from "hibr[mcp]" hibr mcp`.
+
+Hibr's MCP server is also [listed on Glama](https://glama.ai/mcp/servers/Alaa-Eldeen-Essam/hibr), where you can browse its tools, check its quality score and try the server
+online with the [MCP Inspector](https://glama.ai/mcp/inspector). To read your own documents, run it on your computer.
 
 ## Cloud costs
 

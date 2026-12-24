@@ -3,7 +3,7 @@
 [![CI](https://github.com/Gildaciolopes/agentic-dev-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/Gildaciolopes/agentic-dev-stack/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/agentic-dev-stack)](https://www.npmjs.com/package/agentic-dev-stack)
 ![platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-informational)
-![node](https://img.shields.io/badge/node-%E2%89%A518-339933)
+![node](https://img.shields.io/badge/node-%E2%89%A522-339933)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 > **Stop running one AI agent at a time.** This is a production-ready setup for Claude Code:
@@ -41,16 +41,20 @@ npx agentic-dev-stack
 
 ## Measured, not promised
 
-Real numbers from the author's machine, straight from `rtk gain --monthly` (24,431 shell commands run by agents):
+Real numbers from the author's machine, straight from `rtk gain --monthly` (47,757 shell commands run by agents):
 
 | Month | Commands | Tokens kept out of context | Saved |
 |---|---:|---:|---:|
 | 2026-09 | 10,215 | 330K | 11.9% |
 | 2026-10 | 10,898 | 686K | 14.1% |
-| 2026-11 (stack set up early in the month, partial) | 3,318 | 261K | **24.2%** |
-| **Total** | **24,431** | **1.3M** | **14.6%** |
+| 2026-11 (stack set up early in the month) | 26,644 | 1.7M | **28.3%** |
+| **Total** | **47,757** | **2.7M** | **20.0%** |
 
-That is one developer and one workload, and November is a partial month, so read it as a trend, not a benchmark. Savings from delegation (subagents, alethe) and caveman are not measured here yet. Measure your own after a week or two:
+That is one developer and one workload, so read it as a trend, not a benchmark. RTK keeps about 90 days of history, so the September row is the one recorded in November.
+
+caveman was measured apart, in a small test: with `ultracave` (caveman 5.1), replies used **29% fewer visible tokens** than with no style (589 against 827 on average), with no measurable loss of comprehension. That is one model (Claude Opus 5.6) and 4 write-ups, 3 replies each ([method](https://github.com/Gildaciolopes/claude-caveman-ultra#measured)). The wizard's default is the lighter `caveman` mode, which was not measured. Savings from delegation (subagents, alethe) are not measured here yet.
+
+Measure your own after a week or two:
 
 ```bash
 rtk gain --monthly                                                  # shell output savings
@@ -115,7 +119,7 @@ The wizard asks only what it cannot detect, verifies what you type (NVIDIA key, 
 | Already set something up by hand | `npx agentic-dev-stack adopt` (finds jobs, Hermes routines and CLAUDE.md sections that would run twice; replace or keep each) |
 | Check / repair / undo | `npx agentic-dev-stack doctor [--fix]` · `npx agentic-dev-stack uninstall` |
 
-Everything is re-runnable, backs up what it edits and never deletes your content. Third-party tools are installed at pinned versions ([config/versions.json](config/versions.json)), and the CLI tells you when a new release of the stack is out. Prerequisites: Node ≥ 18, git and Claude Code; Python ≥ 3.9 for alethe, the curator and the digest. Per-OS details: [docs/02-installation.md](docs/02-installation.md).
+Everything is re-runnable, backs up what it edits and never deletes your content. Third-party tools are installed at pinned versions ([config/versions.json](config/versions.json)), and the CLI tells you when a new release of the stack is out. Prerequisites: Node ≥ 22, git and Claude Code; Python ≥ 3.9 for alethe, the curator and the digest. Per-OS details: [docs/02-installation.md](docs/02-installation.md).
 
 | Platform | Support |
 |---|---|
@@ -184,6 +188,9 @@ Yes for the core, workers, orchestration and schedules (PowerShell, Task Schedul
 
 **Will it delete or overwrite my files?**
 No. It only appends blocks between `BEGIN/END` markers, merges JSON settings, and backs up every file it edits to `~/.local/share/agentic-dev-stack/backups/`. `uninstall` and `add-project --remove` take out only those blocks and entries.
+
+**Can I use it in a repository shared with a team?**
+Yes. `npx agentic-dev-stack add-project <dir> --local` keeps every file it creates or changes out of version control, through `.git/info/exclude`, and leaves a tracked `CLAUDE.md` or `AGENTS.md` alone.
 
 **Is it safe?**
 - Third-party pieces were audited and pinned to a reviewed version.

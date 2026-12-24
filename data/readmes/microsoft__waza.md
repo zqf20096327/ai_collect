@@ -16,9 +16,9 @@ are built from the same content as the website; see the
 → [CI regression gates](site/src/content/docs/guides/ci-cd.mdx).
 Mock success checks the harness, not agent quality or live service safety.
 
-**Version boundary (December 10, 2026):** the latest published standalone CLI is
-`v0.42.5` ([release](https://github.com/microsoft/waza/releases/tag/v0.42.5),
-tag `v0.42.5`). Scenario authoring, preflight, selected-file evidence,
+**Version boundary (December 19, 2026):** the latest published standalone CLI is
+`v0.42.9` ([release](https://github.com/microsoft/waza/releases/tag/v0.42.9),
+tag `v0.42.9`). Scenario authoring, preflight, selected-file evidence,
 assurance profiles, controlled release policies, recorded reliability, and the
 opt-in dashboard Lab were introduced in `v0.39.0` and remain included.
 Install the published binary or run `waza update`; a source build is optional.
@@ -147,26 +147,26 @@ Or browse the [GitHub Releases](https://github.com/microsoft/waza/releases) page
 
 ### Install from Source
 
-Prerequisites depend on the revision: current source/HEAD requires Go 1.27.5+, while the `v0.42.5` tag checked out below declares Go 1.26.4 and requires Go 1.26.4+. Both revisions require Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 24+ (recommended), and npm 9.6.5+. This shared development baseline also supports the docs site; the dashboard alone supports Node.js 20.19+ on 20.x or 22.13+ on 22.x, or 24+. Engine compatibility does not replace running the relevant checks. The source build generates the dashboard assets before embedding them in the binary.
+Prerequisites depend on the revision: current source/HEAD requires Go 1.27.5+, while the `v0.42.9` tag checked out below declares Go 1.27.4 and requires Go 1.27.4+. Both revisions require Git LFS, Make, Node.js 22.23.4+ on the 22.x line or Node.js 24+ (recommended), and npm 9.6.5+. This shared development baseline also supports the docs site; the dashboard alone supports Node.js 20.19+ on 20.x or 22.13+ on 22.x, or 24+. Engine compatibility does not replace running the relevant checks. The source build generates the dashboard assets before embedding them in the binary.
 
 Note: due to the use of LFS artifacts you cannot install waza using `go install`. To install waza outside of a normal release, clone the repository:
 
 ```bash
-git clone --branch v0.42.5 https://github.com/microsoft/waza.git
+git clone --branch v0.42.9 https://github.com/microsoft/waza.git
 cd waza
 
 # ensure git LFS-based artifacts are available (for embedded copilot binaries)
 git lfs install
 git lfs pull
 
-make build VERSION=0.42.5
+make build VERSION=0.42.9
 ./waza <waza command line>
 ```
 
-The `v0.42.5` tag carries `0.42.5` in `version.txt` and `extension.yaml`,
+The `v0.42.9` tag carries `0.42.9` in `version.txt` and `extension.yaml`,
 unlike the historical v0.40.1 tags. The previous verified `v0.41.0` tag resolves
 to `d537bf00d4d442a1935ceba2fbc664b9ccb497b2`.
-`make build` defaults to `VERSION=0.0.0-dev`, so pass `VERSION=0.42.5` explicitly
+`make build` defaults to `VERSION=0.0.0-dev`, so pass `VERSION=0.42.9` explicitly
 when building this tag. Official release builds inject the version from the
 tag with linker flags. A locally stamped binary is not a verified release asset,
 and does not prove extension registry synchronization.
@@ -283,6 +283,11 @@ contract and the
 
 ## Quick Start
 
+`waza run` uses defaults if `.waza.yaml` is absent. If the file is invalid,
+the command exits with code 2 before running the evaluation. See the
+[project configuration reference](https://microsoft.github.io/waza/reference/waza-yaml/)
+to correct the reported problem.
+
 For contributor regression gates and sanitized MCP, CLI, and repository
 recorded-outcome examples, see the [compatibility corpus](docs/COMPATIBILITY.md)
 and [example guide](examples/compatibility/README.md). Run `NO_COLOR=1 make test-compat`
@@ -368,8 +373,9 @@ waza suggest skills/my-skill --dry-run
 waza suggest skills/my-skill --apply
 
 # Discover shared registry graders and add one to an eval
+# (example.com/acme/fact is a placeholder: replace it with a published module's host/owner/repo)
 waza registry search factual --kind grader
-waza registry add github.com/waza-evals/fact#factuality@v1.0.0 --eval eval.yaml --name factuality
+waza registry add example.com/acme/fact#factuality@v1.0.0 --eval eval.yaml --name factuality
 
 # Verify eval coverage against SKILL.md requirements
 waza spec verify skills/my-skill evals/my-skill/eval.yaml
@@ -933,7 +939,7 @@ wildcard-directory globs; otherwise they use a matching literal directory.
 Incompatible or unsafe configurations fail before writing. The task glob must
 select only generated task files, not evals, fixtures or metadata. For example,
 `fixtures/*.yaml` works, while `fixtures/*` also selects `.gitkeep` and is rejected.
-Scenario scaffolding rejects symlinked parent directories in the selected
+Eval and scenario scaffolding reject symlinked parent directories in the selected
 output path, including the scaffold root and generated task/fixture parents.
 Use a physical output path instead. Relative paths start at the retained working
 directory; absolute paths are admitted from their filesystem root. Only the
@@ -1101,8 +1107,10 @@ Resolve remote grader refs and write `waza.lock`. When passed an eval file, `waz
 
 ```bash
 waza get eval.yaml
-waza get github.com/waza-evals/fact#factuality@v1.0.0
+waza get example.com/acme/fact#factuality@v1.0.0
 ```
+
+`example.com/acme/fact` is a placeholder used throughout these docs; replace it with the `host/owner/repo` of a published module that contains a `waza.registry.yaml`. If git reports that the repository does not exist, Waza fails with `registry module <host/owner/repo> was not found at <url>` and suggests `git ls-remote <url>` to check the ref and your access.
 
 **Exit Codes**
 
@@ -1375,6 +1383,8 @@ Generate a skill-to-eval coverage grid showing which skills are fully covered, p
 | `--format <fmt>` | `-f` | Output format: `text`, `markdown`, or `json` (default: `text`) |
 | `--path <dir>` | | Additional directory to scan for skills/evals (repeatable) |
 
+Skills are also discovered from a `SKILL.md` at the root and the `.waza.yaml` `paths.skills` directory; evals from `paths.evals`.
+
 ### `waza spec verify [skill-path] [eval.yaml]`
 
 Verify that an eval suite exercises the promises made in `SKILL.md`. The command deterministically parses the description, `USE FOR` triggers, `DO NOT USE FOR` triggers, and parameter blocks into requirement IDs such as `req-use-001` and `req-dont-001`, then maps each requirement to matching task IDs.
@@ -1389,6 +1399,8 @@ Verify that an eval suite exercises the promises made in `SKILL.md`. The command
 | `--threshold <n>` | Uncovered requirement threshold for `--fail` (default: 1) |
 | `--semantic` | Opt in to LLM-assisted semantic matching after deterministic matching |
 | `--judge-model <model>` | Judge model for `--semantic` (defaults to `config.judge_model`, then `config.model`) |
+
+Without an eval path, the eval is found next to `SKILL.md` or in the workspace layout `evals/<skill-name>/eval.yaml` (honoring `.waza.yaml` `paths.evals`).
 
 **Example:**
 
@@ -1457,9 +1469,9 @@ Clear cached evaluation results to force re-execution. `waza cache clear` valida
 
 ### `waza registry search <query>`
 
-Search configured registry indexes for reusable graders, eval bundles, and datasets. The default public registry source is `https://github.com/waza-evals`; project-level `.waza.yaml` can override sources with a top-level `registries:` list.
+Search configured registry indexes for reusable graders, eval bundles, and datasets. No public registry index is published yet (#1202), so the default `public` source is the reserved placeholder `https://example.com/waza-registry`; project-level `.waza.yaml` can override sources with a top-level `registries:` list.
 
-Registry search currently returns bundled sample metadata while live index integration is pending.
+Registry search currently returns bundled placeholder entries on the reserved `example.com` host, with zero stars. They are not published and will not resolve; the command prints a note to stderr in both table and JSON formats.
 
 | Flag | Description |
 |------|-------------|
@@ -1710,7 +1722,7 @@ With two refs, compares the first ref to the second.
 | `--show-unchanged` | Include unchanged files in output |
 | `--strict` | Exit with code 1 if any file exceeds its absolute token limit |
 | `--skills` | Only compare SKILL.md files under configured skill roots |
-| `--threshold <n>` | Fail when any existing file increases by more than n percent (0 = disabled) |
+| `--threshold <n>` | Exit 1 when any existing file increases by more than n percent (0 = disabled) |
 
 Use `--skills` to restrict comparison to SKILL.md files under configured skill
 roots (`skills/`, `.github/skills/`, APM `.apm/skills/` outputs, and
@@ -1849,14 +1861,4 @@ for decision JSON and native-attempt CSV exports.
 
 **AI Credit usage:**
 
-Copilot-backed runs query `session.usage.getMetrics` after completion for the authoritative final GitHub Copilot AI Credit total (`totalNanoAiu` ÷ 1e9). Shutdown metrics are a fallback if the RPC is unavailable; waza never derives credits from its token rate table. Result JSON stores:
-
-| Field | Description |
-|-------|-------------|
-| `summary.usage.ai_credits` | Final AI Credits for the run |
-| `summary.usage.model_metrics.<model>.ai_credits` | Final AI Credits attributed to a model |
-| `summary.usage.model_metrics.<model>.{input,output,cache_read,cache_write}_tokens` | Token-category diagnostics retained alongside credits |
-
-The dashboard surfaces these as **AI Credits** (run rows, the Avg AI Credits KPI, run detail, compare, trends, and CSV export) plus a **Usage by model** table on run details. An evaluation-scoped execution ledger includes every task attempt, prompt grader, responder/classifier, trigger, and evaluation-analysis session, even when a failed attempt is replaced in the final task results. Cumulative snapshots count once per session; per-turn engines retain additive semantics. Multi-turn token-limit grading uses the latest cumulative snapshot before shutdown. These totals are not account-wide Copilot usage.
-
-Cache hits retain historical task diagnostics but do not contribute historical credits to the new evaluation. The additive `evaluation_usage.sessions` result field identifies current executions, including an empty ledger for a fully cached task-only run; such 
+Copilot-backed runs query `session.usage.getMetrics` after completion for the authoritative final GitHub Copilot AI Credit total (`totalNanoAiu` ÷ 1e9). Shutdown metrics are a fallback if the RPC is unavailable; waza never derives credits from its token rate table. Result JSON stores

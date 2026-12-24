@@ -138,6 +138,9 @@ The playground reports which devices served each answer:
 - Preserves unavailable measurements as JSON `null`; it never invents capacity.
 - Calculates deterministic tensor weights from measured free VRAM minus a
   512 MiB runtime reserve per device.
+- Uses only as many laptops as the model needs. If the model file fits on this
+  laptop's measured free VRAM with 15% headroom, no remote worker is used.
+  This is unit-tested but has not been measured on hardware.
 - Falls back explicitly to llama.cpp's own device probing when measurements are
   unavailable.
 - Launches and supervises a llama.cpp server over healthy RPC endpoints.
@@ -248,15 +251,25 @@ See [`PROTOCOL.md`](PROTOCOL.md) for schemas.
 - **Trusted LAN only.** Upstream llama.cpp describes RPC as fragile and insecure.
   HyperPod currently adds no authentication or encryption. Never expose its RPC
   ports to the public Internet.
-- **Not a speed-up system.** The measured 3B split was about 6.5 tok/s versus
-  roughly 70 tok/s on the ROG alone. Wi-Fi communication dominates. Pooling is
-  useful for capacity and recovery, not acceleration on this network.
-- **Recovery is restart + retry, not token checkpointing.** The underlying
-  llama-server aborts when an RPC peer dies. HyperPod launches a new topology.
+- **Not a speed-up system.** The measured 3B split across two laptops decoded
+  at 11.79 tok/s versus 75.54 tok/s on the ROG alone
+  ([`BENCHMARKS.md`](BENCHMARKS.md)), and a third laptop made it slower still
+  (3.62 tok/s). Wi-Fi communication dominates. Pooling is useful for capacity
+  and recovery, not acceleration on this network.
+- **Recovery rebuilds the pipeline; it does not keep the KV cache.** The
+  underlying llama-server aborts when an RPC peer dies, so HyperPod launches a
+  new topology. The controller keeps the text generated so far and, after the
+  rebuild, sends it back as a partial assistant message. The model reads the
+  prompt and that text again and continues. None of the recorded recovery runs
+  in [`test/`](test/) used this path. It has unit tests
+  (`controller/resume_test.go`) but has not been run against a real node
+  failure.
 - **Two-node 8B is capacity-only.** The 8B Q4 model does not fit wholly in the
   ROG's VRAM, so losing the TUF cannot currently preserve that placement.
-- **Same-request recovery restarts inference.** Physical M4 and TUF failures are
-  verified, but HyperPod does not preserve already generated tokens or KV cache.
+- **Verified same-request recovery re-ran the request from the start.** The
+  physical M4 and TUF failures were verified that way. The newer resume path
+  keeps generated text but not the KV cache or sampling state, so a continued
+  answer is not guaranteed to match an uninterrupted one.
 - **Scheduler scope:** weights use measured usable VRAM. Compute throughput and
   network bandwidth are displayed/researched but are not yet scheduler inputs.
 - **Discovery is one local broadcast domain.** Routed networks require manual

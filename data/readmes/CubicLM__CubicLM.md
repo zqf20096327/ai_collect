@@ -20,12 +20,12 @@ Computational Universe for Building Intelligent Learning Machines
 ### The Cross-Platform AI Chat Powerhouse
 
 **Run LLMs locally on your Android device** via GPU-accelerated **llama.cpp** 🦙 & Google's **LiteRT-LM** ⚡<br/>
-**Connect to 24 cloud providers** ☁️ · **Extend with Skills** 🧩 · **Built-in OpenAI-compatible API** 🔌
+**Connect to 25 built-in cloud providers** ☁️ · **Extend with Skills** 🧩 · **Built-in OpenAI-compatible API** 🔌
 
 <br/>
 
 
-[![Release](https://img.shields.io/github/v/release/CubicLM/CubicLM?label=Latest%20Release&style=for-the-badge&color=FF4D00&labelColor=0d1117&logo=github)](https://github.com/CubicLM/CubicLM/releases/tag/v1.19.0)
+[![Release](https://img.shields.io/github/v/release/CubicLM/CubicLM?label=Latest%20Release&style=for-the-badge&color=FF4D00&labelColor=0d1117&logo=github)](https://github.com/CubicLM/CubicLM/releases/tag/v1.20.0)
 [![Downloads](https://img.shields.io/github/downloads/CubicLM/CubicLM/total?style=for-the-badge&color=22c55e&labelColor=0d1117&logo=github)](https://github.com/CubicLM/CubicLM/releases)
 [![Stars](https://img.shields.io/github/stars/CubicLM/CubicLM?style=for-the-badge&color=facc15&labelColor=0d1117&logo=github)](https://github.com/CubicLM/CubicLM/stargazers)
 [![Forks](https://img.shields.io/github/forks/CubicLM/CubicLM?style=for-the-badge&color=3b82f6&labelColor=0d1117&logo=github)](https://github.com/CubicLM/CubicLM/network/members)
@@ -48,7 +48,7 @@ Computational Universe for Building Intelligent Learning Machines
 <table>
 <tr>
 <td align="center" width="16.66%">
-  <img src="https://img.shields.io/badge/23%2B-Cloud%20Providers-FF4D00?style=flat-square" alt="23+ Providers"/>
+  <img src="https://img.shields.io/badge/25-Built-in%20Providers-FF4D00?style=flat-square" alt="25 Built-in Providers"/>
   <br/><sub><b>Cloud AI</b></sub>
 </td>
 <td align="center" width="16.66%">
@@ -112,7 +112,7 @@ Computational Universe for Building Intelligent Learning Machines
 
 - 🔒 **Full offline capability** — download a model once, chat forever without internet
 - ⚡ **GPU acceleration** — Vulkan / OpenCL on Android for real-time token streaming
-- ☁️ **24 cloud providers** — swap between OpenAI, Anthropic, Gemini, Groq, or any OpenAI-compatible endpoint
+- ☁️ **25 built-in cloud providers** — swap between OpenAI, Anthropic, Gemini, Groq, or any OpenAI-compatible endpoint
 - 🏆 **Best Artificial Output** — 2–4 cloud models read, critique, debate & vote on each other's answers to produce one consensus final answer
 - 🧩 **Extensible** — Skills for prompt injection, MCP for live tools
 - 🔌 **Built-in API server** — turn your phone into an OpenAI-compatible endpoint on port `8080`
@@ -131,11 +131,11 @@ Computational Universe for Building Intelligent Learning Machines
 
 <div align="center">
   <img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/download/installing-updates.gif" width="60" style="display: block; margin: 0 auto -5px auto;" />
-  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Download — v1.19.0
+  <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Download — v1.20.0
 </h2>
 </div>
 
-> 🎉 **Latest release** · Build date: 2026-11-29 · [View full changelog →](CHANGELOG.md)
+> 🎉 **Latest release** · Build date: 2026-12-24 · [View full changelog →](CHANGELOG.md)
 
 </div>
 
@@ -153,23 +153,23 @@ Computational Universe for Building Intelligent Learning Machines
 <tr>
 <td align="center"><img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/android/android.png" width="120" /></td>
 <td><b>Android</b><br/><sub>arm64-v8a · modern phones · Termux Terminal</sub></td>
-<td><code>cubiclm-v1.19.0-arm64-v8a.apk</code></td>
-<td align="right"><b>74 MB</b></td>
-<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.19.0/cubiclm-v1.19.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/⬇_GET-FF4D00?style=for-the-badge&logo=android&logoColor=white" alt="Download"/></a></td>
+<td><code>cubiclm-v1.20.0-arm64-v8a.apk</code></td>
+<td align="right"><b>90 MB</b></td>
+<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.20.0/cubiclm-v1.20.0-arm64-v8a.apk"><img src="https://img.shields.io/badge/⬇_GET-FF4D00?style=for-the-badge&logo=android&logoColor=white" alt="Download"/></a></td>
 </tr>
 <tr>
 <td align="center"><img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/android/android.png" width="120" /></td>
 <td><b>Android</b><br/><sub>armeabi-v7a · older devices</sub></td>
-<td><code>cubiclm-v1.19.0-armeabi-v7a.apk</code></td>
-<td align="right"><b>28 MB</b></td>
-<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.19.0/cubiclm-v1.19.0-armeabi-v7a.apk"><img src="https://img.shields.io/badge/⬇_GET-FF4D00?style=for-the-badge&logo=android&logoColor=white" alt="Download"/></a></td>
+<td><code>cubiclm-v1.20.0-armeabi-v7a.apk</code></td>
+<td align="right"><b>43 MB</b></td>
+<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.20.0/cubiclm-v1.20.0-armeabi-v7a.apk"><img src="https://img.shields.io/badge/⬇_GET-FF4D00?style=for-the-badge&logo=android&logoColor=white" alt="Download"/></a></td>
 </tr>
 <tr>
 <td align="center"><img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/android/android.png" width="120" /></td>
 <td><b>Android</b><br/><sub>x86_64 · emulators, tablets</sub></td>
-<td><code>cubiclm-v1.19.0-x86_64.apk</code></td>
-<td align="right"><b>39 MB</b></td>
-<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.19.0/cubiclm-v1.19.0-x86_64.apk"><img src="https://img.shields.io/badge/⬇_GET-FF4D00?style=for-the-badge&logo=android&logoColor=white" alt="Download"/></a></td>
+<td><code>cubiclm-v1.20.0-x86_64.apk</code></td>
+<td align="right"><b>57 MB</b></td>
+<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.20.0/cubiclm-v1.20.0-x86_64.apk"><img src="https://img.shields.io/badge/⬇_GET-FF4D00?style=for-the-badge&logo=android&logoColor=white" alt="Download"/></a></td>
 </tr>
 <tr>
 <td align="center"><img src="https://github.com/abir2afridi/abir2afridi/blob/main/asset/windows/windows%20(2).png" width="120" /></td>
@@ -183,7 +183,7 @@ Computational Universe for Building Intelligent Learning Machines
 <td><b>Checksums</b><br/><sub>SHA-256 verification</sub></td>
 <td><code>checksums.sha256</code></td>
 <td align="right">—</td>
-<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.19.0/checksums.sha256"><img src="https://img.shields.io/badge/⬇_VERIFY-6b7280?style=for-the-badge&logo=shield&logoColor=white" alt="Verify"/></a></td>
+<td align="center"><a href="https://github.com/CubicLM/CubicLM/releases/download/v1.20.0/checksums.sha256"><img src="https://img.shields.io/badge/⬇_VERIFY-6b7280?style=for-the-badge&logo=shield&logoColor=white" alt="Verify"/></a></td>
 </tr>
 </tbody>
 </table>
@@ -200,9 +200,9 @@ Computational Universe for Building Intelligent Learning Machines
 
 > [!NOTE]
 > **🌐 Website:** [cubiclm.vercel.app](https://cubiclm.vercel.app) — landing page + direct APK / Windows downloads
-> **📝 Full release notes:** [CHANGELOG.md](CHANGELOG.md) · [GitHub Release page](https://github.com/CubicLM/CubicLM/releases/tag/v1.19.0)
-> **🪟 Windows:** v1.19.0 is an Android/Terminal release; the Windows x64 build remains available from v1.18.0.
-> **ℹ️ Platform status:** Web (`dart:ffi`-blocked) is tracked for a future release — **Android + Windows** are the supported targets for `v1.19.0`.
+> **📝 Full release notes:** [CHANGELOG.md](CHANGELOG.md) · [GitHub Release page](https://github.com/CubicLM/CubicLM/releases/tag/v1.20.0)
+> **🪟 Windows:** v1.20.0 is an Android release; the Windows x64 build remains available from v1.18.0.
+> **ℹ️ Platform status:** Web (`dart:ffi`-blocked) is tracked for a future release — **Android + Windows** are the supported targets for `v1.20.0`.
 
 > **Engine capability by platform:**
 >
@@ -253,7 +253,7 @@ Computational Universe for Building Intelligent Learning Machines
 *Get to know CubicLM*
 
 🎯 [What is CubicLM?](#-what-is-cubiclm)
-📥 [Download — v1.19.0](#-download--v1190)
+📥 [Download — v1.20.0](#-download--v1200)
 
 ---
 
@@ -540,7 +540,7 @@ Computational Universe for Building Intelligent Learning Machines
 | Page | Topic | Icon |
 | :---: | :--- | :---: |
 | 1 | *Private by Default* | 🛡️ |
-| 2 | *Or Use Any Cloud* (23+ providers) | ☁️ |
+| 2 | *Or Use Any Cloud* (25 built-in providers) | ☁️ |
 | 3 | *Pick Your First Model* (recommended chip) | 🎯 |
 
 - Dots pagination + `Skip / Next / Start Chatting`
@@ -680,7 +680,7 @@ Controlled by `AppConstants.keyAutoLoadLastModel`:
   <h2 style="border-bottom: none; margin-top: 0; padding-top: 0;">Cloud AI Providers</h2>
 </div>
 
-> **23+ providers, one unified interface.** Every provider implements the same `CloudProvider` interface and registers in `CloudProviderRegistry`.
+> **25 built-in providers, one unified interface.** Every provider implements the same `CloudProvider` interface and registers in `CloudProviderRegistry`.
 
 <table>
 <tr>
@@ -920,7 +920,7 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | Destination | Contents |
 | :--- | :--- |
 | 🔍 **Explore** | **Model Hub** (Local / Online / Skills / MCP scopes) |
-| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Best Artificial Output · CubicSlide Maker · CubicWeb Builder · CubicApp Builder |
+| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Best Artificial Output · CubicSlide Maker · CubicWeb Builder · CubicApp Builder · CubicTranslator · CubicAI Text Detector & Humanizer · CubicDataSheet |
 | ⚙️ **App Settings** | Six tabs — **General** (theme, orbs, language, startup), **Nodes** (local API server), **Config** (diagnostics, hardware, inference mode, system prompt, Skills, Custom MCP Server), **Parameters** (local model & imaging parameters), **Dev Tools** (Strict RAM guard, Developer tools, Linux runtime), **Data** (backups, export/import, usage stats, System logs, **auto cache clearing** — enable/disable with an every-1/3/7/15/30-days schedule and Clear now) |
 
 ### 💬 Chat & Sessions
@@ -929,6 +929,8 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | :--- | :--- |
 | 📚 **Multi-session chat** | History (Hive persistence) + **full-text searchable** sidebar drawer (`HiveService.searchMessages` scans `content`) with swipe-to-delete, long-press Export/Delete, and header Export (`share_plus` Markdown) |
 | 💬 **Message actions** | Copy, **share**, regenerate, branch into a new chat, and edit with full revision history (step back and forth between edited versions) |
+| 🌿 **Branch provenance** | Branched/forked chats carry the source chat name + branched-message snippet in their title, and show a tappable "Branched from …" banner that reopens the source chat |
+| ✨ **Follow-up suggestions** | After each reply, 3 short next-step chips are generated by the active model (300-token budget, `<think>`-stripped tolerant parsing, one stricter retry, attach-by-message-id) and tapped to send |
 | 📝 **Prompt templates** | 6 built-ins + custom (composer button → bottom sheet, one-tap insert, Hive-persisted) |
 | ☑️ **Multi-select** | Long-press or header toggle → bulk copy/share/delete via the selection bar |
 | 📌 **Per-chat model pin** | Switcher-sheet toggle pins the active local/cloud model to one chat (📌 pill), auto-applied on open |
@@ -1157,6 +1159,29 @@ Every result can be **saved, shared, opened or printed**, and each tool reports 
 - **Archives** — compress the selection to ZIP, extract ZIPs in place (path-traversal safe)
 - **Open & share** — open with the system viewer, share sheets, bookmark any folder
 - **Permissions** — Android 11+ asks for *All files access* only when you open a shared-storage root; app-private folders always work
+
+---
+
+## 🌐 CubicTranslator *(Toolkit → CubicTranslator)*
+
+> **Google-Translate-style translation powered by your configured model** — local GGUF/LiteRT for fully offline use, or any configured cloud provider.
+
+- **20 languages with auto-detection** of the source language (script-aware detection for non-Latin scripts, plus a Banglish heuristic)
+- **Streaming translation** with chunked long-text handling; output cleanup strips echoes, quotes/fences, preambles and leaked `<think>` reasoning
+- **Tones** — natural, formal, casual, polite, literal
+- **Inputs** — typed text, voice (speech-to-text), scan text from an image (OCR), paste, or a whole document file
+- **History & favorites** — recent translations reopen in one tap; star to keep; copy / share / listen (TTS) / swap direction with the output
+- **Script-aware fonts** — Bengali, Devanagari and other scripts render in proper fonts instead of boxes
+
+## 🎨 CubicAI Text Detector & Humanizer *(Toolkit → CubicAI Text Detector & Humanizer)*
+
+> **Measure AI writing probability on a rainbow meter — then rewrite toward human.**
+
+- **Rainbow 0–100 analog meter** with animated needle, tick labels and AI% / Human% readouts
+- **Ensemble detection** — stylometric burstiness, AI-cliché phrase density (boundary-aware, no double-counting), transition density, paragraph uniformity and conversational markers, combined with your configured local/cloud model as an equal-weight second judge (disagreement shrinks the score toward the middle)
+- **Two-pass Humanize loop** — rewrites through the configured model aiming to preserve facts, numbers, citations and markdown, then re-detects automatically after each pass; a timed-out second pass keeps the first result
+- **Global model switcher strip** on the detector screen (`showModelSwitcherSheet`, same as chat) to change the judge model in place
+- **Honest limitation** — the info sheet says it plainly: no detector can guarantee ZeroGPT/Turnitin-identical percentages, and humanize quality depends on the loaded model. Bangla text is handled (danda sentence split, Bangla-aware readability label)
 
 ---
 
@@ -1405,11 +1430,13 @@ Auto-detects **10 crash patterns**:
 | Token | Value | Usage |
 | :--- | :--- | :--- |
 | `Dt.canvas` | `#F8F4ED` | Warm off-white canvas (matches native splash) |
-| `Dt.accent` | `#FF4D00` | Primary orange accent (brand color) |
+| `Dt.accent` | `#FF4D00` (default) | Primary accent — **Personalize** replaces it app-wide (see below) |
 | `Dt.pill` | — | Pill-shaped buttons |
 | `Dt.hairline` | — | Subtle 1px separators |
 
-> Claude APK-measured warm palette, defined in `lib/core/design_tokens.dart`.
+> Claude APK-measured warm palette, defined in `lib/theme/design_tokens.dart`.
+
+**Personalize applies everywhere *(v1.20.0)*:** `Settings → Personalize` accent color, font family and light/dark choice are resolved globally — `Dt.accent`/`Dt.chipAccent` are getters over the custom accent, every text style goes through the shared `appFont()` helper (selected family, Jakarta fallback), chat scaffold/app bar/composer/bubbles are tinted by the accent, and `DocInk` is a registered `ThemeExtension` so CubicDocuments follows the app theme. Deliberately fixed palettes remain only where color carries meaning: terminal, slide/PDF content, code syntax, meters.
 
 ### 📐 Breakpoints
 
@@ -1595,12 +1622,14 @@ lib/
 │   │   ├── chat_controller_attachments.dart
 │   │   ├── chat_controller_find.dart
 │   │   ├── chat_controller_generation.dart
+│   │   ├── chat_controller_message_actions.dart
 │   │   ├── chat_controller_messages.dart
 │   │   ├── chat_controller_oneshot.dart
 │   │   ├── chat_controller_outbox.dart
 │   │   ├── chat_controller_postturn.dart
 │   │   ├── chat_controller_send.dart
 │   │   ├── chat_controller_sessions.dart
+│   │   ├── chat_controller_suggestions.dart
 │   │   ├── chat_controller_templates.dart
 │   │   ├── chat_controller_tools.dart
 │   │   └── chat_controller_voice.dart
@@ -2132,6 +2161,7 @@ lib/
 │   │   ├── chat_sidebar_tiles.dart
 │   │   ├── chat_sidebar.dart
 │   │   ├── chat_widgets.dart
+│   │   ├── demo_prompts.dart
 │   │   ├── empty_state.dart
 │   │   ├── input_bar.dart
 │   │   ├── memory_management_view.dart
@@ -2299,104 +2329,4 @@ lib/
 │   │   │   ├── chat_cube_animation.dart
 │   │   │   ├── chat_liquid_animation.dart
 │   │   │   └── chat_shimmer_animation.dart
-│   │   ├── apple_widgets.dart
-│   │   ├── boot_animation_picker.dart
-│   │   ├── chat_response_style_picker.dart
-│   │   ├── cube_editor_view.dart
-│   │   ├── data_view.dart
-│   │   ├── dev_tools_view.dart
-│   │   ├── device_card.dart
-│   │   ├── model_params.dart
-│   │   ├── personalization_cards.dart
-│   │   ├── personalization_dynamic.dart
-│   │   ├── personalization_view.dart
-│   │   ├── personalization_widgets.dart
-│   │   ├── personalize_bold.dart
-│   │   ├── personalize_minimal.dart
-│   │   ├── personalize_signature.dart
-│   │   ├── runtime_sections.dart
-│   │   ├── skills_github.dart
-│   │   ├── skills_import.dart
-│   │   ├── skills_preview.dart
-│   │   └── skills_section.dart
-│   ├── slides/
-│   │   ├── slide_canvas_hero.dart
-│   │   ├── slide_canvas_layouts.dart
-│   │   ├── slide_canvas.dart
-│   │   ├── slide_charts.dart
-│   │   ├── slide_dialogs.dart
-│   │   ├── slide_outline_view.dart
-│   │   ├── slide_painters.dart
-│   │   └── slide_present_view.dart
-│   ├── terminal/
-│   │   ├── terminal_actions.dart
-│   │   ├── terminal_appearance.dart
-│   │   ├── terminal_bars.dart
-│   │   ├── terminal_console.dart
-│   │   ├── terminal_input.dart
-│   │   ├── terminal_legacy.dart
-│   │   ├── terminal_painter.dart
-│   │   ├── terminal_round_button.dart
-│   │   ├── terminal_row.dart
-│   │   ├── terminal_sessions.dart
-│   │   ├── terminal_shell.dart
-│   │   ├── terminal_view.dart
-│   │   └── terminal_widgets.dart
-│   ├── translator/
-│   │   ├── translator_action_button.dart
-│   │   ├── translator_conversation_view.dart
-│   │   ├── translator_history_section.dart
-│   │   ├── translator_input_card.dart
-│   │   ├── translator_lang_bar.dart
-│   │   ├── translator_language_picker.dart
-│   │   ├── translator_model_notice.dart
-│   │   ├── translator_model_strip.dart
-│   │   ├── translator_output_card.dart
-│   │   ├── translator_script_font.dart
-│   │   └── translator_tone_bar.dart
-│   ├── about_view.dart
-│   ├── agent_ide_command.dart
-│   ├── agent_ide_dialogs.dart
-│   ├── agent_ide_markdown.dart
-│   ├── agent_ide_mentions.dart
-│   ├── agent_ide_sheets.dart
-│   ├── agent_ide_view.dart
-│   ├── ai_text_detector_view.dart
-│   ├── app_settings_cards.dart
-│   ├── app_settings_search.dart
-│   ├── app_settings_tiles.dart
-│   ├── app_settings_view.dart
-│   ├── battle_arena_view.dart
-│   ├── battle_banner.dart
-│   ├── battle_monitor.dart
-│   ├── battle_responses.dart
-│   ├── benchmark_view.dart
-│   ├── builder_building_pane.dart
-│   ├── builder_chat_actions.dart
-│   ├── builder_chat_activity.dart
-│   ├── builder_chat_pane.dart
-│   ├── builder_chat_switcher.dart
-│   ├── builder_chat_widgets.dart
-│   ├── builder_chrome.dart
-│   ├── builder_composer.dart
-│   ├── builder_console_pane.dart
-│   ├── builder_diagnosis.dart
-│   ├── builder_file_connections.dart
-│   ├── builder_file_editor.dart
-│   ├── builder_file_tree.dart
-│   ├── builder_files_console.dart
-│   ├── builder_files_pane.dart
-│   ├── builder_home_pane.dart
-│   ├── builder_live_write.dart
-│   ├── builder_preview_pane.dart
-│   ├── chat_view.dart
-│   ├── context_window_view.dart
-│   ├── cubicapp_builder_view.dart
-│   ├── data_usage_view.dart
-│   ├── device_info_android.dart
-│   ├── device_info_apps_detail.dart
-│   ├── device_info_apps_header.dart
-│   ├── device_info_apps_list.dart
-│   ├── device_info_apps_row.dart
-│   ├── device_info_apps.dart
-│   ├── device_info_battery_discharging_card.da
+│   │   ├── appl

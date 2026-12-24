@@ -45,7 +45,7 @@ Historical simple task benchmark from [benchmark.ipynb](https://github.com/micro
 | Batching            | default `batch_size`, `max_concurrency=1`       | ~15      |
 | Concurrent batching | default `batch_size`, default `max_concurrency` | ~6       |
 
-These are previously recorded measurements, not GPT-6 results. Batching alone removes most HTTP overhead, and letting batching overlap with concurrency cuts total runtime to a few seconds while still yielding one output per input.
+These measurements used GPT-5.1 and the sample workload in the notebook. In that run, batching reduced request overhead and concurrency overlapped requests. Successful results kept one output position per input.
 
 <img alt="image" src="https://github.com/user-attachments/assets/8ace9bcd-bcae-4023-a37e-13082cd645e5" />
 
@@ -59,6 +59,7 @@ These are previously recorded measurements, not GPT-6 results. Batching alone re
 - [Using with Apache Spark UDFs](#using-with-apache-spark-udfs)
 - [Spark authentication options](#spark-authentication-options)
 - [Using with DuckDB](#using-with-duckdb)
+- [Using with Polars](#using-with-polars)
 - [Agent skill for batch data processing](#agent-skill-for-batch-data-processing)
 - [Building Prompts](#building-prompts)
 - [Using with Microsoft Fabric](#using-with-microsoft-fabric)
@@ -69,9 +70,9 @@ These are previously recorded measurements, not GPT-6 results. Batching alone re
 ## Why openaivec?
 
 - Drop-in `.ai` and `.aio` accessors keep pandas analysts in familiar tooling.
-- OpenAI batch-optimized: `BatchCache`/`AsyncBatchCache` coalesce requests, dedupe prompts, preserve order, and release waiters on failure.
+- `BatchCache` and `AsyncBatchCache` coalesce duplicate inputs, preserve output order, and release waiters on failure.
 - Reasoning support mirrors the OpenAI SDK; structured outputs accept Pydantic `response_format`.
-- Built-in caches and retries remove boilerplate; pandas and async helpers can share caches explicitly, while Spark UDFs dedupe repeated inputs within each partition.
+- Pandas helpers can reuse an explicit cache for the same operation and settings. Spark UDFs dedupe repeated inputs within each partition invocation. The SDK handles transport retries by default.
 - Spark UDFs, DuckDB integration, and Microsoft Fabric guides move notebooks into production-scale ETL.
 - Prompt tooling (`FewShotPromptBuilder`, `improve`) and the task library ship curated prompts with validated outputs.
 - Intelligent fill can infer missing DataFrame values from bounded few-shot
@@ -80,7 +81,7 @@ These are previously recorded measurements, not GPT-6 results. Batching alone re
 
 ## Overview
 
-Vectorized OpenAI batch processing so you handle many inputs per call instead of one-by-one. Batching proxies dedupe inputs, enforce ordered outputs, and unblock waiters even on upstream errors. Shared-cache helpers reuse expensive prompts across pandas and async flows, while Spark UDF builders dedupe repeated inputs within each partition. Reasoning models honor SDK semantics. Requires Python 3.10+.
+Vectorized OpenAI batch processing so you handle many inputs per call instead of one-by-one. Batching proxies dedupe inputs, enforce ordered outputs, and unblock waiters even on upstream errors. Shared-cache helpers reuse expensive prompts across pandas and async flows, while Spark UDF builders dedupe repeated inputs within each partition. Reasoning models honor SDK semantics. Requires Python 3.11+.
 
 ## Core Workflows
 
@@ -137,11 +138,11 @@ The base URL must end with `/openai/v1/`.
 import os
 
 os.environ["AZURE_OPENAI_BASE_URL"] = "https://YOUR-RESOURCE-NAME.services.ai.azure.com/openai/v1/"
+os.environ.pop("OPENAI_API_KEY", None)
 os.environ.pop("AZURE_OPENAI_API_KEY", None)
 ```
 
-Unset `OPENAI_API_KEY` as well when choosing Azure. Without either API key,
-`openaivec` uses a configured service principal, or otherwise `DefaultAzureCredential`,
+With the Azure endpoint configured and both API keys unset, `openaivec` uses a configured service principal, or otherwise `DefaultAzureCredential`,
 with a refreshable token provider. `DefaultAzureCredential` does not automatically
 discover a Fabric notebook or workspace identity. See the
 [authentication guide](https://microsoft.github.io/openaivec/authentication/).
@@ -237,7 +238,7 @@ extracted_results = results.ai.extract("sentiment")
 
 ### Asynchronous processing with `.aio`
 
-High-throughput workloads use the `.aio` accessor for async versions of all operations:
+The `.aio` accessor runs remote operations asynchronously. Use `.ai.extract()` for local column expansion.
 
 ```python
 import asyncio
@@ -264,7 +265,7 @@ async def process_data():
 sentiments = asyncio.run(process_data())
 ```
 
-**Performance benefits:** Parallel processing with automatic batching/deduplication, built-in rate limiting and error handling, and memory-efficient streaming for large datasets.
+The accessor batches and deduplicates inputs and limits concurrent requests. It returns a materialized Series after all inputs complete. Tune concurrency against your provider's rate limits.
 
 ## Using with Apache Spark UDFs
 
@@ -312,16 +313,21 @@ The base URL must end with `/openai/v1/`.
 #### Azure OpenAI with Entra ID (no API key)
 
 ```python
-import os
+from pyspark.sql import SparkSession
+from openaivec.spark_ext import setup_azure
 
-os.environ["AZURE_OPENAI_BASE_URL"] = "https://YOUR-RESOURCE-NAME.services.ai.azure.com/openai/v1/"
-os.environ.pop("AZURE_OPENAI_API_KEY", None)
+spark = SparkSession.builder.getOrCreate()
+setup_azure(
+    spark,
+    base_url="https://YOUR-RESOURCE-NAME.services.ai.azure.com/openai/v1/",
+    responses_model_name="my-gpt-deployment",
+    embeddings_model_name="my-embedding-deployment",
+)
 ```
 
-Unset `OPENAI_API_KEY` as well when choosing Azure. Configure credentials on the
-Spark executors before registering UDFs; setting the driver's environment alone
-does not grant executor access. `openaivec` uses a configured service principal or
-`DefaultAzureCredential`, neither of which automatically inherits Fabric identity.
+Omitting the API key selects Entra ID. Configure an identity visible to the
+Spark workers before registering UDFs, or use `setup_entra_id()` when supplying
+explicit service-principal credentials. Fabric identity requires Fabric-specific setup.
 
 Create and register UDFs using the provided helpers:
 
@@ -347,9 +353,9 @@ Other helper UDFs are available: `task_udf`, `embeddings_udf`, `count_tokens_udf
 
 ### Spark performance tips
 
-- Duplicate detection automatically caches repeated inputs per partition for UDFs.
+- The Responses and embeddings UDFs reuse repeated inputs within each partition invocation.
 - `batch_size=None` auto-optimizes; set 32–128 for fixed sizes if needed.
-- `max_concurrency` is per executor; total concurrency = executors × max_concurrency. Start with 4–12.
+- `max_concurrency` applies per partition invocation. With `P` simultaneous invocations of the same UDF, the upper bound is `P × max_concurrency`.
 - Monitor rate limits and adjust concurrency to your OpenAI tier.
 
 ## Using with DuckDB
@@ -410,7 +416,8 @@ Embedding UDFs work the same way:
 duckdb_ext.embeddings_udf(conn, "embed")
 
 conn.sql("""
-    SELECT text, list_cosine_similarity(embed(a.text), embed(b.text)) AS similarity
+    SELECT a.text AS target_text, b.text AS query_text,
+           list_cosine_similarity(embed(a.text), embed(b.text)) AS similarity
     FROM docs a, queries b
 """)
 ```
@@ -419,9 +426,10 @@ The OpenAI-backed UDFs use Arrow vectorized execution, async concurrency, and
 automatic deduplication. Token counting is also Arrow vectorized and runs
 locally.
 
-DuckDB also supports schema inference and token counting. `parse_udf` samples
-non-NULL values when it is registered, so its SQL return type is fixed before
-the query runs:
+DuckDB also supports schema inference and token counting. If you omit
+`response_format`, `parse_udf` samples non-NULL values at registration to infer
+its SQL return type. Passing a Pydantic model or `str` fixes the return type at
+registration without sampling:
 
 ```python
 duckdb_ext.parse_udf(
@@ -444,6 +452,16 @@ See the [DuckDB API guide](https://microsoft.github.io/openaivec/api/duckdb_ext/
 for the pandas feature mapping and examples.
 
 📓 **[DuckDB tutorial →](https://microsoft.github.io/openaivec/examples/duckdb/)**
+
+## Using with Polars
+
+Install `openaivec[polars]`, then use `from openaivec import polars_ext` to
+enable `.ai` and `.aio` on `DataFrame`, `LazyFrame`, and `Series`. Use `.ai.responses()`,
+`.ai.task()`, or `.ai.embeddings()` to append an output column, or `await` the same
+method on `.aio` for asynchronous batching with `max_concurrency`. On a lazy
+frame, filter and project before calling the corresponding `collect_*()` method.
+On a `Series`, omit `column` and get a new `Series` instead of a frame.
+See the [Polars API guide](https://microsoft.github.io/openaivec/api/polars_ext/).
 
 ## Agent skill for batch data processing
 
@@ -493,7 +511,7 @@ and the [safe data I/O policy](skills/openaivec-skill/references/safe-data-io.md
 
 ## Building Prompts
 
-Few-shot prompts improve LLM quality. `FewShotPromptBuilder` structures purpose, cautions, and examples; `improve()` iterates with OpenAI to remove contradictions.
+Use few-shot examples to show the desired outputs. `FewShotPromptBuilder` requires a nonempty purpose and at least one example. `improve()` makes one model request for a proposed revision and checks those required fields before accepting it. Review the returned edits with `explain()`.
 
 ```python
 from openaivec import FewShotPromptBuilder
@@ -580,10 +598,18 @@ We welcome contributions! Please:
 2. Add or update tests when you change code.
 3. Run formatting and tests before opening a PR.
 
-Install dev deps:
+See the [contributors list](docs/contributor-guide.md#contributors) for project credits.
+
+Install dev deps with Python 3.11 or newer:
 
 ```bash
 uv sync --all-extras --dev
+```
+
+For documentation, install the `docs` dependency group and follow the [Lean and MkDocs build steps](docs/contributor-guide.md#validate-documentation):
+
+```bash
+uv sync --group docs
 ```
 
 Lint and format:
@@ -599,6 +625,8 @@ uv run pytest -m "not slow and not requires_api"
 ```
 
 ## Additional Resources
+
+[Contract verification](https://microsoft.github.io/openaivec/verification/) links the README and MkDocs guides to their Lean proofs and runtime checks.
 
 📓 **[Customer feedback analysis →](https://microsoft.github.io/openaivec/examples/customer_analysis/)** - Sentiment analysis & prioritization  
 📓 **[Survey data transformation →](https://microsoft.github.io/openaivec/examples/survey_transformation/)** - Unstructured to structured data  

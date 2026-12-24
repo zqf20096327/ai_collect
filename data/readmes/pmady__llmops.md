@@ -168,12 +168,14 @@
 
 | Platform | Description | Stars |
 |----------|-------------|-------|
+| [Bifrost](https://github.com/maximhq/bifrost) | Go-native OpenAI-compatible AI gateway for multi-provider routing, failover, guardrails, usage controls, MCP, and observability | ![Stars](https://img.shields.io/github/stars/maximhq/bifrost?style=flat-square) |
 | [Ollama](https://github.com/ollama/ollama) | Run LLMs locally with ease | ![Stars](https://img.shields.io/github/stars/ollama/ollama?style=flat-square) |
 | [LocalAI](https://github.com/mudler/LocalAI) | OpenAI-compatible API for local models | ![Stars](https://img.shields.io/github/stars/mudler/LocalAI?style=flat-square) |
 | [LM Studio](https://lmstudio.ai/) | Desktop app for running LLMs locally | N/A |
 | [GPUStack](https://github.com/gpustack/gpustack) | Manage GPU clusters for LLM inference | ![Stars](https://img.shields.io/github/stars/gpustack/gpustack?style=flat-square) |
 | [OpenLLM](https://github.com/bentoml/OpenLLM) | Operating LLMs in production | ![Stars](https://img.shields.io/github/stars/bentoml/OpenLLM?style=flat-square) |
 | [Ray Serve](https://github.com/ray-project/ray) | Scalable model serving with Ray | ![Stars](https://img.shields.io/github/stars/ray-project/ray?style=flat-square) |
+| [Apidly Cloud](https://apidly.com/?utm_source=github.com&utm_medium=directory&utm_campaign=dir_2612) | Managed GPU servers for AI, billed by the second from prepaid credit | N/A |
 
 ### Model Serving Frameworks
 
@@ -250,6 +252,7 @@
 | [Helicone](https://github.com/Helicone/helicone) | Request logging, analytics, and cost tracking for LLM/agent traffic | ![Stars](https://img.shields.io/github/stars/Helicone/helicone?style=flat-square) |
 | [Langfuse](https://github.com/langfuse/langfuse) | Open-source tracing and evaluation platform for LLM/agent applications | ![Stars](https://img.shields.io/github/stars/langfuse/langfuse?style=flat-square) |
 | [LangSmith](https://www.langchain.com/langsmith) | Agent tracing, test runs, and debugging for LangChain ecosystems | N/A |
+| [Noveum Trace](https://github.com/Noveum/noveum-trace) | Python tracing SDK for LLM apps and multi-agent systems, with LangChain, LangGraph, LiveKit and Pipecat integrations | ![Stars](https://img.shields.io/github/stars/Noveum/noveum-trace?style=flat-square) |
 
 ---
 
@@ -336,6 +339,7 @@
 | [Evidently](https://github.com/evidentlyai/evidently) | ML and LLM observability framework | ![Stars](https://img.shields.io/github/stars/evidentlyai/evidently?style=flat-square) |
 | [DeepEval](https://github.com/confident-ai/deepeval) | LLM evaluation framework | ![Stars](https://img.shields.io/github/stars/confident-ai/deepeval?style=flat-square) |
 | [PostHog](https://github.com/PostHog/posthog) | Product analytics and feature flags | ![Stars](https://img.shields.io/github/stars/PostHog/posthog?style=flat-square) |
+| [OpenSpans](https://github.com/openspans/openspans) | Open-source router for AI agent traces: delivers OpenTelemetry spans to Langfuse, Braintrust, Datadog, S3 and more, with per-destination sampling and PII redaction | ![Stars](https://img.shields.io/github/stars/openspans/openspans?style=flat-square) |
 
 ---
 

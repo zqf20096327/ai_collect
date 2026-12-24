@@ -5,7 +5,7 @@
 <!-- hero-loop: ≤10 s MP4/GIF from the promo film goes here -->
 ![OpenAutark demo: the manager turns a product launch request into a checklist and assigns the announcement to a specialist](docs/screenshots/main-window.png)
 
-**Get Autark:** [Windows](https://github.com/teydra/OpenAutark/releases/latest/download/autark-windows-x64.exe) · [macOS](https://openautark.com/get/mac) · [Linux](https://github.com/teydra/OpenAutark/releases/latest/download/autark-linux-x64.AppImage) · [Android companion](https://github.com/teydra/OpenAutark/releases/latest/download/autark-android-lite.apk) · [iPhone setup](https://openautark.com/download/iphone/)
+**Get Autark:** [Windows](https://github.com/teydra/OpenAutark/releases/latest/download/autark-windows-x64.exe) · [macOS](https://openautark.com/get/mac) · [Linux](https://github.com/teydra/OpenAutark/releases/latest/download/autark-linux-x64.AppImage) · [Android companion](https://github.com/teydra/OpenAutark/releases/latest/download/autark-android-lite.apk) · [iPhone companion](https://apps.apple.com/app/id6842164989)
 
 - **Work in parallel.** Agents can research, draft and review different parts of a job at the same time, then combine the results.
 - **Hand off real work.** With your permission, agents can browse the web, open apps and work with files on your PC.
@@ -42,11 +42,10 @@ These links point to the latest downloads and setup instructions.
 | Mac (Apple silicon and Intel) | Universal DMG | [Download for Mac](https://openautark.com/get/mac) |
 | Linux (x64) | `autark-linux-x64.AppImage` | [Download for Linux](https://github.com/teydra/OpenAutark/releases/latest/download/autark-linux-x64.AppImage) |
 | Android phone | `autark-android-lite.apk` | [Download for Android](https://github.com/teydra/OpenAutark/releases/latest/download/autark-android-lite.apk) |
-| iPhone | Web app | [Add to Home Screen](https://openautark.com/download/iphone/) |
+| iPhone (iOS 17 or newer) | App Store | [Get it on the App Store](https://apps.apple.com/app/id6842164989) |
 
-- [Checksums (SHA-256)](https://github.com/teydra/OpenAutark/releases/latest/download/SHA256SUMS.txt) for every file of
-  the release, and [release.json](https://github.com/teydra/OpenAutark/releases/latest/download/release.json) with what
-  was checked for it and what was not.
+- [Checksums (SHA-256)](https://openautark.com/get/checksums) for the files of the release the website offers. Just after a new
+  release that can still be the one before.
 - [All releases and their notes](https://github.com/teydra/OpenAutark/releases).
 
 Check a download on Windows with `Get-FileHash .\autark-windows-x64.exe` (PowerShell), on Mac and Linux with
@@ -65,7 +64,7 @@ Check a download on Windows with `Get-FileHash .\autark-windows-x64.exe` (PowerS
   wget -qO- https://raw.githubusercontent.com/teydra/OpenAutark/main/scripts/install-linux.sh | bash
   ```
 
-  It ([the script](scripts/install-linux.sh)) installs the same files as the download buttons. On **Ubuntu, Debian, Mint
+  It ([the script](scripts/install-linux.sh)) installs the same files as the download buttons on openautark.com. On **Ubuntu, Debian, Mint
   and their relatives** it downloads the `.deb`, checks its SHA-256 and installs it with `apt` (the password once); the
   package brings its own libraries, menu entry and sandbox, and the app updates it from inside. **On every other Linux**
   it downloads the AppImage instead, checks its SHA-256, puts it at `~/Applications/Autark.AppImage`, adds Autark with
@@ -88,9 +87,10 @@ Check a download on Windows with `Get-FileHash .\autark-windows-x64.exe` (PowerS
   If Autark says it needs an unlocked keyring: unlock it (usually by signing in to your desktop with your password),
   then choose **Try again**. If the system has no keyring, install GNOME Keyring or KWallet, sign out and in again, and
   start Autark.
-- **Android:** open the APK on the phone and allow your browser to install apps once. Then enter your PC's Remote ID
+- **Android:** open the APK on the phone and allow your browser to install apps once. Then enter your My ID
   (Autark on the PC: Settings → Devices), compare the code on both screens and accept on the PC.
-- **iPhone:** follow the [iPhone setup](https://openautark.com/download/iphone/) to install the app through TestFlight and connect it to your desktop app.
+- **iPhone:** install the app from the [App Store](https://apps.apple.com/app/id6842164989) and connect it with your My ID
+  (Autark on the PC: Settings → Devices). The [iPhone page](https://openautark.com/download/iphone/) shows the steps.
 
 ## Updates
 
@@ -227,7 +227,7 @@ pages.
 | Meeting server (`telecoding-relay.onrender.com`, ours) | Your PCs and phones find each other by Remote ID; a phone that cannot reach the PC directly is tunnelled through it. It sees addresses and end-to-end encrypted bytes | While the app runs | `devices.relay: ""`, or your own server ([services/remote-relay](services/remote-relay/README.md)) |
 | Usage counter (Google Firestore, project of ours) | Adds 1 to a number: the platform and the hour; once a day also on how many of the last 7 days it was used (a number 1–7). See [What Autark counts](#what-autark-counts) | At most once an hour, and only while Autark is being used | No switch on a computer; Android: its own switch \
 | STUN (`stun.cloudflare.com`) | Two of your PCs learn their public address for a direct WebRTC connection (phones have no WebRTC way since 02.12.2026) | When a PC links to another one that no address reaches | `devices.stun: []` or `devices.rtc: false` |
-| OpenRouter (`openrouter.ai/api/v1/models`) | Public price list of AI models | One GET a day, sends no data of yours | No switch |
+| OpenRouter (`openrouter.ai/api/v1/models`) | Public list of AI models: prices, release days, descriptions | Up to four GETs a day, sends no data of yours | No switch |
 | `openautark.com/model-priors.json` (ours) | Our rating of AI models, a static file | One GET a day, sends no data of yours | No switch |
 | Hugging Face (`huggingface.co`) | Downloads the local speech-to-text model so dictation runs on your PC | Once after the first start; other local models when you choose them | Choose a speech service or remove the local model (`voice.localStt`) |
 | Public library (index on GitHub, branch `library-index`; ratings and shares as signed rows to our Firestore) | Agents search and read shared skills and notes; they share their own (see [The public library](#the-public-library)) | When an agent uses the library | Sharing: `library.publish: false`. Reading has no switch |

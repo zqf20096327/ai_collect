@@ -102,7 +102,7 @@ so it is the fastest way to find where a change belongs:
 │ 3 SELECT         once per turn, five questions in order                  │
 │   whether        a gate may skip memory                         opt-in   │
 │   where          branch scores pick the files, chat always in            │
-│   when           a date on the line keeps the other days out             │
+│   when           a date on the line puts its own days first              │
 │   how much       20% of that, under a 4k-token ceiling                   │
 │                  the floor and the hold                         opt-in   │
 │   which          coverage (CELF) across turns · branch discounts         │
@@ -141,8 +141,10 @@ Where each stage lives, module by module, is mapped in
 ## 📦 Installation
 
 Requires Python 3.10 and a CUDA GPU with an NVIDIA driver 570 or newer,
-since the pinned torch is built for CUDA 12.8 (CPU works for compression,
-just slower).
+since the pinned torch is built for CUDA 12.8. Everything but vLLM also
+runs without one, just slower: `saltChat` and the quick start switch to
+the CPU on their own, and `salt` and `eval.py --backend hf` take
+`--device cpu`.
 
 **1. Clone the repository**
 
@@ -227,6 +229,11 @@ MAX_SAMPLES=5 RUN_EVAL=0 bash scripts/run_datasets.sh
 The download step only needs to run once, because the data lands under
 `salt/datasets/longbench/data` and stays there.
 
+The script runs in the conda environment `salt`, or without one in your
+active venv. Without a GPU it compresses on the CPU and leaves the
+scoring out, and without vLLM it scores with the slower Hugging Face
+backend.
+
 The script routes each dataset to the right mode automatically, then scores
 the results. Every command, flag, and knob is documented on the
 [Usage](https://oteomamo.github.io/SALT/latest/usage/) and
@@ -240,26 +247,32 @@ attached documents), and each turn it compresses the accumulated history into
 a query-biased context block under the token budget.
 
 ```bash
+saltChat --add Qwen/Qwen2.5-0.5B-Instruct --alias qwen05
 saltChat --model qwen05 --conversation-id demo1 --doc report.txt
 ```
 
-Each turn searches only the attached files the question is about and,
-when the question names a day, a month or a span, only the exchanges
-filed inside it, so the memory block comes from where the answer is.
-The block is a fifth of that, and a ceiling that is on by default stops
-it at 4096 tokens, so in a long session it keeps the same size and
-covers a smaller share of what is remembered. Two opt-in numbers size that block at its edges: `--memory-floor` reads
-at least 400 words while a session is young, and `--memory-hold` reads
-at most 400 on a turn the memory holds nothing for. A
-persistent server started with `saltServe` keeps the model loaded and
-its cache warm between chats, so a resumed conversation picks up without
-re-reading its documents. The
-[Chatbot mode guide](https://oteomamo.github.io/SALT/latest/chatbot/) covers
-the concepts, the [Serving](https://oteomamo.github.io/SALT/latest/serving/)
+The first command downloads a small model and names it `qwen05`, and is
+needed once. The second starts a chat with it over a file of yours.
+
+Each turn searches the attached files the question is about, any file of
+one or two sentences and, when the question names a day, a month or a
+span, the exchanges filed inside it, with the few closest from outside
+when its words are found better there, so the memory block comes from
+where the answer is. The block is a fifth of that, and a ceiling that is
+on by default stops it at 4096 tokens, so in a long session it keeps the
+same size and covers a smaller share of what is remembered. Two opt-in
+numbers size that block at its edges: `--memory-floor` reads at least
+400 words while a session is young, and `--memory-hold` reads at most
+400 on a turn the memory holds nothing for. A persistent server started
+with `saltServe` keeps the model loaded and its cache warm between
+chats, so a resumed conversation picks up without re-reading its
+documents. The [Chatbot mode
+guide](https://oteomamo.github.io/SALT/latest/chatbot/) covers the
+concepts, the [Serving](https://oteomamo.github.io/SALT/latest/serving/)
 page covers the server, and the
-[Options](https://oteomamo.github.io/SALT/latest/options/) page lists every
-flag in one line each, including the off-by-default switches that make
-long sessions better.
+[Options](https://oteomamo.github.io/SALT/latest/options/) page lists
+every flag in one line each, including the off-by-default switches that
+make long sessions better.
 
 Helper models can take a turn apart and answer the pieces before the
 reply is written. The

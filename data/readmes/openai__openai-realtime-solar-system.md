@@ -4,9 +4,9 @@
 ![NextJS](https://img.shields.io/badge/Built_with-NextJS-blue)
 ![OpenAI API](https://img.shields.io/badge/Powered_by-OpenAI_API-orange)
 
-This demo showcases how to use the [OpenAI Realtime API](https://platform.openai.com/docs/guides/realtime) to interact through voice with a 3D scene (built with [Spline](https://spline.design/)), in this case a scene representing the solar system.
+Explore a 3D [Spline](https://spline.design/) solar system by voice. The demo uses [GPT-Realtime-2.1](https://developers.openai.com/api/docs/models/gpt-realtime-2.1/) with the `marin` voice and low reasoning effort. [Function calling](https://developers.openai.com/api/docs/guides/realtime-conversations/) moves the camera, shows moons, draws charts, and looks up the ISS.
 
-It is implemented using the [Realtime + WebRTC integration](https://developers.openai.com/api/docs/guides/realtime-webrtc/) and uses [function calling](https://developers.openai.com/api/docs/guides/realtime-conversations/) to trigger actions in the app.
+The browser sends a [WebRTC offer](https://developers.openai.com/api/docs/guides/voice-webrtc?api=realtime) to `POST /api/session`. The server uses the [OpenAI Node SDK](https://github.com/openai/openai-node) to create the call with the model, voice, instructions, and tools. Only the SDP answer goes back to the browser. Audio and events then flow directly between the browser and OpenAI.
 
 ![screenshot](./public/screenshot.jpg)
 
@@ -14,54 +14,66 @@ It is implemented using the [Realtime + WebRTC integration](https://developers.o
 
 ### Running the application
 
-1. **Set up the OpenAI API:**
+Use [Node.js](https://nodejs.org/) 22 or newer with npm. The project defaults to Node.js 26. If you use nvm, run `nvm install` in the cloned directory to select the version in `.nvmrc`.
 
-   - If you're new to the OpenAI API, [sign up for an account](https://platform.openai.com/signup).
-   - Follow the [Quickstart](https://platform.openai.com/docs/quickstart) to retrieve your API key.
-
-2. **Clone the Repository:**
+1. **Clone the repository**
 
    ```bash
    git clone https://github.com/openai/openai-realtime-solar-system.git
+   cd openai-realtime-solar-system
    ```
 
-3. **Set your API key:**
+2. **Set your API key**
 
-   2 options:
-
-   - Set the `OPENAI_API_KEY` environment variable [globally in your system](https://platform.openai.com/docs/quickstart#create-and-export-an-api-key)
-   - Set the `OPENAI_API_KEY` environment variable in the project:
-     Create a `.env` file at the root of the project and add the following line:
-     ```bash
-     OPENAI_API_KEY=<your_api_key>
-     ```
-
-4. **Install dependencies:**
-
-   Navigate to the project directory and run:
+   Get an API key using the [OpenAI quickstart](https://developers.openai.com/api/docs/quickstart/). Set `OPENAI_API_KEY` in the server environment or copy the example and fill in the key in `.env.local`.
 
    ```bash
-   npm install
+   cp .env.example .env.local
    ```
 
-5. **Run the app:**
+   Keep the key private. Never prefix it with `NEXT_PUBLIC_`.
+
+3. **Install dependencies and run the app**
 
    ```bash
+   npm ci
    npm run dev
    ```
 
    The app will be available at [http://localhost:3000](http://localhost:3000).
 
-**Note:** the 1st time you load the app, the scene can take a while to load (it's heavy!). The subsequent loads should be faster as it will be cached.
+The first visit downloads a large Spline scene. Microphone access requires localhost or HTTPS.
+
+**Before deploying publicly**, add authentication and rate limits to `POST /api/session`. The demo has no sign-in. Anyone who can reach this endpoint can start billable sessions.
 
 ### Starting a session
 
-To start a new Realtime session, wait for a few seconds for the page to load properly, thenclick on the wifi icon in the top right corner of the app.
-Once it turns green, you can start talking to the model.
+Click the Wi-Fi icon and grant microphone access. The microphone turns green as soon as local capture starts. You can mute while the Wi-Fi icon is still spinning. When Wi-Fi turns green, the call is ready and your mute choice stays in effect. Click the Wi-Fi icon again to cancel or disconnect.
 
-You can use the mic icon right next to it to toggle the microphone on and off. When you start the session, it will automatically turn on, but you can turn it off to mute yourself while the session is running.
+With the scene focused, press M for orbit view or Enter to return. Both keep an open chart visible. Space resets the scene and closes the chart. Use Tab to focus a button and Space or Enter to activate it with the keyboard.
 
-Toggling the wifi icon will stop the session, and the conversation will be reset.
+## Development checks
+
+Use TypeScript and ES modules for application code, tests, and scripts. Keep the Tailwind plugin in `postcss.config.json` so both Turbopack and Webpack can load it.
+
+[GitHub Actions](.github/workflows/ci.yml) runs these checks on Node.js 22, 24, and 26 for pull requests and pushes to `main`. After `npm ci`, run all four checks with `npm run check` or run them individually. The tests mock external requests, so all checks work without an OpenAI API key.
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm run lint` checks formatting, lint rules, and import order with Biome. Use `npm run format` to apply formatting or `npm run lint -- --write` to apply all safe fixes.
+
+The Node.js 26 job also runs Chromium tests against the production build. Both suites use local WebRTC peers and a synthetic microphone. `test:browser` checks controls and download failures offline. `test:scene` downloads the hosted Spline scene (about 34 MB) and checks the rendered views of Jupiter’s moons in landscape and portrait, then a close-up of Europa. To run both after `npm run build`, use the following commands.
+
+```bash
+npx playwright install --with-deps --only-shell chromium
+npm run test:browser
+npm run test:scene
+```
 
 ## Demo flow
 
@@ -71,15 +83,13 @@ The demo is configured with instructions prompting the model to answer any quest
 
 ### Configured interactions
 
-More specifically, the following interactions trigger animations:
+🪐 Asking about a **specific planet** or clicking it in the scene moves the camera to that object. The demo can focus on the Sun, all eight planets, and Pluto. The app positions the camera directly for Venus and Uranus. The hosted scene still logs two `Missing property` messages because it lacks those camera states.
 
-🪐 Asking about a **specific planet** will trigger a visual focus on that planet if the animation was set up in the spline scene (works with the Sun, Earth, Mercury, Mars, Jupiter, Saturn, Neptune, Pluto). These animations can also be triggered by clicking on the planets in the UI.
+🌕 Try “Zoom in on Jupiter’s **moons**” to see Io, Europa, Ganymede, and Callisto together. Then say “Zoom in on Europa” for a close-up. Asking for Pluto’s moons frames Pluto and reveals its five moons.
 
-🌕 Asking about **moons** will trigger the moons to appear if they have been set up in the spline scene (works with Pluto's moons and Jupiter's galilean moons).
+📊 Asking about **data** can display a bar or pie chart. If the chart fails to load, the panel lists the values. Use the close button, D, or Escape to dismiss the chart.
 
-📊 Asking about **data** that can be represented with a chart will result in a chart being displayed in the UI (bar chart or pie chart).
-
-🛰️ Asking about the position of the **ISS** will result in the ISS position being fetched and the ISS being displayed in the spline scene with the corresponding animation.
+🛰️ Ask where the **ISS** is to see the station animation and hear its coordinates. The server requests the position from [Where the ISS at?](https://wheretheiss.at/w/developer) over HTTPS and validates the station ID and coordinates. The provider allows about one request per second.
 
 👋 Saying something like "thank you, I'm good" or anything to **close the conversation** will reset the camera to the initial position. This animation can also be triggered by hitting the space bar.
 
@@ -104,26 +114,9 @@ Here is an example flow that showcases the different interactions:
 
 ## Customization
 
-This demo is just an example of how to use Function Calling with the Realtime API to trigger actions in an application, including sending events to a spline scene.
-
-You can read more about how to build your own scene in the [Spline documentation](https://docs.spline.design/doc). You can then change the scene url in the `components/scene.tsx` file.
-
-```html
-<Spline
-  scene="https://prod.spline.design/<scene_id>/scene.splinecode"
-  onLoad="{onLoad}"
-/>
-```
-
-If you want to use your own scene, make sure to configure trigger events in the spline scene, and update the code to trigger the events in the `components/scene.tsx` file.
-
-For example, you can add to any object in your scene a `mouseDown` event that will trigger an animation. You can then trigger this event in the `components/scene.tsx` file by calling `spline.current.emitEvent("mouseDown", "object_name")`.
-
-You can also update:
-
-- The instructions in the `lib/config.ts` file to change the behavior of the model
-- The tools the model has access to in the `lib/config.ts` file
-- The [voice](https://developers.openai.com/api/docs/guides/realtime-conversations/#voice-options) in the `lib/config.ts` file
+- Change the [model, voice, instructions and tools](lib/config.ts) or adjust [reasoning effort](https://developers.openai.com/api/docs/guides/realtime-models-prompting/) in [the session route](app/api/session/route.ts).
+- For a different [Spline scene](https://docs.spline.design/doc), edit the scene URL in [components/scene.tsx](components/scene.tsx). Configure `mouseDown` triggers for its objects and update the supported names in [lib/constants.ts](lib/constants.ts).
+- When adding tools, update [the argument validation and tool results](lib/realtime-tools.ts) and [camera controls](lib/scene-camera.ts) together. The framing distances and camera switch events are specific to this Spline scene.
 
 ## License
 

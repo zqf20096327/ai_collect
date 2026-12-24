@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/logo.png" alt="Unmistakable logo" width="96" height="96">
+
 # Unmistakable
 
 **Stop shipping AI slop.**<br>
@@ -12,9 +14,9 @@ A design skill for coding agents that bans the purple gradients, neon glows, gla
 [![SARIF 2.1.0](https://img.shields.io/badge/CI-SARIF%202.1.0-151423)](#github-action)
 [![GitHub stars](https://img.shields.io/github/stars/AntonioCardenas/unmistakable?style=flat)](https://github.com/AntonioCardenas/unmistakable/stargazers)
 
-Works with **Claude Code**, **Cursor**, **Codex CLI**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, **OpenCode**, and **Google Antigravity**.
+Works with **Claude Code**, **Cursor**, **Grok Build**, **Codex CLI**, **Gemini CLI**, **GitHub Copilot**, **Windsurf**, **OpenCode**, and **Google Antigravity**.
 
-[Install](#install) · [What it bans](#what-it-bans) · [Scanner](#the-scanner) · [GitHub Action](#github-action) · [Commands](#commands) · [SEO and GEO](#seo-and-geo) · [Articles](#articles-and-resources) · [FAQ](#faq)
+[What it does](#what-it-does) · [How to test it](#how-to-test-it) · [Install](#install) · [What it bans](#what-it-bans) · [Scanner](#the-scanner) · [GitHub Action](#github-action) · [Commands](#commands) · [SEO and GEO](#seo-and-geo) · [Articles](#articles-and-resources) · [FAQ](#faq)
 
 *Read this in other languages: [English](README.md), [Español](README.es.md) · Deep-dive articles: [English (Dev.to)](https://dev.to/turingsoracle/unmistakable-skill-offline-ai-ui-slop-scanner-design-system-1oai) · [Español (Dev.to)](https://dev.to/angularfirebase/unmistakable-skill-escaner-offline-anti-slop-y-diseno-ui-para-ia-38h4).*
 
@@ -23,6 +25,22 @@ Works with **Claude Code**, **Cursor**, **Codex CLI**, **Gemini CLI**, **GitHub 
 ![Hand-drafted comparison sheet on graph paper. Left panel, labeled Default slop, 55 findings: a 50/50 hero with a pill badge, two pill buttons, and three icon cards, struck through in red. Right panel, labeled Unmistakable, 0 findings: bold typographic hierarchy, a technical cross-section with dimension arrows, and a spec table.](assets/before-after.png)
 
 <sub><strong>Without Unmistakable vs. With Unmistakable:</strong> Illustration of the two fixture pages in <a href="evals/fixtures/">evals/fixtures/</a>: the same product and facts, built once the way agents default (55 findings) and once with this skill (0 findings). The finding counts are real; run the scanner on both yourself.</sub>
+
+## What it does
+
+A design skill that keeps coding agents away from generic AI-looking UI: no purple gradients, glows or glass cards. It also ships a 57-rule offline scanner that flags AI slop in your code before you ship. MIT, no API key, no network.
+
+## How to test it
+
+1. In your project, run: `npx skills add AntonioCardenas/unmistakable`
+2. In Cursor's agent chat, try: `/unmistakable build the pricing page`
+3. Then: `/unmistakable deslop src/app/page.tsx` (or `/unmistakable audit`)
+4. Offline scanner, from the repo root (Python 3.8+, standard library only):
+
+```bash
+python3 scripts/detect_slop.py src/
+python3 scripts/detect_slop.py src/ --fail-on P1
+```
 
 ## Why this exists
 
@@ -51,6 +69,15 @@ npx skills add AntonioCardenas/unmistakable
 /plugin marketplace add AntonioCardenas/unmistakable
 /plugin install unmistakable@unmistakable
 ```
+
+**Grok Build plugin:**
+
+```bash
+grok plugin marketplace add AntonioCardenas/unmistakable
+grok plugin install unmistakable --trust
+```
+
+The repository root is the plugin: `plugin.json` for the Agent Plugins format, `.grok-plugin/plugin.json` for Grok Build, and `skills/unmistakable/` for the skill, references, and offline scanner.
 
 **Manual** (no Node required):
 
@@ -223,7 +250,7 @@ Unmistakable complements accessibility and performance tools like axe and Lighth
 Unmistakable is an open-source agent skill that teaches coding agents to build web interfaces with a committed visual direction instead of the default AI look. It ships a 57-rule offline scanner, an 18-gate ship checklist, design-system and brand-book generators, and technical SEO plus GEO patterns. It is MIT licensed.
 
 ### Which coding agents does it work with?
-Any agent that loads `SKILL.md` skills: Claude Code, Cursor, Codex CLI, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, and Google Antigravity. The scanner and checklist are plain Python, so they also run in any CI system or pre-commit hook.
+Any agent that loads `SKILL.md` skills: Claude Code, Cursor, Grok Build, Codex CLI, Gemini CLI, GitHub Copilot, Windsurf, OpenCode, and Google Antigravity. The scanner and checklist are plain Python, so they also run in any CI system or pre-commit hook.
 
 ### Does it work with Tailwind, Next.js, Astro, Vue, Svelte, and Angular?
 Yes. Tokens are standard CSS custom properties that map into Tailwind v4 `@theme`, and the scanner reads `.tsx`, `.jsx`, `.vue`, `.svelte`, `.astro`, `.html`, `.css`, and `.scss`, including Tailwind utility classes.
@@ -250,6 +277,10 @@ npm test   # unit tests, fixture checks, and skill-structure validation
 ```text
 unmistakable/
 ├── SKILL.md                          # Router, standing rules, workflows
+├── plugin.json                       # Agent Plugins manifest
+├── .grok-plugin/                     # Grok Build plugin and marketplace manifests
+├── .cursor-plugin/                   # Cursor / Grok Build desktop plugin manifests
+├── skills/unmistakable/              # Plugin skill, references, and offline scanner
 ├── DESIGN.md                         # This repo's own drafting-sheet design system
 ├── action.yml                        # Reusable GitHub Action (SARIF + severity gate)
 ├── references/
@@ -264,7 +295,7 @@ unmistakable/
 │   ├── detect_slop.py                # 57-rule scanner (text, JSON, SARIF)
 │   ├── check_foundations.py          # 18 ship-readiness gates
 │   └── render_brand_book.py          # Headless-browser A4 PDF renderer
-├── assets/                           # Templates and drafting-sheet images (with prompt sidecars)
+├── assets/                           # Logo, templates, and drafting-sheet images (with prompt sidecars)
 ├── evals/                            # Tests, before/after fixtures, trigger evals
 ├── llms.txt                          # Index for AI agents
 └── llms-full.txt                     # Single-fetch reference for AI agents

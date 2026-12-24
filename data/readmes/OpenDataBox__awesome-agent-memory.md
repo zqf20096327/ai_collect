@@ -97,6 +97,10 @@ Memory represented as a flat sequence, textual summary, note, trajectory, or exp
    Yunzhe Wang, Mesut Erhan Unal, Sheng Zhang, et al. *arXiv 2026*. [[Paper](https://arxiv.org/abs/2611.10439)]\
    ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Textual-blue) ![](https://img.shields.io/badge/-Procedural-yellowgreen) ![](https://img.shields.io/badge/-Multi_Agent-purple)
 
+1. **Governed Persistent Memory: Source-Bound State Semantics and Fail-Closed Release for Long-Horizon Agents**\
+   Guodong Xu. *arXiv 2026*. [[Paper](https://arxiv.org/abs/2608.12476)]\
+   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Textual-blue) ![](https://img.shields.io/badge/-Semantic-green) ![](https://img.shields.io/badge/-Lifecycle-orange)
+
 1. **AutoMem: Automated Learning of Memory as a Cognitive Skill**\
    Shengguang Wu, Hao Zhu, Yuhui Zhang, et al. *arXiv 2026*. [[Paper](https://arxiv.org/abs/2607.01224)]\
    ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Textual-blue) ![](https://img.shields.io/badge/-Procedural-yellowgreen) ![](https://img.shields.io/badge/-Lifecycle-orange)
@@ -929,8 +933,4 @@ Memory organized as entities, relations, notes, events, or episodes connected by
 
 1. **EvoMemState: Evolving Memory State for Personal Agents**\
    Zhishang Xiang, Yunbo Tang, Zhongqiao Liu, et al. *arXiv 2026*. [[Paper](https://arxiv.org/abs/2611.03743)]\
-   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Graph-purple) ![](https://img.shields.io/badge/-Semantic-green) ![](https://img.shields.io/badge/-Personalization-green)
-
-1. **DYNA : Dynamic Episodic Memory Networks for Augmenting Large Language Models with Temporal Knowledge Graphs in Continuous Learning**\
-   Ali Sarabadani, Mahtab Tajvidiyan. *arXiv 2026*. [[Paper](https://arxiv.org/abs/2606.15778)]\
-   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Graph-purple) ![](h
+   ![](https://img.shields.io/badge/-Method-lightgrey) ![](https://img.shields.io/badge/-External-blue) ![](https://img.shields.io/badge/-Graph-purple) ![](https://img.shields.io/badge/-Semantic-green) ![](https

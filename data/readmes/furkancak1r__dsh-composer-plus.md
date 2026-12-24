@@ -50,7 +50,7 @@ dsh plugin --profile web add dsh-composer-plus
 
 Then restart dsh. (The CLI can't install into the desktop profile; the app manages it.)
 
-> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.53.0`.
+> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.54.0`.
 
 ## Features
 
@@ -215,7 +215,7 @@ An open `/` or `@` menu keeps these keys for itself.
 
 ## Compatibility
 
-Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3-alpha.3` and `0.3.0-rc.2` (web). The desktop app was not tested on this version. CI runs the tests on every push. Two browser checks pass on `0.2.2-rc.5` and fail on the three newer versions: the jump to a message link in a chat made by Redo, and the copy check of the Remote computers page (dsh 0.2.3 changed its copy code, and the check does not find it). In the full run on `0.2.3-alpha.3` (2026-12-01, before the merge of version 1.36.0), 70 of 87 browser checks passed; 13 of the failed checks also failed on `0.2.2-rc.5` (2026-11-30). In the full run on `0.3.0-rc.2` (2026-12-14), 60 of 91 browser checks passed; 27 of the failed checks also failed on `0.2.3-alpha.4`.
+Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3-alpha.3`, `0.3.0-rc.2`, `0.3.0-rc.5` and `0.4.0-alpha.1` (web). The desktop app was not tested on this version. CI runs the tests on every push. On `0.3.0-rc.5` and `0.4.0-alpha.1` (2026-12-24), 103 of 107 browser checks passed. The other 4 also fail on `0.3.0-rc.4`.
 
 ## Privacy and security
 
@@ -277,7 +277,7 @@ Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3-alpha.3` and `0.3.0-rc.2` (w
 - **No branch pill on a chat row:** the sidebar is not in “In one list” (in “WorkSpace” and “Workspace Tree”, no chat row shows a pill), the chat had no turn since you installed this version, its folder is not a git repository, or **Git branch on chat rows** is off. After an update, restart dsh (the Host half records the branch).
 - **Goal check says the test exited with code 127 or "not found":** dsh started from the Finder or the Dock can have a shorter PATH than your terminal, so it does not find `npm`, `pnpm` or `cargo`. Start dsh from a terminal, or set your own test command with the full path under **Goal check** → **Edit**. **Run now** shows the result at once.
 - **The goal does not close and the agent keeps working:** **Goal check** found a failing test or missing work; the row under the goal shows why (hover the result for the details). Fix the cause or the test command, or complete the goal yourself with `/goal` or the goal bar (that is not checked).
-- **Install fails right after a release:** add the version (`dsh-composer-plus@1.53.0`), see the install note above.
+- **Install fails right after a release:** add the version (`dsh-composer-plus@1.54.0`), see the install note above.
 - **Back up now says "another backup action is running":** an action runs in another dsh window or in the rescue console (they share a lock file, `.composer-plus.lock`, in the backup folder). Wait for it. If no action runs, the lock of a closed process is taken over at the next click.
 - **The rescue console says "dsh is running":** quit dsh first. If dsh is really closed, the file named in the message is left from a crash: remove it and try again.
 - **After a restore, dsh does not start or a plugin is missing:** the plugin packages of a profile must be installed again. The rescue console offers it after a restore; or run `pnpm install` in each folder under `$DSH_HOME/profiles/` that it lists. Secrets that were not in the vault (another computer) must be entered again: the console lists them.
@@ -444,7 +444,7 @@ While on, new eligible items of Damon join the queue automatically without a rem
 
 **How can the agent clean up a messy codebase?** Type `/untangle-codebase` in a chat (**Untangle codebase**, on by default), optionally with an area, for example `/untangle-codebase src/api`. The agent first lists the copies, hidden links, needless wrappers, dead code and special cases, then fixes them as a goal and checks again with subagents. Start it in a chat of **Branch per chat**, so the work stays on its own branch.
 
-**Does it work with the desktop app?** Yes: Settings → Plugins → **Add plugin** → `dsh-composer-plus`. Tested on dsh 0.2.2-rc.5, 0.2.3-alpha.2, 0.2.3-alpha.3 and 0.3.0-rc.2 (web). The desktop app was not tested on this version.
+**Does it work with the desktop app?** Yes: Settings → Plugins → **Add plugin** → `dsh-composer-plus`. Tested on dsh 0.2.2-rc.5, 0.2.3-alpha.2, 0.2.3-alpha.3, 0.3.0-rc.2, 0.3.0-rc.5 and 0.4.0-alpha.1 (web). The desktop app was not tested on this version.
 
 ## Development
 
@@ -553,4 +553,7 @@ npm test
 
 The tests run the real `client.js` against a fake React/DOM and the real `index.js` (Host half) against a temporary git repository. The Tether gateway tests (`test/tether-gateway.test.mjs`) use a mock dsh host and a real TLS gateway. The iPhone app is in `tether/ios` (see [tether/README.md](tether/README.md) and [tether/AGENTS.md](tether/AGENTS.md)). Each Host route, its request and whether Tether can call it is listed in [docs/ROUTES.md](docs/ROUTES.md). `PLAYWRIGHT=… node test/browser-history.mjs <dsh lib/bin.js>` checks input history in a real browser against a throwaway `dsh web` with its own `DSH_HOME`; with a running `dsh web` URL (`'<dsh web URL with ?token=…>'`) it checks only the switched-on step.
 
-Language packs are data-only JSON in
+Language packs are data-only JSON in `locales/<id>.json`, embedded into the single client entry by `npm run build:locales` (no translation service or runtime download). `npm test` checks every pack for full key coverage, identical placeholders and line breaks, and the system/override behaviour. For isolated real-app checks with a locally installed Playwright:
+
+```sh
+PLAYWRIGHT=/path/to/playwright node test/browse

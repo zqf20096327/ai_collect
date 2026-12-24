@@ -49,7 +49,7 @@ Curated list of Data Science, Machine Learning, Generative AI, and Interview Pre
 ### Foundational LLM Papers
 - <img src="img/icons/paper.svg" width="15" height="15" alt="Paper" title="Research Paper" /> [Attention Is All You Need](https://arxiv.org/pdf/1706.03762.pdf)
 - <img src="img/icons/paper.svg" width="15" height="15" alt="Paper" title="Research Paper" /> [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)
-- <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention](https://daleonai.com/transformers-explained)
+- <img src="img/icons/paper.svg" width="15" height="15" alt="Paper" title="Research Paper" /> [LLaMA-Adapter: Efficient Fine-tuning of Language Models with Zero-init Attention](https://arxiv.org/pdf/2303.16199.pdf)
 - <img src="img/icons/paper.svg" width="15" height="15" alt="Paper" title="Research Paper" /> [Parameter-Efficient Transfer Learning for NLP](http://proceedings.mlr.press/v97/houlsby19a/houlsby19a.pdf)
 - <img src="img/icons/paper.svg" width="15" height="15" alt="Paper" title="Research Paper" /> [Distilling Step-by-Step](https://arxiv.org/pdf/2305.02301.pdf)
 - <img src="img/icons/paper.svg" width="15" height="15" alt="Paper" title="Research Paper" /> [SQL-PaLM: Improved Large Language Model Adaptation for Text-to-SQL](https://arxiv.org/pdf/2306.00739.pdf)
@@ -105,7 +105,6 @@ Curated list of Data Science, Machine Learning, Generative AI, and Interview Pre
 
 ### Deep Learning
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Deep Learning Papers to Read](https://www.kdnuggets.com/2018/03/top-20-deep-learning-papers-2018.html)
-- <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Convolutional Neural Network (DL4J)](https://deeplearning4j.org/convolutionalnetwork)
 - <img src="img/icons/course.svg" width="15" height="15" alt="Course" title="Course / Codelab" /> [Convolutional Neural Networks for Visual Recognition (CS231n)](https://cs231n.github.io/)
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [A Simple Introduction to Neural Networks](https://ujjwalkarn.me/2016/08/09/quick-intro-neural-networks/)
 - <img src="img/icons/course.svg" width="15" height="15" alt="Course" title="Course / Codelab" /> [UFLDL Deep Learning Tutorials](http://ufldl.stanford.edu/tutorial/)
@@ -143,7 +142,6 @@ Curated list of Data Science, Machine Learning, Generative AI, and Interview Pre
 ![Data Science Foundations & Tools](img/03-ds-foundations-tools.jpg)
 
 ### Data Science Overview
-- <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Data Science Central](https://www.datasciencecentral.com/)
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Towards Data Science](https://towardsdatascience.com/)
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Analytics Vidhya](http://analyticsvidhya.com/)
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Data Science 101](http://101.datascience.community/)
@@ -155,9 +153,8 @@ Curated list of Data Science, Machine Learning, Generative AI, and Interview Pre
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Top GitHub Repos](https://towardsdatascience.com/top-10-github-repos-to-bookmark-right-now-b0bc62436ffc)
 
 ### Math, Statistics & Linear Algebra
-- <img src="img/icons/course.svg" width="15" height="15" alt="Course" title="Course / Codelab" /> [Probability Theory & Mathematical Statistics (PSU)](https://onlinecourses.science.psu.edu/stat414/node/287/)
-- <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Probability Distributions Overview](http://blog.cloudera.com/blog/2015/12/common-probability-distributions-the-data-scientists-crib-sheet/)
-- <img src="img/icons/course.svg" width="15" height="15" alt="Course" title="Course / Codelab" /> [Applied Data Mining and Statistical Learning (PSU)](https://onlinecourses.science.psu.edu/stat857/)
+- <img src="img/icons/course.svg" width="15" height="15" alt="Course" title="Course / Codelab" /> [Probability Theory & Mathematical Statistics (PSU)](https://online.stat.psu.edu/stat414/)
+- <img src="img/icons/course.svg" width="15" height="15" alt="Course" title="Course / Codelab" /> [Applied Data Mining and Statistical Learning (PSU)](https://online.stat.psu.edu/stat508/)
 - <img src="img/icons/book.svg" width="15" height="15" alt="Book" title="Book / Guide" /> [Intro to Statistics - Distributions, Power, Sample Size, Trial Design & Mixed Effect Models](https://michael-bar.github.io/Introduction-to-statistics/)
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Probability Distributions in R](http://www.r-tutor.com/elementary-statistics/probability-distributions)
 - <img src="img/icons/book.svg" width="15" height="15" alt="Book" title="Book / Guide" /> [Probabilistic Programming & Bayesian Methods for Hackers](http://camdavidsonpilon.github.io/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers/)
@@ -228,7 +225,6 @@ Curated list of Data Science, Machine Learning, Generative AI, and Interview Pre
 
 ### Coding & Data Structures & Algorithms
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [GeeksforGeeks](https://www.geeksforgeeks.org/)
-- <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Career Cup](https://www.careercup.com/)
 - <img src="img/icons/article.svg" width="15" height="15" alt="Blog / Article" title="Blog / Article" /> [Always Be Coding](https://medium.com/always-be-coding/abc-always-be-coding-d5f8051afce2#.4heg8zvm4)
 - <img src="img/icons/reference.svg" width="15" height="15" alt="Tool / Docs" title="Tool / Cheatsheet / Docs" /> [Python for Algorithms & Data Structures - Interview](https://nbviewer.jupyter.org/github/jmportilla/Python-for-Algorithms--Data-Structures--and-Interviews/tree/master/)
 - <img src="img/icons/course.svg" width="15" height="15" alt="Course" title="Course / Codelab" /> [Skilled.dev](https://skilled.dev/course)

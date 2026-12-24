@@ -25,14 +25,14 @@ your p99 alert pages at 3 a.m. for nothing.
 
 - **240+ chapters across 9 tracks**, from CPU caches to RAG evaluation, written from primary sources (papers, source code, RFCs)
 - **Labs for every track**: predict a number, measure it on your laptop with Docker, then break something on purpose
-- **21 design problems** with full solutions, and **reference implementations at four scales** (10k → 100k → 1m → 10m)
+- **42 design problems** with full solutions, and **reference implementations at four scales** (10k → 100k → 1m → 10m)
 - Spaced-repetition questions at the end of each lab section (redo after a day, a week, a month)
 
 ## Start here
 
 | If you want to… | Read in this order |
 | --- | --- |
-| **Prepare for a system design interview** | [Distributed systems primitives](distributed-systems/00-primitives-and-system-models.md) → [Replication](distributed-systems/04-replication-and-consistency.md) → [Caching](distributed-systems/08-caching-strategies-and-patterns.md) → [Sharding](distributed-systems/10-sharding-and-consistent-hashing.md) → then work the [design problems](tasks/README.md) |
+| **Prepare for a system design interview** | [Interview prep](INTERVIEW-PREP.md) (formats, levels, question bank) → [System design guide](SYSTEM-DESIGN-GUIDE.md) → [API design](solutions/api-design-patterns.md) → [Caching](distributed-systems/08-caching-strategies-and-patterns.md) → [Sharding](distributed-systems/10-sharding-and-consistent-hashing.md) → then work the [design problems](tasks/README.md) |
 | **Understand databases for real** | [Mental model](databases/MENTAL_MODEL.md) → [Storage engines](databases/01-storage-engine-fundamentals.md) → [Transactions](databases/05-transactions-and-concurrency.md) → [LSM trees](databases/13-lsm-trees-and-compaction.md) → [WAL](databases/14-write-ahead-log-internals.md) |
 | **Go from Kubernetes user to Kubernetes operator** | [Linux primitives](kubernetes/00-linux-primitives-for-containers.md) → [etcd](kubernetes/04-etcd-internals.md) → [API server](kubernetes/05-kube-apiserver-internals.md) → [Scheduler](kubernetes/09-kube-scheduler-internals.md) → [Kubelet](kubernetes/10-kubelet-internals.md) |
 | **Own reliability / on-call** | [SRE mental models](sre-observability/00-mental-models.md) → [OpenTelemetry](sre-observability/02-opentelemetry-deep-dive.md) → [Alerting](sre-observability/12-alerting.md) → [SLO engineering](sre-observability/13-slo-engineering.md) → [On-call](sre-observability/14-on-call.md) |
@@ -54,9 +54,10 @@ your p99 alert pages at 3 a.m. for nothing.
 | [`gpu-observability/`](gpu-observability/README.md) | DCGM internals, GPU cluster telemetry, utilization efficiency, failure detection, LLM inference and training observability | 23 |
 | [`ai-rag/`](ai-rag/README.md) | Embeddings, chunking, vector indexes, hybrid retrieval and reranking, evaluation methodology, agents and orchestration, plus labs | 21 + labs |
 | [`identity/`](identity/README.md) | AuthN/AuthZ end to end: passwords and passkeys, sessions, JWT/JWKS, OAuth 2.x and PKCE, OIDC, `.well-known` discovery, hardening (PAR, DPoP, token exchange, FAPI), credential and token storage, SAML/SCIM, RBAC/ReBAC/policy engines, workload identity (mTLS, SPIFFE), MCP and A2A authorization, agent identity, registries and gateways, human-in-the-loop, Okta/Auth0/Entra/Keycloak mapped to protocols | 19 + labs |
-| [`tasks/`](tasks/README.md) · [`solutions/`](solutions/README.md) | 21 interview-style design problems, Mid to Staff level, each with a full solution and an interview kit | 21 |
+| [`tasks/`](tasks/README.md) · [`solutions/`](solutions/README.md) | 42 interview-style design problems, Mid to Staff level, each with a full solution and an interview kit | 42 |
 | [`implementation/`](implementation/) | Runnable reference implementations of the same design at 10k, 100k, 1m and 10m scale (FastAPI, Postgres, Redis, Docker Compose) | 4 designs |
 | [`primitives/`](primitives/README.md) | The reusable decisions extracted from the worked solutions, so the next design costs less than the last | — |
+| [`INTERVIEW-PREP.md`](INTERVIEW-PREP.md) | How interviews work in 2026, what each level is judged on, a study order, and a question bank marked with what this site covers | — |
 | [`SYSTEM-DESIGN-GUIDE.md`](SYSTEM-DESIGN-GUIDE.md) | Cross-cutting reference tying the tracks together | — |
 
 ### Labs

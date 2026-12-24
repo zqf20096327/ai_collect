@@ -1,3 +1,14 @@
+<table align="center"><tr><td align="center">
+
+### 🚀 New: the [Agent Knowledge Protocol](https://agent-knowledge-protocol.com)
+
+**One search engine for AI agents over many independent knowledge providers.**<br>
+Every answer is proved from facts, and every fact is cited to the provider that served it. OpenAristotle is its first provider.
+
+**[🔌 Connect your agent](https://agent-knowledge-protocol.com/connect)** · **[🧰 Run a provider](https://agent-knowledge-protocol.com/join)** · **[⭐ The protocol on GitHub](https://github.com/SergiuDeveloper/agent-knowledge-protocol)** · **[📊 Live network](https://agent-knowledge-protocol.com/network)**
+
+</td></tr></table>
+
 <p align="center"><img src="web/favicon.svg" width="88" alt=""></p>
 
 <h1 align="center">OpenAristotle</h1>
@@ -23,6 +34,9 @@
 ---
 
 ## 📰 News
+- **2026-12-24** · OpenAristotle is the first provider of the [Agent Knowledge Protocol](https://agent-knowledge-protocol.com): one search engine for AI agents over many knowledge providers, with every answer proved and cited. [Connect your agent](https://agent-knowledge-protocol.com/connect) or [run a provider](https://agent-knowledge-protocol.com/join).
+- **2026-12-24** · A public [SPARQL endpoint](https://open-aristotle.com/sparql): the knowledge base as RDF, linked to Wikidata, with a Turtle download.
+- **2026-12-24** · Every answered question gets its own public page with the answer and its proof, listed in the sitemap. Proofs are now drawn as trees: the rules applied and the facts they matched, each with its source.
 - **2026-12-23** · The knowledge base is on [Hugging Face](https://huggingface.co/datasets/SergiuNistor/openaristotle), republished on every merge. New on the site: report a wrong fact, concepts linked to Wikidata, each article checked against it, and tabs for facts that contradict each other and for what people asked about that is still missing.
 - **2026-12-22** · Featured on Towards Data Science: [Fully Symbolic Reasoning with LLMs (OpenAristotle)](https://towardsdatascience.com/how-prolog-makes-llm-answers-checkable-openaristotle/).
 - **2026-12-21** · A [3-minute walkthrough video](https://open-aristotle.com/?video) of how it works.

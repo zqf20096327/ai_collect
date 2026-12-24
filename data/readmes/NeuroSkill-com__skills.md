@@ -24,7 +24,7 @@ A collection of NeuroSkill EXG skills for [NeuroLoop™️](https://neuroloop.io
 | [`neuroskill-sleep`](skills/neuroskill-sleep/SKILL.md) | `sleep` and `umap` commands — EXG-based sleep stage classification (Wake / N1 / N2 / N3 / REM) with efficiency, onset latency, bout analysis; and GPU-accelerated 3D UMAP projection of session embeddings for spatial state comparison. |
 | [`neuroskill-labels`](skills/neuroskill-labels/SKILL.md) | `label`, `search-labels`, and `interactive` commands — creating timestamped EXG text annotations, semantic vector search over labels (HNSW), and a cross-modal 4-layer graph search combining text similarity, EXG similarity, and temporal label proximity. Supports Graphviz DOT export. |
 | [`neuroskill-streaming`](skills/neuroskill-streaming/SKILL.md) | `say`, `listen`, `notify`, `calibrate`, `calibrations`, `timer`, and `raw` commands — on-device TTS speech, real-time WebSocket event streaming (EXG, PPG, IMU, scores, labels), OS notifications, calibration profile management, focus timer, and raw JSON passthrough for unlisted commands. |
-| [`neuroskill-data-reference`](skills/neuroskill-data-reference/SKILL.md) | Complete metric field reference — EXG band powers, ratios & indices (FAA, TBR, BAR, TAR, APF, SEF95, coherence, …), core scores (focus, relaxation, engagement, meditation, mood, cognitive load, drowsiness), complexity measures (Hjorth, permutation entropy, Higuchi FD, DFA, sample entropy, PAC), PPG/HRV fields, motion & artifact markers, sleep stage codes, neurological correlate indices, and consciousness metrics. |
+| [`neuroskill-data-reference`](skills/neuroskill-data-reference/SKILL.md) | Complete metric field reference — EXG band powers, ratios & indices (FAA, TBR, BAR, TAR, APF, SEF95, coherence, …), core scores (focus, relaxation, engagement, meditation, mood, cognitive load, drowsiness), complexity measures (Hjorth, permutation entropy, Higuchi FD, DFA, sample entropy, PAC), PPG/HRV fields, motion & artifact markers, sleep stage codes, and consciousness metrics. |
 | [`neuroskill-recipes`](skills/neuroskill-recipes/SKILL.md) | Use-case recipes and scripting patterns — shell snippets for focus monitoring, stress tracking, sleep quality analysis, cognitive load queries, meditation tracking, cross-modal graph search, A/B session comparison, time-range queries, and automation with cron / Python / Node.js / HTTP. |
 | [`neuroskill-hooks`](skills/neuroskill-hooks/SKILL.md) | `hooks` command — Proactive Hooks CRUD, real-time EXG pattern matching with scenario gating (cognitive/emotional/physical), threshold suggestions, WebSocket broadcast triggers, and audit logging. |
 | [`neuroskill-dnd`](skills/neuroskill-dnd/SKILL.md) | `dnd` command — EXG-driven Do Not Disturb automation, rolling focus score average, OS-level DND state, and force-override on/off. |
@@ -82,7 +82,7 @@ npx skills add NeuroSkill-com/skill --list
 On every user message the harness:
 1. Runs `npx neuroskill status` and injects the live EXG snapshot into the system prompt.
 2. Detects domain signals in the user's prompt (stress, sleep, focus, protocols, …).
-3. Runs the relevant neuroskill commands in parallel (`neurological`, `session`, `search-labels`, …).
+3. Runs the relevant neuroskill commands in parallel (`session`, `sleep`, `search-labels`, …).
 4. If protocol intent is detected, reads `skills/neuroskill-protocols/SKILL.md` and injects the full protocol repertoire for that turn.
 5. Injects the skill index (`SKILL.md`) so the model always knows every capability available.
 

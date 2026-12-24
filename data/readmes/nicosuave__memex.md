@@ -1,12 +1,20 @@
 # memex
 
-Search, browse, and revisit your local agent history. Memex indexes conversations
-from coding tools so you and your agents can find previous work, read the original
-transcripts, and resume sessions in their original tool where supported.
+Search, browse, and revisit your agent history across every coding tool and every
+machine you use. Memex indexes conversations from coding tools so you and your agents
+can find previous work, read the original transcripts, and resume sessions in their
+original tool where supported.
 
 Keyword search uses BM25. Optional local embeddings add semantic and hybrid search.
-You can also search saved Claude and Codex memories, query history across machines
-over SSH, and track token usage from local logs.
+You can also search saved Claude and Codex memories, pull in ChatGPT and Claude.ai
+conversations, trace commits back to the prompts behind them, query history with SQL,
+and track token usage from local logs.
+
+**Search all your machines from one place.** [Sync](docs/sync.md) uploads each machine's
+index to a depot you host (Cloudflare, your own server, or a container), so a laptop, a
+desktop, and short-lived sandboxes all show up in one search, even when they are off or
+gone. Machines that are online can also be searched live
+[over SSH](docs/machines.md). See [multiple machines](#multiple-machines).
 
 ![Memex terminal session browser](docs/tui.png?raw=1&v=4)
 
@@ -53,6 +61,9 @@ memex search "deployment rollback" --source codex --project my-project
 Search defaults to conversations and JSONL output. Embeddings, plaintext reasoning,
 and token tracking are off by default. Searches refresh stale indexes automatically;
 for background indexing, run `memex daemon enable --continuous`.
+
+To include your other machines and sandboxes, connect them with
+[sync](#multiple-machines), then search with `--machine sync`.
 
 Use [`memex sql`](docs/sql.md) to query committed events and sessions with DuckDB.
 SQL uses the same machines as search by default. Use `--machine local` for this machine only.
@@ -115,6 +126,10 @@ tool. **Import into** creates a conversation in another tool using the
 - **Saved memories are separate from transcripts.** Only Claude project memories
   and Codex memory files are discovered. Search them with `--content memories`, or
   combine them with conversations using `--content all`.
+- **Web chats are opt-in.** ChatGPT and Claude.ai conversations sync through a Chrome
+  extension in the profile that is already signed in, with
+  `memex browser-history setup`; search them with `--source chatgpt` or
+  `--source claude-ai`. See [browser history](docs/browser-history.md).
 - **Dreaming is opt-in and model-driven.** `memex dream` sends redacted excerpts of recent
   sessions and saved memories to the `claude` or `codex` CLI and stores what it concludes,
   as cited dreams, under `~/.memex/dreams/`. Nothing runs and search returns no dreams
@@ -195,6 +210,15 @@ memex sessions --tag tooling
 
 See [projects and tags](docs/projects.md).
 
+Find the recorded agent work behind a commit or a range of lines:
+
+```bash
+memex why --commit 0123456
+memex why src/main.rs:20-35
+```
+
+See [commit provenance](docs/why.md).
+
 For semantic or hybrid search, first generate local embeddings:
 
 ```bash
@@ -259,22 +283,31 @@ Memex also serves authenticated Streamable HTTP with `memex mcp`, or alongside
 background indexing with `memex daemon enable --mcp`. See the [MCP guide](docs/mcp.md)
 for client setup, OAuth, remote access, and the retrieval tool contracts.
 
-## Multiple machines over SSH
+## Multiple machines
 
-Each machine keeps its own index. Memex queries configured machines over SSH and
-returns results with their originating machine attached. Unavailable machines
-produce partial search results with a warning. SQL fails if a selected peer is
-unavailable so an aggregate cannot silently omit a machine.
+There are two ways to search history from other machines, and you can use both at once:
+
+| | Federated search over SSH | Sync |
+| --- | --- | --- |
+| How it works | Queries each machine's own index live | Each machine uploads its index to a depot you host |
+| Other machines | Must be on and reachable over SSH | Can be off or gone, such as a finished sandbox |
+| You need | Memex and SSH access on each machine | Cloudflare, your own server, a container host, or Modal |
+| SQL and memory search | Yes | No |
+| Setup | [Multiple machines](docs/machines.md) | [Sync](docs/sync.md) |
 
 ```bash
-memex search "deployment rollback" --machine mini
-memex session SESSION_ID --machine mini
-memex sql "select machine, count(*) from memex.sessions group by machine"
+memex search "deployment rollback" --machine mini   # over SSH
+memex search "deployment rollback" --machine sync   # everything in the depot
 ```
 
-Install Memex on each machine and add its SSH configuration to
-`~/.memex/config.toml`. See [multiple-machine setup](docs/machines.md) for a complete
-example and remote reading and resume behavior.
+With sync, each machine gets a token from the depot's key. Give your own machines `full`
+tokens and sandboxes `push` tokens, so a sandbox can add its history without reading yours.
+The [daemon](docs/daemon.md) uploads new sessions every five minutes, or run
+`memex sync push`. Folders and projects listed under `[sync] exclude` are never published.
+
+Results name the machine they came from. If a machine is unavailable, search returns
+partial results with a warning. SQL fails instead, so an aggregate cannot silently omit
+a machine.
 
 ## Token usage
 
@@ -336,7 +369,7 @@ destination can reproduce the original session's behavior.
 | [Configuration and embeddings](docs/configuration.md) | Config file, models, execution providers, exclusions, resume templates |
 | [Projects and tags](docs/projects.md) | Project assignments, tags, inheritance, storage |
 | [Background indexing and Web UI](docs/daemon.md) | Services, browser authentication, index cleanup |
-| [Multiple machines](docs/machines.md) | SSH setup, remote reads, batch retrieval |
+| [Multiple machines](docs/machines.md) | Search other machines live over SSH (federated search), read and resume their sessions |
 | [Sync](docs/sync.md) | Search other machines and sandboxes through a depot on Cloudflare, your own server or any container host |
 | [MCP server](docs/mcp.md) | Transports, authentication, client setup, retrieval tools |
 | [Token usage](docs/usage.md) | Counters, pricing, cache estimates, Hermes coverage |

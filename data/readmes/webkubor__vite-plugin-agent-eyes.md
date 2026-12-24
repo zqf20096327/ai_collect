@@ -22,6 +22,14 @@
 
 > 这是 npm 版 0.17.1 在隔离 Vite 8 示例中的真实画面：触发模拟异常后，页面读取插件写出的本地 `errors.log`。[素材与采样说明](./assets/demo/README.md)。
 
+### 0.22.1 修复：node16 / nodenext 下类型不再退化为 any
+
+<p align="center">
+  <img src="assets/demo/agent-eyes-v0.22.1-nodenext-types.png" alt="同一份 vite.config.ts 在 nodenext 下：0.22.0 写错 visual.position 不报错，0.22.1 被 tsc 拦下" width="900" />
+</p>
+
+> 本机实测：`module` / `moduleResolution` 设为 `nodenext` 时，0.22.0 的类型声明找不到相对导入，配置项悄悄变成 any；0.22.1 补齐了 `.js` 扩展名，拼错的取值会被 tsc 报出来。对应 [#26](https://github.com/webkubor/vite-plugin-agent-eyes/issues/26)。
+
 ## 30 秒看懂它
 
 https://github.com/user-attachments/assets/e039b812-c366-421f-9f08-afdee5ea428a
@@ -115,6 +123,32 @@ agentGit({ guard: { checks: { i18n: { sourceLanguages: ['zh', 'en'] } } } })
 ```
 
 详见 [Guard 指南](https://webkubor.github.io/vite-plugin-agent-eyes/guide/guard)。
+
+### 静态资源检查（0.23.0+）
+
+`staticAssets` 默认启用、严重度为 `block`，防止图片和视频被直接打进代码包。提交时：视频阻断；图片超过 200 KB 阻断；新放进 `public/` 的图片没有任何代码引用阻断；新增行里写死的资源链接会真的访问一遍，404 阻断（超时、5xx 只警告）。打包时再全量扫一遍 `public/`，没引用的文件、视频、超限图片逐个列出并中断构建。
+
+```ts
+agentGit({
+  guard: {
+    checks: {
+      staticAssets: { imageBlockBytes: 200 * 1024, unreferenced: true, links: true },
+    },
+  },
+})
+```
+
+只用了 `agentGit`、没装 `agentEyes` 的项目，打包检查不会自动挂上，在 `vite.plugins` 里加一行：`agentAssetGuardFromGuard(<与 agentGit 相同的 guard 配置>)`（返回 `null` 表示检查已关闭，Vite 会忽略）。
+
+确需留在包里的文件（分享图、站点图标等），在仓库根的 `agent-eyes.assets.json` 写明原因：
+
+```json
+{ "public/og-image.png": "分享图必须同域", "public/brand/*.svg": "品牌 logo 随包发布" }
+```
+
+不需要时 `checks: { staticAssets: false }` 关闭，或 `{ staticAssets: 'warn' }` 只提示不阻断。
+
+> 升级插件后先启动一次 `vite dev`：pre-commit hook 只在这时重新生成，否则提交期还是旧检查（打包期检查不受影响）。
 
 ### 真实浏览器 UI 视觉门禁（0.20.0+）
 

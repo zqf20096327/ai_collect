@@ -159,7 +159,7 @@ reserve.
 | --- | --- |
 | Agent sessions | what you asked Claude Code, Codex, Gemini CLI, Antigravity CLI, Copilot, Cursor, OpenCode, Qwen, Goose, Grok and Droid in the last 21 days, and how each session ended |
 | Markdown notes | unchecked `- [ ]` boxes, `Idea:` / `TODO:` / `Next:` lines and lists under headings like *Ideas* or *Next steps* (or in an Obsidian `[!todo]` callout), in Obsidian, Logseq, `~/notes`, Claude's memory files, and `TODO.md` / `IDEAS.md` / `ROADMAP.md` / `BACKLOG.md` / `NOTES.md` / `PLAN.md` in your repositories. Skipped: `archive/` and `archives/` folders below a notes folder (a folder you list in `sources.markdown` is read even when it is named `Archive`) |
-| Org notes | every `.org` file in your org folders (up to 8 levels deep, files up to 4 MiB): open entries using each file's own `#+TODO:` keywords (so custom states like NEXT, WAIT or SOMEDAY work as is), open checkboxes and `Idea:` lines, and plain headings edited recently, as note snippets. REF, REFERENCE, NOTE and NOTES entries count as notes, not tasks. Skipped: done entries and their children, `COMMENT` and `:ARCHIVE:` subtrees, files tagged `#+FILETAGS: :ARCHIVE:`, `archive.org` and `*_archive.org` files and `archive/` folders found in org folders (a file you list by name in `sources.org` is always read) |
+| Org notes | every `.org` file in your org folders (up to 8 levels deep, files up to 4 MiB): open entries using each file's own `#+TODO:` keywords (so custom states like NEXT, WAIT or SOMEDAY work as is), open checkboxes and `Idea:` lines, and plain headings edited recently, as note snippets. REF, REFERENCE, NOTE and NOTES entries count as notes, not tasks. Skipped: done entries and their children, `COMMENT` and `:ARCHIVE:` subtrees, files tagged `#+FILETAGS: :ARCHIVE:`, `archive.org` and `*_archive.org` files and `archive/` folders found in org folders (unless listed by name in `sources.org`) |
 | Bear and Apple Notes | the same lines, from notes changed in the last four months |
 | Apple Reminders | open reminders from every list (title and notes), skipping reminders that were due in the past week |
 | Your repositories | `TODO:` and `FIXME:` comments in repositories you committed to recently, and aider's chat history |
@@ -169,6 +169,11 @@ reserve.
 By default, Markdown discovery also checks Obsidian's local vault registry for vaults outside the
 usual notes folders. Set `sources.markdown` to a list of folders to choose the Markdown roots
 yourself.
+`sources.exclude` takes plain file or folder paths (not globs; relative paths use the working
+directory) and excludes them from Markdown, Org, repository note files, TODO comments and aider
+history, even if listed as roots; git grep may still scan excluded files but their lines are not used.
+It does not exclude agent sessions, Bear, Apple Notes, Apple Reminders or trackers.
+It does not remove ideas already pinned in the queue or titles from past nights.
 
 OpenCode sessions are read from its database, `opencode.db` in its data folder
 (`~/.local/share/opencode`, or `$XDG_DATA_HOME/opencode`), from the database `OPENCODE_DB` names,
@@ -267,6 +272,7 @@ skip = ["apple-notes"]          # or only = ["markdown", "claude"]
 markdown = ["~/vault"]          # note folders (replaces the defaults)
 org = ["~/org"]                 # org folders or files (default: the markdown folders;
                                 # without those, ~/org, ~/Org, ~/Documents/org, ~/notes, ~/Notes)
+exclude = ["~/vault/Private"]   # files or folders not to read as notes
 repos = ["~/code"]              # where your repositories are
 
 [agents.gemini]
@@ -398,7 +404,7 @@ itself, citing the notes and sessions the idea came from. An answer nothing back
 ## Sponsors
 
 <p align="center">
-  Made in Türkiye 🇹🇷 by <a href="https://github.com/erkamyaman">erKam Yaman</a>, the creator of <a href="https://github.com/erkamyaman/rust-anything">Rust Anything</a><br>
+  Made in Türkiye 🇹🇷 by <a href="https://github.com/erkamyaman">erKam Yaman</a>, the creator of <a href="https://github.com/erkamyaman/rust-anything">Rust Anything</a> and <a href="https://github.com/erkamyaman/blood-native">Blood Native</a><br>
   sleepytoken is free and open source. If it helps your work, sponsoring keeps it going.
 </p>
 

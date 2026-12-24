@@ -6,11 +6,11 @@ A Python CLI for migrating users and roles, datasets, experiments, annotation qu
 
 ```bash
 # Install (requires uv: https://docs.astral.sh/uv/)
-uv tool install "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/latest/download/langsmith_data_migration_tool-0.0.102-py3-none-any.whl"
+uv tool install "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/download/v0.0.103/langsmith_data_migration_tool-0.0.103-py3-none-any.whl"
 
 # Set up environment variables
-export LANGSMITH_OLD_API_KEY="your_source_api_key"
-export LANGSMITH_NEW_API_KEY="your_destination_api_key"
+export LANGSMITH_SOURCE_API_KEY="your_source_api_key"
+export LANGSMITH_DESTINATION_API_KEY="your_destination_api_key"
 
 # Test connections
 langsmith-migrator test
@@ -18,6 +18,9 @@ langsmith-migrator test
 # Start migrating
 langsmith-migrator datasets
 ```
+
+Connection tests show errors by default. Run `langsmith-migrator -v test` for
+request details.
 
 ## Features
 
@@ -81,9 +84,10 @@ The pre-flight canary (see "Destination configuration checklist") tests exactly 
 before any of your traces move: it writes one run stamped at the far end of your
 `--since`/`--until` range and reads it back by ID. It reports
 `historical_ingest_rejected` when the destination explicitly rejects the timestamp
-or rewrites it; other ingest failures are `canary_ingest_rejected`, and an accepted
-run that cannot be read back is reported separately. Nothing else about `traces`
-is self-hosted-specific: the archive modes
+or rewrites it. Other ingest failures are `canary_ingest_rejected`. If the destination
+accepts the write but the read request fails, the tool reports `canary_readback_failed`.
+If the run does not become visible after retries, it reports `canary_not_visible`.
+The archive modes
 (`--to-archive` / `--from-archive`) read from any source, including SaaS, so exporting
 long-lived traces *out* of SaaS to disk or S3 is unaffected.
 
@@ -224,7 +228,7 @@ Agent OAuth connections (Gmail, Slack, GitHub, etc.) are tied to individual user
 
 ### Fleet Agent Ownership Requires a Personal Access Token
 
-Fleet agent ownership is determined by the authenticated user, not by a field in the request body. Workspace API keys (`lsv2_sk_*`) do not carry a user identity, so agents created with them have no owner and become invisible to everyone. To assign ownership of migrated agents, use a **Personal Access Token** (`lsv2_pt_*`) for `LANGSMITH_NEW_API_KEY`. The PAT creator becomes the owner of all migrated agents. After migration, individual users can clone their agents from the workspace to transfer ownership to themselves.
+Fleet agent ownership is determined by the authenticated user, not by a field in the request body. Workspace API keys (`lsv2_sk_*`) do not carry a user identity, so agents created with them have no owner and become invisible to everyone. To assign ownership of migrated agents, use a **Personal Access Token** (`lsv2_pt_*`) for `LANGSMITH_DESTINATION_API_KEY`. The PAT creator becomes the owner of all migrated agents. After migration, individual users can clone their agents from the workspace to transfer ownership to themselves.
 
 ### Fleet Agent Shared Users Are Filtered
 
@@ -264,20 +268,20 @@ The destination's `POST /runs/batch` endpoint rejects runs with timestamps outsi
 
 ### Option 1: uv tool install (Recommended)
 ```bash
-uv tool install "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/latest/download/langsmith_data_migration_tool-0.0.102-py3-none-any.whl"
+uv tool install "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/download/v0.0.103/langsmith_data_migration_tool-0.0.103-py3-none-any.whl"
 
 # To update an existing installation, use --force:
-uv tool install --force "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/latest/download/langsmith_data_migration_tool-0.0.102-py3-none-any.whl"
+uv tool install --force "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/download/v0.0.103/langsmith_data_migration_tool-0.0.103-py3-none-any.whl"
 ```
 
 ### Option 2: uvx (One-off execution, no install)
 ```bash
-uvx --from "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/latest/download/langsmith_data_migration_tool-0.0.102-py3-none-any.whl" langsmith-migrator test
+uvx --from "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/download/v0.0.103/langsmith_data_migration_tool-0.0.103-py3-none-any.whl" langsmith-migrator test
 ```
 
 ### Option 3: pip
 ```bash
-pip install "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/latest/download/langsmith_data_migration_tool-0.0.102-py3-none-any.whl"
+pip install "langsmith-data-migration-tool @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/download/v0.0.103/langsmith_data_migration_tool-0.0.103-py3-none-any.whl"
 ```
 
 ### Option 4: From source (Development/Contributing)
@@ -293,22 +297,24 @@ uv sync
 ### Environment Variables
 
 ```bash
-export LANGSMITH_OLD_API_KEY="your_source_api_key"
-export LANGSMITH_NEW_API_KEY="your_destination_api_key"
+export LANGSMITH_SOURCE_API_KEY="your_source_api_key"
+export LANGSMITH_DESTINATION_API_KEY="your_destination_api_key"
 
 # Optional: Custom base URLs (default: https://api.smith.langchain.com)
-export LANGSMITH_OLD_BASE_URL="https://your-source-instance.com"
-export LANGSMITH_NEW_BASE_URL="https://your-destination-instance.com"
+export LANGSMITH_SOURCE_BASE_URL="https://your-source-instance.com"
+export LANGSMITH_DESTINATION_BASE_URL="https://your-destination-instance.com"
 ```
 
 Or use a `.env` file (auto-loaded on startup):
 ```env
-LANGSMITH_OLD_API_KEY=your_source_api_key
-LANGSMITH_NEW_API_KEY=your_destination_api_key
-LANGSMITH_OLD_BASE_URL=https://your-source-instance.com
-LANGSMITH_NEW_BASE_URL=https://your-destination-instance.com
+LANGSMITH_SOURCE_API_KEY=your_source_api_key
+LANGSMITH_DESTINATION_API_KEY=your_destination_api_key
+LANGSMITH_SOURCE_BASE_URL=https://your-source-instance.com
+LANGSMITH_DESTINATION_BASE_URL=https://your-destination-instance.com
 LANGSMITH_VERIFY_SSL=true
 ```
+
+The `LANGSMITH_OLD_*` and `LANGSMITH_NEW_*` names remain supported as deprecated fallbacks. If both names for the same setting are set to different values, the tool stops and names the conflicting variables without displaying their values. Explicit CLI flags take precedence over environment variables. Using a deprecated variable alone prints a warning.
 
 ## Usage
 
@@ -758,6 +764,9 @@ different moment every time it is read, which breaks clean resumption.
 The timestamps observed are the trace's (root run's) `start_time` - all
 children of the trace are selected regardless of their individual `start_time`-s.
 
+When you omit `--project` and `--all`, `traces` selects the only project
+automatically if the source workspace or archive contains exactly one.
+
 #### Archive to disk, replay later
 
 `--to-archive DIR` writes each project/window to one compressed `.tar.zst`
@@ -789,7 +798,7 @@ can be copied between a disk and a bucket with `aws s3 sync` and read from
 either. Needs the `s3` extra:
 
 ```bash
-uv tool install 'langsmith-data-migration-tool[s3]'
+uv tool install --force "langsmith-data-migration-tool[s3] @ https://github.com/langchain-ai/langsmith-data-migration-tool/releases/download/v0.0.103/langsmith_data_migration_tool-0.0.103-py3-none-any.whl"
 
 langsmith-migrator traces --to-archive s3://my-bucket/traces/run1 \
   --project gtm-agent --since 2026-06-01 --until 2026-09-01 --window 6

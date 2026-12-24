@@ -43,8 +43,8 @@ runs on your computer.
 > brings you only the calls that need you.
 
 > [!TIP]
-> **New in 0.7.1: suspect cards say why.** When the team thinks someone is a scam, the card gives the
-> reasons, their own words and a link to the record, and nothing of theirs opens from it.
+> **New in 0.7.3: the card you are answering stays put.** A new card waits folded above it, and your
+> business dictionary has its own screen, with known words underlined on your cards.
 
 ## Contents
 
@@ -234,8 +234,9 @@ member's work live.
 
 ### Set up once
 
-Setup asks for your business name, your kind of business, the owner and your headquarters
-address. Contact details, hours and prices are optional and can wait for Settings. Michael then
+Setup asks for your business name, your kind of business, the owner, your headquarters address
+and a public email. It asks for your industry too when the kind of business doesn't say it. Other
+contact details, hours and prices are optional and can wait for Settings. Michael then
 suggests a starter team: you pick who joins and where each one works. The last step, Get Michael ready, installs Claude Code if your computer doesn't have it
 and signs you in where you can see it, or takes an Anthropic API key instead.
 
@@ -262,14 +263,14 @@ and signs you in where you can see it, or takes an Anthropic API key instead.
 - **Claude connectors.** Settings, Connections, Claude connectors lists every connector on your Claude account (HubSpot, Google Drive, Gmail, QuickBooks and the rest), read from Claude by itself. Each is off until you turn it on; then give it to the team members who need it on their Access tab. QuickBooks keeps Read only or Can make changes, and Oscar starts on and Read only. Your own Claude Code servers, plugin servers included, never reach the team.
 - **Integrations.** Add an outside service with a custom REST integration in Settings, Connections, Other services. Nobody has it until you give it to a team member on its Access tab, as Read only or Can change, and taking it away holds on the next call. The app keeps the key. A connection can hold one saved call: the team member sends only its words, and the app builds the request. For team members on Claude.
 - **Every team member's panel.** Profile first (the job, its folder and the instructions it works from), then Access (email, Google, Claude connectors, integrations and schedules), Messages as a day by day history, Memory as readable notes, and Work, its session live.
-- **Office, Tasks, Pulse, Who talks to whom.** Tabs in the top bar switch between the office, the whole task board, Pulse (what the office got done and what each team member costs, with ways to save that change nothing until you click Apply), and who talks to whom. Get featured in Pulse builds a case study page of your office in your own brand, for you to send us; it opens as a tab of its own. A file Michael names shows as a chip; open it, and Markdown, text, JSON, CSV and pictures get a tab of their own beside these. Word files show in a tab with their headings, lists and tables, and Excel, PowerPoint and PDF files show their words, each with Open in app for the file itself. A document a team member writes from an email or its attachment links the original file and the email. A team folder named on a card opens that folder.
+- **Office, Tasks, Pulse.** Tabs in the top bar switch between the office, the whole task board, and Pulse (what the office got done and what each team member costs, with ways to save that change nothing until you click Apply). Get featured in Pulse builds a case study page of your office in your own brand, for you to send us; it opens as a tab of its own. A file Michael names shows as a chip; open it, and Markdown, text, JSON, CSV and pictures get a tab of their own beside these. Word files show in a tab with their headings, lists and tables, and Excel, PowerPoint and PDF files show their words, each with Open in app for the file itself. A document a team member writes from an email or its attachment links the original file and the email. A team folder named on a card opens that folder.
 - **A fresh start without losing work.** A team member that has sat idle with a long conversation writes a handoff of anything unfinished, then starts fresh. You can bring the old conversation back.
 
 **Your business, known to everyone**
 - **Company profile.** Your business name, owner, address, hours, time zone, currency and more, given to every team member. Change it in Settings.
 - **Company knowledge.** Add your documents and policies in Memory & Knowledge: Word, Excel, PowerPoint, PDF, and scans or photos (on a Mac or a Windows PC). Every team member can search them by words, and by meaning when MemPalace is installed, so "money back" finds your refund policy. Open one to read or change it in your own app; when you save, the team searches the new version.
 - **Company foundations.** One document of what each job needs to know about your business, such as who you sell to or your financial year. When a team member's work needs an answer that is still empty, Michael asks you for it on Needs you, weekly until it is answered, and what you teach the team fills it in too. A list, such as your customers or every place money comes in and goes out, stays open until you save it as the whole list, and anything the team's work saw that is missing from it waits on its card for you to add, mark Not ours or decide later.
-- **Business dictionary.** What words mean in your business, how they relate and the rules that hold, built from what the team learns as it works. Each new item reaches you as a card on Needs you with why the team needs it, who said it and their exact words, and nothing goes in until you approve, edit, merge or reject it. The team works only from your approved copy. Add, rename, merge or retire items in Settings, Memory & Knowledge.
+- **Business dictionary.** What words mean in your business, how they relate and the rules that hold, built from what the team learns as it works. Each new item reaches you as a card on Needs you with why the team needs it, who said it and their exact words, and nothing goes in until you approve, edit, merge or reject it. The team works only from your approved copy. It has its own screen to search, add, rename, merge or retire items, and known words are underlined on your cards and in Michael's replies: click one for what it means here, or look any word up from the top bar.
 
 **Private folders**
 - Michael works in your business folder, and each team member works in its own folder inside it.
@@ -351,10 +352,12 @@ later the AppImage does not start; use the `.deb` there.
   publish it and take it down if you ask. See [`TELEMETRY.md`](./TELEMETRY.md#case-studies-you-send-us).
 - **Which businesses run the office.** Don't Be Michael is 100% free. To justify the investment we
   need to see interest and impact, so once a week the app tells us your business name, website,
-  city, state, country and kind of business, and the industry you typed if none fitted. We keep it
+  city, state, country, kind of business, industry and what you do if you typed it. We keep it
   in our PostHog account and never sell it. We may list your business by name, place, website and logo
   on dontbemichael.com. To have your business removed, from the site and from our records, email
-  hello@dontbemichael.com. See [`TELEMETRY.md`](./TELEMETRY.md#which-businesses-run-the-office).
+  hello@dontbemichael.com. The owner's name and public email come with it, only so we can contact you
+  about the app; an office set up before we said so is asked first. See
+  [`TELEMETRY.md`](./TELEMETRY.md#which-businesses-run-the-office).
 - **No other usage data.** Beyond that record the app sends nothing about how you use it. Failures
   the developers can fix in code (a crash, a team member stuck in a loop) are reported
   automatically, as fixed fields with no names, messages or files, so they get fixed. See

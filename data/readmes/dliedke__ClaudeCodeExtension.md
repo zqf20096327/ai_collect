@@ -83,6 +83,8 @@ The default chat experience for new installs — switch to the embedded terminal
 
 <img src="https://raw.githubusercontent.com/dliedke/ClaudeCodeExtension/master/docs/images/native-mode-diff.png" alt="Native mode: a file edit shown as a colored diff" width="900" />
 
+**Find in chat** — Ctrl+F searches the conversation, like in other Visual Studio windows.
+
 **Parallel chats and session buttons** — ✚ opens another chat tab with its own agent, model and permission selectors; ✎ renames the session, 🎨 changes its color and ↻ clears the conversation.
 
 **Permission prompts and tool cards** — the caret beside Allow offers *Allow for the rest of this session*, and a tool card's ↗ icon opens the file it touched in the editor.
@@ -199,6 +201,11 @@ A huge thank you to every developer who took the time to improve this extension 
 - [@wluisdev](https://github.com/wluisdev) — 1 PR
 
 ## Version History
+
+### Version 336.0
+- Native mode can now search the conversation: press **Ctrl+F** in a chat (or right-click a message → *Find in chat*) to find text in your prompts, the agent's replies and tool calls.
+- Enter/F3 and Shift+Enter/Shift+F3 move between the matches, and each one is scrolled into view and highlighted. The content of a collapsed tool call or thinking block is searched once you open it.
+- Thanks to [@tjohnson-aptos-com](https://github.com/tjohnson-aptos-com) for reporting (#287).
 
 ### Version 335.0
 - Code blocks in the chat can contain other code blocks: an outer fence of four backticks (or tildes) keeps the inner ``` block intact instead of splitting it into several small blocks.
@@ -1417,22 +1424,4 @@ Native mode now in beta phase
 - Added an opt-out for the "Theme Changed" restart prompt for users who auto-switch themes when debugging.
 
 ### Version 10.58
-- README cleanup: trimmed version history to user-visible features. Fixed outdated **Update Agent** button reference (now a menu item) and clarified installation source.
-
-### Version 10.57
-- README slim-down and shorter marketplace description.
-
-### Version 10.56
-- Inline usage bars now readable on light theme.
-
-### Version 10.55
-- Agent menu shows only Claude Code by default; new **Configure Visible Code Agents...** entry to opt in to the others.
-
-### Version 10.54
-- Antigravity: added **Skip Permissions** toggle.
-
-### Version 10.53
-- New AI provider: **Google Antigravity** (Gemini 3.5 Flash).
-
-### Version 10.52
-- New **Disable Auto Zoom on Startup** setting (use
+- README cleanup: trimmed version history to user-visible features. Fixed outdated *

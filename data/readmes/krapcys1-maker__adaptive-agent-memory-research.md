@@ -12,9 +12,9 @@
 **The catch:** part of the gain is speed. With 50 steps instead of 20, the lead over no memory on the 285 games shrinks to 7 to 21 points. After 50 steps in the four new rooms, neither Qwen model showed a clear advantage over a short written rule (+5.7 and −4.5 points).
 
 <details>
-<summary><strong>The numbers behind the chart, and six limits</strong></summary>
+<summary><strong>The numbers behind the chart, and seven limits</strong></summary>
 
-The claims for each set of games were fixed in public before its first game.
+The claims for each set of games in this table were fixed in public before its first game.
 
 | Games | Model | No memory | Filler (placebo) | Random examples of the same task type | Two examples with a similar goal |
 | --- | --- | --- | --- | --- | --- |
@@ -29,8 +29,11 @@ The claims for each set of games were fixed in public before its first game.
 - **Which example helps depends on the model.** Any solved game of the right type gave Qwen3.5-9B most of its gain. Qwen3-4B and Llama needed a similar goal.
 - **A short rule is a strong rival.** In the four new rooms the examples beat a rule for the task type within 20 steps only with Qwen3.5-9B (+13.4 points; Qwen3-4B +6.7, open). Over 50 steps neither model shows a lead, and with Qwen3-4B the rule is 4.5 points ahead (open).
 - **Four rooms are few.** 77 of the 134 games are in one kitchen. Over 50 steps Qwen3.5-9B gained 39.4 points there and 2.3 (−2.9 to +7.6) in the other three rooms. Grouped by room, 4 of the 8 confirmed claims of the two Qwen models have an interval that contains 0.
+- **The wording of the goal matters.** In 137 `train` games that need an object cleaned, heated or cooled, "clean some mug and put it in cabinet" was won far more often without memory than "put a clean mug in cabinet": 60.6% against 11.9% with Qwen3-4B and 47.0% against 20.7% with Qwen3.5-9B, within 50 steps. Two similar examples added more points under the second wording (a wording that starts lower has more room to gain; of the games lost without memory the examples saved, net, 10.5% and 52.8% under the first and 45.0% and 69.3% under the second) ([data](data/lab/alfworld-goal-wording-137/README.md)).
 - **Place or procedure?** With gpt-6-luna the full examples beat their places alone by 10.4 points (4.7 to 16.2). Which half matters more is open.
 - **Do the examples have to stay in the prompt?** On 300 `train` games with Qwen3-4B, showing them only in the first five steps gave +9.7 points over no memory (2.9 to 16.4) within 50 steps. Whether that is as good as every step is open ([data](data/lab/alfworld-first-steps-300-qwen3-4b/README.md)).
+- **Is a date on a note enough?** In 180 `train` games Qwen3-4B got five notes about where each object had been, one of them current. With dates the first place it visited was the current one in 86.7% of the games, without them in 15.6%. Over whole games of 20 steps the dated list won 6.7 points more (2.2 to 11.4), and a list of only current notes about the same as the dated one (+0.8, −3.3 to +4.6). The plans were not public before these two runs ([first move](data/lab/alfworld-dated-notes-217-qwen3-4b/README.md), [whole games](data/lab/alfworld-dated-notes-whole-games-180-qwen3-4b/README.md)).
+- **Is there a way without dates?** Same games and model, only the first place visited, plan public before the run. Listed from oldest to newest, the notes led to the current place in 24.7% of the plays, and in 81.4% once a sentence said how the list was ordered (+56.7 points, 49.4 to 63.9). Dates on that list gave 90.3%. Listed from newest to oldest, with a sentence that says so, it was only 51.1% ([data](data/lab/alfworld-note-order-180-qwen3-4b/README.md)).
 
 In the earlier studies, agents solved more tasks with **two similar examples** than with the placebo. Over **no memory at all** the gain was often smaller. When Claude Haiku 5.5 could play the whole game, it was 5 to 7 points in ALFWorld and 2.5 points in a TextCraft study: in those two games, for that model, examples mostly saved steps. With the released memory package on fresh ALFWorld games (V6-W2), Qwen3-4B showed **no clear gain**. In ScienceWorld, one walkthrough of the same task raised Claude Haiku 5.5 from 44 to 57 solved of 72 test variations; that study had no placebo ([data](data/lab/scienceworld-walkthrough-haiku-v1/README.md)).
 

@@ -19,8 +19,8 @@ lines of production Python, its 617 sealed bundles, its 11 red-team rounds, and
 its active maintenance commitment, under a new name: **FRACTURE**
 ([github.com/annatchijova/fracture](https://github.com/annatchijova/fracture)).
 Its original README is preserved at
-[`docs/README_FRACTURE_LEGACY_EN.md`](./docs/README_FRACTURE_LEGACY_EN.md)
-([ES](./docs/README_FRACTURE_LEGACY_ES.md)) exactly as it was, so nothing about
+[`docs/vigia-before/docs/README_FRACTURE_LEGACY_EN.md`](./docs/vigia-before/docs/README_FRACTURE_LEGACY_EN.md)
+([ES](./docs/vigia-before/docs/README_FRACTURE_LEGACY_ES.md)) exactly as it was, so nothing about
 that work is lost or rewritten.
 
 **This repository (`vigia-intent-analysis`) becomes the new VIGÍA.**
@@ -38,7 +38,7 @@ genuine protagonist throughout the investigation — not retrofitting a label
 onto the old engine. That rewrite is what this repository now is, and it is
 what the funding is for. The full, detailed account of this decision — the
 ecosystem it sits in, the honesty constraints I set for myself, and where the
-two systems diverge — is in [`docs/MOZILLA_PROPOSAL_EN.md`](./docs/MOZILLA_PROPOSAL_EN.md).
+two systems diverge — is in [`docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md`](./docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md).
 
 ---
 
@@ -122,7 +122,8 @@ conflating them is itself a form of overclaiming:
   false positives). This is the deterministic scorer running alone, without
   the agent's reasoning layer.
 - **Claude Code / MCP, LLM-assisted investigation (Domain A)** — **100% of
-  verdicts correct on every investigation run to date**, evaluated per case,
+  verdicts correct on every investigation run to date** (**under review**: see B-260 in
+  [`docs/vigia-before/docs/ACCURACY.md`](docs/vigia-before/docs/ACCURACY.md)), evaluated per case,
   not as a corpus-wide figure. This is the mode the AI-protagonist rewrite
   actually builds on. If a case's signal falls into something VIGÍA doesn't
   contemplate, the architecture is designed to degrade to `ABSTAIN` rather
@@ -131,15 +132,14 @@ conflating them is itself a form of overclaiming:
   doesn't exist; it is an honest statement of what has and hasn't been
   checked so far.
 - Full per-domain methodology and breakdown in
-  [`docs/ACCURACY.md`](./docs/ACCURACY.md).
+  [`docs/vigia-before/docs/ACCURACY.md`](./docs/vigia-before/docs/ACCURACY.md).
 - Real cases from **Digital Corpora** (M57-Jean, Nitroba, Lone Wolf, Tuck 2019)
   and NPS datasets, documented in
-  [`docs/digital_corpora_complete_report.md`](./docs/digital_corpora_complete_report.md).
+  [`docs/vigia-before/docs/digital_corpora_complete_report.md`](./docs/vigia-before/docs/digital_corpora_complete_report.md).
 - VIGÍA's own adversarial corpus — the BREAK, KIWI, false-positive and
-  false-negative cases built specifically to try to break the system — lives
-  in this repository today under `data/cases/` and is being consolidated
-  into its own top-level folder, `CORPUS-CASES/`, so it stays easy to find
-  and run independently of everything else here.
+  false-negative cases built specifically to try to break the system — is
+  consolidated under [`cases/corpus/`](./cases/corpus/). Blind evaluation
+  copies live beside it under [`cases/blind/`](./cases/blind/).
 - Pick any sealed case and verify it bit-for-bit, independently of VIGÍA's own
   code:
   ```bash
@@ -267,7 +267,7 @@ work — this repository, starting from this documentation pass, is that
 rewrite in progress, and the funding is what makes finishing it possible. The
 full, unabridged account — the ecosystem this sits in, what's confirmed versus
 still being verified, and the honest difference between VIGÍA and FRACTURE —
-is in [`docs/MOZILLA_PROPOSAL_EN.md`](./docs/MOZILLA_PROPOSAL_EN.md).
+is in [`docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md`](./docs/vigia-before/docs/MOZILLA_PROPOSAL_EN.md).
 
 ---
 

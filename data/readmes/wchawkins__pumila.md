@@ -153,22 +153,25 @@ A measured row's context is used by itself. Its model isn't, since it may not be
 
 ### Bigger Macs
 
-Measured on a 64 GB Mac (Apple M5 Pro) in December 2026 with Ollama 0.40.24 (`muse-glimmer-1.5`: 0.40.25; tiers 4–5 of `qwen4` and `qwen3-coder-next`: 0.40.22), thinking off. Tiers 1–3 ran at 64K, the default on 64 GB, three trials each; tiers 4–5 ran at 128K, six trials each (seeds 1–6). Speed is for tiers 1–3. On a Mac with 64 GB or more, `pumila setup` suggests `muse-glimmer-1.5:30b-nvfp4` and offers `qwen4:35b-a3b-nvfp4` too; for the others, set `model` in your config.
+Measured on a 64 GB Mac (Apple M5 Pro) in December 2026 with Ollama 0.40.24 (tiers 4–5 and all of `muse-glimmer-1.5`: 0.40.25), thinking off. Tiers 1–3 ran at 64K, the default on 64 GB, three trials each; tiers 4–5 ran at 128K, six trials each (seeds 1–6). Speed is for tiers 1–3. On a Mac with 64 GB or more, `pumila setup` suggests `muse-glimmer-1.5:30b-nvfp4` and offers `qwen4:35b-a3b-nvfp4` too; for the others, set `model` in your config.
 
 | Model | Download | Tiers 1–3 | Tier 3 | Tiers 4–5 | Speed |
 |---|---|---|---|---|---|
 | `muse-glimmer-1.5:30b-nvfp4` | 19.3 GB | 66/69 | 12/12 | 30/30 | 53 tokens/s |
-| `qwen4:35b-a3b-nvfp4` | 35.9 GB | 66/69 | 12/12 | 15/30 | 77 tokens/s |
-| `qwen3-coder-next`, NVFP4 (see below) | 45.5 GB | 67/69 | 10/12 | 12/30 | 68 tokens/s |
-| `qwen3.8:27b-mxfp8` | 30.4 GB | 66/69 | 12/12 | 13/30 | 35 tokens/s |
-| `qwen3.5:9b` | 7.6 GB | 60/69 | 8/12 | 4/30 | 76 tokens/s |
+| `qwen4:35b-a3b-nvfp4` | 35.9 GB | 66/69 | 12/12 | 24/30 | 77 tokens/s |
+| `qwen3-coder-next`, NVFP4 (see below) | 45.5 GB | 67/69 | 10/12 | 9/30 | 68 tokens/s |
+| `qwen3.8:27b-mxfp8` | 30.4 GB | 66/69 | 12/12 | 17/30 | 35 tokens/s |
+| `qwen3.5:9b` | 7.6 GB | 60/69 | 8/12 | 2/30 | 76 tokens/s |
 | `flint-1.1:40b-a2b-nvfp4` | 23.6 GB | 57/69 | 6/12 | 2/30 | 23 tokens/s |
-| `gpt-oss:20b` | 13.8 GB | 49/69 | 3/12 | 3/30 | 65 tokens/s |
+| `gpt-oss:20b` | 13.8 GB | 49/69 | 3/12 | 5/30 | 65 tokens/s |
+
+The tier 4–5 scores are from after a fix on December 22: before it, the agent's `python3` on this Mac was too old for `pagekit`, the project behind three of the five tier 4–5 tasks. That had held `qwen4` back (15/30 before, 24/30 after); the others changed by 4 runs or fewer (E15 in [`evals/ISSUES.md`](evals/ISSUES.md)). `muse-glimmer-1.5` wasn't rerun, as it passed everything even before the fix.
 
 - **64K is the default context on 64 GB.** In sessions of eight requests to one agent (`evals/sessions`, three tries each), `qwen4:35b-a3b-nvfp4` passed about as many requests at 32K, 64K and 128K, and finished them about twice as fast at 64K as at 32K, which trims the conversation far more often.
 - **The gain is on tier 3 and up**, changes across a bigger project. On tiers 1–2 the top four pass nearly everything. It's the model, not the memory: `qwen3.5:9b` scored about the same on tiers 1–3 at 16K, 64K and 128K (58, 60 and 58 of 69).
 - **`muse-glimmer-1.5:30b-nvfp4` is the pick:** it passed every tier 4–5 run and, in the long sessions at 64K, all 48 requests in three tries; `qwen4:35b-a3b-nvfp4` passed 21 to 35 of 48 in four such tests, and `qwen3.8:27b-mxfp8` 28 in one. One more try at macOS's standard GPU memory limit (without the `sysctl` below) passed all 16 requests, peaking at 50 GB, with no step-down.
 - **It's slower:** the sessions took it 124 minutes against 23 to 54 for `qwen4`. Most of that is Ollama reading the whole prompt again when it fails to restore its prompt cache. That happened in every `muse` run and in no other model's we logged, `qwen3.8:27b-mxfp8` on the same Ollama 0.40.25 included, so it's specific to `muse`. `qwen4:35b-a3b-nvfp4` stays on the list as the faster choice: as accurate on tiers 1–3 and the fastest. `qwen3.8:27b-mxfp8` matches it on accuracy at half the speed. `flint-1.1` and `gpt-oss:20b` fall behind: the repeat guard stopped flint 10 times, and gpt-oss often ends a task before it's done.
+- **Another engine could make `muse` much faster.** Through Splash 1.9.1, with a test backend that isn't in pumila, `muse` passed all 30 tier 4–5 runs in 26 minutes against 97, and its long sessions took 30 minutes against 124, at under half the memory. But it failed one of the two sessions in all three tries, where Ollama never did: muse wrote slightly different code through it. Details in [`evals/ISSUES.md`](evals/ISSUES.md#muse-through-splash-another-engine-2026-12-24).
 - **`qwen3.5:9b` scores the same on either Mac** (59/69 on 16 GB, 58/69 on 64 GB, both at 16K); the 64 GB Mac runs it more than twice as fast (37 min against 97 min for tiers 1–3).
 - **`qwen3-coder-next` was measured as an NVFP4 build made with `ollama create --quantize nvfp4`** from Qwen's own weights. The library's `qwen3-coder-next` tag is another build and hasn't been measured. Loading it on the 64 GB Mac needed a larger GPU memory limit: `sudo sysctl iogpu.wired_limit_mb=58000`, which resets at reboot.
 - **`muse-glimmer-1.5` always thinks:** Ollama can't turn it off, so all its runs had thinking on.

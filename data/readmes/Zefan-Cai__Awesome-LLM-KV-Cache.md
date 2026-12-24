@@ -90,6 +90,7 @@ Awesome-LLM-KV-Cache: A curated list of [📙Awesome LLM KV Cache Papers with Co
 |2024.06| 🔥[**PyramidKV**] PyramidKV: Dynamic KV Cache Compression based on Pyramidal Information Funneling|[[pdf]](https://arxiv.org/abs/2406.02069) | [[PyramidKV]](https://github.com/Zefan-Cai/PyramidKV) ![](https://img.shields.io/github/stars/Zefan-Cai/PyramidKV.svg?style=social)| ⭐️⭐️⭐️ |Layer-wise budget allocation|
 |2024.07| 🔥[**Ada-KV**] Ada-KV: Optimizing KV Cache Eviction by Adaptive Budget Allocation for Efficient LLM Inference|[[pdf]](https://arxiv.org/abs/2407.11550) | | ⭐️⭐️⭐️ |Head-wise budget allocation|
 |2024.07|  RazorAttention: Efficient KV Cache Compression Through Retrieval Heads|[[pdf]](https://arxiv.org/pdf/2407.15891) | | ⭐️ |
+|2026.10| 🔥[**MOSAIC**] MOSAIC: Multi-Objective Search for Allocating Inference Cache Across LLM Decoder Layers|[[pdf]](https://arxiv.org/abs/2610.25431) | |  |Per-layer budget allocation via multi-objective NAS|
 
 ### Query-Aware KV Retrieval ([©️back👆🏻](#paperlist))
 <div id="Query-Aware-KV-Retrieval"></div>
@@ -100,6 +101,7 @@ Awesome-LLM-KV-Cache: A curated list of [📙Awesome LLM KV Cache Papers with Co
 |2024.09| TidalDecode: Fast and Accurate LLM Decoding with Position Persistent Sparse Attention |[[pdf]](https://arxiv.org/pdf/2410.05076) | [TidalDecode](https://github.com/DerrickYLJ/TidalDecode) | ⭐️⭐️ ||
 |2025.06|  RetroInfer: A Vector-Storage Approach for Scalable Long-Context LLM Inference|[[pdf]](https://arxiv.org/abs/2505.02922) | [RetrievalAttention](https://github.com/microsoft/RetrievalAttention) | ⭐️⭐️ ||
 |2025.12|  FreeKV: Boosting KV Cache Retrieval for Efficient LLM Inference|[[pdf]](https://arxiv.org/abs/2505.13109) | | ⭐️ ||
+|2026.12|  [**StrideKV**] StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache|[[pdf]](https://arxiv.org/abs/2612.35527) | [[StrideKV]](https://github.com/iPPLab/StrideKV) ![](https://img.shields.io/github/stars/iPPLab/StrideKV.svg?style=social)| ⭐️ |Batch-synchronized periodic reuse of retrieved KV cache under CPU offloading|
 
 ### Cross-Layer KV Cache Utilization ([©️back👆🏻](#paperlist))
 <div id="Cross-Layer-KV-Cache-Utilization"></div>
@@ -110,6 +112,7 @@ Awesome-LLM-KV-Cache: A curated list of [📙Awesome LLM KV Cache Papers with Co
 |2024.05| 🔥 Layer-Condensed KV Cache for Efficient Inference of Large Language Models|[[pdf]](https://arxiv.org/abs/2405.10637) | [[**LCKV**]](https://github.com/whyNLP/LCKV) ![](https://img.shields.io/github/stars/whyNLP/LCKV.svg?style=social)| ⭐️⭐️ ||
 |2024.05| 🔥🔥🔥[**MiniCache**] MiniCache: KV Cache Compression in Depth Dimension for Large Language Models|[[pdf]](https://arxiv.org/abs/2405.14366) | | ⭐️⭐️⭐️ ||
 |2024.06| 🔥[**MLKV**] MLKV: Multi-Layer Key-Value Heads for Memory Efficient Transformer Decoding|[[pdf]](https://arxiv.org/abs/2406.09297) | [[pythia-mlkv]](https://github.com/zaydzuhri/pythia-mlkv) ![](https://img.shields.io/github/stars/zaydzuhri/pythia-mlkv.svg?style=social)| ⭐️⭐️ ||
+|2026.11| [**TALA**] Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents|[[pdf]](https://arxiv.org/abs/2611.39694) | [[TALA]](https://github.com/ddshif/TALA) | | Shares a token-derived base latent across layers and recursions, with compact stage-specific KV latents. |
 
 ### KV Cache Quantization ([©️back👆🏻](#paperlist))  
 <div id="KV-Cache-Quantization"></div>  
@@ -156,6 +159,7 @@ Awesome-LLM-KV-Cache: A curated list of [📙Awesome LLM KV Cache Papers with Co
 |2024.01| 🔥Transformers are Multi-State RNNs|[[pdf]](https://arxiv.org/abs/2401.06104) | [[TOVA]](https://github.com/schwartz-lab-NLP/TOVA) ![](https://img.shields.io/github/stars/schwartz-lab-NLP/TOVA.svg?style=social)| ⭐️⭐️ |
 |2024.04| 🔥[**Retrieval Head**] Retrieval Head Mechanistically Explains Long-Context Factuality|[[pdf]](https://arxiv.org/abs/2404.15574) | [[Retrieval_Head]](https://github.com/nightdessert/Retrieval_Head) ![](https://img.shields.io/github/stars/nightdessert/Retrieval_Head.svg?style=social)| ⭐️⭐️⭐️ ||
 |2024.04| 🔥[**Massive Activations**] Massive Activations in Large Language Models|[[pdf]](https://arxiv.org/pdf/2402.17762) | [[Massive Activation]](https://github.com/locuslab/massive-activations) ![](https://img.shields.io/github/stars/locuslab/massive-activations.svg?style=social)| ⭐️⭐️⭐️ ||
+|2025.02| Knowing When to Stop: Efficient Context Processing via Latent Sufficiency Signals|[[pdf]](https://arxiv.org/pdf/2502.01025) | [[when-to-stop]](https://github.com/ruoyuxie/when-to-stop) ![](https://img.shields.io/github/stars/ruoyuxie/when-to-stop.svg?style=social)| ⭐️ |NeurIPS 2025|
 
 ### Systems ([©️back👆🏻](#paperlist))  
 <div id="Systems"></div>  

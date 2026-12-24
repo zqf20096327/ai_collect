@@ -1,8 +1,8 @@
 # All AI providers
 
-**756 providers** · 9,332 model IDs · API URLs, env vars, and model names in one place.
+**758 providers** · 9,372 model IDs · API URLs, env vars, and model names in one place.
 
-Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-23.
+Always confirm endpoints against official docs. To add or correct a provider so the pull request can auto-merge, see [docs/contributing.md](docs/contributing.md) (coding agents: [AGENTS.md](AGENTS.md)). Updated 2026-12-24.
 
 **New:** use this catalog from any AI agent with the [MCP server](#mcp-server): `npx -y all-ai-provider-list-mcp`.
 
@@ -409,7 +409,7 @@ print(client.chat.completions.create(
 | [Frontier labs](#frontier-labs) | 82 |
 | [Inference platforms](#inference-platforms) | 108 |
 | [Cloud and enterprise](#cloud-and-enterprise) | 61 |
-| [Gateways and routers](#gateways-and-routers) | 232 |
+| [Gateways and routers](#gateways-and-routers) | 234 |
 | [Aggregators](#aggregators) | 33 |
 | [OAuth and IDE](#oauth-and-ide) | 22 |
 | [Public endpoints](#public-endpoints) | 10 |
@@ -421,7 +421,7 @@ print(client.chat.completions.create(
 | [Specialized](#specialized) | 33 |
 | [Local and self-hosted](#local-and-self-hosted) | 43 |
 | Web cookie adapters (in data only) | 34 |
-| **Total** | **756** |
+| **Total** | **758** |
 
 Unofficial **web-cookie / browser-session** adapters (34) stay in `data/providers.json` so they do not clutter this page. List them with `python llm_lookup.py --category "Web Cookie"`.
 
@@ -935,6 +935,8 @@ One key, many upstream providers.
 | [伍六七API](https://vooqi.xyz/) | `https://vooqi.xyz/v1` | gpt-image-2 | — |
 | [Hopscotch](https://hopscotchlabs.ai) | `https://api.hopscotchlabs.ai/v1` | z-ai/glm-5.3, google-aistudio/gemini-4-neon, moonshot-kimi/kimi-k3.1-pro | `HOPSCOTCH_API_KEY` |
 | [Code By AI](https://codebyai.net) | `https://www.codebyai.net/api/agent/v1` | claude-sonnet-5, gpt-6.1-terra, gemini-3.8-flash | — |
+| [Beiluo API (北洛API)](https://beiluoxi.xyz) | `https://beiluoxi.xyz/v1` | gpt-6.2-sol | — |
+| [sendapi](https://sendapi.top) | `https://sendapi.top/v1` | gpt-6.3-astra, claude-opus-5-5, gemini-4-carbon | `SENDAPI_API_KEY` |
 
 ## Aggregators
 
@@ -1113,6 +1115,4 @@ Image and video generation APIs.
 | [D-ID](https://www.d-id.com) | `https://api.d-id.com` | — | `DID_API_KEY` |
 | [Decart](https://decart.ai) | `https://api.decart.ai/v1` | lucy-pro-t2v | `DECART_API_KEY` |
 | [Hedra](https://www.hedra.com) | `https://api.hedra.com/v3` | hedra-character-3 | `HEDRA_API_KEY` |
-| [HeyGen](https://www.heygen.com) | `https://api.heygen.com/v3` | avatar_iv | `HEYGEN_API_KEY` |
-| [ImageRouter](https://imagerouter.io) | `https://api.imagerouter.io/v1/openai` | black-forest-labs/FLUX-1.1-pro, black-forest-labs/FLUX-1-schnell, black-forest-labs/FLUX-1-schnell:free | `IMAGEROUTER_API_KEY` |
-| [Kling
+| [HeyGen](https://www.heygen.com) | `https://api.heygen.com/v3` | avatar_iv | `HEYGEN_API_KEY

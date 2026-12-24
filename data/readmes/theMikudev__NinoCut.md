@@ -1,0 +1,195 @@
+<h1 align="center">
+  <img src="assets/logo.svg" width="56" height="48" align="top" alt="NinoCut icon">
+  NinoCut
+</h1>
+
+<p align="center">
+  <img src="assets/banner.png" alt="NinoCut banner" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/theMikudev/NinoCut/releases"><img src="https://img.shields.io/github/v/release/theMikudev/NinoCut?style=flat-square&label=latest%20release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"></a>
+  <a href="https://www.rust-lang.org"><img src="https://img.shields.io/badge/Rust-1.85%2B-000?style=flat-square&logo=rust&logoColor=white" alt="Rust"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue?style=flat-square" alt="Platforms"></a>
+  <a href="https://github.com/theMikudev/NinoCut/stargazers"><img src="https://img.shields.io/github/stars/theMikudev/NinoCut?style=flat-square" alt="Stars"></a>
+  <a href="https://github.com/theMikudev/NinoCut/forks"><img src="https://img.shields.io/github/forks/theMikudev/NinoCut?style=flat-square" alt="Forks"></a>
+</p>
+
+<p align="center"><strong>Headless, deterministic, AI-native video editor in Rust — JSON CLI, GPU renderer, native codecs, sandboxed WASM plugins, and agent skills.</strong></p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#installation">Install</a> ·
+  <a href="docs/editor-cli.md">CLI docs</a> ·
+  <a href="docs/codecs.md">Codecs</a> ·
+  <a href="docs/plugin-development.md">Plugins</a> ·
+  <a href="ROADMAP.md">Roadmap</a>
+</p>
+
+> **Built for AI agents, not for clicks.** There is no GUI and no interactive timeline. Every capability is a deterministic JSON CLI command backed by a native Rust engine — fast, small, reproducible, and easy for agents to drive.
+
+## At a glance
+
+| | |
+| --- | --- |
+| **Engine** | 100% Rust · headless · deterministic · offline-first · Windows + Linux |
+| **Interface** | JSON CLI with stable envelopes, `capabilities --json`, dry-run plans, and zero-trial agent skills |
+| **Media** | Native pure-Rust codecs, bounded decode limits, typed errors, no FFmpeg or system codec runtime |
+| **Rendering** | CPU reference + optional headless `wgpu` GPU renderer for 2D and 3D |
+| **Extensibility** | Effect-only sandboxed WebAssembly plugins (image + audio), SDK builder, marketplace, official suite installer |
+| **Scale** | 47 MiB peak RSS across 180,695 frames in the 2-hour soak; ~340 instances fit in After Effects' minimum 16 GB |
+
+## How it fits together
+
+<p align="center">
+  <img src="assets/architecture.svg" alt="NinoCut architecture: AI agent to JSON CLI to session governor to scene graph, audio, and sandboxed plugins through renderers and native codecs to verified files" width="100%">
+</p>
+
+## Why NinoCut?
+
+- **Rust all the way down.** Engine, renderer, CLI, codecs, plugins, installer, and updater are one native codebase.
+- **Agent-first by design.** Stable envelopes, capability discovery, bulk authoring, precision inspection without rendering, dry-run validation, and bundled skills — fewer round trips, fewer tokens.
+- **Deterministic & offline-first.** Fixed timesteps, integer frames, rational time, seeded randomness, explicit sRGB output, and explicit network commands only.
+- **Tiny footprint.** Point-release binaries and a self-contained plugin SDK `Build.exe`; no FFmpeg, Python, Node.js, or GUI toolkit.
+
+## Features
+
+| Capability | Highlights |
+| --- | --- |
+| **Rendering** | Headless `wgpu` GPU with 2D parity (gradients, paths, masks, track mattes, blends, groups, adjustment layers, precompositions, rounded images, italic text, HTML/CSS parse effects, `RGBA16F` intermediates), bounded GPU node-plugin effects without full CPU fallback, region-sized GPU dirty rendering, CPU reference, `--split N`, `--dry-run`, and deterministic output to `.png` (8/16-bit), `.jpg/.jpeg`, `.mp4` (H.264/HEVC/AV1 + AAC-LC/HE-AAC v1/PCM/FLAC-in-MP4), `.webm` (VP9/AV1 + Opus), `.mkv` (Matroska H.264/HEVC/AV1/VP9 + AAC-LC/HE-AAC v1/Opus/FLAC), `.mov` (ProRes 422 HQ + optional PCM16 audio), `.ogv` (Theora), `.ivf` (VP8/AV1), `.hevc`, animated GIF, and WebP. |
+| **Scene & animation** | Stable IDs, masks, adjustment layers, reusable precompositions, sibling track mattes (alpha/luma/inverted), gradients, vector paths, text boxes + user font import, HTML/CSS → scene graph export, keyframes/easing, clip fades/tracks/transitions, generic `vec2`/`vec3`/`vec4` channels, keyframed node plugin params (`plugin_effect.<i>.<param>` scalar/bool/color/vec2/vec3/vec4), deterministic 48 kHz stereo mixing, and `animation evaluate` without rendering. |
+| **3D** | glTF/GLB import, PBR textures, skins, animations, cameras, lights, CPU rasterizer, and optional `wgpu` 3D renderer with GPU parity. Deterministic counters: real `triangles_rasterized`, shared CPU/GPU `triangles_clipped`, GPU-parity `triangles_culled`; `fragments_written` stays honestly 0. |
+| **Native codecs** | Pure-Rust PNG/APNG + 16-bit/HDR PNG, GIF, WebP, JPEG (CMYK/YCCK/L12/L16), BMP/TGA/ICO/CUR, XBM/XPM/PCX, Sun Raster (.ras/.sun), SGI RGB (.sgi/.rgb/.bw/.rgba), XWD (.xwd), DPX (.dpx), QOI, Netpbm (PPM/PGM/PBM/PAM), PSD (v1 composite RGB/Grayscale/CMYK, Raw/RLE), DDS (incl. BC4), KTX2 (incl. BC1/BC3/BC4/BC5), TIFF, OpenEXR HDR (`HdrFrame`), Radiance HDR/ICNS, AVIF and HEIF/HEIC still images, MJPEG AVI/MP4, H.264 MP4 + raw Annex-B, HEVC Annex-B/MP4 (`hvc1`/`hvcC`), AV1 MP4/WebM, Matroska/MKV (H.264/HEVC/AV1/VP9 + AAC-LC/HE-AAC v1/Opus/FLAC), FLV (H.264 + AAC-LC/HE-AAC v1), MPEG-TS (H.264/HEVC + AAC), VP9/Opus WebM, VP8/AV1 IVF, ProRes MOV (optional PCM16 audio), Ogg Theora, WAV/RF64 + float/extensible, AIFF/AIFC, CAF, MP3 CBR/VBR, FLAC 8/16/24/32-bit, Ogg FLAC/Opus/Vorbis, FLAC-in-MP4/M4A, and HE-AAC v1 ADTS/M4A/MP4. Optional Windows Media Foundation hardware-only H.264/HEVC decode/encode with safe byte-identical software fallback. |
+| **Plugins & SDK** | Effect-only sandboxed WASM host: `ninocut.plugin/v3` / ABI v2 images (typed + animated params, presets, extra inputs, previous/next frames, `rgba8`/`rgba32f`, custom output dimensions/bounds, persistent state, bundled skills) and `ninocut.audio-effect/v1` audio effects; per-node plugin effects with keyframed params; self-contained SDK `Build.exe`; GitHub-topic marketplace + official suite installer. |
+| **Audio & music** | `audio compose` sequencer/arranger with 13 instruments, `audio master` multiband compressor + 4x true-peak limiter + target LUFS, `audio effect` WASM processing, render `--mastering`, and optional verified TTS/STT local or HTTP providers. |
+| **Sessions & governor** | Folder-owned sessions with strict IDs and snapshots, per-session watcher autosave, adaptive resource limiter (auto/fixed/`--no-limit`), cache eviction, throttling, and multi-GPU split planning. |
+| **Agent skills** | Exactly eight bundled skills (`editor-cli`, `video-creation`, `rendering`, `html-scenes`, `motion-graphics`, `3d-scenes`, `visual-inspection`, `plugin-usage`) plus plugin-shipped `SKILL.md` delivery via `--get-skills`. |
+| **Portable Linux** | Ubuntu 22.04 builds with maximum `GLIBC_2.35` baseline, `.deb` (`libc6 (>= 2.35)`), and Debian 13 runtime smoke tests. |
+
+> [!IMPORTANT]
+> **Official effect plugins are not bundled.** Install the official [NinoCut-MainFX](https://github.com/theMikudev/NinoCut-MainFX) suite explicitly with `ninocut plugin install-official --json` (preview with `--dry-run`, or install one plugin with `plugin marketplace-install NinoCut-MainFX --plugin <ID>`). The installer also offers this once interactively.
+
+> [!NOTE]
+> **Built-in node effects are HTML/CSS parse effects.** `blur`, `shadow`, `color_adjust`, and `glow` remain internal renderer primitives parsed from HTML/CSS (`"source": "html_parse"`). They are separate from plugin effects. See [docs/editor-cli.md](docs/editor-cli.md).
+
+<details>
+<summary><strong>Current honest limits</strong> (click to expand)</summary>
+
+- Hardware codecs: Linux has no compiled backend; Windows wires hardware-only H.264 and HEVC Media Foundation MFTs with safe software fallback. AV1/VP9/audio hardware codecs are not wired; real hardware MFT execution is not exercised on hosted CI (probe honestly reports `available:false` there).
+- Node plugin parameter animation: scalar/bool/color/vec2/vec3/vec4 are animatable; complex params (`curve`/`gradient`/`lut`/`matrix`/`path`) and enum option-name keyframes stay static. Split workers start fresh plugin state per chunk.
+- AVIF still images are 8-bit 4:2:0 with optional I400 alpha; animated `avis`, 10-bit/HDR, grid/derived items and ICC profiles are unsupported. HEIF/HEIC still images are 8-bit 4:2:0 Main HEVC opaque-only (encode rejects non-opaque alpha; decode rejects alpha auxiliary items); sequences/`moov`/`avis`, grid/derived items, 10-bit/HDR/multilayer and ICC profiles are unsupported. AV1 WebM/MP4 is 8-bit 4:2:0 Main profile opaque only (no 10/12-bit, 4:2:2/4:4:4, monochrome, HDR, alpha, multi-track, subtitles, encryption, edit lists or fragmented MP4); FLAC-in-MP4 is audio-only mux with no edit lists/cover-art semantics. 16-bit PNG is display-referred sRGB-encoded (embedded profiles ignored, highlight clip/no tone-map), 16-bit APNG unsupported. DDS/KTX2 decode top-level mip only: DDS supports uncompressed masks plus DXT1/BC1, DXT3/BC2, DXT5/BC3, ATI1/BC4U/BC4_UNORM and ATI2/BC5U/BC5_UNORM (odd-dimension crop, signed BC4/BC5 unsupported); KTX2 supports uncompressed 8-bit formats plus BC1_RGB/BC1_RGBA/BC3/BC4/BC5 UNORM/SRGB with spec DFD validation and partial-block crop. Signed BC4/BC5, BC6H/BC7/ETC/ASTC, BasisLZ/Zstandard/ZLIB supercompression, mip chains beyond level 0, cubemaps/arrays/3D, premultiplied alpha and block-compressed encoding remain unsupported. Matroska supports H.264 Baseline/HEVC Main/AV1/VP9 8-bit 4:2:0 + AAC-LC/HE-AAC v1/Opus 48k mono-stereo/FLAC PCM16 wrapper (no lacing/subtitles/encryption/multi-track/SeekHead/Cues/Tags); FLV supports H.264 Baseline + AAC-LC/HE-AAC v1 only and is not a render output; PSD supports flattened v1 8/16-bit RGB/Gray/CMYK composite Raw/RLE (no PSB/layers/edit); QOI/Netpbm are 8-bit still images with documented PAM/PPM/alpha policies; CUR shares the ICO parser with bounded hotspots (parsed/validated, ignored for rendering), XBM is strict ASCII 1-bit (1 = opaque black, 0 = transparent; encode thresholds alpha 128 and discards RGB), and XPM is a strict XPM3 subset (#RGB/#RRGGBB/#RRGGBBAA/None/background, 1-4 char symbols, <=65,536 palette colors, lossless #rrggbb/#rrggbbaa encode) with named colors/XPMEXT unsupported; PCX decodes versions 0/2/3/4/5 with raw or strict per-plane-row byte-run RLE in 16-color indexed (1/2/4-bit, bpp*planes<=4), 256-color VGA-palette indexed, 8-bit 3-plane RGB, and 8-bit 4-plane straight RGBA layouts (8-bit 2-plane and low-bitplane >4 index bits unsupported, no multi-image) and encodes deterministic PCX v5 24-bit RGB RLE dropping alpha; Sun Raster decodes big-endian 32-byte headers for types 0/1 raw BGR, 2 continuous byte-run RLE (0x80 0x00 literal escape, count+1 runs crossing rows), and 3 raw RGB, depths 1/8/24/32 with equal-RGB colormaps or grayscale/black-and-white defaults, 16-bit padded rows, and a leading ignored pad byte with opaque alpha for 32-bit (TIFF/IFF/experimental/unknown types, raw/unknown colormaps, truecolor colormaps, and other depths typed unsupported, no multi-image), and encodes deterministic RT_STANDARD (type 1) 24-bit BGR raw dropping alpha. SGI RGB decodes strict 512-byte big-endian headers (magic 474, storage 0/1, bpc 1 only with bpc=2 16-bit typed unsupported, dimension 1/2/3 validated against zsize 1..=4, colormap 0 only, pixmin/pixmax/dummy/imagename ignored) bounded to 16,384 side, 64 Mi pixels, and 256 MiB input/output/planar data: bottom-to-top no-padding planar rows decode 1..=4 channels to opaque grayscale, grayscale+straight alpha (dimension 3 zsize 2), opaque RGB, or straight RGBA; verbatim requires exact bytes; RLE validates STARTTAB/LENGTHTAB absolute offsets/ranges and strict per-row packets (0x00 terminator, high-bit literals 1..=127, low-bit runs 1..=127, 0x80 rejected, exact width, no truncation/overrun/trailing) while accepting arbitrary/shared/non-monotonic row tables per spec; encode writes deterministic verbatim 24-bit RGB dropping alpha (encode targets .sgi/.rgb; .bw/.rgba assets decode-only); 16-bit, colormap modes, and grayscale/alpha/RLE encoding are unsupported. XWD decodes version 7 XWDFileHeaders parsed with fixed byte offset 28 byte_order (LSBFirst 0 little-endian, MSBFirst 1 big-endian, other patterns decode), header_size >= 100 within input with ignored window name, exact color table + data length, and bounds 16,384 side, 64 Mi pixels, 256 MiB input/output/image data; supports ZPixmap 1/8/16/24/32 TrueColor masks (contiguous nonzero non-overlapping within depth scaled to 8 bits), 1/8-bit PseudoColor/StaticColor indexed 12-byte XWDColor tables (header byte order, unique in-range pixels, flags 0x07, pad 0, high-byte RGB, bounded colormap_entries), grayscale StaticGray/GrayScale optional table or 1/8/16-bit ramp, XYBitmap 1-bit single plane, and MSB-first XYPixmap 1-bit planes depth 1..=32; bytes_per_line >= required with ignored padding, bitmap_unit/pad 8/16/32, xoffset <= window_width, bits_per_rgb 1..=16, strict no truncation/trailing; DirectColor/unsupported formats/bpp/visuals, TrueColor tables, and >8-bit grayscale tables are typed unsupported; output is opaque RGBA8 alpha 255 (XWD has no alpha), and encode writes deterministic little-endian XWD v7 ZPixmap TrueColor 32 bpp depth 24 (standard masks, bytes_per_line width*4, window name NinoCut, alpha dropped). DPX decodes big/little-endian SDPX/XPDS 768-byte file + 640-byte image headers (V1.0/V2.0, generic >=1408, header sums/image offset bounds, encryption key 0/0xFFFFFFFF, ignored metadata, single element, orientation 0) bounded to 16,384 side/64 Mi pixels/256 MiB input/output/image data with descriptors Luma 6/RGB 50/RGBA 51 straight alpha/ABGR 52, 8/16-bit raw packing 0, 10-bit packed or filled Method A/B, round-to-nearest 10/16->8 scaling, raw encoding 0 only, element offset 0/0xFFFFFFFF/equal and eol/eoa padding validated in the exact span; no Cineon/log transfer, multi-element, RLE, YCbCr, planar or animation; encode writes deterministic big-endian SDPX V2.0 10-bit RGB filled Method A raw at offset 2048 (generic 1664/industry 384/user 0, ditto 1, encryption 0xFFFFFFFF, zeroed headers, alpha dropped opaque, exact 8-bit roundtrip); engine asset `.dpx` (`image_dpx`). M34 precomps clip rotated instances with an axis-aligned approximation (`clip_approximated`), HTML/CSS export uses raster fallback tiles for precomp instances, text italic without a slanted face uses cosmic-text synthetic 14-degree skew, and expressions/motion blur/layer styles remain M34 follow-ups.
+- Audio/codecs: Ogg Vorbis encode is mono/stereo only (decode 1-8ch); HE-AAC v2/PS is unsupported; HE-AAC v1 M4A/MP4 has no gapless edit-list trim; SBR 88.2/96 kHz depends on `oxideav-aac` band tables and may return typed `unsupported`. HEVC is Main 8-bit 4:2:0; VP8/AV1/HEVC/Theora/ProRes 422 drop alpha; ProRes MOV has at most one ProRes video track plus one optional PCM16 little-endian audio track (`sowt` v0 up to 65535 Hz or `lpcm` v2 up to 192000 Hz, 1-8 channels, 8000..=192000 Hz, <=64M sample frames/256 MiB PCM; no AAC/ALAC/compressed or encrypted audio, no multi-audio/multi-video tracks, no edit lists; CLI render/audio analyze audio analysis is mono/stereo).
+- 3D GPU: `fragments_written` remains 0 because DX12/WARP exposes no pipeline-statistics queries and occlusion queries are boolean only.
+- 2D GPU: unbounded nested effect groups still use full-target scratch.
+
+</details>
+
+## Real statistics
+
+| Metric | Value |
+| --- | --- |
+| 2-hour soak peak RSS | **47.06 MiB** |
+| Frames rendered in the soak | **180,695** · 0 errors · 0 determinism mismatches |
+| Frame cache peak | **31.86 MiB** / 32 MiB budget |
+| After Effects 2025 minimum RAM | **16 GB** (Adobe system requirements) |
+| NinoCut instances fitting in that RAM | **≈ 340–348** |
+| CI coverage | Windows + Linux (lavapipe GPU) + Ubuntu 22.04 GLIBC 2.35 portability |
+| Bundled skills | **8** `SKILL.md` + `skills/README.md` |
+
+NinoCut values come from the checked-in `docs/soak-report.json` run (continued rendering, deterministic repeats, cache budget, and memory on Windows). The 2-hour soak now runs automatically as a post-release job in the release workflow; After Effects is Adobe's published minimum RAM requirement (a scale reference, not a measured idle working set).
+
+![NinoCut usage benchmark: idle vs active load for 10, 50, and 100 concurrent instances](docs/usage-benchmark.svg)
+
+The benchmark workflow refreshes this chart and `docs/usage-benchmark.json` after every successful release.
+
+## Installation
+
+### Windows
+
+No administrator rights required:
+
+```pwsh
+iwr https://github.com/theMikudev/NinoCut/releases/latest/download/NinoCut-Setup.exe -OutFile "$env:TEMP\NinoCut-Setup.exe"; & "$env:TEMP\NinoCut-Setup.exe"
+```
+
+Prefer zero install? Use the single self-contained `NinoCut-Portable.exe` from [Releases](https://github.com/theMikudev/NinoCut/releases). Installed copies update with `ninocut update --json`; custom location: `ninocut install --path D:\Tools\NinoCut --json`.
+
+### Linux
+
+```bash
+tar -xzf NinoCut-<version>-linux-x86_64.tar.gz
+./NinoCut-<version>-linux-x86_64/bin/ninocut version --json
+
+sudo apt install ./ninocut_<version>_amd64.deb
+ninocut version --json
+```
+
+Release binaries require at most `GLIBC_2.35` (`libc6 (>= 2.35)`), verified on Debian 13.
+
+### Build from source
+
+Requires Rust 1.85+ (pinned in `rust-toolchain.toml`):
+
+```bash
+cargo build --workspace
+cargo run -p ninocut-cli -- version --json
+```
+
+## Quick start
+
+```bash
+ninocut capabilities --json
+ninocut --get-skills --dir ./skills --json   # agent playbooks
+mkdir -p work                                 # sessions require an existing folder
+ninocut session start --folder ./work --json
+ninocut project create demo --session-id <ID> --json
+ninocut asset import ./logo.png --id logo --session-id <ID> --json
+ninocut node create --kind rect --id card --size 320,180 --fill "#1d3557" --corner-radius 16 --session-id <ID> --json
+ninocut animation clip add card --id fade --duration-frames 30 --session-id <ID> --json
+ninocut animation channel add card fade --path opacity --frame 0 --value 0 --session-id <ID> --json
+ninocut animation keyframe add card fade --path opacity --frame 30 --value 1 --session-id <ID> --json
+ninocut project validate --session-id <ID> --json
+ninocut render start --session-id <ID> --output frame.png --frame 0 --backend cpu --json
+```
+
+### Plugins in one line
+
+```pwsh
+ninocut plugin install-official --dry-run --json   # counts + download size
+ninocut plugin install-official --json
+```
+
+### Audio in one line
+
+```pwsh
+ninocut codec heaac .\sound.wav .\sound.m4a --bitrate 96 --session-id <ID> --json
+ninocut audio master .\mix.wav .\mastered.wav --target-lufs -14 --session-id <ID> --json
+```
+
+## Documentation
+
+| Guide | What's inside |
+| --- | --- |
+| [docs/editor-cli.md](docs/editor-cli.md) | Full editor CLI command/JSON reference, animation, rendering, sessions, errors |
+| [docs/codecs.md](docs/codecs.md) | Format matrix, limits, HE-AAC M4A/MP4, hardware probe, codec CLI |
+| [docs/plugin-sdk.md](docs/plugin-sdk.md) · [docs/plugin-development.md](docs/plugin-development.md) | v3 plugin manifest/ABI, audio plugins, DSL, SDK builder, marketplace |
+| [docs/security.md](docs/security.md) · [docs/security-audit.md](docs/security-audit.md) | Trust boundaries, sandboxing, limits, audit notes |
+| [docs/github-actions.md](docs/github-actions.md) | CI, release workflow, post-release soak, auto-issue policy |
+| [ROADMAP.md](ROADMAP.md) · [CHANGELOG.md](CHANGELOG.md) | Milestones, acceptance evidence, release history |
+| [skills/README.md](skills/README.md) | Bundled agent skill index |
+
+Every command supports `--json`; `capabilities --json [COMMAND]` is authoritative for command/flag/alias lists, and `codec capabilities --json` reports codec support.
+
+## Star history
+
+<a href="https://www.star-history.com/#theMikudev/NinoCut&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=theMikudev/NinoCut&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=theMikudev/NinoCut&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=theMikudev/NinoCut&type=Date" />
+  </picture>
+</a>
+
+<p align="center">MIT © 2026 theMikudev · Made with ❤️ in Rust</p>

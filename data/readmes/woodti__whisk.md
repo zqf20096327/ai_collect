@@ -5,7 +5,7 @@
 <h1 align="center">轻扫清理 · Whisk</h1>
 
 <p align="center">
-  一个又小又快的 Mac 清理工具。安装包 3 MB，扫一遍不到 2 秒。<br>
+  一个又小又快的 Mac 清理工具。安装包不到 4 MB，2 秒内出结果。<br>
   <sub>macOS 26+ · Apple Silicon · 免费开源</sub>
 </p>
 
@@ -15,7 +15,7 @@
   <a href="https://github.com/woodti/whisk/releases/latest"><img src="https://img.shields.io/github/v/release/woodti/whisk?style=flat-square&color=0A84FF&label=Release" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/macOS-26%2B%20Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 26+ Apple Silicon" />
   <img src="https://img.shields.io/badge/Swift-Pure%20Native-F05138?style=flat-square&logo=swift&logoColor=white" alt="Pure Swift" />
-  <img src="https://img.shields.io/badge/Size-~3%20MB-0CA678?style=flat-square" alt="About 3 MB" />
+  <img src="https://img.shields.io/badge/Size-%3C4%20MB-0CA678?style=flat-square" alt="Under 4 MB" />
   <img src="https://img.shields.io/badge/Apple-Notarized-0CA678?style=flat-square&logo=apple&logoColor=white" alt="Apple Notarized" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-7950F2?style=flat-square" alt="GPL-3.0 License" /></a>
   <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" /></a>
@@ -28,20 +28,21 @@
 
 ---
 
-点一下「开始扫描」，应用缓存、日志、Xcode 和各种包管理器的缓存、浏览器缓存、下载里的旧安装包、废纸篓，按类别列出来，能放心删的已经勾好了，再点「清理」就完事。
+点一下「开始扫描」，它会告诉你空间被什么占了、哪些值得先清、删了会怎样。能放心删的已经勾好，再点「清理」就完事。
 
 几个特点：
 
 - **小**。安装包 3.2 MB，装好不到 7 MB，开起来不卡。
-- **快**。扫一遍不到 2 秒；看一百多 GB 的个人目录占用，边统计边显示，不用干等。
-- **删了能找回**。默认进废纸篓，清理记录里一键放回原处。文稿、钥匙串、iCloud、照片图库这些从来不碰，也不用输管理员密码。
+- **会给建议**。不只扫缓存，还能找出放着没动的模拟器和项目、应用装完没删的更新包、Notion 和飞书这类应用藏起来的缓存、重复下载的文件。正开着的应用不会动，会告诉你退出后还能清多少。
+- **快**。常规垃圾不到 2 秒就列出来，更深的在后面接着找；看一百多 GB 的个人目录占用，边统计边显示，不用干等。
+- **删了能找回**。默认进废纸篓，清理记录里一键放回原处。文稿、钥匙串、iCloud、照片图库这些从来不碰，也不用输管理员密码。只有清空模拟器和废纸篓不能撤销，会单独提醒你。
 - **看不懂的可以问**。可选接上 AI，问它某个文件夹是什么、能不能删。
 
 ## 截图
 
 ### 智能扫描
 
-按类别汇总，能放心删的默认勾选，拿不准的标「需确认」，留给你自己决定。
+先看「智能建议」：能放心清的排在前面并勾好，占得多但要你决定的放在后面，每条都写明理由。想逐项看，切到「按类别」。
 
 <table>
   <tr>
@@ -165,7 +166,7 @@ whisk large         # 找大文件
 
 <p align="center">
   <img src="docs/images/wechat-group.png" width="220" alt="微信交流群二维码"><br>
-  <sub>二维码 12 月 24 日前有效。过期了可以在 <a href="https://github.com/woodti/whisk/issues">Issues</a> 里说一声，我来更新。</sub>
+  <sub>二维码过期了可以在 <a href="https://github.com/woodti/whisk/issues">Issues</a> 里说一声，我来更新。</sub>
 </p>
 
 ## 致谢

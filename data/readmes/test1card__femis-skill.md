@@ -75,18 +75,17 @@ Al-vs-Cu swap remain **DIAGNOSTIC** until paired refinement / sensitivity checks
 
 ## Quick install
 
-Clone into your project's skill directory, keeping `SKILL.md`, `references/`, `scripts/`, and `examples/` together:
+Install into your agent's skill directory via the `skills` CLI (keeps `SKILL.md`, `references/`, `scripts/`,
+and `examples/` together and pins the content hash in `skills-lock.json`):
 
 ```bash
-# OpenAI Codex (invoke with $femis)
-git clone https://github.com/test1card/femis-skill .agents/skills/femis
-
-# Claude Code (invoke with /femis; personal install: ~/.claude/skills/femis)
-git clone https://github.com/test1card/femis-skill .claude/skills/femis
+npx skills add test1card/femis-skill --skill femis
 ```
 
-For reproducible runs, record the exact commit SHA (`git -C <skill-dir> rev-parse HEAD`) and pin it with
-`git -C <skill-dir> checkout <sha>`.
+Or download a tagged release archive from **GitHub Releases** and unpack it into `.agents/skills/femis`
+(OpenAI Codex, invoke with `$femis`) or `.claude/skills/femis` (Claude Code, invoke with `/femis`; personal
+install: `~/.claude/skills/femis`). For reproducible runs, pin a release tag or commit SHA and record it in
+your run note.
 
 **Other agents (opencode, Gemini CLI, Cursor, Kimi, GLM/Z.ai, custom harnesses):** `femis` is plain Markdown
 plus zero-dependency Python 3.10+ stdlib calculators (only the optional `scripts/live_eval.py` Anthropic
@@ -111,14 +110,14 @@ Expected result: the agent invokes `scripts/gci.py`, reports **WARN** (exit `3`)
 
 | Ecosystem | Public MCP servers & scriptable drivers | Typical capability scope |
 |---|---|---|
-| **Ansys** | Official Apache-2.0 MCPs: [`ansys/pymapdl-mcp`](https://github.com/ansys/pymapdl-mcp), [`ansys/pymechanical-mcp`](https://github.com/ansys/pymechanical-mcp), [`ansys/pyfluent-mcp`](https://github.com/ansys/pyfluent-mcp); PyMAPDL / PyMechanical / PyFluent / PyAEDT / PyDPF; batch (`ansys -b`, `fluent -g`) | Pre, solve & post (note PyMAPDL/PyMechanical MCPs can execute Python — sandbox at the host) |
-| **Siemens NX & Simcenter** | Community MCPs: [`DreamEnding/NX_MCP`](https://github.com/DreamEnding/NX_MCP), [`skyf0l/siemens-nx-mcp`](https://github.com/skyf0l/siemens-nx-mcp), [`RHerAle/starccm-mcp`](https://github.com/RHerAle/starccm-mcp), [`SometingGBBB/Simcenter-Amesim-MCP`](https://github.com/SometingGBBB/Simcenter-Amesim-MCP); Simcenter Nastran (`nastran`) & NXOpen journals | Varies by repo: NX MCPs target CAD/STEP; STAR-CCM+ / Amesim MCPs target their solvers; Simcenter 3D `.sim` often needs a GUI-seeded template |
-| **CAD & Open-Source CAE** | Community CAD MCPs: [`neka-nat/freecad-mcp`](https://github.com/neka-nat/freecad-mcp), [`sandraschi/freecad-mcp`](https://github.com/sandraschi/freecad-mcp); CLI/API stack: Gmsh, CalculiX, Elmer, OpenFOAM, FEniCSx, Code_Aster, ParaView (`pvbatch`) | FreeCAD MCP for STEP inspection & defeaturing; Linux-native batch meshing, solving & post |
+| **Ansys** | Official Apache-2.0 MCPs: `ansys/pymapdl-mcp`, `ansys/pymechanical-mcp`, `ansys/pyfluent-mcp`; PyMAPDL / PyMechanical / PyFluent / PyAEDT / PyDPF; batch (`ansys -b`, `fluent -g`) | Pre, solve & post (note PyMAPDL/PyMechanical MCPs can execute Python — sandbox at the host) |
+| **Siemens NX & Simcenter** | Community MCPs: `DreamEnding/NX_MCP`, `skyf0l/siemens-nx-mcp`, `RHerAle/starccm-mcp`, `SometingGBBB/Simcenter-Amesim-MCP`; Simcenter Nastran (`nastran`) & NXOpen journals | Varies by repo: NX MCPs target CAD/STEP; STAR-CCM+ / Amesim MCPs target their solvers; Simcenter 3D `.sim` often needs a GUI-seeded template |
+| **CAD & Open-Source CAE** | Community CAD MCPs: `neka-nat/freecad-mcp`, `sandraschi/freecad-mcp`; CLI/API stack: Gmsh, CalculiX, Elmer, OpenFOAM, FEniCSx, Code_Aster, ParaView (`pvbatch`) | FreeCAD MCP for STEP inspection & defeaturing; Linux-native batch meshing, solving & post |
 | **Other commercial solvers** | Abaqus (`abaqus cae noGUI=` / `odbAccess`), COMSOL (`comsol batch` / JPype), Thermal Desktop (`OpenTD`), LS-DYNA, MSC Nastran | Pre, solve & post via native CLI/API |
 
 *Listing third-party MCP repositories is interoperability guidance, not an end-to-end certification or
 security endorsement. For academic PDE stacks (`FEniCSx`, `deal.II`, `NGSolve`, `4C`, `FEBio`, `Kratos`,
-`DUNE-fem`, `scikit-fem`, `SPARTA`), note [`open-PASO/openPASO`](https://github.com/open-PASO/openPASO)
+`DUNE-fem`, `scikit-fem`, `SPARTA`), note `open-PASO/openPASO`
 bundles its own MCP server and verification layer.*
 
 ---
@@ -145,9 +144,9 @@ Only a corroborated **PASS** exits `0` (`INCONCLUSIVE` = `1`, `REJECT`/`FAIL` = 
 |---|---|
 | [`SKILL.md`](SKILL.md) | Lean playbook router: 3 entry situations, pre-solve material/BC/defeature table, run-note template, 5 checks before relying on a result, visual checkpoints, failure triage. |
 | `references/` ([`references_index.json`](references_index.json)) | **30** domain & solver field-note files loaded on demand (structural/nonlinear, thermal/cryo/radiation, CFD, EM, acoustics/NVH, fracture, fatigue, composites, plasticity, buckling, explicit/crash, coupled processes, topology opt, calibration, ROM/surrogates, V&V/UQ, solver landscape, live/MCP sessions) + generated [`references/provenance-coverage.md`](references/provenance-coverage.md). |
-| `scripts/` | **6** stdlib engineering calculators (`gci.py`, `yplus.py`, `units_check.py` with 3D force-balance & table-range checks, `rainflow.py`, `mac.py`, `hourglass_check.py`), `scripts/run_manifest_template.json`, provenance & eval helpers — covered by **86** calculator test functions in `tests/test_scripts.py` (CI on Python 3.10–3.13). |
+| `scripts/` | **7** stdlib engineering tools (`gci.py`, `yplus.py`, `units_check.py` with 3D force-balance, table-range, thermal-bounds, load-parity & CAD-mesh parity checks, `extract_solver.py` artifact-first CalculiX/MAPDL extractor, `rainflow.py`, `mac.py`, `hourglass_check.py`), `scripts/run_manifest_template.json`, provenance & eval helpers — covered by **95** test functions in `tests/test_scripts.py` (CI on Python 3.10–3.13). |
 | [`examples/`](examples/) | Runnable calculator examples (`gci-known-values`, `units-density-corruption`), a text refusal template (`single-mesh-claim-refusal`), and an end-to-end 3D thermal-radiation visual V&V walkthrough (`open-cryostat-thermal-vv`). |
-| [`evals/`](evals/) | **31** frozen offline decision/routing cases (`evals/prompts.json`, including 4 paired `accept`/`withhold` A/B controls and an identical-data comparison-vs-absolute pair), neutral JSON scorer (`scripts/run_skill_evals.py`), and opt-in paired runner (`scripts/live_eval.py`). |
+| [`evals/`](evals/) | **40** frozen offline decision/routing cases (`evals/prompts.json`, including 8 paired `accept`/`withhold` A/B controls and an identical-data comparison-vs-absolute pair), neutral JSON scorer (`scripts/run_skill_evals.py`), and opt-in paired runner (`scripts/live_eval.py`). |
 | Manifests | `skills_index.json`, `references_index.json`, `agents/openai.yaml`, `.claude-plugin/plugin.json`. |
 
 - **Scope:** static, modal, buckling, nonlinear, contact, thermal/cryogenic/vacuum, CFD/CHT, EM, vibro-acoustics/NVH,
@@ -160,12 +159,13 @@ Only a corroborated **PASS** exits `0` (`INCONCLUSIVE` = `1`, `REJECT`/`FAIL` = 
 
 | Layer | Current status |
 |---|---|
-| Calculators & examples | Automated CI tests (`86` calculator test functions + example/metadata/eval tests) on Python 3.10–3.13. |
+| Calculators & examples | Automated CI tests (`95` tool test functions + example/metadata/eval tests) on Python 3.10–3.13. |
 | Router claims | Selected claims mapped in [`references/claims-validation.md`](references/claims-validation.md): 39 `SOURCE-BACKED` and 14 `QUALIFIED` (not an independent audit certificate). |
-| Reference provenance | Partial confidence tagging (`[AUTHOR-VERIFIED]`, `[DOCS-ONLY]`, `[VERIFIED-web]`, `[NEEDS-HW-TEST]`); **11/30** guidance files tagged (`17` `[AUTHOR-VERIFIED]` notes, [`references/provenance-coverage.md`](references/provenance-coverage.md)). Smoke-test untagged automation recipes on your own install first. |
+| Reference provenance | Partial confidence tagging (`[AUTHOR-VERIFIED]`, `[DOCS-ONLY]`, `[VERIFIED-web]`, `[NEEDS-HW-TEST]`); **14/30** guidance files tagged (`32` `[AUTHOR-VERIFIED]` notes, [`references/provenance-coverage.md`](references/provenance-coverage.md)). Smoke-test untagged automation recipes on your own install first. |
 | Measured agent uplift | Not yet proven end-to-end on a 3D multi-solver benchmark; [`evals/RESULTS.md`](evals/RESULTS.md) records historical text trials and a frozen offline rubric. |
 
-Full boundaries and open gaps are documented in [`EVIDENCE.md`](EVIDENCE.md).
+Full boundaries and open gaps are documented in [`EVIDENCE.md`](EVIDENCE.md). See [`SECURITY.md`](SECURITY.md)
+for the auditability profile (plain Markdown, zero install hooks, zero bundled binaries, stdlib-only calculators).
 
 ---
 

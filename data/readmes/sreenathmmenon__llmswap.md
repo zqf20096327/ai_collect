@@ -1,385 +1,255 @@
-# LLMSwap — One interface for every LLM. One Best Answer.
+# LLMSwap
 
-[![PyPI version](https://badge.fury.io/py/llmswap.svg)](https://pypi.org/project/llmswap/)
+[![PyPI version](https://img.shields.io/pypi/v/llmswap)](https://pypi.org/project/llmswap/)
 [![PyPI downloads](https://static.pepy.tech/badge/llmswap)](https://pepy.tech/projects/llmswap)
-[![CI](https://github.com/sreenathmmenon/llmswap/actions/workflows/comprehensive-ci.yml/badge.svg)](https://github.com/sreenathmmenon/llmswap/actions/workflows/comprehensive-ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](https://github.com/sreenathmmenon/llmswap/blob/main/LICENSE)
+[![Python 3.11+](https://img.shields.io/pypi/pyversions/llmswap)](https://pypi.org/project/llmswap/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/sreenathmmenon/llmswap/blob/main/LICENSE)
+[![CI](https://github.com/sreenathmmenon/llmswap/actions/workflows/ci.yml/badge.svg)](https://github.com/sreenathmmenon/llmswap/actions/workflows/ci.yml)
 
-Ask one model, compare many, or synthesize one cross-checked answer. LLMSwap is
-an open-source Python SDK, CLI, and local Arena for working directly with 10 LLM
-providers through one interface.
+**One lightweight Python SDK and CLI to call, swap, compare, and secure 15+ LLM providers and MCP tools in-process, with zero proxy required.**
 
-Bring your own provider keys, keep control of routing, and switch models without
-rewriting the surrounding application or workflow. Use LLMSwap for applications,
-analysis, operations, research, automation, learning, and everyday decisions.
+A lightweight, in-process alternative to heavy wrapper frameworks and external LLM proxy gateways. Build, route, stream, compare, evaluate, and secure production LLM apps and AI agents across **OpenAI (GPT-6 / GPT-5)**, **Anthropic (Claude 5)**, **Google Gemini (3.8 / 4)**, **xAI (Grok 4.7)**, **Groq**, **Cohere**, **Perplexity**, **Ollama (local LLMs)**, **IBM watsonx**, **Sarvam**, **DeepSeek**, **OpenRouter**, **Mistral**, **Together**, **Fireworks**, and custom OpenAI-compatible servers (**vLLM**, **LiteLLM Proxy**) through one unified sync and async Python SDK and CLI.
 
-- **Ask** any supported provider through the same Python API or CLI.
-- **Compare** multiple models side by side in the local Arena.
-- **Create a Best Answer** from independent drafts, with agreement,
-  disagreements, and cautions kept visible.
-- **Connect tools and data** through function calling and local stdio MCP.
-- **Operate with visibility** through provider diagnostics, token usage,
-  latency, optional caching, fallback, and cost estimates.
+Get automatic provider fallback, zero-release model aliases (`@flagship`, `@fast`, `@reasoning`), native Pydantic structured outputs, tool calling, portable `reasoning_effort`, multi-model **Best Answer** (LLM-as-a-Judge consensus), a local **Arena UI** (`llmswap web`), eval-verified **shadow model swaps** (`llmswap shadow`), OpenTelemetry GenAI spans, an outbound secret/PII **DLP firewall**, and **OS-sandboxed fail-closed MCP tool authorization** without deploying a proxy server.
 
-**Providers:** OpenAI, Anthropic, Gemini, Cohere, Perplexity, IBM watsonx, Groq,
-Ollama, xAI, and Sarvam.
+100% open-source (MIT) and BYOK. Only 5 core dependencies. Zero background telemetry, zero third-party relay, zero vendor lock-in. SLSA Build Level 3 provenance and CycloneDX SBOM on every release.
 
-## New in 5.7.0
+## How LLMSwap Compares
 
-### Best Answer
+| Capability | LLMSwap | Raw Vendor SDKs | LiteLLM | Hosted Gateways |
+| - | - | - | - | - |
+| Footprint & setup | 5 core deps, in-process, zero proxy, BYOK | Install and maintain every vendor SDK separately | Heavy monolithic package or separate proxy server | External proxy / SaaS network hop |
+| Multi-provider swap, fallback & compare | 15+ providers, auto-fallback, `@flagship`/`@fast` aliases, `llmswap best`, local Arena | Manual rewrites per vendor | Broad provider routing (no built-in Best Answer or local Arena) | Proxy-level routing |
+| Structured outputs, streaming & reasoning | Native Pydantic JSON Schema, portable `reasoning_effort`, streaming, prompt caching, Day-0 `provider_options` | Vendor-specific params per SDK | Unified params (varies by provider) | Pass-through or gateway transforms |
+| In-process DLP & SSRF security | Mandatory outbound secret/PII `DataPolicy` firewall, immutable env floor, DNS-pinned SSRF/IMDS guard | None built in | Guardrails via proxy or enterprise add-ons | Enforced at external proxy hop |
+| MCP authorization, evals & telemetry | 3-line `guard_mcp_session()`, Seatbelt/Bubblewrap OS sandbox, `llmswap shadow` parity evals, OpenTelemetry GenAI spans | None built in | Proxy MCP gateway (no in-process OS stdio sandbox) | Gateway-side only |
 
-Best Answer generates two to five independent responses and asks a judge model
-to synthesize one result. It returns the answer plus agreement level,
-agreements, disagreements, cautions, normalized token usage, latency, judge
-identity, and optional candidate details.
+## Lean Installation
+
+Core installation pulls only 5 runtime dependencies (`httpx`, `pydantic`, `PyYAML`, `python-dotenv`, `jsonschema`):
 
 ```bash
-llmswap --provider openai best \
-  "Which rollout plan has the lowest operational risk?"
+pip install llmswap
 ```
 
-The privacy-aware default keeps candidates and judge on the same provider and
-model. Cross-provider synthesis is blocked until it is explicitly enabled.
-Agreement is a cross-check signal, not a guarantee of factual truth.
-
-### Installation diagnostics
-
-`llmswap doctor` checks the active Python and CLI, `.env` discovery, provider
-credentials and SDKs, configured models, and MCP prerequisites. It reports
-whether a secret is configured without printing the secret value.
+Install optional vendor SDKs or integrations only when needed:
 
 ```bash
-llmswap doctor
-llmswap doctor --provider openai --live
-llmswap doctor --format json
+pip install "llmswap[openai]"
+pip install "llmswap[anthropic]"
+pip install "llmswap[gemini]"
+pip install "llmswap[groq]"
+pip install "llmswap[cohere]"
+pip install "llmswap[watsonx]"
+pip install "llmswap[mcp]"        # Official MCP Python SDK (Streamable HTTP + ClientSession)
+pip install "llmswap[otel]"       # OpenTelemetry GenAI semantic spans
+pip install "llmswap[keyring]"    # OS Keyring credential backend
+pip install "llmswap[web]"        # Optional local comparison Arena UI (never imported by core)
+pip install "llmswap[all]"        # Every optional provider and integration
 ```
 
-`--live` makes real provider calls and may incur provider usage.
+Requires Python 3.11 or newer.
 
-## Quick start
+## Quick Start
 
-Install LLMSwap:
+### 1. Swap Providers, Logical Aliases, and Portable Reasoning
 
-```bash
-# pip
-python -m pip install llmswap
-
-# or an isolated CLI installation with uv
-uv tool install llmswap
-
-# local browser Arena
-python -m pip install "llmswap[web]"
-```
-
-Set at least one provider key:
-
-```bash
-export OPENAI_API_KEY="your-key"
-# or ANTHROPIC_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, XAI_API_KEY,
-# COHERE_API_KEY, PERPLEXITY_API_KEY, SARVAM_API_KEY, or WATSONX_API_KEY
-```
-
-Then validate and ask:
-
-```bash
-llmswap doctor
-llmswap --provider openai ask "Explain this proposal in plain language"
-llmswap --provider openai chat
-```
-
-If keys are stored in `~/.env`, load them into the shell before ordinary CLI
-commands:
-
-```bash
-set -a
-source ~/.env
-set +a
-```
-
-Best Answer and `doctor` also discover `.env` in the current directory and
-`~/.env` without overriding already exported values.
-
-## Python SDK
-
-### One provider
+Use one interface across providers, swap with logical tier aliases (`@flagship`, `@balanced`, `@fast`, `@reasoning`) or env overrides (`LLMSWAP_OPENAI_MODEL`, `LLMSWAP_MODEL`, `LLMSWAP_REASONING_EFFORT`), and pass portable `reasoning_effort` (`none`, `minimal`, `low`, `medium`, `high`, `max`) plus day-0 `provider_options`:
 
 ```python
 from llmswap import LLMClient
 
-client = LLMClient(provider="openai", model="gpt-5.6")
-response = client.query("Summarize the trade-offs in this decision")
-
-print(response.content)
-print(response.provider, response.model, response.usage)
+client = LLMClient(provider="openai", model="@flagship")
+res = client.query("Explain CAP theorem in 3 bullets.", reasoning_effort="medium")
+client.set_provider("anthropic", model="@fast")
+res2 = client.query("Summarize the trade-off in one sentence.")
 ```
 
-Omit `provider` to auto-detect the first configured provider:
+Full async parity is included via `AsyncLLMClient` and `AsyncLLMSwap`.
+
+### 2. Pydantic Structured Outputs + Outbound DLP Firewall
+
+Enforce native provider JSON Schema validation (with automatic prompt-and-retry fallback) while blocking or redacting secrets and PII before any bytes leave your process:
 
 ```python
-client = LLMClient()
+from pydantic import BaseModel, Field
+from llmswap import LLMSwap
+
+class IncidentSummary(BaseModel):
+    severity: str = Field(pattern="^(sev1|sev2|sev3)$")
+    affected_services: int = Field(ge=0)
+    summary: str
+
+with LLMSwap(profile="balanced", data_policy="redact", reuse_clients=True) as swap:
+    result = swap.run(
+        "Checkout latency spiked for 3 services; contact alice@example.com",
+        output_type=IncidentSummary,
+    )
+    report: IncidentSummary = result.data
+    print(report.severity, result.provider, result.policy["action"])
 ```
 
-Pass an explicit model ID to use a model that is not in LLMSwap's curated
-catalog. LLMSwap forwards it to the provider; the provider still determines
-availability, account access, regional access, and validity.
+### 3. Compare Models: Best Answer, Local Arena, and Shadow Evals
 
-### Best Answer
-
-```python
-from llmswap import LLMClient
-
-client = LLMClient(provider="openai", model="gpt-5.6")
-result = client.best_answer(
-    "Which option is most robust, and what could make it fail?"
-)
-
-print(result.best_answer)
-print(result.agreement_level)
-print(result.disagreements)
-print(result.cautions)
-print(result.total_usage)
-```
-
-Choose distinct providers with explicit consent:
-
-```python
-result = client.best_answer(
-    "Compare these two proposals",
-    models=["openai:gpt-5.6", "sarvam:sarvam-105b"],
-    judge="openai:gpt-5.6",
-    allow_cross_provider_sharing=True,
-)
-```
-
-Cross-provider mode sends candidate response text to the selected judge
-provider. LLMSwap anonymizes candidate labels and treats candidate text as
-untrusted data, but it does not automatically redact sensitive content. See
-[Security](https://github.com/sreenathmmenon/llmswap/blob/main/SECURITY.md).
-
-### Tool calling
-
-Define a tool once and offer it to supported providers:
-
-```python
-from llmswap import LLMClient, Tool
-
-weather = Tool(
-    name="get_weather",
-    description="Get current weather for a city",
-    parameters={"city": {"type": "string"}},
-    required=["city"],
-)
-
-client = LLMClient(provider="anthropic")
-response = client.chat("What is the weather in Tokyo?", tools=[weather])
-```
-
-Tool schemas are supported by Anthropic, OpenAI, Gemini, Groq, and xAI. Your
-application remains responsible for implementing tools, validating arguments,
-executing them, and returning results.
-
-### Async client
-
-```python
-import asyncio
-from llmswap import AsyncLLMClient
-
-
-async def main():
-    client = AsyncLLMClient(provider="gemini")
-    response = await client.query("Give me three ways to reduce queue latency")
-    print(response.content)
-
-
-asyncio.run(main())
-```
-
-## CLI
+Synthesize cross-checked answers across multiple models, compare them interactively in a local-only browser Arena, or prove parity on your own JSONL dataset before swapping production models:
 
 ```bash
-# Ask and chat
-llmswap --provider anthropic ask "Explain this document"
-llmswap --provider anthropic chat
+# Multi-model cross-checked synthesis with agreement, disagreements, and cautions
+llmswap best "Compare Postgres vs DynamoDB for multi-tenant SaaS"
 
-# Cross-checked result
-llmswap --provider openai best "Assess this migration plan"
-llmswap --provider openai best "Assess this migration plan" --format json
-
-# Inspect and verify providers
-llmswap providers
-llmswap providers --provider openai --verify
-llmswap doctor
-
-# Focused workflows
-llmswap review app.py --focus security
-llmswap debug --error "IndexError: list index out of range"
-llmswap generate "Python function that validates a CSV header" --language python
-
-# Usage and cost-estimate views
-llmswap usage --days 7
-llmswap compare --input-tokens 1000 --output-tokens 300
-llmswap costs
-```
-
-Run `llmswap --help` or `llmswap <command> --help` for every option.
-
-## Arena
-
-The Arena runs locally and compares selected provider models in a browser:
-
-```bash
-python -m pip install "llmswap[web]"
+# Launch the optional loopback-only comparison UI (requires pip install "llmswap[web]")
 llmswap web
+
+# Prove schema and semantic parity before migrating to a faster or local model
+llmswap shadow \
+  --baseline openai:gpt-6-sol \
+  --candidate ollama:qwen3.5:9b \
+  --dataset evals/triage_samples.jsonl \
+  --min-parity 0.90 \
+  --format json
 ```
 
-It shows ranked responses, latency, and token usage. After a comparison, choose
-**Create Best Answer** to synthesize the responses already on screen. Because
-the candidates are reused, this action adds only the judge request.
+### 4. Zero-Trust MCP in 3 Lines + OS-Sandboxed Stdio
 
-![LLMSwap Arena results](https://raw.githubusercontent.com/sreenathmmenon/llmswap/main/assets/llmswap-arena-results.png)
-
-## Best Answer request and privacy model
-
-```text
-Prompt ─┬─> Candidate A ─┐
-        ├─> Candidate B ─┼─> Judge ─> Best Answer
-        └─> Candidate C ─┘           + agreement
-                                      + disagreements
-                                      + cautions
-```
-
-Candidates execute concurrently; judging starts after at least two candidates
-succeed. The default three candidates plus one judge means four provider
-requests. Provider billing and retention policies apply.
-
-Same-provider mode is the default. If a configuration would send candidate
-outputs to a different provider, use the explicit consent option:
-
-```bash
-llmswap --provider openai best "Review this decision" \
-  --models openai:gpt-5.6 sarvam:sarvam-105b \
-  --allow-cross-provider-sharing --show-candidates
-```
-
-## MCP
-
-LLMSwap can start a local stdio MCP server and let a selected LLM choose its
-tools through natural language:
-
-```bash
-llmswap mcp --command \
-  npx -y @modelcontextprotocol/server-filesystem "$HOME/Documents"
-```
-
-Inside the session:
-
-```text
-> tools
-> list files
-> read README.md
-> quit
-```
-
-Use a specific reasoning provider if needed:
-
-```bash
-llmswap mcp --provider openai --command \
-  npx -y @modelcontextprotocol/server-filesystem "$HOME/Documents"
-```
-
-The original `llmswap-mcp` executable remains available for compatibility.
-Local stdio is the verified transport. The `--url` path is legacy experimental
-support and does not implement modern MCP Streamable HTTP.
-
-MCP servers run with the permissions of your process. Only use trusted servers
-and grant the narrowest filesystem and network access possible.
-
-## Workspaces
-
-A workspace stores project context, learnings, and decisions under `.llmswap/`:
-
-```bash
-cd /path/to/project
-llmswap workspace init
-llmswap workspace info
-llmswap workspace journal
-llmswap workspace decisions
-```
-
-Review workspace files before sharing a project because they may contain
-sensitive context.
-
-## Provider and model support
-
-| Provider | Default model | Tool schemas | Setup |
-|---|---|:---:|---|
-| Anthropic | `claude-sonnet-5` | Yes | `ANTHROPIC_API_KEY` |
-| OpenAI | `gpt-5.6` | Yes | `OPENAI_API_KEY` |
-| Gemini | `gemini-3.6-flash` | Yes | `GEMINI_API_KEY` |
-| Cohere | `command-a-plus-05-2026` | No | `COHERE_API_KEY` |
-| Perplexity | `sonar-pro` | No | `PERPLEXITY_API_KEY` |
-| IBM watsonx | `ibm/granite-4-h-small` | No | `WATSONX_API_KEY` + project ID |
-| Groq | `openai/gpt-oss-120b` | Yes | `GROQ_API_KEY` |
-| Ollama | `qwen3.5:9b` | No | Local Ollama server + pulled model |
-| xAI | `grok-4.5` | Yes | `XAI_API_KEY` |
-| Sarvam | `sarvam-105b` | No | `SARVAM_API_KEY` |
-
-Defaults were audited on August 3, 2026. See [Provider and Model Support](https://github.com/sreenathmmenon/llmswap/blob/main/MODEL_SUPPORT.md)
-for the complete catalog, lifecycle migrations, and official provider sources.
-
-## Configuration
-
-```bash
-llmswap config show
-llmswap config set provider.default anthropic
-llmswap config set provider.models.openai gpt-5.6
-llmswap config validate
-```
-
-Useful SDK controls:
+Wrap any official MCP Python SDK (`mcp.ClientSession`), PydanticAI, or OpenAI Agents SDK session with deny-first canonical `server:tool` policy, SHA-256 definition/argument binding, replay protection, and outbound DLP:
 
 ```python
-client = LLMClient(
-    provider="openai",
-    fallback=True,
-    cache_enabled=False,       # opt in when responses are safe to retain
-    analytics_enabled=False,   # opt in to local usage tracking
-    workspace_enabled=False,   # disable project context discovery
+from llmswap import DataPolicy, RuleBasedExecutionPolicy, guard_mcp_session
+
+policy = RuleBasedExecutionPolicy(
+    allow=frozenset({"repo:read_file"}),
+    deny=frozenset({"repo:delete_file"}),
+)
+guarded = guard_mcp_session(
+    mcp_session,
+    server_name="repo",
+    policy=policy,
+    data_policy=DataPolicy("redact"),
+)
+tools = await guarded.list_tools()
+result = await guarded.call_tool("read_file", {"path": "README.md"})
+```
+
+Run local MCP stdio servers inside an OS sandbox (macOS Seatbelt `sandbox-exec` or Linux Bubblewrap `bwrap`) with ephemeral `0700` `HOME` isolation and default-deny networking:
+
+```python
+from llmswap.mcp import MCPClient, SandboxPolicy
+
+client = MCPClient()
+client.connect_stdio(
+    ["python3", "my_mcp_server.py"],
+    sandbox=SandboxPolicy(mode="auto", ephemeral_home=True, allow_network=False),
 )
 ```
 
-Fallback does not guarantee availability. Cost output is an estimate and actual
-provider billing may differ.
+### 5. Offline Zero-Trust Proof Demos (Zero API Keys Needed)
 
-## How LLMSwap fits
+Run both self-contained demos locally with no network calls or credentials:
 
-These products solve adjacent problems:
+```bash
+python3 examples/zero_trust_mcp_demo.py
+python3 examples/zero_proxy_dlp_routing_demo.py
+```
 
-| Product | Primary shape | A good fit when you need |
-|---|---|---|
-| **LLMSwap** | BYOK SDK, CLI, and local Arena | Direct multi-provider access, interactive comparison, and one cross-checked Best Answer |
-| [**LiteLLM**](https://docs.litellm.ai/) | OpenAI-compatible SDK and proxy | Broad gateway compatibility, routing, budgets, and spend tracking |
-| [**OpenRouter**](https://openrouter.ai/docs/guides/routing/provider-selection) | Hosted model and provider router | One hosted API that routes across model providers |
-| [**Portkey**](https://portkey.ai/docs/product/ai-gateway) | AI gateway and observability platform | Centralized routing, guardrails, retries, budgets, and operational controls |
-| [**Promptfoo**](https://www.promptfoo.dev/docs/intro/) | Evaluation and red-team framework | Repeatable prompt/model evaluation in local or CI workflows |
+## Real-World Use Cases & Runnable Examples
 
-LLMSwap is strongest when people want to keep their own provider accounts and
-move between asking, comparing, and synthesizing without deploying a gateway.
+Every example below is shipped in [`examples/`](https://github.com/sreenathmmenon/llmswap/tree/main/examples) and verified against LLMSwap v6:
 
-## Examples and documentation
+### Who Uses LLMSwap (And Why)
 
-- [Examples](https://github.com/sreenathmmenon/llmswap/tree/main/examples)
-- [5.7.0 release notes](https://github.com/sreenathmmenon/llmswap/blob/main/docs/releases/5.7.0.md)
-- [Provider and model support](https://github.com/sreenathmmenon/llmswap/blob/main/MODEL_SUPPORT.md)
-- [Security policy and data flow](https://github.com/sreenathmmenon/llmswap/blob/main/SECURITY.md)
-- [Changelog](https://github.com/sreenathmmenon/llmswap/blob/main/CHANGELOG.md)
-- [Issue tracker](https://github.com/sreenathmmenon/llmswap/issues)
+* **Everyday Users & Indie Builders (Multi-Model Decision Council):** Stop copy-pasting prompts across 4 browser tabs. Use `llmswap best` or the loopback-only local Arena (`llmswap web`) to compare OpenAI, Anthropic, Gemini, Sarvam, or Ollama side-by-side and get one cross-checked answer highlighting agreement, disagreements, and cautions.
+* **Students, Researchers & Hackathon Teams (Zero-Rewrite Prototyping):** Build on free local Ollama or `@fast` models at 2 AM, switch providers in one line when API credits run out, and extract structured study briefs, paper summaries, or hackathon demos as typed Pydantic models with zero vendor lock-in.
+* **Backend & AI Engineers (Production Apps + Cost Migration):** Ship unified sync/async SDK calls, streaming, automatic provider fallback, portable `reasoning_effort`, and OpenTelemetry GenAI spans, then use `llmswap shadow` on real samples to prove a 5x cheaper or local model matches flagship quality before swapping production traffic.
+* **Companies & Security Teams (Zero-Proxy Compliant AI Agents):** Pass security review without deploying or maintaining an external gateway proxy cluster. Enforce outbound secret/PII DLP (`LLMSWAP_MIN_DATA_POLICY`), route regulated data to local Ollama (`profile="private"`), wrap MCP agents in 3 lines (`guard_mcp_session()`), run local MCP servers inside OS sandboxes (Seatbelt/Bubblewrap), and record secret-free `0600` JSONL audit trails.
 
-## Contributing
+### Examples: Simple to Complex
 
-Issues and pull requests are welcome. Please include a focused reproduction and
-tests for behavior changes. Never include real provider keys or sensitive prompt
-data in reports or fixtures.
+| Level | Persona / Story | Example | What It Demonstrates |
+| - | - | - | - |
+| Simple | Developer / User | [v6_simple_swap_and_reasoning.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/v6_simple_swap_and_reasoning.py) | 10-line multi-provider swap (`@fast`), portable `reasoning_effort`, normalized token usage |
+| Simple | Student / Hackathon | [v6_student_research_assistant.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/v6_student_research_assistant.py) | Zero-rewrite lecture/paper analyzer returning typed Pydantic `StudyBrief` + quiz |
+| Simple-Int | Developer / Startup | [v6_pydantic_dlp_extraction.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/v6_pydantic_dlp_extraction.py) | Native Pydantic `BaseModel` support triage with automatic outbound PII redaction |
+| Intermediate | User / Architect | [v6_multi_model_best_answer.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/v6_multi_model_best_answer.py) | Parallel multi-provider consensus + anonymized judge (`synthesize_best_answer`) |
+| Intermediate | Backend Engineer | [v6_async_streaming_and_otel.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/v6_async_streaming_and_otel.py) | `AsyncLLMClient` streaming, pooled `AsyncLLMSwap`, OpenTelemetry `genai_span`, `0600` `AuditLogger` |
+| Complex | AI Platform Team | [v6_shadow_eval_migration.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/v6_shadow_eval_migration.py) | Automated baseline vs candidate shadow replay gating model swaps on schema and parity |
+| Complex | Enterprise Security | [v6_agentic_sandboxed_mcp_pipeline.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/v6_agentic_sandboxed_mcp_pipeline.py) | Live OS-sandboxed MCP stdio + `guard_mcp_session()` + DLP + nonce-tagged XML framing + audit log (`--offline` supported) |
+| Offline Proof | Security Review | [zero_trust_mcp_demo.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/zero_trust_mcp_demo.py), [zero_proxy_dlp_routing_demo.py](https://github.com/sreenathmmenon/llmswap/blob/main/examples/zero_proxy_dlp_routing_demo.py) | Self-contained zero-API-key security proofs for prompt-injection defense, DLP, and local routing |
 
-LLMSwap is released under the [MIT License](https://github.com/sreenathmmenon/llmswap/blob/main/LICENSE).
+## Supported Providers (15+ Built In)
+
+### Native Providers (10)
+
+| Provider | Default Model | Auth Environment Variable | Install / Transport |
+| - | - | - | - |
+| `openai` | `gpt-6-sol` | `OPENAI_API_KEY` | `llmswap[openai]` (tools, reasoning, structured) |
+| `anthropic` | `claude-sonnet-5-6` | `ANTHROPIC_API_KEY` | `llmswap[anthropic]` (tools, adaptive thinking, structured) |
+| `gemini` | `gemini-3.8-flash` | `GOOGLE_API_KEY` or `GEMINI_API_KEY` | `llmswap[gemini]` (tools, thinking config, structured) |
+| `xai` | `grok-4.7` | `XAI_API_KEY` | Built-in `httpx` (tools, reasoning, structured) |
+| `groq` | `openai/gpt-oss-120b` | `GROQ_API_KEY` | `llmswap[groq]` (tools, reasoning, structured) |
+| `cohere` | `command-a-plus-05-2026` | `COHERE_API_KEY` | `llmswap[cohere]` (reasoning, structured) |
+| `perplexity` | `sonar-pro` | `PERPLEXITY_API_KEY` | Built-in `httpx` (reasoning, citations) |
+| `ollama` | `qwen3.5:9b` | None (local loopback) | Built-in `httpx` (local privacy, `think`, structured) |
+| `watsonx` | `ibm/granite-4-h-small` | `WATSONX_API_KEY` + `WATSONX_PROJECT_ID` | `llmswap[watsonx]` |
+| `sarvam` | `sarvam-105b` | `SARVAM_API_KEY` | Built-in `httpx` (reasoning, structured) |
+
+### Built-In OpenAI-Compatible Presets (5) & Custom Endpoints
+
+Use built-in immutable presets (`get_openai_compatible_preset`) over LLMSwap's hardened `httpx` transport with zero extra vendor SDKs:
+
+| Preset | Endpoint | Models Discovery |
+| - | - | - |
+| `deepseek` | `https://api.deepseek.com` | `/v1/models` |
+| `openrouter` | `https://openrouter.ai` | `/api/v1/models` |
+| `mistral` | `https://api.mistral.ai` | `/v1/models` |
+| `together` | `https://api.together.xyz` | `/v1/models` |
+| `fireworks` | `https://api.fireworks.ai` | `/inference/v1/models` |
+
+Connect any self-hosted or third-party OpenAI-compatible server (such as vLLM or LiteLLM Proxy) using `custom_openai_compatible_preset(...)`.
+
+### Zero-Release Model Lifecycle
+
+Keep models fresh without waiting for package upgrades:
+* Override models or reasoning effort at runtime via `LLMSWAP_<PROVIDER>_MODEL`, `LLMSWAP_MODEL`, `LLMSWAP_REASONING_EFFORT`, or logical aliases (`@flagship`, `@balanced`, `@fast`, `@reasoning`).
+* Run opt-in `llmswap models sync` (or `llmswap models sync --remote` for HTTPS catalogs such as `models.dev`) to refresh `~/.llmswap/catalog_cache.json`.
+* Run `llmswap models check` or `llmswap doctor` to catch deprecated or retiring models with exact replacements.
+
+## In-Process Security & Observability
+
+LLMSwap treats security as a built-in default rather than a separate proxy deployment:
+
+* **Outbound DLP Firewall (`DataPolicy`):** Blocks or redacts API keys, cloud/VCS/payment tokens, JWTs, private keys, and PII across prompts, messages, schemas, and MCP arguments, with an immutable `LLMSWAP_MIN_DATA_POLICY` environment floor.
+* **Zero-Trust MCP v2:** Canonical `server:tool` deny-first policies, SHA-256 definition and argument binding, atomic consume-before-dispatch replay protection, nonce-tagged XML framing for tool outputs, OS-sandboxed stdio (`SandboxPolicy`), and SSRF-protected Streamable HTTP (`connect_streamable_http`).
+* **Hardened Transport & Storage:** DNS-pinned `httpx` transport blocking cloud metadata and unsafe IPv4/IPv6 destinations, loopback-only Arena bootstrap auth, OpenTelemetry GenAI semantic spans (`llmswap[otel]`), and secret-free `0600` JSONL audit logs (`AuditLogger`).
+
+For full threat-model specifications, blocked CIDR ranges, private file-handling guarantees, JSON Schema validation bounds, and vulnerability reporting, see [SECURITY.md](https://github.com/sreenathmmenon/llmswap/blob/main/SECURITY.md).
+
+## CLI Commands
+
+| Command | Purpose |
+| - | - |
+| `llmswap run` | Policy-routed, DLP-protected single run with optional JSON Schema |
+| `llmswap ask` | Direct DLP-protected question |
+| `llmswap chat` | Interactive provider-native chat with DLP enforcement |
+| `llmswap best` | Cross-checked multi-model answer synthesis |
+| `llmswap web` | Launch optional loopback-only local Arena UI (`llmswap[web]`) |
+| `llmswap shadow` (`verify`) | Replay dataset on baseline vs candidate model to prove swap parity |
+| `llmswap mcp` | Natural-language MCP client guarded by `ExecutionGuard` and `DataPolicy` |
+| `llmswap providers` | Secret-free provider readiness and verification |
+| `llmswap models` | List known models, opt-in live discovery (`sync`), and deprecation audit (`check`) |
+| `llmswap doctor` | Installation, environment, deprecation, and configuration diagnostics |
+| `llmswap config` | Manage `~/.llmswap/config.yaml` with full-tree secret rejection |
+
+## Claim Ledger (Verified by Executable Tests)
+
+Every security and runtime capability listed in this README is backed by automated tests in `tests/`:
+
+* Outbound `DataPolicy`, AST-aware structured redaction, and immutable `LLMSWAP_MIN_DATA_POLICY` floor: `tests/test_zero_trust_security_lockdown.py`
+* Unified IPv6, 6to4, NAT64, and cloud IMDS SSRF protection across transport and MCP: `tests/test_zero_trust_security_lockdown.py`, `tests/provider_platform/test_transport_security.py`
+* Live OS Seatbelt sandbox containment, Bubblewrap builder, 3-line `guard_mcp_session()`, and Streamable HTTP SSRF blocking: `tests/test_stage5_zero_trust_mcp_v2.py`
+* Hardened provider transport, provider bug fixes, Pydantic `BaseModel` structured outputs, client pooling, OpenTelemetry GenAI spans, and private `0600` JSONL audit logs: `tests/test_stage4_platform_and_sdk.py`
+* Zero-release model catalog, env overrides, `@flagship`/`@fast` aliases, portable `reasoning_effort`, native JSON schema enforcement + fallback, `reasoning_content` extraction, core/web decoupling, and opt-in `llmswap models sync`/`check`: `tests/test_future_proof_catalog_and_capabilities.py`
+* Eval-verified model swapping (`run_shadow_eval` and `llmswap shadow`/`verify`) and runnable proof demos: `tests/test_stage6_eval_and_claims.py`
+
+## License
+
+MIT License. See [LICENSE](https://github.com/sreenathmmenon/llmswap/blob/main/LICENSE).

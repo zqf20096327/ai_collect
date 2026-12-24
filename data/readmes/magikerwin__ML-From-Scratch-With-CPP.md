@@ -1,0 +1,152 @@
+# Machine Learning From Scratch with C++
+
+[![CI](https://github.com/magikerwin/ML-From-Scratch-With-CPP/actions/workflows/ci.yml/badge.svg)](https://github.com/magikerwin/ML-From-Scratch-With-CPP/actions/workflows/ci.yml)
+
+Header-only C++17 implementations of classic machine learning and deep learning algorithms with **zero third-party dependencies**—built as a clear, self-contained reference for C++ engineers and learners.
+
+## Highlights
+
+- **Zero external dependencies:** Pure standard library C++17 (`namespace ml`), no Eigen/OpenCV/Python required to build or test.
+- **Reusable core & consistent API:** Shared `include/ml/` utilities with separate `(X, y)` inputs and `fit` / `predict` methods.
+- **Memory-safe & warning-free:** Verified on **GCC** and **Clang** with `-Wall -Wextra -Wpedantic -Werror` and **ASan/UBSan**.
+- **Tested math & behavior:** 16 CTest suites covering exact solutions, non-linear XOR, monotonic WCSS, finite-difference CNN gradients, and held-out benchmark evaluation.
+
+## Algorithms
+
+| Algorithm | Category | Header | Key Features |
+| :--- | :--- | :--- | :--- |
+| [Simple Linear Regression](./SimpleLinearReg) | Regression | `simple_linear_regression.hpp` | Closed-form OLS (`β₁`, `β₀`), RMSE helper, zero-variance guard |
+| [Multivariate Linear Regression](./MultiVarLinearRegWithSGD) | Regression | `multivar_linear_regression.hpp` | Shuffled SGD, pluggable `ml::Optimizer` support |
+| [Logistic Regression](./LogisticRegWithSGD) | Classification | `logistic_regression.hpp` | Numerically stable sigmoid, binary cross-entropy, `predict_proba` |
+| [Perceptron](./Perceptron) | Classification | `perceptron.hpp` | Rosenblatt update rule on misclassified samples, early stopping |
+| [k-NN](./k-nn) | Classification / Regression | `knn.hpp` | `O(N)` `std::nth_element` selection, `KNNClassifier` & `KNNRegressor` |
+| [k-Means](./k-means) | Clustering | `kmeans.hpp` | k-means++ initialization, empty-cluster re-seeding, WCSS tracking, plots |
+| [CART Decision Trees](./RegressionTrees) | Classification / Regression | `decision_tree.hpp` | `O(F·N log N)` sorted-sweep splits, Gini & shifted SSE, feature subsampling |
+| [Random Forest](./RandomForest) | Ensemble | `random_forest.hpp` | Bootstrap bagging, random feature subsets, classifier & regressor |
+| [MLP with Backprop](./MLPWithBP) | Neural Network | `mlp.hpp` | Arbitrary depth, `Sigmoid`/`ReLU`/`Tanh`/`Softmax`/`Linear`, Xavier/He init |
+| [2D CNN](./CNN) | Deep Learning | `cnn.hpp` | `im2col` + GEMM `Conv2D`, `MaxPool2D`, `ReLU`, `Softmax` + Cross-Entropy |
+| [Optimizers](./Optimizer) | Optimization | `optimizer.hpp` | Scalar & vector/matrix `SGD`, `RMSProp`, `Adam`, `AdamW` |
+| [Collaborative Filtering](./CollaborativeFiltering) | Recommender | `collaborative_filtering.hpp` | Biased matrix factorization, L2-regularized SGD, `recommend_top_k` |
+
+## Shared Core Library (`include/ml/`)
+
+| Header | Contents |
+| :--- | :--- |
+| [`include/ml/matrix.hpp`](./include/ml/matrix.hpp) | Contiguous row-major `ml::Matrix` with cache-friendly `i-k-j` `matmul`, `matvec`, transpose, elementwise ops |
+| [`include/ml/optimizers.hpp`](./include/ml/optimizers.hpp) | Polymorphic `ml::Optimizer` base plus `SGD` (momentum + weight decay), `RMSProp`, `Adam`, and `AdamW` |
+| [`include/ml/preprocessing.hpp`](./include/ml/preprocessing.hpp) | Deterministic `ml::train_test_split` and `ml::StandardScaler` (safe on zero-variance columns) |
+| [`include/ml/metrics.hpp`](./include/ml/metrics.hpp) | `mse`, `rmse`, `r2_score`, `accuracy`, `precision`, `recall`, and `f1_score` |
+| [`include/ml/csv.hpp`](./include/ml/csv.hpp) | `ml::load_csv` and `ml::load_numeric_csv` (CRLF-safe) |
+
+## Quick Start
+
+### Build & Run All Tests (CMake + CTest)
+
+```bash
+cmake -B build -DCMAKE_BUILD_TYPE=Release -DML_WERROR=ON -DML_ENABLE_SANITIZERS=ON
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
+
+### Run an Individual Demo (Makefile)
+
+```bash
+make -C k-means run
+make -C CNN run
+```
+
+### Minimal Library Example
+
+```cpp
+#include "RandomForest/random_forest.hpp"
+#include "ml/csv.hpp"
+#include "ml/metrics.hpp"
+#include "ml/preprocessing.hpp"
+
+#include <iostream>
+#include <vector>
+
+int main() {
+    const auto rows = ml::load_numeric_csv("data/blobs_3class.csv");
+    std::vector<std::vector<double>> X;
+    std::vector<double> y;
+    for (const auto& row : rows) {
+        X.emplace_back(row.begin(), row.end() - 1);
+        y.push_back(row.back());
+    }
+
+    const auto split = ml::train_test_split(X, y, 0.2, 42);
+    ml::StandardScaler scaler;
+    const auto X_train = scaler.fit_transform(split.X_train);
+    const auto X_test = scaler.transform(split.X_test);
+
+    ml::RandomForestClassifier rf(25, 6, 2, 0, 42);
+    rf.fit(X_train, split.y_train);
+    std::cout << "Accuracy: " << ml::metrics::accuracy(split.y_test, rf.predict(X_test)) << std::endl;
+}
+```
+
+## Visualizations
+
+All figures below are generated directly from the C++17 implementations via [`scripts/export_plot_data.cpp`](./scripts/export_plot_data.cpp) and Matplotlib:
+
+### Decision Boundaries (`moons.csv` & `blobs_3class.csv`)
+
+![Decision boundaries on moons.csv](./docs/images/moons_decision_boundaries.png)
+
+![3-class decision boundaries on blobs_3class.csv](./docs/images/blobs_decision_boundaries.png)
+
+### Optimizers (`SGD`, `SGD+Momentum`, `RMSProp`, `Adam`, `AdamW`)
+
+![Optimizer trajectories and loss curves](./docs/images/optimizer_curves.png)
+
+### Linear & Non-Linear Regression
+
+![Linear and non-linear regression comparisons](./docs/images/regression_fits.png)
+
+### 2D CNN Training Curves & Learned Filters
+
+![2D CNN training curves and learned 3x3 filters](./docs/images/cnn_training_and_filters.png)
+
+### Regenerate Plots
+
+```bash
+pip install -r scripts/requirements.txt
+python3 scripts/generate_plots.py
+```
+
+If `build/export_plot_data` is already built via CMake, `generate_plots.py` reuses it directly; otherwise it compiles `scripts/export_plot_data.cpp` with `g++ -std=c++17 -O2` into a temporary directory.
+
+## Repository Structure
+
+```text
+ML-From-Scratch-With-CPP/
+├── include/ml/              # Shared header-only core (Matrix, CSV, metrics, preprocessing, optimizers)
+├── data/                    # Benchmark CSV datasets (moons.csv, blobs_3class.csv, ratings.csv)
+├── docs/images/             # Generated visual plots embedded in READMEs
+├── scripts/                 # C++ plot data exporter & Matplotlib figure scripts
+├── tests/                   # 16 CTest suites (unit, convergence, gradient checks, held-out eval)
+├── SimpleLinearReg/         # Closed-form ordinary least squares
+├── MultiVarLinearRegWithSGD/# Multivariate linear regression with shuffled SGD / Optimizer
+├── LogisticRegWithSGD/      # Binary logistic regression with cross-entropy
+├── Perceptron/              # Rosenblatt linear classifier
+├── k-nn/                    # k-NN classifier & regressor
+├── k-means/                 # k-means++ clustering + sample plots & notebook
+├── RegressionTrees/         # CART classification & regression trees
+├── RandomForest/            # Bagged ensemble classifier & regressor
+├── MLPWithBP/               # Multi-layer perceptron with backpropagation
+├── CNN/                     # 2D CNN with im2col/col2im Conv2D & MaxPool2D
+├── Optimizer/               # SGD, RMSProp, Adam, AdamW demos
+├── CollaborativeFiltering/  # Matrix factorization recommender
+├── .github/workflows/ci.yml # GCC & Clang CI with -Werror and ASan/UBSan
+└── CMakeLists.txt           # Unified CMake + CTest build
+```
+
+## References
+
+- https://machinelearningmastery.com/machine-learning-algorithms-from-scratch/
+- https://github.com/eriklindernoren/ML-From-Scratch
+
+## License
+
+Released under the [MIT License](./LICENSE).

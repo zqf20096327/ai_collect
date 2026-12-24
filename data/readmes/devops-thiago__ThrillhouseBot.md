@@ -138,11 +138,15 @@ write access the bot answers it once per pull request per hour and ignores the
 repeats.
 
 **Directives.** `@thrillhousebot resolved` and `@thrillhousebot declined` are
-not slash commands. They have no `/` form and are applied by the next review,
-not straight away. The bot replies at once to say what that review will
-evaluate, and when the comment names no `path:line` it says that nothing will
-be cleared. A trailing question mark (`@thrillhousebot resolved?`) makes it a
-question, which changes nothing. `resolved` is not `/resolve`: `/resolve`
+not slash commands and have no `/` form. Posted on the PR conversation, they are
+applied by the next review, not straight away. The bot replies at once to say
+what that review will evaluate, and when the comment names no `path:line` it
+says that nothing will be cleared. Replied on a finding's own thread, `resolved`
+resolves the thread at once and needs no `path:line`, and `declined` is weighed
+by the next review as the maintainer's answer (see **Clearing a finding with no
+thread** and **Declining a finding with no thread** under Configuration). A
+trailing question mark (`@thrillhousebot resolved?`) makes it a question, which
+changes nothing. `resolved` is not `/resolve`: `/resolve`
 resolves review threads and closes no finding, so the next review still counts
 and checks each one.
 
@@ -509,15 +513,15 @@ does not do. This call gets the summary's sentences, walkthrough rows and
 diagram lines with the diff and the findings, and names the statements they
 contradict. A named sentence is cut, a named row shows "Not summarized", and a
 named diagram line drops the diagram. A "What this PR does" sentence is cut only
-on evidence from the diff, rather than a finding alone. If the check would
-remove every purpose sentence, all of them stay. On the head the previous round
-reviewed, that round's walkthrough rows go into the same call: a row the call
-names is not carried, and a removed row takes the previous round's row for its
-file only when the call read that row and did not name it, else the file shows
-"Not summarized". A removed sentence or diagram is not restored from the
-previous round. Each removal is logged at
-INFO with the statement and the evidence. Findings are never changed. It fails
-open: an error, a cut answer or the spend ceiling leaves the summary as written.
+on evidence from the diff, rather than a finding alone. If the check cuts them
+all, the section holds one sentence built from the changed files instead. On the
+head the previous round reviewed, that round's walkthrough rows go into the same
+call: a row the call names is not carried, and a removed row takes the previous
+round's row for its file only when the call read that row and did not name it,
+else the file shows "Not summarized". A removed sentence or diagram is not
+restored from the previous round. Each removal is logged at INFO with the
+statement and the evidence. Findings are never changed. It fails open: an error,
+a cut answer or the spend ceiling leaves the summary as written.
 
 With `REVIEW_RESPONSE_REPAIR_ENABLED` (on by default), an answer that is not
 valid review JSON gets one repair call before a full retry. It gets only the
@@ -1462,6 +1466,15 @@ keeps that finding open after a reply there. The review body's note on such a
 finding names this comment among the ways to settle it (see
 [Re-checking declines](#re-checking-declines)).
 
+`@thrillhousebot declined` replied on a finding's own thread does not settle the
+finding by itself. While the finding is open, the next review weighs the reply
+as the maintainer's answer, and the summary still counts a finding it keeps
+open. The bot answers with a fixed acknowledgement that says so and shows the
+form to post on the PR conversation, never with a generated answer. When the
+finding was raised again on a newer thread, the answer says to reply there,
+since the finding's status follows the replies on that thread. On a thread that
+is not one of the review's findings, it says there is nothing to decline.
+
 The word is `declined`, not `decline`. All the rules for `resolved` apply
 unchanged: plain-text directive, both locator and title, write access, quoted
 blocks dropped, `declined?` declines nothing, an ambiguous naming holds the
@@ -1579,21 +1592,4 @@ stored session and dashboard never hold the value, and logs carry only counts.
 Every verbatim copy of a matched value in the same review's model findings,
 status notes and summary is replaced with the redacted form. Those texts also
 have any secret-looking quoted literal redacted when its line assigns it to a
-credential-named key through the first `=` or `:` after the name, whatever sits
-between (`static API_TOKEN: Lazy<&str> = Lazy::new(|| "…")`), as long as the
-literal passes the same placeholder, identifier and entropy checks. A
-declaration with no `=` or `:` before the literal (Kotlin
-`val apiToken by lazy { "…" }`), a fragment or an altered copy is not covered.
-Treat a reported credential as leaked even after it is removed from the branch:
-it is still in the git history.
-
-**How scan findings join the review.** They are added after the verifier and
-severity calibration, so no model re-grades them, and they are never marked
-unverified. A model finding in the same file is dropped as a duplicate in these
-cases:
-
-- It is within three lines and reports the same defect: the same title by the
-  deduplicator's measure, or a title using two of the rule's words.
-- For a secret, it sits on the matched line and its title uses one of the
-  rule's words.
-- For a generic secret assigned to a distincti
+credential-named key through the first

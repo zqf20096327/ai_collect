@@ -13,11 +13,11 @@
 
 A collection of ComfyUI nodes for AI video production, post-processing, and performance optimization.
 
-## ComfyUI SOLRICKS App
+## ComfyUI App
 
 A standalone web interface for local ComfyUI, with workflow discovery, dynamic model and LoRA selection, and batch generation.
 
-![ComfyUI SOLRICKS App](comfyui-solricks-app/assets/comfyui-solricks-app.png)
+![ComfyUI App](comfyui-solricks-app/assets/comfyui-solricks-app.png)
 
 [Download application (ZIP)](https://huggingface.co/SOLRICKS/comfyui-solricks/resolve/main/comfyui-solricks-app/comfyui-solricks-app.zip?download=true) · [Setup](comfyui-solricks-app/)
 
@@ -147,7 +147,7 @@ https://github.com/user-attachments/assets/5852ae0f-64df-43cb-82b7-2277df85f563
 
 ---
 
-## Video Text Lock
+## Video Text Tracking
 
 Reference-guided restoration of text, logos, and product labels in AI-generated videos.
 Adaptive surface tracking, print reconstruction, and occlusion protection.

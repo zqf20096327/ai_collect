@@ -15,6 +15,7 @@
   <a href="https://github.com/yunjingyu/TruthBenchmark/releases/latest"><strong>Download for Windows</strong></a> &nbsp;·&nbsp;
   <a href="#install">One-line install</a> &nbsp;·&nbsp;
   <a href="#world-benchmark-rankings">Rankings</a> &nbsp;·&nbsp;
+  <a href="ROADMAP.md">Roadmap</a> &nbsp;·&nbsp;
   <a href="assets/comparison.png">Comparison board</a> &nbsp;·&nbsp;
   <a href="docs/linux.md"><strong>Linux x64</strong></a> &nbsp;·&nbsp;
   <a href="docs/video.md">Video export</a> &nbsp;·&nbsp;
@@ -32,6 +33,22 @@
 
 **One GPU is enough.** Run one model, switch models on your server and open both records together. If you have several servers, you can run them in parallel and watch each model progress independently.
 
+
+## 1.5.13
+
+Truth Challenge 150 adds five accuracy leader tabs in World and Personal rankings. Coding opens by default. Overall uses 150 questions, Coding uses 30 and each other section uses 40.
+
+## 1.5.12
+
+Ranking comparison videos now show model names and reasoning settings separately. Long names are shortened in the middle to keep the text readable. The scorecard identifies each run by submission number and reasoning setting.
+
+## 1.5.11
+
+Show the reported context window in Benchmark and Performance settings. Prefer the active server window over the model maximum.
+
+## 1.5.10
+
+Remote prefill uses server token counts and retries out-of-range inputs up to twice. Windows coding runner diagnostics are saved locally in %LOCALAPPDATA%\io.bairedon.truthbench.public\Truth200-v1\grader\wasi-diagnostic.log. The log contains timestamps, Python version, phase, exit status and error categories only.
 
 ## 1.5.9 · Record the environment at run time
 

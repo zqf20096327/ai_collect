@@ -35,6 +35,34 @@ quality as one auditable artifact lifecycle—not as an informal `bits=2` label.
 > [compatibility matrix](docs/compatibility.md) is authoritative: `pending` is
 > not support, and no public registry artifact is claimed before activation.
 
+## Chat with a local model
+
+From this checkout on Linux x86-64, install the CLI and start with the small
+BitNet reference. For Qwen4, add `--features cuda` to the install command.
+
+```sh
+cargo install --locked --path crates/tritium-cli
+tritium doctor
+tritium pull bitnet:2b
+tritium run bitnet:2b "What is a ternary weight?"
+tritium chat bitnet:2b
+```
+
+Type `/exit`, then run `tritium serve bitnet:2b` for a local API at
+`http://127.0.0.1:8080/v1`. Already have a checkpoint? Register it once,
+without copying any weights:
+
+```sh
+tritium add qwen4 /path/to/qwen4-35b-a3b-ternary-ptq
+tritium show qwen4
+tritium chat qwen4
+```
+
+Qwen4-35B-A3B is the flagship. Its two-plane inference path needs CUDA and
+the source tokenizer and embedding assets. See the [quickstart](docs/book/src/quickstart.md)
+for the exact layout, Python and Rust examples, and [serving](docs/book/src/serving.md)
+to reuse one loaded model across clients. These are source-tree features.
+
 <!-- BEGIN TRITIUM GENERATED RELEASE CLAIMS -->
 ### Audited v1.1 model ladder
 
@@ -43,7 +71,7 @@ quality as one auditable artifact lifecycle—not as an informal `bits=2` label.
 | `accessible` | `tutorial` | `HuggingFaceTB/SmolLM2-135M-Instruct` | candidate artifact + admitted receipt ancestry |
 | `accessible` | `recipe` | `HuggingFaceTB/SmolLM2-1.7B` | candidate artifact + admitted receipt ancestry |
 | `native-reference` | `native` | `microsoft/bitnet-b1.58-2B-4T` | candidate artifact + admitted receipt ancestry |
-| `flagship` | `language+mtp` | `Qwen/Qwen3.6-27B` | candidate artifact + admitted receipt ancestry |
+| `flagship` | `language+mtp` | `Qwen/Qwen4-35B-A3B` | candidate artifact + admitted receipt ancestry |
 
 This table is an admission inventory, not a support or SOTA claim. A row
 becomes releasable only when its exact candidate artifact, immutable source
@@ -115,7 +143,7 @@ print(ternary(torch.randn(2, 128)).shape)
 ```
 
 For QAT, Hugging Face, refinement, ONNX, and browser workflows, use the
-[book](docs/book/src/SUMMARY.md). The pinned SmolLM2 tutorial is generated and
+[book](docs/book/src/SUMMARY.md). See the [optimizer and SALT manual](docs/reference-profile.md) for examples and local manpages. The pinned SmolLM2 tutorial is generated and
 headless-testable, but its clean candidate-wheel/Colab receipt is still a release
 gate rather than a published quick-start claim.
 
@@ -167,8 +195,8 @@ artifacts are authorized and published.
 
 ### Install from crates.io (release candidate)
 
-Only prerelease versions are published, so `cargo install` needs the explicit
-version:
+For a published candidate, pin the exact version. The following commands are
+release examples; use the source install above for the new inference commands.
 
 ```sh
 cargo install tritium-cli --version 1.1.0-rc.2            # the `tritium` tool
@@ -176,7 +204,9 @@ cargo install tritium-serve --version 1.1.0-rc.2 \
     --features serve                                       # the HTTP server
 ```
 
-Add `--features cuda` to either for the CUDA backend (needs nvcc).
+Add `--features cuda` for the CUDA backend. For a build from this source
+tree, [install the matching CUDA Rust bundle](crates/tritium-cuda-kernels/README.md)
+first. Published versions retain their own build requirements.
 
 ## Architecture
 
@@ -199,10 +229,10 @@ physical device claims additionally require target receipts.
 ## Evidence and limitations
 
 The v1.0 codebase has real BitNet b1.58 2B4T CPU/CUDA evidence recorded in the
-[changelog](CHANGELOG.md). The v1.1 flagship target is a separately labeled
-Qwen3.6-27B language-plus-MTP additive-PTQ/refinement campaign. It is not a
-completed SOTA claim until its frozen quality, retention, runtime, memory, and
-reproduction gates pass.
+[changelog](CHANGELOG.md). The v1.1 flagship is Qwen4-35B-A3B, including its
+language model and MTP drafter. The [Foundation plan](docs/plans/0059-tritium-foundation.md)
+tracks local inference. Qualification still requires separate PTQ and refinement
+evidence for quality, retention, runtime, memory and reproduction.
 
 The `scripts/release-status` validator consumes an explicit candidate manifest
 and evidence registry and refuses incomplete gates. This working tree does not
@@ -210,7 +240,7 @@ yet contain a sign-off candidate/registry. Current work-order blockers include:
 
 - whole-model Qwen/MTP quality and performance evidence is not yet admitted;
 - public wheel/crate/npm/container artifacts are not activated;
-- browser support awaits physical Chrome, Firefox, and Safari receipts;
+- browser qualification is deferred under [ADR 0178](docs/adr/0178-cuda-only-v11-release-scope.md);
 - whole-model Qwen/MTP inference and clean-wheel ONNX Runtime generation
   receipts remain open;
 - trainable whole-model ONNX is intentionally deferred to v1.3;

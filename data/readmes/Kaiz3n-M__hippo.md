@@ -95,8 +95,8 @@ over npm"*, and in a later session ask it to add a dependency.
 - **Cheap.** What matches is about 30 tokens for short facts and about 170 to
   210 for long chat history. With the closest memories added, a `recall` reply
   averaged about 300 tokens on our newest questions, in a small store and with
-  1,000 more memories ([measured](eval/whose/BLIND.md)). Such a `recall` takes
-  about 80 ms on an M3 Pro.
+  1,000 more memories ([measured](eval/also/BLIND.md)). Such a `recall` takes
+  about 130 to 140 ms on an M3 Pro.
 
 Most memory layers call an LLM on every turn to pull out facts, or a hosted
 embedding API on every read and write. hippo instead uses five small
@@ -115,10 +115,16 @@ that order the closest memories.
   your personal memory; *"we deploy to Fly.io from main"*, *"no, we use
   vitest, not jest"* and *"from now on, run ruff before committing"* go to
   the project. *"Remember that the staging DB is on port 5433"* is always
-  kept. The rules favour precision (98% on labelled prompts) and skip
-  questions, hedges, temporary instructions and anything vague. Auto-saved
-  memories are tagged `#auto`.
-- *The agent saves the rest.* hippo's instructions tell it what is worth
+  kept. The rules skip questions, hedges, temporary instructions and anything
+  vague. On prompts written for the test, 98% of what they kept was right. On
+  real ones they catch little: from 16,069 prompts of five developers they
+  kept 27 statements, 15 of them right, and from 1,385 of 15 others one, a
+  wrong one. Say *"remember that…"* when it matters. Auto-saved memories are
+  tagged `#auto`.
+- *The agent saves the rest.* On real prompts from 23 other developers, an
+  agent with hippo (Haiku 5.5, replayed) stored 16 to 18 of 24 lasting
+  instructions, mostly unasked; about a third of what it saved was needless
+  ([details](eval/tell/README.md)). hippo's instructions tell it what is worth
   keeping (preferences, corrections, conventions, decisions and why, hard-won
   fixes) and how to phrase it. When a session taught something and nothing
   was saved, the Stop hook asks it once, before it finishes, to save what is
@@ -332,9 +338,35 @@ The silence column is for what clears hippo's threshold (the prompt hook, or
 `recall` with `HIPPO_STRICT=1`). By default `recall` now adds the closest
 memories, so it is not silent either.
 
-hippo loses on short facts to mcp-memory-service and to ai-memory with its
+In that table, hippo loses on short facts to mcp-memory-service and to ai-memory with its
 reranker on, which answer more of them (they never stay silent); see
 [where hippo loses](docs/comparison.md#where-hippo-loses).
+
+It is measured without the closest memories. With them, a model answered more
+of [440 new questions](eval/next16/BLIND.md) right after hippo's reply than after
+mcp-memory-service's, alone and with 1,000 unrelated memories in the store:
+
+| | alone | with 1,000 |
+|---|---:|---:|
+| **hippo 0.16.0** | **93%** | **88%** |
+| hippo 0.15.1 | 92% | 84% |
+| mcp-memory-service 13.6.0 | 90% | 81% |
+
+A quarter of these questions need two to four memories at once.
+
+[ai-memory](eval/rivals/README.md) got the questions of an earlier set, with
+hippo 0.14.0:
+
+| | alone | with 1,000 |
+|---|---:|---:|
+| **hippo 0.14.0** | **98%** | **87%** |
+| ai-memory 3.7.8, as shipped | 96% | 73% |
+| ai-memory 3.7.8, optional reranker on | 94% | 74% |
+
+ai-memory's 96% is within chance of hippo's 98%. As shipped, both tools answer
+faster than hippo. The questions and memories are our
+own; the [details](docs/comparison.md#what-a-model-answers-after-the-reply)
+include the sets hippo lost.
 
 ## Modes
 

@@ -38,15 +38,6 @@ All builtin tools and MCP/A2A tools are Ractor-safe **by default**.
 
 ## Install
 
-##### v17
-
-The v17 series requires Ruby 3.4 or later. <br>
-This version works with older rubies and dependencies (ie: json v2).
-
-```bash
-gem install llm.rb -v 17.0.1
-```
-
 ##### Latest (v25)
 
 v25 is the recommended release. <br>
@@ -2027,6 +2018,19 @@ I'm aware of at least one production Rails deployment at
 a large-ish company.
 </details>
 
+## Sponsors
+
+This project was a huge amount of work. It took over three years
+to get here, and it has been a passion project I poured countless
+hours into. It is not a profitable project. 
+
+If this project has been useful to you then I only ask that you 
+consider a donation to the people suffering in Gaza. You could be 
+their lifeline. There is virtually no aid entering Gaza, and the 
+little aid that does enter is not enough. 
+
+* [Rahaf Jomah and her family (GoFundMe)](https://gofundme.com/f/support-rahafs-family-in-gazas-crisis/fb/)  
+* [Hiba’s Family (chuffed)](https://chuffed.org/project/178778help-hebas-family-survive-the-gaza-crisis)
 
 ## License
 
@@ -2040,7 +2044,7 @@ a large-ish company.
       </p>
     </td>
     <td align="right" valign="middle" width="128">
-      <a title="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎" href="https://www.youtube.com/watch?v=PDqNzaAXX2k"> <img src="palestine.png" width="128" alt="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎"> </a>
+      <a title="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎" href="https://www.youtube.com/watch?v=3ipa4JnntQ0"> <img src="palestine.png" width="128" alt="لَا إِلَٰهَ إِلَّا ٱللَّٰهُ مُحَمَّدٌ رَسُولُ ٱللَّٰهِ‎"> </a>
     </td>
   </tr>
 </table>

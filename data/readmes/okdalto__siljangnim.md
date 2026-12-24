@@ -22,8 +22,6 @@
   <a href="https://cdn.jsdelivr.net/gh/okdalto/siljangnim@df9822e1e6/media/siljangnim-short.mp4">▶ Watch with sound (39 s, English narration, Korean and English subtitles)</a>
 </p>
 
-Siljangnim promo Shorts are made with [Siljangnim Shorts](https://github.com/okdalto/siljangnim-shorts).
-
 ---
 
 ## Get started
@@ -57,7 +55,7 @@ Privacy & Security → Open Anyway*; on Windows, *More info → Run anyway*.
 <summary>Run from the source instead</summary>
 
 ```bash
-git clone https://github.com/okdalto/siljangnim.git && cd siljangnim && npm install && npm run dev
+git clone --filter=blob:none https://github.com/okdalto/siljangnim.git && cd siljangnim && npm install && npm run dev
 ```
 
 Next time, `npm run dev` in that folder (or `./run.sh`, `run.bat`) is enough. To build an installer for your own
@@ -101,7 +99,7 @@ downloaded into `~/.siljangnim/runtime/`.
 <details>
 <summary>Cursor, Claude Desktop and other MCP clients; Codex by hand</summary>
 
-**Codex** (instead of `codex mcp add`) — add to `~/.codex/config.toml`:
+**Codex** (instead of `setup codex`) — add to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.siljangnim]
@@ -165,7 +163,7 @@ writes the code, and the work keeps changing for as long as you keep talking to 
 - **Pass it on** — a project exports as `project.md`: what was asked, which tools were used and how. Another
   person's agent rebuilds it from that, and keeps remixing.
 
-Start from one of **397 examples**, each built on an open-source project (Shan Shui Infinite, MarkovJunior,
+Start from one of **more than 400 examples**, each built on an open-source project (Shan Shui Infinite, MarkovJunior,
 Growing NCA, Three.js, p5.js, OpenCV, librosa …) with its credits and license, and take it somewhere else.
 
 [A longer walk-through of the creative workflow](docs/en/creative.md).
@@ -237,5 +235,7 @@ examples are built on.
 
 ## License
 
-[GPL-3.0](LICENSE). Third-party code, tools and material, with licenses and source links:
+[GPL-3.0-or-later](LICENSE). Third-party code, tools and material, with licenses and source links:
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Siljangnim family: **app** · [Remix Lab](https://github.com/okdalto/siljangnim-remix-lab) · [try it in the browser](https://siljangnim.vercel.app)

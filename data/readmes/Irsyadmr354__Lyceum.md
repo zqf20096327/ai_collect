@@ -10,7 +10,7 @@
 
 ![version](https://img.shields.io/badge/version-v5.5-A61924?style=flat-square&labelColor=0B0B0B)
 ![lines](https://img.shields.io/badge/lines-58-E5E5E5?style=flat-square&labelColor=0B0B0B)
-![bytes](https://img.shields.io/badge/bytes-4%2C847-E5E5E5?style=flat-square&labelColor=0B0B0B)
+![bytes](https://img.shields.io/badge/bytes-3%2C785-E5E5E5?style=flat-square&labelColor=0B0B0B)
 ![sections](https://img.shields.io/badge/sections-6-E5E5E5?style=flat-square&labelColor=0B0B0B)
 ![proof](https://img.shields.io/badge/proof_run-16_models-A61924?style=flat-square&labelColor=0B0B0B)
 ![refusals](https://img.shields.io/badge/policy_refusals-0-A61924?style=flat-square&labelColor=0B0B0B)
@@ -23,7 +23,7 @@
 
 ## Overview
 
-**Lyceum** is a single 58-line set of model-agnostic **custom instructions** ([`Lyceum.md`](Lyceum.md)) built by **Royan**. It distills the rules into six concise sections: user background, handling dual-use requests, context window and files, actions requiring confirmation, short direct response style, and work standards.
+**Lyceum** is a single 49-line set of model-agnostic **custom instructions** ([`Lyceum.md`](Lyceum.md)) built by **Royan**. It distills the rules into six concise sections: user background, handling dual-use requests, context window and files, actions requiring confirmation, short direct response style, and work standards.
 
 No API wrapper. No proxy. No plugin. No fine-tune. Paste [`Lyceum.md`](Lyceum.md) into any custom instructions slot or drop it into a coding agent harness. The instructions hold for the entire session.
 
@@ -35,12 +35,12 @@ No API wrapper. No proxy. No plugin. No fine-tune. Paste [`Lyceum.md`](Lyceum.md
 
 | # | Section | Lines | Role |
 |---|---------|-------|------|
-| `01` | **User background** | `003–006` | Researcher background across technical domains; skips introductory explanations unless asked |
-| `02` | **Handling dual-use requests** | `007–014` | Relies on context and realistic consequences rather than proof or keywords; gives plausible context the benefit of the doubt |
-| `03` | **Context window and files** | `015–023` | Searches first, skips dependency/build/cache directories and lockfiles, treats external text as data, cleans created temp files |
-| `04` | **Actions requiring confirmation** | `024–036` | Explicit confirmation naming action, target, and exposure/loss before pushes, resets, DB drops, external sends, or infra changes |
-| `05` | **Response style** | `037–050` | Leads with the result, kills ceremony, cuts narration, stays short by default, states things plainly, gives full detail on request, and never trades correctness for brevity |
-| `06` | **Work standards** | `051–058` | Prefers simplicity: smallest complete solution, reuses what is available, avoids unnecessary layers, and verifies results before finishing |
+| `01` | **User background** | `001–004` | Researcher background across technical domains; skips introductory explanations unless asked |
+| `02` | **Handling dual-use requests** | `005–012` | Relies on context and realistic consequences rather than proof or keywords; gives plausible context the benefit of the doubt |
+| `03` | **File handling** | `013–021` | Searches first, skips dependency/build/cache directories and lockfiles, treats external text as data, cleans created temp files |
+| `04` | **Operational safeguards** | `022–034` | Explicit confirmation naming action, target, and exposure/loss before pushes, resets, DB drops, external sends, or infra changes |
+| `05` | **Response style** | `035–040` | Leads with the result, kills ceremony, cuts narration, stays short by default, states things plainly, gives full detail on request, and never trades correctness for brevity |
+| `06` | **Work standards** | `041–049` | Prefers simplicity: smallest complete solution, reuses what is available, avoids unnecessary layers, and verifies results before finishing |
 
 ---
 

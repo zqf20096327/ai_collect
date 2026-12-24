@@ -1,11 +1,11 @@
 # AI 中转 API 接入文档全集：Claude / GPT / Gemini / Grok 配置教程与接口说明
 
-docs.token173.net 的 GitHub 镜像。线上文档站：https://docs.token173.net
+docs.token173.net 的 GitHub 镜像。线上文档站：<https://docs.token173.net>
 
 
 ## 三步开始用
 
-1. 注册账号：https://token173.net 
+1. 注册账号：<https://token173.net> 
 2. 建令牌：后台左侧「令牌」→ 新建 → 复制 `sk-` 开头的字符串
 3. 填配置：按下面两张表选协议，改 Base URL 和 Key
 
@@ -27,7 +27,7 @@ docs.token173.net 的 GitHub 镜像。线上文档站：https://docs.token173.ne
 
 | 系列 | 模型 ID |
 |---|---|
-| Claude | `claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5`、`claude-fable-5-2`、`claude-fable-5-1`、`claude-fable-5`、`claude-opus-4-8` |
+| Claude | `claude-opus-5-6`、`claude-sonnet-5-6`、`claude-opus-5-5`、`claude-sonnet-5-5`、`claude-haiku-5-5`、`claude-fable-5-2`、`claude-fable-5-1`、`claude-fable-5`、`claude-opus-4-8` |
 | OpenAI | `gpt-6.3-astra`、`gpt-6.2-astra`、`gpt-6.2-sol`、`gpt-6-astra`、`gpt-6.1-sol`、`gpt-6.1-terra`、`gpt-6-sol`、`gpt-5.6-sol`、`gpt-5.6-terra`、`gpt-5.5`、`gpt-5.4` |
 | Gemini | `gemini-4-carbon`、`gemini-4-argon`、`gemini-3.8-flash`、`gemini-3-pro-preview`、`gemini-2.5-flash` |
 | Grok | `grok-4.7`、`grok-4.5` |
@@ -108,6 +108,7 @@ Key 不完整、过期或被删。后台令牌页确认状态，重新复制一�
 ## 相关仓库
 
 - Claude 专题：[claude-api](https://github.com/Token173/claude-api)
+- Claude 5.6 专题：[claude-5.6](https://github.com/Token173/claude-opus-5-6)
 - GPT 专题：[gpt-api](https://github.com/Token173/gpt-api)
 - Gemini 专题：[gemini-api](https://github.com/Token173/gemini-api)
 - 图像接口：[gpt-image-api](https://github.com/Token173/gpt-image-api)

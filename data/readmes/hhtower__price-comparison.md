@@ -42,7 +42,7 @@
 
 同款订阅，多家报价。按平台、交付方式、使用期限和质保条件筛选，集中对比各商铺的价格与库存。
 
-![商品目录](docs/screenshots/catalog.png)
+![商品目录示例：对比四家商铺的 ChatGPT Plus 月付代充价格、库存和质保期限](docs/screenshots/catalog.png)
 
 ## 使用方式
 
@@ -88,7 +88,7 @@ docker compose -f docker-compose.dev.yml up -d --build
 
 | QQ 群 | Telegram 群 |
 | --- | --- |
-| <img src="docs/qq.jpg" width="220" alt="QQ 群二维码"> | <img src="docs/telgram.png" width="220" alt="Telegram 群二维码"> |
+| <img src="docs/qq.jpg" width="220" alt="QQ 群二维码"> | <img src="docs/telgram.png" width="168" alt="Telegram 群二维码"> |
 
 ## 贡献
 

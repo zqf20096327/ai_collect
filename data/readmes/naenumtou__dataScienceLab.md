@@ -70,10 +70,10 @@ There will be many more to come in the future.
 * `sharpeRatio.ipynb`: Portfolio optimisation using Sharpe ratio.
 
 ## Customer and Marketing
-* `RFMAnalysis.ipynb`: The customer segmentation with RFM Analysis.
-* `marketBasket.ipynb`: The market basket analysis to uncover associations between items in the shop.
-* `basicCLV.ipynb`: The basis Customer Lifetime Value (CLV).
-* `customerCohort.ipynb` The customer behaviour model using Cohort analysis.
+* `customer_RFMAnalysis.ipynb`: The customer segmentation with RFM Analysis.
+* `customer_marketBasket.ipynb`: The market basket analysis to uncover associations between items in the shop.
+* `customer_basicCLV.ipynb`: The basic Customer Lifetime Value (CLV).
+* `customer_Cohort.ipynb`: The customer retention and spending by Cohort analysis.
 
 ## Natural language processing (NLP)
 * `reExample.py`: The regular expression (RegEx) by python. To deal with text mining for NLP.

@@ -90,7 +90,7 @@ available. Estimated memory left for context:
 | T4 (15 GB) | Colab | ~7 GiB (measured: 9.1 GiB) | ~4 GiB (measured: 6.2 GiB) | ✗ not enough memory | ✗ not enough memory | ✗ not enough memory | ~7 GiB (measured: 6.6 GiB) | ~7 GiB (measured: 6.6 GiB) | ✗ not enough memory | ✗ not enough memory |
 | T4 x2 | Kaggle | ~18 GiB (measured: 20.4 GiB) | ~16 GiB (measured: 17.3 GiB) | ~11 GiB (measured: 11.9 GiB) | ~2 GiB (measured: 2.8 GiB) | ✗ not enough memory | ~18 GiB (measured: 18.2 GiB) | ~18 GiB (measured: 18.2 GiB) | ~7 GiB | ✗ not enough memory |
 | L4 (22.5 GB) | Colab | ~14 GiB | ~11 GiB | ~7 GiB (measured: 9.2 GiB) | ✗ not enough memory | ✗ not enough memory | ~13 GiB | ~13 GiB | ~2 GiB | ✗ not enough memory |
-| A100 40 GB | Colab | ~29 GiB | ~27 GiB | ~22 GiB | ~13 GiB (measured: 13.5 GiB) | ~8 GiB | ~29 GiB (measured: 29.03 GiB) | ~29 GiB | ~18 GiB | ✗ not enough memory |
+| A100 40 GB | Colab | ~29 GiB | ~27 GiB | ~22 GiB | ~13 GiB (measured: 13.5 GiB) | ~8 GiB (measured: 9.8 GiB) | ~29 GiB (measured: 29.03 GiB) | ~29 GiB | ~18 GiB | ✗ not enough memory |
 | A100 / H100 80 GB | Colab | ~65 GiB | ~62 GiB | ~58 GiB | ~49 GiB (measured A100 80 GB: 49.3 GiB) | ~44 GiB | ~65 GiB | ~65 GiB | ~54 GiB | ~15 GiB |
 | P100 | Kaggle | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM | ✗ not supported by vLLM |
 

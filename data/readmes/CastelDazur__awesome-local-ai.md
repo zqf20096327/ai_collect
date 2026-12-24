@@ -109,7 +109,6 @@ Coordinate multiple models and tools locally.
 
 - [AG2](https://github.com/ag2ai/ag2) - Community-driven fork of AutoGen. Active development, multi-agent orchestration.
 - [Agent Meeting Room](https://github.com/GhravenLabs/Agent-Meeting-Room) - Flask web app for multi-agent group chat over Ollama-compatible models. Debate mode, SSE streaming, optional Obsidian-backed memory.
-- [AutoGen](https://github.com/microsoft/autogen) - Microsoft multi-agent framework. Note: AG2 is the community fork with active development.
 - [CrewAI](https://github.com/crewaiinc/crewai) - Multi-agent framework with role-based collaboration. Works with local models via Ollama.
 - [Dify](https://github.com/langgenius/dify) - Visual workflow builder for LLM apps. Drag-and-drop RAG, agents, chatbots. Self-hostable with local model support.
 - [DSPy](https://github.com/stanfordnlp/dspy) - Programming framework for LM pipelines. Optimizes prompts and weights automatically. From Stanford NLP.
@@ -167,7 +166,6 @@ AI-powered coding without sending your code to the cloud.
 - [Atomic Agent](https://github.com/AtomicBot-ai/atomic-agent) - Terminal coding assistant running open-weight models on your machine via a llama.cpp fork. No API key needed. Developer preview, so expect breaking changes.
 - [Continue](https://github.com/continuedev/continue) - VS Code / JetBrains AI pair programmer. Works with Ollama, llama.cpp, any local model.
 - [llm](https://github.com/simonw/llm) - CLI tool for interacting with LLMs. Plugins for local models. From the creator of Datasette.
-- [Tabby](https://github.com/TabbyML/tabby) - Self-hosted code completion and chat. Runs on your GPU. GitHub Copilot alternative.
 - [vixl](https://github.com/vixl-ai/vixl) - Local-first desktop coding agent with your own API keys, Ollama and other OpenAI-compatible hosts, and MCP.
 
 ## Voice & Audio
@@ -232,6 +230,7 @@ Step-by-step guides for common tasks.
 - [Field notes: KV cache q8_0 vs q4_0](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-kv-cache.md) - Measured on an RTX 5090: q8_0 decoded 65% faster than q4_0 at long context.
 - [Field notes: MTP speculative decoding](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-mtp-speculative-decoding.md) - +39% tokens per second on Qwen3.6-27B, and how to check that your GGUF has the heads.
 - [Field notes: MTP drafting, second look](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-mtp-head-second-look.md) - A fine-tuned 27B went from 66 to 117 tokens/s with the head as a separate draft file, same scores on 200 tasks, and a q4 head beat f16.
+- [Field notes: a 125B MoE on one 32 GB GPU](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-moe-expert-cache.md) - Experts in RAM, the busy ones cached on an RTX 5090: 19 to 58 tokens per second, with the command and memory use.
 - [Field notes: llama.cpp build vs new models](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-llama-cpp-build-age.md) - A new model looped on an older build. What we checked and what we could not separate.
 - [Field notes: QLoRA on one 32 GB GPU](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-qlora-one-gpu.md) - Five failures from a 27B run on an RTX 5090, with the fix for each.
 - [Field notes: teaching a 7B model two books](https://github.com/CastelDazur/awesome-local-ai/blob/main/guides/field-notes-books-into-weights.md) - What stuck, what was forgotten and which fix failed when we trained a 7B model on two books.

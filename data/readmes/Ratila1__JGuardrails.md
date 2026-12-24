@@ -1,29 +1,167 @@
 # JGuardrails
 
-JGuardrails is a Java guardrail library for LLM applications. It runs deterministic
-pattern, checksum and context checks on input and output text before messages reach a model
-or a user, then combines findings through an explainable risk and policy decision engine.
+```
+   $$$$$╲  $$$$$$╲                                      $$╲                    $$╲ $$╲
+   ╲__$$ │$$  __$$╲                                     $$ │                   ╲__│$$ │
+      $$ │$$ ╱  ╲__│$$╲   $$╲  $$$$$$╲   $$$$$$╲   $$$$$$$ │ $$$$$$╲  $$$$$$╲  $$╲ $$ │ $$$$$$$╲
+      $$ │$$ │$$$$╲ $$ │  $$ │ ╲____$$╲ $$  __$$╲ $$  __$$ │$$  __$$╲ ╲____$$╲ $$ │$$ │$$  _____│
+$$╲   $$ │$$ │╲_$$ │$$ │  $$ │ $$$$$$$ │$$ │  ╲__│$$ ╱  $$ │$$ │  ╲__│$$$$$$$ │$$ │$$ │╲$$$$$$╲
+$$ │  $$ │$$ │  $$ │$$ │  $$ │$$  __$$ │$$ │      $$ │  $$ │$$ │     $$  __$$ │$$ │$$ │ ╲____$$╲
+╲$$$$$$  │╲$$$$$$  │╲$$$$$$  │╲$$$$$$$ │$$ │      ╲$$$$$$$ │$$ │     ╲$$$$$$$ │$$ │$$ │$$$$$$$  │
+ ╲______╱  ╲______╱  ╲______╱  ╲_______│╲__│       ╲_______│╲__│      ╲_______│╲__│╲__│╲_______╱
+```
 
-**Current version:** 1.1.1 · **Java:** 17+ (CI: 17, 21, 25) · **License:** Apache-2.0
+[![Java 17+](https://img.shields.io/badge/Java-17%2B-blue.svg)](https://openjdk.org/projects/jdk/17/)
+[![Release](https://img.shields.io/badge/release-v1.1.1-blue.svg)](https://github.com/Ratila1/JGuardrails/releases/tag/v1.1.1)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](LICENSE)
+[![JitPack](https://jitpack.io/v/Ratila1/JGuardrails.svg)](https://jitpack.io/#Ratila1/JGuardrails)
+[![Build](https://github.com/Ratila1/JGuardrails/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Ratila1/JGuardrails/actions/workflows/ci.yml)
 
-## What it provides
+**The first Java guardrails library for LLM applications.**
 
-- Input and output rails: prompt-injection/jailbreak detection, PII and secret masking,
-  toxicity checks, topic/length filters, JSON syntax/schema validation.
-- Structural validation for PII: Luhn + BIN for cards, IBAN mod-97, IPv4/IPv6 (including
-  compressed forms), phone/version/order-ID disambiguation, birth-context dates, API keys,
-  JWTs and PEM private keys.
-- Keyed HMAC-SHA256 PII hashing with key-version labels and secret aliases.
-- Optional reversible session-scoped PII vault (`ReversiblePiiMasker`/`PiiVault`) with
-  tokenized placeholders, TTL, bounded storage and field-controlled re-identification.
-- Per-rail/stage `monitor` and `enforce` modes: monitor observations never block or modify,
-  but are counted separately in metrics, audit and result warnings.
-- Risk scoring, threshold profiles, declarative policies, structured conversation context,
-  an optional local-first LLM escalation judge, tool-call and RAG guards.
-- Spring AI 1.x (`CallAdvisor`/`StreamAdvisor`) and LangChain4j 1.x (`ChatModel`/
-  `StreamingChatModel`) adapters.
-- A hard-negative false-positive regression corpus and CI gate, plus a reproducible
-  benchmark/baseline harness.
+JGuardrails is a framework-agnostic toolkit that adds programmable safety rails to any Java LLM application. Works with Spring AI, LangChain4j, or any custom LLM client — no vendor lock-in.
+
+> A system prompt is a request. Guardrails are enforcement.
+
+**Current release:** v1.1.1 · **Java:** 17+ (CI: 17, 21, 25) · **License:** Apache-2.0
+
+**Docs:** [User guide](docs/USER_GUIDE.md) · [Release notes](RELEASE_NOTES.md) · [Migration](MIGRATION.md) · [Compatibility](docs/COMPATIBILITY.md) · [Streaming](docs/STREAMING.md) · [Benchmarks](benchmarks/README.md) · [Security](SECURITY.md)
+
+### v1.1.1 at a glance
+
+- **Defense in depth:** deterministic pattern, checksum and context rails → explainable risk scoring → declarative YAML policies → optional hybrid LLM judge.
+- **Context-aware:** bounded `ConversationContext` with roles, trust levels, documents, tool calls/results and provenance; multi-turn benchmark cases run through `ContextualProvenanceStage`.
+- **Hardened PII & secrets:** Luhn + BIN card validation, IBAN mod-97, compressed IPv6, context-checked phones/passports/dates of birth, plus API keys, JWTs and PEM private keys. `HASH` uses keyed HMAC-SHA256; optional `ReversiblePiiMasker`/`PiiVault` supports TTL-bounded session tokenization and field-controlled re-identification.
+- **Full adapter coverage:** Spring AI 1.x (`CallAdvisor`/`StreamAdvisor`) and LangChain4j 1.x (`ChatModel`/`StreamingChatModel`) adapters scan system/history/tool-call/tool-result messages and all output generations; streaming fails closed.
+- **Production controls:** per-rail/stage `enforce` or `monitor` modes, fail-closed configuration, multi-tenant policy bundles, audit + MDC correlation ids, Micrometer/OTLP metrics, strict JSON Schema validation and red-team/incident CLI.
+- **Quality gate:** 1,350-case hard-negative benign corpus (450 per risk domain), CI-enforced FPR regression gate and a 105-case seed benchmark with zero baseline mismatches.
+- **No accidental cloud calls:** local-first Ollama judge; external providers require explicit opt-in and PII redaction.
+
+---
+
+## Contents
+
+- [Why JGuardrails](#why-jguardrails)
+- [How It Works](#how-it-works)
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Core Capabilities](#core-capabilities)
+- [Modules](#modules)
+- [Integrations and Compatibility](#integrations-and-compatibility)
+- [Streaming](#streaming)
+- [Verification and Benchmarks](#verification-and-benchmarks)
+- [Security and Limitations](#security-and-limitations)
+- [Documentation](#documentation)
+
+---
+
+## Why JGuardrails
+
+| | System Prompt | JGuardrails |
+|---|---|---|
+| Enforcement | Soft — LLM can ignore it | Hard — enforced at code level |
+| Jailbreak resistance | No | Yes |
+| PII masking | Not possible | Built-in |
+| Audit trail | None | Every block/modify is logged |
+| Added latency | 0 ms | 1–5 ms (pattern mode) |
+| Framework dependency | LLM-specific | Framework-agnostic |
+
+- User tries to jailbreak the LLM → request is blocked before it reaches the model.
+- User pastes an email, phone or card number → PII is masked before being sent to the LLM.
+- LLM returns a toxic response → response is blocked before reaching the user.
+- User asks about forbidden topics → blocked by keyword matching or declarative policy.
+- You need a record of every block, modification or monitor observation → audit log and metrics included.
+
+---
+
+## How It Works
+
+```
+User Input → [InputRail 1] → [InputRail 2] → ... → Your LLM
+                                                        ↓
+User        ← [OutputRail 1] ← [OutputRail 2] ← ... ←
+```
+
+Each rail returns one of three decisions:
+
+| Decision | Meaning |
+|---|---|
+| **PASS** | Text continues to the next rail unchanged |
+| **BLOCK** | Chain stops; user receives the `blockedResponse` message |
+| **MODIFY** | Text is transformed (e.g., PII masked) and forwarded to the next rail |
+
+The pipeline never calls the LLM itself. Your code calls the LLM — JGuardrails processes input and output around it.
+
+---
+
+## Installation
+
+### Gradle (Kotlin DSL) via JitPack
+
+```kotlin
+repositories {
+    mavenCentral()
+    maven { url = uri("https://jitpack.io") }
+}
+
+dependencies {
+    // Core + built-in detectors
+    implementation("com.github.Ratila1:JGuardrails:v1.1.1")
+
+    // Optional integrations
+    implementation("com.github.Ratila1.JGuardrails:jguardrails-spring-ai:v1.1.1")
+    implementation("com.github.Ratila1.JGuardrails:jguardrails-langchain4j:v1.1.1")
+    implementation("com.github.Ratila1.JGuardrails:jguardrails-llm:v1.1.1")
+    implementation("com.github.Ratila1.JGuardrails:jguardrails-micrometer:v1.1.1")
+}
+```
+
+Gradle Groovy, Maven snippets, building from source and local publication with `io.jguardrails:*:1.1.1` coordinates are in the [User Guide](docs/USER_GUIDE.md#installation). Signed Central Portal bundles, GPG signing, SBOM and release workflow details are in [docs/RELEASING.md](docs/RELEASING.md).
+
+---
+
+## Quick Start
+
+```java
+GuardrailPipeline pipeline = GuardrailPipeline.builder()
+    .addInputRail(JailbreakDetector.builder().build())
+    .addInputRail(PiiMasker.builder().strategy(PiiMaskingStrategy.REDACT).build())
+    .addOutputRail(ToxicityChecker.builder().build())
+    .blockedResponse("I'm unable to process this request.")
+    .build();
+
+PipelineExecutionResult input = pipeline.processInput(userMessage, RailContext.empty());
+if (input.isStopped()) {
+    return input.getText();
+}
+
+String answer = llm.chat(input.getText());
+PipelineExecutionResult output = pipeline.processOutput(answer, userMessage, RailContext.empty());
+return output.getText();
+```
+
+Spring Boot auto-configuration is available from `jguardrails-spring-ai`; LangChain4j 1.x wrappers are available from `jguardrails-langchain4j`. See the [User Guide](docs/USER_GUIDE.md) for YAML configuration, custom rails, policy engine, audit and metrics.
+
+---
+
+## Core Capabilities
+
+| Area | What you get |
+|---|---|
+| **Input & output rails** | Jailbreak/prompt-injection detection, PII & secret masking, toxicity checks, topic and length filters, JSON syntax/schema validation |
+| **High-confidence PII** | Luhn + BIN cards (including Discover/JCB), IBAN mod-97, IPv4/IPv6 incl. compressed forms, phone/passport/DOB context checks, API keys, JWTs and PEM private keys |
+| **PII hashing** | `PiiMaskingStrategy.HASH` → keyed HMAC-SHA256 `[ENTITY:hmac-sha256:keyVersion:64hex]`; configure `JGUARDRAILS_PII_HMAC_SECRET`, system property or builder secret |
+| **Reversible masking** | Optional `ReversiblePiiMasker`/`PiiVault`: tokenized `<ENTITY_n>` placeholders, TTL, per-session bound, field-controlled re-identification, no raw PII in metadata |
+| **Decision layer** | Explainable risk scoring, named/custom threshold profiles, fail-closed defaults and structured `Decision` reasons |
+| **Policy engine** | Strict YAML v1 policies over trusted facts, dry-run/explain, multi-tenant bundles, policy fingerprint/diff and audit events |
+| **Context & provenance** | Immutable bounded `ConversationContext` with trust levels, documents, tool calls/results and contextual facts |
+| **Optional hybrid judge** | Local-first `LlmJudge` via Ollama, strict structured verdicts, timeouts/cost bounds, circuit breaker, PII redaction; verdicts only add signals |
+| **Tool & RAG guards** | `ToolCallGuard` with explicit permissions/allow-list; `RagContextGuard` treating retrieved documents as untrusted |
+| **Monitor/enforce** | Per-rail/stage `mode: enforce \| monitor`; monitor observations never block/modify and are counted separately in metrics, audit and warnings |
+| **Observability** | Correlation ids + MDC, audit logger, Micrometer/OTLP metrics adapter, red-team/incident CLI |
+| **Hard-negative gate** | 1,350 benign hard negatives (450/domain) with CI thresholds and a reproducible 105-case seed benchmark |
+
+---
 
 ## Modules
 
@@ -32,75 +170,41 @@ or a user, then combines findings through an explainable risk and policy decisio
 | `jguardrails-core` | Pipeline, decisions, policy, risk, context, audit, metrics |
 | `jguardrails-detectors` | Built-in input/output rails and patterns |
 | `jguardrails-llm` | Local-first LLM clients and escalation judge |
-| `jguardrails-spring-ai` | Spring AI 1.x ChatClient advisor integration |
-| `jguardrails-langchain4j` | LangChain4j 1.x ChatModel/StreamingChatModel wrappers |
-| `jguardrails-micrometer` | Micrometer/OTLP metrics adapter |
-| `jguardrails-benchmarks` | Benchmark runner, red-team CLI and FPR gate |
+| `jguardrails-spring-ai` | Spring AI 1.x `ChatClient` advisor integration |
+| `jguardrails-langchain4j` | LangChain4j 1.x `ChatModel`/`StreamingChatModel` wrappers |
+| `jguardrails-micrometer` | Micrometer / OTLP metrics adapter |
+| `jguardrails-benchmarks` | Benchmark runner, red-team CLI and FPR regression gate |
+| `jguardrails-examples` | Runnable examples with no external dependencies |
 
-## Installation
+---
 
-Published artifacts use Maven Central coordinates under `io.jguardrails`:
-
-```kotlin
-dependencies {
-    implementation("io.jguardrails:jguardrails-core:1.1.1")
-    implementation("io.jguardrails:jguardrails-detectors:1.1.1")
-    // optional integrations:
-    implementation("io.jguardrails:jguardrails-spring-ai:1.1.1")
-    implementation("io.jguardrails:jguardrails-langchain4j:1.1.1")
-    implementation("io.jguardrails:jguardrails-micrometer:1.1.1")
-}
-```
-
-Release bundles are signed, include sources/javadoc jars, a CycloneDX SBOM and SHA-256
-checksums; see [`docs/RELEASING.md`](docs/RELEASING.md).
-
-## Quick start
-
-```java
-GuardrailPipeline pipeline = GuardrailPipeline.builder()
-    .addInputRail(JailbreakDetector.builder().build())
-    .addInputRail(PiiMasker.builder().strategy(PiiMaskingStrategy.REDACT).build())
-    .addOutputRail(ToxicityChecker.builder().build())
-    .blockedResponse("I can't process this request.")
-    .build();
-
-PipelineExecutionResult input = pipeline.processInput(userMessage, RailContext.empty());
-if (input.isStopped()) {
-    return input.getText();
-}
-String answer = llm.chat(input.getText());
-return pipeline.processOutput(answer, userMessage, RailContext.empty()).getText();
-```
-
-Spring Boot auto-configuration is available from `jguardrails-spring-ai`; LangChain4j 1.x
-wrappers are available from `jguardrails-langchain4j`.
-
-## Compatibility
+## Integrations and Compatibility
 
 | Integration | Required line | Tested version |
 |---|---|---|
+| Java | 17+ (`options.release=17`) | 17, 21, 25 |
 | Spring AI | 1.0+ (`CallAdvisor`, `ChatClientRequest`, `ChatClientResponse`) | 1.1.8 |
 | LangChain4j | 1.0+ (`ChatModel.chat`, `StreamingChatModel.chat`) | 1.25.0 |
 | Jackson | 3.x (`tools.jackson.*`) | 3.1.4 |
 
-Spring AI `1.0.0-M6` and LangChain4j `0.32.0` APIs are **not** supported by this release.
-See [`docs/COMPATIBILITY.md`](docs/COMPATIBILITY.md) and [`MIGRATION.md`](MIGRATION.md).
+Spring AI `1.0.0-M6` and LangChain4j `0.32.0` APIs are **not** supported by 1.1.1; if you cannot migrate yet, pin JGuardrails `1.1.0`. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) and [MIGRATION.md](MIGRATION.md).
+
+---
 
 ## Streaming
 
-Streaming is intentionally **blocking-only** with guardrails enabled. Both adapters fail closed
-before the model is called; use blocking calls, or buffer/validate in application code. See
-[`docs/STREAMING.md`](docs/STREAMING.md).
+Streaming is intentionally **blocking-only** while guardrails are active: Spring AI `GuardrailStreamAroundAdvisor` and LangChain4j `GuardrailStreamingChatModelFilter` fail closed with `GuardrailException` before the model is called. See [docs/STREAMING.md](docs/STREAMING.md).
 
-## Verification and benchmarks
+---
+
+## Verification and Benchmarks
 
 The build runs unit tests and the hard-negative FPR regression gate (`benchmarks/thresholds.json`):
 
 - Hard-negative corpus: 450 benign cases per risk domain (jailbreak, PII, toxicity).
-- Gate thresholds: overall and per-detector FPR <= 2%, per-category FPR <= 5%.
-- Seed benchmark: 105 cases, updated in `benchmarks/baseline.json` / `benchmarks/baseline.md`.
-- Brier/ECE are diagnostics; the risk model is not yet a calibrated probability model.
+- Gate thresholds: overall and per-detector FPR ≤ 2%, per-category FPR ≤ 5%.
+- Seed benchmark: 105 cases; baseline updated in `benchmarks/baseline.json` / `benchmarks/baseline.md` with 0 FP and 0 mismatches.
+- Risk scores are raw/uncalibrated; Brier/ECE are diagnostics only.
 
 ```bash
 ./gradlew build --no-daemon --console=plain
@@ -108,25 +212,37 @@ The build runs unit tests and the hard-negative FPR regression gate (`benchmarks
 ./gradlew :jguardrails-benchmarks:updateBaseline
 ```
 
-## Security and limitations
+See [benchmarks/README.md](benchmarks/README.md) for corpus format, slices and red-team usage.
 
-- Detection is regex/keyword/checksum based; it is not a substitute for a dedicated
-  ML classifier. An optional LLM escalation judge exists but is off by default.
-- PII patterns operate on original text; false positives and false negatives remain possible
-  on unusual formats. Review `benchmarks/corpus/seed.jsonl` and the hard-negative corpus.
-- Multi-turn benchmark cases use `ContextualProvenanceStage` with structured conversation
-  history; the slice is small and does not replace full conversation monitoring.
-- Do not use `PiiMaskingStrategy.HASH` without configuring `JGUARDRAILS_PII_HMAC_SECRET`
-  (or a builder secret) if tokens must be stable across restarts.
-- Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
+---
+
+## Security and Limitations
+
+- Detection is regex/keyword/checksum/context based, not a dedicated ML classifier. An optional LLM escalation judge exists but is off by default and can never override decisions to `ALLOW`.
+- PII patterns operate on original text; obfuscated/encoded PII is not decoded. Checksum and context rules reduce false positives but cannot eliminate false positives or false negatives.
+- Do not use `PiiMaskingStrategy.HASH` without a configured secret (`JGUARDRAILS_PII_HMAC_SECRET`, system property or builder) if tokens must be stable across restarts; otherwise an ephemeral key is used.
+- `ReversiblePiiMasker` keeps raw values only in a bounded, TTL-expiring in-memory vault. Never log raw values or expose the vault across untrusted boundaries.
+- Monitor mode records observations without blocking or modifying; enforcement remains the default and is separate from the `monitor` threshold profile.
+- The multi-turn benchmark slice is small and does not replace full conversation monitoring. Report vulnerabilities according to [SECURITY.md](SECURITY.md).
+
+---
 
 ## Documentation
 
-- [User guide](docs/USER_GUIDE.md) — detailed configuration and API reference
-- [Migration guide](MIGRATION.md)
-- [Changelog](CHANGELOG.md) and [release notes](RELEASE_NOTES.md)
-- [Compatibility matrix](docs/COMPATIBILITY.md)
-- [Streaming positioning](docs/STREAMING.md)
-- [Release process](docs/RELEASING.md)
-- [Architecture notes](docs/ARCHITECTURE.md)
-- [Contributing](CONTRIBUTING.md)
+| Document | Contents |
+|---|---|
+| [User Guide](docs/USER_GUIDE.md) | Complete reference: rails, APIs, YAML, policies, context, judge, integrations, audit, metrics |
+| [Compatibility](docs/COMPATIBILITY.md) | Supported Java/framework versions and API migration mappings |
+| [Migration Guide](MIGRATION.md) | Breaking changes and upgrade notes |
+| [Changelog](CHANGELOG.md) · [Release Notes](RELEASE_NOTES.md) | Version history and v1.1.1 highlights |
+| [Streaming](docs/STREAMING.md) | Blocking-only positioning and adapter behavior |
+| [Benchmarks](benchmarks/README.md) | Seed corpus, FPR gate, baseline and red-team CLI |
+| [Architecture](docs/ARCHITECTURE.md) | Module responsibilities and design notes |
+| [Release Process](docs/RELEASING.md) | Signing, Central Portal bundle, SBOM and provenance |
+| [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) | Development workflow and vulnerability disclosure |
+
+---
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).

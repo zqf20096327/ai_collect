@@ -14,7 +14,7 @@ PRAXO-CORE (also written praxocore) is an embeddable, MIT-licensed agent framewo
 | Publication status | published 0.12.0 on Octave Packages; source tag octave/v0.21.0; 0.14.0 package PR #907 open; Octave 11.3.0 verification |
 | Canonical source tag | [`octave/v0.21.0`](https://github.com/axisvela/praxo-core/tree/octave/v0.21.0) |
 | Tier | Core |
-| Contract | `SPEC_VERSION` `0.3.0` |
+| Contract | `SPEC_VERSION` `0.4.0` |
 | Documentation | https://axisvela.github.io/praxo-core/languages/octave/ |
 | License | MIT |
 

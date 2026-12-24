@@ -1,15 +1,15 @@
 <div align="center">
 
 <a href="https://github.com/voyager67/freefall-windows">
-<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&duration=2600&pause=900&color=FF6B00&center=true&vCenter=true&width=720&height=64&lines=%F0%9F%AA%82+Freefall+for+Windows;Talk%2C+It+Clicks.+Native+on+Windows+10%2F11.;Open-Source+OpenAI+Skydive+Alternative;Rust+%2B+Tauri+v2+%2B+Any+AI+Model" alt="Freefall for Windows" />
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=800&size=34&duration=2600&pause=900&color=FF6B00&center=true&vCenter=true&width=720&height=64&lines=%F0%9F%AA%82+Freefall+for+Windows;Talk%2C+It+Clicks.+Native+on+Windows+10%2F11.;Hands-Free+Autonomous+Voice+Control;Rust+%2B+Tauri+v2+%2B+Any+AI+Model" alt="Freefall for Windows" />
 </a>
 
-### **The #1 open-source alternative to OpenAI Skydive — now native on Windows 10 & 11.**
+### **Hands-free open-source alternative to OpenAI Skydive — native on Windows 10 & 11.**
 
-*Voice + screen AI desktop agent built with Rust, Tauri v2, and native Win32 APIs. Zero Electron bloat. Works with Gemini, OpenAI, Claude, OpenRouter & 100% free local Ollama.*
+*Voice + screen AI desktop agent built with Rust, Tauri v2, and native Win32 APIs. Zero Electron bloat. Works with Gemini, OpenAI, Claude, DeepSeek, OpenRouter & 100% free local Ollama.*
 
 <p>
-<a href="https://github.com/voyager67/freefall-windows/releases">
+<a href="https://github.com/voyager67/freefall-windows/releases/tag/v0.4.0-beta.1">
 <img src="https://img.shields.io/github/v/release/voyager67/freefall-windows?include_prereleases&style=for-the-badge&color=ff6b00&logo=github" alt="Latest Release" />
 </a>
 <a href="https://github.com/voyager67/freefall-windows/actions/workflows/windows-desktop.yml">
@@ -25,11 +25,11 @@
 </p>
 
 <p>
-<a href="https://github.com/voyager67/freefall-windows/releases"><b>⬇️ Download v0.3.0-beta.1</b></a>
+<a href="https://github.com/voyager67/freefall-windows/releases/tag/v0.4.0-beta.1"><b>⬇️ Download v0.4.0-beta.1</b></a>
+&nbsp;·&nbsp;
+<a href="#-whats-new-in-v040-beta1"><b>✨ What's New</b></a>
 &nbsp;·&nbsp;
 <a href="#-quick-start"><b>⚡ Quick Start</b></a>
-&nbsp;·&nbsp;
-<a href="#-full-macos-v030-parity-on-windows"><b>🖥️ macOS Parity</b></a>
 &nbsp;·&nbsp;
 <a href="#-models--free-local-ollama"><b>🧠 Free Local AI</b></a>
 &nbsp;·&nbsp;
@@ -38,116 +38,102 @@
 
 </div>
 
-## 🎬 Live Demo on Windows 11
+## 🎬 Live Multitasking Demo on Windows 11 (`v0.4.0-beta.1`)
 
-https://github.com/user-attachments/assets/c665db25-0a4a-426a-8726-0583258709b2
+https://github.com/user-attachments/assets/fc8f3cef-9fab-4e0d-88ab-1d7a57c70ee1
 
-> *"Open Chrome and search for weather in Mumbai"* — Freefall captures your Windows 11 screen in **\~16 ms**, plans each step, launches Chrome, highlights targets with a click-through overlay, types, and executes hands-free.
+> *"Open Chrome, go to youtube.com and search for lofi beats, snap it left, and then open Notepad and type Built with Freefall v0.4 hands-free on Windows"* — Freefall chains multi-app tasks hands-free with **150 ms** fast settle, live **`Step N`** tracking, queued task handoff, and zero mid-task popups (**1.5× speed**).
 
-## 🔥 Why Freefall for Windows?
+## ✨ What's New in `v0.4.0-beta.1`
 
-Upstream [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) (39,000+ ⭐) became the breakout open-source alternative to OpenAI Skydive—but its full desktop app was built in **Apple Swift for macOS**.
+- 🎙️ **Hands-Free Voice Control (`Wake` + Auto-STT)** — Native WebAudio Voice Activity Detection (VAD) mic loop with 300 ms pre-roll, automatic send on pause, instant barge-in, Talk-Back ON by default, and automatic Speech-to-Text routing for **Gemini**, **OpenAI**, **DeepSeek**, and **local Whisper**.
+- ⚡ **38 Instant `<5 ms` Zero-AI Windows Commands** — Snap left/right, maximize/minimize/fullscreen, switch/close window, show desktop, virtual desktops (`next/previous/new desktop`), tabs & zoom (`next/previous/close/reopen tab`, `address bar`, `zoom in/out/reset`), editing (`select all`, `copy`, `paste`, `cut`, `undo`, `redo`, `save`, `bold`, `italic`, `underline`), quick actions (`open files`, `open settings`, `take a screenshot`, `open task manager`), continuous scrolling, and media keys (`volume up/down`, `mute`, `play/pause`, `next/previous track`).
+- 🧠 **Unlimited Autonomous Multitasking Brain** — Removed the 6-turn cap (`FREEFALL_UNLIMITED_TURNS=1`), cut inter-step settle lag from ~1.3s to **150 ms** (`fast_settle`), and added `StepScratchpad`, `TaskQueue`, compound task splitting (`"do X and then do Y"`), anti-self-click rules, and fast single-turn batching.
+- 💊 **Collapsible 3-State Floating Pill (`▬`)** — Always-on-top compact bar (`380×72`) with blue **Listening** glow, green **Acting** glow, live **`Step N`** counter, queued-task badge, and 1-click **Stop**.
+- 🛡️ **Upfront Autonomous Permissions** — Approve Drive mode once at session start for uninterrupted multitasking, while physical mouse/keyboard takeover, **`Esc` twice instant kill**, Rust-side chord checks, and optional per-action confirmation in Settings stay ready anytime.
 
-**Freefall for Windows** brings the complete **`v0.3.0`** experience natively to **Windows 10 & 11**:
+## 🖥️ Full Feature Comparison
 
-* ⚡ **Native Rust + Tauri v2 Desktop App** — tiny WebView2 floating popover + system tray icon (no 300 MB Electron app).
-
-* 🪟 **True Win32 Native Engine** — Windows Graphics Capture (`WGC`, \~16 ms frames), Windows `UI Automation`, `SendInput` mouse/keyboard control, `ShellExecuteW` app launching, and click-through transparent `x-draw` overlays.
-
-* 🎙️ **Voice + Gemini Live + Full-Duplex Beta** — push-to-talk hotkey (`Ctrl+Space`), 24 kHz PCM16 Live voice playback with barge-in, and silent-mic detection.
-
-* 🔒 **Zero Lock-In, 100% Local-First** — API keys stay in **Windows Credential Manager**, your loopback brain is locked with **mutual HMAC-SHA256** (`FREEFALL_OWNER_TOKEN`), and you can run **100% offline for free** with Ollama.
-
-## 🖥️ Full macOS `v0.3.0` Parity on Windows
-
-| Feature | macOS Freefall `v0.3.0` | **Freefall for Windows `v0.3.0-beta.1`** | 
-| ----- | ----- | ----- | 
-| 🪟 Floating Tray App + Non-Intrusive Popover | SwiftUI / AppKit | **Rust + Tauri v2 (WebView2, non-maximizable)** | 
-| 🎯 Click-Through Screen Highlight Overlay (`x-draw`) | Cocoa Overlay | **Transparent Win32 Click-Through Overlay** | 
-| 📸 Low-Latency Screen Capture | ScreenCaptureKit | **Windows Graphics Capture (`WGC`, \~16 ms)** | 
-| 🖱️ Real Mouse, Keyboard & UI Tree Control | CGEvent / AX | **Win32 `SendInput` + UI Automation** | 
-| 🎙️ Push-to-Talk + Gemini Live + Full-Duplex Beta | ✅ | **✅ (24 kHz PCM16 + Barge-in)** | 
-| 🛡️ All 4 Modes (`Dry-run`, `Guide`, `Background`, `Drive`) | ✅ | **✅ + Instant `Esc × 2` Kill-Switch** | 
-| 🔐 Private Mode (Single-App Isolation) | ✅ | **✅ (`EnumWindows` Window Picker)** | 
-| 🔑 Secure OS Credential Storage | macOS Keychain | **Windows Credential Manager** | 
-| 🔏 Mutual HMAC-SHA256 Brain Lock (`v0.3.0`) | ✅ | **✅ (`FREEFALL_OWNER_TOKEN`)** | 
-| 🔁 Routines, Per-App Notes & 200-Task History | ✅ | **✅** | 
+| Feature | macOS Freefall | **Freefall for Windows `v0.4.0-beta.1`** |
+| ----- | ----- | ----- |
+| 🪟 Floating Tray App + Compact Pill | SwiftUI / AppKit | **Rust + Tauri v2 (`380×72` 3-state pill)** |
+| 🎯 Click-Through Screen Highlight Overlay (`x-draw`) | Cocoa Overlay | **Transparent Win32 Click-Through Overlay** |
+| 📸 Low-Latency Screen Capture | ScreenCaptureKit | **Windows Graphics Capture (`WGC`, ~16 ms)** |
+| 🖱️ Real Mouse, Keyboard & UI Tree Control | CGEvent / AX | **Win32 `SendInput` + UI Automation** |
+| 🎙️ Hands-Free VAD Voice + Auto-STT + Live Duplex | ✅ | **✅ (Gemini / OpenAI / DeepSeek / Whisper)** |
+| ⚡ Instant `<5 ms` Zero-AI OS & Media Commands | Basic | **38 Windows, Browser, Edit & Media Commands** |
+| 🧠 Unlimited Multi-Step Task Queue + `150 ms` Settle | Standard | **✅ (`StepScratchpad` + Compound Chaining)** |
+| 🛡️ All 4 Modes (`Dry-run`, `Guide`, `Background`, `Drive`) | ✅ | **✅ + Instant `Esc × 2` Kill-Switch** |
+| 🔐 Private Mode & Secure Credential Storage | macOS Keychain | **Windows Credential Manager + HMAC-SHA256 Lock** |
 
 ## ⚡ Quick Start
 
-### Option 1: Download Pre-Built Windows Binary *(Recommended)*
+### Option 1: Pre-Built Windows App *(Recommended — No Rust Needed)*
 
-1. Download **`freefall-windows-x64.zip`** from [Releases](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fvoyager67%2Ffreefall-windows%2Freleases) and extract it.
-
-2. Make sure **Python 3.11+** is installed, then install the local brain once in PowerShell:
-
-   ```
-   python -m venv .venv
-   .\.venv\Scripts\python.exe -m pip install -e ".[voice]"
-   
-   ```
-
-3. Run **`freefall-desktop.exe`** → open **Settings** → pick a provider (**Gemini**, **OpenAI**, **Anthropic**, **OpenRouter**, or **Local Ollama**) → save your key → click **Save & Restart Brain**.
-
-4. Switch to **Drive** mode, type or speak any task, and watch Freefall work.
-
-### Option 2: Build From Source on Windows 10 / 11
-
-Requires **Python 3.11+**, **Rust 1.85+ (MSVC)**, and **Visual Studio C++ Build Tools**:
-
-```
-git clone https://github.com/voyager67/freefall-windows.git
-cd freefall-windows
-powershell -ExecutionPolicy Bypass -File scripts/build-windows.ps1
-powershell -ExecutionPolicy Bypass -File scripts/run-freefall-windows.ps1
-
-```
-
-### Option 3: Pre-Built Windows App (No Rust Needed)
-
-1. Download **`freefall-windows-x64.zip`** from [**Releases**](https://github.com/voyager67/freefall-windows/releases) and extract it.
-2. Make sure [Python 3.11+](https://www.python.org/downloads/) is installed, then install the Freefall brain once in PowerShell:
+1. Download **`freefall-desktop.exe`** (or **`freefall-windows-x64.zip`**) from [**Releases**](https://github.com/voyager67/freefall-windows/releases/tag/v0.4.0-beta.1).
+2. Make sure [**Python 3.11+**](https://www.python.org/downloads/) is installed, then install the Freefall brain once in PowerShell:
 
    ```powershell
    pip install git+https://github.com/voyager67/freefall-windows.git
    ```
 
+3. Run **`freefall-desktop.exe`** *(if SmartScreen prompts, click **More info → Run anyway**)* → open **Settings** → pick a provider (**Gemini**, **OpenAI**, **Anthropic**, **DeepSeek**, **OpenRouter**, or **Local Ollama**) → save your key → click **Save & Restart Brain**.
+4. Switch to **Drive** mode, tap **Wake** (blue glow) to talk hands-free, or click **`▬`** for the slim floating pill.
+
+### Option 2: Build From Source on Windows 10 / 11
+
+Requires **Python 3.11+**, **Rust 1.85+ (MSVC)**, and **Visual Studio C++ Build Tools**:
+
+```powershell
+git clone https://github.com/voyager67/freefall-windows.git
+cd freefall-windows
+python -m pip install -e .
+cd clients\windows-app\src-tauri
+cargo run
+```
+
 ## 🧠 Models & Free Local Ollama
 
-Freefall is **100% Bring-Your-Own-Key (BYOK) or Local**—no subscription, no middleman proxy:
+Freefall is **100% Bring-Your-Own-Key (BYOK) or Local** — no subscription, no middleman proxy:
 
-| Provider | Default Model | Notes | 
-| ----- | ----- | ----- | 
-| **Google Gemini** | `gemini-3.5-flash-lite` | Free tier via [Google AI Studio](https://www.google.com/search?q=https%3A%2F%2Faistudio.google.com%2Fapikey) + powers **Gemini Live** voice | 
-| **Local (Ollama)** | `qwen3-vl:4b-instruct` | **100% free & offline** — run `ollama pull qwen3-vl:4b-instruct` | 
-| **OpenAI** | `gpt-6-luna` | Or any OpenAI vision model | 
-| **Anthropic** | Claude vision models | Strong multi-step reasoning & UI accuracy | 
-| **OpenRouter** | Any vision model | One API key for dozens of models | 
+| Provider | Default Model | Notes |
+| ----- | ----- | ----- |
+| **Google Gemini** | `gemini-3.5-flash-lite` | Free tier via [Google AI Studio](https://aistudio.google.com/apikey) + auto-STT & **Gemini Live** |
+| **Local (Ollama)** | `qwen3-vl:4b-instruct` | **100% free & offline** — run `ollama pull qwen3-vl:4b-instruct` |
+| **OpenAI** | `gpt-6-luna` | Or any OpenAI vision model |
+| **Anthropic** | `claude-haiku-5-5` | Strong multi-step reasoning & UI accuracy |
+| **DeepSeek** | `deepseek-flash` | Low-cost vision + built-in ASR |
+| **OpenRouter** | Any vision model | One API key for dozens of models |
 
 ## 🛡️ Safety-First Architecture
 
 Freefall is designed so **you are always in physical control**:
 
-| Safety Layer | How It Protects You | 
-| ----- | ----- | 
-| **4 Execution Modes** | Start in **`Dry-run`** (plan only) or **`Guide`** (draw highlights only), or step up to **`Background`** (single-app UIA) and **`Drive`** (full mouse/keyboard). | 
-| **Instant Physical Takeover** | Nudging your mouse, pressing a key, or tapping **`Esc` twice** aborts the active task immediately. | 
-| **Risky-Action Confirmation** | Prompts with an interactive **Allow / Deny** banner before sending messages, deleting files, submitting forms, or touching password fields. | 
-| **Zero Plaintext API Keys** | All keys are stored natively inside **Windows Credential Manager**. | 
-| **Loopback Ownership Proof** | The managed Python brain (`127.0.0.1:8765`) enforces mutual HMAC-SHA256 authentication (`FREEFALL_OWNER_TOKEN`) so no other local process can hijack it. | 
+| Safety Layer | How It Protects You |
+| ----- | ----- |
+| **4 Execution Modes** | Start in **`Dry-run`** (plan only) or **`Guide`** (draw highlights only), or step up to **`Background`** (single-app UIA) and **`Drive`** (full mouse/keyboard). |
+| **Instant Physical Takeover** | Nudging your mouse, pressing a key, clicking **Stop** on the pill, or tapping **`Esc` twice** aborts the active task immediately. |
+| **Upfront or Per-Action Consent** | Drive mode uses one-time upfront approval for smooth multitasking; toggle **Ask before risky actions** ON in Settings anytime for per-action prompts. |
+| **Zero Plaintext API Keys** | All keys are stored natively inside **Windows Credential Manager**. |
+| **Loopback Ownership Proof** | The managed Python brain (`127.0.0.1:8765`) enforces mutual HMAC-SHA256 authentication (`FREEFALL_OWNER_TOKEN`) so no other local process can hijack it. |
+
+## 📦 Release History
+
+- **[`v0.4.0-beta.1`](https://github.com/voyager67/freefall-windows/releases/tag/v0.4.0-beta.1)** — Hands-free VAD voice, auto-STT (Gemini/OpenAI/DeepSeek/Whisper), 38 instant Windows commands, upfront autonomous permissions, unlimited turns + `150 ms` fast settle, `StepScratchpad` + `TaskQueue`, and 3-state floating pill.
+- **[`v0.3.0-beta.1`](https://github.com/voyager67/freefall-windows/releases/tag/v0.3.0-beta.1)** — Initial native Windows 10/11 Tauri v2 + Rust desktop release with `WGC` capture, `UI Automation`, `SendInput`, click-through overlay, Windows Credential Manager, and HMAC-SHA256 brain lock.
 
 ## 🤝 Attribution & License
 
-Built directly on top of the MIT-licensed [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) (`v0.3.0`) Python brain and Rust client core, with a native Windows 10/11 Tauri v2 desktop application layered cleanly on top.
+Built as a native Windows 10/11 port of [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) (MIT), with clean-room MIT implementations inspired by ideas from [`RandoTechNerd/Bubbl`](https://github.com/RandoTechNerd/Bubbl), [`saadkamal/opensky`](https://github.com/saadkamal/opensky), [`lymvista/DeskDive`](https://github.com/lymvista/DeskDive), [`web-casa/divemakeup`](https://github.com/web-casa/divemakeup), [`simular-ai/agent-s`](https://github.com/simular-ai/agent-s), [`Jeomon/Windows-Use`](https://github.com/Jeomon/Windows-Use), and [`colonelpanic8/freefall`](https://github.com/colonelpanic8/freefall).
 
-Released under the [MIT License](https://www.google.com/search?q=LICENSE).
+Released under the [MIT License](LICENSE).
 
 <div align="center">
 
 ### ⭐ Star History
 
-<a href="https://star-history.com/#voyager67/freefall-windows&Date">
-<img src="https://api.star-history.com/svg?repos=voyager67/freefall-windows&type=Date" alt="Star History Chart" width="600" />
+<a href="https://star-history.com/#voyager67/freefall-windows&amp;Date">
+<img src="https://api.star-history.com/svg?repos=voyager67/freefall-windows&amp;type=Date" alt="Star History Chart" width="600" />
 </a>
 
 <br /><br />

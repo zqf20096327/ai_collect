@@ -1,0 +1,68 @@
+# VERNIER
+
+VERNIER 是一款面向 Windows 的本地编程工作台。在同一个窗口里，你可以按对话轮次查看命令输出和文件差异，重新打开项目后继续上次的工作。
+
+**[下载 Windows x64 免安装版](https://github.com/Apageoflove/vernier/releases/latest/download/VERNIER-Windows-x64.zip)** · [发布记录](https://github.com/Apageoflove/vernier/releases) · [开发文档](docs/trutina-current-guide.md) · [反馈问题](https://github.com/Apageoflove/vernier/issues)
+
+**[Linux x64 免安装测试版](https://github.com/Apageoflove/vernier/releases/download/v0.1.1-r2-linux/VERNIER-Linux-x64.tar.gz)** · [安装说明、校验值与已知限制](https://github.com/Apageoflove/vernier/releases/tag/v0.1.1-r2-linux) · [R2 用量面板与草稿操作](docs/r2-composer.md)
+
+![VERNIER 桌面工作台，左侧为项目和会话列表，右侧为当前对话](docs/workbench.png)
+
+## 快速开始
+
+1. 下载 `VERNIER-Windows-x64.zip`，将整个压缩包解压到可写目录。建议使用短路径，例如 `D:\Apps`。
+2. 双击 `VERNIER.exe`。保留同目录下的 DLL 和 `resources` 文件夹。
+3. 点击左下角的设置按钮，进入 **模型 → 自定义服务商**。添加服务地址，按需填写 API Key，选择默认模型。
+4. 点击 **选择项目文件夹**，打开本地项目并新建对话。
+
+桌面版自带运行环境。使用 Git 工作树和部分撤销功能时需要安装 Git。关闭窗口后，程序可能仍在后台运行，右键单击系统托盘图标即可退出。
+
+### 模型接入
+
+可以接入 OpenAI 兼容接口、Anthropic、DeepSeek 和本机 Ollama。使用 Magpie 时，VERNIER 会从 `http://127.0.0.1:3425` 自动读取模型列表。
+
+程序不附带模型或服务额度。选用云端服务时，对话和相关代码片段会发送给该服务商。首次试用时，建议选择 **询问** 权限模式。
+
+## 工作台
+
+| 功能 | 用法 |
+| --- | --- |
+| 文件审查 | 按轮次查看差异，核对命令输出，选择需要撤销的改动。 |
+| 任务分工 | 在任务图中查看依赖关系，用 `@subagent:debug` 或 `@subagent:review` 指定排查或审查角色。 |
+| 运行记录 | 在 Console 中查看工具调用、执行结果和模型用量。配置单价后可估算缺少报价的请求。 |
+| 项目规则 | 将项目约定写入 `.harness/rules.md`。项目专用角色放在 `.harness/agents/`。 |
+
+默认数据目录是程序旁的 `trutina-data`。旧版配置或目录权限可能影响实际位置。升级前请退出程序并备份数据，解压新版时使用新目录。
+
+## 从源码运行
+
+开发环境需要 Node.js 24.16 或更高版本、npm 和 Git。在 Windows PowerShell 中进入一个新的、可写的非系统盘目录，执行以下命令。
+
+```powershell
+git clone https://github.com/Apageoflove/vernier.git
+Set-Location vernier
+npm install --global --prefix "..\pi-agent\npm-global" --ignore-scripts "@earendil-works/pi-coding-agent@1.6.0"
+$env:HARNESS_DATA_ROOT = Join-Path $PWD ".local"
+node src/cli.ts workbench
+```
+
+用浏览器打开终端输出的本机链接。链接包含会话凭证，请勿分享。按 `Ctrl+C` 停止服务。
+
+后端从仓库旁的 `pi-agent\npm-global` 加载 Pi。前端构建产物已提交到 `workbench/`，修改 Svelte 组件后才需要重新构建。
+
+### 测试
+
+在仓库根目录运行以下命令，检查会话恢复、技能导入和工作台脚本加载。
+
+```powershell
+$env:HARNESS_DATA_ROOT = Join-Path $PWD ".local\tests"
+$env:TEMP = $env:TMP = $env:TMPDIR = Join-Path $env:HARNESS_DATA_ROOT "tmp"
+New-Item -ItemType Directory -Force $env:TEMP | Out-Null
+node --test tests/chat/idle-resume.test.ts tests/chat/github-skill.test.ts tests/workbench/frontend-syntax.test.ts
+```
+
+更多构建选项和测试依赖见[代码导读](docs/trutina-current-guide.md)。
+
+## 许可
+
+项目采用 [Apache License 2.0](LICENSE)。第三方组件的来源和许可见 [NOTICE](NOTICE)。

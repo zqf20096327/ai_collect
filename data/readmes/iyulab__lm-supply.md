@@ -524,18 +524,23 @@ The registry centers on the Gemma 4 and Qwen3 series. `gguf:auto` (and `"default
 
 ### Transcriber (Whisper, Parakeet)
 
-| Alias | Model | Params | Size | WER | Best For |
+| Alias | Model | Params | Size | WER (published) | Best For |
 |-------|-------|--------|------|-----|----------|
 | `entry` | Whisper Tiny | 39M | ~150MB | 7.6% | Ultra-fast transcription |
 | `default` (`basic`) | Whisper Base | 74M | ~290MB | 5.0% | Balanced speed/quality |
 | `balanced` | Whisper Small | 244M | ~970MB | 3.4% | Higher accuracy |
-| `medium` | Whisper Medium.en | 769M | ~3GB | 2.9% | English, word-level timestamps |
-| `frontier` | Whisper Large V3 | 1.5B | ~6GB | 2.5% | Best accuracy |
-| `turbo` (`advanced`) | Whisper Large V3 Turbo | 809M | ~3.2GB | 2.7% | Near-V3 quality, much faster |
-| `distil` | Distil-Whisper Large V3 | 756M | ~3GB | 2.8% | Fast distilled model, English |
+| `medium` | Whisper Medium.en | 769M | ~3GB | 3.1% | English, word-level timestamps |
+| `frontier` | Whisper Large V3 | 1.5B | ~6GB | — | Best accuracy |
+| `turbo` (`advanced`) | Whisper Large V3 Turbo | 809M | ~3.2GB | — | Near-V3 quality, much faster |
+| `distil` | Distil-Whisper Large V3 | 756M | ~3GB | — | Fast distilled model, English |
 | `turbo-ko` | Whisper Large V3 Turbo (Korean fine-tune) | 809M | ~3.2GB | — | Korean speech |
-| `english` | Whisper Base.en | 74M | ~290MB | 4.3% | English-optimized |
+| `english` | Whisper Base.en | 74M | ~290MB | 4.2% | English-optimized |
 | `parakeet-tdt` | NVIDIA Parakeet TDT 0.6B v3 (int8, not Whisper) | 600M | ~670MB | — | Fast CPU transcription, 25 European languages; no translation |
+
+WER is the word error rate on LibriSpeech test-clean (read English speech) that the
+[Whisper paper](https://arxiv.org/abs/2212.04356) reports for the original weights with greedy decoding, which is how this
+package decodes. It says nothing about other languages, and the quantized export a load downloads is not the one the paper
+measured. A dash means the model's authors published no such figure.
 
 ### Synthesizer (Piper TTS)
 
@@ -1221,6 +1226,20 @@ the standard settings apply to all of them at once:
 
 Model and ONNX runtime downloads retry transient failures (timeouts, 5xx, dropped connections) and resume an
 interrupted file where it stopped.
+
+**A download is checked against the hash its source publishes** as it arrives, and one that does not have it is
+deleted and throws `DownloadIntegrityException` (a `ModelDownloadException`) with the expected and the actual hash:
+
+| Download | Checked against |
+|---|---|
+| Model weights and other large files (Git LFS) from Hugging Face | the SHA-256 in the repository listing |
+| llama-server builds and their CUDA runtime | the SHA-256 GitHub gives the release asset (`LlamaServerAsset.Sha256`) |
+| ONNX Runtime and execution-provider packages | the SHA-512 in nuget.org's catalog |
+
+Small files a repository keeps in Git itself (`config.json`, tokenizer files) are checked by length only, as is a file
+whose source states no hash: a llama.cpp release from before June 2025, or a package whose catalog entry could not be
+read. The check finds a damaged or rewritten download; it cannot find a file replaced at its source together with its
+hash. To run only a build you have examined, pin it (`LlamaServerUpdateOptions.PinnedVersion`).
 
 ### Non-HF Artifacts (runtimes, llama-server builds)
 

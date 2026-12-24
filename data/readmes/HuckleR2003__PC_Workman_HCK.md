@@ -466,6 +466,17 @@ The Store version cannot write next to its own exe (Windows keeps that folder re
 - NVIDIA/AMD GPU drivers updated
 - DirectX 12 compatible system
 
+## PC Workman Central
+
+A separate product built on PC Workman, for school computer labs and offices: the hardware health of every PC on one screen, inside your own network. It is a preview today.
+
+- **Demo in your browser:** [pcworkman.dev/central/demo](https://pcworkman.dev/central/demo/), a school with 42 simulated PCs, nothing to install, nothing sent.
+- **Security:** [what leaves the network, and how to check it](https://pcworkman.dev/central/security/). The only outside connection is a licence check once a month, one line, only with the admin's consent.
+- **Features:** [one page each](https://pcworkman.dev/central/features/), with what works in the demo and what is planned.
+- **History:** [two years of PC Workman behind it](https://pcworkman.dev/central/history/).
+
+Central has its own licence. PC Workman itself stays free and open source.
+
 ## Documentation
 
 - **[GETTING_STARTED.md](./GETTING_STARTED.md)** - Installation & setup guide
@@ -479,7 +490,7 @@ The Store version cannot write next to its own exe (Windows keeps that folder re
 
 **Marcin Firmuga** | Junior developer
 
-Building PC Workman in public since 2025: evenings after shifts at a convenience store, a welding line and a taxi, and from December 2026 evenings after a full-time job as a junior developer.
+Building PC Workman in public since 2025: evenings after shifts at a convenience store, a welding line and a taxi, and from December 2026 evenings after a full-time job as a junior developer. Before that, over two years (2023 to 2025) as a soldier of the Polish Territorial Defence Forces (WOT).
 
 - **Website:** [pcworkman.dev](https://pcworkman.dev)
 - **Blog:** [Build-in-public series](https://pcworkman.dev/blog/), Monday / Wednesday / Friday

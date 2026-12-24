@@ -1,76 +1,108 @@
-<div align="center">
-
 # GeminiOVO
 
-[English](README_EN.md) · [**简体中文**](README.md)
+GeminiOVO 是一个 Minecraft Forge 模组，能让你常用的 AI 加入存档，和你一起玩生存。
 
-![Minecraft](https://img.shields.io/badge/Minecraft-Java%201.20.1-62B47A?style=flat-square)
-![Forge](https://img.shields.io/badge/Forge-47.4.10-E27D44?style=flat-square)
-![Java](https://img.shields.io/badge/Java-17-56CCF2?style=flat-square)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+**[下载 2.1.0 版模组](https://github.com/zhangshaozaici/GeminiOVO/releases/download/v2.1.0/geminiovo-1.20.1-2.1.0.jar)** · [更新说明](https://github.com/zhangshaozaici/GeminiOVO/releases/tag/v2.1.0) · [English](README_EN.md)
 
-</div>
+> 我来砍树。你帮我捡原木，做一张工作台，剩下的木头放进门口的箱子。
 
-GeminiOVO 是面向 **Minecraft Java 1.20.1（Forge 47.4.10）** 的进程内生存伙伴模组。伙伴以持久化 `ServerPlayer` 形态留在存档中，由内置 Kotlin `PlanEngine` 执行有界多步计划，并通过本机回环 Streamable HTTP MCP 接口（默认 `http://127.0.0.1:38472/mcp`）接入支持 MCP 的 AI 客户端。
+伙伴有自己的背包。你在游戏里跟它说一声，就能看着它走过去捡东西、打开箱子。想让它停下？输入 `/geminiovo stop`，然后就能交代别的事。
 
-[通用交互架构](<docs/00. 顶层：伙伴通用交互.md>) · [按需获取与增量处理](<docs/16. 感知：按需获取与增量处理.md>)
+**2.1 新增了自主行动。** 比如你在矿洞里挖掉一块煤矿石，空闲的伙伴可以自己决定过去捡煤，不用等你开口。记得让 AI 客户端保持在线。
 
-## 环境与构建
+## 第一次一起玩
 
-Forge 构建与检查使用 JDK 17。离线检查不能证明实际游戏中的动作和动画表现。
+**游戏环境**　Minecraft Java 版 1.20.1 · Forge 47.4.10 · Java 17
 
-- **环境**：JDK 17（Windows 非 ASCII 路径下请将 `JAVA_HOME` 指向 JDK 17）、Minecraft Java 1.20.1、Forge 47.4.10。
-- **Node.js（可选）**：玩家仅在使用 `plugin/forge-mcp-bridge.mjs` 将 stdio MCP 客户端桥接到 Forge HTTP 端点时需要（无第三方依赖，使用原生 `fetch`）。
+在运行游戏的电脑上打开一款支持 MCP 工具的 AI 客户端。模组负责操作游戏，AI 由客户端提供。
 
-```powershell
-cd forge
-$env:JAVA_HOME = "C:\path\to\jdk-17"
-.\gradlew.bat --no-daemon build
-```
+**1. 安装模组**
 
-构建产物位于 `forge/build/libs/`，将 reobfuscated JAR（不含 `-slim` 后缀）放入 `.minecraft/mods/`。
+先退出游戏。从启动器打开你要玩的游戏或整合包的目录，把 `geminiovo-1.20.1-2.1.0.jar` 放进里面的 `mods` 文件夹。升级时移出旧版 JAR。
 
-## 接入 MCP 客户端
+**2. 进入单人世界**
 
-启动游戏并进入存档后，模组会把当前地址和令牌写入 `~/.gemini-ovo-forge/runtime-endpoint.json`（可通过 `-Dgeminiovo.home` 或环境变量 `GEMINI_OVO_FORGE_HOME` 覆盖主目录；令牌同时持久化在 `mcp-token`）。
+第一次进世界，模组会自动把单人房主绑定为主人，并在聊天栏里发一条带按钮的配对消息。按 `T` 打开聊天栏。如果找不到这条消息，输入 `/geminiovo pair` 就能让它重新显示。
 
-- **支持 Streamable HTTP 的客户端**：在游戏内执行 `/geminiovo pair` 复制一键链接或 `mcpServers` JSON 配置。
-- **仅支持 stdio MCP 的客户端**：使用 [`plugin/mcp_config.json`](plugin/mcp_config.json) 和零依赖桥接脚本 [`plugin/forge-mcp-bridge.mjs`](plugin/forge-mcp-bridge.mjs) 转发至 `http://127.0.0.1:38472/mcp`。
-
-已挂载工具时直接调用 `companion_join`。直连客户端初始化后保留并回传 `MCP-Session-Id`。首个普通写请求取得写权。重开存档仍保持停止锁，只有绑定主人在游戏里明确解除后才能重新安排任务。
-
-## 常用游戏内命令
-
-| 命令 | 说明 |
+| 你的 AI 客户端 | 在聊天栏里点什么 |
 | --- | --- |
-| `/geminiovo pair` / `pair reset` | 查看配对链接与 JSON，或轮换令牌（仅绑定主人） |
-| `/geminiovo bind` | 将当前玩家绑定为本机主人（写入 `<home>/binding.json`） |
-| `/geminiovo status` | 查看主人绑定、伙伴在线状态、停手锁与 MCP 地址 |
-| `/geminiovo stop` / `resume` | 绑定主人急停（同步发送 TTS 停止）或显式解锁 |
-| `/geminiovo private <x y z>` / `unprivate <x y z>` | 标记或取消私有箱子（双箱对称生效） |
-| `/geminiovo skin status\|reload\|reset\|set <path> [model]` | 查看、重载、重置或设置自定义伙伴皮肤 PNG |
-| `/geminiovo tts status\|on\|off\|voice <id>\|volume <val>\|test <text>\|stop\|restart` | 管理可选客户端语音（AnifLive-TTS） |
+| 能直接访问本机 HTTP 服务 | 点 **复制首次接入**，把整段文字粘贴到受信任的 AI 对话里发送。 |
+| 支持导入 MCP 配置 | 点 **复制配置JSON** 并导入客户端。启用工具后，点 **复制给Agent**，把文字发给 AI。 |
+| 已经能调用 GeminiOVO 工具 | 点 **复制给Agent**，把文字发给 AI。 |
 
-## 皮肤同步与可选语音（TTS）
+> [!WARNING]
+> 首次接入说明和配置 JSON 里都有密钥，请勿公开截图或贴到 Issue 里。如果密钥泄露，用 `/geminiovo pair reset` 重新生成并配对。
 
-- **皮肤**：服务端校验并同步自定义 PNG（`<home>/skin.png` 与 `<home>/skin.model`），内置默认皮肤 `default_skin.png`。仅向安装了本模组的客户端发送自定义网络包（原版局域网客户端不受影响）。
-- **语音（可选，纯客户端）**：对接本机 AnifLive-TTS HTTP 服务（默认 `http://127.0.0.1:9880`），配置位于 `<home>/tts.json`。仓库默认不硬编码本机路径或音色名：环境变量 `ANIFLIVE_TTS_DIR` 非空时默认开启 `autoStart`，为空时默认关闭并静默降级，已有用户 `tts.json` 会原样加载。
+**3. 和伙伴说句话**
 
-## 核心 MCP 工具（12 个）
+等伙伴上线后，试试在游戏聊天栏里喊它一起走。
 
-`companion_join`、`companion_leave`、`companion_status`、`observe`、`plan_submit`、`plan_query`、`plan_modify`、`stop`、`resume`、`get_events`、`say`、`protection`。动作类型与参数通过 `observe(scope="actions")` 动态查询。驾驶规则见 [`plugin/rules/AGENTS.md`](plugin/rules/AGENTS.md) 与 [`plugin/skills/play-minecraft/SKILL.md`](plugin/skills/play-minecraft/SKILL.md)。
+> 跟我来，看看附近有什么。
 
-## 校验与测试
+没看到伙伴？输入 `/geminiovo status`，如果显示 `CompanionPresent=true`，说明它已经进了这个世界。
 
-```powershell
-node --check plugin/forge-mcp-bridge.mjs
-cd forge
-$env:JAVA_HOME = "C:\path\to\jdk-17"
-.\gradlew.bat --no-daemon reviewGate check
+## 常用命令
+
+| 想做什么 | 游戏内命令 |
+| --- | --- |
+| 让伙伴停手，取消排队的任务 | `/geminiovo stop` |
+| 查看主人、伙伴和连接状态 | `/geminiovo status` |
+| 重新显示配对按钮 | `/geminiovo pair` |
+| 将箱子设为私有，双箱两侧一起生效 | `/geminiovo private <x> <y> <z>` |
+| 解除箱子保护 | `/geminiovo unprivate <x> <y> <z>` |
+
+## 其他用法
+
+<details>
+<summary>连不上，或者换了游戏账号</summary>
+
+先进入存档。默认端口 `38472` 被占用时，模组会换用临时端口，这时要用 `/geminiovo pair` 重新复制配置。同一时间只有一个 AI 会话能控制伙伴。
+
+换账号后，如果 `/geminiovo status` 显示的主人不对，单人房主可以用 `/geminiovo bind` 重新绑定。从 1.x 升级时，先停用旧的 Node 服务和 MCP 配置。
+
+</details>
+
+<details>
+<summary>客户端只支持 stdio</summary>
+
+直连用的是 Streamable HTTP，无需安装 Node.js。
+
+安装 Node.js 24 后，保存[桥接脚本](plugin/forge-mcp-bridge.mjs)，把[配置模板](plugin/mcp_config.json)中的 `${PLUGIN_ROOT}` 换成脚本所在目录的绝对路径。Windows 路径可以写成 `C:/Minecraft/forge-mcp-bridge.mjs`。
+
+脚本从 `~/.gemini-ovo-forge/runtime-endpoint.json` 读取当前连接信息。如果改过目录，请为脚本和模组设置相同的 `GEMINI_OVO_FORGE_HOME`。
+
+</details>
+
+<details>
+<summary>在专用服务器上玩</summary>
+
+MCP 只接受本机连接。把模组装到服务器的 `mods` 目录，AI 客户端也要在这台机器上运行。
+
+启动前，用运行服务器的系统账号创建 `~/.gemini-ovo-forge/binding.json`，填入主人在这台服务器上的玩家 UUID。
+
+```json
+{ "owner_uuid": "<玩家 UUID>" }
 ```
 
-研发约定见 [AGENTS.md](AGENTS.md)，具体职责见[交互架构](<docs/10. 架构：全局交互汇总与导读.md>)。
+保存后启动服务器。专服的 OP 不能用 `/geminiovo bind` 更换主人，需要由配置中指定的玩家进服执行 `/geminiovo pair`。
 
-## 许可
+</details>
 
-本项目采用 [MIT](LICENSE) 协议开源。
+<details>
+<summary>给伙伴换皮肤</summary>
+
+准备一张 PNG。在运行世界的电脑上保存这张皮肤，然后在游戏中用 `/geminiovo skin set <路径> [模型]` 载入。其他玩家也要安装模组才能看到它。
+
+| 操作 | 命令 |
+| --- | --- |
+| 查看当前皮肤 | `/geminiovo skin status` |
+| 重读皮肤文件 | `/geminiovo skin reload` |
+| 恢复默认皮肤 | `/geminiovo skin reset` |
+
+</details>
+
+## 开发
+
+在仓库根目录用 JDK 17 和 Node.js 24 运行 `node tools/check.mjs`。打开 `forge/build/libs/`。安装不带 `-slim` 的 JAR。
+
+[陪玩示例](plugin/skills/play-minecraft/SKILL.md) · [构建与测试](CONTRIBUTING.md) · [报告安全问题](SECURITY.md) · [MIT 许可](LICENSE)

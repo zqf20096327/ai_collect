@@ -4,13 +4,14 @@
 
 # Antigravity Studio
 
-给 Antigravity 用的桌面端多账号调度与模型代理工具。纯本地运行，无遥测，没有中转服务器。
+给 Antigravity 用的桌面端多账号调度与模型代理工具。纯本地运行，没有中转服务器。
 
 **简体中文** · [English](README.en.md)
 
 [![Release](https://img.shields.io/github/v/release/yuzhiqiang1993/antigravity-studio?style=flat-square&label=release&color=2ea44f)](https://github.com/yuzhiqiang1993/antigravity-studio/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/yuzhiqiang1993/antigravity-studio/total?style=flat-square&logo=github)](https://github.com/yuzhiqiang1993/antigravity-studio/releases)
-[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/github/license/yuzhiqiang1993/antigravity-studio?style=flat-square)](LICENSE)
+[![Listed on Awesome MyGo](https://awesomemygo.dev/badge.svg)](https://awesomemygo.dev/apps/antigravity-studio)
 [![QQ 群](https://img.shields.io/badge/QQ%E7%BE%A4-613214996-12B7F5?style=flat-square)](#支持)
 
 [功能演示](#功能演示) · [功能](#功能) · [主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/) · [下载](#下载) · [使用](#使用) · [使用指南](https://yuzhiqiang1993.github.io/antigravity-studio/) · [界面截图](#界面截图) · [常见问题](#常见问题) · [更新日志](CHANGELOG.md)
@@ -36,7 +37,7 @@ https://github.com/user-attachments/assets/56421265-6e84-4f2f-b978-e81ce126fbb6
 - **多账号池，撞限流自己切**：把多个 Google 账号放进一个面板，统一看 Gemini 和 Claude 两个池子的 5 小时与周额度。开账号池后有四种策略可选：主号优先的故障转移、谁快重置先用谁的重置优先、保缓存命中的粘性会话，还有按权重分摊的负载均衡。换号阈值同时盯 5h 和周额度，单账号能配独立的 HTTP/SOCKS5 出站代理，顺手也带了批量唤醒和 18 条 Google 常用链接。
 - **自带 Key 接第三方和本地模型（BYOK）**：内置 30 多个预设，OpenAI、Anthropic、Gemini、Vertex AI（支持直接拖入服务账号 JSON 走项目赠金）、DeepSeek、OpenRouter、硅基流动、百炼、方舟、Kimi、智谱，加上本地的 Ollama、LM Studio、vLLM，填上 Key 就能用。还能测延迟、调上下文压缩预备线（提前触发客户端压缩，改不了模型物理上限）。
 - **中枢拓扑 + 输入框状态栏（Composer HUD）**：哪条对话走了哪个号、为什么选它、上游实际回了什么模型，中枢页连线一眼看清，截图分享前点顶栏隐私模式就能隐藏敏感信息。支持的客户端还能在输入框上方挂一条轻量状态栏，直接看当前路由账号、剩余额度、输出速率和上下文占用，顺带一键优化提示词。
-- **宿主主题广场与输入框像素宠物**：内置社区主题库 [antigravity-themes](https://github.com/yuzhiqiang1993/antigravity-themes)，支持日夜双模式主题一键安装、更新检测、可视化微调配色/壁纸与导出 `.agtheme`；配合 Composer HUD，主题自带的像素宠物还能在输入框上沿随思考、工具调用和输出速率实时互动（可先逛 [在线主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/)，或按 [贡献指南](https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.md) 让 AI 帮你做一套并提 PR 上榜）。
+- **宿主主题广场与输入框互动精灵**：内置社区主题库 [antigravity-themes](https://github.com/yuzhiqiang1993/antigravity-themes)，支持日夜双模式主题一键安装、更新检测、可视化微调配色/壁纸与导出 `.agtheme`；配合 Composer HUD，主题自带的互动精灵还能在输入框上沿随思考、工具调用和输出速率实时互动（可先逛 [在线主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/)，或按 [贡献指南](https://github.com/yuzhiqiang1993/antigravity-themes/blob/main/CONTRIBUTING.md) 让 AI 帮你做一套并提 PR 上榜）。
 - **子代理分流，省主力额度**：调研、浏览、审查这些子代理任务没必要全跑最贵的模型。设置里可以先定一条「全局兜底策略」，也能按角色或精确类型单独指定走官方默认、跟主会话，还是切到别的模型。
 - **跨端会话汇总与 AI 起名**：四个客户端的聊天记录收拢到一个列表里，按工程、来源、上下文水位或清理规则筛着看，能展开主会话和子代理的调用树和开销对比。默认标题看不出写的啥，点一下让指定模型生成几个短标题就行。
 - **本地用量、日志和网络体检**：按时间段算 Token 拆解（普通输入、缓存读取、正文输出、思考推理）、缓存命中率和估算花费，也支持给自定义/中转模型配计费单价。请求不对劲时，去日志翻完整请求数据和选号决策，或者跑一遍网络体检定位卡在 DNS、直连还是本地网关。
@@ -192,7 +193,7 @@ Studio 不会在后台悄悄换端口，免得把现有客户端配置搅乱。�
 <details>
 <summary>数据存在哪？什么东西会发出去？</summary>
 
-账号凭据、配置、用量统计和调用日志都存在你电脑本地，没有任何遥测上报。只有两类内容会离开本机：一是客户端发出的模型请求（直接发往 Google 或你自己配的服务商，走对应的出站代理）；二是你主动点 AI 生成标题或提示词优化时，对应文本会发给你选定的模型。截屏或导出日志分享前，记得先脱敏（中枢顶栏也可以直接开隐私模式）。
+账号凭据、配置、用量统计和调用日志都存在你电脑本地，不会经过中转服务器。离开本机的流量主要是客户端发出的模型请求（直连 Google 或你自己配的服务商，走对应的出站代理）、你主动触发的 AI 生成标题或提示词优化，以及用于版本更新检查、公告获取、社区主题统计和匿名装机活跃计数的基础请求（不含账号凭据或对话内容）。截屏或导出日志分享前，记得先脱敏（中枢顶栏也可以直接开隐私模式）。
 
 </details>
 
@@ -200,7 +201,7 @@ Studio 不会在后台悄悄换端口，免得把现有客户端配置搅乱。�
 
 觉得顺手就点个 Star。
 
-- **主题生态与投稿**：浏览 [在线主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/)，或前往 [antigravity-themes](https://github.com/yuzhiqiang1993/antigravity-themes) 通过 PR 投稿你的日夜双模式主题与像素宠物——合并后自动上架 Studio 主题广场并计入社区创作者榜。
+- **主题生态与投稿**：浏览 [在线主题广场](https://yuzhiqiang1993.github.io/antigravity-themes/)，或前往 [antigravity-themes](https://github.com/yuzhiqiang1993/antigravity-themes) 通过 PR 投稿你的日夜双模式主题与互动精灵——合并后自动上架 Studio 主题广场并计入社区创作者榜。
 - **问题反馈与建议**：直接提 [GitHub Issues](https://github.com/yuzhiqiang1993/antigravity-studio/issues)，附上应用版本、系统版本、复现步骤和脱敏后的报错信息，别把 Token、Key 或私人对话贴上去。
 - **日常交流**：QQ 群 `613214996`（答疑与发版通知）。
 
@@ -213,5 +214,5 @@ Studio 不会在后台悄悄换端口，免得把现有客户端配置搅乱。�
 
 ## 许可证与免责声明
 
-- **许可证**：[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（源码可用，除 Anthropic, PBC 外按 MIT 条款开放）。
+- **许可证**：[MIT License](LICENSE)。
 - **免责声明**：独立第三方工具，与 Google 或 Antigravity 官方没有关联。请遵守各服务商的使用条款；多账号调度和独立出站代理绕不过服务商的权限、配额与风控，也不承诺防封号、持续可用或请求不中断。重要账号和数据请自行评估风险并做好备份。

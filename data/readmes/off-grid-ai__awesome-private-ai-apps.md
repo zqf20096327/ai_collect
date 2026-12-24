@@ -79,7 +79,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | App | Jobs it covers | Windows | Linux | Price |
 |---|---|---|---|---|
-| **[Off Grid AI](https://getoffgridai.co/)** | Chat, images, voice, documents free. Pro: meeting notes, dictation, screen memory, time tracking, computer use | Yes, x64 | Yes, x64 AppImage and .deb, Ubuntu 24.04+ | Free. Pro $41.99 once (limited time, regular $119), 5 devices |
+| **[Off Grid AI](https://getoffgridai.co/)** | Chat, images, voice, documents free. Pro: meeting notes, dictation, screen memory, time tracking, computer use | Yes, x64 | Yes, x64 AppImage and .deb, Ubuntu 24.04+ | Free. Pro $39.99 once (limited time, regular $119), 5 devices |
 | LM Studio | Chat; Bionic agent | x64 and ARM | x64 and ARM64 AppImage, Ubuntu 20.04+ | Free plan with local models; Bionic+ $20 a month |
 | Jan | Chat | x64 and ARM64 | Flatpak, AppImage, .deb | Free, open source (Apache 2.0) |
 | Ollama | Local model runtime and API | Yes, installer | Yes, install script | Local use free and unlimited; cloud Pro $20 a month |
@@ -94,7 +94,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | App | Platforms | Transcribes on your computer | Price | Best for |
 |---|---|---|---|---|
-| [Off Grid AI Pro](https://getoffgridai.co/pro/) | Mac (Apple silicon), Windows, Linux | Yes | One payment of $41.99 right now (regular $119), or $7.99/month | Private notes on any computer |
+| [Off Grid AI Pro](https://getoffgridai.co/pro/) | Mac (Apple silicon), Windows, Linux | Yes | One payment of $39.99 right now (regular $119), or $7.99/month | Private notes on any computer |
 | MacWhisper | Mac | Yes | Free, Pro €64 once | Free and private on a Mac |
 | Granola | macOS, Windows, iOS, Android | No (Deepgram, AssemblyAI) | Free (30 days of history), Business $14/user/month | Shared team notes |
 | Krisp | Windows, macOS | English only | Core $8/month yearly, $16 monthly | Noisy rooms |
@@ -111,7 +111,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | App | One-time price | What it records | Where transcription runs | Computers |
 |---|---|---|---|---|
-| [Off Grid AI Pro](https://getoffgridai.co/pro/) | $41.99 once, up to 5 devices | Call audio, your mic and the screen; auto-starts on Zoom and Google Meet, or press **Record meeting** | Your computer (Whisper); summary by a local model | Mac (Apple silicon), Windows, Linux |
+| [Off Grid AI Pro](https://getoffgridai.co/pro/) | $39.99 once, up to 5 devices | Call audio, your mic and the screen; auto-starts on Zoom and Google Meet, or press **Record meeting** | Your computer (Whisper); summary by a local model | Mac (Apple silicon), Windows, Linux |
 | MacWhisper | €64 once (Pro) | Zoom, Teams, Webex, Skype, Chime, Discord and any app's audio (Pro only) | Your Mac, unless you connect a cloud service | Mac |
 | Talat | $189 lifetime licence | Both sides of Zoom, Teams and Meet calls, started on its own | Your computer; summaries by a built-in Qwen3.5-4B | Mac (Apple silicon, macOS 15+), Windows 10+ |
 | Anarlog (was Hyprnote, then Char) | Free plan | Your device's audio, no bot | Your computer, unlimited on the free plan | Mac; Windows and Linux in beta |
@@ -123,7 +123,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | App | Platforms | Transcribes on your computer | Price | Best for |
 |---|---|---|---|---|
-| [Off Grid AI Pro](https://getoffgridai.co/pro/) | Mac (Apple silicon), Windows x64, Linux x64 | Yes (Whisper or Qwen3-ASR) | One payment of $41.99 right now (regular $119), or $7.99/month, up to 5 devices | Dictation plus meetings and memory, paid once |
+| [Off Grid AI Pro](https://getoffgridai.co/pro/) | Mac (Apple silicon), Windows x64, Linux x64 | Yes (Whisper or Qwen3-ASR) | One payment of $39.99 right now (regular $119), or $7.99/month, up to 5 devices | Dictation plus meetings and memory, paid once |
 | Handy | Mac, Windows, Linux | Yes (Whisper, Parakeet) | Free, MIT licence | Free, open-source dictation |
 | Superwhisper | Mac, Windows, Linux, iOS, Android | Yes, or cloud models | Free; Pro $8.49/month, $84.99/year or $249.99 once | Polish and phone apps |
 | VoiceInk | Apple silicon Mac (macOS 14.4+), iOS | Yes | $25 once (1 Mac), $39 (2), $49 (3) | Cheapest paid Mac app |
@@ -138,7 +138,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | | Price | Computers | Speech to text on your computer | Types into any app |
 |---|---|---|---|---|
-| [Off Grid AI Pro](https://getoffgridai.co/pro/) | $41.99 once, up to 5 devices | Mac (Apple silicon), Windows, Linux (x64) | Yes | Yes, pastes at your cursor |
+| [Off Grid AI Pro](https://getoffgridai.co/pro/) | $39.99 once, up to 5 devices | Mac (Apple silicon), Windows, Linux (x64) | Yes | Yes, pastes at your cursor |
 | Handy | Free, open source (MIT) | Mac, Windows, Linux | Yes | Yes, pastes into the app you're in |
 | VoiceInk | $25 once (1 Mac), $39 (2), $49 (3) | Apple silicon Mac, macOS 14.4+ | Yes | Yes |
 | MacWhisper Pro | €64 once per licence, free version too | Mac | Yes, or cloud providers you connect | Yes, system-wide dictation |
@@ -158,7 +158,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 | Computers | Mac, Windows, Linux (Wayland support limited) | Apple silicon Mac only | Mac, Windows, Linux (Wayland) | Mac (Apple silicon), Windows, Linux (x64) |
 | Phones | Not listed | iOS app | iOS and Android | Voice input in its own chat |
 | Open source | Yes, MIT | Yes, GPL v3 | Not listed | The free app is (AGPL v3); Pro, with dictation, is not |
-| Price | Free | $25, $39 or $49 once | Free plan; Pro $8.49 a month, $84.99 a year or $249.99 lifetime | $41.99 once, or $7.99 a month |
+| Price | Free | $25, $39 or $49 once | Free plan; Pro $8.49 a month, $84.99 a year or $249.99 lifetime | $39.99 once, or $7.99 a month |
 | Devices | Any | 1, 2 or 3 Macs | As many as you like | Up to 5 |
 | File transcription | Not listed | Not listed | Pro | Yes |
 | Meeting recording | Not listed | Not listed | Mac only | No bot; Mac, Windows, Linux |
@@ -170,7 +170,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | | Price | Devices | Checks on your computer | Works in other apps | AI rewrites on your computer |
 |---|---|---|---|---|---|
-| [Off Grid AI Pro](https://getoffgridai.co/pro/) (Scribe) | $41.99 once, up to 5 devices | Mac (Apple silicon), Windows, Linux, plus iPhone and Android | Yes | Yes, plus one shortcut everywhere | Yes, with a local chat model and your style guide |
+| [Off Grid AI Pro](https://getoffgridai.co/pro/) (Scribe) | $39.99 once, up to 5 devices | Mac (Apple silicon), Windows, Linux, plus iPhone and Android | Yes | Yes, plus one shortcut everywhere | Yes, with a local chat model and your style guide |
 | Harper | Free, open source (Apache-2.0) | Mac app; browser and editor plugins everywhere | Yes | On Mac, and through its browser and editor plugins | No AI rewrites |
 | Apple Writing Tools | Included with macOS | Macs with Apple Intelligence (M1 or later) | On-device, with larger requests on Apple's Private Cloud Compute | Yes, in most places you write | On-device or Private Cloud Compute |
 | Writing Tools (open source) | Free (GPL-3.0) | Windows, Mac (macOS 14+), Linux | Only with a local model you set up | Yes, select and press Ctrl+Space | Only if you point it at Ollama or llama.cpp |
@@ -182,7 +182,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | | Price | Platforms | Notes stored as | Opens an Obsidian vault | AI |
 |---|---|---|---|---|---|
-| [Off Grid AI Pro](https://getoffgridai.co/pro/) (Notes) | $41.99 once, up to 5 devices | Mac (Apple silicon), Windows, Linux, iPhone, Android | Plain Markdown files | Yes, as it is | On your computer |
+| [Off Grid AI Pro](https://getoffgridai.co/pro/) (Notes) | $39.99 once, up to 5 devices | Mac (Apple silicon), Windows, Linux, iPhone, Android | Plain Markdown files | Yes, as it is | On your computer |
 | Logseq | Free, open source (AGPL-3.0) | Desktop and mobile | Markdown files, with a database version in beta | Not listed | Not listed |
 | Zettlr | Free, open source (GPL-3.0) | Windows, Mac, Linux | Files on your computer | Opens any folder of Markdown | Not listed; LanguageTool for grammar |
 | Joplin | App open source; Joplin Cloud from €2.40 a month billed yearly | Windows, Mac, Linux, Android, iOS | Notes in Markdown or rich text, end-to-end encrypted sync | Not listed | Joplin Cloud AI (beta), hosted by Joplin Cloud |
@@ -194,7 +194,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | App | Platforms | Stays on your computer | Price | Best for |
 |---|---|---|---|---|
-| [Off Grid AI Pro](https://getoffgridai.co/pro/) | Mac (Apple silicon), Windows, Linux | Yes, local models | One payment of $41.99 right now (regular $119), or $7.99/month | Memory plus meetings, paid once |
+| [Off Grid AI Pro](https://getoffgridai.co/pro/) | Mac (Apple silicon), Windows, Linux | Yes, local models | One payment of $39.99 right now (regular $119), or $7.99/month | Memory plus meetings, paid once |
 | Screenpipe | macOS 13+, Windows 10+, Linux | Yes by default; local or cloud model | Free (limited history), Basic $250/year | Developers and AI agents |
 | Windows Recall | Windows 11 Copilot+ PCs | Yes, encrypted | Included with the PC | Copilot+ PC owners |
 | Trailback | macOS 13+, Windows 10/11 | Yes, encrypted | One-time, per computer ($9, listed down from $19) | Finding pages and files cheaply |
@@ -207,7 +207,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | | Timers needed | Activity stored | AI on your activity | Computers | Price |
 |---|---|---|---|---|---|
-| 1. [Off Grid AI](https://getoffgridai.co/) | No | Your disk | Local model | Mac (Apple silicon), Windows, Linux | Free app; Reflect needs Pro, $41.99 paid once, or $7.99 a month |
+| 1. [Off Grid AI](https://getoffgridai.co/) | No | Your disk | Local model | Mac (Apple silicon), Windows, Linux | Free app; Reflect needs Pro, $39.99 paid once, or $7.99 a month |
 | 2. ActivityWatch | No | Your device | Not listed | Windows, macOS, Linux, Android | Free, open source |
 | 3. Memtime | No | Your device | Not listed | Windows, Mac, Linux | From $14 a user a month, billed yearly |
 | 4. Timing | No | Your Mac, unless you use Sync | Google Vertex AI, EU (Expert and up) | macOS only | Expert $11 a month, billed yearly |
@@ -221,7 +221,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | | Sends on its own? | Where the AI reads your mail | Calendar | Price |
 |---|---|---|---|---|
-| 1. [Off Grid AI Pro](https://getoffgridai.co/pro/) | No. It sends when you ask; its own suggestions wait for your yes | Your computer, local model | Reads Google primary and Outlook calendars; adds Apple Calendar (Mac) or Outlook (Windows) events, and Google events through Web Use | $41.99, paid once, or $7.99 a month |
+| 1. [Off Grid AI Pro](https://getoffgridai.co/pro/) | No. It sends when you ask; its own suggestions wait for your yes | Your computer, local model | Reads Google primary and Outlook calendars; adds Apple Calendar (Mac) or Outlook (Windows) events, and Google events through Web Use | $39.99, paid once, or $7.99 a month |
 | 2. Superhuman Mail | "Never sent automatically" (Auto Drafts) | Cloud; Anthropic and OpenAI listed as subprocessors | Calendar and scheduling | Business $33 a member a month, yearly |
 | 3. Jace | Not by default; auto-send is opt-in | Cloud | Calendars and scheduling | From $20 a month, yearly |
 | 4. Fyxer | No for replies; meeting recaps can go out if you choose | Fyxer's servers | Not listed in detail | Free plan; Pro $37 a month, yearly |
@@ -235,7 +235,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | | Runs on | Local models | Setup | Where it works | Asks before acting | Price |
 |---|---|---|---|---|---|---|
-| 1. [Off Grid AI](https://getoffgridai.co/) | Mac (Apple silicon), Windows, Linux | Built in | Download the app | Your desktop apps and browser | Yes, each task | Free app; Pro $41.99, paid once, or $7.99 a month |
+| 1. [Off Grid AI](https://getoffgridai.co/) | Mac (Apple silicon), Windows, Linux | Built in | Download the app | Your desktop apps and browser | Yes, each task | Free app; Pro $39.99, paid once, or $7.99 a month |
 | 2. Browser Use | Not listed | Ollama or any OpenAI-compatible server | Python 3.11+ and code | Browser only | Not listed | Free library; cloud browsers $0.06 an hour |
 | 3. Agent Zero | Anywhere Docker runs | Ollama and LM Studio listed | A0 Launcher and Docker | Its own Linux workspace | Its safety notes say review | Free |
 | 4. UI-TARS Desktop | macOS, Windows | Guide uses a hosted endpoint | Download, then set a model URL and key | Desktop and browser | Not listed | Free; repository archived |
@@ -248,7 +248,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | | Works in | Model runs | Hands sensitive steps to you | Price |
 |---|---|---|---|---|
-| 1. [Off Grid AI](https://getoffgridai.co/) | Your Chrome or Firefox | Your computer (OGAD) | Passwords, codes, card numbers, CAPTCHAs, in code | Pro $41.99, paid once |
+| 1. [Off Grid AI](https://getoffgridai.co/) | Your Chrome or Firefox | Your computer (OGAD) | Passwords, codes, card numbers, CAPTCHAs, in code | Pro $39.99, paid once |
 | 2. Nanobrowser | Your Chrome or Edge | Your choice: cloud key or Ollama, LM Studio | Payments, passwords, codes | Free, you pay your model provider |
 | 3. Claude in Chrome | Your Chrome | Anthropic's Claude | Asks before purchases and actions you can't undo | Claude paid plans, from $17 a month yearly |
 | 4. ChatGPT browser extension | Your Chrome, Edge, Brave, Opera, Vivaldi | OpenAI's ChatGPT | Asks before each new site | Not listed on its page |
@@ -262,7 +262,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 
 | Tool | Does | Phones | Computers | Works over the internet | Price |
 |---|---|---|---|---|---|
-| [Off Grid AI](https://getoffgridai.co/) | Files, clipboard text, passwords, chats and projects | iPhone, Android | Mac (Apple silicon), Windows x64, Linux x64 | No, local network only | Sync needs Pro: one payment of $41.99 right now (regular $119), or $7.99/month |
+| [Off Grid AI](https://getoffgridai.co/) | Files, clipboard text, passwords, chats and projects | iPhone, Android | Mac (Apple silicon), Windows x64, Linux x64 | No, local network only | Sync needs Pro: one payment of $39.99 right now (regular $119), or $7.99/month |
 | KDE Connect / GSConnect | Files, clipboard text, notifications, SMS | Android, iOS (limited) | Linux, Windows, macOS | Same network, or a VPN | Free |
 | Syncthing | Keeps whole folders in sync | Community apps (Syncthing-Fork, Möbius Sync) | Windows, macOS, Linux, BSD | Yes, through encrypted relays | Free, MPL-2.0 |
 | KeePassXC + a KeePass phone app | Passwords in one encrypted file | KeePassDX (Android), KeePassium or Strongbox (iPhone) | Windows, macOS, Linux | However you move the file | KeePassXC and KeePassDX free; iPhone apps have paid tiers |
@@ -376,7 +376,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 | Browser and computer agent | Claude Pro, with Claude in Chrome | $20 a month, $200 a year | $600 | Pro. Web Use in Chrome or Firefox, Computer Use |
 | Email and calendar assistant | Superhuman Business | $33 a member a month, billed yearly | $1,188 | Pro, partly. Reads mail and calendars, drafts in Chat |
 | Images and video | Midjourney Basic | $10 a month, $96 a year | $288 | Images free. Video with Pro |
-| **All ten** | | | **$5,075.25** | **Pro $41.99 once** |
+| **All ten** | | | **$5,075.25** | **Pro $39.99 once** |
 
 [Full list with sources](lists/which-ai-subscriptions-can-you-replace-with-one-app-in-2026-pay-once-runs-on-your-own-devices.md) · [Read on dev.to](https://dev.to/alichherawalla/which-ai-subscriptions-can-you-replace-with-one-app-in-2026-pay-once-runs-on-your-own-devices-4ke3)
 
@@ -396,7 +396,7 @@ Use it, share it, copy the tables. If something's wrong or missing, [open an iss
 | 1Password Individual | Passwords | Billed yearly only | $47.88 ($35.88 first year for new customers) | Pro, computer and phone |
 | Paste Personal | Clipboard history | $3.99 | $29.99 | Pro |
 | Rewind / Limitless | Screen memory | No longer sold | Not counted | Pro (Memory) |
-| **All 11 priced tools** | | **$1,589.40 a year** | **$1,234.70** | **$41.99 once** |
+| **All 11 priced tools** | | **$1,589.40 a year** | **$1,234.70** | **$39.99 once** |
 
 [Full list with sources](lists/how-much-do-ai-subscriptions-cost-in-2026-yearly-totals-for-popular-ai-tools-and-what-paying-once-saves.md) · [Read on dev.to](https://dev.to/alichherawalla/how-much-do-ai-subscriptions-cost-in-2026-yearly-totals-for-popular-ai-tools-and-what-paying-once-3f9)
 

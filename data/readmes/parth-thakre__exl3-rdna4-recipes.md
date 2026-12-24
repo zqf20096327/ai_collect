@@ -59,7 +59,7 @@ setup/build_exllamav3.sh && setup/install_tabby.sh
 setup/download_models.sh && serve/run_tabby_qwen4.sh
 ```
 
-For NemoChonk-Nano-95B: `setup/download_models.sh nemochonk && serve/run_tabby_nemochonk.sh`. For Muse-Glimmer-1.5: `setup/download_models.sh glimmer && serve/run_tabby_glimmer.sh` (or `glimmer35` + `QUANT=3.5`).
+For NemoChonk-Nano-95B: `setup/download_models.sh nemochonk && serve/run_tabby_nemochonk.sh`. For Muse-Glimmer-1.5: `setup/download_models.sh glimmer && serve/run_tabby_glimmer.sh` (or `glimmer35` + `QUANT=3.5 EXL3_INT8_SLICE_N=2048`).
 
 </details>
 
@@ -109,13 +109,15 @@ Measured on a single 16 GB RX 9070 XT (`gfx1201`; RX 9070 shares `gfx1201`) with
 | **[Qwen3.8-27B](docs/models.md#qwen38-27b)** | 96k–128k · 3 slots | **~160** / **~195–200** tok/s | 1,100–1,350 tok/s | 16 GB | Linux · WSL2 |
 | **[Inkling 2 Mini](docs/models.md#inkling-2-mini)** | 128k · 3 slots | **152.5** / **217.1** tok/s | 2,230–2,499 tok/s | 16 GB | Linux · WSL2 (64k MTP) |
 
+The table shows Muse-Glimmer’s original weights. For the December 24 replacements, see [full GPU and headroom recipes](docs/glimmer.md#full-gpu-or-headroom) with DFlash2, vision and two slots.
+
 Sharing the GPU with a desktop? Use **Qwen3.8 at 96k**, [offload more Qwen4 experts](docs/qwen4.md#sharing-the-gpu), raise NemoChonk `SPLIT`, or trim [Muse-Glimmer's context](docs/glimmer.md#sharing-the-gpu).
 
 ---
 
 ## Speedups
 
-Built on patched [ExLlamaV3](https://github.com/turboderp-org/exllamav3) (`v1.7.5`, `603c31c4`) and unmodified [TabbyAPI](https://github.com/theroyallab/tabbyAPI) (`d6c644d`).
+Built on patched [ExLlamaV3](https://github.com/turboderp-org/exllamav3) (`dev` `62258151`, `v1.7.5` + 53 commits) and unmodified [TabbyAPI](https://github.com/theroyallab/tabbyAPI) (`e0a192d8`). The table was measured on earlier bases (`603c31c4`, or the one a row names); the [rebase check](notes/measurements.md#62258151-since-2026-12-24) compares the two.
 
 Direct ExLlamaV3 A/B on RX 9070 XT + Ryzen 7 9700X (ROCm 7.2, Q4 KV):
 
@@ -127,7 +129,7 @@ Direct ExLlamaV3 A/B on RX 9070 XT + Ryzen 7 9700X (ROCm 7.2, Q4 KV):
 
 At **native 1M context**, Qwen4 holds **1,880 tok/s** prefill at `1,032k` (~9m 15s, **3/3 needles verbatim**, `0.96 GiB` VRAM free).
 
-<details><summary>What the 28-commit RDNA4 &amp; Zen 5 patch stack adds</summary>
+<details><summary>What the 30-commit RDNA4 &amp; Zen 5 patch stack adds</summary>
 
 - **GPU roofline kernels (`96–100%` GDDR6 roof, `-40%` launches)** — `gfx12` WMMA multi-row GEMV (integer & half-integer `1.5/2.5/3.5 bpw`), single-launch fused-Hadamard GEMV, native wave32 `exl3_moe_coop` (`565.5 GB/s`), `128×64` Gated DeltaProduct direct scan (`2.81×`), fused `WideResidual` sites & collect+RMSNorm, fused DS3 routing, 32-row graphed `GatedMLP`, and split-decode Q4W tuning.
 - **Zen 5 AVX-512 CPU MoE & prefill (`98.6%` DDR5 roof)** — `57.2 GB/s` AVX-512 VBMI wide `m<=8` microkernel, vectorized `clamped_relu2`, persistent NT `StagePool`, `act=6` fused streamed prefill (`3.60×` faster prefill), early CPU-split issue, and global-greedy heterogeneous per-layer GPU/CPU split (`EXL3_MOE_SPLIT_BALANCE=1`).
@@ -148,7 +150,7 @@ At **native 1M context**, Qwen4 holds **1,880 tok/s** prefill at `1,032k` (~9m 1
 | [Windows 11 (WSL2)](docs/wsl2.md) | `.wslconfig`, page file & WDDM budgets, Ubuntu 22.04/24.04 benchmarks |
 | [Container](container/README.md) · [Open WebUI](serve/open-webui.md) | Docker/Podman flags, storage, image builds, web chat |
 | [Troubleshooting](docs/troubleshooting.md) | Host ROCm packages, GPU hang triage (`./triage.sh`), startup fixes |
-| [Patches](patches/README.md) · [Measurements](notes/measurements.md) | 28-commit stack, methodology, [benchmarks](bench/README.md), [kernels](kernels/README.md), [log](notes/research-log.md), [reviews](notes/reviews.md) |
+| [Patches](patches/README.md) · [Measurements](notes/measurements.md) | 30-commit stack, methodology, [benchmarks](bench/README.md), [kernels](kernels/README.md), [log](notes/research-log.md), [reviews](notes/reviews.md) |
 
 <details><summary>Credits and licences</summary>
 

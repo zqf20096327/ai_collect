@@ -1,4 +1,4 @@
-# Medical RAG Knowledge Graph Explorer
+# Medical Graph RAG Explorer
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
@@ -7,216 +7,112 @@
 [![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
-A RAG pipeline that combines a biomedical knowledge graph with vector search to answer medical research questions. Documents are embedded, linked by semantic similarity and shared biomedical entities, and traversed with a priority-based graph algorithm that expands context until the LLM confirms a sufficient answer.
-
-## Demo
-
-[![Demo video](https://img.youtube.com/vi/euVsXqd9A5c/maxresdefault.jpg)](https://youtu.be/euVsXqd9A5c)
+A library-first biomedical Graph RAG system combining **Qdrant local vector search + SQLite FTS5 BM25 hybrid retrieval**, **FlashRank reranking**, an **IDF-weighted bipartite `Chunk <-> Entity/MeSH` knowledge graph with Personalized PageRank**, and **single-call streaming synthesis** via any OpenAI-compatible LLM (DeepSeek, Ollama, LM Studio, vLLM, or a Kaggle proxy) with inline `[PMID]` citations.
 
 ---
 
-## How it works
+## Architecture
 
-When you submit a query:
-
-1. **Retrieval** - FAISS finds the most relevant document chunks using `abhinand/MedEmbed-small-v0.1` embeddings. A cross-encoder reranker (`jinaai/jina-reranker-v1-turbo-en`) re-scores the top 20 results and returns the top 4.
-
-2. **Graph traversal** - Starting from the nodes closest to the retrieved documents, a priority queue explores the knowledge graph. Neighbours are penalised if their biomedical concepts are already covered by visited nodes, steering traversal toward new information.
-
-3. **Sufficiency check** - Every 3 nodes (after a minimum of 8), DeepSeek evaluates whether the accumulated context is sufficient to answer the query. Traversal stops early if it is, or continues up to 25 nodes.
-
-4. **Answer generation** - If early stopping triggers, the synthesised answer is returned directly. Otherwise, the full accumulated context is passed to DeepSeek for a final answer.
-
-The knowledge graph is built once per dataset. Nodes are document chunks; edges connect chunks that exceed 0.8 cosine similarity and share at least one biomedical named entity. Concept extraction uses `d4data/biomedical-ner-all`, filtered to eight entity groups (DISEASE, CHEMICAL, SPECIES, DNA, CELL_TYPE, CELL_LINE, RNA, PROTEIN). MeSH terms from PubMed articles are merged in when available, giving higher-quality concept coverage than NER alone.
+1. **Ingestion (`pubmed.py`, `ingest.py`):** Async `httpx` + `defusedxml` client for NCBI E-utilities with strict pre-request rate limiting (`2.8 req/s` default, `9 req/s` with `NCBI_API_KEY`) and retry on 429/5xx. Abstracts <= 1,500 chars stay intact to preserve clinical context.
+2. **Embedded Hybrid Store (`store.py`):** Single `SentenceTransformer` pass (`abhinand/MedEmbed-large-v0.1`, 1024-dim; runs on Kaggle CUDA in GPU mode) persisted in **Qdrant (local mode)** + stdlib **SQLite FTS5** (Okapi BM25), fused with RRF and idempotent upserts (zero `pickle`, CPU-friendly without AVX2).
+3. **Bipartite Knowledge Graph (`graph.py`):** Extracts biomedical entities via the **OpenMed SuperClinical** ensemble (`DiseaseDetect-434M`, `ChemicalDetect-184M`, `GenomeDetect-434M` on Kaggle CUDA GPU; falls back to `d4data/biomedical-ner-all` locally) merged with MeSH terms and links `Chunk <-> Entity` in `O(mentions)` time, plus sparse top-k semantic edges via Qdrant (`O(N log N)`). Entity edges are IDF-weighted and persisted atomically as JSON.
+4. **Single-Pass Graph Retrieval (`retriever.py`):** Qdrant + FTS5 hybrid RRF search -> single **FlashRank** cross-encoder reranker -> **NetworkX Personalized PageRank** over the bipartite graph to pull multi-hop evidence within a character budget (zero LLM calls during traversal).
+5. **Streaming Generation & Caching (`generator.py`, `cache.py`):** Direct `openai` SDK targeting DeepSeek or any OpenAI-compatible endpoint (`1` streaming LLM call per uncached query) backed by **`diskcache`** exact caching (keyed on query, corpus version, and model) with optional **Qdrant** semantic caching.
+6. **Interactive UI (`app.py`, `viz.py`):** Streamlit dashboard with sidebar LLM endpoint switching, interactive **Apache ECharts** bipartite subgraph visualization, Evidence Matrix table, Claim Support audit, and PubMed/ClinicalTrials.gov citation cards.
 
 ---
 
-## Features
+## Project Structure
 
-- **Live PubMed search** - search by topic, fetch abstracts and MeSH terms via the NCBI Entrez API, and ingest directly into the pipeline without any file uploads
-- **Pre-built FAISS index** - the repo ships with a pre-built index so you can query immediately after initialization
-- **Semantic response cache** - a three-tier cache (memory, SQLite, FAISS semantic search) avoids redundant LLM calls for similar queries
-- **Real-time graph traversal display** - the sidebar shows each node as it is visited during traversal
-- **Traversal-scoped statistics** - graph statistics report only the subgraph actually visited, not the full corpus graph
-- **Configurable retrieval pipeline** - reranking, LLM chain extraction, edge threshold, traversal depth, and cache distance are all tunable via config or the UI
-
----
-
-## Project structure
-
-```
+```text
 Medical-Research-Assistant/
-├── app.py                        # Streamlit application
-├── streaming.py                  # Real-time traversal display
+├── app.py                         # Streamlit chat & ingestion UI
+├── scripts/
+│   └── seed_corpus.py             # CLI corpus seeder (JSON or live PubMed)
 ├── medical_graph_rag/
-│   ├── config.py                 # All constants and tunable parameters
-│   ├── pipeline.py               # Main orchestrator (Main class)
-│   ├── graph.py                  # Knowledge graph construction and traversal
-│   ├── graph_viz.py              # Matplotlib graph visualization
-│   ├── rag_chain.py              # QueryEngine: traversal algorithm and LLM calls
-│   ├── vectorstore.py            # FAISS index, reranking, retrieval pipeline
-│   ├── cache.py                  # Three-tier semantic response cache
-│   ├── batch_processor.py        # Async batch document processing
-│   ├── document_processor.py     # Text splitting and metadata extraction
-│   └── pubmed_downloader.py      # NCBI Entrez API client
-├── data/
-│   └── output/processed_pmc_data/
-│       └── pmc_chunks.json       # Default pre-chunked dataset
-├── faiss_index/                  # Pre-built FAISS index
-└── tests/                        # pytest test suite
+│   ├── settings.py                # pydantic-settings runtime config
+│   ├── models.py                  # Pydantic domain models
+│   ├── pubmed.py                  # Async rate-limited NCBI E-utilities client
+│   ├── ingest.py                  # Unified JSON loader & sentence chunker
+│   ├── store.py                   # Qdrant local + SQLite FTS5 hybrid store
+│   ├── graph.py                   # Bipartite Chunk <-> Entity graph + PPR
+│   ├── retriever.py               # Hybrid -> FlashRank -> PPR retriever
+│   ├── cache.py                   # diskcache exact + optional Qdrant semantic cache
+│   ├── generator.py               # Direct OpenAI-SDK streaming LLM client
+│   ├── pipeline.py                # MedicalGraphRAG facade
+│   └── viz.py                     # Interactive Apache ECharts & Plotly viz
+└── tests/                         # Fast deterministic pytest suite + sample fixture
 ```
 
 ---
 
-## Installation
+## Quickstart
 
-**Requirements:** Python 3.11+, a DeepSeek API key
+**Requirements:** Python 3.11+ and a DeepSeek API key.
 
 ```bash
 git clone https://github.com/Chrisolande/Medical-Research-Assistant.git
 cd Medical-Research-Assistant
+uv sync --extra dev --extra test
 ```
 
-**Using uv (recommended):**
+Create `.env`:
 
-```bash
-pip install uv
-uv sync --all-extras
-```
-
-**Using pip:**
-
-```bash
-pip install -e ".[dev,test]"
-```
-
-**Environment setup:**
-
-```bash
-cp .env.example .env
-# Edit .env and add your keys
-```
-
-`.env.example`:
-
-```
+```env
 DEEPSEEK_API_KEY=your_deepseek_key_here
 NCBI_EMAIL=your@email.com
+# Optional: raises NCBI PubMed rate limit from ~3 req/s to ~9 req/s
+# NCBI_API_KEY=your_ncbi_key
 ```
 
-`NCBI_EMAIL` is required only if you want to use the live PubMed search feature. Any valid email address works; it is sent to NCBI in request headers as required by their API terms of service.
-
----
-
-## Usage
+Seed the local index (optional; you can also load directly from the Streamlit sidebar):
 
 ```bash
-streamlit run app.py
+# Seed from the bundled 20-article fixture
+uv run python scripts/seed_corpus.py
+
+# Or fetch live PubMed articles
+uv run python scripts/seed_corpus.py --pubmed-query "metformin diabetes inflammation" --max-results 50 --email your@email.com
 ```
 
-### Option A - Query immediately with the pre-built index
+Launch the app:
 
-1. Click **Initialize Pipeline** in the sidebar
-2. Click **Load pmc_chunks.json** to load the default dataset
-3. Type a question and press Enter
-
-### Option B - Search PubMed and build a custom knowledge base
-
-1. Click **Initialize Pipeline**
-2. Enter your NCBI email in the **Search PubMed** section
-3. Type a search topic (e.g. `COVID-19 long term effects children`)
-4. Set the number of articles and click **Fetch and Ingest**
-5. Wait for graph construction to complete, then query
-
-### Option C - Upload your own data
-
-Upload a JSON file in the **Upload Custom JSON** section. Two formats are supported:
-
-**Pre-chunked format:**
-
-```json
-{
-  "documents": [
-    {"content": "Abstract text...", "metadata": {"pmid": "12345", "title": "..."}}
-  ]
-}
-```
-
-**Raw PMC format:**
-
-```json
-[
-  {"abstract": "Abstract text...", "pmid": "12345", "title": "..."}
-]
+```bash
+uv run streamlit run app.py
 ```
 
 ---
 
-## Configuration
+## Benchmarks (`scripts/eval_rag.py`)
 
-All tunable parameters live in `medical_graph_rag/config.py`. Key values:
+Measured on the **50-query golden set** (`tests/fixtures/golden_eval_50.json`: 35 single-doc + 15 multi-doc rare MeSH) over **200 real PubMed articles** (`tests/fixtures/eval_corpus_200.json`, 319 chunks) using **`abhinand/MedEmbed-large-v0.1`** on Kaggle T4 CUDA:
 
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `LLM_MODEL_NAME` | `deepseek-chat` | DeepSeek model |
-| `EMBEDDING_MODEL_NAME` | `abhinand/MedEmbed-small-v0.1` | Biomedical embedding model |
-| `GRAPH_EDGE_SIMILARITY_THRESHOLD` | `0.8` | Minimum cosine similarity to create a graph edge |
-| `MIN_NODES_TO_TRAVERSE` | `8` | Nodes visited before sufficiency checks begin |
-| `MAX_NODES_TO_TRAVERSE` | `25` | Hard traversal limit |
-| `ANSWER_CHECK_INTERVAL` | `3` | How often the LLM checks for a sufficient answer |
-| `RERANKER_TOP_N` | `4` | Documents returned after reranking |
-| `USE_LLM_CHAIN_EXTRACTOR` | `False` | Enable LLM-based sentence extraction in retrieval |
-| `DEFAULT_MAX_DISTANCE_THRESHOLD` | `0.4` | L2 distance ceiling for semantic cache hits |
-| `PUBMED_DEFAULT_MAX_RESULTS` | `50` | Default article count for PubMed searches |
+| Retrieval Mode | Recall@5 | MRR@5 |
+|---|---:|---:|
+| `vector_only` | 0.817 | 0.845 |
+| `hybrid_rrf` (Qdrant + SQLite FTS5) | **0.897** | **0.887** |
+| `hybrid_plus_ppr` (Hybrid + Bipartite PPR) | 0.887 | 0.880 |
 
-The Streamlit sidebar also exposes cache on/off and the semantic distance threshold at runtime without needing to edit files.
+Hybrid RRF improves Recall@5 by **+8.0 pts** and MRR@5 by **+4.2 pts** over dense vector search alone. Run `.venv/bin/python scripts/eval_rag.py` to reproduce on your environment.
 
 ---
 
 ## Development
 
 ```bash
-# Run tests
-pytest
+# Run test suite
+uv run pytest --cov=medical_graph_rag --cov-report=term-missing
 
-# Run with coverage
-pytest --cov=medical_graph_rag --cov-report=html
+# Lint, format, and type check
+uv run ruff check . && uv run mypy medical_graph_rag/
 
-# Lint and format
-ruff check . --fix && ruff format .
-
-# Security scan
-bandit -r medical_graph_rag/ app.py -ll --skip B101,B403,B601
-
-# Install pre-commit hooks
-pre-commit install
+# Complexity and security checks
+uv run radon cc app.py medical_graph_rag/ -s --min C
+uv run bandit -r medical_graph_rag/ app.py -c pyproject.toml -ll
 ```
-
----
-
-## Models used
-
-| Model | Purpose | Source |
-|-------|---------|--------|
-| `deepseek-chat` | Answer generation and sufficiency checking | DeepSeek API |
-| `abhinand/MedEmbed-small-v0.1` | Document and query embeddings | HuggingFace |
-| `d4data/biomedical-ner-all` | Biomedical named entity extraction | HuggingFace |
-| `jinaai/jina-reranker-v1-turbo-en` | Cross-encoder reranking | HuggingFace |
-| `ms-marco-MiniLM-L-12-v2` | FlashRank reranking | HuggingFace |
-
----
-
-## Contributing
-
-1. Fork the repository and create a feature branch
-2. Install development dependencies: `uv sync --all-extras`
-3. Make your changes following the project style (ruff)
-4. Write tests and update documentation as needed
-5. Set up pre-commit hooks: `pre-commit install`
-6. Submit a pull request with a clear description of your changes
 
 ---
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+MIT. See [LICENSE](LICENSE).

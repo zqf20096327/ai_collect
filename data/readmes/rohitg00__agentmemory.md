@@ -743,7 +743,7 @@ agentmemory connect openclaw
 openclaw config validate
 ```
 
-Restart OpenClaw and test recall in a new session. For the [ClawHub plugin](https://clawhub.ai/rohitg00/plugins/agentmemory), use the owner-qualified install command in the [OpenClaw guide](integrations/openclaw/README.md#install-from-clawhub) instead.
+Restart OpenClaw and test recall in a new session. For the [ClawHub plugin](https://clawhub.ai/agentmemory/plugins/agentmemory), use the owner-qualified install command in the [OpenClaw guide](integrations/openclaw/README.md#install-from-clawhub) instead.
 
 ### Hermes Agent (Hermes plugin catalog)
 
@@ -1380,4 +1380,4 @@ OPENAI_MODEL=qwen3-8b                          # match the model name from LM St
 
 **vLLM / llama.cpp / Text Generation Inference**: same shape. Point `OPENAI_BASE_URL` at whatever URL your server exposes and set `OPENAI_MODEL` to a name your server will accept.
 
-**Model picks for memory work**: compression and summarization ar
+**Model picks for memory work**: compression and summarization

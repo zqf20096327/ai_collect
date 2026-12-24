@@ -41,9 +41,9 @@ or more.
    Claude Code yet, the page gets it first, and you sign in to your Claude plan in
    the browser.
 
-Meanwhile its speech model comes, 481 MB: under its icon in the menu bar it says
-how far it is. When it is here, say "open Notes". From here on Dardo keeps
-itself up to date.
+Then a list at the top right of the screen has four things to try, to begin with.
+Above them it says how far its speech model is, 481 MB that come meanwhile. When it
+is here, say "open Notes". From here on Dardo keeps itself up to date.
 
 So far it has run on one Mac (M3 Max, macOS 27). If it does not work on yours,
 open an [issue](https://github.com/manurueda/dardo/issues).
@@ -112,46 +112,82 @@ does not take it.
 Just talk. It listens from the start, your words become text on your Mac, and it
 begins a moment after you stop. What needs no thinking happens at once: "scroll
 down", "a bit further up", "next tab", "go to the budget tab", "type I'll be late
-and send it", "take a screenshot".
+and send it", "take a screenshot". What is open already does not open again: "open
+Figma" goes to the app, or to the tab that has it. "Copy the screen" puts a picture of
+it into the clipboard, and you see that for a moment, as macOS does only with those
+that it saves.
 
-- **Live**, in the menu bar, is that listening. Press **Control twice** to mute it,
-  and twice again to unmute it. "Mute" and "deja de escuchar" mute it too. To say
-  one thing while it is muted, keep Control down the second time. While another app
-  uses the microphone, as on a call, it hears nothing and says so, and it listens
+- **Live** is that listening. A click on the arrow in the menu bar shows how it is,
+  with the switch that mutes it. **Control twice** does that from anywhere, and
+  twice again unmutes it; beside the switch you can pick other keys. That stops
+  nothing: what it is doing goes on to its end, and for half an hour you can go on
+  from there. "Mute" and "deja de escuchar" mute it too, and end what it is doing. To
+  say one thing while it is muted, keep Control down the second time. While another
+  app uses the microphone, as on a call, it hears nothing and says so, and it listens
   again by itself afterwards, or at once with Control twice. A MacBook with its lid
   closed turns its own microphone off: then it needs a headset, and says so.
-- **Background**, below it, is for working behind your windows while you go on with
-  your mouse and keyboard. Some apps ignore clicks while they are behind. Without
-  it, it uses your mouse and keyboard, and stops when you touch them. The two
-  switches have nothing to do with each other: you can have both.
+- **What you asked for last** is under that, and what it does now comes first. A
+  click on one opens the **history** there: the last 200, by day, with what was done
+  for each, how long it took, and why it did not work or what it asked you. **Copy**
+  gives you that as text, for a report. It begins empty when the app starts, unless
+  it may keep what you ask: then it also has small pictures of what it opened.
+- **Work behind my windows**, below, lets you go on with your mouse and keyboard
+  meanwhile, also when you turn it on while it works. Some apps ignore clicks while
+  they are behind. Without it, it uses your mouse and keyboard, and stops when you
+  touch them. The two switches have nothing to do with each other: you can have both.
+- **Its arrow** is lit while it hears you and gray while it does not, and a light
+  runs through it while it thinks. The first time that you see each, it says beside
+  it what that means. If you do not want it beside your mouse all the time, turn off
+  **Show the arrow beside my mouse** in the settings: then it only comes when it has
+  something to say or to ask, or while it works. Your screenshots, your recordings
+  and a screen that you share have Dardo in them, as any other app, until you turn
+  off **Show Dardo in screenshots and recordings** there.
 - **My words**, in the settings, are the names it should know: your products,
   people, places. It hears them better then, and writes them as you do. You can
   also say "learn Supabase". If it got one wrong, say so, and that one is gone.
   The names of your apps, and of the tabs and windows that are open, it knows by
   itself.
-- **History**, in the settings, has the last 200 things you asked for, by day: what
-  was done for each, how long it took, and why, if it did not work. **Copy** gives
-  you that as text, for a report. It begins empty when the app starts, unless it
-  may keep what you ask.
+- **Shortcuts** are words of your own for something longer. Say "when I say mail,
+  open Gmail", and from then on "mail" is enough. One can stand for all that you can
+  ask for, also for several things at once. In the settings you see them, change
+  them and take them away. "One", "two" and "three" go to that tab of the terminal
+  without your help, and you can turn that off there.
+- **What you have to do** can be a list of your own. "Put buying milk on my list"
+  writes it down, "what do I have to do?" tells you all of it, and "I have the milk"
+  takes it off. It stays on your Mac from one day to the next.
 - **A long request** gets a list at the top right of the screen: its parts, crossed
   off one by one. What you add while it works joins the list, and it is not done
-  before all of it is. A part that needs your word waits for you.
+  before all of it is. A part that needs your word waits for you, until you ask
+  for something else.
+- **What you ask for while it is at something** waits there in a colour of its own,
+  also when there is no list, until its turn comes. Hide it, and it is still done;
+  say "not the court" and it is not.
+- **What did not work** is on a card with what it tried. **Report this**, on that
+  card or said aloud, opens an issue on GitHub that is written already. You read it
+  there, and send it yourself.
 - **Without internet** its arrow is red, with a small sign beside it. It still
   hears you, and does what needs no thinking. The rest waits, and it goes on when
   the internet is back. When Claude is slow to answer, it says that it heard you,
   and what you say meanwhile is added.
+- **Its own windows** open by their names, like an app: "open Dardo's settings",
+  "abre el historial de Dardo", "open my words in Dardo", "open the Dardo
+  menu". It sees them, and changes a setting when you name it: "turn off Live in
+  Dardo".
+- **What's new** in a newer version is in the middle of the screen once you pause:
+  a few things, and what to say to try each. What you have tried is crossed off,
+  and after a minute all of it goes. "What's new?" brings it back.
 - "**Stop**", or **Esc twice**, stops everything. When nothing runs and you are
   talking, as on a phone call, Esc twice mutes the microphone, and Esc twice again
   unmutes it.
 - "**Cancel**" stops everything, too, and then says no to what the app in front of
-  you asks, such as whether a tab may close. When something was running, you may
-  have meant that alone: then a question that you can write in stays until you say
-  it again.
+  you asks, such as whether a tab may close, or whether to delete Dardo's own
+  history. When something was running, you may have meant that alone: then a
+  question that you can write in stays until you say it again.
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/box-dark.png">
-    <img src="assets/box-light.png" alt="Its menu: Live and Background, each with what it does, the tokens of today, the settings with the version, and Quit" width="380">
+    <img src="assets/box-light.png" alt="Its menu: how it is, with the keys and the switch that mute it, what was asked for last, the switch to work behind the windows, the tokens of today, Settings and Quit" width="460">
   </picture>
 </p>
 
@@ -182,22 +218,33 @@ how you are signed in. Check that the terms of your plan allow it.
 - Your screen and what you ask go to the model you picked, and to nobody with a
   model on your computer. The app names everybody who gets something, and asks
   before the first picture leaves.
+- With a Claude plan, Claude Code by itself adds the e-mail address of your account
+  and the date to each conversation. Dardo never sees that address, and has no way
+  to leave it out.
 - In Live, a picture of the screen can go to Claude as soon as you begin to talk,
   before your words are there: Claude takes longer to read it than to read them.
   That is so after an order that was about the screen, while the screen keeps
   still. Mute the microphone, or turn Live off, and none goes.
+- While a window of Dardo is open, such as the settings or the history, it is
+  in the pictures like that of any app. The companion and its questions are not.
 - When you ask for a tab and none has that name, your model gets the names of the
   tabs and windows that you have open, at most 40, to find the one you mean. The
   same for an app: when none is called just so, it gets the names of up to five that
   are called nearly so.
+- To open no page twice, Dardo reads which one each window of your browsers
+  shows, before it opens a link. That stays in the memory of your Mac: no model gets
+  those addresses, and no log has them.
 - Your Mac judges which steps are risky, unless you name a model for that
   (`decider`).
 - Your voice stays on your Mac, unless you pick a service to hear you.
-- There are no statistics and no reports.
-- The app keeps itself up to date. Every two minutes, and when you open its menu or
-  its settings, it asks GitHub for its latest release, with nothing about you or
-  your Mac in the question, and takes it only with the signature of the one you
-  have. `updates = false` in `~/.config/dardo/config.toml` turns that off.
+- There are no statistics, and nothing is reported by itself. "Report this" opens a
+  page of GitHub that everybody can read once you send it. It says what was tried
+  and what came of it, the app, its version and that of your macOS. What you asked
+  for and what was typed is not in it, and names and addresses are left out.
+- The app keeps itself up to date. About once an hour, and when you open its
+  settings, it asks GitHub for its latest release, with nothing about you or your
+  Mac in the question, and takes it only with the signature of the one you have.
+  `updates = false` in `~/.config/dardo/config.toml` turns that off.
 - Password fields are black in the pictures and never read. A field that its app
   does not call a password field cannot be known.
 - Settings and memory are files that only you can read, in
@@ -207,43 +254,48 @@ how you are signed in. Check that the terms of your plan allow it.
   recorded of your voice, and the list of tasks that an older version kept.
 - The diary is `diary.txt` in the same folder. When something does not work, it
   says what happened and when: that it heard 15 letters, and never which.
-- **Keep what I ask and what came of it, for 14 days** in the settings is off until
-  you turn it on. Then `record.jsonl` in `~/.dardo` has a line for each order:
-  your words as they were understood, the app in front, what was done, what came of
-  it and how long that took. `dardo tried` finds in it what did not work. It never
-  leaves your Mac. Of what Dardo typed, and of what you say about a password, a
-  key or a code, it only has the number of letters. Of the screen it has how much of
-  it changed, and never a picture. A password that you say without calling it one is
-  in it, unless it was typed into a password field. Turn the switch off, and the
-  record is deleted.
+- **Keep what I ask, what came of it and pictures, for 14 days** in the settings is
+  off until you turn it on. Then `record.jsonl` in `~/.dardo` has a line for each
+  order: your words as they were understood, the app in front, what was done, what
+  came of it and how long that took. `dardo tried` finds in it what did not work. The
+  folder `pictures` beside it has small pictures of the screen, for the history: one
+  for each app, page or tab that Dardo went to, and at most six for an order. None of
+  this ever leaves your Mac. Of what Dardo typed, and of what you say about a
+  password, a key or a code, the record only has the number of letters, and no
+  picture. A password that you say without calling it one is in it, unless it was
+  typed into a password field. Turn the switch off, and the record is deleted, with its pictures.
 - **Record my voice, for 7 days** in the settings is off until you turn it on. It
   is there to find out what the speech model misheard. While it is on, each phrase
   is kept in the folder `voice`, beside the diary: its sound with the second before
   it, the words that were understood, and the name of the microphone. Whoever talks
-  near you is in it, too. Nothing of it leaves your Mac, and the menu says that it is
-  on. Each phrase goes after 7 days, and its sound before that when all of them take
-  more than 1 GB. **Delete**, under the switch, and **Delete all** take them at once.
-  What a model hears by itself in Live, such as Gemini, is not recorded.
+  near you is in it, too. Nothing of it leaves your Mac, and while it records you,
+  its menu says so. Each phrase goes after 7 days, and its sound before that when all
+  of them take more than 1 GB. **Delete**, under the switch, and **Delete all** take
+  them at once. What a model hears by itself in Live, such as Gemini, is not recorded.
 
 ## Safety
 
 - What you ask for is done: say "send it", and it is sent, without a question.
 - It does not ask for permission. When it is about to send, delete, close or sign
   in to something you did not name, it says so in plain words, in English or
-  Spanish as you talk, and counts down: 3, 2, 1. Say anything but "yes", or press
-  Esc, and it does not happen. After "wait, save it first" it saves first. The
-  count stands still while you talk. **Seconds to cancel** in the settings gives you
-  from 1 to 10.
-- Only four things wait for your yes: money you never spoke of, what you said not
-  to do, what another program asks for, and a text that hides a command. While
-  the screen is locked, nothing goes by itself.
+  Spanish as you talk, with "Say “cancel” to cancel" under it. The word is a button
+  too, and the light in it is the time that is left: three seconds. Say it, click it,
+  press Esc or say anything but "yes", and it does not happen. After "wait, save it
+  first" it saves first. The time stands still while you talk. **Seconds to cancel**
+  in the settings gives you from 1 to 10.
+- Only five things wait for your yes: money you never spoke of, what you said not
+  to do, what another program asks for, a text that hides a command, and a change
+  in Dardo itself that you did not name. While the screen is locked, nothing
+  goes by itself.
 - If you want to be asked instead, say "ask me first", or turn on **Ask me before
   it sends, deletes or closes** in the settings. If you want neither, turn off
   **Count down before it sends, deletes or closes**: then it does it at once, and
   there is no time to say no.
 - It stops when you touch the mouse or the keyboard, unless it works in the
   background.
-- It never locks the Mac, logs you out or forces an app to quit.
+- It never locks the Mac, logs you out or forces an app to quit. A file opens by
+  its path, unless it would run something: a script, an installer or a disk image
+  you open yourself.
 - At the end it looks at the screen again. If it cannot see that it worked, it
   says so.
 
@@ -279,12 +331,19 @@ dardo tried      # what you asked for and looks as if it had not worked
 dardo help
 ```
 
-Other agents can use the app that is open, with the mode and the permissions you
-gave it:
+Another agent can ask the app that is open to do something. Turn on **Let other
+programs use Dardo** in the settings, and press **Add to Claude Code** there. In a
+terminal that button is:
 
 ```sh
-claude mcp add dardo -- /Applications/Dardo.app/Contents/MacOS/Dardo mcp
+claude mcp add --scope user dardo -- /Applications/Dardo.app/Contents/MacOS/Dardo mcp
 ```
+
+Then tell Claude Code "ask Dardo to open the budget and tell me the total". It waits
+until that is over, and hears what was done and said and why something was not. You
+read who asks beside the arrow and in the history, and you stop it as always. Whatever
+your settings say, what another program wants to send, pay, delete or close waits for
+your yes. Any other agent that knows MCP starts the same program with `mcp`.
 
 `dardo serve` opens the brain for a front end of your own, which talks to it
 as [protocol](protocol/README.md) says. What the app does not show can be set in
@@ -297,7 +356,9 @@ There is a terminal program for [Windows](windows/README.md) and one for
 [Linux](linux/README.md), with the same brain and without voice. They act in the
 background, in one app that you name: on Windows with clicks, text and single
 keys, on Linux through what accessibility lists. They compile, and what they
-decide is tested, but **nobody has run them on a real desktop yet**.
+decide is tested, but **nobody has run them on a real desktop yet**. A shortcut
+that you tell them holds until the program ends. One that is to stay goes into
+`config.toml`, as `mail = "open Gmail"` under `[shortcuts]`.
 
 ## Development
 

@@ -132,6 +132,8 @@ Article analysis for this DSO pipeline 👉 [DevSecOps: A journey to protect you
 | [NB Defense](https://nbdefense.ai/) | Security tool for Jupyter notebooks, scanning for vulnerabilities and risks. |
 | Compliance check | PIC/DSS, ISO/IEC 27001, NIST 800-53B, ... |
 | [compliance-checker](https://github.com/ioos/compliance-checker) | Python tool to check your datasets against compliance standards |
+| [Agent Reliability Analyzer](https://github.com/trustabl/agent-reliability-analyzer) | Deterministic static analysis that scans AI agent and MCP server code for reliability and security misconfigurations, then applies the suggested fixes as targeted edits. |
+| [Sophon MCP & PDF Redaction Audit](https://github.com/Sophon-LLC/sophon-mcp) | Zero-dependency MIT local MCP server (`audit_pdf_bytes_locally`), CLI (`sophon-pdf-audit`), GitHub Action, and `pre-commit` hook that audit PDFs offline for unstripped black-box redaction text, residual metadata, and incremental saves before RAG ingestion or release. |
 
 #### Stage 4
 
@@ -160,6 +162,8 @@ Article analysis for this DSO pipeline 👉 [DevSecOps: A journey to protect you
 | [Vigil](https://github.com/deadbits/vigil-llm) | LLM prompt injection and security scanner. |
 | [Garak](https://github.com/leondz/garak) | LLM vulnerability scanner. |
 | [promptfoo](https://github.com/promptfoo/promptfoo) | LLM red teaming and evaluation framework with adversarial attacks. |
+| [Ironheights](https://github.com/Frank-Masciopinto/ironheights) | Local pre-install scanner for AI agent skills (SKILL.md, bundled scripts, MCP configs): flags prompt injection, credential reads, remote-exec installs and persistence, with SARIF output and a GitHub Action. Rule-based, Apache-2.0. |
+| [Trustabl Probe](https://github.com/trustabl/agent-network-access-probe) | Runs an agent tool in an isolated sandbox, observes the network destinations it actually reaches, and generates a least-privilege network policy draft from that evidence. |
 
 #### Stage 8
 
@@ -196,6 +200,7 @@ Article analysis for this DSO pipeline 👉 [DevSecOps: A journey to protect you
 | --- | --- |
 | [AWS S3 bucket](https://aws.amazon.com/s3/) | A bucket is a container for objects stored in Amazon S3. |
 | [Nexus Repository](https://www.sonatype.com/products/sonatype-nexus-repository) | Sonatype Nexus Repository |
+| [Buddy Artifacts](https://buddy.works/docs/artifacts) | Private Docker, npm and Composer registry and versioned file buckets in Buddy.Works, with per-pipeline access permissions. |
 
 #### Stage 3
 

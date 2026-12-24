@@ -34,7 +34,14 @@ deepseek-go currently uses `go 1.26.0`
 - **FIM Completion**: Fill-in-the-Middle completions for code generation, with streaming.
 - **JSON Output**: Structured JSON output with schema extraction via `ResponseFormat`.
 - **External Providers**: OpenRouter, Azure, Ollama, and any OpenAI-compatible endpoint.
+- **Search & Fetch**: Web search and page-to-Markdown fetching through the standalone tool APIs.
+- **OCR**: Recognize the text in PDF, Office and image files.
+- **Web Tools**: Web search and URL reading run by DeepSeek inside a chat, with citations.
+- **Files**: Upload, list and delete files, and reference them in a chat.
+- **Safety Check**: Content review of the input and output of a chat.
+- **Speech to Text**: Transcribe WAV or Ogg Opus audio.
 - **Balance & Models**: Check account balance and list available models.
+- **Text to Speech**: Stream WAV or PCM audio from text via `CreateSpeech`.
 - **Token Estimation**: Client-side token counting for Chinese and English text.
 - **Modular Design**: Reusable components for building, sending, and handling requests and responses.
 - **MIT License**: Open-source and free for both personal and commercial use.
@@ -67,21 +74,21 @@ Before using the library, ensure you have:
 
 ### Supported Models
 
-- **deepseek-v4-flash** (current)  
-  Flagship model with 1M context, 384K max output. Supports thinking mode, tool calls, JSON output, FIM, and prefix completion. <br/>
-  Usage: `Model: deepseek.DeepSeekV4Flash`
+- **deepseek-flash** (current)  
+  DeepSeek V4.1 Flash, natively multimodal. Always serves the latest Flash version. Supports thinking mode, tool calls, JSON output, FIM, and prefix completion. <br/>
+  Usage: `Model: deepseek.DeepSeekFlash`
 
 - **deepseek-v4-pro** (current)  
   Premium reasoning model with 1M context, 384K max output. Best for complex reasoning and agent tasks. <br/>
   Usage: `Model: deepseek.DeepSeekV4Pro`
 
-- **deepseek-chat** (deprecated, sunset 2026/07/24)  
-  Maps to `deepseek-v4-flash` non-thinking mode. <br/>
-  Usage: `Model: deepseek.DeepSeekV4Flash` — emits a deprecation warning to stderr.
+- **deepseek-v4-flash** (deprecated, retired 2026-09-10)  
+  The API routes it to `deepseek-flash`. <br/>
+  Usage: `Model: deepseek.DeepSeekV4Flash`
 
-- **deepseek-reasoner** (deprecated, sunset 2026/07/24)  
-  Maps to `deepseek-v4-flash` thinking mode. <br/>
-  Usage: `Model: deepseek.DeepSeekReasoner` — emits a deprecation warning to stderr. 
+- **deepseek-chat** / **deepseek-reasoner** (deprecated)  
+  The API routes both to `deepseek-flash`. <br/>
+  Usage: `Model: deepseek.DeepSeekChat` / `deepseek.DeepSeekReasoner` — emits a deprecation warning to stderr.
 
 ### External Providers
 - **Azure DeepSeekR1**  
@@ -119,7 +126,7 @@ func main() {
 
 	// Create a chat completion request
 	request := &deepseek.ChatCompletionRequest{
-		Model: deepseek.DeepSeekV4Flash,
+		Model: deepseek.DeepSeekFlash,
 		Messages: []deepseek.ChatCompletionMessage{
 			{Role: deepseek.ChatMessageRoleSystem, Content: "Answer every question using slang."},
 			{Role: deepseek.ChatMessageRoleUser, Content: "Which is the tallest mountain in the world?"},
@@ -197,7 +204,7 @@ Note: If you wish to use other providers that are not supported by us, you can s
 
 ```go
 	request := &deepseek.ChatCompletionRequest{
-		Model: deepseek.DeepSeekV4Flash,
+		Model: deepseek.DeepSeekFlash,
 		Messages: []deepseek.ChatCompletionMessage{
 			{Role: deepseek.ChatMessageRoleUser, Content: "What is the meaning of deepseek"},
 			{Role: deepseek.ChatMessageRoleSystem, Content: "Answer every question using slang"},
@@ -236,7 +243,7 @@ func MultiChat() {
 
 	// Round 1: First API call
 	response1, err := client.CreateChatCompletion(ctx, &deepseek.ChatCompletionRequest{
-		Model:    deepseek.DeepSeekV4Flash,
+		Model:    deepseek.DeepSeekFlash,
 		Messages: messages,
 	})
 	if err != nil {
@@ -257,7 +264,7 @@ func MultiChat() {
 	})
 
 	response2, err := client.CreateChatCompletion(ctx, &deepseek.ChatCompletionRequest{
-		Model:    deepseek.DeepSeekV4Flash,
+		Model:    deepseek.DeepSeekFlash,
 		Messages: messages,
 	})
 	if err != nil {
@@ -297,7 +304,7 @@ import (
 func main() {
 	client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
 	request := &deepseek.StreamChatCompletionRequest{
-		Model: deepseek.DeepSeekV4Flash,
+		Model: deepseek.DeepSeekFlash,
 		Messages: []deepseek.ChatCompletionMessage{
 			{Role: deepseek.ChatMessageRoleUser, Content: "Just testing if the streaming feature is working or not!"},
 		},
@@ -390,7 +397,7 @@ This is adpated from [the  Deepseek's estimation](https://api-docs.deepseek.com/
 func Estimation() {
 	client := deepseek.NewClient("DEEPSEEK_API_KEY"))
 	request := &deepseek.ChatCompletionRequest{
-		Model: deepseek.DeepSeekV4Flash,
+		Model: deepseek.DeepSeekFlash,
 		Messages: []deepseek.ChatCompletionMessage{
 			{Role: deepseek.ChatMessageRoleSystem, Content: "Just respond with the time it might take you to complete this request."},
 			{Role: deepseek.ChatMessageRoleUser, Content: "The text to evaluate the time is: Who is the greatest singer in the world?"},
@@ -550,7 +557,7 @@ import (
 func FIM() {
 	client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
 	request := &deepseek.FIMCompletionRequest{
-		Model:  deepseek.DeepSeekV4Flash,
+		Model:  deepseek.DeepSeekFlash,
 		Prompt: "def add(a, b):",
 	}
 	ctx := context.Background()
@@ -589,7 +596,7 @@ func ChatPrefix() {
 	ctx := context.Background()
 
 	request := &deepseek.ChatCompletionRequest{
-		Model: deepseek.DeepSeekV4Flash,
+		Model: deepseek.DeepSeekFlash,
 		Messages: []deepseek.ChatCompletionMessage{
 			{Role: deepseek.ChatMessageRoleUser, Content: "Please write quick sort code"},
 			{Role: deepseek.ChatMessageRoleAssistant, Content: "```python", Prefix: true},
@@ -738,7 +745,7 @@ func main() {
 	}
 
 	request := &deepseek.ChatCompletionRequest{
-		Model: deepseek.DeepSeekV4Flash,
+		Model: deepseek.DeepSeekFlash,
 		Messages: []deepseek.ChatCompletionMessage{
 			{Role: deepseek.ChatMessageRoleUser, Content: "What's the weather in Tokyo?"},
 		},
@@ -814,7 +821,7 @@ Use `UserID` to isolate content safety, KVCache, and scheduling per end-user:
 
 ```go
 request := &deepseek.ChatCompletionRequest{
-	Model:  deepseek.DeepSeekV4Flash,
+	Model:  deepseek.DeepSeekFlash,
 	UserID: "user-42", // [a-zA-Z0-9-_]+, max 512 chars
 	Messages: []deepseek.ChatCompletionMessage{
 		{Role: deepseek.ChatMessageRoleUser, Content: "Hello!"},
@@ -823,6 +830,234 @@ request := &deepseek.ChatCompletionRequest{
 ```
 
 Do not include user privacy information (emails, names, PII) in `user_id`.
+
+</details>
+
+<details>
+<summary> Search the web and fetch pages (Search & Fetch API) </summary>
+
+These call the standalone tool APIs directly and are [billed per successful request](https://api-docs.deepseek.com/guides/search/), not by tokens.
+
+```go
+client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
+ctx := context.Background()
+
+search, err := client.Search(ctx, &deepseek.SearchRequest{
+	Query: "DeepSeek V4 release",
+	Count: 5, // 1 to 50, defaults to 10
+})
+if err != nil {
+	log.Fatalf("error: %v", err)
+}
+for _, result := range search.Results {
+	fmt.Println(result.Title, result.URL)
+}
+
+page, err := client.Fetch(ctx, &deepseek.FetchRequest{URL: "https://example.com"})
+if err != nil {
+	log.Fatalf("error: %v", err)
+}
+fmt.Println(page.Content) // Markdown
+```
+</details>
+
+<details>
+<summary> Web search and URL reading in a chat (Web Tools) </summary>
+
+DeepSeek runs these tools itself; your code does not execute anything. Unlike Search & Fetch, they are part of a chat completion.
+
+```go
+client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
+ctx := context.Background()
+
+request := &deepseek.ChatCompletionRequest{
+	Model: deepseek.DeepSeekFlash,
+	Tools: []deepseek.Tool{
+		{Type: deepseek.ToolTypeWebSearch},
+		{Type: deepseek.ToolTypeReadURL},
+	},
+	// Thinking is on by default, which turns web search into a longer deep thinking search.
+	Thinking: &deepseek.ThinkingConfig{Type: "disabled"},
+	Messages: []deepseek.ChatCompletionMessage{
+		{Role: deepseek.ChatMessageRoleUser, Content: "Summarize https://example.com in one sentence."},
+	},
+}
+response, err := client.CreateChatCompletion(ctx, request)
+if err != nil {
+	log.Fatalf("error: %v", err)
+}
+message := response.Choices[0].Message
+fmt.Println(message.Content, message.Annotations)
+
+// For the next turn, pass the reply back with its ServerToolCalls unchanged.
+reply, err := deepseek.MapMessageToChatCompletionMessage(message)
+if err != nil {
+	log.Fatalf("error: %v", err)
+}
+request.Messages = append(request.Messages, reply,
+	deepseek.ChatCompletionMessage{Role: deepseek.ChatMessageRoleUser, Content: "Quote its first sentence."})
+```
+
+In a stream, `Choices[i].ServerToolEvent` reports the progress of each call, and the last chunk carries `ServerToolCalls` and `Annotations`.
+</details>
+
+<details>
+<summary> Files: upload a file and ask about it </summary>
+
+Use `FilePurposeUserData` for images, plain text, spreadsheets and ebooks, and `FilePurposeTextRecognition` or `FilePurposeRichLayoutRecognition` for PDF, Word and PowerPoint files (billed per page).
+
+```go
+client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
+ctx := context.Background()
+
+file, err := client.UploadFile(ctx, &deepseek.FileUploadRequest{
+	File:     strings.NewReader("The secret word is pelican."),
+	FileName: "note.txt",
+	Purpose:  deepseek.FilePurposeUserData,
+})
+if err != nil {
+	log.Fatalf("error: %v", err)
+}
+
+response, err := client.CreateChatCompletionWithImage(ctx, &deepseek.ChatCompletionRequestWithImage{
+	Model: deepseek.DeepSeekFlash,
+	Messages: []deepseek.ChatCompletionMessageWithImage{{
+		Role: deepseek.ChatMessageRoleUser,
+		Content: []deepseek.ContentItem{
+			{Type: "file", FileID: file.ID},
+			{Type: "text", Text: "What is the secret word?"},
+		},
+	}},
+})
+if err != nil {
+	log.Fatalf("error: %v", err)
+}
+fmt.Println(response.Choices[0].Message.Content)
+
+// Also available: client.ListFiles, client.GetFile.
+if _, err := client.DeleteFile(ctx, file.ID); err != nil {
+	log.Fatalf("error: %v", err)
+}
+```
+</details>
+
+<details>
+<summary> Safety Check </summary>
+
+```go
+request := &deepseek.ChatCompletionRequest{
+	Model:       deepseek.DeepSeekFlash,
+	SafetyCheck: &deepseek.SafetyCheck{Level: deepseek.SafetyLevelHigh},
+	Messages: []deepseek.ChatCompletionMessage{
+		{Role: deepseek.ChatMessageRoleUser, Content: "Hello"},
+	},
+}
+```
+
+A refused response has `FinishReason` `"content_filter"` and empty content. In a stream the refusal can come after text was already sent, so remove that text when it does.
+</details>
+
+<details>
+<summary> Text to Speech </summary>
+
+The audio is streamed as it is synthesized. Only full-text mode is supported; WebSocket streaming is not.
+
+```go
+package main
+
+import (
+	"context"
+	"io"
+	"log"
+	"os"
+
+	deepseek "github.com/cohesion-org/deepseek-go"
+)
+
+func main() {
+	client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
+	ctx := context.Background()
+	audio, err := client.CreateSpeech(ctx, &deepseek.SpeechRequest{
+		Text:    "Hello from DeepSeek.",
+		VoiceID: deepseek.VoiceStella,
+		Format:  deepseek.SpeechFormatWAV,
+	})
+	if err != nil {
+		log.Fatalf("Error creating speech: %v", err)
+	}
+	defer func() { _ = audio.Close() }()
+
+	file, err := os.Create("speech.wav")
+	if err != nil {
+		log.Fatalf("Error creating file: %v", err)
+	}
+
+	if _, err := io.Copy(file, audio); err != nil {
+		log.Fatalf("Error saving speech: %v", err)
+	}
+	if err := file.Close(); err != nil {
+		log.Fatalf("Error saving speech: %v", err)
+	}
+	log.Println("Saved speech.wav")
+}
+```
+
+</details>
+
+<details>
+<summary> OCR: recognize text in documents and images </summary>
+
+A page with no text (a blank page or a plain image) can come back as one character repeated until the output limit, with `FinishReason` set to `"length"`. Check `FinishReason` before using a page's text.
+
+```go
+	file, err := os.Open("document.pdf")
+	if err != nil {
+		log.Fatalf("error: %v", err)
+	}
+	defer file.Close()
+
+	// The server may take up to 180 seconds. The default client timeout (5 minutes)
+	// covers this; a smaller WithTimeout can cut off the call.
+	client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
+	response, err := client.OCR(context.Background(), &deepseek.OCRRequest{
+		File:     file,
+		FileName: "document.pdf",
+		Purpose:  deepseek.OCRPurposeTextRecognition, // or deepseek.OCRPurposeRichLayoutRecognition
+	})
+	if err != nil {
+		log.Fatalf("error: %v", err)
+	}
+
+	for _, page := range response.Pages {
+		// FinishReason "length" means the text of the page is truncated.
+		fmt.Println(page.Index, page.FinishReason, page.Text)
+	}
+```
+
+</details>
+
+<details>
+<summary> Speech to Text </summary>
+
+```go
+	// 16-bit PCM WAV or Ogg Opus, up to 8 MiB and 120 seconds.
+	file, err := os.Open("speech.wav")
+	if err != nil {
+		log.Fatalf("error: %v", err)
+	}
+	defer file.Close()
+
+	client := deepseek.NewClient(os.Getenv("DEEPSEEK_API_KEY"))
+	response, err := client.Transcribe(context.Background(), &deepseek.TranscriptionRequest{
+		File:     file,
+		FileName: "speech.wav",
+	})
+	if err != nil {
+		log.Fatalf("error: %v", err)
+	}
+
+	fmt.Println(response.Text, response.DurationMs)
+```
 
 </details>
 
@@ -847,7 +1082,7 @@ You can find all information about it at [Ollama Docs](/examples/ollama.md).
 
 1. Copy the example environment file:
    ```bash
-   cp .env.example .env
+   cp env.example .env
    ```
 
 2. Add your DeepSeek API key to `.env` if you plan to run live integration tests:
@@ -882,6 +1117,11 @@ The tests are organized into several files and folders:
 <!-- - `errors_test.go`: Tests the error handler -->
 - `requestHandler_test.go`: Tests for the request handler
 - `responseHandler_test.go`: Tests for the response handler
+- `base_url_test.go`, `stream_sse_test.go`: Base URL resolution and SSE parsing
+- `search_test.go`, `ocr_test.go`, `asr_test.go`, `tts_test.go`: Search & Fetch, OCR, Speech to Text and Text to Speech
+- `server_tools_test.go`, `files_test.go`: Web tools, safety check, file input and the Files API
+
+Live tests (build tag `integration`): `integration_live_api_test.go` covers chat, streaming and FIM; `search_live_test.go`, `ocr_live_test.go`, `asr_live_test.go`, `tts_live_test.go` and `chat_tools_live_test.go` cover the tool APIs and web tools.
 
 ### Utils Package
 - `utils/requestBuilder_test.go`: Tests for the request builder
@@ -923,6 +1163,11 @@ The tests are organized into several files and folders:
    Notes:
    `TEST_DEEPSEEK_API_KEY` or `DEEPSEEK_API_KEY` is required for the DeepSeek integration tests.
    `OPENROUTER_API_KEY` is also required for the image/OpenRouter integration tests.
+
+   Live tests are billed. To run only one feature's live tests, add a `-run` filter:
+   ```bash
+   DEEPSEEK_LIVE_TESTS=1 go test -v -tags=integration -run 'TestIntegration(Search|Fetch)$' .
+   ```
 
 6. Use the Makefile shortcuts:
    ```bash

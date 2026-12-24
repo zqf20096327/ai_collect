@@ -1,5 +1,24 @@
 # mcp-doctor
 
+**Find out which of your MCP servers are broken, and how to fix them.** One command checks the servers in Claude Code, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and Codex:
+
+```bash
+uvx mcp-server-lint@latest checkup
+```
+
+<p align="center"><img src="docs/checkup.svg" width="940" alt="Output of mcp-doctor checkup: two broken MCP servers with the cause and fix for each, one warning, two servers that need a login, and one that is OK"></p>
+
+*`uvx mcp-server-lint checkup` on six servers. Real output, nothing edited ([how it's built](docs/demo/make_checkup.py)). [What it does and doesn't touch](#checkup).*
+
+When a server fails to start, its tools can just be missing, and your agent may not tell you why. On December 23, 2026, [at least 7 of the 50 most-downloaded Python MCP servers](https://dev.to/vishalhabib99/three-mcp-server-bugs-that-break-your-agent-before-the-model-gets-a-say-58i4) failed on a fresh install. [See which ones fail now](https://vishalhabib99.github.io/mcp-doctor/fresh-installs/).
+
+[![CI](https://github.com/vishalhabib99/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/vishalhabib99/mcp-doctor/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/mcp-server-lint.svg)](https://pypi.org/project/mcp-server-lint/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-mcp--doctor-blue?logo=github)](https://github.com/marketplace/actions/mcp-doctor)
+
+## Building an MCP server or an agent?
+
 **Evals and guardrails for AI agents and the MCP tools they call.** Lint, fuzz and guard a server to catch what breaks the agent: in the code, before release, and on every live call.
 
 An agent is only as reliable as the tools it calls, and most MCP servers ship unchecked: tools with no description, parameters the model has to guess, errors that crash the session, a "success" that never happened, a prompt injection that walks a secret out the door. mcp-doctor checks a server at every stage, from the first line of code to the live agent call. Python, TypeScript, Go and Rust; runs in CI, Claude Code, Codex and Cursor.
@@ -13,22 +32,15 @@ An agent is only as reliable as the tools it calls, and most MCP servers ship un
 | In production | [`guard`](#guard--catch-tool-calls-that-report-success-but-didnt-work) · `guard hook` · `mcp_doctor.session` | Did that call actually work? Is a secret about to leave after a prompt injection? |
 | Anywhere | [browser](https://vishalhabib99.github.io/mcp-doctor/check/) · [issue bot](https://github.com/vishalhabib99/mcp-doctor/issues/new?template=scan-request.yml) · [plugin for Claude Code, Codex, Cursor](#plugin-for-claude-code-codex-and-cursor) | The same checks with nothing to install, or from inside your editor. |
 
-[![CI](https://github.com/vishalhabib99/mcp-doctor/actions/workflows/ci.yml/badge.svg)](https://github.com/vishalhabib99/mcp-doctor/actions/workflows/ci.yml)
-[![PyPI](https://img.shields.io/pypi/v/mcp-server-lint.svg)](https://pypi.org/project/mcp-server-lint/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![GitHub Marketplace](https://img.shields.io/badge/Marketplace-mcp--doctor-blue?logo=github)](https://github.com/marketplace/actions/mcp-doctor)
+**In use:** [jupyter-mcp-server](https://github.com/datalayer/jupyter-mcp-server/pull/488) (1.3K★) runs the Action on every PR, added after its maintainer asked for it. Fixes from mcp-doctor's findings have been merged upstream in [telegram-mcp](https://github.com/chigwell/telegram-mcp/pull/266) (111 tools in one PR), [davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp/pull/274) (shipped as its own release) and [ha-mcp](https://github.com/homeassistant-ai/ha-mcp/pull/2327) (8.4K★), and at AI/Tech companies Microsoft ([AutoGenesis](https://github.com/microsoft/AutoGenesis/pull/33), [mcp-for-beginners](https://github.com/microsoft/mcp-for-beginners/pull/1213)), Google ([mcp-security](https://github.com/google/mcp-security/pull/323)), Amazon (AWS) ([sample-aws-genai-ops-demos](https://github.com/aws-samples/sample-aws-genai-ops-demos/pull/259)), NVIDIA ([aistore](https://github.com/NVIDIA/aistore/pull/395)), Intel ([dokimi](https://github.com/intel/dokimi/pull/243)), IBM ([Qiskit/mcp-servers](https://github.com/Qiskit/mcp-servers/pull/225)), Cisco ([mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner/pull/291)), Juniper (HPE) ([junos-mcp-server](https://github.com/Juniper/junos-mcp-server/pull/35)), Elastic ([relevance-studio](https://github.com/elastic/relevance-studio/pull/47)), UiPath ([uipath-dev-python](https://github.com/UiPath/uipath-dev-python/pull/144)) and AMD Research ([intellikit](https://github.com/AMDResearch/intellikit/pull/202)); [157 merged PRs · 155 fixes in 141 outside repos](https://github.com/vishalhabib99#-proof-from-outside).
 
-<p align="center"><img src="docs/checkup.svg" width="940" alt="Output of mcp-doctor checkup: two broken MCP servers with the cause and fix for each, one warning, two servers that need a login, and one that is OK"></p>
-
-*`uvx mcp-server-lint checkup` on six servers. Real output, nothing edited ([how it's built](docs/demo/make_checkup.py)). [What it does and doesn't touch](#checkup).*
-
-**In use:** [jupyter-mcp-server](https://github.com/datalayer/jupyter-mcp-server/pull/488) (1.3K★) runs the Action on every PR, added after its maintainer asked for it. Fixes from mcp-doctor's findings have been merged upstream in [telegram-mcp](https://github.com/chigwell/telegram-mcp/pull/266) (111 tools in one PR), [davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp/pull/274) (shipped as its own release) and [ha-mcp](https://github.com/homeassistant-ai/ha-mcp/pull/2327) (8.4K★), and at AI/Tech companies Microsoft ([AutoGenesis](https://github.com/microsoft/AutoGenesis/pull/33), [mcp-for-beginners](https://github.com/microsoft/mcp-for-beginners/pull/1213)), Google ([mcp-security](https://github.com/google/mcp-security/pull/323)), Amazon (AWS) ([sample-aws-genai-ops-demos](https://github.com/aws-samples/sample-aws-genai-ops-demos/pull/259)), NVIDIA ([aistore](https://github.com/NVIDIA/aistore/pull/395)), Intel ([dokimi](https://github.com/intel/dokimi/pull/243)), IBM ([Qiskit/mcp-servers](https://github.com/Qiskit/mcp-servers/pull/225)), Cisco ([mcp-scanner](https://github.com/cisco-ai-defense/mcp-scanner/pull/291)), Juniper (HPE) ([junos-mcp-server](https://github.com/Juniper/junos-mcp-server/pull/35)), Elastic ([relevance-studio](https://github.com/elastic/relevance-studio/pull/47)), UiPath ([uipath-dev-python](https://github.com/UiPath/uipath-dev-python/pull/144)) and AMD Research ([intellikit](https://github.com/AMDResearch/intellikit/pull/202)); [155 merged PRs · 154 fixes in 139 outside repos](https://github.com/vishalhabib99#-proof-from-outside).
-
-**Contents:** [Try it](#try-it-in-30-seconds) · [Checkup](#checkup) · [Why trust it](#why-trust-the-grade) · [Scan and fix](#lint-and-fix) · [GitHub Action](#github-action) · [pre-commit](#pre-commit-hook) · [Fuzz and verdict](#fuzz-and-verdict--launch-the-server-and-check-it) · [Guard](#guard--catch-tool-calls-that-report-success-but-didnt-work) · [Plugin](#plugin-for-claude-code-codex-and-cursor) · [What it checks](#what-it-checks) · [Security checks](#security-checks) · [Install](#install) · [Limitations](#known-limitations) · [Roadmap](#roadmap)
+**Contents:** [Try it](#try-it-in-30-seconds) · [Checkup](#checkup) · [Slim](#slim) · [Why trust it](#why-trust-the-grade) · [Scan and fix](#lint-and-fix) · [GitHub Action](#github-action) · [pre-commit](#pre-commit-hook) · [Fuzz and verdict](#fuzz-and-verdict--launch-the-server-and-check-it) · [Guard](#guard--catch-tool-calls-that-report-success-but-didnt-work) · [Plugin](#plugin-for-claude-code-codex-and-cursor) · [What it checks](#what-it-checks) · [Security checks](#security-checks) · [Install](#install) · [Limitations](#known-limitations) · [Roadmap](#roadmap)
 
 ## Try it in 30 seconds
 
 - **Check the servers you already use:** `uvx mcp-server-lint checkup` ([details](#checkup))
+- **See which popular servers fail today:** [fresh-install results for the 50 most-downloaded Python MCP servers](https://vishalhabib99.github.io/mcp-doctor/fresh-installs/), rechecked weekly
+- **See what your servers' tools cost in tokens:** `uvx mcp-server-lint slim` ([details](#slim))
 - **In your browser:** [check any MCP server](https://vishalhabib99.github.io/mcp-doctor/check/). Paste a GitHub repo, npm or PyPI name and get both grades in seconds. The real mcp-doctor runs in your browser (Pyodide); nothing is uploaded or run.
 - **No install, as a GitHub issue:** [open a scan request](https://github.com/vishalhabib99/mcp-doctor/issues/new?template=scan-request.yml) with your server's GitHub URL. A bot replies with the report in a few minutes. It reads the code only and never runs it. Security findings are posted as counts only, since the issue is public.
 - **CLI:** `pip install mcp-server-lint`, then `mcp-doctor path/to/your/server`
@@ -45,14 +57,39 @@ An agent is only as reliable as the tools it calls, and most MCP servers ship un
 uvx mcp-server-lint checkup      # or, once installed: mcp-doctor checkup
 ```
 
-It reads the configs of Claude Code and its plugins, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and Codex, starts each server the way the app does, and lists its tools. For each one you get what's broken, the fix, how long it took to start, and roughly how many tokens its tool definitions cost.
+It reads the configs of Claude Code and its plugins, Claude Desktop, Cursor, VS Code, Windsurf, Gemini CLI and Codex, starts each server the way the app does, and lists its tools. For each one you get what's broken, the fix, how long it took to start, and roughly how many tokens its tool definitions cost. It also tells you when `uvx` quietly gave you an old release because the latest one needs a newer Python.
 
 - **It never calls a tool.** It does start your servers, which is what your app does every time it opens. `--list` shows what it found and starts nothing.
 - **A cloned repo can't run code through it.** Servers in the current folder's own `.mcp.json`, `.cursor/mcp.json` or `.vscode/mcp.json` aren't started unless you add `--project`.
-- **Secrets stay out of the output:** `env` and header values, and text that looks like a key, are replaced with `[hidden]`. checkup contacts only the servers in your configs; starting one with `npx` or `uvx` may download its package, as it does in your app.
-- **Not covered:** servers that come from Claude Desktop extensions, account connectors or other apps' plugins, and the older SSE transport. It runs in your terminal, so a desktop app with a different `PATH` can still fail to find a program that checkup finds. Codex configs need Python 3.11 or newer.
+- **Secrets stay out of the output:** `env` and header values, and text that looks like a key, are replaced with `[hidden]`. checkup contacts the servers in your configs, and asks PyPI for the latest version of the ones started with a plain `uvx NAME`. It doesn't ask if you use your own package index, so private names stay private. Starting a server with `npx` or `uvx` may download its package, as it does in your app.
+- **Not covered:** servers that come from account connectors or other apps' plugins, and the older SSE transport. It runs in your terminal, so a desktop app with a different `PATH` can still fail to find a program that checkup finds. Codex configs need Python 3.11 or newer.
+- **It notices what changed.** If a server lost tools or went back to an older version since your last checkup, you get a warning. To compare, it saves each working server's name, app, tool names and version in a file on your machine (`~/.local/state/mcp-doctor/checkup.json`, or `%LOCALAPPDATA%\mcp-doctor\checkup.json` on Windows). `--no-history` turns that off. Servers from `--config` files aren't saved.
 
 `checkup NAME` checks one server, `--json` is for scripts, and the exit code is 1 when something is broken.
+
+<a id="slim"></a>
+
+### When a server's tools fill the context
+
+Some apps send the model every tool definition before you type anything, and a big server's can be larger than the whole context window.
+
+```bash
+mcp-doctor slim                        # what each installed server costs, and what it would cost behind slim
+mcp-doctor slim -- <server command>    # run a stdio server behind three small tools
+```
+
+Behind `slim` the model sees `find_tools`, `read_tool` and `call_tool` instead. Measured on real servers with OpenAI's `o200k_base` tokenizer:
+
+| Server | Tools | Tokens | Behind slim |
+|---|---|---|---|
+| `@softeria/ms-365-mcp-server` | 203 | 247,058 | 1,338 |
+| `@spacefast/mcp` | 584 | 172,752 | 1,283 |
+| `chrome-devtools-mcp` | 38 | 7,934 | 396 |
+
+- **You don't need it in Claude Code,** or in another app that loads tools on demand. On 25 tasks with the 203-tool server, one run each on a small model, Claude Code alone called a right tool in 14 and used about 147,000 input tokens a task; behind slim it was 12 and about 224,000. Use slim where an app loads every tool up front.
+- **Check the server's own settings first.** The Microsoft 365 server's `--discovery` flag brings it to 927 tokens without slim.
+- **Allowing reads doesn't allow writes.** `read_tool` runs only tools the server marks read-only. But `call_tool` can run anything, so approving it always approves every tool on that server.
+- **What it leaves alone:** results, resources, prompts and progress pass through unchanged, and a server under about 5,000 tokens keeps its own tools. Remote servers are measured but can't be put behind slim yet.
 
 <a id="why-trust-the-grade"></a>
 
@@ -60,7 +97,7 @@ It reads the configs of Claude Code and its plugins, Claude Desktop, Cursor, VS 
 
 - **Recall is measured, misses are published.** A checker that can't see a tool quietly grades it as fine, so tool detection is measured against an independent count: 15,755 of 15,977 tools found across 805 real servers on 5 frameworks. Every miss is listed with its reason in [docs/coverage.md](docs/coverage.md).
 - **Breakages first, grades second.** Every report opens with what will break an agent calling the server, from checks maintainers have already acted on: an optional argument that rejects the `null` its own schema advertises (fixed by maintainers in 34 repos), stray stdout on a stdio server (6 repos), a server that won't start on a fresh install of `mcp` 2.x (21 repos). Before the fix, 17 of the 19 such bugs maintainers merged showed up this way, while the grade gave most of those repos an A. On 20 repos it had never seen, the lines checked by hand were 96% right (53 of 55 read in full, plus 16 of 16 sampled from two repos with hundreds). The grades still follow, for everything else.
-- **149 of its own bugs found and fixed after release** by running it on real servers, up to the 91.8k★ official `modelcontextprotocol/servers` monorepo; a fix ships only when a before/after run on 180+ real repos changes nothing it shouldn't. [The log](docs/dogfooding.md) · [how 69 of them got through](docs/postmortem-69-bugs.md).
+- **150 of its own bugs found and fixed after release** by running it on real servers, up to the 91.8k★ official `modelcontextprotocol/servers` monorepo; a fix ships only when a before/after run on 180+ real repos changes nothing it shouldn't. [The log](docs/dogfooding.md) · [how 69 of them got through](docs/postmortem-69-bugs.md).
 - **Maintainers act on its reports:** fixes merged upstream, among them [ha-mcp](https://github.com/homeassistant-ai/ha-mcp/pull/2327), [telegram-mcp](https://github.com/chigwell/telegram-mcp/pull/266) (111 tools fixed in one PR) and [davinci-resolve-mcp](https://github.com/samuelgursky/davinci-resolve-mcp/pull/274) (shipped as its own release).
 - **Quality and security are graded separately,** so a well-documented A can't hide a security gap. Every audited repo is on the [leaderboard](https://vishalhabib99.github.io/mcp-doctor/) with a dated badge you can add to your README, and re-scans show ▲/▼ drift.
 - **What the first outside users hit, and what changed because of it:** [docs/what-users-taught-me.md](docs/what-users-taught-me.md).
@@ -71,7 +108,7 @@ It reads the configs of Claude Code and its plugins, Claude Desktop, Cursor, VS 
 
 <p align="center"><img src="docs/demo.svg" width="940" alt="Animated demo in four steps: a server grades an A but has a bug that will break an agent, the release verdict BLOCKs it with every score an A, mcp-doctor --fix fixes it and the verdict becomes SHIP, then guard catches a live call that reported success without writing the file"></p>
 
-*Real output from mcp-doctor 0.36.0 on `examples/one_bug_server` and guard's test fixture, long lines wrapped and some lines left out ([how it's built](docs/demo/make_demo.py)).*
+*Real output from mcp-doctor 0.37.3 on `examples/one_bug_server` and guard's test fixture, long lines wrapped and some lines left out ([how it's built](docs/demo/make_demo.py)).*
 
 The static scan reads source and never runs it. Point it at a server and it leads with what will break an agent, then two grades and every finding:
 
@@ -407,6 +444,7 @@ Run the same scan without leaving your coding agent, and let it fix what it find
 |---|---|---|
 | Claude Code | `/plugin install mcp-doctor --marketplace vishalhabib99/mcp-doctor` (before 2.1.275: `/plugin marketplace add vishalhabib99/mcp-doctor`, then `/plugin install mcp-doctor@mcp-doctor`) | `/mcp-doctor:mcp-doctor path/to/server` |
 | Codex | `codex plugin marketplace add vishalhabib99/mcp-doctor`, then `codex plugin add mcp-doctor@mcp-doctor` | `$mcp-doctor:mcp-doctor` |
+| Gemini CLI | `gemini extensions install https://github.com/vishalhabib99/mcp-doctor` | `/mcp-checkup` for the servers you use, `/mcp-lint` for one you're building |
 | Cursor | from a clone of this repo: `cp -R plugin ~/.cursor/plugins/local/mcp-doctor`, then **Developer: Reload Window** | type `/`, pick mcp-doctor |
 | Anything that reads Agent Skills | `cp -R plugin/skills/* ~/.agents/skills/` (Codex and Cursor read this folder too) | by skill name |
 
@@ -419,9 +457,9 @@ Then ask "check my MCP server". The skill also kicks in when you've just written
 
 **Fixing someone else's server: `fix-upstream`.** In a local clone of a third-party MCP server, call the `fix-upstream` skill (`/mcp-doctor:fix-upstream` in Claude Code), or ask the agent to "draft a PR for this finding". It turns a null-default finding into a pull-request draft a maintainer can merge: it first checks for an existing issue or PR and the repo's contribution rules, skips fixtures, examples and unregistered functions, writes a regression test that fails before the fix and passes after, and runs the repo's own tests before and after. It stops at a local branch plus a PR description in the repo's template. It never pushes or posts; you review and send. Patches over ~30 parameters become an issue draft instead. On the code from before 15 merged upstream null-default fixes, it changed the same parameters the maintainers merged in all 15 ([v1.19.0 release notes](https://github.com/vishalhabib99/mcp-doctor/releases/tag/v1.19.0)).
 
-**See it in production:** [Agentic AI – AI Agents Fix Factory](https://vishalhabib99.github.io/ai-product-manager-playbook/fix-factory/) shows the full agent pipeline that `fix-upstream` and mcp-doctor scans run inside: 8 stages, the human checkpoints, the kill rule, and 155 merged PRs across 139 outside repos. Also on [LinkedIn](https://www.linkedin.com/pulse/agentic-ai-agents-fix-factory-141-merged-prs-across-127-vishal-habib-zoi0c/).
+**See it in production:** [Agentic AI – AI Agents Fix Factory](https://vishalhabib99.github.io/ai-product-manager-playbook/fix-factory/) shows the full agent pipeline that `fix-upstream` and mcp-doctor scans run inside: 8 stages, the human checkpoints, the kill rule, and 157 merged PRs across 141 outside repos. Also on [LinkedIn](https://www.linkedin.com/pulse/agentic-ai-agents-fix-factory-141-merged-prs-across-127-vishal-habib-zoi0c/).
 
-Security findings are explained, not silently rewritten. The plugin lives in [`plugin/`](plugin/) and ships with an eval suite in [`plugin/evals/`](plugin/evals/): it checks when the skill should and shouldn't fire, that it reports the real grades, and that it doesn't "fix" a clean server or write tool descriptions the code doesn't back up.
+Security findings are explained, not silently rewritten. The plugin lives in [`plugin/`](plugin/) and has an eval suite in [`plugin-evals/`](plugin-evals/): it checks when the skill should and shouldn't fire, that it reports the real grades, and that it doesn't "fix" a clean server or write tool descriptions the code doesn't back up.
 
 <a id="what-it-checks"></a>
 

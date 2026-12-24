@@ -59,6 +59,7 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 - [Agent Mode](#-agent-mode)
 - [Connectors](#-connectors)
 - [MCP Server](#-feather-wand-as-an-mcp-server)
+- [Headless daemon](#-headless-daemon-for-ide-integrations)
 - [Streaming](#-streaming-ai-responses)
 - [File Attachments](#-file-attachments)
 - [Conversation Persistence & Export](#-conversation-persistence--export)
@@ -92,6 +93,7 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 | 💬 **Agent questions** | When the agent needs information it cannot read from the plan, it shows a question card with option buttons, checkboxes, and a text field, then continues the same run with your answer. |
 | 📥 **API spec and HAR import** | Attach an OpenAPI 3 or Swagger 2 description or a browser `.har` recording in Agent Mode, and the agent adds its requests as HTTP Request samplers through Plan review. See [Import an API spec or HAR](#import-an-api-spec-or-har). |
 | 🔗 **Connectors** | Let the agent read Grafana metrics for the exact time a load test ran, and work with GitHub, Slack, Jira or any MCP server, with a confirmation before anything is changed. See [Connectors](#-connectors). |
+| 🧩 **Headless daemon** | Run Feather Wand without the Swing UI through a token-authenticated loopback REST, SSE and Streamable MCP service for IDE integrations. See [Headless daemon](#-headless-daemon-for-ide-integrations). |
 | ⌨️ **Suggested next message** | After a reply, the chat input shows the message you are most likely to send next in grey. Press **Tab** to use it. See [Suggested Next Message](#-suggested-next-message). |
 | 🛠️ **Make it pass** | Run a plan once with one user, let a restricted Agent repair failures, and verify each round with a real JMeter run. |
 | **Jev Smart Routing** | Optional TypeSafe Jev (or OpenAI Decisions, OpenRouter Decisions with Microsoft-Decision-1, or local EmbeddingGemma through Ollama) intent routing gives Agent Mode a focused tool pack, with a visible route/confidence card and automatic full-tool fallback. |
@@ -979,17 +981,3 @@ claude mcp add --transport http feather-wand http://127.0.0.1:7397/mcp --header 
     "feather-wand": {
       "url": "http://127.0.0.1:7397/mcp",
       "headers": { "Authorization": "Bearer <token>" }
-    }
-  }
-}
-```
-
-**Codex** (`~/.codex/config.toml`):
-
-```toml
-[mcp_servers.feather-wand]
-url = "http://127.0.0.1:7397/mcp"
-http_headers = { "Authorization" = "Bearer <token>" }
-```
-
-Clients that only speak stdio can connect through [`mcp-remote`](https://www.npmjs.com/package/mcp-remot

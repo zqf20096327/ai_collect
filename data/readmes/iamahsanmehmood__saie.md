@@ -54,9 +54,15 @@ The agent wrote its own Python script to generate the JSON plan, and `saie file 
 
 <sub>Film music: "Horizons" by Scott Buckley, www.scottbuckley.com.au, CC BY 4.0.</sub>
 
+### Case Study: a House from 25 Scanned Drawings
+
+[![The Robie House, built by an AI agent from scanned drawings](examples/robie-house/images/house.jpg)](https://openskp.com/blog/robie-house-from-25-drawings.html)
+
+An AI agent read the 1963 survey drawings of Frank Lloyd Wright's Robie House, built it as a `.skp` file with SAIE, and measured the result against the sheets: 95 % of the edges on the main floor plan lie within 50 mm of a drawn line (9 % would by chance). [Watch the film and read the story](https://openskp.com/blog/robie-house-from-25-drawings.html), or open the [case study](examples/robie-house/README.md) with the model, the drawings and a script that repeats the measurement.
+
 ### What Ships Today
 
-- **Python MCP server (`saie-mcp`):** registers **93** MCP tools over stdio (or SSE / streamable HTTP) — **23** offline/non-bridge tools + **70** live SketchUp bridge tools — plus **7** built-in domain skills exposed as MCP prompts (`7`) and `saie://skills/*` MCP resources (`14`).
+- **Python MCP server (`saie-mcp`):** registers **96** MCP tools (an AI sees a short list of 20) over stdio (or SSE / streamable HTTP) — **26** offline/non-bridge tools + **70** live SketchUp bridge tools — plus **7** built-in domain skills exposed as MCP prompts (`7`) and `saie://skills/*` MCP resources (`14`).
 - **CLI (`saie`, legacy alias `sb`):** **27** subcommands covering both offline file/drawing/library/asset/check workflows and live SketchUp control.
 - **Ruby SketchUp 2025 plugin:** runs inside SketchUp 2025, listens on `127.0.0.1:9876`, dispatches **67** JSON-RPC methods, and serves an optional local MJPEG viewport stream on `127.0.0.1:9877`.
 - **Shared configuration (`saie.toml`):** read by both `saie.get_config()` (Python) and `SUMCPBridge::Config` (Ruby).
@@ -69,7 +75,7 @@ The agent wrote its own Python script to generate the JSON plan, and `saie file 
                          ┌──────────────────────────────┐
 Claude Desktop / Code ──▶│                              │───▶ Offline on disk (no SketchUp):
 Cursor / Cline (MCP)     │  saie-mcp / saie CLI         │     • .skp read/build/diff/scrub/export (openskp)
-saie CLI / Python API ──▶│  93 MCP tools · 27 CLI cmds  │     • .pdf / .dxf drawing_read (pypdf, ezdxf)
+saie CLI / Python API ──▶│  96 MCP tools · 27 CLI cmds  │     • .pdf / .dxf drawing_read (pypdf, ezdxf)
 Anthropic / Ollama    ──▶│  7 skills · 5 rule tables    │     • .skp component library index & search
                          └──────────────┬───────────────┘     • CC0 asset fetch (Poly Haven, ambientCG)
                                         │                     • Jurisdiction standards & check_* rules
@@ -101,6 +107,7 @@ Powered by [OpenSKP](https://github.com/iamahsanmehmood/openskp) (`openskp>=1.8.
 | `file_quantities` | `saie file quantities <path>` | Builder takeoff: face area by material and tag, edge length by tag, placed instance counts by definition, and volumes of closed manifold solids |
 | `file_build` | `saie file build <plan.json> <out.skp>` | Build a VFF or classic `.skp` from a validated declarative JSON geometry plan (definitions, transforms, faces with holes, materials, tags, scenes); refuses overwrite unless `--overwrite` ([schema](docs/FILE_BUILD_SCHEMA.md)) |
 | `file_import_mesh` | `saie file import-mesh <mesh> <out.skp>` | Convert `.glb`, `.gltf`, or `.obj` (+ `.mtl`) into a single-component `.skp` scaled to mm with bottom-center origin, coplanar triangle merging, edge softening, material retention, and clean refusal of Draco/meshopt/skins/morph targets |
+| `file_check` | `saie file check <path>` | Overlapping objects (measured on the real solids) and objects that float |
 | `file_compare` | `saie file compare <a> <b>` | Content-based diff (definitions, instance counts, materials, tags, face areas, world bounds) ignoring internal IDs |
 | `file_provenance` | `saie file provenance <path>` | OpenSKP provenance report (save versions, GUIDs, timestamps, embedded paths, geolocation, plugin dictionaries) |
 | `file_scrub` | `saie file scrub <in> <out> [--dry-run]` | Preview or strip provenance metadata into a new file without ever overwriting the input |
@@ -111,6 +118,8 @@ Powered by [OpenSKP](https://github.com/iamahsanmehmood/openskp) (`openskp>=1.8.
 
 | MCP Tool | CLI Command | What it does |
 |---|---|---|
+| `drawing_view` | `saie drawing view <path>` | Shows any part of a sheet, also of a scan, with a measured grid; finds exact line positions |
+| `drawing_compare` | `saie drawing compare <path> <model>` | Lays a model over a plan, section or elevation and measures how well it fits |
 | `drawing_read` | `saie drawing read <path>` | Reads `.pdf` (via `pypdf`) for per-page text, dimension strings, scale notes, title-block fields, sheet index, paper size, vector line segments in mm, and scanned-PDF detection (`is_likely_scanned`); reads `.dxf` (via `ezdxf`) for `$INSUNITS`, layouts, extents, layers, `LINE`, `LWPOLYLINE`/`POLYLINE`, `DIMENSION`, blocks & placed `INSERT` `ATTRIB`s, and `TEXT`/`MTEXT`. Read-only extraction only. |
 | `parse_dxf_plan` | *(MCP tool)* | Parses 2D DXF lines/polylines into wall creation specs for live modeling |
 
@@ -273,18 +282,20 @@ Optional live-view stream (`http://localhost:9877/`) via `start_live_view` or **
 
 ---
 
-## MCP Tools (93)
+## MCP Tools (96)
 
-The MCP server registers **93** tools:
+The MCP server registers **96** tools:
+
+**Short list (the default).** An AI reads every listed tool before it starts. So it sees 20: the most used tools, and six groups (`sketchup_query`, `sketchup_view`, `sketchup_edit`, `check`, `library`, `file_more`) that take the name of any other tool as `action` and its values in `args`. `saie-mcp --tools all` lists all 96 on their own, see [docs/CONFIGURATION.md](docs/CONFIGURATION.md#mcp).
 
 **File mode (offline `.skp`, no SketchUp needed)**
-`file_info` `file_tree` `file_inspect` `file_quantities` `file_export` `file_provenance` `file_compare` `file_scrub` `file_build` `file_import_mesh` `file_view`
+`file_info` `file_tree` `file_inspect` `file_quantities` `file_export` `file_provenance` `file_compare` `file_scrub` `file_build` `file_import_mesh` `file_view` `file_check`
 
 **Component library & CC0 public assets (offline, no SketchUp needed)**
 `library_index` `library_search` `asset_search` `asset_fetch`
 
 **Drawing reader, jurisdiction standards & construction checks (offline, no SketchUp needed)**
-`drawing_read` `standards_lookup` `check_rules_list` `check_stud_spacing` `check_opening_clearances` `check_framing_members` `check_concrete_elements` `check_masonry_elements`
+`drawing_read` `drawing_view` `drawing_compare` `standards_lookup` `check_rules_list` `check_stud_spacing` `check_opening_clearances` `check_framing_members` `check_concrete_elements` `check_masonry_elements`
 
 **Scene queries (live SketchUp)**
 `ping` `hello` `scene_summary` `deep_scan` `model_info` `get_selection` `inspect_entity` `export_model_json` `verify_model` `verify_saved`
@@ -354,7 +365,7 @@ Selected commands from the **27** `saie` subcommands (legacy alias `sb`; full re
 | Document | What it covers |
 |---|---|
 | [AGENTS.md](AGENTS.md) | 7-skill index and mandatory `project-intake` workflow |
-| [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md) | All 93 MCP tools with parameters and defaults |
+| [docs/MCP_TOOLS.md](docs/MCP_TOOLS.md) | All 96 MCP tools with parameters and defaults |
 | [docs/CLI_REFERENCE.md](docs/CLI_REFERENCE.md) | All 27 `saie` / `sb` subcommands |
 | [docs/FILE_BUILD_SCHEMA.md](docs/FILE_BUILD_SCHEMA.md) | Declarative JSON geometry plan schema for `file_build` ([JSON Schema](docs/file_build_plan.schema.json)) |
 | [docs/OPTIONAL_GENERATORS.md](docs/OPTIONAL_GENERATORS.md) | Reuse ladder and optional external generator licence boundaries (Sculta, `manifold3d`, `build123d`) |

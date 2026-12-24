@@ -100,12 +100,12 @@ Details: [docs/ADVISOR.md](docs/ADVISOR.md).
 | **Advisor** | An agent that reads and advises, never changes: at night or after a failed pipeline it reviews what changed (Shadow), at the running plant it finds where it hangs (Live, also started by a watch); findings with evidence and a ready order - you rate them and send the order to an agent with one click | `tc_advisor`, `TcAgent.exe advise` – [docs/ADVISOR.md](docs/ADVISOR.md) |
 | **Prompt library** | Prepared prompts in the TcAgent Chat: `/` or **Prompts** lists them with search and preview, placeholders from the editor; on every knowledge level and from Git repositories; the same prompts in every MCP client (slash commands such as `/mcp__tcagent__<name>` in Claude Code, the prompt picker of IDEs) | `TcAgent.exe prompts` |
 | **Settings & targets** | **Tools > TcAgent settings**: every TcAgent setting in one window with description and default, export/import, reload of the agent servers; target systems with read/write access (writing time-limited), imported from the TwinCAT routes | `TcAgent.exe settings`, `TcAgent.exe targets` |
-| **TcAgent Chat** | Model and reasoning effort next to Send (the values the backend offers), a local model through OpenCode and Ollama ([docs/OFFLINE.md](docs/OFFLINE.md)), answer language, folders shared with the agent (read without asking, kept for this chat or in the knowledge), an action bar under every answer (👍 / 👎, regenerate, copy, delete), readable and clickable tree paths, clickable file paths, compacting a long conversation, the elapsed time and the cards that wait for you, notice of new versions with release notes and a checked download, About with versions and licenses, Reset TcAgent | **⋯** in the chat |
+| **TcAgent Chat** | Model and reasoning effort next to Send (the values the backend offers), a local model through OpenCode and Ollama ([docs/OFFLINE.md](docs/OFFLINE.md)), answer language, folders shared with the agent (read without asking, kept for this chat or in the knowledge), an action bar under every answer (👍 / 👎, regenerate, copy, delete), readable and clickable tree paths, clickable file paths, compacting a long conversation, tokens and cost per project, model and question (**Usage and cost**), the elapsed time and the cards that wait for you, notice of new versions with release notes and a checked download, About with versions and licenses, Reset TcAgent | **⋯** in the chat |
 | **Skill sources** | Skills, workflows and rules from Git repositories with lock file, license check, plugin and version check, and overlay; `TcAgent.exe sources sync` restores the pinned set in a pipeline | `tc_sources` |
 | **Reference** | Beckhoff InfoSys, your URLs, document folders and network shares – read-only | `tc_docs`, `tc_docs_add` |
 | **Modules & plugins** | Switch groups of tools on or off per user, project, team or company (a shorter tool list for the agent; the command line keeps everything); your own tools as plugins – any program that speaks MCP, with the same policy, confirmation and audit, project plugins only after your approval; plugin packages (`.tcap`) to install, update, uninstall and pass on; tab **Modules** in the Knowledge window | `TcAgent.exe modules`, `TcAgent.exe plugins` – [docs/PLUGINS.md](docs/PLUGINS.md) |
 
-All 100 tools with parameters: [docs/TOOLS.md](docs/TOOLS.md).
+All 101 tools with parameters: [docs/TOOLS.md](docs/TOOLS.md).
 
 What you can do, explained step by step with example prompts: [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
 
@@ -184,8 +184,10 @@ or a CLI in your terminal use the very same tools.
 | Gemini CLI | `~\.gemini\settings.json` + skill in `~\.agents\skills` |
 | ChatGPT / OpenAI Codex CLI | `~\.codex\config.toml` + skill in `~\.agents\skills` |
 
-The ChatGPT desktop app only connects to MCP servers by URL. TcAgent deliberately stays local (stdio): a tool that
-changes PLC code and starts and stops controllers does not belong on the network.
+According to the [OpenAI documentation](https://learn.chatgpt.com/docs/extend/mcp), the ChatGPT desktop app uses the same
+`config.toml` as the Codex CLI and starts local MCP servers from it; this has not been tested with TcAgent yet. ChatGPT in
+the browser cannot reach local servers. TcAgent deliberately stays local (stdio): a tool that changes PLC code and starts
+and stops controllers does not belong on the network.
 
 The VS extension looks for new versions once a day (an anonymous request to GitHub, nothing about your solution). It can be
 switched off in **⋯ > About**, or for everybody on the company level: [SECURITY.md](SECURITY.md).
@@ -217,7 +219,7 @@ apply to **every** client:
 | `TCAGENT_RULES` | additional coding rules (files/folders, `;`-separated); `TCAGENT_RULES_GATE=0` disables the one-time gate |
 | `TCAGENT_RISK_RULES` | additional risk rules for `tc_doc action=risks` (files/folders, `;`-separated) |
 | `TCAGENT_KNOWLEDGE` | additional knowledge sources (URLs/folders, `;`-separated) |
-| `TCAGENT_SEARCH` | search service for `tc_docs` (`searxng:<url>` or `google:<key>:<id>`) |
+| `TCAGENT_SEARCH` | search service for `tc_docs` (`user-defined` = the one you describe in the settings; empty = the AI client searches itself) |
 
 **Never allow targets with real machines without agreement.** Safety projects (TwinSAFE) are never downloaded or
 activated by the agent. See [SECURITY.md](SECURITY.md).
