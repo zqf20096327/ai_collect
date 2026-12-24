@@ -5358,11 +5358,11 @@
   }
  },
  "vipshop/cache-dit": {
-  "commit_90d": 496,
-  "commit_7d": 46,
-  "rel_ver": "v1.5.9+cu13",
-  "rel_pub": "2026-12-09",
-  "rel_days": 8,
+  "commit_90d": 517,
+  "commit_7d": 22,
+  "rel_ver": "v1.5.11+cu13",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5377,10 +5377,10 @@
    "C++": 2,
    "Shell": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210"
@@ -5787,6 +5787,23 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "KamiSama-97/centrex-genesys-cloud-mcp-server": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

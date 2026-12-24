@@ -4169,9 +4169,9 @@
    "Vue": 4,
    "Python": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261224",
    "security": "20261025",
    "contrib": "20261025",
    "lang": "20261025",
@@ -6131,6 +6131,28 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "chaochavez6098/llama-factory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 55,
+   "Python": 22,
+   "Shell": 13,
+   "Lua": 10
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

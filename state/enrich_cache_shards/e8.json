@@ -6150,5 +6150,115 @@
    "contrib": "20261222",
    "lang": "20261222"
   }
+ },
+ "OnlyTerp/TerpPilot": {
+  "commit_90d": 16,
+  "commit_7d": 16,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "HTML": 4,
+   "JavaScript": 2,
+   "PowerShell": 1,
+   "Java": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "Atom112/AIO": {
+  "rel_ver": "v1.0.0-alpha.8",
+  "rel_pub": "2026-12-21",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Rust": 63,
+   "TypeScript": 34,
+   "JavaScript": 2,
+   "CSS": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "RomainTheLowCodeBeardedBear/sharepoint-spfx-copilot-studio-3d-agent": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 91,
+   "CSS": 5,
+   "JavaScript": 3,
+   "HTML": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "wuxutian2-bot/skill-dock": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 51,
+   "TypeScript": 33,
+   "CSS": 12,
+   "NSIS": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }

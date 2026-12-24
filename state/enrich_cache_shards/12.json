@@ -4687,8 +4687,8 @@
   }
  },
  "alphasecio/langchain-examples": {
-  "commit_90d": 5,
-  "commit_7d": 5,
+  "commit_90d": 7,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4699,10 +4699,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"

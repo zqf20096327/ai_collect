@@ -375,8 +375,8 @@
   }
  },
  "CopilotKit/OpenIntelligentUI": {
-  "commit_90d": 29,
-  "commit_7d": 0,
+  "commit_90d": 31,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -391,10 +391,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -665,10 +665,10 @@
  },
  "usemoss/moss": {
   "commit_90d": 48,
-  "commit_7d": 3,
-  "rel_ver": "v0.18.0",
-  "rel_pub": "2026-12-11",
-  "rel_days": 6,
+  "commit_7d": 2,
+  "rel_ver": "v0.19.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -684,10 +684,10 @@
    "Elixir": 5,
    "Go": 4
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261126",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2280,12 +2280,12 @@
   }
  },
  "kuberay-project/kuberay": {
-  "commit_90d": 94,
-  "commit_7d": 9,
+  "commit_90d": 69,
+  "commit_7d": 2,
   "rel_ver": "v1.8.0",
   "rel_pub": "2026-11-26",
-  "rel_days": 20,
-  "rel_n90": 5,
+  "rel_days": 28,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -2300,10 +2300,10 @@
    "Makefile": 1,
    "HTML": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261220",
    "contrib": "20261021",
    "lang": "20261021"
@@ -6241,6 +6241,55 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "crngo/mcp-cli": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 62,
+   "Shell": 17,
+   "TypeScript": 11,
+   "PHP": 10
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "csjad/zcode-mobile": {
+  "rel_ver": "v2.4.1",
+  "rel_pub": "2026-12-06",
+  "rel_days": 18,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 35,
+   "JavaScript": 30,
+   "Java": 20,
+   "CSS": 11,
+   "HTML": 2
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

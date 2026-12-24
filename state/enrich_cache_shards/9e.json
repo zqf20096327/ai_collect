@@ -111,7 +111,7 @@
   }
  },
  "nexu-io/html-video": {
-  "commit_90d": 3,
+  "commit_90d": 4,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -126,10 +126,10 @@
    "JavaScript": 4,
    "CSS": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5478,6 +5478,73 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "network-tocoder/Army-of-Qwen-4-a-Local-AI-Coding-Team-on-an-RTX-3060": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "PowerShell": 17
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "inaiat/arbitra": {
+  "rel_ver": "v0.1.9",
+  "rel_pub": "2026-12-21",
+  "rel_days": 3,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 76,
+   "TypeScript": 11,
+   "JavaScript": 7,
+   "CSS": 4,
+   "Python": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "THISHA-SAMPATH/physics-informed-molecular-transport": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "Jupyter Notebook": 4
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

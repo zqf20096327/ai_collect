@@ -96,12 +96,12 @@
   }
  },
  "pyro-ppl/pyro": {
-  "commit_7d": 5,
-  "commit_90d": 8,
-  "rel_ver": "1.9.2",
-  "rel_pub": "2026-10-03",
-  "rel_days": 75,
-  "rel_n90": 1,
+  "commit_7d": 16,
+  "commit_90d": 24,
+  "rel_ver": "1.9.3",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -116,10 +116,10 @@
    "Shell": 0,
    "TeX": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3853,11 +3853,11 @@
   }
  },
  "pbakaus/impeccable": {
-  "commit_90d": 3743,
-  "commit_7d": 591,
-  "rel_ver": "loop-v0.3.1",
-  "rel_pub": "2026-12-16",
-  "rel_days": 1,
+  "commit_90d": 4052,
+  "commit_7d": 354,
+  "rel_ver": "skill-v4.13.20",
+  "rel_pub": "2026-12-21",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3873,10 +3873,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261128",
    "contrib": "20261029",
    "lang": "20261029"
@@ -5183,6 +5183,47 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Querycomm1tdeploy/weave-wandb": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 67,
+   "Go": 21,
+   "C++": 12
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "12123124/0prompt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 88,
+   "JavaScript": 12
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

@@ -219,11 +219,11 @@
   }
  },
  "JustGlowing/minisom": {
-  "commit_90d": 18,
+  "commit_90d": 20,
   "commit_7d": 2,
   "rel_ver": "2.3.6",
   "rel_pub": "2026-02-11",
-  "rel_days": 294,
+  "rel_days": 316,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -235,10 +235,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -478,10 +478,10 @@
    "TypeScript": 97,
    "JavaScript": 3
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5300,6 +5300,32 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "pitkadev/duma": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 76,
+   "C++": 21,
+   "Python": 3,
+   "Shell": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

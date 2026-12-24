@@ -162,12 +162,12 @@
   }
  },
  "robert-mcdermott/ai-knowledge-graph": {
-  "commit_90d": 71,
-  "commit_7d": 46,
-  "rel_ver": "v0.12.0",
-  "rel_pub": "2026-12-01",
+  "commit_90d": 50,
+  "commit_7d": 4,
+  "rel_ver": "v0.13.0",
+  "rel_pub": "2026-12-23",
   "rel_days": 1,
-  "rel_n90": 6,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -179,10 +179,10 @@
    "Python": 82,
    "Jinja": 18
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2272,24 +2272,28 @@
   }
  },
  "rakshazi/krea2-prompting": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v2.0.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261224",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261124"
+   "commit": "20261224"
   },
-  "commit_90d": 12,
-  "commit_7d": 5
+  "commit_90d": 16,
+  "commit_7d": 0,
+  "rel_pub": "2026-11-29",
+  "rel_days": 25,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "weaviate/weaviate-cli": {
   "rel_ver": "v3.4.2",
@@ -5290,11 +5294,11 @@
   }
  },
  "AnotiaWang/deepfolio": {
-  "commit_90d": 75,
-  "commit_7d": 7,
+  "commit_90d": 79,
+  "commit_7d": 5,
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-12-13",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -5310,10 +5314,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
@@ -5907,6 +5911,118 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Celiknaledi1987/phidata": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 51,
+   "TypeScript": 23,
+   "Lua": 18,
+   "PHP": 8
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "krivera44/portkey-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 59,
+   "C++": 26,
+   "TypeScript": 15
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "cachekernel2/openai-agents-sdk": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 58,
+   "C++": 32,
+   "Ruby": 10
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "caxue1987/cherry-audio-voltage-modular-core": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 53,
+   "TypeScript": 36,
+   "Ruby": 11
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "crimeacs/fastscan": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 65,
+   "JavaScript": 11,
+   "Python": 10,
+   "HTML": 7,
+   "TeX": 5
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

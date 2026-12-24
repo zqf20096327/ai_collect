@@ -354,7 +354,7 @@
  },
  "NirDiamant/Controllable-RAG-Agent": {
   "commit_7d": 0,
-  "commit_90d": 11,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -366,10 +366,10 @@
    "Jupyter Notebook": 88,
    "Python": 12
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1962,13 +1962,16 @@
    "Python": 0,
    "CMake": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261019",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261224"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "an2tha/onerep": {
   "rel_ver": "v1.3.0",

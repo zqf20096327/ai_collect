@@ -1523,9 +1523,9 @@
  "neuml/txtai.rs": {
   "commit_90d": 3,
   "commit_7d": 1,
-  "rel_ver": "v9.15.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 1,
+  "rel_ver": "v9.16.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1537,10 +1537,10 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6370,6 +6370,27 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Prasetyomedia/cherry-audio-voltage-modular-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 60,
+   "Shell": 24,
+   "Ruby": 15
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

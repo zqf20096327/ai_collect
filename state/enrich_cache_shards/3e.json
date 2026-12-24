@@ -4701,10 +4701,10 @@
   }
  },
  "eclipse-theia/theia": {
-  "commit_90d": 287,
-  "commit_7d": 38,
+  "commit_90d": 273,
+  "commit_7d": 18,
   "rel_ver": "next",
-  "rel_pub": "2026-12-17",
+  "rel_pub": "2026-12-24",
   "rel_days": 0,
   "rel_n90": 7,
   "rel_pre": true,
@@ -4730,10 +4730,10 @@
    "Shell": 0,
    "C": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261219",
    "contrib": "20261119",
    "lang": "20261119"
@@ -4810,11 +4810,11 @@
   }
  },
  "RUCAIBox/RecBole": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 16,
+  "commit_7d": 10,
   "rel_ver": "v1.2.1",
   "rel_pub": "2025-02-23",
-  "rel_days": 639,
+  "rel_days": 669,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4828,11 +4828,11 @@
    "Jupyter Notebook": 18,
    "Shell": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
-   "security": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
    "contrib": "20261124",
    "lang": "20261124"
   }
@@ -5674,6 +5674,28 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "chroy66/pgvector": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 69,
+   "Go": 13,
+   "Ruby": 10,
+   "Python": 9
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

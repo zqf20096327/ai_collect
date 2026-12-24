@@ -442,8 +442,8 @@
   }
  },
  "yueliu1999/Awesome-Jailbreak-on-LLMs": {
-  "commit_7d": 4,
-  "commit_90d": 23,
+  "commit_7d": 2,
+  "commit_90d": 21,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -452,10 +452,10 @@
   "sec_ids": [],
   "contrib_n": 51,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261110",
-   "release": "20261110",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2152,10 +2152,10 @@
    "Dockerfile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261023",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261020",
-   "security": "20261020",
+   "security": "20261224",
    "contrib": "20261020",
    "lang": "20261020",
    "commit": "20261023"
@@ -6475,6 +6475,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "usewrenly/wrenly": {
+  "rel_ver": "v0.1.0-beta.9",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
+  "rel_n90": 8,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 95,
+   "MDX": 3,
+   "CSS": 2,
+   "PHP": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

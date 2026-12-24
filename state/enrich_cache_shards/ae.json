@@ -29,11 +29,11 @@
   }
  },
  "Trusted-AI/adversarial-robustness-toolbox": {
-  "commit_7d": 152,
-  "commit_90d": 350,
+  "commit_7d": 31,
+  "commit_90d": 387,
   "rel_ver": "1.20.1",
   "rel_pub": "2025-07-07",
-  "rel_days": 528,
+  "rel_days": 535,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -48,10 +48,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1526,9 +1526,9 @@
   }
  },
  "trafficflowhq/ohmail": {
-  "rel_ver": "v0.27.3",
-  "rel_pub": "2026-10-19",
-  "rel_days": 0,
+  "rel_ver": "v2.2.18",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1544,13 +1544,16 @@
    "CSS": 1,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261224",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261224"
+  },
+  "commit_90d": 3200,
+  "commit_7d": 170
  },
  "melandlabs/opencontext": {
   "rel_ver": null,
@@ -5731,6 +5734,77 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Amandajindal/mistral-rs": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 60,
+   "TypeScript": 28,
+   "Go": 11
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "labagent-dev/labagent": {
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-10-23",
+  "rel_days": 62,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 53,
+   "Python": 45,
+   "Shell": 1,
+   "JavaScript": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "yawarabbassss/OpenSky": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 51,
+   "Swift": 29,
+   "Rust": 17,
+   "Shell": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

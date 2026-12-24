@@ -4590,8 +4590,8 @@
   }
  },
  "OpenMontageInc/OpenMontage": {
-  "commit_90d": 272,
-  "commit_7d": 21,
+  "commit_90d": 274,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4606,10 +4606,10 @@
    "TypeScript": 4,
    "CSS": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261209",
    "contrib": "20261109",
    "lang": "20261109"

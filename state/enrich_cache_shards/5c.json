@@ -6307,5 +6307,78 @@
    "contrib": "20261223",
    "lang": "20261223"
   }
+ },
+ "leafsphp/leaf": {
+  "commit_90d": 18,
+  "commit_7d": 0,
+  "rel_ver": "v5.2.0",
+  "rel_pub": "2026-12-16",
+  "rel_days": 8,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 15,
+  "lang": {
+   "PHP": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "ConnorAILaurent/PawMuse": {
+  "commit_90d": 12,
+  "commit_7d": 12,
+  "rel_ver": "v2.1.4",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "BangDills/saaschet": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 94,
+   "PLpgSQL": 5,
+   "CSS": 1,
+   "Dockerfile": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }

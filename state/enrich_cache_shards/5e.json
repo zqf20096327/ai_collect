@@ -1120,11 +1120,11 @@
   }
  },
  "Zain-ul-din/whatsapp-agents": {
-  "commit_7d": 17,
-  "commit_90d": 38,
+  "commit_7d": 0,
+  "commit_90d": 37,
   "rel_ver": "Version3.0",
   "rel_pub": "2024-11-22",
-  "rel_days": 732,
+  "rel_days": 762,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1137,10 +1137,10 @@
    "TypeScript": 94,
    "Dockerfile": 6
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1455,11 +1455,11 @@
   }
  },
  "alex-on-ai/WebReaper": {
-  "commit_7d": 0,
-  "commit_90d": 21,
+  "commit_7d": 1,
+  "commit_90d": 22,
   "rel_ver": "v11.3.2",
   "rel_pub": "2026-06-28",
-  "rel_days": 112,
+  "rel_days": 179,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1475,10 +1475,10 @@
    "HTML": 2,
    "Shell": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5921,6 +5921,50 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "labsdigital95/cherry-audio-voltage-modular-ignite": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 43,
+   "C++": 24,
+   "Ruby": 17,
+   "Python": 16
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "nunesrodrigo572/instructor-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 58,
+   "Go": 19,
+   "Shell": 16,
+   "Python": 7
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

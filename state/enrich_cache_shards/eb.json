@@ -353,7 +353,7 @@
   "commit_90d": 9,
   "rel_ver": "v0.9.5",
   "rel_pub": "2025-09-01",
-  "rel_days": 441,
+  "rel_days": 479,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -365,10 +365,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2055,16 +2055,16 @@
    "CSS": 3,
    "Shell": 2
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261124"
+   "commit": "20261224"
   },
-  "commit_90d": 494,
-  "commit_7d": 39
+  "commit_90d": 1031,
+  "commit_7d": 110
  },
  "scitex-ai/automated-research-demo": {
   "rel_ver": "v0.1.0",
@@ -5540,13 +5540,16 @@
    "TypeScript": 63,
    "JavaScript": 37
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261221",
    "security": "20261221",
    "contrib": "20261221",
-   "lang": "20261221"
-  }
+   "lang": "20261221",
+   "commit": "20261224"
+  },
+  "commit_90d": 13,
+  "commit_7d": 13
  },
  "FukangZ/bilibili-subtitles": {
   "rel_ver": "v0.2.0",
@@ -5714,6 +5717,33 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "goodspb/pdlib": {
+  "rel_ver": "v1.2.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "C++": 63,
+   "PHP": 25,
+   "C": 7,
+   "M4": 3,
+   "CMake": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

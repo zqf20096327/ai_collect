@@ -877,7 +877,7 @@
   "commit_7d": 0,
   "rel_ver": "v4.1.0",
   "rel_pub": "2026-05-21",
-  "rel_days": 187,
+  "rel_days": 217,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -893,10 +893,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -929,8 +929,8 @@
   }
  },
  "ArtemXTech/claude-code-obsidian-starter": {
-  "commit_90d": 3,
-  "commit_7d": 0,
+  "commit_90d": 4,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -942,10 +942,10 @@
    "Typst": 59,
    "Python": 41
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5648,6 +5648,95 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "gilangpereira07/cherry-audio-mg-1-plus": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 56,
+   "Ruby": 22,
+   "PHP": 15,
+   "Shell": 7
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "rusikw/abliterated-models": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "alexmond/jvmlens": {
+  "rel_ver": "0.3.1",
+  "rel_pub": "2026-10-07",
+  "rel_days": 78,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Java": 98,
+   "Shell": 1,
+   "Go Template": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "parth271216/RepoStride": {
+  "rel_ver": "v10.2.0-beta.5",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 97,
+   "HTML": 3
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

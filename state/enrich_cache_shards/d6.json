@@ -984,11 +984,11 @@
   }
  },
  "neuml/txtai.js": {
-  "commit_7d": 1,
-  "commit_90d": 3,
-  "rel_ver": "v9.15.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 1,
+  "commit_7d": 2,
+  "commit_90d": 4,
+  "rel_ver": "v9.16.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1000,10 +1000,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1427,10 +1427,10 @@
   }
  },
  "LeoMusk/wechat-rpa-bot-skill": {
-  "rel_ver": "v2.0.13",
-  "rel_pub": "2026-11-10",
-  "rel_days": 8,
-  "rel_n90": 1,
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1439,9 +1439,9 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261224",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5731,6 +5731,91 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Jtarasov78/baml-boundary": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 59,
+   "C++": 29,
+   "Go": 11
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "pixelgood8656/devika": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 47,
+   "Go": 21,
+   "Ruby": 20,
+   "C++": 11
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "DandongExpress/RadarHPE-Toolbox": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 90,
+   "Python": 8,
+   "JavaScript": 1,
+   "CSS": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "FW1201/Visual-Design-for-Google-Workspace": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

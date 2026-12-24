@@ -5275,5 +5275,54 @@
    "contrib": "20261223",
    "lang": "20261223"
   }
+ },
+ "charles-grove/grove": {
+  "commit_90d": 9,
+  "commit_7d": 9,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 47,
+   "JavaScript": 45,
+   "Rust": 4,
+   "CSS": 2,
+   "Solidity": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "harshpreeetsingh/ReplayGate": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 52,
+   "JavaScript": 24,
+   "HTML": 20,
+   "Dockerfile": 2,
+   "Shell": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }

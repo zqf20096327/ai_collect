@@ -81,7 +81,7 @@
   "commit_7d": 0,
   "rel_ver": "v1.0.0b1",
   "rel_pub": "2026-11-01",
-  "rel_days": 46,
+  "rel_days": 53,
   "rel_n90": 1,
   "rel_pre": true,
   "rel_none": false,
@@ -94,10 +94,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6330,6 +6330,30 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "nyosegawa/muse-talk": {
+  "commit_90d": 9,
+  "commit_7d": 9,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 83,
+   "Python": 16,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

@@ -119,12 +119,12 @@
   }
  },
  "lintsinghua/DeepAudit": {
-  "commit_90d": 112,
-  "commit_7d": 5,
-  "rel_ver": "v4.0.4",
-  "rel_pub": "2026-12-14",
-  "rel_days": 3,
-  "rel_n90": 10,
+  "commit_90d": 118,
+  "commit_7d": 6,
+  "rel_ver": "v4.0.5",
+  "rel_pub": "2026-12-19",
+  "rel_days": 5,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 17,
@@ -148,10 +148,10 @@
    "PowerShell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -624,11 +624,11 @@
   }
  },
  "alisaitteke/photoshop-mcp": {
-  "commit_90d": 66,
-  "commit_7d": 1,
-  "rel_ver": "v1.7.38",
-  "rel_pub": "2026-11-10",
-  "rel_days": 37,
+  "commit_90d": 53,
+  "commit_7d": 3,
+  "rel_ver": "v1.7.40",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -644,10 +644,10 @@
    "CSS": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261201",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4576,16 +4576,16 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261221",
    "security": "20261203",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261217"
+   "commit": "20261224"
   },
-  "commit_90d": 89,
-  "commit_7d": 14
+  "commit_90d": 101,
+  "commit_7d": 12
  },
  "NeuroDMRI/DDSurfer": {
   "rel_ver": null,
@@ -5920,6 +5920,28 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "deshmukhsheng74/koboldcpp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 48,
+   "C++": 26,
+   "Shell": 16,
+   "Python": 10
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

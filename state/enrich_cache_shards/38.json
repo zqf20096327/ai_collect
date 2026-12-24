@@ -969,8 +969,8 @@
   }
  },
  "aru-labs/lossless-memory": {
-  "commit_90d": 8,
-  "commit_7d": 1,
+  "commit_90d": 6,
+  "commit_7d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -981,10 +981,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -5670,5 +5670,80 @@
    "contrib": "20261222",
    "lang": "20261222"
   }
+ },
+ "openai/openai-voice-agent-sdk-sample": {
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 65,
+   "Python": 32,
+   "Makefile": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "2032046053/moyu-tavern": {
+  "rel_ver": "latest",
+  "rel_pub": "2026-12-06",
+  "rel_days": 18,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Dart": 69,
+   "Python": 25,
+   "HTML": 4,
+   "Kotlin": 1,
+   "C++": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "network-tocoder/claude-code-local-agents": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 51,
+   "Python": 30,
+   "Shell": 11,
+   "CSS": 6,
+   "HTML": 2
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }

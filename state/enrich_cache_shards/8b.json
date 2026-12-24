@@ -724,12 +724,12 @@
   }
  },
  "LnYo-Cly/ai4j": {
-  "commit_7d": 39,
-  "commit_90d": 251,
-  "rel_ver": "v2.8.1",
-  "rel_pub": "2026-09-25",
-  "rel_days": 60,
-  "rel_n90": 3,
+  "commit_7d": 32,
+  "commit_90d": 553,
+  "rel_ver": "studio-v0.8.136",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -744,10 +744,10 @@
    "Shell": 0,
    "Less": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1517,10 +1517,10 @@
    "Python": 2,
    "Scala": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5765,9 +5765,9 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261224",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124",
@@ -6823,6 +6823,78 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "micha3l8/agent-os": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 49,
+   "TypeScript": 24,
+   "Python": 17,
+   "C++": 10
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "vovod/pytorch-who-is-that-pokemon": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2023-03-21",
+  "rel_days": 1374,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "adrienm7/ergopti": {
+  "rel_ver": "v1.2.1-dev.7",
+  "rel_pub": "2026-12-20",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Lua": 47,
+   "AutoHotkey": 25,
+   "JavaScript": 16,
+   "Python": 6,
+   "Swift": 2
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

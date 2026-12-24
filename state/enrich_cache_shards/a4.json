@@ -5631,13 +5631,16 @@
    "HTML": 22,
    "Batchfile": 0
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261211",
    "security": "20261211",
    "contrib": "20261211",
-   "lang": "20261211"
-  }
+   "lang": "20261211",
+   "commit": "20261224"
+  },
+  "commit_90d": 22,
+  "commit_7d": 0
  },
  "google-deepmind/gdm_robotics": {
   "rel_ver": "v1.0.2",
@@ -5946,6 +5949,36 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "zyycn/codex-proxy-rs": {
+  "commit_90d": 1263,
+  "commit_7d": 126,
+  "rel_ver": "v3.69.0-rc.2",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 51,
+  "lang": {
+   "Rust": 91,
+   "Vue": 5,
+   "TypeScript": 3,
+   "PLpgSQL": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

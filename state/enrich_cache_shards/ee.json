@@ -144,11 +144,11 @@
   }
  },
  "TianZerL/Anime4KCPP": {
-  "commit_90d": 15,
-  "commit_7d": 14,
+  "commit_90d": 23,
+  "commit_7d": 8,
   "rel_ver": "v3.2.0",
   "rel_pub": "2026-05-10",
-  "rel_days": 221,
+  "rel_days": 228,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -163,10 +163,10 @@
    "C": 6,
    "Cuda": 6
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1579,16 +1579,16 @@
    "HTML": 2,
    "PLpgSQL": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261124"
+   "commit": "20261224"
   },
-  "commit_90d": 157,
-  "commit_7d": 3,
+  "commit_90d": 124,
+  "commit_7d": 4,
   "rel_pub": "2026-12-18",
   "rel_days": 1,
   "rel_n90": 2,

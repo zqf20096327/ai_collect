@@ -169,10 +169,10 @@
   }
  },
  "Simon-He95/markstream-vue": {
-  "commit_7d": 50,
-  "commit_90d": 298,
-  "rel_ver": "markstream-vue@2.0.38",
-  "rel_pub": "2026-12-14",
+  "commit_7d": 29,
+  "commit_90d": 314,
+  "rel_ver": "markstream-vue@2.0.41",
+  "rel_pub": "2026-12-21",
   "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
@@ -189,10 +189,10 @@
    "Svelte": 5,
    "HTML": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5519,13 +5519,16 @@
    "Python": 24,
    "Shell": 11
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261212",
    "security": "20261212",
    "contrib": "20261212",
-   "lang": "20261212"
-  }
+   "lang": "20261212",
+   "commit": "20261224"
+  },
+  "commit_90d": 79,
+  "commit_7d": 2
  },
  "HeWhenJay/better-quiet-computer-use": {
   "rel_ver": "v2.3.0",
@@ -5734,6 +5737,50 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "pixeldev52/redis-vector": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 50,
+   "Python": 22,
+   "PHP": 15,
+   "C++": 13
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "kofingo6701/trulens": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 40,
+   "PHP": 22,
+   "Go": 19,
+   "Ruby": 19
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

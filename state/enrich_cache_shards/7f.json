@@ -245,11 +245,11 @@
   }
  },
  "john-rocky/CoreML-Models": {
-  "commit_7d": 2,
-  "commit_90d": 9,
+  "commit_7d": 1,
+  "commit_90d": 8,
   "rel_ver": "yoloe-v1",
   "rel_pub": "2026-06-01",
-  "rel_days": 174,
+  "rel_days": 206,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -262,10 +262,10 @@
    "Swift": 88,
    "Python": 12
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261122",
-   "release": "20261122",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -273,11 +273,11 @@
  },
  "mithun50/openclaw-termux": {
   "commit_7d": 1,
-  "commit_90d": 6,
+  "commit_90d": 5,
   "rel_ver": "v2026.11.28",
   "rel_pub": "2026-11-28",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "rel_days": 26,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -292,10 +292,10 @@
    "Shell": 1,
    "TypeScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -473,11 +473,11 @@
    "HTML": 23,
    "Dockerfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261224",
   "dim_ts": {
    "commit": "20261222",
    "release": "20261222",
-   "security": "20261124",
+   "security": "20261224",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -5689,6 +5689,27 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Catherineparker9921/huggingface-autotrain": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 69,
+   "Shell": 19,
+   "Python": 12
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

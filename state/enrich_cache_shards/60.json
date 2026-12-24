@@ -5137,5 +5137,32 @@
    "contrib": "20261223",
    "lang": "20261223"
   }
+ },
+ "YANGXULE1412/Agent-Me": {
+  "rel_ver": "v0.8.23",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 61,
+   "TypeScript": 21,
+   "JavaScript": 7,
+   "CSS": 5,
+   "Kotlin": 4
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }

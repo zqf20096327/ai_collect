@@ -581,7 +581,7 @@
  },
  "peterdsharpe/NeuralFoil": {
   "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -595,10 +595,10 @@
    "BibTeX Style": 9,
    "Shell": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5018,16 +5018,16 @@
    "Shell": 0,
    "Python": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261223",
    "security": "20261211",
    "contrib": "20261111",
    "lang": "20261111",
-   "commit": "20261217"
+   "commit": "20261224"
   },
-  "commit_90d": 2212,
-  "commit_7d": 112
+  "commit_90d": 2302,
+  "commit_7d": 94
  },
  "byte-od/mixture-of-scars": {
   "rel_ver": null,
@@ -5873,6 +5873,69 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "richiemcilroy/chippytea": {
+  "commit_90d": 3,
+  "commit_7d": 3,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "c4stillo-manuel07/cerebrium": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 51,
+   "TypeScript": 28,
+   "Go": 21
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "redstardeploy137/turbopuffer": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 56,
+   "C++": 17,
+   "TypeScript": 15,
+   "PHP": 12
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

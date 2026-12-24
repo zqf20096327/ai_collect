@@ -2324,11 +2324,11 @@
    "JavaScript": 95,
    "Shell": 5
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261224",
   "dim_ts": {
    "commit": "20261220",
    "release": "20261220",
-   "security": "20261021",
+   "security": "20261224",
    "contrib": "20261021",
    "lang": "20261021"
   }
@@ -4346,15 +4346,15 @@
    "Rust": 1,
    "Astro": 1
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261106",
+   "release": "20261224",
    "security": "20261106",
    "contrib": "20261106",
    "lang": "20261106",
-   "commit": "20261116"
+   "commit": "20261224"
   },
-  "commit_90d": 270,
+  "commit_90d": 300,
   "commit_7d": 0
  },
  "sherazbuilds/agentic-os": {
@@ -4457,11 +4457,11 @@
   }
  },
  "mdiri-ai/SoduWork": {
-  "commit_90d": 3095,
-  "commit_7d": 372,
+  "commit_90d": 3342,
+  "commit_7d": 246,
   "rel_ver": "v1.14.2",
   "rel_pub": "2026-12-10",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -4477,10 +4477,10 @@
    "HTML": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261212",
    "contrib": "20261112",
    "lang": "20261112"
@@ -5528,13 +5528,16 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261223",
    "security": "20261223",
    "contrib": "20261223",
-   "lang": "20261223"
-  }
+   "lang": "20261223",
+   "commit": "20261224"
+  },
+  "commit_90d": 48,
+  "commit_7d": 31
  },
  "jakcmencz/sentinel-ir": {
   "rel_ver": null,
@@ -5555,6 +5558,33 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "rexumbrae369/GHOST": {
+  "rel_ver": "v-1.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 93,
+   "HCL": 2,
+   "Python": 2,
+   "Just": 1,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

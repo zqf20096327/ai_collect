@@ -416,8 +416,8 @@
   }
  },
  "Tencent-Hunyuan/AuK": {
-  "commit_90d": 49,
-  "commit_7d": 0,
+  "commit_90d": 28,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -429,10 +429,10 @@
    "Python": 98,
    "Shell": 2
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5617,11 +5617,11 @@
  },
  "lixiaoxiao9888-create/manju-laoli-skill": {
   "commit_90d": 45,
-  "commit_7d": 1,
+  "commit_7d": 3,
   "rel_ver": "v6.9.8",
   "rel_pub": "2026-09-20",
-  "rel_days": 88,
-  "rel_n90": 1,
+  "rel_days": 95,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5632,10 +5632,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
@@ -6529,6 +6529,27 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "m4rthavargas4968/litellm": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 58,
+   "TypeScript": 32,
+   "Lua": 10
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

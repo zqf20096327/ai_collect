@@ -2310,9 +2310,9 @@
   }
  },
  "UncleK/dsh-think-translate": {
-  "rel_ver": "v1.2.13",
-  "rel_pub": "2026-10-20",
-  "rel_days": 1,
+  "rel_ver": "v1.2.28",
+  "rel_pub": "2026-12-12",
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2324,13 +2324,16 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261224",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261224"
+  },
+  "commit_90d": 63,
+  "commit_7d": 0
  },
  "ar-gen-tin/rockpile": {
   "rel_ver": "v2.2.1",
@@ -6266,6 +6269,33 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "microbiorna/zarfstack": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 92,
+   "Java": 3,
+   "JavaScript": 2,
+   "Swift": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

@@ -179,11 +179,11 @@
   }
  },
  "xianyu110/awesome-openclaw-tutorial": {
-  "commit_90d": 4,
-  "commit_7d": 0,
+  "commit_90d": 2,
+  "commit_7d": 1,
   "rel_ver": "v2026.10",
   "rel_pub": "2026-10-04",
-  "rel_days": 59,
+  "rel_days": 81,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -198,10 +198,10 @@
    "HTML": 13,
    "Ruby": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261202",
-   "release": "20261202",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6282,6 +6282,27 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "North-hub32/confident-ai": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 56,
+   "Shell": 23,
+   "TypeScript": 21
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

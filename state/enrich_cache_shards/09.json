@@ -198,11 +198,11 @@
   }
  },
  "ShenSeanChen/waku-agent": {
-  "commit_7d": 14,
-  "commit_90d": 260,
+  "commit_7d": 1,
+  "commit_90d": 252,
   "rel_ver": "v0.1.20",
   "rel_pub": "2026-12-16",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -218,10 +218,10 @@
    "CSS": 4,
    "HTML": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -314,11 +314,11 @@
   }
  },
  "rudrankriyam/Foundation-Models-Framework-Lab": {
-  "commit_7d": 0,
-  "commit_90d": 110,
+  "commit_7d": 142,
+  "commit_90d": 250,
   "rel_ver": "1.3.1",
   "rel_pub": "2026-11-28",
-  "rel_days": 16,
+  "rel_days": 26,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -332,10 +332,10 @@
    "Python": 7,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5341,6 +5341,55 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "cxcscmu/Craw4LLM": {
+  "commit_90d": 1,
+  "commit_7d": 1,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "WeAreTheArtMakers/modAI-local": {
+  "rel_ver": "v6.46.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "HTML": 2,
+   "C++": 2,
+   "Shell": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

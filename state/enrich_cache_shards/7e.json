@@ -28,11 +28,11 @@
   }
  },
  "nltk/nltk": {
-  "commit_7d": 2,
-  "commit_90d": 896,
+  "commit_7d": 1,
+  "commit_90d": 743,
   "rel_ver": "v3.10.4",
   "rel_pub": "2026-10-21",
-  "rel_days": 48,
+  "rel_days": 64,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -57,10 +57,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4783,9 +4783,9 @@
   }
  },
  "microsoft/amplifier": {
-  "commit_90d": 11,
+  "commit_90d": 12,
   "commit_7d": 2,
-  "rel_ver": "v1.0.1",
+  "rel_ver": "v1.0.5",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4799,18 +4799,18 @@
    "JavaScript": 4,
    "Shell": 4
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261203",
    "contrib": "20261203",
    "lang": "20261203"
   },
-  "rel_pub": "2026-12-16",
-  "rel_days": 1,
-  "rel_n90": 2,
-  "rel_pre": true
+  "rel_pub": "2026-12-20",
+  "rel_days": 4,
+  "rel_n90": 6,
+  "rel_pre": false
  },
  "daniilperestoronin/ulmi": {
   "rel_ver": null,
@@ -5315,6 +5315,55 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "dylantarre/taste-test": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 79,
+   "HTML": 19,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "3dkomao-spec/ComfyUI-Z-L3": {
+  "rel_ver": "v14.0.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

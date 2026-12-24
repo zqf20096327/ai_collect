@@ -1736,16 +1736,16 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261224",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261124"
+   "commit": "20261224"
   },
-  "commit_90d": 55,
-  "commit_7d": 3
+  "commit_90d": 64,
+  "commit_7d": 2
  },
  "agentcommunity/agent-identity-discovery": {
   "rel_ver": null,

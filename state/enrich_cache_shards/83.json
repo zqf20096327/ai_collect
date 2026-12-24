@@ -4700,11 +4700,11 @@
   }
  },
  "Neywa-Labs/mlx-vlm": {
-  "commit_90d": 855,
-  "commit_7d": 70,
-  "rel_ver": "v0.8.5",
-  "rel_pub": "2026-12-15",
-  "rel_days": 2,
+  "commit_90d": 820,
+  "commit_7d": 19,
+  "rel_ver": "v0.8.6",
+  "rel_pub": "2026-12-21",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4716,10 +4716,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"
@@ -5243,11 +5243,11 @@
   }
  },
  "7wdn/7paws": {
-  "rel_ver": "v0.2.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 1,
-  "rel_n90": 6,
-  "rel_pre": false,
+  "rel_ver": "v0.6.0-gpui.1",
+  "rel_pub": "2026-12-18",
+  "rel_days": 6,
+  "rel_n90": 12,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -5261,9 +5261,9 @@
    "CSS": 6,
    "HTML": 5
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261224",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124",
@@ -5966,6 +5966,97 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "SiteQ8/LLM-DFIR": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "AdilShamim8/System-Design-For-AI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 52,
+   "Python": 44,
+   "JavaScript": 2,
+   "CSS": 2
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "AdilShamim8/QuantScope": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 72,
+   "JavaScript": 11,
+   "CSS": 10,
+   "HTML": 6,
+   "Makefile": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "hcji/LiteratureX": {
+  "rel_ver": "v0.1.3",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 91,
+   "JavaScript": 7,
+   "CSS": 1,
+   "HTML": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

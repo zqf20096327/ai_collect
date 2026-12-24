@@ -5381,5 +5381,32 @@
    "contrib": "20261223",
    "lang": "20261223"
   }
+ },
+ "zernio-dev/madison": {
+  "rel_ver": "v0.1.5",
+  "rel_pub": "2026-12-24",
+  "rel_days": 0,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "TypeScript": 94,
+   "JavaScript": 4,
+   "Shell": 1,
+   "CSS": 1,
+   "Python": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }

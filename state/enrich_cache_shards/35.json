@@ -5184,11 +5184,11 @@
   }
  },
  "vcaesar/riot": {
-  "commit_90d": 169,
-  "commit_7d": 2,
+  "commit_90d": 91,
+  "commit_7d": 0,
   "rel_ver": "v1.80.4",
   "rel_pub": "2026-12-03",
-  "rel_days": 2,
+  "rel_days": 21,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -5200,10 +5200,10 @@
   "lang": {
    "Go": 100
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"

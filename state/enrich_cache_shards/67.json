@@ -5146,16 +5146,16 @@
    "JavaScript": 1,
    "Python": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261219",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205",
-   "commit": "20261214"
+   "commit": "20261224"
   },
-  "commit_90d": 110,
-  "commit_7d": 95
+  "commit_90d": 135,
+  "commit_7d": 22
  },
  "lufox-digital/composer-agent-skill-plugin": {
   "rel_ver": "v2.1.1",
@@ -5581,6 +5581,71 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Jian-app-90/anthropic-sdk": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 55,
+   "TypeScript": 31,
+   "PHP": 14
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "Rabah-boucenna/safepasta": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 70,
+   "PowerShell": 27,
+   "Python": 3
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "brs-aydin/parqclean": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

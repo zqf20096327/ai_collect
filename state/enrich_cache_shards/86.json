@@ -887,11 +887,11 @@
  },
  "mobitouchOS/MaIN.NET": {
   "commit_7d": 0,
-  "commit_90d": 6,
+  "commit_90d": 2,
   "rel_ver": "10.2.1",
   "rel_pub": "2026-08-25",
-  "rel_days": 84,
-  "rel_n90": 1,
+  "rel_days": 121,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -906,10 +906,10 @@
    "PowerShell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4374,11 +4374,11 @@
   }
  },
  "kortix-ai/CompanyOS": {
-  "commit_90d": 6343,
-  "commit_7d": 469,
+  "commit_90d": 5907,
+  "commit_7d": 296,
   "rel_ver": "dev-latest",
   "rel_pub": "2026-05-31",
-  "rel_days": 200,
+  "rel_days": 207,
   "rel_n90": 11,
   "rel_pre": true,
   "rel_none": false,
@@ -4394,10 +4394,10 @@
    "JavaScript": 1,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"
@@ -5830,6 +5830,117 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Ekaterina-nikitin/agentgpt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 61,
+   "Shell": 17,
+   "C++": 11,
+   "Ruby": 11
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "lucasm/skills": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 76,
+   "CSS": 23,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "QQQ20002000/job-compass": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 47,
+   "HTML": 42,
+   "CSS": 8,
+   "JavaScript": 4
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "google-deepmind/liveav_bench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "PhaCod/ZoneTradingApp-OSS": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 54,
+   "Python": 41,
+   "CSS": 4,
+   "JavaScript": 1,
+   "MQL5": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

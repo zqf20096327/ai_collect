@@ -4609,16 +4609,16 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261122",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261028",
+   "release": "20261224",
    "security": "20261028",
    "contrib": "20261028",
    "lang": "20261028",
-   "commit": "20261122"
+   "commit": "20261224"
   },
-  "commit_90d": 14,
-  "commit_7d": 0
+  "commit_90d": 12,
+  "commit_7d": 1
  },
  "microsoft/AKS-Lab-GitHubCopilot": {
   "rel_ver": null,
@@ -6098,13 +6098,16 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261215",
    "security": "20261215",
    "contrib": "20261215",
-   "lang": "20261215"
-  }
+   "lang": "20261215",
+   "commit": "20261224"
+  },
+  "commit_90d": 158,
+  "commit_7d": 100
  },
  "ArcticCassowary/Rust-3D-CAD-MCP-Server": {
   "rel_ver": "v4.2",
@@ -6235,6 +6238,48 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Hemantdong9179/weaviate": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 75,
+   "Ruby": 15,
+   "Shell": 11
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "pixilui/pixilui-icons": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

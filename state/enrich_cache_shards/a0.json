@@ -866,11 +866,11 @@
   }
  },
  "useagenthq/useagent": {
-  "commit_90d": 1427,
-  "commit_7d": 35,
-  "rel_ver": "native-runtime-8de445c630ce",
-  "rel_pub": "2026-12-13",
-  "rel_days": 4,
+  "commit_90d": 1466,
+  "commit_7d": 20,
+  "rel_ver": "native-runtime-d9714562e662",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -886,10 +886,10 @@
    "PLpgSQL": 0,
    "Shell": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261222",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1061,11 +1061,11 @@
   }
  },
  "chenxiachan/textfold": {
-  "commit_90d": 648,
-  "commit_7d": 12,
-  "rel_ver": "v0.10.62",
-  "rel_pub": "2026-12-13",
-  "rel_days": 4,
+  "commit_90d": 660,
+  "commit_7d": 11,
+  "rel_ver": "v0.10.63",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1083,10 +1083,10 @@
    "TypeScript": 4,
    "HTML": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261217",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5418,6 +5418,101 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "owls-on-wires/keplearn": {
+  "commit_90d": 28,
+  "commit_7d": 4,
+  "rel_ver": "v2.1.3",
+  "rel_pub": "2026-11-21",
+  "rel_days": 33,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 100
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "ramonw18/llama-stack": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 54,
+   "C++": 23,
+   "Go": 16,
+   "Ruby": 7
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "jakub-misiak/model-router": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Shell": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "jdogo-dev/jdogo": {
+  "rel_ver": "v3.0.2",
+  "rel_pub": "2026-12-08",
+  "rel_days": 16,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Java": 52,
+   "Python": 42,
+   "JavaScript": 5,
+   "Shell": 1,
+   "Groovy": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

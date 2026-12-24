@@ -6035,13 +6035,16 @@
    "CSS": 4,
    "HTML": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261222",
    "security": "20261222",
    "contrib": "20261222",
-   "lang": "20261222"
-  }
+   "lang": "20261222",
+   "commit": "20261224"
+  },
+  "commit_90d": 188,
+  "commit_7d": 79
  },
  "hrygo/inferbench": {
   "rel_ver": "v1.2.0",
@@ -6068,6 +6071,54 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "severian42/ORIGAMI-AI": {
+  "rel_ver": "v2.6.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 91,
+   "JavaScript": 4,
+   "HTML": 4,
+   "CSS": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "fermandgn58/tela-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 64,
+   "Python": 36,
+   "Batchfile": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

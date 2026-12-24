@@ -1020,12 +1020,12 @@
   }
  },
  "takashiishida/arxiv-to-prompt": {
-  "commit_90d": 5,
-  "commit_7d": 5,
-  "rel_ver": "v0.15.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 2,
-  "rel_n90": 1,
+  "commit_90d": 13,
+  "commit_7d": 0,
+  "rel_ver": "v0.16.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 22,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1036,10 +1036,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1449,16 +1449,16 @@
    "CSS": 2,
    "Java": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261224",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261124"
+   "commit": "20261224"
   },
-  "commit_90d": 791,
-  "commit_7d": 10
+  "commit_90d": 722,
+  "commit_7d": 0
  },
  "vulture-s/arkiv": {
   "rel_ver": "v1.6.0",
@@ -5037,8 +5037,8 @@
   }
  },
  "kokonut-labs/kokonutui": {
-  "commit_90d": 888,
-  "commit_7d": 75,
+  "commit_90d": 949,
+  "commit_7d": 59,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5053,10 +5053,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
@@ -5867,6 +5867,23 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "ArmaniGustafsson016225/coregold-usdt-vcc-frontier-model-forum-nvidia-spacexsi-usdt-trc20-guide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

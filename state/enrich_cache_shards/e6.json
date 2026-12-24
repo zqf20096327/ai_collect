@@ -26,12 +26,12 @@
   }
  },
  "wasp-lang/open-saas": {
-  "commit_7d": 3,
-  "commit_90d": 34,
-  "rel_ver": "wasp-v0.26-template",
-  "rel_pub": "2026-10-15",
-  "rel_days": 63,
-  "rel_n90": 1,
+  "commit_7d": 6,
+  "commit_90d": 40,
+  "rel_ver": "wasp-v0.27-template",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "JavaScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

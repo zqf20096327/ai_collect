@@ -4912,11 +4912,11 @@
    "Shell": 1,
    "Lua": 0
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261224",
   "dim_ts": {
    "commit": "20261201",
    "release": "20261201",
-   "security": "20261124",
+   "security": "20261224",
    "contrib": "20261124",
    "lang": "20261124"
   }

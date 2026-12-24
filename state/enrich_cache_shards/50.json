@@ -5418,5 +5418,31 @@
    "contrib": "20261222",
    "lang": "20261222"
   }
+ },
+ "HarrisonDevane/talbot": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-26",
+  "rel_days": 28,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 74,
+   "Python": 25,
+   "CMake": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }

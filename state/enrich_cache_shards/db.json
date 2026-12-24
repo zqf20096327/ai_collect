@@ -425,7 +425,7 @@
   "commit_7d": 1,
   "rel_ver": "v0.9.3",
   "rel_pub": "2025-02-21",
-  "rel_days": 656,
+  "rel_days": 671,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -441,10 +441,10 @@
    "Python": 3,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -3484,7 +3484,7 @@
   }
  },
  "open-net-worth-ai/open-net-worth": {
-  "rel_ver": "0.1.87",
+  "rel_ver": "0.1.92",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -3498,9 +3498,9 @@
    "JavaScript": 2,
    "HTML": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261217",
+   "release": "20261224",
    "security": "20261210",
    "contrib": "20261024",
    "lang": "20261024",
@@ -3508,8 +3508,8 @@
   },
   "commit_90d": 1416,
   "commit_7d": 19,
-  "rel_pub": "2026-12-16",
-  "rel_days": 1,
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false
  },
@@ -5830,6 +5830,26 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Thinklab-SJTU/UniCO": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 95,
+   "C": 5
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

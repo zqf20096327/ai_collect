@@ -24,11 +24,11 @@
   }
  },
  "Kong/kong": {
-  "commit_7d": 1,
-  "commit_90d": 19,
+  "commit_7d": 0,
+  "commit_90d": 17,
   "rel_ver": "3.9.5",
   "rel_pub": "2026-11-19",
-  "rel_days": 27,
+  "rel_days": 35,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -44,10 +44,10 @@
    "Starlark": 1,
    "Shell": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261216",
-   "release": "20261216",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5351,6 +5351,54 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Netbranchbird/typechat": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 37,
+   "C++": 23,
+   "TypeScript": 22,
+   "PHP": 18
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "nmzqe/hesper-agent-for-ios": {
+  "rel_ver": "v2.0.0-build.2",
+  "rel_pub": "2026-12-21",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 85,
+   "JavaScript": 14,
+   "Python": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

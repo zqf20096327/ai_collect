@@ -206,7 +206,7 @@
   "commit_90d": 4,
   "rel_ver": "1.0.0rc10",
   "rel_pub": "2024-06-27",
-  "rel_days": 877,
+  "rel_days": 910,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -219,10 +219,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261121",
-   "release": "20261121",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4594,16 +4594,16 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261219",
    "security": "20261119",
    "contrib": "20261119",
    "lang": "20261119",
-   "commit": "20261124"
+   "commit": "20261224"
   },
-  "commit_90d": 375,
-  "commit_7d": 93
+  "commit_90d": 429,
+  "commit_7d": 9
  },
  "leocontasprimes-cpu/coregold-usdt-vcc-double-eleven-ai-token-ecommerce-guide": {
   "rel_ver": null,
@@ -5489,6 +5489,28 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "Kimberly-iyer/traceloop": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 56,
+   "Ruby": 25,
+   "Python": 10,
+   "Shell": 8
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

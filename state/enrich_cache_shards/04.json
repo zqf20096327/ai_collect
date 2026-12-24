@@ -441,12 +441,12 @@
   }
  },
  "whitecircle/halo": {
-  "commit_7d": 16,
-  "commit_90d": 200,
+  "commit_7d": 4,
+  "commit_90d": 191,
   "rel_ver": "v1.3.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 8,
-  "rel_n90": 7,
+  "rel_days": 15,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -461,10 +461,10 @@
    "Dockerfile": 0,
    "HCL": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261126",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5460,6 +5460,35 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Boom5426/Awesome-Virtual-Cell": {
+  "commit_90d": 159,
+  "commit_7d": 9,
+  "rel_ver": "v2026.12.22",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 17,
+  "lang": {
+   "HTML": 76,
+   "TeX": 16,
+   "Python": 8,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

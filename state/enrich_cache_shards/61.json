@@ -4102,9 +4102,9 @@
   }
  },
  "guregodevo/memdoor": {
-  "rel_ver": "v1.840.0",
-  "rel_pub": "2026-11-22",
-  "rel_days": 2,
+  "rel_ver": "v1.851.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4120,9 +4120,9 @@
    "Python": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261202",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261224",
    "security": "20261025",
    "contrib": "20261025",
    "lang": "20261025",

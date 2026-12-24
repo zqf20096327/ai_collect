@@ -5059,8 +5059,8 @@
   }
  },
  "alesha-pro/llm.asm": {
-  "commit_90d": 558,
-  "commit_7d": 262,
+  "commit_90d": 638,
+  "commit_7d": 80,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5075,10 +5075,10 @@
    "Shell": 1,
    "Makefile": 1
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
@@ -5811,13 +5811,16 @@
    "CSS": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261224"
+  },
+  "commit_90d": 34,
+  "commit_7d": 10
  },
  "basketikun/claude2api": {
   "commit_90d": 16,
@@ -5991,6 +5994,26 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "tazmen3/opencode-context-panel": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 57,
+   "JavaScript": 43
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

@@ -518,8 +518,8 @@
   }
  },
  "komako-workshop/digital-oracle": {
-  "commit_7d": 13,
-  "commit_90d": 19,
+  "commit_7d": 6,
+  "commit_90d": 25,
   "rel_ver": "v2.0.0",
   "rel_none": false,
   "sec_n": 0,
@@ -530,16 +530,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261215",
    "contrib": "20261017",
    "lang": "20261017"
   },
   "rel_pub": "2026-12-16",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 5,
   "rel_pre": false
  },
@@ -5414,6 +5414,52 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "kodaforge/fable5-mode": {
+  "commit_90d": 0,
+  "commit_7d": 0,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 95,
+   "Shell": 5
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "01aptx01/ThaiLegalRAG-Embedding-NLPLab": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 47,
+   "Jupyter Notebook": 31,
+   "TypeScript": 14,
+   "CSS": 7,
+   "HTML": 0
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

@@ -26,7 +26,7 @@
   }
  },
  "zoicware/RemoveWindowsAI": {
-  "commit_7d": 7,
+  "commit_7d": 5,
   "commit_90d": 56,
   "rel_ver": null,
   "rel_none": true,
@@ -39,10 +39,10 @@
    "PowerShell": 98,
    "Wolfram Language": 2
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261210",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5975,6 +5975,61 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "kuaifan/dootask": {
+  "commit_90d": 159,
+  "commit_7d": 10,
+  "rel_ver": "v1.13.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 3,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 21,
+  "lang": {
+   "PHP": 41,
+   "TypeScript": 24,
+   "Vue": 24,
+   "JavaScript": 8,
+   "HTML": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "panmorphic/zulipchat-mcp": {
+  "rel_ver": "v0.9.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 6,
+  "lang": {
+   "Python": 98,
+   "JavaScript": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

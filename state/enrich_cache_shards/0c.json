@@ -1600,11 +1600,11 @@
   "commit_7d": 17
  },
  "postgres-ai/database-lab-engine": {
-  "commit_7d": 4,
-  "commit_90d": 86,
+  "commit_7d": 18,
+  "commit_90d": 98,
   "rel_ver": "v5.0.0-beta.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -1620,10 +1620,10 @@
    "SCSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261219",
    "contrib": "20261020",
    "lang": "20261020"
@@ -6055,6 +6055,48 @@
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"
+  }
+ },
+ "liromanov2002/agent-e": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 55,
+   "C++": 25,
+   "PHP": 20
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
+ },
+ "Stunspot/stunspots-guides": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

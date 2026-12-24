@@ -620,10 +620,10 @@
   }
  },
  "zrt-ai-lab/ViNote": {
-  "commit_90d": 7,
+  "commit_90d": 21,
   "commit_7d": 0,
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v2.0.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -636,14 +636,18 @@
    "Shell": 1,
    "Batchfile": 1
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261224",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261224",
+   "release": "20261224",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
-  }
+  },
+  "rel_pub": "2026-11-30",
+  "rel_days": 24,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "elevenlabs/elevenlabs-js": {
   "commit_90d": 41,
@@ -4634,16 +4638,16 @@
    "JavaScript": 71,
    "HTML": 29
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261224",
   "dim_ts": {
    "release": "20261218",
    "security": "20261118",
    "contrib": "20261118",
    "lang": "20261118",
-   "commit": "20261122"
+   "commit": "20261224"
   },
-  "commit_90d": 37,
-  "commit_7d": 20
+  "commit_90d": 51,
+  "commit_7d": 5
  },
  "reductoai/parsejudge": {
   "rel_ver": null,
@@ -5548,6 +5552,34 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "rasidi3112/Quantum-Machine-Learning": {
+  "commit_90d": 56,
+  "commit_7d": 56,
+  "rel_ver": "v3.1.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 66,
+   "TeX": 33,
+   "C": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "commit": "20261224",
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
   }
  }
 }

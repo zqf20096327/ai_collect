@@ -6112,5 +6112,32 @@
    "contrib": "20261223",
    "lang": "20261223"
   }
+ },
+ "d1vai/d1v-app": {
+  "rel_ver": "v2.0.8",
+  "rel_pub": "2026-12-23",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Dart": 36,
+   "Swift": 33,
+   "C#": 28,
+   "Shell": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261224",
+  "dim_ts": {
+   "release": "20261224",
+   "security": "20261224",
+   "contrib": "20261224",
+   "lang": "20261224"
+  }
  }
 }
