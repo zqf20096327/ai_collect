@@ -81,8 +81,8 @@
   }
  },
  "trailhq/Trail-Code": {
-  "commit_7d": 47,
-  "commit_90d": 352,
+  "commit_7d": 35,
+  "commit_90d": 378,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -97,10 +97,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -390,11 +390,11 @@
   }
  },
  "qwersyk/Newelle": {
-  "commit_90d": 136,
+  "commit_90d": 140,
   "commit_7d": 4,
   "rel_ver": "1.6.2",
   "rel_pub": "2026-11-27",
-  "rel_days": 21,
+  "rel_days": 28,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -408,10 +408,10 @@
    "Meson": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

@@ -69,11 +69,11 @@
   }
  },
  "huggingface/lerobot": {
-  "commit_7d": 14,
-  "commit_90d": 293,
+  "commit_7d": 10,
+  "commit_90d": 268,
   "rel_ver": "v0.7.1",
   "rel_pub": "2026-12-10",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -86,10 +86,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -198,11 +198,11 @@
   }
  },
  "MariaDB/server": {
-  "commit_90d": 839,
-  "commit_7d": 2,
+  "commit_90d": 801,
+  "commit_7d": 5,
   "rel_ver": "mariadb-13.1.2",
   "rel_pub": "2026-11-21",
-  "rel_days": 27,
+  "rel_days": 34,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -227,10 +227,10 @@
    "Shell": 1,
    "Yacc": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -292,11 +292,11 @@
   }
  },
  "cloudflare/agents": {
-  "commit_90d": 1255,
-  "commit_7d": 31,
-  "rel_ver": "agents@0.37.1",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_90d": 1264,
+  "commit_7d": 43,
+  "rel_ver": "agents@0.38.1",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -315,21 +315,21 @@
    "Shell": 0,
    "Astro": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "areal-project/AReaL": {
-  "commit_90d": 201,
-  "commit_7d": 35,
+  "commit_90d": 198,
+  "commit_7d": 15,
   "rel_ver": "v2.1.2",
   "rel_pub": "2026-12-05",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -344,10 +344,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -439,12 +439,12 @@
   }
  },
  "waybarrios/vllm-mlx": {
-  "commit_90d": 113,
-  "commit_7d": 14,
-  "rel_ver": "v0.6.0",
-  "rel_pub": "2026-10-20",
-  "rel_days": 59,
-  "rel_n90": 1,
+  "commit_90d": 116,
+  "commit_7d": 8,
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -455,10 +455,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -928,11 +928,11 @@
   }
  },
  "noahgift/functional_intro_to_python": {
-  "commit_90d": 1,
+  "commit_90d": 2,
   "commit_7d": 1,
   "rel_ver": "1.0",
   "rel_pub": "2018-09-13",
-  "rel_days": 2994,
+  "rel_days": 3025,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -947,10 +947,10 @@
    "Rust": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6264,6 +6264,30 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "tahadeab-ai/edge-modelops-registry": {
+  "rel_ver": "model-v1.0.6",
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 81,
+   "Kotlin": 19
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

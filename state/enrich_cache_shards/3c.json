@@ -1,11 +1,11 @@
 {
  "onnx/onnx": {
-  "commit_7d": 33,
-  "commit_90d": 297,
-  "rel_ver": "v1.23.2",
-  "rel_pub": "2026-10-06",
-  "rel_days": 73,
-  "rel_n90": 2,
+  "commit_7d": 55,
+  "commit_90d": 343,
+  "rel_ver": "v1.24.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 13,
@@ -29,23 +29,23 @@
    "C": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "T8RIN/ImageToolbox": {
-  "commit_7d": 88,
-  "commit_90d": 893,
-  "rel_ver": "4.3.0-rc07",
-  "rel_pub": "2026-12-13",
-  "rel_days": 5,
+  "commit_7d": 47,
+  "commit_90d": 905,
+  "rel_ver": "4.3.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -56,10 +56,10 @@
    "Kotlin": 100,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -126,10 +126,10 @@
  },
  "Mai-with-u/MaiBot": {
   "commit_7d": 1,
-  "commit_90d": 1096,
-  "rel_ver": "v1.4.11",
-  "rel_pub": "2026-12-12",
-  "rel_days": 6,
+  "commit_90d": 1032,
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -145,10 +145,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

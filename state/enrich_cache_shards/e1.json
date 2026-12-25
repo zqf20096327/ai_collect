@@ -1,12 +1,12 @@
 {
  "siyuan-note/siyuan": {
-  "commit_7d": 0,
-  "commit_90d": 4276,
-  "rel_ver": "v3.9.1-beta.4",
-  "rel_pub": "2026-12-18",
-  "rel_days": 0,
+  "commit_7d": 204,
+  "commit_90d": 4310,
+  "rel_ver": "v3.9.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
   "sec_worst": "critical",
@@ -29,23 +29,23 @@
    "SCSS": 1,
    "C++": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "rocketride-org/rocketride-server": {
-  "commit_7d": 1,
-  "commit_90d": 340,
-  "rel_ver": "vscode-v1.6.0-prerelease",
+  "commit_7d": 81,
+  "commit_90d": 394,
+  "rel_ver": "vscode-v1.7.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
   "sec_worst": "critical",
@@ -61,10 +61,10 @@
    "JavaScript": 3,
    "C": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6864,6 +6864,25 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "andrew-shwetzer/human-experience": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

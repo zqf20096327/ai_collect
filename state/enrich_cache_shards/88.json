@@ -90,10 +90,10 @@
  },
  "huggingface/datasets": {
   "commit_7d": 7,
-  "commit_90d": 89,
+  "commit_90d": 92,
   "rel_ver": "5.2.0",
   "rel_pub": "2026-11-09",
-  "rel_days": 39,
+  "rel_days": 46,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -106,10 +106,10 @@
    "Python": 100,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -196,11 +196,11 @@
   }
  },
  "vespa-engine/vespa": {
-  "commit_90d": 2391,
-  "commit_7d": 261,
+  "commit_90d": 2267,
+  "commit_7d": 75,
   "rel_ver": "v8.804.15",
   "rel_pub": "2026-12-09",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -218,10 +218,10 @@
    "CMake": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6163,6 +6163,58 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "jarojarojaro-jaro/enigma-labz": {
+  "rel_ver": "cards-2026-12-24",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 44,
+   "Shell": 29,
+   "Ruby": 22,
+   "HTML": 5
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "badhope/augur": {
+  "rel_ver": "v0.0.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 54,
+   "Vue": 26,
+   "CSS": 19,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

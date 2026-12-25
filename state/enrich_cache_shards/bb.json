@@ -85,13 +85,13 @@
   }
  },
  "gpustack/gpustack": {
-  "commit_7d": 237,
-  "commit_90d": 794,
-  "rel_ver": "v2.3.1",
-  "rel_pub": "2026-11-11",
-  "rel_days": 37,
-  "rel_n90": 6,
-  "rel_pre": false,
+  "commit_7d": 228,
+  "commit_90d": 956,
+  "rel_ver": "v2.3.2rc2",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 8,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 22,
   "sec_worst": "critical",
@@ -114,10 +114,10 @@
    "Dockerfile": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -166,11 +166,11 @@
   }
  },
  "homeassistant-ai/ha-mcp": {
-  "commit_7d": 104,
-  "commit_90d": 1391,
-  "rel_ver": "v10.0.0.dev4089",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 142,
+  "commit_90d": 1477,
+  "rel_ver": "v10.0.0.dev4228",
+  "rel_pub": "2026-12-25",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -193,10 +193,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6354,13 +6354,16 @@
    "Shell": 16,
    "Lua": 12
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "cpohagwu/clickytabs": {
   "rel_ver": null,
@@ -6383,6 +6386,27 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "christianxavierVibecode/SustainAi_Analyzer_App": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 95,
+   "CSS": 5,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

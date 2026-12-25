@@ -1,9 +1,9 @@
 {
  "anthropics/claude-code": {
-  "commit_7d": 37,
-  "commit_90d": 443,
-  "rel_ver": "v2.1.352",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 24,
+  "commit_90d": 446,
+  "rel_ver": "v2.1.358",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -29,10 +29,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -96,11 +96,11 @@
   }
  },
  "kedro-org/kedro": {
-  "commit_7d": 2,
-  "commit_90d": 57,
+  "commit_7d": 0,
+  "commit_90d": 53,
   "rel_ver": "1.9.0",
   "rel_pub": "2026-12-07",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -120,10 +120,10 @@
    "Makefile": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5657,12 +5657,15 @@
    "Lua": 26,
    "TypeScript": 19
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  }
 }

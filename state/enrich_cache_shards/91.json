@@ -86,11 +86,11 @@
   }
  },
  "kvcache-ai/Mooncake": {
-  "commit_90d": 935,
-  "commit_7d": 110,
+  "commit_90d": 976,
+  "commit_7d": 93,
   "rel_ver": "npu-v0.3.14.post1",
   "rel_pub": "2026-11-23",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -106,10 +106,10 @@
    "Shell": 2,
    "Cuda": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5687,6 +5687,55 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "casoukmilert/codex-pojia": {
+  "commit_90d": 13,
+  "commit_7d": 13,
+  "rel_ver": "v4.2.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "commit": "20261225",
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "alexno10/mitchy": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 78,
+   "Astro": 12,
+   "Rust": 6,
+   "CSS": 2,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

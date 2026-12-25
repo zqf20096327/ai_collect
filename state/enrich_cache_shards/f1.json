@@ -1,10 +1,10 @@
 {
  "OpenHands/OpenHands": {
-  "commit_7d": 105,
-  "commit_90d": 1273,
-  "rel_ver": "v1.54.0",
-  "rel_pub": "2026-12-12",
-  "rel_days": 6,
+  "commit_7d": 89,
+  "commit_90d": 1295,
+  "rel_ver": "v1.60.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -66,7 +66,7 @@
   "commit_90d": 0,
   "rel_ver": "0.8b1",
   "rel_pub": "2026-08-15",
-  "rel_days": 125,
+  "rel_days": 132,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -82,10 +82,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

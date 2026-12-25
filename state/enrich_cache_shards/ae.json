@@ -83,11 +83,11 @@
   }
  },
  "NVIDIA/DALI": {
-  "commit_7d": 15,
-  "commit_90d": 172,
+  "commit_7d": 0,
+  "commit_90d": 168,
   "rel_ver": "v2.5.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -103,10 +103,10 @@
    "CMake": 2,
    "C": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5749,13 +5749,16 @@
    "TypeScript": 28,
    "Go": 11
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "labagent-dev/labagent": {
   "rel_ver": "v0.2.1",
@@ -5805,6 +5808,29 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "gyozahq/awesome-managed-deep-agents": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 13,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

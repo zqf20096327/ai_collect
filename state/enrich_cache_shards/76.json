@@ -1,10 +1,10 @@
 {
  "reactive-resume/reactive-resume": {
-  "commit_7d": 81,
-  "commit_90d": 1375,
-  "rel_ver": "v6.1.3",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 17,
+  "commit_90d": 1382,
+  "rel_ver": "android-386",
+  "rel_pub": "2026-12-19",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "PLpgSQL": 0,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5168,13 +5168,16 @@
    "Ruby": 14,
    "Shell": 8
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "fhat-dev/fhat-methods": {
   "rel_ver": null,
@@ -5194,6 +5197,29 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "LngDry/OrynMarkdown": {
+  "rel_ver": "0.2.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

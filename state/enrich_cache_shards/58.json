@@ -27,10 +27,10 @@
  },
  "stanfordnlp/stanza": {
   "commit_7d": 0,
-  "commit_90d": 179,
+  "commit_90d": 178,
   "rel_ver": "v1.15.1",
   "rel_pub": "2026-11-14",
-  "rel_days": 34,
+  "rel_days": 41,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -55,10 +55,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -196,8 +196,8 @@
   }
  },
  "lucasastorian/llmwiki": {
-  "commit_7d": 3,
-  "commit_90d": 17,
+  "commit_7d": 0,
+  "commit_90d": 16,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -212,10 +212,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261114",
-   "release": "20261114",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4722,9 +4722,9 @@
    "Shell": 2,
    "TypeScript": 0
   },
-  "enriched_at": "20261130",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261125",
+   "release": "20261225",
    "security": "20261026",
    "contrib": "20261026",
    "lang": "20261026",
@@ -6247,13 +6247,16 @@
    "PHP": 15,
    "Shell": 13
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "luwrain/core": {
   "rel_ver": null,
@@ -6314,6 +6317,25 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "mhngu23/Variable-Agnostic-Causal-Exploration-for-Reinforcement-Learning-VACERL": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

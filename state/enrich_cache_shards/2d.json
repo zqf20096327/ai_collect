@@ -1,10 +1,10 @@
 {
  "paperclipai/paperclip": {
-  "commit_7d": 809,
-  "commit_90d": 5629,
-  "rel_ver": "v2026.1214.0",
-  "rel_pub": "2026-12-14",
-  "rel_days": 4,
+  "commit_7d": 861,
+  "commit_90d": 6375,
+  "rel_ver": "v2026.1221.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "PLpgSQL": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "vercel/ai": {
-  "commit_7d": 129,
-  "commit_90d": 1579,
-  "rel_ver": "ai@7.1.14",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 147,
+  "commit_90d": 1601,
+  "rel_ver": "ai@7.1.20",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -66,10 +66,10 @@
    "Vue": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4612,12 +4612,12 @@
   }
  },
  "guohuiyuan/go-music-dl": {
-  "commit_90d": 108,
-  "commit_7d": 21,
-  "rel_ver": "v1.1.10",
-  "rel_pub": "2026-12-15",
-  "rel_days": 3,
-  "rel_n90": 9,
+  "commit_90d": 125,
+  "commit_7d": 17,
+  "rel_ver": "v1.1.12",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4632,10 +4632,10 @@
    "HTML": 6,
    "Rust": 2
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261220",
    "contrib": "20261120",
    "lang": "20261120"
@@ -5683,6 +5683,96 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "H20Zhang/Awesome-Agent-Benchmarks": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 46,
+   "JavaScript": 29,
+   "TeX": 13,
+   "CSS": 10,
+   "HTML": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "EnragedAntelope/ComfyUI-ConstrainResolution": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "jrniemiec/embercast": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Go": 90,
+   "Shell": 4,
+   "HTML": 2,
+   "JavaScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "sxqib/antigravity-in-chrome": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 27,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 90,
+   "CSS": 6,
+   "HTML": 4
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

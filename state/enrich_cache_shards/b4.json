@@ -31,11 +31,11 @@
  },
  "agent0ai/agent-zero": {
   "commit_7d": 0,
-  "commit_90d": 259,
+  "commit_90d": 213,
   "rel_ver": "v2.16",
   "rel_pub": "2026-11-17",
-  "rel_days": 31,
-  "rel_n90": 4,
+  "rel_days": 38,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -50,22 +50,22 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "neuml/txtai": {
-  "commit_7d": 48,
-  "commit_90d": 441,
-  "rel_ver": "v9.15.0",
-  "rel_pub": "2026-11-23",
-  "rel_days": 25,
-  "rel_n90": 2,
+  "commit_7d": 86,
+  "commit_90d": 501,
+  "rel_ver": "v9.16.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -78,10 +78,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5907,6 +5907,79 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "badhope/badseed": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Go": 62,
+   "TypeScript": 27,
+   "CSS": 7,
+   "Python": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "krishbuilds01/skyglide": {
+  "rel_ver": "v1.8.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 48,
+   "JavaScript": 47,
+   "HTML": 5,
+   "Shell": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "gyozahq/knowledge-factory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

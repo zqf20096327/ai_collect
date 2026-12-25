@@ -30,10 +30,10 @@
   }
  },
  "topoteretes/cognee": {
-  "commit_7d": 216,
-  "commit_90d": 2956,
-  "rel_ver": "v1.6.16",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 270,
+  "commit_90d": 3129,
+  "rel_ver": "v1.6.19",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -54,10 +54,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -158,12 +158,12 @@
   }
  },
  "zenml-io/zenml": {
-  "commit_90d": 98,
+  "commit_90d": 180,
   "commit_7d": 0,
   "rel_ver": "0.100.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "rel_days": 8,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -178,10 +178,10 @@
    "Go Template": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1119,12 +1119,12 @@
   }
  },
  "mapleleavessssssss-wq/vivado-mcp": {
-  "commit_90d": 8,
-  "commit_7d": 0,
-  "rel_ver": "v0.3.26",
-  "rel_pub": "2026-09-22",
-  "rel_days": 56,
-  "rel_n90": 1,
+  "commit_90d": 20,
+  "commit_7d": 17,
+  "rel_ver": "v0.3.30",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1136,10 +1136,10 @@
    "Python": 99,
    "Tcl": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5526,12 +5526,12 @@
   }
  },
  "dreamhunter2333/chatgpt-tarot-divination": {
-  "commit_90d": 23,
-  "commit_7d": 14,
-  "rel_ver": "v0.6.1",
-  "rel_pub": "2026-12-11",
+  "commit_90d": 32,
+  "commit_7d": 9,
+  "rel_ver": "v0.6.2",
+  "rel_pub": "2026-12-18",
   "rel_days": 7,
-  "rel_n90": 6,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5546,10 +5546,10 @@
    "Rust": 2,
    "HTML": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
@@ -5936,12 +5936,15 @@
    "Shell": 16,
    "Python": 10
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 8
  }
 }

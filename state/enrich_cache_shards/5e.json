@@ -1,7 +1,7 @@
 {
  "openai/openai-cookbook": {
-  "commit_7d": 22,
-  "commit_90d": 50,
+  "commit_7d": 143,
+  "commit_90d": 191,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -13,10 +13,10 @@
    "Jupyter Notebook": 93,
    "MDX": 7
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -48,12 +48,12 @@
   }
  },
  "semantica-agi/semantica": {
-  "commit_7d": 0,
-  "commit_90d": 347,
+  "commit_7d": 33,
+  "commit_90d": 315,
   "rel_ver": "v0.8.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 10,
-  "rel_n90": 2,
+  "rel_days": 17,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 14,
@@ -77,10 +77,10 @@
    "JavaScript": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5937,13 +5937,16 @@
    "Ruby": 17,
    "Python": 16
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "nunesrodrigo572/instructor-ai": {
   "rel_ver": null,
@@ -5959,12 +5962,15 @@
    "Shell": 16,
    "Python": 7
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  }
 }

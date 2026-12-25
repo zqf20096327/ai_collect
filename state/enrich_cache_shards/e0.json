@@ -28,11 +28,11 @@
   }
  },
  "modular/modular": {
-  "commit_7d": 649,
-  "commit_90d": 7068,
+  "commit_7d": 518,
+  "commit_90d": 7417,
   "rel_ver": "max/v26.8.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -48,20 +48,20 @@
    "Starlark": 4,
    "MDX": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "strands-agents/harness-sdk": {
-  "commit_7d": 159,
-  "commit_90d": 1216,
-  "rel_ver": "harness-cli/v0.7.1",
-  "rel_pub": "2026-12-16",
+  "commit_7d": 34,
+  "commit_90d": 1169,
+  "rel_ver": "typescript/v1.30.0",
+  "rel_pub": "2026-12-23",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -82,10 +82,10 @@
    "Astro": 2,
    "HTML": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -322,11 +322,11 @@
   }
  },
  "SciSharp/NumSharp": {
-  "commit_7d": 12,
-  "commit_90d": 1718,
+  "commit_7d": 5,
+  "commit_90d": 1599,
   "rel_ver": "v0.81.0",
   "rel_pub": "2026-11-13",
-  "rel_days": 35,
+  "rel_days": 42,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -342,10 +342,10 @@
    "Shell": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4234,12 +4234,12 @@
   }
  },
  "Sandflow-ai/sand3d": {
-  "commit_90d": 41,
-  "commit_7d": 3,
-  "rel_ver": "v1.7.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 24,
-  "rel_n90": 4,
+  "commit_90d": 45,
+  "commit_7d": 4,
+  "rel_ver": "v1.8.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4252,10 +4252,10 @@
    "Python": 11,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261206",
    "contrib": "20261106",
    "lang": "20261106"
@@ -4687,8 +4687,8 @@
   }
  },
  "aimacode/aima-exercises": {
-  "commit_90d": 114,
-  "commit_7d": 3,
+  "commit_90d": 122,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4703,10 +4703,10 @@
    "SCSS": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261130",
    "contrib": "20261130",
    "lang": "20261130"
@@ -5295,6 +5295,56 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Xuano47/nofxold": {
+  "rel_ver": "v1.11.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 64,
+   "TypeScript": 34,
+   "Shell": 1,
+   "CSS": 1,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "elon-lo/omitless": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 38,
+   "TypeScript": 29,
+   "Python": 28,
+   "CSS": 5,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

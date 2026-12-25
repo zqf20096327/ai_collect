@@ -1,6 +1,6 @@
 {
  "keon/awesome-nlp": {
-  "commit_7d": 9,
+  "commit_7d": 0,
   "commit_90d": 13,
   "rel_ver": null,
   "rel_none": true,
@@ -10,21 +10,21 @@
   "sec_ids": [],
   "contrib_n": 146,
   "lang": {},
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "cobusgreyling/loop-engineering": {
-  "commit_7d": 11,
+  "commit_7d": 15,
   "commit_90d": 212,
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-07-20",
-  "rel_days": 151,
+  "rel_days": 158,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -39,10 +39,10 @@
    "Shell": 3,
    "Python": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -105,12 +105,12 @@
   }
  },
  "EverMind-AI/Raven": {
-  "commit_7d": 57,
-  "commit_90d": 976,
+  "commit_7d": 9,
+  "commit_90d": 668,
   "rel_ver": "v0.2.10",
   "rel_pub": "2026-12-15",
-  "rel_days": 3,
-  "rel_n90": 12,
+  "rel_days": 10,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -125,21 +125,21 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "EvoScientist/EvoScientist": {
-  "commit_7d": 32,
-  "commit_90d": 252,
-  "rel_ver": "v0.4.7",
-  "rel_pub": "2026-12-11",
-  "rel_days": 7,
+  "commit_7d": 24,
+  "commit_90d": 264,
+  "rel_ver": "v0.4.8",
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -155,10 +155,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -166,10 +166,10 @@
  },
  "swarmpit/swarmpit": {
   "commit_7d": 1,
-  "commit_90d": 7,
+  "commit_90d": 9,
   "rel_ver": "1.10",
   "rel_pub": "2026-04-16",
-  "rel_days": 246,
+  "rel_days": 253,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -185,20 +185,20 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "GuDong2003/xianyu-auto-reply-fix": {
-  "commit_7d": 21,
-  "commit_90d": 120,
-  "rel_ver": "v2.2.0",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 32,
+  "commit_90d": 152,
+  "rel_ver": "v2.2.2",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -215,10 +215,10 @@
    "CSS": 3,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5235,7 +5235,7 @@
   }
  },
  "noahgift/cloud-data-analysis-at-scale": {
-  "commit_90d": 1,
+  "commit_90d": 2,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -5249,10 +5249,10 @@
    "HTML": 0,
    "Python": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"
@@ -6134,6 +6134,102 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Tencent-Hunyuan/Hy4.1-flash": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "edi-cu/LeCat": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 52,
+   "JavaScript": 33,
+   "CSS": 9,
+   "HTML": 6,
+   "Inno Setup": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "TrezzyCode/rusel": {
+  "rel_ver": "v0.11.12",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 94,
+   "Python": 6,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "twayst0/phase": {
+  "rel_ver": "phase-1.3",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 84,
+   "TypeScript": 5,
+   "Python": 5,
+   "Svelte": 4,
+   "Shell": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

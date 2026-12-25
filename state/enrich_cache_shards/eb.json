@@ -84,11 +84,11 @@
   }
  },
  "langwatch/langwatch": {
-  "commit_7d": 103,
-  "commit_90d": 1452,
-  "rel_ver": "v3.37.0",
-  "rel_pub": "2026-12-18",
-  "rel_days": 0,
+  "commit_7d": 311,
+  "commit_90d": 1711,
+  "rel_ver": "typescript-sdk@v3.3.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -106,21 +106,21 @@
    "Python": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "sligter/LandPPT": {
-  "commit_7d": 22,
-  "commit_90d": 206,
+  "commit_7d": 17,
+  "commit_90d": 216,
   "rel_ver": "v0.6.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -136,10 +136,10 @@
    "TypeScript": 4,
    "CSS": 3
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -236,12 +236,12 @@
   }
  },
  "ravitemer/mcphub.nvim": {
-  "commit_7d": 22,
-  "commit_90d": 22,
-  "rel_ver": "v7.2.1",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
-  "rel_n90": 5,
+  "commit_7d": 7,
+  "commit_90d": 29,
+  "rel_ver": "v7.2.3",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -254,10 +254,10 @@
    "Makefile": 0,
    "Nix": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5744,6 +5744,33 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "robertolupi/deep-cuts": {
+  "rel_ver": "v0.1.8",
+  "rel_pub": "2026-06-08",
+  "rel_days": 200,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 35,
+   "Python": 28,
+   "Svelte": 24,
+   "TypeScript": 8,
+   "CSS": 2
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

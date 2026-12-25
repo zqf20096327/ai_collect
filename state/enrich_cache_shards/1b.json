@@ -1,10 +1,10 @@
 {
  "thedotmack/claude-mem": {
-  "commit_7d": 240,
-  "commit_90d": 3037,
-  "rel_ver": "v17.13.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 2,
+  "commit_7d": 565,
+  "commit_90d": 3589,
+  "rel_ver": "v17.20.5",
+  "rel_pub": "2026-12-25",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "HTML": 1,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -31,10 +31,10 @@
  },
  "hypit-ai/hypit": {
   "commit_7d": 0,
-  "commit_90d": 145,
+  "commit_90d": 106,
   "rel_ver": "v0.3.8",
   "rel_pub": "2026-12-07",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Python": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -80,11 +80,11 @@
   }
  },
  "haifengl/smile": {
-  "commit_7d": 1,
-  "commit_90d": 849,
+  "commit_7d": 0,
+  "commit_90d": 778,
   "rel_ver": "v7.4.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -100,10 +100,10 @@
    "Jupyter Notebook": 1,
    "Kotlin": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -442,12 +442,12 @@
   }
  },
  "Musheer360/SwiftSlate": {
-  "commit_7d": 0,
-  "commit_90d": 69,
-  "rel_ver": "v1.0.83",
-  "rel_pub": "2026-11-05",
-  "rel_days": 11,
-  "rel_n90": 7,
+  "commit_7d": 16,
+  "commit_90d": 34,
+  "rel_ver": "v1.0.85",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -458,10 +458,10 @@
   "lang": {
    "Kotlin": 100
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5401,12 +5401,34 @@
    "CSS": 1,
    "Python": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 10,
+  "commit_7d": 10
+ },
+ "okdalto/ComfyUI-FlashPortrait": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

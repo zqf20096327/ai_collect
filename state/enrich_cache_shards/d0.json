@@ -1,9 +1,9 @@
 {
  "openai/codex-security": {
-  "commit_7d": 255,
-  "commit_90d": 2439,
-  "rel_ver": "npm-v0.14.1",
-  "rel_pub": "2026-12-16",
+  "commit_7d": 355,
+  "commit_90d": 2764,
+  "rel_ver": "npm-v0.17.0",
+  "rel_pub": "2026-12-23",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -20,10 +20,10 @@
    "Rust": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -52,11 +52,11 @@
   }
  },
  "Giskard-AI/giskard-oss": {
-  "commit_90d": 104,
-  "commit_7d": 15,
-  "rel_ver": "giskard-scan/v1.0.2",
-  "rel_pub": "2026-11-16",
-  "rel_days": 32,
+  "commit_90d": 124,
+  "commit_7d": 22,
+  "rel_ver": "giskard-scan/v1.1.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -75,10 +75,10 @@
    "Jinja": 4,
    "Makefile": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5029,13 +5029,16 @@
    "PowerShell": 9,
    "Batchfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 5
  },
  "aindong/miniskye": {
   "rel_ver": null,
@@ -5326,6 +5329,85 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Git-Ganesh123/LocalHeart": {
+  "rel_ver": "v0.1.18",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 55,
+   "TypeScript": 31,
+   "CSS": 9,
+   "JavaScript": 2,
+   "Shell": 2
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "MrErov/poseidon-agent": {
+  "rel_ver": "v4.7.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "PowerShell": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "Venkat-RJ/RogueScientist": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 12,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 96,
+   "Python": 3,
+   "HTML": 0,
+   "Shell": 0,
+   "Objective-C": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

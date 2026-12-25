@@ -1,10 +1,10 @@
 {
  "langchain4j/langchain4j": {
-  "commit_7d": 68,
-  "commit_90d": 564,
+  "commit_7d": 39,
+  "commit_90d": 596,
   "rel_ver": "1.19.8",
   "rel_pub": "2026-12-11",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -29,18 +29,18 @@
    "Makefile": 0,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "mnfst/awesome-free-llm-apis": {
-  "commit_7d": 22,
-  "commit_90d": 199,
+  "commit_7d": 18,
+  "commit_90d": 220,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -51,10 +51,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5522,6 +5522,30 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "ragmoss/ragmoss": {
+  "rel_ver": "v0.3.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

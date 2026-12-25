@@ -84,7 +84,7 @@
   "commit_90d": 22,
   "rel_ver": "v1.12.4",
   "rel_pub": "2026-09-06",
-  "rel_days": 103,
+  "rel_days": 110,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -99,10 +99,10 @@
    "CSS": 4,
    "HTML": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5367,13 +5367,16 @@
    "TypeScript": 22,
    "PHP": 18
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "nmzqe/hesper-agent-for-ios": {
   "rel_ver": "v2.0.0-build.2",
@@ -5399,6 +5402,26 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "netobasilio/claude-for-alexa": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 99,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

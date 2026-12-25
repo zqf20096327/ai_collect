@@ -60,11 +60,11 @@
   }
  },
  "activepieces/activepieces": {
-  "commit_7d": 107,
-  "commit_90d": 1625,
+  "commit_7d": 73,
+  "commit_90d": 1606,
   "rel_ver": "0.95.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -89,10 +89,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -173,23 +173,23 @@
    "JavaScript": 0,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "agentgateway/agentgateway": {
-  "commit_7d": 117,
-  "commit_90d": 902,
-  "rel_ver": "v1.8.1",
-  "rel_pub": "2026-12-01",
-  "rel_days": 17,
+  "commit_7d": 26,
+  "commit_90d": 873,
+  "rel_ver": "v1.9.0-alpha.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 6,
   "rel_n90": 8,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 12,
   "sec_worst": "high",
@@ -212,21 +212,21 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "microsoft/SynapseML": {
-  "commit_7d": 26,
-  "commit_90d": 183,
+  "commit_7d": 4,
+  "commit_90d": 169,
   "rel_ver": "v1.1.3",
   "rel_pub": "2026-04-07",
-  "rel_days": 255,
+  "rel_days": 262,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -242,10 +242,10 @@
    "Shell": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -308,11 +308,11 @@
   }
  },
  "laravel/boost": {
-  "commit_7d": 7,
-  "commit_90d": 76,
-  "rel_ver": "v2.11.1",
-  "rel_pub": "2026-12-01",
-  "rel_days": 17,
+  "commit_7d": 9,
+  "commit_90d": 79,
+  "rel_ver": "v2.11.2",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -327,10 +327,10 @@
    "PHP": 76,
    "Blade": 24
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4683,12 +4683,12 @@
   }
  },
  "fcwu/deskduet": {
-  "commit_90d": 140,
-  "commit_7d": 56,
-  "rel_ver": "v8.1.0",
-  "rel_pub": "2026-12-13",
-  "rel_days": 5,
-  "rel_n90": 10,
+  "commit_90d": 225,
+  "commit_7d": 85,
+  "rel_ver": "v9.0.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4703,10 +4703,10 @@
    "Dockerfile": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
@@ -4921,5 +4921,28 @@
   },
   "commit_90d": 1,
   "commit_7d": 1
+ },
+ "okdalto/Conv-Visualizer": {
+  "commit_90d": 5,
+  "commit_7d": 5,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Processing": 98,
+   "GLSL": 2
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "commit": "20261225",
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
  }
 }

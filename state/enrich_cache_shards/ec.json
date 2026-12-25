@@ -1,10 +1,10 @@
 {
  "modelscope/FunASR": {
-  "commit_7d": 109,
-  "commit_90d": 607,
-  "rel_ver": "runtime-onnx-v0.4.12",
-  "rel_pub": "2026-12-08",
-  "rel_days": 10,
+  "commit_7d": 215,
+  "commit_90d": 843,
+  "rel_ver": "runtime-onnx-v0.4.13",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "C++": 6,
    "JavaScript": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -93,10 +93,10 @@
   "sec_ids": [],
   "contrib_n": 9,
   "lang": {},
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -133,11 +133,11 @@
   }
  },
  "xerj-org/xerj": {
-  "commit_90d": 3008,
-  "commit_7d": 121,
+  "commit_90d": 2811,
+  "commit_7d": 0,
   "rel_ver": "v1.0.0-rc.107",
   "rel_pub": "2026-12-13",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -153,10 +153,10 @@
    "Python": 4,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -186,11 +186,11 @@
   }
  },
  "modelscope/evalscope": {
-  "commit_90d": 493,
-  "commit_7d": 47,
+  "commit_90d": 545,
+  "commit_7d": 59,
   "rel_ver": "v1.16.0",
   "rel_pub": "2026-12-15",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -206,10 +206,10 @@
    "Jinja": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -497,10 +497,10 @@
  },
  "renezander030/capcut-cli": {
   "commit_90d": 72,
-  "commit_7d": 6,
+  "commit_7d": 7,
   "rel_ver": "v0.39.2",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -516,10 +516,10 @@
    "Python": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5416,13 +5416,16 @@
    "PowerShell": 0,
    "Python": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261220",
    "security": "20261220",
    "contrib": "20261220",
-   "lang": "20261220"
-  }
+   "lang": "20261220",
+   "commit": "20261225"
+  },
+  "commit_90d": 189,
+  "commit_7d": 187
  },
  "lvzaixian/jobflow": {
   "rel_ver": null,
@@ -5589,12 +5592,15 @@
    "Shell": 20,
    "Go": 11
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  }
 }

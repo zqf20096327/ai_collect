@@ -39,11 +39,11 @@
   }
  },
  "srbhr/Resume-Matcher": {
-  "commit_7d": 7,
-  "commit_90d": 874,
+  "commit_7d": 60,
+  "commit_90d": 983,
   "rel_ver": "v1.4.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 58,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -59,22 +59,22 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Human-Agent-Society/reef": {
-  "commit_7d": 148,
-  "commit_90d": 1122,
+  "commit_7d": 651,
+  "commit_90d": 1726,
   "rel_ver": "v0.1.3",
   "rel_pub": "2026-10-14",
-  "rel_days": 65,
-  "rel_n90": 4,
+  "rel_days": 72,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -89,10 +89,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4434,8 +4434,8 @@
   }
  },
  "TIGER-AI-Lab/WebsiteBench": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.0.2",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4446,16 +4446,20 @@
    "Dockerfile": 1,
    "Shell": 1
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261205",
+   "release": "20261225",
    "security": "20261210",
    "contrib": "20261105",
    "lang": "20261105",
-   "commit": "20261210"
+   "commit": "20261225"
   },
-  "commit_90d": 2,
-  "commit_7d": 1
+  "commit_90d": 6,
+  "commit_7d": 4,
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "wcqxgjy6d8-pixel/Visible-Agent-Loop-Protocol": {
   "rel_ver": "v0.3.0",
@@ -5823,6 +5827,56 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "chanx88/cogflo": {
+  "rel_ver": "v0.6.25",
+  "rel_pub": "2026-12-15",
+  "rel_days": 10,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 90,
+   "HTML": 8,
+   "JavaScript": 1,
+   "CSS": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "MrAryavart/atlas-memory": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

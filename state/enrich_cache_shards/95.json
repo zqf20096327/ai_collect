@@ -30,11 +30,11 @@
   }
  },
  "supabase/supabase": {
-  "commit_7d": 204,
-  "commit_90d": 2244,
+  "commit_7d": 143,
+  "commit_90d": 2259,
   "rel_ver": "v1.26.08",
   "rel_pub": "2026-08-07",
-  "rel_days": 133,
+  "rel_days": 140,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -134,11 +134,11 @@
   }
  },
  "ThinkInAIXYZ/deepchat": {
-  "commit_90d": 596,
-  "commit_7d": 43,
-  "rel_ver": "v1.2.0-beta.8",
-  "rel_pub": "2026-12-15",
-  "rel_days": 3,
+  "commit_90d": 612,
+  "commit_7d": 73,
+  "rel_ver": "v1.2.1-beta.5",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -162,10 +162,10 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -199,11 +199,11 @@
   }
  },
  "NVIDIA/Model-Optimizer": {
-  "commit_90d": 698,
-  "commit_7d": 46,
+  "commit_90d": 688,
+  "commit_7d": 12,
   "rel_ver": "0.48.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -219,21 +219,21 @@
    "Jinja": 0,
    "C++": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ag2ai/ag2": {
-  "commit_90d": 374,
-  "commit_7d": 19,
-  "rel_ver": "v1.4.3",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_90d": 363,
+  "commit_7d": 15,
+  "rel_ver": "v1.4.4",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -258,21 +258,21 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "intuitem/ciso-assistant-community": {
-  "commit_90d": 578,
-  "commit_7d": 82,
-  "rel_ver": "v4.4.4",
-  "rel_pub": "2026-12-16",
-  "rel_days": 2,
+  "commit_90d": 610,
+  "commit_7d": 67,
+  "rel_ver": "v4.5.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -288,10 +288,10 @@
    "HTML": 3,
    "Typst": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -7377,13 +7377,16 @@
    "C++": 19,
    "TypeScript": 13
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "sumitsingh4411/repo-agent": {
   "rel_ver": null,
@@ -7423,6 +7426,28 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "okdalto/ComfyUI-PersonaLive": {
+  "commit_90d": 15,
+  "commit_7d": 15,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "commit": "20261225",
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

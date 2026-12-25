@@ -1,10 +1,10 @@
 {
  "MemPalace/mempalace": {
-  "commit_7d": 39,
-  "commit_90d": 750,
+  "commit_7d": 118,
+  "commit_90d": 897,
   "rel_ver": "v3.12.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 36,
+  "rel_days": 43,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -22,10 +22,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -91,12 +91,12 @@
   }
  },
  "lutzroeder/netron": {
-  "commit_7d": 11,
-  "commit_90d": 195,
-  "rel_ver": "v9.4.0",
-  "rel_pub": "2026-12-11",
+  "commit_7d": 14,
+  "commit_90d": 194,
+  "rel_ver": "v9.4.1",
+  "rel_pub": "2026-12-18",
   "rel_days": 7,
-  "rel_n90": 12,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -111,21 +111,21 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "oblien/openship": {
-  "commit_7d": 134,
-  "commit_90d": 2075,
+  "commit_7d": 83,
+  "commit_90d": 1949,
   "rel_ver": "v2.1.2",
   "rel_pub": "2026-12-16",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -150,10 +150,10 @@
    "CSS": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -6247,6 +6247,47 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "ajvikram/JIRA-GPT": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 97,
+   "Shell": 2,
+   "Dockerfile": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "fansunqi/IntentLoc": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 85,
+   "Shell": 15
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

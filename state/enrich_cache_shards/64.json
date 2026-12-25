@@ -30,11 +30,11 @@
   }
  },
  "pingcap/tidb": {
-  "commit_7d": 47,
-  "commit_90d": 609,
+  "commit_7d": 56,
+  "commit_90d": 619,
   "rel_ver": "v8.5.8",
   "rel_pub": "2026-08-27",
-  "rel_days": 113,
+  "rel_days": 120,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -52,21 +52,21 @@
    "Yacc": 1,
    "Jsonnet": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "adbar/trafilatura": {
-  "commit_90d": 171,
-  "commit_7d": 12,
+  "commit_90d": 163,
+  "commit_7d": 0,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-11-23",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -78,10 +78,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -110,8 +110,8 @@
   }
  },
  "Astrosp/Awesome-OSINT-List": {
-  "commit_90d": 135,
-  "commit_7d": 19,
+  "commit_90d": 143,
+  "commit_7d": 10,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -122,10 +122,10 @@
   "lang": {
    "Shell": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5927,13 +5927,16 @@
    "Lua": 18,
    "PHP": 8
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "krivera44/portkey-ai": {
   "rel_ver": null,
@@ -5948,13 +5951,16 @@
    "C++": 26,
    "TypeScript": 15
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "cachekernel2/openai-agents-sdk": {
   "rel_ver": null,
@@ -5969,13 +5975,16 @@
    "C++": 32,
    "Ruby": 10
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 27,
+  "commit_7d": 27
  },
  "caxue1987/cherry-audio-voltage-modular-core": {
   "rel_ver": null,
@@ -5990,13 +5999,16 @@
    "TypeScript": 36,
    "Ruby": 11
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "crimeacs/fastscan": {
   "rel_ver": "v0.4.0",

@@ -1,12 +1,12 @@
 {
  "NousResearch/hermes-agent": {
-  "commit_7d": 4130,
-  "commit_90d": 51333,
-  "rel_ver": "canary.20261217T064500Z-v1.0.6",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 4345,
+  "commit_90d": 50422,
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
   "sec_worst": "high",
@@ -24,20 +24,20 @@
    "Shell": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "labring/FastGPT": {
-  "commit_7d": 167,
-  "commit_90d": 1059,
-  "rel_ver": "v4.18.3",
-  "rel_pub": "2026-12-16",
+  "commit_7d": 139,
+  "commit_90d": 1154,
+  "rel_ver": "v4.18.4",
+  "rel_pub": "2026-12-23",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -63,10 +63,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -103,11 +103,11 @@
   }
  },
  "browseros-ai/BrowserOS": {
-  "commit_7d": 22,
-  "commit_90d": 765,
-  "rel_ver": "ext-browserclaw/v0.2.72.0",
-  "rel_pub": "2026-12-10",
-  "rel_days": 8,
+  "commit_7d": 29,
+  "commit_90d": 764,
+  "rel_ver": "ext-bugreporter/v58.0.0.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -123,10 +123,10 @@
    "C++": 7,
    "Go": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4530,10 +4530,10 @@
   }
  },
  "agentes-chat/agentes-chat": {
-  "commit_90d": 17607,
-  "commit_7d": 2623,
-  "rel_ver": "v0.1.31",
-  "rel_pub": "2026-12-17",
+  "commit_90d": 18240,
+  "commit_7d": 632,
+  "rel_ver": "v0.1.36",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4550,10 +4550,10 @@
    "JavaScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"
@@ -5514,6 +5514,33 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "FenXtD/oasis": {
+  "rel_ver": "v0.13.0",
+  "rel_pub": "2026-12-17",
+  "rel_days": 8,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 98,
+   "CSS": 1,
+   "HTML": 1,
+   "Python": 0,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

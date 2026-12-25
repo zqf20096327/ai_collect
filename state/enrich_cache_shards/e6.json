@@ -1,7 +1,7 @@
 {
  "ahmedkhaleel2004/gitdiagram": {
-  "commit_7d": 29,
-  "commit_90d": 710,
+  "commit_7d": 64,
+  "commit_90d": 537,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -56,13 +56,13 @@
   }
  },
  "aipoch/open-science": {
-  "commit_90d": 1770,
-  "commit_7d": 96,
-  "rel_ver": "v1.4.5",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_90d": 1621,
+  "commit_7d": 59,
+  "rel_ver": "nightly",
+  "rel_pub": "2026-09-03",
+  "rel_days": 113,
   "rel_n90": 11,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -76,10 +76,10 @@
    "CSS": 0,
    "R": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -116,8 +116,8 @@
   }
  },
  "morphik-org/morphik-core": {
-  "commit_90d": 28,
-  "commit_7d": 3,
+  "commit_90d": 24,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -132,10 +132,10 @@
    "PowerShell": 1,
    "Rust": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3848,9 +3848,9 @@
   }
  },
  "hevnsnt/CVEngine": {
-  "rel_ver": "v1.4.2",
-  "rel_pub": "2026-11-21",
-  "rel_days": 4,
+  "rel_ver": "v1.5.4.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3866,9 +3866,9 @@
    "CSS": 2,
    "Shell": 2
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261125",
+   "release": "20261225",
    "security": "20261026",
    "contrib": "20261026",
    "lang": "20261026",
@@ -5323,6 +5323,47 @@
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218"
+  }
+ },
+ "okdalto/CNN-Visualizer": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Processing": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "commit": "20261225",
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "mhngu23/research-partner-agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

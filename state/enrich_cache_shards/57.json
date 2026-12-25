@@ -128,13 +128,13 @@
   }
  },
  "crate/crate": {
-  "commit_7d": 33,
-  "commit_90d": 329,
-  "rel_ver": "6.5.3",
-  "rel_pub": "2026-12-09",
-  "rel_days": 9,
-  "rel_n90": 9,
-  "rel_pre": false,
+  "commit_7d": 21,
+  "commit_90d": 314,
+  "rel_ver": "6.5.4",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 10,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 19,
   "sec_worst": "critical",
@@ -156,10 +156,10 @@
    "ANTLR": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

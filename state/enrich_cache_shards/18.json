@@ -132,8 +132,8 @@
   }
  },
  "langchain-ai/chat-langchain": {
-  "commit_90d": 161,
-  "commit_7d": 12,
+  "commit_90d": 162,
+  "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -148,10 +148,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -267,11 +267,11 @@
   }
  },
  "oracle-devrel/oracle-ai-developer-hub": {
-  "commit_90d": 140,
-  "commit_7d": 0,
+  "commit_90d": 81,
+  "commit_7d": 4,
   "rel_ver": "OCW24",
   "rel_pub": "2024-11-19",
-  "rel_days": 759,
+  "rel_days": 766,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -287,10 +287,10 @@
    "Go": 3,
    "JavaScript": 3
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5990,6 +5990,26 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "TiniLLM/ollama-token-monitor": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Shell": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

@@ -1,9 +1,9 @@
 {
  "unslothai/unsloth": {
-  "commit_7d": 1338,
-  "commit_90d": 11241,
-  "rel_ver": "v0.1.936-beta",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 1505,
+  "commit_90d": 12271,
+  "rel_ver": "v0.1.942-beta",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -20,20 +20,20 @@
    "Shell": 2,
    "Rust": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "can1357/oh-my-pi": {
-  "commit_7d": 1203,
-  "commit_90d": 25467,
-  "rel_ver": "v19.8.0",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 1657,
+  "commit_90d": 26603,
+  "rel_ver": "v19.8.14",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "Nix": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -111,11 +111,11 @@
   }
  },
  "vllm-project/semantic-router": {
-  "commit_90d": 1952,
-  "commit_7d": 214,
+  "commit_90d": 1995,
+  "commit_7d": 194,
   "rel_ver": "v0.5.0",
   "rel_pub": "2026-12-02",
-  "rel_days": 16,
+  "rel_days": 23,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -133,10 +133,10 @@
    "CSS": 2,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5835,6 +5835,29 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "joranemla/dsh-pojia": {
+  "rel_ver": "v4.2.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

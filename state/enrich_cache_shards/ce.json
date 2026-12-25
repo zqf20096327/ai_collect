@@ -1,11 +1,11 @@
 {
  "rohitg00/agentmemory": {
-  "commit_7d": 203,
-  "commit_90d": 810,
-  "rel_ver": "v0.9.37",
-  "rel_pub": "2026-12-16",
+  "commit_7d": 395,
+  "commit_90d": 1220,
+  "rel_ver": "v0.9.40",
+  "rel_pub": "2026-12-23",
   "rel_days": 2,
-  "rel_n90": 8,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "Python": 2,
    "CSS": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -114,11 +114,11 @@
   }
  },
  "xorbitsai/inference": {
-  "commit_7d": 90,
-  "commit_90d": 799,
-  "rel_ver": "v5.0.0",
-  "rel_pub": "2026-12-05",
-  "rel_days": 13,
+  "commit_7d": 142,
+  "commit_90d": 915,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -142,10 +142,10 @@
    "Dockerfile": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4315,10 +4315,10 @@
   }
  },
  "simplexai-labs/PolyStrata": {
-  "commit_90d": 10764,
-  "commit_7d": 365,
-  "rel_ver": "v0.2.20-poly.16",
-  "rel_pub": "2026-12-17",
+  "commit_90d": 11208,
+  "commit_7d": 441,
+  "rel_ver": "v0.2.20-poly.18",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4335,10 +4335,10 @@
    "Metal": 1,
    "CMake": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"
@@ -5391,5 +5391,45 @@
    "contrib": "20261224",
    "lang": "20261224"
   }
+ },
+ "vuhai0912/zalo-agent": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-10-24",
+  "rel_days": 62,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 97,
+   "HTML": 2,
+   "Dockerfile": 0,
+   "JavaScript": 0,
+   "CSS": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "krotname/dsh-opencode-go-usage": {
+  "rel_ver": "v2.9.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1
  }
 }

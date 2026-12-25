@@ -811,10 +811,10 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -1,10 +1,10 @@
 {
  "tensorflow/tensorflow": {
-  "commit_7d": 433,
-  "commit_90d": 6238,
-  "rel_ver": "v2.22.0",
-  "rel_pub": "2026-11-30",
-  "rel_days": 18,
+  "commit_7d": 315,
+  "commit_90d": 6266,
+  "rel_ver": "v2.22.1",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "Starlark": 4,
    "HTML": 4
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Arize-ai/phoenix": {
-  "commit_7d": 89,
-  "commit_90d": 1039,
-  "rel_ver": "arize-phoenix-evals-v5.1.1",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 87,
+  "commit_90d": 1069,
+  "rel_ver": "arize-phoenix-v23.3.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -62,10 +62,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -135,11 +135,11 @@
   }
  },
  "HelixDB/helix-db": {
-  "commit_7d": 127,
-  "commit_90d": 1825,
-  "rel_ver": "v3.10.0",
-  "rel_pub": "2026-12-09",
-  "rel_days": 9,
+  "commit_7d": 122,
+  "commit_90d": 1865,
+  "rel_ver": "v3.10.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -155,10 +155,10 @@
    "Go": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5389,12 +5389,82 @@
    "TypeScript": 18,
    "Python": 12
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 13,
+  "commit_7d": 13
+ },
+ "MakazhanAlpamys/NASA-Exoplanet-Detection-AI": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "shroomgaze/muse-app": {
+  "rel_ver": "v0.17.14",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 77,
+   "HTML": 23
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "ad9aio/AgentDo": {
+  "rel_ver": "v0.14.18",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "PowerShell": 59,
+   "Shell": 41
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

@@ -1,10 +1,10 @@
 {
  "storytold/artcraft": {
-  "commit_7d": 8,
-  "commit_90d": 80,
+  "commit_7d": 2,
+  "commit_90d": 82,
   "rel_ver": "artcraft-v0.41.1",
   "rel_pub": "2026-11-07",
-  "rel_days": 41,
+  "rel_days": 48,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -59,12 +59,12 @@
   }
  },
  "pipecat-ai/pipecat": {
-  "commit_7d": 286,
-  "commit_90d": 3903,
-  "rel_ver": "v1.18.0",
-  "rel_pub": "2026-12-05",
-  "rel_days": 13,
-  "rel_n90": 7,
+  "commit_7d": 517,
+  "commit_90d": 4316,
+  "rel_ver": "v1.19.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 4,
@@ -84,10 +84,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5128,6 +5128,55 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "ImmortalShubham/IPL-Intelligence-Engine": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 34,
+   "HTML": 31,
+   "CSS": 28,
+   "JavaScript": 8
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "samliew/local-mcp": {
+  "rel_ver": "v2.1.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 54,
+   "HTML": 46,
+   "SCSS": 0,
+   "CSS": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

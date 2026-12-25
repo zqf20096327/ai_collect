@@ -26,12 +26,12 @@
   }
  },
  "TykTechnologies/tyk": {
-  "commit_7d": 17,
-  "commit_90d": 101,
-  "rel_ver": "v5.13.9",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
-  "rel_n90": 9,
+  "commit_7d": 9,
+  "commit_90d": 107,
+  "rel_ver": "v5.17.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -46,10 +46,10 @@
    "JavaScript": 0,
    "Java": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -240,7 +240,7 @@
  },
  "MicrosoftDocs/mcp": {
   "commit_90d": 3,
-  "commit_7d": 2,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -252,10 +252,10 @@
    "TypeScript": 85,
    "PowerShell": 15
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1344,16 +1344,16 @@
    "TypeScript": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261125"
+   "commit": "20261225"
   },
-  "commit_90d": 366,
-  "commit_7d": 57
+  "commit_90d": 525,
+  "commit_7d": 43
  },
  "diodiogod/Comfy-Inpainting-Works": {
   "rel_ver": "v.10.0.1-Expanded",
@@ -5545,6 +5545,50 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "OmkarSolat-17/OmkarSolat-17": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "mt-abdulla-it/xm-ai-scalping-bot": {
+  "rel_ver": "v16.3.0",
+  "rel_pub": "2026-11-21",
+  "rel_days": 34,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 37,
+   "MQL5": 30,
+   "HTML": 28,
+   "Shell": 4,
+   "Makefile": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

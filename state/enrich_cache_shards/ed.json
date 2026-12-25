@@ -22,11 +22,11 @@
   }
  },
  "jeecgboot/jimureport": {
-  "commit_7d": 1,
-  "commit_90d": 35,
+  "commit_7d": 11,
+  "commit_90d": 28,
   "rel_ver": "v2.5.6.1",
   "rel_pub": "2026-11-03",
-  "rel_days": 30,
+  "rel_days": 52,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -42,10 +42,10 @@
    "Java": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -159,8 +159,8 @@
   }
  },
  "WeThinkIn/AIGC-Interview-Book": {
-  "commit_7d": 1,
-  "commit_90d": 587,
+  "commit_7d": 6,
+  "commit_90d": 558,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -171,10 +171,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -207,12 +207,12 @@
   }
  },
  "NVIDIA/TransformerEngine": {
-  "commit_7d": 28,
-  "commit_90d": 324,
-  "rel_ver": "v2.21.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 38,
-  "rel_n90": 2,
+  "commit_7d": 7,
+  "commit_90d": 313,
+  "rel_ver": "v2.22.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -227,10 +227,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

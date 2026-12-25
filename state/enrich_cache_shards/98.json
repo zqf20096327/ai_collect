@@ -1,12 +1,12 @@
 {
  "ComposioHQ/composio": {
-  "commit_7d": 55,
-  "commit_90d": 1342,
-  "rel_ver": "py@0.37.0",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 35,
+  "commit_90d": 1289,
+  "rel_ver": "@composio/cli@0.6.10-beta.658",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -20,10 +20,10 @@
    "JavaScript": 1,
    "Tape": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -146,9 +146,9 @@
   }
  },
  "civitai/civitai": {
-  "commit_90d": 10097,
-  "commit_7d": 535,
-  "rel_ver": "feed-go-v0.0.131",
+  "commit_90d": 10136,
+  "commit_7d": 363,
+  "rel_ver": "feed-go-v0.0.148",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -162,15 +162,15 @@
    "PLpgSQL": 1,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   },
-  "rel_pub": "2026-12-17",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false
@@ -4624,11 +4624,11 @@
   }
  },
  "apache/pinot": {
-  "commit_90d": 740,
-  "commit_7d": 48,
+  "commit_90d": 747,
+  "commit_7d": 54,
   "rel_ver": "release-1.6.1",
   "rel_pub": "2026-12-11",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4644,10 +4644,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261206",
    "contrib": "20261106",
    "lang": "20261106"
@@ -5758,13 +5758,16 @@
    "Shell": 19,
    "Go": 12
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "Gunesmonica86/milvus": {
   "rel_ver": null,
@@ -5780,13 +5783,16 @@
    "Python": 16,
    "Go": 10
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "MiniMax-AI/Chip-First-Exam": {
   "rel_ver": null,

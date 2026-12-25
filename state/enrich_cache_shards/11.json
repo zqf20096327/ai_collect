@@ -1,11 +1,11 @@
 {
  "HumanSignal/label-studio": {
-  "commit_7d": 54,
-  "commit_90d": 516,
+  "commit_7d": 14,
+  "commit_90d": 502,
   "rel_ver": "nightly",
-  "rel_pub": "2026-12-18",
+  "rel_pub": "2026-12-25",
   "rel_days": 0,
-  "rel_n90": 3,
+  "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 27,
@@ -29,10 +29,10 @@
    "CSS": 8,
    "HTML": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -68,11 +68,11 @@
   }
  },
  "InternLM/xtuner": {
-  "commit_7d": 39,
-  "commit_90d": 185,
+  "commit_7d": 15,
+  "commit_90d": 183,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-05-15",
-  "rel_days": 217,
+  "rel_days": 224,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -86,10 +86,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -177,7 +177,7 @@
  },
  "Mayandev/notion-avatar": {
   "commit_7d": 7,
-  "commit_90d": 10,
+  "commit_90d": 17,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -192,10 +192,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -438,8 +438,8 @@
   }
  },
  "0xsline/awesome-deepseek-harness": {
-  "commit_7d": 133,
-  "commit_90d": 634,
+  "commit_7d": 60,
+  "commit_90d": 679,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -450,10 +450,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

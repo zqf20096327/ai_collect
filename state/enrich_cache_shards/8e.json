@@ -26,11 +26,11 @@
   }
  },
  "StarTrail-org/PixelRAG": {
-  "commit_7d": 4,
-  "commit_90d": 68,
+  "commit_7d": 3,
+  "commit_90d": 69,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-07-16",
-  "rel_days": 155,
+  "rel_days": 162,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -46,10 +46,10 @@
    "JavaScript": 2,
    "Shell": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -218,12 +218,12 @@
   }
  },
  "alikon-art/DeterminFlow": {
-  "commit_90d": 118,
-  "commit_7d": 0,
-  "rel_ver": "v1.1.1",
-  "rel_pub": "2026-09-11",
-  "rel_days": 36,
-  "rel_n90": 12,
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -238,10 +238,10 @@
    "Rust": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261017",
    "lang": "20261017"

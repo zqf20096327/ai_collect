@@ -1,9 +1,9 @@
 {
  "n8n-io/n8n": {
-  "commit_7d": 563,
-  "commit_90d": 5490,
+  "commit_7d": 372,
+  "commit_90d": 5541,
   "rel_ver": "v2",
-  "rel_pub": "2026-12-17",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -29,10 +29,10 @@
    "SCSS": 0,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -128,11 +128,11 @@
   }
  },
  "KnockOutEZ/wigolo": {
-  "commit_90d": 1081,
-  "commit_7d": 389,
+  "commit_90d": 1074,
+  "commit_7d": 0,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-12-14",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -148,20 +148,20 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "entireio/cli": {
-  "commit_90d": 3843,
-  "commit_7d": 331,
-  "rel_ver": "v0.14.2-nightly.202612170614.f54ca9c53",
-  "rel_pub": "2026-12-17",
+  "commit_90d": 3648,
+  "commit_7d": 143,
+  "rel_ver": "v0.14.2-nightly.202612240615.360fff117",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -182,10 +182,10 @@
    "TypeScript": 0,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4356,10 +4356,10 @@
   }
  },
  "Dpro-at/Girru": {
-  "rel_ver": "v1.6.0",
-  "rel_pub": "2026-12-14",
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-21",
   "rel_days": 4,
-  "rel_n90": 11,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4374,9 +4374,9 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261218",
+   "release": "20261225",
    "security": "20261202",
    "contrib": "20261028",
    "lang": "20261028",
@@ -5967,6 +5967,54 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "Matnay/Sensor_Fusion_Object_Detection_KPIT": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 60,
+   "Python": 37,
+   "CMake": 3
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "orange11-forever/Latent-Lab": {
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-02",
+  "rel_days": 23,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 54,
+   "TypeScript": 37,
+   "HTML": 4,
+   "JavaScript": 3,
+   "CSS": 2
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

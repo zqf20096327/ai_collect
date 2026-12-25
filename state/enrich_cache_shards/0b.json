@@ -1,10 +1,10 @@
 {
  "zylon-ai/private-gpt": {
-  "commit_7d": 3,
-  "commit_90d": 59,
+  "commit_7d": 0,
+  "commit_90d": 56,
   "rel_ver": "v1.0.1",
   "rel_pub": "2026-06-18",
-  "rel_days": 183,
+  "rel_days": 190,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -20,23 +20,23 @@
    "Jinja": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "trycua/cua": {
-  "commit_7d": 135,
-  "commit_90d": 3433,
-  "rel_ver": "nightly-cua-driver-rs-v0.76.8-nightly.20261217.49974938624",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 428,
+  "commit_90d": 3755,
+  "rel_ver": "lume-v0.11.5",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 4,
   "sec_worst": "high",
@@ -55,10 +55,10 @@
    "Swift": 10,
    "Go": 3
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -91,12 +91,12 @@
   }
  },
  "NVIDIA/NemoClaw": {
-  "commit_7d": 59,
-  "commit_90d": 1235,
-  "rel_ver": "v0.1.1",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "commit_7d": 36,
+  "commit_90d": 1084,
+  "rel_ver": "v0.1.2",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -111,21 +111,21 @@
    "Dockerfile": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "triggerdotdev/trigger.dev": {
-  "commit_7d": 131,
-  "commit_90d": 1496,
-  "rel_ver": "v4.9.9",
-  "rel_pub": "2026-12-16",
-  "rel_days": 2,
+  "commit_7d": 0,
+  "commit_90d": 1474,
+  "rel_ver": "v4.9.10",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -150,22 +150,22 @@
    "CSS": 0,
    "ANTLR": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "apache/doris": {
-  "commit_7d": 84,
-  "commit_90d": 1450,
-  "rel_ver": "4.2.0",
-  "rel_pub": "2026-12-14",
+  "commit_7d": 120,
+  "commit_90d": 1458,
+  "rel_ver": "4.1.6-release",
+  "rel_pub": "2026-12-21",
   "rel_days": 4,
-  "rel_n90": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -180,10 +180,10 @@
    "Shell": 1,
    "Thrift": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -247,12 +247,12 @@
   }
  },
  "pydantic/logfire": {
-  "commit_7d": 29,
-  "commit_90d": 388,
-  "rel_ver": "v6.2.0",
-  "rel_pub": "2026-12-05",
-  "rel_days": 13,
-  "rel_n90": 12,
+  "commit_7d": 9,
+  "commit_90d": 376,
+  "rel_ver": "v6.3.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 6,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -265,10 +265,10 @@
    "JavaScript": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1935,18 +1935,18 @@
    "Nextflow": 1,
    "CSS": 0
   },
-  "enriched_at": "20261119",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261119",
+   "release": "20261225",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261102"
+   "commit": "20261225"
   },
-  "commit_90d": 279,
-  "commit_7d": 13,
+  "commit_90d": 163,
+  "commit_7d": 7,
   "rel_pub": "2026-11-05",
-  "rel_days": 14,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -4702,11 +4702,11 @@
   "rel_pre": true
  },
  "Banan1cee/whale_girl": {
-  "commit_90d": 807,
-  "commit_7d": 120,
+  "commit_90d": 813,
+  "commit_7d": 0,
   "rel_ver": "v4.2.2",
   "rel_pub": "2026-12-02",
-  "rel_days": 1,
+  "rel_days": 23,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4722,11 +4722,11 @@
    "PowerShell": 5,
    "Inno Setup": 2
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261203",
-   "release": "20261203",
-   "security": "20261107",
+   "commit": "20261225",
+   "release": "20261225",
+   "security": "20261225",
    "contrib": "20261107",
    "lang": "20261107"
   }
@@ -5150,8 +5150,8 @@
   }
  },
  "lefinehq/nakkash": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v1.0.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5164,13 +5164,20 @@
    "PostScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261118",
+   "release": "20261225",
    "security": "20261118",
    "contrib": "20261118",
-   "lang": "20261118"
-  }
+   "lang": "20261118",
+   "commit": "20261225"
+  },
+  "commit_90d": 984,
+  "commit_7d": 88,
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "erchandkujra-ai/HoloHand-Gesture-Agent-3D": {
   "rel_ver": null,
@@ -6033,13 +6040,16 @@
    "Shell": 19,
    "Go": 10
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "Madisonkoc/llamabot": {
   "rel_ver": null,
@@ -6055,13 +6065,16 @@
    "Ruby": 17,
    "Python": 17
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "AdamBoulton/dacia-api": {
   "rel_ver": "v0.1.0",
@@ -6084,6 +6097,29 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "xmpuspus/airgap": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 60,
+   "JavaScript": 30,
+   "Python": 4,
+   "HTML": 2,
+   "Swift": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

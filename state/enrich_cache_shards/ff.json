@@ -47,12 +47,12 @@
   }
  },
  "skypilot-org/skypilot": {
-  "commit_7d": 33,
-  "commit_90d": 507,
+  "commit_7d": 15,
+  "commit_90d": 488,
   "rel_ver": "v0.15.0",
   "rel_pub": "2026-12-16",
-  "rel_days": 2,
-  "rel_n90": 7,
+  "rel_days": 9,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -69,10 +69,10 @@
    "Shell": 1,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -171,11 +171,11 @@
   }
  },
  "microsoft/PyRIT": {
-  "commit_90d": 1594,
-  "commit_7d": 133,
+  "commit_90d": 1621,
+  "commit_7d": 113,
   "rel_ver": "v1.2.1",
   "rel_pub": "2026-11-18",
-  "rel_days": 30,
+  "rel_days": 37,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -191,22 +191,22 @@
    "JavaScript": 0,
    "Bicep": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "CaviraOSS/LongMemory": {
-  "commit_90d": 62,
-  "commit_7d": 10,
-  "rel_ver": "V2.1.3",
-  "rel_pub": "2026-12-10",
-  "rel_days": 8,
-  "rel_n90": 2,
+  "commit_90d": 98,
+  "commit_7d": 32,
+  "rel_ver": "V2.1.5",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 5,
@@ -227,21 +227,21 @@
    "Dockerfile": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "nyldn/claude-octopus": {
-  "commit_90d": 550,
-  "commit_7d": 115,
-  "rel_ver": "v11.36.0",
-  "rel_pub": "2026-12-14",
-  "rel_days": 4,
+  "commit_90d": 586,
+  "commit_7d": 73,
+  "rel_ver": "v12.2.5",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -257,10 +257,10 @@
    "Go Template": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -348,10 +348,10 @@
  },
  "OpenAgentPlatform/Dive": {
   "commit_90d": 3,
-  "commit_7d": 3,
+  "commit_7d": 0,
   "rel_ver": "v0.14.3",
   "rel_pub": "2026-07-30",
-  "rel_days": 141,
+  "rel_days": 148,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -371,10 +371,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6296,6 +6296,81 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "everworld-games/EverWorld-Omni": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 77,
+   "HTML": 22,
+   "Shell": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "MahdhiS/shelfcast": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 97,
+   "Python": 2,
+   "HTML": 0,
+   "CSS": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "PageWatt/pagewatt": {
+  "rel_ver": "desktop-v0.1.1",
+  "rel_pub": "2026-12-19",
+  "rel_days": 6,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 61,
+   "TypeScript": 32,
+   "CSS": 3,
+   "JavaScript": 2,
+   "Python": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

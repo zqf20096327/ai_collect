@@ -26,11 +26,11 @@
   }
  },
  "unit8co/darts": {
-  "commit_7d": 3,
-  "commit_90d": 108,
+  "commit_7d": 6,
+  "commit_90d": 111,
   "rel_ver": "0.48.1",
   "rel_pub": "2026-10-16",
-  "rel_days": 63,
+  "rel_days": 70,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -44,21 +44,21 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ValueCell-ai/ClawX": {
-  "commit_90d": 51,
-  "commit_7d": 1,
-  "rel_ver": "v0.7.1",
-  "rel_pub": "2026-11-23",
-  "rel_days": 25,
+  "commit_90d": 52,
+  "commit_7d": 6,
+  "rel_ver": "v0.7.3",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -74,21 +74,21 @@
    "NSIS": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "kyegomez/swarms": {
-  "commit_90d": 724,
-  "commit_7d": 63,
+  "commit_90d": 805,
+  "commit_7d": 94,
   "rel_ver": "6.8.1",
   "rel_pub": "2024-12-27",
-  "rel_days": 721,
+  "rel_days": 728,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -101,10 +101,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -167,13 +167,13 @@
   }
  },
  "gptme/gptme": {
-  "commit_90d": 1773,
-  "commit_7d": 293,
-  "rel_ver": "v0.39.1.dev20261217",
-  "rel_pub": "2026-12-17",
+  "commit_90d": 2090,
+  "commit_7d": 368,
+  "rel_ver": "v0.40.0",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 17,
   "sec_worst": "high",
@@ -196,10 +196,10 @@
    "Rust": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5511,13 +5511,16 @@
    "Lua": 24,
    "TypeScript": 13
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "AdilShamim8/LLM-Playground-101": {
   "rel_ver": null,

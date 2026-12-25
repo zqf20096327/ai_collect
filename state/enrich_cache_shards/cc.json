@@ -165,7 +165,7 @@
   "commit_90d": 5,
   "rel_ver": "v3.0.3",
   "rel_pub": "2023-09-04",
-  "rel_days": 1195,
+  "rel_days": 1208,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -180,10 +180,10 @@
    "JavaScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5532,6 +5532,33 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "yakkshit/TypeHuman": {
+  "rel_ver": "v0.6.11",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 87,
+   "Shell": 6,
+   "JavaScript": 5,
+   "Python": 1,
+   "Java": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

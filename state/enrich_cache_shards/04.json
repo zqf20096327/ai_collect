@@ -1,10 +1,10 @@
 {
  "heygen-com/hyperframes": {
-  "commit_7d": 315,
-  "commit_90d": 4864,
-  "rel_ver": "v0.10.46",
-  "rel_pub": "2026-12-15",
-  "rel_days": 3,
+  "commit_7d": 386,
+  "commit_90d": 4901,
+  "rel_ver": "v0.10.70",
+  "rel_pub": "2026-12-25",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -55,11 +55,11 @@
   }
  },
  "jundot/omlx": {
-  "commit_7d": 112,
-  "commit_90d": 1570,
-  "rel_ver": "v0.8.6rc2",
-  "rel_pub": "2026-12-13",
-  "rel_days": 5,
+  "commit_7d": 187,
+  "commit_90d": 1668,
+  "rel_ver": "v0.8.9",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -75,10 +75,10 @@
    "C++": 3,
    "JavaScript": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

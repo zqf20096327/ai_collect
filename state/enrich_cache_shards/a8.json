@@ -52,11 +52,11 @@
   }
  },
  "langchain-ai/langchainjs": {
-  "commit_7d": 24,
-  "commit_90d": 300,
-  "rel_ver": "@langchain/xai@1.5.12",
-  "rel_pub": "2026-12-16",
-  "rel_days": 2,
+  "commit_7d": 18,
+  "commit_90d": 288,
+  "rel_ver": "langchain@1.6.14",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -78,10 +78,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -145,11 +145,11 @@
   }
  },
  "haris-musa/excel-mcp-server": {
-  "commit_90d": 231,
-  "commit_7d": 10,
-  "rel_ver": "v2.5.4",
-  "rel_pub": "2026-12-13",
-  "rel_days": 5,
+  "commit_90d": 263,
+  "commit_7d": 32,
+  "rel_ver": "v2.5.8",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -171,10 +171,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4529,8 +4529,8 @@
   }
  },
  "alexsergivan/kwant": {
-  "rel_ver": "mac-v0.9.50",
-  "rel_pub": "2026-11-25",
+  "rel_ver": "mac-v0.12.39",
+  "rel_pub": "2026-12-25",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4547,9 +4547,9 @@
    "HTML": 6,
    "Python": 1
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261125",
+   "release": "20261225",
    "security": "20261026",
    "contrib": "20261026",
    "lang": "20261026",
@@ -6190,6 +6190,74 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "okdalto/ComfyUI-VideoMaMa": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 74,
+   "JavaScript": 26
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "Vairnel/EmaAgent-Python-Prototype": {
+  "rel_ver": "v0.4",
+  "rel_pub": "2026-03-24",
+  "rel_days": 276,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 70,
+   "TypeScript": 22,
+   "CSS": 5,
+   "HTML": 1,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "SeKam68/edt-companion-mcp": {
+  "rel_ver": "v0.7.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {},
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

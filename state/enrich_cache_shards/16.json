@@ -1,10 +1,10 @@
 {
  "NVIDIA/Megatron-LM": {
-  "commit_7d": 98,
-  "commit_90d": 996,
+  "commit_7d": 76,
+  "commit_90d": 1023,
   "rel_ver": "core_v0.21.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -20,22 +20,22 @@
    "C++": 0,
    "Cuda": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "leon-ai/leon": {
-  "commit_7d": 106,
-  "commit_90d": 1522,
-  "rel_ver": "tcp-server_v2.0.0",
-  "rel_pub": "2026-02-19",
-  "rel_days": 302,
-  "rel_n90": 0,
+  "commit_7d": 161,
+  "commit_90d": 1731,
+  "rel_ver": "v2.0.0-alpha.0.39",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -50,10 +50,10 @@
    "Sass": 2,
    "SCSS": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

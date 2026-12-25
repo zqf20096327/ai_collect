@@ -1,10 +1,10 @@
 {
  "harry0703/MoneyPrinterTurbo": {
-  "commit_7d": 24,
-  "commit_90d": 425,
+  "commit_7d": 63,
+  "commit_90d": 484,
   "rel_ver": "v1.3.13",
   "rel_pub": "2026-12-15",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -20,18 +20,18 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "microsoft/generative-ai-for-beginners": {
-  "commit_7d": 60,
-  "commit_90d": 336,
+  "commit_7d": 14,
+  "commit_90d": 372,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -46,22 +46,22 @@
    "TypeScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "plotly/dash": {
-  "commit_7d": 18,
-  "commit_90d": 521,
+  "commit_7d": 0,
+  "commit_90d": 492,
   "rel_ver": "v4.5.2",
   "rel_pub": "2026-11-27",
-  "rel_days": 21,
-  "rel_n90": 6,
+  "rel_days": 28,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -76,21 +76,21 @@
    "JavaScript": 10,
    "CSS": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "Skyvern-AI/skyvern": {
-  "commit_7d": 171,
-  "commit_90d": 1318,
-  "rel_ver": "v1.0.58",
-  "rel_pub": "2026-11-15",
-  "rel_days": 33,
+  "commit_7d": 180,
+  "commit_90d": 1479,
+  "rel_ver": "v1.0.59",
+  "rel_pub": "2026-12-19",
+  "rel_days": 6,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -106,10 +106,10 @@
    "Jinja": 1,
    "MDX": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -172,12 +172,12 @@
   }
  },
  "microsoft/FLAML": {
-  "commit_90d": 56,
-  "commit_7d": 0,
-  "rel_ver": "v3.0.0",
-  "rel_pub": "2026-12-04",
-  "rel_days": 14,
-  "rel_n90": 2,
+  "commit_90d": 74,
+  "commit_7d": 20,
+  "rel_ver": "v3.1.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -192,10 +192,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5492,13 +5492,16 @@
    "GLSL": 2,
    "PowerShell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261218",
    "security": "20261218",
    "contrib": "20261218",
-   "lang": "20261218"
-  }
+   "lang": "20261218",
+   "commit": "20261225"
+  },
+  "commit_90d": 14,
+  "commit_7d": 12
  },
  "XNCORP/XENIDE-HARNESS": {
   "rel_ver": "v1.0.1",
@@ -5724,6 +5727,84 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "yyexee/fanzhongli-pojia": {
+  "commit_90d": 13,
+  "commit_7d": 13,
+  "rel_ver": "v4.2.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "commit": "20261225",
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "AleksandarDamnjanovic/Forge-Node": {
+  "rel_ver": "KS-Smart-Systems-v0.2.0",
+  "rel_pub": "2026-05-31",
+  "rel_days": 208,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 43,
+   "JavaScript": 21,
+   "HTML": 18,
+   "Python": 11,
+   "C++": 4
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "linxi27667/agent-motion-video": {
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-18",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 42,
+   "HTML": 33,
+   "JavaScript": 25
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

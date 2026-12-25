@@ -1,7 +1,7 @@
 {
  "anthropics/claude-plugins-official": {
-  "commit_7d": 23,
-  "commit_90d": 797,
+  "commit_7d": 2,
+  "commit_90d": 744,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "JavaScript": 8,
    "Shell": 3
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1481,8 +1481,8 @@
   }
  },
  "maikotrindade/mobile-tester-agent": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 147,
+  "commit_7d": 147,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1497,10 +1497,10 @@
    "Shell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261019",
-   "release": "20261019",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019"
@@ -5690,12 +5690,15 @@
    "Ruby": 10,
    "Python": 9
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  }
 }

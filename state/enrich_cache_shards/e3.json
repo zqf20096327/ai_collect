@@ -30,11 +30,11 @@
   }
  },
  "xbtlin/ai-berkshire": {
-  "commit_7d": 16,
-  "commit_90d": 250,
+  "commit_7d": 25,
+  "commit_90d": 246,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-04-07",
-  "rel_days": 255,
+  "rel_days": 262,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Roff": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -88,11 +88,11 @@
   }
  },
  "FailproofAI/failproofai": {
-  "commit_7d": 18,
-  "commit_90d": 480,
-  "rel_ver": "v1.0.23",
-  "rel_pub": "2026-12-15",
-  "rel_days": 3,
+  "commit_7d": 2,
+  "commit_90d": 460,
+  "rel_ver": "fp-cloud-cli-v0.0.6",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -108,10 +108,10 @@
    "Rust": 9,
    "JavaScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5829,6 +5829,30 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "promptmastery/ComfyUI-PM-GOAT-Director": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 79,
+   "Python": 21
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

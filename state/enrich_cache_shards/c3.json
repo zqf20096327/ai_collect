@@ -1,9 +1,9 @@
 {
  "ultralytics/ultralytics": {
-  "commit_7d": 129,
-  "commit_90d": 1183,
-  "rel_ver": "v8.4.245",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 88,
+  "commit_90d": 1172,
+  "rel_ver": "v8.4.255",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -19,18 +19,18 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "KKKKhazix/AIHOT": {
-  "commit_90d": 567,
-  "commit_7d": 34,
+  "commit_90d": 606,
+  "commit_7d": 39,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 2,
@@ -47,10 +47,10 @@
    "PLpgSQL": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -257,12 +257,12 @@
   }
  },
  "LLPhant/LLPhant": {
-  "commit_90d": 50,
-  "commit_7d": 0,
+  "commit_90d": 52,
+  "commit_7d": 6,
   "rel_ver": "1.10.12",
   "rel_pub": "2026-11-18",
-  "rel_days": 17,
-  "rel_n90": 11,
+  "rel_days": 37,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -274,10 +274,10 @@
    "PHP": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261205",
-   "release": "20261205",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -817,8 +817,8 @@
   }
  },
  "FairyFali/SLMs-Survey": {
-  "commit_90d": 0,
-  "commit_7d": 0,
+  "commit_90d": 7,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -827,10 +827,10 @@
   "sec_ids": [],
   "contrib_n": 5,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5584,6 +5584,47 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "aquemy/HCBR": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 35,
+   "TeX": 35,
+   "C++": 29,
+   "CMake": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "NHTanvir/awesome-ai-gateways": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

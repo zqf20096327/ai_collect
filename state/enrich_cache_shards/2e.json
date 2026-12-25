@@ -30,7 +30,7 @@
   "commit_90d": 0,
   "rel_ver": "v0.11.0",
   "rel_pub": "2026-08-14",
-  "rel_days": 126,
+  "rel_days": 133,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -47,10 +47,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -405,10 +405,10 @@
    "PowerShell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6072,13 +6072,16 @@
    "TypeScript": 3,
    "CSS": 3
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261223",
    "security": "20261223",
    "contrib": "20261223",
-   "lang": "20261223"
-  }
+   "lang": "20261223",
+   "commit": "20261225"
+  },
+  "commit_90d": 4,
+  "commit_7d": 4
  },
  "ArtKeyAi/halfdesk": {
   "rel_ver": "v0.1.5",
@@ -6203,6 +6206,52 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "taylorsegell/hermes-inlay": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 58,
+   "Python": 18,
+   "JavaScript": 13,
+   "CSS": 11,
+   "Shell": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "Chleba/breadgin": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 54,
+   "Cuda": 20,
+   "HTML": 15,
+   "Python": 10,
+   "C": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

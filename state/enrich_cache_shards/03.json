@@ -26,11 +26,11 @@
   }
  },
  "feast-dev/feast": {
-  "commit_90d": 346,
-  "commit_7d": 22,
+  "commit_90d": 390,
+  "commit_7d": 54,
   "rel_ver": "v0.69.0",
   "rel_pub": "2026-12-04",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -48,10 +48,10 @@
    "Java": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -426,7 +426,7 @@
   }
  },
  "MarkMoHR/Awesome-Image-Colorization": {
-  "commit_90d": 11,
+  "commit_90d": 12,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -436,10 +436,10 @@
   "sec_ids": [],
   "contrib_n": 7,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5332,12 +5332,15 @@
    "Shell": 21,
    "TypeScript": 19
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  }
 }

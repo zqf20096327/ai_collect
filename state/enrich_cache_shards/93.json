@@ -1,10 +1,10 @@
 {
  "paperless-ngx/paperless-ngx": {
-  "commit_7d": 58,
-  "commit_90d": 526,
-  "rel_ver": "v3.6.2",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 29,
+  "commit_90d": 504,
+  "rel_ver": "v3.6.3",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -29,21 +29,21 @@
    "SCSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "mlflow/mlflow": {
-  "commit_7d": 239,
-  "commit_90d": 1729,
+  "commit_7d": 291,
+  "commit_90d": 1898,
   "rel_ver": "model-catalog/latest",
   "rel_pub": "2026-04-06",
-  "rel_days": 256,
+  "rel_days": 263,
   "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
@@ -68,10 +68,10 @@
    "Java": 0,
    "R": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -108,11 +108,11 @@
   }
  },
  "zml/zml": {
-  "commit_7d": 33,
-  "commit_90d": 332,
+  "commit_7d": 24,
+  "commit_90d": 338,
   "rel_ver": "zml-smi-v0.4.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 10,
+  "rel_days": 17,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -128,10 +128,10 @@
    "C": 1,
    "Python": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2014,9 +2014,9 @@
    "JavaScript": 65,
    "Shell": 35
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261225",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
@@ -5747,6 +5747,30 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "abhinavverma0907/linux-jarvis": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 69,
+   "Luau": 31
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

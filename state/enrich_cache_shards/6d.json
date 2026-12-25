@@ -1,10 +1,10 @@
 {
  "aaif-goose/goose": {
-  "commit_7d": 68,
-  "commit_90d": 557,
+  "commit_7d": 8,
+  "commit_90d": 532,
   "rel_ver": "v1.64.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -25,21 +25,21 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "HKUDS/LightRAG": {
-  "commit_7d": 519,
-  "commit_90d": 3519,
+  "commit_7d": 315,
+  "commit_90d": 3567,
   "rel_ver": "v1.5.9rc2",
   "rel_pub": "2026-12-09",
-  "rel_days": 9,
+  "rel_days": 16,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -64,22 +64,22 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "qdrant/qdrant": {
-  "commit_7d": 3,
-  "commit_90d": 663,
-  "rel_ver": "v1.20.4",
-  "rel_pub": "2026-12-15",
-  "rel_days": 3,
-  "rel_n90": 6,
+  "commit_7d": 271,
+  "commit_90d": 934,
+  "rel_ver": "v1.21.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 3,
@@ -98,10 +98,10 @@
    "HTML": 0,
    "C": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -399,12 +399,12 @@
   }
  },
  "Renumics/spotlight": {
-  "commit_7d": 1,
-  "commit_90d": 113,
-  "rel_ver": "v1.8.2",
-  "rel_pub": "2026-08-03",
-  "rel_days": 137,
-  "rel_n90": 0,
+  "commit_7d": 30,
+  "commit_90d": 143,
+  "rel_ver": "v1.8.3",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -419,10 +419,10 @@
    "Makefile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6106,13 +6106,16 @@
    "Ruby": 20,
    "PHP": 14
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "marina-kaya2000/litserve": {
   "rel_ver": null,
@@ -6128,13 +6131,16 @@
    "Python": 13,
    "Ruby": 13
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "mustafaromanov847/groq-sdk": {
   "rel_ver": null,
@@ -6150,12 +6156,79 @@
    "Ruby": 16,
    "TypeScript": 13
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
+ },
+ "hoangquan-ai/Efficient-Neural-Architecture-Search": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 80,
+   "Python": 20
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "a907261404-cpu/judian-kefu": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {},
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "PengheLiu/DshContextFlow": {
+  "rel_ver": "v0.6.19",
+  "rel_pub": "2026-12-16",
+  "rel_days": 9,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 36,
+   "HTML": 30,
+   "JavaScript": 27,
+   "CSS": 7,
+   "Python": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

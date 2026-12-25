@@ -4739,11 +4739,11 @@
   }
  },
  "sugarforever/chat-ollama": {
-  "commit_90d": 102,
-  "commit_7d": 0,
+  "commit_90d": 106,
+  "commit_7d": 4,
   "rel_ver": "agent-v0.4.0",
   "rel_pub": "2026-09-09",
-  "rel_days": 96,
+  "rel_days": 107,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -4759,10 +4759,10 @@
    "JavaScript": 2,
    "SCSS": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261116",
    "lang": "20261116"
@@ -5577,5 +5577,14 @@
    "contrib": "20261224",
    "lang": "20261224"
   }
+ },
+ "lorenzomp7/OpenVitals.io": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": null
  }
 }

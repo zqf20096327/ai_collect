@@ -1,11 +1,11 @@
 {
  "vllm-project/vllm": {
-  "commit_7d": 580,
-  "commit_90d": 6357,
+  "commit_7d": 485,
+  "commit_90d": 6468,
   "rel_ver": "v0.35.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 10,
-  "rel_n90": 6,
+  "rel_days": 17,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 30,
@@ -29,21 +29,21 @@
    "C++": 3,
    "Shell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "meilisearch/meilisearch": {
-  "commit_7d": 29,
-  "commit_90d": 427,
+  "commit_7d": 2,
+  "commit_90d": 418,
   "rel_ver": "v1.60.2",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -57,21 +57,21 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "electerm/electerm": {
-  "commit_7d": 66,
-  "commit_90d": 506,
-  "rel_ver": "v6.6.6",
-  "rel_pub": "2026-12-16",
-  "rel_days": 2,
+  "commit_7d": 79,
+  "commit_90d": 554,
+  "rel_ver": "v6.8.6",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -95,21 +95,21 @@
    "Shell": 2,
    "Pug": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "thesysdev/openui": {
-  "commit_7d": 31,
-  "commit_90d": 405,
-  "rel_ver": "@openuidev/server@0.9.3",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 36,
+  "commit_90d": 412,
+  "rel_ver": "@openuidev/vue-lang@1.3.2",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -125,22 +125,22 @@
    "CSS": 0,
    "Vue": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "mlpack/mlpack": {
-  "commit_7d": 3,
-  "commit_90d": 26,
-  "rel_ver": "4.8.0",
-  "rel_pub": "2026-06-09",
-  "rel_days": 192,
-  "rel_n90": 0,
+  "commit_7d": 8,
+  "commit_90d": 34,
+  "rel_ver": "4.9.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -155,10 +155,10 @@
    "Python": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1343,8 +1343,8 @@
   }
  },
  "haoyiyin/basjoo": {
-  "commit_7d": 0,
-  "commit_90d": 65,
+  "commit_7d": 2,
+  "commit_90d": 67,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1359,10 +1359,10 @@
    "Shell": 1,
    "CSS": 1
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4974,7 +4974,7 @@
  },
  "Jwuthri/Tracely-ai": {
   "commit_90d": 46,
-  "commit_7d": 7,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4989,10 +4989,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261205",
    "contrib": "20261105",
    "lang": "20261105"

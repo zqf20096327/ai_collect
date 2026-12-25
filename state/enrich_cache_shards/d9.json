@@ -1,12 +1,12 @@
 {
  "openai/codex": {
-  "commit_7d": 408,
-  "commit_90d": 4468,
-  "rel_ver": "rust-v0.179.0",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 262,
+  "commit_90d": 4276,
+  "rel_ver": "rust-v0.181.0-alpha.21",
+  "rel_pub": "2026-12-25",
+  "rel_days": 0,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 1,
   "sec_worst": "high",
@@ -22,10 +22,10 @@
    "TypeScript": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -59,10 +59,10 @@
  },
  "Forget-C/Jellyfish": {
   "commit_90d": 2362,
-  "commit_7d": 3,
+  "commit_7d": 0,
   "rel_ver": "v1.1.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 8,
+  "rel_days": 16,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -78,10 +78,10 @@
    "PLpgSQL": 1,
    "HTML": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5144,12 +5144,12 @@
   }
  },
  "yuzeguitarist/Deck": {
-  "commit_90d": 370,
-  "commit_7d": 43,
-  "rel_ver": "v1.4.8",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "commit_90d": 462,
+  "commit_7d": 92,
+  "rel_ver": "v1.4.9",
+  "rel_pub": "2026-12-22",
+  "rel_days": 3,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5164,10 +5164,10 @@
    "Python": 4,
    "TLA": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261211",
    "contrib": "20261211",
    "lang": "20261211"
@@ -5513,13 +5513,16 @@
    "Shell": 19,
    "TypeScript": 13
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "Cli-red/autogen": {
   "rel_ver": null,
@@ -5535,13 +5538,16 @@
    "Lua": 18,
    "Python": 9
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  },
  "Ilhamyildiz62/make-mcp": {
   "rel_ver": null,
@@ -5557,13 +5563,16 @@
    "Lua": 12,
    "Python": 10
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 8,
+  "commit_7d": 8
  },
  "fjdaj0419/snaptranslate-releases": {
   "rel_ver": "v1.0.1",
@@ -5584,6 +5593,32 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "hawerjamon/gpt-pojia": {
+  "commit_90d": 13,
+  "commit_7d": 13,
+  "rel_ver": "v4.2.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "commit": "20261225",
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

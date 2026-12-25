@@ -1,10 +1,10 @@
 {
  "firecrawl/firecrawl": {
-  "commit_7d": 43,
-  "commit_90d": 824,
+  "commit_7d": 13,
+  "commit_90d": 779,
   "rel_ver": "v2.11.0",
   "rel_pub": "2026-06-19",
-  "rel_days": 182,
+  "rel_days": 189,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -25,21 +25,21 @@
    "Java": 3,
    "PHP": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "shadcn-ui/ui": {
-  "commit_7d": 22,
+  "commit_7d": 3,
   "commit_90d": 278,
   "rel_ver": "shadcn@4.24.1",
   "rel_pub": "2026-12-04",
-  "rel_days": 14,
+  "rel_days": 21,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -55,18 +55,18 @@
    "JavaScript": 0,
    "Astro": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "github/awesome-copilot": {
-  "commit_7d": 173,
-  "commit_90d": 1574,
+  "commit_7d": 148,
+  "commit_90d": 1692,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -81,21 +81,21 @@
    "CSS": 6,
    "HTML": 4
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "assafelovic/gpt-researcher": {
-  "commit_7d": 98,
-  "commit_90d": 497,
+  "commit_7d": 20,
+  "commit_90d": 513,
   "rel_ver": "v3.8.1",
   "rel_pub": "2026-12-16",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -111,10 +111,10 @@
    "CSS": 4,
    "HCL": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -160,10 +160,10 @@
   }
  },
  "langchain-ai/open-swe": {
-  "commit_7d": 221,
-  "commit_90d": 3061,
-  "rel_ver": "desktop-v0.3.28-nightly.20261218002150",
-  "rel_pub": "2026-12-18",
+  "commit_7d": 151,
+  "commit_90d": 3041,
+  "rel_ver": "desktop-v0.3.30-nightly.20261225021206",
+  "rel_pub": "2026-12-25",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
@@ -182,21 +182,21 @@
    "Jinja": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "catboost/catboost": {
-  "commit_7d": 29,
-  "commit_90d": 266,
+  "commit_7d": 23,
+  "commit_90d": 263,
   "rel_ver": "node-package-v1.27.0",
   "rel_pub": "2026-02-21",
-  "rel_days": 300,
+  "rel_days": 307,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -212,21 +212,21 @@
    "CMake": 3,
    "Scala": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "smol-machines/smolvm": {
-  "commit_90d": 1217,
-  "commit_7d": 40,
-  "rel_ver": "v1.41.4",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_90d": 1230,
+  "commit_7d": 86,
+  "rel_ver": "v1.45.6",
+  "rel_pub": "2026-12-25",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -251,10 +251,10 @@
    "C": 0,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5380,8 +5380,8 @@
   "commit_7d": 17
  },
  "jindongwang/transferlearning": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 6,
+  "commit_7d": 3,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5396,10 +5396,10 @@
    "Shell": 3,
    "Makefile": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261215",
    "lang": "20261215"
@@ -5745,6 +5745,27 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "mikamikasuki/StreamingRUA": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "PowerShell": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

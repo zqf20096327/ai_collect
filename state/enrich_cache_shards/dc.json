@@ -1,10 +1,10 @@
 {
  "rtk-ai/rtk": {
-  "commit_7d": 33,
-  "commit_90d": 1054,
+  "commit_7d": 0,
+  "commit_90d": 999,
   "rel_ver": "dev-1.4.1-rc.736",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -24,10 +24,10 @@
    "Python": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -90,10 +90,10 @@
   }
  },
  "MervinPraison/PraisonAI": {
-  "commit_7d": 411,
-  "commit_90d": 3355,
-  "rel_ver": "v4.9.7",
-  "rel_pub": "2026-12-18",
+  "commit_7d": 404,
+  "commit_90d": 3646,
+  "rel_ver": "v4.10.0",
+  "rel_pub": "2026-12-25",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -119,10 +119,10 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -472,12 +472,12 @@
   }
  },
  "keras-team/keras-hub": {
-  "commit_7d": 14,
-  "commit_90d": 136,
+  "commit_7d": 5,
+  "commit_90d": 131,
   "rel_ver": "v0.34.1",
   "rel_pub": "2026-12-11",
-  "rel_days": 3,
-  "rel_n90": 7,
+  "rel_days": 14,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -490,10 +490,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261214",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6147,12 +6147,15 @@
    "Shell": 13,
    "Lua": 10
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261225"
+  },
+  "commit_90d": 9,
+  "commit_7d": 9
  }
 }

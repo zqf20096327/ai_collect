@@ -1,12 +1,12 @@
 {
  "onyx-dot-app/onyx": {
-  "commit_7d": 277,
-  "commit_90d": 2865,
-  "rel_ver": "v6.0.0-beta.2",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 293,
+  "commit_90d": 3053,
+  "rel_ver": "v6.0.1",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 5,
   "sec_worst": "critical",
@@ -26,21 +26,21 @@
    "HCL": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "tbphp/gpt-load": {
-  "commit_7d": 10,
-  "commit_90d": 221,
-  "rel_ver": "v2.0.0-rc.71",
-  "rel_pub": "2026-12-12",
-  "rel_days": 6,
+  "commit_7d": 7,
+  "commit_90d": 179,
+  "rel_ver": "v2.0.0-rc.72",
+  "rel_pub": "2026-12-21",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -63,10 +63,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -474,9 +474,9 @@
   }
  },
  "Johnson-Durui/Companion-Space": {
-  "commit_7d": 31,
-  "commit_90d": 202,
-  "rel_ver": "v1.0.0",
+  "commit_7d": 123,
+  "commit_90d": 324,
+  "rel_ver": "v2.0.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -490,17 +490,17 @@
    "JavaScript": 5,
    "PowerShell": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261210",
    "contrib": "20261018",
    "lang": "20261018"
   },
-  "rel_pub": "2026-11-25",
-  "rel_days": 23,
-  "rel_n90": 3,
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 4,
   "rel_pre": false
  },
  "FlorianMarquardt/machine-learning-for-physicists": {
@@ -5307,6 +5307,51 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "vavo/comfyui-codex": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "khalid-src/corv-client": {
+  "rel_ver": "v1.1.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 99,
+   "PowerShell": 1,
+   "Shell": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

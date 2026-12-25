@@ -1,7 +1,7 @@
 {
  "The-Art-of-Hacking/h4cker": {
-  "commit_7d": 6,
-  "commit_90d": 37,
+  "commit_7d": 15,
+  "commit_90d": 38,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,18 +16,18 @@
    "Java": 2,
    "C": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261119",
-   "release": "20261119",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "dzhng/deep-research": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -40,10 +40,10 @@
    "JavaScript": 2,
    "Dockerfile": 1
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -132,10 +132,10 @@
   }
  },
  "melgarafael/DeskcommCRM": {
-  "commit_7d": 1394,
-  "commit_90d": 18845,
-  "rel_ver": "v1.154.0",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 1507,
+  "commit_90d": 18850,
+  "rel_ver": "v1.177.0",
+  "rel_pub": "2026-12-24",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -156,10 +156,10 @@
    "JavaScript": 1,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

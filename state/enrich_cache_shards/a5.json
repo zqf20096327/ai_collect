@@ -1,10 +1,10 @@
 {
  "morluto/rea": {
-  "commit_7d": 1654,
-  "commit_90d": 14854,
+  "commit_7d": 2908,
+  "commit_90d": 17762,
   "rel_ver": "rea-agents-7.2.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Python": 2,
    "Java": 1
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4957,8 +4957,8 @@
   }
  },
  "noahgift/aws-ml-guide": {
-  "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_90d": 3,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4973,10 +4973,10 @@
    "JavaScript": 0,
    "TeX": 0
   },
-  "enriched_at": "20261124",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261124",
-   "release": "20261124",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124"

@@ -1,6 +1,6 @@
 {
  "f/prompts.chat": {
-  "commit_7d": 4,
+  "commit_7d": 0,
   "commit_90d": 3211,
   "rel_ver": null,
   "rel_none": true,
@@ -16,21 +16,21 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "ggml-org/llama.cpp": {
-  "commit_7d": 262,
-  "commit_90d": 2402,
-  "rel_ver": "b13435",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
+  "commit_7d": 259,
+  "commit_90d": 2516,
+  "rel_ver": "b13708",
+  "rel_pub": "2026-12-25",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -55,10 +55,10 @@
    "Cuda": 5,
    "TypeScript": 4
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5263,6 +5263,47 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "lululu811/perspective-skills": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 74,
+   "JavaScript": 14,
+   "HTML": 11,
+   "Shell": 1
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
+  }
+ },
+ "ferronatin/openbear": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

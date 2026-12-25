@@ -478,12 +478,12 @@
   }
  },
  "deepsense-ai/ragbits": {
-  "commit_90d": 0,
-  "commit_7d": 0,
-  "rel_ver": "v2.0.0rc1",
-  "rel_pub": "2026-12-17",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "commit_90d": 7,
+  "commit_7d": 7,
+  "rel_ver": "v2.0.0rc2",
+  "rel_pub": "2026-12-20",
+  "rel_days": 5,
+  "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -498,10 +498,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1802,11 +1802,11 @@
   }
  },
  "MikkoParkkola/mcp-gateway": {
-  "rel_ver": "v4.0.0-beta.3",
-  "rel_pub": "2026-10-06",
-  "rel_days": 13,
-  "rel_n90": 6,
-  "rel_pre": true,
+  "rel_ver": "v3.5.5",
+  "rel_pub": "2026-12-24",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 2,
   "sec_worst": "high",
@@ -1823,13 +1823,16 @@
    "HTML": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261225",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261225"
+  },
+  "commit_90d": 126,
+  "commit_7d": 2
  },
  "trefeon/pi-freeflow": {
   "rel_ver": "v1.50.0",
@@ -1847,16 +1850,16 @@
    "TypeScript": 98,
    "JavaScript": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261125"
+   "commit": "20261225"
   },
-  "commit_90d": 391,
-  "commit_7d": 10
+  "commit_90d": 277,
+  "commit_7d": 7
  },
  "tzolov/spring-ai-cli-chatbot": {
   "rel_ver": null,

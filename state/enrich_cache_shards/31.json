@@ -1,10 +1,10 @@
 {
  "keras-team/keras": {
-  "commit_7d": 31,
-  "commit_90d": 451,
+  "commit_7d": 25,
+  "commit_90d": 457,
   "rel_ver": "v3.16.0",
   "rel_pub": "2026-12-03",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -26,18 +26,18 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "hesreallyhim/awesome-claude-code": {
-  "commit_7d": 60,
-  "commit_90d": 840,
+  "commit_7d": 63,
+  "commit_90d": 847,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -49,10 +49,10 @@
    "Python": 95,
    "Makefile": 5
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -111,11 +111,11 @@
   }
  },
  "undertheseanlp/underthesea": {
-  "commit_90d": 5,
-  "commit_7d": 1,
+  "commit_90d": 21,
+  "commit_7d": 16,
   "rel_ver": "underthesea-v9.5.0",
   "rel_pub": "2026-05-17",
-  "rel_days": 195,
+  "rel_days": 222,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -131,10 +131,10 @@
    "Rust": 10,
    "CSS": 6
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5254,6 +5254,25 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "AEON-7/AEON4-35B-A3B-LIBERATED": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Shell": 100
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }

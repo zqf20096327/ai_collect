@@ -30,12 +30,12 @@
   }
  },
  "pytorch/executorch": {
-  "commit_7d": 261,
-  "commit_90d": 2226,
+  "commit_7d": 122,
+  "commit_90d": 2244,
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-11-12",
-  "rel_days": 36,
-  "rel_n90": 2,
+  "rel_days": 43,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -50,10 +50,10 @@
    "C": 2,
    "Objective-C++": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261225",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261225",
+   "release": "20261225",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5818,6 +5818,33 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "deepvariance/touchdown": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 94,
+   "Python": 4,
+   "JavaScript": 1,
+   "Shell": 1,
+   "Ruby": 0
+  },
+  "enriched_at": "20261225",
+  "dim_ts": {
+   "release": "20261225",
+   "security": "20261225",
+   "contrib": "20261225",
+   "lang": "20261225"
   }
  }
 }
