@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://yyexee.github.io/dsh-go/"><img src="docs/assets/banner.svg" alt="dsh-Go" width="100%"></a>
+  <a href="https://yyexee.github.io/dsh-go/"><img src="https://github.com/yyexee/dsh-go/raw/main/docs/assets/banner.svg" alt="dsh-Go" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://yyexee.github.io/dsh-go/"><b>⬆ Essential Tutorial Docs</b></a></p>

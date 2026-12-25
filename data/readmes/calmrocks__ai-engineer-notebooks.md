@@ -26,11 +26,12 @@ evals, agents, adaptation, serving) using raw APIs, not frameworks.
   can't host, LoRA fine-tuning (06) and self-hosted serving (09), are
   concept-first with optional, fenced Colab-GPU appendices that were **verified on
   a real Colab T4**.
-- **Real case studies, not toy demos.** Four end-to-end
+- **Real case studies, not toy demos.** Five end-to-end
   [case studies](12-case-studies-and-capstone/) show the skills combined under
   real constraints: a support assistant *debugged in production*, a
-  pipeline-vs-agent cost showdown, a red-team robustness benchmark, and a
-  deepfake-compliance test system comparing a detector, a VLM, and a hybrid.
+  pipeline-vs-agent cost showdown, a red-team robustness benchmark, a
+  deepfake-compliance test system comparing a detector, a VLM, and a hybrid, and
+  a returns agent that issues refunds under a policy, with human approval.
 - **OpenAI-compatible throughout**, so every pattern transfers directly to OpenAI
   and (with small changes) Anthropic. Swap the base URL and the skills carry over.
 
@@ -88,6 +89,7 @@ dependencies, reads API keys from Colab secrets) and ends with exercises.
 | [Golden sets](04-evals/01-golden-sets.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/01-golden-sets.ipynb) | Building a golden set for the RAG system from section 03 |
 | [LLM as judge](04-evals/02-llm-as-judge.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/02-llm-as-judge.ipynb) | Judge prompts, agreement with humans, and the judge's own failure modes |
 | [Regression evals](04-evals/03-regression-evals.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/03-regression-evals.ipynb) | Evals as CI: catching quality regressions when you change a prompt or model |
+| [Can you trust the number?](04-evals/04-can-you-trust-the-number.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/04-can-you-trust-the-number.ipynb) | How much an eval score can tell you: ranges for small sets, comparing two versions by their flips, checking whether "confidence: 0.9" means anything, and spotting a stale test set. No API key needed |
 
 ### 05 — Agents
 
@@ -99,6 +101,7 @@ dependencies, reads API keys from Colab secrets) and ends with exercises.
 | [MCP & the tool ecosystem](05-agents/04-mcp-and-the-tool-ecosystem.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/05-agents/04-mcp-and-the-tool-ecosystem.ipynb) | Concept: what the Model Context Protocol standardizes, how it maps to the raw tool loop, and when to reach for it |
 | [Skills & progressive disclosure](05-agents/05-skills-and-progressive-disclosure.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/05-agents/05-skills-and-progressive-disclosure.ipynb) | Concept: packaging reusable know-how an agent loads on demand. The `SKILL.md` pattern, the context-budget payoff, and Tools/MCP/Skills as one story |
 | [Harness engineering](05-agents/06-harness-engineering.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/05-agents/06-harness-engineering.ipynb) | Synthesis: the scaffold *around* the call: context assembly & compaction, tool-result shaping, and verification loops. Names the discipline the section has been teaching piece by piece |
+| [Debug lab](05-agents/07-debug-lab/) (plain Python, no API key) | Fix an agent you didn't write: six bug reports with failing tests (swapped results, races, double orders, lost context), then a feature to add. Practice for the "work in existing code" round |
 
 ### 06 — Adapting the model
 
@@ -138,12 +141,14 @@ appendix, the same pattern as the section-06 LoRA appendix.
 | Notebook | What you'll learn |
 |---|---|
 | [Designing an inference service](10-ml-system-design/01-designing-an-inference-service.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/10-ml-system-design/01-designing-an-inference-service.ipynb) | Concept: the ML system design interview, worked end to end: QPS/VRAM/latency/cost estimation, replica scaling, queueing, caching, and the SLA trade-offs, on a realistic LLM-serving prompt |
+| [Designing an agent for a business](10-ml-system-design/02-designing-an-agent.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/10-ml-system-design/02-designing-an-agent.ipynb) | Concept: the "design an agent for this company" round, worked end to end: scoping, a version 1 with depth, sorting actions by risk, permissions, rollout, and the follow-ups |
 
 ### 11 — Customer craft (the FDE differentiator)
 
 | Notebook | What you'll learn |
 |---|---|
 | [Scoping & discovery](11-customer-craft/01-scoping-and-discovery.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/11-customer-craft/01-scoping-and-discovery.ipynb) | Turn a vague customer ask into a scoped, evaluable system: discovery questions, a one-page scoping doc, the demo discipline: the customer-scenario interview round most engineers can't evidence |
+| [Customer role-plays & stories](11-customer-craft/02-role-plays-and-stories.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/11-customer-craft/02-role-plays-and-stories.ipynb) | Practice with a simulated customer who holds facts back ("20% of the answers are wrong"; a CEO who wants a proposal), then prepare the three customer stories interviewers ask for |
 
 ### 12 — Case Studies & Capstone
 
@@ -157,6 +162,7 @@ deployed repo you build yourself. ([Section overview](12-case-studies-and-capsto
 | [Case study B — Contract extraction: pipeline vs agent](12-case-studies-and-capstone/02-contract-extraction-pipeline-vs-agent.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/02-contract-extraction-pipeline-vs-agent.ipynb) | The judgment call interviewers love: build the *same* extraction task as both an agent and a pipeline, then prove with accuracy + token cost that the pipeline wins when the steps are known |
 | [Case study C — Red-team robustness benchmark](12-case-studies-and-capstone/03-red-team-robustness-benchmark.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/03-red-team-robustness-benchmark.ipynb) | A different *kind* of system, a harness that evaluates a model instead of serving one: an attacker→target→judge (PAIR) loop that measures attack success rate, composing the agent loop, LLM-judge, security, and evals |
 | [Case study D — Deepfake detection for EU AI Act Art. 50(4)](12-case-studies-and-capstone/04-deepfake-detection/01-walkthrough.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/04-deepfake-detection/01-walkthrough.ipynb) | Compares three designs for flagging *undisclosed* deepfakes: an off-the-shelf detector (SwinV2 and CLIP trained on recent generators vs the classic 2020 CNNDetection ResNet-50), a VLM end to end, and a hybrid that adds a provenance check, on hand-picked cases and then on any image URL you give it. Shows why "is it AI-generated" and "does it break Art. 50(4)" need different tools |
+| [Case study E — A returns agent that moves real money](12-case-studies-and-capstone/05-returns-agent.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/12-case-studies-and-capstone/05-returns-agent.ipynb) | An agent that issues refunds, with everything that protects money kept in code: ownership checks, a policy function, retries that can't pay twice, and approvals that pause a run and resume it later. Graded on what changed in the shop, not on what the model said |
 
 **Capstone:** [the brief](12-case-studies-and-capstone/CAPSTONE.md) for the deployed
 project that goes on your resume, a real repo with a serving component and an

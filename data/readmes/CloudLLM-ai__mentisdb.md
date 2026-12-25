@@ -114,7 +114,7 @@ chmod +x mentisdb && ./mentisdb --help
 
 Release images are published to GitHub Container Registry for `linux/amd64` and
 `linux/arm64` (first published with 0.10.10.55). Tags: the release tag (for example
-`0.13.0.61`), the crate version (`0.13.0`, moves with each release of that version)
+`0.13.1.62`), the crate version (`0.13.1`, moves with each release of that version)
 and `latest`. This is also the way to get full features, including local embeddings,
 on Linux distros older than glibc 2.39 (see [Prebuilt binaries](#prebuilt-binaries)).
 
@@ -175,8 +175,9 @@ published ports to work), and a fresh daemon has no authentication. Therefore:
   or VPN in front. Never publish `9471`/`9472` to the open internet as-is.
 - For any access beyond the host, set `MENTISDB_BEARER_TOKEN_ACCESS=true` and create
   tokens: `docker exec mentisdb mentisdb bearertoken create --global admin`.
-- Set `MENTISDB_DASHBOARD_PIN` in the container's environment (the Settings screen cannot set
-  the first one through a published port), and list the hostnames you reach the dashboard by in
+- Set `MENTISDB_DASHBOARD_PIN` in the container's environment (the Settings screen refuses the
+  first one through a published port in the usual setups, but some configurations can look
+  local, so set it before publishing), and list the hostnames you reach the dashboard by in
   `MENTISDB_DASHBOARD_ALLOWED_HOSTS` (the dashboard rejects unknown `Host` headers, and
   browsers calling REST or MCP must name an allowed host too; see
   [Host allowlist](#host-allowlist)).
@@ -1868,5 +1869,4 @@ Dashboard capabilities:
   Select a thought to light up what it links back to and read it; filter, search, or space the blocks by time. *Above* (`V`)
   looks straight down, and dragging moves around like a map. Up to
   50,000 thoughts load at once, longer chains by range. Needs WebGL 2; everything is embedded in the binary
-- ranked result inspection in the thought modal, including score breakdowns, matched terms, graph distance, relation kinds, and bundle support preview
-- per-chain vector sidecar inspection p
+- ranked result inspection in the thought modal, including score breakdowns, matched terms, graph dist

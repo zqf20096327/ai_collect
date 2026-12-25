@@ -14,10 +14,11 @@ Selamat datang di **Akal Starter**, panduan dan paket siap pakai untuk menjalank
 | **Akal-Nano-270M** | ~240 MB | Min. 1 GB RAM kosong | HP Android/iPhone atau laptop lawas (RAM 2–4 GB) |
 | **Akal-Embed-Indo** | ~119 MB | ~300 MB RAM | Pencarian & tanya-jawab dokumen lokal (`.txt`, `.pdf`) bersama Akal-1B |
 | **Akal-Islamic-1B** | ~768 MB | Min. 2 GB RAM kosong | Asisten tanya-jawab dasar keislaman & istilah fikih |
+| **Akal-MCU (IoT & C99)** | **9,3 KB – 481 KB** | **1,3 KB – 132 KB SRAM** | Mikrokontroler offline (**Wemos D1 Mini/ESP8266, ESP32, RP2040, STM32**) |
 
 ---
 
-## 3 Cara Mudah Menjalankan Model Akal
+## 4 Cara Mudah Menjalankan Model Akal
 
 Pilih cara yang paling nyaman untuk Anda:
 
@@ -74,12 +75,28 @@ Setelah selesai mengunduh model otomatis (~887 MB total untuk `Akal-1B` + `Akal-
 
 ---
 
+### Cara 4: Jalankan Akal-MCU di IoT & Mikrokontroler (< 1 MB, Pure C99)
+Ingin memasang AI Bahasa Indonesia 100% offline di papan mikrokontroler seperti **Wemos D1 Mini (ESP8266)**, **ESP32**, **RP2040**, atau **STM32**?
+
+- **Wemos D1 Mini (ESP8266)**: Buka langsung `mcu/wemos_d1_mini_demo/wemos_d1_mini_demo.ino` di Arduino IDE (sudah teruji langsung di hardware fisik: **21/21 = 100%**, **18,12 ms @ 160 MHz**, lengkap dengan **WiFi Web UI Offline** & mode `LAMPU_KEDIP`).
+- **ESP32 / ESP32-S3**: Buka `mcu/esp32_relay_demo/esp32_relay_demo.ino`.
+- **General C99 (STM32, RP2040, Linux/macOS)**:
+  ```bash
+  cd akal-starter/mcu/c99_portable_example
+  bash run_c99_demo.sh
+  ```
+
+📖 **Panduan Lengkap Flash & Kode C99**: Baca [Panduan Implementasi Akal-MCU di IoT & Mikrokontroler](guides/PANDUAN_MCU_IOT.md).
+
+---
+
 ## Tautan Repositori Model (Hugging Face)
 - Organisasi Utama: [huggingface.co/akal-lm](https://huggingface.co/akal-lm)
 - Akal-1B GGUF: [akal-lm/Akal-1B-GGUF](https://huggingface.co/akal-lm/Akal-1B-GGUF)
 - Akal-Nano-270M GGUF: [akal-lm/Akal-Nano-270M-GGUF](https://huggingface.co/akal-lm/Akal-Nano-270M-GGUF)
 - Akal-Embed GGUF: [akal-lm/Akal-Embed-GGUF](https://huggingface.co/akal-lm/Akal-Embed-GGUF)
 - Akal-Islamic-1B: [akal-lm/Akal-Islamic-1B](https://huggingface.co/akal-lm/Akal-Islamic-1B)
+- Akal-MCU (IoT & C99): [akal-lm/Akal-MCU](https://huggingface.co/akal-lm/Akal-MCU)
 
 ---
 

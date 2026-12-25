@@ -34,7 +34,7 @@
 <p align="center">
   <b>Overview:</b> <a href="#what-is-this">What is this?</a> · <a href="#features">Features</a><br>
   <b>Install:</b> <a href="#quick-start">Quick Start</a> · <a href="#installation">Installation</a> · <a href="#upgrade">Upgrade</a> · <a href="#first-time-admin-portal-access">First-time admin access</a><br>
-  <b>Configure:</b> <a href="#configuration-reference">Reference</a> · <a href="#oauth-21-authorization-server">OAuth 2.1</a> · <a href="#calls-under-the-callers-own-zabbix-user-optional">Per-user Zabbix token</a> · <a href="#changing-the-configuration-without-a-restart">Reload without restart</a> · <a href="#public-url-and-reverse-proxy-deployments">Public URL</a> · <a href="#tls--https">TLS / HTTPS</a> · <a href="#token-budget">Token Budget</a><br>
+  <b>Configure:</b> <a href="#configuration-reference">Reference</a> · <a href="#limits">Limits</a> · <a href="#oauth-21-authorization-server">OAuth 2.1</a> · <a href="#calls-under-the-callers-own-zabbix-user-optional">Per-user Zabbix token</a> · <a href="#changing-the-configuration-without-a-restart">Reload without restart</a> · <a href="#public-url-and-reverse-proxy-deployments">Public URL</a> · <a href="#tls--https">TLS / HTTPS</a> · <a href="#token-budget">Token Budget</a><br>
   <b>Use:</b> <a href="#client-mcp-wizard-beta">Client Wizard</a> · <a href="#connecting-ai-clients">AI Clients</a> · <a href="#example-prompts">Prompts</a> · <a href="#available-tools">Tools</a> · <a href="#common-parameters-get-methods">Parameters</a> · <a href="#read-it-change-one-thing-write-it-back">Round trip</a> · <a href="#time-zones">Time zones</a> · <a href="#pdf-reports-beta">PDF Reports</a><br>
   <b>Operate:</b> <a href="#health-check">Health check</a> · <a href="#usage-statistics">Usage statistics</a> · <a href="#metrics-and-opentelemetry">Metrics</a> · <a href="#audit-log">Audit log</a> · <a href="#installer-cli">Installer CLI</a> · <a href="#update-notifications">Update notifications</a> · <a href="#zabbix-compatibility">Compatibility</a> · <a href="#the-mcp-server-shipped-with-zabbix-80">Zabbix 8.0 MCP server</a> · <a href="#development">Development</a> · <a href="#related-projects">Related Projects</a> · <a href="#license">License</a>
 </p>
@@ -122,7 +122,7 @@ For developers running the server locally on their own machine, an alternative i
 ./deploy/install-user.sh uninstall
 ```
 
-It detects Python 3.10+, creates a virtualenv inside the repo, copies `config.example.toml` to `config.toml` (with `log_file` rewritten to a user-writable path), and registers a background service:
+It detects Python 3.10+, creates a virtualenv inside the repo, copies `config.example.toml` to `config.toml` (with `log_file` rewritten to a user-writable path), and registers a background service. A `config.toml` it creates gets one MCP token (`[tokens.local]`, stored as a hash) and the token is printed once at the end of the installation: the server listens on `127.0.0.1`, which every account of the machine can reach, so MCP clients send it as `Authorization: Bearer <token>`. An existing `config.toml` is left as it is. The service:
 
 - **macOS** - LaunchAgent at `~/Library/LaunchAgents/com.initmax.zabbix-mcp-server.plist` (auto-restart via `KeepAlive`)
 - **Linux** - systemd `--user` unit at `~/.config/systemd/user/zabbix-mcp-server.service` with `loginctl enable-linger` so the service survives logout
@@ -350,7 +350,7 @@ Each token can have independent scopes, IP restrictions, server binding, expiry,
 auth_token = "your-secret-token-here"
 ```
 
-> Legacy `auth_token` is automatically migrated to `[tokens.legacy]` on first v1.16 start.
+> Legacy `auth_token` is automatically migrated to `[tokens.legacy]` on first v1.16 start. A token migrated by v1.51.1 or later follows the line: a new `auth_token` value replaces the old one at the next restart, unless that token was regenerated in the portal since. A token migrated by an earlier version keeps its value, and the start says in the log that the line is not what is accepted. Removing the `auth_token` line does not end the token: delete or revoke it on the MCP Tokens page, or remove the `[tokens.legacy]` table.
 
 When no tokens are configured, the server accepts unauthenticated connections. This is safe when bound to `127.0.0.1` (default) but **must be configured** when exposed to the network (`0.0.0.0`).
 
@@ -674,7 +674,7 @@ The server is in the official [MCP Registry](https://registry.modelcontextprotoc
 ```bash
 MCP_HOST=127.0.0.1   # interface to bind on the Docker host (default: 127.0.0.1)
 MCP_PORT=8080        # port used inside the container and exposed on the host (default: 8080)
-MCP_AUTH_TOKEN=...   # bearer token for MCP server authentication (optional)
+MCP_AUTH_TOKEN=...   # bearer token for MCP server authentication (optional; must not be empty once config.toml refers to it)
 ```
 
 `MCP_PORT` controls both the container-internal port and the host-side binding — no need to edit `docker-compose.yml`. The `port` setting in `config.toml` is ignored when running via Docker (overridden by `MCP_PORT`).
@@ -1045,7 +1045,7 @@ Server-side limits on the in-memory task store:
 
 - **Default TTL** when the client omits `ttl`: 1 hour
 - **TTL ceiling** (max client-supplied): 24 hours
-- **Soft cap** of 100 live tasks per server instance - past this, `create_task` returns a clear retryable error
+- **Soft cap** of 100 live tasks per server instance, 50 of one caller - past this, `create_task` returns a clear retryable error (`tasks_total` and `tasks_per_caller` under [Limits](#limits))
 - **Periodic cleanup** sweeps expired tasks every 5 minutes (no background memory growth during quiet periods)
 
 Ordinary clients (LLM clients, Inspector, anything that does not pass `task` on the call) keep getting the synchronous response unchanged - no behaviour change for them.
@@ -1166,7 +1166,7 @@ and the picture never enters the conversation. When the store was full and an ol
 - **Off by default.** With links on, the server writes files to its data directory (`state/charts/`) and serves them on the MCP port.
 - **The link needs no token.** A picture embedded in a chat is fetched by a browser that has none. The 192 random bits in the link are the only credential (a capability URL, as for report downloads): whoever has the link sees the chart until it expires or is deleted. It is served as `image/png` only, never cached, with no referrer.
 - **A link needs an address somebody vouched for**: `[server].public_url`, or `X-Forwarded-Host` / `-Proto` from a proxy in `trusted_proxies`, exactly as for report downloads. Without one, a call that asks for a link is refused with the reason; a `default_output = "url"` falls back to the picture. The same holds when the chart cannot be stored (the store is full of kept charts, the data directory cannot be written): a call that asked for a link gets the reason, a call that left `output` out gets the picture with the reason in `note`. Behind a proxy that forwards individual paths, forward `/charts/` too.
-- **Lifetime and room.** A chart lives for `link_ttl`; with `0` it is kept until an administrator deletes it. At `max_charts` a chart that expires is dropped for a new one, the oldest of the caller that holds the most. Where several MCP tokens or OAuth clients store charts, one of them holds at most half of `max_charts`; past that its own oldest chart makes room, so a busy client cannot take the links of the others. A caller that is alone in the store has all of it. Kept charts are never dropped automatically: a store full of them refuses a new link and says so.
+- **Lifetime and room.** A chart lives for `link_ttl`; with `0` it is kept until an administrator deletes it. At `max_charts` a chart that expires is dropped for a new one, the oldest of the caller that holds the most. Where several MCP tokens or OAuth users store charts (every OAuth client of one portal user counts to that user), one of them holds at most half of `max_charts`; past that its own oldest chart makes room, so a busy client cannot take the links of the others. A caller that is alone in the store has all of it. Kept charts are never dropped automatically: a store full of them refuses a new link and says so.
 - **The Charts page of the portal** (administrators only) lists every stored chart with a preview, who rendered it (MCP token or OAuth client), from which Zabbix server, when it expires and its link, and lets an administrator keep a chart, let it expire or delete it. Switching `links` off makes every link answer 404 at once; the files stay until they expire or are deleted.
 - **Only what Zabbix returned as a PNG is stored**, and storing a chart is a row in the audit log (`chart.stored`).
 - **With the caller's own Zabbix token** the right to see the graph is checked under that token first, as before. The link that results is not bound to the caller: it is theirs to share.
@@ -1306,4 +1306,4 @@ The same contract guards the request: a sort field the method cannot sort by, a 
 
 **Identifiers are looked up, not guessed.** A tool that needs an ID or an item key says where it comes from: `history_get` and `trend_get` take item IDs from `item_get` (and `history` is the item's `value_type`), `item_history_summary_get`, `capacity_forecast` and `anomaly_detect` take an item key that exists (`item_get` with a search on `name` or `key_`), `hostgroup_overview_get` and `host_status_get` take the name directly, so no lookup is needed first.
 
-**A log comes newest first.** Zabbix answers a get without `sortfield` in the order of the database, which for a log is its old end: `history_get` with `limit: 3` returned three values a month old on a server whose newest value was a minute old, and `problem_get`, `event_get`, `alert_get` and `auditlog_get` the oldest rows or a slice from the middle (measured on 6.0 to 8.0), never the newest. Whoever asks a log for a few rows wants its end, so these five tools are sorted descending when the call names no `sortfield`: `history_get` by `clock`, `problem_get` and `event_get` by `eventid`, `alert_get` by `alertid`, `auditlog_get` by `auditid` (the columns the Zabbix 8.0 frontend sorts the same lists by; an audit ID starts with its time, so its order is the order in time). A `sortfield` of your own is left alone, `sortorder: "ASC"` alone returns the oldest first, and a count is not sorted. `history_get` is sorted only when `itemids` is given: the database keeps the values of one item in time order, while sorting those of every item reads the whole table. `trend_get` cannot be s
+**A log comes newest first.** Zabbix answers a get without `sortfield` in the order of t

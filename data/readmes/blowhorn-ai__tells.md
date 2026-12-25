@@ -41,6 +41,7 @@ curl https://tells.blowhorn.ai/api/check
 | `/api/report` | POST | Full verdict for a client report the page collected |
 | `/api/share` | POST | A private link to a redacted copy of a result, after the visitor presses Share this report |
 | `/s/<id>` | GET | The shared result page, until it expires (never indexed) |
+| `/api/insights?window=7\|30\|90` | GET | The insights report for that window: its cards, `as_of` day and `built_at` time |
 
 `GET /api/check` and `POST /api/report` success bodies include `schema_version` (integer `1`). `POST /api/report` takes a JSON object of client readings; a scalar or array body is a 400 (an empty body scores with a null `client`), so a 200 body always matches the report schema. The report schema is `schemas/report.schema.json` and the check schema is `schemas/check.schema.json` (draft 2020-12, `$id` under `https://tells.blowhorn.ai/schemas/v1/`). The check body is the report body without `client` and `detections`. Download JSON and Copy JSON serialize that response, including `schema_version`. Check rows, `server.cloudflareBotManagement`, the interaction report, fingerprint stability, extension discovery (`schemas/extension-discovery.schema.json`, echoed at `client.surfaces.extensions` when the page collected it) and the in-browser report comparison have their own schemas in `schemas/`; unit tests validate the real Worker output against them. Extension discovery is display-only: catalog version, method, probe results, inconclusive rows, and plain-language insights. Stored catalog rows omit those probe hits.
 
@@ -162,6 +163,22 @@ Budgets: 5,000 accepted reports a day, 50,000 D1 rows written a day (an index ro
 
 A visitor opts out in the page footer ("Keep a redacted copy of my reports", kept in this browser only), with `?collect=off` on the page address, or with `tells --no-collect`. The Global Privacy Control signal is not treated as an opt-out. An opted-out run is not stored. Turning the footer setting off also removes the copy of the run already posted on that page (`POST /api/report/forget`). That removes the catalog row only: the run stays in the daily aggregates and in any hourly R2 object already written, until retention ends. The total collected does not go down, and the removal is counted separately.
 
+### Insights report
+
+[/insights/](https://tells.blowhorn.ai/insights/) is not a built page and no workflow produces it. The Worker's hourly scheduled job (`scheduled` in `src/worker.js`) rebuilds the report from the daily aggregates at most every six hours (`src/insights-store.js`) and stores one payload per window in the D1 table `insights_snapshot`. `GET /api/insights` reads that row and caches it for an hour; `as_of` is the report's day and `built_at` the time it was built. A deploy does not change the figures, and the figures do not wait for a deploy.
+
+The report is rebuilt even when the compaction step before it fails, and the run still fails so the error is recorded. It is not rebuilt while the budget mode is `off` (a full budget or an unreadable ledger), because nothing is written then.
+
+`.github/workflows/insights-freshness.yml` reads the live report once a day and fails when any window is more than 24 hours old, was never built, or cannot be read. GitHub sends the failure to whoever last changed the workflow's schedule. Run the same check by hand:
+
+```bash
+pnpm check:insights                                               # the live site
+node scripts/check-insights-freshness.mjs --max-age-hours 8       # a tighter limit
+node scripts/check-insights-freshness.mjs --origin http://127.0.0.1:8787   # a local "pnpm dev"
+```
+
+When it fails, look at the scheduled invocations of the `blowhorn-tells` Worker in the Cloudflare dashboard, then at the budget mode above.
+
 ### Shared results
 
 Nothing is shared by default. **Share this report** on the result page is the only thing that stores a result for sharing, and each share is a separate press. It posts the same readings the page sent for scoring; the Worker scores them again (`POST /api/share`, `src/share.js`) and stores one allow-listed copy in the D1 table `shared_reports` (`migrations/0003_shared_reports.sql`): the verdict, the score, each check's status and the id of the worst reason that fired, and the schema and catalog versions. Check results are kept, so the copy can say that the address looks like a VPN, proxy, Tor, hosting, abuse-flagged or spam-listed address, or that the time zone or language region differs from the IP location. A sharer cannot delete a link before its 30 days end. It is not the full report with fields removed. The IP address, headers, WebRTC candidates and addresses, history length, extension probe results, fingerprint hashes, GPU vendor and renderer and font lists never reach the stored copy or the page, and every sentence on the page comes from a fixed table.
@@ -230,7 +247,7 @@ The script keeps only the headers a browser sends by itself and drops the rest, 
 
 ## Deploy
 
-Publishing a GitHub release deploys the Worker through `.github/workflows/deploy.yml`, on the same trigger as the npm publish (see Release), so the site and the `blowhorn-tells` package go out together. A push to `master` deploys nothing; a maintainer can still run the workflow by hand from the Actions tab, which deploys the branch it is run on. The workflow deploys only when the repository has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Without them the workflow says so and deploys nothing. The Worker serves the `tells.blowhorn.ai` custom domain (`wrangler.json`).
+Once a day, at 08:23 UTC, `.github/workflows/deploy.yml` deploys the Worker from `master`, so a merged change reaches the site within a day and does not wait for a release. A merge by itself deploys nothing. The run first repeats the checks (`pnpm check`, `pnpm test` and `pnpm test:e2e`) and applies the expected D1 migrations (see Shared results), and deploys nothing if either fails; the site then keeps the last deployed Worker until a later run passes. Publishing a GitHub release does not deploy; it only publishes the `blowhorn-tells` package (see Release), which can therefore be older than the site. GitHub may start a scheduled run late, and turns scheduled workflows off in a public repository after 60 days without activity; re-enable the workflow under Actions if that happens. To deploy sooner, a maintainer can run the workflow by hand from the Actions tab (Deploy to Cloudflare Workers > Run workflow), which deploys the branch it is run on. The workflow deploys only when the repository has `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets. Without them the workflow says so and deploys nothing. The Worker serves the `tells.blowhorn.ai` custom domain (`wrangler.json`).
 
 The tracker-blocking cookie test needs the same Worker on a second site, a different registrable domain, because any `*.blowhorn.ai` host is the same site. To turn it on, add that host as another custom domain in `wrangler.json`, map `https://tells.blowhorn.ai` to its origin in `PROBE_ORIGINS` (`public/tracker-blocking.js`), and update the footer and the Privacy section.
 
@@ -238,7 +255,7 @@ On Cloudflare the client address always comes from `cf-connecting-ip`. Behind an
 
 ## Release
 
-Release Drafter keeps a draft `v<semver>` release on `master`. Publishing it runs `.github/workflows/publish-blowhorn-tells.yml`, which checks out that release tag, sets the package version from it (`v0.3.12` publishes `0.3.12`; a semver prerelease such as `v0.4.0-rc.1`, or a GitHub release marked prerelease, goes to the `next` dist-tag), runs `pnpm check` and `pnpm test`, and runs `npm publish --provenance --access public`. If npm already has that version, the run skips the publish and still succeeds. A tag that is not `v` plus semver fails the run before anything is published (`scripts/release-version.mjs`). The `version` in `package.json` tracks the latest tag but the tag wins at publish time. The same release also runs the Cloudflare deploy (see Deploy).
+Release Drafter keeps a draft `v<semver>` release on `master`. Publishing it runs `.github/workflows/publish-blowhorn-tells.yml`, which checks out that release tag, sets the package version from it (`v0.3.12` publishes `0.3.12`; a semver prerelease such as `v0.4.0-rc.1`, or a GitHub release marked prerelease, goes to the `next` dist-tag), runs `pnpm check` and `pnpm test`, and runs `npm publish --provenance --access public`. If npm already has that version, the run skips the publish and still succeeds. A tag that is not `v` plus semver fails the run before anything is published (`scripts/release-version.mjs`). The `version` in `package.json` tracks the latest tag but the tag wins at publish time. A release does not deploy the site, which is deployed daily from `master` instead (see Deploy).
 
 The workflow authenticates with npm trusted publishing (OIDC), so there is no npm token in the repo or its secrets. npm offers the trusted publisher setting only once a package exists, so the first publish was done by hand: `blowhorn-tells` is on the public npm registry, and that first cut went out as 0.3.11, built from commit `baf90de` because `package.json` had not been bumped. Until trusted publishing is set up, a release run fails at `npm publish`. A maintainer still needs to:
 

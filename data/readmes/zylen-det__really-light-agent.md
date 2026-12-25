@@ -1,12 +1,33 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="rla logo" width="240" />
+</p>
+
 # rla
 
 A **Really Light Agent** with built-in browser control, web search, and MCP support.
 
-Runtime as light as Codex. See the [Linux](.benchmark/codex-vs-rla-linux.md) and [Windows](.benchmark/codex-vs-rla-windows.md) benchmarks.
-
-Context as lean as Pi. A simple "hello" costs about 500 tokens.
+Light by design: **322 MiB** total PSS for 20 idle frontends (including the shared daemon) and **755 tokens** for a `"hello"` request. See [Lightness benchmark](#lightness-benchmark), the [full 2026-12-25 report](.benchmark/lightness-2026-12-25.md), and earlier [Linux](.benchmark/codex-vs-rla-linux.md) and [Windows](.benchmark/codex-vs-rla-windows.md) benchmarks.
 
 ![rla command palette](artifacts/tui/current-commands.png)
+
+## Lightness benchmark
+
+Measured 2026-12-23 to 2026-12-25 on one Linux machine, default-vs-default ([full report and token breakdowns](.benchmark/lightness-2026-12-25.md)):
+
+| Agent | 20 Idle Frontends (PSS) | "hello" Tokens (`o200k_base`) | Architecture |
+| --- | ---: | ---: | --- |
+| Claude Code `2.1.318` | 2,624 MiB (8.1x) | 18,465 (24.5x) | One full process per window, no shared backend |
+| opencode `v2.4.3` | 2,234 MiB (6.9x) | 7,485 (9.9x) | 20 TUIs + shared server (285.7 MiB) |
+| pi `1.7.0` | 1,394 MiB (4.3x) | 1,274 (1.7x) | One full process per window, no shared backend |
+| Codex `0.179.0` | 1,376 MiB (range 1,372–1,380) (4.3x) | 6,667 (8.8x) | Default shared app-server, heavy frontends |
+| Crush `v0.104.0` | 727 MiB (726–728) (2.3x) | 14,981 (19.8x) | Default one full process per window |
+| **rla** `v0.4.0` | **322 MiB** (avg of 318.3 / 326.3) (1x) | **755** (1x) | One shared daemon (~26 MiB) + thin frontends (13–17 MiB each) |
+
+- **Memory**: 20 idle frontends in `120x40` PTYs in an empty directory (launched 0.12s apart, settled 60s, sampled again 10s later) with isolated `HOME`/state and a local fake endpoint. PSS from `/proc/<pid>/smaps_rollup` (shared pages apportioned among processes), including backend/daemon processes and excluding the terminal emulator.
+- **Tokens**: Sent `"hello"` (real TUI, or `crush run` for Crush), intercepted the HTTP request, and counted system prompt + tool definitions + message with `tiktoken` `o200k_base` as a uniform yardstick (`rla`: system 0 + tools 754 + hello 1; `pi`: 559 + 714 + 1; `Claude Code`: 1,738 + 14,053 across 14 tools + 2,674 messages/env; `Crush`: 4,923 system + 9,979 across 30 tools + 79 reminder/hello).
+- **Idle CPU (10s, single-core %)**: `rla` 0.0%, `pi` 0.0%, `Claude Code` 3.0%, `opencode` 7.6%, `Crush` 9.6%.
+- **Key caveats**: `Codex` includes 939 tokens of skills injection partly from the tester's own skills dir; `Claude Code` was tested in API-key mode (`claude-opus-5-5`, deferred tools unloaded); `pi` had no extensions; `opencode` includes its update prompt behavior; `Crush` was in default per-window mode; `rla` with the tester's real config measured 287.3 MiB (~287–326 MiB observed range, 322 MiB is the conservative isolated-config average).
+- These are idle/startup figures on one machine, not a fixed ratio everywhere — active use grows all of them. See [`.benchmark/lightness-2026-12-25.md`](.benchmark/lightness-2026-12-25.md) for full details.
 
 ## Install
 
@@ -18,11 +39,11 @@ curl -fsSL https://github.com/zylen-det/really-light-agent/releases/latest/downl
 
 ### Windows (x86-64)
 
-Download `rla-windows-amd64.exe` from the [latest release](https://github.com/zylen-det/really-light-agent/releases/latest).
+Download `rla-windows-amd64.exe` from the [latest release](https://github.com/zylen-det/really-light-agent/releases/latest), optionally rename it to `rla.exe`, and add its directory to your user `PATH` environment variable so you can run `rla` from any terminal.
 
 ### Build from source
 
-Requires Go (matching [go.mod](go.mod)):
+Requires Go (matching [go.mod](go.mod)). To embed the Web UI into the binary, also install [Bun](https://bun.sh):
 
 ```sh
 git clone https://github.com/zylen-det/really-light-agent.git
@@ -30,7 +51,15 @@ cd really-light-agent
 go build ./cmd/rla
 ```
 
-Run `rla` to start the TUI and a local daemon automatically. Use `/connect` to set up a model provider.
+To build with the embedded Web UI (matching release binaries):
+
+```sh
+cd webui && bun install && bun run build && cd ..
+cp -r webui/dist cmd/rla/webui_dist
+go build -tags webui ./cmd/rla
+```
+
+Run `rla` to start the TUI and a local daemon automatically. Use `/connect` to set up a model provider (or log in with `codex login` to use `codex/default` with your Codex CLI quota).
 
 ## Why another agent?
 
@@ -42,7 +71,8 @@ Run `rla` to start the TUI and a local daemon automatically. Use `/connect` to s
 
 - **History navigation** — Jump with `/jumpto`, or press `Esc` to browse and search with Vim keybindings.
 - **Providers** — [Fantasy](https://github.com/charmbracelet/fantasy) providers, native Codex, and OpenAI-compatible endpoints including `llama.cpp`.
-- **Integrations** — [Web UI](webui/README.md) and [Herdr](https://github.com/herdrdev/herdr) support.
+- **Integrations** — [Web UI](webui/README.md) (embedded in release binaries built with `-tags webui` and served by `rla --serve`, or run via `cd webui && bun run dev`) and [Herdr](https://github.com/herdrdev/herdr) support.
+  - Web UI supports `/fork`, `/compact`, `/model [id]`, `/mcp`, `/skill`, `/connect`, `/new`, and `/help`. TUI-only commands currently include `/tree`, `/jumpto`, `/btw`, `/steer`, `/queue`, `/theme`, and `/clear`.
 
 ## Architecture
 
@@ -122,13 +152,17 @@ Use `/mcp connect` to add tools from an MCP server.
 | --- | --- |
 | `/new` | Start a fresh session |
 | `/resume` | Resume another session |
-| `/fork [LEAF]` | Create a separate session from the active branch or selected leaf |
+| `/fork [LEAF]` | Branch the current session (from the active branch or selected leaf) |
+| `/btw <question>` | Ask a side question with current context |
+| `/steer <message>` | Redirect the active turn at the next step |
+| `/queue <message\|clear>` | Queue a follow-up message after this turn (or clear queued messages) |
 | `/tree` | Browse history nodes and select an active branch |
 | `/jumpto` | Jump directly to a history position |
 | `/model` | Change the active model |
 | `/reasoning` | Change reasoning effort |
 | `/permission` | Choose `ask` or `yolo` |
 | `/compact` | Toggle compaction for the next turn |
+| `/image <path>` | Attach an image file (or paste an image with `Ctrl+V`) |
 | `/mcp connect` | Open the MCP connection form |
 | `/mcp list` | List and toggle global MCP servers |
 | `/mcp connect NAME stdio COMMAND` | Register a local MCP command (confirmation required) |
@@ -136,12 +170,18 @@ Use `/mcp connect` to add tools from an MCP server.
 | `/skill install` | Open the skill installation form |
 | `/skill list` | List and toggle global skills (`/skills` is an alias) |
 | `/skill install ABSOLUTE_PATH [NAME]` | Install a local skill directory (confirmation required) |
-| `/connect` | Connect a model provider |
+| `/connect` | Connect a model provider (interactive template/BYOK form; credentials saved locally) |
 | `/backend` | Connect to another ACP backend |
 | `/disconnect` | Disconnect this frontend |
-| `/settings` | View session settings and edit model, reasoning, or permission mode |
+| `/settings` | View session settings and edit model, reasoning, permission mode, or system context |
+| `/theme` | Manage color themes |
 | `/help` | Show keyboard shortcuts and commands |
 | `/exit` | Quit the TUI |
+
+### CLI flags and JSONL output
+
+- `rla --version` / `rla version`: print the build version and exit.
+- `rla --json "prompt"`: emit one JSON object per line (`session.Event` with `type`, `turnId`, `text`, `data`, etc.). Streaming turns emit `delta` chunks during generation followed by a final `message` / `turn_end` event.
 
 ### Command palette and skills
 
@@ -160,6 +200,8 @@ Model lists for built-in providers come from the embedded [Catwalk](https://gith
 | --- | --- |
 | `sessions/<id>/session.json` | Session metadata |
 | `sessions/<id>/history.jsonl` | Conversation history |
+| `providers.json` | Configured provider catalog and endpoints |
+| `credentials.json` | Provider API keys (stored locally with `0600` file permissions; keep private) |
 | `ecosystem.json` | Global skill and MCP settings |
 | `system.md` | Global system instructions |
 

@@ -77,6 +77,7 @@ Date|Method|Conference|Paper Title and Paper Interpretation (In Chinese)|Code
 25-03-13|[DL](https://arxiv.org/abs/2503.10198) |Arxiv 2025| Deep Learning for Time Series Forecasting: A Survey | None
 25-04-05|[FoundationModels](https://arxiv.org/abs/2504.04011) |Arxiv 2025| Foundation Models for Time Series: A Survey | None
 25-04-10|[Survey](https://www.techrxiv.org/users/909144/articles/1283131-a-comprehensive-survey-of-time-series-forecasting-concepts-challenges-and-future-directions) |Arxiv 2025| A Comprehensive Survey of Time Series Forecasting: Concepts, Challenges, and Future Directions | [PaperList](https://github.com/USTCAGI/Awesome-Papers-Time-Series-Forecasting)
+26-09-05|[Memory](https://arxiv.org/abs/2609.06006) |Arxiv 2026| Memory in Deep Time-Series Models | [PaperList](https://github.com/DA2I2-SLM/Time-series-memory)
 
 
 </details>
@@ -426,4 +427,4 @@ Date|Method|Conference|Paper Title and Paper Interpretation (In Chinese)|Code
 | 22-08-19 | [SSSD](https://arxiv.org/abs/2208.09399) | TMLR 2022 | Diffusion-based Time Series Imputation and Forecasting with Structured State Space Models | [SSSD](https://github.com/AI4HealthUOL/SSSD) |
 | 22-09-22 | [SpaceTime](https://arxiv.org/abs/2303.09489) | ICLR 2023 | Effectively Modeling Time Series with Simple Discrete State Spaces | [SpaceTime](https://github.com/hazyresearch/spacetime)   |
 | 22-12-24 | [LS4](https://arxiv.org/abs/2212.12749) | ICML 2023 | Deep Latent State Space Models for Time-Series Generation | [LS4](https://github.com/alexzhou907/ls4) |
-| 24-02-18 | [Attraos](https://arxiv.org/abs/2402.11463) | Arxiv 2
+| 24-02-18 | [Attraos](https://arxiv.org/abs/2402.11463) | Arxiv 2024 | Attractor Memory for Long-Term Time Series Forecasting: A Chaos Perspectiv

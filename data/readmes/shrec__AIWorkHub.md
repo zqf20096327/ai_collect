@@ -139,7 +139,7 @@ flowchart LR
 - ✅ **Gates first** — mechanical quality gates and the card's declared tests run before any reviewer reads the change.
 - ✅ **Reviewer lenses** — independent correctness, security and code-quality reviewers feed one decision packet.
 - ✅ **No blind passes** — a reviewer report without inspection evidence leaves its lens blind, never verified.
-- ✅ **Auto-accept lane** — clean low/medium-risk candidates with green gates and zero findings are accepted automatically.
+- ✅ **Auto-accept lane** — clean low/medium-risk candidates with green gates and zero findings are accepted automatically; a repository can opt in for high risk.
 - ✅ **Manager correction** — the manager can land a small exact fix while accepting; a receipt mismatch restores the tree.
 - ✅ **Reject with findings** — a candidate goes back to its worker with concrete code-level findings and exact residual work.
 - ✅ **Incremental validation reuse** — an accept retry reruns only failed or changed validation rows, keyed by input digest.
@@ -177,7 +177,7 @@ flowchart LR
 - ✅ **WorkHub Mail** — hubs exchange reports and threaded receipts, with an opt-in LAN transport and pairing.
 
 ### VS Code dashboard
-- ✅ **Dashboard** — Activity Bar launcher and editor-tab dashboard over the repository's own MCP stdio session; no HTTP port.
+- ✅ **Dashboard** — Activity Bar launcher and editor-tab dashboard over the repository's own MCP stdio session; no HTTP port. A modern full-width view is one click away from the classic one.
 - ✅ **Initialize and Preflight** — one idempotent action creates `.aiworkhub/`; Preflight shows which model routes are ready.
 - ✅ **Built-in Manager chat** — a dashboard Manager seat that is woken automatically when a worker finishes.
 - ✅ **Review, NeedFix and Roadmap views** — inspect evidence, see NeedFix by work state and dependencies in a read-only Roadmap.
@@ -264,18 +264,21 @@ inherit the manager's launch capability.
 - **semantic-edit-historical-cap-boundary**: historical capped a/b observation at 20k/200k ops shows a 29.329% reduction; this is a capped historical sample, not eligible as a live guarantee.
 - **context-bundle-v2-structural-only**: structural-only validation; live fleet remeasurement pending.
 
-## What's new in 0.13.42
+## What's new in 0.13.55
 
-- Cheaper accepts: a neighbour test or quality check whose inputs did not change reuses its result, accept carries over declared validation rows whose inputs did not change since finalization, and a red row is rerun in isolation to tell a host-load flake from a real failure.
-- Restart-safe accepts and host jobs: a detached accept can be read and restarted by job id, is restarted by itself after a server restart, and keeps its correction; host jobs resume from their first unfinished step.
-- Faster launches: the launch lock covers only the admission decision, so parallel cards no longer queue behind each other's worktree setup.
-- Easier review decisions: a manager tool builds a hash-verified correction patch, a confirmed LOW finding can be recorded as debt, and a correction-accepted card unblocks its dependants.
-- Fewer stuck cards: callback wakes carry only decidable work, reviewers fall back past lanes that fail authentication, a card waiting on quota moves to another lane in place, a reviewer parked on quota resumes when the quota resets, and replays survive a transient write-lease timeout.
-- Faster task store and dashboard: per-task callback lookups and the earned-autonomy history use indexes, new indexes are installed on existing stores, duplicate indexes are dropped, the dashboard no longer rebuilds its snapshot on bookkeeping-only writes, and the repository registers its own SQLite index-audit and query-plan tools.
-- Restart recovery: after an MCP server restart, dead required reviewers are relaunched and lost workers retried once, and bootstrap says whether a window reload is safe.
-- Recipes from the first run: Init Repo installs the universal tool recipes and the project's `tools/` recipes, and the manager bootstrap seeds the rest of the catalogue in the background; an optional text parameter may be left empty.
-- OpenCode Go runs in parallel: no provider is capped at one process by default; set `AIWORKHUB_PROVIDER_LAUNCH_LIMITS` to cap one.
-- The full release history is in [CHANGELOG.md](CHANGELOG.md).
+Highlights since the last published release (0.13.38):
+
+- **A new dashboard view.** The **New view** button opens a modern layout at full window width and without pop-up windows; the transcript of the worker opens with the chosen task. The classic view stays the default, and nothing was removed from it.
+- **The dashboard no longer freezes.** The storage scan that blocked it for 100–130 s at a time now runs separately. On large repositories usage, returns and statistics are filled in again.
+- **Correct cost figures.** Model prices are current, one-hour cache writes have their own price, and sessions that used two models are priced.
+- **More project types build and test inside the Windows sandbox.** Ninja and CTest builds, Node test runners that start child processes, and pytest itself now run there. Flutter and Dart checks, which the sandbox cannot run, go to the host lane instead of hanging. OpenCode and Kilo workers start on Windows again.
+- **SDKs and dependency folders are configuration, not code.** A machine can register its toolchains once for all its repositories, and a repository can name the installed dependency folders (`node_modules`, `vendor` or its own) that its checks may read. The manager is asked to declare a project's SDKs when it sets the project up.
+- **New repositories get useful first suggestions.** PHP, Dart/Flutter, .NET, Ruby and PlatformIO projects are recognized. Source files that are not UTF-8 are indexed and can be edited.
+- **The first index of a large repository is much faster.** Measured: VS Code 1354 → 109 s, Airflow 825 → 154 s, gRPC 673 → 373 s.
+- **Lower idle load and a smaller task database.** The background reconciler and the dashboard no longer redo unchanged work every few seconds: on our development machine this dropped from about 80% to 17% of one CPU core. A finished card stores a digest instead of its full file lists, and cleaning up a 1.29 GB task database takes 25 s instead of 148 s.
+- **Simpler acceptance.** Neighbour tests now use one selection and one run. The background sweep, the test-impact map in the accept path and partial result reuse are gone: in our measurements they cost hours and almost never gave a usable result. A repository can choose to auto-accept clean high-risk candidates too.
+- **Recorded lessons reach the workers.** Lessons and collected knowledge have their own space in the worker prompt, and a bad skill can be retired.
+- **Release gate on foreign code.** Every release replays a small task on four pinned open-source projects: Airflow, gRPC, VS Code and LLVM.
 
 ## Documentation
 

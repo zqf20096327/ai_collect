@@ -1,5 +1,12 @@
 # Memora Checks: find the questions your last RAG change broke
 
+[![CI](https://github.com/danielfullsite/memora-checks/actions/workflows/ci.yml/badge.svg)](https://github.com/danielfullsite/memora-checks/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/memora-checks?label=PyPI)](https://pypi.org/project/memora-checks/)
+[![npm](https://img.shields.io/npm/v/memora-checks?label=npm)](https://www.npmjs.com/package/memora-checks)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](python/README.md)
+[![Node 20+](https://img.shields.io/badge/node-20%2B-brightgreen)](javascript/README.md)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-lightgrey)](LICENSE)
+
 You changed the embedding model, the chunking or a document. The average score looks the same, but some questions that worked yesterday now miss their source. Memora Checks compares both runs question by question.
 
 ```text
@@ -10,12 +17,45 @@ recall@2: 0.5 before, 0.5 after (2 questions)
 
 Local, open source (Apache-2.0), no account and no model key.
 
+[简体中文](README.zh-CN.md) · [Português](README.pt-BR.md) · [日本語](README.ja.md) · [Guía en español de las skills](skills/README.es.md)
+
+## Try it in 30 seconds
+
+```sh
+pip install memora-checks && memora-checks --demo      # Python 3.10+
+npx memora-checks --demo                                # or Node.js 20+
+```
+
+![memora-checks --demo typing the command and printing: recall@2 unchanged, 1 worse, 1 better, WORSE refund window?: lost returns-v2 (rank 1 -> rank 3)](docs/img/demo.svg)
+
+Both print the three lines above from two made-up questions. Then point it at your own export: [first own-project check](#your-first-own-project-check).
+
+If it names a question you would have shipped broken, a star on this repository is how the next person finds it.
+
+## The number: a cross-encoder kept Recall@10 identical and still moved 1,313 first hits
+
+![Same 3,672 BEIR queries, four retrieval changes: how many first hits moved down, how many left the top 3](research/rank-v4/chart.svg)
+
+On 3,672 queries from five BEIR corpora (SciFact, NFCorpus, ArguAna, SCIDOCS, FiQA), reranking the same BM25 top ten with a cross-encoder (ms-marco-MiniLM-L6-v2) preserves Recall@10 by construction. Per question it is a different story: the first judged hit moved **down in 495** queries and up in 818, and **214 lost their last judged hit in the top three** (405 gained one). A pipeline that passes three documents to the model would have lost its evidence on those 214 while every average said nothing changed. A bi-encoder reranker does the same (485 down, 220 out of the top three); dense and hybrid arms, which do change recall, are in the chart for comparison.
+
+Replay it offline from the frozen rankings, standard library only:
+
+```sh
+cd research/rank-v4 && python score.py        # prints the 24 result lines; diff against results.txt
+```
+
+[Method, protocol and full re-run from the BEIR archives](research/rank-v4/README.md) · [the earlier 623-query run](research/rank-v3/README.md) · [Explore the rankings in the browser](https://memora.services/benchmarks/recall-at-k.html?method=rerank&corpus=scifact&k=3&q=scifact-1363#explore)
+
+Caveats, so nobody over-reads it: one MiniLM cross-encoder and one bi-encoder, not an LLM reranker; one arm64 machine, so near ties can differ elsewhere while the frozen rankings replay exactly; BEIR judgments are incomplete; the top-3 cutoff is illustrative; generated-answer quality was not measured. The point is not that reranking is bad. The point is that an average cannot tell you which questions it broke, and a paired check can.
+
 ## Start here
 
 | You want to | Go to |
 | --- | --- |
+| Set up the check in your own Python project with one command, and review the draft questions it writes | [memora-checks init](python/README.md#set-it-up-in-your-own-repository) |
 | See which of your questions broke, with one Python file | [Compare two runs of your own retriever](examples/ranked/) |
 | Check every pull request in your own GitHub Actions, with no saved baseline | [GitHub Actions example](examples/github-actions/) |
+| Show a `retrieval regressions` badge in your README | [Badge snippet](examples/github-actions/README.md#put-the-result-in-your-readme) |
 | Record what a LangChain chain retrieves, without changing it | [LangChain recorder](python/README.md#langchain) |
 | Compare two captured Dify retrieval runs | [Dify capture guide and local demo](examples/dify-capture/) (Marketplace review pending) |
 | Compare Knolo receipt integrity with paired retrieval checks | [Local Knolo receipt demo](examples/knolo-receipts/) |
@@ -24,17 +64,15 @@ Local, open source (Apache-2.0), no account and no model key.
 | Catch an old document that comes back after reindexing | [LangChain and LlamaIndex notebooks](#test-stale-retrieval-after-reindexing-in-langchain-or-llamaindex) |
 | See the same two runs side by side, or check one query, in the browser | [RAG Regression Checker](https://memora.services/rag-regression-checker#first-run) |
 
+Add `--format csv` to a ranked comparison for one row per question: status (blank if unscored or unstable), lost and gained IDs as JSON lists, and the first relevant rank on each side (blank if missing or inconsistent across runs). Import question IDs as text in your spreadsheet.
+
 Want to see it before you connect anything? [Run the demo](examples/ranked/#see-it-work-first), two commands and no install.
+
+About to change something specific? Guides by symptom: [embedding model swap](docs/guides/embedding-model-change.md) · [reindex](docs/guides/reindex.md) · [chunking](docs/guides/chunking-change.md) · [adding a reranker](docs/guides/reranker-change.md).
 
 Stuck, or it worked? [Tell us in four lines](https://github.com/danielfullsite/memora-checks/issues/new?title=I%20tried%20ranked_diff.py&body=Framework%20or%20vector%20store%3A%0ANumber%20of%20questions%3A%0ADid%20it%20name%20a%20question%20that%20broke%3F%20%28yes%20/%20no%20/%20could%20not%20run%20it%29%3A%0AWhat%20got%20in%20the%20way%2C%20or%20what%20was%20missing%3A%0A%0APlease%20leave%20out%20private%20questions%2C%20documents%20and%20source%20IDs.). Please leave out private questions and documents.
 
 It checks which sources were retrieved, not the wording of the generated answer.
-
-## Explore retrieval changes on public benchmarks
-
-[Reranking can hide regressions at the context cutoff](https://memora.services/benchmarks/recall-at-k.html?method=rerank&corpus=scifact&k=3&q=scifact-1363#explore). In this SciFact example, the first judged hit moves from rank 1 to 4: it stays in the top 10 but misses a three-document context. Change the limit to inspect the saved rankings.
-
-Across 623 SciFact and NFCorpus queries, reranking the same BM25 top ten preserved Recall@10 by design. Among 464 queries with at least one judged hit, the first hit moved down in 86 and up in 105; 24 lost their last judged hit in the top three and 44 gained one. The experiment uses MiniLM bi-encoder rescoring, not a cross-encoder; judgments may be incomplete, the cutoff is illustrative, and generated-answer quality was not measured. [Method and offline replay](https://github.com/danielfullsite/memora-checks/tree/c72bec7824c80ec981a060772556fe2c32eb6417/research/rank-v3).
 
 ## Test stale retrieval after reindexing in LangChain or LlamaIndex
 
@@ -164,6 +202,22 @@ Keep both files local. If a previously correct case fails, investigate the candi
 
 ### Make the check part of your next release
 
+**With pre-commit.** Add this to `.pre-commit-config.yaml` and the comparison runs on every commit; it fails the commit on one regression and passes once the index is fixed (verified with pre-commit 4 and memora-checks 0.1.10):
+
+```yaml
+repos:
+  - repo: local
+    hooks:
+      - id: memora-checks
+        name: memora-checks (paired retrieval regression check)
+        language: python
+        additional_dependencies: ["memora-checks==0.1.10"]
+        entry: memora-checks
+        args: ["baseline.json", "candidate.json", "--max-regressions", "0"]
+        pass_filenames: false
+        always_run: true
+```
+
 On your next distinct knowledge update, repeat the comparison before releasing. Only promote a reviewed candidate to the new baseline after the release decision. Keep the reviewed label set and baseline version associated with that decision. Once the local workflow is reliable, run the same command as part of your CI tests and verify that nonzero exit codes fail the job before depending on it as a release gate. A passing retrieval check is only one condition for release; generated-answer quality and other application tests still matter.
 
 Need help? [Request free, asynchronous integration guidance](https://github.com/danielfullsite/memora-checks/issues/4). Tell us only your framework and where you're blocked (install, export, compare, release, or CI). You can keep your project and evaluation data private. Optionally report which milestone you reached: installation, synthetic example, first own-project comparison, a second distinct knowledge update, or a verified CI check. Share aggregate counts only and omit project-identifying details if you prefer. You do not need to post anything to use the local CLI.
@@ -173,6 +227,8 @@ Do not commit actual customer data or evaluation records to this public reposito
 - [JavaScript SDK and CLI](javascript/README.md)
 - [Python SDK and CLI](python/README.md)
 - [Framework examples: LangChain, LlamaIndex, Promptfoo, DeepEval](examples/README.md) — Native synthetic examples verified for all four frameworks; see pinned versions and scope in examples.
+- [Vector store adapters: Qdrant, Chroma, Haystack](examples/adapters/) — one function each, offline demos.
+- [`langchain-memora-checks`](integrations/langchain/) — `compare_retrievers(before, after, questions, k=5)` for any retriever or chain; `pip install langchain-memora-checks`.
 - [Standalone GitHub Action](https://github.com/danielfullsite/memora-action) · [GitHub Marketplace listing](https://github.com/marketplace/actions/memora-release-gate)
 
 **Releases:** The standalone SDKs are available on npm and PyPI. The Action is listed on GitHub Marketplace as a prerelease; the separate [Action v0.2.0 prerelease](https://github.com/danielfullsite/memora-action/releases/tag/v0.2.0) adds ranked baseline/candidate comparison. Check the Action repository for its current instructions and pin a reviewed commit. Local paired retrieval checks do not certify agent performance in production.
@@ -185,6 +241,6 @@ If you try this on your own application, [open an issue](https://github.com/dani
 
 ## CLI privacy / Privacidad del CLI
 
-Checks 0.1.9 does not transmit usage data or create an installation ID, even with MEMORA_TELEMETRY_URL set. Use `--no-telemetry` or `MEMORA_TELEMETRY=0` to opt out. The notice goes to stderr. SDK calls remain local.
+Checks 0.1.9 and later do not transmit usage data or create an installation ID, even with MEMORA_TELEMETRY_URL set. Use `--no-telemetry` or `MEMORA_TELEMETRY=0` to opt out. The notice goes to stderr. SDK calls remain local.
 
-Checks 0.1.9 no transmite datos de uso ni crea un identificador incluso con MEMORA_TELEMETRY_URL configurada. Usa `--no-telemetry` o `MEMORA_TELEMETRY=0` para desactivar la medición. El aviso aparece en stderr. El SDK sigue siendo local.
+Checks 0.1.9 y posteriores no transmiten datos de uso ni crean un identificador incluso con MEMORA_TELEMETRY_URL configurada. Usa `--no-telemetry` o `MEMORA_TELEMETRY=0` para desactivar la medición. El aviso aparece en stderr. El SDK sigue siendo local.

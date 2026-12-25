@@ -1,4 +1,4 @@
-# FloatyAnswer · 安卓截图识题助手，支持 DeepSeek Flash 视觉模型
+<h1 align="center">FloatyAnswer · 安卓截图识题助手</h1>
 
 <p align="center">
 <a href="https://github.com/Townrain/FloatyAnswer/releases"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/Townrain/FloatyAnswer"></a>
@@ -7,10 +7,11 @@
 <a href="/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-AGPLv3-blue"></a>
 </p>
 
+<p align="center">
+  <a href="#中文使用指南">中文</a> | <a href="README_EN.md">English</a>
+</p>
 
 > 📌 **项目起源**：本项目基于 [wb-hwang/AIAnswerer-Android](https://github.com/wb-hwang/AIAnswerer-Android)（MIT License）Fork 并独立发展。上游已停止维护（最后更新：2025年10月），本仓库持续迭代中。感谢原作者 [@wb-hwang](https://github.com/wb-hwang) 的优秀基础工作。
-
-[中文](#中文使用指南) | [English](README_EN.md)
 
 ## 中文使用指南
 
@@ -196,11 +197,8 @@ com.hwb.aianswerer/
 ├── RecordingCoordinator.kt    # 录制模式协调器
 ├── ImageCollector.kt          # 图片收集器
 ├── AnswerFetcher.kt           # 答案获取器
-├── FloatingAnswerCard.kt      # 答案卡片组件
-├── ConfirmTextActivity.kt     # 识别文本确认/编辑
 ├── ImageCropActivity.kt       # 图片裁剪（四角拖拽）
 ├── SettingsActivity.kt        # 通用设置
-├── ModelSettingsActivity.kt   # API 模型配置
 ├── AboutActivity.kt           # 关于页面
 ├── Constants.kt               # 常量 · 提示词组装 · 多语言路由中枢
 ├── api/
@@ -249,6 +247,11 @@ com.hwb.aianswerer/
     ├── ImageCropUtil.kt       # 图片裁剪工具
     └── LanguageUtil.kt        # 语言切换工具
 ```
+
+### 参与贡献与安全反馈
+
+- 欢迎阅读 [贡献指南 (CONTRIBUTING.md)](CONTRIBUTING.md) 了解构建、单元测试与提交流程。
+- 安全与隐私披露流程请参阅 [安全政策 (SECURITY.md)](SECURITY.md)。
 
 ### 更新说明
 

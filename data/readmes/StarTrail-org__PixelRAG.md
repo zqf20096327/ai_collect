@@ -161,7 +161,7 @@ curl -X POST http://localhost:30001/search \
 Works on **Linux (CUDA)** and **macOS (Apple Silicon / MPS)** — `device: auto` picks the best backend.
 
 ```bash
-pip install 'pixelrag[index]'
+pip install 'pixelrag[index,serve]'
 
 # Create pixelrag.yaml
 cat > pixelrag.yaml << 'EOF'
@@ -190,7 +190,7 @@ PDF rendering needs the `pdf` extra and poppler (`brew install poppler`, or
 `apt-get install poppler-utils` on Debian/Ubuntu).
 
 ```bash
-pip install 'pixelrag[index,pdf]'
+pip install 'pixelrag[index,pdf,serve]'
 
 # 1. Grab a sample PDF (or use your own)
 curl -L -o paper.pdf https://raw.githubusercontent.com/StarTrail-org/PixelRAG/main/assets/pixelrag-paper.pdf
@@ -366,6 +366,21 @@ inside `train/` (`cd train && uv sync`). See [`train/README.md`](train/README.md
 
 You don't need to retrain to use the model — the trained adapters are published at
 [`Chrisyichuan/wiki-screenshot-embedding-lora`](https://huggingface.co/Chrisyichuan/wiki-screenshot-embedding-lora/tree/main/lora_vit/ckpt200).
+To embed your pages with one, install `peft`, download the adapter and point the build at it:
+
+```bash
+pip install peft
+hf download Chrisyichuan/wiki-screenshot-embedding-lora --include "lora_vit/ckpt200/*" --local-dir ./lora
+```
+
+```yaml
+embed:
+  model: Qwen/Qwen3-VL-Embedding-2B
+  device: auto
+  adapter: ./lora/lora_vit/ckpt200   # works on cpu, mps and cuda
+```
+
+Queries need the same adapter: `pixelrag serve --peft-adapter ./lora/lora_vit/ckpt200`.
 
 We also release the full training set
 ([`Chrisyichuan/screenshot-training-natural-filtered-v2`](https://huggingface.co/datasets/Chrisyichuan/screenshot-training-natural-filtered-v2)),

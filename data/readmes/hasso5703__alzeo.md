@@ -57,7 +57,7 @@ Alzeo installs, pins and proves a private AI server on an NVIDIA DGX Spark, for 
 own desk: a DGX Spark with 128 GB of unified memory, a 64 GB DGX Spark with the lanes that fit it, or another GB10
 box such as the ASUS Ascent GX10, the box it is measured on.
 
-- **Twenty-three lanes** of text, vision, images, video with sound, speech, OCR and embeddings. The engine lanes take
+- **Twenty-four lanes** of text, vision, images, video with sound, speech, OCR and embeddings. The engine lanes take
   turns on the GPU. Choose **Load** in the cockpit to change models. Its steps name any service that has to stop first.
 - **OpenAI- and Anthropic-compatible APIs** for every text lane, through a keepalive proxy built for agent clients:
   opencode, Claude Code, pi, Hermes, LiteLLM and the SDKs point at the box instead of a cloud.
@@ -78,7 +78,7 @@ curl -fsSL https://get.alzeo.ai | bash
 
 - **The box**: a DGX Spark or another GB10 box on stock DGX OS, with its Docker CE and NVIDIA Container Toolkit.
 - **Disk space** depends on the lanes you use. On a new 128 GB box the default Qwen4 35B-A3B setup downloads
-  about 64 GB. Allow about 1976 GB of disk for `--all-weights`, including Nano's build space.
+  about 64 GB. Allow about 2061 GB of disk for `--all-weights`, including Nano's build space.
   [Check space for individual lanes](docs/install.md#free-disk).
 - **You, not root**: run it in a terminal on the box or over SSH, with no `sudo` in front; it asks for your password
   once, for its own `sudo` steps.
@@ -96,12 +96,14 @@ GitHub: to trust GitHub alone, run `curl -fsSL https://raw.githubusercontent.com
 
 ## Now building
 
-**Muse Glimmer 1.5** (Meta, 30B, text, images and video in): the next lane, for coding and agents, with its own draft
-model, measured on the reference box before it ships.
+**Just shipped in v1.72.0: Muse Glimmer 1.5 30B**, Meta Models' model for coding and agents. It reads images and videos, has
+its own draft model and a window of up to 1M tokens. On a 128 GB Spark, update Alzeo, then open **Lanes → Muse Glimmer 1.5
+30B → Load**. Choose the context for each request and the memory of the cache all requests share. Contributed by
+[@erikvullings](https://github.com/erikvullings) ([pull request #107](https://github.com/hasso5703/alzeo/pull/107)).
+[The lane](docs/muse-glimmer-lane.md).
 
-**Just shipped in v1.70.0: Mistral 5 Nano with the Alzeo GB10 Engine.** On a 128 GB Spark, update Alzeo, then open
-**Lanes → Mistral 5 Nano → Load**. Choose the context for each request and the memory budget shared by all requests.
-[Load Nano](docs/mistral-5-nano-lane.md) · [How it was built](docs/mistral-5-nano-building.md) · [Stock vs Alzeo, task scores and fidelity checks](docs/mistral-5-nano-evidence.md#stock-and-alzeo-at-a-glance)
+**Now being built: Muse Glimmer on the Alzeo GB10 Engine**, whose kernels are written for this box. Mistral 5 Nano has run on
+it since v1.70.0: [Load Nano](docs/mistral-5-nano-lane.md) · [How it was built](docs/mistral-5-nano-building.md) · [Stock vs Alzeo, task scores and fidelity checks](docs/mistral-5-nano-evidence.md#stock-and-alzeo-at-a-glance)
 
 ## Coming next
 
@@ -112,7 +114,6 @@ box, like every lane below.
 
 | Model | Status | What it will bring |
 |---|---|---|
-| **Muse Glimmer 1.5** (Meta, 30B, text, images and video in) | ![Status: in progress](https://img.shields.io/badge/status-in%20progress-orange?style=for-the-badge) | A lane for coding and agents, with its own draft model, measured on the reference box before it ships. |
 | [**Nemotron-Labs Cascade 3**](https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B) (NVIDIA, 30B MoE with 3B active) | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | A lane for coding and agents, built for its combination of Mamba, MoE and attention, with tool calling and a 1M-token context, measured on the reference box before it ships. |
 | [**Qwen4 35B-A3B FP4-Local**](https://huggingface.co/nvidia/Qwen4-35B-A3B-FP4-Local) (NVIDIA, 35B MoE with 3B active, text and images in) | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | NVIDIA's own mixed 4-bit and 8-bit build of a model Alzeo already serves, distilled to stay close to the original: 34 GB of weights, and at most 1 point under it on the six benchmarks of its card. Measured against today's Qwen4 35B-A3B lane before it ships. |
 | **Granite Docling V2** (IBM, 2B, documents) | ![Status: in progress](https://img.shields.io/badge/status-in%20progress-orange?style=for-the-badge) | A second engine for the OCR lane: each page read with its layout, tables, formulas and pictures, exported to Markdown, HTML or JSON. |
@@ -124,9 +125,7 @@ And on the box itself:
 | Feature | Status | What it will bring |
 |---|---|---|
 | **Better authentication** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | One key for each user, with roles and sessions, managed from the cockpit. |
-| **What's new in each update** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | The cockpit shows what a new release changes, right where it says an update is out, before you update. |
 | **Update in one click** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | Update the box from the cockpit, once its sudo step is safe enough to start from a web page. |
-| **Start at boot, lane by lane** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | Choose which lane starts when the box boots, or none, from the cockpit. |
 | **One model across two Sparks** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | One model split across two boxes over their ConnectX-7 link, a beta proven by owners of two Sparks. |
 | **LoRA adapters** | ![Status: planned](https://img.shields.io/badge/status-planned-blue?style=for-the-badge) | A supported way to add a LoRA adapter to a lane, which updates keep. |
 | **Talk to the agent** | ![Status: studying](https://img.shields.io/badge/status-studying-yellow?style=for-the-badge) | Speak to the agent in the cockpit and hear its answers, through the speech lane. |
@@ -140,7 +139,7 @@ And on the box itself:
 
 <a id="what-speed-and-quality-to-expect"></a>
 
-Twenty-three lanes, each pinned and measured on the reference box. The speed column gives one result per lane.
+Twenty-four lanes, each pinned, and measured on the reference box unless its row says otherwise. The speed column gives one result per lane.
 See [how we measure speed and quality](docs/performance.md) for the workloads and settings.
 
 | Lane | Model | Engine | Speed | 64 GB | Page |
@@ -158,6 +157,7 @@ See [how we measure speed and quality](docs/performance.md) for the workloads an
 | <a id="the-liquid-ai-lanes-lfm25-24b-a2b-on-sglang-and-lfm3-17b-on-vllm"></a>Liquid AI LFM2.5 24B-A2B | Liquid AI's FP8 with its DSpark draft | SGLang 1.0.0 | 102.2 tok/s, one request | no | [The LFM2.5 lane](docs/lfm25-lane.md) |
 | Liquid AI LFM3 | Liquid AI's LFM3 1.7B in NVFP4 | vLLM | 90.7 tok/s, one stream | no | [The LFM3 lane](docs/lfm3-lane.md) |
 | <a id="inkling-2-mini-a-looped-mixture-of-experts-and-its-1m-window-on-sglang"></a>Inkling 2 Mini | Thinking Machines' looped mixture of experts, its DSpark draft head; text and images in, 1M window | SGLang | 62.6 tok/s, greedy median | no | [The Inkling lane](docs/inkling-lane.md) |
+| Muse Glimmer 1.5 30B | Meta Models' 30B in NVFP4 with its DFlash-2 assistant; text, images and video in, a window of up to 1M, reasoning on every request. An option, never a default: [Blackfrost AI's DERISKED version](docs/muse-glimmer-lane.md#the-derisked-version), its refusals removed, for authorized security research | SGLang | 57.7 tok/s, greedy median | no | [The Muse Glimmer lane](docs/muse-glimmer-lane.md) |
 | Qwen4 35B-A3B FP8 | Qwen's FP8 of Qwen4-35B-A3B, RadixArk's DFlash2 draft; text and images in, a window of 524,288 tokens for each of 16 requests (recipe by [MiaAI-Lab](https://github.com/MiaAI-Lab/Qwen4-35B-FP8-DGX-Spark), two settings changed by Alzeo) | TensorFold | 135.2 tok/s, greedy median (study, 2026-12-07) | no | [The TensorFold lanes](docs/tensorfold-lanes.md) |
 | Cyber-Frost 35B FP8 | Blackfrost AI's variant of Qwen4-35B-A3B for authorized security work, its refusals reduced (its card), never a default | TensorFold | 144.1 tok/s, greedy median (study, 2026-12-07) | no | [The TensorFold lanes](docs/tensorfold-lanes.md) |
 | DeepSeek V4.1 Flash 1214 (beta) | DeepSeek's mixture of experts in Baekpica's hVQ pack, DeepSeek's own Engram tables read from the disk; text and images, reasoning and tool calls, a window of 524,288 tokens, the box its own, never a default | ds4-dfm-rs | 32.2 tok/s, one request, under a 2,000 MHz clock cap | no | [The DeepSeek V4.1 Flash 1214 lane](docs/deepseek-v41-lane.md) |
@@ -186,7 +186,7 @@ probabilities instead of text ([System One](docs/systemone.md)). Which model to 
   [the Qwen text lanes and their nine targets](docs/qwen38-lanes.md), [the 1M context mode](docs/context-1m.md),
   [the licence of everything a box installs](docs/licenses.md)
 - **Clients**: [Claude Code, VS Code Copilot, Open WebUI, Cursor](docs/clients.md), [opencode integration](docs/opencode.md),
-  [pi and omp](docs/pi.md), [typed decisions](docs/systemone.md), [two boxes behind one endpoint](docs/pair.md),
+  [pi and omp](docs/pi.md), [Mistral Vibe](docs/vibe.md), [typed decisions](docs/systemone.md), [two boxes behind one endpoint](docs/pair.md),
   [what an agent runs and sends](docs/agents-and-network.md)
 - **Cockpit**: [the cockpit, view by view](docs/cockpit.md)
 - **Operations**: [day-to-day commands, four tools worth knowing, upgrades](docs/operations.md),

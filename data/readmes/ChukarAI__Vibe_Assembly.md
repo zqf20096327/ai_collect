@@ -16,7 +16,7 @@ projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 1584 tests in the workspace (1582 passing locally; the 2
+**Current status:** 1645 tests in the workspace (1643 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -48,11 +48,31 @@ as measured Boss bytes + measured coder bytes; tokens at bytes/4),
 never presented as measured usage; runs without recorded usage are
 excluded and counted. If a coder seat runs the exact Boss model,
 doctor and the summary warn that saving is minimal for that seat.
-Deterministic offline A/B (same task/workspace, Boss plan head + lean
-inventory vs direct-Boss task + full source contents, 8-file fixture):
-Boss prompt 2,550 B vs direct baseline 18,498 B measured bytes. That
-is a prompt-shape measurement on one fixture shape, not a claim about
-any real subscription bill.
+Deterministic offline A/B (ADR-437; same task and workspace per
+shape, measured bytes, pinned by test so this table cannot go stale
+silently). Assembly side: the exact first Boss planning round (Boss
+system prompt + assembled user prompt with plan head, lean inventory,
+rendered repomap, and session context) plus a canonical Boss plan
+reply. Direct side: the expensive seat doing the task itself in one
+turn (same system prompt, the task, and every source file's full
+contents framed by path) plus a canonical direct patch reply.
+Coder-seat bytes are excluded (the cheap seat; the savings meter
+reports them separately) and one planning round is measured, not a
+whole run:
+
+| Fixture shape | Boss prompt | Boss reply | Direct prompt | Direct reply |
+|---|---:|---:|---:|---:|
+| small: 3 files, 30 lines each | 3,826 B | 212 B | 2,656 B | 428 B |
+| medium: 8 files, 120 lines each | 4,295 B | 212 B | 19,441 B | 428 B |
+| large: 24 files, 50-290 lines | 5,796 B | 212 B | 76,373 B | 428 B |
+
+Honestly: on the tiny fixture Assembly's fixed Boss overhead loses
+(4,038 B vs 3,084 B expensive-seat total); at medium shape the
+expensive seat pays 4,507 B instead of 19,869 B, and at large shape
+6,008 B instead of 76,801 B. That is a prompt-shape measurement on
+synthetic fixtures, not a claim about any real subscription bill.
+Reproduce: `cargo test -p va-harness --lib
+boss_prompt_vs_direct_baseline_ab_measured -- --nocapture`.
 
 ### Execution modes
 
@@ -151,9 +171,41 @@ states the next step for every check that is not green, including when
 no Router and no local node exist yet; a local model is optional and is
 offered, never silently added.
 
+A bare `vibe-assembly-agent` (or either binary's `mcp` subcommand) starts
+the MCP server on piped stdio, the way MCP clients launch it; typed in a
+terminal it refuses by name instead of waiting silently for JSON-RPC
+frames a human cannot type, and names `up --json` and `--help` as the
+first-touch probes (ADR-453).
+
 Both CLIs support `--version` and `--help` without starting an interactive
-runtime. Desktop also supports `-V` / `-h`, rejects unknown options, and lists
-all launch and design-preview flags in its help output.
+runtime; beside a stated `--json` they answer a JSON document instead
+(`kind: help` carrying the rendered text whole, or `kind: version` with
+`name` and `version` fields, ADR-451), so a machine caller's first-touch
+probe parses like every other stated-`--json` answer, in either flag
+order on both binaries and the delegated `agent` group
+(`vibe-assembly-agent --json --help` and `--help --json` answer the
+same document, ADR-456); a `--json` stated before a real agent
+subcommand refuses by name stating where it binds instead of running
+in prose. A command name stated on the wrong surface names its home
+instead of a similar tip (`vibe-assembly roles --json` names
+`vibe-assembly agent roles`, `agent up --json` names
+`vibe-assembly up`, and `version` names the `--version` flag,
+ADR-457). A stated argument
+after `--help` or `--version` refuses by name instead of dropping behind
+the display at exit 0 (`--help roles` is not the roles help; state
+`roles --help` or `help roles`), on the desktop launch parser too
+(ADR-455). A leaf `--json` on a command with no JSON shape refuses by
+name stating the shape that binds (`run --json` names `run
+--stream-jsonl`, `mcp --json` names the JSON-RPC stdio shape, `tui
+--json` and `chat handoff <id> --json` name drop --json, ADR-459).
+The `--summary` wave report refuses beside a subcommand, and that
+refusal honours a `--json` stated on the leaf (`--summary status
+--json` answers the JSON error document, never prose, ADR-460). A `--root` stated twice, in any placements, refuses by name instead of silently keeping the last (`--root a status --root b` states one root too many, ADR-461).
+Desktop also supports `-V` / `-h`, rejects unknown options, and lists
+all launch and design-preview flags in its help output. A desktop
+launch whose window cannot open (no display on a headless first
+touch) exits 1 naming the window and the platform reason instead
+of panicking (ADR-463).
 
 ## Quick start
 
@@ -193,6 +245,9 @@ vibe-assembly run --live --auto-combo --tournament
 # Deterministic offline smoke run (never calls the router) —
 # the first success that needs no Router at all
 vibe-assembly run --offline-mock
+# The mock and a plain `run` preview without --auto-combo make no
+# Router call at all; --auto-combo beside --offline-mock refuses by
+# name, because resolving its pool is a Router call (ADR-462).
 
 # Default Liquid Glass desktop (Windows only today; on Linux use
 # the CLI/agent above — there is no Linux desktop build yet)
@@ -238,7 +293,9 @@ and prompt bytes when a model call produced it. **Turn into task** hands
 the conversation to Agent mode as a bounded summary prefilled in the
 composer for review — nothing runs until you send it. The CLI mirrors the
 store: `chat list`, `chat show <id>`, `chat handoff <id>`, and
-`chat --continue <id>`. Chat mode stays labelled beta until its Windows
+`chat --continue <id>`; a CLI chat that asks nothing persists no
+conversation and never overwrites the recorded session trajectory
+(ADR-468). Chat mode stays labelled beta until its Windows
 visual verdict lands.
 
 **Sync bundle (beta).** `sync export <file>` writes one portable JSONL
@@ -371,10 +428,16 @@ an unknown window, or a sensitive surface stops further input, and a
 failed before-screenshot stops the mutating action instead of
 executing it without its receipt. While live,
 `.ai/computer_use_live.json` states `live` (then `stopped`) and the
-batch refuses to start if that indicator cannot be written;
+batch refuses to start if that indicator cannot be written, or if a
+stated indicator or audit copy at the workspace root or under a
+hyphen, case-variant, or backup name cannot bind where it sits,
+instead of leaving that copy claiming `live` or missing the
+actions just receipted;
 creating `.ai/computer_use_stop` halts between
-actions; every mutating action is receipted with before/after
-screenshot hashes in `.ai/computer_use_audit.jsonl` (typed text
+actions, and a stated stop at the workspace root or under a
+hyphen, case-variant, suffixed, or backup name refuses by name
+with zero execution instead of reading as no stop; every
+mutating action is receipted with before/after screenshot hashes in `.ai/computer_use_audit.jsonl` (typed text
 redacted). Coordinates are physical pixels validated against the real
 screen; scroll deltas are wheel notches.
 
@@ -458,12 +521,16 @@ Chat / Architect remains a hard read-only boundary.
 | `models` | Resolve model allocations for the five model roles (judge is deterministic; finder is agent-surface only) |
 | `doctor [--json]` | Run a workspace health check (`--json`: checks, failures, router_live, next_action) |
 | `init <name>` / `init .` | Create a workspace, or initialise the current directory in place; optionally with `--template <name>` (shipped starters planner, todo, and website are embedded in the binary; `--templates-dir` binds alone when stated) |
-| `reset` | Reset volatile `.ai/` state to pristine template defaults |
+| `reset [--force]` | Reset volatile `.ai/` state to pristine template defaults, stating every file reset; stated state that differs from the template (the ticket queue and archive among it) refuses by name unless `--force` overwrites it (ADR-445) |
 | `up` | Ensure Vibe Router + Vibe Local readiness, report authentication status, and discover LAN workers |
 | `repomap` | Print the token-budgeted, hash-anchored repository symbol map |
+| `orient` | Boss orientation (ADR-422): ranked file/symbol map in receipted chunks inside an explicit total byte budget, before cutting a slice |
+| `prior-art` | Prior-art gate (ADR-425): search experience/decisions/changelog/known-bugs/incidents for what was already tried, before implementing an idea |
+| `incident-record` / `incident-list` | Incident knowledge base (ADR-427): record symptom/root cause/verified fix/regression guard once, searchable through prior-art |
+| `archive-baseline` | Archive-as-baseline (ADR-429): fingerprint archive + environment; a canary is owed only on drift (`--record` writes the baseline) |
 | `graph` | Dependency graph: import/call edges, cycles, dead-code candidates, symbol path, `export-diagram` architecture spec from the workspace manifests (ADR-201, drift-guarded); `--resolved` serves cached rust-analyzer edges only when every cached edge coheres with the current scan, else it recomputes or falls back to text edges (ADR-389) |
 | `sync export\|import\|inspect` | Local-first sync bundle (beta): conversations, run metadata, workspace manifest in one checksummed file |
-| `diagnose` | Run compiler checks and pinpoint errors to block hashes |
+| `diagnose` | Run compiler checks and pinpoint errors to block hashes; a failure that pins nothing, or pins only some of its errors, states the bounded command output and the unpinned error count instead of a bare verdict (ADR-444) |
 | `run` | Run the harness execution loop |
 | `prompt <text>` | Run one task in a chosen mode and print the result |
 | `chat` | Interactive read-only architect chat (beta); `chat list\|show\|handoff` inspect persisted conversations; a conversation file that cannot bind where it sits is stated, never dropped |
@@ -532,6 +599,11 @@ A step counts as verified only when a single note references that step and
 carries success evidence. The resume point is the first unverified step, so an
 interrupted session resumes exactly where it stopped. Durable recovery lessons
 live in `.ai/EXPERIENCE.md`; the trajectory DAG lives in `.ai/session.jsonl`.
+A core contract file stated at the workspace root, or under a hyphen,
+case-variant, or backup name inside `.ai/`, cannot bind where it sits:
+status states it as a violation and both doctors and `up` fail naming
+the stated file, never a healthy verdict beside the canonical files
+alone.
 
 ## The execution harness
 
@@ -562,6 +634,10 @@ vibe-assembly up
 
 # Discover symbols and block hashes
 vibe-assembly repomap --max-tokens 2048
+
+# Orient before cutting a slice: ranked map, receipted chunks,
+# explicit total byte budget (expand with --step/--spent-bytes/--seen-id)
+vibe-assembly orient --query "how does routing work" --budget-bytes 20000 --json
 
 # Pinpoint compiler diagnostics to block hashes
 vibe-assembly diagnose
@@ -632,9 +708,14 @@ default. A set-but-malformed value (bad port, `https://` URL, a
 `invalid_router_endpoint` before any call — it never silently falls
 back to the default Router. An empty value counts as unset.
 
-Model resolution order: pinned `--model`, per-mode override
-(`.ai/models/<mode>.txt` or `.ai/model_<mode>.txt`), live router assignment,
-`.ai/model_combo.txt`, then a conservative default. The judge is always
+Model resolution order: pinned `--model`, the role map, per-mode override
+(`.ai/models/<mode>.txt` or `.ai/model_<mode>.txt` for code, web, chat, or
+debug), live router assignment, `.ai/model_combo.txt`, then a conservative
+default. A stated per-mode pin that cannot bind where it sits, does not
+parse, states no model, or disagrees with the other canonical pin for its
+mode fails both doctors and `up` (`fix_per_mode_model_files`) and refuses a
+completion that would consult it, naming the stated file; it never falls
+through to another model silently. The judge is always
 deterministic and independent; `--judge-model` is reported for audit and display.
 
 **Proving the Router path end to end.** Assignment answering is not
@@ -686,7 +767,11 @@ by doctor — not a live-ready claim.
   `--decline-local` / `--reset-local-offer` (human + agent CLI, MCP
   `local_offer`) — and the answer persists in `.ai/local_node.json`
   (decline remembered across restarts; only an explicit reset re-offers;
-  no node at all is informational, never an error). Only after accept do
+  no node at all is informational, never an error). A stated answer that
+  cannot bind where it sits (at the workspace root, or under a hyphen,
+  case-variant, or backup name in `.ai/`) refuses by name instead of
+  reading as no answer: no offer is made, no local routing starts, and a
+  save or reset beside it refuses instead of claiming success. Only after accept do
   local/LAN models join the pool, `models`, `run --auto-combo`, and the
   desktop catalogue. `up` still probes both nodes and spawns
   `vibe-local serve` (likewise `vibe-router`) only from the install
@@ -805,6 +890,12 @@ vibe-assembly-agent roles --json
 vibe-assembly-agent roles-validate --json   # ok / unknown / unvalidated per role
 ```
 
+A stated comma list (`--fallbacks`, `--tools`,
+`--gate-exclude-packages`, `eval --only`, `plan-step
+--files-touched`) refuses an empty entry by name instead of dropping
+it: only an empty value clears a stored list, a separator-only `,,`
+never does (ADR-469).
+
 **External roles.** A role may be `external` instead of a model — the
 caller does that role, Assembly never calls a model for it. That is the
 deployment where a strong outer agent IS the Boss (planning happens
@@ -857,7 +948,10 @@ chat read-only, finder read-only (search-only: the Boss may dispatch it —
 at most once per planning round, three dispatches per run — when the graph
 cannot answer where something lives; a deterministic sweep finds candidates,
 the finder model ranks them, and only workspace-verified `file:line`
-locations reach the Boss). A role that tries to exceed its scope fails closed with a
+locations reach the Boss; a sweep that could not judge a stated
+file whole, past its size bound, non-UTF-8, unreadable, or behind
+a symlink it never follows, states partial coverage instead of
+certifying absence, ADR-443). A role that tries to exceed its scope fails closed with a
 `scope_denied` event.
 
 **Discover models.** The outer agent searches the internet and checks the
@@ -918,7 +1012,7 @@ fallback chain — while per-role `max_tokens`, a per-call timeout knob, and a
 budget downgrade at 80% of the cost cap bound the run. Past runs teach the
 next plan through a run-experience section in the Boss prompt.
 
-The same surface exists as 27 MCP tools over stdio (`vibe-assembly-agent` with
+The same surface exists as 30 MCP tools over stdio (`vibe-assembly-agent` with
 no args, or `vibe-assembly mcp`); `tools/list` is a slim catalog (schema shape with machine-readable
 `minimum`/`maximum`/`default` kept, prose descriptions stripped) and
 `vibe_assembly_tool_detail` loads any tool's full description on demand
@@ -944,6 +1038,12 @@ the model/latency/prompt-bytes call record),
 explicit `confirm: true` and never overwrites),
 `vibe_assembly_graph_health` (dependency cycles and dead-code
 candidates — candidates only, never claimed dead),
+`vibe_assembly_orient` (Boss orientation: ranked map in receipted
+chunks inside an explicit byte budget),
+`vibe_assembly_prior_art` (prior-art gate: archive precedent search
+before implementing),
+`vibe_assembly_record_incident` (record one incident for prior-art
+search),
 `vibe_assembly_list_blocks` / `vibe_assembly_patch_block` /
 `vibe_assembly_diagnose_blocks` (hash-anchored block inspection and
 patching), `vibe_assembly_judge_diff` (deterministic diff gate),
@@ -966,7 +1066,10 @@ caller can adapt between steps. A plan is validated fail-closed (unknown
 role, empty task, unknown mode, duplicate step id, empty or >50-step plan,
 unknown JSON fields — all rejected with structured errors) and persisted in
 the run registry (`.ai/agent_runs/<plan-id>.plan.json`), so it survives
-across calls:
+across calls. A persisted plan stated at the workspace root, directly
+in `.ai/`, or under a backup or case-variant name in the registry
+cannot bind where it sits: plan commands refuse naming the stated
+file and the runs list states it, never a bare no-plan verdict:
 
 ```bash
 vibe-assembly-agent plan-create --file plan.json --json   # {"steps": [{"role": "code", "task": "..."}]}
@@ -1014,6 +1117,12 @@ VIBE_ASSEMBLY_EDIT_FORMAT cannot bind, which fails),
 `stated_prompt_registries` (only when a stated `.ai/rules/*.md` rule or
 `.ai/recipes/*.md` recipe cannot bind where it sits or does not parse,
 which fails naming the stated file; both doctors and up judge it),
+`stated_core_contract_files` (only when a stated core contract file
+cannot bind where it sits, which fails naming the stated file; both
+doctors and up judge it),
+`stated_per_mode_model_files` (only when a stated per-mode model pin
+cannot bind, which fails naming the stated file; both doctors and up
+judge it),
 `caps_set`,
 `depth_sane`, `gate_scope` (which
 workspace members the canonical gate covers), `gate_toolchain` (the
@@ -1026,6 +1135,142 @@ passes, a stated malformed local endpoint fails), `lan_discovery`
 fails), and `local_models_resolvable` (when a local node is in play) — each check
 `{name, status pass|warn|fail, detail, fix}`. Exit 0 unless any check fails or a `--probe` completion proof fails.
 
+**Boss orientation (ADR-422).** A bounded slice is for execution, not
+understanding: exploratory whole-codebase work first orients, then cuts,
+then executes. `vibe_assembly_orient` (MCP, workspace-bound),
+`vibe-assembly-agent orient`, and `vibe-assembly orient` (the human CLI
+form works in any source tree, like `repomap`/`graph`) reveal the ranked
+file/symbol map for a task in chunks inside an explicit total byte
+budget the caller states (`budget_bytes` / `--budget-bytes`,
+256..=1048576, required — never defaulted or clamped). Ranking reuses
+the repomap personalized PageRank over exact/resolved edges only, seeded
+by task-mentioned and query-matched symbols; ambiguous edges ride in a
+separate labelled list (`to_file: null`, candidates stated) and never
+decide ranking or inclusion. Step 0 states only the query and budget;
+each document carries a receipt (`bytes_spent_this_step`,
+`cumulative_bytes` never past the budget, `remaining_bytes`, files and
+symbols revealed, byte basis stated) and one exact `next_action`
+(`expand` | `cut_slice` | `budget_exhausted`). To expand, pass the
+previous document's `seen_ids` verbatim, its receipt `cumulative_bytes`
+as `spent_bytes`, and `step + 1`; the next chunk reveals only entries
+not already seen, and `seen_files` excludes whole files already read
+elsewhere. `step_bytes` bounds one chunk (default: the smaller of the
+budget and 8192). Orientation is read-only and stateless — no ledger is
+written, the receipt in the document is the record, and stated spend is
+validated for coherence, not server-verified: a stated spend below
+the seen entries' own reveal cost refuses by name as an incoherent
+receipt instead of revealing past the stated budget while the
+receipt certifies cumulative spend inside it (ADR-435). The `.ai/`
+contract blocks never spend the orientation budget (the archive
+surfaces own them); they enter only when the query names their path
+(ADR-438). An empty repo answers `status: empty` with a detail
+saying no slice exists.
+
+**Matcher (ADR-423, stem ADR-439).** Question stopwords (`how`,
+`does`, `work`, ...) never seed matching; query tokens and
+path/symbol segments are compared on a deterministic light stem, so
+`routing` binds `router`, `taxes` binds `tax`, and short tokens
+(`tax`, `api`, `jwt`, `sql`, `css`) seed matching instead of being
+dropped. Each entry states `match_strength`, the inverse
+document frequency summed over its matched query tokens, so a rare
+token outweighs a common one. Every document states
+`match_confidence` (`high` | `low` | `none`) with its measured basis:
+high confidence (a narrow matched set through at least one rare token)
+reveals matched entries without graph-rank padding, while low/none
+confidence widens the step chunk x2 automatically — capped by the
+remaining budget, stated as `widened_from_step_bytes` in the receipt —
+and admits graph-rank entries, so a vague query gets a wider slice
+instead of a confidently wrong narrow one. On the fixture corpus of
+twenty tasks with known correct files across Rust, TypeScript,
+Python, and Go shapes (4000-byte budget, step 0), file precision
+measured 22/52 and recall 22/26 before the stem (four tasks at
+confidence `none`) and precision 26/45 with recall 26/26 after; the
+corpus test pins those counts exactly. The original six tasks
+measured precision 9/36 before the ADR-423 matcher and 9/10 after.
+
+```bash
+vibe-assembly-agent orient --query "how does routing work" --budget-bytes 20000 --json
+# expand: --step 1 --spent-bytes <receipt.cumulative_bytes> --seen-id <id> [--seen-id <id> ...]
+```
+
+**Prior-art gate (ADR-425).** Before implementing an idea or wave,
+`vibe_assembly_prior_art` (MCP, workspace-bound),
+`vibe-assembly-agent prior-art`, and `vibe-assembly prior-art` search
+the workspace archive — experience lessons, decisions, changelog,
+known bugs, and incidents — for what was already tried. The document
+states `status` (`precedent_found` | `no_precedent` |
+`empty_archive` | `truncated_archive`), ranked matches with
+source, matched tokens, strength, and a bounded excerpt, the
+documents and sources searched (absent sources stated, never
+silently skipped), and one exact `next_action`
+(`read_precedent` | `proceed` | `seed_archive` |
+`search_truncated_sources`). A source stating more documents
+than the per-source cap judged states itself in
+`sources_truncated`, and a no-match searched prefix answers
+`truncated_archive` instead of certifying `proceed` over
+documents never judged (ADR-441). Each match excerpt anchors on a
+matched segment in the original text, so an archive carrying
+length-changing Unicode lowercase states its precedent instead of
+panicking, and a stem never anchors inside a longer word that
+merely contains it (ADR-442).
+Question stopwords never seed; an empty or stopword-only query
+refuses naming `query`. An archive file that exists but cannot be
+read refuses naming the file instead of answering as an empty
+archive, so a broken record never reads as "never tried". Read-only.
+
+```bash
+vibe-assembly-agent prior-art --query "receipted orientation chunks" --json
+```
+
+**Incident knowledge base (ADR-427).** Each error or bug is recorded
+once in `.ai/INCIDENTS.md` with symptom, root cause, verified fix,
+and regression guard under a unique signature
+(`vibe_assembly_record_incident`, `vibe-assembly-agent
+incident-record`, `vibe-assembly incident-record`; list with
+`incident-list`). A duplicate signature refuses naming the recorded
+entry, blank/padded/multi-line fields refuse naming the field, and
+the store is bounded (1000 incidents, 2000 bytes per field) beside
+the experience lessons it complements: experience teaches recovery,
+incidents name the exact failure. The prior-art gate searches
+incidents with the rest of the archive, so the same bug is never
+debugged twice. A stated incident store at the workspace root, or
+under a case-variant, long, or backup markdown name inside `.ai/`,
+refuses by name on load, list, record, and prior-art instead of
+reading as zero incidents or an empty archive (ADR-430). A recorded
+store that cannot state itself coherently (a duplicate signature or
+field, a stated line inside an entry that no reader binds, an
+impossible date) refuses by name on load, list, record, and prior-art
+instead of dropping stated lines or letting a repeated field win
+(ADR-437).
+
+**Archive-as-baseline (ADR-429).** The archive is the eval baseline:
+`archive-baseline` fingerprints the five archive sources plus the
+environment (os/arch/family) and judges them against
+`.ai/archive-baseline.json`. No drift owes no canary
+(`next_action: none`); drift names the moved sources and owes one
+(`run_canary`); no recorded baseline states `record_baseline`
+instead of claiming either way, and an unreadable baseline refuses
+by name. `--record` writes the baseline; without it the check is
+read-only. Agent and human CLI only, no MCP tool, keeping the
+surface lean. A stated baseline at the workspace root, or under an
+underscore, case-variant, or backup json name inside `.ai/`,
+refuses by name on check and on record instead of reading as no
+baseline (ADR-431). A stated decisions, changelog, or known-bugs
+record inside `.ai/` under a case-variant, hyphen, or backup name,
+or a known-bugs record at the workspace root, refuses by name on
+prior-art and on the baseline check and record instead of reading
+as an absent source or an absent fingerprint (ADR-432); a generic
+root `decisions.md` or `CHANGELOG.md` document states no archive
+source and stays unjudged. A recorded baseline that cannot state
+itself coherently (an archive fingerprint that does not match its
+own stated sources, a field or source no reader binds, a missing
+or non-string source hash, a repeated key) refuses by name
+instead of certifying no drift (ADR-433). An incident store or
+lesson file that cannot state itself coherently refuses by name
+on the baseline check and record instead of recording as the
+eval baseline or certifying no drift beside the prior-art gate
+refusing the same store (ADR-440).
+
 **`next_action` vocabulary.** Every agent surface names its next move
 the same way: a `next_action` value to switch on plus a
 `next_action_detail` naming the exact command, so no caller parses
@@ -1036,14 +1281,22 @@ produces them:
 | --- | --- |
 | run result, `runs` rows, `status`, run summary | `resume`, `resume_with_different_model`, `fix_task_then_resume`, `raise_budget_then_resume`, `inspect`, `none_complete` |
 | `doctor` | `init_workspace`, `fix_doctor_check`, `fix_doctor_probe`, `doctor_probe`, `run_task` |
-| `up` | `none_live`, `fix_router_endpoint`, `fix_prompt_registries`, `fix_run_configuration`, `fix_local_configuration`, `accept_local_or_start_router`, `start_router_or_offline_mock` |
+| `up` | `none_live`, `fix_router_endpoint`, `fix_core_contract_files`, `fix_per_mode_model_files`, `fix_prompt_registries`, `fix_run_configuration`, `fix_local_configuration`, `accept_local_or_start_router`, `start_router_or_offline_mock` |
 | `runs` list | `run_task`, `list_runs`, `inspect_run` |
 | plan create/run/step/status/cancel | `run_plan`, `wait`, `submit_step`, `inspect`, `none` |
-| `init --json` | `doctor`, `inspect` |
+| MCP error `data` | `fix_request`, `fix_arguments`, `inspect`, `list_tools`, `call_known_method`, `init_workspace` |
+| CLI/agent `--json` error document | `fix_arguments` (a stated argument or flag shape the caller can correct, including a stated `--root` that is not an existing directory, ADR-452/ADR-454), `inspect` (runtime state), `start_router_or_offline_mock`, `submit_step` |
+| `init --json` | `doctor`, `fix_arguments` (invalid name, unknown template, or missing `--templates-dir`), `inspect` |
+| `orient` | `expand`, `cut_slice`, `budget_exhausted` |
+| `prior-art` | `read_precedent`, `proceed`, `seed_archive`, `search_truncated_sources` |
 
 Every failure on the agent surface reports a structured error
-`{"error": {"code", "message", "fix", "suggestions", "alternatives"}}`,
-with did-you-mean suggestions for close model/role/run names.
+`{"error": {"code", "message", "fix", "suggestions", "alternatives"}}`
+beside a top-level `next_action` and `next_action_detail` (the fix
+itself), with did-you-mean suggestions for close model/role/run
+names; a plain CLI or agent `--json` refusal carries the same
+top-level pair, so no JSON error document is bare prose a caller
+must parse to decide its next move (ADR-450), and a stated argument the caller can correct names `fix_arguments` rather than `inspect` on the plain agent and init surfaces too (ADR-452).
 
 **Limits an agent must know.**
 
@@ -1138,7 +1391,7 @@ and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
 `va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
 append `-j 2` to Cargo commands.
 
-Current workspace: **1584 tests (1582 passing locally; 2 pre-existing sandbox
+Current workspace: **1645 tests (1643 passing locally; 2 pre-existing sandbox
 UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
 Actions verifies the Windows workspace and the headless Linux
 core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock

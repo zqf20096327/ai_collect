@@ -146,6 +146,7 @@ Use these hashtags in search to filter out the tools
 - [Lovable](https://lovable.dev/) - Idea to app in seconds,Lovable is your superhuman full stack engineer. `#free`
 - [Luminal](https://getluminal.com/) - Clean, transform and analyze spreadsheets at lightspeed with AI `#freemium`
 - [Massvai](https://massvai.com/) - AI full-stack app builder that turns a prompt into a working Next.js app with database, auth and deployment. `#freemium`
+- [OmniBuild Better](https://omnibuildbetter.com/) - Describe a web app, preview and edit the generated React project, and download the source. `#freemium` `#nocode`
 - [VibeKit](https://vibekit.bot/) - Mobile-first AI app builder where each app gets its own persistent coding agent that builds it, hosts it on a live domain and keeps improving it, from an iPhone or the web. `#freemium`
 - [Wishbar](https://wishbar.app/) - Build Mac widgets for the menu bar: describe what you want and your own ChatGPT or Claude builds it, no coding needed. `#paid` `#nocode`
 - [Yingdao AI Power](https://www.yingdao.com/) - Build enterprise AI applications without coding. `#free`
@@ -360,6 +361,7 @@ Use these hashtags in search to filter out the tools
 - [Token Metrics](https://www.tokenmetrics.com/) - AI-powered crypto research and ratings platform with price predictions and portfolio tools. `#freemium`
 - [AgentServices](https://agentservices.to) - x402-paid crypto/market data APIs with 37 MCP tools for AI agents — BTC indicators, DeFi stats, macro data. USDC micropayments on Base. `#paid` `#opensource`
 - [IMBA Wallet Agent API & MCP](https://api-docs.imbawallet.com/agent) - Official MIT MCP servers (keyless remote docs at `https://imbawallet.com/mcp/docs` + Ed25519 prepaid spend) enabling AI agents to issue USDT/TON/BTC-funded virtual Visa/Mastercard cards, 150+ country travel eSIMs, and ~20,000 gift cards. `#freemium` `#opensource`
+- [Mooncatcher Wire](https://www.mooncatcherwire.com) - Free live crypto news wire that ranks top stories by market impact, with search, topic pages, a daily AI digest, trading Signals, and a free MCP server for AI agents. `#free` `#mcp` `#crypto`
 - [OursMeme MCP](https://ours.meme/en/agent) - Official remote Streamable HTTP MCP server and MIT open-source bridge for BNB Chain Testnet perpetual futures across BTC, ETH, and 24/7 Gold. Supports creator-selected 0-Fee Mode or Low-Fee Mode, live Pyth quotes, funding rates, and unsigned EVM calldata without API keys or private keys. `#free` `#opensource`
 - [Pathmint](https://pathmint.edge.report/) - Remote MCP server that checks an x402 seller before an agent pays: live vs ghost ping ($0.01), listing-check ($0.02), seller-payments ($0.02) and Messari gate ($0.02). Pay per call with x402 USDC on Base. Hosted remote MCP server (`https://pathmint.edge.report/mcp`). `#paid` `#mcp` `#crypto`
 
@@ -537,6 +539,7 @@ Use these hashtags in search to filter out the tools
 - [Bolt.new](https://bolt.new/) - AI-powered full-stack web development platform `#freemium`
 - [Browser Agent Blueprint](https://github.com/LydiaTools/browser-agent-blueprint) - Open-source browser agent prompt modules and synthetic recovery examples for uncertain actions. `#free` `#opensource`
 - [Bugasura](https://bugasura.io/) - Bug tracker designed to streamline the reporting, tracking, and closing of bugs for modern technology teams. `#freemium`
+- [CarsXE MCP Server](https://www.carsxe.com) - Official hosted MCP server that exposes CarsXE vehicle data (VIN decode and specs, market value, history, license plate decode, recalls, and more) to Claude, Cursor, ChatGPT, and other MCP clients. `#mcp` `#api` `#freemium`
 - [Clacky AI](https://clacky.ai/) - L3 Agentic AI cloud development environment. `#freemium`
 - [Claude](https://claude.ai/) - Anthropic's AI assistant with advanced reasoning capabilities. `#freemium`
 - [Claude Code](https://docs.anthropic.com/en/docs/claude-code/overview) - Anthropic's terminal-native AI coding agent with agent skills, MCP, and extensible tool system. `#freemium`
@@ -641,6 +644,7 @@ Use these hashtags in search to filter out the tools
 - [MyCrew](https://join-mycrew.com/) - Marketplace where developers can browse and publish downloadable Claude skills, with setup steps, required inputs, and expected outputs on each listing. `#freemium`
 - [molt](https://solvyx.xyz/work/molt) - Coding agent that won't say done on a false claim — on-disk verification and receipts for accepts/refusals. `#free` `#opensource`
 - [NeoMundi Evidence Verify](https://github.com/neomundi-io/neomundi-evidence-gateway) - Apache-2.0 CLI for independently verifying signed AI measurement receipts from a saved export. `#free` `#opensource` `#developer`
+- [NoctHost LLM Memory Calculator](https://nocthost.com/tools/llm-memory-calculator) - Estimates GPU VRAM and CPU RAM for local LLMs by model, quantization and context length. `#free` `#developer`
 - [Novadeck](https://github.com/novadeck-org/novadeck) - Free, open-source desktop app for macOS, Windows and Linux that runs Claude Code, Codex, Antiity and opencode side by side, with every agent's questions and permission asks in one Inbox. `#free` `#opensource`
 - [Oh My Android](https://github.com/ateymoori/oh-my-android) - Native macOS control panel for the Android Emulator and real phones, with a built-in MCP server (18 tools) so Claude Code, Codex and Cursor can see and drive the emulator. `#mcp` `#free` `#opensource`
 - [Ollama](https://ollama.com/) - Run LLMs locally with GPU acceleration. Llama, Mistral, DeepSeek, Gemma and more. `#free` `#opensource`
@@ -808,21 +812,4 @@ Use these hashtags in search to filter out the tools
 - [Textero.ai AI Essay Writer](https://textero.ai/) - Your reliable AI academic assistant for tasks of any scale. `#free`
 - [Trancy](https://trancy.org/) - Language analysis through video and web pages. `#free`
 - [Udacity AI School](https://www.udacity.com/) - Professional industry-expert led training. `#paid`
-- [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Structured whiteboard drawing instructions, recorded lesson playback, and model-comparison benchmarks; new lessons require API keys. `#opensource` `#free`
-
-**[⬆️ Back to Top](#table-of-contents)**
-
-
-## Email Assistant
-
-- [Rytr](https://rytr.me/) - AI writing assistant for fast, affordable, high-quality content. `#freemium`
-- [Superhuman](https://superhuman.com/) -Email client designed for Gmail, focusing on speed and productivity with features like AI email prioritization and instant actions `#paid`
-- [Zapier](https://zapier.com/blog/best-ai-email-assistant/) - Discover the top AI email assistants that streamline your inbox and supercharge your productivity. `#freemium`
-
-**[⬆️ Back to Top](#table-of-contents)**
-
-
-## Experiments
-
-- [Google Labs](https://labs.google/) - Google's hub for early-access AI experiments, including Whisk, NotebookLM, and other prototype tools. `#free`
-- [Hey Data](https://heydata.org/) - Personalize
+- [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) - Structured whiteboard drawing instructions, recorded l

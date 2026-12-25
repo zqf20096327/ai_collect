@@ -5,7 +5,7 @@
 # Agy Lens
 
 **The all-in-one local cockpit & CLI for Antigravity 2.0.**<br>
-Exact context window, live tok/s, 5-hour & weekly quotas, multi-cycle utilization & implied `$` value tracking, subagent tree spend, and 6-style WebGL/Pixel share cards — in one zero-dependency side panel.
+Exact context window, live tok/s, 5-hour & weekly quotas, multi-cycle utilization & implied `$` value tracking, and subagent tree spend — in one zero-dependency side panel.
 
 [![CI](https://github.com/Aoike123/agy-lens/actions/workflows/ci.yml/badge.svg)](https://github.com/Aoike123/agy-lens/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Aoike123/agy-lens?label=release)](https://github.com/Aoike123/agy-lens/releases/latest)
@@ -13,7 +13,7 @@ Exact context window, live tok/s, 5-hour & weekly quotas, multi-cycle utilizatio
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
-**English** · [简体中文](README.zh-CN.md) · [Install](#install-30-seconds) · [What you get](#what-you-get) · [Share Cards](#share-cards-6-styles--motion-export) · [Terminal CLI](#terminal-cli) · [Architecture](docs/architecture.md)
+**English** · [简体中文](README.zh-CN.md) · [Install](#install-30-seconds) · [What you get](#what-you-get) · [Terminal CLI](#terminal-cli) · [Architecture](docs/architecture.md)
 
 <img src="docs/img/hero-en.png" alt="Agy Lens: Overview, Quota and History tabs" width="100%">
 
@@ -30,7 +30,7 @@ Never get blindsided by a 5-hour wall, silent context trimming, quiet weekly quo
 | Official 5-hour **and** weekly quotas with countdowns & opt-in auto-wake | ✅ | — | — | partial |
 | Weekly implied `$` value, shrinkage tracker, in-cycle drill-down & multi-cycle waste (`Used / Total`) | ✅ | — | — | — |
 | Project grouping, subagent tree rollups, pruned history archive & time-locked `% weekly` | ✅ | — | partial | — |
-| 6-style WebGL & Pixel Hero share cards (Live Photo / MP4 / GIF / PNG / SVG) & CLI | ✅ | — | — | — |
+| Built-in Terminal CLI (`npx github:Aoike123/agy-lens`, human & `--json` output) | ✅ | — | — | — |
 | One-click SHA-256-verified in-panel updates | ✅ | — | — | — |
 | Plugins to install | **1** | 1 | 2 | 1 |
 | Runtime dependencies | **0** (built-in Node 24) | Python | 0 | IDE extension host |
@@ -106,15 +106,6 @@ Each tab owns a distinct view without duplicating controls across pages:
 - **Pruned conversation recovery & compaction accounting**: preserves usage even after Antigravity deletes old conversation databases, resolves checkpoint/compaction model enums across DBs, and matches timestamps by response ID.
 - **Project grouping & subagent trees**: toggle **By project / Flat** in **By session** and filter by project across **By session** and **Session list**, rolling up multi-level subagent trees (`self` vs `subagents`), per-pool USD spend, and segment-locked `≈ X% weekly` attribution.
 
-### Share Cards: 6 styles & motion export
-
-Open the **full-bleed Share Modal** from History to turn your `Today / 7d / 30d / All` aggregate metrics into a sanitized visual card — conversation titles and local file paths are never read or included:
-
-- **6 curated styles with Night & Day themes**: **Mountain · Almanac**, **Abyssal · Trench**, **Eclipse · Astrolabe**, **Bauhaus · Overprint**, **Phosphor · Ribbon**, and **Pixel · Hero** (an RPG character card with 13 classes, 6 usage-derived stats, 12 unlockable achievements, and animated pixel sprites & arenas).
-- **60fps WebGL1 live preview & zero-dependency motion export**: render live animated previews and export directly as **Live Photo (`.jpg`)**, **MP4**, **WebM**, **Floyd-Steinberg GIF**, **2× PNG**, or **SVG**, with one-click native OS clipboard copy.
-
-<img src="docs/img/en/share-card.png" alt="Agy Lens 6 Share Card Styles: Mountain, Abyssal, Eclipse, Bauhaus, Phosphor, and Pixel Hero in Night and Day themes" width="100%">
-
 ### Terminal CLI
 
 Get the same numbers in your terminal (requires Node.js 24+):
@@ -168,7 +159,7 @@ Issues and pull requests are welcome, in English or Chinese. The architecture, d
 node scripts/build-release.mjs   # build dist/agy-lens.zip
 ```
 
-If Agy Lens saves you from a rate-limit surprise, helps you right-size your plan, or makes your usage card worth sharing, **give it a ⭐ on GitHub** — it helps other Antigravity users discover it!
+If Agy Lens saves you from a rate-limit surprise or helps you right-size your plan, **give it a ⭐ on GitHub** — it helps other Antigravity users discover it!
 
 ## License
 

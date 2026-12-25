@@ -10,7 +10,7 @@ If Streamlit has paused the app after inactivity, click **“Yes, get this app b
 
 On the 2024 test, the 24h daily-mean outlook beat the seasonal-mean baseline at the tested 01:00 and 15:00 visit-time weather mixes: MAE was 19.86 vs 23.76 µg/m³ (paired 95% CI for the difference: −6.81 to −1.14) at 01:00, and 20.13 vs 23.76 (−6.73 to −0.81) at 15:00. This result is for that hindcast year; 2023 validation did not show significant improvement at either tested time. The 48h card shows the seasonal average because the backtest did not demonstrate improvement.
 
-Since late December 2026, the project has logged every forecast it issues and scores it against nearby monitors; scored results appear on Model Performance after at least 30 scored days, and claims remain unchanged until the ledger has 60+ scored days.
+Since late December 2026, the project logs every forecast it issues and scores it against nearby monitors; comparison results appear on Model Performance after at least 30 scored days, and no claims above change until the ledger has 60 or more scored days.
 
 ## How it works
 
@@ -24,7 +24,7 @@ Since late December 2026, the project has logged every forecast it issues and sc
 
 - Forecast skill depends on weather forecast quality. The standalone day-1 proxy showed no improvement; the 2023 visit-time mix CIs include zero.
 - The 24h daily-mean gate passed on the 2024 test only. The 48h model has no demonstrated improvement over the seasonal average.
-- The model was validated on the 2024 hindcast. There is no measured check at the Darussalam station after 2024 and no comparison with CAMS's own operational forecast. Nearby low-cost monitors in 2026 provide a rough check at different sites only.
+- The model was validated on the 2024 hindcast. There is no measured check at the Darussalam station after 2024 and no comparison with CAMS's own operational forecast. Nearby low-cost monitors in 2026 provide a rough, different-site check only.
 - Less reliable in October: limited evidence (13 of 17 October days covered in 2024; one 2026 point estimate from 2 monitors).
 - Training truth comes from the Darussalam station. Nearby OpenAQ monitors are different sites and do not overlap Darussalam's 2023–2024 record.
 - The live dashboard uses modeled weather. Its outlook is not a live local PM₂.₅ measurement, official AQI, or a safe/unsafe verdict.
@@ -84,7 +84,7 @@ The final command updates model metrics and generates diagnostic figures. The re
 <details>
 <summary>Optional GitHub weather fallback</summary>
 
-The app works without this workflow: it first requests Open-Meteo directly and uses the seasonal baseline if weather is unavailable or stale. The scheduled fallback is currently **enabled in this repository**; check the [Actions page](https://github.com/raiyan-mahmud-git/dhaka-pm25-forecaster/actions) for recent run status. It publishes a small timestamped `weather.json` to the `live-data` branch, which the app can use when the direct request fails.
+The app works without this workflow: it first requests Open-Meteo directly and uses the seasonal baseline if weather is unavailable or stale. The scheduled fallback is currently **enabled in this repository**; check the [Actions page](https://github.com/raiyan-mahmud-git/dhaka-pm25-forecaster/actions) for recent run status. It publishes a small timestamped `weather.json` to the `live-data` branch, which the app can use when the direct request fails. Fallback runs are often several hours apart, so the app treats snapshots older than 2 hours as stale.
 
 To enable it in your own copy, keep `.github/workflows/publish-weather-fallback.yml` on the default branch. In **Settings → Actions → General**, allow GitHub Actions and set workflow permissions to **Read and write permissions**; the workflow limits its token to `contents: write`. Run it manually from **Actions → Publish Open-Meteo weather fallback → Run workflow**. A healthy run completes successfully and logs `Published <n> weather hours`.
 
@@ -95,7 +95,11 @@ GitHub scheduled runs may start late under load and may be paused after about 60
 <details>
 <summary>Optional operational forecast ledger</summary>
 
-Issuance is scheduled at 19:17 and 09:17 UTC (01:17 and 15:17 Asia/Dhaka); scoring runs daily after the previous local target date is complete. The issuing workflow can try up to three fresh runners because Open-Meteo's free tier may return HTTP 429 on shared GitHub IPs. A fallback snapshot older than two hours is flagged `snapshot_aged` when accepted in the final attempt. Manual rows are flagged and excluded from analysis. The ledger records `inference_failed`, `stale`, and `weather_failed` statuses when applicable. Monitor-days with too few hours are retried for up to 5 days. The workflows append forecast rows and per-monitor daily aggregates to the orphan `ledger` branch. The app reads those public CSVs without an API key. You can set `FORECAST_LEDGER_BASE_URL` in Streamlit Secrets to read a different ledger location.
+Each 01:00 and 15:00 Asia/Dhaka slot has three scheduled triggers within about an hour. GitHub has started scheduled runs several hours late. The schedule that fired determines the slot, and `issue_delay_hours` records the delay from its nominal time. The first successful run for a slot wins; later runs skip issuance.
+
+Issuing can try up to three fresh runners because Open-Meteo's free tier may return HTTP 429 on shared GitHub IPs. The ledger records `issued`, `stale`, `weather_failed`, and `inference_failed` statuses. A snapshot older than two hours is flagged `snapshot_aged` when accepted in the final attempt. Manual rows are excluded from analysis. Scoring runs daily, and monitor-days with too few hours are retried for up to 5 days.
+
+Headline analysis uses forecasts issued within 3 hours of the nominal slot. Separate results cover delays of over 3 through 8 hours and over 8 hours. Forecasts issued after the target day started are excluded, and slots without an eligible issued forecast are counted as missed. The workflows append forecast rows and per-monitor daily aggregates to the orphan `ledger` branch. The app reads those public CSVs without an API key. You can set `FORECAST_LEDGER_BASE_URL` in Streamlit Secrets to read a different ledger location.
 
 To enable scoring, add `OPENAQ_API_KEY` under **Settings → Secrets and variables → Actions → New repository secret**. The secret is passed only to the scoring job; do not add it to source, logs, or the ledger branch. The key is not needed for the app or issuing workflow. The workflow repository guard currently permits only `raiyan-mahmud-git/dhaka-pm25-forecaster`; a copy in another repository must update that guard before its workflows can run. OpenAQ readings are daily averages for nearby monitors at different sites, and AirGradient-provider devices are low-cost indicative sensors. The ledger stores no raw hourly readings; provider and licence details are recorded on the branch.
 
@@ -264,7 +268,7 @@ The old “maximum difference 0” check compared Open-Meteo’s Historical Fore
 
 ### Streamlit dashboard
 
-The app has Forecast, History Explorer, Model Performance, and About / Data pages. Model Performance includes an Operational record section for ledger results. It includes a dark-mode option. The optional CAMS estimate appears on About / Data and is display-only; older measured-input models remain available for historical analysis. The Streamlit dashboard was contributed by [@4-22](https://github.com/4-22).
+The app has Forecast, History Explorer, Model Performance, and About / Data pages, plus a dark-mode option. Model Performance includes an Operational record section for ledger results. The optional CAMS estimate appears on About / Data and is display-only; older measured-input models remain available for historical analysis. The Streamlit dashboard was contributed by [@4-22](https://github.com/4-22).
 
 ![Forecast page preview showing the daily outlook, likely range, day-part summaries, and seasonal-average fallback for the 48-hour horizon](docs/screenshots/forecast-demo.png)
 

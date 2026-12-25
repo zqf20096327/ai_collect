@@ -244,3 +244,7 @@ Run against 11 real DWG 2018 (AC1032) construction/survey files
 - **Lineweights** render as hairlines (constant ~1 px).
 - **Per-viewport UCS / layer freeze** not applied; a viewport aimed at an empty
   model region renders empty (correct, but sparse).
+
+## License
+
+Licensed under **GNU AGPL-3.0-only**. See [LICENSE](LICENSE).

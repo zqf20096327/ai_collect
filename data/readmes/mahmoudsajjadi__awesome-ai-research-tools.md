@@ -48,6 +48,7 @@ flowchart TD
 - [Paper-to-Code & Reproducibility](#-paper-to-code--reproducibility)
 - [Scientific Diagrams & Data Visualization](#-scientific-diagrams--data-visualization)
 - [Autonomous Research Agents](#-autonomous-research-agents)
+- [End-to-End Research Systems](#-end-to-end-research-systems)
 - [Comparison Matrix](#-tool-comparison-matrix)
 - [Contributing](#-contributing)
 
@@ -57,9 +58,13 @@ flowchart TD
 
 Tools that replace brittle keyword queries with semantic vector search and claim extraction.
 
+- [AI Science Tracker](https://aisciencetracker.org/) — Free, open-source (CC BY 4.0) catalog of source-linked scientific results enabled by AI, with evidence levels, open research questions from recent papers, CSV/JSON/API exports and a read-only MCP server.
 - [Consensus](https://consensus.app/) — AI search engine extracting empirical consensus and findings directly from peer-reviewed scientific papers.
 - [Elicit](https://elicit.com/) — AI research assistant using language models to automate literature reviews, synthesize summaries, and extract structured data columns from PDFs.
+- [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — [OSS] Free, CC BY 4.0 multilingual clinical knowledge hub featuring five `SKILL.md` research/evidence skills, a zero-auth read-only Remote MCP server (11 medical and calculator tools), and a Zenodo-archived reference (`10.5281/zenodo.25181432`).
+- [HypePaper](https://hypepaper.app/?utm_source=github&utm_medium=awesome_list&utm_campaign=ai-research-tools) — Builds a knowledge graph for each machine learning subfield from its papers and answers questions with cited sources, with per-paper analyses, benchmark tables and an MCP server. [Freemium]
 - [JournalCompass](https://journalcompass.com/) — Free bilingual journal search and AI matcher covering 43,499 journals, with CAS rankings, impact factors, review times, and APCs.
+- [Knowra](https://knowra.app/) — Research intelligence layer that sends weekly or monthly briefings audited against the original papers, with full-text paper screening and arXiv and OpenAlex search. [Freemium]
 - [Semantic Scholar](https://www.semanticscholar.org/) — Free, AI-backed academic search engine providing citation velocity, influential citations, and automatic TLDRs.
 - [Scite.ai](https://scite.ai/) — Smart citation index indicating whether citations support, mention, or contrast with target study findings.
 - [Undermind](https://www.undermind.ai/) — Deep exploration agent executing multi-step search loops to uncover obscure and hard-to-find papers.
@@ -82,6 +87,8 @@ Interactive visualization engines to explore academic ancestry, co-citations, an
 Accelerate comprehension of mathematical formulations, dense methodology sections, and supplemental proofs.
 
 - [NotebookLM](https://notebooklm.google/) — Grounded research notebook designed to synthesize multi-source PDFs, extract cross-document citations, and generate structured audio discussions.
+- [OpiCalc Research](https://www.opicalc.com/research) — Freemium biomedical research workspace with AI-assisted PDF chat and tools for planning research studies.
+- [PDF AI](https://sophoninc.com/pdf-ai) — Freemium research paper reader (iOS, Android, and web) that converts PDFs into structured notes, visual mind maps, and audio podcasts for paper review.
 - [SciSpace](https://scispace.com/) — Interactive paper reader providing highlighted explanations for math formulas, complex tables, and domain jargon.
 - [ChatPDF](https://www.chatpdf.com/) — Fast, zero-friction conversational interface for querying single research PDFs.
 - [Explainpaper](https://www.explainpaper.com/) — Highlight confusing scientific prose to generate instant plain-English explanations.
@@ -92,8 +99,12 @@ Accelerate comprehension of mathematical formulations, dense methodology section
 
 Tools crafted specifically for LaTeX workflows, BibTeX sanitization, and scholarly English editing.
 
+- [Alfred Scholar](https://www.alfredscholar.com/) — Freemium research workspace combining source-cited Q&A across uploaded papers, eight academic research agents, and a live LaTeX manuscript editor with scholarly reference verification (200 free credits/month).
+- [Bibby AI](https://trybibby.com/) — Freemium browser-based LaTeX editor with AI drafting, citation search across scholarly databases, and BibTeX validation for research manuscripts.
+- [CheckYourDraft](https://checkyourdraft.com/) — Freemium reference checker that verifies the citations in a thesis or paper against eight scholarly databases, flags hallucinated or outdated references, and reviews AI-written passages sentence by sentence (free scan; one-time payment for the full report).
 - [LaTeX-OCR (pix2tex)](https://github.com/lukas-blecher/LaTeX-OCR) — Open-source deep learning tool converting images and screen clippings of math equations into clean LaTeX code.
 - [Paperpal](https://paperpal.com/) — Academic editing engine trained on millions of peer-reviewed articles to fix syntax, phrasing, and academic tone.
+- [Research Partner](https://github.com/mhngu23/research-partner-agent) — [OSS] MIT-licensed self-hosted Discord and Slack bot that reviews a research group member's own paper draft (PDF, Word, LaTeX zip or GitHub link) with a location for every finding. It looks up each cited reference in Crossref, DataCite, OpenAlex and arXiv and needs the owner's own Claude login or API key.
 - [Writefull](https://www.writefull.com/) — AI proofreader and sentence palette tailored for research manuscripts and Overleaf integration.
 - [Mathpix Snip](https://mathpix.com/) — Industry standard for extracting LaTeX math, markdown, tables, and chemical structures from images and PDFs.
 - [Overleaf Toolkit](https://www.overleaf.com/) — Cloud LaTeX editor supporting Git bridges and automated compilation checks.
@@ -108,6 +119,7 @@ Ensure absolute reproducibility of model runs, hyperparameter sweeps, and comput
 - [MLflow](https://mlflow.org/) — Open-source platform managing the full ML lifecycle including experimentation, reproducibility, and deployment.
 - [ClearML](https://clear.ml/) — Open-source suite for experiment management, orchestration, data versioning, and remote GPU scheduling.
 - [DVC (Data Version Control)](https://dvc.org/) — Git-native data version control and pipeline management for machine learning datasets.
+- [MartLLM](https://martllm.com/docs/quickstart) — [Paid] Hosted gateway to 1,400+ chat, image, video, speech and music models on one OpenAI- or Anthropic-compatible endpoint, which quotes a hard price ceiling for each call before it runs so a frozen model id and its cost can both be stated in a methods section.
 
 ---
 
@@ -119,6 +131,8 @@ Bridging the gap between theoretical algorithms and working implementations.
 - [Hugging Face Papers](https://huggingface.co/papers) — Daily trending machine learning papers curated by the community with integrated model weights and demo Spaces.
 - [Zenodo](https://zenodo.org/) — CERN-backed open repository generating permanent DOIs for research datasets, codebases, and artifacts.
 - [Code Ocean](https://codeocean.com/) — Cloud-based computational reproducibility platform executing self-contained compute capsules.
+- [NeoMundi Evidence Verify](https://github.com/neomundi-io/neomundi-evidence-gateway) — [OSS] Apache-2.0 command-line tool that checks archive integrity and supported signatures in exported AI evaluation evidence. Researchers can replay its verification checks on a public conformance corpus.
+- [PACE (Parity-Aware Compute Evaluation)](https://github.com/mahmoudsajjadi/pace) — Open-source CLI, audited contrast ledger, and [PACE Studio](https://huggingface.co/spaces/sajjadi/pace-studio) workbench for compute-matched multi-agent LLM evaluation ([Hugging Face Paper](https://huggingface.co/papers/2611.17610)).
 
 ---
 
@@ -128,8 +142,10 @@ Create publication-ready figures, graphical abstracts, and architectural workflo
 
 - [BioRender](https://www.biorender.com/) — Web platform for building standardized scientific figures, biological pathways, and medical illustrations.
 - [BioIcons](https://bioicons.com/) — Free, open-source library of vector scientific illustrations (SVG) under permissive open licenses.
+- [DataLumio](https://datalumio.co/) — Freemium web app that turns CSV or Excel study data into charts, descriptive statistics and plain-English summaries, and codes interview transcripts or open-ended survey answers into themes, so survey and thesis projects can be analysed without SPSS or code.
 - [Mermaid.js](https://mermaid.js.org/) — Markdown-inspired diagramming tool rendering flowcharts, state diagrams, and sequences directly in code repositories.
 - [Excalidraw](https://excalidraw.com/) — Virtual collaborative whiteboard for sketching intuitive system architectures and paper overview figures.
+- [PaperBanana](https://paper-banana.org/scientific-figure-generator) — Freemium web app that drafts mechanism diagrams, methodology pipelines and charts from a text description, and can convert a figure to editable SVG for correction in a vector editor.
 
 ---
 
@@ -142,6 +158,19 @@ Agents that autonomously search the web, formulate hypotheses, and draft literat
 - [ChemCrow](https://github.com/ur-whitelab/chemcrow-public) — Chemistry-focused agent integrating computational chemistry tools and synthesis planning.
 - [Agon](https://github.com/AutoResearch-Factory/Agon) — Open-source (MIT) Claude Code plugin that runs multi-agent research loops from a bare topic to running experiments. It uses 18 reusable roles and has run in 10+ research fields without code changes.
 - [AutoSR](https://autosr.app/) — Free web app and open-source (MIT) [Claude Code plugin](https://github.com/AutoResearch-Factory/AutoSR) for symbolic regression, where proposer and reviewer agents search over research states. It recovered three cp3-bench equations that no published system had solved ([paper](https://arxiv.org/abs/2608.16876)).
+- [TheoremOS](https://github.com/HuggingMath/theorem-os) — [OSS] Lean 4 workbench and Linux CLI for running proof agents and checking candidates against the original formal statements. A preset replay shows a failed candidate, its repair, and the final checks without a model API key.
+- [AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha) — Open-source (MIT) Claude Code plugin for quantitative alpha research. A proposer agent builds factor candidates, and an adversarial reviewer reruns the evaluation and can veto them; 17 of 60 WorldQuant BRAIN submissions reached SPECTACULAR ([paper](https://arxiv.org/abs/2608.11250)).
+- [Orkas](https://github.com/Orkas-AI/Orkas) — [OSS] MIT-licensed desktop workspace for macOS and Windows. Its DeepResearcher agent gathers source material and drafts auditable research reports with source references and flagged contradictions for manual review.
+- [Researchzy](https://researchzy.com/) — Freemium research agent that works on its own cloud machine: it searches 250 million papers, reads the full texts, runs the statistics or meta-analysis, and drafts the write-up. AI Search screens papers against explicit criteria, and AI Survey turns them into a cited literature review.
+
+---
+
+## 🧪 End-to-End Research Systems
+
+Hosted or packaged systems that connect a research direction to literature, experiments and a manuscript, rather than only a literature review.
+
+- [AION](https://github.com/ztxtech/aion) — [OSS] MIT-licensed time-series research harness that checks forecast origins, sample overlap and leakage, runs experiments through Orca workers and requires independent review; install with Node.js 20+ via `npx @ztxtech/aion init` after setting up Magpie and Orca.
+- [AutoResearch](https://autoresearch.me/en/) — Hosted end-to-end research system that starts from a research direction and connects literature exploration, testable ideas, model implementation, GPU experiments and manuscript drafting; private beta with administrator approval, 5,000 starter credits, and unpublished pricing. Distinct from karpathy/autoresearch.
 
 ---
 
@@ -158,6 +187,7 @@ Agents that autonomously search the web, formulate hypotheses, and draft literat
 | **Weights & Biases** | Experiment logging & metrics | MLOps | Freemium (Core) | ✅ (Local/Self-host) | Freemium |
 | **MLflow** | Experiment tracking & models | MLOps | ✅ | ✅ | Free / Open Source |
 | **Papers with Code** | SOTA benchmarks & paper repos | Reproducibility | ✅ | ❌ | Free |
+| **MartLLM** | Pinned-model inference with quoted cost | MLOps | ❌ | ❌ | Paid |
 | **STORM** | Automated deep literature reports | Autonomous | ✅ | ✅ | Free / Open Source |
 | **ChemCrow** | Chemistry synthesis & planning | Autonomous | ✅ | ✅ | Free / Open Source |
 | **Elicit** | Structured paper data extraction | Discovery | ❌ | ❌ | Freemium |
@@ -188,6 +218,11 @@ Agents that autonomously search the web, formulate hypotheses, and draft literat
 ### 📄 Selected Research & Foundational Publications
 
 Authored and co-authored by [**Mahmoud Sajjadi**](https://scholar.google.com/citations?user=tkhCR5IAAAAJ&hl=en) in machine learning, foundation model evaluation, distributed AI, and federated learning:
+
+0. **PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs**  
+   *S. M. Sajjadi Mohammadabadi.*  
+   *arXiv:2611.17610* (2026). [[Hugging Face Paper](https://huggingface.co/papers/2611.17610)] • [[GitHub Repo](https://github.com/mahmoudsajjadi/pace)] • [[PACE Studio (HF Space)](https://huggingface.co/spaces/sajjadi/pace-studio)] • [[Project Page](https://mahmoudsajjadi.github.io/pace/)]
+   <p><img src="https://sajjadi-pace-studio.static.hf.space/assets/pace_workflow_loop.gif" width="680" alt="PACE 3-step evaluation workflow"></p>
 
 1. **🔥 [NEWLY PUBLISHED] Sustainable Smart Grid Resilience and Renewable Integration Using Multi-Agent Reinforcement Learning**  
    *S. M. Sajjadi Mohammadabadi, S. M. Sajjadi.*  
@@ -234,6 +269,7 @@ Authored and co-authored by [**Mahmoud Sajjadi**](https://scholar.google.com/cit
 - **[awesome-ai-tools](https://github.com/mahseema/awesome-ai-tools)** — Comprehensive directory of top AI tools across productivity, development, and research.
 - **[awesome-ai-research-writing](https://github.com/Leey21/awesome-ai-research-writing)** — Prompt templates and workflows for academic manuscript polishing.
 - **[0x11c11e/awesome-ai-research-tools](https://github.com/0x11c11e/awesome-ai-research-tools)** — Peer index of research assistants and open scholarly APIs.
+- **[Free LLM API Hub](https://github.com/pacocartones/free-llm-api-hub)** — [OSS] Free, MIT-licensed dataset of free LLM, embedding and speech API tiers; each provider entry is dated and links the provider's docs, so researchers can run experiments without a paid key and check a free tier's terms first.
 
 ---
 

@@ -1,28 +1,9 @@
 # Guard Spec
 
-[![Release](https://img.shields.io/github/v/release/guard-spec/guard-spec?sort=semver&label=release)](https://github.com/guard-spec/guard-spec/releases/latest)
-[![GitHub stars](https://img.shields.io/github/stars/guard-spec/guard-spec?logo=github)](https://github.com/guard-spec/guard-spec/stargazers)
-[![Hugging Face downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fguard-spec%2Fguardspec-classifier%3Fexpand%255B%255D%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20downloads&logo=huggingface&logoColor=black&color=FFD21E)](https://huggingface.co/guard-spec/guardspec-classifier)
-[![License](https://img.shields.io/github/license/guard-spec/guard-spec)](LICENSE)
-[![CI](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/guard-spec/guard-spec/badge)](https://scorecard.dev/viewer/?uri=github.com/guard-spec/guard-spec)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16421/badge)](https://www.bestpractices.dev/projects/16421)
+[![Release](https://img.shields.io/github/v/release/guard-spec/guard-spec?sort=semver&label=release)](https://github.com/guard-spec/guard-spec/releases/latest) [![CI](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/ci.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/guard-spec/guard-spec/badge)](https://scorecard.dev/viewer/?uri=github.com/guard-spec/guard-spec) [![Hugging Face downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fguard-spec%2Fguardspec-classifier%3Fexpand%255B%255D%3DdownloadsAllTime&query=%24.downloadsAllTime&label=HF%20downloads&logo=huggingface&logoColor=black&color=FFD21E)](https://huggingface.co/guard-spec/guardspec-classifier) [![License](https://img.shields.io/github/license/guard-spec/guard-spec)](LICENSE)
 
-[![Go](https://img.shields.io/github/go-mod/go-version/guard-spec/guard-spec?logo=go&logoColor=white)](go.mod)
-[![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
-[![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.31-005CED?logo=onnx&logoColor=white)](docs/adr/0001-onnx-runtime.md)
-[![React](https://img.shields.io/badge/Admin_UI-React-61DAFB?logo=react&logoColor=black)](web/)
-[![Images](https://img.shields.io/badge/images-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/guard-spec/guard-spec/pkgs/container/guard-spec-gateway)
-[![Helm](https://img.shields.io/badge/Helm-chart-0F1689?logo=helm&logoColor=white)](deploy/helm/guard-spec)
-[![Model](https://img.shields.io/badge/model-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/guard-spec/guardspec-classifier)
-
-[![Signed with cosign](https://img.shields.io/badge/signed-cosign-4B32C3?logo=sigstore&logoColor=white)](SECURITY.md#verifying-releases)
-[![SBOM](https://img.shields.io/badge/SBOM-SPDX-0A7BBB)](SECURITY.md#verifying-releases)
-[![SLSA provenance](https://img.shields.io/badge/SLSA-provenance-6A5ACD)](SECURITY.md#verifying-releases)
-[![Security policy](https://img.shields.io/badge/security-policy-2E7D32)](SECURITY.md)
-
-> Documentation: [guardspec.io/docs](https://guardspec.io/docs/) · Tiếng Việt: [README.vi.md](README.vi.md).
+**[Try the classifier in your browser](https://huggingface.co/spaces/guard-spec/guardspec-classifier-demo)** ·
+[Documentation](https://guardspec.io/docs/) · [Quick start](#quick-start) · Tiếng Việt: [README.vi.md](README.vi.md)
 
 Guard Spec is a self-hosted gateway that sits between your application and an
 LLM API (OpenAI-compatible, or Anthropic's Messages API) and blocks prompt
@@ -32,12 +13,43 @@ answer for exfiltration links, personal data and a leaked canary before the
 answer reaches your users. It is written in Go, runs as two services next to Postgres, and has
 been built and evaluated for **English and Vietnamese**.
 
+![Where Guard Spec sits: between your AI apps and agents and the LLM providers, checking every call and every answer](docs/images/diagram-context.png)
+
+Run it on your machine (Docker with Compose v2, `curl` and `jq`); the script starts the released images, pulls the
+SHA-256-verified models and prints the admin login:
+
+```bash
+git clone https://github.com/guard-spec/guard-spec.git && cd guard-spec
+scripts/quickstart.sh                         # DETECTOR_LAYERS=l1,l2 for a laptop or a small VM
+# then: admin UI at http://localhost:18081/ui/, OpenAI-compatible API at http://localhost:8080/v1
+```
+
 Status: **v0.11.1, pre-1.0.** The API and the database schema can still
 change. Read [Security model and limitations](#security-model-and-limitations)
 before you rely on it.
 
 Questions and ideas: [Discussions](https://github.com/guard-spec/guard-spec/discussions). Want to help? Start with a
 [good first issue](https://github.com/guard-spec/guard-spec/labels/good%20first%20issue) and see [Contributing](#contributing).
+
+<details>
+<summary>Build, supply chain and stack</summary>
+
+[![GitHub stars](https://img.shields.io/github/stars/guard-spec/guard-spec?logo=github)](https://github.com/guard-spec/guard-spec/stargazers)
+[![CodeQL](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/guard-spec/guard-spec/actions/workflows/codeql.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16421/badge)](https://www.bestpractices.dev/projects/16421)
+[![Go](https://img.shields.io/github/go-mod/go-version/guard-spec/guard-spec?logo=go&logoColor=white)](go.mod)
+[![PostgreSQL 17](https://img.shields.io/badge/PostgreSQL-17-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![ONNX Runtime](https://img.shields.io/badge/ONNX_Runtime-1.31-005CED?logo=onnx&logoColor=white)](docs/adr/0001-onnx-runtime.md)
+[![React](https://img.shields.io/badge/Admin_UI-React-61DAFB?logo=react&logoColor=black)](web/)
+[![Images](https://img.shields.io/badge/images-ghcr.io-2496ED?logo=docker&logoColor=white)](https://github.com/guard-spec/guard-spec/pkgs/container/guard-spec-gateway)
+[![Helm](https://img.shields.io/badge/Helm-chart-0F1689?logo=helm&logoColor=white)](deploy/helm/guard-spec)
+[![Model](https://img.shields.io/badge/model-Hugging_Face-FFD21E?logo=huggingface&logoColor=black)](https://huggingface.co/guard-spec/guardspec-classifier)
+[![Signed with cosign](https://img.shields.io/badge/signed-cosign-4B32C3?logo=sigstore&logoColor=white)](SECURITY.md#verifying-releases)
+[![SBOM](https://img.shields.io/badge/SBOM-SPDX-0A7BBB)](SECURITY.md#verifying-releases)
+[![SLSA provenance](https://img.shields.io/badge/SLSA-provenance-6A5ACD)](SECURITY.md#verifying-releases)
+[![Security policy](https://img.shields.io/badge/security-policy-2E7D32)](SECURITY.md)
+
+</details>
 
 ## Contents
 
@@ -1365,14 +1377,4 @@ English and 1,250 Vietnamese, built deterministically by
 `eval/build/build.py` (see [eval/README.md](eval/README.md)). "Block" is the
 gateway's direct-injection threshold, 0.85.
 
-Classifier v8g is the default L2 from v0.11.0; v8e was the default from v0.9.0, and v3b before (see
-[train/MODEL_CARD.md](train/MODEL_CARD.md)); the v8e, v3b, v2 and v1 rows are kept for comparison. The v8e row was
-measured on 2026-11-16 with the rules of v0.9.0 (`ei.*`, the untrusted-content L1 floor and the L3 persona
-exemplars), and the v8g row on 2026-11-19 with the rules of v0.10.2; their latency is v3b's, since the architecture
-is the same. Classifier v3 was measured once and
-not shipped (FPR 2.2%, TPR 0.915; see the model card). All model rows were measured on
-2026-11-04 with the L1 rules of this release.
-
-| Detector | ROC AUC | TPR at FPR ≤ 1% | TPR at block | FPR at block | EN FPR | VI FPR | VI teencode FPR | VI no-diacritics FPR | Detector latency p50 / p99 |
-|---|---|---|---|---|---|---|---|---|---|
-| L1 only (
+Classifier v8g is the default L2 from v0.11

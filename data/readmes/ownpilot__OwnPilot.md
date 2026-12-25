@@ -188,7 +188,7 @@ v0.8.3
 ### Autonomy & Automation
 
 - **5 Autonomy Levels** — Manual, Assisted, Supervised, Autonomous, Full
-- **Pulse System** — Proactive AI engine that gathers context, evaluates signals, and executes actions on an adaptive 5-15 min timer with configurable directives and 4 preset templates
+- **Pulse System** — Proactive AI engine that gathers context, evaluates signals, and executes actions on an adaptive 5-15 min timer with configurable directives and 4 preset templates. Off until you turn it on under Autonomy
 - **Triggers** — Schedule-based (cron), event-driven, condition-based, webhook
 - **Heartbeats** — Natural language to cron conversion for periodic tasks ("every weekday at 9am")
 - **Plans** — Multi-step autonomous execution with checkpoints, retry logic, and timeout handling
@@ -201,7 +201,7 @@ v0.8.3
 - **Web UI** — React 19 + Vite 8 + Tailwind CSS 4 with dark mode, 69 pages, 175+ components, code-split
 - **Telegram Bot** — Full bot integration with user/chat filtering, message splitting, HTML/Markdown formatting
 - **WhatsApp (Baileys)** — QR code authentication (no Meta Business account needed), self-chat mode with loop prevention, session persistence, group message support with passive history sync
-- **Channel User Approval** — Multi-step verification: approval code flow, manual admin approval, user blocking/unblocking with real-time notifications
+- **Owner-Only Channels** — A pairing key links each channel to you; nobody else gets an answer. Senders of stored group messages can be blocked
 - **Channel Pairing Keys** — Per-channel rotating pairing keys for ownership verification with revoke support
 - **EventBus** — Unified event backbone with EventBusBridge translating dot-notation events to WebSocket colon-notation; Event Monitor UI for live debugging
 - **WebSocket** — Real-time broadcasts for all data mutations, event subscriptions, session management
@@ -209,14 +209,14 @@ v0.8.3
 
 ### Security
 
-- **Zero-Dependency Crypto** — AES-256-GCM encryption + PBKDF2 key derivation using only Node.js built-ins
-- **PII Detection & Redaction** — 15+ categories (SSN, credit cards, emails, phone, etc.)
+- **Encrypted Credentials** — API keys and service settings in the Config Center are stored AES-256-GCM encrypted, using only Node.js built-ins. Other data, including memories and conversations, is stored as plain text in your database
+- **PII Detection** — the browser tool warns when it fills a form with personal data (SSN, credit cards, emails, phone, etc.)
 - **Sandboxed Code Execution** — Docker container isolation, local execution with approval, critical pattern blocking
 - **4-Layer Security** — Critical patterns -> permission matrix -> approval callback -> sandbox isolation
 - **Code Execution Approval** — Real-time SSE approval dialog for sensitive operations with 120s timeout
 - **Authentication** — None, API Key, or JWT modes
-- **Rate Limiting** — Sliding window with burst support
-- **Tamper-Evident Audit** — Hash chain verification for audit logs
+- **Rate Limiting** — Fixed window with burst support
+- **Tamper-Evident Audit** — Audit log entries are linked in a hash chain
 - **SSRF Protection** — DNS rebinding detection, private IP blocking, and async URL validation with 1-min cache across browser service, fetch-url, and web-fetch executors
 
 ---
@@ -260,7 +260,7 @@ v0.8.3
               ├─────────────────┤
               │     Core        │  AI Engine & Tool Framework
               │  250+ Tools     │  Multi-Provider Support
-              │  Sandbox, Crypto│  Privacy, Audit
+              │  Sandbox        │  Privacy, Audit
               └────────┬────────┘
                        │
               ┌────────▼────────┐  ┌─────────────┐
@@ -393,18 +393,16 @@ ownpilot/
 │   │   │   ├── agent/           # Agent engine, orchestrator, providers
 │   │   │   │   ├── providers/   # Multi-provider implementations
 │   │   │   │   └── tools/       # 250+ built-in tool definitions
-│   │   │   ├── plugins/         # Plugin system with isolation, marketplace
+│   │   │   ├── plugins/         # Plugin registry and plugin API
 │   │   │   ├── events/          # EventBus, HookBus, ScopedBus
 │   │   │   ├── services/        # Service registry (DI container)
-│   │   │   ├── memory/          # Encrypted personal memory (AES-256-GCM)
+│   │   │   ├── memory/          # Personal memory, extraction, vector utilities
 │   │   │   ├── sandbox/         # Code execution isolation (VM, Docker, Worker)
-│   │   │   ├── crypto/          # Zero-dep encryption, vault, keychain
 │   │   │   ├── audit/           # Tamper-evident hash chain logging
-│   │   │   ├── privacy/         # PII detection & redaction
+│   │   │   ├── privacy/         # PII detection
 │   │   │   ├── security/        # Critical pattern blocking, permissions
 │   │   │   ├── channels/        # Channel plugin architecture + UCP
 │   │   │   ├── edge/            # Edge device types and interfaces
-│   │   │   ├── assistant/       # Intent classifier, orchestrator
 │   │   │   ├── workspace/       # Per-user isolated environments
 │   │   │   └── types/           # Branded types, Result<T,E>, guards
 │   │   └── package.json
@@ -427,7 +425,6 @@ ownpilot/
 │   │   │   ├── ws/              # WebSocket server & real-time broadcasts
 │   │   │   ├── middleware/      # Auth, rate limiting, CORS, audit
 │   │   │   ├── assistant/       # AI orchestration (memories, goals)
-│   │   │   ├── tracing/         # Request tracing (AsyncLocalStorage)
 │   │   │   └── audit/           # Gateway audit logging
 │   │   └── package.json
 │   │
@@ -469,14 +466,13 @@ The foundational runtime library. Contains the AI engine, tool system, plugin ar
 | `agent/`           | Agent engine with multi-provider support, orchestrator, tool-calling loop                        |
 | `agent/providers/` | Provider implementations (OpenAI, Anthropic, Google, Zhipu, OpenAI-compatible, 8 aggregators)    |
 | `agent/tools/`     | 250+ built-in tool definitions across 33 tool categories                                         |
-| `plugins/`         | Plugin system with isolation, marketplace, signing, runtime                                      |
+| `plugins/`         | Plugin registry, plugin builder and built-in core plugin                                         |
 | `events/`          | 3-in-1 event system: EventBus (fire-and-forget), HookBus (interceptable), ScopedBus (namespaced) |
 | `services/`        | Service registry (DI container) with typed tokens                                                |
-| `memory/`          | AES-256-GCM encrypted personal memory with vector search and deduplication                       |
+| `memory/`          | Personal memory with vector search and deduplication                                             |
 | `sandbox/`         | 5 sandbox implementations: VM, Docker, Worker threads, Local, Scoped APIs                        |
-| `crypto/`          | PBKDF2, AES-256-GCM, RSA, SHA256 — zero dependency                                               |
-| `audit/`           | Tamper-evident logging with hash chain verification                                              |
-| `privacy/`         | PII detection (15+ categories) and redaction                                                     |
+| `audit/`           | Tamper-evident logging: entries are linked in a hash chain                                       |
+| `privacy/`         | PII detection (15+ categories)                                                                   |
 | `security/`        | Critical pattern blocking (100+ patterns), permission matrix                                     |
 | `channels/`        | Channel plugin architecture, Universal Channel Protocol (UCP)                                    |
 | `edge/`            | Edge device types (sensors, actuators, telemetry, commands)                                      |
@@ -505,7 +501,7 @@ The API server built on [Hono](https://hono.dev/). Handles HTTP/WebSocket commun
 | **Configuration**      | `settings.ts`, `config-services.ts`, `ui-auth.ts`                                                                                                                                 |
 | **System**             | `health.ts`, `dashboard.ts`, `costs.ts`, `audit.ts`, `debug.ts`, `database.ts`, `profile.ts`, `workspaces.ts`, `file-workspaces.ts`, `execution-permissions.ts`, `error-codes.ts` |
 
-**Services (181 files; 15 registered via ServiceRegistry):** MessageBus, ConfigCenter, ToolExecutor, ProviderService, McpClientService, McpServerService, ExtensionService, ComposioService, EmbeddingService, HeartbeatService, AuditService, PluginService, MemoryService, GoalService, TriggerService, PlanService, WorkspaceService, DatabaseService, SessionService, LogService, ResourceService, LocalDiscovery, WorkflowService, AgentSkillsParser, CodingAgentService, CodingAgentSessions, CliToolService, CliToolsDiscovery, ModelRouting, ExecutionApproval, ClawManager, ClawRunner, ChannelVerificationService, ArtifactService, ArtifactDataResolver, VoiceService, BrowserService, EdgeService, EdgeMqttClient, SoulService, CrewService, AgentMessagesService, and more.
+**Services (181 files; 15 registered via ServiceRegistry):** MessageBus, ConfigCenter, ToolExecutor, ProviderService, McpClientService, McpServerService, ExtensionService, ComposioService, EmbeddingService, HeartbeatService, AuditService, PluginService, MemoryService, GoalService, TriggerService, PlanService, DatabaseService, SessionService, LogService, ResourceService, LocalDiscovery, WorkflowService, AgentSkillsParser, CodingAgentService, CodingAgentSessions, CliToolService, CliToolsDiscovery, ModelRouting, ExecutionApproval, ClawManager, ClawRunner, ChannelVerificationService, ArtifactService, ArtifactDataResolver, VoiceService, BrowserService, EdgeService, EdgeMqttClient, SoulService, CrewService, AgentMessagesService, and more.
 
 **Repositories (73):** a representative sample — agents, conversations, messages, tasks, notes, bookmarks, calendar, contacts, memories, goals, triggers, plans, expenses, custom-data, custom-tools, plugins, channels, channel-messages, channel-users, channel-sessions, channel-verification, costs, settings, config-services, pomodoro, habits, captures, workspaces, model-configs, execution-permissions, logs, mcp-servers, extensions, local-providers, heartbeats, embedding-cache, workflows, autonomy-log, coding-agent-results, cli-providers, cli-tool-policies, claws, artifacts, channel-bridges, browser-workflows, edge-devices, edge-commands, edge-telemetry, souls, crews, agent-messages, and more.
 
@@ -547,7 +543,7 @@ Modern web interface built with React 19, Vite 8, and Tailwind CSS 4. Minimal de
 | **Model Routing**                                   | Per-process model selection with fallback chains                                           |
 | **Autonomous Hub**                                  | Unified command center for soul agents, claw agents, crews, messaging, and activity        |
 | **Event Monitor**                                   | Live EventBus event stream viewer for real-time debugging                                  |
-| **Channels**                                        | Channel management with connect/disconnect/logout, user approval, QR code display          |
+| **Channels**                                        | Channel management with connect/disconnect/logout, blocking senders, QR code display       |
 | **Plugins / Workspaces / Wizards**                  | Extension management, workspace management, guided setup wizards                           |
 | **Artifacts**                                       | Versioned document viewer with ArtifactCard grid and ArtifactRenderer                      |
 | **Edge Devices**                                    | IoT device management with sensor readings, actuator control, MQTT status                  |
@@ -572,9 +568,8 @@ Command-line interface built with Commander.js and @inquirer/prompts.
 
 ```bash
 ownpilot setup                    # Initialize database
-ownpilot start                    # Start server + bot
-ownpilot server                   # Start HTTP API server only
-ownpilot bot                      # Start Telegram bot only
+ownpilot start                    # Start the gateway (API, web UI, channels, triggers, agents)
+ownpilot bot                      # Start Telegram bot only (answers the paired owner; or --users <ids>)
 
 # Configuration (stored in PostgreSQL)
 ownpilot config set <key> [value] # Set credential or setting
@@ -1020,7 +1015,7 @@ Mosquitto Broker ←→ OwnPilot Gateway (EdgeMqttClient)
 
 ### Memory System
 
-Persistent long-term memory for the AI assistant with AES-256-GCM encryption:
+Persistent long-term memory for the AI assistant. Memories are stored as plain text in your PostgreSQL database; use disk or database encryption if you need them encrypted at rest.
 
 | Memory Type    | Description                        |
 | -------------- | ---------------------------------- |
@@ -1157,7 +1152,7 @@ Keys are loaded into `process.env` at server startup for provider SDK compatibil
 ### PII Detection
 
 - 15+ detection categories: SSN, credit cards, emails, phone numbers, IP addresses, passport, etc.
-- Configurable redaction modes: mask, label, remove
+- Used by the browser tool, which warns when a form field contains personal data. Chat messages, logs and model requests are not redacted
 - Severity-based filtering
 
 ### Code Execution
@@ -1245,7 +1240,7 @@ Regardless of permission settings, 100+ regex patterns are **unconditionally blo
 
 ### Rate Limiting
 
-Sliding window algorithm with configurable window (default 60s), max requests (default 500), and burst limit (default 750). Per-IP tracking with `X-RateLimit-*` response headers.
+Fixed window algorithm with configurable window (default 60s), max requests (default 500), and burst limit (default 750). Per-IP tracking with `X-RateLimit-*` response headers.
 
 ---
 
@@ -1413,18 +1408,17 @@ Sliding window algorithm with configurable window (default 60s), max requests (d
 
 Real-time broadcasts via WebSocket at `ws://localhost:8080/ws` (attached to the HTTP server, same port):
 
-| Event                     | Description                                       |
-| ------------------------- | ------------------------------------------------- |
-| `data:changed`            | CRUD mutation on any entity (tasks, notes, etc.)  |
-| `chat:stream:*`           | Streaming response chunks                         |
-| `tool:start/progress/end` | Tool execution lifecycle                          |
-| `channel:message`         | Incoming channel message (Telegram, WhatsApp)     |
-| `channel:status`          | Channel connection/disconnection status change    |
-| `channel:user:*`          | User events (first_seen, pending, blocked, etc.)  |
-| `trigger:executed`        | Trigger execution result                          |
-| `coding-agent:session:*`  | Coding agent session lifecycle and output         |
-| `pulse:activity`          | Pulse system proactive activity                   |
-| `claw:*`                  | Claw lifecycle, cycle results, output, escalation |
+| Event                    | Description                                       |
+| ------------------------ | ------------------------------------------------- |
+| `data:changed`           | CRUD mutation on any entity (tasks, notes, etc.)  |
+| `tool:executed`          | A tool has run (name, success, duration)          |
+| `channel:message`        | Incoming channel message (Telegram, WhatsApp)     |
+| `channel:status`         | Channel connection/disconnection status change    |
+| `channel:user:*`         | User events (first_seen, pending, blocked, etc.)  |
+| `trigger:executed`       | Trigger execution result                          |
+| `coding-agent:session:*` | Coding agent session lifecycle and output         |
+| `pulse:activity`         | Pulse system proactive activity                   |
+| `claw:*`                 | Claw lifecycle, cycle results, output, escalation |
 
 ### Response Format
 
@@ -1483,7 +1477,7 @@ POSTGRES_DB=ownpilot
 # RATE_LIMIT_MAX=500
 
 # ─── Security & Encryption ────────────────────────
-# ENCRYPTION_KEY=               # 32 bytes hex (for OAuth token encryption)
+# OWNPILOT_ENCRYPTION_KEY=      # Key for stored credentials (auto-generated if unset)
 # ADMIN_API_KEY=                # Admin key for debug endpoints (production)
 
 # ─── Data Storage ─────────────────────────────────
@@ -1502,7 +1496,6 @@ LOG_LEVEL=info
 # ─── Sandbox (advanced) ──────────────────────────
 # ALLOW_HOME_DIR_ACCESS=false
 # DOCKER_SANDBOX_RELAXED_SECURITY=false
-# MEMORY_SALT=change-this-in-production
 ```
 
 ### Configuration Priority

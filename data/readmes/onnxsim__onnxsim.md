@@ -72,7 +72,7 @@ constant folding until the model stops changing. Around that it offers:
   simplification/checking with `--overwrite-input-shape` and `--test-input-shape`.
 - **Fixed input values.** Turn inputs that never change into constants with
   `--fix-input num_steps=4` (Python: `fix_inputs={"num_steps": 4}`), e.g. to unroll
-  a `Loop` whose trip count is a model input.
+  a `Loop` whose trip count, or `while i < n` limit, is a model input.
 - **[Custom operators](#custom-operators).** Keeps custom ops (TensorRT plugins,
   vendor domains, or custom ops in the default ONNX domain) unchanged and picks
   up schemas registered via `onnx.defs.register_schema` automatically.
@@ -92,6 +92,8 @@ constant folding until the model stops changing. Around that it offers:
 - **[Transformers export](#transformers-export).** Export a Hugging Face
   `transformers` model straight to a simplified ONNX deployment directory with
   `onnxsim.export_transformers_model()`.
+- **[FITQ checkpoints](#fitq-checkpoints).** Build an ONNX model from a FITQ 2.0
+  trellis-quantized checkpoint, or decode its weights to numpy.
 - **[Diffusion model export](#diffusion-model-export).** Export a Hugging
   Face `diffusers` pipeline (Stable Diffusion, SDXL, ...) straight to a
   simplified ONNX deployment directory with
@@ -124,7 +126,8 @@ constant folding until the model stops changing. Around that it offers:
   model's own float weights against a reference model, for a model something
   else (a pruning, a requantization) already changed.
 - **Subgraph simplification.** Simplify `If`/`Loop`/`Scan` subgraph bodies too
-  with `--include-subgraph`.
+  with `--include-subgraph` (Python: `include_subgraph=True`). Weights that
+  bodies share stay shared.
 - **[MLIR export](#exporting-to-mlir-torch-mlir--onnx-mlir).** Hand the simplified
   model to [torch-mlir](https://github.com/llvm/torch-mlir) (Torch dialect) or
   [onnx-mlir](https://github.com/onnx/onnx-mlir) (ONNX dialect) with `--emit-mlir`
@@ -1468,6 +1471,85 @@ knowledge-distillation demo that trains a ~162M-parameter causal-LM student
 also runs a (much smaller, toy-scale) version of the same distillation
 training live in a browser tab, via ONNX Runtime Web's on-device training
 API -- no PyTorch, no server.
+
+## FITQ checkpoints
+
+[FITQ 2.0](https://github.com/Morrowmake/fitq) is a 0.5–6 bit trellis-coded
+weight format, stored as a Hugging Face-style directory plus a
+`fitq_manifest.json`. `reconstruct_hf_graph()` reads such a directory like the
+unquantized checkpoint it was made from (`llama`, `mistral`, `qwen2` and `qwen3`
+model types), and `load_fitq_weights()` gives you the decoded weights of any
+architecture as numpy arrays:
+
+```python
+import onnx
+import onnxsim
+
+model = onnxsim.reconstruct_hf_graph("Qwen3-0.6B-FITQ-3.5bpw", seq_len=128)
+onnx.save(model, "model.onnx", save_as_external_data=True)
+
+weights = onnxsim.load_fitq_weights(
+    "Some-MoE-FITQ", names=["model.layers.0.self_attn.q_proj.weight"]
+)
+```
+
+By default the weights are decoded to float32, so the ONNX model has FITQ's
+quantization error but not its small size. `fitq_mode` keeps them packed instead:
+
+```python
+model = onnxsim.reconstruct_hf_graph(
+    "Qwen3-0.6B-FITQ-3.5bpw", seq_len=128, fitq_mode="a8"
+)
+```
+
+| `fitq_mode` | Weights in the model | Activations |
+|---|---|---|
+| `"float"` (default) | float32 | float32 |
+| `"a16"` | packed | float32 |
+| `"a8"` | packed | FITQ's dynamic INT8, one scale per block (128 values unless the checkpoint says otherwise) |
+
+The packed modes use operators in the `ai.onnxsim.fitq` domain
+(`TrellisDecode_<code>`, `Hadamard_<block>`, `MatMulA8`, ...; see
+`onnxsim/ported_fitq.h`). Each one is a function stored in the model and written in
+standard ONNX operators, so any runtime can execute it, and one with a native
+FITQ kernel can match it by name. onnxsim ships such kernels for decoding the
+weights on CPU in ONNX Runtime 1.16 or later; register them before creating the
+session:
+
+```python
+import onnxruntime
+
+options = onnxruntime.SessionOptions()
+onnxsim.register_fitq_kernels(options)
+session = onnxruntime.InferenceSession("model.onnx", options)
+```
+
+ONNX Runtime decodes the weights to 8 bits each when it loads the model. With the
+kernels that is quick; without them the result is the same, but a 4096x4096 `fq4`
+matrix (8 MB in the file) takes about a second and 1.5 GB of temporary memory.
+Embedding tables are always stored as 8-bit codes. Writing FITQ checkpoints is
+not supported.
+
+The converter is C++, so the C API, Rust and the npm package have it too, as two
+passes: `fitq_reconstruct` builds the model and `fitq_load_weights` decodes the
+weights into a model's initializers. In Rust:
+
+```rust
+// The checkpoint is named by an option, so the model input is empty.
+let out = onnxsim::run_pass(
+    "fitq_reconstruct",
+    &[&[]],
+    r#"{"checkpoint_dir": "Qwen3-0.6B-FITQ-3.5bpw", "seq_len": 128, "mode": "a8",
+        "external_data_path": "model.data"}"#,
+)?;
+std::fs::write("model.onnx", out.model.unwrap())?;
+```
+
+`external_data_path` puts the weights in a file of their own, which must stay next
+to the model. Without it they are part of the returned model, which can then not
+exceed protobuf's limit of 2 GiB. Where there is no filesystem, as in a browser,
+leave out `checkpoint_dir` and pass a model whose graph has one `UINT8` initializer
+per checkpoint file, named after the file and holding its bytes as `raw_data`.
 
 ## Diffusion model export
 

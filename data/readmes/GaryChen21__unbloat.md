@@ -502,6 +502,7 @@ flowchart LR
 ```bash
 unbloat run -- pytest -vv                                     # fold noisy command output
 unbloat fold production_worker.log                            # fold a log, module, JSON or spec
+unbloat fold tx_receipt.json --preserve-field txHash --preserve-pattern "0x[0-9a-fA-F]{40}"  # keep exact fields/values verbatim
 unbloat unfold s_9f81c2a0 188-205                             # exact verbatim lines
 unbloat search s_9f81c2a0 "Deadlock|ERROR"                    # regex inside a folded slot
 unbloat board set migration-plan draft_v3.md --note "tightened rollback threshold to 45 bps"
@@ -597,6 +598,22 @@ python benchmarks/generate_assets.py                    # re-render the four REA
 ```
 
 ## What's new
+
+**0.9.11** is a security and reliability hardening release across CLI, preserve extraction,
+`api-proxy`, and `proxy`: `_run_captured` avoids pipe-close deadlocks on surviving grandchildren,
+`unbloat run` pre-validates preserve flags (exit 2), `preserve_patterns` caps per-line scan length
+and runs post-redaction, `budget_tokens` accounts for preserved blocks, `extract_preserved_fields`
+handles JSONL and escaped quotes with input/time caps, MCP validates preserve arg types, `api-proxy`
+caps upstream response size (`502`), rejects malformed `Content-Length` (`400`), strips dynamic
+RFC 9110 `Connection` headers, and tracks active session waiters, and `proxy.py` bounds
+`Content-Length`, kills Windows process trees, rejects `bool` JSON-RPC IDs, and uses strict UTF-8.
+
+**0.9.10** adds opt-in `preserve_fields` and `preserve_patterns` (CLI `--preserve-field` /
+`--preserve-pattern` on `fold` and `run`, MCP `unbloat_fold`, and `UnbloatVault.fold()`) to keep
+exact field values or regex matches (such as 66-char tx hashes or 42-char addresses) verbatim with
+`[L...]` line anchors while leaving default digests unchanged, fixes `ResourceWarning` on timed-out
+`_run_captured` pipes, and ships the PR #1 bug sweep across vault, parser, MCP, proxies, CLI, and
+audit.
 
 **0.9.9** adds OpenAI Responses API (`/v1/responses`) folding in `api-proxy` (folding bulky
 `function_call_output` items with sticky digests and `instructions`-aware session keys), tightens

@@ -5,9 +5,9 @@
 [![Website](https://img.shields.io/badge/website-network--ai.org-4b9df2?style=flat&logo=web&logoColor=white)](https://network-ai.org/)
 [![CI](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/Jovancoding/Network-AI/actions/workflows/codeql.yml)
-[![Release](https://img.shields.io/badge/release-v8.4.1-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
+[![Release](https://img.shields.io/badge/release-v8.5.0-blue.svg)](https://github.com/Jovancoding/Network-AI/releases)
 [![npm](https://img.shields.io/npm/dw/network-ai.svg?label=npm%20downloads)](https://www.npmjs.com/package/network-ai)
-[![Tests](https://img.shields.io/badge/tests-6751%20passing-brightgreen.svg)](#testing)
+[![Tests](https://img.shields.io/badge/tests-6827%20passing-brightgreen.svg)](#testing)
 [![Adapters](https://img.shields.io/badge/frameworks-32%20supported-blueviolet.svg)](#adapter-system)
 [![License](https://img.shields.io/badge/license-MIT-brightgreen.svg)](LICENSE)
 [![Socket](https://socket.dev/api/badge/npm/package/network-ai)](https://socket.dev/npm/package/network-ai/overview)
@@ -45,7 +45,7 @@ Network-AI is a TypeScript/Node.js multi-agent orchestrator that adds coordinati
 
 **Use Network-AI as:**
 - A **TypeScript/Node.js library** — `import { createSwarmOrchestrator } from 'network-ai'`
-- An **MCP server** — `npx -y -p network-ai@8.4.1 network-ai-server --port 3001`
+- An **MCP server** — `npx -y -p network-ai@8.5.0 network-ai-server --port 3001`
 - A **CLI** — `network-ai bb get status` / `network-ai audit tail`
 - A **Claude Code plugin** — `/plugin install network-ai@network-ai`
 - A **Gemini CLI extension** — `gemini extensions install https://github.com/Jovancoding/Network-AI`
@@ -268,6 +268,10 @@ network-ai incident verify --bundle evidence/ --pub op.pub   # check signature, 
 
 ---
 
+### 🔎 AI detector
+
+`network-ai detect` reports the AI tools on a Windows or Linux computer, the programs connected to AI services, and what was added to startup since the last check. It only looks, and changes no program and no setting. It cannot find every AI: an empty report means that nothing known was found. See [docs/ai-detector.md](docs/ai-detector.md).
+
 ## ⚡ Try in 60 Seconds
 
 ```bash
@@ -424,7 +428,7 @@ Requires Node.js 20.19 or later. No native dependencies, no build step. Adapters
 Start the server (no config required, zero dependencies):
 
 ```bash
-npx -y -p network-ai@8.4.1 network-ai-server --port 3001
+npx -y -p network-ai@8.5.0 network-ai-server --port 3001
 # or from source:
 npx ts-node bin/mcp-server.ts --port 3001
 ```
@@ -473,9 +477,32 @@ curl http://localhost:3001/tools    # full tool list
 - `agent_list` / `agent_spawn` / `agent_stop` — agent lifecycle
 - `fsm_transition` — write FSM state transitions to the blackboard
 
-Each tool takes an `agent_id` parameter, recorded as the source agent of every write. The MCP server's trust boundary is transport authentication (the bearer secret over SSE/HTTP, or local stdio): once a client is admitted, the server writes on its behalf with a server-held random identity, so any `agent_id` works and no shared token needs to be known. Caller-supplied `agent_token` values are ignored over MCP. In-process TypeScript code keeps per-agent tokens and namespaces via `registerAgent()`.
+Each tool takes an `agent_id` parameter, recorded as the source agent of every write. The MCP server's trust boundary is transport authentication (the bearer secret over SSE/HTTP, or local stdio): once a client is admitted, the server writes on its behalf with a server-held random identity, so any `agent_id` works and no shared token needs to be known. Caller-supplied `agent_token` values are ignored over MCP. To tie each agent to one name, see below. In-process TypeScript code keeps per-agent tokens and namespaces via `registerAgent()`.
 
 Options: `--no-budget`, `--no-token`, `--no-control`, `--ceiling <n>`, `--board <name>`, `--audit-log <path>`.
+
+**One fixed name per agent** (from 8.6). With a shared secret, a client can use any `agent_id`. If several agents use the server, give each its own secret, and the server decides the name:
+
+```bash
+# Make a secret for one agent, and the hash that goes into the file
+node -e "const c=require('crypto'),s=c.randomBytes(32).toString('hex');console.log('secret      ',s);console.log('secretSha256',c.createHash('sha256').update(s).digest('hex'))"
+
+npx -y -p network-ai@8.5.0 network-ai-server --port 3001 --agents-file agents.json
+```
+
+```json
+[
+  { "agentId": "researcher", "secretSha256": "<64 hex characters>", "tools": ["blackboard_read", "blackboard_write", "context_pack"] },
+  { "agentId": "reviewer", "secretSha256": "<64 hex characters>" }
+]
+```
+
+- Each client sends its own secret as the bearer token, also for `GET /tools`. A call with another `agent_id` is refused, and a missing one is filled in. `token_create` therefore issues tokens only for the caller. In `agent_spawn` and `agent_stop`, `agent_id` names the other agent, and the task or stop record says who asked (`requestedBy`).
+- Names have up to 64 letters, digits, `_`, or `-`.
+- `tools` limits what an agent can list and call. Without it the agent can use every tool, including `config_set`, `budget_reset`, and `agent_stop`, so set it for agents that should only work.
+- `--agents-file` replaces the shared secret; the server does not start with both. Keep the file where agents cannot write.
+- Over stdio, use `--stdio --agent researcher --agent-tools blackboard_read,blackboard_write`. This helps only if the agent cannot change the command that starts the server.
+- In TypeScript, pass `agents` instead of `secret` to `McpSseServer` or `McpStreamableServer`. Resources and prompts that you register there are open to every agent.
 
 ---
 
@@ -490,7 +517,7 @@ Network-AI ships as a [Claude Code](https://code.claude.com) plugin — the MCP 
 /plugin install network-ai@network-ai
 ```
 
-That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@8.4.1 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
+That's it — `blackboard_read`, `budget_status`, `audit_query`, `token_create`, and the rest load as native Claude Code tools. Under the hood the plugin runs `npx -y -p network-ai@8.5.0 network-ai-server --stdio` (stdio MCP transport), pinned to the exact published npm version.
 
 The plugin lives in its own folder, so the directory only reads plugin files:
 
@@ -513,7 +540,7 @@ Validate locally with `claude plugin validate ./plugins/network-ai` and `claude 
     "PreToolUse": [{
       "matcher": "^(Bash|PowerShell|Monitor|Write|Edit|MultiEdit|NotebookEdit|WebFetch|WebSearch|mcp__.*)$",
       "hooks": [{ "type": "command",
-                  "command": "npx -y -p network-ai@8.4.1 network-ai hook pre-tool-use --mode enforce" }]
+                  "command": "npx -y -p network-ai@8.5.0 network-ai hook pre-tool-use --mode enforce" }]
     }]
   }
 }
@@ -530,7 +557,7 @@ Network-AI also runs as an [OpenAI Codex](https://developers.openai.com/codex) M
 **Add it with one command** (uses the published npm package):
 
 ```bash
-codex mcp add network-ai -- npx -y -p network-ai@8.4.1 network-ai-server --stdio
+codex mcp add network-ai -- npx -y -p network-ai@8.5.0 network-ai-server --stdio
 ```
 
 In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
@@ -540,7 +567,7 @@ In the Codex TUI, run `/mcp` to confirm `network-ai` is connected.
 ```toml
 [mcp_servers.network-ai]
 command = "npx"
-args = ["-y", "-p", "network-ai@8.4.1", "network-ai-server", "--stdio"]
+args = ["-y", "-p", "network-ai@8.5.0", "network-ai-server", "--stdio"]
 ```
 
 Either route exposes the full tool set (`blackboard_read`, `budget_status`, `audit_query`, `token_create`, …) over stdio MCP — no API keys, no running server to manage.
@@ -774,7 +801,7 @@ npm run test:owasp                    # OWASP Agentic Top 10 evidence checks
 npm run owasp:evidence                # Regenerate docs/owasp-evidence.md
 ```
 
-**6,751 passing assertions across 60 test suites** (`npm run test:all`):
+**6,827 passing assertions across 60 test suites** (`npm run test:all`):
 
 | Suite | Assertions | Covers |
 |---|---|---|
@@ -821,8 +848,8 @@ npm run owasp:evidence                # Regenerate docs/owasp-evidence.md
 | `test-phase22.ts` | 99 | Strict crypto: 21 verification paths refuse Ed25519-only keys in enforce mode, forward secrecy and the prekey schedule, single-use proofs under concurrency, assurance reviews on plain data |
 | `test-legacy-shield.ts` | 205 | Legacy Software Shield: extraction from hostile documents, command and SQL templates, the credential mediator, approval by default, output scrubbing, the hardened profile |
 | `test-value-types.ts` | 84 | `Map`, `Set`, and `Date` values: disk, write-ahead log, Redis, CRDT, snapshots, checks, hashes, older files |
-| `test-governance.ts` | 190 | Governance for large groups: escalation ledger and its server, signed directives and mutes, spread detection, group and sponsor caps, population limits, authority labels |
-| `test-influence.ts` | 97 | Tracing influence after a quarantine, monitor panels, integrity of escalation notes, the governance view of the dashboard |
+| `test-governance.ts` | 243 | Governance for large groups: escalation ledger and its server, signed directives and mutes, spread detection, group and sponsor caps, population limits, authority labels |
+| `test-influence.ts` | 118 | Tracing influence after a quarantine, monitor panels, integrity of escalation notes, the governance view of the dashboard |
 | `test-asi.ts` | 153 | ASI Strict Mode: config parsing/tightening, `ProofGate`, `ConsensusEngine`, auditor receipts, `HaltCoordinator`, trust tiers, cognitive caps, canaries, hash-chained export |
 | `test-perpetual.ts` | 170 | Perpetual Runtime: signing, `LeaseAuthority` (renewal, stop conditions, revoke/pause/tighten, HTTP API, durable signed state: restart keeps revocations, latch, pause, spend; tampered, missing, foreign, rolled-back state starts latched; reboot keeps state; competing rotation latches), `LeaseGuard` dead-man switch, `EgressProxy`, integration hooks, key/route files, out-of-process CLI authority and operator controls |
 | `test-perpetual-safety.ts` | 152 | Perpetual Runtime: `GuardedPaths` (I2), sandbox runner, sentry detectors + quorum + authenticated identities, `ImprovementPipeline` tiers/receipts, verified snapshots + `SelfHealer`, `BudgetBalancer` (I3), egress financial limits |
@@ -835,7 +862,7 @@ npm run owasp:evidence                # Regenerate docs/owasp-evidence.md
 | `test-server-conformance.ts` | 79 | Every server in `lib/` found from source and attacked the same way: non-loopback bind without a secret, wrong credentials, oversized body (413), malformed targets and `Host` (4xx, no crash), Host/Origin checks, timeouts, connection caps, vsock relay frame and connection limits; a server missing from the table fails the suite |
 | `test-plugin-pins.ts` | 41 | Launchers and run instructions pin `network-ai@<version>`; manifest versions match `package.json`; no floating tags, no `npx` in npm scripts |
 | `test-defence.ts` | 199 | Active defence: `BlastRadiusGovernor` at every choke point, capability handles, quarantine, tool pinning + result scanning + MCP server allowlist, detection rules, SIEM sink, incident evidence bundles, off-host replication, threat-intel sweep |
-| `test-adversarial.ts` | 66 | Compromised-agent attacks: manipulating other agents (impersonation, replay, re-addressing, injected messages, revoked agents), evading permissions (stolen or guessed capability handles, flooding, forged or revoked leases, bypass flags in nested arguments, MCP allowlist bypasses), modifying its own governance (guarded-path tricks, self-approval, agent-signed policy, loosening limits) |
+| `test-adversarial.ts` | 67 | Compromised-agent attacks: manipulating other agents (impersonation, replay, re-addressing, injected messages, revoked agents), evading permissions (stolen or guessed capability handles, flooding, forged or revoked leases, bypass flags in nested arguments, MCP allowlist bypasses), modifying its own governance (guarded-path tricks, self-approval, agent-signed policy, loosening limits) |
 | `test-owasp.ts` | 33 | OWASP Agentic Top 10 evidence: every risk cites at least 3 real tests, every cited test exists in a registered suite, `docs/owasp-evidence.md` shows them all passing |
 | `test.ts` | 39 | Core orchestrator smoke tests |
 
@@ -896,7 +923,7 @@ import tools from './claude-tools.json' assert { type: 'json' };
 
 **Custom GPT Actions:**
 In the GPT editor → Actions → Import from URL, or paste the contents of `openapi.yaml`.
-Set the server URL to your running `npx -y -p network-ai@8.4.1 network-ai-server --port 3001` instance.
+Set the server URL to your running `npx -y -p network-ai@8.5.0 network-ai-server --port 3001` instance.
 
 **Claude Projects:**
 Copy the contents of `claude-project-prompt.md` (below the horizontal rule) into a Claude Project's Custom Instructions field. No server required for instruction-only mode.

@@ -331,6 +331,25 @@ client_claude = wrap_anthropic(anthropic.Anthropic(), "agent_run.jsonl", mode="r
 client_openai = wrap_openai(openai.OpenAI(), "agent_run.jsonl", mode="replay")
 ```
 
+For the optional Mistral Python SDK (`pip install mistralai`), wrap the client
+before calling its sync or async chat methods. The two clients share one
+cassette, including streaming responses and tool calls.
+
+```python
+from mistralai.client import Mistral
+from rerunner.integrations import wrap_mistral_client
+
+with Mistral(api_key="offline") as client:
+    wrap_mistral_client(client, "cassettes/mistral.jsonl", mode="replay")
+    reply = client.chat.complete(
+        model="mistral-small-latest",
+        messages=[{"role": "user", "content": "Hello"}],
+    )
+```
+
+Record once with `mode="record"` and valid credentials. Replay uses the
+existing cassette without contacting the provider.
+
 Cohere (`pip install "rerunner[cohere]"`) works the same way, for `cohere.Client`, `cohere.ClientV2` and their async variants:
 
 ```python
@@ -338,6 +357,19 @@ import cohere
 from rerunner.integrations import wrap_cohere
 
 client_cohere = wrap_cohere(cohere.ClientV2(), "agent_run.jsonl", mode="replay")
+```
+
+For Ollama, record once with a local model. Run the same calls with `mode="replay"`
+in CI without starting Ollama or pulling model weights. Both `ollama.Client` and
+`ollama.AsyncClient` support buffered and streaming responses.
+
+```python
+import ollama
+from rerunner.integrations import wrap_ollama
+
+client = wrap_ollama(ollama.Client(), "ollama.jsonl", mode="record")
+for part in client.generate(model="llama3.2", prompt="Hello", stream=True):
+    print(part.response, end="")
 ```
 
 ### 1-Line Framework Adapters
@@ -696,6 +728,32 @@ The original request matching keys are retained, as in ordinary scrub, so replay
 with the original test requests remains possible; this does not re-key requests
 for a new pseudonymized input corpus. `--dry-run` does not write output.
 
+### Cassette health and usage
+
+```bash
+rerunner stats session.jsonl
+rerunner stats tests/cassettes --json
+```
+
+Point `stats` at a local file or a directory of recordings. It scans supported
+files recursively, including gzip and Zstandard, without contacting providers
+or changing the cassettes. A missing, empty or unreadable input fails the
+command instead of printing partial totals.
+
+The JSON report keeps the single-file model totals in `models` and adds
+`provider_models` for endpoint and model breakdowns. Unrecognized endpoints
+share the `unknown` label. Costs use the existing model pricing estimates.
+Latency percentiles use individual calls across all files. CSV keeps its
+model rows and total row.
+
+- `mcp_steps` counts tools marked `mcp:` within `tool_steps`.
+- Chat Completions streams need a single final usage chunk and `[DONE]` to
+  count toward token and cost totals. Partial or ambiguous usage is ignored.
+- `status_codes` counts recorded HTTP responses. `timeouts` counts 408/504
+  responses and recorded timeout exceptions. A `stream_aborts` event requires
+  an explicit terminal stream fault. These counters can overlap.
+- `storage.compression_ratio` divides total uncompressed bytes by total bytes on disk.
+
 ### Observed OpenTelemetry data
 
 `export-otel` stays file-only. New `@record_tool`, `@side_effect` and live MCP calls store a monotonic
@@ -882,6 +940,11 @@ We are building a welcoming, world-class community for agent reliability and det
 Use `rerunner doctor session.jsonl session.jsonl.gz --summary-only` (or `-s`) for aggregate CI output instead of per-cassette detail.
 
 The summary reports **Total Cassettes**, **Passed**, **Failed**, and **Compromised**. Failed includes invalid integrity, detected sensitive data, and missing/unreadable files. Compromised is a subset of Failed: an inspected cassette with invalid integrity or detected secrets/PII; missing/unreadable files are not presumed compromised. Any failure returns exit code 1. With no cassette paths, the original environment diagnostic is displayed, even with `-s`.
+
+For GitHub code scanning, run `rerunner doctor tests/cassettes/*.jsonl* --format sarif > doctor.sarif` from the repository root.
+The command writes one SARIF 2.1.0 report to stdout and exits with status 1 if any cassette fails the audit. Run the upload step even on failure.
+Findings identify files by path and report unreadable files, integrity failures and potential sensitive data without including payloads or exception text.
+This format requires cassette paths and cannot be combined with `--watch` or `--summary-only`.
 
 ## 📜 License
 

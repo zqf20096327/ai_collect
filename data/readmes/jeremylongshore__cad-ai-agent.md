@@ -82,7 +82,7 @@ This single-user setup runs on your computer with a local SQLite document librar
 
 ### Identify drawing sheets and revisions
 
-From a checkout, install the CLI with `python -m pip install -e '.[convert]'` for PDF support.
+From a checkout, [prepare the image build](#install-the-patched-image-dependency), then install the CLI with `python -m pip install -r web/backend/requirements-pillow.txt -e '.[convert]'` for PDF support.
 Run either example locally. Add `--json` to print the full manifest, or use `--output` to
 save a new JSON file for later review.
 
@@ -264,7 +264,7 @@ of the detail, then the two ends of the 12-foot dimension. The second command op
 same page with the confirmed viewport outlined. Click the endpoints of the length you need.
 
 ```bash
-python -m pip install -e '.[convert,draw,gui]'
+python -m pip install -r web/backend/requirements-pillow.txt -e '.[convert,draw,gui]'
 cad-analyze calibrate-pdf drawing.pdf --page 1 --distance 12 --unit ft --output plan.json
 cad-analyze measure-pdf drawing.pdf --page 1 --calibration plan.json --unit mm --json
 ```
@@ -283,7 +283,7 @@ source hash, page, selected endpoints, reference dimension, and unit. Segments o
 confirmed viewport or crossing a conflicting inset require review. Calibrate again for a
 revised file. A single reference assumes uniform scale within the selected rectangle.
 
-For a headless workflow, install `.[convert]` and pass `--viewport X1 Y1 X2 Y2` and
+For a headless workflow, [install PDF support](#install-the-patched-image-dependency) and pass `--viewport X1 Y1 X2 Y2` and
 `--reference X1 Y1 X2 Y2` when calibrating, then `--line X1 Y1 X2 Y2` when measuring.
 Coordinates are displayed PDF page units, measured right and down from the top left of
 the rotated, cropped page. Newly converted PDF-to-DXF files store unitless paper geometry.
@@ -506,6 +506,67 @@ On Windows PowerShell, create the environment with `py -m venv .venv` and activa
 
 To ask Claude Code about a drawing, keep the virtual environment active and run `claude --plugin-dir ./plugin` from the repository root. For example, ask it to run a health report on the sample DXF. The plugin invokes the local analysis commands. [Plugin guide](plugin/README.md)
 
+#### Install the patched image dependency
+
+The base DXF CLI does not require Pillow. PDF conversion, drawing previews and the
+developer environment do. The [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
+affects releases through 13.0.0. Until a patched release is available, install image
+extras from this checkout or its source archive with the supplied requirements file.
+It pins the [upstream fix](https://github.com/python-pillow/Pillow/commit/f1d7ae17507a9131ee5f7599dd045a6ef4d40e08)
+and the SHA-256 of its source archive. The resulting build is a development snapshot.
+Asking PyPI alone for these extras can fail while it has no matching release.
+
+The verifier checks the source digest, then compares the loaded Python and native
+image modules with the paths and SHA-256 hashes in Pillow’s installation record.
+Both API images run this check as the app user after removing the build tools.
+If the imported version or location differs, run
+`python -c "import PIL, sys; print(sys.executable, PIL.__version__, PIL.__file__)"`.
+Activate the intended environment and remove stale entries from `PYTHONPATH`
+before retrying. For changed or missing files, reinstall Pillow as shown below.
+
+For Ubuntu, install the compiler and headers in your development environment.
+The Docker builds handle these steps for you.
+
+```bash
+sudo apt-get install build-essential python3-dev libjpeg-dev zlib1g-dev libfreetype6-dev
+python -m pip install -r web/backend/requirements-pillow.txt ".[draw,convert]"
+python scripts/verify_pillow.py
+```
+
+On Windows x64, use the Visual Studio C++ build tools and vcpkg. In PowerShell,
+with `VCPKG_ROOT` set to the vcpkg installation directory, prepare the libraries
+before running the two Python commands above.
+
+```powershell
+./scripts/prepare_pillow.ps1
+```
+
+**Using uv on Linux.** After installing the native headers above, create an
+environment with pip included. Run these commands from the repository root.
+
+```bash
+uv venv --seed --python 3.12 .venv
+source .venv/bin/activate
+python -m pip install -r web/backend/requirements-pillow.txt ".[draw,convert]"
+python scripts/verify_pillow.py
+```
+
+Keep pip for the source install. In our tests, `uv pip install` checked the
+download but left the installed archive digest empty. The verifier requires
+that digest even if the version matches. If verification reports a missing
+digest, activate the affected environment. If it lacks pip, run
+`uv pip install pip` first. Then rebuild only Pillow and verify again.
+
+```bash
+python -m pip install --force-reinstall --no-deps -r web/backend/requirements-pillow.txt
+python scripts/verify_pillow.py
+```
+
+Rebuild existing workstations or reinstall the affected extras in a fresh environment.
+The verification script checks the downloaded source identity and exercises PNG,
+JPEG and ImageMath. It expects a direct source installation. Keep the requirements
+file and build record with any offline wheels you prepare.
+
 #### Install the CLI on a disconnected workstation
 
 On a connected computer, use the same operating system, CPU architecture and Python version as the destination. On Linux, use the same distribution and release so the native wheels are compatible. Start in an empty directory with the v1.0.0 wheel from the quickstart. Run `python -m pip hash cad_dxf_agent-1.0.0-py3-none-any.whl` and compare its SHA-256 with the wheel entry in the published [release checksums](https://github.com/jeremylongshore/cad-ai-agent/releases/download/v1.0.0/SHA256SUMS).
@@ -556,10 +617,12 @@ Each API worker runs one DWG conversion at a time. Additional DWG uploads, revis
 
 ### Run Tests (Mock Mode — No API Key Needed)
 
-Contributors can install the development dependencies in the activated environment:
+After [preparing the image build](#install-the-patched-image-dependency), update pip in the activated virtual environment. The security check also audits the copy of pip bundled with Python.
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install --upgrade pip
+python -m pip install -r web/backend/requirements-pillow.txt -e ".[dev]"
+python scripts/verify_pillow.py
 pre-commit install
 ```
 
@@ -760,7 +823,7 @@ status 2 before writing any CSV rows or saving a decision. The named CSV is writ
 You can also add the verification flags when recording a decision or listing rows.
 Corrected quantities and RFI notes remain reviewer entries alongside the verified measurements.
 
-With the drawing extra installed (`pip install '.[draw]'` from the checkout), give the same row and both original DXFs to the PDF exporter.
+With the drawing extra installed (`pip install -r web/backend/requirements-pillow.txt '.[draw]'` from the checkout), give the same row and both original DXFs to the PDF exporter.
 
 ```bash
 cad-analyze review-takeoff review-2.json --row "$ROW_ID" --before before.dxf --after after.dxf --pdf quantity-detail.pdf
@@ -832,7 +895,7 @@ To open a drawing directly, run `cad-dxf-agent "office plan.dxf"`. The editor sh
 
 On minimal Ubuntu systems, Qt needs the system graphics libraries `libegl1`, `libgl1`, `libxkbcommon0` and `libfontconfig1`. The X11 platform plugin also needs `libxcb-cursor0`.
 
-Choose **Open File…**, enter an edit request, and click **Plan & Preview**. Select the operations you want and use **Apply Selected** to save an edited copy. To export a PNG or PDF install `.[gui,draw]`. To open PDF input install `.[gui,convert]`. The desktop switches to the saved drawing after Apply. Undo and Redo switch the geometry used for statistics, subsequent plans and exports. Each published copy remains on disk. Choose a separate delivery filename. A failed save or conversion preserves the source and any previous export. The default planner uses mock responses. For model-backed editing, configure a provider as described below. [Bring your own LLM provider](#bring-your-own-llm-provider)
+Choose **Open File…**, enter an edit request, and click **Plan & Preview**. Select the operations you want and use **Apply Selected** to save an edited copy. For PNG export, PDF export or PDF input, [prepare the image build](#install-the-patched-image-dependency) and run `python -m pip install -r web/backend/requirements-pillow.txt ".[gui,draw,convert]"` followed by `python scripts/verify_pillow.py`. The desktop switches to the saved drawing after Apply. Undo and Redo switch the geometry used for statistics, subsequent plans and exports. Each published copy remains on disk. Choose a separate delivery filename. A failed save or conversion preserves the source and any previous export. The default planner uses mock responses. For model-backed editing, configure a provider as described below. [Bring your own LLM provider](#bring-your-own-llm-provider)
 
 ### Run the browser app locally
 
@@ -934,7 +997,7 @@ For development, use Python from the quickstart and Node.js 22 with npm. The fol
 In the first terminal, from the repository root with the virtual environment active:
 
 ```bash
-python -m pip install ".[draw,convert,web]"
+python -m pip install -r web/backend/requirements-pillow.txt ".[draw,convert,web]"
 CAD_LOCAL_LIBRARY_DIR="$HOME/.local/share/cad-dxf-agent" CAD_WEB_DEV_MODE=1 python -m uvicorn web.backend.main:app --host 127.0.0.1 --port 8322
 ```
 
@@ -1166,22 +1229,4 @@ Revision matches below the default 60% confidence threshold need closer review. 
 
 When you approve an added block, the drawing reuses an equivalent master definition or imports the revision’s definition and nested blocks. If the name already belongs to different geometry, the review identifies the conflict and the added instance gets a separate definition. When the underlying geometry of an existing same-name symbol changes, the review also lists each affected instance by handle. Approve the instances that should use the revised definition. The others keep their original geometry. The modified overlay shows both shapes. A changed native block array has a separate review operation showing the old and new row and column counts, spacing in master units, and resulting placements. If the array also moved, you can approve that move independently. Across drawing units, complex definitions whose physical equivalence cannot be established are offered for review. Placement, orientation, signed scale, arrays and attached labels travel with the instance. Bind external references in the revision before comparison. When an import is needed, save the master in the revision’s DXF version or newer. Multiline instance labels require an R2018 or newer master. Older saved operations that contain only a block name use the named master definition.
 
-Compare shows TEXT height and MTEXT base character height in the master drawing’s units. You can approve a height change separately from wording, rotation or placement. A height approval edits the entity’s own value. The shared text-style definition and MTEXT inline formatting keep their own settings. Relative inline heights follow the base height. Absolute inline heights retain their specified size. The bundle’s `run_metadata.json` records the expected and reopened native value for each approved height edit. A failed check withholds the drawing and returns a diagnostic receipt.
-
-Compare lists a TEXT width factor as a multiplier. FIT and ALIGNED text keep their two native placement points. MTEXT wrapping width is a length in the master drawing’s units. Zero means no wrapping width is specified. For column notes the review shows changes to column width, gutter and total width. Approve width separately from wording, base height or a move. Incompatible column layouts produce a failed operation. The bundle’s `text_width_verification` records the expected and reopened dimensions on the original handle.
-
-Compare also shows edits to formatted MTEXT runs, including changes to a single word’s height or color when the wording is identical. The review shows the affected column and an excerpt of the old and new DXF formatting. Approve that edit separately from moving or resizing the whole note. When a review writes MTEXT content, the bundle’s `mtext_content_verification` records the expected and reopened native contents on the original handle.
-
-Compare lists graphic changes such as a new dash pattern, a lineweight change or removal of a true-color override. An approved edit keeps BYLAYER and BYBLOCK inheritance. Approve appearance separately from a move, or approve a new entity with its appearance. Delivery reuses matching layer and linetype definitions and can install missing layers and simple dash patterns. If a required definition conflicts with the issued drawing, the operation receipt names the conflict. Resolve the named resource in the source drawings and compare again. Complex linetypes require an equivalent definition in the master.
-
-For R2000 and newer master drawings, Compare also delivers native ellipses. A reviewer can approve a changed center separately from changes to the axes, axis ratio and swept interval. The downloaded DXF keeps partial ellipses in their reviewed plane.
-
-Approved circular arcs retain their center, radius, start and end bearings, drawing plane and signed thickness in the master drawing’s units. When an arc changes plane, its bearings travel with that plane in the same review operation.
-
-Added TEXT and MTEXT labels carry their placement, height, orientation and text style into the master. MTEXT also retains inline formatting and column layout. If the master already uses the same style name with different settings, the added labels use a separate style. For an R2018 multi-column label with embedded content, use an R2018 or newer master to preserve the column layout.
-
-### Verify a revision bundle
-
-Extract the ZIP and open `run_metadata.json`. The `output_drawing.filename` field names the DXF for that run, including a partial delivery. Compute its SHA-256 with `sha256sum <filename>` on Linux or `Get-FileHash <filename> -Algorithm SHA256` in PowerShell and compare the result to `output_drawing.sha256`. A run in which every attempted edit failed has a null output field.
-
-To trace a change, find the source handle in `review.operations`. Use its `op_id` to find the decision in `review.approval_set.decisions` and its application result in `apply_result.json`. New decisions record their 
+Compare shows TEXT height and MTEXT base character height in the master drawing’

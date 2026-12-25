@@ -263,6 +263,8 @@ Open **http://localhost:4017** to create your account and start building. `run.s
 
 Heym runs on your infrastructure with **PostgreSQL as its core database**. The standard Compose setup includes PostgreSQL, the backend, and the frontend, with local volumes for persistent files. RabbitMQ and Redis are integrations you connect when a workflow needs them. RAG can use the built-in PostgreSQL/pgvector backend or an external Qdrant server; S3 is available through its integration node.
 
+**Setting up a production server for the first time?** Follow [PRODUCTION-SETUP.md](PRODUCTION-SETUP.md) from the first configuration to a signed-in administrator, backups and troubleshooting.
+
 ### Docker Compose
 
 Use Docker Compose and Python 3 for production deployment:
@@ -715,6 +717,8 @@ Use **Chat with Docs** from the documentation header for questions grounded in t
 ## 📄 License
 
 Heym is **source available** under the **[MIT License](LICENSE)** with the **[Commons Clause](COMMONS-CLAUSE.md)** condition. You can use, modify, distribute, and self-host it under those terms. Commercial licensing is available for rights restricted by the Commons Clause, including selling products or services whose value derives substantially from Heym. See both license files for the full terms.
+
+The AI models and tools Heym ships with keep their own licenses. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 Copyright (c) 2026 HEYM Technologies GmbH, Berlin, Germany.
 

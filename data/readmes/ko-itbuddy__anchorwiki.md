@@ -27,7 +27,13 @@ uv run scripts/install.py --verify
 uv run scripts/answer.py --kb examples/shop/kb "환불 가능 기간은 어디서 검사해?"
 ```
 
-`install.py --verify`는 실행 환경과 예제를 검사만 합니다. uv가 이 폴더 안에 `.venv`를 만드는 것 말고는 아무것도 설치하지 않고, 에이전트 설정도 바꾸지 않습니다.
+`install.py --verify`는 실행 환경을 검사하고, 임시 폴더에 아주 작은 위키를 만들어 답에 근거가 나오는지 본 뒤 지웁니다. uv가 이 폴더 안에 `.venv`를 만드는 것 말고는 아무것도 설치하지 않고, 에이전트 설정도 바꾸지 않습니다.
+
+Mac과 Linux에서는 예제 없이 프로그램만 한 줄로 설치할 수도 있습니다. 그러면 어느 폴더에서나 `anc`로 묻습니다. 무엇을 확인하고 어디에 쓰는지, 업데이트하고 지우는 법은 [한 줄로 설치하기](docs/guide/install.md)에 있습니다. 이렇게 설치한 뒤 예제를 해 보려면 [anchorwiki-examples](https://github.com/ko-itbuddy/anchorwiki-examples)를 받으세요.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/ko-itbuddy/anchorwiki/main/install.sh | sh
+```
 
 AI 에이전트도 이 `anchorwiki` 폴더에서 열면 바로 물어볼 수 있습니다. 다른 폴더에서도 쓰려면 [플러그인으로 설치](docs/reference.md#플러그인으로-설치하기)하세요.
 
@@ -47,9 +53,11 @@ https://github.com/ko-itbuddy/anchorwiki 를 현재 폴더에 clone 하고, `uv 
 - 조회 건수: 근거 사실 **16건**, 관계 경로 **20건**, …
 …
 ## 2. 근거 명세표 (Provenance Table)
+모든 행 · 2026-12-21 또는 그 이전부터 이 저장소에 있음 · …
+…
 | 신뢰도 | ID (타입) | 출처 (Repo/Space) | 위치 (파일:라인/조항/노드) | 원본 링크 | 버전·커밋 해시 | 요약 |
 …
-| `[confirmed:model]` | `fn.shop-code/refunds.py::check_refund_window` (function) | `shop-code` | `refunds.py:12-14` | - | `git:e50ad5b5f4f6 …` … | Allow refunds only within 7 days after payment. … |
+| `[confirmed:model]` | `fn.shop-code/refunds.py::check_refund_window` (function) | `shop-code` | `refunds.py:12-14` | - | `git:e50ad5b5f4f6 …` | Allow refunds only within 7 days after payment. … |
 …
 ## 3. 관계 경로 (Cross-Repo / Graph Edges)
 …
@@ -107,6 +115,8 @@ AI는 답할 때 이렇게 하라는 지침을 받습니다.
 4. [물어보기](docs/guide/ask.md)
 5. [바뀐 뒤에 맞추기](docs/guide/update.md)
 6. [답에 붙는 표시 읽기](docs/guide/badges.md)
+7. [다른 도구의 지식 베이스 옮겨 오기](docs/guide/import-items.md)
+8. [위키를 프로젝트마다 둘지 하나로 묶을지 고르기](docs/guide/one-wiki-or-many.md)
 
 ## 필요한 것
 
@@ -123,27 +133,27 @@ AI는 답할 때 이렇게 하라는 지침을 받습니다.
 | TypeScript·JavaScript | `typescript` | 26 MB | Node 20 이상 |
 | Java | `java` | 51 MB(내려받는 크기) | Java 21 이상 |
 | Spring | `spring`과 `java` 둘 다 | `spring` 88 MB(내려받는 크기) | Java 21 이상 |
-| PHP·Laravel | `php` | 117 MB | Node. 이 서버(Intelephense)는 오픈소스가 아닙니다. 사용 조건은 패키지의 `LICENSE.txt`를 보세요 |
+| PHP·Laravel | `php` | 4.8 MB(내려받는 크기) | PHP 8.2 이상과 PHP 확장 `mbstring`, `posix`, `tokenizer`. Windows용 PHP에는 `posix`가 없어서 이 서버(Phpactor)는 macOS, Linux, WSL에서만 돌아갑니다. Windows에서는 PHP를 파서만으로 읽고, 확인하지 못한 호출은 그렇다고 남깁니다 |
 | Vue | `vue` | 48 MB | Node |
 | Angular | `angular` | 53 MB | Node 22.22.3 이상의 22, 24.15 이상의 24, 또는 26 이상 |
 | Python | `python` | 19 MB | Node |
 
 메모리는 Java 쪽이 가장 많이 씁니다. 공개 예제 두 개(Spring 서버와 Angular 화면, 코드 파일 335개)의 지도를 처음 그릴 때 43.5초가 걸렸고 메모리를 약 1.7 GB까지 썼습니다. 12코어, 메모리 36 GB인 Mac에서 한 번 잰 값입니다. 바뀐 것이 없으면 다시 그리는 데 1.4초, 질문 하나에 1초쯤 걸렸습니다.
 
-1.0.0 전의 새 버전은 macOS에서 자동 시험을 모두 통과해야 냅니다. Windows와 Linux에서도 쓰도록 만들지만, 버전마다 시험하지는 않습니다. 1.0.0부터는 세 운영체제에서 모두 통과해야 냅니다. 큰 회사 저장소에서 얼마나 걸리는지는 아직 재지 못했습니다.
+0.8.0과 1.0.0부터의 모든 버전은 Windows, Linux, macOS에서 자동 시험을 모두 통과해야 냅니다. 그 밖의 버전은 macOS에서만 통과하면 냅니다. 큰 회사 저장소에서 얼마나 걸리는지는 아직 재지 못했습니다.
 
 ## 어디까지 확인했나
 
 | | 읽는 것 |
 |---|---|
-| **공개된 실제 코드로 확인** | 화면(TypeScript, Angular)의 요청과 Spring·Laravel 서버의 연결 · 저장소 안의 함수 호출(Vue 템플릿과 React 이벤트 포함) · Java(JDBC, JPA, Spring Data, MyBatis)와 Laravel(Eloquent)이 읽고 쓰는 테이블 · Python 코드 속 SQL · MySQL과 PostgreSQL 테이블 정의 |
-| **지어낸 예제로만 시험** | Django, Flask-SQLAlchemy, SQLAlchemy, Prisma, TypeORM의 테이블 · TypeScript 코드 속 SQL · Spring과 Laravel 서버가 다른 서버를 부르는 HTTP 요청 · RabbitMQ, Kafka, Laravel 작업 큐 |
+| **공개된 실제 코드로 확인** | 화면(TypeScript, Angular)의 요청과 Spring·Laravel 서버의 연결 · FastAPI, NestJS, Express 서버의 API 주소 · 저장소 안의 함수 호출(Vue 템플릿과 React 이벤트 포함) · Java(JDBC, JPA, Spring Data, MyBatis)와 Laravel(Eloquent)이 읽고 쓰는 테이블 · Python 코드 속 SQL · MySQL과 PostgreSQL 테이블 정의 |
+| **지어낸 예제로만 시험** | Django, Flask-SQLAlchemy, SQLAlchemy, Prisma, TypeORM의 테이블 · TypeScript 코드 속 SQL · Spring과 Laravel 서버가 다른 서버를 부르는 HTTP 요청 · RabbitMQ, Kafka, Amazon SQS, Laravel 작업 큐 · React Native 앱의 화면과 화면 이동(React Navigation, Expo Router) · [OWASP Noir](docs/guide/connect-repositories.md#읽지-못하는-프레임워크의-api)를 설치했을 때 Gin, Flask, Rails, Fastify 서버의 API 주소 |
 
 **함수와 테이블의 연결:** 공개 예제에서 251개를 찾았습니다. AnchorWiki를 개발하는 AI 에이전트가 코드와 대조했고, 틀린 연결은 없었습니다. 빠뜨린 연결은 세지 않았습니다.
 
-**AI가 채운 빈 곳:** 공개 예제 일곱 개의 빈 곳 57개를 AI에게 맡겼습니다. AI는 53개에 답하고 4개는 근거가 모자라 비워 두었습니다. 53개를 미리 정해 둔 정답과 비교하니 틀린 것은 0개였습니다. 다만 53개는 적어서 오류가 없다고 단정할 수 없습니다. 실제 오류율이 5.5%쯤이어도 53개가 모두 맞을 수 있습니다. 5.5%는 측정값이 아닙니다. 57개는 무작위로 뽑지 않고 예제마다 목록 앞에서부터 골랐습니다. 이 빈 곳들은 이전 버전에서 60개로 한 번 시험했던 것과 같습니다. 그 뒤 AI에게 주는 지침을 고쳤으니 처음 보는 문제로 시험한 결과는 아닙니다. 57개인 것은 새 버전의 목록에서 빈 곳 몇 개가 빠졌기 때문입니다.
+**AI가 채운 빈 곳:** 공개 예제 일곱 개의 빈 곳 57개를 AI에게 맡겼습니다. AI는 53개에 답하고 4개는 근거가 모자라 비워 두었습니다. 53개를 미리 정해 둔 정답과 비교하니 틀린 것은 0개였습니다. 다만 53개는 적어서 오류가 없다고 단정할 수 없습니다. 실제 오류율이 5.5%쯤이어도 53개가 모두 맞을 수 있습니다. 5.5%는 측정값이 아닙니다. 57개는 무작위로 뽑지 않고 예제마다 목록 앞에서부터 골랐습니다. 같은 빈 곳으로 한 번 시험한 뒤 AI에게 주는 지침을 고쳤으니, 처음 보는 문제로 시험한 결과는 아닙니다.
 
-**틀린 행을 거르는 검토:** 일부러 넣은 틀린 행 10개 중 확정된 것은 없었습니다. AI 검토가 9개를 걸러 냈고, 하나는 근거가 모자라 보류했습니다. 보류한 하나는 주소가 두 서버에 똑같이 맞는 경우인데, 사람이 확인해야만 확정됩니다. 이전 버전에서는 이 경우 하나를 놓쳤습니다(12개 중 11개). 10개는 적은 수라 틀린 행이 통과하지 않는다고 단정할 수는 없습니다.
+**틀린 행을 거르는 검토:** 일부러 넣은 틀린 행 10개 중 확정된 것은 없었습니다. AI 검토가 9개를 걸러 냈고, 하나는 근거가 모자라 보류했습니다. 보류한 하나는 주소가 두 서버에 똑같이 맞는 경우인데, 사람이 확인해야만 확정됩니다. 10개는 적은 수라 틀린 행이 통과하지 않는다고 단정할 수는 없습니다.
 
 아직 읽지 못하는 것도 있습니다. 지도는 지금 TypeScript, JavaScript, Vue, Angular 템플릿, Java, PHP, Python을 읽습니다. Kotlin, Go, C# 같은 다른 언어 파일은 읽지 않은 파일로 셉니다. 실행 중에 만들어지는 SQL과 주소, Knex·Sequelize·Drizzle 같은 쿼리 도구도 아직 읽지 못합니다. 그래서 답에 근거가 없어도 그런 기능이 없다는 뜻은 아닙니다. 읽을 수 있는 언어와 도구는 차근차근 늘려 갈 계획입니다.
 
@@ -151,7 +161,8 @@ AI는 답할 때 이렇게 하라는 지침을 받습니다.
 
 - **종료코드 `4`:** 원격 저장소를 확인하지 못했습니다. 오래된 내용으로 답하는 대신 멈춘 것입니다. 메시지에 나온 저장소에 접속되는지 보고 다시 실행하세요. `git was not started`나 `names places outside its own repository`가 나오면 [처음 여는 폴더](docs/reference.md#처음-여는-폴더와-받은-kb)를 보세요.
 - **`check.py`가 `empty input`으로 실패:** 새 지식 베이스에서는 정상입니다. 아직 비어 있는 항목을 알려 주는 것입니다.
-- **`UnknownIssuer` 오류:** 회사 보안 프로그램이 통신을 검사하는 환경입니다. 명령 앞에 `UV_SYSTEM_CERTS=1`을 붙이세요. Windows PowerShell에서는 먼저 `$env:UV_SYSTEM_CERTS = "1"`을 실행합니다.
+- **`UnknownIssuer` 오류:** 회사 보안 프로그램이 통신을 검사하는 환경입니다. 명령 앞에 `UV_SYSTEM_CERTS=1`을 붙이세요. Windows PowerShell에서는 먼저 `$env:UV_SYSTEM_CERTS = "1"`을 실행합니다. 이 설정은 `uv`에만 통합니다. `anc install parsers`가 인증서 때문에 실패하면 `anc install parsers --yes --system-certificates`를 한 번 실행하세요. `anc install`이 언어 서버를 받다가 인증서 때문에 실패하면, 메시지에 나온 환경 변수에 회사 인증서 파일(PEM 형식)의 경로를 지정하세요. 파일을 직접 받는 언어 서버는 `SSL_CERT_FILE`, `npm`으로 받는 언어 서버는 `NODE_EXTRA_CA_CERTS`입니다. PowerShell에서는 `$env:SSL_CERT_FILE = "C:\certs\company.crt"`처럼 지정합니다.
+- **Windows PowerShell에서 받아 둔 출력의 한글이 깨짐:** 명령의 출력을 변수에 담거나 다른 명령으로 넘길 때, 콘솔이 UTF-8이 아니면 생깁니다. 먼저 `[Console]::OutputEncoding = [Text.Encoding]::UTF8`을 실행하세요. 그 창에서만 통하므로 PowerShell 창을 새로 열 때마다 실행하거나 프로필에 직접 넣습니다. 콘솔이 UTF-8이 아니면 `anc doctor`가 알려 줍니다.
 - **`map.py`가 언어 서버가 없다며 멈춤:** 메시지에 나온 `anc install ...`은 `uv run scripts/anc.py install ...`로 바꿔 실행하세요. 방법은 [지도 그리기](docs/guide/connect-repositories.md)에 있습니다.
 - **`build.py`가 멈춤:** 누가 `kb.db`를 직접 고쳤습니다. 메시지에 나온 복사본을 확인하세요. 버려도 되는 내용이면 `build.py --discard-db-changes`를 실행합니다.
 
@@ -232,10 +243,27 @@ AnchorWiki는 JAO 없이도 똑같이 동작하며, JAO를 저절로 설치하�
 ## 더 읽을 것
 
 - [자세한 설정과 규격](docs/reference.md): 에이전트별 파일과 모델, 동기화 설정, 테이블 구조, Figma·Confluence·Jira
-- [구조 설명](docs/architecture.md) · [구조 그림](docs/diagrams/kag-architecture.html) · [테이블 그림](docs/reference.md#테이블-구조와-바꿔-쓰기) · [외부 자료 규격](docs/conventions.md)
+- [구조 설명](docs/architecture.md) · [구조 그림](docs/diagrams/kag-architecture.html) · [테이블 그림](docs/reference.md#테이블-구조와-바꿔-쓰기) · [외부 자료 규격](docs/conventions.md) · [작업 일지와 교훈](docs/work-log.md)
 - [변경 기록](CHANGELOG.md) · [기여 가이드](CONTRIBUTING.md) · [보안 문제 알리기](SECURITY.md)
 
 앞으로 할 일은 지식 지도를 눈으로 보는 데스크톱 프로그램(Rust), 연결 부품 추가(Notion, Linear, GitLab), 번역 확충입니다.
+
+## 실제로 써 보니
+
+비공개 프로젝트에서 작업을 이끄는 AI 세션이 보낸 보고입니다(2026-12-25). 2026년 12월 22일부터 이전 버전을, 24일부터는 0.8.0을 썼습니다.
+
+**좋았던 점**
+
+- **정한 것을 잊지 않습니다.** 대화가 요약되면 전에 정한 것을 자주 잊었습니다. 이제는 일을 시키기 전에 위키에 먼저 묻습니다. 결정 74건이 날짜, 정한 사람, 그 사람이 한 말과 함께 남아 있습니다.
+- **옛 결정을 잘못 따르지 않습니다.** 바뀐 결정에는 바뀌었다는 표시가 붙고, 새 결정으로 이어집니다.
+- **근거를 바로 열어 봅니다.** 저장소의 글에는 파일, 줄, 커밋이 나오고, 결정에는 파일과 절이 나옵니다.
+- **금방 찾습니다.** `anc ask`로 질문 하나를 재 보니 1.3초였습니다. 원문이 바뀌었는지 확인하는 시간까지 넣은 값이고, AI가 읽고 답을 쓰는 시간은 들어 있지 않습니다.
+- **직접 만든 도구를 붙일 수 있습니다.** 검색용 데이터베이스가 SQLite 파일이라, 이 세션은 같은 위키를 읽는 작은 검색 스크립트를 따로 만들어 씁니다.
+
+**불편했던 점**
+
+- 글에 없는 말로 물으면 찾지 못할 수 있습니다. 그래서 사람들이 쓸 만한 말을 항목마다 직접 적어 둡니다.
+- 커밋한 글만 읽습니다. 결정을 적을 때마다 위키를 다시 만들고 확인해야 합니다.
 
 ## AnchorWiki를 만든 이유
 
@@ -253,7 +281,7 @@ RAG, CAG와 어떻게 다른지는 [비교 문서](docs/rag-vs-cag-vs-kag.md)에
 
 ## 면책
 
-AnchorWiki는 있는 그대로 제공합니다. 지식 베이스에는 등록한 문서의 본문과 Python 코드가 조각으로 나뉘어 그대로 들어갑니다. 다른 언어의 코드에서도 이름, 테이블과 컬럼의 설명, 서버 주소 같은 내용이 들어갑니다([무엇이 들어가는지](docs/guide/start-a-team-kb.md#2-저장소에-무엇이-올라가는지-알아-두기)). 비밀번호나 키로 알아본 값이 든 조각은 빼지만 모두 알아보지는 못하고, 이름이나 연락처, 그 밖의 기밀은 가려내지 않습니다. 무엇을 넣고 누구에게 보여 줄지는 사용하는 사람이 정하고 책임집니다. 공개 저장소로 올리는 것을 막는 검사는 실수를 줄여 줄 뿐, 유출을 막는다고 보장하지 않습니다.
+AnchorWiki는 있는 그대로 제공합니다. git에 올리는 파일에는 등록한 문서와 코드의 글을 옮기지 않지만, 요약(원문의 첫 문장일 수 있습니다), 이름, 테이블과 컬럼의 설명, 서버 주소 같은 내용은 들어갑니다. 글은 각 컴퓨터의 데이터베이스에 있습니다([무엇이 들어가는지](docs/guide/start-a-team-kb.md#2-저장소에-무엇이-올라가는지-알아-두기)). 비밀번호나 키로 알아본 값이 든 조각은 빼지만 모두 알아보지는 못하고, 이름이나 연락처, 그 밖의 기밀은 가려내지 않습니다. 무엇을 넣고 누구에게 보여 줄지는 사용하는 사람이 정하고 책임집니다. 공개 저장소로 올리는 것을 막는 검사는 실수를 줄여 줄 뿐, 유출을 막는다고 보장하지 않습니다.
 
 기밀 유출을 포함해 AnchorWiki를 써서 생긴 손해에 대해, 만든 사람은 법이 허용하는 범위에서 책임지지 않습니다. 정확한 조건은 [LICENSE](LICENSE)의 "No Liability"를 따릅니다.
 

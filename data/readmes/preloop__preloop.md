@@ -24,7 +24,7 @@ Apache 2.0. Self-host it with Docker Compose or Helm, or start on [Preloop Cloud
 </p>
 
 <p align="center">
-  <a href="frontend/public/assets/screenshots/quickstart/dark/dashboard.png"><img alt="The Preloop console: gateway traffic, agents with their token use and spend, a monthly budget and the calls that need attention" src="frontend/public/assets/screenshots/quickstart/dark/dashboard-1600.webp" style="width: 100%; max-width: 1135px; border-radius: 12px;" /></a>
+  <a href="frontend/public/assets/screenshots/quickstart/dark/overview.webp"><img alt="The Preloop console on our own account: gateway and tool traffic, agents with their token use and spend, and a monthly budget" src="frontend/public/assets/screenshots/quickstart/dark/overview.webp" style="width: 100%; max-width: 1135px; border-radius: 12px;" /></a>
 </p>
 
 ## What you get
@@ -41,11 +41,26 @@ No SDK and no changes to agent code. Works with Claude Code, Codex CLI, OpenCode
 
 ## Quickstart
 
+### Your team uses Claude Team or Enterprise
+
+Open **Settings > Claude organization** in Preloop. Connect the organization, choose **Discovery and enforcement**, then have a Claude owner merge one block into managed settings in claude.ai. Members get extension inventory and checks when they start Claude Code with the organization login. No CLI install is needed. [Set up the organization and check coverage](docs/guide/clients/claude-organization.md).
+
+### Anything else
+
+For other agents, seats outside the organization login, or a developer who wants local routing or flows, run the installer in a terminal. Set `PRELOOP_URL` to your own instance for self-hosting.
+
 ```bash
-curl -fsSL https://preloop.ai/install/cli | sh
+curl -fsSL https://preloop.ai/install/cli | PRELOOP_URL=https://preloop.ai sh
 ```
 
-Run it in a terminal on macOS, Linux or WSL. The installer signs you in to Preloop Cloud (there is a free plan), lists the agents it finds on the machine and offers to onboard them. Full onboarding sets up supported approval hooks and model spend tracking, plus a Preloop runner on the host. It backs up each agent's settings first and prints the undo command. Windows PowerShell: `irm https://preloop.ai/install/cli.ps1 | iex`.
+The installer stops if the CLI download fails its checksum check. It offers to sign you in and onboard the agents it finds. Full onboarding backs up settings and offers supported approval hooks, model spend tracking and a runner.
+
+On Windows, use PowerShell.
+
+```powershell
+$env:PRELOOP_URL = 'https://preloop.ai'
+irm https://preloop.ai/install/cli.ps1 | iex
+```
 
 <p align="center">
   <img alt="Preloop onboarding local agents: Claude Code, Codex CLI, Cursor, Gemini CLI, Hermes and OpenClaw appear on the agents canvas as they connect" src="frontend/public/assets/screenshots/quickstart/dark/agents-onboarding.webp" style="width: 100%; max-width: 720px; border-radius: 12px;" />
@@ -64,7 +79,22 @@ curl -fsSL https://preloop.ai/install/cli | PRELOOP_URL=http://localhost:3000 sh
 The console is at `http://localhost:3000`. Each person can try the new console frame from the person menu; see [Frontend](docs/architecture/frontend.md#new-console-frame-opt-in-srcviewsauthedconsole-shellts-srcutilsconsole-preferencests). For TLS, SMTP, upgrades and Kubernetes see [Install the OSS stack](https://docs.preloop.ai/self-hosting/installation/), the Helm chart in [`helm/preloop`](helm/preloop) and the [compatibility policy](docs/compatibility.md).
 Public password signups can require [self-hosted ALTCHA proof of work](helm/preloop/README.md#registration-proof-of-work).
 
-More ways in: [CLI quickstart](docs/guide/quickstart-cli.md) · [scripted and unattended onboarding](docs/guide/cli.md#agents) · [Claude Code on a subscription login](docs/guide/clients/claude-code.md) · [Claude organization settings](docs/guide/clients/claude-code.md#deliver-through-claude-organization-managed-settings) · [rollout through MDM](docs/operations/mdm-recipes.md)
+More ways in: [CLI quickstart](docs/guide/quickstart-cli.md) · [scripted and unattended onboarding](docs/guide/cli.md#agents) · [Claude Code on a subscription login](docs/guide/clients/claude-code.md) · [Claude organization settings](docs/guide/clients/claude-organization.md) · [rollout through MDM](docs/operations/mdm-recipes.md)
+
+### Which path covers what
+
+| Coverage | Organization plugin | Plugin + background agent | CLI onboarding | MDM |
+| --- | --- | --- | --- | --- |
+| Claude Code extensions | Skills, commands, subagents, plugins | Also hooks and MCP servers | Full inventory | With a collector |
+| Other agents | No | Inventory, including Codex extensions | Selected agents | As deployed |
+| Scans with editor closed | No | Daily by default | With runner | Scheduled by IT |
+| Runtime denial | Claude extensions | Also checks local pins at use | With supported hooks | With deployed controls |
+| Model routing | Optional for Claude | Same organization option | Per agent | As configured |
+| Human approval | Preloop MCP tools | Also built-in tools with opt-in local setup | Also supported built-in tools | With provisioned hooks |
+| API key or cloud-provider seats | No | No | Yes | Yes |
+
+Claude Code hooks have time limits. If a decision arrives too late, the developer may need to retry.
+
 
 ## Three things to try first
 
@@ -82,6 +112,7 @@ metadata:
 approval_routes:
   - name: "deploy-approval"
     timeout_seconds: 600
+    timeout_decision: decline
     approvals_required: 1
 
 tools:
@@ -102,7 +133,7 @@ preloop policy apply production-safeguards.yaml
 Use [Ask agents why](docs/guide/approvals/justification.md) to set an account default and override it for individual tools. The request arrives where you are. If nobody answers within ten minutes, the call is declined. [Policy as code](docs/guide/concepts/policy-as-code.md) · [Propose policy changes over MCP](docs/guide/tools/management.md) · [Approval channels](docs/guide/approvals/notifications.md) · [Timeout decisions](docs/guide/approvals/timeout-decisions.md)
 
 <p align="center">
-  <img alt="An approval request on a phone, with the tool arguments, Approve and Decline, next to the agent session that is waiting for the decision" src="frontend/public/assets/screenshots/quickstart/mobile_approval.png" style="width: 100%; max-width: 720px; border-radius: 12px;" />
+  <img alt="An approval request on a phone: the payment and its arguments, how long it waits, a comment field, Approve and Deny" src="frontend/public/assets/screenshots/quickstart/dark/approval-phone.webp" style="width: 100%; max-width: 390px; border-radius: 12px;" />
 </p>
 
 **3. Put a reviewer on every pull request.** Connect a repository, create a flow from the Pull Request Reviewer preset and pick a model. Each pull request then gets one summary comment and inline comments, which are resolved as the findings are fixed. [Pull Request Reviewer](docs/guide/flows/pull-request-review.md) · [Create a flow](docs/guide/flows/creating-flows.md)

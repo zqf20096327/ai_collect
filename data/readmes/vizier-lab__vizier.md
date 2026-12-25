@@ -4,7 +4,7 @@
 
 <h1 align="center">Vizier</h1>
 
-> **A digital steward for Your Majesty.**\
+> **Your own inner circle.**\
 > AI agents that remember who they are, and who you are. Hosted by you.
 
 Vizier runs many AI agents at once, each with its own provider, tools, memory and identity, and lets you reach them over Discord, Telegram, a REST/WebSocket API and a bundled WebUI. It ships as a single Rust binary for servers and as a desktop app. Storage is embedded SQLite, so it needs no external services.
@@ -32,14 +32,12 @@ VIZIER_JWT_SECRET=$(openssl rand -hex 32) vizier run
 
 Open http://localhost:9999, create the first user, add a provider under **Settings → Providers**, and create an agent. See [Quick Start](docs/src/server/quick-start.md) and the [CLI reference](docs/src/configuration/cli.md).
 
-**Desktop app**: download it from the [latest release](https://github.com/vizier-lab/vizier/releases/latest) (macOS `.dmg` for Apple silicon or Intel, macOS 12 or later; Linux `.AppImage`; Windows `-setup.exe`). It runs the same engine in a window, signs you in automatically and opens no port by default. The builds are unsigned for now; see [Install the Desktop App](docs/src/app/installation.md).
+**Desktop app**: download it from the [latest release](https://github.com/vizier-lab/vizier/releases/latest) (macOS `.dmg` for Apple silicon, macOS 12 or later; Linux `.AppImage`; Windows `-setup.exe`). It runs the same engine in a window, signs you in automatically and opens no port by default. The builds are unsigned for now; see [Install the Desktop App](docs/src/app/installation.md).
 
 **Docker**:
 
 ```sh
-docker run -p 9999:9999 -v vizier-data:/data \
-  -e VIZIER_DATA_DIR=/data -e VIZIER_JWT_SECRET=$(openssl rand -hex 32) \
-  blinfoldking/vizier
+docker run -p 9999:9999 -v vizier-data:/data blinfoldking/vizier
 ```
 
 Images are `blinfoldking/vizier` and `ghcr.io/vizier-lab/vizier`; a sample `docker-compose.yaml` is included. Environment variables are listed in the [CLI reference](docs/src/configuration/cli.md).

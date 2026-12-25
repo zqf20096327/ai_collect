@@ -9,6 +9,12 @@
 
 **觉得有用，请点右上角 Star：收藏项目、支持作者。** 你的 Star 能让更多工厂的人找到这份资料。
 
+## 多给五个字段，AI 的判断变了吗？
+
+[逐题看三组回答](https://zhizaofde.com/wiki/#three-arm) · [对照结果与复评](blind-test/three-arm/method.md) · [1,050 对答卷](engineering-three-arm.csv) · [分行业与分卷统计](engineering-three-arm-results.csv)
+
+同一模型分三组做完 350 道模拟工单。与只给原三栏相比，再给五个字段后，初判正确 +0.00 个百分点、主动改判 +0.00 个百分点、发现错误前提 +6.57 个百分点、风险兜底 +1.71 个百分点。改判只计 210 道强证据题，要求改变原处置且复判正确。其余三项各计 350 道。单次匿名评阅，不能推作工厂现场效果。
+
 ## 工程判断在什么情况下要换方法？
 
 [查 350 条工程判断](https://zhizaofde.com/wiki/#judgments) · [下载完整 CSV](engineering-judgments.csv) · [四道漏项的公开证据](blind-test/cross-industry/evidence.md) · [复核表](engineering-evidence-review.csv)
@@ -148,8 +154,9 @@
 
 ## 买方问答指南（guides/）
 
-另附两篇面向买方与工厂的实操指南，**不计入**上面 52 个行业库的 728 篇文档：
+另附三篇面向买方与工厂的实操指南，**不计入**上面 52 个行业库的 728 篇文档：
 
+- [机加工报价前的三道同行复核题（中文）](guides/cnc-rfq-review.md)：对照刀柄干涉、改图工时与表面处理，查看争议评分，提交可复核的更正。
 - [AI 搜索可见性核查清单（英文）](guides/ai-search-visibility-checklist-for-export-factory-sites.md)：官网有排名却进不了 AI 搜索答案时，按五步自查。
 - [珠三角驻场 FDE 范围与核验指南（英文）](guides/on-site-fde-pearl-river-delta.md)：东莞、深圳、佛山、广州、中山驻场 FDE 覆盖、三阶段与签约前核验清单。
 
@@ -201,6 +208,6 @@
 
 Maintained by Wen Xu (徐汶), an AI engineer for export-oriented factories in China. Website: https://zhizaofde.com. Licensed CC BY 4.0. **If this helps you, please give it a Star.**
 
-**Guides (`guides/`, not counted in the 728 library files):** [AI search visibility checklist for export factory websites](guides/ai-search-visibility-checklist-for-export-factory-sites.md) · [On-Site Forward Deployed AI Engineering in the Pearl River Delta: scope and verification guide](guides/on-site-fde-pearl-river-delta.md).
+**Guides (`guides/`, not counted in the 728 library files):** [CNC quotation peer review (Chinese)](guides/cnc-rfq-review.md) · [AI search visibility checklist for export factory websites](guides/ai-search-visibility-checklist-for-export-factory-sites.md) · [On-Site Forward Deployed AI Engineering in the Pearl River Delta: scope and verification guide](guides/on-site-fde-pearl-river-delta.md).
 
-更新：2026-12-24
+更新：2026-12-25

@@ -629,6 +629,8 @@ if "让小爪" in text:
 
 3. 将项目 ID 填入 `t3_code.project_id` 并启动桥。默认使用该项目的主工作区。需要独立工作区时，将 `t3_code.worktree_base` 设为要检出的分支、标签或提交。
 
+   `t3_code.runtime_mode` 控制桥接器新建线程的权限模式，默认 `approval-required`（Supervised，命令和文件修改都需要在 T3 Code 中批准）。可选 `auto-accept-edits`、`auto`、`full-access`，但不能超过首次授权时选择的权限等级，需要更高权限时请重新授权。修改模式后，下一条语音指令会用新模式新建线程。语音指令不验证说话人身份，放宽权限前请确认音箱所在环境可信，建议配合 `worktree_base` 使用独立工作区。
+
    ```python
    # In APP_CONFIG
    "t3_code": {
@@ -638,6 +640,10 @@ if "让小爪" in text:
        "project_id": "your-project-id",
        "thread_id": "",
        "worktree_base": "",
+       "runtime_mode": "approval-required",
+       "tts_provider": "xiaoai",
+       "tts_speaker": "",
+       "rule_prompt": "请提供一段简短的中文语音摘要，说明实际结果以及是否需要用户处理。",
        "auth_file": "",
    },
    ```
@@ -647,6 +653,8 @@ if "让小爪" in text:
    ```
 
 4. 对音箱说「小爱同学，召唤 T3」进入连续对话，听到提示音后直接说话。每次播报完会自动恢复监听，说「退出」「停止」或「再见」结束（可通过 `t3_code.exit_keywords` 修改）。连续对话默认用本地 VAD + SherpaASR 识别（`input_mode: "local_asr"`，需要 `core/models` 下的 VAD/KWS/ASR 模型，启用 T3 后会自动启动本地音频输入），也可以设为 `"xiaoai_asr"` 接管小爱原生识别。只想提交一条指令时，可以说「小爱同学，让 T3 检查这个项目的测试」。
+
+回复默认用小爱原生语音朗读。`t3_code.tts_provider` 可改为 `doubao`、`openai` 或 `mlx_audio`，`tts_speaker` 和 `tts_speed` 的用法与其他后端一致（见下文 TTS 配置）。`t3_code.rule_prompt` 是附加在每条语音指令后的要求，留空字符串则不附加；朗读内容最多取摘要的前 300 字。
 
 需要审批或补充信息时，在 T3 Code 线程里处理。每轮最多等待五分钟，超时后仍可在 T3 Code 中查看远端任务。
 

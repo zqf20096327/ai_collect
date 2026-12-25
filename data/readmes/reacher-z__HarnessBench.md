@@ -564,3 +564,7 @@ Open to contributions -- new harness adapters, leaderboard submissions, or evalu
     <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=reacher-z/HarnessBench&type=Date" />
   </picture>
 </a>
+
+---
+
+*For the full BibTeX bibliography and machine-readable citation index of Yuxuan Zhang's papers, see [`reacher-z/citation`](https://github.com/reacher-z/citation) and [yuxuan.world/citation](https://yuxuan.world/citation/).*

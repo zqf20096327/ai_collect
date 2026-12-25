@@ -1,4 +1,5 @@
-<h1 align="center">RCDL — RK3588 / RK3576 NPU 通用 AI 开发框架：视觉 + 语音 + 大模型</h1>
+<h1 align="center">RCDL<br><sub><b>R</b>eal-Time <b>C</b>ompute for <b>D</b>eep <b>L</b>earning</sub></h1>
+<h3 align="center">RK3588 / RK3576 NPU 通用 AI 开发框架：视觉 + 语音 + 大模型</h3>
 <p align="center"><b>在 Rockchip RK3588 / RK3576 上，几分钟做出一个跑满硬件的视觉、语音或大模型应用。</b><br>
 统一的 C++ / Python API：VPU 硬件编解码 → RGA 硬件预处理 → NPU 推理 → 后处理，整条链路零拷贝。<br>
 大模型也在 NPU 上：对话、看图、工具调用、整页文档解析，带 OpenAI 兼容服务。<br>
@@ -8,7 +9,7 @@
 <a href="https://github.com/ruisv/rcdl/releases"><img src="https://img.shields.io/github/v/release/ruisv/rcdl?color=2ea44f" alt="release"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="license"></a>
 <img src="https://img.shields.io/badge/C%2B%2B-17-00599C.svg" alt="C++17">
-<img src="https://img.shields.io/badge/python-3.9%E2%80%933.14-3776AB.svg" alt="python">
+<img src="https://img.shields.io/badge/python-3.10%E2%80%933.14-3776AB.svg" alt="python">
 <img src="https://img.shields.io/badge/platform-RK3588%20%C2%B7%20RK3576%20%C2%B7%20RK356x-0A7BBB.svg" alt="platform">
 <img src="https://img.shields.io/badge/tested%20on-RK3588%20%C2%B7%20RK3576-2ea44f.svg" alt="tested on RK3588 and RK3576">
 <a href="model_zoo/README.md"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20models-Hugging%20Face-FFD21E.svg" alt="models on Hugging Face"></a>
@@ -39,16 +40,16 @@ Rockchip 官方给的是三套互不相干的 C 库：`librknnrt`（NPU，闭源
 - **十行代码出结果。** `Engine` 加一个任务类，检测、分割、姿态、OCR、人脸、深度、跟踪等 28 类视觉任务和 10 类语音任务开箱即用。
 - **整条语音链也在板上。** 唤醒词、端点检测、语音识别、指令匹配、语音合成，和视觉任务共用同一套 `Engine` + 任务类写法；网络在 NPU，特征提取、搜索、解码和文本前端在 CPU，不引入任何第三方库。
 - **大模型也在自研栈上。** `rcdl.llm` 有自己的推理引擎，不依赖 rkllm，所有线性层都在 NPU 上、用满全部核（[说明](docs/LLM.zh.md)）：
-  - **对话：**Qwen3.5-0.8B 与 2B，W8 的困惑度只比 float32 高约 0.3%。0.8B 用模型自带的 MTP 层做无损投机解码，生成约 38 token/s，是同板 rkllm 的 1.6 倍（默认调频下约 2.8 倍），精度也更高；还能用自带的视觉编码器（同样在 NPU 上）看图。2B 擅长工具调用，BFCL v3 答对 75%，适合做 agent。支持流式、多轮和思考模式。
-  - **文档识别：**PaddleOCR-VL-1.8 的视觉编码器与解码器都在 NPU 上，读一个版面元素（文字、表格、公式）首 token 2.2 s，同板 llama.cpp 用 CPU 光编码图像就要 23–44 s；`ocr.DocParser` 用 PP-DocLayout_plus-L 找出页面上的元素，按阅读顺序读完，拼成 Markdown。
-  - **还有：**LiquidAI 的 LFM3-1.7B、LFM3-VL-2B 和做结构化决策的 d1-2B（可选，LFM 许可）。提供 OpenAI 兼容服务和语音助手；一个模型还能跑在两块板上，长 prompt 快一倍。转换好的模型都在 Hugging Face 上，下载即用。
+  - **对话**：Qwen3.5-0.8B 与 2B，W8 的困惑度只比 float32 高约 0.3%。0.8B 用模型自带的 MTP 层做无损投机解码，生成约 38 token/s，是同板 rkllm 的 1.6 倍（默认调频下约 2.8 倍），精度也更高；还能用自带的视觉编码器（同样在 NPU 上）看图。2B 擅长工具调用，BFCL v3 答对 75%，适合做 agent。支持流式、多轮和思考模式。
+  - **文档识别**：PaddleOCR-VL-1.8 的视觉编码器与解码器都在 NPU 上，读一个版面元素（文字、表格、公式）首 token 2.2 s，同板 llama.cpp 用 CPU 光编码图像就要 23–44 s；`ocr.DocParser` 用 PP-DocLayout_plus-L 找出页面上的元素，按阅读顺序读完，拼成 Markdown。
+  - **还有**：LiquidAI 的 LFM3-1.7B、LFM3-VL-2B 和做结构化决策的 d1-2B（可选，LFM 许可）。提供 OpenAI 兼容服务和语音助手；一个模型还能跑在两块板上，长 prompt 快一倍。转换好的模型都在 Hugging Face 上，下载即用。
 - **硬件各司其职。** 模型在 NPU，缩放和色彩转换在 RGA，编解码在 VPU。CPU 只做后处理，以及硬件做不了时的回退。
 - **真正的零拷贝。** 解码帧、RGA、NPU 输入张量、编码器共用同一块 dma-buf，中间没有 `memcpy`。
 - **FFmpeg 里也有。** `ffmpeg-rcdl`：FFmpeg 加上板子的硬解硬编、RGA 和 NPU 检测与分类，一条命令从 RTSP 相机到带框的 MP4，帧不离开硬件缓冲（[说明](ffmpeg/README.md)）。
-- **IP 相机和容器文件直接进来。** RTSP、RTMP、SRT、HLS 网络流和 MP4、MKV、MPEG-TS 等文件由 FFmpeg 的 libavformat 拆包，VPU 解码，帧照样是 dma-buf，直接进 RGA 和 NPU；直播流低延迟、断开自动重连，帧带着码流标明的颜色范围和矩阵（[说明](docs/API.md#containers-and-network-streams)）。
+- **IP 相机和容器文件直接进来。** RTSP、RTMP、SRT、HLS 网络流和 MP4、MKV、MPEG-TS 等文件由 FFmpeg 的 libavformat 拆包，VPU 解码，帧照样是 dma-buf，直接进 RGA 和 NPU；直播流低延迟、断开自动重连，帧带着码流标明的颜色范围和矩阵；画面按显示顺序给出，VPU 解不了的码流（如 RK3576 上的 VP8）自动改用 CPU 解（[说明](docs/API.md#containers-and-network-streams)）。
 - **ROS 2 里也是零拷贝。** 相机、硬解码 / 硬编码（含 JPEG）、RGA，以及 NPU 上的检测（YOLO、RF-DETR、旋转框）、实例 / 语义分割、姿态、深度、双目、跟踪、分类、人脸（含按图库认人）、文字识别都是标准的 ROS 2 节点，且都是受管（生命周期）节点；帧在节点之间不拷贝，跨进程也一样：一跳 0.8 ms，与分辨率无关（标准图像消息在 1080p 是 24 ms）。另有唤醒词、语音识别、语音合成和语言模型节点，一条 launch 就是一个语音助手。conda 一步安装，与 RoboStack 的 ROS 2 Jazzy 或 Lyrical 并列；用 apt 装的 ROS 2 也可以从源码编译（[说明](docs/ROS2.zh.md)）。
-- **三个 NPU 核都用上。** 异步流水线让检测吞吐从 99 fps 到 481 fps，结果与同步版逐帧一致且保序。
-- **结果可复现。** 每个解码器都有 numpy 参考测试，板上 866 个测试覆盖完整硬件路径，另有 490 个编译器与运行时测试。RK3588 上那些文档没写的坑（RGA 的 4 GB 限制、两代 RGA 核缩放结果不一致等）已经替你踩过，见 [`docs/RGA.md`](docs/RGA.md)。
+- **三个 NPU 核都用上。** 异步流水线把帧分给各个核，1080p H.264 → YOLOv8n 约 233 fps（RK3588S），结果与同步版逐帧一致且保序。
+- **结果可复现。** 每个解码器都有 numpy 参考测试，整套约 2100 个测试，覆盖板上的完整硬件路径、编译器和运行时。RK3588 上那些文档没写的坑（RGA 的 4 GB 限制、两代 RGA 核缩放结果不一致等）已经替你踩过，见 [`docs/RGA.md`](docs/RGA.md)。
 
 ## 安装
 
@@ -62,7 +63,7 @@ python -c "import rcdl; print(rcdl.__version__, rcdl.rga_version())"
 
 Python 绑定、C++ 库、`librga` 和 `rockchip-mpp` 一起装好。跑 `.rnpu` 模型（自研 NPU 栈）只需要
 板子镜像自带的 rknpu 内核驱动；跑官方 `.rknn` 模型还需要 NPU 运行时 `librknnrt.so`（≥ 2.3.2，Rockchip
-的镜像自带在 `/usr/lib`；没有或太旧时的安装方法见 [`docs/INSTALL.md`](docs/INSTALL.md#librknnrt)）。已经有 conda 环境的话，把 `create -n rcdl` 换成 `install` 装进当前环境；
+的镜像自带在 `/usr/lib`；没有或太旧时的安装方法见 [`docs/INSTALL.zh.md`](docs/INSTALL.zh.md#librknnrt)）。已经有 conda 环境的话，把 `create -n rcdl` 换成 `install` 装进当前环境；
 只用 C++ 的话装 `librcdl`。
 
 板子上还没有 conda，就先装一次 [Miniforge](https://github.com/conda-forge/miniforge)：
@@ -76,8 +77,9 @@ bash Miniforge3-Linux-aarch64.sh -b -p ~/miniforge3 && ~/miniforge3/bin/conda in
 - **自研 NPU 栈（`.rnpu`）：** RK3588 / RK3588S，已在两块板子、两种 BSP 内核（6.1.118、6.1.141）上验证；RK3576，已在一块板子（内核 6.1.141）上用 80 个模型验证，[直接用同一份 `.rnpu` 文件](docs/OPEN_NPU.zh.md#rk3576)；大语言模型也用同一份模型目录（[速度](docs/LLM.zh.md#在-rk3576-上)）。
 - **官方运行时（`.rknn`）：** RKNPU2 支持的平台都能加载，包括 RK3576、RK356x。主要在 RK3588 / RK3588S 上测试；RK3576 在一块板子上用少量模型（分类、检测、VAD、声码器）和 1080p 视频测过，**RK356x 未测试**；
   在其他芯片上要用为该芯片编译的 `.rknn`（`target_platform` 不同），Hugging Face 上的 `.rknn` 都是 RK3588 版本（`.rnpu` 两种芯片都能用）。
+- **选哪种文件：** RK3576 上建议用 `.rnpu`，RK3588 / RK3588S 上两种都可以。原因和切换方法见[选哪种模型文件](docs/OPEN_NPU.zh.md#which-model-file)。
 
-**要求：** Linux aarch64，瑞芯微 BSP 内核（rknpu 驱动 0.9.x；主线内核的 rocket 驱动暂不支持），当前用户在 `video` 和 `render` 组里。源码构建、权限设置和常见问题见 [`docs/INSTALL.md`](docs/INSTALL.md)。
+**要求：** Linux aarch64，瑞芯微 BSP 内核（rknpu 驱动 0.9.x；主线内核的 rocket 驱动暂不支持），当前用户在 `video` 和 `render` 组里。源码构建、权限设置和常见问题见 [`docs/INSTALL.zh.md`](docs/INSTALL.zh.md)。
 
 ## 快速上手
 
@@ -87,6 +89,8 @@ bash Miniforge3-Linux-aarch64.sh -b -p ~/miniforge3 && ~/miniforge3/bin/conda in
 curl -LO https://huggingface.co/ruisv/rcdl-yolo/resolve/main/yolov8n_rk3588.rknn
 curl -LO https://raw.githubusercontent.com/ruisv/rcdl/main/data/images/bus.jpg
 ```
+
+连不上 huggingface.co 时，可以把网址里的主机名换成 `hf-mirror.com`（第三方镜像，`-L` 不能省）。
 
 **一张图片里找目标（Python）**
 
@@ -123,7 +127,7 @@ with open("annotated.h264", "wb") as out:
 
 `decode_video` 也接受 `.mp4` 等容器文件和 `rtsp://` 相机地址。
 
-要吞吐就用 `engine.video_detector()`：解码、预处理、三核推理全在 C++ 线程里，1080p H.264 → YOLOv8n 跑到 72–97 fps。
+要吞吐就用 `engine.video_detector()`：解码、预处理、三核推理全在 C++ 线程里，1080p H.264 → YOLOv8n 约 233 fps（RK3588S，`.rnpu`，CPU 固定在最高频率）。
 
 **C++**
 
@@ -205,10 +209,9 @@ target_link_libraries(app PRIVATE rcdl::rcdl)
 | | |
 |---|---|
 | ResNet-18 int8，单核 / 三核并发 | 4.0 ms · **707 fps** |
-| 检测流水线，同步 / 异步三核 | 99 fps · **481 fps** |
 | 1080p H.264 解码 / 4K H.265 解码 | **324 fps** · **244 fps**，每帧都是 dma-buf |
 | 1080p H.264 编码（直接读解码帧） | **197 fps** |
-| 压缩视频 → 检测结果（1080p，YOLOv8n） | **72–97 fps** |
+| 压缩视频 → 检测结果（1080p H.264，YOLOv8n `.rnpu`，CPU 最高频率） | **约 233 fps** |
 | 语音：唤醒词 / 一句识别 / 一句合成 | 实时率 0.21 · 0.76 s · 实时率 0.27，全部在板上 |
 | 大模型：Qwen3.5-0.8B W8 生成（投机解码） | **38.2 token/s**（同板 rkllm 23.4） |
 | 大模型：Qwen3.5-2B W8 一次读 16,384 个 token | 55 s，之后 10 token/s |
@@ -295,7 +298,7 @@ librknnrt、不用 rknn-toolkit2，编译也不需要瑞芯微的头文件）：
 
 | | |
 |---|---|
-| [`docs/INSTALL.md`](docs/INSTALL.md) | 安装、板子要求、源码构建、常见问题 |
+| [`docs/INSTALL.zh.md`](docs/INSTALL.zh.md) | 安装、板子要求、源码构建、常见问题 |
 | [`docs/API.md`](docs/API.md) | Python API |
 | [`docs/CPP_API.md`](docs/CPP_API.md) | C++ API |
 | [`docs/MODELS.md`](docs/MODELS.md) | 已验证模型、各模型的输入约定、转换注意事项 |

@@ -9,10 +9,7 @@
 ### Save tokens with Claude Code, Codex and other coding agents.
 
 <p>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/readme-media/readme-hero-dark.svg">
-  <img src="docs/brand/readme-media/readme-hero-light.svg" width="860" alt="Orchestrator robot sends a blue line to two agents; from the other side, long lines leave a terminal, a press shortens them for one agent, and a branch files the original in a box">
-</picture>
+<img src="docs/brand/readme-media/readme-cover.webp" width="860" alt="Orange robot with a headset supervising from the top of a compactor. A black pickup brings crates marked with real command output, 127 KB of go test and 96 KB of grep; small crates of 26 KB and 23 KB leave on a forklift to a truck">
 </p>
 
 Downshift is an open-source CLI that compacts supported command output before the agent reads it, with failures and exit codes kept: 72.8% fewer bytes on a 202-fixture benchmark (synthetic corpus, raw output kept locally for recovery; 57.6% with that off). It also applies the model and effort chosen for each subagent, within the policy you declare. Single Go binary.
@@ -58,6 +55,17 @@ Go test -v: PASS (19 passed, 0 failed, 0 skipped) in (cached)
 Package: github.com/tiagovilasboas/downshift-ai/internal/docscheck
 [downshift retrieve 8d11f1554dcf]
 ```
+
+More commands, from the public test files of this repository, run through v0.44.0:
+
+| Command | Before | After | What stays |
+| --- | --- | --- | --- |
+| `go test -v` | 127 KB | 9 KB | The result of 244 tests, and what was skipped |
+| `git show` | 37 KB | 3 KB | The commit and its 15 files, with lines added and removed |
+| `pytest` | 8.1 KB | 3.1 KB | The 12 failing tests, with file and line |
+| `npm test` | 958 bytes | 736 bytes | The whole failure: short output has little to cut |
+
+[See each one before and after](https://downshift-ai.app/#compare)
 
 A failing test keeps its failure details and exit code, and `downshift retrieve <id>` returns the raw output.
 
@@ -107,6 +115,18 @@ Diagrams on this page are folded. Open one and select it to view it at full size
 [![Interactive setup detects harnesses, lets you choose components and review changes, writes after confirmation, then the user verifies the setup](docs/brand/readme-media/setup-flow.svg)](docs/brand/readme-media/setup-flow.png)
 
 </details>
+
+## Why the name Downshift
+
+To downshift is to drop a gear. Nobody drives all day in the same gear. Coding agents are no different.
+
+**The right gear for the task.** I don't need the most expensive model to rename a variable. And when a test passes, the agent doesn't need to read the whole log to know it. You set the policy and the main agent picks the model for each subagent. Downshift applies that choice, shortens command output and counts the tokens.
+
+**Made to fit an entry plan.** If you are paid in Brazilian reais, you think twice before moving from Claude Pro to Max, or from ChatGPT Plus to Pro: the price goes up about five times. Claude Code and Codex already come with those entry plans, so the answer is to make the limit last. That is what Downshift is for. It is free and open source.
+
+**Why you may not know it yet.** Downshift is not popular yet, and that was my choice. First I wanted something worth using, something that saved tokens, orchestrated agents and showed its measurements with the caveats. Now it is time to spread the word.
+
+<sub>Tiago Vilas Boas, author of Downshift. Monthly prices seen on 2026-12-24: Claude Pro US$20 and Max US$100; in Brazil, ChatGPT Plus R$99.90 and Pro from R$525. [Claude pricing](https://claude.com/pricing) · [ChatGPT pricing](https://chatgpt.com/pricing)</sub>
 
 ## Token optimization for AI coding agents
 
@@ -238,6 +258,8 @@ Downshift recommends four layers, each cutting a different spend: routing picks 
 
 These are separate measurements in different units and workloads. The synthetic corpus totals include only fixtures the compactor processed, excluding preserved fixtures. The routing result is historical evidence; it does not establish the effect of the implementation after O8. Savings in unconstrained everyday use have not been established. Token estimates based on bytes are not an invoice or a measurement of plan limits.
 
+**On the author's own machine:** 21.5M tokens saved in the 30 days to 24 December 2026, the net estimate of `downshift report`. It includes work on Downshift itself and is not a promise: run `downshift report` for your number ([how it counts](https://downshift-ai.app/docs/report/)).
+
 **Controlled Claude Code studies**
 
 | Measurement and result | Scope |
@@ -293,7 +315,7 @@ How each finding maps to a design principle, and what it does not show: [True no
 ## Built for inspection and control
 
 - Hooks fail open: errors or timeouts leave the requested spawn unchanged.
-- Routing runs locally and makes no additional LLM call. Telemetry records counts, hashes and timings rather than prompts.
+- Routing runs locally and makes no additional LLM call. Telemetry records counts, hashes and timings rather than prompts. Setup also asks to count the install: one random id, at most once a day of use; `downshift setup --no-count` turns it off ([details](https://github.com/tiagovilasboas/downshift-ai/blob/main/docs/features/telemetry.md#install-count)).
 - CCR can store raw command output locally. Redaction covers common credential shapes, but secrets in arbitrary formats can remain; review the [raw-output limitations](https://github.com/tiagovilasboas/downshift-ai/blob/main/docs/reference/known-limitations.md#raw-output-kept-by-ccr) and configuration before using sensitive output.
 - Write workers are opt-in and run in separate worktrees. Downshift does not merge their branches or provide an approval gate for deploys and other risky actions.
 

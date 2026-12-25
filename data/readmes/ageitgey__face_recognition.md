@@ -139,7 +139,7 @@ programs:
 
 * `face_recognition` - Recognize faces in a photograph or folder full for 
    photographs.
-* `face_detection` - Find faces in a photograph or folder full for photographs.
+* `face_detection` - Find faces in a photograph or folder full of photographs.
 
 #### `face_recognition` command line tool
 
@@ -175,7 +175,7 @@ your folder of known people.
 
 #### `face_detection` command line tool
 
-The `face_detection` command lets you find the location (pixel coordinatates) 
+The `face_detection` command lets you find the location (pixel coordinates) 
 of any faces in an image.
 
 Just run the command `face_detection`, passing in a folder of images 
@@ -260,7 +260,7 @@ import face_recognition
 image = face_recognition.load_image_file("my_picture.jpg")
 face_locations = face_recognition.face_locations(image)
 
-# face_locations is now an array listing the co-ordinates of each face!
+# face_locations is now an array listing the coordinates of each face!
 ```
 
 See [this example](https://github.com/ageitgey/face_recognition/blob/master/examples/find_faces_in_picture.py)
@@ -270,7 +270,7 @@ You can also opt-in to a somewhat more accurate deep-learning-based face detecti
 
 Note: GPU acceleration (via NVidia's CUDA library) is required for good
 performance with this model. You'll also want to enable CUDA support
-when compliling `dlib`.
+when compiling `dlib`.
 
 ```python
 import face_recognition
@@ -278,7 +278,7 @@ import face_recognition
 image = face_recognition.load_image_file("my_picture.jpg")
 face_locations = face_recognition.face_locations(image, model="cnn")
 
-# face_locations is now an array listing the co-ordinates of each face!
+# face_locations is now an array listing the coordinates of each face!
 ```
 
 See [this example](https://github.com/ageitgey/face_recognition/blob/master/examples/find_faces_in_picture_cnn.py)
@@ -394,9 +394,9 @@ to any service that supports Docker images.
 
 You can try the Docker image locally by running: `docker-compose up --build`
 
-There are also [several prebuilt Docker images.](docker/README.md)
+There are also [several prebuilt Docker images.](https://github.com/ageitgey/face_recognition/blob/master/docker/README.md)
 
-Linux users with a GPU (drivers >= 384.81) and [Nvidia-Docker](https://github.com/NVIDIA/nvidia-docker) installed can run the example on the GPU: Open the [docker-compose.yml](docker-compose.yml) file and uncomment the `dockerfile: Dockerfile.gpu` and `runtime: nvidia` lines.
+Linux users with a GPU (drivers >= 384.81) and [Nvidia-Docker](https://github.com/NVIDIA/nvidia-docker) installed can run the example on the GPU: Open the [docker-compose.yml](https://github.com/ageitgey/face_recognition/blob/master/docker-compose.yml) file and uncomment the `dockerfile: Dockerfile.gpu` and `runtime: nvidia` lines.
 
 ## Having problems?
 

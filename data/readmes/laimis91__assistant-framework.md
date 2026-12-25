@@ -14,7 +14,7 @@ Start with the [documentation map](docs/README.md) for task-specific guides, [du
 4. **Debugging** — Evidence-first root-cause workflow: reproduce, hypothesize, isolate, fix, verify
 5. **Thinking Tools** — On-demand structured reasoning (first principles, multi-perspective debate, stress testing, etc.) and option generation: quick improvement scans and explicit brainstorms with qualitative ranking
 6. **Research Tools** — Source-backed research with verified links, claim-specific evidence quality, and explicit conflicts and gaps
-7. **Security Analysis** — STRIDE threat modeling, OWASP code review, CVE dependency audit, attack surface mapping, agent/installer/release boundary companions, and advisory triage with a shipped-release close bar
+7. **Security Analysis** — STRIDE threat modeling, OWASP code review, CVE dependency audit, attack surface mapping, checks before a package is added or an unfamiliar repository is run, agent/installer/release boundary companions, and advisory triage with a shipped-release close bar
 8. **Documentation** — Creates or updates API docs, architecture docs, README, changelogs, migration guides and code explanations written into docs or comments, from source truth
 9. **Onboarding** — Systematic codebase learning: maps structure, identifies patterns, and reports actionable project orientation
 10. **Review Automation** — Evidence-bounded review/fix/re-review with fresh independent passes; further rounds need new evidence, with no cumulative round ceiling
@@ -128,7 +128,7 @@ For Gemini CLI, delete `~/.gemini/skills/assistant-*` and the same framework ent
 Only tracked `assistant-*` directories are first-class release skills.
 
 ### assistant-workflow
-Core development pipeline: idea-to-action decomposition, discover, proportional planning, build and verification, independent review, bounded repair, and evidence-backed documentation.
+Core development pipeline: idea-to-action decomposition, discover, proportional planning, build and verification, independent review, bounded repair, and evidence-backed documentation. It covers repository changes and, anywhere else, changes to what runs or controls how something runs, such as settings, scheduled tasks and automations ([how it applies there](skills/assistant-workflow/references/outside-repository.md)). A typo-level edit whose exact result is clear and that changes no behavior needs neither this skill nor assistant-verification.
 
 | Pattern | Use | Combine with |
 |---|---|---|
@@ -293,9 +293,9 @@ Source-backed research with verified links, claim-specific evidence quality, and
 Triggers on: research, topic investigation, current evidence, source-backed comparisons
 
 ### assistant-security
-STRIDE threat model, OWASP code review, CVE dependency audit, attack surface mapping. Three companions load only when the target has that surface: agent and tool authority, installer and filesystem ownership, and dependency and release provenance. Each reported item is either confirmed (with severity) or listed under Needs validation with its blocking fact and a safe owner check, and a full audit states assessed, blocked and excluded surfaces.
+STRIDE threat model, OWASP code review, CVE dependency audit, attack surface mapping. Before a package is added or updated, it checks the version's age (three days unless the project sets another), code that runs at install, the source and the lock file. Four companions load only when the target has that surface: agent and tool authority, installer and filesystem ownership, dependency and release provenance, and unfamiliar repositories and tools, which are read before anything in them runs. These checks guide the agent; they do not block an install. Each reported item is either confirmed (with severity) or listed under Needs validation with its blocking fact and a safe owner check, and a full audit states assessed, blocked and excluded surfaces.
 
-Triggers on: security, threat model, audit, vulnerability, OWASP
+Triggers on: security, threat model, audit, vulnerability, OWASP, running or adding somebody else's repository, tool, plugin or skill
 
 ### assistant-advisory-triage
 Decides what to do with an incoming security advisory or vulnerability report: `close`, `keep open` or `keep open but narrow`. Reads the trust model first, proves whether the latest shipped release is affected or contains the fix (fixed on main alone never closes), checks for duplicates, keeps hardening separate, and drafts maintainer text without posting anything unless the user authorizes that action.
@@ -361,7 +361,7 @@ Explores a running web or app UI in a local or named test environment through wh
 Triggers on: test this app, dogfood the signup flow, click through the settings page and report bugs, exploratory UI testing
 
 ### assistant-verification
-Selects proportional verification scope, methods, and TDD applicability, then assesses observed evidence and limitations. It guides verification without running checks. Workflow consumers retain canonical typed decisions; human-only assessments can use concise prose.
+Selects proportional verification scope, methods, and TDD applicability for changes in a repository or anywhere else something runs, then assesses observed evidence and limitations. It guides verification without running checks. Workflow consumers retain canonical typed decisions; human-only assessments can use concise prose.
 
 Triggers on: verify a change, choose tests, test strategy, assess evidence, are these checks enough
 
@@ -620,11 +620,12 @@ skills/
     SKILL.md                       <- Tool descriptions and severity scale
     threat-model.md                <- STRIDE analysis
     code-review.md                 <- OWASP Top 10 review
-    dependency-audit.md            <- CVE dependency checking
+    dependency-audit.md            <- Checks before a package is added; CVE dependency checking
     attack-surface.md              <- Attack surface mapping
     agent-authority.md             <- Agent/tool authority and durable context
     install-boundaries.md          <- Installer and filesystem ownership boundaries
     release-provenance.md          <- Dependency and release provenance
+    workspace-trust.md             <- Unfamiliar repositories and tools, before anything runs
     prompts/threat-model.md        <- Deep analysis prompt pack
 
   assistant-advisory-triage/

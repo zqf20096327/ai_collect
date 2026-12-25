@@ -11,7 +11,7 @@
 
 OpenAI introduced GPT-Ada on December 21, 2026, as the first model of **Voyager**, a program that gives selected companies and research groups early access to unreleased models. GPT-Ada is not in ChatGPT and has no public API: approved partners reach it through Codex, the OpenAI API and partner platforms. OpenAI rates it **Critical** for cybersecurity under its Preparedness Framework, the main reason given for the gated rollout.
 
-- **Access:** invitation only, through Voyager. Private previews run in Microsoft Foundry, GitHub Copilot and Amazon Bedrock.
+- **Access:** invitation only, through Voyager. Private previews run in Microsoft Foundry, GitHub Copilot and Amazon Bedrock, and invited customers can use it on Google Cloud.
 - **Launch partners named by OpenAI:** AMD, Epic Games, Shopify, Higgsfield and Diode Computers. Press reports add Mazda and Datadog.
 - **Price:** not published. Press reports describe paid, usage-based deals, possibly with revenue sharing.
 - **Model ID, context window, release date for everyone else:** not published.
@@ -82,6 +82,7 @@ _Every channel is a private preview. Each one reviews the use case before granti
 - [Microsoft Foundry](https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/) 🤝 - Private preview with Global Standard and Data Zone Standard (US, EU) deployments. ([Interest form](https://aka.ms/trustedaccessinterest))
 - [GitHub Copilot](https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/) 🤝 - Private preview for selected Copilot Business and Enterprise customers, in IDEs, the CLI, the cloud agent and github.com.
 - [Amazon Bedrock](https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/) 🤝 - Gated preview for AWS customers; OpenAI manages access, and current participants have already been notified.
+- [Google Cloud](https://x.com/googlecloud/status/2135032264203604356) 🤝 - Announcement on X: invited enterprise customers can run approved applications with GPT-Ada on Google Cloud.
 
 ## Benchmarks and Leaderboards
 
@@ -127,6 +128,9 @@ _Numbers OpenAI published on launch day, collected in one place. None has been r
 - [OpenAI launches GPT-Ada, its powerful new AI model under Voyager program](https://windowsreport.com/openai-launches-gpt-ada-its-powerful-new-ai-model-under-voyager-program/) - Windows Report.
 - [AI companies are limiting model access: Is frontier AI becoming exclusive?](https://www.business-standard.com/technology/tech-news/ai-frontier-model-access-openai-voyager-anthropic-gatekeeping-126122200845_1.html) - Business Standard sets Voyager against Satya Nadella's and Jamie Dimon's criticism of AI security costs, and weighs open-weight models as an alternative.
 - [Epic's Daniel Vogel Used AI GPT-Ada to Build an Impressive Unreal Engine 5.9 Recreation of Malé in Four Days](https://wccftech.com/epic-daniel-vogel-ai-gpt-ada-male-maldives-gta-6/) - Wccftech on a hobby project by Epic's COO, with object counts and the limits Vogel ran into.
+- [Best AI models get locked away from most users](https://techcentral.co.za/frontier-ai-access-restricted-openai-anthropic/289798/) - TechCentral sets GPT-Ada's gating beside Anthropic's restricted models, the US executive order on pre-release access and two bills in Congress.
+- [Cadence Stock Just Had Its Worst Day Since December 2008](https://247wallst.com/investing/2026/12/23/cadence-stock-just-had-its-worst-day-since-december-2008/) - 24/7 Wall St. on the December 22 selloff in chip design software, weighing GPT-Ada against the export bill and other suggested causes.
+- [Analyst Says OpenAI Hit Chip Stocks Harder Than Congress Did](https://247wallst.com/investing/2026/12/23/analyst-says-openai-hit-chip-stocks-harder-than-congress-did-heres-why-amd-could-benefit/) - 24/7 Wall St. relays Wedbush's view that the kernel results weighed on chip stocks more than the export bill did.
 
 ## Analysis
 
@@ -141,6 +145,8 @@ _Numbers OpenAI published on launch day, collected in one place. None has been r
 - [OpenAI says GPT-Ada helped produce two physics preprints, one with a supplement written mainly by AI](https://casrai.org/news/openai-gpt-ada-two-physics-preprints-ai-written-supplement-2026) - CASRAI compares how the two papers disclose and check the AI's work, and sets that against arXiv and American Physical Society rules.
 - [A robot run by GPT-Ada nailed a Tchaikovsky passage after 20 minutes of practice](https://www.siliconreport.com/gpt-ada-robots-real-world-test-scores) - Silicon Report compares real-robot and simulation scores and shows how much the results depend on the software harness.
 - [OpenAI rations GPT-Ada, but ChatGPT already has a Critical cyber model](https://ppc.land/openai-rations-gpt-ada-but-chatgpt-already-has-a-critical-cyber-model/) - PPC Land traces the Critical cyber rating through six earlier OpenAI models and compares refusal and jailbreak scores with GPT-6.3 Astra.
+- [GPT-Ada Rehashes a Solved CPU Design Problem. Can It Reach the Chip Backend?](https://futurumgroup.com/insights/gpt-ada-rehashes-a-solved-cpu-design-problem-can-it-reach-the-chip-backend/) - Futurum compares the RISC-V result with open-source cores and commercial chip design tools, and lists what OpenAI left undisclosed.
+- [The Anti-Singularity](https://www.math.columbia.edu/~woit/wordpress/?p=16057) - Peter Woit, a longtime string theory critic, rejects the M-theory preprint's research program but not Craig's chiral fermion work.
 
 ## Discussions
 
@@ -150,6 +156,7 @@ _Numbers OpenAI published on launch day, collected in one place. None has been r
 - [OpenAI on X: safety](https://x.com/OpenAI/status/2135014462595944703) 🎖️ - Safety testing and the system card addendum.
 - [Higgsfield on X](https://x.com/higgsfield_ai/status/2135022621385441312) 🤝 - GPT-Ada's debut on Higgsfield Arena.
 - [Noam Brown on X](https://x.com/polynoamial/status/2135017304492564807) - OpenAI researcher on a poker bot the model built in 48 hours, its new bet-sizing method, and results against GTO Wizard with confidence intervals.
+- [The Anti-Singularity](https://news.ycombinator.com/item?id=50991498) - Hacker News thread on Peter Woit's criticism of the M-theory result.
 
 ## Contributing
 

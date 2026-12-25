@@ -1059,6 +1059,24 @@ when a request ends, so the gauge shows each finished request's acceptance
 (spread over its server-measured decode time) and holds it until the next. The VRAM weights/KV split is the usual
 file-size estimate, which does not fit Strata's RAM-resident experts.
 
+### NemoChonk
+
+NemoChonk is a Strata family, not a separate HTTP protocol. A server whose
+`--config` names a NemoChonk pack, or a native `strata-nemochonk --serve`
+process, is labelled `nemochonk` and uses the Strata poller. Terminal run
+configs are read for `--model` (or `--native`), `--ctx` (or
+`--max-context`), `gpu`, `nemochonk_vision` / `--vision`, and
+`nemochonk_vision_device` / `--vision-mode`; the existing API-key and file
+permission rules apply.
+
+`GET /metrics` is recognised by `engine.arch: "nemochonk"` or its
+`engine.nemochonk` object. The adapter reads the model, context, hardware GPU
+indices, resident experts, DMTP5 state and acceptance counters, vision state,
+and the last request's engine measurements. Existing Strata `live` and
+`totals` counters remain the source of the normal throughput and request
+panels. The optional `nemo_chonk` object in the JSON export carries the
+NemoChonk-specific facts; it is `null` for other engines.
+
 ### RustingStrata
 
 [RustingStrata](https://github.com/RustingStudio/RustingStrata) is a separate
@@ -1656,18 +1674,4 @@ dashboard run would. Times are local; `-90s`, `-30m`, `-2h` and `-1d` count
 back from now, and a bare `HH:MM` is today's (yesterday's if today's has not
 come yet).
 
-The header shows `REPLAY` with the logged time, the speed and ▶ / ⏸, and its
-bottom border fills as the range plays. Keys are listed under [Keys](#keys).
-A seek restarts the trackers and feeds them the minute before the new
-position at once, so the sparklines have their history; the requests that
-minute held are back in the table.
-
-**How the numbers are rebuilt.** The log is not redrawn; it is turned back
-into the samples a live poller would have produced — one per model every
-0.2 s of logged time, the GPU rows at their logged times — and fed to the
-same trackers as live data, on a clock that runs in logged seconds at any
-playback speed. Tokens come from the cumulative `session_decoded` /
-`session_prefilled` columns, spread evenly within each logged second (the
-log's resolution); each request's start, first token, end and token counts
-come from its `requests` row. A request still running when the dashboard
-quit has no row and is rebuilt from the 
+The

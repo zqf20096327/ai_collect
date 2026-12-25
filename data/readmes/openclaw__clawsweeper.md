@@ -659,7 +659,33 @@ temporarily exceed their requested limits, and arbitrary model-written files
 are not quota-controlled. Oversized managed media output is discarded.
 Existing or unrelated retained runs are
 never pruned automatically.
-`--result-format json` returns the same result as valid JSON. For a committed-range
+For local PR reviews, read `review_action` on stderr or
+`reports[].review_action` with `--result-format json`. Command `status: completed`
+and report `review_status: complete` describe execution, not readiness.
+
+| Action | What to do for the reviewed revision |
+| --- | --- |
+| `hand_off` | Stop iterating. Hand off for maintainer review, not merge. P3 findings and rating guidance alone do not require another review. |
+| `fix_blockers` | Address the contributor blockers together, including required D/F patch remediation. |
+| `provide_proof` | Supply requested runtime or upgrade evidence in the PR body. |
+| `ask_maintainer` / `wait_for_author` | Wait for the named person rather than starting another repair round. |
+| `blocked` | Inspect the hold; do not infer a code fix. |
+| `review_incomplete` | No current verdict. Check the failure or changed source and obtain a complete review. |
+
+The action summarizes the next step, not every outstanding requirement. An explicit
+author hold takes precedence without waiving missing proof or fixes. Proof of a
+proposed approach waits for the maintainer’s choice. Independent fixes stay
+actionable while a maintainer decides on the approach or the proof. Separate
+upgrade evidence is still due even when runtime proof is on hold. Check the
+full report and current head, proof, body and CI separately. Local ranges recheck
+the head, merge base and clean worktree before publishing to new or empty
+in-checkout debug directories or new summary directories. Those files can make the next run dirty: use an ignored destination
+or one outside the target for repeated runs. Exact-item results describe the
+reviewed snapshot, not later GitHub activity. Never hand off on a nonzero exit,
+missing report, absent or unknown action, or stale evidence. Metadata-only oversized
+PR reports, issue reports and the separate commit reviewer do not emit PR actions.
+
+For a committed-range
 review, add `--preflight` to generate a bounded advisory PR-body block in that
 JSON without another model call or GitHub write. See the
 [local preflight summary](docs/portable-review-receipt.md) for source checks and
@@ -675,12 +701,21 @@ pnpm run review -- --local-only \
 
 Pre-submission committed-range review uses the same full proof-aware review
 without requiring an open GitHub item. From the clean checkout containing the
-branch to review:
+branch to review, run the following for a standard review:
 
 ```bash
 pnpm run review -- --local-range \
   --target-repo openclaw/clawsweeper \
   --base origin/main
+```
+
+To save compact history (including finding titles) from the first review in
+a private POSIX worktree, use this command **instead**:
+
+```bash
+pnpm run review -- --local-range \
+  --target-repo openclaw/clawsweeper \
+  --base origin/main --local-history --result-format json
 ```
 
 The built source checkout also provides a local-only entrypoint:
@@ -699,7 +734,8 @@ checkout entrypoint, not an installable package. Diagnostics integration remains
 separate; `codex:local:check` still invokes its existing model smoke test.
 
 Without `--target-dir`, `--local-range` reviews the checkout where the command
-was invoked. Pass `--target-dir <path>` when invoking ClawSweeper from a
+was invoked. The review, input scan and artifact staging use the Git worktree
+root even from a subdirectory. Pass `--target-dir <path>` when invoking ClawSweeper from a
 different checkout. Local range review accepts unlisted and private repositories
 without central registration. `--target-repo owner/repo` overrides the existing
 `CLAWSWEEPER_TARGET_REPO` / `TARGET_REPO` selectors; otherwise the checkout's
@@ -718,7 +754,8 @@ air-gapped: the Codex model invocation still uses its configured network
 service.
 
 To keep local follow-up context without retaining reports or debug artifacts,
-pass `--local-history` once on a local review. After a completed review, later
+pass `--local-history` on the first `--local-range` or `--local-only` review
+in each new worktree. After a completed review and successful save, later
 local reviews in that worktree automatically load and update compatible history,
 including ordinary text, `--result-format json`, summary and debug runs. Explicit
 `--output-retention none` or `--no-local-history` skips all local history reads
@@ -727,8 +764,11 @@ remove existing files or suppress the GitHub discussion on an exact-item review.
 
 The separate private `clawsweeper-local-history.json` file under
 `git rev-parse --absolute-git-dir` holds up to eight recent scopes (512 KiB total),
-with at most eight cycles each: reviewed SHA, time, verdict, cycle count and up to
-six finding titles per cycle. Titles can contain sensitive text. No finding bodies,
+with at most eight cycles each: reviewed SHA, time, verdict, cycle count,
+bounded finding titles and known omission/shortening counts. Up to 16 short
+titles fit the previous six-long-title budget; higher priorities get space first.
+[Review history](docs/pr-review-comments.md#review-history-ledger) explains how
+the reviewer checks earlier observations. Titles can contain sensitive text. No finding bodies,
 reports, prompts or logs are saved there. Delete that file to clear history and
 disable automatic reuse. Ranges match by repository, resolved merge base and
 ancestry. Overlapping compact saves keep both ancestor and descendant reviews
@@ -760,9 +800,17 @@ is still available. Retry from a writable private checkout. If a lock persists
 after an interrupted save, confirm no reviews are running before removing the
 adjacent `clawsweeper-local-history.json.lock` file.
 
-Look for `local-history=` on stderr or `reports[].local_history` in JSON:
-`loaded`, `not_enabled`, `disabled`, `no_match`, `unrelated`, `invalid` or
-`unavailable`. Loading history does not establish that a finding was resolved.
+Check `local-history=` on stderr or `reports[].local_history` in JSON. This
+describes lookup, not whether the subsequent save succeeded:
+
+- `not_enabled`: compact history is off. If wanted, opt in on the next needed
+  review; don't repeat a completed review just to populate history.
+- `no_match`: no compatible review was found. This is normal on first use.
+- `loaded`: prior context was used, as expected on a compatible follow-up.
+  This doesn't establish that a finding was resolved.
+- `disabled`: this run opted out. `unrelated`, `invalid` or `unavailable` mean
+  the prior context couldn't be used; check the scope and diagnostics.
+
 Summary output still keeps only the current reports in the destination.
 Debug retains its detailed history separately unless opted out. A debug run
 selects the newest compatible completed review across both stores. This lets a

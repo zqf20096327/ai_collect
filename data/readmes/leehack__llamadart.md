@@ -33,7 +33,7 @@ need no network once the model is downloaded. Web support is experimental.
 | Projector image-token budget | Minimum and maximum resize budgets for supported native llama.cpp vision projectors | [Multimodal](https://llamadart.leehack.com/docs/guides/multimodal) |
 | Embeddings and reranking | Vectors for search and retrieval (RAG) | [Embeddings](https://llamadart.leehack.com/docs/guides/embeddings) |
 | Speech | Whole-file transcription with Qwen3-ASR, Voxtral and Granite Speech, plus live transcription and text to speech | [Speech to text](https://llamadart.leehack.com/docs/guides/speech-to-text), [Text to speech](https://llamadart.leehack.com/docs/guides/text-to-speech) |
-| Image generation (Preview) | Text to image with stable-diffusion-native v0.5.0-2 on native platforms and a WebGPU runtime | [Image generation](https://llamadart.leehack.com/docs/guides/image-generation) |
+| Image generation (Preview) | Text to image with stable-diffusion-native v0.5.0-4 on native platforms and a WebGPU runtime | [Image generation](https://llamadart.leehack.com/docs/guides/image-generation) |
 | Decision models | Laya and LFM3 d1 yes/no, choice and score answers | [Decision models](https://llamadart.leehack.com/docs/guides/decision-models) |
 | LoRA adapters | Load and switch adapters at runtime on llama.cpp | [LoRA adapters](https://llamadart.leehack.com/docs/guides/lora-adapters) |
 | Control vectors | Steer a llama.cpp context with GGUF control vectors, native only | [Control vectors](https://llamadart.leehack.com/docs/guides/lora-adapters#control-vectors) |
@@ -64,7 +64,7 @@ To pick a runtime and device, see
 
 ```yaml
 dependencies:
-  llamadart: ^0.36.0
+  llamadart: ^0.37.0
 ```
 
 Requires Dart SDK `>=3.10.7`. Flutter apps need Flutter `>=3.38.6`, iOS `16.4`
@@ -126,10 +126,10 @@ Companions share the core's `MAJOR.MINOR`; see
 
 ```yaml
 dependencies:
-  llamadart: ^0.36.0
-  llamadart_llama_cpp_flutter: ^0.36.0 # GGUF / llama.cpp
-  llamadart_litert_lm_flutter: ^0.36.0 # Apple .litertlm / LiteRT-LM targets
-  llamadart_stable_diffusion_flutter: ^0.36.0 # Apple image generation, opt-in
+  llamadart: ^0.37.0
+  llamadart_llama_cpp_flutter: ^0.37.0 # GGUF / llama.cpp
+  llamadart_litert_lm_flutter: ^0.37.0 # Apple .litertlm / LiteRT-LM targets
+  llamadart_stable_diffusion_flutter: ^0.37.0 # Apple image generation, opt-in
 ```
 
 **Web.** Run `dart run llamadart:web_setup` once to add the bridge assets; see

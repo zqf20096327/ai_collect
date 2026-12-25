@@ -251,6 +251,7 @@ A curated guide to using and building with AI, covering large language models (L
 	* [Byheart](https://github.com/pzzaworks/byheart) — flag imports a coding agent added without looking them up and check them against installed packages. MIT-licensed Rust CLI.
 	* [Unsaid](https://github.com/pzzaworks/unsaid) — compare responses to the same prompt across coding agents or repeated runs to identify decisions the prompt leaves open. MIT-licensed Rust CLI.
 	* [Memory Cloud](https://www.memcloud.app) — save project decisions and preferences in the cloud and reuse them across devices in Claude Code, Codex, and Cursor. Reading or writing memories via MCP requires signing in or providing a device token. The [client, CLI, MCP server, and plugins](https://github.com/DomiAi2026/memory-cloud) are open source under Apache 2.0. The hosted service is closed source.
+	* [Vesper](https://github.com/Kernel-Hunter/vesper) — an MIT-licensed coding agent for the terminal and desktop. It shows each edit as a diff and asks before making changes unless you turn that off. Use a cloud provider with your own API key, or a local model through Ollama or LM Studio.
 
 
 
@@ -293,6 +294,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [JellyMate](https://www.jellymate.ai/create-your-own-jellycat) — generate a digital plush-style image from a prompt or an uploaded reference photo. Sign in to use generation credits. The [Starter plan](https://www.jellymate.ai/pricing) includes 180 credits for $9/month. Independent of Jellycat.
 * [Klarviz](https://klarviz.app/) — upload a photo of a room, kitchen, or garden to preview renovations. Adjust materials and styles with text prompts. The [beta](https://klarviz.app/register) offers 3 free visualizations per month after sign-up.
 * [Veida AI](https://veida.ai/) — generate images and edit photos online. Try the first image without an account. Sign in with Google for unlimited free use of Veida AI Image v1. [GPT Image 2](https://veida.ai/image/gpt-image-2) costs 50 credits per image on the credit plan. Also available via MCP.
+* [ImagineArt](https://imagine.art/) — generate images and videos, upscale images, and remove backgrounds. Developers can use the API. The [hosted MCP server](https://www.imagine.art/mcp) lets you generate content in Claude or ChatGPT using your ImagineArt account and credits, without an API key.
 
 ### AI Video Generation
 
@@ -336,6 +338,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [Bonega.ai](https://bonega.ai/en) — generate short videos from text or a photo, or extend an uploaded clip. A one-time [credit pack](https://bonega.ai/en/pricing) costs $10 in the US for 130 credits that never expire, enough for six 5-second clips at standard resolution.
 * [Grok Video Generator](https://grokvideo.app/) — an independent service that turns text or images into videos. Preview one 3-second video at 360p per day without signing in. Watermark-free renders require [paid credits](https://grokvideo.app/pricing). Packs start at $9.90 for 180 credits that never expire.
 * [ModelVid](https://modelvid.com/) — generate videos from text, images or reference clips for a fee. Upload a clip to [Video to Prompt](https://modelvid.com/tools/video-to-prompt) to draft a prompt based on what it shows. Free accounts can analyze 2 clips per day, up to 10 in total. The [video API](https://modelvid.com/api-pricing) uses a separate prepaid balance from Studio.
+* [aivd.ai](https://aivd.ai/) — generate videos from text or images with Kling, Seedance, Veo, and other models. The read-only [MCP server](https://aivd.ai/api/mcp) lets you compare models and estimate credit costs. Generate clips on the website using a subscription or [one-time credit packs](https://aivd.ai/pricing) starting at $4.90.
 
 ### 3D Modeling
 
@@ -380,6 +383,7 @@ A curated guide to using and building with AI, covering large language models (L
 * [TalkPix](https://www.talkpix.ai/) — turn one photo plus a script or an audio file into a lip-synced talking-photo video. A REST API and a hosted MCP server for Claude are available. No free tier; one-time credit packs start at $5, with no subscription.
 * [SpokesX](https://www.spokesx.com/) — create marketing videos from scripts using reusable AI presenters. Video generation requires a paid plan. [Free tools](https://www.spokesx.com/tools) estimate script duration and credit usage.
 * [60db](https://60db.ai/) — a voice API for text-to-speech in 30 languages, speech-to-text in 40+ languages with speaker labels, and voice cloning. Also offers voice agents, phone numbers, and a hosted [MCP server](https://60db.ai/mcp) that requires sign-in. The [free plan](https://60db.ai/pricing) includes 3,000 credits per month; paid plans start at $6/month.
+* [Narrata](https://github.com/Kernel-Hunter/narrata) — reads PDFs, EPUBs, web pages, and pasted text aloud and highlights each word. Only English is supported. The browser downloads the selected voice model on first use and synthesizes speech locally without uploading documents. Available as a web app and a Chrome extension (installed from the GitHub release), MIT-licensed.
 
 ### Online Stable Diffusion Tools
 
@@ -491,6 +495,8 @@ This list is updated regularly.
 * [SkillHubs](https://skillhubs.cc/) — browse agent skills by role or task in English or Chinese. Browsing is free. Pay per download or subscribe to Pro for unlimited downloads.
 * [Awesome AI Startups](https://github.com/nowork-studio/awesome-ai-startups) — browse AI products from independent founders who fund their own startups or have raised pre-seed or angel funding. Submit a product via a GitHub pull request.
 * [WarpNav](https://warpnav.com/) — a Chinese-language directory of AI tools, open-source projects and utilities. Guides cover running models locally, estimating GPU memory needs and troubleshooting.
+* [AITools](https://allaitools.app/) — search for AI tools and models by task or browse categories such as coding, image generation, video editing, and text-to-speech.
+* [TiorAI](https://tiorai.com/) — an English-language directory of AI tools with side-by-side comparisons, a prompt library and a glossary. Free to browse without an account. Submitting a tool requires an account, and editors review each entry.
 
 ### Image Editing, Graphic Design, and UI Design
 
@@ -550,8 +556,4 @@ This list is updated regularly.
 * [Monica](https://monica.im/) — an AI toolkit available as a browser extension, desktop app, and mobile app. Best known for summarizing web pages and answering questions about them.
 * Jianying can transcribe speech into subtitles.
 * [DisconfirmAI](https://disconfirmai.com/zh) — an investment research platform that organizes dated public sources with links to the originals. Use it to study financial reports, distinguish evidence from inference, and track changes by company or topic. Public content is open to read. Research and tracking features require login.
-* [Frank AI Researcher](https://www.hifrank.ai/) — teams invite their customers to voice interviews conducted by AI in more than 50 languages. The tool organizes transcripts and identifies themes. The free plan includes 60 minutes of voice interviews per month. Paid plans start at about $49/month billed annually. Offers MCP integration and supports SOC 2 and GDPR compliance.
-* [QuestionPunk](https://www.questionpunk.com/) — combine survey questions with voice or text interviews and ask follow-ups based on each response. Generate reports and cross-tabulations to compare groups. A free plan is available. Voice interviews and AI analysis use your allowance. Its MCP integration lets you create and publish surveys and view results in Claude or ChatGPT.
-* [GetYouTubeTranscript](https://getyoutubetranscript.com/) — read and copy existing YouTube captions for free without signing in. With a free account, download plain text (TXT) or timestamped subtitles (SRT or VTT). AI summaries and answers cost 1 credit each. Transcribing videos without captions costs 3 credits per minute. The $5 monthly plan includes 1,000 credits. The website, Chrome extension, REST API, and MCP server share a [credit balance](https://getyoutubetranscript.com/pricing).
-* [YouTube Transcripts API](https://apify.com/johnvc/YoutubeTranscripts) — an unofficial tool for fetching timestamped captions from YouTube videos and Shorts in bulk via REST or Apify’s MCP server. Returns JSON for analysis by language models. Requires an Apify account and charges per successful video.
-* [TranscriptFetch](https://transcriptfetch.com/) — get timestamped transcripts of YouTube, TikTok and Instagram videos via the API or hosted MCP server. New accounts get 50 free credits once. Fetching existing captions costs 1 credit per video. For videos wit
+* [Frank AI Researcher](https://www.hifrank.ai/) — teams invite their customers to voice interviews c

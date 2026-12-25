@@ -8,7 +8,7 @@
 
 Answer a few questions. Get the probability of Dropout, Enrolled or Graduate, and see exactly why.
 
-[**Live demo**](https://i-anasop.github.io/prior/) &nbsp;|&nbsp; [**Notebook**](notebooks/bayesian_analysis.ipynb) &nbsp;|&nbsp; [Open in Colab](https://colab.research.google.com/github/i-anasop/prior/blob/main/notebooks/bayesian_analysis.ipynb)
+[**Live site**](https://i-anasop.github.io/prior/) &nbsp;|&nbsp; [**Open the app**](https://i-anasop.github.io/prior/app/) &nbsp;|&nbsp; [**Notebook**](notebooks/bayesian_analysis.ipynb) &nbsp;|&nbsp; [Open in Colab](https://colab.research.google.com/github/i-anasop/prior/blob/main/notebooks/bayesian_analysis.ipynb)
 
 ![License](https://img.shields.io/badge/license-MIT-02A84B) ![Model](https://img.shields.io/badge/model-semi--naive%20Bayes-046B34) ![Backend](https://img.shields.io/badge/backend-none-09CD65) ![Data](https://img.shields.io/badge/data-4%2C424%20students-4F46E5)
 
@@ -126,12 +126,15 @@ The dataset's Course column is not used. Its 17 programs belong to a Portuguese 
 
 ```
 prior/
-├── web/
-│   └── index.html                Deployed site (single file, built from src/)
+├── web/                          Deployed site (served by GitHub Pages)
+│   ├── index.html                Animated landing page
+│   ├── app/index.html            The app (single file, built from src/)
+│   └── assets/                   Landing page images and logo
 ├── src/
+│   ├── landing.html              Landing page source
 │   └── index.template.html       App source with placeholders for logo and model
 ├── scripts/
-│   └── build_app.py              Inlines logo and trained model into web/index.html
+│   └── build_site.py             Builds web/ (inlines logo and trained model into the app)
 ├── model/
 │   └── prior_model.json          Trained tables and evaluation results
 ├── notebooks/
@@ -149,16 +152,16 @@ prior/
 
 ## Run it yourself
 
-**The app.** Open `web/index.html` in a browser, or serve the folder:
+**The site.** Open `web/index.html` (landing page) or `web/app/index.html` (the app) in a browser, or serve the folder:
 
 ```bash
 python -m http.server 8000 --directory web
 ```
 
-**Rebuild the app** after changing the template or the model:
+**Rebuild the site** after changing a template or the model:
 
 ```bash
-python scripts/build_app.py
+python scripts/build_site.py
 ```
 
 **The notebook.** Open it in [Colab](https://colab.research.google.com/github/i-anasop/prior/blob/main/notebooks/bayesian_analysis.ipynb) and choose Run all. It loads the dataset from this repository. To run it locally:

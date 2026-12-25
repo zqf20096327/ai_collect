@@ -7,6 +7,7 @@
   <a href="https://llamatoaster.com"><img src="https://img.shields.io/website?url=https%3A%2F%2Fllamatoaster.com%2Fhealth&up_message=online&down_message=offline&label=status" alt="Hosted instance status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/node-%3E%3D22.22.2-brightgreen" alt="Node >= 22.22.2">
+  <a href="DONATE.md"><img src="https://img.shields.io/badge/support-the%20project-C2410C" alt="Support the project"></a>
 </p>
 
 **LlamaToaster answers four questions: no, no, yes, no.**
@@ -620,3 +621,9 @@ in [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 - Only GitHub is supported as a sign-in provider today; the auth layer is
   written to make adding a second provider (e.g. Google) a config-map change,
   not a rewrite, but none is wired up yet.
+
+## Support the project
+
+LlamaToaster is free. If it helped you, you can
+[chip in by card, PayPal or crypto](DONATE.md). Donations go toward the server
+and hardware for tests.

@@ -110,7 +110,7 @@ The following versions/configurations were validated on real hardware during the
 | Flash / PSRAM | 16MB flash / 8MB PSRAM | Detected at boot |
 | Stable firmware profile | `SablinaTamagotchi_2.0_idf` | UI stable + local LLM active |
 | Internal sandbox profile | `SablinaTamagotchi_2.0_idf_internal` | Native internal LLM test profile |
-| Local LLM assets | `stories260K.bin` + `tok512.bin` | Loaded from SPIFFS (`/spiffs/...`) |
+| Local LLM assets | `sablina3M.bin` + `tok2048.bin` | Loaded from SPIFFS (`/spiffs/...`) |
 | Flash port | `/dev/ttyACM0` | Verified for build+flash cycles |
 
 ---
@@ -126,7 +126,7 @@ The project includes three firmware variants and a full browser-based simulator:
 | Variant | Description |
 |---------|-------------|
 | **v2.0**, `SablinaTamagotchi_2.0/` | Enhanced firmware with WiFi audit, BLE, LLM personality, audio, haptics |
-| **v2.0 IDF**, `SablinaTamagotchi_2.0_idf/` | ESP-IDF variant with on-device TinyStories LLM inference |
+| **v2.0 IDF**, `SablinaTamagotchi_2.0_idf/` | ESP-IDF variant with Sablina's own 3M on-device LLM inference |
 | **Simulator**, `simulator/` | Browser-based simulator with full feature parity including WiFi audit simulation |
 
 ### Sablina vs Pwnagotchi
@@ -275,7 +275,7 @@ hashcat -m 22000 capture.hc22000 wordlist.txt -r rules/best64.rule
 
 ## 🤖 ReAct Hybrid Agent
 
-The ESP-IDF branch (`SablinaTamagotchi_2.0_idf/`) runs a full **Observe → Think → Decide → Act** agent loop entirely on the ESP32-S3, with no cloud dependency. The on-device TinyStories 260K LLM generates short personality-flavored thoughts; the actual tool choice is made by a deterministic priority selector, which keeps decisions reliable within the 260K model's limited reasoning capacity.
+The ESP-IDF branch (`SablinaTamagotchi_2.0_idf/`) runs a full **Observe → Think → Decide → Act** agent loop entirely on the ESP32-S3, with no cloud dependency. The on-device **Sablina 3M** LLM (her own model, trained on her own corpus, see [Model](#model-sablina-3m)) generates short personality-flavored thoughts; the actual tool choice is made by a deterministic priority selector, which keeps decisions reliable within the small model's limited reasoning capacity.
 
 ### Agent Loop
 
@@ -446,7 +446,7 @@ sequenceDiagram
 | `main/agent_tools.h` | Tool enum, `agent_state_t`, `tool_result_t`, `agent_decide_tool()`, `tool_thought_hint()` |
 | `main/app_main.c` | Full ReAct loop in `agent_task()`, all 9 tool implementations, `app_main()` |
 | `main/ble_bridge.h/.c` | BLE advertising/scanning bridge used by `peer_interact` tool |
-| `main/llm.h/.c` | llama2.c-based Stories260K inference engine |
+| `main/llm.h/.c` | C inference engine (llama2.c runtime port) running Sablina's own 3M model |
 
 ---
 
@@ -949,7 +949,7 @@ sequenceDiagram
 - **Offline-first**, Autonomous personality engine generates context-aware thoughts without network
 - **Template system**, Mood-specific, activity-specific, and environment-aware narrative templates
 - **Optional LAN endpoint**, Connect to Ollama/LM Studio for richer AI-generated responses
-- **On-device inference**, TinyStories 260K model runs directly on ESP32-S3 (ESP-IDF variant)
+- **On-device inference**, Sablina's own 3M model runs directly on ESP32-S3 (ESP-IDF variant)
 - **Personality archetypes**, 7 derived archetypes computed from trait values and displayed on the Soul Card:
 
   | Archetype | Trait condition |
@@ -1066,12 +1066,12 @@ Sablina_Tamagotchi_ESP32/
 │   └── *.h                          # Sprite data (65 bitmap arrays)
 │
 ├── SablinaTamagotchi_2.0_idf/        # ESP-IDF variant,on-device LLM + ReAct Agent
-│   ├── data/                        # Model binaries (stories260K.bin, tok512.bin)
+│   ├── data/                        # Model binaries (sablina3M.bin, tok2048.bin)
 │   ├── main/
 │   │   ├── app_main.c               # Full ReAct agent_task() + all tool implementations
 │   │   ├── agent_tools.h            # Tool enum, agent_state_t, tool_result_t, selector
 │   │   ├── ble_bridge.h/.c          # BLE advertising/scanning peer bridge
-│   │   ├── llm.h/.c                 # llama2.c Stories260K inference engine
+│   │   ├── llm.h/.c                 # C inference engine (llama2.c runtime port), runs Sablina 3M
 │   │   └── llama.h                  # Architecture types
 │   ├── CMakeLists.txt
 │   └── partitions.csv
@@ -1181,7 +1181,7 @@ Open two browser tabs at the same URL. Each tab becomes a separate Tamagotchi in
 graph LR
     subgraph Device["ESP32-S3"]
         OFFLINE["Offline Personality<br/><i>Template Engine</i>"]
-        TINY["TinyStories 260K<br/><i>On-device LLM</i>"]
+        TINY["Sablina 3M<br/><i>On-device LLM</i>"]
     end
 
     subgraph LAN["Local Network"]
@@ -1200,7 +1200,7 @@ graph LR
 |:-----|:------------|:-------------|
 | **Offline Templates** | Context-aware thoughts from mood/activity/environment templates | None (always active) |
 | **LAN Endpoint** | Rich AI responses from a local LLM server | WiFi + Ollama/LM Studio on LAN |
-| **On-Device** | TinyStories 260K model runs on ESP32-S3 | ESP-IDF build, model files in `data/` |
+| **On-Device** | Sablina 3M model runs on ESP32-S3 | ESP-IDF build, model files in `data/` |
 
 ### LAN Endpoint Configuration
 
@@ -1217,7 +1217,7 @@ Set in `SablinaTamagotchi_2.0/config.h`:
 
 ### ESP-IDF On-Device Inference
 
-The `SablinaTamagotchi_2.0_idf/` variant runs TinyStories directly on the ESP32:
+The `SablinaTamagotchi_2.0_idf/` variant runs Sablina 3M directly on the ESP32:
 
 ```bash
 cd SablinaTamagotchi_2.0_idf
@@ -1225,7 +1225,7 @@ idf.py set-target esp32s3
 idf.py build flash monitor
 ```
 
-Model files: `data/stories260K.bin`, `data/tok512.bin`
+Model files: `data/sablina3M.bin`, `data/tok2048.bin`
 
 ---
 
@@ -1317,9 +1317,15 @@ When a BLE peer interaction occurs (greeting, gift exchange, comfort, play), the
 
 This project is a fork of the original Mikuru Tamagotchi by **[MikuruM](https://github.com/MikuruM/Mikuru_Tamagotchi_ESP32)**, extended with WiFi security auditing, LLM personality, BLE peer interaction, and a full browser simulator.
 
-### Mini LLM (260k)
+### Model: Sablina 3M
 
-- **esp32-llm** by [DaveBben](https://github.com/DaveBben/esp32-llm), On-device TinyStories inference engine
+Sablina's brain is **her own model**, not a borrowed one. Trained from scratch on her own corpus.
+
+- **Weights on Hugging Face**: [MaliosDark/sablina-3M](https://huggingface.co/MaliosDark/sablina-3M): `sablina3M.bin` + tokenizer
+- **Architecture**: dim 256, 3 layers, 8 heads, seq 256, vocab 2048 → **3,081,984 params**; exported int8 ("ak42" v2), ~3.1 MB on flash
+- **Tokenizer**: her own BPE (SentencePiece), 2048 tokens, trained on the same corpus
+- **Training corpus**: `sablina_corpus.txt`, her tamagotchi moods/phrases/greetings plus terminal/CLI Q&A and WiFi-audit tool knowledge (offensive and defensive)
+- **Inference engine**: a C runtime port of [llama2.c](https://github.com/karpathy/llama2.c) (via [DaveBben/esp32-llm](https://github.com/DaveBben/esp32-llm)). This is the *code that runs the model*; the model itself is 100% Sablina's
 
 ### Inspiration
 

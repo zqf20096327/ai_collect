@@ -17,11 +17,15 @@ Design doc: [docs/design.html](docs/design.html) · API (REST · Python · CLI �
 
 ## Run it
 
-```bash
-# one-off, nothing to install (pins the CPU torch wheel instead of the 2.5 GB CUDA one)
-uvx --index https://download.pytorch.org/whl/cpu modelmap        # opens http://127.0.0.1:7860
+> **modelmap is not on PyPI.** The package of that name there is an unrelated project, so a plain
+> `uvx modelmap` or `pip install modelmap` gets you something else. Use one of the ways below.
 
-# from a checkout
+```bash
+# the CLI and the MCP server, nothing to install (pins the CPU torch wheel instead of the 2.5 GB CUDA one)
+uvx --index https://download.pytorch.org/whl/cpu \
+    --from git+https://github.com/lizhaoliu/modelmap modelmap plan Qwen/Qwen3-8B --gpu-memory 24
+
+# with the web UI: from a checkout
 uv sync && (cd web && npm install && npm run build)
 uv run modelmap                       # serve + open browser
 uv run modelmap ./my-finetune         # …opening a local checkpoint (dir, .safetensors or .gguf)
@@ -30,15 +34,14 @@ uv run modelmap dump Qwen/Qwen3-8B -f md          # graph as JSON / CSV / Markdo
 uv run modelmap cost Qwen/Qwen3-8B-GGUF:Q4_K_M    # headline numbers for a quantized variant
 uv run modelmap plan Qwen/Qwen3-8B --gpus 2 --gpu-memory 24 --pp 2 -T 32768   # does it fit?
 uv run modelmap diff Qwen/Qwen2.5-7B Qwen/Qwen3-8B
-uv run modelmap mcp                   # MCP server for Claude Code / Cursor (pip install 'modelmap[mcp]')
+uv run modelmap mcp                   # MCP server for Claude Code / Cursor (uv sync --extra mcp)
 
 # container (non-root, read-only rootfs, capabilities dropped)
 docker compose up --build
 ```
 
-`uvx modelmap` needs the package on PyPI (`uv publish`); until then install from GitHub:
-`uvx --index https://download.pytorch.org/whl/cpu --from modelmap@git+https://github.com/lizhaoliu/modelmap modelmap`
-(add `[mcp]` → `modelmap[mcp]@git+…` for the MCP server). CI also attaches a wheel to each GitHub release.
+Installed from GitHub, modelmap has every command and the API but not the web UI, whose build is not in the
+repository; for the MCP server write `--from "modelmap[mcp]@git+https://github.com/lizhaoliu/modelmap"`.
 
 ## What you get
 
@@ -48,19 +51,20 @@ docker compose up --build
   first view already has one block of the main stack open (attention, MLP and norms on screen without a click),
   every node carries a bar for its share of the parameters, and the layout follows the canvas: left-to-right on a
   wide screen, top-to-bottom on a phone or in a compare pane, long chains folded into rows. Click any
-  node for class, params (absolute + share), dtype, weight shapes with inline dim labels
+  node and it says in plain words what the part does, how many layers have one and how much of the model that
+  adds up to; then come class, params (absolute + share), dtype, weight shapes with inline dim labels
   (`[151936 vocab × 4096 hidden]`), traced I/O shapes (`[1 batch × 7 seq × 4096 hidden]`), and a
   parameter treemap of its children, the module's own attributes (`in_features`, `eps`, kernel…)
-  and a link to its defining source line. A **cost lens** (`params · compute · memory · kv · vram`) re-encodes
+  and a link to its defining source line. **Color by** (parameters · compute · activations · KV cache · memory to run it) re-encodes
   the map with analytic MACs, activation and KV-cache bytes and active-params-per-token for MoE, all
   re-derived live from a what-if bar (sequence length, batch, dtype). Breadcrumb trail, semantic colors, light/dark, shareable
   URLs that reproduce the exact view, keyboard-first (`?` lists shortcuts).
 - **Flow mode** — the animation is the default impression: the landing page opens on a running mini-replay,
   a first visit to any model starts its own replay (once; never under reduced motion), edges drift while it runs,
-  edge thickness encodes the tensor flowing through, and the camera follows the pulse (pan to take over). It replays the traced forward pass: an amber pulse travels the graph in real
-  execution order while a HUD narrates each step with true shapes and a plain-language caption.
-  Repeat stacks compress with a `layer 12 / 36` counter (~12 s for a full 8B replay). Expand a
-  block and the pulse walks its internals. **Micro-views** show a beat's inner choreography —
+  edge thickness encodes the tensor flowing through, and the map stays in view above the captions (pan to take over). It replays the traced forward pass: an amber pulse travels
+  the graph in real execution order, stops at the parts that do the work for as long as a plain sentence about each takes
+  to read, runs through the rest, and counts the repeated layers (`layer 12 / 36`; ~18 s for a full 8B replay). Expand a
+  block and the pulse walks its internals. **details** adds the true tensor shapes and each part's inner steps —
   a block's norm → attention → ⊕ → norm → MLP → ⊕, attention's Q/K/V → scores → softmax → merge,
   a gated MLP, an MoE router — all filled from the model's own config and trace.
 - **Compare** — `/compare/A...B` (or “compare…” in the top bar): two models aligned by path, then by
@@ -83,7 +87,7 @@ docker compose up --build
   `/api/compare`, OpenAPI at `/docs`), a Python API, a CLI (`dump · cost · plan · diff`) and an
   **MCP server** so a coding agent can ask "will Qwen3-32B fit on 2×A100 at 32k?" — see [docs/API.md](docs/API.md).
   A Chrome extension / userscript adds a *view in modelmap* button to Hugging Face pages ([extensions/](extensions/)).
-- **Serving + fine-tuning planner** — `fit?` in the top bar has two tabs. *Serve*: GPUs × memory, TP/PP
+- **Serving + fine-tuning planner** — *GPUs & fine-tuning* in the map settings has two tabs. *Serve*: GPUs × memory, TP/PP
   split, per-stage weights / KV / activation bytes, fits?, KV-limited max context — plus **roofline speed
   estimates** per GPU preset (prefill tok/s compute-bound, decode tok/s bandwidth-bound, MoE streams active
   experts only). *Fine-tune*: full / **LoRA / QLoRA** with rank and target choices, AdamW vs 8-bit, ZeRO-2/3
@@ -112,10 +116,14 @@ docker compose up --build
 - **Live interpretability** — in ⚡ live mode, **silence any attention head** and watch the next-token
   probabilities shift (▲/▼ deltas vs baseline; restore is bit-exact), per-head pattern tags (`prev-token`,
   `sink`, `broad`), and qwen2/qwen3 checkpoints join llama/gpt2 in the in-browser engine.
-- **The planner, on the map** — the `vram` lens paints serving memory onto the graph: every module shows its
+- **Two answers first** — the panel of every model opens with *how it works*, in a few plain sentences and a
+  replay, and *can I run it?*: pick your hardware once (GPUs by name or size, Macs by unified memory) and it says
+  whether the model fits, and if not, the gentlest precision or the number of GPUs that would — one click puts it
+  on the map. On a phone the same card is the bottom sheet.
+- **The planner, on the map** — *can I run it?* in the top bar paints serving memory onto the graph: every module shows its
   weights plus the KV cache its attention holds at the chosen context and batch, and a strip above the map holds
-  the knobs — context slider, batch, **weight precision** (as stored / bf16 / fp8 / int8 / int4), GPU preset, headroom —
-  with the verdict: weights + KV + activations stacked against the card (`fits on 1× RTX 4090 · up to 45k tokens`,
+  the knobs — context slider, batch, **weight precision** (as stored / bf16 / fp8 / int8 / int4), your hardware, what to color by —
+  with the verdict: weights + KV + activations stacked against the card (`fits on 1× RTX 4090 · up to 40,960 tokens`,
   `needs 2× (tensor-parallel)`). Drag context to 128k and watch the cache outweigh the model. The landing page
   opens with *will it fit on &lt;GPU&gt;?* and every gallery card has a `fit?` button. The precision toggle is the same
   `--weights int4` on the CLI, `weights=int4` on `/api/plan` and `/api/summary`, and `weights` on the MCP tools.
@@ -133,6 +141,8 @@ docker compose up --build
 - **Find anything** — press `/` on a map to search modules by path or class (`k_norm`, `layers.17`, `RMSNorm`);
   Enter opens every ancestor and frames the module. Deep links (`?sel=model.layers.0.mlp.down_proj`) do the same.
   Double-click opens a container (and a leaf now tells you it is one).
+- **Swap the host.** On a model's Hugging Face page, change `huggingface.co` to `modelmap.cc` in the address bar —
+  [`modelmap.cc/Qwen/Qwen3-8B`](https://modelmap.cc/Qwen/Qwen3-8B) opens its map, file-tree links included.
 - **Any public repo.** Text LLMs (dense and MoE), encoder-decoders (T5/BART), speech (Whisper),
   BERT, ViT, vision-language and audio-language (the encoder tower and
   its projector are traced too — on the meta device when possible, otherwise via a depth-1 CPU
@@ -167,6 +177,9 @@ docker compose up --build
 - [x] M18 — node finder (`/`), revealing deep links, double-click-to-open fixed, VLM cost fix (text_config)
 - [x] M19 — first impressions: gated repos say the fix, pasted URLs / ollama ids normalize, honest fallback banners, Hub-429 hardening, daily trending canary
 - [x] M20 — staying current (0.7.0): transformers 5.26, canary coverage + weekly re-lock, a cache that knows what produced it, workers that survive a quiet minute, a first view that opens a block and fits the screen
+- [x] M21 — two answers first: how it works and can I run it, in words, at the top of the panel
+- [x] M22 — plain modules, one door: every part says what it does; lenses, planner and assumptions behind one button
+- [x] M23 — a replay you can follow: time goes to what the model does, in the panel's words, with the map in sight
 - [x] Deployed on Google Cloud Run (free tier) at https://modelmap.cc; see DEPLOY.md
 
 ## Development

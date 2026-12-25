@@ -23,7 +23,7 @@ developer-tools, mcp, local-first, cross-platform, llm-wiki
   <a href="https://www.npmjs.com/package/@djolex999/vir-cli"><img src="https://img.shields.io/npm/v/@djolex999/vir-cli?color=7c6af7&label=npm" alt="npm version"></a>
   <a href="https://www.npmjs.com/package/@djolex999/vir-cli"><img src="https://img.shields.io/npm/dw/@djolex999/vir-cli?color=4fd1a0" alt="npm downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22d3ee" alt="license"></a>
-  <a href="#project-status"><img src="https://img.shields.io/badge/tests-1932%20passing-22c55e" alt="tests"></a>
+  <a href="#project-status"><img src="https://img.shields.io/badge/tests-2107%20passing-22c55e" alt="tests"></a>
   <a href="#project-status"><img src="https://img.shields.io/badge/platforms-macOS%20%7C%20Linux-lightgrey" alt="platforms"></a>
   <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/MCP-server-c084fc" alt="mcp"></a>
   <a href="#"><img src="https://img.shields.io/badge/local--first-yes-f59e0b" alt="local-first"></a>
@@ -549,6 +549,7 @@ with your distro, init system, and Node version.
 | `vir embed --setup`         | free  | Install the local embedding provider (no Ollama needed) |
 | `vir schedule install`      | free  | Register the background daemon            |
 | `vir status`                | free  | Knowledge base breakdown + daemon status  |
+| `vir report [path]`         | free  | Local page of what keeps going wrong in a project: recurring errors, instruction size, outdated docs |
 | `vir ui`                    | free  | Local page: a map of what vir is connected to, projects waiting for a decision, recent activity |
 | `vir doctor`                | cheap | Install and config checks                 |
 | `vir notifications`         | free  | Allow vir's macOS notifications + send a test |
@@ -560,6 +561,15 @@ Most commands take `--dry-run`, `--yes`, or `--json` where they make sense;
 run `vir <command> --help` for the full flag list. `vir query --json`,
 `vir doctor --json` and `vir review --json` are the machine contracts the
 [vir-obsidian](https://github.com/djolex999/vir-obsidian) plugin consumes.
+
+## See what keeps going wrong
+
+Run `vir report` inside a project. It reads the project's Claude Code sessions on
+your computer and opens one local page: errors that came back in 3 or more
+sessions, how much loads at the start of every session, and instructions that no
+longer match the code. It needs no setup and no API key, and sends nothing
+anywhere. Details such as names, values and paths are replaced with "…", but read
+the page before you share it.
 
 ## See what vir is connected to
 
@@ -770,7 +780,7 @@ Located at `~/.vir/config.json`.
 | `distillPdfs`       | `true`                      | Turn PDF distilling off without unsetting `pdfsDir`        |
 | `workflowTranscripts` | `exclude`                 | Workflow/sidechain transcripts: `exclude` \| `include`     |
 | `agentTranscripts`  | `exclude`                   | Headless SDK agent transcripts: `exclude` \| `include`     |
-| `projects`          | (unset)                     | Per-project `include`/`exclude` map; absent = undecided. Temp and scratch folders share one project, `temp-folders`, excluded unless you include it |
+| `projects`          | (unset)                     | Per-project `include`/`exclude` map; absent = undecided. Temp and scratch folders share one project, `temp-folders`, and `.worktrees/` folders outside a repo share `worktree-folders`; both are excluded unless you include them |
 | `filterToolCalls`   | `moderate`                  | Tool-output filtering: `aggressive` \| `moderate` \| `off` |
 | `retrievalDiversity`| `0`                         | MMR diversity (0..1); 0 = pure relevance                   |
 | `logQueries`        | `true`                      | Log retrievals to `~/.vir/queries.jsonl`; `false` = off    |
@@ -836,8 +846,8 @@ improvements. Delete it any time; disable it with `"logQueries": false` in
 
 |                |                                           |
 | -------------- | ----------------------------------------- |
-| Version        | 0.45.2                                    |
-| Tests          | 1932 passing                              |
+| Version        | 0.47.0                                    |
+| Tests          | 2107 passing                              |
 | Platforms      | macOS (launchd), Linux (systemd/cron)     |
 | Node           | 20+                                       |
 | First-run cost | Depends on your history; `vir run --dry-run` estimates it for free |
@@ -864,6 +874,7 @@ Shipped:
 - [x] Docs drift report, no LLM calls: `vir drift`
 - [x] Meeting notes and captures from other apps: `vir ingest` (captures in 0.42.0)
 - [x] A local page showing what vir is connected to: `vir ui` (0.44.0)
+- [x] A page of what keeps going wrong in a project: `vir report` (0.47.0)
 
 Not built:
 

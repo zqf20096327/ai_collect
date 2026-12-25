@@ -108,7 +108,7 @@ The training data is not disclosed.
 python -m decisio.serve.vllm_engine --base tachara-ai/Decisio-31b-tuned-v1-fp8-calibrated --images on
 ```
 
-The untrained bases are one flag away, with the same routes and features: `--base gemma-4-31b` (the default, FP8, the most accurate base), `--base gemma-4-12b`, `--base qwen3.6-35b-a3b`, and the small `--base qwen3.5-4b` ([choosing a base](docs/overview.md#choosing-a-base)).
+The untrained bases are one flag away, with the same routes and features: `--base gemma-4-31b` (the default, FP8, the most accurate base), `--base gemma-4-12b`, `--base qwen3.6-35b-a3b`, `--base qwen3.8-27b` (for images, decisio's copy of Qwen's FP8 weights), and the small `--base qwen3.5-4b` ([choosing a base](docs/overview.md#choosing-a-base)).
 
 ## Run it
 
@@ -139,7 +139,7 @@ docker run -d --gpus all --shm-size 8g -p 127.0.0.1:8000:8000 -e DECISIO_BASE=ta
 
 <!-- x-release-please-start-version -->
 ```bash
-git clone --branch v0.65.0 https://github.com/aminry/decisio
+git clone --branch v0.67.0 https://github.com/aminry/decisio
 cd decisio
 uv sync --extra serve --frozen
 uv run python -m decisio.serve.vllm_engine --base tachara-ai/Decisio-12b-tuned-v3-calibrated
@@ -162,7 +162,7 @@ On a GPU, vLLM reserves most of the card's memory for its cache by default; `--g
 | | | |
 | --- | --- | --- |
 | **Three question types**<br>yes/no, choice, score, several in one request | **Calibrated probabilities**<br>every option, every question | **One forward pass**<br>no generated text, nothing to parse |
-| **Teach it your task**<br>calibration and a small head fitted on your labelled examples, kept only if they help ([tasks](docs/tasks.md)) | **Certified answers**<br>an answer marked certified when your examples say it can be trusted at your error rate | **Exact arithmetic**<br>bills, invoices, payslips, dates and times ([calculator](docs/calculator.md)) |
+| **Teach it your task**<br>calibration and a small head fitted on your labelled examples, kept only if they help, for text and for image questions ([tasks](docs/tasks.md)) | **Certified answers**<br>an answer marked certified when your examples say it can be trusted at your error rate | **Exact arithmetic**<br>bills, invoices, payslips, dates and times ([calculator](docs/calculator.md)) |
 | **Images**<br>the Gemma 4 bases and Qwen3.5-4B read pictures, on vLLM and on a Mac ([images](docs/running.md#images-on-gemma-4---images-on)) | **System One compatible**<br>a System One client works unchanged ([API](docs/api.md)) | **Your hardware**<br>pinned revisions, no data leaves the machine |
 
 ## Limits

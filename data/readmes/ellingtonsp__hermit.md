@@ -644,6 +644,9 @@ device until someone chooses to send them.
 - **Shortcuts and Siri:** **Open Bot** opens a chat, and **Ask Bot** opens it and sends a message. **Call Bot** opens it and starts a phone call, so "Talk to Family in Hermit" works from Siri, and a Call Bot shortcut can sit on the Home Screen. Siri keeps the word "call" for phone calls of its own kind, so that word doesn't reach Hermit. The phone has to be unlocked, since the call starts in the app.
 - **Computer button:** add a VNC address in Settings and a button opens it in your VNC viewer, such as
   Screens or RealVNC.
+- **Computer screen** (preview): watch and use the Mac's own screen from the app, with no
+  viewer and no password, full size or as a small picture that comes up while a bot uses the Mac. Off until
+  turned on, and the Mac has to allow it too. See `docs/MAC-SCREEN.md`.
 - **Devices:** **Settings → Connection → Devices** lists the devices that hold a key of their own, and
   removes one by itself, which is what to do if a phone is lost. A device paired by code gets its own key,
   one paired earlier can be given one there, and **Only these devices** makes the server refuse the keys
@@ -1378,10 +1381,3 @@ Three things ship separately, each from a clean `main`:
   iPhone and iPad to TestFlight and publishes the Mac app, from the same main and build number.
 
 ```bash
-git config core.hooksPath .githooks   # once per clone: quick preflight before each push
-scripts/preflight.sh                  # run before opening a PR
-scripts/preflight.sh --quick          # same, without the iOS build
-```
-
-| Check | Runs in | Covers |
-|---|---|---|

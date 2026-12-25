@@ -24,6 +24,7 @@
   <a href="#what-it-can-prove">What it proves</a> ·
   <a href="#how-well-it-finds-access-bugs">Results</a> ·
   <a href="#recon">Recon</a> ·
+  <a href="#the-graph">Graph</a> ·
   <a href="#use-it">Manual</a> ·
   <a href="#safety-what-the-agent-can-and-cant-touch">Safety</a> ·
   <a href="#questions">Questions</a> ·
@@ -56,13 +57,13 @@ mkdir -p ~/hunts/acme && cd ~/hunts/acme && osm
 Then, in osm:
 
 ```
-/connect                                pick a model provider and paste its key
+/connect                                pick a model provider and paste its key (openrouter has free models)
 /scope app.acme.test                    what it may touch
 /mode auto                              ask me before anything that changes something
 find access-control bugs on https://app.acme.test
 ```
 
-More in [Install](#install), [Pick a model](#pick-a-model) and [A hunt, start to finish](#a-hunt-start-to-finish).
+Have Claude Code? It can [guide osm](#let-claude-code-guide-osm) while your own model does the work. More in [Install](#install), [Pick a model](#pick-a-model) and [A hunt, start to finish](#a-hunt-start-to-finish).
 
 ## How a hunt goes
 
@@ -86,10 +87,20 @@ The model doesn't decide what counts as a bug. osm checks the evidence itself:
 | **Changing another user's data** | the attacker's request changes a harmless field on the owner's page, then osm puts the old value back |
 | **XSS** | the page [runs a script](#prove-xss-and-ssrf) in a real browser, with a result only osm knows |
 | **SSRF, XXE** | the target's server calls a one-time address |
+| **SQL injection** | the page [follows conditions](#prove-injections) osm makes true and false, or answers as late as osm says |
+| **Command execution** | the server's shell multiplies two numbers of osm's, or waits as long as osm says |
+| **File reading** | `/etc/passwd` or `win.ini` comes back, and a name that doesn't exist brings nothing like it |
 | **CTF flags** | the flag stands in a command's real output |
 
-It looks for other bugs too, with **94 playbooks** (SQLi, SSTI, JWT, OAuth, request smuggling, race conditions, pwn, crypto, …
+It looks for other bugs too, with **94 playbooks** (SSTI, JWT, OAuth, request smuggling, race conditions, pwn, crypto, …
 see [`agent/skills`](../agent/skills)). Those it reports as leads for you to confirm.
+
+**It picks the playbook itself.** Ask for "sqli in the search" and the steps come with your question. When an answer shows something
+(a database error, a GraphQL endpoint, a parameter that names a file), osm tells the model which playbook that is.
+
+**A knowledge base, searched offline.** The model looks things up instead of trusting its memory: every file of the playbooks, the
+CVEs nuclei has templates for, and whatever you put in `~/.osm/knowledge` (`.md`, `.txt`, or `.jsonl` with a `text` per line; a link
+to a folder or file elsewhere works). A CVE id is also looked up at cve.org, which gets the id and nothing else.
 
 ## What you get
 
@@ -98,6 +109,8 @@ see [`agent/skills`](../agent/skills)). Those it reports as leads for you to con
 | **Recon that follows leads** | From one domain to the company's other domains, networks and hosts, asking [public sources](#recon). It remembers each target, so a new chat goes on where the last one stopped. |
 | **A sandbox for every command** | Your files are read-only and your home folder is hidden. The network is off until you name a target in scope, and then [reaches only the scope](#scope-and-network). |
 | **You decide what runs** | [Four modes](#modes): run everything (requests that may change something as your test account still ask), ask before changes, ask before every command, or plan only. |
+| **Goals** | [`/goal`](#goals) keeps it working in rounds until the goal is reached, with a check after each round. |
+| **Claude Code can guide it** | Your own model does the long work, and Claude [sets the goal, reads short summaries and corrects the course](#let-claude-code-guide-osm). `setup.sh` connects the two. |
 | **Helper agents** | It splits work between [up to 4 helpers](#agents) at once. Each has its own context, and can have its own model. |
 | **Your tools** | [Caido](#work-with-caido) and [nuclei](#scan-with-nuclei), and Burp, IDA or [REA](https://www.npmjs.com/package/rea-agents) through MCP. It uses what is installed: nmap, ffuf, sqlmap, … |
 | **It learns from its wins** | After a proven flag or a finished report it offers to save a lesson, with secrets and hosts masked first. |
@@ -107,9 +120,9 @@ see [`agent/skills`](../agent/skills)). Those it reports as leads for you to con
 ### See the attack surface
 
 <p align="center">
-  <a href="#recon"><img src="../agent/dashbaord/docs/img/1-everything.png" alt="osm's attack surface graph: domains, subdomains, addresses, ports and URLs as a map" width="100%"></a>
+  <a href="#the-graph"><img src="../agent/dashbaord/docs/img/1-everything.png" alt="osm's attack surface graph: domains, subdomains, addresses, ports and URLs as a map" width="100%"></a>
   <br>
-  <sub><code>/graph acme.test</code> shows the recon map as a graph that grows while the agent works. Here a large one from its benchmark, with made-up companies.</sub>
+  <sub><code>/graph acme.test</code> shows the recon map as a graph that grows while the agent works. Here a large one from its benchmark, with made-up companies. <a href="#the-graph">How to use it</a>.</sub>
 </p>
 
 ## How well it finds access bugs
@@ -153,7 +166,8 @@ XSS in the same hunt share its steps, and XSS then comes too short.
 We wrote these companies, around the method osm follows, so this shows that the method works and not how much it finds at a real one. osm also
 asks far more questions and takes two to three minutes. Run it: `python3 agent/bench/recon.py --runs 6`.
 
-Run it yourself: `python3 agent/bench/bench.py -n 3` (needs Docker and a model server).
+Run it yourself: `python3 agent/bench/bench.py -n 3` (needs Docker and a model server). `--save` keeps the scores in `agent/bench/history.md`, so
+that releases can be compared.
 `python3 agent/bench/chat.py` checks the chat with everyday questions; `--caido PROGRAM` runs a whole hunt through a throwaway Caido.
 `--tools` gives it ten jobs in which one program's output has to go into the next, against a small local shop with planted answers.
 
@@ -194,8 +208,9 @@ cd osm/agent
 ```
 
 `setup.sh` installs bubblewrap, prlimit, passt and nftables if they're missing. On Ubuntu 24.04 and later it also adds the AppArmor
-rule bubblewrap needs there; this affects only bubblewrap. Then it builds osm and its [graph](#recon) (for which it installs a C++ compiler, cmake and SQLite if they're missing), links osm as `~/.local/bin/osm` and
+rule bubblewrap needs there; this affects only bubblewrap. Then it builds osm and its [graph](#the-graph) (for which it installs a C++ compiler, cmake and SQLite if they're missing), links osm as `~/.local/bin/osm` and
 copies the bundled playbooks to `~/.osm/skills` and lessons to `~/.osm/lessons`, never over one you already have. It asks for sudo only for the system-wide parts, and it is safe to run again.
+If you have Claude Code, it also adds osm there as an MCP server, once, so that Claude can [guide osm](#let-claude-code-guide-osm). To undo that: `claude mcp remove --scope user osm`.
 At the end it offers to install the programs [recon](#recon) uses (subfinder, BBOT, Amass, naabu, nmap) if you miss some. `osm -install-tools` does that later.
 
 <details>
@@ -233,6 +248,12 @@ Start `osm` and connect a provider once. osm saves it in `~/.osm/config.json`:
 Known providers: `anthropic`, `openai`, `openrouter`, `gemini`, `deepseek`, `mistral`, `xai`, `groq`,
 `cerebras`, `together`, `fireworks`. For any other OpenAI-compatible API, pick `other` and fill in a name,
 its address and a key. osm asks the server for its models before it saves, so a wrong key or address shows right away.
+
+**Free, with nothing to install:** make a key at [openrouter.ai/keys](https://openrouter.ai/keys), type `/connect openrouter`,
+paste it, and press Enter on `openrouter/free` (OpenRouter picks a free model that is up) or choose one under "free".
+OpenRouter allows 20 free requests a minute and 50 a day (1,000 a day once you have bought $10 of credits); each step
+osm takes is at least one. The hosts of free models may keep or train on what they are sent: fine for chatting and CTFs, not for
+private targets or bugs you haven't reported.
 
 **Local models** show up in `/models` by themselves when they are running on their usual port:
 
@@ -286,7 +307,9 @@ command yourself; its output joins the conversation. (`!cmd` runs in your own sh
 
 ### Scope and network
 
-`/scope` alone shows the scope. `/scope <targets>` **replaces** it, and it stays set the next time you start osm.
+`/scope` alone shows the scope and how to write one. `/scope <targets>` **replaces** it, and it stays set the next time you start osm.
+`/scope file ~/acme/scope.txt` reads it from a file: one or more targets on a line, `#` starts a comment. osm reads the file once, so run it again
+after a change. One entry it can't read, and the old scope stays.
 
 | Write | Covers |
 |---|---|
@@ -294,7 +317,7 @@ command yourself; its output joins the conversation. (`!cmd` runs in your own sh
 | `*.acme.test` | every subdomain, not `acme.test` itself: add that too if the program lists it |
 | `!pay.acme.test`, `!10.10.11.9` | never this one, even when something else covers it |
 | `10.10.11.5`, `10.10.11.0/24` | an address, a network |
-| `app.acme.test,api.acme.test,10.10.11.0/24` | all of them: commas between |
+| `app.acme.test *.acme.test 10.10.11.0/24` | all of them: spaces or commas between |
 
 Not accepted: URLs, ports. List each host a wildcard doesn't cover, including the ones the app needs, such as
 its login or API host; a redirect to a host that isn't listed goes nowhere.
@@ -360,35 +383,7 @@ domains, networks, hosts and how each was found, with the leads still open, in `
   from an answer. A bought company may be theirs and still not in the program: check its rules.
 - Better with keys: `GITHUB_TOKEN` (no rights needed) for code search, and Chaos, GitHub and Shodan keys in subfinder's own config.
 
-**See it as a graph:** `/graph acme.test` (or `osm -graph acme.test`) opens a window, and prints an address for your browser. `/graph` and a space lists the targets you worked on, the latest first. `/graph test-your-pc` opens a made-up graph of 1 million nodes and 5 million edges, to see how fast your computer draws. The graph grows while recon goes on; what
-nobody has shown to be theirs is see-through, what is somebody else's is dark gray. Click a node to see its links, right-click a node (or
-press `C`) to copy its name, then right-click in osm to paste it. Drag a node anywhere: what hangs on it comes along, and it stays there. The right-click menu also
-has **Focus** (only this node and what is around it), **Hide**, **Delete** and **Undo**. Delete takes a node off the graph for good; the agent's memory of it stays.
-The yellow lines of the menu are jobs for the agent. One puts its task on osm's input line, such as `curl shop.acme.test and show me the status, the headers and what it is`; you may change it, and start it with Enter:
-
-| Node | Jobs (and their keys) |
-|---|---|
-| host, address | test (`T`), curl (`U`), find its pages (`P`), read its JavaScript (`J`), scan with nuclei (`X`), scan its ports (`O`), what runs here and its CVEs (`V`) |
-| subdomain | also: check for a takeover (`K`) |
-| page | test, curl, JavaScript, nuclei, access control (`L`) |
-| port | test, curl, nuclei, what runs here |
-| finding | prove it again (`V`), write the report (`R`) |
-| any of these, also outside your `/scope` | what osm knows of it (`I`); of a host what shares its address (`E`), of a name its subdomains (`D`). These send the target nothing |
-
-| Key | On the graph |
-|---|---|
-| `/` | find nodes by a part of their name, such as `admin`; Enter or `N` goes to the next one, Esc ends it |
-| `1` `2` `3` `4` | only findings, live hosts, what is in scope, or what is new; the same key again, or `A`, shows all |
-| `W` | color hosts by the work done: untouched, looked at, tested with nothing proven, has a finding |
-| `S` `H` `Del` `Z` | focus, hide, delete, undo |
-
-What came since you last had the graph open has a green ring; a host that lost its address or stopped answering has an orange one. "Tested" means at least 5 requests,
-or one and a conclusion of the agent; it doesn't mean safe.
-On a slow computer press `M`: nothing moves by itself any more, in any graph, until you press it again. While the agent works, the node it tests beats, its calls are
-listed, and pages and proven findings appear as they come. On a server without a screen it
-prints only the address, and the `ssh -L` command that makes it work on your own computer. `setup.sh` and `/update` build it.
-
-The agent can ask the map, too: what else shares an address or certificate, what else runs the same software as a host with a finding, which live hosts nobody has tested, and which are gone.
+**See it as a graph:** `/graph acme.test`. [Here is how to use it](#the-graph).
 
 The map is also the agent's memory of a target. Name a target in any message and osm opens its map, or starts one if the target is in the scope, and
 tells the model what was tried there, what came back, what was proven and what it concluded, so a new chat goes on instead of starting over. The model
@@ -396,6 +391,97 @@ looks up the rest itself: one asset, a word such as `nginx`, or the whole answer
 
 One-shot: `osm -recon acme.test`, with `-scope` to allow looking at hosts. The method follows Jason Haddix's talk
 ["Recon like an adversary"](https://www.youtube.com/watch?v=SVfFpVig-nw).
+
+### The graph
+
+`/graph` shows the recon map of a target as a picture that grows while the agent works. You can start the agent's next job from it.
+
+**1. Have a map.** `/recon acme.test` makes one. A target in your `/scope` that you name in a message gets one too.
+
+**2. Open it.**
+
+```
+/graph acme.test              # opens a window, and prints an address for your browser
+/graph                        # then a space: the targets you worked on, the latest first
+/graph test-your-pc           # a made-up graph of 1 million nodes: is this computer fast enough?
+osm -graph acme.test          # without the chat; the jobs below need the chat
+```
+
+`/graph` again closes it. On a server without a screen it prints only the address, and the `ssh -L` command that you run on your own computer to open it there.
+
+**3. Look around.** Drag the background to move, turn the wheel to zoom, press `F` to see everything. Click a node for its details and links. The colors are
+explained at the bottom. What nobody has shown to be theirs is see-through; what is somebody else's, such as a CDN, is dark gray. Drag a node and it stays
+where you put it, with what hangs on it.
+
+- **Double-click a node** to open it alone, with what is around it, in a new tab (in the window: a second window). The first one stays as it is.
+- **A dark node with a light ring doesn't respond:** it has no address, or osm found no web server or open port there. The ring goes when it answers.
+- **The blue word beside a name** is the operating system: `Windows`, or `Linux (Ubuntu)` if the distribution is known too. osm takes it from what the host's
+  programs say, such as `Apache/2.4.41 (Ubuntu)`, `Microsoft-IIS` or an SSH banner, and from nmap. Many hosts don't tell, so they have none.
+- **The orange word beside a name** is the firewall or CDN before it, such as `Cloudflare`, or else its software. A click shows both. osm reads them from the
+  headers, cookies and pages it gets, from port scans, and from `wafw00f`. "Behind Cloudflare" means that requests pass it, not that its firewall rules are on.
+
+<p align="center">
+  <img src="../agent/dashbaord/docs/img/5-hosts.png" alt="The graph of a made-up target: hosts that don't respond are dark with a light ring, orange words name Cloudflare, Akamai or nginx, blue words Windows or Linux, and the endpoints found in JavaScript hang on their host" width="85%">
+  <br>
+  <sub>Dark with a ring: not responding. Orange: the firewall, CDN or software. Blue: the system. Around <code>app.acme.test</code>: endpoints from its JavaScript. A made-up target.</sub>
+</p>
+
+**4. Find what matters.**
+
+| Key | |
+|---|---|
+| `/` | find nodes by a part of their name, such as `admin`; Enter or `N` goes to the next one, Esc ends it |
+| `1` `2` `3` `4` | only findings, live hosts, what is in scope, or what is new; the same key again, or `A`, shows all |
+| `W` | color hosts by the work done: untouched, looked at, tested with nothing proven, has a finding |
+| `S` `H` `Del` | with a node picked: focus on it and what is around it, hide it, delete it |
+| `A` `Z` | show all again, undo |
+| `C` | copy the node's name |
+| `M` | animation off or on, for a slow computer; it stays so in every graph |
+| `G` | the look of a 16-bit game, or the usual one again; it stays so in every graph |
+
+<p align="center">
+  <img src="../agent/dashbaord/docs/img/3-work.png" alt="The graph of a made-up target after W: untouched hosts are blue, looked at yellow, tested green, those with a finding red" width="85%">
+  <br>
+  <sub>After <code>W</code>: what is still blue, nobody has touched. A made-up target.</sub>
+</p>
+
+<p align="center">
+  <img src="../agent/dashbaord/docs/img/4-16bit.png" alt="The same kind of graph after G, as a 16-bit game: domains are castles, subdomains houses, findings red skulls, and a small wizard stands where the agent works" width="85%">
+  <br>
+  <sub>After <code>G</code>: castles are domains, houses subdomains, skulls findings, and the wizard is the agent.</sub>
+</p>
+
+"Tested" means at least 5 requests, or one and a conclusion of the agent; it doesn't mean safe. What came since you last had the graph open has a green ring; a
+host that lost its address or stopped answering has an orange one. Delete takes a node off the graph for good; the agent's memory of it stays.
+
+**5. Give the agent a job.** Right-click a node. That copies its name (right-click in osm pastes it) and opens a menu; the yellow lines are jobs.
+
+<p align="center">
+  <img src="../agent/dashbaord/docs/img/2-menu.png" alt="The menu of a host: test this, curl it, find its pages, find JavaScript, scan with nuclei and more, each with its key" width="85%">
+</p>
+
+A job puts its task on osm's input line, such as `curl support.acme.test and show me the status, the headers and what it is`. Nothing runs yet: change it if you
+like, and press Enter to start it. One job starts without Enter, because it only reads: **Find JavaScript, endpoints** (`J`). While the agent works on
+something else, it comes next.
+
+The API addresses found in the scripts appear as nodes on their host, up to 40 a host, those that sound like accounts, money or files first. They are
+see-through until somebody asks for one. `:id` stands for what the script fills in.
+
+| Node | Jobs (and their keys) |
+|---|---|
+| host, address | test (`T`), curl (`U`), find its pages (`P`), find JavaScript and endpoints (`J`), scan with nuclei (`X`), scan its ports (`O`), what runs here and its CVEs (`V`) |
+| subdomain | also: check for a takeover (`K`) |
+| page | test, curl, JavaScript, nuclei, access control (`L`) |
+| port | test, curl, nuclei, what runs here |
+| finding | prove it again (`V`), write the report (`R`) |
+| any of these, also outside your `/scope` | what osm knows of it (`I`); of a host what shares its address (`E`), of a name its subdomains (`D`). These send the target nothing |
+
+Only `I`, `E` and `D` in the menu of a host? Then it isn't in your `/scope`.
+
+**6. Watch it work.** The node that the agent tests beats, its calls are listed, and pages and proven findings appear as they come.
+
+You can also ask the agent about the map in plain words: what else shares an address or certificate, what else runs the same software as a host with a
+finding, which live hosts nobody has tested, and which are gone.
 
 ### Prove access bugs with two test accounts
 
@@ -482,6 +568,16 @@ request with a value only osm knows, looks at the owner's page, and puts the old
 - Any other request as a test account that may change something (POST, PUT, PATCH, DELETE) asks as well, in every mode.
   `[ always ]` allows those for this chat, until you change the mode. Shell commands still run freely in `yolo`, and a
   one-shot run has nobody to ask: use `/mode auto` or `/mode ask` on a target where that matters.
+
+### Prove injections
+
+Ask "find SQL injection on http://127.0.0.1:8000". The model says where a value may reach the database, a shell or a file; osm writes
+every payload itself, so none of them reads data, changes anything or runs more than a multiplication or a wait. One proof takes up to 45
+requests at your `/rules rate`.
+- **SQL**: six conditions in a row, true and false in turn and with new numbers each time, must decide what the page shows. Blind ones
+  are timed: 4 seconds, 0, 6, 0 and 4 again. Checked on MariaDB, PostgreSQL and SQLite.
+- "Not proven" doesn't mean safe: a filter may stand in the way, or the value may go into a part of the query osm doesn't try, such as a
+  sort order. What the model finds by hand there is a lead.
 
 ### Prove XSS and SSRF
 
@@ -570,6 +666,49 @@ Checks that need a public callback server are off. A match is a lead, not a prov
 When osm asks, click `[ run ]`, `[ skip ]` or `[ always ]`, or press y, n or a. Use `auto` or `ask` on live
 targets.
 
+### Goals
+
+`/goal write a parser for log.bin and a test that passes` keeps osm working in rounds until the goal is reached. After each
+round, a fresh conversation that can only look compares the result with the goal and says what is missing; the next round starts from
+a short summary, so a small context lasts for a long job. A round has at least 40 steps and 120 tool calls.
+
+It ends when the goal is reached, when two rounds in a row bring nothing new, after 10 rounds (`/goal max N` changes that), or with
+Esc. What you type meanwhile guides it. A flag or a bug only counts as reached when osm proved it. For anything else the check is the
+model's own opinion, and osm says so.
+
+One that stopped short goes on with `/goal resume`, with a hint if you like: `/goal resume try the export page next`. It keeps what was
+found and starts after its last round. From an earlier session: `osm -resume ~/.osm/runs/ID/state.json`, with `-rounds` for how many more.
+
+In a terminal: `osm -goal "…" -rounds 5` works in the current folder with the chat's model, scope, rules and accounts, and keeps a copy of
+the folder in the run folder first. Nobody is there to ask, so requests that may change something on a target are refused.
+
+### Let Claude Code guide osm
+
+osm can be an MCP server. A strong model then sets the goal, reads about a page per round and corrects the course, while your
+own model does the reading and the work.
+
+`setup.sh` and `/update` add osm to Claude Code if it is installed. Installed Claude Code later? Run `./setup.sh` again, or:
+
+```sh
+claude mcp add --scope user osm -- ~/.local/bin/osm -mcp    # any other agent that speaks MCP: the command is "osm -mcp"
+```
+
+Start a new Claude Code session and ask, for example: "use osm to find access bugs on http://127.0.0.1:8000, and guide it".
+
+| Tool | |
+|---|---|
+| `start_goal` | start on a goal, in the folder Claude Code runs in |
+| `status` | wait for news, then a short summary; or one call's output, whole |
+| `guide` | a correction, which osm reads at its next step |
+| `resume` | go on with this folder's last goal if it ended without being reached, also one of an earlier session |
+| `stop` | end it |
+
+- The supervisor can't change the scope, the model or the rules. Set them in the osm chat first (`/scope`, `/models`, `/rules`).
+- It works like `osm -goal`: it changes files in that folder, and requests that may change something on a target are refused.
+- The summaries go to the supervisor's provider, with your API keys masked. They can hold details of the target and of
+  bugs you haven't reported.
+- The goal ends when the supervisor's session does.
+
 ### Agents
 
 The model can split work between helper agents, and you can ask for it: "use 3 agents to map these endpoints". Each
@@ -614,9 +753,11 @@ typo.
 | `/models`, `/connect [provider]` | pick the model, add a provider |
 | `/new`, `/clear` | fresh conversation (`/clear` also empties the screen); `/resume` brings old ones back |
 | `/resume`, `/retry` | continue an earlier conversation; send your last message again |
-| `/scope [targets]`, `/mode [mode]`, `/plan <task>` | what it may touch, what runs without asking, plan first |
+| `/scope [targets]`, `/scope file PATH`, `/mode [mode]`, `/plan <task>` | what it may touch, what runs without asking, plan first |
+| `/goal <text>`, `/goal max N`, `/goal resume` | [work in rounds until the goal is reached](#goals); the most rounds it may take; go on with one that stopped |
 | `/think [level]`, `/steps [N]` | reasoning effort; tool steps per message |
 | `/recon [target]` | map what belongs to a domain, AS number or "company" from public sources; bare: the map so far |
+| `/graph [target]` | [see the map as a live graph](#the-graph); again: closes it |
 | `/accounts` | your test accounts on the target: `add`, `from`, `private`, `renew`, `forget` |
 | `/rules` | what the program asks for: a header, a request rate; where targets can call osm back |
 | `/caido` | connect to Caido, use one of its scopes |
@@ -701,7 +842,7 @@ Caido you connected in the chat. `osm -h` lists every flag. An accounts file: `{
   written before it runs (`audit.jsonl`), the agent's state and the conversation.
 - **Recon lookups** (`/recon`) leave from your machine, outside the sandbox: only to a fixed list of public services, never to the target, and only
   with names from the investigation. Private addresses, internal names and your accounts' logins are refused.
-- **Not sandboxed:** your own `!cmd` commands, and MCP servers you add. Those run as you.
+- **Not sandboxed:** your own `!cmd` commands, and MCP servers you add. Those run as you, also in goals another agent gives (`osm -mcp`).
 
 ## Where things live
 
@@ -709,6 +850,7 @@ Caido you connected in the chat. `osm -h` lists every flag. An accounts file: `{
 |---|---|
 | `~/.osm/config.json` | providers, keys (or `{env:NAME}` references), model, scope, test accounts, MCP servers, hooks (mode 0600) |
 | `~/.osm/runs/` | one folder per conversation: audit log, state, conversation (for `/resume`) |
+| `~/.osm/knowledge/` | your own references for the agent to search: notes, writeups, an exported index; nothing to build |
 | `~/.osm/skills/<name>/SKILL.md` | playbooks: the bundled ones plus yours; the agent loads one when the bug fits (how to write one: `agent/skills/README.md`) |
 | `~/.osm/recon/` | one map per `/recon` target, as JSON and as markdown to read, and a folder with its tables, lists and reports |
 | `~/.osm/lessons/` | lessons the agent wrote after proven wins; `/lessons` lists them, `/lessons forget <name>` deletes a wrong one |
@@ -731,6 +873,7 @@ Run `/doctor` first. It checks the model server, the key, the sandbox, the kill 
 | `not run: the model server … --tools` | restart `llama-server` without `--tools` |
 | every job stops at once | delete `~/.osm/KILL` |
 | a copy doesn't reach the clipboard | install `xclip` or `wl-copy`; `/clip` shows the last copy |
+| `the graph isn't built yet` | run `agent/setup.sh` once, in the folder you cloned osm into |
 | a new command says "unknown command" | restart osm after updating |
 
 ## Questions

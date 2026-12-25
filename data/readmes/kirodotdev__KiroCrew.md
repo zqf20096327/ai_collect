@@ -134,7 +134,7 @@ is supported through a native source install; follow the
 
 ```bash
 # 1. Clone and build Kiro Crew
-git clone https://github.com/kirodotdev/KiroCrew.git
+git clone --filter=blob:none --single-branch https://github.com/kirodotdev/KiroCrew.git
 cd KiroCrew
 make build
 source .venv/bin/activate
@@ -890,4 +890,4 @@ make this tool possible:
 <a href="https://github.com/greysonevins" title="Greyson Nevins"><img src="https://github.com/greysonevins.png?size=64" width="64" height="64" alt="Greyson Nevins" /></a>
 <a href="https://github.com/gsboylan" title="gsboylan"><img src="https://github.com/gsboylan.png?size=64" width="64" height="64" alt="gsboylan" /></a>
 <a href="https://github.com/gspivey" title="Gerard Spivey"><img src="https://github.com/gspivey.png?size=64" width="64" height="64" alt="Gerard Spivey" /></a>
-<a href="https://github.com/gstair" title="Gene Stair"><img src="https://github.com/gstair.
+<a href="https://github.com/gstair" title="Gene Stair"><

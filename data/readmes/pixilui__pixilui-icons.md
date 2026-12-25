@@ -79,7 +79,7 @@ Every icon has its own import path, so your dev server and your build read only 
 **shadcn.** To own the source instead of adding a package:
 
 ```bash
-npx shadcn@latest add https://icons.pixilui.com/r/copy-check.json
+npx shadcn@latest add @pixilui-icons/copy-check
 ```
 
 **Plain HTML.** Open [`svg/copy-check.svg`](./svg/copy-check.svg), copy what's in it and paste it inside your button. The motion is in the file, so there is nothing else to add. In Vue or JSX use the component instead: they drop the styles of a pasted SVG.

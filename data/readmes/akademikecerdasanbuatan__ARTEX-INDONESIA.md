@@ -187,19 +187,18 @@ pip install anthropic; export ANTHROPIC_API_KEY=...
 python3 examples/run_console.py --planner llm --llm-model <model-akun-anda>
 ```
 
-**Konsol multi-pengguna (auth + RBAC).** Peran viewer < approver < admin;
+**Konsol multi-pengguna (auth + RBAC).** Peran regulator < viewer < approver < admin;
 deciding approval butuh approver, STOP butuh admin, dan approver yang tercatat
 di audit = identitas terautentikasi (bukan teks bebas).
 
 ```bash
-export ARTEX_CONSOLE_SECRET=$(python3 -c "import secrets;print(secrets.token_hex(32))")
-python3 examples/run_console.py --auth config/console_users.example.yaml
-# login demo: viewer1/viewer123 · lead1/lead123 · admin1/admin123 (GANTI!)
+python3 examples/run_console.py --auth config/console_users.example.yaml --demo-accounts
+# sandi acak sekali pakai tampil di terminal
 ```
 
 Untuk SOC nyata pakai SSO: mode `proxy_header` di belakang oauth2-proxy + TLS
 (panduan: `docs/PEMASANGAN-WEB.md`). Konsol selalu bind `127.0.0.1`. Buat hash
-password: `python -m artex_id.server.auth hash '<password>'`.
+password: `python -m artex_id.server.auth hash`.
 
 Lihat `docs/FASE3.md` untuk detail & hasil uji.
 
@@ -243,7 +242,9 @@ Detail & cakupan: `docs/FASE5.md`.
 
 ## Memakai dengan aman
 
-1. Isi `config/engagement.example.yaml` dari surat tugas Anda.
+1. Salin `config/engagement.example.yaml` ke `config/engagement.yaml`, lalu isi
+   salinannya dari surat tugas Anda. Jangan mengisi berkas contohnya: berkas itu
+   ikut ter-commit, sedangkan salinannya diabaikan git.
 2. Tuntaskan checklist di `docs/COMPLIANCE-MAPPING.md §4`.
 3. Jalankan dulu dry-run (`armed=False`).
 4. Minta penandatangan surat tugas menandatangani RoE dengan kuncinya

@@ -292,6 +292,70 @@ User (R3)          The trip got cancelled, you can stop
 
 With nothing left to merge, there is no final answer: the second interim is the last word, and `cancelled/req/1` keeps what was found.
 
+**Ask and adjust** · any [declarative skill](#declarative-skills), offline, after `Quote: 20 units at 15,000 won each`
+
+| You say | What happens |
+| --- | --- |
+| "What if the quantity were 30?" | the results with 30 next to the ones now; nothing is stored |
+| "What if the unit price goes up 10%?", "What if the quantity doubled?" | the ratio worked out on the value there is: ₩363,000 |
+| "Compare 10 and 20 units", "What is the total for 10, 20 and 30 units?" | each value with its result: ₩165,000, ₩330,000, ₩495,000 |
+| "Our competitor charges 12,000 won", "Should I raise the price to 18,000 won?" | noted as hearsay, or answered as a what-if; no value changes until you say so |
+| "How many units keep the total under 1,000,000 won?" | 60: a bounded search over one input, with the next value that breaks the limit |
+| "Why is the grand total 330,000?" | every value it is built on, with the request or default each came from |
+| "Raise the unit price by 10%", "double the quantity" | changes the value there is; for an input that is itself a percentage, asks whether you mean a ratio or points |
+| "Undo that", "Redo that", "Reset to the first values" | a new correction commit restores the values; history stays |
+| "Put only the unit price back to its first value", "Undo the last 2 corrections" | one value, or that many corrections, in one new commit that names what it takes back |
+| "Keep the total under 400,000", then "Change the quantity to 30" | held back, with the highest quantity that fits (24); "Change it anyway" goes ahead |
+| "What unit price makes the grand total exactly 440,000?" | 20,000, or the nearest value and what it gives |
+| "Save this as plan A", "Compare plan A and plan B", "Go back to plan A" | plans are commits: compared side by side, restored as a correction |
+| "Don't change the quantity", "Keep the quantity as it is and set the unit price to 20,000" | what you rule out stays; only the rest changes |
+| "Set the discount to 30,000 won", "make it 30" | a number that fits no input, or could mean several, is asked about; a known unit such as 240 months on a loan in years is converted |
+| "New quote: 10 units at 15,000 won", then "Change the first quote's quantity to 30" | both quotes stay on `main`; only the first is worked out again |
+| "Add up the two quote totals. How much is it?" | the sum, with the total of each |
+| "profit = grand total - 200000" | your own formula becomes a claim, recomputed when the quote changes |
+| "bonus = if(sales > 1000, sales * 10%, 0), sales 1500" | `max` `min` `round` `ceil` `floor` `abs` `sqrt` `if` `^`, parsed (never run as code), with limits on size and depth |
+| "Show the formula for the grand total" | net amount + tax amount = 300,000 + 30,000 = 330,000 |
+| "What is the median of 3, 7, 9 and 12?", "What date is 100 days from today?" | worked out at once; a date says which day it counts from |
+| "Split 1,000,000 in a ratio of 3:2", "How many hours from 9 am to 6 pm?", "What is the probability of rolling a sum of 7 with two dice?" | 600,000 and 400,000; 9 hours; 1/6 (16.67%) |
+| "What is 15% of 80,000?", "What is 10% of the grand total?" | answered on the spot; nothing is stored |
+| "Show that as a table", "Export it as CSV", "Export as JSON", "Show a table of the total for 10, 20 and 30 units" | every value with where it came from, or one row per value tried |
+| "Which input affects the total the most?" | each input raised by 10% in turn, ranked by how far the total moves |
+| "What can you do?" | the work it knows, and how to ask |
+| "What was the original quantity?", "What changed?" | read from the commits |
+| "Answer in Korean" | the rest of this conversation is in Korean; every number stays |
+| "The door code is 4417", then "What is the door code?" | kept as a claim of this conversation, with the request it came from |
+| Two jobs in one message | each runs on its own branch with its own values |
+| "If the quantity is 100 or more, give a 10% discount", then "Change the quantity to 100" | the rule is a claim: 10% off at 100, back to none below it; "What if the quantity were 100?" follows it too |
+| "Round the unit price to the nearest 1,000", "How many units do I need for the total to be at least 500,000?" | stored rounded; 31, with what 30 would give |
+| "Delete the quote", then "Undo that" | the work leaves `main` and comes back; its commits stay |
+| "Quote for Acme: 10 units at 10,000 won each", then "What is the total of the Acme quote?" | a piece of work is called by the name you gave it |
+| A pasted mail: "> Change the quantity to 50" | pasted text is no order: it says what the mail asks for and waits for "Apply it" |
+| "We might change the quantity to 30 later", "My payroll was late this month" | no value is stored and no work is made up for something only mentioned |
+| "What is the margin if I buy at 3000 and sell at 10000?", "Solve 2x + 5 = 17", "What time is it in London when it is 9 am in Seoul on 2026-07-01?" | 70%; x = 6; 1:00 AM, summer time included |
+
+**Lists of named items** · each item has claims of its own, so changing one recomputes that item and the totals only
+
+| You say | What happens |
+| --- | --- |
+| "Quote: 4 chairs at 120,000 won each, 2 desks at 300,000 won each" | ₩1,080,000 before VAT, ₩1,188,000 with VAT; "Add 3 lamps at 20,000 won each" and "Remove the desks" follow |
+| "Quote: 3 laptops 1,500,000 won" | asks whether that is for each one or in total |
+| "Expenses: lunch 12000, taxi 8500, coffee 4500" | the total; "What is the biggest item?" answers lunch |
+| "What share is lunch?", "What is the total without taxi?", "Which items are over 5000?", "Sort by amount" | 48%; 16,500; lunch and taxi; largest first. The list stays as it is |
+| "Add the quote total to the expenses", then "Change the quantity to 30" | one job follows another: only that expense and the totals are worked out again |
+| "Split the bill: Ann paid 30000, Ben paid 50000, Cho paid 10000" | 30,000 each: Cho → Ben 20,000 |
+| "Schedule: planning 3 days, build 2 weeks, test 5 days, start Jan 4, 2027, weekdays" | dates per stage, each starting after the one before; public holidays are not considered, and it says so |
+| "Delay build by 2 days", "Do build and test at the same time", "It must be finished by 2027-01-27" | moves what comes after; overlaps the two; holds back a change that would end later |
+| "When do we have to start to finish by 2027-01-29?", "What are we doing on January 8?" | the latest first day; the stage of that day |
+| "Scores: Kim 80, Lee 90, Park 70", "Stock: apples 10, pears 5", "Budget: income 3000000, rent 500000, food 400000" | "Who is first?" answers Lee; "Sold 3 apples" leaves 7; ₩2,100,000 left. Votes, grades, weighted averages, cash flow and vendor scorecards work the same way |
+| "Recipe for 4: flour 200 g, sugar 100 g, eggs 2", then "Make it for 6" | 300 g, 150 g and 3 eggs |
+| "Expenses: lunch 12000, taxi 8500", then "The budget is 30000" | 9,500 left, worked out again with every change |
+| "Agenda: budget 20 minutes, hiring 30 minutes", "Subscriptions: Netflix 17000, YouTube 14900", "Portfolio: stocks 6000000, bonds 3000000, cash 1000000" | "If we start at 10 am, when does it end?" answers 10:50; ₩382,800 a year; 60%, 30% and 10%. Risks, rosters, goals, cost sheets, unit prices and checklists work the same way |
+| "To-do: write the report, send the mail", then "Write the report is done" | a to-do list for this conversation; done is a commit |
+
+A conversation whose Git files got damaged opens at its newest readable state, puts the damaged files aside and tells you which requests were lost.
+
+API keys, tokens, passwords, database URLs, card numbers and Korean resident registration numbers in a message are masked before anything is committed.
+
 ## Quick start
 
 ```bash
@@ -302,6 +366,7 @@ goa demo --delay 0                            # no pauses between turns (default
 goa login claude                              # sign in with your Claude plan (or: goa login codex)
 goa                                           # the terminal UI: talk to it while it works
 goa ask "Plan my Busan business trip next week"   # one shot for scripts; --json for JSON lines
+goa ask --verbose "Quote: 20 units at 15,000 won each"   # every step; without it only the start, long steps and the result
 goa log                                       # the conversation as a git graph
 goa state                                     # inspect ontology claims, branches, and policy
 goa resume                                    # earlier conversations; goa resume 1 reopens the newest
@@ -313,7 +378,7 @@ Two `goa ask` runs, or `goa serve` and `goa ask`, can share one conversation: ev
 
 ### Declarative skills
 
-A new offline domain is one JSON file: the claims, what each `depends_on`, and how its value is computed from a small fixed set of operations (`ref`, `sum`, `mul`, `sub`, `min`, `max`, `count`, `filter`, `join`, `lookup`, `lte`, `gte`, `eq`, `if`, `format`). No `eval`, no Python. Routing, corrections, partial recomputation and the 3-way merge work as for the built-in skills.
+A new offline domain is one JSON file: the claims, what each `depends_on`, and how its value is computed from a small fixed set of operations (`ref`, `sum`, `mul`, `sub`, `div`, `pow`, `ceil`, `round`, `min`, `max`, `count`, `filter`, `join`, `lookup`, `lte`, `gte`, `eq`, `if`, `format`). No `eval`, no Python. Routing, corrections, partial recomputation and the 3-way merge work as for the built-in skills.
 
 ```json
 {
@@ -335,7 +400,11 @@ goa tools --check-specs ~/my-specs                            # does each spec r
 
 Give a spec `examples` and it grades itself: `{"text": "행사 60명, 예산 200만원", "lang": "ko", "expect": {"event.guests": 60, "event.budget": 2000000}}` must read exactly those inputs and nothing else (add `"mentions": true` to require the spec notices the text). `goa tools --check-specs` prints the spec, the example, and got vs. expected for every mismatch. Numbers like `2,000,000`, `200만`, `2m` or `15k` bind one-to-one to the nearest keyword in the same clause; unit words (`원`, `won`, `명`, `%`) bind only to the number right before them. The test suite also grades every spec automatically: changing any one input recomputes exactly its transitive `depends_on` closure.
 
-Ten built-in domains live in [`goa/specs`](goa/specs): event preparation, release checklist, hiring plan, marketing campaign, sprint plan, monthly expense report, office move, product launch, customer onboarding, and quote/invoice (quantity, unit price, discount, VAT → subtotal, tax, total). Say "move the venue to Rooftop" mid-way and only the venue capacity, fee and seating are recomputed; catering and welcome kits keep their value, origin and time. A spec with a dependency cycle, an unknown id or an unknown operation is refused when it loads, with an English error.
+Fifty-seven built-in domains live in [`goa/specs`](goa/specs): event preparation, release checklist, hiring plan, marketing campaign, sprint plan, expense report, office move, product launch, customer onboarding, quote/invoice, loan repayment, meal plan, subscription break-even, inventory reorder, training course, household move, ad budget split, payroll, content schedule, bus charter, savings goal, room painting, profit and loss, depreciation, ROI, pricing, BMI, fuel cost, NPV, savings deposits, customer lifetime value, deposit-to-rent conversion, meeting cost, freelance withholding, card installments, conversion rate, travel time, staffing, severance pay, electricity bill, stock profit, brokerage fee, capital gain, tiles, basal metabolic rate, refund, overtime pay, weekly holiday pay, server cost, ad results, A/B test, average order value, rental yield, import duty, concrete, reading plan and uptime. Those that simplify a legal formula, such as severance pay, say so in the answer. Say "move the venue to Rooftop" mid-way and only the venue capacity, fee and seating are recomputed; catering and welcome kits keep their value, origin and time. A spec with a dependency cycle, an unknown id or an unknown operation is refused when it loads, with an English error.
+
+A claim's `value` can compute with `sum`, `sub`, `mul`, `div`, `min`, `max`, `ceil`, `round` and `pow` (`{"ceil": {"div": [61, 45]}}` is 2). Give a number input `min` and `max`, and `"currency": "KRW"` for money: a value outside them, `1/2` or `$250` is never replaced by the default. The answer says why it was not used, and the request stays open until you give another one. A division by zero or a non-finite result is never confirmed.
+
+**Finished work stays editable.** After the merge, "lower the budget to 500,000 won" opens a new `req/<n>` from `main` that corrects that one input and recomputes only its dependents; if two finished jobs could take it, GOA asks which. "What is the grand total?" is answered from the confirmed values on `main` with the request they came from, and nothing is recomputed. A request another domain owns, or "a separate new quote", opens its own branch and leaves the open work untouched.
 
 ### Auditing committed state
 
@@ -506,6 +575,17 @@ No key yet? `--mock` answers every provider's real request shape locally, so the
 
 Every backend returns the same typed answer (`choice` + `confidence` + `probabilities`, or `noul` in [0, 1]); a refusal becomes confidence 0, which makes the agent ask. Keys and defaults can live in `./.env` (see [`.env.example`](.env.example)); shell variables win. Override models with `GOA_<PROVIDER>_MODEL` (`GOA_CLAUDE_CODE_MODEL`, default `fable`; `GOA_CODEX_MODEL`, default the highest-priority visible local model supporting high effort, falling back to your Codex config; `GOA_OPENROUTER_DECISION_MODEL` for the judge) and endpoints with `OPENAI_BASE_URL`, `TYPESAFE_URL`, `OPENAI_DECISIONS_URL`, `OPENROUTER_DECISIONS_URL`. Both sign-in providers default to high reasoning effort. Local loopback endpoints (`127.0.0.1`, `localhost`, `::1`) do not require an API key. `--mock` simulates `claude -p` and `codex exec` too, so the sign-in path runs with neither installed.
 
+### What the model does, and what GOA does itself
+
+With a model connected GOA still computes what it can compute, and the model does the rest.
+
+- **No model call for sums.** Quotes, payroll, lists, "what is 15% off 80000?", and every question or correction about a settled value are answered from the state in Git. Writing, code and research go to the model.
+- **Formulas instead of arithmetic.** A model writes `"formula": "trip.people * trip.meal"` on a numeric result and GOA works it out. Correct one input and only what depends on it is computed again, without the model.
+- **Your words stay yours.** A work step cannot overwrite a condition or value you gave, a request, or GOA's own records. If the model wanted another value, the answer shows both.
+- **Grounded answers.** An amount, rate or date that is not in the stored state is never sent; a plain template answer goes out instead.
+- **Outages lose nothing.** A dropped connection is retried, a malformed reply is asked for again with the reason, and a decision model that is down is replaced by the offline judge. If the work still fails you get one plain sentence, `main` stays as it was, and sending the message again carries on.
+- **Bounded prompts.** Work prompts stay within 24,000 characters however long the conversation is (a longer message of your own is sent whole).
+
 ## Development
 
 ```bash
@@ -514,7 +594,7 @@ python scripts/test_timing.py                   # same tests; fails a module ove
 sh .preconquer/merge-check.sh                   # what Preconquer runs before it merges a mission (150 s a module)
 npm --prefix ui install && npm --prefix ui test # the UI against a scripted engine, no Python
 npm --prefix ui run test:e2e                    # the UI against the real Python engine
-GOA_LOG=debug goa demo                          # English logs for every step
+GOA_LOG=debug goa demo                          # English logs for every step (none on screen without it)
 ```
 
 ### Benchmark
@@ -532,10 +612,11 @@ python3 -m unittest tests.test_ontology_scale -q                  # graph diagno
 
 A regression prints the metric, suspect modules and the exact command to reproduce it. Latency is recorded on both the wall clock and CPU time (process plus git children), and judged on CPU time when both results have it (defaults allow no accuracy drop and up to +50% and +50 ms on p50).
 
-Every merge into `preconquer-gogoymh` is benchmarked by [`scripts/bench_watch.py`](scripts/bench_watch.py): it exports the merged commit with `git archive`, runs the suite headless and compares with the previous run. A latency flag is re-measured side by side against the previous commit, and `last.json` keeps the lowest latency measured for the commit so machine load neither files a false regression nor inflates the next baseline. Results live in `.git/goa-bench/`; a confirmed drop writes `regression.md`, which a Preconquer workflow turns into an issue.
+Every merge into the work branch is benchmarked by [`scripts/bench_watch.py`](scripts/bench_watch.py): it exports the merged commit with `git archive`, runs the suite headless and compares with the previous run. A latency flag is re-measured side by side against the previous commit, and `last.json` keeps the lowest latency measured for the commit so machine load neither files a false regression nor inflates the next baseline. Results live in `.git/goa-bench/`; a confirmed drop writes `regression.md`, which a Preconquer workflow turns into an issue.
 
 ```bash
-git show preconquer-gogoymh:scripts/bench_watch.py | python3 - --ref preconquer-gogoymh
+branch="${PRECONQUER_WORK_BRANCH:-$(git config --get preconquer.workBranch)}"
+git show "$branch:scripts/bench_watch.py" | python3 - --ref "$branch"
 ```
 
 Competitor repos ([openclaw](https://github.com/openclaw/openclaw), [hermes-agent](https://github.com/NousResearch/hermes-agent) and the oh-my harnesses for Claude Code, Codex and OpenCode) are watched daily by [`scripts/scout_watch.py`](scripts/scout_watch.py). It writes `.git/goa-scout/digest.md` with every new release and feature commit, linked; the Preconquer workflow [`Competitor scout`](scripts/competitor-scout.workflow.json) hands it to an agent that files at most three non-duplicate suggested tickets, and skips the agent on a quiet day.

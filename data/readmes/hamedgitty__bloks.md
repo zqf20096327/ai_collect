@@ -474,10 +474,11 @@ over.
   edit in place, that answer quietly when nothing needs you.
 - **Watchers** on a folder, a web page, a feed or a place: "when an
   invoice lands here, file it", "when I land, send me the hotel address".
-  Each starts at most so many turns an hour, six unless you set it, and
-  a finding past that waits for the next turn allowed rather than being
-  dropped. Each keeps its last fifty looks, so you can see what it found,
-  what it held back and why it stayed quiet.
+  Each starts at most so many turns an hour, six unless you set it. Past
+  that, it acts only on what a look finds once the limit allows, so a
+  brief finding can clear or be replaced before a turn starts. Each keeps
+  its last fifty looks, so you can see what it found, what it held back
+  and why it stayed quiet.
 - **App watchers**: an agent starts when something happens in a
   connected app. "Whenever I get an email from Acme, draft a reply",
   "when an issue is labelled bug, triage it". An agent can propose one;
@@ -689,7 +690,7 @@ picks its own.
 </p>
 
 The first-run check, and Settings, Engines and keys, install Claude Code,
-Codex, Gemini CLI, Pi, OpenCode, Command Code, Devin, Antigravity, the
+Codex, Gemini CLI, Pi, Oh My Pi, OpenCode, Command Code, Devin, Antigravity, the
 Grok CLI, Cursor and Cline with one button. They go into your own `~/.local`, so no admin password and no
 npm permission errors, and an engine that is installed but not signed in
 says so, with a button that opens Terminal at its sign-in. An engine
@@ -706,6 +707,7 @@ for an update. To do it by hand on a Mac or Linux:
 | Gemini CLI | `npm i -g --prefix ~/.local @google/gemini-cli`, then a Google sign-in or a Gemini key | yes |
 | Pi | `npm i -g --prefix ~/.local --ignore-scripts @earendil-works/pi-coding-agent pi-acp`, then `pi` | yes |
 | OpenCode | `npm i -g --prefix ~/.local opencode-ai`, then `opencode auth login` | yes |
+| Oh My Pi | [Install the CLI](https://omp.sh/docs/install), then `omp login` | yes |
 | Command Code | `npm i -g --prefix ~/.local command-code`, then `command-code login` | yes |
 | Devin | `curl -fsSL https://cli.devin.ai/install.sh \| bash` (or `brew install --cask devin-cli` on macOS, `irm https://static.devin.ai/cli/setup.ps1 \| iex` in PowerShell on Windows), then `devin auth login` | yes |
 | Grok CLI | `curl -fsSL https://x.ai/cli/install.sh \| bash`, then `grok login` | yes |
@@ -743,7 +745,7 @@ each turn. If the host refuses it, the turn stops and says so.
 
 An agent's own browser and its computer (Cloud box, Local VM, or this
 Mac's screen) reach it as tools on Claude Code, on Codex, and on the ACP
-agents that take tool servers: Devin, OpenCode, Gemini CLI, Cursor, Grok
+agents that take tool servers: Devin, OpenCode, Gemini CLI, Oh My Pi, Cursor, Grok
 CLI, Command Code and Antigravity. An agent working in a container or over SSH still
 has both: they run on this computer and it reaches them through Bloks.
 The API models reach a cloud box through Bloks, and nothing else. Pi and

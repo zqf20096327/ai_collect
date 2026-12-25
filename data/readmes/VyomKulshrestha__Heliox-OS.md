@@ -1,18 +1,23 @@
-# Heliox OS
+# Heliox OS: an open-source AI agent that controls your computer
 
 <p align="center">
   <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases"><img src="https://img.shields.io/github/v/release/VyomKulshrestha/Heliox-OS?color=00f0ff&label=Release" alt="Latest release"></a>
   <a href="https://github.com/VyomKulshrestha/Heliox-OS/releases"><img src="https://img.shields.io/github/downloads/VyomKulshrestha/Heliox-OS/total?color=7c6fe0&label=Downloads" alt="Total release downloads"></a>
   <a href="https://github.com/VyomKulshrestha/Heliox-OS/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/VyomKulshrestha/Heliox-OS/ci.yml?label=CI" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/VyomKulshrestha/Heliox-OS?color=blue" alt="MIT license"></a>
-  <a href="https://olud.ai/tool/vyomkulshrestha-heliox-os.html"><img src="https://olud.ai/badge.php?tool=vyomkulshrestha-heliox-os" alt="Heliox OS stars and world-model rank on olud.ai"></a>
+  <a href="https://olud.ai/project/vyomkulshrestha-heliox-os.html"><img src="https://olud.ai/badge.php?tool=vyomkulshrestha-heliox-os" alt="Heliox OS stars and world-model rank on olud.ai"></a>
 </p>
 
 **Tell Heliox what you want done on your computer. It shows the plan, has it checked before it acts, and can put
 things back afterwards.**
 
-You can type to it or talk to it, and it answers out loud. With the live companion turned on, it speaks up the second
-before you send a mistake.
+Heliox OS is a free, MIT-licensed desktop app for Windows, macOS and Linux. You can type to it or talk to it, and it
+answers out loud. You choose which apps it may read by itself. With the live companion turned on, it speaks up the
+second before you send a mistake.
+
+<p align="center">
+  <img src="./docs/assets/heliox-approval-card-dark.png" alt="Heliox OS approval card in dark mode: three reviewers answer Flagged, Stopped and Clear above two steps, each saying what it will do and how much it touches, with Deny and Approve buttons" width="900">
+</p>
 
 ## What you can check in a minute
 
@@ -28,6 +33,9 @@ before you send a mistake.
 - **A signed receipt for every task that ran actions**, which anyone can check with one command from the daemon
   package (`pip install pilot-daemon`): `python -m pilot.workflows.task_receipts verify receipt.json`.
   ([Signed task receipts](docs/SECURITY_DESIGN.md))
+- **You choose which apps Heliox may read by itself**, and a new install reads none before you choose. Every change is
+  recorded and shown in Settings > Your data.
+  ([What it reads](docs/SECURITY_DESIGN.md#-heliox-live-always-on-companion-opt-in))
 - **Your own model, and speech on your computer.** Use your own key (OpenAI, Gemini, Claude, OpenRouter or Meta), an
   existing Codex or Claude subscription, or a local model through Ollama or the built-in llama.cpp runner. Speech
   recognition and Heliox's voices run on your computer. ([Model providers](docs/EXTENDING.md#model-provider))
@@ -54,12 +62,11 @@ a local model. What each step does, and which check proves it on which system, i
 [docs/FIRST_RUN.md](docs/FIRST_RUN.md). To check a download against the release's checksums, see
 [docs/RELEASE_SIGNING.md](docs/RELEASE_SIGNING.md).
 
+To send tasks from an MCP client, start Heliox and have the client run `uvx pilot-daemon mcp`. Every action still waits
+for your approval in the window ([docs/MCP.md](docs/MCP.md)).
+
 **Make Heliox yours:** [Extending Heliox](docs/EXTENDING.md) (catch packs, skills, plugins, MCP servers, faces) ·
 [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Governance](GOVERNANCE.md)
-
-<p align="center">
-  <img src="./docs/assets/heliox-approval-card-dark.png" alt="Heliox OS approval card in dark mode: three reviewers answer Flagged, Stopped and Clear above two steps, each saying what it will do and how much it touches, with Deny and Approve buttons" width="900">
-</p>
 
 ## What Heliox is
 
@@ -70,8 +77,6 @@ a local model. What each step does, and which check proves it on which system, i
   <a href="https://www.helioxos.dev/#comparisons"><strong>Compare</strong></a> •
   <a href="docs/SPONSORING.md"><strong>Sponsor</strong></a>
 </p>
-
-Heliox controls your computer with natural language, voice, and opt-in gestures: it plans supported work, applies permission gates, executes it locally, and verifies the result.
 
 Heliox OS is an MIT-licensed, local-first desktop agent for Windows, macOS, and Linux. It translates typed or spoken requests into validated plans, routes actions to specialist providers, asks before risky or irreversible work, and reports completion only through the guarded execution path.
 
@@ -84,9 +89,9 @@ User intent → Planner → Permission and risk gates → Specialist → Executo
                     ↘ durable task state, memory, audit, cancellation and recovery ↗
 ```
 
-Published release: **v0.17.0** · Windows is the primary hardware-development platform.
+Published release: **v0.18.0** · Windows is the primary hardware-development platform.
 
-v0.17.0 adds spoken conversation in real time (Heliox stops when you start speaking), the live companion that points out a slip at your next pause, approval cards that say in one sentence what each step will do with the three reviewers' answers in one strip, a click in the window as the only approval for anything a spoken request asks, independent checks after 85 of the 106 actions that change something, an undo that names what it could not put back, background jobs and triggers limited to what the person who made them could do, a dark window, a "Speak aloud" switch and a first run that shows each download's size before it starts ([release notes](docs/releases/v0.17.0.md)). It builds on v0.16.0's built-in commands answered in code, v0.15.0's per-task undo, signed task receipts and activity timeline, and v0.14.0's MCP tools and fail-closed approvals. Provider subscriptions, integrations, peers, hardware inputs, and host actions remain subject to their documented availability and safety boundaries.
+v0.18.0 adds a choice of which apps Heliox may read by itself ("Every app except these", "Only these apps" or "None for now", with nothing read on a new install before you choose), one question when a request fits two to four files, folders or triggers equally well, what each task has cost in model calls with a limit you can set, dropped documents that say why they cannot be read, speech recognition in a process of its own so a crash in it does not end Heliox, speech output through WASAPI on Windows, fewer looks at the screen while nothing happens, one form for system schedules on Windows, macOS and Linux, and approval cards that name a step that cannot be done ([release notes](docs/releases/v0.18.0.md)). It builds on v0.17.0's spoken conversation in real time, live companion, plain approval cards and checks after actions, v0.16.0's built-in commands answered in code, v0.15.0's per-task undo, signed task receipts and activity timeline, and v0.14.0's MCP tools and fail-closed approvals. Provider subscriptions, integrations, peers, hardware inputs, and host actions remain subject to their documented availability and safety boundaries.
 
 ## Why Heliox
 
@@ -147,6 +152,13 @@ These pages describe the actual workflow, safety boundary, hardware requirements
 | [Plugin marketplace](https://www.helioxos.dev/plugin-marketplace.html)                           | Moderation, integrity verification, permissions, and constrained execution          |
 | [Heliox OS neural intent research](https://www.helioxos.dev/neural-research.html)                | BrainFlow synthetic and recorded EEG evidence; no validated live brain-control claim |
 | [Existing AI subscription models](https://www.helioxos.dev/subscription-models.html)            | Official CLI login, model selection, quota evidence, and credential boundaries       |
+| [Download and first run](https://www.helioxos.dev/download.html)                                 | Files per system, unsigned-installer warnings, checksums and download sizes         |
+| [Local AI assistant](https://www.helioxos.dev/local-ai-assistant.html)                           | What stays on the computer with a local model, and what does not                    |
+| [Approval and undo](https://www.helioxos.dev/ai-agent-approval-and-undo.html)                    | How to make an agent ask first, and what can be undone                              |
+| [Live companion](https://www.helioxos.dev/live-companion.html)                                   | What it notices, what it reads and what it skips                                    |
+| [Choosing which apps Heliox may read](https://www.helioxos.dev/choose-which-apps-ai-can-read.html) | The three answers, what is never read, and where a window's name and title go       |
+| [Local MCP server](https://www.helioxos.dev/mcp-server-control-computer.html)                    | What an MCP client can ask Heliox to do, its setup, and approval in the window      |
+| [Questions and answers](https://www.helioxos.dev/faq.html)                                       | Cost, safety, offline use, models, updating and troubleshooting                     |
 
 ## Honest comparisons
 
@@ -157,6 +169,9 @@ The comparison pages are dated, source-linked, and explain when another product 
 | [Heliox vs Copilot on Windows](https://www.helioxos.dev/heliox-vs-windows-copilot.html)              | Microsoft-integrated assistance versus inspectable cross-platform execution |
 | [Heliox vs Open Interpreter](https://www.helioxos.dev/heliox-vs-open-interpreter.html)               | Multimodal desktop companion versus coding-agent harness                    |
 | [Heliox vs scripts, macros, and RPA](https://www.helioxos.dev/heliox-vs-traditional-automation.html) | Adaptive interaction versus deterministic repeatability                     |
+| [Open-source computer use agents compared](https://www.helioxos.dev/open-source-computer-use-agents.html) | OpenClaw, Agent S, Cua, OpenAdapt, UI-TARS Desktop and Heliox OS by system, approvals and undo |
+| [Heliox vs OpenClaw](https://www.helioxos.dev/heliox-vs-openclaw.html)                               | A desktop app with step-by-step approval versus an assistant in your chat apps |
+| [Claude Cowork alternative](https://www.helioxos.dev/claude-cowork-alternative.html)                 | Systems, plans, models, approvals and undo                                  |
 
 No comparison declares a universal winner. See the [transparent cost page](https://www.helioxos.dev/cost.html) for software, provider, model-download, and hardware costs.
 
@@ -171,6 +186,7 @@ No comparison declares a universal winner. See the [transparent cost page](https
 | Continuous voice       | Faster-Whisper/OpenAI Whisper recognition, adaptive-noise VAD with pre-roll, wake-word and follow-up listening, coordinated TTS, barge-in, self-speech suppression, and a non-executing microphone test |
 | Interactive companion  | Can warn, revise, stop, accept spoken or typed corrections, answer explicit questions without cancelling a running task, and offer grounded next steps after verified results |
 | Local chat sessions    | Separate transcripts and task context with bounded cross-session preference and evidence memory                                                            |
+| Dropped documents      | Drop a file on the window and its text goes with your next message. Heliox reads Word documents (.docx), PDFs and plain text files, up to 50 MB a file and 500,000 bytes of text in each, as many as fit in one message. A file it cannot read is named above the message field with the reason: a type it does not read, too large, protected with a password, damaged, without text, too slow to read (a PDF gets 30 seconds), could not be opened, or no room left in the message |
 | Gesture and gaze       | 30+ gesture mappings, MediaPipe Tasks 3D landmarks, coarse gaze fusion, calibration, temporal rejection, and opt-in cursor control                         |
 | Background workflows   | Durable jobs with pause, resume, cancellation, restart recovery, and guarded autonomous execution                                                          |
 | Hybrid risk model      | Deterministic policy plus structured transitions, learned risk, executor-callback history, verified outcome adaptation, and optional shadow UI-JEPA; learned output can only add caution |
@@ -250,7 +266,7 @@ Core guarantees:
 - OS credential stores for API keys; credentials are never written to `.env` or included in plans.
 - Air Handoff is off by default; a paired phone can receive only content explicitly held and dropped to it, never daemon RPC or desktop-control authority. Phone requests are a separate opt-in: they wait for Run on the computer, and only a fixed list of status checks may start without you.
 - Every task that ran actions leaves a signed, hash-chained receipt; the activity timeline is off by default and never stores pixels or screen text.
-- Heliox reads no app by itself until you choose which apps it may read: every app except your list, only the apps on your list, or none for now. The first-run screen asks, with nothing preselected, and **Settings > Live companion** changes it. The choice is checked on every read and holds for Live, screen awareness, the activity timeline, clipboard history, supervision, app reminders, focus heads-ups and what the model is told about the app in front. Once it allows a look, the name and title of the window in front go with your request to the model you chose: they go to the provider with a cloud model, and stay on this computer with a local one unless a cloud provider you also set answers in its place. With none chosen Heliox still does what you ask, and "close this window" and "what app am I in?" still work, because it looks when you ask, once, for that request alone. An install from before v0.18.0 keeps every app except your list, and the record says so. An app Heliox cannot name is not read. Reading the screen covers only the window in front on Windows and macOS, never the windows beside it. Linux cannot picture one window by itself: on X11, with "Every app except these", Heliox reads the screen only while every window on it is one it may read; with "Only these apps", and on Wayland, the screen is not read. Password fields, password managers and what is in Heliox's own window are never read. Each change is written to `live_consent.jsonl` in the data folder, shown in **Settings > Your data**, and can be exported or cleared there. A step you ask for in an app is not governed by this choice.
+- Heliox reads no app by itself until you choose which apps it may read: every app except your list, only the apps on your list, or none for now. The first-run screen asks, with nothing preselected, and **Settings > Live companion** changes it. The choice is checked on every read and holds for Live, screen awareness, the activity timeline, clipboard history, supervision, app reminders, focus heads-ups and what the model is told about the app in front. Once it allows a look, the name and title of the window in front go with your request to the model you chose: they go to the provider with a cloud model, and stay on this computer with a local one unless a cloud provider you also set answers in its place. With the live companion on, the end of the text field you are typing in (at most 400 characters) goes with what you ask Heliox to a model on this computer, and to any other model only if you set `share_screen_text = "on"` under `[conversation]` in config.toml; `"off"` sends it to neither. With none chosen Heliox still does what you ask, and "close this window" and "what app am I in?" still work, because it looks when you ask, once, for that request alone. An install from before v0.18.0 keeps every app except your list, and the record says so. An app Heliox cannot name is not read. Reading the screen covers only the window in front on Windows and macOS, never the windows beside it. Linux cannot picture one window by itself: on X11, with "Every app except these", Heliox reads the screen only while every window on it is one it may read; with "Only these apps", and on Wayland, the screen is not read. Password fields, password managers and what is in Heliox's own window are never read. Each change is written to `live_consent.jsonl` in the data folder, shown in **Settings > Your data**, and can be exported or cleared there. A step you ask for in an app is not governed by this choice.
 - Gesture cursor control is off by default and exits on an open palm, stop control, or disabled setting.
 - Assistance co-adaptation is off by default and stores nothing without a per-purpose consent record. Its data is encrypted with a per-participant key in the OS keyring, and revoking, expiry or erasing deletes the data and the key. It never commits an ambiguous selection by guessing.
 

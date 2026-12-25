@@ -20,17 +20,17 @@ git clone --depth 1 https://github.com/hogeheer499-commits/strix-halo-guide &&
 python3 scripts/qwen4_wizard.py --folder ~/qwen4-setup
 ```
 
+**Rather do it together?** [Live Setup](https://strixhaloguide.com/services/?from=readme#live-setup) is one remote session on your own PC: you start the connection, we do the setup, and you see every command before it runs. It ends with your goal working, or with the exact blocker and the next steps in writing. Up to 90 minutes, at a fixed price, for 128 GB with Ubuntu 24.04.
+
 Open the address printed in the terminal. The helper checks your PC and guides you through downloading and starting Qwen4.
 
 **Already use Ollama?** [Use the 3-line recipe](QWEN4_STRIX_HALO.md#recommended-strix-halo-recipes). It reached **92.2 tok/s** on our code test, versus 70.8 tok/s with the default settings.
 
 **Want to keep the GPU free?** [Qwen4 also runs on the NPU](QWEN4_STRIX_HALO.md#qwen4-on-the-npu-december-10): 73.7 tok/s in a four-turn chat with MTP and 160.0 tok/s on a Python code edit on our Beelink, with the Radeon idle. We used IOMMU, updated the NPU firmware, built the runtime at commit `c7a6d9b` and kept the maker's 16-thread settings for speed (December 10).
 
-**Other RAM size or Windows?** [Pick your PC, get your command](https://strixhaloguide.com/qwen4-strix-halo/#config-builder).
+**Other RAM size or Windows?** [Pick your PC, get your command](https://strixhaloguide.com/qwen4-strix-halo/?from=readme#config-builder).
 
-**All tested settings and charts:** [Qwen4 on Strix Halo](https://strixhaloguide.com/qwen4-strix-halo/) · [technical guide](QWEN4_STRIX_HALO.md)
-
-**Stuck, or want it set up for your team?** [Setup Rescue](SERVICES.md#setup-rescue) · [Proof of concept](SERVICES.md#custom-local-ai-proof-of-concept)
+**All tested settings and charts:** [Qwen4 on Strix Halo](https://strixhaloguide.com/qwen4-strix-halo/?from=readme) · [technical guide](QWEN4_STRIX_HALO.md)
 
 <sub>Measured on one 128 GB Beelink GTR9 Pro, December 6, 2026. [Evidence](data/raw/2026-12-06/qwen4-knoppenkaart/)</sub>
 
@@ -55,7 +55,7 @@ Open the address printed in the terminal. The helper checks your PC and guides y
 >
 > <sub>Exact settings: `draft_num_predict 2` instead of `4` · `-b 2048 -ub 2048` with `f16` KV cache · `Q8_0` + thinking + `MTP 2`. Separate community results from Ciru.ai (Strix Halo) and Box Wrench (2× Radeon AI PRO R9700) are credited in the guide.</sub>
 
-**Buying?** [Compare Strix Halo systems](docs/best-strix-halo-mini-pc.md) · **Own one?** [Quick Start](#quick-start-6-steps) · **For your team?** [Custom local AI proof of concept](SERVICES.md#custom-local-ai-proof-of-concept)
+**Buying?** [Compare Strix Halo systems](docs/best-strix-halo-mini-pc.md) · **Own one?** [Quick Start](#quick-start-6-steps) · **For your team?** [Team Setup](https://strixhaloguide.com/services/?from=readme#team): we set up one PC in your office as a private chat for up to five people
 
 This guide gives you one setup script and measurements from one 128GB Beelink GTR9 Pro. Community results are kept separate: [evidence from 13 systems and sources](SYSTEM_EVIDENCE_MATRIX.md).
 
@@ -139,7 +139,7 @@ It should show `100% GPU`. An empty list means the model has already unloaded: r
 
 **Working?** Choose a [model for your RAM and task](docs/models.md#what-can-i-run-with-my-ram) or add [browser chat](LOCAL_CHAT_START.md#2-optional-browser-ui-linux-docker-engine).
 
-**Stuck?** Stop at the first error and use [If a step fails](LOCAL_CHAT_START.md#if-a-step-fails). [Get local AI running, step by step](LOCAL_CHAT_START.md) shows what every step should print. Still stuck after that? [Setup Rescue](https://strixhaloguide.com/services/#setup-rescue) offers one remote session on your own machine for a fixed price.
+**Stuck?** Stop at the first error and use [If a step fails](LOCAL_CHAT_START.md#if-a-step-fails). [Get local AI running, step by step](LOCAL_CHAT_START.md) shows what every step should print. Still stuck after that? In a paid [Live Setup](https://strixhaloguide.com/services/?from=fixes#live-setup) session we start at the step that failed and debug it with you, on your own PC.
 
 New measurements are published as releases. To be notified, choose **Watch → Custom → Releases** at the top of this page.
 
@@ -157,7 +157,7 @@ Existing installations, version pinning, the `curl | bash` route and how to undo
 | Fix something that is not working | [Troubleshooting](#troubleshooting) |
 | Decide what to buy | [Choose a system for your task](docs/best-strix-halo-mini-pc.md) and [Buyer Use Cases](BUYER_USE_CASES.md) |
 
-Also: [website](https://strixhaloguide.com/) · [Qwen3.8](QWEN38_STRIX_HALO.md) · [reproduce a result](REPRODUCIBILITY.md).
+Also: [website](https://strixhaloguide.com/?from=readme) · [Qwen3.8](QWEN38_STRIX_HALO.md) · [reproduce a result](REPRODUCIBILITY.md).
 
 ## Community-Tested Rules Of Thumb
 
@@ -335,7 +335,7 @@ All first-party numbers come from one Beelink GTR9 Pro with 128GB; community row
 
 **Maintenance update: November 8, 2026.** Model choices by RAM and task, corrected setup evidence, selected release and issue states, 192GB order phases and service details: [MAINTENANCE_REVIEW_2026-11-08.md](MAINTENANCE_REVIEW_2026-11-08.md). The [November 9 broad evidence review](ACTIVE_EVIDENCE_REVIEW_2026-11-09.md) follows this scoped update; historical measurements keep their original dates.
 
-**December 21, 2026.** [Fail-Safe’s Qwen4 comparisons](QWEN4_CROSS_CHECKS.md) cover time to first text, long prompts and generation speed. The [evidence review](ACTIVE_EVIDENCE_REVIEW_2026-12-21.md) lists the sources checked and the limits of each result.
+**December 21, 2026.** [Fail-Safe’s Qwen4 comparisons](QWEN4_CROSS_CHECKS.md) cover time to first text, long prompts and generation speed. Since December 24 they also compare [one user against eight requests at once](QWEN4_CROSS_CHECKS.md#one-user-or-eight-at-once) and list [four reasons to reject a faster update](QWEN4_CROSS_CHECKS.md#four-reasons-to-reject-a-faster-update). The [evidence review](ACTIVE_EVIDENCE_REVIEW_2026-12-21.md) lists the sources checked and the limits of each result.
 
 **November 29, 2026.** The
 [previous review](ACTIVE_EVIDENCE_REVIEW_2026-11-29.md) describes the earlier
@@ -801,13 +801,4 @@ a global HSA architecture override.
 | Qwen3.6 35B-A3B | UD-Q4_K_M | 1186 | 52.7 | Vulkan b9010: 1109 pp, 63.1 tg |
 | Qwen3-Coder 30B-A3B | UD-Q4_K_XL | 1285 | 73.7 | Vulkan b9010: 1346 pp, 97.2 tg |
 
-> This HIP run required `LD_LIBRARY_PATH=/usr/local/lib/ollama/rocm` plus the HSA override and emitted a missing `TensileLibrary_lazy_gfx1151.dat` warning. Treat it as a ROCm HIP baseline, not a tuned rocBLASLt/rocWMMA result. Vulkan RADV remains the recommended short-context generation backend.
-
-**Build version matters enormously:**
-
-| What we tested | pp512 | tg128 | Lesson |
-|----------------|-------|-------|--------|
-| Ollama Vulkan RADV (b8298) | ~457 (via API) | 47.4 | Ollama adds overhead |
-| llama-bench RADV (b8298) | 868 | 52.06 | Eliminating Ollama helps |
-| llama-bench RADV **(b8460)** | **1080** | **64.85** | **Updating llama.cpp = +25%** |
-| ROCm HIP (b8301, HSA fix) | 1059 | 47.87 |
+> This HIP run required `LD_LIBRARY_PATH=/usr/local/lib/ollama/rocm` plus the HSA override and emitted a missi

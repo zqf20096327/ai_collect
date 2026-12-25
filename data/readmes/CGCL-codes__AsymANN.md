@@ -401,4 +401,4 @@ AsymANN builds upon [OdinANN](https://github.com/MachineLearningSystem/26FAST-Pi
 
 ## 📄 License
 
-AsymANN is released under the [MIT License](LICENSE). Third-party components retain their own licenses. See [NOTICE.txt](NOTICE.txt) for details.
+AsymANN is released under the [MIT License](LICENSE).

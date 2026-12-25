@@ -8,8 +8,6 @@
 
 **[🇺🇸 English](README.en.md)** | **🇨🇳 中文**
 
-**如果您觉得不错，欢迎给项目一个 Star ^_^**
-
 ![Admin 管理面板](docs/assets/admin-panel.png)
 
 > **✅ 支持模型**：Claude Sonnet 5.6 · Claude Sonnet 5.5 · Claude Sonnet 5 · Claude Sonnet 4.5 · Claude Sonnet 4.6 · Claude Opus 5.6 · Claude Opus 5.5 · Claude Opus 5 · Claude Opus 4.5 · Claude Opus 4.6 · Claude Opus 4.7 · Claude Opus 4.8 · Claude Haiku 5.5 · Claude Haiku 4.5 · Claude Fable 5.2 · Claude Fable 5.1 · DeepSeek 3.2 · GLM-5 · MiniMax M2.1 · MiniMax M2.5 · Qwen3-Coder-Next · Kimi K3 · Grok 4.7 · Amazon Ergo · GPT-5.6 Sol · GPT-5.6 Terra · GPT-5.6 Luna · GPT 6.2 Astra · GPT 6 Luna
@@ -1091,7 +1089,7 @@ Authorization: Bearer your-api-key
 - 调整账号优先级
 - 查看各账号余额
 - 重置账号失败状态
-- 「设置 → 系统提示词 → 管理提示词」：保存多套预设，为每把 API Key 选择一套，或选「默认」保留客户端原文。Claude Code 和 Codex 的终端及可识别的官方编辑器共用选择，其他客户端不变。自定义预设完全替换客户端系统指令，下一次请求生效。**请勿填写密钥等秘密，远程计数服务和完整请求转储可能包含预设正文。** 详见[使用指南](docs/使用指南.md#系统提示词预设)。
+- 「设置 → 自定义系统提示词 → 管理自定义系统提示词」：保存多套预设，为每把 API Key 选择一套，或选「默认」保留客户端原文。Claude Code 和 Codex 的终端及可识别的官方编辑器共用选择，其他客户端不变。自定义预设完全替换客户端系统指令，下一次请求生效。**请勿填写密钥等秘密，远程计数服务和完整请求转储可能包含预设正文。** 详见[使用指南](docs/使用指南.md#系统提示词预设)。
 - 「使用文档」页面：客户端配置生成（Claude Code / Codex CLI / OpenAI SDK / CC Switch 一键导入）、接口参考与排障指南（选中 API Key 后自动填充示例）
 
 **Admin API**（需要 `x-api-key` 或 `Authorization: Bearer` 认证）：

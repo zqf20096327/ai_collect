@@ -17,12 +17,13 @@ Maker benchmark (7 print tasks, reference scripts, <a href="https://github.com/A
 the 7 scripts total <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">505 tokens</a> against <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">7,158</a> for Blender 5.2 bpy (exact <code>o200k_base</code> counts; <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">6,186</a> of them are the 78-line helper module each bpy script carries for rounded prisms, booleans, text and colours), and the name-tag task alone is <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">110 vs 1,143</a>;
 a median task takes <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">10 ms</a> including process start (Blender <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">966 ms</a>); CLI binary <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">4.6 MB</a> (Blender install <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">950 MB</a>).
 The 12 canonical upstream tasks (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/canonical_three_way.py">bench/canonical_three_way.py</a>) pass <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-15.md">12/12</a> in CodeSculpt, Sculta 0.4.6 and Blender against the reference meshes, at a median <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-15.md">7 ms</a> per task (Blender <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-15.md">868 ms</a>).
+Rendering (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/render_bench.py">bench/render_bench.py</a>, codesculpt 0.8.0, same resolution, samples and denoising as Blender 5.2 Cycles on the CPU): studio, HDRI and textured stills take about half Cycles' time (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/render_2026-12-25.md">2.3×, 1.8×, 2.2×</a>), Cycles is a little faster on a three-light scene (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/render_2026-12-25.md">0.9×</a>), and preview images and turntable GIFs take <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/render_2026-12-25.md">25 ms and 0.12 s</a> against 1.1 s and 6.2 s for Blender's GPU Workbench; the machine was busy, so rows vary by up to ±60%.
 A 100-hole plate cuts <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/csg_vs_sculta_2026-12-15.md">13× faster</a> than in Sculta 0.4.6.
 The six parts are <a href="https://github.com/AmChuri/codesculpt/tree/main/assets/brand/renders/">scripts</a> rendered with <code>--out x.studio.png</code> (<code>--bg dark</code> on the dark banner); badges come from <code>eval --print</code> and <code>codesculpt slice --slicer orca</code> (<a href="https://github.com/AmChuri/codesculpt/blob/main/assets/brand/renders/checks.json">checks.json</a>).
 Rebuild: <code>python3 assets/brand/build.py</code> (with <code>tiktoken</code>).</sub></p>
 
-<p align="center"><img src="https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/demo.gif" width="800" alt="Demo, about 14 seconds, looping: an agent asks for a knurled knob for a 6 mm D-shaft, a two-colour key tag that says ADA, and a box with a slip-fit lid. For each, a short CodeSculpt-Pipe script is typed, the path-traced studio render of that script turns, and the real codesculpt --terse output appears: OK with the run time, one line per part, and PRINT a1/pla: ok; the key tag also lists its two Bambu filament slots. It ends on the CodeSculpt logo, the pitch (code-first 3D modelling for LLM agents and makers: model, view, render and print), the install lines and the links."></p>
-<p align="center"><sub>Real scripts, real <code>codesculpt</code> 0.7.0 output and studio renders (<a href="https://github.com/AmChuri/codesculpt/blob/main/assets/brand/make_demo.py">make_demo.py</a>). Try it in your browser: <a href="https://amchuri.github.io/codesculpt/playground.html">live playground</a>.</sub></p>
+<p align="center"><img src="https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/demo.gif" width="800" alt="Demo, about 18 seconds, looping: you ask your AI agent for a two-colour key tag that says ADA, ready to print on an A1. The agent calls the CodeSculpt MCP server's eval tool with a 7-line script, a print check for the A1 and a .bambu.3mf output; the real tool result lists both parts, PRINT a1/pla: ok and the exported tag.bambu.3mf, while the path-traced render of the tag turns. Next a knurled knob for a 6 mm D-shaft is checked with codesculpt eval --print: PRINT a1/pla: ok. Then codesculpt slice runs OrcaSlicer on the tag's .bambu.3mf: 24m11s, 6.03 g of PLA on two filament slots, 5 colour changes, 21 layers, with the G-code toolpaths drawn layer by layer. It ends on the CodeSculpt logo, the pitch, the install and MCP setup lines and the links."></p>
+<p align="center"><sub>Real scripts, a real MCP session, real <code>codesculpt</code> 0.7.0 output, an OrcaSlicer slice and studio renders (<a href="https://github.com/AmChuri/codesculpt/blob/main/assets/brand/make_demo.py">make_demo.py</a>). Try it in your browser: <a href="https://amchuri.github.io/codesculpt/playground.html">live playground</a>.</sub></p>
 
 **Code-first 3D modelling for LLM agents and makers: model, view, render and print.**
 
@@ -61,8 +62,8 @@ adds the maker toolkit on top. See [NOTICE.md](NOTICE.md) and [CHANGELOG.md](CHA
   measured on real FDM prints, not guesses.
 - **Everything out in one call.** Several `--out` files at once: `.bambu.3mf`, `.stl`, `.3mf`,
   `.glb`, `.step` (`group()` paths become nested assemblies), a self-contained `.html` viewer and a
-  path-traced `.studio.png`. The same script gives the same bytes on every run, and a `.3mf` your
-  slicer saved is never overwritten.
+  path-traced `.studio.png`, plus `.usdz` / `.usda`, `.dae`, `.x3d`, `.amf`, `.ply` and `.off`. The
+  same script gives the same bytes on every run, and a `.3mf` your slicer saved is never overwritten.
 
 ## 30-second example
 
@@ -114,6 +115,10 @@ letters on two filaments,
 | Will it print? | `eval --print` (or `--print p1s/petg`): one `PRINT` line with overhangs, bridges, thin walls, bed fit, floating parts; `\| lay_flat()` puts a part on its best face |
 | Slice it | `codesculpt slice x.sculpt [--printer P1S] [--filament PETG]`: runs OrcaSlicer, Bambu Studio or PrusaSlicer headless and reports time, grams per colour, colour changes and flush |
 | Show it | `--out x.html` or `codesculpt view a.sculpt b.stl -o gallery.html` (offline WebGL viewer), `--out x.studio.png` (path-traced still) |
+| Convert files | `codesculpt convert scan.ply scan.3mf` or `codesculpt convert part.stl part.usdz --from in --to m`: reads `.glb`, `.gltf`, `.3mf`, `.obj`, `.stl`, `.ply`, `.off`, writes any export format, changes units |
+| Product shots | `camera("hero")`, `lights("product")` and `world("white")` (or `world(hdri="studio.hdr")`) set the shot in three lines; the `.glb` carries the camera and lights |
+| Photo textures | `mat("oak", map="oak.jpg")` or `maps="oak"` for a downloaded set (colour, roughness, normal, bump; JPEG or PNG), drawn in `.studio.png`, the preview and `.glb` |
+| Animation | one `animate()` line, then move parts with `t`: `\| rot(0, 0, 180 * t)`; `--render clip.gif` (or `.studio.gif`, `.y4m`), `--turntable` for a spin |
 | Variants | `a if cond else b`, comparisons, `and/or/not`, lists, `len`/`sum`, destructuring, so one script covers sizes and options |
 
 Under it is Sculta's kernel: strict manifold booleans with automatic fallbacks, semantic edge
@@ -137,6 +142,12 @@ re-renders them into [gallery.json](examples/gallery/gallery.json).
 CodeSculpt is two programs: `codesculpt` (the command line) and `codesculpt-mcp` (the server your
 coding agent talks to). Pick one way to get them.
 
+> **Official downloads only.** CodeSculpt comes only from this repository and its
+> [releases](https://github.com/AmChuri/codesculpt/releases), the npm package `codesculpt`, the
+> `AmChuri/codesculpt` Homebrew tap and <https://amchuri.github.io/codesculpt/>. There is no Windows
+> installer and no other website. Copies elsewhere can contain malware; see
+> [SECURITY.md](SECURITY.md#official-downloads) for how to check a download.
+
 ### 1. Install script (macOS, Linux) — recommended
 
 ```bash
@@ -146,7 +157,7 @@ curl -fsSL https://raw.githubusercontent.com/AmChuri/codesculpt/main/install.sh 
 It picks the right build for your machine (macOS Apple silicon or Intel, Linux x86_64 or aarch64),
 checks it against the SHA-256 published with the [release](https://github.com/AmChuri/codesculpt/releases/latest),
 puts both programs in `~/.local/bin` and tells you if that folder is not on your `PATH` yet.
-Options: `CODESCULPT_VERSION=v0.7.0` for a specific release, `CODESCULPT_INSTALL_DIR=/somewhere/bin` for
+Options: `CODESCULPT_VERSION=v0.8.0` for a specific release, `CODESCULPT_INSTALL_DIR=/somewhere/bin` for
 another folder. Run the same command again to update.
 
 ### 2. Download a release by hand
@@ -222,7 +233,8 @@ Other MCP clients (Claude Desktop, Cursor, Windsurf, Codex) take the same comman
 { "mcpServers": { "codesculpt": { "command": "/full/path/to/codesculpt-mcp", "args": ["--root", "/full/path/to/3d", "--terse"] } } }
 ```
 
-No native install? Use `"command": "npx", "args": ["-y", "-p", "codesculpt", "codesculpt-mcp"]`.
+No native install? Use `"command": "npx", "args": ["-y", "-p", "codesculpt", "codesculpt-mcp", "--root", "/full/path/to/3d"]`.
+`codesculpt doctor` checks the setup (the root folder, Blender, slicers, Node.js) without running anything.
 For Claude Code, also install the skill so it knows the language:
 `mkdir -p ~/.claude/skills/codesculpt && curl -fsSL https://raw.githubusercontent.com/AmChuri/codesculpt/main/SKILL.md -o ~/.claude/skills/codesculpt/SKILL.md`.
 Skill installers that look in a repository's `skills/` folder (`npx skills add`, `mise skills add`) find it in
@@ -266,22 +278,26 @@ Available engines include CodeSculpt for geometry and CAD export, [Hullyeah](htt
 
 ### MCP Server Setup (`codesculpt-mcp` / `npx -p codesculpt codesculpt-mcp`)
 
-Add CodeSculpt's MCP server (4 tools: `eval`, `inspect`, `tx`, `export` — **~1,280 `o200k` tokens** total, most of it the language spec in `eval`'s description, with fused `eval(out=[])`, batched `export(paths=[])`, named `view`, `inspect(part/lint)`, delta-first `observe()`, staleness `sync:`, and opt-in `--log` JSONL session journaling across native & WASM) to any MCP client:
+Add CodeSculpt's MCP server (4 tools: `eval`, `inspect`, `tx`, `export` — **~1,480 `o200k` tokens** total, most of it the language spec in `eval`'s description, with fused `eval(out=[])`, batched `export(paths=[])`, named `view`, `inspect(part/lint)`, delta-first `observe()`, staleness `sync:`, and opt-in `--log` JSONL session journaling across native & WASM) to any MCP client:
 
 ```json
 {
   "mcpServers": {
     "codesculpt": {
       "command": "npx",
-      "args": ["-y", "-p", "codesculpt", "codesculpt-mcp"]
+      "args": ["-y", "-p", "codesculpt", "codesculpt-mcp", "--root", "/full/path/to/3d"]
     }
   }
 }
 ```
 
+`--root` (repeatable, or `CODESCULPT_MCP_ROOT`) is the only folder the server may read and write; leave it out only if you trust everything the agent reads. Clients that support MCP prompts and resources also get three workflow prompts (`print-part`, `fit-parts`, `review-model`) and the spec topics as `codesculpt://spec/...` resources, at no cost to the tool list.
+
+**Hosted, nothing to install:** `codesculpt-mcp --http` serves the same tools over MCP Streamable HTTP from one URL, for claude.ai and ChatGPT connectors, Cursor and Claude Code (`claude mcp add --transport http codesculpt https://<host>/mcp`). Each session keeps its own scene in memory, exports come back as download links, and a token, rate and time limits keep it cheap to run; [`Dockerfile.mcp`](Dockerfile.mcp) builds a small non-root image. See [How to run CodeSculpt as a remote MCP server](docs/how-to/remote-mcp.md).
+
 Or invoke directly from any shell-capable agent:
 ```bash
-codesculpt spec                                                # ~830-token language reference
+codesculpt spec                                                # ~970-token language reference
 codesculpt eval --strict --critique --out out.glb script.sculpt # transactional eval + 0-tok clean critique
 codesculpt inspect part.stl                                    # invariants + compiled CAD facts (planes, bores, wall thickness)
 codesculpt lint --json script.sculpt                            # Layer A geometric lint + contact graph

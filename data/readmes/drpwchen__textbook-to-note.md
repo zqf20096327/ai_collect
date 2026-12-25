@@ -2,13 +2,227 @@
 
 [![CI](https://github.com/drpwchen/textbook-to-note/actions/workflows/ci.yml/badge.svg)](https://github.com/drpwchen/textbook-to-note/actions/workflows/ci.yml)
 
-Turn your own PDF textbooks into an AI-searchable knowledge base and structured, fully-cited notes — figures included. A local-first pipeline that spends (almost) zero LLM tokens on the heavy lifting and reserves the frontier model for the one thing it's uniquely good at: synthesizing a note you can actually learn from.
+Turn your own PDF textbooks into an AI-searchable knowledge base and structured, fully-cited notes — figures included. A local-first pipeline that spends (almost) zero LLM tokens on the heavy lifting and reserves the frontier model for what needs judgment: comparing a sample of pages with their text, and synthesizing a note you can actually learn from.
 
-[繁體中文說明 → README.zh-TW.md](README.zh-TW.md)
+**[繁體中文說明，含沒寫過程式也能照做的步驟 → README.zh-TW.md](README.zh-TW.md#第一次用從零到第一份筆記)**
 
-**New here? → [5-minute quickstart](examples/quickstart.md)**: convert a bundled sample chapter and have Claude answer from it with page citations. Skills as a plugin: [Install as a Claude Code plugin](#install-as-a-claude-code-plugin).
+**Which of these are you?**
+
+| What you have | Your way in |
+|---|---|
+| A Windows or Mac computer and a paid Claude plan (Pro or higher) | **[From nothing to your first note](#first-time-from-nothing-to-your-first-note)**. No programming needed: paste and follow, about 30 minutes. |
+| Only a phone or tablet, a free Claude account, or a computer you may not install things on | You cannot finish the installation steps. Take the **no-install route** below this table; it needs a browser and a Google account. |
+| ChatGPT, Gemini or another subscription, but no paid Claude plan | The steps are written for Claude Code and have not been tried with another AI, so we cannot promise that they work. Start with the **no-install route**. |
+| You are at home in a terminal | [5-minute quickstart](examples/quickstart.md), or [install as a Claude Code plugin](#install-as-a-claude-code-plugin). |
+
+**No-install route (Gemini Notebook, formerly NotebookLM)**
+
+1. Open [notebook.google.com](https://notebook.google.com/) in a browser, sign in with a personal Google account (a school or hospital may have switched it off for theirs) and create a new notebook.
+2. Upload a PDF as a source. For a first try, use [this sample chapter](https://github.com/drpwchen/textbook-to-note/raw/main/examples/sample/OpenStax_Anatomy-and-Physiology-Ch1_1e_2013.pdf) (the link downloads it to your Downloads folder; on a phone, look in the Files app).
+3. When the book shows up in the list of sources (on a computer, on the left), paste all of this into the chat box and press Enter or the send button:
+
+   ```text
+   From the OpenStax chapter, write a note on homeostasis: first the main point in one sentence, then one part on negative feedback and one on positive feedback, with a source for every point. End with three questions to test me, without the answers.
+   ```
+
+4. Click a source number in the note to jump to the original text and check it. For your own book, change the book, the topic and the parts.
+
+How it differs from this tool: **no printed page numbers**, and nobody checks whether the text inside the PDF is what is printed. The whole book is uploaded to Google; do not use files with patient data. One file can have up to 200 MB or 500,000 words. We did this in a desktop browser with a paid Google account and the Chinese version of the text above, and had a note in about a minute; phones and free accounts are untested and may look or behave differently.
 
 > 🧋 Saved you some time? [Buy me a drink](https://drpwchen.com/en/support/).
+
+## First time: from nothing to your first note
+
+No programming needed. Once it is installed, one sentence to Claude ("make this book readable for you and put it into the library") converts a book and checks it. You practise on the bundled sample chapter (OpenStax *Anatomy and Physiology*, ch. 1, openly licensed) and get a note with page numbers and figures, then do the same with your own book. Allow about 30 minutes, most of it downloads.
+
+### Before you start
+
+| | |
+|---|---|
+| **Computer** | Windows 10/11 or a Mac (Apple silicon or Intel). Phones and tablets do not work. No graphics card needed. 1 GB of free disk. |
+| **Downloads** | Python, Claude Code, this tool (about 4 MB) and its packages (about 120 MB, 310 MB installed). |
+| **Cost** | The tool is free. Checking a book and writing notes use Claude Code, which needs a paid Claude plan (Pro or higher); a free account does not work; ChatGPT and other subscriptions are untested. Putting one book into the library is estimated to use about as much of the plan as US$1–2 at API list prices. |
+| **What leaves your computer** | Converting runs on your computer. Checking does not: every page image and all text that Claude opens is sent to Anthropic. It starts with about 20 pages and opens more when it finds bad ones. It asks before going over 60 page images of one book; there is no such limit for text. **A scan, or a book whose text has to be recognised again, may be sent in full**, as the text of the whole book or as every page. In three trial runs with a 33-page chapter, Claude looked at 23 pages of the normal PDF (and read bits of text from the others), at all 33 pages of the one with a broken text layer, and at 24 pages of the scan plus the text of all 33. What it reads for a note or a question is sent too. Only what Claude never opens stays on your computer. If you do not want that, do not use the sentence; run [the commands yourself](#fallback-the-commands-without-claude), which send nothing from your book. The tool also asks GitHub at most once a day whether a new version exists, with none of your data. |
+| **Do not put in** | Patient records, reports, or anything that identifies a patient. |
+| **Which books work** | Best: PDFs whose text you can select with the mouse. The text inside old scans is often wrong; Claude notices and redoes those pages. When every page is only a picture, it gives you a choice of ways. Password-protected PDFs do not work. |
+
+### 1. Install Python
+
+Go to [python.org/downloads](https://www.python.org/downloads/), press the download button, open the file and accept the defaults.
+
+### 2. Download this tool
+
+1. [Download the ZIP](https://github.com/drpwchen/textbook-to-note/archive/refs/heads/main.zip) and unpack it in your Downloads folder (Windows: right-click the ZIP → "Extract All"; Mac: double-click it), not in a folder that OneDrive or iCloud syncs.
+2. Open the unpacked folder until you see `README.md` and `requirements.txt` (Windows may show just `README` and `requirements`). This is the "tool folder" below.
+3. Open a terminal (a window for typing commands) in the tool folder:
+   - **Windows 11**: right-click an empty spot in the folder → "Open in Terminal". **Windows 10**: click the address bar of File Explorer, type `powershell`, press Enter.
+   - **Mac**: open the Terminal app, type `cd` and a space, drag the tool folder into the window, press Enter.
+
+Whenever you use the tool, start by opening a terminal in the tool folder.
+
+### 3. Install the packages (once, about 1–5 minutes depending on your connection)
+
+Paste one line at a time (`Ctrl+V` on Windows, `Cmd+V` on a Mac), press Enter and wait for it to finish. It has finished when the line you can type in, as at the start, is back at the bottom (it ends in `>` on Windows, `%` on a Mac). A lot of scrolling text is normal.
+
+**Windows**
+
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+**Mac**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+`Successfully installed` means it worked. Ignore `[notice] A new release of pip` after it.
+
+### 4. Install Claude Code and put a book into the library with one sentence (about 5–10 minutes)
+
+Install Claude Code once. Paste one line and wait for `Installation complete!` (nothing moves while it installs), then **close the terminal and open a new one in the tool folder**:
+
+- **Windows**: `irm https://claude.ai/install.ps1 | iex`
+- **Mac**: `curl -fsSL https://claude.ai/install.sh | bash`
+
+Type `claude` and press Enter. The first time, it opens the browser for you to log in; use the Claude account with the paid plan. Back in the terminal it asks whether you trust this folder; choose "Yes". Then paste this and press Enter, to practise on the bundled sample chapter:
+
+```text
+Make the PDF in examples/sample readable for you and put it into the library
+```
+
+Claude asks before it runs a command or writes a file; read it and choose "Yes". It then does all of this by itself:
+
+1. Converts the PDF to text.
+2. Compares about 20 pages with their images, more when it finds bad ones. Text can look normal and still not be what is printed; only the image shows it.
+3. Finds how far bad pages go, redoes them another way and looks again, until they are right. Pages that cannot be saved are emptied and say so, so that no garbage gets into the library.
+4. Puts the book into the library (`corpus` in the tool folder) and tells you how many pages it has, how many were looked at, which are in doubt, what was sent to Anthropic (page images and text), and how to ask the book a question.
+
+It is a sample, not every page: a few scattered bad pages can still be missed.
+
+### 5. Have Claude write the first note (about 5–10 minutes)
+
+In the same window, paste all of this and press Enter (it may still ask whether it may run a command; choose "Yes" again):
+
+```text
+The tool is already installed; do not reinstall it. Follow workflows/note-writing.md and write a note on homeostasis, without stopping to ask me.
+- Use only the textbook content in corpus/. Give every point its book, chapter and printed page number (convert with page_labels in _manifest.json); leave out anything the book does not say.
+- Include Figure 1.10 and Figure 1.11: extract them with figures/figure_remap.py extract, the PDF is in examples/sample/, use the Python inside .venv. Open each image and check it against its caption before you use it.
+- Save it as notes/homeostasis.md with the images in notes/images/, plus a copy I can open in a browser as notes/homeostasis.html.
+- Then check every point against the source text, and tell me where the files are and which points I should check in the PDF myself.
+```
+
+When it is done, double-click `homeostasis.html` in the `notes` folder (if two files are both shown as `homeostasis`, take the one with the browser icon).
+
+AI can still be wrong. Always check doses, thresholds and contraindications against the PDF; that is what the page numbers are for.
+
+### 6. Use your own books
+
+1. Create a folder named `books` in the tool folder and put your PDFs in it.
+2. Open a terminal in the tool folder, type `claude`, and say this with your file name:
+
+   ```text
+   Make books/[file name].pdf readable for you and put it into the library
+   ```
+
+   When every page is only a picture and no text recognition is installed, it stops and lets you choose: a copy whose text can be selected, recognition on your own computer (it says how long), or Claude reading the whole book (it says what that costs).
+3. Then ask it questions about the book, or paste this for a note, replacing what is in [brackets]:
+
+   ```text
+   The tool is already installed; do not reinstall it. Follow workflows/note-writing.md and write a note on [topic], without stopping to ask me.
+   - Use only corpus/[the book's folder]/. Give every point its book, chapter and page number; leave out anything the book does not say.
+   - Convert page numbers to the printed ones with page_labels in _manifest.json. If page_labels is empty, open the PDF with the pymupdf inside .venv and read the number printed on that page; if there is none, write "PDF page N". Do not guess.
+   - Choose the 1 to 3 figures that help most: extract them with figures/figure_remap.py extract, the PDF is in books/, use the Python inside .venv. Open each image and check it against its caption before you use it.
+   - Save it as notes/[name].md with the images in notes/images/, plus a copy I can open in a browser as notes/[name].html.
+   - Then check every point against the source text, and tell me where the files are and which points I should check in the PDF myself.
+   ```
+
+### Fallback: the commands, without Claude
+
+The conversion is the same as in step 4, but nobody has looked at the pages, so it ends with a line saying "Not checked against the pages". The book works all the same; to have it checked later, tell Claude "check this book".
+
+These commands send nothing from your book to anyone. As soon as you have Claude check the book, write a note from it or answer a question about it, what Claude reads is sent to Anthropic.
+
+#### The sample chapter (about 10 seconds)
+
+**Windows**
+
+```powershell
+.venv\Scripts\python converter/convert.py --batch-dir examples/sample --glossary-pairs
+.venv\Scripts\python converter/convert.py --resplit output --out corpus --pdf-root examples/sample --split-config examples/sample/_split_config.json
+```
+
+**Mac**
+
+```bash
+.venv/bin/python converter/convert.py --batch-dir examples/sample --glossary-pairs
+.venv/bin/python converter/convert.py --resplit output --out corpus --pdf-root examples/sample --split-config examples/sample/_split_config.json
+```
+
+The first command's output must contain `Converted: 1`, the second's `{'valid': 1}`. Words like `Failed`, `Errors` or `BLOCKED` followed by 0 mean nothing is wrong. A `corpus` folder appears, with one text file per section.
+
+#### Your own books
+
+Put the PDFs in `books` and run these two lines. For a book over 200 pages the tool first says about how long it will take. A book converted earlier shows `skipped`: nothing to redo, not an error.
+
+**Windows**
+
+```powershell
+.venv\Scripts\python converter/convert.py --batch-dir books --glossary-pairs
+.venv\Scripts\python converter/convert.py --resplit output --out corpus --pdf-root books
+```
+
+**Mac**
+
+```bash
+.venv/bin/python converter/convert.py --batch-dir books --glossary-pairs
+.venv/bin/python converter/convert.py --resplit output --out corpus --pdf-root books
+```
+
+### When you are stuck
+
+| You see | Do this |
+|---|---|
+| `py` or `python3` not found | Python is missing, or the terminal was open while you installed it. Open a new terminal; if that fails, repeat step 1. |
+| A Mac dialog about "command line developer tools" | Press Cancel, finish step 1, open a new terminal. |
+| `needs Python 3.10 or newer` | Your Python is too old. Do step 1, delete the `.venv` folder, repeat step 3. |
+| `CouldNotAutoLoadModule`, `No such file or directory`, or `requirements.txt` not found | The terminal is not in the tool folder. See step 2, point 3. |
+| `invalid` in the output | The chapters of this book were not split exactly, but all the text is there. Go on, and check the chapter names yourself. |
+| Claude reports citations as `UNVERIFIABLE` | The small tool that checks chapter references does not recognise the book's name. It does not mean they are wrong; check the page numbers against the PDF. |
+| `An Application Control policy has blocked this file` | See [this section](examples/quickstart.md#windows-an-application-control-policy-has-blocked-this-file). |
+| `claude` not found: Windows says `The term 'claude' is not recognized`, a Mac `command not found: claude` | Close all terminal windows and open a new one in the tool folder. If that fails, follow "`claude` not found" below the table. |
+| Anything else | Type `claude` in the tool folder, paste the whole message and ask it to fix the problem. |
+
+**`claude` not found**: usually it is installed, but the computer does not know where to look. The installer may only mention this and leave the setting to you. You do it once.
+
+Windows, one line at a time in the terminal:
+
+1. See whether it is there:
+
+   ```powershell
+   Test-Path "$env:USERPROFILE\.local\bin\claude.exe"
+   ```
+
+   `False` means that the installation did not work: repeat it as in step 4. With `True`, go on.
+2. Add its place to the list where the computer looks. Paste the two lines one after the other; the second can take half a minute. They print nothing when they work; you are done when the line you can type in is back:
+
+   ```powershell
+   $currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+   [Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
+   ```
+
+3. Close all terminal windows, open a new one in the tool folder and type `claude`.
+
+Mac, one line at a time in the Terminal app, then type `claude` (taken from the official page, not tried on a Mac by us):
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+If it still fails, see [Claude Code's troubleshooting](https://code.claude.com/docs/en/troubleshoot-install).
 
 ## Why I built this
 
@@ -56,7 +270,7 @@ This pipeline treats each of those as a distinct engineering problem with a deli
 
 ## Philosophy
 
-- **Local-first, token-frugal** — the expensive AI is reserved for synthesis, never mechanical page-by-page reading.
+- **Local-first, token-frugal** — the expensive AI is reserved for checking pages and for synthesis; extracting the text is left to programs on your computer wherever they can do it.
 - **Deterministic gates over AI vibes** — every figure crop and OCR page passes rule-based QC before an AI is allowed to judge it, and thresholds are *never* tuned just to make a failing case pass.
 - **Citations or it didn't happen** — every claim traces to book + chapter; AI-inferred additions are flagged.
 
@@ -66,7 +280,7 @@ This pipeline treats each of those as a distinct engineering problem with a deli
 
 PyMuPDF text extraction at ~130 ms/page. Two non-obvious pieces:
 
-- **Silent-failure detection** — a native text layer can *lie* (CID/Identity-H fonts, PUA codepoints). We score glyph-garble ratio, character density, and font risk to catch pages that "extracted fine" but didn't, and route only those to OCR.
+- **A text layer counts once somebody has looked** — a native text layer can *lie*: old OCR that misread the page, a font with a wrong character table, text shifted by one page, all made of perfectly normal characters. The program makes two cheap checks (next to no text on the first 5 pages; mostly unusual characters on sampled pages) to decide whether to start with OCR, and passing them proves nothing. So an AI agent then compares about 20 pages with their images: one random page from each twelfth of the book, plus the 8 least like the rest of it (`converter/page_check.py`). A book nobody looked at is named as not checked.
 - **Column-aware reading order** — line-level column clustering reconstructs true reading order on two-column layouts, with an exact-fallback path so single-column pages are byte-identical to the trivial extraction. (`T2N_COLUMN_SORT=0` to disable.)
 - **Off-centre gutters are measured, not assumed** (0.9.0) — the column sort used to split every page at its centre. On BMJ-style pages, whose gutter sits at 0.59 of the width, every left-column line straddled the centre and the output alternated between the columns line by line (1,005 of 1,348 adjacent body-line pairs in one paper). The converter now measures the real gutter from the column-width lines; when the centre split would misfile lines across it, the page gets plain extraction (its `T2N_COLUMN_SORT=0` text) instead. (`T2N_COLUMN_GUTTER_CHECK=0` restores the old output.)
 - **Chapter files start at their heading line** (0.9.0) — a bookmark used to cut at the top of its page, so the previous chapter's last sentence landed in the next chapter's file. A split now cuts at the line that carries the chapter title (a `Chapter 5` / `PART II` label right above it goes along); the text above stays in the previous file. On the author's 285-book corpus 142 books get text moved between adjacent files. (`T2N_SPLIT_AT_HEADING=0` restores the old output.)
@@ -82,7 +296,7 @@ PyMuPDF text extraction at ~130 ms/page. Two non-obvious pieces:
 - **Whole-book table-failure warning** — table loss is bimodal: a book either extracts tables fine or silently loses every one. If `pdfplumber` parses 0 pages while `fitz` opens the file, or a book yields 0 tables despite ≥10 table captions, the conversion report and the markdown itself get a loud warning instead of nothing at all. Detection only — extraction is unchanged. Fires on 22 of 34 zero-table books in our corpus and on none of the books that extract tables. **Partial loss is caught too**: a book that recovers some tables but fewer than `BOOK_PARTIAL_TABLE_RATIO` (0.20) per caption is warned about as well — measured over 171 converted books the median tables:captions ratio is 0.99 and 42 books sit below 0.20, including large references the zero-rule never flagged. (`T2N_BOOK_TABLE_CHECK=0` to disable.)
 - **Book-level table-reliability banner** — some books are just hostile to table extraction: when a large fraction of a book's tables trip a structural QC flag, the individual `⚠️` markers don't convey that the *whole book*'s tables are unreliable. The QC gate sees structure, not value-on-wrong-row misbinding, so a high flag rate is a proxy for "don't trust any table here without the PDF". The trigger is **content loss**, not any QC flag: measured across a 6-book pilot, any-flag rates cluster at 39-64% for every dense clinical book, so they separate nothing, while content-retention (text on the page that reached no cell) runs 40/27/17/12/2/0%. If ≥`BOOK_CONTENT_LOSS_RATE` (25%) of a book's tables (given ≥10 of them) lost content, a `> [!caution]` banner is hung at the top of the markdown telling the downstream LLM to verify every table against the source PDF, and `reliability_flagged` / `content_loss_rate` / `flag_rate` land in the per-book stats. Detection only.
 
-Scanned and font-broken books fall through an **OCR ladder** — Surya → PaddleOCR-VL → local vision model → frontier vision as the true last resort. The *detection* signals are per-page (character density, font-risk flags, domain-pattern miss); the *routing* decision, as shipped, is **per book**: if a PDF trips the check during a `--batch-dir` run, the whole file goes to OCR rather than a page at a time. Per-page routing is future work, so don't read the ladder as already mixing engines inside one book. A **reference OCR adapter ships** (`converter/surya_adapter.py`, targeting Surya 0.22.x) behind a documented interface, so a different engine can take that rung without touching the converter — see [`docs/surya-adapter.md`](docs/surya-adapter.md), which also carries the server memory caps you want set *before* your first run. See [`docs/ocr-ladder.md`](docs/ocr-ladder.md) for the ladder itself, including a **hardware-tier model-selection table** (no-GPU / Apple Silicon / NVIDIA 8GB / 16GB+) so you pick an engine and ollama model that actually fit your VRAM instead of OOMing mid-book.
+Scanned and font-broken books fall through an **OCR ladder** — Surya → PaddleOCR-VL → local vision model → frontier vision as the true last resort. The automatic routing of `--batch-dir` is **per book**: a PDF that trips one of the two cheap checks goes to OCR as a whole, and the tool never mixes engines inside a book on its own. When only some pages are bad, `page_check.py replace` changes those and leaves every other page byte for byte as it was. Computers without a graphics card can use RapidOCR (about 5 seconds a page). A **reference OCR adapter ships** (`converter/surya_adapter.py`, targeting Surya 0.22.x) behind a documented interface, so a different engine can take that rung without touching the converter — see [`docs/surya-adapter.md`](docs/surya-adapter.md), which also carries the server memory caps you want set *before* your first run. See [`docs/ocr-ladder.md`](docs/ocr-ladder.md) for the ladder itself, including a **hardware-tier model-selection table** (no-GPU / Apple Silicon / NVIDIA 8GB / 16GB+) so you pick an engine and ollama model that actually fit your VRAM instead of OOMing mid-book.
 
 ### 2 · Chunk — into semantically searchable units
 
@@ -90,7 +304,7 @@ A table of contents is too coarse (one topic spans many chapters); manual tags d
 
 ### 3 · Retrieve — find the right book among dozens
 
-Cross-book search runs on the same engine as its sibling project [**ask-your-library**](https://github.com/drpwchen/ask-your-library) — local LanceDB + `qwen3-embedding:0.6b` embeddings (its default for textbook corpora), nothing leaves your machine. On top of plain similarity we add **source weighting**: boost your most-trusted references (exam-designated texts, official society textbooks) and down-weight by edition age, so on any topic the AI reaches for the source *you* trust first.
+Cross-book search runs on the same engine as its sibling project [**ask-your-library**](https://github.com/drpwchen/ask-your-library) — local LanceDB + `qwen3-embedding:0.6b` embeddings (its default for textbook corpora). The search itself sends nothing; the passages Claude reads from the results are sent to Anthropic. On top of plain similarity we add **source weighting**: boost your most-trusted references (exam-designated texts, official society textbooks) and down-weight by edition age, so on any topic the AI reaches for the source *you* trust first.
 
 ### 4 · Write — a note-writing algorithm, not a prompt
 
@@ -142,7 +356,7 @@ Use the GitHub form above. A local-path marketplace (`/plugin marketplace add <f
 ## Repo layout
 
 ```
-converter/    PDF/EPUB → markdown (convert.py — silent-failure + column-sort + table-gate)
+converter/    PDF/EPUB → markdown (convert.py), looking at pages and repairing them (page_check.py)
 figures/      figure extraction + deterministic QC gate + junk pre-gate (figure_remap.py entrypoint)
 citations/    chapter-reference lint — proves every "Author Ch.N" points at a real chapter
 skills/       drop-in Claude Code skill definitions (textbook-to-md, figure-remap)
@@ -156,7 +370,7 @@ shared/       env-driven configuration (config.py)
 
 - Python 3.10+ in a virtual environment: `python3 -m venv .venv` (Windows: `py -m venv .venv`), activate it, then `pip install -r requirements.txt` (or `pip install -e .` for the `t2n-convert` / `t2n-post-convert` commands). Homebrew's Python and current Debian/Ubuntu refuse a system-wide `pip install` (PEP 668); the step-by-step version is in [`examples/quickstart.md`](examples/quickstart.md)
 - **CPU-only is a first-class path** for born-digital PDFs (the common case) — no GPU needed
-- Optional, for scanned books (OCR ladder) and semantic search: an NVIDIA GPU or Apple Silicon + [Surya OCR](https://github.com/VikParuchuri/surya), [ollama](https://ollama.com) with a small vision model and `qwen3-embedding:0.6b` for embeddings — all local, nothing leaves your machine. Figure extraction and its QC gate need none of this (pure computation since 0.7.1). See the hardware-tier table in [`docs/ocr-ladder.md`](docs/ocr-ladder.md).
+- Optional, for scanned books (OCR ladder) and semantic search: an NVIDIA GPU or Apple Silicon + [Surya OCR](https://github.com/VikParuchuri/surya), [ollama](https://ollama.com) with a small vision model and `qwen3-embedding:0.6b` for embeddings — all run locally and send nothing themselves. The images and text that Claude opens afterwards, to check a book or to answer from it, are sent to Anthropic. Figure extraction and its QC gate need none of this (pure computation since 0.7.1). See the hardware-tier table in [`docs/ocr-ladder.md`](docs/ocr-ladder.md).
 - Intel Macs install with the same commands; see [Intel Mac](examples/quickstart.md#intel-mac) (not yet tried on a real one). On Windows, if Smart App Control blocks Python (the one `uv` downloads is unsigned), install it from [python.org](https://www.python.org/downloads/windows/): [details](examples/quickstart.md#windows-an-application-control-policy-has-blocked-this-file)
 - CI runs the test suite on Windows, macOS and Linux with Python 3.10 and 3.12, and the quickstart from a fresh checkout on all three plus an Intel Mac runner; one Windows job runs it with a cp1252 console (no UTF-8 mode). Windows-specific gotchas are handled in code (cp950 subprocess decoding, atomic-ish path ops)
 
@@ -182,14 +396,15 @@ your agent unpacks the new version into a fresh folder and moves your `books/`, 
 
 ## Cost
 
-The converter is free and runs locally; it spends no LLM tokens. The only money is the note-writing step (stage 4), which runs inside whatever AI coding agent you already use (for example a Claude Code subscription) and is metered by that agent, not by this repo. OCR and semantic search use local models, so they cost electricity and disk, not API fees.
+The converter is free and runs locally; it spends no LLM tokens. What costs money is the work of the AI: checking a book when it goes into the library (estimated at about as much of the plan as US$1–2 at API list prices per book), writing notes (stage 4) and answering questions. That runs inside whatever AI coding agent you already use (for example a Claude Code subscription) and is metered by that agent, not by this repo. OCR and semantic search use local models, so they cost electricity and disk, not API fees.
 
 ## Limitations
 
 - Figure extraction (stage 5) is still experimental and does not handle every book; it refuses rather than guesses when its QC gate fails.
-- OCR routing is per book, not per page, so a mostly-clean book with a few scanned pages goes through OCR as a whole.
+- Checking a book is a sample of about 20 pages. The 8 odd pages caught a single page of number codes in 49 of 49 real books, but a page carrying its neighbour's text or light misreadings in only 3–4 of 49; and when a tenth of a book is wrong in such a way, the 12 random pages alone miss it in 9–28% of cases.
+- Automatic OCR routing is per book, not per page; single pages are repaired afterwards.
 - The QC gate sees table structure, not a value placed on the wrong row. High-risk tables are flagged for review (opt-in), not fixed automatically; verify dosages and thresholds against the PDF.
-- Converted text quality depends on the PDF. Scanned or font-broken books need the OCR ladder and a GPU or Apple Silicon to be practical.
+- Converted text quality depends on the PDF. Scanned or font-broken books need OCR: with a graphics card or Apple Silicon for tables and difficult scans, on the processor (RapidOCR) for plain text.
 - It ships no textbook content and no indexer; semantic search needs ask-your-library.
 - PyMuPDF, a required dependency, is AGPL-3.0 (see the license note below).
 

@@ -51,7 +51,7 @@ Skills are grouped by category. Each category is a folder under [`skills/`](skil
 <!-- catalog:start -->
 ### Product & UX Design
 
-Designing, critiquing and auditing app and web interfaces: mobile UX, interface states, conventions, dashboards, consoles, accessibility, sound and user research. · [`skills/product-design/`](skills/product-design/)
+Designing, critiquing and auditing app and web interfaces: mobile UX, interface states, conventions, dashboards, consoles, paywalls, accessibility, sound and user research. · [`skills/product-design/`](skills/product-design/)
 
 | Skill | What it does |
 | --- | --- |
@@ -63,6 +63,7 @@ Designing, critiquing and auditing app and web interfaces: mobile UX, interface 
 | [`habit-harness`](skills/product-design/habit-harness/) | Checks designs against the digital conventions users already know (Jakob's Law), with platform and regional variants. |
 | [`thumb-reach-focus-audit`](skills/product-design/thumb-reach-focus-audit/) | Audits mobile screens for one-handed thumb reach, target sizes and cognitive-load friendliness. |
 | [`dashboard-designer`](skills/product-design/dashboard-designer/) | A design system for premium, accessible financial and data dashboards in the spirit of Stripe, Mercury, Ramp and Linear. |
+| [`paywall-auditor`](skills/product-design/paywall-auditor/) | Audits subscription paywalls for value, price, trial risk, friction and store compliance, then returns a score and ranked fixes. |
 | [`admin-console-architect`](skills/product-design/admin-console-architect/) | Designs or audits admin and back-office consoles: IA, roles, emergency controls, KPIs and onboarding. |
 | [`api-to-frontend`](skills/product-design/api-to-frontend/) | Studies a backend, API or schema and derives the IA, flows, permissions and UI for its frontend. |
 | [`ui-sound-designer`](skills/product-design/ui-sound-designer/) | Plans, specifies, generates and wires in UI sounds (earcons), including where an app should stay silent. |
@@ -87,6 +88,7 @@ Visual direction, identity systems, logo method and illustration, from art-direc
 | --- | --- |
 | [`art-director`](skills/brand-identity/art-director/) | Art-directorial judgment drawn from 13 modern masters for any visual or brand decision: direction, critique and taste. |
 | [`brand-builder-v2`](skills/brand-identity/brand-builder-v2/) | Builds a complete brand identity: positioning, emotional foundation, visual system and guidelines. |
+| [`ragged-edge-method`](skills/brand-identity/ragged-edge-method/) | Brands a software product around one committed idea, following the documented process of the agency Ragged Edge. |
 | [`paul-rand-art`](skills/brand-identity/paul-rand-art/) | Paul Rand's reconstructed decision process for designing, critiquing and presenting logos and identity marks. |
 | [`flat-illustration-prompter`](skills/brand-identity/flat-illustration-prompter/) | Writes production-ready image-generation prompts for flat vector and SaaS-style illustration. |
 | [`wallpaper-calendar-designer`](skills/brand-identity/wallpaper-calendar-designer/) | Designs and art-directs premium, wall-worthy calendars, from concept through print production. |
@@ -121,23 +123,26 @@ Writing that performs: brand copy, social content systems, scripts, letters, and
 
 ### Strategy & Growth
 
-Business diagnosis, market strategy and retention design for products and communities. · [`skills/strategy-growth/`](skills/strategy-growth/)
+Business diagnosis, market strategy, marketing systems, product focus and retention design for products and communities. · [`skills/strategy-growth/`](skills/strategy-growth/)
 
 | Skill | What it does |
 | --- | --- |
 | [`business-optimiser`](skills/strategy-growth/business-optimiser/) | Runs a consultancy-grade business optimisation engagement, from discovery interviews to a quantified plan. |
+| [`marketing-engineer`](skills/strategy-growth/marketing-engineer/) | Runs marketing as one connected system: customer language, one tracked idea across every channel, then keep, change or stop. |
+| [`product-focus-judge`](skills/strategy-growth/product-focus-judge/) | Judges a product against the patterns of single-job winners and gives every feature a keep, deepen, fold, park or cut verdict. |
 | [`community-platform-strategist`](skills/strategy-growth/community-platform-strategist/) | Market intelligence and strategy for white-label, creator-economy and enterprise community platforms. |
 | [`engagement-loop-architect`](skills/strategy-growth/engagement-loop-architect/) | Designs retention and habit loops for consumer apps, and audits them for dark patterns and regulatory risk. |
 
 ### Research & Learning
 
-Getting better answers and learning faster: master-pattern research, expert prompting, Reddit evidence and exam answer-writing. · [`skills/research-learning/`](skills/research-learning/)
+Getting better answers and learning faster: master-pattern research, expert prompting, Reddit evidence, exam answer-writing and turning software into readable specs. · [`skills/research-learning/`](skills/research-learning/)
 
 | Skill | What it does |
 | --- | --- |
 | [`master`](skills/research-learning/master/) | Finds the proven masters of any field, extracts the patterns they share and applies them to your goal. |
 | [`world-builder`](skills/research-learning/world-builder/) | Rewrites a question into a "world-built" prompt that draws expert-native answers out of an LLM. |
 | [`gemini-reddit`](skills/research-learning/gemini-reddit/) | Brings Reddit's lived-experience evidence into research by routing it through Gemini Deep Research. |
+| [`binary-to-spec`](skills/research-learning/binary-to-spec/) | Turns a compiled program or recorded web app you may lawfully analyse into an evidence-backed, readable spec. |
 | [`upsc-answer-architect`](skills/research-learning/upsc-answer-architect/) | Plans and critiques UPSC Civil Services Mains answers the way examiners and top rankers do. |
 <!-- catalog:end -->
 

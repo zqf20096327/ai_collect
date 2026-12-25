@@ -388,6 +388,9 @@ Repositories with a working project and a README that mentions Jev or TypeSafe. 
 - [socai-io/jev-social](https://github.com/socai-io/jev-social) by [@IRONICBo](https://github.com/IRONICBo). Jev uses Choice questions to select the platform and each bounded read-only operation; SocAI runs the operation in a logged-in Chrome session and preserves source-linked Instagram, TikTok, or LinkedIn evidence for a cited report. 47 stars as of 2026-09-23, JavaScript, MIT.
 - [realZachi/typesafe-adblock](https://github.com/realZachi/typesafe-adblock). Chrome extension that asks Jev whether a DOM element is an ad and removes it. A side project that needs your own key. 81 stars, JavaScript, MIT.
 - [kitze/unclutter](https://github.com/kitze/unclutter). WXT browser extension that removes page clutter using Jev, with reusable template rules. 304 stars, TypeScript, MIT.
+- [sedum-dev/sedum](https://github.com/sedum-dev/sedum) by [@devnacho](https://github.com/devnacho). Plain-English Playwright tests: in goal mode Jev answers a Choice per turn to pick the next action and its target, authored steps use a Choice to pick each step's element, and verify claims are two Noul questions (holds, contradicted). The author reports $38–$91 a month for a 20-person team's PR suite against $4,875 on a per-step platform, and 14 s vs 69 s for a 17-step checkout. TypeScript, MIT.
+- [jev-chat/jev-chat-jarvis](https://github.com/jev-chat/jev-chat-jarvis) by [@Finderchangchang](https://github.com/Finderchangchang). Android chat copilot: accessibility service reads the visible QQ, X, Feishu/Lark or WhatsApp chat; Jev answers Choice, Score and Noul questions on intent, danger and whether to reply with substance, then a Choice ranks three replies drafted by a separate chat model; the app fills the pick and never sends. 7,657 stars as of 2026-10-12, Kotlin, MIT.
+- [onlyreadai/onlyread](https://github.com/onlyreadai/onlyread) by [@onlyreadai](https://github.com/onlyreadai). Chrome extension that keeps AI agents read-only on the sites you pick. Jev judges whether each request the agent's browser sends would change data, as a Noul question, and the extension blocks the ones that would. TypeScript, AGPL-3.0.
 
 ### Coding agents and developer tools
 
@@ -402,12 +405,19 @@ Repositories with a working project and a README that mentions Jev or TypeSafe. 
 - [vercel-labs/ai-cli](https://github.com/vercel-labs/ai-cli). Terminal tool that generates text and media through AI Gateway and can also evaluate typed questions. 816 stars, TypeScript.
 - [RafalWilinski/vibecheck](https://github.com/RafalWilinski/vibecheck). Chrome extension that rates a draft X post for virality and clarity before you publish. 47 stars, JavaScript.
 - [kaustav1996/reflex](https://github.com/kaustav1996/reflex) by @kaustav1996. Coding agent on Pi where each state-changing tool call goes through one Jev request of five Noul risk checks plus a risk Score, and code allows, asks or blocks according to the user's risk setting; protected paths always ask. Jev also picks the model tier for each prompt, sends back "done" claims that ran no verification, and drives a browser loop ported from jev-ultrafast. The author reports about 400 ms per decision. TypeScript, MIT.
+- [eugeniughelbur/jev-engineering](https://github.com/eugeniughelbur/jev-engineering). Claude Code plugin that answers each tool call before it runs: regex hard rules and a read-only allowlist first, then one Jev request with a destructive Noul and an allow, ask or deny Choice, so clearly safe commands skip the permission prompt. On a replay of 3,622 Bash commands from the author's own Claude Code history, measured by the author on 2026-09-27, it approved 66% without a prompt and blocked 5. 4 stars, Python, MIT.
+- [Supercov](https://github.com/supercorp-ai/supercov) by @supercorp-ai. Coverage, security and code quality for coding agents: Jev checks each source file so the agent knows what to fix first. It answers twelve quality and twelve security Noul questions per file, and the CLI composes the score and ranks the files.
+- [mu](https://github.com/qybaihe/mu) by @qybaihe. Coding agent and desktop app built on Pi that asks Jev Noul, Choice and Score questions at 40 decision points, such as which chunks of a long tool output enter the context, whether a rule-flagged command was asked for and whether "done" was verified; 38 of them act on their verdicts by default, and each can be switched to shadow or off. In the authors' own replay benchmark, goal-aware test-log selection by Jev cut 40-46% of the log without losing a required line.
+- [Decision Models as Guardrails](https://github.com/raxITlabs/decision-models-as-guardrails) by @raxITlabs. Open benchmark asking whether a decision model can replace a managed guardrail service, where 19 systems, Jev 1.13.0 and 1.14.0 and Amazon Bedrock Guardrails among them, answer the same 9,975 labelled checks. Jev gets each check as a Noul and code blocks at a probability of 0.5 or more. raxIT Labs reports balanced accuracy of 88.7 for Jev 1.14.0 against 79.0 for Bedrock Guardrails, at $39 against $113 per million checks at list price, and its [leaderboard](https://dm-as-guardrails.raxitlabs.com) has all 19. Python, Apache-2.0.
 
 ### Routing
 
 - [gargpratyush/jev-router](https://github.com/gargpratyush/jev-router). Per-turn router for Claude Code and OpenAI Codex. Simple work goes to a fast tier and hard work to a strong tier. 431 stars, JavaScript, MIT.
 - [BillionsBobby/JevRouter](https://github.com/BillionsBobby/JevRouter). Router that picks among models, subagents and tools from one candidate set. Jev answers a Choice question. Code enforces permissions. 246 stars, TypeScript, MIT.
 - [Codex Jev Router](https://github.com/suenot/codex-jev-router) by @suenot. Jev answers Choice and Noul questions about a short task summary; local code chooses a Codex subagent model and reasoning effort, with a Sol fallback when the decision is uncertain.
+- [jev-skill-router](https://github.com/shimo4228/jev-skill-router) by @shimo4228. Claude Code hook where Jev answers Choice and Noul questions about each prompt and the installed skills, then logs the suggested skill or, in inject mode, adds a one-line hint. In a week of shadow mode, 28 of 539 suggestions were followed by a call of the suggested skill within 30 minutes, as reported by the author, who then removed the hook. Python, MIT.
+- [dominicrico/jev-router](https://github.com/dominicrico/jev-router) by @dominicrico. Claude Code plugin where Jev answers two Choice questions, which Claude model and which reasoning effort, for each prompt, each step and each subagent. Local code applies an effort cap and a prompt-cache guard that keeps the current model while the cache is warm. In the author's own benchmark on four tasks graded by hidden tests it cost 67% of always-Opus and finished 18 of 20 against Opus's 19 of 20, and plain Sonnet was cheaper still. TypeScript, MIT.
+- [slavabars/decision-cascade](https://github.com/slavabars/decision-cascade) by @slavabars. Self-hosted runtime answering typed Noul, Choice and Score questions behind a Jev-shaped `/v1/systemone` endpoint, with a cheap-to-strong cascade, temperature calibration, ECE/Brier tooling and conformal certificates; independent implementation, not affiliated with TypeSafe. 125 stars, Python, Apache-2.0.
 
 ### Data and search
 
@@ -427,6 +437,7 @@ Repositories with a working project and a README that mentions Jev or TypeSafe. 
 - [hr98w/jev-visual](https://github.com/hr98w/jev-visual). Educational Apple Silicon project using Qwen3.5-0.8B with MLX to answer several questions about one image via browser UI, CLI or HTTP API. 287 stars, Python, MIT.
 - [jarrodwatts/jev-trader](https://github.com/jarrodwatts/jev-trader). Trading bot that asks Jev for a buy or sell decision each Monad block on the Kuru MON-USDC order book and posts a post-only limit order. 2,461 stars, TypeScript, MIT.
 - [RomanSlack/jev-drone](https://github.com/RomanSlack/jev-drone). Simulated quadrotor flying a five-station MuJoCo obstacle course by camera alone, with Jev judging the situation at about 2.5 Hz. 198 stars, Python, MIT.
+- [AlperKartkaya/FlightBench](https://github.com/AlperKartkaya/FlightBench). Compete with Jev in landing a plane. Jev lands the plane by receiving the aircraft state and answering four `Choice` questions (for aileron, elevator, rudder, and throttle) at about 2.3 Hz. 0 stars, Python, MIT.
 
 ### Open models and alternatives
 
@@ -435,12 +446,18 @@ Repositories with a working project and a README that mentions Jev or TypeSafe. 
 - [razorback16/openjev](https://github.com/razorback16/openjev). Open-source decision server that answers typed questions with probabilities and a confidence in tens of milliseconds. 445 stars, Python, Apache-2.0.
 - [logan-markewich/jeff](https://github.com/logan-markewich/jeff). Self-hosted stand-in for the Jev API on a 400M-parameter GLiFormer, usable with the official SDK. Less accurate on reasoning-heavy tasks. 251 stars, Python, MIT.
 - [Mapika/decider](https://github.com/Mapika/decider). Language model fine-tuned from Qwen3.5-2B that returns calibrated probabilities for typed questions in one forward pass and generates no text. 504 stars, Python, Apache-2.0.
+- [OmniJev/OneJev](https://github.com/OmniJev/OneJev). Open multimodal System One model in four sizes (0.8B to 27B): typed questions about a screenshot, photo, video or text get a calibrated probability for every option in one forward pass. 0 stars, Python, Apache-2.0.
+- [SamratDuttaOfficial/WaterSheep](https://github.com/SamratDuttaOfficial/WaterSheep). Open-weight model fine-tuned from ModernBERT-base that answers Noul, Choice, Score and multi-label questions with a probability for every option, and serves the same /v1/systemone endpoint locally so the official SDK works against it. It also runs in the browser through ONNX. 3 stars, Python, Apache-2.0.
+- [VideoJev](https://github.com/MCG-NJU/VideoJev) by [@zyuhan1999](https://github.com/zyuhan1999) and collaborators. Independent System One models for video temporal grounding and multiple-choice QA: one shared video prefix supports direct scoring of multiple queries without generating answer text.
 
 ### MCP, skills and clients
 
+- [RaulLazaro/jev-agent](https://github.com/RaulLazaro/jev-agent) by @RaulLazaro. Optional MCP/CLI/OpenCode tool for Claude Code, OpenCode, Orca, Codex, and MCP hosts that batches Jev `Noul`, `Choice`, and `Score` questions over caller-supplied state, with OpenCode Go subscription or pay-as-you-go providers, a local spend ledger, and bundled official and community skills. Open source, MIT, JavaScript.
 - [itsmostafa/typesafe-mcp](https://github.com/itsmostafa/typesafe-mcp). MCP server that lets coding agents such as Claude Code and Codex call Jev and get probabilities to branch on. 312 stars, Go, MIT.
 - [jkudish/jev-mcp](https://github.com/jkudish/jev-mcp). MCP server giving agents ten Jev judgment tools, such as verifying claims against evidence and screening content before it enters context. 384 stars, TypeScript, MIT.
 - [dbreunig/building-with-jev-skill](https://github.com/dbreunig/building-with-jev-skill). Agent skill for writing and improving Jev programs. It teaches question design and how to diagnose wrong answers. 134 stars.
+- [aaddrick/building-with-typesafe-jev](https://github.com/aaddrick/building-with-typesafe-jev). Unofficial agent skill that teaches coding agents the Jev API and when to use Choice, Score, or Noul. It links 150+ community projects sorted by how they work, with a code sketch for each. 87 stars, MIT.
+- [xenstar/second-judge](https://github.com/xenstar/second-judge) by [@xenstar](https://github.com/xenstar). MCP server that gives coding agents 12 typed judgment tools: it asks Jev Noul, Choice and Score questions typed in code to screen untrusted content, verify claims against evidence, review diffs and gate completion claims. Free and MIT-licensed, with a Node test suite that runs with `npm test`.
 
 ### More projects
 
@@ -609,6 +626,7 @@ A second GitHub sweep on 2026-09-19 found 111 more repositories that mention Jev
 - [vinilana/live-jev](https://github.com/vinilana/live-jev). 2D autonomous car simulation in the browser, driven by TypeSafe's Jev decision model. 19 stars.
 - [Dimesio/typesafe-chess](https://github.com/Dimesio/typesafe-chess). FUn little experiment with Typesafe AI Jev Model playing chess against stockfish :). 2 stars.
 - [tedliou/decision-model-playground](https://github.com/tedliou/decision-model-playground). A local playground for comparing Laya and Jev decision models with article recommendations. 1 stars.
+- [cwdx/1-million-emojis](https://github.com/cwdx/1-million-emojis). Shared 1000 × 1000 emoji canvas where, after each visitor stroke, Jev answers one Choice over named emoji and square pairs next to it and a Noul on whether the stroke is unfinished; live at [chriswijnia.com/lab/emoji](https://chriswijnia.com/lab/emoji). 0 stars.
 
 #### Other
 
@@ -731,62 +749,4 @@ Every entry with its source. Sorted by likes and by stars. Snapshot 2026-09-19.
 | 68 | X timeline labeler | [@the_cyw](https://x.com/the_cyw) | 1,199 | 79 | 3 | 2026-09-18 | [post](https://x.com/the_cyw/status/2101020586931875932) |
 | 69 | jev-job-hunter | [@hqmank](https://x.com/hqmank) | 12,060 | 75 | 4 | 2026-09-18 | [post](https://x.com/hqmank/status/2100933183931900346) |
 | 70 | 700 live ads in 40 seconds | [@Yarilo7brigada](https://x.com/Yarilo7brigada) | 1,993 | 59 | 5 | 2026-09-18 | [post](https://x.com/Yarilo7brigada/status/2100946657965912253) |
-| 71 | Jev plays Tetris | [@AlanDaitch](https://x.com/AlanDaitch) | 49,142 | 48 | 4 | 2026-09-17 | [post](https://x.com/AlanDaitch/status/2100438353946513815) |
-| 72 | One-click invoice finder | [@FarouqAldori](https://x.com/FarouqAldori) | 459 | 43 | 5 | 2026-09-17 | [post](https://x.com/FarouqAldori/status/2100711180704641520) |
-| 73 | Jev as an agent safety monitor | [@isNickMa](https://x.com/isNickMa) | 590 | 1 | 0 | 2026-09-17 | [post](https://x.com/isNickMa/status/2100566407524344225) |
-| 74 | AI slop detector | [@kraayenJon](https://x.com/kraayenJon) | 151 | 0 | 0 | 2026-09-19 | [post](https://x.com/kraayenJon/status/2101157548346794059) |
-
-### All repositories
-
-| Repo | Stars | Language | License | Last push | Source |
-| --- | --- | --- | --- | --- | --- |
-| browser-use/jev-ultrafast | 7,798 | Python | MIT | 2026-09-18 | [GitHub](https://github.com/browser-use/jev-ultrafast) |
-| tamaratran/fast-jev-compaction | 4,031 | TypeScript | MIT | 2026-09-18 | [GitHub](https://github.com/tamaratran/fast-jev-compaction) |
-| TheoLeeCJ/SemIf | 1,839 | Python | MIT | 2026-09-19 | [GitHub](https://github.com/TheoLeeCJ/SemIf) |
-| jarrodwatts/jev-trader | 1,184 | TypeScript | MIT | 2026-09-17 | [GitHub](https://github.com/jarrodwatts/jev-trader) |
-| vinnylarouge/jevlike | 961 | Python | MIT | 2026-09-16 | [GitHub](https://github.com/vinnylarouge/jevlike) |
-| vercel-labs/ai-cli | 805 | TypeScript | - | 2026-09-19 | [GitHub](https://github.com/vercel-labs/ai-cli) |
-| awlevin/typesafe-computer-use | 456 | Python | MIT | 2026-09-18 | [GitHub](https://github.com/awlevin/typesafe-computer-use) |
-| jaredpalmer/kev | 423 | Python | Apache-2.0 | 2026-09-19 | [GitHub](https://github.com/jaredpalmer/kev) |
-| thruwire/foreman | 359 | Python | MIT | 2026-09-19 | [GitHub](https://github.com/thruwire/foreman) |
-| devagrawal09/jev-review | 326 | TypeScript | MIT | 2026-09-17 | [GitHub](https://github.com/devagrawal09/jev-review) |
-| fhshaik/typesafe-mario | 278 | Python | - | 2026-09-16 | [GitHub](https://github.com/fhshaik/typesafe-mario) |
-| droidrun/mobile-jev | 209 | JavaScript | MIT | 2026-09-17 | [GitHub](https://github.com/droidrun/mobile-jev) |
-| realZachi/pg-jev | 204 | Shell | NOASSERTION | 2026-09-18 | [GitHub](https://github.com/realZachi/pg-jev) |
-| superagents-lab/jev-search | 199 | TypeScript | MIT | 2026-09-19 | [GitHub](https://github.com/superagents-lab/jev-search) |
-| gargpratyush/jev-router | 191 | JavaScript | MIT | 2026-09-19 | [GitHub](https://github.com/gargpratyush/jev-router) |
-| kitze/skillbox | 188 | TypeScript | MIT | 2026-09-19 | [GitHub](https://github.com/kitze/skillbox) |
-| wy-coliney/jev-browser-use | 176 | JavaScript | MIT | 2026-09-19 | [GitHub](https://github.com/wy-coliney/jev-browser-use) |
-| hr98w/jev-visual | 138 | Python | MIT | 2026-09-18 | [GitHub](https://github.com/hr98w/jev-visual) |
-| jkudish/jev-browser | 135 | TypeScript | MIT | 2026-09-19 | [GitHub](https://github.com/jkudish/jev-browser) |
-| kitze/unclutter | 129 | TypeScript | MIT | 2026-09-18 | [GitHub](https://github.com/kitze/unclutter) |
-| razorback16/openjev | 113 | Python | Apache-2.0 | 2026-09-18 | [GitHub](https://github.com/razorback16/openjev) |
-| dbreunig/building-with-jev-skill | 113 | - | - | 2026-09-17 | [GitHub](https://github.com/dbreunig/building-with-jev-skill) |
-| moritzkremb/jev-voice-browser | 110 | JavaScript | MIT | 2026-09-17 | [GitHub](https://github.com/moritzkremb/jev-voice-browser) |
-| itsmostafa/typesafe-mcp | 97 | Go | MIT | 2026-09-18 | [GitHub](https://github.com/itsmostafa/typesafe-mcp) |
-| jkudish/jev-mcp | 92 | TypeScript | MIT | 2026-09-19 | [GitHub](https://github.com/jkudish/jev-mcp) |
-| DevMortimer/pi-warden | 90 | TypeScript | MIT | 2026-09-19 | [GitHub](https://github.com/DevMortimer/pi-warden) |
-| vinilana/jev-eval-agent | 89 | HTML | - | 2026-09-17 | [GitHub](https://github.com/vinilana/jev-eval-agent) |
-| logan-markewich/jeff | 87 | Python | MIT | 2026-09-19 | [GitHub](https://github.com/logan-markewich/jeff) |
-| Mapika/decider | 86 | Python | Apache-2.0 | 2026-09-19 | [GitHub](https://github.com/Mapika/decider) |
-| pithings/advocaat | 84 | TypeScript | MIT | 2026-09-18 | [GitHub](https://github.com/pithings/advocaat) |
-| BillionsBobby/JevRouter | 81 | TypeScript | MIT | 2026-09-19 | [GitHub](https://github.com/BillionsBobby/JevRouter) |
-| tamaratran/jev-pruner | 80 | TypeScript | MIT | 2026-09-19 | [GitHub](https://github.com/tamaratran/jev-pruner) |
-| giuliosmall/pg_typesafe | 77 | C | MIT | 2026-09-18 | [GitHub](https://github.com/giuliosmall/pg_typesafe) |
-| RomanSlack/jev-drone | 71 | Python | MIT | 2026-09-17 | [GitHub](https://github.com/RomanSlack/jev-drone) |
-| mrnugget/jev-shell-history | 63 | TypeScript | - | 2026-09-18 | [GitHub](https://github.com/mrnugget/jev-shell-history) |
-| realZachi/typesafe-adblock | 53 | JavaScript | MIT | 2026-09-17 | [GitHub](https://github.com/realZachi/typesafe-adblock) |
-| RafalWilinski/vibecheck | 41 | JavaScript | - | 2026-09-18 | [GitHub](https://github.com/RafalWilinski/vibecheck) |
-
-## By the maintainer
-
-- will-it-hit. A live LinkedIn draft scorer. One call asks eight Score questions (hook, specificity, emotion, clarity, repostability, authority, algorithm fit, expected engagement) and one Choice question for post type. The rubrics carry real engagement numbers from LinkedIn posts. A separate LLM writes rewrites, and Jev scores each rewrite again so you see both numbers. The source is in a private repository for now.
-- linkedin-slop-blocker. A browser extension that scores every post in your LinkedIn feed as you scroll. Each post gets a "Slop" or "Not slop" pill with a percentage, and slop posts get a fading text treatment and a rotated SLOP stamp you can click away. That scroll style follows the [real-time slop detector demo](https://x.com/RBilgil/status/2100976648552169805) by @RBilgil. A free pattern scan runs first, then one Jev call per scroll returns a spam probability and a quality score for each post. It keeps your own API key in the browser and learns from posts you hide or dismiss. The source is in a private repository for now.
-- [jevkit](https://github.com/walidboulanouar/jev-agent-kit). A CLI and MCP server with eleven tools for agents: route, triage, guard, grep, rank, compact, judge and more. It ships six runnable use cases (a guard hook for Claude Code, a build-log compactor, a skill router, issue triage, semantic log search, a PR ranker) and reports what was measured against the real model, including the weak results. Zero dependencies. Built by the list maintainer.
-- Jev tagger (inside linkedin-slop-blocker v0.5). A floating corner panel where you write your own categories, each with a name and a plain-English description, then pick colors. As you scroll LinkedIn, one Jev Choice question per post tags it with the best-fitting category, or leaves it untagged when confidence is low. Each category can be shown, dimmed or hidden, and clicking a counter chip focuses the feed on that category. It follows a demo by [@nateherk](https://x.com/nateherk), who tags X posts as breaking, golden nugget or slop. Two presets ship with it, "Signal or slop" and "By intent". The source is in a private repository for now.
-
-## What Jev is
-
-Jev answers typed questions about a piece of context. You send one state (a string, an object, or an array) and a map of named questions to a single endpoint. There are three question types.
-
-- Choic
+| 71 | Jev plays Tetris | [@AlanDaitch](https://x.com/AlanDaitch) | 49,142 | 48 | 4 | 2026-09-17 | [post](https://x.com/Al

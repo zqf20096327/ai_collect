@@ -381,7 +381,9 @@ Changes per version are in [`CHANGELOG.md`](CHANGELOG.md), which also describes 
 | Run two teams on different models | In the team dialog, set **Model for this team**: a provider and a model. Every member uses it while working in that team; in their own chats and other teams they keep their own model. **Each agent's own model** turns it off |
 | Add, edit or remove an agent | **+ Agent** in the sidebar, or click the agent's name in the top bar. Choose type, tier, spending limit and avatar |
 | Give an agent its own provider, model or effort | Open the agent's chat and click the model chip: the model you pick and the **Effort** level below the list apply to that agent only. **Folder's main model** at the top clears its choice. Ctrl+Shift+E steps through the effort levels. The agent dialog has the same three fields (**Provider**, **Model**, **Effort**). See [Provider, model and effort per agent](#provider-model-and-effort-per-agent) |
-| Let agents work on your desktop | Settings, Desktop, **Computer use**: choose `Observe`, `Dry run`, or `Live control` (no external app required). Double-press `Esc` anytime to disarm Live control. See [Desktop computer use](#desktop-computer-use) |
+| Let agents work on your desktop | Settings, Desktop, **Computer use**: choose `Observe`, `Dry run`, or `Live control` (no external app required), and optionally list apps under **Confine to app(s)**. On Windows, Saydo maps active UI controls into a fast spatial layout grid (no screenshot needed on most steps), automatically masks sensitive windows (such as password managers), pauses high-impact actions for **Allow once**, and supports double-press `Esc` to disarm. See [Desktop computer use](#desktop-computer-use) |
+| Audit workspace health &amp; privacy surface | Click **Check setup and privacy** under **Settings → Safety** (or run `saydo doctor --dir <cell> --privacy`) to verify Cell initialization, ledger chain integrity, OS sandbox canary confinement, and list local storage sizes and credential-scrubbed remote endpoints |
+| Share Saydo's gated tools with external agents | Run `saydo mcp setup <client>` (`claude-code`, `codex`, `cursor`, `claude-desktop`, `vscode`) and `saydo mcp serve --dir <cell>` (with optional `--desktop-observe`, `--desktop-control`, and `--only-app <app>`) to expose Sentinel-gated tools over stdio MCP with ledger logging |
 | Talk to an agent | Press **Voice** under the message box. The microphone stays on, requests are sent after a short pause and replies are read aloud. See [Voice mode](#voice-mode-windows-only) |
 | Send the next request while one runs | Type it and press **Queue**, or say it in voice mode. It waits under **Queued next** and runs when the current reply ends |
 | Let agents look up code structure | Settings, Behaviour, **Code graph** (needs `codebase-memory-mcp` installed on the machine). Switching it on indexes the folder; **Index this folder again** refreshes it |
@@ -445,9 +447,16 @@ Desktop vision, cursor and keyboard control, and voice conversation are built in
 With **Desktop computer use** configured in Settings, agents can call the `computer` tool:
 
 - **Off:** Disabled (default).
-- **Observe only:** Capture screenshots (`snapshot`, `screenshot`) and inspect monitors/windows/cursor coordinates.
+- **Observe only:** Inspect monitors, windows, live UI controls (with a fast spatial layout map—no screenshot required on most steps), wait for the screen to settle, or capture privacy-redacted screenshots.
 - **Dry run:** Observe plus validate simulated clicks, drags, typing, and hotkeys without moving the real cursor.
-- **Live control:** Full desktop control (`focus_window`, `move`, `click`, `double_click`, `right_click`, `drag`, `scroll`, `type_text`, `key`, `hotkey`, `sequence`, `wait`). Read-only plan mode and advisors remain restricted to Observe. Double-press `Esc` (or click the **Screen: Control** pill in the top bar) anytime to stop running turns and disarm Live control back to Observe.
+- **Live control:** Full desktop control (`focus_window`, `click_element`, `type_element`, `move`, `click`, `double_click`, `right_click`, `drag`, `scroll`, `type_text`, `key`, `hotkey`, `sequence`, `wait`, `wait_settle`). Read-only plan mode and advisors remain restricted to Observe. Double-press `Esc` (or click the **Screen: Control** pill in the top bar) anytime to stop running turns and disarm Live control back to Observe.
+
+**Faster, screenshot-free control & desktop safety:**
+
+- **Tree-first spatial mapping:** On Windows, Saydo maps interactive controls into a compact spatial grid so agents can click and type by element without capturing a screenshot on every turn—automatically falling back to compressed screenshots only when a window has sparse controls or visual inspection is needed.
+- **Automatic privacy redaction:** Password managers, OS security prompts, and Saydo's own windows are hidden from window lists, blocked from input, and automatically masked out before any screenshot is saved.
+- **Desktop safety holds & app confinement:** High-impact desktop actions (such as sending messages/mail, deleting files, confirming payments, interacting with password fields, or running commands in terminals) pause for explicit **Allow once** confirmation, and sessions can optionally be confined to specific apps.
+- **Adaptive settle & loop protection:** Agents can wait for screen activity to settle instead of using brittle fixed delays, and built-in loop detection catches oscillation, repeated typing, or observe-only stalls.
 
 **Quick commands** (Settings, Desktop, on by default): in Dry run or Live control, simple requests to one co-worker such as "open a new tab", "pause the video", "mute", "maximize the window" or "scroll down" run at once, without a full agent turn. Saydo tries its built-in commands first; when the turn goes to the Gemini API anyway, a one-call intent classifier recognises the rest. Anything it does not recognise, and any request with Plan first or Second opinion, goes to the agent as usual. Quick commands obey Stop and the emergency switch, and a failed one is reported to the agent so it does not repeat the steps.
 
@@ -466,7 +475,7 @@ Several agents can work on the desktop at the same time. Their mouse and keyboar
 ## Safety
 
 - Agents work inside one folder. Paths that leave it are refused, including through symlinks.
-- **Default-on OS-level child process sandbox (`os_sandbox`) + Denial Canary:** on Windows 11, Linux, and macOS, allow-listed shell commands run inside `rightkit-sandbox` by default (Windows AppContainer + kill-on-close Job Object, Linux Landlock + seccomp, macOS Seatbelt)—confining filesystem read/write access to the workspace folder, denying child network access, and terminating the entire spawned process tree on timeout (set `"os_sandbox": false` in `saydo.json` to opt out). Run `saydo canary --dir <cell>` (or press **Verify Sandbox (Denial Canary)** in Settings → Safety, backed by `POST /api/canary`) to actively probe outside-workspace read/write and network egress and log the proof in `.saydo/ledger.jsonl`.
+- **Default-on OS-level child process sandbox (`os_sandbox`) + Denial Canary:** on Windows 11, Linux, and macOS, allow-listed shell commands run inside `rightkit-sandbox` by default (Windows AppContainer + kill-on-close Job Object, Linux Landlock + seccomp, macOS Seatbelt)—confining filesystem read/write access to the workspace folder, denying child network access, and terminating the entire spawned process tree on timeout (set `"os_sandbox": false` in `saydo.json` to opt out). On Windows, `USERPROFILE`, `CARGO_HOME`, and `RUSTUP_HOME` are forwarded and `RUSTUP_HOME` is granted read-only access for `cargo`/`rustc`/`rustup` proxies in `CARGO_HOME\bin` so Rust toolchain commands work inside the AppContainer. Run `saydo canary --dir <cell>` (or press **Verify Sandbox (Denial Canary)** in Settings → Safety, backed by `POST /api/canary`) to actively probe outside-workspace read/write and network egress and log the proof in `.saydo/ledger.jsonl`.
 - **Formally verified policy core (`saydo-sentinel` Kani proofs):** `.github/workflows/security.yml` runs Kani Rust Verifier proofs (`cargo kani -p saydo-sentinel`) proving `read_only()` non-escalation, command-prefix boundary checks, domain-suffix anti-spoofing, fail-closed `SecretVault` resolution, and overflow-safe `EgressQuota` bounds.
 - **Cryptographic `OrderedCommands` & memory zeroization:** every model-emitted tool call is HMAC-SHA256 bound to a monotonic sequence number and canonical argument hash (`CommandAuthority` / `CommandVerifier`, plus the hidden `saydo __privsep-tools` zero-secret pipe worker). `SecretVault` entries and session keys overwrite their backing bytes with zeroes on drop.
 - Shell commands must start with a prefix on your allow list. Everything else is refused. A command of a known destructive form (`rm`, `del`, `Remove-Item`, `git push --force`, `git reset --hard`, `git clean`, `git branch -D`, `git checkout --`, `git restore`, `git stash drop`, `find -exec`/`-execdir`/`-ok`/`-okdir`/`-delete`, `taskkill`, `shutdown`, `format`..., a `git -c` or `--exec-path` override, and any of these named in a command line handed to `cmd`, `powershell`, `bash` or `sh`) is held until you press **Allow once** on the card in the chat, or runs at once only under a prefix that names the form. Nothing an agent says or writes answers the card; Stop answers no; in a Routine or on the command line, where nobody can answer, the command is refused. Answering the card requires the server's per-session random capability token (unauthenticated `127.0.0.1` POSTs are refused with `403`). One limit: the list is of known forms and does not read scripts.
@@ -475,7 +484,7 @@ Several agents can work on the desktop at the same time. Their mouse and keyboar
 - Agents cannot edit their own rules: `saydo.json`, `.saydo/`, `.git` and installed skills are write-protected. New skills drafted by agents wait as drafts until you press **Start using**.
 - **Built-in skill security scanner (`saydo skill scan`):** every `SKILL.md` draft, active skill, and `POST /api/skills/scan` request is statically scanned offline (zero Python/external dependencies, inspired by NVIDIA SkillSpector) for prompt injection, invisible/bidi Unicode smuggling, forged harness tags, pipe-to-shell RCE, credential harvesting, exfiltration sinks, harness/sandbox tampering, and covert MCP tool poisoning—scoring `0–100` (`PASS / WARN / BLOCK`) with a configurable block threshold (`skill_block_threshold`, default `60`, editable in **Settings → Skills** or `--threshold`), showing line-level findings, logging every verdict to `.saydo/ledger.jsonl`, hard-blocking `BLOCK` drafts from activation, and requiring explicit confirmation for `WARN` drafts.
 - Secrets never reach the model. Agents write `{{SECRET:name}}`; the real value is filled in only for the tool and command you allowed, and is scrubbed from the output.
-- Every model call, tool call and refusal goes into a hash-chained log (`.saydo/ledger.jsonl`) that you can verify and export.
+- Every model call, tool call and refusal goes into a hash-chained log (`.saydo/ledger.jsonl`) that you can verify and export. `saydo ledger verify` also compares against a checkpoint stored outside the project folder (`%APPDATA%\saydo\ledger-checkpoints\` on Windows, `~/.config/saydo/ledger-checkpoints/` on Linux/macOS), so removing entries from the end is detected.
 
 ### Privacy & GDPR readiness
 
@@ -559,7 +568,7 @@ After each run on the default branch the workflow writes the results into the ta
 | Proxy safety & DLP benchmark (`saydo proxy`) | Pass: 100% adversarial catch (32/32), 0% false positives (17/17) |
 | Formal verification (`cargo kani -p saydo-sentinel`) | Pass: 5/5 `saydo-sentinel` proofs verified |
 
-Last checked 2026-12-24 on the default branch ([run](https://github.com/HayderHekmat/saydo/actions/runs/51674450374)).
+Last checked 2026-12-25 on the default branch ([run](https://github.com/HayderHekmat/saydo/actions/runs/51852067995)).
 <!-- security-results:end -->
 
 ## Use it from another machine
@@ -615,6 +624,13 @@ cargo run -p saydo-cli -- proxy --upstream https://api.anthropic.com --port 8788
 
 # Run the boot-time Denial Canary self-test inside the OS sandbox (outside read/write & network egress)
 cargo run -p saydo-cli -- canary --dir ./demo-cell
+
+# Run environment, sandbox, desktop, and privacy-surface diagnostics
+cargo run -p saydo-cli -- doctor --dir ./demo-cell --privacy
+
+# Expose Sentinel-gated Saydo tools over MCP to Claude Code, Codex, Cursor, Claude Desktop, or VS Code
+cargo run -p saydo-cli -- mcp setup claude-code --dir ./demo-cell
+cargo run -p saydo-cli -- mcp serve --dir ./demo-cell --desktop-observe
 
 # Show Cell health, ledger status, skills count, and memory summary
 cargo run -p saydo-cli -- status --dir ./demo-cell
@@ -683,7 +699,7 @@ The same servers can also be written into `saydo.json` by hand:
 }
 ```
 
-Agents reach a server through the `mcp` tool (`servers`, `tools`, `call`). Each server is a separate permission.
+Agents reach a server through the `mcp` tool (`servers`, `tools`, `call`). Each server is a separate permission. Saydo can also act as a Sentinel-gated **MCP server** for external agents (`saydo mcp serve --dir <cell>`, with optional `--desktop-observe`, `--desktop-control`, and `--only-app <app>`), and `saydo mcp setup <client>` prints ready-to-use setup snippets for Claude Code, Codex, Cursor, Claude Desktop, and VS Code.
 
 - A local server (`command`) is started once and kept running between calls. Keep the program outside the folder the agents work in: a server file inside it is not started. On Windows a bare name such as `npx` is also found as `npx.cmd` on PATH.
 - A remote server (`url`) is reached over Streamable HTTP. A header may name a secret; add that secret in the **Vault** with the tool `http` and the server's host as its target.
@@ -745,16 +761,20 @@ More detail: [`GLOSSARY.md`](GLOSSARY.md) and brand and UI rules in [`docs/brand
 - The HTTP transport for MCP servers is tested against a small server inside the test suite. The ready-made apps in Settings, Integrations were each checked by hand to list their tools; the test suite does not reach them.
 - HTTPS uses the certificates the operating system trusts as well as the built-in ones, so a company proxy that inspects TLS works when its root certificate is installed.
 - Runs in one folder overlap, and nothing stops two agents from editing the same file at the same moment. The activity log stays one valid chain within one running program; do not use the UI and the command line on the same folder at the same time.
+- `saydo ledger verify` checks the SHA-256 hash chain in `.saydo/ledger.jsonl` and compares it against the last-seen entry count and hash stored outside the project folder (`%APPDATA%\saydo\ledger-checkpoints\` on Windows, `~/.config/saydo/ledger-checkpoints/` on Linux/macOS), so removing entries from the end or rewriting the chain inside the project folder is detected. Because the hash is unkeyed and the checkpoint lives under the same user's profile folder, someone with write access to both the project folder and that profile folder could still rewrite both.
 - In the team room a Second opinion that says REVISE is shown, and nobody revises automatically. Ask the agents again.
 - The code-graph index lives in the code-graph server's own store, outside the folder, under a name the server derives from the folder path. The UI stores that name in `saydo.json`. In a folder used only from the command line the agent has to ask for it with one `index_repository` call, which plan mode and advisors cannot make.
 - The `vcs` tool is tested against `git` (`2.40.0`).
 - Remote access is a shared token over plain HTTP: one token for everybody, no accounts.
+- Browser sign-in is available for OpenRouter and ChatGPT (details below), but not for Claude.ai or arbitrary connected services.
 - Sign in with OpenRouter: the server side was tested against OpenRouter's code exchange (a wrong state and a made-up code are refused), but no real consent was completed and the button was not clicked in a browser. If the consent tab is closed, the button keeps waiting for up to 5 minutes; reload the page to stop it. Each sign-in creates a new key on the OpenRouter account, because Saydo forgets the key when it stops; keys expire after 30 days unless the consent page says otherwise. Saydo offers no sign-in with a Claude.ai account: Anthropic does not permit third-party apps to offer it, so a Claude plan is used through the `claude` CLI.
 - Sign in with ChatGPT follows OpenAI's documentation for open-source apps, but no real ChatGPT account was signed in during development: the sign-in page address, the token exchange, the refresh and the Responses request are built from the documentation and covered by unit tests only. Only the first step was checked against OpenAI: its sign-in page accepts Saydo's registration request. Tools are sent as one `saydo` namespace of functions with `strict: false`, because the flow asks for grouped tools; OpenAI documents no example of that for this flow, and a pinned effort is sent as `reasoning.effort`, so both are untested. If OpenAI refuses a field, its error names it (`error.param`). Saydo does not check the ID token, which OpenAI's documentation asks for, because it uses none of its claims. To make Saydo register with OpenAI again, delete `%APPDATA%\saydo\chatgpt.json`. The plan is billed per request through the Responses API, so the answer arrives in one piece, not word by word.
 - Steps and whole answers arrive live, but an answer is not shown word by word while the model writes it: the model adapters return a reply in one piece.
 - The live view needs one open connection per browser tab (server-sent events). Browsers allow about six connections to one address over plain HTTP, so with many tabs open, or five chats working in one tab, further requests wait.
-- Voice mode uses the browser's own speech recognition and speech output. Edge and Chrome may send the recorded speech to their vendor's speech service to turn it into text, and their online voices receive the text they read aloud. Browsers without speech recognition, such as Firefox, cannot use voice mode.
+- Voice mode uses the browser's own speech recognition and speech output. Edge and Chrome may send the recorded speech to their vendor's speech service to turn it into text, and their online voices receive the text they read aloud. Browsers without speech recognition, such as Firefox, cannot use voice mode. **Saydo voice** (hands-free desktop voice agent with the floating cursor orb) is Windows-only.
 - The desktop shortcuts of the fast command router are not covered by the automated tests: they need a real desktop in Live control or Dry run with a live backend.
+- Tree-first UI control inspection (`controls`, `click_element`, `type_element`) is Windows-only; on Linux and macOS, desktop observation falls back to screenshots. Live UI Automation queries and `wait_settle` frame polling against real desktop windows are not exercised in headless CI tests (pure spatial-matrix formatting, pixel-diff, and redaction helpers are unit-tested).
+- `saydo mcp serve` runs over local stdio for one external MCP client at a time; do not run it against the same `--dir` concurrently with `saydo ui` writing to `.saydo/ledger.jsonl`. High-impact desktop actions requiring human **Allow once** confirmation are refused in unattended `saydo mcp serve --desktop-control` sessions because there is no interactive consent card over stdio.
 - Stop does not cut off a tool call that has started, an advisor consult or a second-opinion review: it takes effect when that one step ends. Desktop input is the exception: a `sequence` or `wait` stops before its next step. A model call cut off by Stop may still be billed by the provider, and its cost is not in the receipt.
 - The diff in a receipt is one block from the first changed line to the last, at most 200 lines. Two edits far apart in one write show the lines between them as removed and added again.
 - Attached files stay in `uploads/` until you delete them; removing a file from a message does not delete it. Names are reduced to ASCII letters, digits, `.`, `-` and `_`.

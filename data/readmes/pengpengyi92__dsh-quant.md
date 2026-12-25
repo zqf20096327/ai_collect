@@ -69,7 +69,7 @@ A common question: a quant project without `.py` files? **Answer: 0 Python files
   process as the agent, composable by the Loader, reversible registration (HMR-safe)
   — TypeScript is the only natural choice
 - Where Python is needed (akshare / tushare / baostock), use the **channel knowledge
-  base** (`quant_data_guide`, 16 channels): dsh ships shell / subprocess capabilities,
+  base** (`quant_data_guide`, 17 channels): dsh ships shell / subprocess capabilities,
   so the agent decides whether to spawn Python — dsh-quant carries no runtime
 - All numerical methods (indicators / backtests / options / bonds) are **pure
   functions with hand-computed baselines**: zero deps, offline-verifiable,
@@ -85,6 +85,15 @@ Agents landing on this repo: start at [AGENTS.md](AGENTS.md) (root-level, auto-r
 by Copilot / Claude Code / dsh), then the closed-loop example
 [plugin/CASE_STUDY.md](plugin/CASE_STUDY.md) or [Discussion #38](https://github.com/pengpengyi92/dsh-quant/discussions/38),
 and the one-glance contract [mcp/AGENT_GUIDE.md](mcp/AGENT_GUIDE.md).
+
+## 0.92.1 — Settlement and indicator alignment
+
+Closed trades now realize price changes and fees. Wilder ATR includes the current bar;
+factor decay starts at t+1. Recompute saved curves before comparing versions.
+Thanks **@Citrus086** and **@mario4tier** for the accounting fix and indicator
+reference tests. [Change log](CHANGELOG.md) · [Review and checks](log/2026-12-25_indicator-settlement-and-data-review.md).
+
+The command-line checks do not certify [DSH Desktop #105](https://github.com/pengpengyi92/dsh-quant/issues/105).
 
 ## 0.92.0 — FICC community and consolidated maintenance
 
@@ -110,7 +119,7 @@ This milestone also collects previously merged DSH compatibility work,
 JSON/Kupiec fixes, market-provider tests and the conditional SiftingIO listing.
 Thanks **@hufeide, @Yuren0312, @klauschenshu-arch, @ziladan and @aprsn**.
 
-**[npm 0.92.0](https://www.npmjs.com/package/dsh-quant/v/0.92.0) is published and `latest=0.92.0` (2026-11-14).**
+**[npm 0.92.0](https://www.npmjs.com/package/dsh-quant/v/0.92.0) was published as `latest` (2026-11-14).**
 The exact reviewed Linux artifact passed [five clean registry consumers](https://github.com/pengpengyi92/dsh-quant/actions/runs/43503675329):
 DSH 0.1.0-rc.6 / 0.2.0-rc.2 / 0.2.1-alpha.3 / 0.2.1-rc.2 / 0.2.1-rc.5,
 with shared peers, real Loader, 59 registrations and 56 deterministic calls each.
@@ -122,16 +131,21 @@ Existing tags are unchanged. See the [delivery record](release/0.92.0/DELIVERY.m
 
 ## Quick Install (dsh users)
 
+**GitHub install:** Download and verify the [v0.92.1 tarball](https://github.com/pengpengyi92/dsh-quant/releases/tag/v0.92.1),
+then run `npm install ./dsh-quant-0.92.1.tgz` in a compatible host project.
+The registry commands below require `npm view dsh-quant@0.92.1 version` to
+return `0.92.1`. [Delivery status](log/2026-12-25_release-0921.md).
+
 For the rc.5 CLI's `web` profile (use your actual profile name):
 
 ```sh
-dsh plugin --profile web add dsh-quant@0.92.0
+dsh plugin --profile web add dsh-quant@0.92.1
 ```
 
 For an existing project with the DSH host dependencies already available:
 
 ```sh
-npm i dsh-quant@0.92.0
+npm i dsh-quant@0.92.1
 ```
 
 Add one line to your cordis.yml:
@@ -323,6 +337,7 @@ results append after the reusable prefix.
 
 | Version | Date | Notes |
 |---|---|---|
+| 0.92.1 | 2026-12-25 | Closed-trade settlement, ATR and factor alignment, opt-in venue fallback, chart contract and Bitpont snapshot guide |
 | 0.92.0 | 2026-11-11 | FICC directory (45 repos) + Discussion #151 / intake #152, ratings and weekly review; consolidated compatibility, JSON/Kupiec, market-test and SiftingIO contributions |
 | 0.91.0 | 2026-09-11 | QRT Deep-mode full due diligence — nine-section rewrite (AUM chain to $50bn, 2025 flagship +30%, QFII+WFOE not QDLP, Dao 98% cumulative since 2022-11, Jaillon premise removed), 5 research dossiers |
 | 0.90.0 | 2026-08-23 | HIGHFLYER_SPECIAL — dual-engine king (quant funds AGI, DeepSeek $45B, Wenfeng world AI-richest), 50 reports total |
@@ -439,7 +454,7 @@ Full records: [NEWS.md](NEWS.md) and [CHANGELOG.md](CHANGELOG.md).
 ## Domain layout (PDAT→PET pipeline mapping)
 
 ```
-src/dsh-data/       data (PDAT): exchange providers, 16 channels, quality/annotation, resample
+src/dsh-data/       data (PDAT): exchange providers, 17 channels, quality/annotation, resample
 src/dsh-alpha/      alpha (PAAT): 12 indicators + factor eval/combine (alphalens methodology)
 src/dsh-ml/         portfolio (PCPT): strategy backtests + portfolio + metric catalog
 src/dsh-risk/       risk (PRT): VaR/CVaR/Beta/Alpha/IR + Kupiec test + options + bonds

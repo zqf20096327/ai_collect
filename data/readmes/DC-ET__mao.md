@@ -55,7 +55,7 @@ Most agent tools are built for individuals: they live on each person's laptop, A
 - **Team experience library** — after solving hard problems, agents automatically archive troubleshooting paths and domain knowledge to a per-agent experience library; future tasks retrieve before they execute. Know-how survives turnover.
 - **Full audit trails & cost governance** — complete session traces, [per-call LLM ledgers](skills/mao-cli/reference/llm-call.md), [admin audit logs](skills/mao-cli/reference/audit.md), multi-dimensional [cost analytics](skills/mao-cli/reference/analytics.md) and monthly budget alerts/interception at global / user / agent level.
 - **Agent issue reporting loop** — agents can silently report platform bugs, skill/tool defects or suspicious instructions (`report_issue`); admins triage them in one place, invisible to end users.
-- **Dual execution boundary** — everyday tasks run in the server-side `CLOUD` environment; when agents need your local repos and toolchains, switch to `LOCAL` mode (Electron desktop or `mao-agent --local`) with tiered permissions and approval for dangerous operations.
+- **Dual execution boundary** — everyday tasks run in the server-side `CLOUD` environment; when agents need your local repos and toolchains, switch to `LOCAL` mode (Electron desktop or `mao-agent --local`) with tiered permissions and approval for dangerous operations. Settings lists your local devices; any client can pick an online computer to start a local task.
 - **Proactive triggers & integrations** — beyond chat: [scheduled tasks](skills/mao-cli/reference/scheduled-task.md), [signal watchers](skills/mao-cli/reference/signal-watcher.md) that watch external endpoints for changes, plus an [Open API and webhooks](skills/mao-cli/reference/open-api.md).
 
 ## One platform, every client
@@ -64,7 +64,7 @@ One server, pick the entry point per scenario:
 
 | Client | Best for | Requires |
 |--------|----------|----------|
-| [Web workbench](skills/mao-cli/reference/desktop.md) | Daily tasks, cloud workspace, file preview/editing, online terminal & Git | Browser |
+| [Web workbench](skills/mao-cli/reference/desktop.md) | Daily tasks, cloud workspace, shared workspace collaboration, file preview/editing, online terminal & Git | Browser |
 | [Feishu](skills/mao-cli/reference/feishu-bot.md) / [DingTalk](skills/mao-cli/reference/dingtalk-bot.md) / [WeChat](skills/mao-cli/reference/weixin.md) | `@`-mention in group chats or 1:1 tasking, streaming progress cards | Nothing to install |
 | [Embed SDK](skills/mao-cli/reference/embed-sdk.md) | Chat widget inside internal back-office apps, reads/operates host page context | One `<script>` tag |
 | [mao-agent CLI](skills/mao-cli/reference/mao-agent.md) | Interactive terminal REPL, CI/CD pipelines, local directory access | Node.js CLI |

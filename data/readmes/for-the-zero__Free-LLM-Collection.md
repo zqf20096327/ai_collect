@@ -313,6 +313,7 @@
   - `Sao10K/L3-8B-Lunaris-v1`
   - `tencent/Hy4`
   - `tencent/Hy4-flash`
+  - `tencent/Hy4.1-flash`
   - `thinkingmachines/Inkling`
   - `thinkingmachines/Inkling-2-Mini`
   - `thinkingmachines/Inkling-2-Small`
@@ -328,6 +329,7 @@
   - `zai-org/GLM-5.2`
   - `zai-org/GLM-5.3`
   - `zai-org/GLM-5.3-Flash`
+  - `zai-org/GLM-5.4`
 
 ### [Intern AI](https://chat.intern-ai.org.cn)
 
@@ -357,9 +359,9 @@
   - `nvidia/nemotron-3.5-lightning:free`
   - `nvidia/nemotron-3.5-super-vl:free`
   - `openrouter/free`
+  - `particle-ai/particle-1:free`
   - `prime-intellect/intellect-4:free`
   - `recursive/flint-v1.1:free`
-  - `scaledown/toolcall-fast:free`
   - `scaledown/toolcall:free`
   - `upstage/solar-mini-4-5-free`
 
@@ -453,7 +455,6 @@
   - `muse-ember-1.1-free`
   - `nemotron-3.5-lightning-free`
   - `nemotron-3.5-super-vl-free`
-  - `subq-savant-1.4-free`
 
 ### [OpenRouter](https://openrouter.ai/models)
 
@@ -572,6 +573,8 @@ Models Updated:
 **By API**
 
 [`aibbs.json`](./providers/aibbs.json) · [`chatanywhere.json`](./providers/chatanywhere.json) · [`freeaiapikey.json`](./providers/freeaiapikey.json) · [`kilo.json`](./providers/kilo.json)
+
+> **`.env` keys**: `AIBBS_KEY` · `CHATANYWHERE_KEY` · `COHERE_KEY` · `FREEAIAPIKEY_KEY` · `HANZO_KEY` · `KILO_KEY` · `MODELSCOPE_KEY` · `NOVAI_KEY` · `ONOMEO_KEY` · `OPENCODE_KEY` · `RUNCRATE_KEY` · `SENSENOVA_KEY`
 
 **By Models.Dev**
 

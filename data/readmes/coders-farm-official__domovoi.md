@@ -102,7 +102,7 @@ The full picture, with ports and containers, is in
 [How the pieces fit together](#how-the-pieces-fit-together).
 
 > **Status: released and maintained.** 1.0.0 shipped in October 2026 and
-> the current release is **1.6.0**. The USB stick for old PCs has been
+> the current release is **1.6.1**. The USB stick for old PCs has been
 > tested in virtual machines only: see
 > [Status and roadmap](#status-and-roadmap). Ask questions in
 > [Discussions](https://github.com/coders-farm-official/domovoi/discussions).
@@ -225,14 +225,19 @@ changed when is in the [release notes](docs/RELEASE_NOTES.md).
 
 **This release: Domovoi v1.6.1**
 
+Version 1.6.1 is an Android app release: the app's two native libraries are
+now built from source on Linux, so anyone can rebuild them; the server and
+the house work as in 1.6.0. `stable` points at 1.6.1, and new installs follow
+it. A plain-language summary is in
+[docs/release/v1.6.1.md](docs/release/v1.6.1.md).
+
 Version 1.6.0 follows [v1.5.1](https://github.com/coders-farm-official/domovoi/releases/tag/v1.5.1).
 It is a feature release: the server, a Windows Setup (with the Windows
 satellite Setup beside it), the Mac server's installer and the Android app
 1.6.0, with one `SHA256SUMS` for every file, software bills of materials,
 and GitHub build provenance for each file
 ([verifying a release](SECURITY.md#verifying-a-release)), published as
-described in [Releasing](docs/CONTRIBUTING.md#releasing). `stable` points
-at 1.6.0, and new installs follow it. A plain-language summary is in
+described in [Releasing](docs/CONTRIBUTING.md#releasing). A plain-language summary is in
 [docs/release/v1.6.0.md](docs/release/v1.6.0.md); every change is in the
 [release notes](docs/RELEASE_NOTES.md). Since 1.5.1: a room that rings the
 phones a person said are theirs, at home and from away, and a phone that
@@ -754,7 +759,7 @@ The differences are deliberate:
   change the queue of a room that is playing, and pause or skip it, until
   an admin bans that guest (or switches guest access off).
 - **The Android app** mirrors the dashboard plus a native music player.
-  Plugins add nothing to it. Its Stations and Images screens are the app's
+  Plugins add nothing to it. Its Stations and Image Gen screens are the app's
   own, written by Coders Farm for its Radio and image plugins, and they show
   only while the server has that exact plugin; any other plugin's pages
   open in the phone's browser, on the dashboard.
@@ -776,7 +781,7 @@ The differences are deliberate:
 Plugins extend the Domovoi server: a single package can add voice handlers,
 background workers, dashboard pages, live connections (SDK 1.11), its own
 database schema, and its own settings. Plugins never ship code to the
-Android or iPhone app. The apps' Stations and Images screens are the apps'
+Android or iPhone app. The apps' Stations and Image Gen screens are the apps'
 own, shown only when Coders Farm's Radio or image plugin is installed
 ([what a plugin does not get](docs/PLUGIN_DEVELOPMENT.md#1-concepts--what-a-plugin-can-do)). The bundled **[radio plugin](plugins/radio)** (publisher:
 Coders Farm, MIT) is the reference example — internet radio and FM via

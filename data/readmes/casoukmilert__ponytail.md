@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://casoukmilert.github.io/ponytail/"><img src="docs/assets/banner.svg" alt="ponytail" width="100%"></a>
+  <a href="https://casoukmilert.github.io/ponytail/"><img src="https://github.com/casoukmilert/ponytail/raw/main/docs/assets/banner.svg" alt="ponytail" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://casoukmilert.github.io/ponytail/"><b>📘 Read the docs — Essential Tutorial</b></a></p>

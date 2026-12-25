@@ -1,46 +1,86 @@
-# Swift Semantic Search 🍏
+# DéjàLens
 
-![Preview](https://github.com/ashvardanian/ashvardanian/blob/master/repositories/SwiftSemanticSearch.jpg?raw=true#center)
+![DéjàLens banner](https://github.com/ashvardanian/ashvardanian/blob/master/repositories/DejaLens.jpg?raw=true)
 
-This Swift demo app shows you how to build real-time native AI-powered apps for Apple devices using Unum's Swift libraries and quantized models.
-Under the hood, it uses [UForm](https://github.com/unum-cloud/uform) to understand and "embed" multimodal data, like multilingual texts and images, processing them on the fly from a camera feed.
-Once the vector embeddings are computed, it uses [USearch](https://github.com/unum-cloud/usearch) to provide a real-time search over the semantic space.
-That same engine also enables geo-spatial search over the coordinates of the images and has been shown to scale even to 100M+ entries on an 🍏 iPhone easily.
+__DéjàLens__ is a camera that finds photos you already have.
+Point your phone at something, and it shows the pictures in your library that look like it: the same street years ago, or the same mug in another kitchen.
+Hold a view with one tap, and its matches stay on the screen while you move the phone, until a double tap clears it.
 
-<table>
-  <tr>
-    <td>
-      <img src="https://github.com/ashvardanian/ashvardanian/blob/master/demos/SwiftSemanticSearch-Dog.gif?raw=true" alt="SwiftSemanticSearch demo Dog">
-    </td>
-    <td>
-      <img src="https://github.com/ashvardanian/ashvardanian/blob/master/demos/SwiftSemanticSearch-Flowers.gif?raw=true" alt="SwiftSemanticSearch demo with Flowers">
-    </td>
-  </tr>
-</table>
+## Design Goals
 
-The demo app is capable of text-to-image and image-to-image search and uses `vmanot/Media` libra to fetch the camera feed, embedding, and searching frames on the fly.
-To test the demo:
+- Everything happens on the phone, so your photos, phrases and camera frames are never uploaded.
+- Camera frames are never saved, and a held view stays in memory only until you let it go.
+- Parts of a photo are compared as well as the whole, so a small object in the corner can still be found.
+- The app slows down when the phone is hot or saving power.
 
-```bash
-# Clone the repo
-git clone https://github.com/ashvardanian/SwiftSemanticSearch.git
+## Project Layout
 
-# Change directory & decompress the images dataset.zip, which brings:
-#   - `images.names.txt` with newline-separated image names
-#   - `images.uform3-image-text-english-small.fbin` - precomputed embeddings
-#   - `images.uform3-image-text-english-small.usearch` - precomputed index
-#   - `images` - directory with images
-cd SwiftSemanticSearch
-unzip dataset.zip
+```text
+DejaLens
+├── swift
+│   ├── App.swift            starting the app
+│   ├── ContentView.swift    switching between the screens, and what they share
+│   ├── LiveView.swift       the camera or a held frame, above its matches
+│   ├── SearchView.swift     the photos closest to a phrase or another photo
+│   ├── Camera.swift         the newest frame, kept only in memory
+│   ├── PhotoLibrary.swift   your photos and their changes
+│   ├── Nearby.swift         which photos were taken around you
+│   ├── SearchModel.swift    comparing what you see with what you saved
+│   └── Test.swift           checking all of that
+├── kotlin                   the same app for Android
+├── engines                  building the libraries below for iPhone
+└── DejaLens.xcodeproj       opening it all in Xcode
 ```
 
-After that, fire up the Xcode project and run the app on your fruity device!
+## Under the Hood
 
----
+The iPhone and iPad app is native Swift and SwiftUI, using Apple's own camera and photo library.
+The [Android app](kotlin/README.md) is native Kotlin and Jetpack Compose, with the same screens.
+Three libraries do the remembering:
 
-Links:
+- [UForm](https://github.com/unum-cloud/UForm), in C++, turns photos, frames and phrases into comparable vectors.
+- [USearch](https://github.com/unum-cloud/USearch), in C++, finds each photo by its best-matching part.
+- [NumKong](https://github.com/ashvardanian/NumKong), in C and C++, does the arithmetic behind each comparison.
 
-- [Preprocessing datasets](https://github.com/ashvardanian/SwiftSemanticSearch/blob/main/images.ipynb)
-- [USearch Swift docs](https://unum-cloud.github.io/usearch/swift)
-- [Form Swift docs](https://unum-cloud.github.io/uform/swift)
+The headings are set in [Poppins](https://github.com/itfoundry/Poppins), under the SIL Open Font License, which ships with each app.
+The icons are Google's [Material Symbols](https://github.com/google/material-design-icons), under the Apache License 2.0.
 
+## Running It
+
+For Android, follow [its own page](kotlin/README.md).
+For iPhone, you need Xcode 27, CMake 4.3 or newer, Ninja, and an iPhone, iPad or simulator with iOS 26.
+Build the libraries once for a device, the simulator, or both:
+
+```sh
+git clone https://github.com/ashvardanian/DejaLens
+cd DejaLens/engines
+cmake --preset iphoneos && cmake --build --preset iphoneos
+cmake --preset iphonesimulator && cmake --build --preset iphonesimulator
+```
+
+Put a UForm v4 checkpoint at `model.safetensors` in the root of the repository.
+Until one is published, make a small untrained one from a clone of UForm, which needs its submodules and `fmt`:
+
+```sh
+cmake --preset release && cmake --build --preset release --target uform_tiny_checkpoint
+build_release/test/uform_tiny_checkpoint path/to/DejaLens/model.safetensors
+```
+
+Then open `DejaLens.xcodeproj`, choose your own team and bundle identifier under Signing & Capabilities, and run the app.
+
+If you plan to commit, let Git check the formatting and the message first:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+## Known Limits
+
+- The Android app shows the camera, held frames and your photos, but can't match them yet.
+- An untrained model runs, but its matches mean nothing.
+- The camera has not been tried on a real iPhone yet.
+- Photos taken nearby can be told apart, but no button asks for them yet.
+- Photos are indexed only while the app is open, and it continues where it stopped.
+- Replacing the model indexes every photo again.
+- Photos kept only in iCloud are compared by their small local previews.
+- The simulator has no camera, so only phrases and similar photos can be searched there.

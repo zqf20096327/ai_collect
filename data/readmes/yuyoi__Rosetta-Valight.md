@@ -30,6 +30,16 @@ Valight fills that gap: one RX 470 gets to about **70 % of an RTX 3060's chat sp
 | Prompt (pp512) | 215 t/s | **249 t/s** | +16 % |
 | Perplexity | 6.0124 | 6.0058 | same |
 
+**New: one chat with a 35B MoE on three cards.** A bigger patch for llama.cpp b13494 goes after the waiting between the many small GPU jobs and between the cards. Qwen4-35B-A3B MoE, IQ4_XS, three RX 470 8 GB:
+
+| Tokens/s, Qwen4-35B-A3B MoE, IQ4_XS, three RX 470 8 GB | Same program, switches off | Standard | Two rows (experimental) |
+|---|---|---|---|
+| Prose, sampled (the hard case) | 22.7 | **42.1** | **50.2** |
+| Four answers, first time asked, greedy | 24.2 | **42.8** | **47.5** |
+| The same four asked again (the best case) | 27.0 | **50.8** | **62.0** |
+
+"Switches off" is this patched program with every speed switch off. **It is not stock llama.cpp.** Standard and two rows were run with the preload library from [Neolite](https://github.com/yuyoi/Neolite). How to build and run it, what each switch does, and what to watch out for: [llama_b13494/](llama_b13494/README.md).
+
 | Qwen3-8B IQ3_S (3-bit, 30 % smaller) | Stock | **Valight** | Change |
 |---|---|---|---|
 | Chat (tg128) | 27.3 t/s | **36-38 t/s** | +33-40 % |
@@ -78,6 +88,9 @@ Full tables, caveats and the 3060 comparison: [docs/BENCHMARKS.md](docs/BENCHMAR
 | `binop` | f32 add / mul for same-shape, bias-row and per-channel layouts, plain vec4 streaming | 1.45-3.2x, exact |
 | `fa_rpl` | flash attention, one query row per lane, K/V through the scalar unit (image models, LLM prompts with their mask) | 1.3-1.8x per attention call; long-context prompts +26 % at 8k |
 | FA tiles | flash-attention tile shapes picked for GCN, for the attention that stays stock (chat decode) | ~1.06x on real attention |
+| `mv_iq4xs_rpl`, `mv_q5k_rpl` | IQ4_XS and q5_K matvec, row per lane (b13494 patch only) | |
+| `moe_fuse*` | a MoE layer's expert block in two GPU jobs, shared expert included (b13494 patch only) | fewer, bigger jobs |
+| `gdn_prep`, `gnorm`, `conv_state`, `hcpre_*` | the small jobs around Qwen's delta-net and hyper-connection layers, folded together (b13494 patch only) | fewer, bigger jobs |
 
 How each one works, and the dead ends: [docs/HOW_IT_WORKS.md](docs/HOW_IT_WORKS.md).
 
@@ -118,7 +131,7 @@ Switches (environment variables):
 
 Three things keep work on the card and out of system RAM (see "System RAM" in [docs/BENCHMARKS.md](docs/BENCHMARKS.md)): Valight caps and releases ggml's upload buffer; `sdcpp_patch/apply_stream_load.py` makes stable-diffusion.cpp load big tensors in pieces (`SD_LOAD_CHUNK_MB`, default 64); and for stable-diffusion.cpp set `GGML_VK_REUSE_BUFFERS=0` when a model is close to filling the card. On an 8 GB host HiDream-O1's lowest free RAM went from 3.5 to 5.8 GB, and Flux at 1024 px fits one 8 GB card.
 
-Supported weights: q4_K, q6_K, IQ3_S (2D, rows divisible by 64). Everything else, and the token embedding, runs stock. On first use each eligible weight is reordered in place on the GPU into Valight's layout; that takes a few seconds once per load. Weights that are overwritten, reloaded or streamed later (stable-diffusion.cpp offloading) are noticed through hooks on every buffer write and reordered again.
+Supported weights: q4_K, q6_K, IQ3_S (2D, rows divisible by 64). The b13494 patch adds IQ4_XS and q5_K. Everything else, and the token embedding, runs stock. On first use each eligible weight is reordered in place on the GPU into Valight's layout; that takes a few seconds once per load. Weights that are overwritten, reloaded or streamed later (stable-diffusion.cpp offloading) are noticed through hooks on every buffer write and reordered again.
 
 ### stable-diffusion.cpp
 

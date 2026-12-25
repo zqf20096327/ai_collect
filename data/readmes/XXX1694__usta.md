@@ -24,8 +24,8 @@
 ## What you get
 
 - **A first start that ends in an answer.** Usta finds Claude Code and your account. What is missing it installs or opens with one click, in a terminal you can watch. Choose a folder, and the chat is open with three first tasks.
-- **Home.** One sentence says how many sessions need you. Under it stands the first question, large, and you answer it there with a key or a click. Below are the others who wait, then who works, then what is ready, across all your projects.
-- **Session.** A page to read: what you said, what the agent answered, and between them quiet lines of what it did. Several agents are one line that opens in place, each called by what it is: *Builder 2*, *Tester*. Permission, question and plan cards show the whole request and are answered right there.
+- **Home.** One sentence says how many sessions need you. Under it stands the first question, large, and you answer it there with a key or a click. Below are the others who wait, then who works, then what is ready, across all your projects. Each says in plain words what it does, and the sidebar keeps those that need you apart from those that work.
+- **Session.** A page to read: what you said, what the agent answered, and between them quiet lines of what it did. Several agents are one line that names those at work and opens in place, each called by what it is: *Builder 2*, *Tester*. Permission, question and plan cards show the whole request and are answered right there.
 - **Team.** When an agent starts others, a tree shows who started whom, who works, who waits and why one stopped, and the same agents as bars show when. Replay plays the whole work again.
 - **Commits.** The tree of branches and merges in the sidebar, live. The branch you are on is always in sight, the commits of an agent at work are turquoise, and it says in words what is on GitHub.
 - **Changes.** Git status and per-file diffs, unified or side by side. Commit in one click under the name of the task, and the button itself says when it is done; stage, revert with a backup, open a pull request, comment on a line. A worktree pool keeps parallel agents apart.
@@ -35,7 +35,8 @@
 - **Terminal.** Real terminals per session, for your own commands. Claude Code runs behind the chat; its own screen comes when it asks something there, or by `Agent terminal` in the palette.
 - **Tools for the agent.** A built-in MCP server for devices, web pages, checks and scenarios. The agent reads screens as text; screenshots are rationed.
 - **Trouble in plain words.** No network, a used up plan, a lost sign-in, a damaged file: Usta says what happened and offers the next step on a button. A merge that would touch your unsaved changes is refused before git starts.
-- **Quiet.** A black, flat window with few words. Turquoise is the agent, amber is what waits for you. A window where nothing happens draws no frames, and Reduce motion stills the rest.
+- **New session.** It begins with the task: write what Claude should do and press Enter.
+- **Quiet.** A black, flat window with few words, its text from 90 to 130 %. Turquoise is the agent, amber is what waits for you. A window where nothing happens draws no frames, and Reduce motion stills the rest.
 
 Usta is open source and needs no paid service of its own. What a model is not needed for runs without one.
 
@@ -50,12 +51,11 @@ Usta is open source and needs no paid service of its own. What a model is not ne
 [**Usta.dmg**](https://github.com/XXX1694/usta/releases/latest/download/Usta.dmg), for macOS 13 or newer on Apple Silicon. Rust is not needed.
 
 1. Open the file and drag Usta into Applications.
-2. Open Usta. The first time macOS says that it cannot check the app, because Usta has no paid Apple certificate.
-3. Open System Settings → Privacy & Security, find Usta at the bottom and press Open Anyway.
+2. Open Usta. It is signed with a Developer ID and checked by Apple.
 
-**To remove Usta**, open Settings → Projects in it and press Remove: its lines leave the Claude settings of all your projects. Then drag the app to the Trash. What stays until you delete it yourself: the history in `~/Library/Application Support/Usta` and the worktrees of agents in `~/.ade/worktrees`, which may hold work nobody merged. Lines that were not removed do nothing without Usta.
+**To remove Usta**, open Settings → Projects in it and press Remove: its lines leave the Claude settings of all your projects. Then drag the app to the Trash. What stays until you delete it yourself: the history and its copies in `~/Library/Application Support/Usta`, the log in `~/Library/Logs/Usta`, the worktrees of agents in `~/.ade/worktrees`, which may hold work nobody merged, and in each project the folder `.git/usta`, where Usta keeps what it can bring back. Lines that were not removed do nothing without Usta.
 
-The file is built from the code of `beta` by `scripts/bundle-macos.sh`, as a rule on GitHub when a version is released; all of them are in [Releases](https://github.com/XXX1694/usta/releases), with what changed in [`CHANGELOG.md`](CHANGELOG.md).
+The file is built from the code of `beta` by `scripts/bundle-macos.sh`, signed and sent to Apple when a version is released; all of them are in [Releases](https://github.com/XXX1694/usta/releases), with what changed in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Requirements
 
@@ -78,16 +78,16 @@ cargo run -p ade-ui -- --data /tmp/try.db ~/code/app   # another store, with a p
 ./scripts/bundle-macos.sh                     # Usta.app and a disk image in target/bundle
 ```
 
-Sessions are kept in `~/Library/Application Support/Usta/usta.db`. Adding a project writes Claude Code hooks into that project's `.claude/settings.local.json`; they report to a local endpoint on `127.0.0.1` that checks a token.
+Sessions are kept in `~/Library/Application Support/Usta/usta.db`; before an update changes it, Usta puts a copy in `copies/` beside it and keeps the three last ones. What went wrong inside Usta is in `~/Library/Logs/Usta`. Adding a project writes Claude Code hooks into that project's `.claude/settings.local.json`; they report to a local endpoint on `127.0.0.1` that checks a token.
 
 | Keys | Does |
 | - | - |
-| `⌘K`, `⌘⇧P`, `⌘P` | Command palette |
+| `⌘K`, `⌘⇧P`, `⌘P`, `⌘⇧F` | Command palette: sessions, projects, commands |
 | `⌘N` | New session |
 | `⌘1` … `⌘9` | The first to ninth session in the sidebar |
 | `⌃Tab`, `⌘⇧]` / `⌃⇧Tab`, `⌘⇧[` | Next / previous session |
 | `⌘U`, `⌘V` | Add files to the message, paste a picture |
-| `⌘⇧F` | Search the sessions |
+| `⌘+`, `⌘−`, `⌘0` | Larger, smaller, usual text |
 | `⌘B` / `⌘J` | Sidebar / side panel |
 | `⌘R` / `⌘.` | Run / stop the project |
 | ``⌃` `` / ``⌃⇧` `` | Terminal / new terminal tab |
@@ -111,6 +111,7 @@ Sessions are kept in `~/Library/Application Support/Usta/usta.db`. Adding a proj
 | `ade-mcp` | Built-in MCP server and screenshot gatekeeper |
 | `ade-devices` | iOS Simulator, Android emulator, web page: live picture, touch, reading the screen |
 | `ade-board` | Scenarios, the runner of the device board, reports |
+| `ade-words` | Every word a person reads, in all languages side by side, and numbers, dates and sizes in words |
 | `ade-bench` | Tasks that compare bare Claude Code with Usta; not part of the app |
 | `ade-draw` | Drawings in the chat without GPUI: the model, Mermaid, SVG cleaning, the layout, charts |
 
@@ -131,7 +132,6 @@ The rules every change follows are in [`CLAUDE.md`](CLAUDE.md). The product and 
 - Codex runs in the terminal tab; its chat is not built.
 - Live devices were proven with one iPhone simulator (iOS 26.4, Xcode 26.4.1) and one Android emulator (API 35). iPads, other versions and several simulators or emulators at once have not been tried. Physical phones are not supported.
 - The live picture of a simulator uses private parts of Xcode, which a new version can change. Usta then says so and falls back to a slower picture.
-- The app is not notarized, so macOS asks about it on the first start, and may ask for access to folders again after an update.
 - macOS notifications appear only when Usta runs from the app bundle.
 - A database from before live devices may hold text that an agent typed on a device, passwords too. Delete those sessions if that matters to you.
 

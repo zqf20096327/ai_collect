@@ -12,26 +12,54 @@
 
 <h3 align="center">Your AI does the job once. After that, it's one command, no model, $0.</h3>
 
-<p align="center"><sub>For the jobs you repeat, in apps nightskill has learned. $0 is the model cost of each run. Learning a new app uses a model once, and the apps in the hub are ready to install.</sub></p>
+<p align="center"><sub>For the jobs you repeat, on websites and in apps nightskill has learned. $0 is the model cost of each run. Learning uses a model once.</sub></p>
+
+<p align="center">
+  <img src="docs/videos/words.gif" alt="Real runs: Claude Code orders three products in a demo web shop once, in 23 seconds for $0.009; nightskill reads the steps in the background and turns them into a command that takes a list; the command orders the five products of input.csv in 2 seconds with no model; the same shop with a plain sentence takes nightskill 7 seconds and $0.0004, and Claude Code 24 seconds and $0.0085" width="100%">
+  <br><sub>Claude does it once, nightskill learns it in the background, then it is a command for $0 or a sentence for $0.0004. Real runs in a demo shop; the clocks show the real seconds. <a href="docs/videos/words.mp4">The video</a>, <a href="https://melih-unsal.github.io/nightskill/jobs/#in-your-own-words">the numbers</a></sub>
+</p>
+
+## Let Claude do it once
+
+```bash
+uv tool install "nightskill[lite]"
+nightskill watch --connect claude    # once; then use Claude Code as always
+```
+
+When Claude does something in its browser ([Playwright MCP](https://github.com/microsoft/playwright-mcp)), nightskill makes a
+command of it by itself. You record nothing and teach nothing:
+
+```bash
+nightskill job list                                          # what it has learned
+nightskill run saucedemo-place-order products=@input.csv:Item first_name=Ada last_name=Park zip=80202    # no model, $0
+nightskill run "order what we still need from input.csv for Ada Park, zip 80202"                        # a small model picks the inputs
+nightskill run add-crm-customer --from leads.csv status=Lead                                            # a whole table, $0
+```
+
+Claude ordered three products; the command takes any number of them. With a sentence, a small model reads it and the files it names, once, and the
+command still does the clicking: $0.0004 here, where Claude Code took $0.0085 for the same request
+([the numbers](https://melih-unsal.github.io/nightskill/jobs/#in-your-own-words)).
+
+Claude gets the job as a tool, too, and then makes one call instead of clicking through the pages. Jobs that only look something up are
+checked with other inputs before they count. When Claude did not get it done, or you say that it was wrong, nothing is learned. Jobs that send, save or order are never tried by themselves. It needs no API key: without one, your own `claude` command
+reads the session. [How it works, and what stays on your computer](https://melih-unsal.github.io/nightskill/jobs/#without-a-lesson-what-your-agent-does-in-its-browser).
+
+## Any app, with tools
 
 nightskill explores a web or desktop app, even one with no API, and writes an MCP server for it: tools such as "add a
 customer" or "export the image", each tested on the real app. Claude Code, Codex, Gemini CLI, OpenClaw or any
 MCP client then makes one tool call instead of looping over screenshots.
 
-<p align="center">
-  <img src="docs/videos/one-command.gif" alt="A real run, sped up: OpenClaw with Haiku 5.5 makes a spending report from HomeBank in LibreOffice Calc once, for $0.007 in 88 seconds. nightskill job save makes one command of it. After a new expense, the command makes the report again with a new row and a new slice in the chart, in 48 seconds, with no model, for $0" width="100%">
-  <br><sub>A real run, sped up. OpenClaw made the report once for $0.007 with Claude Haiku 5.5. Then one command made it again on new data, with no model. <a href="docs/videos/one-command.mp4">The 38 second video</a>, <a href="https://melih-unsal.github.io/nightskill/examples/#done-once-then-one-command">the numbers</a></sub>
-</p>
-
-## Done once, then one command
+What an agent did with those tools becomes one command, too, across several apps. Here is a report from HomeBank with a chart in LibreOffice Calc,
+made by an agent once for $0.007, and then on new data with no model
+([the video](docs/videos/one-command.mp4)):
 
 ```bash
 nightskill job save month-report     # what your agent just did, in one app or in several
 nightskill run month-report          # the same again, with no model
 ```
 
-The tool calls of a finished job become one command. What was read is read again, so a new expense in HomeBank is a new row in
-the LibreOffice table and a new slice in its chart, for $0. [More on jobs](https://melih-unsal.github.io/nightskill/jobs/).
+[More on jobs](https://melih-unsal.github.io/nightskill/jobs/).
 
 ## What your agent gets
 

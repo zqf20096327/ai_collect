@@ -31,7 +31,7 @@
 
 - **手机端（iOS / Android，100% 兼容 Expo Go）**：React Native 0.88 + Expo SDK 58 + TypeScript；全屏沉浸聊天 + 左侧滑出抽屉（含独立 **「文件管理」** 页与头像直达设置）；内置 **JAI 智能中枢**（快慢模型省钱路由、`L0-L3` 审批分级、自主三态联网、`web_search → web_fetch` 两步深读、8 种原生 Generative UI 可视化卡片、免 Key 行情/天气/本地计算、电脑文件检索与受控运维工具）；支持免下载 HTTP 206 原生流式播放与 **Infuse / VLC / nPlayer / SenPlayer** 第三方拉起及系统分享；内置离线轻量 JME 记忆库，API Key 与设备令牌统一存入 `expo-secure-store`；设置页单开关自动发现局域网电脑并弹窗配对。
 - **桌面端（macOS & Windows 原生客户端，`desktop/`）**：Tauri 2（原生窗口 + 系统托盘）+ 内嵌 Python FastAPI 守护进程 + React 控制台；内置完整 JME 记忆库（支持只读导入旧 `jme.db`）、**CC Switch** 只读成本管控（严禁读密钥字段）、电脑端模型统一管理与双向同步、本机 Agent（OpenCode / Claude Code / Codex / DSH）项目与历史会话自动探测；新增 **跨平台（macOS / Windows）文件检索与 HTTP 206 流媒体引擎**（目录白名单与防穿越、4 小时短时效流令牌）、**受控系统管家**（macOS 废纸篓 / Windows 回收站清理零硬删、SSRF 守卫下载、参数化 `brew` / `winget` 安装）及 **macOS 权限检测与重启续接引导页**。
-- **云端商业服务（V1.0.0，闭源）**：以托管服务形态提供邮箱验证码注册登录、积分额度与流水账本、CDK 兑换、多设备记忆同步与商业化 LLM 网关。**该服务端实现与商业管理台为闭源专有代码，不在本仓库内，也不随本仓库授权**（见 [NOTICE](NOTICE)）。开源客户端只需配置云端地址即可接入：桌面端「设置 → 账号与额度」可登录注册、查流水、兑换与注销，登录后自动切换云端模型并在 JAI 对话中按积分计费。
+- **云端商业服务（JarvisHub V1.0.0，闭源）**：客户端四端（iOS / Android / macOS / Windows）完全开源（`Apache-2.0`），支持本地自带 Key（BYOK）离线或局域网使用；并可选连接官方闭源 **JarvisHub** 云端服务，体验免配置积分额度、邮箱验证码注册登录、CDK 兑换、多设备记忆同步与商业化 LLM 网关。**该服务端实现与商业管理台为闭源专有代码，不在本仓库内，也不随本仓库授权**（见 [NOTICE](NOTICE)）。桌面端「设置 → 账号与额度」与手机端「抽屉 / 设置 → 账户与额度」均可直接接入。
 - **独立开源记忆生态**：面向第三方 AI 应用的独立记忆基础设施已拆分至开源仓库 [JarvisMind](https://github.com/marcuslong0618/JarvisMind)（MIT）。
 
 > 本页信息以仓库当前代码与实跑测试为准，未实现的功能不写成已实现。
@@ -63,6 +63,7 @@
 | 2026-12-08 | **3.1.0（`feat/mac-media-ops-v1`，Mac 文件检索、免下载流媒体与受控系统管家）**：桌面端新增授权目录检索（`mdfind` + 受控遍历）、目录浏览（`/api/v1/files/browse`）、`HTTP 206 Partial Content` 分块流媒体（4 小时单文件绑定令牌 + 后缀友好流 URL）、不可读文件 `403 file_permission_denied` 精准识别、受控系统管家（废纸篓移动零硬删、SSRF 守卫异步下载、参数化 `brew` 安装）、「设置 → 文件与管家」面板，以及 **macOS 系统权限检测与重启续接引导页**；手机端贯通 `file_search` / `cleanup_scan` / `cleanup_execute` / `download_file` / `install_software` 双端 JAI 工具与 `L2/L3` 审批，上线聊天内嵌流媒体卡片 + `expo-video` 全屏播放器、抽屉独立 **「文件管理」** 页（`app/files.tsx`）及 **Infuse / VLC / nPlayer / SenPlayer** 第三方拉起与 `expo-sharing` 系统分享 |
 | 2026-12-09 | **云端商业化 V1（闭源商业版，服务版本 1.0.0）**：新增独立 FastAPI 云服务（邮箱验证码注册登录 + JWT 双令牌/刷新轮换/会话吊销即时失效、积分额度与流水账本、CDK 兑换码、多设备记忆同步 `pull`/`push`）与 OpenAI 兼容 LLM 网关（`/v1/models`、`/v1/chat/completions` 含 SSE 流式；多上游渠道按优先级/权重加权调度、失败转移与冷却、单 Key 美元预算池自动熔断、缓存命中 token 单独计价、虚拟子密钥按模型授权）；上线 Vite 管理台「经营概览 / 渠道与预算池 / 虚拟子 Key / 用户与风控 / 兑换码 CDK / 模型定价与审计」6 大页与超管登录、合伙人 `RBAC`（`none` / `partner` / `super_admin`）、5 级会员身份（普通会员 / 内测专属 / 爱发电付费用户 / 核心股东 / 合作商）；桌面端新增「设置 → 账号与额度」与登录注册弹窗，登录后自动接入云端模型并在 JAI 对话中按积分计费，支持流水查询、CDK 兑换与账号注销（云端测试 20 passed） |
 | 2026-12-09 | **3.1.0（Windows 端功能对齐与四端全量发布）**：Windows 桌面端完整对齐 `v3.1.0`（`Videos / Pictures / Music` 默认目录探测、盘符根标签、`$RECYCLE.BIN` / `AppData` / `NTUSER.DAT` 过滤拦截、Win32 `SHFileOperationW` 回收站清理、`winget` 参数化安装、「设置 → 文件与管家 / 系统」平台动态适配、修复 `is_safe_project_path` Windows 临时目录判定）；构建内嵌 Python 运行时的 NSIS 安装包并通过 17899 烟测，正式集齐 **macOS（`.zip`）/ Windows（`.exe`）/ Android（`.apk` 即装即用）/ iOS（`.ipa` 自签即用）** 四端至 GitHub `v3.1.0` Release（附 `SHA256SUMS.txt`） |
+| 2026-12-14 ~ 12-25 | **3.2.1（极速文件搜索 V2、桌面端体验修复、官网与 Windows 秒级热更新）**：桌面端新增 `fast_search_index.py` 纯标准库 SQLite WAL + FTS5 搜索引擎（办公文档白名单、内部/敏感目录拉黑、独立只读连接、两阶段并发索引、中文 2-gram 正文穿透、GB2312 拼音首字母、自然时间/来源/格式词解析、同大小 SHA-256 跨软件去重与版本簇对比、`open/locate/copy/diff` 动作闭环），并在工作台新增「极速搜文件」黑白极简面板、`jai_chat` `file_search` 透传；修复桌面端对话区 Markdown 管道表格渲染、历史会话标题省略号与侧栏账户卡片防重叠；新增 Windows 秒级热更新脚本 `desktop/win/sync-win-hot.ps1`（改完前后端直同步已安装目录并重启，免重编 Rust/NSIS）；新增纯静态单色极简官网 `website/`（四端 `v3.1.0` 直链 + 自动系统识别 + `SHA256SUMS.txt`，可直发 Cloudflare Pages 绑定 `trumpcard.cn`） |
 
 ---
 
@@ -107,6 +108,9 @@ New-NetFirewallRule -DisplayName "Jarvis Desktop 7890" -Direction Inbound -Proto
 
 # 一键打包 Windows 原生应用（Tauri 2 NSIS 安装包，含独立冒烟验证）
 .\desktop\win\build-win-app.ps1
+
+# 仅更新 Python 后端 / React 前端时，秒级热同步到已安装桌面端（免重编 Rust/NSIS）
+.\desktop\win\sync-win-hot.ps1
 ```
 
 ### 3. 手机一键连接电脑
@@ -117,13 +121,13 @@ New-NetFirewallRule -DisplayName "Jarvis Desktop 7890" -Direction Inbound -Proto
 
 > 局域网模式仅建议在可信家庭或办公内网使用；控制台令牌保存在 `~/.jarvis-desktop/token`（启动脚本不打印明文令牌）。
 
-### 4. 接入云端商业服务（可选，客户端侧）
+### 4. 接入官方闭源云端服务 JarvisHub（可选，客户端侧）
 
-云端服务为**闭源商业版本**，服务端实现、自托管部署方式与接口文档不随本仓库提供。开源客户端按地址接入即可：
+客户端四端（iOS / Android / macOS / Windows）完全开源（`Apache-2.0`），支持本地自带 Key（BYOK）离线或局域网使用；如需免配置体验云端模型与多端同步，可选连接官方闭源 **JarvisHub** 云端服务（服务端实现与自托管部署不随本仓库提供）：
 
-1. 桌面端 **设置 → 账号与额度** → 登录 / 注册；
-2. 在「云端地址」填入你使用的服务地址（由托管实例或商业版提供方给出）；
-3. 登录后自动切换云端模型，JAI 对话按积分计费，同页可查流水、兑换 CDK 与注销账号。
+1. 桌面端 **设置 → 账号与额度** 或手机端 **抽屉 / 设置 → 账户与额度** → 登录 / 注册；
+2. 默认直连官方地址，也可在「云端服务器」填入自定义服务地址；
+3. 登录后自动拉取可用云端模型，JAI 对话按积分计费，同页可查消费流水、兑换 CDK、云同步与注销账号。
 
 ### 5. 运行测试
 

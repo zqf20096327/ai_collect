@@ -13,7 +13,7 @@
 [![Node](https://img.shields.io/badge/Node-%E2%89%A5_22.5-green.svg)](#-快速开始)
 [![GitHub stars](https://img.shields.io/github/stars/mowangniu340-eng/guanxing-agent?style=social)](https://github.com/mowangniu340-eng/guanxing-agent/stargazers)
 
-### [🚀 在线体验](https://guanxing.damengmeng.us.ci) · [⚡ 30 秒上手](#quickstart) · [⭐ Star 支持](https://github.com/mowangniu340-eng/guanxing-agent)
+### [🚀 在线体验](https://guanxing.damengmeng.us.ci/?utm_source=github&utm_medium=readme&utm_campaign=launch) · [⚡ 30 秒上手](#quickstart) · [⭐ Star 支持](https://github.com/mowangniu340-eng/guanxing-agent)
 
 [备用地址](https://guanxing.mowangniu340.workers.dev) · [紫微星图 MCP](https://github.com/mowangniu340-eng/ziwei-xingtu-mcp) · [方法论](docs/METHODOLOGY.md) · [路线图](#-路线图) · [FAQ](#-faq)
 
@@ -32,7 +32,7 @@
 
 **在线版（无需安装）**
 
-1. 打开 [在线体验](https://guanxing.damengmeng.us.ci)，游客可先体验一次完整排盘与解读；
+1. 打开 [在线体验](https://guanxing.damengmeng.us.ci/?utm_source=github&utm_medium=readme&utm_campaign=launch)，游客可先体验一次完整排盘与解读；
 2. 输入出生日期、时间、性别与城市，生成命盘；
 3. 直接对着命盘提问（如「今年事业如何」），展开回答即可核对图谱依据。注册账号后可保存命盘档案、预测账本与日记；注册邮箱须为 QQ / 163 / Gmail 等主流邮箱，不支持临时邮箱。
 
@@ -290,6 +290,19 @@ ZIWEI_COMMERCIAL=1 npm run build-graph  # 商用构建：剔除 CC BY-NC-SA 原�
 
 **可以商用吗？**
 代码为 MIT；资料分层授权，倪师原话为 CC BY-NC-SA 4.0 并已隔离打标，商用构建可一键剔除非商业节点，详见 [docs/LICENSES.md](docs/LICENSES.md)。
+
+## 💬 交流群
+
+欢迎加入观星阁 QQ 交流群，交流使用体验、反馈问题，一起讨论紫微斗数。
+
+- 群名：观星guanxing
+- 群号：`1141564036`（在 QQ 搜索群号，或扫码加入）
+
+<div align="center">
+
+<img src="docs/assets/qq-group-qr.png" alt="观星阁 QQ 交流群二维码" width="240" />
+
+</div>
 
 ## 🤝 参与贡献
 

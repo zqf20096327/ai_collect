@@ -128,6 +128,8 @@ Type `/` to see what’s available in the current chat. Reviews need a Git repos
 
 ### Goals, background tasks, and subagents
 
+The Tasks bar above the composer shows progress and the current step. Expand it to see each step’s status. The in-progress count includes pending steps. The processed count includes completed and cancelled steps. Once all steps are done or cancelled, the summary shows only the number completed in both views. Cancelled steps don’t count toward progress or completion. Ask the agent to revise or clear the list. An unfinished list stays available when you reopen the chat or compact its history.
+
 | Need                                          | Use                | Example                                                                                                         |
 | --------------------------------------------- | ------------------ | --------------------------------------------------------------------------------------------------------------- |
 | Reach a verifiable outcome                    | Goal               | `/goal Fix broken links, rerun the checker, and list any remaining failures`                                    |
@@ -140,6 +142,8 @@ Goals can make repeated model calls and consume your provider quota. Use `/goal 
 For example, `/goal --tokens 80000 --requests 20 --seconds 900 --verify Fix the failing tests` sets three optional limits and requests a separate read-only review before completion. The goal shares its budget with subagents and the reviewer. Review uses the current model and costs additional requests. Without `--verify`, the usual completion checks still apply.
 
 The goal bar shows usage for these options. Token totals include cached tokens and use estimates when the provider omits usage. In-flight requests can take the total past the token limit. Time spent paused or waiting for your answer does not count. Resume adds another allowance only for exhausted limits.
+
+The agent picks a subagent type for each task. A worker can edit files and run commands. An explore subagent researches files, past chats and the web, and a verifier checks finished work. Explore and verifier subagents are read-only: they cannot write files, run tests or builds, use connectors or delegate further. Every subagent follows the permission mode of its chat, and its approval requests appear there. A subagent keeps its type when resumed.
 
 You can ask the agent to pass new instructions to a running subagent or resume a finished one. Specify a configured model and reasoning effort when delegating. New subagents inherit the parent settings by default, and resumed subagents retain their own settings.
 
@@ -206,7 +210,7 @@ Use **Always allow** on eligible cards to remember a choice for the session or p
 
 Automatic checks may send your latest request and the proposed action to your selected model provider and consume tokens. The checker receives no tools, attachments or tool history.
 
-Restricted modes limit writes but do not isolate all reads or network access. Protect backups of the application data directory: it contains chat history, attachments, and service settings. Search API keys and custom headers reside in the local database. See the [privacy terms](docs/privacy.md) for service-specific data flows and the [security policy](SECURITY.md) for private reports.
+Restricted modes limit writes but do not isolate all reads or network access. Protect backups of the application data directory: it contains chat history, attachments, and service settings. Search API keys and custom headers reside in the local database. Error logs and crash reports stay on this device. Nisyro backs up damaged chat files locally before repairing them. See the [privacy terms](docs/privacy.md) for service-specific data flows and the [security policy](SECURITY.md) for private reports.
 
 ## Build from source
 

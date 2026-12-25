@@ -9,33 +9,32 @@ to run the models inside your DAW, or from the standalone app.
 gary4local is built with Tauri, Rust, and Svelte. the old
 PyInstaller/Inno Setup flow remains available in the older branch history.
 
-## update 12/22 - v0.9.0
+## update 12/24 - v0.9.1
 
-[download gary4local v0.9.0](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.9.0).
+[download gary4local v0.9.1](https://github.com/betweentwomidnights/gary-localhost-installer/releases/tag/v0.9.1).
 
-carey has a sibling. [ACE Music](https://acemusic.ai) v1 Flash runs beside
-ACE-Step as its own service, through
-[acemusic.cpp](https://github.com/betweentwomidnights/acemusic.cpp), our GGML
-port of it. open **models** in the ACE Music row to download it (8.9 GB), then
-press **start**.
+ACE Music's runtime couldn't load on macOS 13 or 14. it's built for macOS 13.3
+and newer now, so press **update runtime** in the ACE Music row if it wouldn't
+start on your mac.
 
-in gary4juce it's the **ACE Music** sub-tab under carey:
+yuey has two new choices for continuing a recording, both in its generation
+panel:
 
-- **create** songs with or without lyrics. it can write a score first, and you
-  get that score back as midi.
-- **remix** a recording, gary's output or your own midi in a new style.
-- **continue** from the score, or from up to 240 seconds of the audio itself.
+- **audio tokenizer** can switch to
+  [wannabe v3](https://huggingface.co/ManyOtherFunctions/Yue2-WannabeTokenizer)
+  by ManyOtherFunctions, a 1.7 GB download. in our tests it stayed closer to the
+  recording. the two write different music from the same clip, so try both.
+- **keep my recording** puts your own audio back over the start of the
+  continuation. it's off by default.
 
-remixing or continuing a recording needs a few extra files. **add audio tools**
-in the ACE Music panel downloads whatever you're missing, up to 3.5 GB plus
-yuey's runtime. you don't have to set up yuey.
+both need yuey's new runtime. SA3, stable audio and foundation-1 have a new one
+too. each shows **update runtime** until you install it.
 
-**natural length, seconds** in the same panel sets how long a song can get when
-you let ACE Music choose: 120 seconds unless you raise it, up to 600.
+ACE Music itself arrived in v0.9.0, two days ago. what it does and how to set it
+up is in [CHANGELOG.md](CHANGELOG.md), with the rest of the older release notes.
 
 pair it with [gary4juce v5.2.0](https://github.com/betweentwomidnights/gary4juce/releases/tag/v5.2.0).
-headless gary moves to v0.6.0 and runs ACE Music too. `gary update` installs it.
-older release notes live in [CHANGELOG.md](CHANGELOG.md).
+headless gary moves to v0.6.1. `gary update` installs it.
 
 ## roadmap
 
@@ -117,7 +116,8 @@ behavior that doesn't belong on the front page, is in
 
 - development runs directly from the repo.
 - production syncs the bundled service source into the selected runtime storage folder under `services`.
-- new installs default runtime storage to `gary4local-data` inside the install folder, so choosing an external install drive also moves service envs, caches, logs, and local models there.
+- on Windows, new installs default runtime storage to `gary4local-data` inside the install folder, so choosing an external install drive also moves service envs, caches, logs, and local models there.
+- on a Mac, runtime storage defaults to your Library folder wherever the app is. to use an external drive, keep `gary4local` in Applications and move only its storage: press **storage**, then **choose folder**. the steps are in the [macOS guide](docs/macos-desktop.md#use-an-external-drive).
 - `set up all runtimes` installs each shared engine once and offers one CUDA/Vulkan choice on NVIDIA machines before downloading (other machines use Vulkan where available). It does not download models. Open `models` for the services you want to use; download a model and its shared components, then press `use` to select it and finish its checks. Vulkan is a smaller download; CUDA shares its NVIDIA redistributables across engines but still needs an engine-specific backend.
 - when uninstalling, `delete settings and default runtime data` also removes `gary4local-data` beside the app, including models, outputs and LoRAs. Custom storage and legacy `%APPDATA%\Gary4JUCE` are kept; check the app's storage settings for their locations before uninstalling and remove those folders manually if no longer needed.
 - existing installs keep using `%APPDATA%\Gary4JUCE` when data is already present. the storage button in the app can choose a new folder for the next restart.

@@ -8,8 +8,8 @@ server (`llama-server`, `bloomery-serve`, Strata), and it works with any OpenAI-
 
 - **It is small.** One binary of 7.8 to 9.8 MB, no runtime to install, about 13 MB of memory while it waits for you, and
   a system text of 2,450 bytes. Your machine's memory is for the model ([below](#small)).
-- **It shows what the server's cache kept.** Each turn ends with the prompt tokens the server reused and the ones it
-  read again, and `tongs doctor` checks a server's usage counts, cache reuse and tool calls before your first session.
+- **It shows what the server's cache kept.** After each turn the status line says how much of the prompt the server
+  had kept (`99% warm`), and `tongs doctor` checks a server's usage counts, cache reuse and tool calls before your first session.
 - **It asks first.** By default every write shows its line-numbered diff and every command shows itself before it
   runs, and an OS sandbox keeps a command's writes inside the work folder.
 - **Hooks and skills.** Your own commands can run at eight points of a session, and a hook can never widen what a call
@@ -111,8 +111,8 @@ a server address to a first useful session.
 
 The model needs the memory; the harness should not.
 
-- **On disk.** The 0.1.7 binary is 7,756,192 bytes on Apple silicon, 8,394,720 on aarch64 Linux, 9,029,872 on an Intel
-  Mac and 9,753,128 on x86_64 Linux. A release gate stops any of them at 10,000,000.
+- **On disk.** The 0.1.9 binary is 7,625,472 bytes on Apple silicon, 8,263,648 on aarch64 Linux, 8,749,008 on an Intel
+  Mac and 9,463,976 on x86_64 Linux. A release gate stops any of them at 10,000,000.
 - **Idle.** On an M4 Pro a waiting 0.1.6 chat holds 12.8 MB (2026-12-17). Eight other agent programs on the same machine
   held 69.6 to 559.6 MB on their first screens (2026-12-10; [`docs/compared.md`](docs/compared.md) has each with its
   version and conditions).
@@ -142,7 +142,7 @@ conditions, the failures by cause and the ideas that did not work are in
 
 ## Status
 
-The current release is 0.1.7. Before 1.0 a minor version may change the journal format, the bytes a request sends and
+The current release is 0.1.9. Before 1.0 a minor version may change the journal format, the bytes a request sends and
 the API of `tongs-core` ([`CHANGELOG.md`](CHANGELOG.md)); a session that used hooks does not open in 0.1.1 or earlier.
 
 tongs was run against `llama-server` at llama.cpp commit `59b7165` and `bloomery-serve` 0.4.6 on 2026-12-12, against

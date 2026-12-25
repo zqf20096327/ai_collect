@@ -66,6 +66,8 @@ ______________________________________________________________________
 | **Audio encoders**         | Wav2Vec2, HuBERT and Whisper read files of any sampling rate, and can be fine-tuned (0.18.3)                           |
 | **Prediction uncertainty** | `mc_dropout_samples` adds the uncertainty of each prediction, and `calibration` works in the decoder (0.18.4)          |
 | **Ordered classes**        | The `corn` loss learns ratings and levels in their order, which `class_order` can set (0.18.4)                         |
+| **Distributed training**   | Several Ray workers train one model together, by default with one worker for each GPU (0.18.5)                         |
+| **Datetime split**         | Sorts dates in any format, timestamps and time zones the way date features read them (0.18.6)                          |
 | **LLM reliability**        | Saved LLM models load back, beam search prediction works, and padding and EOS are masked correctly in training batches |
 | **torchao backend**        | Post-training quantization and QAT work with torchao 0.17+, including with LoRA adapters                               |
 
@@ -208,7 +210,8 @@ ludwig serve --model_path results/experiment_run/model
 
 Send image and audio inputs as multipart file uploads. For `/batch_predict`, reference each uploaded file by name in
 the `dataset` form field. Prediction requests are limited to 64 MiB total and 16 MiB per media file. Images must have
-a single frame and are limited to 16 million pixels each and 32 million pixels per request.
+a single frame and are limited to 16 million pixels each and 32 million pixels per request. Each value can have 100,000
+characters, and all values of a request 2 million; only the second limit applies to vectors and time series.
 
 ______________________________________________________________________
 

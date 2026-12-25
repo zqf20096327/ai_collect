@@ -2,7 +2,7 @@
 
 让一个 QQ 小号背后有"同一个人"：固定人格、按人记记忆、有自己的生活节奏、会主动开口；同一个"她"同时出现在 QQ、B站、抖音。
 
-DSH 插件（单角色 `feiyu`）。版本 **0.20.6**。
+DSH 插件（单角色 `feiyu`）。版本 **0.20.7**。
 
 QQ 交流群：**1125962189**
 
@@ -25,6 +25,8 @@ QQ 交流群：**1125962189**
 ## 安装
 
 **第一次装、想照着一步步走**：[从零跑起来](https://github.com/Britneycode/dsh-fish-soul/blob/main/docs/QUICKSTART.md) —— 五步到她在 QQ 里回你第一句话，每步都写了怎么确认成功、卡住了是什么原因。
+
+**完全零基础、想拿着纸质步骤照着做**：[新手完全使用指南（PDF）](https://github.com/Britneycode/dsh-fish-soul/blob/main/docs/dsh-fish-soul新手小白完全使用指南.pdf) —— 同样的五步，每一步配「怎么确认成了」和「卡住时看什么」，附常见问题速查和术语小词典。
 
 需要 Node ≥ 22.5。抖音专用浏览器需要一台常开的 Windows 桌面。
 

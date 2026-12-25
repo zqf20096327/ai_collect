@@ -67,7 +67,7 @@ Operational caveats kept visible in-repo</p>
 | Capability | Detail |
 |---|---|
 | **Search modes** | Keyword (BM25), semantic (vectors), and hybrid (both rankings merged), with correction of typing errors. English and Korean word forms |
-| **Is the answer there?** | `search_confidence` says how much of the question was found; `low_confidence` marks results that probably do not answer it ([how often it is right](docs/wiki/Benchmarks.md)) |
+| **Is the answer there?** | `search_confidence` says how much of the question was found; `low_confidence` marks results that probably do not answer it, and `missing_words` names the words of the question that the first document does not have ([how often they are right](docs/wiki/Benchmarks.md)) |
 | **34 file formats** | PDF, DOCX/DOC, XLSX, PPTX, RTF, HTML, CSV, LaTeX, WebVTT, images and plain text, see [Document Parsing](docs/wiki/Document_Parsing.md) |
 | **Built-in vectors** | Hashes of words and parts of words: no model, no download, the same text always gives the same vector. Ollama embeddings are optional |
 | **Answers** | Gemini, OpenAI, Anthropic, Ollama or any OpenAI-compatible server; without one you get the best passages |
@@ -76,7 +76,7 @@ Operational caveats kept visible in-repo</p>
 | **Obsidian vaults** | Frontmatter, aliases, tags, wikilinks, search for a note by its name |
 | **Frameworks** | Adapters for LangChain, LlamaIndex, Haystack, CrewAI |
 | **Dashboard** | Search, upload, stores, keys and usage in the browser |
-| **Storage** | A folder (JSON) or PostgreSQL with pgvector; optional Redis cache |
+| **Storage** | A folder (SQLite files) or PostgreSQL with pgvector; optional Redis cache |
 
 What changed in each release: [CHANGELOG.md](CHANGELOG.md).
 
@@ -104,6 +104,17 @@ With a model on your own computer instead of Gemini (`ollama pull gemma4:27b` fi
   -e LLM_PROVIDER=ollama \
   -e LOCAL_MODEL=gemma4:27b \
   -e OLLAMA_BASE_URL=http://host.docker.internal:11434 \
+```
+
+Without either line there is no language model, and answers are the best passages of the documents.
+
+Without Docker:
+
+```bash
+pip install "flamehaven-filesearch[api,parsers]"
+export FLAMEHAVEN_ADMIN_KEY="a_long_random_value"
+export PERSIST_PATH="./data/index"
+flamehaven-api
 ```
 
 The server runs at `http://localhost:8000`, the dashboard at `http://localhost:8000/dashboard/`.
@@ -224,7 +235,7 @@ FLAMEHAVEN supports four LLM backends — switch with a single env var:
 
 | `LLM_PROVIDER` | Required variables | Notes |
 |---|---|---|
-| `gemini` (default) | `GEMINI_API_KEY` | Google Gemini file-search API |
+| `gemini` (default) | `GEMINI_API_KEY` | Google Gemini file-search API. Without the key: no language model, answers are passages |
 | `ollama` | `LOCAL_MODEL`, `OLLAMA_BASE_URL` | Local inference via Ollama — Gemma 4/3, Llama 3.2, Qwen 2.5, Mistral, Phi-4 … |
 | `openai` | `OPENAI_API_KEY` | OpenAI or any OpenAI-compatible endpoint |
 | `anthropic` | `ANTHROPIC_API_KEY` | Anthropic Claude |
@@ -253,7 +264,7 @@ export ANTHROPIC_API_KEY="sk-ant-..."
 
 ```bash
 export FLAMEHAVEN_ADMIN_KEY="your_secure_admin_password"
-# Plus the provider credentials above (at least one provider)
+# For written answers also the credentials of one provider above
 ```
 
 ### Optional Configuration
@@ -293,10 +304,11 @@ All settings: [Configuration Reference](docs/wiki/Configuration.md).
 
 Measured on one Windows PC with 8 processors, with the built-in vectors and without a language model:
 
-| | v1.6.5 | v1.7.0 |
+| | v1.6.5 | v1.8.0 |
 |---|---|---|
 | Right document first, `hybrid` / `keyword` (43 questions not used while improving the search, 178 documents) | 77% / 28% | 81% / 81% |
-| Search in 1,000 documents, `hybrid` / `keyword` | 207 ms / 80 ms (commit `ec6f555`, shortly after v1.6.5) | 43 ms / 11 ms |
+| Search in 1,000 documents, `hybrid` / `keyword` | 207 ms / 80 ms (commit `ec6f555`, shortly after v1.6.5) | 43 ms / 11 ms (v1.7.0) |
+| Add a small file to 214 real documents | 2,349 ms (v1.7.0) | 44 ms |
 | Attacks stopped, of 28 | 0 | 28 |
 
 How it was measured, what does not work well, and how to repeat it: [Benchmarks](docs/wiki/Benchmarks.md).
@@ -319,8 +331,8 @@ flowchart TD
         FP["FileParser\n+ BackendRegistry\n(34 formats)"]
         Cache["ParseCache\n(mtime-based)"]
         Chunker["TextChunker\n+ KnowledgeAtom\n(chunk atoms)"]
-        DSP["DSP v2.0\nEmbedding Generator\n(no model)"]
-        BM25["BM25 + RRF\nHybrid Search"]
+        DSP["DSP v3.0\nEmbedding Generator\n(no model)"]
+        BM25["BM25 + Vectors\nHybrid Search"]
         Scorer["SemanticScorer\n+ TypoCorrector"]
     end
 
@@ -375,7 +387,7 @@ Documents are text from strangers, and a language model may follow what is writt
 
 Around it: API keys for single stores, a stop after 20 wrong keys per minute, size limits before a body is read, security headers, a log with request numbers.
 
-`python benchmarks/run.py attacks` runs 28 attacks against a real server: v1.6.5 stops none of them, v1.7.0 stops all. That is no proof of safety. A model can still be persuaded by text that everybody can see, so check answers that matter. Limits, and how to report a problem: [SECURITY.md](SECURITY.md).
+`python benchmarks/run.py attacks` runs 28 attacks against a real server: v1.6.5 stops none of them, v1.8.0 stops all. That is no proof of safety. A model can still be persuaded by text that everybody can see, so check answers that matter. Limits, and how to report a problem: [SECURITY.md](SECURITY.md).
 
 Use HTTPS (nginx, Traefik) and a random admin key:
 
@@ -412,7 +424,7 @@ curl -X POST http://localhost:8000/api/admin/keys \
 <details>
 <summary><b>Slow searches</b></summary>
 
-1. Most of the time is usually the language model: compare with `LLM_PROVIDER` unset and `allow_offline=True`.
+1. Most of the time is usually the language model: compare with a server that has neither `LLM_PROVIDER` nor `GEMINI_API_KEY`.
 2. Install NumPy (`pip install numpy`); without it vector search is about 15 times slower.
 3. The first search after an upload builds the keyword index again. Upload many files with `/api/upload/multiple`.
 </details>

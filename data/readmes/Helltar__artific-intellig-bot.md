@@ -22,7 +22,7 @@ Edit **.env** and fill in your values:
 - `CREATOR_ID` — your Telegram user ID, e.g. `1234567890` (this user becomes the bot's owner)
 - `BOT_TOKEN` and `BOT_USERNAME` — the bot's token and username (e.g. `artific_intellig_bot`)
 - `OPENAI_API_KEY` — your [OpenAI API key](https://platform.openai.com/api-keys)
-- PostgreSQL connection settings (host, database name, user, password)
+- PostgreSQL connection settings (host, database name, user, password; the port is optional)
 
 > **Note:** Compose includes a ready-to-use PostgreSQL service, so `POSTGRESQL_HOST=postgres` works out of the box. To use your own external database instead, set `POSTGRESQL_HOST` to its host and remove the `postgres` service from `compose.yaml`.
 
@@ -86,12 +86,15 @@ Then restart the bot. It refuses to start if the path is set but the file cannot
 
 ### Chat and images
 
-- `/chat` — chat with the bot; reply to a photo to analyze it
+- `/chat` — chat with the bot; reply to a photo to ask about it, or to any message to ask about its text
 - `/imgen` — generate an image from a text prompt
-- `/chatctx` — show your dialogue history
-- `/chatrm` — clear your dialogue history
+- `/chatctx` — show your dialogue history in this chat
+- `/chatrm` — clear your dialogue history in this chat
 
 > **Tip:** reply to any of the bot's messages to continue the conversation without typing `/chat`.
+
+The history is separate for every user in every chat: what you write to the bot in private never comes up in a group. It is
+stored in your PostgreSQL database until it is cleared or gives way to newer messages, and is sent to OpenAI with every question.
 
 ### General
 
@@ -115,7 +118,7 @@ Available only to `CREATOR_ID`:
 
 - `/addadmin <id> <username>` — add an admin, e.g. `/addadmin 123456789 username`
 - `/addchat` — add a chat to the allowlist; run it in the chat or pass a chat ID
-- `/chatmodel <model>` — set the OpenAI model for chat and vision
+- `/chatmodel <model>` — set the OpenAI model for chat and vision, any of the [current ones](https://developers.openai.com/api/docs/models)
 - `/imgmodel <model>` — set the model for image generation
-- `/effort <level>` — set the reasoning effort for chat and vision (default: `low`)
-- `/slowmode` — configure the rate limit (default: 10 requests per hour per user)
+- `/effort <level>` — set the reasoning effort for chat and vision (default: `low`); a level the model does not support is left to the model
+- `/slowmode <requests>` — set how many requests a user may make per hour, counted from the first one (default: 10)

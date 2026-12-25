@@ -105,19 +105,22 @@ For a backend-free deployment, run `pnpm generate` and publish `.output/public`.
 | Type | Supported providers |
 | --- | --- |
 | AI | OpenAI-compatible endpoints (`openai-compatible`), including [ApiSmart](https://www.apismart.ai) via a custom API base; SiliconFlow (`siliconflow`), 302.AI (`302-ai`), DeepSeek (`deepseek`), OpenRouter (`openrouter`), Requesty (`requesty`), Ollama (`ollama`), and LiteLLM (`litellm`). |
-| Web search | Tavily (`tavily`, 1,000 free credits/month), [Firecrawl](https://firecrawl.dev) (`firecrawl`, cloud or self-hosted), fastCRW (`crw`, cloud or self-hosted), Google PSE (`google-pse`), You.com (`youcom`, optional key), [Serply](https://serply.io) (`serply`), Parallel (`parallel`, free and keyless, Server Mode only), [Keenable](https://keenable.ai) (`keenable`, keyless or keyed), [Exa](https://exa.ai) (`exa`, Server Mode only), [TinyFish](https://www.tinyfish.ai) (`tinyfish`), and [WebRouter](https://github.com/Nimbleway/webrouter) (`webrouter`, keyless or keyed, Server Mode only). |
+| Web search | Tavily (`tavily`, 1,000 free credits/month), [Firecrawl](https://firecrawl.dev) (`firecrawl`, cloud or self-hosted), fastCRW (`crw`, cloud or self-hosted), [Context.dev](https://context.dev) (`context`, Server Mode only), Google PSE (`google-pse`), You.com (`youcom`, optional key), [Serply](https://serply.io) (`serply`), [SearchApi](https://www.searchapi.io) (`searchapi`), Parallel (`parallel`, free and keyless, Server Mode only), [Keenable](https://keenable.ai) (`keenable`, keyless or keyed), [Exa](https://exa.ai) (`exa`, Server Mode only), [TinyFish](https://www.tinyfish.ai) (`tinyfish`), [upAPI](https://upapi.io) (`upapi`), and [WebRouter](https://github.com/Nimbleway/webrouter) (`webrouter`, keyless or keyed, Server Mode only). |
 
 ### Provider setup and limits
 
-- `NUXT_WEB_SEARCH_API_KEY` accepts comma-separated keys for rotation with Tavily, Google PSE, You.com, Serply, Keenable, Exa, and TinyFish, for example `key1,key2,key3`.
+- `NUXT_WEB_SEARCH_API_KEY` accepts comma-separated keys for rotation with Tavily, Google PSE, You.com, Context.dev, Serply, SearchApi, Keenable, Exa, TinyFish, and upAPI, for example `key1,key2,key3`.
 - Google PSE requires both `NUXT_WEB_SEARCH_API_KEY` and `NUXT_PUBLIC_GOOGLE_PSE_ID`.
 - To use a self-hosted Firecrawl instance, set `NUXT_WEB_SEARCH_API_BASE`.
 - fastCRW (`crw`) is a Firecrawl-compatible scraper distributed as a single binary. Its cloud endpoint defaults to `https://fastcrw.com/api`. Put the fastCRW key (`CRW_API_KEY`) in `NUXT_WEB_SEARCH_API_KEY`; set `NUXT_WEB_SEARCH_API_BASE` for a self-hosted instance.
 - You.com (`youcom`) reads its key from `NUXT_WEB_SEARCH_API_KEY` (optional, comma-separated keys supported for rotation). Without a key it uses the keyless endpoint with a limited daily quota; get a key at https://you.com/platform/api-keys.
 - Serply (`serply`) returns Google web and news results through the [Serply API](https://serply.io/docs) and reads its key from `NUXT_WEB_SEARCH_API_KEY` (comma-separated keys supported for rotation). Time range, news intent, language and domain filters are applied natively; explicit publication-date windows are not.
+- SearchApi (`searchapi`) returns Google web results, or Google News results for news intent, through [SearchApi](https://www.searchapi.io/docs/google) and reads its key from `NUXT_WEB_SEARCH_API_KEY` (comma-separated keys supported for rotation). Time range, explicit dates, news intent, language and domain filters are applied natively; Google News does not filter by language, so news searches report that limitation. Many Google links come back as `google.com/goto` redirects, and they are kept by default. To resolve them to publisher URLs with one extra batched request, turn on **Resolve Google Links** in the settings (Client Mode) or set `NUXT_SEARCH_API_RESOLVE_LINKS=true` (Server Mode); this can add up to 30 seconds per search, and links that do not resolve in time stay redirects. A redirect keeps the `google.com/goto` link, so excluded domains and duplicate detection cannot see its publisher, and with a domain filter active it is kept only when SearchApi reports a matching publisher domain. Because `google_news` results omit `domain` on unresolved redirect tokens, combining news intent with `includeDomains` requires enabling **Resolve Google Links** (`NUXT_SEARCH_API_RESOLVE_LINKS=true`).
 - Keenable (`keenable`) reads its key from `NUXT_WEB_SEARCH_API_KEY` (optional, comma-separated keys supported for rotation). Without a key it uses the public endpoints, which allow 1,000 requests per hour and 10 per second per IP ([rate limits](https://docs.keenable.ai/rate-limits)); a key from https://docs.keenable.ai/api-keys removes the hourly cap. Searches send the query, and page reading sends the source URL; keyless requests are logged with the query or URL, IP address and user agent ([details](https://docs.keenable.ai/authentication#try-it-without-a-key)). Time range, explicit dates and a single domain are applied natively; news intent, several domains and language are reported as limitations. It works in Client Mode and Server Mode, and can stand in for Google PSE, whose Custom Search JSON API Google is closing to existing customers on January 1, 2027 ([overview](https://developers.google.com/custom-search/v1/overview)).
+- Context.dev (`context`) is available only in Server Mode because browser CORS support for all error responses has not been verified. Set `NUXT_WEB_SEARCH_API_KEY` to a key from https://context.dev (comma-separated keys supported for rotation) to run query-relevant Highlights search and on-demand Markdown page reading at the fixed endpoint `https://api.context.dev/v1`. Calls consume Context credits. News intent and exact publication-date windows are reported as unsupported; partial search batches retain usable results; partial page reads are unavailable.
 - Exa (`exa`) is available only in Server Mode because the official API does not return CORS headers on POST responses from public origins. Set `NUXT_WEB_SEARCH_API_KEY` to an [API key](https://dashboard.exa.ai/api-keys) or a comma-separated list of keys for rotation. At the fixed endpoint `https://api.exa.ai`, `/search` returns highlights and `/contents` retrieves compact page text on demand. News, publication dates and multiple domains are supported; language filtering is reported as unsupported.
 - TinyFish (`tinyfish`) searches with [TinySearch](https://docs.tinyfish.ai/tinysearch/api/search) and reads pages on demand with [TinyFetch](https://docs.tinyfish.ai/tinyfetch/api/fetch), using one key from https://agent.tinyfish.ai/api-keys in `NUXT_WEB_SEARCH_API_KEY` (comma-separated keys supported for rotation). News intent, time range, explicit dates and domains are applied natively, and the search language is sent as TinySearch's `language` parameter; when none is set, TinySearch defaults to US English. A search returns one page of results with no count parameter, trimmed to the requested number. Searches send the query and page reading sends the source URL; TinyFish may log them and use them to improve its service. It works in Client Mode and Server Mode.
+- upAPI (`upapi`) calls the [web search operation](https://upapi.io/apis/search/web-search) backed by DuckDuckGo (1 unit per call, 1,000 free units per month; free tier allows up to 10 requests/minute — tune `NUXT_PUBLIC_WEB_SEARCH_CONCURRENCY_LIMIT` accordingly) and reads its key from `NUXT_WEB_SEARCH_API_KEY` (comma-separated keys supported for rotation). Searches send the query to upAPI, which caches results for 300 seconds and may log requests. Time range and domain filters are applied; news intent, language and explicit publication-date windows are not. It returns search results only (no page reading) and works in Client Mode and Server Mode.
 - Ollama uses `http://localhost:11434/v1` as the default API base. When running the app inside Docker, `localhost` refers to the container itself, so set `NUXT_AI_API_BASE` to a reachable host or Docker network address if Ollama runs outside the container.
 - If Ollama truncates input with a small context window (such as 4K), increase `OLLAMA_CONTEXT_LENGTH` on the Ollama server or set `PARAMETER num_ctx` in the model's Modelfile. Set DeepFolio's **Context Length** to fit the resulting window.
 - LiteLLM uses `http://localhost:4000/v1` as the default API base. Its API key is optional when the proxy does not require authentication; set `NUXT_AI_API_BASE` when the proxy is not reachable at the default local address.
@@ -217,8 +220,10 @@ Use [`.env.example`](.env.example) as a starting point. The tables show runtime 
 | `NUXT_PUBLIC_SERVER_MODE` | Run model turns and tools on the server. | `false` |
 | `NUXT_ACCESS_PASSWORD` | Optional password for the protected Server Mode API routes. | Unset |
 | `NUXT_AGENT_MAX_CONCURRENT_REQUESTS` | Total active agent turn and tool requests per server process. Excess requests receive HTTP `429` before SSE starts. | `8` |
-| `NUXT_PUBLIC_AGENT_TURN_TIMEOUT_MS` | Agent turn timeout in milliseconds, used in both modes. | `120000` |
-| `NUXT_PUBLIC_AGENT_TOOL_TIMEOUT_MS` | Agent tool request timeout in milliseconds, used in both modes. | `300000` |
+| `NUXT_PUBLIC_AGENT_TURN_TIMEOUT_MS` | Agent turn timeout in milliseconds, used in both modes. | `300000` |
+| `NUXT_PUBLIC_AGENT_TOOL_TIMEOUT_MS` | Agent tool request timeout in milliseconds, used in both modes. | `600000` |
+| `NUXT_PUBLIC_AGENT_REPORT_TIMEOUT_MS` | Agent report generation timeout in milliseconds, used in both modes. Falls back to `NUXT_PUBLIC_AGENT_TOOL_TIMEOUT_MS` if only that is set. | `900000` |
+| `NUXT_PUBLIC_AGENT_IDLE_TIMEOUT_MS` | Agent stream idle timeout in milliseconds, used in both modes. | `180000` |
 
 ### AI provider (Server Mode)
 
@@ -227,6 +232,7 @@ Use [`.env.example`](.env.example) as a starting point. The tables show runtime 
 | `NUXT_PUBLIC_AI_PROVIDER` | [AI provider ID](#providers). | `openai-compatible` |
 | `NUXT_PUBLIC_AI_PROTOCOL` | [AI API protocol](#ai-api-protocol): `auto`, `chat-completions`, or `responses`. | `auto` |
 | `NUXT_PUBLIC_AI_MODEL` | Model ID for the selected provider. | `gpt-6-luna` |
+| `NUXT_PUBLIC_AI_EXTRACTOR_MODEL` | Optional lighter/faster model ID for evidence extraction. Reuses `NUXT_PUBLIC_AI_MODEL` when unset. | Unset |
 | `NUXT_PUBLIC_AI_REASONING_EFFORT` | Optional reasoning effort for supported models. | Provider default |
 | `NUXT_PUBLIC_AI_TEMPERATURE` | Optional non-negative, finite sampling temperature. `0` is valid. | Provider default |
 | `NUXT_PUBLIC_AI_CONTEXT_SIZE` | Model context size in tokens. | `256000` |
@@ -245,7 +251,10 @@ Use [`.env.example`](.env.example) as a starting point. The tables show runtime 
 | `NUXT_PUBLIC_TAVILY_SEARCH_TOPIC` | Tavily topic: `general`, `news`, or `finance`. | `general` |
 | `NUXT_PUBLIC_GOOGLE_PSE_ID` | Programmable Search Engine ID, required for Google PSE. | Unset |
 | `NUXT_WEB_SEARCH_API_KEY` | Private search API key. Optional or unused for keyless providers as described above. | Unset |
-| `NUXT_WEB_SEARCH_API_BASE` | Private API base override for self-hosted Firecrawl or fastCRW. | Provider default |
+| `NUXT_WEB_SEARCH_API_BASE` | Private API base override for self-hosted Firecrawl, fastCRW (`crw`), or WebRouter (`webrouter`). | Provider default |
+| `NUXT_SEARCH_API_RESOLVE_LINKS` | SearchApi only: resolve `google.com/goto` redirects to publisher URLs when set to `true`, adding up to 30 seconds per search. | `false` |
+
+> **Security note for self-hosted crawlers:** DeepFolio validates URLs before and after fetches, but self-hosted `webrouter` and `firecrawl` instances perform outbound requests inside their own crawler/worker processes. Enforce network-level egress SSRF firewalling (blocking loopback, link-local, metadata, and private IP ranges) at the crawler/worker layer.
 
 ### Proxy settings (Server Mode)
 
@@ -253,6 +262,17 @@ Use [`.env.example`](.env.example) as a starting point. The tables show runtime 
 | --- | --- | --- |
 | `NUXT_PROXY_URL` | Optional outbound HTTP or SOCKS proxy URL. | Unset |
 | `NUXT_NO_PROXY` | Comma-separated hosts or domains to bypass when a proxy is configured. | `localhost,127.0.0.1,::1` |
+
+### Analytics, updates, and SEO (optional)
+
+All four settings default to empty strings (disabled) so self-hosted and Docker deployments do not phone home or emit a hardcoded public domain. For static SSG builds (`nuxt generate`, e.g., EdgeOne Pages), values are baked in at build time. For Docker / SSR builds (`nuxt build`), runtime environment variables override them.
+
+| Variable | Purpose | Default |
+| --- | --- | --- |
+| `NUXT_PUBLIC_UMAMI_SCRIPT_URL` | Optional Umami analytics script URL (`https://`, `http://`, or root-relative `/`). Both script URL and website ID are required to inject the script. | Unset |
+| `NUXT_PUBLIC_UMAMI_WEBSITE_ID` | Optional Umami website ID. Both script URL and website ID are required to inject the script. | Unset |
+| `NUXT_PUBLIC_UPDATE_CHECK_URL` | Optional version manifest URL for update-available toasts (e.g., `/version.json` for same-origin static hosting). Refresh reloads static assets and cannot upgrade Docker images. | Unset |
+| `NUXT_PUBLIC_SITE_URL` | Optional public site origin/URL (e.g., `https://example.com`) used for canonical links, Open Graph/Twitter metadata, and `/sitemap.xml` (prerendered during `nuxt generate` when set at build time, served dynamically in SSR). | Unset |
 
 ### API access
 
@@ -270,8 +290,8 @@ NUXT_NO_PROXY=localhost,127.0.0.1,::1
 ```
 
 - Supported schemes: `http`, `https`, `socks5`, `socks5h`, `socks`.
-- `http(s)` proxies cover everything: AI providers, Google PSE, You.com, Serply, Parallel, Keenable, Exa, TinyFish, Tavily, Firecrawl, and CRW.
-- `socks*` proxies cover AI providers, Google PSE, You.com, Serply, Parallel, Keenable, Exa, and TinyFish. Tavily, Firecrawl, and CRW use Axios and connect directly with a SOCKS proxy configured. Use the `http://` endpoint of the same proxy (same credentials on most providers) for full coverage.
+- `http(s)` proxies cover everything: AI providers, Google PSE, You.com, Context.dev, Serply, SearchApi, Parallel, Keenable, Exa, TinyFish, upAPI, Tavily, Firecrawl, and CRW.
+- `socks*` proxies cover AI providers, Google PSE, You.com, Context.dev, Serply, SearchApi, Parallel, Keenable, Exa, TinyFish, and upAPI. Tavily, Firecrawl, and CRW use Axios and connect directly with a SOCKS proxy configured. Use the `http://` endpoint of the same proxy (same credentials on most providers) for full coverage.
 - `NUXT_NO_PROXY` accepts `*`, exact hosts, and parent domains (`example.com` also matches `api.example.com`). The default covers loopback addresses; add other local gateways or self-hosted scrapers to bypass the proxy for those hosts.
 - Standard `HTTP_PROXY` / `HTTPS_PROXY` / `NO_PROXY` env vars are honored as fallback when `NUXT_PROXY_URL` is unset.
 - Proxy credentials are redacted in logs.
@@ -299,7 +319,7 @@ Get credentials from your [Helodata](https://helodata.com?ref=deepresearchwebui2
 
 ## Local development
 
-The workspace is built with Nuxt 4, Vue 3, Nuxt UI, and TypeScript. Use pnpm 9 and a Node.js version supported by [`package.json`](package.json): `^22.23.4`, `^24.22.1`, or `>=26.12.1`.
+The workspace is built with Nuxt 4, Vue 3, Nuxt UI, and TypeScript. Use pnpm 10 and a Node.js version supported by [`package.json`](package.json): `^22.23.4`, `^24.22.1`, or `>=26.12.1`.
 
 ```bash
 pnpm install

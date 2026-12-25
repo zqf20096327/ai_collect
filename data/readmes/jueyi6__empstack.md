@@ -49,7 +49,7 @@
 - **A playbook for each kind of task.** Claude names the stage a task is at and opens the one of 17 playbooks that fits. A bug fix starts from a reproduction, and a UI or CLI change is proved by driving the real app.
 - **Unfinished work goes back.** A turn that ends with open plan items is sent back to finish. A request that added 20 or more lines of code gets a bug hunt by an agent that did not write them.
 - **Loops stop early.** A call that failed three times with the same input is refused on the next try.
-- **Prompts stay small.** The skill listing shows 5 of 55 skills, and the other 50 cost nothing until a step opens one. `/empstack:setup` also offers a short system prompt in place of the default one.
+- **Prompts stay small.** The skill listing shows 5 of 56 skills, and the other 51 cost nothing until a step opens one. `/empstack:setup` also offers a short system prompt in place of the default one.
 - **Each repository learns from its own sessions.** Tools it leaves unused are no longer loaded, and one comes back in the same session when the model searches for it. A failure that keeps repeating is told at session start.
 - **Each subagent runs on the model its job needs.** The agent that starts it picks the model and effort for that job, unless you pinned them.
 - **GPT and Gemini too.** Connect ChatGPT or a Gemini key once in the sidebar, and their models run the conversation or any subagent inside Claude Code, with its tools and permissions. When one cannot answer, Claude takes over and says why.
@@ -59,7 +59,11 @@
 
 ## Install
 
-You need Claude Code 2.1.334 or newer and Node.js 22.18 or newer. Python 3.10 or newer is for TokenEconomizer; without it everything else still works.
+You need Claude Code 2.1.334 or newer, and:
+
+- **Node.js 22.18 or newer** for GPT and Gemini, pictures, the `Totals` tab, `mcp idle`, `/empstack:language`, diagrams and the PR watcher.
+- **Git** for the checks that look at what a request changed. On Windows, install Git for Windows: its Git Bash also runs TokenEconomizer, the record of test runs and the daily `claude update`.
+- **Python 3.10 or newer** for TokenEconomizer, which learns the tools a repository never uses and the failures it repeats. Without it everything else still works.
 
 1. Uninstall these first if you have them: `mpstack`, `pstack`, Matt Pocock's skills, or the TokenEconomizer plugin. empstack carries its own copy of each, and two copies conflict.
 2. In Claude Code, run:
@@ -119,7 +123,7 @@ Connect each once, under `Switches` → `GPT and Gemini` at the bottom of the si
 
 Then name the model where you want it:
 
-- **This conversation:** `/model gpt-6-luna` or `/model gemini-helium`. The terminal's `/model` list shows every model you have; in the desktop app, type the name. `/model sonnet` goes back to Claude.
+- **This conversation:** `/model gpt-6-luna` or `/model gemini-helium`. The terminal's `/model` list shows the newest of each kind; type the name for an older one, and in the desktop app. `/model sonnet` goes back to Claude.
 - **One subagent:** ask in words, such as "have a GPT subagent review this change".
 - **Every subagent of one kind:** set its switch in `~/.claude/empstack/switches.md`, such as `bug reviewer: gpt high`.
 
@@ -173,9 +177,12 @@ echo "Reply with the single word OK." | claude -p --model haiku --effort low --m
 | Page | What is in it |
 | --- | --- |
 | [Features](docs/features.md) | Everything that runs on its own, its switches and its measurements. |
-| [Playbooks and skills](docs/playbooks-and-skills.md) | All 17 playbooks and 55 skills, and what starts each. |
+| [Reference](docs/reference.md) | Every switch, what leaves your computer, and what spends money or plan use on its own. |
+| [Playbooks and skills](docs/playbooks-and-skills.md) | All 17 playbooks and 56 skills, and what starts each. |
 | [Development](docs/development.md) | How empstack is built, the repository layout, tests, and porting from upstream. |
 | [Changelog](CHANGELOG.md) | What each release changed. |
+
+Found a bug or have an idea? [Open an issue](https://github.com/jueyi6/empstack/issues/new/choose). Report a security problem privately, as [SECURITY.md](SECURITY.md) says.
 
 ## Updating
 
@@ -193,14 +200,39 @@ An update applies to new sessions.
 
 A release is a new `version` in `plugin/.claude-plugin/plugin.json`, and Claude Code updates the plugin only when it changes. The version is the pstack version empstack is ported from, such as `0.15.49`; a release of empstack's own changes on the same pstack version adds a number, `0.15.49.1`, `0.15.49.2`.
 
-A fix that lands between releases goes to new installs at once. An existing install gets it with the next release, or sooner if you reinstall. `--keep-data` keeps empstack's session state.
+A fix that lands between releases goes to new installs at once. An existing install gets it with the next release, or sooner if you update the marketplace and reinstall. Without the first line, the old copy is installed again. `--keep-data` keeps the plugin's data folder: a kept Gemini key, the Codex empstack installed, usage totals and skill check results.
 
 ```sh
+claude plugin marketplace update empstack
 claude plugin uninstall empstack@empstack --keep-data
 claude plugin install empstack@empstack
 ```
 
 </details>
+
+## Removing empstack
+
+Some of what empstack set up stays after an uninstall, and part of it can only be undone while empstack is still installed. So before you uninstall:
+
+1. If you ever used `mcp idle`, set it to `off` in the sidebar, wait until its row says `(restart the desktop app)`, and restart the Claude desktop app. This points your desktop MCP servers at themselves again. `untouched` does not: it leaves them pointing at a file in `~/.claude/empstack`, and once that folder is deleted none of them starts.
+2. If GPT or Gemini is connected, go back to a Claude model with `/model sonnet`, then press `disconnect` beside each. This takes their rows out of the `/model` list and deletes a kept Gemini key.
+3. If you saved autocompact sizes, set those rows to `auto`, or they stay in `~/.claude/settings.json` under `modelSettings`.
+4. If setup made `empstack:slim` your main agent, remove the `"agent": "empstack:slim"` line from `~/.claude/settings.json`.
+
+Then run:
+
+```sh
+claude plugin uninstall empstack@empstack
+claude plugin marketplace remove empstack
+```
+
+After that you may delete:
+
+- `~/.claude/empstack`: your switches, your overlay rules and the MCP proxy. Only after step 1.
+- `~/.tokeneconomizer`: what TokenEconomizer learned about your repositories.
+- `.empstack/` in your projects: throwaway files. Look for a plan you still want first.
+
+A skill the security check turned off stays off until you rename its `SKILL.md.off` back to `SKILL.md`.
 
 ## Credits and license
 

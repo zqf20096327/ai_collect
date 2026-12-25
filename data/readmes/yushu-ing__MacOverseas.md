@@ -1,5 +1,19 @@
 <div align="center">
 
+<p>
+  <a href="https://shop.xiaoyu.ing/?utm_source=github&amp;utm_medium=readme_top&amp;utm_campaign=macoverseas&amp;utm_content=zh"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/shop.svg#dark" /><img
+    src="assets/studio/shop.svg" width="24%" height="76" alt="宇数小店 · AI 订阅 · 社群" /></picture></a><a href="assets/qr-wechat.png"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/wechat.svg#dark" /><img
+    src="assets/studio/wechat.svg" width="19%" height="76" alt="公众号 · 小宇黑科技，查看二维码" /></picture></a><a href="https://space.bilibili.com/82363089"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/bilibili.svg#dark" /><img
+    src="assets/studio/bilibili.svg" width="19%" height="76" alt="B 站 · 小宇Boi" /></picture></a><a href="https://x.com/xiaoyuboi"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/x.svg#dark" /><img
+    src="assets/studio/x.svg" width="19%" height="76" alt="X · @xiaoyuboi" /></picture></a><a href="https://github.com/yushu-ing/.github/blob/main/profile/QQ.md"><picture><source
+    media="(prefers-color-scheme: dark)" srcset="assets/studio/qq.svg#dark" /><img
+    src="assets/studio/qq.svg" width="19%" height="76" alt="QQ · 复制号码或加入频道" /></picture></a>
+</p>
+
 <img src="assets/icon.png" alt="Mac解锁助手 (MacOverseas) — macOS Apple Ecosystem Unlock App Icon" width="96" />
 
 # Mac解锁助手（MacOverseas）
@@ -16,7 +30,7 @@
 <p>
   <img src="https://img.shields.io/badge/macOS-13%2B-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 13+" />
   <img src="https://img.shields.io/badge/Arch-Apple%20Silicon%20%26%20Intel-2563EB?style=flat-square" alt="Universal 2" />
-  <img src="https://img.shields.io/badge/Version-v1.4.3-EA580C?style=flat-square" alt="Version v1.4.3" />
+  <img src="https://img.shields.io/badge/Version-v1.4.7-EA580C?style=flat-square" alt="Version v1.4.7" />
   <img src="https://img.shields.io/badge/License-GPL--3.0%20%2F%20Apache--2.0-16A34A?style=flat-square" alt="License GPL-3.0 / Apache-2.0" />
 </p>
 
@@ -28,24 +42,10 @@
 </p>
 
 <p>
-  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.4.3/MacOverseas-1.4.3-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.4.3 (Universal 2 DMG)" width="368" /></a>
+  <a href="https://github.com/yushu-ing/MacOverseas/releases/download/v1.4.7/MacOverseas-1.4.7-macOS-Universal.dmg"><img src="assets/btn-download.png" alt="下载最新版本 v1.4.7 (Universal 2 DMG)" width="368" /></a>
 </p>
 
 [📦 全部版本 / ZIP](https://github.com/yushu-ing/MacOverseas/releases) · [🌐 网页版指南](https://yushu-ing.github.io/MacOverseas/) · [✨ 8 大解锁场景](#覆盖的-8-大外区解锁场景) · [🚀 快速上手](#怎么用) · [🛡 权限与隐私](#权限边界风险声明与网络隐私披露) · [💬 问题反馈](#问题反馈与交流)
-
-<p>
-  <a href="https://yushu.ing"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="assets/studio/yushu.svg#dark" /><img
-    src="assets/studio/yushu.svg" width="24%" height="76" alt="宇数工作室 · yushu.ing" /></picture></a><a href="assets/qr-wechat.png"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="assets/studio/wechat.svg#dark" /><img
-    src="assets/studio/wechat.svg" width="19%" height="76" alt="公众号 · 小宇黑科技，查看二维码" /></picture></a><a href="https://space.bilibili.com/82363089"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="assets/studio/bilibili.svg#dark" /><img
-    src="assets/studio/bilibili.svg" width="19%" height="76" alt="B 站 · 小宇Boi" /></picture></a><a href="https://x.com/xiaoyuboi"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="assets/studio/x.svg#dark" /><img
-    src="assets/studio/x.svg" width="19%" height="76" alt="X · @xiaoyuboi" /></picture></a><a href="https://github.com/yushu-ing/.github/blob/main/profile/QQ.md"><picture><source
-    media="(prefers-color-scheme: dark)" srcset="assets/studio/qq.svg#dark" /><img
-    src="assets/studio/qq.svg" width="19%" height="76" alt="QQ · 复制号码或加入频道" /></picture></a>
-</p>
 
 <img src="assets/preview-home.png" alt="Mac解锁助手 (MacOverseas) 主界面：macOS Unlock Launchpad 全部已就绪与 8 项外区能力" width="760" />
 
@@ -108,7 +108,7 @@
 
 ## 怎么用？
 
-1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.4.3-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac解锁助手.app`** 拖入「应用程序」。
+1. 点击顶部蓝色按钮直接下载最新版 `MacOverseas-1.4.7-macOS-Universal.dmg`（或在 **[Releases 页面](https://github.com/yushu-ing/MacOverseas/releases)** 获取 `.zip` 压缩包与 SHA-256 校验文件），双击打开镜像后把 **`Mac解锁助手.app`** 拖入「应用程序」。
 2. 按顶部提示放行打开后，应用会**免密码自动完成只读体检**：一眼看清本机区码（国行 `CH/A` / 已伪装 / 外版）、系统版本门槛、网络纯净度与 8 项外区状态。
 3. **仅解锁 Apple News / 国际版地图 / 聚焦与天气**：**无需关闭 SIP**，直接点对应图标按卡片内指引一键切海外定位即可生效。
 4. **国行 `CH/A` 解锁海外 Apple 智能与 ChatGPT 扩展（含 `macOS 27.3.1+` 半关 SIP 方案，仅限 Apple Silicon M 系列，Intel 不支持）**：点击「Apple 智能」卡片（或 `27.3.1+` 受限提示里的「改走海外解锁」），先按内置 3 步恢复模式引导执行**半关 SIP**（`csrutil enable --without kext`，仅放开第三方内核扩展、不关全套 SIP），再回到软件点 **「一键安装国行区码解锁」** 并前往系统设置批准重启；网络或分流规则拿不准时，随时按 `⇧⌘P` 点 **「交给 AI 全搞定」** 打包脱敏诊断交给本机 AI 助手排查。
@@ -131,7 +131,7 @@
 
 - **升级到 `macOS 27.3.1 (26C91)` 及以上后，「Siri 使用任何模型（千问桥接）」登录报「无法登录 / Code 4」或已登录后 Siri 报「千问当前不可用」？**  
   - **已实证的系统级限制（#35）**：苹果在 2026 年 12 月 21 日推送的 `macOS 27.3.1 (26C91)` / `iOS 27.3.1 (24C101)` 中，在底层 `com.apple.anvil`（`HTTPClient`）新增了**仅允许 TLS 证书链锚定到系统内置只读根证书（System Root）**的强校验（`Rejecting TLS chain not anchored to a system root` / `-999`）。即使本机 CA 已受系统钥匙串信任、登录页 WebView 正常完成回调，后续的令牌交换（`SiriPreferenceExtension` → `oauth2-open.qianwen.com`）与已登录后的 Siri 问答（`BlackPowderInferenceExtension` → `prod-yabuli.qianwen.com`）均会被系统拒绝。
-  - **更新边界、关 SIP 说明与 `27.3.1+` 解决方案**：系统内置根证书库（`SystemRootCertificates.keychain`）受 SSV 与 SIP 只读保护，**无论保留 SIP 开启还是单纯关闭 SIP（`csrutil disable`），本地 CA 都不会被系统认可为内置 System Root，因此无法恢复千问桥接**（强拆 SSV / 关 AMFI 会破坏系统 OTA 与 Apple 智能云端 PCC，本软件绝不采用；免关 SIP 千问桥接目前**仅适用于 `macOS 27.3 (26C62)`**）。① 若已安装桥接并升级到 `27.3.1+`，请在软件 **「安全回退（`⌘0`）」** 或千问桥接页点击 **「停用并彻底清理」** 恢复原生官方千问；② **不建议降级回 `27.3`**（`27.3.1` 修复了 BoringSSL `CVE-2026-114015` 等高危安全漏洞）；③ **`macOS 27.3.1+` 国行解决方案**：改走本软件「Apple 智能」内置的 **「半关 SIP（`csrutil enable --without kext`，不关全套 SIP）+ `RegionSpoof` 区码解锁」**，切回海外轨（`LL/A`）即可在 `27.3.1+` 照常启用**海外版 Apple 智能 + 原生 ChatGPT 扩展**（不依赖本地 CA/MITM）。
+  - **更新边界、关 SIP 说明与 `27.3.1+` 解决方案**：系统内置根证书库（`SystemRootCertificates.keychain`）受 SSV 与 SIP 只读保护，**无论保留 SIP 开启还是单纯关闭 SIP（`csrutil disable`），本地 CA 都不会被系统认可为内置 System Root，因此无法恢复千问桥接**（强拆 SSV / 关 AMFI 会破坏系统 OTA 与 Apple 智能云端 PCC，本软件绝不采用；免关 SIP 千问桥接目前**仅适用于 `macOS 27.3 (26C62)`**）。① 若已安装桥接并升级到 `27.3.1+`，请在软件 **「安全回退（`⌘0`）」** 或千问桥接页点击 **「停用并彻底清理」** 恢复原生官方千问；② **不建议降级回 `27.3`**（`27.3.1` 修复了 BoringSSL `CVE-2026-114015` 等高危安全漏洞）；③ **低版本（`< 27.3`）国行 Apple Silicon 若想精准升至 `27.3 (26C62)`**：软件已在「Apple 智能版本选择 → macOS 27.3」与「Siri 使用任何模型（27.3 专有）」弹窗内置 **「终端下载 27.3」**，一键调用苹果官方 `softwareupdate --fetch-full-installer --full-installer-version 27.3 --launch-installer`（约 18 GB，下完自动弹出安装器；升级后请关闭「自动安装 macOS 更新」防止后台滚到 `27.3.1`）；④ **`macOS 27.3.1+` 国行解决方案**：改走本软件「Apple 智能」内置的 **「半关 SIP（`csrutil enable --without kext`，不关全套 SIP）+ `RegionSpoof` 区码解锁」**，切回海外轨（`LL/A`）即可在 `27.3.1+` 照常启用**海外版 Apple 智能 + 原生 ChatGPT 扩展**（不依赖本地 CA/MITM）。
 - **没有中国大陆 `+86` 手机号怎么登录「Siri 使用任何模型」？海外版 Mac 临时想体验怎么办？**  
   - **免手机号双模式登录**：启用本软件的免 SIP 千问桥接后，在系统设置点击「登录千问」会自动弹出本地双选页——**无中国手机号（含海外用户）**直接点 **「免手机号 · 一键本地快捷授权」**，纯本机完成 OAuth 授权且零数据发往阿里；**有中国大陆手机号**并希望保留官方登录态的用户，可点下方 **「使用官方千问登录」** 原样透明透传。
   - **海外版 Mac（`LL/A` / `J/A` 等）免关 SIP 临时反切国区轨**：按 macOS 27.3 官方 `OSEligibility`（`ChinaPolicy`）策略，非国行机器在 `countryd` 定位锁定为 `CN` 且「媒体与购买项目」账单区为 `CN`（或退出媒体与购买项目登录）并重启后可命中千问轨（苹果白名单原生允许 `en-US` / `en-GB` 等英文系统），随后即可配合上述免手机号本地授权使用任意大模型。**注意代价**：停留在国区轨期间会暂时失去 Apple News、国际版苹果地图与外区原生 ChatGPT，且登回外区 App Store 后会被系统切回海外轨，因此目前仅作为海外极客的临时体验方案。
@@ -141,7 +141,7 @@
   - **期待各路大神一起攻克！** 如果你对 macOS `Anvil` / `NetworkServiceProxy` / `GenerativePartnerService`（苹果已在 27.3 底层重构多供应商 `ExternalProviderService`）有深入研究，或发现无需关闭 AMFI/破坏 PCC 的优雅方案，非常欢迎在 **[GitHub Issues](https://github.com/yushu-ing/MacOverseas/issues)** 或直接提交 PR 一起交流共建，解决这个全球 Mac 用户的终极难题！
 
 - **Apple News 能打开，但页面提示「Feed Unavailable（There may be a problem with the server or network）」？**  
-  能打开且未提示「当前地区不可用」说明地区解锁已生效，问题通常出在代理分流漏掉了 Apple News 拉取内容所需的 CloudKit 公开库网关或节点/缓存异常。建议按顺序排查：① 先将代理临时切到 **「全局（Global）+ 美/英/加/澳节点」** 并按 **`⌘Q` 完全退出 News 重开**，快速确认是分流漏规则还是节点问题；② 在规则模式（Clash / Surge / Shadowrocket / OpenWrt PassWall 等）把 **`DOMAIN,gateway.icloud.com`**（精准单域名，不影响国区 `*.icloud.com.cn` 或相册/云盘大流量）、**`ls.apple.com`**、**`news-edge.apple.com`**、**`news-todayconfig-edge.apple.com`**、**`news-client.apple.com`**、**`news-client-search.apple.com`**、**`news-events.apple.com`**、**`news-sports-events.apple.com`**、**`news-assets.apple.com`**、**`news.apple.com`** 与 **`apple.news`** 全部置顶到所有 `Apple DIRECT` / `geosite:apple-cn` / `GEOIP,CN` 之前；③ 若主 iCloud 为国区（`iCloud=CN`）而 App Store 登录美区，请分别检查 **Today** 与 **News+** 页面（付费 **News+** 杂志需美/英/加/澳订阅，并可在 **系统设置 → Apple 账户 → iCloud** 临时关闭 News 同步以排除国区 CloudKit 干扰）；④ 仍报错时彻底退出 News 并清理 `~/Library/Containers/com.apple.news/Data/Library/Caches/`，或更换更纯净的美区原生/住宅节点重试。
+  能打开且未提示「当前地区不可用」说明地区解锁已生效，问题通常出在代理分流漏掉了 Apple News 拉取内容所需的 CloudKit 公开库网关或节点/缓存异常。建议按顺序排查：① 先将代理临时切到 **「全局（Global）+ 美/英/加/澳节点」** 并按 **`⌘Q` 完全退出 News 重开**，快速确认是分流漏规则还是节点问题；② 在规则模式（Clash / Surge / Shadowrocket / OpenWrt PassWall 等）把 **`DOMAIN,gateway.icloud.com`**（精准单域名，不影响国区 `*.icloud.com.cn` 或相册/云盘大流量）、**`ls.apple.com`**、**`news-edge.apple.com`**、**`news-todayconfig-edge.apple.com`**、**`news-client.apple.com`**、**`news-client-search.apple.com`**、**`news-events.apple.com`**、**`news-sports-events.apple.com`**、**`news-assets.apple.com`**、**`news.apple.com`** 与 **`apple.news`** 全部置顶到所有 `Apple DIRECT` / `geosite:apple-cn` / `GEOIP,CN` 之前；③ **软路由 / 透明网关（如 OpenWrt PassWall2 + Sing-Box）规则已置顶仍报 404/不可用时**：排查直连 IP 集合功能（如 PassWall2「直连 DNS 解析结果写入到 IPSet」），其他直连 Apple / iCloud 域名共享的边缘 IP 进入直连 IPSet/NFTSet 后，叠加 News 的 ODoH 解析差异，可能在防火墙层提前直连、绕过核心域名规则（即便 `pep/gcc` 仍显示美区）；可临时关闭该项并清理 NFTSet 缓存对照测试（注意该选项可能影响同网段其他设备的直连分流）；④ 若主 iCloud 为国区（`iCloud=CN`）而 App Store 登录美区，请分别检查 **Today** 与 **News+** 页面（付费 **News+** 杂志需美/英/加/澳订阅，并可在 **系统设置 → Apple 账户 → iCloud** 临时关闭 News 同步以排除国区 CloudKit 干扰）；⑤ 仍报错时彻底退出 News 并清理 `~/Library/Containers/com.apple.news/Data/Library/Caches/`，或更换更纯净的美区原生/住宅节点重试。
 - **系统设置「ChatGPT 扩展」跳转浏览器登录成功后，返回却报「无法登录：登录账户时出现问题」？**  
   浏览器走系统 HTTP 代理所以网页端能登录，但跳回系统设置后由后台扩展进程完成 OAuth 凭证回调（不走普通系统代理），常见原因是未开 TUN、节点走香港/大陆、出口 IP 漂移或默认浏览器回调被拦截。建议按顺序排查：① 代理选干净的**美国 / 日本 / 新加坡**节点并临时切换为 **「全局（Global）+ TUN / 增强模式」**；② 临时把系统默认浏览器设为 **Safari**，并关闭 **iCloud 私密代理**及旧版 Apple MITM；③ 按 **`⌘Q` 完全退出「系统设置」** 重开后再点登录（仍报风控可点软件顶栏 **「纯净度（`⌘K`）」** 换低风险节点；登录绑定成功后即可切回规则模式）；④ 若不想绑定账号，直接开启「使用 ChatGPT」匿名模式同样可用。
 - **重启 Mac 后需要重新弄吗？为什么重启后界面又变橙色或地图变回高德？**  
@@ -214,7 +214,7 @@ bash Tools/package.sh         # 生成 Universal 2 DMG、ZIP 与 SHA-256 校验�
 下载 Release 安装包后可按如下命令核对完整性：
 
 ```sh
-shasum -a 256 MacOverseas-1.4.3-macOS-Universal.dmg
+shasum -a 256 MacOverseas-1.4.7-macOS-Universal.dmg
 ```
 
 </details>
@@ -282,7 +282,7 @@ shasum -a 256 MacOverseas-1.4.3-macOS-Universal.dmg
   </tr>
 </table>
 
-> **支持我们（宇数工作室自营）**：如果你有各类 AI 实用与周边服务需求，欢迎点开逛逛我们自营的 **[宇数小店（shop.xiaoyu.ing）](https://shop.xiaoyu.ing)** —— 你的每一笔支持都在助力 Mac解锁助手持续免费开源维护。
+> **支持我们（宇数工作室自营）**：如果你有各类 AI 实用与周边服务需求，欢迎点开逛逛我们自营的 **[宇数小店（shop.xiaoyu.ing）](https://shop.xiaoyu.ing/?utm_source=github&utm_medium=readme_footer&utm_campaign=macoverseas&utm_content=zh)** —— 你的每一笔支持都在助力 Mac解锁助手持续免费开源维护。
 >
 > **新软件想法 / 需求投递**：如果你有其他想做的效率工具或软件创意，欢迎直接发邮件至 [`jpay38324@yushu.ing`](mailto:jpay38324@yushu.ing)（也可在软件内「鼓励作者 → 有其他想做的软件？提交想法」一键带模板发送或复制邮箱）。
 

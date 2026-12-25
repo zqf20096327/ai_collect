@@ -6,7 +6,7 @@
      server.json exactly. -->
 <!-- mcp-name: io.github.gal-a/qikly -->
 
-[![3,400+ tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=3%2C400%2B%20tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
+[![3,600+ tests](https://img.shields.io/github/actions/workflow/status/gal-a/qikly/ci.yml?branch=main&event=push&label=3%2C600%2B%20tests)](https://github.com/gal-a/qikly/actions/workflows/ci.yml)
 [![pypi](https://img.shields.io/pypi/v/qikly?color=blue)](https://pypi.org/project/qikly/)
 [![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)](https://pypi.org/project/qikly/)
 [![license](https://img.shields.io/badge/license-Apache%202.0-blue)](https://github.com/gal-a/qikly/blob/main/LICENSE)
@@ -47,20 +47,39 @@ inspector: it puffs fake smoke into one room at a time and notes which rooms sta
 |---|---|---|---|
 | **Setup** | The inspector walks in with a floor plan | You name the code; qikly finds the tests that import it unless you name them | `--score`, `--with-tests` |
 | | Only the rooms rebuilt this week | Only the lines a change touched | `--changed-since REF` |
-| | Which kinds of smoke to use | Extra kinds of planted fault: arguments, None, strings, loops | `--score-kinds` |
-| | Smoke in every room, not a sample | Plant every fault qikly can find | `--score-exhaustive` |
+| | Which kinds of smoke to use | Extra kinds of planted fault (**mutants**): arguments, None, strings, loops | `--score-kinds` |
+| | Smoke in every room, not a sample | Plant every **mutant** qikly can find | `--score-exhaustive` |
 | | Your own list of smoke for the inspector | Your own faults, one JSON line each, scored apart and not counted by `--max-missed` | `--extra-faults FILE` |
-| **The test** | Smoke goes into a copy of the building | Faults go into a copy; your files are never changed | |
-| | Detectors sound or stay quiet | Your tests run against each fault | |
-| | A detector already sounding before any smoke | A test that fails on untouched code: qikly scores nothing and exits 1 | |
-| **The result** | A detector sounded: caught | The fault was noticed by a failing test | |
-| | Smoke that no detector sensed: a survivor | A fault your tests did not notice, asked as a question | |
-| | A "room" where nothing could change | Some misses are equivalent changes no test could notice; qikly cannot tell which, so skip those questions | |
-| | **The report** | The inspector's notes | The report on screen, or `--json` for a machine-readable one | `--json` |
+| **The test** | Smoke goes into a practice copy of the house. A room is a function, or a changed line, of your code | **Mutation testing**: each **mutant** (a small planted fault) goes into a copy; your files are never changed | |
+| | Detectors sound or stay quiet | Your tests run against each mutant; a failing or timed-out test **kills** it | |
+| | A detector already sounding before any smoke | The **baseline**: a test that fails on untouched code. qikly scores nothing and exits 1 | |
+| **The result** | A detector sounded: caught | The mutant was caught (**killed**): a failing test noticed the fault | |
+| | Smoke that no detector sensed: survivor faults | A **surviving mutant**: a fault your tests did not notice, asked as a question | |
+| | A "room" where nothing could change | Some misses are **equivalent mutants**, changes no test could notice; qikly cannot tell which, so skip those questions | |
+| | The tally on the inspector's notes | The **mutation score**: faults caught out of faults planted, for example 13 of 14 | |
+| **The report** | The inspector's notes | The report on screen, or `--json` for a machine-readable one | `--json` |
 | | A note pinned on the door | The `comment` field of `--score --json`, posted by the example workflow `docs/examples/qikly-score-pr.yml` | |
 | | Fail the inspection above a limit | Exit 3 when more built-in faults survive than you allow | `--max-missed N` |
-| **Next** | Install a detector where it was quiet | `--scaffold` writes a task file of questions, `--tasks` writes tests (needs a key), `--take-tests` copies them in | `--scaffold`, `--tasks`, `--take-tests` |
-| | A real fire, possibly | A test written from the documentation that fails on unmodified code: the report advises a possible real bug, to check by hand | `--take-tests` |
+| **Next** | Add tests where it stayed quiet | `--scaffold` writes a task file of questions, `--tasks` writes tests (needs a key), `--take-tests` copies them in | `--scaffold`, `--tasks`, `--take-tests` |
+| | A real fire, possibly | A test written from the documentation that fails on unmodified code: the report advises that it may be a bug, to check by hand | `--take-tests` |
+| **A second check** | A frayed cable plugged into a socket: does the breaker trip? | `--bad-inputs` edits valid inputs in small ways and lists the broken ones your code still accepts. It runs on its own, and accepting a broken input is not a bug by itself | `--bad-inputs` |
+
+### How passing tests can still miss a change
+
+All your tests can pass and still miss a change. Here are four common ways. qikly shows the first
+three as misses, each asked as a question; the fourth needs a test written from your spec.
+
+| Case | In the building | What qikly shows | What it means |
+|---|---|---|---|
+| Blind | A test runs this code, but its checks are too weak to notice a change | The faults are missed, each asked as a question | A pass is not the same as noticing a change |
+| Missing | No test runs these rooms | Those faults count as missed, and any scored file no test imports is named in `never_ran`; if no scored file is reached, qikly gives no score | Code nothing runs cannot fail |
+| Switched off | Skipped or left-out tests never run | Those faults count as missed unless another test notices them; `--score --json` gives the number of skipped tests and their reasons under `baseline_tests` (in the next release) | A skipped test passes and notices nothing |
+| Wrong expectation | A test and the code agree on a wrong answer | Usually scored as caught: a planted fault still changes the output the test checks | Scoring cannot see this. A test written from your spec can: one that fails on your untouched code is listed for you to check by hand, and it may be a real bug |
+
+Muting or deleting a test that would sound keeps your tests green. The smoke is still there, so
+qikly counts that room as missed unless another test notices it. Some misses are changes no test
+could notice, so even good tests rarely score a perfect 100%; qikly cannot tell those from real misses, which is why each
+miss is a question.
 
 <details>
 <summary>Five more rows: repeatability and sampling</summary>
@@ -72,6 +91,38 @@ inspector: it puffs fake smoke into one room at a time and notes which rooms sta
 | | Several inspectors at once, each with a copy | How many faults run at once, each in its own copy; 1 plants one at a time | `--score-workers N` |
 | **The result** | Rooms no detector was ever wired to | Scored files your tests never ran are named in `never_ran`; faults there still count as missed | |
 | | A reading with a margin | When only a sample is planted, the report may add the most your tests could miss, at 95% confidence | |
+
+</details>
+
+<details>
+<summary>Using --score in CI: the flags, exit codes and statuses</summary>
+
+`--score` needs no model and no key, so it can run on every pull request. The example workflow is
+`docs/examples/qikly-score-pr.yml`, and [Score the tests on a pull request](https://github.com/gal-a/qikly/blob/main/docs/SCORE_PULL_REQUESTS.md) has the full detail.
+
+| Flag | What it does in CI |
+|---|---|
+| `--changed-since REF` | Plants faults only on the lines this branch changed since `REF` (for example `origin/main`), including work not yet committed |
+| `--json` | Prints one JSON document instead of the report: `status`, `planted`, `caught`, `missed`, `files`, and a `comment` ready to post |
+| `--max-missed N` | Exits 3 when more built-in faults are missed than `N`; `0` fails on any miss. Run it as advice first, because some misses are equivalent mutants |
+| `--score-seed N` | The same seed plants the same faults, so two runs compare |
+| `--score-kinds all` | Also plants argument, `None`, string and loop faults. Off by default so scores stay comparable; the report says when they are on |
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Scored, or nothing to score. Misses do not change this |
+| 1 | Could not score, for example the tests fail before any fault is planted |
+| 2 | The command needs correcting |
+| 3 | More faults were missed than `--max-missed N` allows |
+| 130 | Stopped from the keyboard before anything was planted |
+
+| `status` in the JSON | Meaning |
+|---|---|
+| `scored` | Faults were planted and your tests were run against each one |
+| `nothing_changed` | The changed lines hold nothing the chosen kinds of fault change. Exit 0. `--score-kinds all` may find something to plant |
+| `not_scored` | qikly could not score; `reason` says why |
+
+A failed check does not block a merge by itself. To block one, require the `score` check in your branch rules, and delete the `paths` filter from the workflow: a pull request the filter skips never reports the check.
 
 </details>
 

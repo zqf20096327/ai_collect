@@ -1,6 +1,5 @@
 # Project Zero
 
-[![CI](https://github.com/shifulegend/project-zero/actions/workflows/ci.yml/badge.svg)](https://github.com/shifulegend/project-zero/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Sponsor](https://img.shields.io/github/sponsors/shifulegend?label=Sponsor&logo=github&color=ea4aaa)](https://github.com/sponsors/shifulegend)
 
@@ -24,11 +23,25 @@ Linux x86-64:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/shifulegend/project-zero/master/install.sh | sh
-curl -fL -o SmolLM2-135M-Instruct-f16.gguf \
-  https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-f16.gguf
-pz --model SmolLM2-135M-Instruct-f16.gguf --prompt "What is the capital of France?"
-pz --model SmolLM2-135M-Instruct-f16.gguf --server --port 8080   # web chat at http://localhost:8080
+pz pull bartowski/SmolLM2-135M-Instruct-GGUF:f16   # checks the download's SHA-256; `pz list` shows what you have
+pz run bartowski/SmolLM2-135M-Instruct-GGUF:f16 --prompt "What is the capital of France?"
+pz run bartowski/SmolLM2-135M-Instruct-GGUF:f16 --server --port 8080   # web chat at http://localhost:8080
 ```
+
+`pz catalog` lists the models pz knows by family, with the file
+recommended for your RAM, its size and whether it fits (`fits`, `tight`,
+`too large`); without AVX2 it also hides the files this processor cannot run.
+`pz catalog ternary` lists the models matching a word, and
+`pz catalog smollm2-1.7b` shows one model's card. `pz pull <id>` downloads one
+by its catalogue id (`pz pull smollm2-1.7b`, or `pz pull smollm2-1.7b:Q8_0` to
+choose the file), at the commit the catalogue pins and checked against its
+SHA-256. In the chat, `/catalog` and `/pull <number>` do the same. In the web
+UI, the **Models** button browses the catalogue and downloads with a progress
+bar, Cancel and Retry; a second download waits its turn. Restart pz with the
+new file when it finishes.
+
+The list is built into pz and listing it downloads nothing; each release brings
+the current list ([docs/CATALOG.md](docs/CATALOG.md)).
 
 The installer checks the release checksum and needs no root. To build from source instead:
 
@@ -89,6 +102,7 @@ Tested end to end:
 | BitNet b1.58 2B-4T | converted `.bin`, official I2_S GGUF |
 | Falcon3-3B-Instruct-1.58bit | I2_S GGUF |
 | Ternary-Bonsai-27B (Qwen 3.5 hybrid) | Q2_0 GGUF |
+| Ternary-Bonsai-2-2B, Ternary-Bonsai-2.5-27B (Prism Hadamard-latent weights) | Q2_0 GGUF (group-64) |
 | DeepSeek-V2-Lite-Chat | Q4_K_S, Q2_K GGUF |
 | Qwen3-8B, Qwen3-0.6B, Qwen2.5-0.5B-Instruct | Q4_K_M, Q8_0 GGUF |
 | SmolLM2-135M / 1.7B-Instruct | F16, Q8_0, Q4_K_M GGUF |
@@ -100,12 +114,19 @@ built-in corrected one for it; `--chat-template-file` replaces either.
 
 ## Features
 
-- Web chat and an OpenAI-compatible `/v1/chat/completions`, with streaming, cancel, optional API
-  key and CORS, `/metrics`, and `--parallel N` to serve several users at once
-- Sampling controls, JSON mode (`--json`), speculative decoding (`--draft-model`), best-of-N
-  (`--best-of`) and tree search (`--mcts`)
-- LoRA adapters (`--lora`), image input (`--vision`), RAG memory (`--memory-db`), a tool-use agent
-  (`/agent` in the terminal chat), watermarking (`--watermark`)
+- Web chat and an OpenAI-compatible `/v1/chat/completions`, `/v1/completions`
+  and `/v1/embeddings`, with streaming, cancel, optional API key and CORS,
+  `/metrics`, and `--parallel N` to serve several users at once
+- Sampling controls, JSON mode (`--json`) and JSON Schema output
+  (`response_format` `json_schema`), OpenAI `tools` / `tool_choice` with
+  structured `tool_calls`, speculative decoding (`--draft-model`, or `--mtp` for
+  Qwen 3.5 files with a built-in MTP block), best-of-N (`--best-of`) and tree
+  search (`--mcts`)
+- LoRA adapters (`--lora`, standard GGUF or `.lora.bin`), image input
+  (`--vision`, also a standard mmproj GGUF; the image is placed where the
+  model's chat template puts it, from `--image` and from `image_url` parts
+  alike), RAG memory (`--memory-db`), a
+  tool-use agent (`/agent` in the terminal chat), watermarking (`--watermark`)
 - KV cache in f32, int8 or int4 (`--kv-type`), on disk when RAM runs out (`--kv-offload`), with
   prompt caching (`--prompt-cache`)
 - A model's layers split across machines (`--remote-layers`)
@@ -146,7 +167,7 @@ welcome:
 
 - **Q4_K on dense models.** Qwen3-8B Q4_K_M is 1.6–1.9× slower than llama.cpp on the same machine.
   Six attempts are written up in the
-  [investigation](docs/BENCHMARK.md#qwen3-8b).
+  [investigation](docs/BENCHMARK.md#qwen3-8b-q4_k_m--avx2-only-vm-2026-07-31).
 
 Changes in each release: [CHANGELOG.md](CHANGELOG.md). Reporting a vulnerability: [SECURITY.md](SECURITY.md).
 

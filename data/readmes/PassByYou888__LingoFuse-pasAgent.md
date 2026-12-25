@@ -1,8 +1,8 @@
-# pasAgent — Pascal Client for Z-AgentHub (v1 Lineage)
+# pasAgent — Z-AgentHub 的 Pascal 客户端（v1 线）
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [github.com/PassByYou888/Z-AgentHub](https://github.com/PassByYou888/Z-AgentHub) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/LingoFuse-pasAgent/issues)
 
-简体中文 | [English](readme_en.md)
+> 中文版：[readme.md](readme.md) | English version: [readme_en.md](readme_en.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 离开 AI 之后，人类仍然可以依靠源码、文档和常规工程流程接手并继续开发。
 
@@ -139,7 +139,7 @@ end;
 
 - Lazarus / Free Pascal（`lazbuild` 或 IDE）
 - `LingoFuse64.dll` / `liblingofuse.so` / `liblingofuse.dylib` 位于 `PATH` 或可执行文件同目录
-- 检出 `zNetV2` 子模块（提供 `Z.Json` 等公共 Pascal 单元）
+- 仓库已内置 `zNetV2/` 库源码（提供 `Z.Json` 等公共 Pascal 单元，无需子模块）
 
 ### 3. 编译并运行探针
 
@@ -162,7 +162,7 @@ lazbuild src\pasagent_hub_probe.lpi
 | `src/pascal_agent_service.lpr/.lpi` | 工具服务信标示例 |
 | `src/CreateHealthCheck/` | 原生 LCL 工具提供者示例 |
 | `src/lingofuse_*.pas` | LingoFuse Pascal 绑定辅助单元 |
-| `zNetV2/` | Pascal 基础库子模块 |
+| `zNetV2/` | 内置的 Pascal 基础库完整源码（无需子模块） |
 
 ---
 

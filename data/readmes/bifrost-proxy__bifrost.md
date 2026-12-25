@@ -17,6 +17,7 @@
 
 Bifrost 是一个用 Rust 编写的高性能，AI 友好的代理服务器，灵感来源于 Whistle。它提供请求拦截、规则修改、TLS 拦截、脚本扩展、流量查看、请求重放以及 Web UI 管理能力。
 
+飞书机器人支持读取富文本、卡片、合并转发和引用附件。各消息类型可读字段及平台限制见[飞书消息类型兼容矩阵](design/feishu-message-read.md)。
 
 ## 快速开始
 
@@ -89,7 +90,13 @@ http://127.0.0.1:9900/_bifrost/
 ## 和AI集成
 
 ```bash
+# 安装内置全部 Agent Skills（bifrost、bifrost-browser-use、bifrost-computer-use）到标准 Agent 目录
 bifrost install-skill -y
+
+# 同时自动探测并注册本机 Coding Agents（Codex/TraeX/TRAE IDE/Claude Code/Cursor/OpenCode）的 Bifrost MCP 服务
+bifrost install-skill -y --with-mcp
+# 或单独管理本机 Agent MCP 注册（默认 --mode repl，支持 --dry-run / --uninstall / --json）
+bifrost install-mcp
 ```
 
 ASR Daily Agent 支持把日报拆成独立研究问题，由明确配置的 Codex、Traex、Claude Code 或自定义 CLI Runner 执行。ChatGPT Web Runner 已移除；[迁移说明](design/remove-chatgpt-web-runner.md)。
@@ -173,9 +180,16 @@ bifrost rule add local-dev --content "example.com host://127.0.0.1:3000"
 # 编辑全局默认规则，主端口和所有临时端口都会自动生效
 bifrost rule update Default --content "internal.example.test dns://10.0.0.53"
 
-# Remote Computer Use & Browser Use 权限体检、一键引导与 MCP Server
+# 本机优先 Computer Use & Browser Use（无需启动代理守护进程或 Relay；支持 --target 切换远端设备）
+bifrost computer status
+bifrost browser status
+bifrost repl --docs all
+bifrost mcp --mode repl
+bifrost install-mcp
+
+# 权限体检、一键引导（含本机 Agent MCP 注册）与兼容远端命令
 bifrost remote doctor
-bifrost remote setup --open --launch-browser
+bifrost remote setup --open --launch-browser --install-agents
 bifrost remote computer --local status
 bifrost remote browser --local status
 bifrost remote mcp

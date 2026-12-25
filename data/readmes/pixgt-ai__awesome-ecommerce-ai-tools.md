@@ -91,6 +91,10 @@
 - **[SpokesX](https://www.spokesx.com/)** — 面向品牌与出海团队的 AI 口播及营销短视频工作台：按品牌空间管理商品资料、素材库与可复用 AI 口播演员，支持脚本驱动口播视频和提示词图生视频创作（集成 Seedance、Veo、Nano Banana 等模型），每次生成前显示所需积分并提供发布前人工审阅与本地无水印 MP4 导出；视频生成按订阅积分计费（无免费生成档，另附免登录网页端脚本计时、竖版安全区及披露合规自检工具），侧重基于既有品牌素材与脚本成片，不直接抓取电商平台商品链接，也不会自动核验营销声明。
 - **[Everygen](https://everygen.ai/ai-ugc-ads)** — 上传商品图或粘贴商品链接,选一位 AI 数字人,生成手持商品口播的 9:16 UGC 风格带货广告;也可通过 MCP 服务器在 Claude 和 ChatGPT 中使用。付费使用。
 - **[Bonega.ai](https://bonega.ai/en/lp/image-to-video)** — 用一张商品照片和文字提示生成 16:9 或 9:16 短视频,也可续写已有的视频片段。生成的视频没有声音,不提供数字人口播,也不支持通过商品链接导入;包装上的小字需逐条检查。付费使用,提供一次性点数包。
+- **[makeaicreator](https://makeaicreator.com/)** — 一句话描述生成形象统一的 AI 达人,再生成同脸商品图、口播短视频与产品出镜场景,用于商品页与投流素材。
+- **[RemakeThat](https://remakethat.com/)** — 输入一条爆款 TikTok/Facebook 视频链接,AI 写出原创脚本并生成真人不出镜的带货短视频;输入是视频链接而非商品图,适合拿来测试 affiliate 选品。
+- **[Vidmoat](https://vidmoat.com/tools/product-link-to-video-ad)** — 托管式 AI 视频编辑器：粘贴商品链接或上传素材、用自然语言描述需求后生成竖版广告分镜与初剪，可在多轨时间线上手动调整后导出；提供免费方案，更高导出画质与用量需付费套餐。
+- **[AdsTurbo](https://adsturbo.ai/)** — 面向跨境卖家和投放团队的 AI 视频广告工具，支持输入商品链接或参考广告生成可投放短视频，具备 AI UGC 数字人出镜、复刻参考广告结构（Ad Clone / Video Mashup）及多语言配音口型同步，同时提供商品图生成与虚拟试穿；新用户提供免费试用额度。
 
 ## 基础图片处理
 
@@ -112,6 +116,7 @@
 - **[美间 AI](https://www.meijian.com/)** — 侧重家居软装场景的设计工具。
 - **[Nor Canvas](https://norcanvas.com/)** — 托管的 AI 无限画布工作台，可在同一画布上生成并组合图片、文本和短视频；面向通用创作，不是电商专用套图工具。
 - **[Ace Data Cloud Studio](https://studio.acedata.cloud/)** — 通用多模态 AI 创作与白牌分站工作台，支持编辑参考图、制作视觉素材和配置品牌试用入口，面向通用创作和客户试用，专用电商场景图需要另行编排；[商品图实操说明](https://docs.acedata.cloud/zh-Hans/use-cases/branded-ai-business-guide)。
+- **[Kleo AI](https://kleooai.com/)** — 对话式通用 AI 视频、短片、图片与配音创作工作室，支持上传参考图或素材、调用多模型生成与换装，每次生成前展示所需积分，按积分计费；也可通过 MCP 接入 Claude、ChatGPT 等助手。偏通用视觉与短片创作，并非电商专用工作流。
 
 ## 云厂商 API 与开发者方案
 
@@ -124,6 +129,7 @@
 - **[Giky API](https://gikyapi.com/)** — 文生视频和图生视频的托管 REST API，可将商品图或文字提示转成短片预览；异步任务，预充值按量计费。
 - **[Kunavo](https://kunavo.com/zh/docs/images)** — 通过付费图像编辑 API 为已有商品图更换背景，只有支持局部重绘的模型才能用蒙版指定编辑区域。
 - **[MartLLM](https://martllm.com/docs/mcp)** — 托管图像、视频与音乐模型的 MCP 服务与 OpenAI 兼容接口，`studio_import_brand` 可读取商品页或店铺页，返回名称、价格、描述与最多 12 个商品的图片，用于生成品牌素材；调用前可报价并设上限拒绝超预算任务。异步任务，无免费额度，模型由第三方卖家提供。
+- **[HRES API](https://api.hresyurii.com/docs)** — 电商商品图批处理 API，提供与 remove.bg 兼容的接口（`/v1.0/removebg`）及 v2 批量接口，同一个密钥可生成纯白底图、亚马逊主图、4K 放大、商品场景图与模特试穿等；按张扣点数计费，新密钥提供测试额度。需要先有一张商品实拍图，生成的场景图与编辑结果上架前需人工核对。
 
 ## 通用生图模型
 

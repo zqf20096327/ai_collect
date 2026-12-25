@@ -1,0 +1,119 @@
+# GridWeave: Microgrid Resilience Agents
+
+[![CI](https://github.com/MHKhan50/microgrid-resilience-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/microgrid-resilience-agents/actions/workflows/ci.yml)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25127351.svg)](https://doi.org/10.5281/zenodo.25127351)
+
+Version `0.2.0`
+
+**Local-first multi-agent decision-support prototype for community microgrid resilience.**
+
+GridWeave models a constrained winter-evening microgrid scenario and coordinates six auditable agents to validate telemetry, calculate net demand, rank service sites, propose a generation allocation, review equity concerns, and perform a safety gate. The output is a proposal requiring human approval—not an automated control action.
+
+## Why this project is distinct
+This is an energy-systems operations and resilience project, not a medical evidence benchmark, historical NLP benchmark, public-service navigator, industrial fault triage tool, or humanitarian allocation simulator.
+
+## Quick start (macOS / Python 3.11)
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+pytest -q
+gridweave demo --output reports/demo.json
+```
+
+## Commands
+```bash
+gridweave agents
+gridweave demo
+gridweave demo --scenario data/community_microgrid.json --output reports/demo.json
+```
+
+## Workflow
+```text
+Telemetry -> Forecast -> Criticality ranking -> Dispatch proposal -> Equity review -> Safety audit
+```
+
+The bundled scenario contains five fictional sites: a community clinic, water pumping station, shelter, and two residential clusters. All values are invented for software testing.
+
+## Output interpretation
+- `priority_ranking`: transparent weighted ranking (criticality × 20 + capped households / 25).
+- `allocations`: requested, proposed, and unserved kW per site.
+- `agent_trace`: per-agent status and findings for auditability.
+- `safety_flags`: invalid telemetry or constraint issues; any flag blocks the proposal.
+- `summary.decision`: `BLOCKED` or `AWAITING_HUMAN_APPROVAL`.
+
+## Research direction
+See [`docs/RESEARCH_PROTOCOL.md`](docs/RESEARCH_PROTOCOL.md) for baseline comparisons, ablations, perturbation tests, and metrics.
+
+## Safety and limitations
+**Synthetic research prototype only.** No live grid data, SCADA, DERMS, utility APIs, or physical actuators are connected. Outputs are not engineering advice and must not be used to operate electrical infrastructure. Human approval is mandatory; a qualified power-systems professional must independently assess any real-world application.
+
+## Repository
+Suggested GitHub repository: `gridweave-agenticops`
+
+## License
+MIT. See `LICENSE`.
+
+## Real-data study: evening load and reserve through winter
+`load_study/` uses the UCI household electric power data (one house near Paris, minute readings, Dec 2006 - Nov 2010;
+CC BY 4.0; downloaded at run time). At 15:00 each day it forecasts the 17:00-22:00 load a small microgrid must cover from
+storage, and asks which forecaster and training window keeps the reserve from running short in winter. Models:
+seasonal naive, ridge, gradient boosting; windows: all history vs last 8 weeks. Kaggle (CPU, Internet on):
+`notebooks/load_study_cpu.ipynb`; on a Mac: `pip3 install pandas scikit-learn matplotlib && python3 load_study/load_study.py --out load_study/results`.
+
+### Results (Kaggle CPU; test period Dec 2008 - Nov 2010, 694 days, 176 of them in winter)
+34,589 hours, 1.2% still missing after short gaps were filled. A "short day" is one whose actual evening peak exceeded
+the forecast peak by more than 20%, so a reserve sized on the forecast would have run out.
+
+![Evening-hour error and short days by model and season](load_study/results/evening_load.png)
+
+| Model | Winter MAE (kW) | Winter short days | All-year MAE | All-year short days |
+|---|---|---|---|---|
+| Same hours yesterday | 1.057 | 32% | 0.815 | 31% |
+| Same hours last week | 1.011 | **29%** | 0.821 | 31% |
+| Ridge, all history | **0.782** | 49% | **0.635** | 52% |
+| Ridge, last 8 weeks | 0.846 | 54% | 0.705 | 55% |
+| Boosting, all history | 0.813 | 40% | 0.656 | 42% |
+| Boosting, last 8 weeks | 0.844 | 43% | 0.713 | 46% |
+
+1. **The most accurate forecast was the least safe.** Ridge regression cut winter error by 26% against yesterday's
+   load (0.78 vs 1.06 kW), yet the reserve would have run short on 49% of winter days instead of 32%. Boosting was
+   also worse than yesterday's load on short days (+8 points, 95% CI 0 to +16).
+2. **The reason is that regression forecasts are smooth.** They predict a typical evening, and a single house's peaks
+   (a kettle, an oven) sit far above it. A naive copy of a real past evening keeps one of those peaks.
+3. **The training window mattered little.** Using only the last 8 weeks was slightly worse than all history
+   (winter short days +5 points for ridge, +3 for boosting; both intervals include zero).
+4. **For reserve sizing, a point forecast is the wrong target.** Even the best point forecast left 29% of winter days
+   short. Gradient boosting trained for the 75th and 90th percentiles instead of the mean:
+
+| Upper forecast | Winter short days | Paired change vs last week's load [95% CI] | Winter MAE (kW) |
+|---|---|---|---|
+| 75th percentile | 20% | -9 points [-17, -2] | 0.93 |
+| 90th percentile | **9%** | -20 points [-27, -14] | 1.22 |
+
+5. **A quantile forecast cut short days by two-thirds, at a price.** The 90th-percentile forecast ran short on 9% of
+   winter days instead of 29%, but over-estimated a typical evening (MAE 1.22 kW): the reserve is larger and sits idle
+   more often. The quantile sets that trade-off explicitly; a point forecast hides it.
+
+Limits: one house, one climate; the 20% margin is a choice, not a standard. Status: complete for this question; the
+synthetic six-agent prototype above is unchanged.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # gridweave --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).

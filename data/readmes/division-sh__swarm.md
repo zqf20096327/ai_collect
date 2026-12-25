@@ -34,6 +34,8 @@ Swarm makes a small number of opinionated choices and sticks to them.
 - **Agents are isolated.** Each agent runs in a scoped session and observes only the events it subscribes to. A coordinator addresses managers; managers address workers; workers do not share a context window. Per-entity Docker workspaces extend the isolation to the filesystem and process level: agents working on entity X have no access to entity Y's working tree.
 - **Execution is replayable.** Every event and every state mutation is persisted. Any run can be reconstructed turn by turn, audited end to end, or resumed from its last consistent checkpoint after a crash. Auditability is native.
 - **Runs are forkable.** Re-execute any run from any point in its history with a counterfactual like a different policy value, revised agent intent, or an entirely new contract bundle, and compare outcomes against the original. Last week's failed run can be replayed against this week's fixed contracts. The cost of iterating on a flow drops to the cost of forking a run, which turns continuous improvement into a regular engineering loop instead of a deploy-and-watch cycle.
+  At the latest state, a fork copies stored agent conversations except for `claude_cli`. At an earlier point, agents start without their conversations. The CLI and the `run.fork` response name the agents whose conversations had already begun at that point and are not carried over.
+  When forking such a copy at an earlier point, including `--at-start`, a separate notice covers inherited conversations even for agents that have not yet spoken in the copy.
 - **Humans participate as a first-class actor.** Approvals, rejections, and deferrals flow through a durable mailbox using the same event model as the rest of the runtime. A pending decision is just another event waiting for its handler: a human's, in this case. Autonomy is a dial, not a switch.
 - **Spec-driven and well-suited for agentic authoring.** The platform specification is a single machine-readable YAML file, the static analyzer's errors cite check ids and exact field paths an LLM can act on directly, and 200+ verifying conformance bundles provide working patterns to mirror. See [For agent authors](https://docs.division.sh/build/agentic-authoring).
 
@@ -218,9 +220,12 @@ that a newer release archive is available.
 
 ### Deployment configuration
 
-SQLite requires no separate database service. No LLM key is needed for
-this agent-free flow, but live connector sends require their provider
-credentials. For Postgres, workspace and LLM setup, see
+SQLite requires no separate database service. While Swarm runs, another program
+may look into the database with SQLite but must not write into it; a plain copy
+of the database file misses the newest work, which is still in `-wal`. Don't
+put the SQLite file into an agent's workspace. No LLM key is needed for this
+agent-free flow, but live connector sends require their provider credentials.
+For Postgres, workspace and LLM setup, see
 [Configuration](https://docs.division.sh/reference/configuration). Use
 [`swarm.example.yaml`](swarm.example.yaml) as the non-secret deployment
 reference. Swarm reads one file: `.swarm/swarm.yaml` in the current directory,

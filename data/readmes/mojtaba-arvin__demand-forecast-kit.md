@@ -229,6 +229,7 @@ python -m pip install ".[dev]"
 
 ## Further documentation
 
+- [Product, market, naming, and discovery context](docs/README.md)
 - [Quick start: local BYOD forecasting and backtesting](docs/quickstart.md)
 - [Versioned forecast artifact contract and independent consumer validation](docs/forecast-artifact-contract.md)
 - [Data capability and evidence matrix](docs/data-capability-matrix.md)
@@ -239,11 +240,14 @@ python -m pip install ".[dev]"
 - [Structured logging and process-local metrics](docs/observability.md)
 - [Incremental and hierarchical data](docs/hierarchical-data.md)
 - [Inventory simulation](docs/inventory-simulation.md)
+- [Replenishment scenario comparison](docs/inventory-policy-comparison.md)
+- [B2B customer order forecasting](docs/b2b-customer-order-forecasting.md)
 - [End-to-end forecast-to-decision smoke, including UCI real-demand run](docs/end-to-end-smoke.md)
 - [Benchmarking protocol](docs/benchmarking-protocol.md)
 - [Statistical and operational limitations](docs/limitations.md)
 - [Independent UCI Electricity benchmark](docs/benchmarks/uci-electricity-load.md)
 - [Operational planning API, ERPNext connector, scheduler, and model lifecycle](docs/operations.md)
+- [Forecast-versus-actual monitoring and drift alerts](docs/forecast-monitoring.md)
 - [Single-host operational SLO and capacity evidence profile](docs/operations-slo.md)
 - [Persistent model artifacts, explicit activation, and rollback](docs/model-artifacts.md)
 - [Versioned replenishment policies, activation, and rollback](docs/policy-lifecycle.md)

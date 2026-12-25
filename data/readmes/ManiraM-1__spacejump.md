@@ -10,7 +10,7 @@
   <a href="https://github.com/ManiraM-1/spacejump/releases/latest"><img alt="Download the latest APK" src="https://img.shields.io/badge/download-latest%20APK-9BEA2E?style=for-the-badge&logo=android&logoColor=white"></a>
   <a href="https://github.com/ManiraM-1/spacejump/actions/workflows/build-apk.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/ManiraM-1/spacejump/build-apk.yml?branch=main&label=build&style=for-the-badge"></a>
   <img alt="Android 11 or newer" src="https://img.shields.io/badge/android-11%2B-3FB045?style=for-the-badge&logo=android&logoColor=white">
-  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-232552?style=for-the-badge"></a>
+  <a href="LICENSE"><img alt="License: AGPL 3.0" src="https://img.shields.io/badge/license-AGPL%203.0-232552?style=for-the-badge"></a>
 </p>
 
 <h3 align="center">Say what you want. Watch your phone do it.</h3>
@@ -364,7 +364,15 @@ Each task is limited to 30 moves and 20 rounds, so it can't run away.
 
 ## License
 
-Licensed under the [Apache License 2.0](LICENSE).
+Copyright (C) 2026 ManiraM-1. SpaceJump is open source under the
+[GNU Affero General Public License, version 3](LICENSE). You can use, change and share it. If you
+share your own version, or let people use it over a network, you must give them its source code
+under the same license and keep the copyright notices.
+
+The SpaceJump name, logo and little pilot are not covered by that license. See
+[NAME_AND_ART.md](NAME_AND_ART.md). Parts made by others keep their own licenses, listed in
+[THIRD_PARTY.md](THIRD_PARTY.md). Versions already published under the Apache License 2.0 stay
+under it.
 
 SpaceJump is experimental. It acts on your phone for you, so keep an eye on it, especially in
 apps where a wrong tap matters.

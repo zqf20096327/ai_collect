@@ -16,6 +16,8 @@ to grade runs to use it.
 - **In an app:** `pip install "ampup-memory[local]"`, then [save and recall per user](#add-memory-to-an-app), with no
   server to start, no account and no API key.
 - **With a coding agent:** the installer below. With Claude Code there's no API key to set.
+- **In your own cloud:** memory is Apache Iceberg tables in your S3 bucket, Snowflake, Databricks or Google Cloud. Set
+  `AMPUP_MEMORY_PLATFORM` and start the server ([self-hosting](docs/guide/self-hosting.md)).
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/A79-ai/ampup-memory/main/install.sh | sh
@@ -35,7 +37,7 @@ If it's useful to you, a star helps other people find it.
 
 <!-- generated:begin chart -->
 <p align="center">
-  <img alt="Accuracy without and with AmpUp Memory on six public benchmarks. ORCA-bench 6.3% to 35.2% (+28.9). DolphinBench 46.5% to 71.9% (+25.4, held out). CRMArena-Pro 57.6% to 76.7% (+19.1). ALFWorld 79.1% to 97.8% (+18.7). SWE-ContextBench 27.6% to 30.6% (+3.0). τ²-bench banking 27.8% to 30.9% (+3.1, within noise)." src="benchmarks/results.svg" width="860">
+  <img alt="Accuracy without and with AmpUp Memory on six public benchmarks. DolphinBench 45.9% to 80.9% (+35.0, search tuned on the same requests). ORCA-bench 6.3% to 35.2% (+28.9). CRMArena-Pro 57.6% to 76.7% (+19.1). ALFWorld 79.1% to 97.8% (+18.7). SWE-ContextBench 27.6% to 30.6% (+3.0). τ²-bench banking 27.8% to 30.9% (+3.1, within noise)." src="benchmarks/results.svg" width="860">
 </p>
 <!-- generated:end chart -->
 
@@ -43,11 +45,13 @@ If it's useful to you, a star helps other people find it.
   task (Claude Haiku 5.5, advice learned from 454 runs).
 - **CRMArena-Pro:** CRM questions answered right 57.6% → 76.7% (**+19.1** pts, 95% CI [+14.5, +23.9]) at 49.6% lower
   cost per question (Claude Haiku 5.5 with SQL, advice learned from 660 runs).
-- **DolphinBench:** assistant requests done right 46.5% → 71.9% (**+25.4** pts, 95% CI [+19.7, +31.1]) on held-out
-  test requests, at a higher $0.0096 per task against $0.00722 (Claude Haiku 5.5, advice learned from 180 runs).
+- **DolphinBench:** assistant requests done right 45.9% → 80.9% (**+35.0** pts, 95% CI [+29.8, +40.2]) at about
+  the same cost per task (Claude Haiku 5.5, advice learned from 180 runs). The search was tuned on the same requests;
+  held out, it was +25.4.
 - **Finding a fact in a long chat:** 97.1% on LoCoMo (not held out: tuned on the same questions), where Mem0 scores
-  97.5%, and 89.2% on a LongMemEval-S sample, where Mem0 is clearly ahead at 95.8%. These don't measure learning across
-  runs ([details](#how-it-compares)).
+  97.5%, and 94.2% on a LongMemEval-S sample, where Mem0 scores 95.8% (a ranking setting chosen on the same questions;
+  89.2% without it). Both ran on a build from early December 2026. These don't measure learning across runs
+  ([details](#how-it-compares)).
 
 Every result, with its method, intervals, per-task scores and the harness that ran it, is in
 [benchmarks](benchmarks/README.md).
@@ -106,8 +110,7 @@ revision the memory proposes from the ones that failed.
 | Where it lives | Your repo | Your vector store | Their cloud, or self-hosted | Iceberg tables in your bucket, or your laptop |
 
 Choose it when you want agents to get better at repeated work, answers that cite their source, or memory that stays in
-your own storage. If finding one fact again in very long chats is all you need, Mem0 scores higher on LongMemEval: see
-[how it compares](#how-it-compares).
+your own storage. The scores beside other memories are in [how it compares](#how-it-compares).
 
 ## Add memory to an app
 
@@ -135,25 +138,24 @@ It needs no framework or adapter. In a custom LlamaIndex `Workflow`, for example
 holds the current chat:
 
 ```python
-import asyncio
-from ampup_memory import Memory
+from ampup_memory import AsyncMemory
 from llama_index.core.llms import ChatMessage
 from llama_index.core.memory import ChatMemoryBuffer
 from llama_index.core.workflow import StartEvent, StopEvent, Workflow, step
 
-memory = Memory()
+memory = AsyncMemory()  # Memory with every call awaited
 
 
 class ChatWorkflow(Workflow):
     @step
     async def answer(self, ev: StartEvent) -> StopEvent:
         user = memory.for_user(ev.user)
-        known = await asyncio.to_thread(user.search, ev.message, 5)  # from this user's earlier chats
+        known = await user.search(ev.message, 5)  # from this user's earlier chats
         ev.chat.put(ChatMessage(role="user", content=ev.message))
         system = "What you know about this user:\n" + "\n".join(hit["text"] for hit in known)
         reply = await llm.achat([ChatMessage(role="system", content=system), *ev.chat.get()])
         ev.chat.put(reply.message)
-        await asyncio.to_thread(user.add, ev.message)
+        await user.add(ev.message)
         return StopEvent(result=reply.message.content)
 
 
@@ -233,28 +235,40 @@ memory learns from prior outcomes.
 The memory is stored on your machine, in `~/.ampup-memory`. Secret-looking strings are redacted before a session is
 sent to it, and its model calls go through your own Claude Code.
 
-### 3. Keep it learning
+### 3. Keep it learning: Claude Code, Codex and other agents
 
-Install the Claude Code plugin, and every new session asks for advice at its start and teaches the memory at its end:
+Hooks make every new session ask for advice at its start and teach the memory at its end. With the server from step 2
+running, set up each agent you use, in a terminal:
 
-```text
-/plugin marketplace add A79-ai/ampup-memory
-/plugin install ampup-memory@ampup-memory
+```bash
+# Claude Code: the plugin (or, inside it: /plugin marketplace add ..., then /plugin install ...)
+claude plugin marketplace add A79-ai/ampup-memory
+claude plugin install ampup-memory@ampup-memory
+
+# Codex: the hooks, the MCP server and the rules. Then restart Codex, run /hooks and trust them: it skips them until you do
+ampup-memory-client hooks install --harness codex    # or cursor, gemini, copilot, ...
+
+# Check: the server it found, and how the last hook went
+ampup-memory-client doctor
 ```
+
+`codex mcp add` or `claude mcp add` alone adds the tools only: nothing records your sessions or hands the agent advice
+at its start. Both agents use the local server on port 8080, unless you signed this machine in to a hosted or
+team server (`ampup-memory-client join`): then they use that one. More: [Codex](https://docs.ampup.ai/ampup-memory/codex),
+[every agent](https://docs.ampup.ai/ampup-memory/coding-agents).
 
 In the Claude desktop app, `/plugin` opens its plugin settings instead: there, **Add** → **Add marketplace**, paste
 `https://github.com/A79-ai/ampup-memory`, and install **AmpUp Memory**. With the plugin, `/ampup-memory:index` runs the
-index step for you. The plugin starts the local server itself when nothing is running on port 8080
-(`AMPUP_MEMORY_AUTOSTART=0` turns that off). Other agents: [coding agents](https://docs.ampup.ai/ampup-memory/coding-agents).
+index step for you.
 
-Cursor or VS Code: one click adds the running server's MCP tools
+Cursor or VS Code: one click adds the running server's MCP tools, without the hooks
 ([for the hosted server, and the hooks](https://docs.ampup.ai/ampup-memory/coding-agents#cursor-and-vs-code-in-one-click)).
 
 [![Add to Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/en/install-mcp?name=ampup-memory&config=eyJ1cmwiOiJodHRwOi8vMTI3LjAuMC4xOjgwODAvbWNwIn0%3D)
 [![Add to VS Code](https://img.shields.io/badge/VS_Code-Add_AmpUp_Memory-0098FF?logo=visualstudiocode&logoColor=white)](https://vscode.dev/redirect/mcp/install?name=ampup-memory&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22http%3A%2F%2F127.0.0.1%3A8080%2Fmcp%22%7D)
 
-To keep the server running with no terminal open, install it as a background service (a LaunchAgent on macOS, a
-systemd user unit on Linux):
+The agents don't start the server. To keep it running with no terminal open, install it as a background service (a
+LaunchAgent on macOS, a systemd user unit on Linux):
 
 ```bash
 AMPUP_MEMORY_LLM=claude ampup-memory service install   # starts now, at login, and whenever it stops
@@ -274,10 +288,12 @@ only the plugin, and its Starter plan is free for 30 days
 
 ```bash
 uv tool install ampup-memory-cli     # or: pipx install ampup-memory-cli
+ampup-memory install                 # download the server now (70 to 90 MB, once)
 ```
 
-The server is larger than PyPI allows, so the first run downloads it from the matching GitHub release into
-`~/.ampup-memory/bin/` and checks it against the sha256 the package was built with.
+The server is larger than PyPI allows, so `ampup-memory install` downloads it from the matching GitHub release into
+`~/.ampup-memory/bin/` and checks it against the sha256 the package was built with. Skip it and the first
+`serve --local` does the same, answering on its port only once the download is done.
 
 **Windows.** Releases include the client for Windows, and the Claude Code plugin downloads it for you. Run the
 server under WSL 2 (Ubuntu 24.04 or newer) or use the hosted memory.
@@ -331,28 +347,26 @@ as a link to `ampup-memory`.
 
 ## Use it from code
 
-The server needs a model to extract facts, compile procedures and learn advice. Without one it still stores and
-searches, but `get_advice` isn't offered over MCP and `/advice` returns 503.
+Start the server with a model. Without one it still stores and searches, but gives no advice: `/advice` returns 503,
+and `get_advice` isn't offered over MCP.
 
 ```bash
-AMPUP_MEMORY_LLM=claude ampup-memory serve --local    # http://127.0.0.1:8080; the Studio is at /studio/
-# or with a key: OPENROUTER_API_KEY=... ampup-memory serve --local
-claude mcp add --transport http ampup-memory http://localhost:8080/mcp
+# The model calls run through the Claude Code you're signed in to. Or, with a key: OPENROUTER_API_KEY=... in its place.
+# AMPUP_MEMORY_COMPILE_SOURCES names what gets compiled into procedures (here, your notes); by default nothing does.
+AMPUP_MEMORY_LLM=claude AMPUP_MEMORY_COMPILE_SOURCES=mcp:remember_memory: ampup-memory serve --local
 ```
 
-`curl -s localhost:8080/ready` returns `{"ready":true,...}` once the server is ready for requests.
+It serves on http://127.0.0.1:8080, the Studio at `/studio/`. `curl -s localhost:8080/ready` returns
+`{"ready":true,...}` once the server is ready for requests.
 
 `--local` needs no Docker, catalog service or sign-in, and listens only on 127.0.0.1. Anthropic, OpenAI, Gemini,
 Codex, Bedrock, Vertex AI, any OpenAI-compatible endpoint and Ollama also work
 ([models](https://docs.ampup.ai/ampup-memory/configuration#models)).
 
-Remember a note, and the memory compiles it into a procedure within about a minute. Then a session asks for advice
-and is rewarded at the end:
+Remember a note, and the memory compiles it into a procedure in a minute or two (until then the advice is null). Then
+a session asks for advice and is rewarded at the end:
 
 ```bash
-# AMPUP_MEMORY_COMPILE_SOURCES names what gets compiled into procedures; by default nothing does.
-AMPUP_MEMORY_LLM=claude AMPUP_MEMORY_COMPILE_SOURCES=mcp:remember_memory: ampup-memory serve --local
-
 curl -s localhost:8080/remember -d '{"source": "note:deploy", "body": "Deploy billing with ./deploy.sh billing. Never from a laptop on Fridays."}'
 curl -s localhost:8080/query -d '{"data": [[0, {"find": "passages", "text": "deploy billing"}]]}'
 
@@ -387,6 +401,11 @@ run = mem.session("deploy the billing service")  # the learning loop: advice per
 print(run.advice()["advice"])  # the procedure above
 run.end("deployed", reward=1)
 ```
+
+To give an agent this server's tools by hand, run
+`claude mcp add --transport http ampup-memory http://localhost:8080/mcp` or
+`codex mcp add ampup-memory --url http://localhost:8080/mcp`. That adds the tools only;
+[step 3](#3-keep-it-learning-claude-code-codex-and-other-agents) sets up the hooks too.
 
 ### Offline
 
@@ -429,7 +448,7 @@ Gains over the same baseline, each measured in one session beside that baseline.
 | Benchmark | AmpUp Memory | Mem0 Platform | OpenViking, learning from the same runs |
 |---|---|---|---|
 | [ORCA-bench](benchmarks/README.md#orca-bench), vs no memory | **+28.9 [+20.4, +37.5]** | —¹ | +4.7 [0.0, +10.4] \* |
-| [DolphinBench](benchmarks/README.md#dolphinbench), vs reading the files, in each arm's own session; AmpUp held out | **+25.4 [+19.7, +31.1]** | +22.4 [+17.1, +27.6] | +5.3 [−0.2, +10.8] \* |
+| [DolphinBench](benchmarks/README.md#dolphinbench), vs reading the files, in each arm's own session; AmpUp's search tuned on the same requests (held out: +25.4) | **+35.0 [+29.8, +40.2]** | +22.4 [+17.1, +27.6] | +5.3 [−0.2, +10.8] \* |
 | [CRMArena-Pro](benchmarks/README.md#crmarena-pro), vs SQL only | **+19.1 [+14.5, +23.9]** | —¹ | —¹ |
 | [ALFWorld](benchmarks/README.md#alfworld), vs no memory | **+18.7 [+9.5, +28.5]** | —¹ | —¹ |
 | [SWE-ContextBench](benchmarks/README.md#swe-contextbench), vs no memory | **+3.0 [+0.2, +5.8]** | — | +1.6 [−1.2, +4.6] \* |
@@ -441,8 +460,10 @@ Gains over the same baseline, each measured in one session beside that baseline.
 
 On recall benchmarks AmpUp Memory does not beat the full conversation or Mem0. Run on Mem0's own harness with Claude
 Opus 5.5 answering and judging, each arm in its own session, it scores 97.1% on LoCoMo against Mem0's 97.5% and the
-full conversation's 97.8%, close to both, and 89.2% on a 120-question LongMemEval-S sample against 95.8% and 96.7%,
-clearly behind. Those benchmarks ask whether a fact can be found again. AmpUp Memory is built to learn from outcomes,
+full conversation's 97.8%, and 94.2% on a 120-question LongMemEval-S sample against 95.8% and 96.7%. The 94.2% ranks
+facts that only report an assistant's suggestion lower, a setting chosen on those questions; without it, the
+score is 89.2%. Both ran on a build from early December 2026 that searched extracted facts; since December 22, search
+reads source text, and these two haven't been run again. Those benchmarks ask whether a fact can be found again. AmpUp Memory is built to learn from outcomes,
 which they don't measure ([memory recall](benchmarks/README.md#memory-recall-locomo-and-longmemeval)).
 
 ## Docs

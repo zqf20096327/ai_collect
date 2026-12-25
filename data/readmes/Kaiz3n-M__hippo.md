@@ -131,6 +131,12 @@ that order the closest memories.
   durable; before compaction, the summary keeps what is not yet saved. No
   extra model calls by hippo
   ([details](docs/agents.md#save-nudges)).
+- *"Let's carry on."* Ask a new Claude Code session where you were, and hippo
+  quotes what you asked for last time on that branch and how far the agent got
+  ([test](eval/goon/README.md)).
+- *When a memory changes under a running session* (Claude Code), because another
+  session, the viewer or a teammate's pull replaced it, the next message says so
+  once, old and new ([test](eval/changed/README.md)).
 - *Procedures are kept whole.* When you walk the agent through a release or a
   migration, over one turn or several, hippo asks it (Claude Code) to save a
   playbook: when to use it, the exact commands in order, how to check it
@@ -184,6 +190,10 @@ the ones that came close, or tells you why hippo stays silent.
 
 Open a memory to edit or delete it, see what it said before, and see what it
 connects to. [More about the page](docs/cli.md#the-memory-viewer).
+
+**Did it ignore me, or never know?** `hippo last "use pnpm"` lists the memories
+closest to that rule and says of each whether your agent was shown it in its
+latest session, or why not: replaced, expired, or others matched better.
 
 **Tidy up.** `hippo tidy` proposes merging near-duplicates ("We deploy to
 Fly.io" / "The shop deploys to Fly.io from main") and older values ("editor is
@@ -262,6 +272,7 @@ session they were said in, not for good, and memories can expire
 hippo list                              # this project's memories
 hippo -n global list                    # your personal memories
 hippo recall "package manager" --scores # what the agent would get, with scores
+hippo last "use pnpm"                   # was the agent shown this, and if not, why
 hippo remember "The atlas API listens on port 8080"
 hippo forget 42
 hippo ui --open                         # see, ask, edit in a local page
@@ -385,8 +396,17 @@ general question (a how-to picked for your style preferences, say):
 - `anthropic` or `openai-compatible`: an API key from an environment
   variable.
 
-On LongMemEval_S end-to-end QA (all 500 questions, same reader and judge as
-above, Haiku on hippo's side):
+**We advise leaving it off for now.** CPU mode has improved since model mode was
+built, and has overtaken it. Of 360 answerable questions
+from a set we had developed on, with 1,000 unrelated memories in the store, model
+mode (Haiku) led to 73.9% right answers and CPU mode to 80.0%. It took 3.3 seconds a `recall` instead
+of 0.2. Its replies are shorter: 52 tokens instead of 277. A reworked version
+answered more questions right than CPU mode in a blind test, but also gave more
+wrong answers than we allow, so it is not in hippo
+([both results](eval/model/README.md)).
+
+Earlier figures, from before those improvements: LongMemEval_S end-to-end QA (all
+500 questions, same reader and judge as above, Haiku on hippo's side):
 
 | `recall` | QA accuracy | memory tokens | preference | multi-session | knowledge-update | temporal |
 |---|---:|---:|---:|---:|---:|---:|
@@ -396,8 +416,8 @@ above, Haiku on hippo's side):
 | CPU, `k: 10` (0.9.0) | 86.6% | ~1,550 | 83.3% | 75.9% | 92.3% | 85.7% |
 | **model, no `k`** (measured on 0.8.0) | **87.8%** | **~450** | **70.0%** | **75.2%** | **97.4%** | **91.0%** |
 
-On our own datasets, model `recall` delivers the answer for 96–100% of
-answerable questions (CPU: 70–95%) and is silent on more near misses and
+On our own datasets of that time, model `recall` delivered the answer for 96–100%
+of answerable questions (CPU: 70–95%) and was silent on more near misses and
 on at least as many off-topic questions (95 of 96, against 94). See
 [Model mode](docs/benchmarks.md#model-mode).
 
@@ -419,6 +439,10 @@ as CPU mode would. Settings, privacy and cost:
 
 ## Known limits
 
+- **English first.** hippo's models are English. In other languages `recall`
+  misses more, nothing is captured automatically, and the prompt hook adds
+  memories to nearly every prompt in Korean, Russian, German, Spanish, Italian,
+  Portuguese and French, and to few in Chinese and Japanese.
 - **Near misses still often get an answer.** "Who is Miso's vet?" gets `no
   memory` when the vet was never stored: hippo checks that a question asking
   for an attribute (a vet, a version, a hostname, a birthday, a font) gets a
@@ -454,6 +478,10 @@ as CPU mode would. Settings, privacy and cost:
 - **Automatic capture is deliberately narrow,** and automatic recall uses the
   same threshold, so "how do we ship this?" against "we deploy to Fly.io"
   usually gets nothing. The agent can still call `recall` itself.
+- **"Don't save this" does not always work.** If you tell the agent not to save
+  something, hippo may still keep what you said in the same message or
+  session. Look with `hippo list` (this project) and `hippo -n global list`
+  (about you), and delete it with `hippo forget <id>`.
 - **Outdated memories are caught only through the code or the version they name.** A memory
   that names a file, script, tool or identifier is marked when that changes
   (100% precision, 78–94% recall on our [staleness benchmark](docs/how-it-works.md#memories-that-name-code)).

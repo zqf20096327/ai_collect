@@ -83,15 +83,14 @@ Claude Code、Codex 装不上、连不上？AgentDo 帮你搞定。点一下就�
 
 Claude Code или Codex не ставится? Нет связи? AgentDo поможет: установка в один клик, помощь, если нет связи, и копия настроек перед каждой правкой. Бесплатно, без входа, работает с вашим ключом API. Загрузка и гайды: [ad9.ai/ru](https://ad9.ai/ru/)
 
-## What’s new in 0.14.17
+## What’s new in 0.14.20
 
-- The connection check finds a Codex key that is kept in Codex's own `.env` file.
-- The window stays usable while a tool is being installed.
-- The texts shown while a tool is installed are now also in Traditional Chinese, Japanese and Korean.
-- Connecting OpenCode or Zed leaves the prompt and permissions of your own agents alone.
-- "Set Up Again" repairs OpenClaw settings that an older AgentDo wrote.
+- Windows: Claude Desktop and Codex Desktop are installed from the maker's own package, with visible progress. When that address cannot be reached, AgentDo tries the Microsoft Store within seconds and says what else works.
+- Claude Desktop, Cline and Kilo Code are now really connected. Zed and Cherry Studio show the one step that is left to you.
+- A key or provider that a tool already had is set aside when you connect it and put back by "Remove my key". Settings files that cannot be read are left alone, and Undo keeps what you changed since.
+- After an update the window is as you left it.
 
-Known issues are listed in the [release notes](https://github.com/ad9aio/AgentDo/releases/tag/v0.14.17).
+Known issues are listed in the [release notes](https://github.com/ad9aio/AgentDo/releases/tag/v0.14.20).
 
 Earlier versions: [all releases](https://github.com/ad9aio/AgentDo/releases)
 

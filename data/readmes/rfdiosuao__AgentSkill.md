@@ -40,6 +40,7 @@ AgentSkill 是一个面向 OpenClaw、Codex 和通用 AI Agent 工作流的中�
 | 优化 GitHub 仓库首页 | [`craft-repository-readme`](craft-repository-readme/) | `SKILL.md`、版式参考、README 校验脚本 |
 | 配置飞书多 Agent | [`feishu-multi-agent-manager`](feishu-multi-agent-manager/) | 完整源码、测试、ClawHub 版本 |
 | 诊断 OpenClaw 网络 | [`openclaw-network-optimizer`](openclaw-network-optimizer/) | 完整源码、网络快照脚本、回滚流程 |
+| 归档自己的 X/抖音内容 | [`social-media-archive`](social-media-archive/) | FxEmbed、douyin-open-cli、JSONL/Markdown、校验脚本 |
 | 下载历史发布包 | [仓库归档](#仓库归档) | 可离线检查的 `tar.gz` 快照 |
 | 提议一个新 Skill | [Skill request](https://github.com/rfdiosuao/AgentSkill/issues/new?template=skill-request.yml) | 可讨论、可追踪的需求单 |
 
@@ -103,6 +104,7 @@ openclaw skills install @rfdiosuao/feishu-multi-agent-manager
 | [`monument-ui`](monument-ui/) | 让人第一眼停顿的 Hero / 落地页：一个主角 + 强秩序 + 大留白 | 18 个视觉锚点、三盏灯与材质配方、19 条验收表、7 个 eval |
 | [`haiguitang`](haiguitang/) | 海龟汤式意图澄清，低决策成本收敛真实需求 | 编号判断句、逐轮收窄流程、反幻觉校验 |
 | [`shuorenhua`](shuorenhua/) | 中英文审稿与人味改写 | 事实/术语保留规则、仅标问题模式 |
+| [`social-media-archive`](social-media-archive/) | 归档自己的 X/抖音内容：文案、逐字稿、封面与互动数据 | FxEmbed、douyin-open-cli、JSONL/Markdown、校验脚本与测试 |
 | [`atypica-research`](atypica-research/) | 接入 atypica.ai 做消费者与市场研究 | MCP 调用脚本、API 参考、会话流程 |
 
 ### 已核验的 ClawHub 发布项
@@ -155,6 +157,24 @@ python craft-repository-readme/scripts/validate_readme.py \
   --require-hero \
   --require-license
 ```
+
+## 自媒体归档 Skill
+
+`social-media-archive` 把 X 和抖音内容整理成可检索的本地档案：
+
+- X：通过 FxEmbed 导入帖子、回复、媒体帖和 Article 元数据，可选下载媒体。
+- 抖音：通过 `douyin-open-cli` 导入作品、文案、逐字稿、封面和互动数据，默认不保存视频文件。
+- 输出原始数据、JSONL、Markdown、索引、manifest 和校验报告。
+
+```bash
+python social-media-archive/scripts/fxembed_archive.py \
+  --handle <handle> --output <archive-dir> --with-replies
+
+python social-media-archive/scripts/douyin_archive.py \
+  --output <archive-dir> --account "<账号名>"
+```
+
+详细说明：[social-media-archive](social-media-archive/)。
 
 ## 仓库如何持续增长
 

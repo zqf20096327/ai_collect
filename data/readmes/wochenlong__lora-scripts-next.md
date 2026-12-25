@@ -4,16 +4,31 @@
 
 # Next Trainer — Local LoRA trainer for Windows
 
-Train character and art style LoRAs from your own images. Prepare datasets, auto-tag images with WD14, and monitor training samples in one desktop app. Choose Kohya (sd-scripts) or another supported engine for your base model.
+[Next Trainer](https://github.com/wochenlong/lora-scripts-next) is an open-source LoRA training GUI for Windows with Chinese and English documentation. Use a local NVIDIA GPU to train anime characters, portraits or illustration styles. The desktop app brings together dataset editing, WD14 auto-tagging, training progress and sample previews. It supports multiple training engines, including Kohya (sd-scripts) and AI Toolkit.
+
+[中文首页](README-zh.md) · [Windows 中文 LoRA 训练器图文教程](docs/training-guides/windows-lora-training.md)
+
+用自己的显卡训练二次元角色或插画画风。在中文界面中用 WD14 自动打标、编辑标签，再通过训练监控和样图对比选择合适的权重。
 
 <p align="center">
   <a href="https://github.com/wochenlong/lora-scripts-next/releases">Download</a> ·
   <a href="docs/getting-started.en.md">Quick start</a> ·
+  <a href="https://wochenlong.github.io/lora-scripts-next/en.html">Training guides</a> ·
   <a href="docs/README.md">Documentation</a> ·
   <a href="README-zh.md">中文</a>
 </p>
 
-[Download v3.5.0 for Windows x64](https://github.com/wochenlong/lora-scripts-next/releases/download/v3.5.0/NextTrainer.exe) · [Release notes and checksum](https://github.com/wochenlong/lora-scripts-next/releases/tag/v3.5.0) · [Installation and VRAM check](docs/getting-started.en.md) · [Migrate a portable installation (中文)](docs/windows-desktop.md)
+[Download v3.5.1 for Windows x64](https://github.com/wochenlong/lora-scripts-next/releases/download/v3.5.1/NextTrainer.exe) · [Release notes and checksum](https://github.com/wochenlong/lora-scripts-next/releases/tag/v3.5.1) · [Installation and VRAM check](docs/getting-started.en.md) · [Migrate a portable installation (中文)](docs/windows-desktop.md)
+
+## How do I train a LoRA from a folder of images?
+
+[Follow a character training run in the Chinese UI](docs/training-guides/windows-lora-training.md) or [browse the interface screenshots](docs/interface-tour.md). The walkthrough shows which folder to select for tagging and which one to select for training.
+
+For a first SDXL run, [check your GPU memory and install the desktop app](docs/getting-started.en.md). You will also need an SDXL checkpoint. Choose **SDXL → Kohya → LoRA** on the training page.
+
+1. **Prepare a working copy.** Keep each image beside its caption, for example `001.png` and `001.txt`. If the folder is already captioned, review a few pairs. Otherwise [set up WD14](docs/tagger-models.md) and check the generated tags before training.
+2. **Choose what should change.** For a character, include different outfits and describe the clothes in each caption. For a style, vary the subjects and reserve a new scene for testing.
+3. **Compare checkpoints.** Enable sampling and keep the prompt and seed fixed. In [Tasks](docs/interface-tour.md#tasks--任务), compare the same scene at different steps. Check the saved weights in your output folder and try the chosen checkpoint on a new scene.
 
 ## Choose a LoRA training guide
 

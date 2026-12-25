@@ -24,21 +24,22 @@ Keeping up with fast-moving tech and AI news means constantly checking feeds and
 
 | # | Story | Points | Comments | Discussion |
 |:---:|:---|:---:|:---:|:---:|
-| **1** | [Neutrino-2: Frontier 26B Reasoning in 4.8 GB](https://www.fermionresearch.com/research/neutrino-2/) | ⭐ 398 | 💬 190 | [HN Thread](https://news.ycombinator.com/item?id=51033885) |
-| **2** | [Samsung moves SmartThings API access behind paywall](https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942) | ⭐ 73 | 💬 20 | [HN Thread](https://news.ycombinator.com/item?id=51034783) |
-| **3** | [Shellvetica](https://eieio.games/shellvetica/) | ⭐ 1161 | 💬 153 | [HN Thread](https://news.ycombinator.com/item?id=51025885) |
-| **4** | [New technology can diagnose four deadly diseases in an hour with little blood](https://conductorshare.nd.edu/news/new-technology-can-diagnose-four-deadly-diseases-in-an-hour/) | ⭐ 26 | 💬 17 | [HN Thread](https://news.ycombinator.com/item?id=51035653) |
-| **5** | [We are entering the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html) | ⭐ 746 | 💬 1069 | [HN Thread](https://news.ycombinator.com/item?id=50999769) |
-| **6** | [The PalmPilot was a software wonderland–no app store required](https://www.fastcompany.com/91648185/palmpilot-apps) | ⭐ 173 | 💬 113 | [HN Thread](https://news.ycombinator.com/item?id=51010247) |
-| **7** | [New Inkling Interaction Model](https://thinkingmachines.ai/news/inkling-interaction/) | ⭐ 96 | 💬 16 | [HN Thread](https://news.ycombinator.com/item?id=51011477) |
-| **8** | [Neon vs. Opus: we measured what benchmarks can't tell you](https://devin.ai/blog/neon-vs-opus) | ⭐ 377 | 💬 131 | [HN Thread](https://news.ycombinator.com/item?id=51030851) |
-| **9** | [Ugly (But Fast) Dot Product](https://fedemagnani.github.io/llm/2026/12/07/ugly-but-fast-dot-product.html) | ⭐ 59 | 💬 11 | [HN Thread](https://news.ycombinator.com/item?id=51014394) |
-| **10** | [Show HN: Tracking HN sentiment on AI labs and their models](https://www.adriankrebs.ch/hn-lab-sentiment/) | ⭐ 450 | 💬 205 | [HN Thread](https://news.ycombinator.com/item?id=51026332) |
+| **1** | [Ruby 4.1.0 Released](https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/) | ⭐ 59 | 💬 12 | [HN Thread](https://news.ycombinator.com/item?id=51049178) |
+| **2** | [The Grug Brained Developer](https://grugbrain.dev/) | ⭐ 16 | 💬 0 | [HN Thread](https://news.ycombinator.com/item?id=51049398) |
+| **3** | [Open-source AI backers are organizing for a Washington fight](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) | ⭐ 1730 | 💬 616 | [HN Thread](https://news.ycombinator.com/item?id=51027595) |
+| **4** | [Opus disagreed with my decisions changed my project and lied about it](https://twitter.com/ky__zo/status/2136193907243286847) | ⭐ 145 | 💬 47 | [HN Thread](https://news.ycombinator.com/item?id=51048937) |
+| **5** | [KFC Japan breach exposes up to 17.45M app accounts](https://japan.kfc.co.jp/news_release/8208) | ⭐ 40 | 💬 7 | [HN Thread](https://news.ycombinator.com/item?id=51048325) |
+| **6** | [Show HN: Open-source Pixel Art games harness](https://pixelart.studio/) | ⭐ 38 | 💬 21 | [HN Thread](https://news.ycombinator.com/item?id=51048456) |
+| **7** | [Opus had silently removed full protein sequences from our mutation SFT data](https://twitter.com/wufang40615703/status/2136311263143874671) | ⭐ 990 | 💬 312 | [HN Thread](https://news.ycombinator.com/item?id=51046440) |
+| **8** | [Getting Started with Open Models](https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0) | ⭐ 1234 | 💬 166 | [HN Thread](https://news.ycombinator.com/item?id=50991550) |
+| **9** | [Backdoor in upstream anacron since Dec 2025](https://www.openwall.com/lists/oss-security/2026/12/24/12) | ⭐ 618 | 💬 235 | [HN Thread](https://news.ycombinator.com/item?id=51041924) |
+| **10** | [What's New in Ruby 4.1](https://nithinbekal.com/posts/ruby-4-1/) | ⭐ 220 | 💬 79 | [HN Thread](https://news.ycombinator.com/item?id=51045612) |
 
 ---
 
 ## 🗄️ News Archive
 
+- 📅 [2026-12-25](archive/2026-12-25.md)
 - 📅 [2026-12-24](archive/2026-12-24.md)
 - 📅 [2026-12-23](archive/2026-12-23.md)
 - 📅 [2026-12-21](archive/2026-12-21.md)
@@ -52,9 +53,8 @@ Keeping up with fast-moving tech and AI news means constantly checking feeds and
 - 📅 [2026-12-09](archive/2026-12-09.md)
 - 📅 [2026-12-08](archive/2026-12-08.md)
 - 📅 [2026-12-07](archive/2026-12-07.md)
-- 📅 [2026-12-06](archive/2026-12-06.md)
 
-*... and [99 older editions in the archive folder](archive/)*
+*... and [100 older editions in the archive folder](archive/)*
 
 ---
 

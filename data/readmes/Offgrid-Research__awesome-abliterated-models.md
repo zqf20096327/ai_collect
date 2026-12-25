@@ -23,6 +23,8 @@ Thanks to **RouterHub** for giving us API access to the models for our [Kimi vs 
 
 ## At a glance
 
+**New:** [GLM 5.4 Abliterated](models/glm-5.4-abliterated/README.md) is available by API, with separate community GGUF downloads. [Kimi K3.2 Flash](models/kimi-k3.2-flash/README.md) is live in Moonshot's apps; the tracker covers upcoming weights and edited builds.
+
 **Kimi K3.1 Pro leads the Artificial Analysis snapshot.** Scores are for the original releases. See [DeepSeek 1214 vs 1017](comparisons/deepseek-1214-vs-1017.md) for DeepSeek's benchmark results.
 
 <!-- quick-rank:start -->
@@ -31,11 +33,13 @@ Thanks to **RouterHub** for giving us API access to the models for our [Kimi vs 
 |--:|:--|--:|:--|
 | 1 | **[Kimi K3.1 Pro](models/kimi-k3.1-pro-abliterated/README.md)** | **47** | [MXFP4](models/kimi-k3.1-pro-abliterated/README.md#downloads) |
 | 2 | **[DeepSeek V4.1 Flash 1214](models/deepseek-v4.1-flash-1214-uncensored/README.md)** | - | [FP8](models/deepseek-v4.1-flash-1214-uncensored/README.md#downloads) |
-| 3 | **[DeepSeek V4.1 Flash 1017 (Max)](models/deepseek-v4.1-flash-1017-abliterated/README.md)** | **32** | [FP8 + FP4 · GGUF · MLX](models/deepseek-v4.1-flash-1017-abliterated/README.md#downloads) |
-| 4 | **[GLM 5.3 (Max)](models/glm-5.3-abliterated/README.md)** | **32** | [Safetensors · GGUF](models/glm-5.3-abliterated/README.md#downloads) |
-| 5 | **[GLM 5.3 Flash (Max)](models/glm-5.3-flash-abliterated/README.md)** | **28** | [FP8 · MXFP4 · GGUF · MLX](models/glm-5.3-flash-abliterated/README.md#downloads) |
-| 6 | **[Gemma 4 26B A4B (Reasoning)](models/gemma-4-26b-uncensored/README.md)** | **4** | [BF16 · GGUF · NVFP4 · MLX](models/gemma-4-26b-uncensored/README.md#downloads) |
-| 7 | **[Amazon Ergo](models/amazon-ergo/README.md)** | - | To be tested |
+| 3 | **[GLM 5.4 Abliterated](models/glm-5.4-abliterated/README.md)** | - | [GGUF · API](models/glm-5.4-abliterated/README.md#downloads) |
+| 4 | **[Kimi K3.2 Flash](models/kimi-k3.2-flash/README.md)** | - | [Weights pending](models/kimi-k3.2-flash/README.md#downloads) |
+| 5 | **[DeepSeek V4.1 Flash 1017 (Max)](models/deepseek-v4.1-flash-1017-abliterated/README.md)** | **32** | [FP8 + FP4 · GGUF · MLX](models/deepseek-v4.1-flash-1017-abliterated/README.md#downloads) |
+| 6 | **[GLM 5.3 (Max)](models/glm-5.3-abliterated/README.md)** | **32** | [Safetensors · GGUF](models/glm-5.3-abliterated/README.md#downloads) |
+| 7 | **[GLM 5.3 Flash (Max)](models/glm-5.3-flash-abliterated/README.md)** | **28** | [FP8 · MXFP4 · GGUF · MLX](models/glm-5.3-flash-abliterated/README.md#downloads) |
+| 8 | **[Gemma 4 26B A4B (Reasoning)](models/gemma-4-26b-uncensored/README.md)** | **4** | [BF16 · GGUF · NVFP4 · MLX](models/gemma-4-26b-uncensored/README.md#downloads) |
+| 9 | **[Amazon Ergo](models/amazon-ergo/README.md)** | - | To be tested |
 
 <!-- quick-rank:end -->
 
@@ -52,7 +56,7 @@ Thanks to **RouterHub** for giving us API access to the models for our [Kimi vs 
 | Local roleplay, character chat or fiction | [Gemma 4 26B](models/gemma-4-26b-uncensored/README.md#what-its-good-for) |
 | Research, long documents or frontend planning | [Kimi K3.1 Pro](models/kimi-k3.1-pro-abliterated/README.md#what-its-good-for) |
 | Coding and batch work on a budget | [DeepSeek 1214](models/deepseek-v4.1-flash-1214-uncensored/README.md#what-its-good-for) · [DeepSeek 1017](models/deepseek-v4.1-flash-1017-abliterated/README.md#what-its-good-for) |
-| Multi-file debugging and terminal-heavy development | [GLM 5.3](models/glm-5.3-abliterated/README.md#what-its-good-for) |
+| Multi-file debugging and terminal-heavy development | [GLM 5.4](models/glm-5.4-abliterated/README.md#what-its-good-for) · [GLM 5.3](models/glm-5.3-abliterated/README.md#what-its-good-for) |
 | Defensive cybersecurity: code review, patch review and triage | [Kimi K3.1 Pro](models/kimi-k3.1-pro-abliterated/README.md#what-its-good-for) · [GLM 5.3](models/glm-5.3-abliterated/README.md#what-its-good-for) · [Cyber benchmarks](RANKINGS.md#defensive-cybersecurity-cwe-bench) |
 | Everyday coding and documentation | [GLM 5.3 Flash](models/glm-5.3-flash-abliterated/README.md#what-its-good-for) |
 | Local general chat and summarization | [Qwen3.8 27B](families/qwen/README.md#what-is-qwen38-27b-good-for) |
@@ -61,11 +65,13 @@ Thanks to **RouterHub** for giving us API access to the models for our [Kimi vs 
 
 ## Browse by family
 
+[**What is an abliterated model?**](families/README.md) Browse the guides by release, including [GLM 5.4](families/glm/what-is-glm-5-4-abliterated.md), [GLM 5.3](families/glm/what-is-glm-5-3-abliterated.md) and [Kimi K3.2 Flash](families/kimi/what-is-kimi-k3-2-flash.md).
+
 | Family | Model profiles | Downloads |
 | :-- | :-- | :-- |
 | **[DeepSeek](families/deepseek/README.md)** | [1214 Uncensored](models/deepseek-v4.1-flash-1214-uncensored/README.md) · [1017 Abliterated](models/deepseek-v4.1-flash-1017-abliterated/README.md) · [V4.1 Flash Abliterated](models/deepseek-v4.1-flash-abliterated/README.md) | [FP8 + FP4 · GGUF · MLX](families/deepseek/README.md) |
-| **[GLM](families/glm/README.md)** | [GLM 5.3 Abliterated](models/glm-5.3-abliterated/README.md) · [GLM 5.3 Flash Abliterated](models/glm-5.3-flash-abliterated/README.md) | [FP8 · MXFP4 · GGUF · MLX](families/glm/README.md) |
-| **[Kimi](families/kimi/README.md)** | [Kimi K3.1 Pro Abliterated](models/kimi-k3.1-pro-abliterated/README.md) | [MXFP4](models/kimi-k3.1-pro-abliterated/README.md#downloads) |
+| **[GLM](families/glm/README.md)** | [GLM 5.4 Abliterated](models/glm-5.4-abliterated/README.md) · [GLM 5.3 Abliterated](models/glm-5.3-abliterated/README.md) · [GLM 5.3 Flash Abliterated](models/glm-5.3-flash-abliterated/README.md) | [FP8 · MXFP4 · GGUF · MLX](families/glm/README.md) |
+| **[Kimi](families/kimi/README.md)** | [Kimi K3.2 Flash tracker](models/kimi-k3.2-flash/README.md) · [Kimi K3.1 Pro Abliterated](models/kimi-k3.1-pro-abliterated/README.md) | [K3.1 Pro MXFP4](models/kimi-k3.1-pro-abliterated/README.md#downloads) |
 | **[Gemma](families/gemma/README.md)** | [Gemma 4 26B Uncensored](models/gemma-4-26b-uncensored/README.md) | [BF16 · GGUF · NVFP4 · MLX](families/gemma/README.md) |
 | **[Qwen](families/qwen/README.md)** | [Qwen abliterated models](families/qwen/README.md) | [Safetensors · GGUF · NInfer](families/qwen/README.md) |
 
@@ -95,7 +101,7 @@ Gemma 4 26B QAT and Qwen3.8 27B have 4-bit GGUF files around **14 to 17 GB**. Th
 
 ### What is an abliterated model?
 
-An abliterated model has had its weights edited to reduce certain refusals. **Uncensored** is a broader label and doesn't tell you whether weights were edited. [Abliterated vs uncensored](docs/02-abliterated-vs-uncensored.md).
+An **uncensored model** is designed to answer more requests that the original model would refuse. When developers use abliteration to edit the model’s weights for that purpose, it’s also called an **abliterated model**. [Abliterated vs uncensored](docs/02-abliterated-vs-uncensored.md).
 
 ### Which abliterated models can I run locally?
 

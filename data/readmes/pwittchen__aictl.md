@@ -1,19 +1,26 @@
-# <img src="crates/aictl-desktop/icons/icon.png" alt="aictl icon" width="40" height="40" valign="top" /> aictl
+<p align="center">
+  <img src="crates/aictl-desktop/icons/icon.png" alt="aictl" width="128">
+</p>
 
-[![CI](https://github.com/pwittchen/aictl/actions/workflows/ci.yml/badge.svg)](https://github.com/pwittchen/aictl/actions/workflows/ci.yml)
-[![RELEASE](https://github.com/pwittchen/aictl/actions/workflows/release.yml/badge.svg)](https://github.com/pwittchen/aictl/actions/workflows/release.yml)
-[![DEPLOY WEBSITE](https://github.com/pwittchen/aictl/actions/workflows/deploy-website.yml/badge.svg)](https://github.com/pwittchen/aictl/actions/workflows/deploy-website.yml)
+<h1 align="center">aictl</h1>
 
-Native AI agent for your terminal and macOS desktop.
-Run cloud and local models through one secure runtime.
+<p align="center"><a href="https://aictl.app"><b>aictl.app</b></a></p>
 
-Project website: [aictl.app](https://aictl.app) — source in [`website/`](website/).
+<p align="center">native AI agent for your terminal and macOS desktop</p>
+
+<p align="center">cloud and local models through one secure runtime.</p>
+
+<p align="center">
+  <a href="https://github.com/pwittchen/aictl/actions/workflows/ci.yml"><img src="https://github.com/pwittchen/aictl/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/pwittchen/aictl/actions/workflows/release.yml"><img src="https://github.com/pwittchen/aictl/actions/workflows/release.yml/badge.svg" alt="Release"></a>
+  <a href="https://github.com/pwittchen/aictl/actions/workflows/deploy-website.yml"><img src="https://github.com/pwittchen/aictl/actions/workflows/deploy-website.yml/badge.svg" alt="Deploy website"></a>
+</p>
 
 **User guides** (main components):
 
-- Desktop (macOS): https://aictl.app/desktop.html
-- Terminal: https://aictl.app/terminal.html
-- Server: https://aictl.app/server.html
+- Desktop (macOS): https://aictl.app/docs/#desktop
+- Terminal: https://aictl.app/docs/#terminal
+- Server: https://aictl.app/docs/#server
 
 You can use **aictl** on your desktop and in your terminal — with a single configuration and feature parity between CLI and desktop app — or as an HTTP server with LLM proxy and security features.
 
@@ -23,7 +30,7 @@ You can use **aictl** on your desktop and in your terminal — with a single con
 curl -sSf https://aictl.app/install.sh | sh
 ```
 
-For build-from-source, Docker, optional cargo features (`gguf`, `mlx`, `redaction-ner`), the macOS desktop app, and uninstall instructions, see [docs/INSTALL.md](docs/INSTALL.md).
+For build-from-source, Docker, optional cargo features (`gguf`, `mlx`, `apple-intelligence`, `redaction-ner`), the macOS desktop app, and uninstall instructions, see [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Quick start with CLI
 
@@ -42,7 +49,7 @@ The first launch will walk you through provider, model, and API-key setup. State
 
 ## Desktop app (macOS)
 
-A native macOS desktop app (`aictl-desktop`) is available as a Tauri-based frontend over the same `aictl-core` engine the CLI uses — same providers, tools, agents, skills, and config. Download the latest `.dmg` from [aictl.app/desktop.html](https://aictl.app/desktop.html) (or the [GitHub releases](https://github.com/pwittchen/aictl/releases) page), open it, and drag `aictl.app` into `/Applications`. Apple Silicon and Intel builds are published per release. For build-from-source instructions see [docs/INSTALL.md](docs/INSTALL.md#desktop-app-macos).
+A native macOS desktop app (`aictl-desktop`) is available as a Tauri-based frontend over the same `aictl-core` engine the CLI uses — same providers, tools, agents, skills, and config. Download the latest `.dmg` from [aictl.app](https://aictl.app) (or the [GitHub releases](https://github.com/pwittchen/aictl/releases) page), open it, and drag `aictl.app` into `/Applications`. Apple Silicon and Intel builds are published per release. For build-from-source instructions see [docs/INSTALL.md](docs/INSTALL.md#desktop-app-macos).
 
 ## HTTP server (`aictl-server`)
 

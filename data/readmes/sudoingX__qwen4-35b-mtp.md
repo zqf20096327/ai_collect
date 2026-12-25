@@ -36,25 +36,43 @@ Two more changes stack on top of MTP. My RTX 5090 laptop on Dec 8, same GGUF, wi
 
 ## Speed table
 
-My machines are the first rows, and every card is welcome next to them: NVIDIA, AMD, Intel, Apple Silicon, unified-memory boxes and multi-GPU rigs, on any backend llama.cpp runs there. Run the A/B from [Measure it yourself](#measure-it-yourself) and open a PR with your row and its footnote, [CONTRIBUTING.md](CONTRIBUTING.md) has the contract.
+Every card is welcome here: NVIDIA, AMD, Intel, Apple Silicon, unified-memory boxes and multi-GPU rigs, on any backend llama.cpp runs there. Run the A/B from [Measure it yourself](#measure-it-yourself) and open a PR with one new file in [cards/](cards/), [CONTRIBUTING.md](CONTRIBUTING.md) has the contract.
 
 Each row is a paired A/B on one machine with the GGUF and config unchanged and only the MTP flags changing. The test is the is_prime chat, greedy, 512 tokens out, read from the server's own timings, which is exactly what `probe.py` runs.
 
+<!-- speed-table:start -->
 | Card | Baseline tok/s | With MTP tok/s | n-max | Acceptance | Contributor |
 |---|---|---|---|---|---|
-| RTX 3090 24GB | 122.3 | 177.7 | 2 | 0.80 | [@sudoingX](https://x.com/sudoingX) |
-| RTX 5090 laptop 24GB | 146.8 | 241.4 | 2 | 0.81 | [@sudoingX](https://x.com/sudoingX) |
-| Radeon 8060S 128GB (Strix Halo) | 45.4 | 77.6 | 3 | 0.84 | [@sudoingX](https://x.com/sudoingX) |
+| [RTX 5090 laptop 24GB](sweeps/rtx-5090-laptop.md) | 146.8 | 241.4 | 2 | 0.81 | [@sudoingX](https://x.com/sudoingX) |
+| [RTX 3090 24GB](sweeps/rtx-3090.md) | 122.3 | 177.7 | 2 | 0.80 | [@sudoingX](https://x.com/sudoingX) |
+| [Tesla V100 32GB](sweeps/v100.md) | 80.2 | 125.6 | 2 | 0.81 | [@macdoctor-ca](https://github.com/macdoctor-ca) |
+| RX 7900 XTX 24GB | 101.0 | 123.9 | 2 | 0.70 | [@revre73](https://github.com/revre73) |
 | RTX 3060 12GB | 68.3 | 108.1 | 4 | 0.79 | [@sudoingX](https://x.com/sudoingX) |
-| Tesla V100 32GB | 69.7 | 106.9 | 2 | 0.80 | [@macdoctor-ca](https://github.com/macdoctor-ca) |
+| [Apple M5 Pro 48GB](sweeps/apple-m5-pro.md) | 62.9 | 80.2 | 2 | 0.76 | [@unfinishedlumen](https://x.com/unfinishedlumen) |
+| [Radeon 8060S 128GB (Strix Halo)](sweeps/strix-halo.md) | 45.4 | 77.6 | 3 | 0.84 | [@sudoingX](https://x.com/sudoingX) |
+| [4× Tesla T4 15GB](sweeps/4x-tesla-t4.md) | 28.1 | 37.6 | 2 | 0.80 | [@maicent](https://github.com/maicent) |
 
-\* RTX 3090: UD-IQ4_XS, 8K window, f16 cache, llama.cpp b12974 (72a780e), Linux/CUDA, 390 W limit, mean of 2 runs.
-\* RTX 5090 laptop: UD-IQ4_XS, 131,072 window, f16 cache, llama.cpp master de96f03 (Dec 8 2026) with `-bs` in both arms, Linux/CUDA, VRAM 22,577 MiB off / 23,875 MiB on, `probe.py` median of 3 runs after a warmup, both arms started by `serve.sh` (`--no-mtp` and the default). On b13005 without `-bs` the same pair was 134.0 / 212.7 on Dec 6 and 137.4 / 218.5 on Dec 8.
-\* Radeon 8060S 128GB: Framework Desktop, Ryzen AI Max+ 395, unsloth **Q8_0**, 131,072 window, f16 cache, llama.cpp b13085 (`aa16847d7`) on Vulkan (Mesa 25.2.8 RADV), Linux, `-bs` in both arms (worth nothing here), platform profile `performance` with the GPU clock pinned high, GTT 39.01 GiB off / 40.71 GiB on plus 20.8 GiB of n-gram table and token embeddings in system RAM, `probe.py` median of 3 runs after a warmup, both arms started by `serve.sh` (`--no-mtp` and `--n-max 3`). The full 1,048,576 window fits on the GPU too: 45.4 / 78.0 tok/s at 68.95 GiB of GTT, 89.4 GiB of RAM in all.
+\* RTX 5090 laptop 24GB: UD-IQ4_XS, 131,072 window, f16 cache, llama.cpp master de96f03 (Dec 8 2026) with `-bs` in both arms, Linux/CUDA, VRAM 22,577 MiB off / 23,875 MiB on, `probe.py` median of 3 runs after a warmup, both arms started by `serve.sh` (`--no-mtp` and the default). On b13005 without `-bs` the same pair was 134.0 / 212.7 on Dec 6 and 137.4 / 218.5 on Dec 8.
+\* RTX 3090 24GB: UD-IQ4_XS, 8K window, f16 cache, llama.cpp b12974 (72a780e), Linux/CUDA, 390 W limit, mean of 2 runs.
+\* Tesla V100 32GB: UD-Q4_K_M (unsloth/Qwen4-35B-A3B-GGUF), 262,144 window, q8_0 cache, llama.cpp master de96f03 (b13095) custom CUDA 12.9.1 sm_70 build with `-bs` in both arms, Linux/CUDA, VRAM 26,653 MiB off / 28,499 MiB on, n-gram engram + token embeddings CPU-offloaded (mmap + lazy-mode), `probe.py` unchanged at 7f8c075, median of 3 runs after a warmup, both arms launched directly with `--parallel 1 --fit off`. On b12991 (7a7142b20) without `-bs` the same pair was 69.7 / 106.9 on Dec 6 (#2); with `-bs` on b12991 the MTP arm was 115.1. Full flags and the engine/`-bs` split in [sweeps/v100.md](sweeps/v100.md).
+\* RX 7900 XTX 24GB: UD-IQ4_XS (unsloth GGUF, 2 shards), 131,072 window, q4_0 KV cache, llama.cpp b12966-8c5da94e7 (unsloth build), Windows/ROCm, 22.4 GB VRAM in use, `probe.py` unchanged at 7f8c075, median of 3 runs after a warmup, both arms `--parallel 1`. The embedding layer stays on CPU (`-ot per_layer_token_embd=CPU`, mmap/lazy load) because the machine has 16 GB of system RAM. Single runs: 94.1 / 101.0 / 103.4 off, 115.8 / 123.9 / 126.0 on. Whether `-bs` was on isn't noted.
 \* RTX 3060 12GB: UD-IQ4_XS, 32,768 window, f16 cache, the experts in system RAM with llama.cpp's MoE cache on the card (`-cmoe -lm none --moe-cache-mib 6912 --moe-cache-cpu-share 0 -t 8`), llama.cpp master b580dc116e (Dec 22 2026) with `-bs` in both arms, Linux/CUDA, 170 W, VRAM 10,223 MiB off / 10,459 MiB on, `probe.py`'s request, median of 3 runs after a warmup, both arms launched directly with `--parallel 1 --fit off`. The [patched branch](rtx-3060/) runs 77.5 / 170.5 tok/s on the same card.
-\* Tesla V100 32GB: UD-Q4_K_M (unsloth/Qwen4-35B-A3B-GGUF), 262,144 window, q8_0 cache, llama.cpp b12991 (7a7142b20) custom CUDA sm_70 build, Linux/CUDA, VRAM 26,629 MiB off / 28,499 MiB on, n-gram engram + token embeddings CPU-offloaded (mmap + lazy-mode), `probe.py` unchanged at 7f8c075, median of 3 runs after a warmup, both arms launched directly with `--parallel 1 --fit off` (full flags in [sweeps/v100.md](sweeps/v100.md)).
+\* Apple M5 Pro 48GB: OBLITERATED Q4_K_M (dmognie community quant of Qwen4-35B-A3B) with Unsloth's separate MTP Q8_0 head loaded via -md, 131,072 window, f16 cache, llama.cpp commit 7a7142b (local master build, llama-server 1.1.1-dev), macOS 27.2.1 / Metal, both arms --parallel 1 --fit off -fa on -ngl 99 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU, probe.py unchanged, median of 5 runs after a warmup. The MTP-off arm is the same command with --spec-type none and no -md. Whether `-bs` was on and the memory in use aren't noted.
+\* Radeon 8060S 128GB (Strix Halo): Framework Desktop, Ryzen AI Max+ 395, unsloth **Q8_0**, 131,072 window, f16 cache, llama.cpp b13085 (`aa16847d7`) on Vulkan (Mesa 25.2.8 RADV), Linux, `-bs` in both arms (worth nothing here), platform profile `performance` with the GPU clock pinned high, GTT 39.01 GiB off / 40.71 GiB on plus 20.8 GiB of n-gram table and token embeddings in system RAM, `probe.py` median of 3 runs after a warmup, both arms started by `serve.sh` (`--no-mtp` and `--n-max 3`). The full 1,048,576 window fits on the GPU too: 45.4 / 78.0 tok/s at 68.95 GiB of GTT, 89.4 GiB of RAM in all.
+\* 4× Tesla T4 15GB: UD-IQ4_XS, 262,144 window, f16 cache, llama.cpp b12973 (59b7165), Windows Server 2025 / CUDA 12.2, TCC, layer split across four cards, VRAM 8,156 / 7,218 / 7,678 / 7,736 MiB, `probe.py` median of 3 runs after a warmup at 7f8c075, both arms `--parallel 1` without `-bs`.
 
-Deeper studies per card live in [sweeps/](sweeps/): [RTX 3090](sweeps/rtx-3090.md) · [RTX 5090 laptop](sweeps/rtx-5090-laptop.md) · [Radeon 8060S (Strix Halo)](sweeps/strix-halo.md) · [Strix Halo, patched llama.cpp](strix-halo/) · [RTX 3060 12GB, patched llama.cpp](rtx-3060/) · [Tesla V100 32GB](sweeps/v100.md).
+### On a patched llama.cpp
+
+Same test on a fork with its own kernels, so these don't compare with the stock rows above.
+
+| Card | Baseline tok/s | With MTP tok/s | n-max | Acceptance | Contributor |
+|---|---|---|---|---|---|
+| [Intel Arc B390 64GB (iGPU)](sweeps/intel-arc-b390.md) | 29.3 | 52.4 | 2 | 0.81 | [@synacktic](https://github.com/synacktic) |
+
+\* Intel Arc B390 64GB (iGPU): UD-Q4_K_M (`unsloth/Qwen4-35B-A3B-GGUF@85a51187`), 262,144 window, f16 cache, [`synacktic/llama.cpp@503f993a3`](https://github.com/synacktic/llama.cpp/tree/503f993a3711c305a3565bfb939ce48e221d853d) (`b12885`, Vulkan fork with Xe3 kernels, fused MTP sync+draft, q4_K 98K MTP head, and `#33778` global `nextn.hnorm`), Linux/Vulkan (Mesa 26.3.1 ANV), GPU GTT 31,154 MiB off / 35,105 MiB on (10.73 GiB PLE n-gram table lazily mmap'd on NVMe via `-ot per_layer_token_embd=CPU`), `probe.py` unchanged at `b4cee9d`, median of 3 runs after a warmup, both arms launched directly with `--parallel 1 --fit off` (full flags and `n-max` sweep in [sweeps/intel-arc-b390.md](sweeps/intel-arc-b390.md)).
+<!-- speed-table:end -->
+
+A card's name links to its deeper study in [sweeps/](sweeps/) when it has one. My patched llama.cpp builds have their own pages: [Strix Halo](strix-halo/) and [RTX 3060 12GB](rtx-3060/).
 
 ## Run it
 
@@ -231,7 +249,7 @@ python3 probe.py         # terminal 2
 python3 probe.py         # terminal 2
 ```
 
-Keep the card and the window fixed between the two runs, that pairing is the whole method. Then open a PR with your row for the [speed table](#speed-table).
+Keep the card and the window fixed between the two runs, that pairing is the whole method. Then open a PR with your card's file for the [speed table](#speed-table), the steps are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 `depth.py` does the same deeper in the window: each depth you pass is one request with exactly that many tokens of llama.cpp's own source as the prompt and 256 tokens out, the request behind the depth tables in [sweeps/](sweeps/). It takes the prompt from the llama.cpp tree your llama-server was built in, or from `--corpus PATH`. A 1M-deep prompt can take close to an hour to prefill.
 

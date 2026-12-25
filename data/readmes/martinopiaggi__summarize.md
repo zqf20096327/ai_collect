@@ -39,15 +39,17 @@ summarizer --source "https://www.youtube.com/watch?v=arj7oStGLkU"
 
 Output: `summaries/watch_YYYYMMDD_HHMMSS.md`. 
 
-Configuration lives in `summarizer.yaml` and `.env`. 
+Configuration lives in `summarizer.yaml` and `.env`.
 
-### Telegram bot
+For videos without dialogue, the `openai-vision` preset uploads the video to OpenAI instead of transcribing audio. It uses `OPENAI_API_KEY` and defaults to **Distill Wisdom**.
 
-[Set up the Telegram bot](https://summarize.martino.im/integrations/telegram), add `TELEGRAM_BOT_TOKEN` to `.env` and run `summarizer telegram`. Send a link, video, audio file or voice message to get a formatted summary in the chat.
+```bash
+summarizer --type "Local File" --source "./clip.mp4" --provider openai-vision
+```
 
-[![Watch the Telegram demo: share a YouTube video and get a summary in chat](./fern/assets/images/summarize-telegram.jpg)](./fern/videos/summarize-telegram-16x9.mp4)
+### [Telegram bot](https://summarize.martino.im/integrations/telegram)
 
-[Watch the Telegram demo (27 seconds, MP4)](./fern/videos/summarize-telegram-16x9.mp4)
+https://github.com/user-attachments/assets/1c443b1c-c443-4dfb-a9e2-73ba32a1a52c
 
 ### Docker
 

@@ -26,7 +26,7 @@ pip install chatflow-agent
 `chatflow-agent` is an async-first Python framework for orchestrating multi-agent conversational workflows across real-world messaging channels. Inspired by lightweight agent handoff patterns, it combines provider-agnostic LLM engines with built-in concurrency locks, transactional turn rollbacks, SQLite persistence, and turnkey channel adapters for **WhatsApp (Meta Cloud API)**, **Telegram**, and **CLI**, plus a custom webhook example application.
 
 > [!NOTE]
-> **What's New in `0.5.1` (Beta, 2026-12-24):** Fixes for the `0.5` Beta. An `Agent` with a non-Gemini `provider` or a `base_url` must now set `model`: omitting it raises `ConfigurationError` when the agent is created, instead of sending a Gemini model to that provider. Gemini tool calls and handoffs keep the `thoughtSignature` Gemini requires, the default Gemini model is now `gemini-3.5-flash-lite`, the examples use current model IDs, `WhatsAppChannel` defaults to Graph API `v26.0`, and a new note explains the current limits of tools with reasoning models. See the [0.5.1 changelog](CHANGELOG.md#051---2026-12-24). Upgrading from `0.4.x` still requires the [0.5 migration guide](docs/MIGRATION_0.5.md).
+> **What's New in `0.5.2` (Beta, 2026-12-25):** Fixes for the `0.5` Beta. Engines now check why a response ended: no tool runs from a truncated response, and refused, filtered, or malformed responses raise `ProviderError` instead of being stored as a successful turn. Calls after a handoff in the same response are skipped, `OpenAIEngine` fails before sending when an official endpoint has no API key, and `TelegramChannel` no longer sends the fallback after a reply whose delivery is uncertain. `WhatsAppChannel` keeps the earlier messages of a delivery when a later deduplication write fails, masks phone numbers in background error logs, and raises `ConfigurationError` when `app_secret` is missing. No public API was removed or renamed. See the [0.5.2 changelog](CHANGELOG.md#052---2026-12-25). Upgrading from `0.4.x` still requires the [0.5 migration guide](docs/MIGRATION_0.5.md).
 
 ![chatflow-agent Architecture: Input Channels (WhatsApp, Telegram, Webhook, CLI) connected to Runner and Session Memory, orchestrating a Triage Agent and a Specialist Agent with autonomous peer handoff and @agent.tool actions](https://raw.githubusercontent.com/GustavoBaranda/chatflow-agent/main/docs/images/architecture-en.png)
 
@@ -65,7 +65,7 @@ pip install chatflow-agent
 
 ## Scope and limits
 
-`chatflow-agent` 0.5.1 runs one complete turn inside one process. The list below is that contract. It is not a schedule of later features. Mechanisms are in [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits). What you see when a limit is hit is in [Troubleshooting](docs/TROUBLESHOOTING.md).
+`chatflow-agent` 0.5.2 runs one complete turn inside one process. The list below is that contract. It is not a schedule of later features. Mechanisms are in [Scope and limits](docs/ARCHITECTURE.md#scope-and-limits). What you see when a limit is hit is in [Troubleshooting](docs/TROUBLESHOOTING.md).
 
 * **Complete turns.** `Runner.run_async()` finishes a turn and returns one `AgentResponse`, or restores the checkpoint and raises. `BaseEngine.generate_turn_async()` returns one `EngineTurnResult` (`text`, `tool_calls`, `raw_response`, and optional `usage`) after the provider response is complete. There is no token-streaming method.
 * **Concurrency.** Turns of one session take an `asyncio.Lock` for one store instance and one running event loop. Other sessions can proceed. `SessionStore` raises `CrossLoopTurnError` when that session is already in use on another loop. `SQLiteSessionStore` does not raise that error, and turns from different loops can interleave. Separate processes and store instances are not coordinated.
@@ -372,6 +372,24 @@ print(f"[{response.active_agent_name}]: {response.content}")
           <sub><b>@curforever</b></sub>
         </a>
       </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/pranaykhodade1922-dot">
+          <img src="https://avatars.githubusercontent.com/u/230861847?v=4&s=100" width="64" height="64" alt="@pranaykhodade1922-dot" /><br />
+          <sub><b>@pranaykhodade1922-dot</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/saifofficial0778-svg">
+          <img src="https://avatars.githubusercontent.com/u/243795448?v=4&s=100" width="64" height="64" alt="@saifofficial0778-svg" /><br />
+          <sub><b>@saifofficial0778-svg</b></sub>
+        </a>
+      </td>
+      <td align="center" valign="top" width="16.66%">
+        <a href="https://github.com/volkan-creator">
+          <img src="https://avatars.githubusercontent.com/u/79569887?v=4&s=100" width="64" height="64" alt="@volkan-creator" /><br />
+          <sub><b>@volkan-creator</b></sub>
+        </a>
+      </td>
     </tr>
   </tbody>
 </table>
@@ -648,12 +666,13 @@ if __name__ == "__main__":
 > [!NOTE]
 > * **Dynamic Instructions:** `Agent(instructions=...)` accepts either a `str` or a zero-argument callable `Callable[[], str]` evaluated before every LLM call.
 > * **Unique Agent Names:** Every distinct `Agent` instance in a swarm (or registered later via `agent.add_handoff()` / `runner.register_agent()`) must have a unique, non-empty `name`. Registering two different `Agent` instances with the same `name` raises `ValueError` immediately.
+> * **Calls after a handoff:** when one model response contains a handoff and other tool calls, the calls before the handoff run normally. After the first successful handoff, the remaining calls of that response are not run, neither with the previous agent nor with the new one. Each gets an error `ToolResult` (`is_error=True`) saying it was skipped because of the transfer, and the new agent decides what to do on its own turn. With two handoffs in one response, only the first applies.
 
 ### Tool Parameter Schemas & `ToolSchemaError`
 
 `Tool` inspects Python type annotations and builds provider-compatible schemas automatically:
 
-**JSON-serializable tool results and metadata.** Return values from tools and values stored in session metadata must be JSON-friendly. Across Gemini, OpenAI-compatible and Anthropic engines, `datetime`/`date`/`time` become ISO-8601 strings and Pydantic models use `model_dump(mode="json")`. SQLite metadata persistence is strict: unsupported objects raise `JsonCodecError` instead of being stored as strings. Tool wire encoding may still coerce remaining leaf values with `str(...)`.
+**JSON-serializable tool results and metadata.** Return values from tools and values stored in session metadata must be JSON-friendly. Across Gemini, OpenAI-compatible and Anthropic engines, `datetime`/`date`/`time` become ISO-8601 strings and Pydantic models use `model_dump(mode="json")`. SQLite metadata persistence is strict: unsupported objects raise `JsonCodecError` instead of being stored as strings. Tool wire encoding may still coerce remaining leaf values with `str(...)`. A tool result that still cannot be encoded, such as one with a circular reference or a non-string dict key, becomes an error `ToolResult` with the turn's `trace_id`, like other tool failures, and the turn continues; the raw value is neither logged nor sent to the model.
 
 * **Primitives:** `str`, `int`, `float`, `bool`
 * **Containers:** `list[T]`, `tuple[T, ...]`, `set[T]`, `frozenset[T]`, `Sequence[T]` (mapped to `ARRAY` with `items` schema), `dict[K, V]`, `Mapping[K, V]` (mapped to `OBJECT`)
@@ -777,6 +796,8 @@ logging.getLogger("chatflow_agent.runner").setLevel(logging.INFO)  # DEBUG adds 
 ```
 
 These records never include user messages, model replies, tool arguments, API keys, raw exception messages, or tracebacks. Session IDs that look like phone numbers (7 to 15 digits, with an optional leading `+`) are masked, for example `5491***432`; other session IDs are logged as given. `turn_id` is not returned in `AgentResponse` and is not stored in the session.
+
+The same masking applies to the `SQLiteSessionStore` warnings. `WhatsAppChannel` logs a background turn's error with its class and its traceback, chained causes included, with the sender's number masked. Errors raised to your code, such as `SessionDeletedError`, keep the full session ID in their message.
 
 **Token usage:** `EngineTurnResult.usage` is a `TurnUsage` (exported from `chatflow_agent`) with `input_tokens`, `output_tokens`, `total_tokens`, `reasoning_tokens`, and `raw` (a read-only copy of the provider's usage payload), or `None` when the provider reports nothing. A field the provider omits, or reports with an invalid value, stays `None`: nothing is estimated or added up. For example, `AnthropicEngine` leaves `total_tokens` and `reasoning_tokens` as `None`. `AgentResponse` and the stored history do not include usage. Read it from `turn.llm_call` at `DEBUG` level, or from `EngineTurnResult.usage` in a `BaseEngine` subclass that wraps another engine.
 
@@ -990,6 +1011,8 @@ if __name__ == "__main__":
 
 > [!NOTE]
 > **Telegram `RetryAfter` wait limit (`max_retry_after_seconds`):** `max_retry_after_seconds` is a keyword-only option (default `60.0` seconds) that caps **each individual `RetryAfter` event** — it is not a global turn or delivery timeout. Each reply chunk allows up to 3 retries, so with the default `60.0` a single chunk can accumulate up to 180 seconds of sleep (excluding HTTP request times), and multi-chunk replies can accumulate additional wait across chunks. If Telegram requests a delay above `max_retry_after_seconds`, delivery aborts immediately without sleeping or retrying, without duplicating already-delivered chunks, and without appending `fallback_message` after partial delivery. Passing `max_retry_after_seconds=0.0` allows zero-second delays while rejecting any positive wait. Compared to earlier `0.4.0` prereleases, delays above 60 seconds now abort instead of sleeping for the full requested duration unless you raise `max_retry_after_seconds`.
+
+> **Telegram reply delivery errors:** when the turn succeeded but sending a reply chunk fails, the error class decides what happens. `TimedOut` and any other `NetworkError` leave delivery uncertain (the chunk may have reached the chat), so `fallback_message` is not sent and the chunk is not retried. `BadRequest` is a clear rejection: `fallback_message` is sent if no chunk was delivered yet. `Forbidden` usually means the user blocked the bot, so it is only logged. `RetryAfter` follows the limit above, and any other error sends `fallback_message` if no chunk was delivered yet. Logs name the error class only. A turn that fails or times out still sends `fallback_message`.
 >
 > **HTTP Logging with `TelegramChannel`:** Telegram's Bot API embeds the bot token in the request URL path, and `python-telegram-bot` uses `httpx` internally. If your application enables `INFO` or `DEBUG` logging (for example `logging.basicConfig(level=logging.INFO)`), set `logging.getLogger("httpx").setLevel(logging.WARNING)` and `logging.getLogger("httpcore").setLevel(logging.WARNING)` so request URLs and low-level HTTP transport traces are not logged. See [SECURITY.md](SECURITY.md#operational-security-http-dependency-logging) and [Troubleshooting](docs/TROUBLESHOOTING.md#http-dependency-logs-httpx-and-httpcore).
 

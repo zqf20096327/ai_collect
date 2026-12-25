@@ -67,7 +67,7 @@ enter `https://github.com/LngDry/OrynMarkdown`, or add it to `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/LngDry/OrynMarkdown.git", from: "0.2.0"),
+    .package(url: "https://github.com/LngDry/OrynMarkdown.git", from: "0.3.0"),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -171,10 +171,37 @@ rows at its end streams well, one that rescales (a chart's axes) is better
 drawn once, when `isComplete` is true. Like the rest of the answer, the view
 is laid out without animation.
 
+## Copying
+
+What the reader can copy, without anything to set up:
+
+- **Selected text**, one paragraph, list item or cell at a time. Formulas in
+  it are written as LaTeX, `$…$`.
+- **A display formula**: a long press on it offers its LaTeX.
+- **A table**: the edit menu of text selected in any of its cells offers the
+  whole table as CSV.
+- **A code block**: its copy button.
+
+For a "copy answer" button of your own, the Markdown source is the text you
+passed in. The same without the marks, for a message or a note:
+
+```swift
+UIPasteboard.general.string = AssistantMarkdownPlainText.string(from: answer)
+```
+
+Lists keep their markers and depth, table cells are separated by tabs, and a
+web link is followed by its address. A formula that fits in one line of Unicode
+is written that way (`x²`, `∂L/∂x`, `(a+b)/c`); any other keeps its LaTeX.
+
+Copied LaTeX is what the model wrote, except that spacing commands such as
+`\,` are plain spaces.
+
 ## What it renders
 
 - Paragraphs with **strong**, *emphasis*, ~~strikethrough~~, `inline code`
-  and `http`/`https` links
+  and `http`/`https` links. A single line break is drawn as a line break, not
+  as a space: a model that breaks a line means to. Text wrapped at a fixed
+  column therefore shows those breaks too
 - Headings (levels 4–6 are drawn as level 3)
 - Ordered, unordered and task lists, nested
 - Quotes
@@ -194,12 +221,8 @@ is laid out without animation.
 - Raw HTML
 - Footnotes
 - Links other than `http`/`https` (shown as text)
-- A list nested in an item with a blank line between them (a loose list) is
-  drawn at the top level; without the blank line it is indented as expected
-- A table whose header starts with an empty cell (`| | A | B |`) is shown as
-  its source text
-- A soft line break in the source becomes a space, also between Chinese or
-  Japanese characters
+- Indenting what a list item holds besides nested lists: its further
+  paragraphs, code blocks and display formulas are drawn at the left margin
 
 ## Known limitations of the math
 

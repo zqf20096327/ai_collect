@@ -157,7 +157,7 @@ See turnkey model playbooks in [recipes/qwen4-35b-a3b.md](recipes/qwen4-35b-a3b.
 - **Native Multi-LoRA on Frozen 4-Bit Checkpoints:** Direct Hugging Face PEFT, Unsloth `rsLoRA`, and Tinker `.safetensors` loading (`--lora [name=]path_or_hf_repo`, dense trunk + full 128/256-expert routed MoE LoRAs), `< 3 µs` per-request `"model"` hot-swapping with **zero CUDA-graph recaptures**, optional `--lora-merge` zero-overhead folding, per-adapter L1 + `.bssd` NVMe cache isolation, and heterogeneous multi-lane Multi-LoRA batching (`0 ULP`).
 - **Lossless Speculative Decoding:** Position-pointer CUDA-graphed `DFlash2` and `DSpark` drafters, depth-1 runner-up token-tree verification, zero-VRAM 10-gram verbatim suffix lookup, fused on-device `verify_accept_commit` graphs, and exact speculative rejection sampling (`temperature > 0`) — 100% lossless (`0` token drift) across both base models and active LoRA adapters.
 - **Tiered Memory & 262K Paged KV Pool:** Anti-Zombie `MemoryGuard` (auto-sizing for 64 GB and 128 GB systems), paged KV storage (up to 16 Qwen4 lanes or 8 Inkling lanes, subject to memory), multi-slot L1 GPU LRU prefix cache, message-boundary & disconnect checkpoints, and zero-copy `O_DIRECT` NVMe SSD spill/restore (`DEVICEMAP` unified memory, 0 differing bytes).
-- **Agentic HTTP/SSE Server:** OpenAI (`/v1/chat/completions`, `/v1/completions`, `n = 1..=8`, `response_format` JSON Schema with GPU `argmax` fast-path, `tool_calls`, vision) + native Anthropic (`/v1/messages`, `/v1/messages/count_tokens`), stateless tool-refusal loop guard, HTTP `429` queue backpressure, and Prometheus `/metrics`.
+- **Agentic HTTP/SSE Server:** OpenAI (`/v1/chat/completions`, stateless `/v1/responses`, `/v1/completions`, `n = 1..=8`, `response_format` JSON Schema with GPU `argmax` fast-path, `tool_calls`, vision) + native Anthropic (`/v1/messages`, `/v1/messages/count_tokens`), stateless tool-refusal loop guard, HTTP `429` queue backpressure, and Prometheus `/metrics`.
 
 ---
 
@@ -202,8 +202,11 @@ the server's live stats directly. `q` or Esc returns to the serving screen;
 Ctrl+C stops the server from either view.
 
 You can also run `bare monitor` in a second terminal. It polls
-`http://127.0.0.1:8080` once a second by default and uses `BARE_API_KEY` if set.
-Live output tok/s is the total across concurrent requests. Unified memory is
+`http://127.0.0.1:8080` once a second by default (automatically discovering
+other running local `bare serve` instances on ports `8080–8089`) and uses
+`BARE_API_KEY` if set. Press `←`/`→` or `m` to cycle between served models,
+`1`–`9` to jump directly, and `r` to rescan local ports. Live output tok/s is
+the total across concurrent requests. Unified memory is
 system-wide; prefill speed appears when prompt chunks finish. Recent requests
 shows stats only, with up to 32 entries held in server memory, each with a
 tok/s bar against the fastest. Press `t` to switch between the dark and light
@@ -223,16 +226,18 @@ with `bare service`:
 
 | Command | What it does |
 | :--- | :--- |
-| `bare service` | Shows whether it is running, its uptime, endpoint, model and whether it starts after a reboot |
+| `bare service` | Shows all configured `bare*.service` units (and any answering local servers on `8080–8089`), their uptime, endpoints, models, and boot state |
 | `bare service start` | Starts it and waits, with the current loading step, until it answers |
 | `bare service stop` | Stops it; requests in flight are dropped |
 | `bare service restart` | Restarts it, for example after installing a new `bare` |
 | `bare service logs [-f] [-n N]` | Shows the server log; `-f` keeps following it until Ctrl+C |
 
-It manages `bare-qwen4.service`, or the only `bare*.service` you have; pick
-another with `--unit <name>` or `BARE_SERVICE`. `bare service start` refuses to
-start while something else (such as a `bare serve` started by hand) already
-answers on the same port.
+When `--unit` and `BARE_SERVICE` are omitted, `bare service` (and `bare service status`)
+lists every loaded `bare*.service` unit plus any hand-started local `bare serve` answering
+on ports `8080–8089`. `start`, `stop`, `restart`, and `logs` always act on one unit: pass
+`--unit <name>` or set `BARE_SERVICE` when more than one exists. `bare service start` refuses
+to start while something else (such as a `bare serve` started by hand) already answers on
+the same port.
 
 #### Terminal theme
 
@@ -253,7 +258,9 @@ clears the row (or exits when it is empty).
 #### Benchmark & Energy Methodology
 
 `bare bench` reports what the server actually measured, not figures reconstructed from
-client-side wall-clock time:
+client-side wall-clock time. Without `--url` or `BARE_CHAT_URL`, it discovers all running
+local `bare serve` instances on ports `8080–8089` and benchmarks them sequentially (pass
+`--url` or `--model` to target a single server):
 
 - **Context reporting.** Every `tok/s` row states the exact window it measured as
   `ctx start → end`, taken from the wire `usage` (`prompt_tokens → prompt_tokens +
@@ -312,7 +319,7 @@ client-side wall-clock time:
 | `--codrafter-calib` | off | Muse Glimmer | Enable session calibrator for the opt-in co-drafter (also turns on `--codrafter`) |
 | `--workspace-index <path[,path]>` | `BARE_WORKSPACE_INDEX` | Muse Glimmer | Index local source files with the parallel suffix index for the opt-in co-drafter (repeatable; turns on `--codrafter`) |
 | `--fp8-dense` | off | All (except Muse Glimmer) | Quantize dense trunk projections & LM head to E4M3 FP8 at load |
-| `--batch-lanes <N>` | `1` | `serve` | Qwen4 supports 1–16 lanes, Inkling and Muse Glimmer 1–8. Qwen4 shares immutable DFlash2 weights and reserves full BF16 KV capacity per lane; Muse Glimmer shares one weight pass across active lanes with isolated KV/assistant rings (`+~0.5 GiB`/lane at 16K BF16). |
+| `--batch-lanes <N>` | `2` (Muse Glimmer) / `1` (others) | `serve` | Concurrent requests. Qwen4 supports 1–16 lanes, Inkling and Muse Glimmer 1–8. Qwen4 shares immutable DFlash2 weights and reserves full BF16 KV capacity per lane; Muse Glimmer shares one weight pass across active lanes with isolated KV/assistant rings (`+~0.5 GiB`/lane at 16K BF16); `--batch-lanes 1` serves one Muse Glimmer request at a time. |
 | `--max-seq-len <N>` | `auto` | Both | Qwen4 defaults to 262,144 tokens. Request 524,288 or 1,048,576 with `--max-seq-len 512K` or `--max-seq-len 1M`. Model and memory limits apply. |
 | `--prefix-slots <auto\|0..N>` | `auto` (`2` on 128G, `1` on 64G for cache-capable backends) | `serve` | Retained conversations, including the live one (`0` disables reuse). Qwen3.5 accepts only `auto` or `0`; both disable reuse. |
 | `--ssd-cache-dir <path>` | `BARE_SSD_CACHE_DIR` | `serve` | Directory for zero-copy `O_DIRECT` NVMe SSD prefix cache tier |
@@ -359,17 +366,20 @@ Parameters vary by backend. **Qwen3.5 is text-only**: it supports neither tool c
 | :--- | :--- | :--- |
 | `model` | All generation routes | Base model ID, `<adapter>`, `<base_id>:<adapter>`, or `"base"` / `<base_id>:base` (switches LoRA per request in `< 3 µs` with HTTP `404` on unknown adapters) |
 | `messages`, `system` | `/v1/chat/completions`, `/v1/messages` | Conversation turns (text, base64 images, tool calls, tool results, prior reasoning) |
-| `stream` | All generation routes | `true` for Server-Sent Events (OpenAI chunks or Anthropic `message_start`..`message_stop`) |
-| `max_tokens` | All generation routes | Maximum generated tokens. On OpenAI routes, omitting this field or passing `null` defaults to 512 for completions and 32,768 for chat unless chat supplies `max_completion_tokens`. Qwen3.5 defaults to 512, requires positive integers and accepts `max_completion_tokens` on both routes; if both names are present their values must agree. |
+| `input`, `instructions` | `/v1/responses` | `input` is a string or the full item history: messages (text, images), `reasoning`, `function_call` and `function_call_output`. `instructions` is a leading system message. The server stores nothing: `previous_response_id`, `conversation` and `background: true` return `400`, and responses report `store: false` |
+| `stream` | All generation routes | `true` for Server-Sent Events (OpenAI chunks, Responses `response.created`..`response.completed`, or Anthropic `message_start`..`message_stop`) |
+| `max_tokens` | All generation routes except `/v1/responses` | Maximum generated tokens. On OpenAI routes, omitting this field or passing `null` defaults to 512 for completions and 32,768 for chat unless chat supplies `max_completion_tokens`. Qwen3.5 defaults to 512, requires positive integers and accepts `max_completion_tokens` on both routes; if both names are present their values must agree. |
 | `max_completion_tokens` | `/v1/chat/completions` | Positive integer limit on generated tokens, including reasoning. Takes precedence over `max_tokens`. `null` is treated as absent. These precedence and null rules exclude Qwen3.5. |
+| `max_output_tokens` | `/v1/responses` | Positive integer limit on generated tokens, including reasoning. Omitted or `null`: 32,768 (512 on Qwen3.5). Hitting it gives `status: "incomplete"` |
 | `temperature`, `top_p`, `seed` | All generation routes | Greedy (`temperature: 0`) or exact sampled decoding |
 | `n` (`1..=8`) | `/v1/chat/completions`, `/v1/completions` | Multiple non-streaming sampled completions; parallelism and prompt reuse depend on the backend |
 | `stop` / `stop_sequences` | All generation routes | Custom string stop sequences |
-| `reasoning_effort` | `/v1/chat/completions` | Default `0.9`. `"none"` (`0.0`, skips thinking completely), `"minimal"` (`0.1`), `"low"` (`0.2`), `"medium"` (`0.7`), `"high"` (`0.9`), `"xhigh"`/`"max"` (`0.99`), or a number `0.0..=0.99` |
+| `reasoning_effort` | `/v1/chat/completions`, `/v1/responses` (also as `reasoning.effort`) | Default `0.9`. `"none"` (`0.0`, skips thinking completely), `"minimal"` (`0.1`), `"low"` (`0.2`), `"medium"` (`0.7`), `"high"` (`0.9`), `"xhigh"`/`"max"` (`0.99`), or a number `0.0..=0.99` |
 | `thinking` | `/v1/messages`, `/v1/messages/count_tokens` | `disabled`, `adaptive`, or `enabled` with a positive `budget_tokens`. On Qwen3.5, enabled budgets select a template effort: low through 2,048, medium through 8,192, then high. Adaptive selects medium. These tiers do not impose a separate reasoning-token limit. |
 | `response_format` | `/v1/chat/completions` | `{"type": "text"}`, `{"type": "json_object"}`, or strict `{"type": "json_schema", ...}` |
-| `tools`, `tool_choice` | `/v1/chat/completions`, `/v1/messages` | Function/tool definitions (`auto`, `none`, `any`, or specific tool) |
-| `refusal_guard` | `/v1/chat/completions`, `/v1/messages` | Default `true` (3× nudge / 8× stop on repeated identical tool-permission denials); `false` disables |
+| `text.format` | `/v1/responses` | Same formats, with `name`, `schema` and `strict` directly under `text.format`. Cannot be combined with stop sequences or active tools |
+| `tools`, `tool_choice` | `/v1/chat/completions`, `/v1/responses`, `/v1/messages` | Function/tool definitions (`auto`, `none`, `required` / Anthropic `any`, or specific tool). `/v1/responses` takes flat function tools; hosted tools such as `web_search_preview` return `400` |
+| `refusal_guard` | `/v1/chat/completions`, `/v1/responses`, `/v1/messages` | Default `true` (3× nudge / 8× stop on repeated identical tool-permission denials); `false` disables |
 
 ---
 
@@ -378,6 +388,7 @@ Parameters vary by backend. **Qwen3.5 is text-only**: it supports neither tool c
 | Method & Path | Description |
 | :--- | :--- |
 | `POST /v1/chat/completions` | OpenAI Chat Completions (streaming SSE, tools, `response_format`, vision, `cached_tokens`) |
+| `POST /v1/responses` | OpenAI Responses API, stateless (typed SSE events, reasoning items, function tools, `text.format`, vision, `cached_tokens`) |
 | `POST /v1/completions` | OpenAI Text Completions |
 | `POST /v1/messages` | Anthropic Messages API (Claude Code compatible) |
 | `POST /v1/messages/count_tokens` | Anthropic prompt token counter |
@@ -386,7 +397,7 @@ Parameters vary by backend. **Qwen3.5 is text-only**: it supports neither tool c
 | `GET /metrics` | Prometheus text metrics (requires the API key when one is set) |
 | `GET /telemetry/v1` | Live serving snapshot and recent request stats for `bare monitor` (requires the API key when one is set) |
 
-`bare serve` binds `127.0.0.1` by default. To expose it on a LAN, set a key and a host together, e.g. `BARE_API_KEY=$(openssl rand -hex 32) bare serve <model> --host 0.0.0.0`. Requests are bounded: request line ≤ 8 KiB, ≤ 64 headers / 64 KiB, body ≤ 64 MiB (`413` above that); `Transfer-Encoding` is rejected (`501`), so clients must send `Content-Length`.
+`bare serve` binds `127.0.0.1` by default. To expose it on a LAN, set a key and a host together, e.g. `BARE_API_KEY=$(openssl rand -hex 32) bare serve <model> --host 0.0.0.0`. Requests are bounded: request line ≤ 8 KiB, ≤ 64 headers / 64 KiB, body ≤ 64 MiB (`413` above that); Bodies may use `Content-Length` or `Transfer-Encoding: chunked`, under the same limit. Other transfer codings return `501`, and sending both headers returns `400`.
 
 ```bash
 # Connect Claude Code directly to local BARE (base model or any loaded --lora name)

@@ -57,19 +57,20 @@ sudo apt install xvfb openbox xdotool xauth x11-utils imagemagick xclip \
 
 Other backends need [their own packages](#backend-packages).
 
-**2. The binary.** The npm package is `@avifen/agent-workspace-linux`; `@agent-sh/agent-workspace-linux` stays at 0.6.4 and gets no further releases for now. You can also use the prebuilt binary from [GitHub Releases](https://github.com/agent-sh/agent-workspace-linux/releases/latest) or build the tagged source.
+**2. The binary.** The npm package is `@avifen/agent-workspace-linux`; `@agent-sh/agent-workspace-linux` stays at 0.6.4 and gets no further releases for now. You can also use the prebuilt binary from [GitHub Releases](https://github.com/agent-sh/agent-workspace-linux/releases/latest) or build the tagged source, which needs Rust 1.100 or newer.
 
 ```bash
 # Install the binary and bundled skill from the release source
-git clone --branch v0.8.0 --depth 1 https://github.com/agent-sh/agent-workspace-linux
+git clone --branch v0.8.3 --depth 1 https://github.com/agent-sh/agent-workspace-linux
 (cd agent-workspace-linux && ./install.sh)
 
 # Or install just the binary with Cargo
-cargo install --locked --root "$HOME/.local" --git https://github.com/agent-sh/agent-workspace-linux --tag v0.8.0 agent-workspace-linux
+cargo install --locked --root "$HOME/.local" --git https://github.com/agent-sh/agent-workspace-linux --tag v0.8.3 agent-workspace-linux
 
-# Or npm: downloads the prebuilt binary and checks its sha256.
+# Or npm: an install script downloads the prebuilt binary and checks its sha256.
+# npm 12 blocks install scripts unless they are allowed; older versions accept the option too.
 # If you have the old package, remove it first: npm uninstall -g @agent-sh/agent-workspace-linux
-npm install -g @avifen/agent-workspace-linux
+npm install -g --allow-scripts=@avifen/agent-workspace-linux @avifen/agent-workspace-linux
 ```
 
 Prebuilt `x86_64` and `aarch64` binaries with `.sha256` sidecars are on [GitHub Releases](https://github.com/agent-sh/agent-workspace-linux/releases/latest). Verify with `sha256sum -c`, `chmod +x`, and put the binary on your `PATH`.
@@ -295,6 +296,7 @@ These tools are MCP-only and use the same step and recipe format as [agent-works
 - **`workspace_batch`** runs a list of steps in one call and returns one screenshot at the end, as an MCP image and as a PNG path. Steps are objects such as `{"action":"click","x":412,"y":96}`, `{"action":"key","key":"s","modifiers":"ctrl"}`, `{"action":"type","text":"..."}`, `{"action":"wait_window","title_contains":"Save"}`, `{"action":"launch","command":"galculator","name":"calc","wait_window":true}`, `{"action":"ui_invoke","name":"OK"}` or `{"action":"browser_type","selector":"#q","text":"...","submit":true}`. Browser steps are `open_browser`, `browser_navigate`, `browser_click`, `browser_type`, `browser_snapshot` and `browser_screenshot`. Each result has its own time in ms. The batch stops at the first failing step unless `stop_on_error=false`, and before the next step when live control leaves active. Launch steps obey the app allowlist.
 - **Recipes** are batches that worked, saved as JSON with `{{params}}`: `recipe_list`, `recipe_get`, `recipe_save`, `recipe_run` and `recipe_delete` (`confirm=true`). `recipe_save` takes `steps`, or `from_events_since` to keep every step that succeeded after an event sequence, such as the `events_since` a batch returns. Window ids, pids, generated app ids and page target ids are stripped on save. A step that named its window only by such ids is logged with the window's class, plus the stable part of its title (unsaved markers, counters, "(Draft)" and paths removed) when class and that part pick out one window, so two windows of one app stay apart; when the title has no part that does, the class alone is kept. `recipe_run` fills each `{{name}}` in one pass, counts runs, fails and fails in a row, and says how to repair a recipe that failed. The book is `~/.local/share/agent-workspace-linux/recipes`, or `AGENT_WORKSPACE_RECIPES`.
 - **Accessibility**: `workspace_ui_tree`, `workspace_ui_find` (name, name_contains, role, automation_id, index), `workspace_ui_read`, `workspace_ui_invoke` (the default action) and `workspace_ui_set_value` (text or number, read back). They use AT-SPI on the workspace's own accessibility bus, never your desktop's. Every backend starts that bus, so GTK 3, GTK 4 and Qt apps launched into the workspace expose their trees. xterm and other plain X11 apps have none; use clicks and keys there.
+  The bus needs the AT-SPI registry from `at-spi2-core`. Its service file is looked up as `dbus-1/accessibility-services/org.a11y.atspi.Registry.service` in `/usr/share`, then in each `XDG_DATA_DIRS` directory. Packagers for other layouts, such as NixOS, can set `AGENT_WORKSPACE_ATSPI_REGISTRY` to the full path of that file in the environment of the MCP server or the binary's wrapper. Without a registry the workspace still starts, `doctor` reports `runtime.accessibility`, and the workspace status carries an `accessibility_warning` that names the paths tried.
 
 Every batch and recipe step is logged as a `step` event. Its typed, pasted or set text is left out unless the batch has `recordable=true`. `recipe_save` turns text it did not log into required params (`text_1`, `text_2`, ...).
 

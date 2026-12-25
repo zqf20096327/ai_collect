@@ -1,0 +1,248 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/wireseal-logo-static.png">
+  <source srcset="docs/assets/wireseal-logo-animated.gif" type="image/gif">
+  <img alt="Wireseal Stepped Harness Seal emblem" src="docs/assets/wireseal-logo-static.png" width="52">
+</picture>
+
+<h1>Wireseal</h1>
+
+<p>
+  <strong>Let's Encrypt + Certificate Transparency for Free AI Inference.</strong><br />
+  Stack recurring zero-card <code>$0.00</code> free AI tiers across 6 1-Click OAuth providers and BYOK into one OpenAI, Anthropic, Responses, MCP, Decision, and multimodal gateway — with RAM-only <code>:redact</code> secret scrubbing, fail-closed <code>:zdr</code>, Anti-StealC tool firewall, offline-verifiable Ed25519 + RFC 6962 Merkle receipts, and 0% BYOK markup (as of Dec 2026; advance notice provided before any fee policy change).
+</p>
+
+<p>
+  <a href="https://github.com/arshiaxbt/wireseal/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/arshiaxbt/wireseal/ci.yml?branch=main&style=flat-square&label=CI"></a>
+  <a href="https://www.npmjs.com/package/@wireseal/sdk"><img alt="npm @wireseal/sdk" src="https://img.shields.io/npm/v/@wireseal/sdk?style=flat-square&label=%40wireseal%2Fsdk&color=10B981"></a>
+  <a href="https://pypi.org/project/wireseal/"><img alt="PyPI wireseal" src="https://img.shields.io/pypi/v/wireseal?style=flat-square&label=pypi%20wireseal&color=059669"></a>
+  <a href="https://glama.ai/mcp/servers/arshiaxbt/wireseal"><img alt="Glama MCP" src="https://img.shields.io/badge/MCP-Glama%20Verified-18181B?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Server License: AGPL-3.0-only" src="https://img.shields.io/badge/Server-AGPL--3.0--only-18181B?style=flat-square"></a>
+  <a href="LICENSE-APACHE-2.0"><img alt="SDK & CLI License: Apache-2.0" src="https://img.shields.io/badge/SDK%20%26%20CLI-Apache--2.0-10B981?style=flat-square"></a>
+</p>
+
+<p>
+  <a href="https://wireseal.dev">Portal</a> ·
+  <a href="https://wireseal.dev/observatory">Observatory</a> ·
+  <a href="https://wireseal.dev/verify">Verifier</a> ·
+  <a href="https://wireseal.dev/developers">Docs</a> ·
+  <a href="https://wireseal.dev/openapi.json">OpenAPI 3.1</a> ·
+  <a href="https://github.com/arshiaxbt/wireseal/discussions">Discussions</a> ·
+  <a href="https://x.com/Wireseal">@Wireseal</a>
+</p>
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-light.png">
+  <img alt="Wireseal — Cryptographically Verified Free AI API Gateway" src="docs/assets/hero-dark.png" width="100%">
+</picture>
+
+## Try It in 10 Seconds (Zero Signup)
+
+Verify the live RFC 6962 C2SP Merkle transparency log right now, or auto-configure your coding IDE (`Claude Code`, `Cursor`, `Cline`, `OpenCode`, `Codex CLI`, `Windsurf`, `Zed`, `Continue`, `Aider`, `Roo Code`):
+
+```bash
+# 1. Verify the live append-only transparency log offline (no account, 0 runtime deps)
+npx wireseal-verify log-verify --api https://api.wireseal.dev
+
+# 2. Auto-configure your IDE with Never-Stop failover & receipt checks
+npx @wireseal/cli init --client claude-code
+
+# 3. Install the official agent skill for Claude Code / Cursor / Codex / OpenCode
+npx skills add arshiaxbt/wireseal
+```
+
+> **The Free Quota Math (`$0.00`, 0 Credit Cards):**
+> - Single free provider (OpenRouter `$0`): **`50 req/day`** — runs out mid-session.
+> - Wireseal 1-Click OAuth Stack (**OpenRouter + Kilo + BazaarLink + OrcaRouter + Cloudflare Workers AI + Kado**): **`2,500–5,500+ req/day`** via automatic `402`/`429` failover (`wireseal/never-stop`).
+> - Add **`:cache`** + **`:compact`** + session-sticky prompt caching: stretches effective daily capacity another **`2x–4x`** while keeping **`0%` BYOK markup** (as of Dec 2026; advance notice provided before any fee policy change).
+
+---
+
+## Why Wireseal
+
+Two reasons developers avoid free AI tiers — and how Wireseal solves both together:
+
+1. **Fragmented quotas:** Free tiers stop at `50` requests per day and break mid-task. Wireseal stacks 6 live 1-Click OAuth providers, zero-signup pools, and up to `100` AES-256-GCM BYOK slots behind one `wsl_live_` key with deterministic `402`/`429` failover (`wireseal/never-stop`, `:never-stop`, or custom `wireseal/combo/<slug>`).
+2. **Zero trust in free proxies:** Developers skip free frontier pools because they fear leaked API keys, silent model downgrades, stealth quantization, or forged tool calls. Wireseal strips secrets in RAM before egress (`:redact`), enforces fail-closed Zero-Data-Retention (`:zdr` → `HTTP 422`), blocks undeclared tool calls (`Anti-StealC`), and signs every response with an offline-verifiable **Ed25519 receipt + RFC 6962 C2SP Merkle proof**.
+
+| Capability | **Wireseal** | OpenRouter | Cloudflare AI GW / Portkey | LiteLLM |
+| :--- | :---: | :---: | :---: | :---: |
+| 6× 1-Click Zero-Card OAuth + `Never-Stop` `402`/`429` failover | **Yes** | Partial | Manual | Manual |
+| Reversible RAM-only Secret & PII Shield (`:redact`, JSON + SSE) | **Yes** | No | Enterprise / Plugin | Plugin |
+| Per-response Ed25519 receipts + RFC 6962 C2SP Merkle log | **Yes** | No | No | No |
+| Anti-StealC streaming tool-call firewall + fail-closed `:zdr` | **Yes** | No | Guardrail Plugin | Plugin |
+| `$0` Edge Cache (`:cache`), `:compact`, zero-key `:online` search | **Yes** | Paid (`$4/1K`) | Cache Only | Redis / Plugin |
+| Scoped Keys (RPM/RPD/TPD, expiry, allowlists) + Broadcast OTLP/Langfuse | **Yes** | Yes | Yes | Yes |
+| BYOK Vault & Markup | **100 slots · `0%`** | `5%` overage | SaaS / Usage | `0%` (VPS) |
+| Self-Host Free Tier | **Docker / CF + Neon (`$0/mo`)** | SaaS only | Managed / SaaS | VPS / Docker |
+
+**When to use Wireseal vs. OpenRouter/Portkey:**
+- **Use Wireseal** when you want `$0.00` recurring free models across multiple zero-card pools, `0%` BYOK markup, RAM-only secret redaction before calling non-ZDR hosts, or cryptographic proof of which upstream model served your request.
+- **Use OpenRouter or Portkey** when you want one prepaid billing wallet for paid proprietary APIs or enterprise SLA contracts. Wireseal is not a credit reseller and enforces **Zero-Operator-AI-Spend**.
+
+---
+
+## Quickstart (SDKs, Vercel AI SDK, Python & MCP)
+
+Mint a free scoped key at [wireseal.dev/keys](https://wireseal.dev/keys) (or import an existing `.env` file in one paste):
+
+### TypeScript (`@wireseal/sdk`) & Native Vercel AI SDK (`@wireseal/ai-sdk-provider`)
+
+```bash
+npm install @wireseal/sdk @wireseal/ai-sdk-provider
+```
+
+```ts
+import { createWiresealClient, buildWiresealModelId } from '@wireseal/sdk';
+
+const client = createWiresealClient({
+  apiKey: process.env.WIRESEAL_API_KEY!,
+  defaultModifiers: { neverStop: true, redact: true, compact: true, cache: true },
+  sessionId: 'agent_session_01',
+});
+
+const { data, meta } = await client.chat.completions.create(
+  {
+    model: buildWiresealModelId('openai/gpt-6.2-sol', { online: true }),
+    messages: [{ role: 'user', content: 'Summarize Wireseal receipts in one sentence.' }],
+  },
+  { headers: { 'X-Wireseal-Persist-Receipt': 'true' } },
+);
+console.log(data.choices[0]?.message.content, meta.receiptId, meta.servedProvider);
+
+// Offline Ed25519 verification built into the SDK
+if (meta.receiptId) {
+  const verified = await client.receipts.verify(meta.receiptId);
+  console.log(verified.valid, verified.modelMatch);
+}
+```
+
+Native Vercel AI SDK v2 provider (concurrency-safe per-request `providerMetadata.wireseal`):
+
+```ts
+import { generateText } from 'ai';
+import { createWiresealProvider } from '@wireseal/ai-sdk-provider';
+
+const wireseal = createWiresealProvider({
+  apiKey: process.env.WIRESEAL_API_KEY!,
+  defaultModifiers: { neverStop: true, redact: true, cache: true },
+});
+
+const { text, providerMetadata } = await generateText({
+  model: wireseal('wireseal/auto'),
+  prompt: 'Audit this TypeScript diff for race conditions.',
+});
+console.log(text, providerMetadata?.wireseal);
+```
+
+### Python (`wireseal` — Sync + `AsyncWireseal`, 0 Mandatory Deps)
+
+```bash
+pip install wireseal
+# Optional OpenAI/httpx extras: pip install "wireseal[openai]"
+```
+
+```python
+import os
+from wireseal import Wireseal, AsyncWireseal
+
+client = Wireseal(api_key=os.environ["WIRESEAL_API_KEY"], session_id="py_agent_01")
+res = client.chat_completions(
+    model="wireseal/never-stop",
+    messages=[{"role": "user", "content": "Check today's C2SP transparency log."}],
+    redact=True,
+    cache=True,
+)
+print(res.data["choices"][0]["message"]["content"])
+print(res.meta.receipt_id, res.meta.served_provider)
+```
+
+### GitHub Action (`$0.00` Verified PR Code Review)
+
+Run automated Pull Request reviews with `:redact` secret scrubbing, optional fail-closed `:zdr`, and offline Ed25519 receipt verification using [`arshiaxbt/wireseal-action@v1`](https://github.com/arshiaxbt/wireseal-action):
+
+```yaml
+- uses: arshiaxbt/wireseal-action@v1
+  with:
+    wireseal-api-key: ${{ secrets.WIRESEAL_API_KEY }}
+```
+
+### 1-Click Self-Hosting (Docker · GHCR · Node · Bun · Cloudflare Free)
+
+Run the prebuilt multi-arch container image or build locally with Compose (`~1.3 MB` bundle, zero `node_modules` at runtime), or deploy directly to Cloudflare Workers Free (`$0/mo`):
+
+```bash
+docker run -d -p 8787:8787 ghcr.io/arshiaxbt/wireseal:latest
+# or build locally: docker compose up -d
+```
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/arshiaxbt/wireseal/tree/main/apps/gateway) · [Full Docker, Bun & 3-Worker Cloudflare Guide](docs/SELF_HOSTING.md)
+
+### Remote MCP Server & Glama Inspector
+
+Connect directly over Streamable HTTP (`https://api.wireseal.dev/mcp` · OAuth 2.1 PKCE + Bearer) or run `npx @wireseal/cli mcp` for local stdio agents. Browse tools and health checks on [Glama](https://glama.ai/mcp/servers/arshiaxbt/wireseal):
+
+<a href="https://glama.ai/mcp/servers/arshiaxbt/wireseal">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/arshiaxbt/wireseal/badge" alt="Wireseal MCP server" />
+</a>
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/terminal-verify-dark-static.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/terminal-verify-dark.gif" type="image/gif">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/terminal-verify-light.gif" type="image/gif">
+  <img alt="Terminal verification of a Wireseal Ed25519 receipt, C2SP Merkle proof, and Anti-StealC check" src="docs/assets/terminal-verify-dark-static.png" width="100%">
+</picture>
+
+---
+
+## Deep-Dive Documentation
+
+- **[Modifiers, Virtual Aliases & Routing](docs/MODIFIERS.md)** — `:zdr`, `:fast`, `:fallback`, `:never-stop`, `:redact`, `:compact`, `:online`, `:cache`, granular `provider` preferences, and session-sticky prompt caching.
+- **[Cryptography & Transparency Log](docs/CRYPTOGRAPHY.md)** — Ed25519 receipts, RFC 6962 C2SP `tlog-tiles`, JWKS, offline verification, Anti-StealC firewall, and AES-256-GCM vault encryption.
+- **[Self-Hosting Guide](docs/SELF_HOSTING.md)** — 1-command `docker compose up -d`, standalone Node/Bun, or 1-Click Deploy to Cloudflare Workers Free + [Neon Serverless Postgres](https://neon.com) Free (`$0/mo` up to ~`48K req/day`).
+- **[Live Observatory](https://wireseal.dev/observatory)** · **[Changelog](CHANGELOG.md)** · **[Roadmap](ROADMAP.md)** · **[Live Machine Docs (`llms-full.txt`)](https://wireseal.dev/llms-full.txt)**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/preview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/preview-light.png">
+  <img alt="Wireseal Portal — Live-verified free AI model catalog with cryptographic signature inspector and failover pools" src="docs/assets/preview-dark.png" width="100%">
+</picture>
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client["Client / Agent<br/>@wireseal/sdk · AI SDK · Python · CLI · MCP"] -->|"OpenAI / Anthropic / MCP"| Gateway["Wireseal Gateway<br/>Hono Worker · 8 Modifiers · Live Telemetry Router<br/>Scoped Keys (RPM/RPD/TPD) · Anti-StealC · Ed25519"]
+    Gateway -->|"User OAuth / BYOK<br/>0% Markup"| Upstreams["Zero-Card $0 Providers<br/>6× 1-Click OAuth · Zero-Signup · BYOK Vault"]
+    Gateway -->|"Receipts + Telemetry"| Store["D1 + Neon Postgres<br/>C2SP tlog-tiles · USAGE_AE"]
+    Gateway -.->|"ctx.waitUntil()"| Obs["Broadcast Observability<br/>OTLP · Langfuse · PostHog · Webhooks"]
+    Verifier["Wireseal Verifier<br/>15m Merkle Compactor · BYOK Probes"] <-->|"RPC"| Store
+    Web["Next.js 16 Portal<br/>wireseal.dev · /observatory · /keys · /verify"] <--> Store
+```
+
+---
+
+## Packages, Versions & Licensing
+
+Wireseal uses a Day-1 **Hybrid Open-Core** split so teams can embed SDKs, providers, and cryptographic verification anywhere under **Apache-2.0**, while the hosted gateway and portal remain transparent **AGPL-3.0-only**:
+
+| Package | Version | License | Role |
+| :--- | :---: | :---: | :--- |
+| [`@wireseal/shared`](packages/shared) | `3.5.x` | [Apache-2.0](packages/shared/LICENSE) | Model catalogs, modifiers, Ed25519 receipts, RFC 6962 Merkle, AES-256-GCM |
+| [`@wireseal/sdk`](packages/sdk) | `2.0.x` | [Apache-2.0](packages/sdk/LICENSE) | Zero-dependency TypeScript/JS SDK covering all 17 endpoints + offline `verify()` |
+| [`@wireseal/ai-sdk-provider`](packages/ai-sdk-provider) | `1.0.x` | [Apache-2.0](packages/ai-sdk-provider/LICENSE) | Native Vercel AI SDK v2 provider with per-request `providerMetadata.wireseal` |
+| [`wireseal`](packages/python-sdk) *(PyPI)* | `2.0.x` | [Apache-2.0](packages/python-sdk/LICENSE) | Sync + `AsyncWireseal` Python 3.10+ SDK (`py.typed`, all 17 endpoints) |
+| [`@wireseal/cli`](packages/cli) / [`wireseal-verify`](packages/verify-cli) | `4.1.1` | [Apache-2.0](packages/verify-cli/LICENSE) | Standalone zero-dep CLI (`init`, `login`, `doctor`, `models`, `usage`, `chat`, `diff`, `log-verify`, `mcp`) |
+| [`@wireseal/db`](packages/db) | `5.1.x` | [AGPL-3.0-only](packages/db/LICENSE) | Drizzle schemas for Neon Postgres, D1 receipt store & R2 NDJSON shards |
+| [`@wireseal/gateway`](apps/gateway) | `5.1.x` | [AGPL-3.0-only](apps/gateway/LICENSE) | Cloudflare Worker OpenAI/Anthropic/MCP/Decision/Multimodal gateway |
+| [`@wireseal/verifier`](apps/verifier) | `5.1.x` | [AGPL-3.0-only](apps/verifier/LICENSE) | C2SP Merkle compactor & opt-in BYOK TrustScore probe verifier |
+| [`@wireseal/web`](apps/web) | `5.1.x` | [AGPL-3.0-only](apps/web/LICENSE) | Next.js 16 portal, `/observatory`, `/keys`, `/verify`, WebMCP (`EN/FA/ZH/ES`) |
+
+- **No-Core-Gutting Pledge:** Core gateway routing, Ed25519 signing, C2SP Merkle logging, `0%`-markup BYOK vault, all 8 modifiers, Anti-StealC firewall, and portal features remain open source forever ([CONTRIBUTING.md](CONTRIBUTING.md#no-core-gutting-pledge)).
+- **Trademarks & Security:** Forks must rename per [TRADEMARK.md](TRADEMARK.md). Contributors retain copyright under Harmony-1.0 ([CLA.md](CLA.md)). Report vulnerabilities privately via [SECURITY.md](SECURITY.md) (48h SLA).

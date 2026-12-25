@@ -8,18 +8,18 @@
 
 <p align="center"><a href="#download"><b>Download</b></a> · <a href="docs/tutorials/README.md">Tutorials</a> · <a href="#what-you-can-do">What it does</a> · <a href="#whats-new">What's new</a> · <a href="#tips">Tips</a> · <a href="#more">Docs</a> · <a href="#video">Videos</a> · <a href="#deutsch">Deutsch</a></p>
 
-**Version 1.10.1 is here:** tell your film in your own voice, let the next scene start in the same room, get the real print back on a product, and follow the first tutorial with a video ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.10.1)).
+**Version 1.11.0 is here:** sing a song in your own voice, get lips closer to the sound and clean teeth when somebody speaks, extend a picture to the format of your film, and bring back a deleted character card ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.11.0)).
 
 ## Download
 
 | | |
 |---|---|
-| Windows 10/11, NVIDIA, AMD Radeon or Intel | [NVAI-open-Setup-1.10.1.exe](https://github.com/Mantux775/NVAI-open/releases/download/v1.10.1/NVAI-open-Setup-1.10.1.exe) |
+| Windows 10/11, NVIDIA, AMD Radeon or Intel | [NVAI-open-Setup-1.11.0.exe](https://github.com/Mantux775/NVAI-open/releases/download/v1.11.0/NVAI-open-Setup-1.11.0.exe) |
 | macOS 15+ on Apple Silicon, signed and notarized | [NVAI-open-1.8.4.dmg](https://github.com/Mantux775/NVAI-open/releases/download/v1.8.4/NVAI-open-1.8.4.dmg) |
 
-**New here? The [tutorials](docs/tutorials/README.md)** show you every step, with short videos and many pictures. The first one: [add a new scene to your film](docs/tutorials/scenes.md) ([watch it on YouTube](https://www.youtube.com/watch?v=FlT0-Pr_qVE), 2 minutes).
+**New here? The [tutorials](docs/tutorials/README.md)** show you every step, with short videos and many pictures.
 
-Install, open, pick what you want to make: NVAI-open downloads exactly the models for it, the setup brings everything else along. More models are under "Models", with size, license and time. The Windows setup is not code-signed: if Windows shows "Windows protected your PC", click "More info", then "Run anyway". [Installation details](docs/INSTALL.md) · [Requirements](#requirements) · [All releases](https://github.com/Mantux775/NVAI-open/releases)
+The Windows setup is not code-signed: if Windows shows "Windows protected your PC", click "More info", then "Run anyway". [Installation details](docs/INSTALL.md) · [Requirements](#requirements) · [All releases](https://github.com/Mantux775/NVAI-open/releases)
 
 ## What you can do
 
@@ -40,6 +40,7 @@ Install, open, pick what you want to make: NVAI-open downloads exactly the model
 - **[LoRAs](docs/LORAS.md):** from Hugging Face, Civitai or your own training; NVAI-open reads the file header and shows which models a LoRA fits.
 - **Music and sounds:** instrumental music up to 5 minutes, sound effects.
 - **Speech:** a narrator voice you describe in one sentence, your own voice through the microphone, or a real person's voice from a recording, in 22 languages including Turkish.
+- **[Singing](docs/SINGING.md):** a song sung again in your own voice, a short spoken recording is enough; melody, lyrics and backing stay.
 - **[3D models](#3d-from-an-image-to-a-model):** from an image to a GLB model for Unity, Blender or any engine; with textures through TRELLIS.2, installed from source.
 - **[Old photos](#restore-old-photos):** remove scratches, tears and water stains, colorize, sharpen.
 - **[Audio and audio forensics](docs/AUDIO.md):** separate voices from music, speech from noise, remove one recurring sound such as an alarm, also in recordings of many hours; examine a case with a translation track and hand it over as a review package.
@@ -89,8 +90,8 @@ Choose Generate → Blocking: it sets up MiniMax H3 Reference and leads through 
 
 ### A music video, made in the Studio
 
-<p align="center"><a href="https://www.youtube.com/watch?v=lEfmMvQorj8"><img src="docs/images/hanging-eleven.webp" width="100%" alt="Seconds 6 to 12 of the music video Hanging Eleven: the driver sings behind the open windscreen of a rusty car in the desert, a truck wheel throws up sand, a guitarist plays a flaming guitar strapped to the front of a truck"></a></p>
-<p align="center"><sub>Seconds 6 to 12 · <a href="https://www.youtube.com/watch?v=lEfmMvQorj8">watch the whole preview on YouTube</a> (work in progress)</sub></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=lEfmMvQorj8"><img src="docs/images/hanging-eleven.webp" width="100%" alt="Seconds 15 to 21 of the music video Hanging Eleven: a rusty car flees from a pack of vehicles through the desert, something explodes behind it, the driver leans out of the window and sings while his scarf flutters, two pursuers shout on a truck bed next to a burning barrel"></a></p>
+<p align="center"><sub>Seconds 15 to 21, clips made with MiniMax H3 · <a href="https://www.youtube.com/watch?v=lEfmMvQorj8">watch the whole preview on YouTube</a> (work in progress)</sub></p>
 
 "Hanging Eleven" is a 59-second music video I'm building in the Studio, all of it on my own PC with an RTX 5060 Ti: 43 shots cut to the bars of the song, the lips of the singer follow the vocals, and every person and vehicle stays the same from shot to shot because each one has a character sheet. The preview on YouTube is still work in progress. How it is made, step by step: [Making-of: a music video to your song](docs/MUSIC_VIDEO.md).
 
@@ -142,14 +143,18 @@ Step by step with screenshots: [docs/TALKING_PHOTO.md](docs/TALKING_PHOTO.md)
 
 ## What's new
 
-December 2026: NVAI-open 1.10.1 for Windows ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.10.1)); the Mac app stays at 1.8.4
+December 2026: NVAI-open 1.11.0 for Windows ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.11.0)); the Mac app stays at 1.8.4
+
+- **A song in your own voice** (1.11.0): choose a song and a short recording of you speaking; melody, lyrics and backing stay. 30 seconds take about two minutes. [Step by step](docs/SINGING.md)
+- **Better speaking faces** (1.11.0): the lips follow the sound you give more closely, and "Recompute face with sound" draws the mouth anew, with clean teeth. [Eyes and mouths](docs/EYE_CORRECTION.md)
+- **Pictures in the shape you need** (1.11.0): "Extend picture" fills a portrait photo up to the format of your film, "Structure from a template" takes over a pose, a sketch or a depth map. [Studio](docs/STUDIO.md#extend-a-picture)
+- **Your voices and cards stay with you** (1.11.0): recorded voices stand under "My voices" in every project, and a deleted character card can be brought back for a day. [Character cards](docs/CHARACTER_CARDS.md)
+<details><summary><kbd>&nbsp;Read more&nbsp;▾&nbsp;</kbd></summary>
 
 - **Your own voice as the narrator** (1.10.1): "record it yourself" shows you a text to read aloud, in 22 languages. After that every line sounds like you, with your accent or without it. [Narrator voice](docs/STUDIO.md#narrator-voice)
 - **The next scene in the same room** (1.10.1): one tick, and the start image goes on from the last picture. Room, people and light stay, only who is new joins them. [Tutorial with video](docs/tutorials/scenes.md)
 - **The real print back on a product** (1.10.1): label and logo sit right in all ten shots of our test clip, after under 2 instead of 13 minutes, on the processor alone. [How it works](docs/MODELS.md#restoring-melted-product-print-since-130)
-- **Tutorials** (1.10.1): the first one adds a new scene to a finished film, with a video and many pictures, from the right-click to the export. More will follow. [Start here](docs/tutorials/README.md)
-<details><summary><kbd>&nbsp;Read more&nbsp;▾&nbsp;</kbd></summary>
-
+- **Tutorials** (1.10.1): a quick tour through every room, and a new scene for a finished film, each with a short video and many pictures. More will follow. [Start here](docs/tutorials/README.md)
 - **1080p clips much faster** (1.10.0): 5 s at 1920 × 1088 from a start image, LTX-2.5 in best quality, in 4 instead of 5 to 13 minutes on an RTX 5060 Ti with 16 GB; cards with 8 and 12 GB gain as well. [Times](docs/SETTINGS.md#video)
 - **The draft becomes the clip** (1.10.0): "⇧ Final" goes on from the draft, so motion, lips and sound stay the same and only the picture gets sharp. LTX-2.5 and MiniMax H3. [Studio](docs/STUDIO.md#project-settings)
 - **Character cards that know age and gender** (1.10.0): all views equally large on the sheet, and "Variant …" puts the same person into other clothes or makes a matching one. [Character cards](docs/CHARACTER_CARDS.md)
@@ -161,10 +166,6 @@ December 2026: NVAI-open 1.10.1 for Windows ([release notes](https://github.com/
 - **New graphics card, or several** (1.9.15): NVAI-open notices the change, sets itself up at a click and lets you choose the card; video through Vulkan (Intel Arc, older Radeons) takes a third less time. [Cards](docs/CARDS.md#another-card-or-several)
 - **Characters from a LoRA, one look** (1.9.15): a trained character as a card in the Studio, style LoRAs for the whole project, versions compared on top of each other with the number keys. [Studio](docs/STUDIO.md#characters)
 - **Sharper MiniMax faces** (1.9.14): prompts go out in MiniMax's own format, converted automatically; stills from a video as references; the clip info shows engine, weights, accelerators and time of every take. [Measurements](docs/MINIMAX_QUALITY.md)
-- **MiniMax H3 in the Studio assistant** (1.9.12): selectable as the video model once its license is confirmed; RTX 30/40 with up to 32 GB of RAM get an INT4 version for tela. [Studio](docs/STUDIO.md#the-assistant)
-- **MiniMax H3 up to twice as fast** (1.9.11): with tela on NVIDIA RTX 30/40/50, 5.2 s at 1344 × 768 in 4.5 to 5 instead of 9 min; long runs first check that no other program uses the card. [Models](docs/MODELS.md#minimax-h3-since-0518)
-- **Voices on Radeons, audible quiet scenes** (1.9.10): two ROCm errors that stopped a voice from a recording and the Audio area are worked around, and very quiet video sound is raised to −23 LUFS. [Cards](docs/CARDS.md#what-can-still-get-better)
-- **LTX-2.5 on older cards** (1.9.9): on the Vulkan engine the video follows the prompt much more closely, in picture and sound; newer stable-diffusion.cpp and audio.cpp, also for processors without AVX-512. [Cards](docs/CARDS.md#results)
 
 Older ones: [all releases](https://github.com/Mantux775/NVAI-open/releases)
 
@@ -239,7 +240,7 @@ When a person is small in the picture (from the knees up or a whole figure), vid
 
 1. **Closer framing:** from the waist up the face has 250 px and more. NVAI measures the distance between the eyes in every new image and warns below 40 px: such a face fell apart in the video as soon as the head moved, from about 70 px it held even while singing; such a still is better made again closer than recomputed.
 2. **Judge eyes at the final size:** at 1920 × 1088 the pupils stayed in our test. "Draft first" shows the motion quickly, "⇧ Final" then turns the same clip into 1080p; faces only become sharp there.
-3. **Recompute the face:** "☺ Recompute face" under a result (Generate) or under the takes of a scene (Studio) redraws the face from the original photo with FLUX 3 and lays it onto the moving head in every frame, about 75 s for 3 s of video. For clips without speech: mouth and eyelids no longer move afterwards.
+3. **Recompute the face:** "☺ Recompute face" under a result (Generate) or under the takes of a scene (Studio) redraws the face from the original photo with FLUX 3 and lays it onto the moving head in every frame, about 75 s for 3 s of video. For clips without speech: mouth and eyelids no longer move afterwards. With speech, "☺ Recompute face with sound" redraws only the mouth to the clip's own sound, against mushy teeth: about 2.5 min for 5 s.
 
 ![Before and after: a small face from a 1280 × 704 video by LTX-2.5, recomputed from the photo (invented person, RTX 5060 Ti)](docs/images/face-recompute.jpg)
 
@@ -378,8 +379,9 @@ Every tab has a **Recommended settings** box with what we measured. The most imp
 - **Sound effects:** describe the sound, not the scene ("heavy metal sword clash, single impact, bright metallic ring"); 3 to 8 seconds are enough.
 - **Music:** one sentence with genre, instruments, drums and mood, then "BPM: 100."; there are no vocals.
 - **Narrator voice:** describe gender, age, pitch, pace and mood in one sentence. The same description sounds different with every seed, so pick the best take and use it as the recording for all further lines.
-- **Your own voice:** "record it yourself", read the suggested text aloud to the end (about ten seconds), in the language of your lines if you can. "Accent or dialect" keeps your way of speaking or drops the accent.
+- **Your own voice:** "record it yourself", read the suggested text aloud to the end (about ten seconds), in the language of your lines if you can. It stays under "My voices" for every project. "Accent or dialect" keeps your way of speaking or drops the accent.
 - **A real person's voice:** "from a recording" plus the language. Chatterbox finds the best 10 seconds itself, renders three takes and puts the best first; it matched a real speaker at 0.90 to 0.96, Qwen3-TTS at 0.47 to 0.95. It also speaks Turkish and 18 more languages. For a video, speak the line first and give it to LTX-2.5 as its sound: LTX invents a new voice otherwise.
+- **Singing in your voice:** a song with one lead voice; try 30 seconds first. Too quiet or too much echo: change the mix and press "Sing it" again, that takes seconds.
 - **Talking photo:** one face from the front with the mouth closed; trained on English, so check the lips with other languages; "Fast" is good for trying.
 
 </details>
@@ -410,6 +412,8 @@ WorkBuddy, Cursor and other agents that take an address get the same one in thei
 ```
 
 Then just ask your agent: "Make a weathered wooden barrel as a 3D model and put it into Assets/Generated/Meshes". Claude, for example, picks a model, asks before a download, generates, and copies the result into your project. "Models → AI agents (MCP)" in the app shows your address with entries to copy. Setup and all tools: [docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md)
+
+Good to know: NVAI-open computes everything on your PC, but Claude Code itself runs at Anthropic. Your messages and the pictures it looks at go there. If you want that part to stay at home as well, an AI on your own computer is possible too: [Strata](https://github.com/Niko1221/Strata), for example, runs Qwen 4 locally and connects it to Claude Code, OpenCode and other agents. It then shares the graphics card with NVAI-open.
 
 ### Graphics cards and uncensored models
 
@@ -444,9 +448,11 @@ The code is under the [MIT License](LICENSE): do whatever you want with it. Thir
 - [docs/SETTINGS.md](docs/SETTINGS.md): the best settings for each task, measured, also for AI agents
 - [docs/MODELS.md](docs/MODELS.md): the models in detail, prompt tips, test results
 - [docs/PHOTO_TO_VIDEO.md](docs/PHOTO_TO_VIDEO.md): from a photo to a video, step by step
+- [docs/CHARACTER_CARD_PHOTOS.md](docs/CHARACTER_CARD_PHOTOS.md): how to take the photos for a character card
 - [docs/tutorials/README.md](docs/tutorials/README.md): tutorials with short videos and many pictures, the best place to start
 - [docs/ANIMATED_FILM.md](docs/ANIMATED_FILM.md): from photos of people to a small animated film, step by step with screenshots
 - [docs/TALKING_PHOTO.md](docs/TALKING_PHOTO.md): a photo that speaks, step by step
+- [docs/SINGING.md](docs/SINGING.md): a song in your own voice, step by step
 - [docs/STUDIO.md](docs/STUDIO.md): the Studio, whole videos from scenes
 - [docs/CLAUDE_CODE.md](docs/CLAUDE_CODE.md): using NVAI-open from Claude Code and other AI agents
 - [docs/MAKING_OF.md](docs/MAKING_OF.md): how Claude built a video in the Studio
@@ -461,12 +467,13 @@ The code is under the [MIT License](LICENSE): do whatever you want with it. Thir
 ## Video
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=FlT0-Pr_qVE"><img src="docs/images/tutorial-scenes-video.jpg" width="480" alt="YouTube: tutorial, add a new scene to your film in the NVAI Studio"></a>
+  <a href="https://www.youtube.com/watch?v=n_5TX-D3pu0"><img src="docs/images/tutorial-tour-video.jpg" width="400" alt="YouTube: tutorial, a quick tour through NVAI-open"></a>
+  <a href="https://www.youtube.com/watch?v=FlT0-Pr_qVE"><img src="docs/images/tutorial-scenes-video.jpg" width="400" alt="YouTube: tutorial, add a new scene to your film in the NVAI Studio"></a>
 </p>
 
-<p align="center">Tutorial: a new scene for a finished film, from the right-click to the export, told in the maker's own voice, on YouTube (<a href="docs/tutorials/scenes.md">step by step with pictures</a>).<br>
-Tutorial: eine neue Szene für einen fertigen Film, vom Rechtsklick bis zum Export, erzählt mit der eigenen Stimme, auf YouTube (<a href="docs/de/tutorials/szenen.md">Schritt für Schritt mit Bildern</a>).<br>
-<a href="https://www.youtube.com/watch?v=FlT0-Pr_qVE">youtube.com/watch?v=FlT0-Pr_qVE</a></p>
+<p align="center">Tutorials on YouTube, told in the maker's own voice: a quick tour through every room (<a href="docs/tutorials/tour.md">with pictures</a>), and a new scene for a finished film (<a href="docs/tutorials/scenes.md">with pictures</a>).<br>
+Tutorials auf YouTube, erzählt mit der eigenen Stimme: ein Rundgang durch alle Räume (<a href="docs/de/tutorials/rundgang.md">mit Bildern</a>) und eine neue Szene für einen fertigen Film (<a href="docs/de/tutorials/szenen.md">mit Bildern</a>).<br>
+<a href="https://www.youtube.com/watch?v=n_5TX-D3pu0">youtube.com/watch?v=n_5TX-D3pu0</a> · <a href="https://www.youtube.com/watch?v=FlT0-Pr_qVE">youtube.com/watch?v=FlT0-Pr_qVE</a></p>
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=lEfmMvQorj8"><img src="https://i.ytimg.com/vi/lEfmMvQorj8/maxresdefault.jpg" width="480" alt="YouTube: Hanging Eleven, a music video made in the NVAI Studio, a guitarist with goggles plays a red guitar on the front of a rusty truck in the desert"></a>
@@ -528,17 +535,21 @@ Das Update: das Studio für den Mac und neue lokale KI-Modelle, auf YouTube.<br>
 
 ## Deutsch
 
+<p align="center"><b>Privatsphäre zuerst: ein Studio für Filme, Bilder, Stimmen, Musik und 3D-Modelle,<br>das auf deinem eigenen Rechner läuft.</b></p>
+
+<p align="center">Was du machst, bleibt bei dir: keine Cloud, kein Abo, keine Credits. Die Oberfläche fühlt sich vertraut an, wie ein Schnittprogramm, das du schon kennst: links das Material, in der Mitte die Vorschau, unten die Zeitleiste. Deine Figuren bleiben von Szene zu Szene erkennbar, und du siehst immer, wie lange ein Schritt dauert. Wenn du magst, übernimmt Claude Code oder ein anderer KI-Agent das Klicken für dich.</p>
+
+<p align="center">Ich habe es für meine eigenen Projekte „vibegecodet“, jetzt gehört es auch dir: kostenlos und Open Source (MIT), für NVIDIA, AMD Radeon, Intel Arc und Mac.</p>
+
 ### Hallo
 
-Ich habe diese App „vibegecodet“, weil ich sie selbst brauchte: Bilder, Sounds und 3D-Modelle für meine Spieleprojekte, ohne pro Bild zu zahlen oder alles in die Cloud zu schicken. Jetzt teile ich sie. Alles rechnet auf deiner eigenen Grafikkarte, nichts verlässt deinen Rechner.
-
-Getestet ist sie auf meiner eigenen Hardware: Windows mit RTX 5060 Ti (16 GB) und 64 GB Arbeitsspeicher (DDR4-3600) und ein Mac mini M1 (8 GB). Das Testen auf AMD kommt voran: Berichte von Besitzern einer Radeon RX 580, RX 5700 XT und RX 9060 XT haben zu Korrekturen geführt, und [welche Modelle auf welcher Karte laufen](docs/de/KARTEN.md) zeigt, was ich für Radeon- und Intel-Karten gemessen habe. Über Feedback als [Issue](https://github.com/Mantux775/NVAI-open/issues) freue ich mich sehr, am einfachsten mit „Problem melden“ in der App, das hängt einen anonymisierten Bericht an. Ich habe einen Vollzeitjob, Antworten können also dauern. Alle Apps gibt es auf Deutsch und Englisch, die Windows-Oberfläche auch auf Chinesisch, Französisch und Türkisch.
+Getestet ist NVAI-open auf meiner eigenen Hardware: Windows mit RTX 5060 Ti (16 GB) und 64 GB Arbeitsspeicher (DDR4-3600) und ein Mac mini M1 (8 GB). Das Testen auf AMD kommt voran: Berichte von Besitzern einer Radeon RX 580, RX 5700 XT und RX 9060 XT haben zu Korrekturen geführt, und [welche Modelle auf welcher Karte laufen](docs/de/KARTEN.md) zeigt, was ich für Radeon- und Intel-Karten gemessen habe. Über Feedback als [Issue](https://github.com/Mantux775/NVAI-open/issues) freue ich mich sehr, am einfachsten mit „Problem melden“ in der App, das hängt einen anonymisierten Bericht an. Ich habe einen Vollzeitjob, Antworten können also dauern. Alle Apps gibt es auf Deutsch und Englisch, die Windows-Oberfläche auch auf Chinesisch, Französisch und Türkisch.
 
 ### Herunterladen und loslegen
 
-Die Downloads für Windows und Mac stehen [oben](#download). Installieren, öffnen, wählen, was du machen willst: NVAI-open lädt genau die Modelle dafür, das Setup bringt alles Weitere mit. Weitere Modelle stehen unter „Modelle“, mit Größe, Lizenz und Zeit. Das Windows-Setup ist nicht signiert: Zeigt Windows „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. [Installation im Detail](docs/de/INSTALL.md) · [Voraussetzungen](#voraussetzungen)
+Die Downloads für Windows und Mac stehen [oben](#download). Das Windows-Setup ist nicht signiert: Zeigt Windows „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. [Installation im Detail](docs/de/INSTALL.md) · [Voraussetzungen](#voraussetzungen)
 
-**Neu hier? Die [Tutorials](docs/de/tutorials/README.md)** zeigen dir jeden Schritt, mit kurzen Videos und vielen Bildern. Das erste: [eine neue Szene für deinen Film](docs/de/tutorials/szenen.md) ([auf YouTube ansehen](https://www.youtube.com/watch?v=FlT0-Pr_qVE), 2 Minuten, englisch).
+**Neu hier? Die [Tutorials](docs/de/tutorials/README.md)** zeigen dir jeden Schritt, mit kurzen Videos und vielen Bildern.
 
 ### Was geht damit?
 
@@ -559,6 +570,7 @@ Die Downloads für Windows und Mac stehen [oben](#download). Installieren, öffn
 - **[LoRAs](docs/de/LORAS.md):** von Hugging Face, Civitai oder aus eigenem Training; NVAI-open liest den Dateikopf und zeigt, zu welchen Modellen eine LoRA passt.
 - **Musik und Sounds:** instrumentale Musik bis 5 Minuten, Soundeffekte.
 - **Sprache:** eine Sprecherstimme, die du in einem Satz beschreibst, deine eigene Stimme übers Mikrofon oder die Stimme einer echten Person aus einer Aufnahme, in 22 Sprachen samt Türkisch.
+- **[Gesang](docs/de/GESANG.md):** ein Lied, neu gesungen mit deiner eigenen Stimme, eine kurze gesprochene Aufnahme reicht; Melodie, Text und Begleitung bleiben.
 - **[3D-Modelle](#3d-vom-bild-zum-modell):** aus einem Bild ein GLB-Modell für Unity, Blender oder jede Engine; mit Texturen über TRELLIS.2, installiert aus dem Quelltext.
 - **[Alte Fotos](#alte-fotos-restaurieren):** Kratzer, Risse und Wasserflecken entfernen, einfärben, schärfen.
 - **[Audio und Ton-Forensik](docs/de/AUDIO.md):** Stimmen von Musik trennen, Sprache von Rauschen, ein wiederkehrendes Geräusch wie einen Alarm entfernen, auch in Aufnahmen von vielen Stunden; einen Fall mit Übersetzer-Spur untersuchen und als Prüfpaket weitergeben.
@@ -608,8 +620,8 @@ Generieren → Blocking wählen: Es stellt MiniMax H3 Referenz ein und führt du
 
 ### Ein Musikvideo aus dem Studio
 
-<p align="center"><a href="https://www.youtube.com/watch?v=lEfmMvQorj8"><img src="docs/images/hanging-eleven.webp" width="100%" alt="Sekunde 6 bis 12 des Musikvideos Hanging Eleven: Der Fahrer singt hinter der offenen Windschutzscheibe eines rostigen Autos in der Wüste, ein Lasterrad wirft Sand auf, ein Gitarrist spielt eine brennende Gitarre, festgeschnallt vorn an einem Laster"></a></p>
-<p align="center"><sub>Sekunde 6 bis 12 · <a href="https://www.youtube.com/watch?v=lEfmMvQorj8">die ganze Vorschau auf YouTube</a> (noch in Arbeit)</sub></p>
+<p align="center"><a href="https://www.youtube.com/watch?v=lEfmMvQorj8"><img src="docs/images/hanging-eleven.webp" width="100%" alt="Sekunde 15 bis 21 des Musikvideos Hanging Eleven: Ein rostiges Auto flieht vor einer Meute von Fahrzeugen durch die Wüste, hinter ihm explodiert etwas, der Fahrer lehnt sich aus dem Fenster und singt, sein Halstuch flattert, zwei Verfolger schreien auf einer Ladefläche neben einem brennenden Fass"></a></p>
+<p align="center"><sub>Sekunde 15 bis 21, Clips mit MiniMax H3 gerechnet · <a href="https://www.youtube.com/watch?v=lEfmMvQorj8">die ganze Vorschau auf YouTube</a> (noch in Arbeit)</sub></p>
 
 „Hanging Eleven“ ist ein Musikvideo von 59 Sekunden, das ich gerade im Studio baue, komplett auf meinem eigenen PC mit einer RTX 5060 Ti: 43 Einstellungen im Takt des Songs geschnitten, die Lippen des Sängers folgen dem Gesang, und jede Person und jedes Fahrzeug bleibt von Einstellung zu Einstellung gleich, weil jede ein eigenes Charakterblatt hat. Die Vorschau auf YouTube ist noch in Arbeit. Wie es entsteht, Schritt für Schritt: [Making-of: Musikvideo zu deinem Song](docs/de/MUSIKVIDEO.md).
 
@@ -661,14 +673,18 @@ Schritt für Schritt mit Screenshots: [docs/de/SPRECHENDES_FOTO.md](docs/de/SPRE
 
 ### Was gibt's Neues?
 
-Dezember 2026: NVAI-open 1.10.1 für Windows ([Release-Notizen](https://github.com/Mantux775/NVAI-open/releases/tag/v1.10.1)); die Mac-App bleibt bei 1.8.4.
+Dezember 2026: NVAI-open 1.11.0 für Windows ([Release-Notizen](https://github.com/Mantux775/NVAI-open/releases/tag/v1.11.0)); die Mac-App bleibt bei 1.8.4.
+
+- **Ein Lied mit deiner eigenen Stimme** (1.11.0): ein Lied wählen, dazu eine kurze gesprochene Aufnahme von dir; Melodie, Text und Begleitung bleiben. 30 Sekunden dauern rund zwei Minuten. [Schritt für Schritt](docs/de/GESANG.md)
+- **Bessere sprechende Gesichter** (1.11.0): Die Lippen folgen dem vorgegebenen Ton genauer, und „Gesicht mit Ton nachrechnen“ zeichnet den Mund neu, mit sauberen Zähnen. [Augen und Mund](docs/de/AUGENKORREKTUR.md)
+- **Bilder in der Form, die du brauchst** (1.11.0): „Erweitern“ füllt ein Hochkantfoto bis zum Format deines Films auf, „Aufbau nach Vorlage“ übernimmt eine Haltung, eine Skizze oder eine Tiefenkarte. [Studio](docs/de/STUDIO.md#ein-bild-erweitern)
+- **Deine Stimmen und Karten bleiben dir** (1.11.0): Aufgenommene Stimmen stehen in jedem Projekt unter „Meine Stimmen“, und eine gelöschte Charakterkarte lässt sich einen Tag lang zurückholen. [Charakterkarten](docs/de/CHARAKTERKARTEN.md)
+<details><summary><kbd>&nbsp;Weiterlesen&nbsp;▾&nbsp;</kbd></summary>
 
 - **Deine eigene Stimme als Erzähler** (1.10.1): „selbst aufnehmen“ zeigt dir einen Text zum Vorlesen, in 22 Sprachen. Danach klingt jeder Satz nach dir, mit deinem Akzent oder ohne. [Sprecherstimme](docs/de/STUDIO.md#sprecherstimme)
 - **Die nächste Szene im selben Raum** (1.10.1): ein Haken, und das Startbild geht vom letzten Bild aus weiter. Raum, Personen und Licht bleiben, nur wer neu ist, kommt dazu. [Tutorial mit Video](docs/de/tutorials/szenen.md)
 - **Der echte Druck zurück aufs Produkt** (1.10.1): Etikett und Logo sitzen in allen zehn Einstellungen unseres Testclips, nach unter 2 statt 13 Minuten. [So geht’s](docs/de/MODELLE.md#zerlaufenen-produktdruck-wiederherstellen-seit-130)
-- **Tutorials** (1.10.1): Das erste setzt eine neue Szene in einen fertigen Film, mit Video und vielen Bildern, vom Rechtsklick bis zum Export. Weitere folgen. [Hier anfangen](docs/de/tutorials/README.md)
-<details><summary><kbd>&nbsp;Weiterlesen&nbsp;▾&nbsp;</kbd></summary>
-
+- **Tutorials** (1.10.1): ein Rundgang durch alle Räume und eine neue Szene für einen fertigen Film, jeweils mit kurzem Video und vielen Bildern. Weitere folgen. [Hier anfangen](docs/de/tutorials/README.md)
 - **1080p-Clips viel schneller** (1.10.0): 5 s in 1920 × 1088 aus einem Startbild, LTX-2.5 in höchster Qualität, in 4 statt 5 bis 13 Minuten auf einer RTX 5060 Ti mit 16 GB; auch Karten mit 8 und 12 GB gewinnen. [Zeiten](docs/de/EINSTELLUNGEN.md#video)
 - **Der Entwurf wird der Clip** (1.10.0): „⇧ Final“ rechnet am Entwurf weiter, Bewegung, Lippen und Ton bleiben gleich, nur das Bild wird scharf. LTX-2.5 und MiniMax H3. [Studio](docs/de/STUDIO.md#projekteinstellungen)
 - **Charakterkarten mit Alter und Geschlecht** (1.10.0): alle Ansichten gleich groß auf dem Blatt, und „Variante …“ steckt dieselbe Person in andere Kleidung oder macht eine passende dazu. [Charakterkarten](docs/de/CHARAKTERKARTEN.md)
@@ -680,10 +696,6 @@ Dezember 2026: NVAI-open 1.10.1 für Windows ([Release-Notizen](https://github.c
 - **Neue Grafikkarte oder mehrere** (1.9.15): NVAI-open merkt den Wechsel, stellt sich auf Klick um und lässt dich die Karte wählen; Video über Vulkan (Arc, ältere Radeons) braucht ein Drittel weniger Zeit. [Karten](docs/de/KARTEN.md#andere-karte-oder-mehrere)
 - **Figuren aus LoRAs, ein Look** (1.9.15): eine trainierte Figur als Karte im Studio, Stil-LoRAs fürs ganze Projekt, Fassungen übereinander vergleichen per Zifferntaste. [Studio](docs/de/STUDIO.md#figuren)
 - **Schärfere MiniMax-Gesichter** (1.9.14): Prompts gehen automatisch im Format von MiniMax raus; Standbilder aus einem Video als Vorlagen; die Clip-Info zeigt, wie jeder Take entstand. [Messungen](docs/de/MINIMAX_QUALITAET.md)
-- **MiniMax H3 im Studio-Assistenten** (1.9.12): als Videomodell wählbar, sobald seine Lizenz bestätigt ist; RTX 30/40 mit bis zu 32 GB RAM bekommen eine INT4-Fassung für tela. [Studio](docs/de/STUDIO.md#der-assistent)
-- **MiniMax H3 bis doppelt so schnell** (1.9.11): mit tela auf NVIDIA RTX 30/40/50, 5,2 s in 1344 × 768 in 4,5 bis 5 statt 9 min; lange Läufe prüfen vorher, ob die Karte frei ist. [Modelle](docs/de/MODELLE.md#minimax-h3-seit-0518)
-- **Stimmen auf Radeons, leise Szenen hörbar** (1.9.10): Zwei ROCm-Fehler, an denen Stimmen aus Aufnahmen und der Bereich „Audio“ abbrachen, sind umgangen; sehr leiser Videoton wird auf −23 LUFS gehoben. [Karten](docs/de/KARTEN.md#was-noch-besser-werden-kann)
-- **LTX-2.5 auf älteren Karten** (1.9.9): Über die Vulkan-Engine folgt das Video dem Prompt viel genauer, in Bild und Ton; neuere stable-diffusion.cpp und audio.cpp, auch für Prozessoren ohne AVX-512. [Karten](docs/de/KARTEN.md#ergebnisse)
 
 Ältere: [alle Releases](https://github.com/Mantux775/NVAI-open/releases)
 
@@ -746,7 +758,7 @@ Ist eine Person klein im Bild (ab den Knien oder ganz), malen Videomodelle die A
 
 1. **Näher heran:** ab der Hüfte hat das Gesicht 250 px und mehr. NVAI misst in jedem neuen Bild den Augenabstand und warnt unter 40 px: So ein Gesicht zerfiel im Video, sobald sich der Kopf bewegte, ab etwa 70 px hielt es auch beim Singen; ein solches Standbild besser näher neu erzeugen als nachrechnen.
 2. **Augen erst im Finalformat beurteilen:** In 1920 × 1088 blieben die Pupillen im Test. „Entwurf zuerst“ zeigt schnell die Bewegung, „⇧ Final“ macht denselben Clip danach in 1080p; Gesichter werden erst dort scharf.
-3. **Gesicht nachrechnen:** „☺ Gesicht nachrechnen“ unter einem Ergebnis (Generieren) oder unter den Takes einer Szene (Studio) malt das Gesicht mit FLUX 3 aus dem Originalfoto neu und legt es in jedem Bild auf den laufenden Kopf, rund 75 s für 3 s Video. Für Clips ohne Sprechen: Mund und Lider bewegen sich danach nicht.
+3. **Gesicht nachrechnen:** „☺ Gesicht nachrechnen“ unter einem Ergebnis (Generieren) oder unter den Takes einer Szene (Studio) malt das Gesicht mit FLUX 3 aus dem Originalfoto neu und legt es in jedem Bild auf den laufenden Kopf, rund 75 s für 3 s Video. Für Clips ohne Sprechen: Mund und Lider bewegen sich danach nicht. Mit Sprechen zeichnet „☺ Gesicht mit Ton nachrechnen“ nur den Mund nach dem eigenen Ton des Clips neu, gegen breiige Zähne: rund 2,5 min für 5 s.
 
 ![Vorher und nachher: ein kleines Gesicht aus einem Video von LTX-2.5 in 1280 × 704, aus dem Foto nachgerechnet (erfundene Person, RTX 5060 Ti)](docs/images/face-recompute-de.jpg)
 
@@ -885,19 +897,4 @@ In jedem Reiter steht unter **Empfohlene Einstellungen**, was wir gemessen haben
 - **Soundeffekte:** den Klang beschreiben, nicht die Szene („heavy metal sword clash, single impact, bright metallic ring“); 3 bis 8 Sekunden reichen.
 - **Musik:** ein Satz mit Gattung, Instrumenten, Schlagwerk und Stimmung, dann „BPM: 100.“; Gesang gibt es nicht.
 - **Sprecherstimme:** Geschlecht, Alter, Tonlage, Tempo und Stimmung in einem Satz beschreiben. Dieselbe Beschreibung klingt mit jedem Seed anders, also die beste Probe wählen und sie als Aufnahme für alle weiteren Zeilen nehmen.
-- **Deine eigene Stimme:** „selbst aufnehmen“ und den vorgeschlagenen Text bis zum Ende vorlesen (rund zehn Sekunden), wenn möglich in der Sprache deiner Sätze. „Akzent oder Dialekt“ behält deine Sprechweise oder entfernt den Akzent.
-- **Stimme einer echten Person:** „aus einer Aufnahme“ und die Sprache wählen. Chatterbox sucht die besten 10 Sekunden selbst, rechnet drei Takes und legt den besten nach vorn; es traf einen echten Sprecher mit 0,90 bis 0,96, Qwen3-TTS mit 0,47 bis 0,95. Es spricht auch Türkisch und 18 weitere Sprachen. Für ein Video den Satz zuerst sprechen und LTX-2.5 als Ton geben: Sonst erfindet LTX eine neue Stimme.
-- **Sprechendes Foto:** ein Gesicht von vorn mit geschlossenem Mund; trainiert auf Englisch, bei anderen Sprachen die Lippen ansehen; „Schnell“ zum Ausprobieren.
-
-</details>
-
-<details><summary><b>Weiteres</b></summary>
-
-- **Eigene LoRA:** Der Assistent unter „LoRA erstellen/Bearbeiten“ führt hindurch; 24 Bilder der Figur in verschiedenen Haltungen und Umgebungen, jedes in voller Größe geprüft; 20 Epochen dauern auf einer RTX 5060 Ti rund 2 h 10 min, und mit der Vorgabe zeigten sich unsere Figuren bei Stärke 1. Farben wie Ohren und Nase im Prompt nennen. Keine Bilder aus FLUX 3, dessen Lizenz verbietet, damit andere Modelle zu trainieren. [So geht's](docs/de/LORAS.md#eigene-lora-trainieren)
-- **3D:** ein Objekt vor schlichtem Hintergrund, ohne Boden und Schatten; beides landet sonst im Mesh.
-- **Alte Fotos:** auf „Automatisch“ lassen, bekannte Farben in die Hinweise schreiben („his suit is dark brown“) und die zwei Varianten in voller Größe vergleichen.
-- **Gesicht in neuer Szene auf dem Mac:** das Foto unter „Referenzbilder“ legen, nicht als „Ausgangsbild“, sagen, wer es ist (Frau oder Mann, Alter, Haare), und die neue Szene beschreiben. Der Assistent fragt im Weg „Gesicht aus einem Foto“ danach.
-
-</details>
-
-Dieselbe Liste mit den M
+- **Deine eigene Stimme:** „selbst aufnehmen“ und den vorgeschlagenen Text bis zum Ende vorlesen (rund zehn Sekunden), wenn möglich in der Sprache deiner Sätze. Sie steht danach in jedem Projekt unter „Meine Stimmen“. „Akzent oder Dialekt“ behält deine Sprechweise oder entfe

@@ -43,6 +43,10 @@ mudroom review last                             # pick files or hunks, press x t
 Your project isn't touched until you apply, and `mudroom undo last` takes it
 back. Linux, Windows and other install options are under [Install](#install).
 
+Coming from [container-use](https://github.com/dagger/container-use), which is
+now archived? [Moving from container-use](docs/from-container-use.md) maps its
+commands to Mudroom and lists what Mudroom doesn't do.
+
 ## Install
 
 The Mac app and CLI run on Apple-silicon Macs with macOS 26 or later. On
@@ -304,8 +308,9 @@ puts a sandbox and a review step between the agent and your project.
   side-by-side diffs, a checkbox per file and per hunk. Your own edits since
   the start are flagged, never overwritten.
 - **Undo and snapshots.** Any apply can be undone in one step, even one
-  killed halfway. Snapshots taken every 5 minutes show what changed after
-  any point.
+  killed halfway. If you applied `.git` changes and have used git since,
+  undo changes nothing and tells you why. Snapshots taken every 5
+  minutes show what changed after any point.
 - **Any agent, your sign-in.** Five agents set up for you, or any command.
   Sign in with your Claude account, the ChatGPT and Google logins you
   already have, API keys, or local models.

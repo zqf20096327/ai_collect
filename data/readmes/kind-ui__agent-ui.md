@@ -257,7 +257,7 @@ const rendered = fromUIMessages(messages, { status, error });
 | [Transcript](https://kindui.dev/docs/agent-ui/components/transcript/) | Speaker-labelled, timed segments with search and playback seeking. |
 | [Selection](https://kindui.dev/docs/agent-ui/components/selection/) | A small toolbar of actions above text a person selects in a reply. |
 | [Action](https://kindui.dev/docs/agent-ui/components/action/) | An action run on selected text, shown as a step. |
-| [Data Table](https://kindui.dev/docs/agent-ui/components/data-table/) | Rows an agent returned, or items it compared, under headings that sort, with numbers, dates and links typed. |
+| [Data Table](https://kindui.dev/docs/agent-ui/experimental/data-table/) | Experimental. Rows an agent returned, or items it compared, under headings that sort, with numbers, dates and links typed. |
 
 ### Composer controls
 
@@ -281,6 +281,7 @@ const rendered = fromUIMessages(messages, { status, error });
 | [Day Separator](https://kindui.dev/docs/agent-ui/components/day-separator/) | A heading where a new day starts in a conversation, reading Today or Yesterday. |
 | [Connection Status](https://kindui.dev/docs/agent-ui/components/connection-status/) | A pill over the conversation while the connection drops, comes back or resumes a stream. |
 | [Share Dialog](https://kindui.dev/docs/agent-ui/components/share-dialog/) | Choose who can open a chat, then create, copy or stop sharing its link. |
+| [Toast](https://kindui.dev/docs/agent-ui/components/toaster/) | Brief messages in a corner that stack, swipe away and take an action like Undo. |
 | [Conversation Search](https://kindui.dev/docs/agent-ui/components/conversation-search/) | Find text in a conversation's messages, with marks beside the scrollbar. |
 
 ## Showcases

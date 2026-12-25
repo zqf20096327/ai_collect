@@ -13,17 +13,18 @@
 
 repo-map walks a repository, sends each eligible file to an [OpenRouter](https://openrouter.ai/) model, and writes the results as a tree to `<repository>_repo_map.md`. Analyses are cached in SQLite, so the next run only re-sends files that changed.
 
-Each file gets a description, the one thing a contributor is most likely to get wrong, a maintenance flag, an architectural role, its critical dependencies, and a refactoring suggestion or security note when one applies. An entry from [`examples/example.md`](examples/example.md), which is repo-map run on itself:
+Each file gets a description, the one thing a contributor is most likely to get wrong, a maintenance flag, an architectural role, its critical dependencies, and a refactoring suggestion or security note when one applies. An entry from [`examples/example.md`](examples/example.md), which is repo-map run on itself with Claude Opus 5.6:
 
 ```text
-├── config.py (Python)
-│   ├── Description: Defines the pydantic-settings `Settings` class (OpenRouter API key, model name, `api_semaphore_limit`) and a module-level `settings` singleton built by `load_settings()`. Also holds the fixed OpenRouter URL, referer and app-name constants, and `ConfigurationError`.
-│   ├── Developer Consideration: `settings = load_settings()` runs at import time, so any module importing `repo_map.config` fails with `ConfigurationError` on bad env values. Also, `.env` is resolved against the current working directory, and the endpoint constants are deliberately kept off `Settings`; do not move them there.
+├── cache_manager.py (Python)
+│   ├── Description: Opens and migrates the per-repository SQLite cache of LLM analyses (`.repo-map-cache.db`). Provides load_cache(), a read-only in-memory load_cache_snapshot(), relative_cache_key() for portable row keys, prune_cache() for orphaned rows, and CacheError with a remedy message.
+│   ├── Developer Consideration: Rows must be keyed with relative_cache_key(), and prune_cache() must receive every scanned file's key in that same form; any row whose path is not in `scanned_keys` is permanently deleted, so absolute paths or a partial set discard valid cached analyses.
 │   ├── Maintenance Flag: Stable
-│   ├── Architectural Role: Configuration
+│   ├── Architectural Role: Persistence
+│   ├── Refactoring Suggestions: In _apply_schema(), build the CREATE TABLE statement from the same column mapping that drives the ALTER TABLE migration; ten columns are now declared twice, so a column added to only one list leaves the migration path incomplete or the two definitions inconsistent.
 │   ├── Critical Dependencies:
-│   ├──   - pydantic_settings: BaseSettings and SettingsConfigDict load fields from environment variables and the `.env` file.
-│   └──   - pydantic: Field enforces the ge=1 bound on api_semaphore_limit; ValidationError is translated into ConfigurationError.
+│   ├──   - sqlite3: Stores the cache, copies it into memory via backup(), and runs schema migrations.
+│   └──   - repo_map.untrusted: require_regular_file() rejects cache paths that are not regular files before opening.
 ```
 
 ## Getting started
@@ -87,7 +88,7 @@ Each request carries the repository's file and directory names, short descriptio
 
 A file's source is sent only if it is a regular file (symlinks are never followed) in a supported text format, at most 64 KiB, valid UTF-8, free of NUL bytes, and free of a PEM private-key header, whether plain or base64-encoded as in a Kubernetes Secret or kubeconfig. Binary and media formats are never sent. The private-key check reads the content, so no ignore rule can bring such a file back.
 
-repo-map skips these paths by default, then applies the target's Git ignore rules: its root `.gitignore`, the `.gitignore` in every directory it walks, and `.git/info/exclude`. When the target sits inside a larger Git work tree, the `.gitignore` files from that work tree's top down to the target apply as well. Your global excludes file (`core.excludesFile`) is not read, so the result depends on the repository alone. An excluded directory is not traversed, so nothing inside it is read or sent.
+repo-map skips these paths by default, then applies the target's Git ignore rules: its root `.gitignore`, the `.gitignore` in every directory it walks, and `.git/info/exclude` (unless `.git` is a file, as in a linked worktree or a submodule). When the target sits inside a larger Git work tree, the `.gitignore` files from that work tree's top down to the target apply as well. Your global excludes file (`core.excludesFile`) is not read, so the result depends on the repository alone. Where the file system ignores letter case, as macOS and Windows do by default, so do these rules, as in Git. An excluded directory is not traversed, so nothing inside it is read or sent.
 
 | Group | Patterns |
 |:---|:---|
@@ -95,11 +96,11 @@ repo-map skips these paths by default, then applies the target's Git ignore rule
 | Caches and bytecode | `__pycache__/`, `*.pyc`, `*.pyo`, `*.pyd`, `.pytest_cache/`, `.mypy_cache/` |
 | Environments and dependencies | `.venv/`, `venv/`, `env/`, `node_modules/` |
 | Build output | `build/`, `dist/`, `*.egg-info/` |
-| Credential-bearing config | `*.env`, `*.envrc`, `*.tfvars`, `*.tfvars.json`, `*.tfstate`, `*.tfstate.*`, `*.ini`, `*.conf`, `*.cfg`, `*secrets.toml`, `credentials.toml` |
+| Credential-bearing config | `*.env`, `*.envrc`, `*.tfvars`, `*.tfvars.json`, `*.tfstate`, `*.tfstate.*`, `*.ini`, `*.conf`, `*.cfg`, `*secrets.toml`, `credentials.toml`, `*.secret.exs` |
 | Databases and logs | `*.db`, `*.sqlite3`, `*.log` |
 | Local noise and repo-map output | `.DS_Store`, `.repo-map-cache.db`, `.repo_map_structure.json`, `*_repo_map.md` |
 
-Matching follows gitignore's last-match-wins rule, so a negation in the target's root `.gitignore`, such as `!app.conf`, brings a default-excluded file back. Rules below the root can only exclude more: a negation in a nested `.gitignore` or in `.git/info/exclude` overrides only other nested rules, never the defaults or the root `.gitignore`. A rules line repo-map can't parse is skipped with a warning.
+The file patterns above match in any letter case, and the directory patterns as written. Matching follows gitignore's last-match-wins rule, so a negation in the target's root `.gitignore`, such as `!app.conf`, brings a default-excluded file back. Rules below the root can only exclude more: a negation in a nested `.gitignore` or in `.git/info/exclude` overrides only other nested rules, never the defaults or the root `.gitignore`. A rules line repo-map can't parse is skipped with a warning. So is a negation in a rules file that is a symbolic link, because Git doesn't read a linked `.gitignore`.
 
 ## Project structure
 

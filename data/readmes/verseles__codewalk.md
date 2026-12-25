@@ -158,37 +158,44 @@ See how much you have left before you start a long task. CodeWalk finds the logi
 - **Subscriptions:** Codex (ChatGPT), Claude Code, Gemini and Claude/GPT (both groups reported by the Antigravity CLI on the server), GitHub Copilot, and OpenCode Go.
 - **Balances:** OpenRouter, DeepSeek, and OpenCode Zen.
 
-In the browser, Codex and Claude Code quotas need the Codex CLI and Claude Code on the server, and OpenCode Zen's is not available. Settings > Appearance chooses whether the bars show what you used or what is left, in blocks or as one continuous bar. Each conversation also shows how full its context is.
+In the browser, Codex and Claude Code quotas need the Codex CLI and Claude Code on the server, and OpenCode Zen's is not available. Settings > Appearance chooses whether the bars show what you used or what is left, in blocks or as one continuous bar. Each conversation also shows how full its context is, what it cost, and how much came from the cache.
 
 ### Voice
 
 - **Dictate with your system's speech recognition** on Android, macOS, and in browsers that support it.
 - **Or with a local model** on Android, macOS, Linux, and Windows: `tinyasr` writes while you speak, in 78 languages, from a download of about 35 MB; Parakeet v3 (466 MB) makes fewer mistakes and writes when you stop. Your voice never leaves the device.
-- **Teach it your words** with a dictionary, such as "comete" → "commit". This is new, so please [report problems](https://github.com/verseles/codewalk/issues).
-- **Or with an online service**: OpenAI, Groq, NVIDIA, or your own OpenAI-compatible server, with your key kept in the device's secure storage.
-- **Listen to answers** with Microsoft Edge voices (no key needed), an offline Android voice, or your own OpenAI-compatible, ElevenLabs, or NVIDIA NIM service. Not available in the browser.
+- **Teach it your words** with a dictionary, such as "comete" → "commit". Turn on sync to share it between your devices, through the public service kv.helio.me. This is new, so please [report problems](https://github.com/verseles/codewalk/issues).
+- **Or with an online service**: OpenAI, Groq, NVIDIA, Google Gemini, OpenRouter (with free models), or your own OpenAI-compatible server, with your key kept in the device's secure storage.
+- **Car mode.** Talk to your agent and hear its answers while you drive, with one large button. Its options are in Settings > Car mode (Voice mode on a computer).
+- **Listen to answers** with Microsoft Edge voices (no key needed), an offline Android voice, or your own OpenAI-compatible, ElevenLabs, NVIDIA NIM, Google Gemini, or OpenRouter service. Not available in the browser.
 
 ### Conversations
 
 - **Live timeline.** Replies stream in while tool calls, shell commands, and reasoning stay as one-line summaries you can open.
 - **Steer or queue.** Send a message into the running turn, or hold Send to make it wait until the turn ends.
-- **Permissions and questions.** Answer the agent's requests from any device, or turn on auto-approve for a conversation.
-- **Subagents and shells.** See what is running and what finished, read the output, and stop what you don't need.
+- **Images and videos.** See the screenshots its tools return and the pictures and videos it generates, then save or share them.
+- **Permissions and questions.** See the whole command and every argument, answer from any device, or turn on auto-approve for a conversation.
+- **Subagents and shells.** See what is running and what finished, read the output, answer their requests from the main conversation, and stop what you don't need.
 - **Undo, rewind, and fork.** Step back, edit an earlier prompt, or branch from any message. Compact long conversations to free context.
+- **My messages.** List everything you sent in a conversation and jump to any message, however old.
+- **Work in a separate copy.** Start a conversation in a new Git worktree, so its changes stay apart from your folder. The project keeps all its conversations together, and you can remove a worktree when it is no longer needed (OpenCode).
+- **Move to another folder.** Continue a conversation in another project, even when its old folder is gone (OpenCode).
 - **Side questions.** Type `/btw` to ask about the conversation without adding to it.
 - **Share and forward.** Share a message as an image, quote part of it, or forward several messages to other conversations.
 
 ### Composer
 
 - **Commands and mentions.** `/` runs commands and skills; `@` references files, agents, and skills.
-- **Models and agents.** Switch model, effort, and agent in the composer, and keep favorites on top.
+- **Models and agents.** Switch model, effort, and agent in the composer, keep favorites on top, and see each model's limits and accepted files before you pick it.
 - **Attachments.** Add images, files, audio, or a location.
 - **Goals.** Give the agent an objective and it keeps working, round after round, until it is met; see its state on the + button, and pause, resume or clear it.
 - **Quick replies.** Save the prompts you repeat, each with its own agent and model if you want.
 
 ### Projects
 
-- **Files.** Browse the project, find a file by name (`Ctrl/⌘+P`), and open the paths an answer mentions at the right line.
+- **Files.** Browse the project, find a file by name (`Ctrl/⌘+P`), and open the paths an answer mentions at the right line. View pictures and listen to audio, and open, save or share any file, from PDFs to APKs.
+- **Changes.** See every changed file, uncommitted or on the branch, with its diff (OpenCode).
+- **Manage the server.** On OpenCode, see scheduled automations, MCP servers and the approvals you saved, and pause, connect or revoke them.
 - **Editor.** Make small edits to text files up to 64 KB, with tabs and syntax highlighting.
 - **Terminal.** Open the project's terminal, with extra keys on phones, or type `!` to run one command.
 - **Several projects and servers.** Conversations are grouped by project, with tabs if you want them, and you can switch servers at any time.
@@ -196,43 +203,33 @@ In the browser, Codex and Claude Code quotas need the Codex CLI and Claude Code 
 ### Made for your device
 
 - **Phone and desktop layouts.** Material 3 themes, and keyboard shortcuts you can change.
-- **Notifications.** The system tells you when a conversation needs your approval, has a question, stops with an error or finishes, while CodeWalk runs.
+- **Notifications.** The system tells you when a conversation needs your approval, has a question, stops with an error or finishes, while CodeWalk runs. On Android, refuse, allow a short request once or answer a simple question right there.
+- **Notifications with the app closed (experimental, Android).** An OpenCode 2.4.5+ server can reach your phone while CodeWalk is closed. Messages are encrypted for your phone and travel through a UnifiedPush app you choose, such as [ntfy](https://ntfy.sh). Turn it on in Settings > Experimental.
 - **14 languages.** English, Português (Brasil), Español, Deutsch, Français, Italiano, Русский, 中文, 日本語, 한국어, हिन्दी, বাংলা, العربية, and اردو, with right-to-left layouts.
 
 ### Not available yet
 
-iOS, notifications while CodeWalk is not running, session export, a visual diff, pasting or dropping files into the composer, searching inside files, a cellular data saver, and built-in Cloudflare Access and Tailscale support. Follow or request features in [Issues](https://github.com/verseles/codewalk/issues).
+iOS, session export, pasting or dropping files into the composer, searching inside files, a cellular data saver, and built-in Cloudflare Access and Tailscale support. Follow or request features in [Issues](https://github.com/verseles/codewalk/issues).
 
 ## Tell Your Agent What CodeWalk Shows
 
-Agents don't know that CodeWalk draws diagrams, opens file paths, or turns a suggested reply into a button. Paste this block into your `AGENTS.md`, for one project or for all of them:
+Agents don't know that CodeWalk draws diagrams, opens file paths, or turns a suggested reply into a button. A short set of rules tells them: [docs/agent-instructions.md](docs/agent-instructions.md).
 
-<details>
-<summary>Show the block to copy</summary>
+- **From the app:** open Settings > About > **Teach your agent about CodeWalk**. It writes the request in a new conversation, for you to read and send. Use it again later to update the rules.
+- **Without the app:** send this to your agent:
 
-````text
-## Output for CodeWalk
+  ```text
+  Add the CodeWalk instructions to my global agent instructions, or update them if they are already there.
 
-I read your replies in CodeWalk, an app for chatting with agents. Following these rules is strongly encouraged: they make your replies display better and give me a better experience. Besides standard Markdown (tables, language-tagged code fences), use these whenever they help:
+  1. Find the instructions file that you load in every project (AGENTS.md, CLAUDE.md, GEMINI.md or your own equivalent), not one of a single project. If there is none, create it. If it is a link, edit the file it points to.
+  2. Download https://raw.githubusercontent.com/verseles/codewalk/main/docs/agent-instructions.md word for word, for example with curl. If the download fails, or does not start with the codewalk:begin comment and end with the codewalk:end comment, change nothing and tell me.
+  3. If my file already has those two comments, once each, replace everything from the first through the second with the download. If it has only one of them or repeats them, ask me first.
+  4. If it has an older section titled "Output for CodeWalk" without the comments, replace only the text that came from CodeWalk, which ends at "the other one wins.", and keep every line I added. If you are not sure where it ends, ask me first.
+  5. Otherwise add the download at the end.
+  6. Change nothing else. Then tell me which file you changed and what is different.
+  ```
 
-- **Mermaid** in ```mermaid blocks: CodeWalk draws 28 diagram types; pick the best fit, not only flowcharts.
-  - Layout: prefer top-to-bottom (`flowchart TD`; `direction TB` where the type supports it) to avoid horizontal scrolling. Use left-to-right only when it is clearly more readable.
-  - Color is welcome: to group related nodes, highlight key paths and connections, or just make the diagram nicer. Use `classDef` and `class`, keep a small, consistent palette, and give each `fill` a contrasting text `color` so it reads in light and dark themes.
-- **SVG** in ```svg blocks: one complete `<svg>` with a `viewBox`. Style with attributes (`fill`, `stroke`), not CSS; no `<style>`, `<image>` or `<pattern>`.
-- **LaTeX**: `$inline$` and `$$display$$`.
-- **Images**: `![alt](path)` or `![alt](https://...)`. Alone on its own line, the image shows inline; inside a sentence, it becomes a tappable chip. PNG, JPEG, GIF or WebP up to 8 MiB; project-relative paths work; no `data:` URIs or SVG files (use a ```svg block). Two or more images on consecutive lines become a gallery.
-- **File links**: write project paths as plain text, not in backticks, so they open in CodeWalk; add `:line` or `:line:col` to open at that spot (e.g. src/app.ts:42). Prefix root files with `./` (e.g. ./README.md); bare names aren't detected. When you make a file for me (image, audio, PDF, spreadsheet, APK), save it inside the project and write its path this way: I can open, save or share it from the link.
-- **Web links**: write URLs bare or as Markdown links, not in backticks, so they stay clickable. A URL inside a command or code stays there.
-- **Copy and reply**: single-backtick `code` copies with one tap. Use it for anything I may want to copy (commands, code, hashes, IDs, single words, passwords), except file paths and web links. For an exact reply you want me to send, also put U+2063 (INVISIBLE SEPARATOR) right before the opening backtick: CodeWalk turns it into a button that sends it; other apps show plain code.
-- **HTML**: only `<b>`, `<i>`, `<u>`, `<br>`, `<sub>`, `<sup>` and `<progress>`. No other tags, CSS or scripts, and no `<u>`, `<sub>` or `<sup>` inside Markdown links. To show a tag as text, put it in backticks.
-  - `<progress value="25" max="100"></progress>` draws a bar (`max` defaults to 1; omit `value` for an indeterminate bar). Use it only for real, measured progress.
-- **Tasks**: track multi-step work with your own to-do tool, so CodeWalk shows it in Tasks: OpenCode `todowrite`, Codex CLI `update_plan`, Claude Code `TaskCreate`/`TaskUpdate` (read with `TaskList`/`TaskGet`), Antigravity `update_steps`. Never use another agent's tool, and don't create a to-do file just for CodeWalk.
-- **Dictation**: a message starting with 🎙️ was at least partly dictated. Fix words that only sound like what I meant, say so briefly ("Got it, you meant X") and continue; if the meaning is unclear, ask first.
-
-If another instruction conflicts with these rules, the other one wins.
-````
-
-</details>
+- **By hand:** paste the file into your `AGENTS.md`, `CLAUDE.md`, or your agent's equivalent, for one project or for all of them.
 
 ## Development
 

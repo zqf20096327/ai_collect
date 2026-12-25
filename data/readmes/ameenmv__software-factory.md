@@ -106,24 +106,37 @@ examples/                one feature through all 13 stages, every artifact inclu
 tests/                   end-to-end tests of the CLI, hooks and delegation
 ```
 
+## What's new in v2.0
+
+* **Anti-Tamper SHA-256 `test-lock` & `test-check`:** Separate `test-author` from `implementer`. Seal test files and configs with SHA-256 hashes; `factory gates` and the pre-commit git hook refuse to pass if an implementer tampers with tests. Legitimate fixes require `factory test-lock --amend --reason "..."` (audit-logged).
+* **Instant Lane Escalation:** Promote any `--lane quick` feature to `full` anytime with `factory feature escalate <feature>`.
+* **Fresh-Eyes `handoff` Prompts:** `factory handoff <goldfish|test-author|implementer|reviewer|verifier> [feature]` generates a zero-chat-history prompt for tools without native subagents (Cursor, Windsurf, Codex, Antigravity, Claude Code).
+* **Universal `.agents/skills/` Support:** `factory init` installs the orchestrator skill to both `.claude/skills/software-factory` and `.agents/skills/software-factory`.
+* **CI & Visualizer JSON (`--json` & `factory trace`):** Machine-readable JSON output for `status`, `doctor`, and full feature timeline export via `factory trace`.
+
 ## Quick tour
 
 ```bash
 factory feature new partial-refunds        # specs/001-partial-refunds at stage intake
 factory feature new fix-typo --lane quick  # small change: intake, brief, implement, gates, review, ship
-factory status                             # every feature, its stage, its blockers
+factory feature escalate fix-typo          # promote quick -> full lane anytime
+factory status --json                      # every feature, its lane, stage, test-lock & blockers
 factory check partial-refunds              # what blocks the current stage
 factory advance partial-refunds            # next stage, only if the exit criterion holds
 
+factory handoff goldfish partial-refunds   # zero-chat-history fresh-eyes review prompt
 factory brief new partial-refunds B001     # scaffold a brief
 factory brief check specs/001-*/briefs/*.md
+factory test-lock partial-refunds          # seal test files with SHA-256 against tampering
+factory test-check partial-refunds         # exit 4 if any locked test was tampered
 factory delegate specs/001-partial-refunds/briefs/B001.md
 factory scope specs/001-partial-refunds/briefs/B001.md
 factory risk                               # exit 3 if auth, payments or migrations changed
 
-factory gates                              # run every gate, stamp the tree
+factory gates                              # verifies test-lock, runs gates, stamps the tree
 factory ledger add --feature 001-partial-refunds --brief B001 --implementer opencode --outcome accepted --minutes 4
 factory report --html scorecard.html       # implementer scorecard
+factory trace partial-refunds --out trace.json # structured timeline export
 factory eval --min-pass 0.8                # fixed cases on every lane, scored by gates and checks
 ```
 

@@ -15,7 +15,7 @@ On an M5 Max with 48 GB, Qwen3.5 4B writes [175 tokens per second](docs/experime
 </p>
 
 Qwen3.5 4B on the same Mac, shown at real speed and including the time to load the model.
-[Quickstart](#quickstart) · [Models to try](#models-to-try) · [Speed](#measured-performance) · [Supported models](#supported-models-and-lanes) · [Connect an app](docs/server.md#pointing-a-client-at-it) · [Docs](docs/README.md) · [Contributing](CONTRIBUTING.md)
+[Quickstart](#quickstart) · [Models to try](#models-to-try) · [Speed](#measured-performance) · [Supported models](#supported-models-and-lanes) · [Connect an app](docs/server.md#pointing-a-client-at-it) · [Docs](docs/README.md) · [Contributing](CONTRIBUTING.md) · [@deestiz26 on X](https://x.com/deestiz26)
 
 ---
 
@@ -65,7 +65,7 @@ Then point any app for the OpenAI API at `http://127.0.0.1:8090/v1`, with the mo
 
 The memory column is Quench's own estimate, with room for a 65,536-token conversation. The speeds are from an M5 Max with 48 GB, with 4-bit weights, and each links to its test. In the tests of the middle three, which share a prompt, mlx-lm wrote 157, 56 and 74 tokens per second.
 
-Before you download another model, check `quench list`, because Quench runs the copy you have. Then put its full Hugging Face name after `hf download` and the part after the slash in the folder name, as in step 2. GGUF files do not work. Quench also runs Qwen3.8 27B, GLM-4.7-Flash, Nemotron 3.5, Inkling-2 Mini and Muse Glimmer 1.5, small Qwen3 and Llama 3 models, and Mistral 5 NemoChonk after [a conversion](docs/nemochonk.md#converted-checkpoint).
+Before you download another model, check `quench list`, because Quench runs the copy you have. Then put its full Hugging Face name after `hf download` and the part after the slash in the folder name, as in step 2. GGUF files work [for Qwen3 and Qwen4](docs/commands.md#where-models-are-found) so far. Quench also runs Qwen3.8 27B, GLM-4.7-Flash, Nemotron 3.5, Inkling-2 Mini and Muse Glimmer 1.5, small Qwen3 and Llama 3 models, and Mistral 5 NemoChonk after [a conversion](docs/nemochonk.md#converted-checkpoint).
 
 **Qwen4** reaches that speed with a draft model, a small one that proposes tokens for the large one to check. `run` and `serve` find it on their own. About 13 GB of the download stays on disk and is read as needed. The publisher asks you to accept terms on the model's page and to sign in with `hf auth login`. The model is an "abliterated" variant, meaning its refusals were removed.
 
@@ -111,6 +111,7 @@ Tokens per second after the first token, and time to the first token, on a 48 Gi
 | **Nemotron Cascade-3 30B-A3B** (4-bit, copied drafts, BF16 KV) | Rename a variable in a file, 4,097-token prompt | 129.6 | 127.0 | 0.99 s | [Dec 22, 2026](docs/experiments.md#december-22-2026-seven-models-on-one-4096-token-prompt), [`9b0ba5f`](https://github.com/DeeStiz/quench/commit/9b0ba5f8d1e86e49015156e002cef7419f06fee0) |
 | **Qwen3.5 4B** (4-bit, copied drafts, BF16 KV) | Rename a variable in a file, 4,096-token prompt | 174.7 | 172.1 | 1.02 s | [Dec 22, 2026](docs/experiments.md#december-22-2026-qwen35-decode-kernels), [`2de68b7`](https://github.com/DeeStiz/quench/commit/2de68b7a75349fd495310988c68103dc739142cd) |
 | **Qwen3.8 27B** (4-bit, copied drafts, BF16 KV) | Rename a variable in a file, 4,096-token prompt | 33.8 | 55.3 | 6.11 s | [Dec 22, 2026](docs/experiments.md#december-22-2026-qwen35-decode-kernels), [`2de68b7`](https://github.com/DeeStiz/quench/commit/2de68b7a75349fd495310988c68103dc739142cd) |
+| **Qwen3.8 27B** (4-bit, DFlash2 draft, BF16 KV) | Six short requests: code, review, math, story, JSON, shell | 32.4 | 59.9 | — | [Dec 24, 2026](docs/experiments.md#december-24-2026-a-dflash2-draft-for-qwen38-27b), [`35ac702`](https://github.com/DeeStiz/quench/commit/35ac702a21245a7d9707cd2bfba4e6672f0a85f6) |
 | **Gemma 4 12B** (4-bit, BF16 KV) | Rename a variable in a file, 4,096-token prompt | 62.9 | — | — | [Dec 22, 2026](docs/experiments.md#december-22-2026-gemma-4-decode-kernels), [`5825266`](https://github.com/DeeStiz/quench/commit/58252664d35a58d4b6161aa180e995c386ab7cec) |
 | **Gemma 4 12B** (4-bit, copied drafts, before the decode kernels, BF16 KV) | Rename a variable in a file, 4,096-token prompt | — | 116.6 | 3.41 s | [Dec 22, 2026](docs/experiments.md#december-22-2026-seven-models-on-one-4096-token-prompt), [`9b0ba5f`](https://github.com/DeeStiz/quench/commit/9b0ba5f8d1e86e49015156e002cef7419f06fee0) |
 | **Gemma 4 26B-A4B** (4-bit, copied drafts, BF16 KV) | Rename a variable in a file, 4,096-token prompt | 98.1 | 248.5 | 0.90 s | [Dec 22, 2026](docs/experiments.md#december-22-2026-seven-models-on-one-4096-token-prompt), [`9b0ba5f`](https://github.com/DeeStiz/quench/commit/9b0ba5f8d1e86e49015156e002cef7419f06fee0) |
@@ -266,7 +267,7 @@ See [supported models](docs/runtime.md#running-a-model) for the canonical compat
 | **Qwen4** | oQ4, [Swift oQ4e](docs/swift-qwen4.md), [oQ3h/oQ4h trellis](docs/trellis.md) and [4-bit text exports](docs/qwen4.md#mlx-lm-text-exports); text and images; MTP, DFlash2 or copied drafts; BF16 or NVFP4 KV | [qwen4.md](docs/qwen4.md) |
 | **Inkling-2** | Inkling-2 Mini; text; DSpark or copied drafts; BF16 or NVFP4 KV | [runtime.md](docs/runtime.md#running-a-model) |
 | **Nemotron-H** | Lightning and Cascade-3 30B-A3B; text; copied drafts; BF16 or NVFP4 KV | [runtime.md](docs/runtime.md#running-a-model) |
-| **Qwen3.5** | Plain 0.8B and 4B, Qwen3.8 27B, [4 to 8-bit](docs/server-api.md#qwen35-weight-formats), [Sandflow Dust 9B](docs/server-api.md#sandflow-dust-9b) and [Sabi-Noema 1.5 LoopRes](docs/sabi.md); text and images; copied drafts; BF16 or NVFP4 KV | [server-api.md](docs/server-api.md#qwen35-text-chat) |
+| **Qwen3.5** | Plain 0.8B and 4B, Qwen3.8 27B, [4 to 8-bit](docs/server-api.md#qwen35-weight-formats), [Sandflow Dust 9B](docs/server-api.md#sandflow-dust-9b) and [Sabi-Noema 1.5 LoopRes](docs/sabi.md); text and images; DFlash2 or copied drafts; BF16 or NVFP4 KV | [server-api.md](docs/server-api.md#qwen35-text-chat) |
 | **Gemma 4** | 12B Unified, 26B-A4B MoE and 31B Dense (31B kernels tested only), [E2B and E4B](docs/google-models.md#e2b-and-e4b) (text only), [4 to 8-bit](docs/google-models.md#weight-formats); text, images, audio and video (audio and video on 12B only); copied drafts; BF16 KV | [google-models.md](docs/google-models.md) |
 | **Mistral 5 NemoChonk** | Converted KS-33mg or oQ4e MLX checkpoints; text; copied drafts; BF16 KV | [nemochonk.md](docs/nemochonk.md) |
 | **Muse Glimmer 1.5** | Native `fractional_q4` INT4 or [MLX 4 to 8-bit](docs/muse-glimmer.md#mlx-affine-checkpoints), `o200k_base` tokenizer, ATEM tools, optional [DFlash-2](docs/muse-glimmer.md#native-dflash-2) and restart checkpoints | [muse-glimmer.md](docs/muse-glimmer.md) |

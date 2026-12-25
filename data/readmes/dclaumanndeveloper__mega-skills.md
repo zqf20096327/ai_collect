@@ -194,14 +194,14 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | Segurança | 51 |
 | Arquitetura | 40 |
 | Dados | 51 |
-| Desenvolvimento | 114 |
+| Desenvolvimento | 116 |
 | Entrega e CI/CD | 14 |
 | Operação e desempenho | 31 |
 | IA e agentes | 31 |
 | Educação e treinamento | 14 |
 | Produção de conteúdo e mídia | 144 |
 | Produto e gestão de engenharia | 12 |
-| **Total do repositório** | **502** |
+| **Total do repositório** | **504** |
 
 ### Segurança
 
@@ -427,11 +427,13 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | [`differential-testing-and-migration-validation`](skills/differential-testing-and-migration-validation/SKILL.md) | Compara implementações e valida refatorações, trocas de bibliotecas e migrações entre serviços ou stacks. |
 | [`flaky-test-diagnosis-and-remediation`](skills/flaky-test-diagnosis-and-remediation/SKILL.md) | Diagnostica e corrige testes intermitentes unitários, de integração e de ponta a ponta no navegador. |
 | [`systematic-bug-diagnosis`](skills/systematic-bug-diagnosis/SKILL.md) | Investiga causas de bugs de aplicação e valida correções com testes de regressão. |
+| [`parallel-processing-and-worker-pools`](skills/parallel-processing-and-worker-pools/SKILL.md) | Paraleliza tarefas intensivas em CPU com pools limitados de workers e compara desempenho e resultados com a execução sequencial. |
 | [`concurrency-and-race-condition-diagnosis`](skills/concurrency-and-race-condition-diagnosis/SKILL.md) | Diagnostica e previne condições de corrida, deadlocks e atualizações perdidas com testes de concorrência. |
 | [`smart-contract-development-and-security`](skills/smart-contract-development-and-security/SKILL.md) | Escreve, revisa e testa smart contracts: controle de acesso, reentrância, upgrade e implantação segura. |
 | [`webassembly-development-and-integration`](skills/webassembly-development-and-integration/SKILL.md) | Compila e integra módulos WebAssembly: toolchain, fronteira com JS, desempenho, tamanho e segurança. |
 | [`shell-scripting-and-automation`](skills/shell-scripting-and-automation/SKILL.md) | Escreve e reforça scripts de shell: aspas, erros, portabilidade, idempotência e testes. |
 | [`technical-debt-assessment-and-prioritization`](skills/technical-debt-assessment-and-prioritization/SKILL.md) | Identifica, mede e prioriza dívida técnica e define um plano de pagamento justificado. |
+| [`custom-linter-and-static-analysis`](skills/custom-linter-and-static-analysis/SKILL.md) | Cria regras de análise estática com AST, diagnósticos de arquitetura, correções automáticas e testes de regressão. |
 | [`code-refactoring-and-safe-restructuring`](skills/code-refactoring-and-safe-restructuring/SKILL.md) | Reestrutura código sem mudar o comportamento: passos pequenos, testes de caracterização, codemods e separação da mudança de funcionalidade. |
 | [`dotnet-csharp-development`](skills/dotnet-csharp-development/SKILL.md) | Constrói e corrige aplicações .NET e C#: nulidade, async, injeção de dependência, EF Core, analisadores e testes. |
 | [`typescript-strict-typing`](skills/typescript-strict-typing/SKILL.md) | Adota TypeScript estrito: opções do tsconfig, remoção de any, estreitamento de tipos e validação nas fronteiras. |
@@ -718,6 +720,4 @@ Para definir o estilo de escrita, use [brand-voice-and-editorial-style](skills/b
 | [`volumetric-fire-smoke-and-atmospherics`](skills/volumetric-fire-smoke-and-atmospherics/SKILL.md) | Simula fogo, fumaça e atmosferas em 3D e valida iluminação volumétrica e caches OpenVDB. |
 | [`rigid-body-and-fracture-simulation`](skills/rigid-body-and-fracture-simulation/SKILL.md) | Simula colisões, empilhamento, articulações e fragmentação de corpos rígidos em cenas 3D. |
 | [`crowd-and-traffic-simulation`](skills/crowd-and-traffic-simulation/SKILL.md) | Simula multidões e tráfego urbano em 3D com rotas, grupos, semáforos e verificação de conflitos. |
-| [`pbr-material-and-texture-authoring`](skills/pbr-material-and-texture-authoring/SKILL.md) | Cria materiais PBR e texturas sem emendas, corrige UVs e organiza mapas em bibliotecas reutilizáveis. |
-| [`3d-scene-assembly-and-interoperability`](skills/3d-scene-assembly-and-interoperability/SKILL.md) | Monta cenas 3D, organiza camadas OpenUSD e verifica dependências e perdas na transferência entre ferramentas. |
-| [`cinematic-lighting-and-light-dire
+| [`pbr-mat

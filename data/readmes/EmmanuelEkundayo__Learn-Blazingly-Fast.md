@@ -49,13 +49,11 @@
 ## 🌟 Key Features
 
 - 🧠 **550+ Visual Concepts**: Covering Data Structures & Algorithms, Machine Learning, AI Systems, Frontend Internals, Backend Architecture, System Design, and Business Logic.
-- 🕹️ **14 Specialized Visualization Engines**:
-  - **Architecture Diagrams**: Multi-tier system topologies, module bundler graphs, critical rendering paths.
-  - **State Machines**: Circuit breakers, React lifecycles, Service Workers, event loops, TDD cycles.
-  - **Tree & Graph Canvases**: AVL rebalancing, BST operations, BFS/DFS, LCA, centroid decomposition.
-  - **Machine Learning Visualizers**: Loss landscapes, gradient descent step-downs, cluster plots, vector embeddings.
-  - **Dynamic Matrix Grids**: 2D dynamic programming tables, convolution kernels, attention heatmaps.
-  - **Timeline Steps**: Blue-green rollouts, database cache flows, neural net backpropagation.
+- 🕹️ **A Picture for Every Concept**:
+  - **Real Algorithm Runs**: Sorting, trees, graphs, dynamic programming, optimizers, clustering and neural nets, computed step by step.
+  - **Systems in Motion**: Requests travelling between services, queues filling up, caches, deployments, consensus votes.
+  - **Code & Memory**: Code running line by line with its variables and console output, linked nodes, event logs.
+  - **Ideas Made Visible**: Commit graphs, browser windows, side-by-side comparisons, timelines, token budgets.
 - ⏯️ **Interactive Step-by-Step Playback**: Scrub backward/forward through algorithmic executions, change speeds (0.5× to 3×), and inspect intermediate state annotations.
 - 💻 **In-Browser Code Exercises**: Write and test Python (via WebAssembly Pyodide) and JavaScript directly in Monaco Editor without local environment setup.
 - 🗺️ **Guided Career Roadmaps**: Curated learning paths for Frontend Engineers, Backend Architects, ML Practitioners, and DevOps Specialists.
@@ -125,7 +123,7 @@ npm run build
 Learn-Blazingly-Fast/
 ├── src/
 │   ├── components/
-│   │   ├── visualizations/   # 14 custom visual simulation engines
+│   │   ├── visualizations/   # Player for the pictures drawn in utils/scenes
 │   │   ├── exercises/        # Interactive coding challenges
 │   │   └── ui/               # Reusable UI components & layouts
 │   ├── data/
@@ -151,7 +149,7 @@ Full docs live in the **[`docs/`](docs/)** folder:
 | [🛠️ Development](docs/DEVELOPMENT.md) | Local setup, environment variables, npm scripts, troubleshooting |
 | [🏗️ Architecture](docs/ARCHITECTURE.md) | System design: frontend, data layer, visualization/exercise engines, backend |
 | [📝 Concept Schema](docs/CONCEPT_SCHEMA.md) | JSON contracts for concepts, cheatsheets, roadmaps & projects |
-| [🔌 API Reference](docs/API.md) | REST endpoints: reviews, leaderboard, AI hints, OG images |
+| [🔌 API Reference](docs/API.md) | REST endpoints: reviews, leaderboard, OG images |
 | [🚀 Deployment](docs/DEPLOYMENT.md) | Vercel setup, env vars, serverless functions, Redis persistence |
 | [🧪 Testing](docs/TESTING.md) | Vitest, Playwright, data validators & pre-PR checklist |
 | [📊 Analytics](docs/ANALYTICS_GUIDE.md) | PostHog + GoatCounter setup and event tracking |
@@ -166,10 +164,27 @@ We welcome contributions of all kinds! Whether you want to add new concept visua
 
 ### Good First Issues
 Check out beginner-friendly issues tagged with **[`good first issue`](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/labels/good%20first%20issue)**:
-- [#1: Add interactive visual simulation for Dijkstra's Algorithm](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/1)
-- [#2: Create syntax and concurrency cheat sheet for Go and Rust](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/2)
+
+**Content, little or no React**
+
+- [#14: Add a PHP cheat sheet](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/14)
+- [#15: Add a Kotlin cheat sheet](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/15)
+- [#16: Add a Swift cheat sheet](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/16)
+- [#17: Link graph concepts to what learners should know first](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/17)
+- [#23: Add a "Monte Carlo pi" math trick](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/23)
+
+**Code**
+
+- [#18: Turn five fill-in-the-blank exercises into "spot the bug"](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/18)
+- [#19: Let learners download their notes as Markdown](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/19)
+- [#22: Convert three small utilities to TypeScript](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/22)
 - [#3: Optimize mobile touch responsiveness on Canvas visualizations](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/3)
 - [#4: Add interactive visualization for A* Search pathfinding on 2D grid](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/4)
+
+**Project setup**
+
+- [#20: Run tests, lint and type checks on every pull request](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/20)
+- [#21: Add issue templates and a pull request template](https://github.com/EmmanuelEkundayo/Learn-Blazingly-Fast/issues/21)
 
 Please read our **[CONTRIBUTING.md](CONTRIBUTING.md)** guide for instructions on local setup, schema specifications, and pull request guidelines — and see the **[docs/](docs/)** folder for deep-dive guides on [architecture](docs/ARCHITECTURE.md), [content schema](docs/CONCEPT_SCHEMA.md), and [testing](docs/TESTING.md).
 

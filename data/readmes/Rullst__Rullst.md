@@ -77,7 +77,7 @@ With Rust installed ([rustup.rs](https://rustup.rs/)):
 
 <!-- first-hour: quickstart -->
 ```bash
-cargo install cargo-rullst --version =13.1.0-rc.2 --locked
+cargo install cargo-rullst --locked
 cargo rullst new my_app    # choose the Blank, API or SaaS starter
 cd my_app
 cargo rullst dev           # rebuilds and restarts every time you save
@@ -86,8 +86,7 @@ cargo rullst dev           # rebuilds and restarts every time you save
 That's it: a running application, generated as readable Rust you can change —
 no hidden runtime magic. The first build compiles the framework's dependencies
 and can take a few minutes; later rebuilds are much faster
-([build times](https://rullst.github.io/Rullst/book/build-times.html)). The
-version is named because 13.1 is still a release candidate ([why](#versions)).
+([build times](https://rullst.github.io/Rullst/book/build-times.html)).
 Want a bigger starting point? Copy an application from
 [`examples/`](https://github.com/Rullst/Rullst/tree/main/examples): a complete
 LMS or the blog showcase
@@ -274,7 +273,7 @@ documents, in short:
 | Mail services | Resend, AWS SES, SendPulse, SMTP (AWS SES tested offline only) | SMTP | SMTP | Resend, Amazon SES (no SMTP transport) |
 | Databases | SQLite, PostgreSQL, MySQL/MariaDB | SQLite, PostgreSQL | SQLite, through Toasty (Toasty itself also supports PostgreSQL, MySQL and DynamoDB) | PostgreSQL, MySQL/MariaDB, SQLite |
 | Browser behaviour written in Rust | No: htmx and Alpine.js | No: Tera templates or a React SPA | Yes: `$(...)` expressions become JavaScript | No: Inertia (React, Vue or Svelte) or Jinja |
-| Stable release | 13.0.0; ten advisories of 17 December 2026 are fixed only in 13.1.0-rc.1 | 1.x since July 2026 | No: 0.x | No: 0.x, which its documentation calls beta |
+| Stable release | 13.1.0; it fixes the ten advisories of 17 December 2026, which 13.0.0 has | 1.x since July 2026 | No: 0.x | No: 0.x, which its documentation calls beta |
 | Community | The smallest of the four; one maintainer | The largest of the four | Growing, in the tokio-rs organization | New, from the Laravel organization |
 
 <sub>Checked on 17 December 2026 against `rullst 13.1.0-rc.1`, `loco-rs 1.4.0`,
@@ -449,7 +448,7 @@ These results are evidence for their stated scope, not a security certification
 of every application built with Rullst.
 
 <details>
-<summary><strong>🛡️ Open the verification dashboard (38 workflows)</strong></summary>
+<summary><strong>🛡️ Open the verification dashboard (39 workflows)</strong></summary>
 
 <p align="center">
   Badges are pinned to the <code>main</code> branch; they report the latest matching run, not a certification or deployment guarantee.
@@ -480,6 +479,7 @@ of every application built with Rullst.
 | **IoT and Vault crypto containment** | [![Crypto Containment](https://img.shields.io/github/actions/workflow/status/Rullst/Rullst/crypto-containment.yml?branch=main&style=flat-square&label=Crypto%20Containment)](https://github.com/Rullst/Rullst/actions/workflows/crypto-containment.yml?query=branch%3Amain) | Path-aware signed OTA, Vault, advisory, and no-unsafe checks; no PQC/HSM certification claim. |
 | **PR security evidence** | [![PR-only evidence](https://img.shields.io/badge/trigger-PR--only-2563eb?style=flat-square)](https://github.com/Rullst/Rullst/actions/workflows/pr-security-evidence.yml?query=event%3Apull_request) | Pull-request-only bounded IDOR/RBAC heuristics and CycloneDX SBOM artifact. It intentionally has no continuous `main` status. |
 | **PR mutation diff** | [![PR-only evidence](https://img.shields.io/badge/trigger-PR--only-2563eb?style=flat-square)](https://github.com/Rullst/Rullst/actions/workflows/mutants-pr.yml?query=event%3Apull_request) | Pull-request-only cargo-mutants run over the changed Rust lines; a missed mutant fails it. It is not a required status check, and it does not mutate the PostgreSQL, MySQL and Redis Streams code that only tests against disposable database or Redis servers reach (`.github/mutants-pr-exclude.txt`), nor `cargo-rullst` files outside `.github/mutants-pr-cli.txt`. It intentionally has no continuous `main` status. |
+| **PR fuzz build** | [![PR-only evidence](https://img.shields.io/badge/trigger-PR--only-2563eb?style=flat-square)](https://github.com/Rullst/Rullst/actions/workflows/fuzz-build.yml?query=event%3Apull_request) | Compiles the fuzz packages that build a file the pull request changes; it runs no target and is not a required status check. |
 
 Deep or irreversible workflows are intentionally not presented as continuously
 green main gates:
@@ -504,7 +504,7 @@ green main gates:
 Scheduled events use the repository's default branch, so scheduled and
 continuous development evidence refer to `main`; the frozen v12 line has its own branch.
 The branch-protection profiles and the exact scope of all
-38 workflow definitions in this source branch are documented in
+39 workflow definitions in this source branch are documented in
 [WORKFLOWS.md](https://github.com/Rullst/Rullst/blob/main/WORKFLOWS.md).
 
 </details>
@@ -518,28 +518,26 @@ The branch-protection profiles and the exact scope of all
 
 <a id="versions"></a>
 
-## 🚀 Versions: v13 (`13.0.0`, `13.1.0-rc.2`)
+## 🚀 Versions: v13 (`13.1.0`)
 
 | Line | Status | Install the CLI |
 | :--- | :--- | :--- |
-| **13.1** | `13.1.0-rc.2`, release candidate; this README describes `main`, the 13.1 source | `cargo install cargo-rullst --version =13.1.0-rc.2 --locked` |
-| **13.0** | `13.0.0`, latest stable release (4 December 2026) | `cargo install cargo-rullst --locked` |
+| **13.1** | `13.1.0`, stable; this README describes it | `cargo install cargo-rullst --locked` |
+| **13.0** | `13.0.0` (4 December 2026), replaced by 13.1.0, which has the security fixes | Update to 13.1 ([what a 13.0 application can notice](https://rullst.github.io/Rullst/book/migration-v13.html#upgrading-a-130-application-to-131)) |
 | **12.x** | End of life since 16 October 2026; the [`v12`](https://github.com/Rullst/Rullst/tree/v12) branch is frozen | Move to v13 with the [adoption guide](https://rullst.github.io/Rullst/book/migration-v13.html) |
 
 13.1 is a compatible minor release: it changes no default of a 13.0
 application unless the application opts in with `[app] behavior = "13.1"`,
 apart from the documented security fixes and corrections
 ([upgrading a 13.0 application to 13.1](https://rullst.github.io/Rullst/book/migration-v13.html#upgrading-a-130-application-to-131)).
-Cargo never selects a prerelease on its own, so name the exact version.
-Projects generated by `cargo rullst new` already pin `=13.1.0-rc.2`; in a
-hand-written `Cargo.toml` use `=` too (a plain `"13.1.0-rc.2"` also accepts
-later prereleases, whose API may change). `rullst` has no default features,
+Projects generated by `cargo rullst new` already declare the framework version.
+In a hand-written `Cargo.toml`, add `rullst`. It has no default features,
 so name the database profile and capabilities you use
 ([feature matrix](https://rullst.github.io/Rullst/book/feature-matrix.html)):
 
 ```toml
 [dependencies]
-rullst = { version = "=13.1.0-rc.2", features = ["strict-postgres"] }
+rullst = { version = "13.1.0", features = ["strict-postgres"] }
 ```
 
 **Upgrading?** Run `cargo rullst upgrade --dry-run`, then `cargo rullst upgrade`:

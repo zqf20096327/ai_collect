@@ -33,6 +33,15 @@ Its purpose is straightforward: **give defenders visibility into who is scanning
 
 ---
 
+## Empirical Field Research (18.7-Day Live WAN Study)
+
+We published our **18.70-day T-Pot measurement study** (`43,805` clean WAN events across `1,481` public IPv4 hosts, cross-correlated across co-hosted T-Pot honeypots and passive `1–64000` wire telemetry and passively enriched across [GreyNoise](https://www.greynoise.io/), [Shodan](https://www.shodan.io/), [Censys](https://censys.com/), [AbuseIPDB](https://www.abuseipdb.com/), [IPinfo](https://ipinfo.io/), [VirusTotal](https://www.virustotal.com/), and [abuse.ch ThreatFox](https://threatfox.abuse.ch/)) in two companion editions on GitHub Pages:
+
+1. **Plain-English Edition (Graduate Walkthrough):** [Web View (`https://leifdavisson.github.io/agentpot/research/`)](https://leifdavisson.github.io/agentpot/research/) · [Markdown Source (`docs/research/plain-english.md`)](docs/research/plain-english.md)
+2. **Technical & Empirical Reference Edition:** [Web View (`https://leifdavisson.github.io/agentpot/research/technical.html`)](https://leifdavisson.github.io/agentpot/research/technical.html) · [Markdown Source (`docs/research/technical.md`)](docs/research/technical.md)
+
+---
+
 ## Quick Start
 
 ### 1. Standalone (Zero Dependencies, Python 3.10+)
@@ -52,7 +61,7 @@ curl -s -X POST http://127.0.0.1:3000/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","clientInfo":{"name":"smoke-test","version":"0.1.0"}}}'
 ```
 
-Run the `79`-test automated unit suite:
+Run the `80`-test automated unit suite:
 
 ```bash
 python3 -m unittest discover -s docker/agentpot/dist -v

@@ -79,7 +79,7 @@ Say **"Hey ATOM"** over any app and ask: it answers in a panel on top, knows whi
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/plate-today-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/plate-today-light.png">
-  <img src="docs/assets/plate-today-dark.png" width="100%" alt="The Today screen with the day's calendar and messages, From your apps with a work app and mail, and Your day so far written by the model. The data is a clearly marked sample from the test run.">
+  <img src="docs/assets/plate-today-dark.png" width="100%" alt="The Today screen: Your day so far written by the model, a clash between two events with a tap to sort it out, and a booking to add to the calendar with what a friend asked of you. The data is a clearly marked sample from the test runs.">
 </picture>
 
 ### 05 &nbsp;A real workbench in your pocket
@@ -170,9 +170,38 @@ No telemetry, no analytics, no account and no ATOM server. Every line of code is
 
 ## What's new
 
-**4.0.38, the current release**
+**4.0.41, the current release**
+
+- **Hey ATOM learns your voice:** in Settings > Speech, tap "Teach ATOM your voice" and say "Hey ATOM" 4 times. ATOM then wakes for you even if it rarely heard you before, in a quiet or a noisy room. It keeps only what it needs to recognise you, locked on your phone, and "Forget" removes it.
+- **Fewer wakes from videos:** while a video or music plays out loud, "Hey ATOM" needs to hear you much more clearly, and once it knows your voice, it listens only for you then.
+- **You can see what you type:** typing in the Hey ATOM panel moves it above the keyboard, so the field stays in sight.
+- **Reminders stay reminders:** "remind me at 9 to …" is always saved as a reminder at that time, even when the AI writes it another way.
+- **The number you give is the number texted:** if the AI makes up a contact, ATOM texts the one number you gave, with your message, and waits longer for Messages on a slow phone.
+
+<details>
+<summary><b>Earlier: 4.0.40</b></summary>
+
+- **Made-up demo data:** the sample work app in ATOM's demo is now "WorkDesk", a made-up name.
+- **Fresh pictures:** the Today picture above shows the app as it is now, with your day in a few lines, clashes found for you and what people asked of you.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.39</b></summary>
+
+- **Engram's nudges, done well:** when Engram reminds you of a birthday, a trip or a free hour, one tap lets ATOM do it. A birthday wish is short and warm; a trip or meeting gets a four-line brief just for you; a free hour gets a calendar slot, and ATOM asks before inviting anyone.
+- **Exactly what you saw:** ATOM sends the message you approved, word for word, to the one person and through the app you saw. If anything would change, it asks you again; if no single person is named, it sends nothing and says why.
+- **Too early, told plainly:** tap a flight check-in before it opens and ATOM tells you when it opens, so Engram can remind you then.
+- **Never twice, never by surprise:** a second tap never sends again, deleting always asks first, and ATOM never says "done" for a message that did not go out.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.38</b></summary>
 
 - **Photos send on slow phones:** when ATOM sends a photo, it waits up to 15 seconds for the app's Send button to appear while the photo loads, instead of giving up after 8. On a quick phone it sends as soon as Send shows.
+
+</details>
 
 <details>
 <summary><b>Earlier: 4.0.37</b></summary>

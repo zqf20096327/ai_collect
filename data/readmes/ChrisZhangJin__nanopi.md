@@ -2,77 +2,32 @@
 
 # nanopi
 
-**No Node. No Python. No `node_modules`.**
+An independent, lightweight terminal coding agent built as a single Rust binary. No Node or Python runtime required.
 
-A coding-agent CLI you can `scp` onto a box that has no runtime —
-a single ~4 MB static Rust binary, ported from [Pi](https://github.com/earendil-works/pi).
-Runs on Alpine, on CentOS 6, and anywhere `npm install` isn't an option.
-
-[![Release](https://img.shields.io/github/v/release/ChrisZhangJin/nanopi?style=flat-square&color=blue)](https://github.com/ChrisZhangJin/nanopi/releases/latest)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
-![Binary](https://img.shields.io/badge/binary-~4%20MB-brightgreen?style=flat-square)
-![Static musl](https://img.shields.io/badge/static-musl-informational?style=flat-square)
-![Rust](https://img.shields.io/badge/rust-stable-orange?style=flat-square&logo=rust&logoColor=white)
-[![CI](https://img.shields.io/github/actions/workflow/status/ChrisZhangJin/nanopi/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/ChrisZhangJin/nanopi/actions/workflows/ci.yml)
-
-**English** · [简体中文](README_zh.md)
-
-<br>
-
-<img src="https://raw.githubusercontent.com/ChrisZhangJin/nanopi/main/img/tui.png" alt="nanopi TUI screenshot" width="760">
-
-<p><em>TUI on Linux (macOS / Linux terminal)</em></p>
-
-<img src="https://raw.githubusercontent.com/ChrisZhangJin/nanopi/main/img/tui_win.png" alt="nanopi TUI screenshot (Windows)" width="760">
-
-<p><em>TUI on Windows — captured from <code>nanopi.exe</code> on Windows 10/11</em></p>
+[License](LICENSE) · [Releases](https://github.com/ChrisZhangJin/nanopi/releases/latest) · **English** · [简体中文](README_zh.md)
 
 </div>
 
----
+## Workflows
 
-## Why nanopi?
+- Delegate work to agents in parallel or run a chain of steps; follow progress and reports in the status strip and agent panel.
+- Inspect task difficulty, model candidates and weighted routing in the Brief. Tags and profiles help select an appropriate worker pool.
+- Inspect tool calls in Trace; the watchdog monitors progress and tasks can be transferred. Background jobs can notify the agent on completion with `on_done`.
+- Resume or fork sessions; JSONL records and workspace prompt history keep work available across restarts.
 
-- 🚫 **Zero runtime dependencies** — no Node, no Python, no package manager.
-  Download one file, `chmod +x`, run.
-- 🖥 **Runs on ancient boxes** — glibc 2.12+ (CentOS 6), or the fully static
-  musl build on Alpine and anything else
-- 🪶 **~4 MB static binary** — musl + LTO + strip (the download is 1.6 MB,
-  UPX-packed)
-- 🧬 **PI-parity** — mirrors [Pi](https://github.com/earendil-works/pi)'s surface: JSONL sessions, hooks, skills, `-p`, `/fork`, `/resume`
-- 🔌 **Multi-provider** — any OpenAI-compatible endpoint (DeepSeek, ollama, vLLM, …) plus native Anthropic; `provider` / `api_kind` in `config.toml` pick the vendor and wire protocol explicitly when the base_url sniff isn't enough. A **leading** `<think>…</think>` block in the reply text (R1-lineage models — R1, its distills, QwQ, GLM, etc. — served through any OpenAI-compatible endpoint) is split out and rendered as thinking; a `<think>` appearing after other text is left literal. `inline_think_tags = true | false` overrides the default (on).
-- 🛠 **Streaming tool calls** — `read` / `write` / `edit` / `bash`, rendered live in a ratatui TUI
-- 🪝 **Claude Code-protocol hooks** — JSON-on-stdin, exit-2-to-block shell hooks, using PI's event names (`tool_execution_start` / `tool_execution_end` / `input` / …)
-- 🧠 **Agent Skills** — [spec-compliant](https://agentskills.io/specification) `SKILL.md` discovery + `/skill:name` expansion
-- 🎛 **Orchestrator by default** — in the TUI the main agent scouts the code, handles quick lookups itself, and delegates real work to dedicated agents shown live under the input box
+![Status strip showing agents working in parallel](img/multi-agents.png)
+*Parallel agent tasks, progress and watchdog status.*
 
-## Background — why nanopi exists
+![Agent panel showing the Brief and model routing scores](img/agent-panel.png)
+*Routing decisions and candidate scores in the Brief.*
 
-Pi is a great coding agent, but its upstream chose not to support
-certain environments that real users need:
+![Account panel showing per-model statistics](img/model_stats.png)
+*Calls, success rates and latency in the account panel.*
 
-| Upstream issue | User request | Upstream status |
-|---|---|---|
-| [pi#8591](https://github.com/earendil-works/pi/issues/8591) | musl-linked builds for Alpine | not planned |
-| [pi#6546](https://github.com/earendil-works/pi/issues/6546) | Avoid glibc version mismatch on older Linux | not planned |
-| [pi#6075](https://github.com/earendil-works/pi/issues/6075) | Startup time is too slow | not planned |
+![Profiles with orchestrator and worker models](img/profile.png)
+*Profiles with orchestrator models, worker pools and preferences.*
 
-Three separate people asked for musl builds, old-glibc compatibility and
-a lighter startup; upstream closed all three as *not planned*. That is a
-reasonable call for them — Pi targets modern machines — but it leaves the
-old-hardware case unserved. **nanopi is a Rust rewrite for exactly that
-case:**
-
-- **Static musl build** — zero runtime deps, runs in Alpine containers
-  (see [`release.yml`](https://github.com/ChrisZhangJin/nanopi/blob/main/.github/workflows/release.yml) for the CI matrix)
-- **glibc 2.12+ (CentOS 6)** — the dynamic build covers old servers;
-  the musl build covers everything else
-- **~4 MB** — Rust + LTO + `opt-level = "z"` + `panic = abort` + strip;
-  the published binary is UPX-packed down to 1.6 MB
-- **Prebuilt for** `linux-x86_64`, `linux-x86_64-musl`,
-  `linux-aarch64-musl`, `android-aarch64`, `macos-aarch64` and
-  `windows-x86_64`. Each Linux and Android target also ships a `-wasm`
-  variant with the plugin runtime compiled in.
+See the [agent documentation](docs/agents.md) for details. This page describes the current source tree; capabilities in a release depend on that release.
 
 ## Install
 
@@ -81,29 +36,25 @@ case:**
 Grab a build from [Releases](https://github.com/ChrisZhangJin/nanopi/releases/latest):
 
 ```bash
-# Adjust VERSION to the tag you want (e.g. v0.9.1)
-VERSION=v0.9.1
+# Adjust VERSION to the tag you want (e.g. v0.19.3)
+VERSION=v0.19.3
 curl -L -o nanopi \
-  "https://github.com/ChrisZhangJin/nanopi/releases/download/${VERSION}/nanopi-${VERSION}-linux-x86_64-musl"
+  "https://github.com/ChrisZhangJin/nanopi/releases/download/${VERSION}/nanopi-${VERSION}-linux-x86_64-musl-wasm"
 chmod +x nanopi
 ./nanopi --version
 ```
 
 Per release, prebuilt binaries ship for:
-- `nanopi-<ver>-linux-x86_64-musl` — fully static Linux, works on anything (recommended)
-- `nanopi-<ver>-linux-x86_64` — dynamic glibc Linux, slightly smaller
-- `nanopi-<ver>-linux-aarch64-musl` — static arm64: Raspberry Pi and
+- `nanopi-<ver>-linux-x86_64-musl-wasm` — fully static x86_64 Linux (recommended)
+- `nanopi-<ver>-linux-aarch64-musl-wasm` — static arm64: Raspberry Pi and
   arm64 servers
-- `nanopi-<ver>-android-aarch64` — Android (Termux or `adb shell`).
-  Prefer this over the musl build on a phone: it links bionic, so DNS
-  resolves through the system resolver with no extra setup
 - `nanopi-<ver>-macos-aarch64` — Apple Silicon (M1+)
 - `nanopi-<ver>-windows-x86_64.exe` — Windows 10/11
 
-Every Linux and Android asset above also has a `-wasm` twin (e.g.
-`nanopi-<ver>-linux-x86_64-musl-wasm`) built with `--features wasm`. Take it
-only if you use `[[extensions]]` WASM plugins — it carries the wasmtime
-runtime and is ~7.2 MiB against the stock build's ~4 MB.
+The Linux binaries include the wasmtime runtime for `[[extensions]]` WASM
+plugins. Linux builds without WASM, GNU/glibc Linux and Android binaries are not
+published; for a smaller Linux binary without WASM,
+[build from source](#build-from-source).
 
 macOS and Windows are stock-only; for plugin support there, build from source with `cargo build --release --features wasm`.
 
@@ -114,16 +65,11 @@ nanopi resolves names with the bundled hickory resolver, which reads
 done by netd — so a **static musl** build on a phone fails every request
 with `error reading DNS system conf for hickory-dns: io error: os error 2`.
 
-The `android-aarch64` asset handles this for you: on Android nanopi
-switches off hickory and resolves through libc `getaddrinfo`, which on a
-bionic-linked binary reaches netd. (Linking bionic is not sufficient on
-its own — reqwest picks the resolver from a compile-time feature flag,
-so the switch has to be made at runtime. See `src/net.rs`.) The static
-musl build cannot do this: musl's own resolver reads the same missing
-file and then defaults to `127.0.0.1:53`.
-
-So on a phone, prefer `android-aarch64`. If you are on the musl build
-instead, give it nameservers explicitly:
+No Android binary is published. A source build for `aarch64-linux-android`
+(it needs the Android NDK) switches off hickory and resolves through libc
+`getaddrinfo`, which reaches netd (see `src/net.rs`). The static musl build
+cannot do this: musl's own resolver reads the same missing file and then
+defaults to `127.0.0.1:53`. So give it nameservers explicitly:
 
 ```bash
 export NANOPI_DNS=223.5.5.5,119.29.29.29     # or any IP[:port] list
@@ -217,6 +163,30 @@ to start a fresh interactive session without other flags.
 | `--background` | — | List the sessions working in the background and exit |
 
 Environment variables (`NANOPI_*`, `OPENAI_*`, per-account `key_env`) are listed in [docs/environment.md](docs/environment.md).
+
+## Live preview and the Trace panel
+
+While a turn runs, a preview of at most two rows sits above the status row: a
+`┊` line with the latest thinking (grey italic), and, while a tool runs,
+`┊ ▸ <tool> <argument> <seconds>`. It is empty while idle and hidden under a menu
+or form. The status row shows `Ctrl+T for details` once the turn has thinking
+or calls to inspect.
+
+The conversation has no tool-call lines. Each call, its status and its output
+live in the Trace panel; <kbd>Ctrl+O</kbd> still prints the last call's full
+output. Thinking is never written to the conversation or the session file, and
+`/export` is unaffected.
+
+<kbd>Ctrl+T</kbd> opens and closes a right-hand column with two tabs.
+**Tools** lists every tool call of the session, one line each; <kbd>↑</kbd>/<kbd>↓</kbd>
+select a call and <kbd>Enter</kbd> expands its command and output. **Think**
+shows the reasoning by turn; it is kept in memory only, so a resumed session
+starts with none. <kbd>Tab</kbd> or <kbd>←</kbd>/<kbd>→</kbd> changes tab,
+<kbd>PgUp</kbd>/<kbd>PgDn</kbd>/<kbd>Home</kbd>/<kbd>End</kbd> scroll,
+<kbd>F2</kbd> moves the keyboard between console and panel, and <kbd>Esc</kbd>
+closes the focused panel. The column is shared with the agent panel (one at a
+time); under 80 columns the focused side takes the whole screen. The key can
+be rebound in `/settings` → Keybindings (`toggle_trace_panel`).
 
 ## Long pastes and images in the input box
 
@@ -399,7 +369,9 @@ which also creates the profile if it does not exist yet.
 an API key) and changes nothing if it does not. Then it swaps the model,
 `base_url`, API key, `api_kind` and `provider` on the live session — the
 conversation continues — and reloads hooks, skills and extensions from the new
-profile. Agents started afterwards use the new profile too. Switching works
+profile. Agents started afterwards use the new profile too. A large conversation
+is first compacted by the outgoing model (see
+[When nanopi compacts](#when-nanopi-compacts)). Switching works
 with delegation off and does not toggle it. Use `/orchestrator on` or `off`
 to change the live mode (bare `/orchestrator` shows it); `[experimental] orchestrator` sets the startup default.
 
@@ -532,6 +504,16 @@ vision = true   # remove the key for automatic
 
 ### Worker routing
 
+Each model has a difficulty ceiling, set in `/account` (Models tab, expanded
+model); **every model defaults to `hard`**. Set a weak model to `medium`, or it
+still receives hard tasks; lower it to `easy` only if it keeps failing there. A task's difficulty is computed from
+questions the orchestrator answers and the step count (see
+[docs/agents.md](docs/agents.md#report)); a declared difficulty can only raise
+it. The orchestrator sees the ceilings, dispatches a decided medium task of up
+to about 4 steps whole when its parts are verified together, splits hard,
+unrelated or oversized work, and after a capability failure splits the
+remainder before transferring it to a stronger model.
+
 Use `/profile create <name>` or `/profile edit [name]` to pick an
 **Orchestrator**, a multiselect **Workers** roster, and a work preference. In the TUI this opens an editor
 overlay: a home screen lists each section with its current value; Enter opens
@@ -560,25 +542,36 @@ use `/profile show` for the full roster and availability details.
 
 | Work preference | Worker selection |
 |---|---|
-| **Auto** | Balanced (default). Scores success, cost and speed; draws each candidate's success from its Beta posterior (Thompson sampling) and explores uniformly 5% of the time (`auto_explore`). |
-| **High Quality** | Capability first: tier and measured success dominate, cost and time barely count. |
-| **Economy** | Cost first: trades up to 0.4 expected success for the cheapest worker. Explores 15% of the time (`economy_explore`): a random qualified worker within 1.5 utility points of the best, weighted toward models with fewer than 5 samples. Replaces Fast; `preference = "fast"` in an old profile is read as `economy`. |
+| **Auto** | Balanced (default). Success, tag match and health lead; cost and speed count less. |
+| **High Quality** | Capability first: success is half the score, cost and speed barely count. |
+| **Economy** | Cost first: cost is the largest part of the score. Replaces Fast; `preference = "fast"` in an old profile is read as `economy`. |
 
 Every preference scores only workers that pass every guard (pool, project
 restriction, capabilities, disabled rules, health, account circuit, budget,
-exhausted balance). The score is local — no model call or service — and is
-`utility = p − λc·cost − λt·time − penalty`:
+exhausted balance). The score is local — no model call or service — and
+deterministic: the same inputs always give the same pick. It is the weighted
+sum of five components, each from 0 to 1 (higher is better):
 
-- `p` is the smoothed success for the model: a Beta prior from its tier
-  (frontier 0.85, mid 0.70, small 0.60, unknown 0.65; strength 4) updated with
-  recorded dispatch outcomes, each weighted by a 30-day half-life. High Quality
-  and Economy use the posterior mean; Auto samples it.
-- `cost` is the catalogue cost tag × mean tokens per dispatch, and `time` the
-  mean dispatch duration, both normalised across the candidates.
-- `(λc, λt)` is `(0.05, 0.05)` for High Quality, `(0.20, 0.10)` for Auto and
-  `(0.40, 0.10)` for Economy.
-- `penalty` is `0.10 × load` (running and queued workers ÷ account
-  concurrency) plus `0.20 × low balance`.
+- `success`: the smoothed success for the model, a prior from its tier
+  (frontier 0.85, mid 0.70, small 0.55, unknown 0.65; strength 4) updated with
+  recorded dispatch outcomes, each weighted by a 30-day half-life.
+- `cost`: cheapest estimated cost ÷ this one (list price × mean tokens, cached
+  input at the cache price). An unknown cost scores a neutral 0.5.
+- `speed`: fastest mean time ÷ this one; 0.5 without samples.
+- `tag`: 1 if the model has the task's preference tag, else 0.
+
+  Built-in task-type suggestions, offered to the orchestrator and in the
+  `/account` tag picker even with no history: `browser`, `file-management`,
+  `research`, `ui-design`, `web-frontend`, `mobile-app`, `hardware`,
+  `algorithm-research`, `performance`, `bugfix`, `backend`, `refactor`,
+  `testing`, `code-inspection`, `devops`, `data-analysis`, `docs`, `release`,
+  `coding`. The most specific primary deliverable is preferred; `coding` is
+  the fallback. Your own tags are kept, and nothing is tagged automatically.
+- `health`: 1 minus load, network slowdown and low balance, multiplied together.
+
+A model whose running and queued workers fill the account's concurrency, or
+whose network is badly degraded in the last hour, ranks behind every healthy
+candidate whatever its score. Ties go to higher success, then the model id.
 
 A dispatch outcome scores 1.0 for a fully completed run, `0.5 × k/n` for a
 partial one, 0.2 for a failed verify or merge conflict and 0 for a failure;
@@ -588,23 +581,61 @@ are not counted. Outcomes and daily usage per account are stored in
 `~/.nanopi/stats.db` (schema v3). `nanopi stats backfill-outcomes [dir]`
 (or `/stats backfill-outcomes`) imports finished agent archives, default
 `.nanopi/agents`, once; `nanopi stats outcomes [filter]` (or `/stats outcomes`)
-shows the smoothed success per account/model × difficulty.
+shows the smoothed success per account/model × difficulty. `/stats difficulty`
+shows the points that rate a task and, after enough results of weak models,
+proposes small changes that only you can `apply`; `set`, `rollback` and `history`
+are described in [docs/agents.md](docs/agents.md#difficulty-calibration).
 
 Each pick records a one-line reason in `brief.md` and the scrollback, for
-example `Auto: org/coder — success 0.91 (n=14) · beats org/big 0.93 (n=9) (costlier)`;
-`(explore)` and `(low balance)` mark exploration and balance pressure.
+example `Auto: org/coder — score 0.82, success 0.91 (n=14, account/model) · over org/big 0.74 (costlier)`;
+`(severe load)`, `(severe network)` and `(low balance)` mark health problems.
 `/profile edit` and the roster show each model's success rate.
 
+The weights are `[success, cost, speed, tag, health]`: five numbers that are not
+negative and sum to 1. Every key is optional; these are the defaults:
+
 ```toml
-[orchestrator]
-auto_explore = 0.05         # 0 disables exploration; 0..=1
-economy_explore = 0.15      # Economy exploration; 0 disables
+[orchestrator.routing]
+idle_rotation = true
+
+[orchestrator.routing.auto]
+weights = [0.30, 0.10, 0.10, 0.25, 0.25]
+idle_hours = 24
+rotation_interval = 20
+
+[orchestrator.routing.economy]
+weights = [0.20, 0.40, 0.10, 0.10, 0.20]
+idle_hours = 24
+rotation_interval = 20
+
+[orchestrator.routing.high_quality]
+weights = [0.50, 0.05, 0.05, 0.20, 0.20]
+idle_hours = 48
+rotation_interval = 40
 ```
 
-Economy ranks candidates that are estimated to succeed at least 0.6 of
-the time (the outcome layer's fallback estimate) by total score —
-cost, speed, network penalty and load/balance, plus 1 for a matching
-preference tag — and with none qualified it takes the most reliable.
+With `idle_rotation` on, every `rotation_interval`-th accepted dispatch of a
+preference may go to a healthy, idle worker that was never used or not used for
+`idle_hours`, instead of the best ranked one. Auto and Economy count Easy and
+Medium tasks, High Quality only Easy ones; Hard tasks, pinned models and
+`supersedes` redos never count. Economy rotates only to a model with a known
+estimated cost of at most twice the cheapest healthy candidate's. The decision
+is archived under `rotation` in the agent's `route.json`. The old `auto_explore`, `economy_explore` and
+`auto_strategy` keys still load and are ignored.
+
+The agent panel's Brief tab leads with what decided the pick (score, health or
+rotation), then lists the archived weights, components, total and idle age;
+nothing is recalculated. Archives from earlier versions still show what they
+recorded.
+
+To change one preference, set only its keys; for example, to let cost count for
+more in Auto and rotate less often:
+
+```toml
+[orchestrator.routing.auto]
+weights = [0.25, 0.25, 0.10, 0.20, 0.20]
+rotation_interval = 50
+```
 
 A preference never selects the Orchestrator. The orchestrator model never picks
 worker models either: the agent tool has no `model` field while worker routing
@@ -745,6 +776,37 @@ cruder char-count heuristic. The former footer suffix `(auto)` referred to
 automatic context compaction, not thinking effort. Compaction still runs
 automatically; the footer now shows only the context bar (when it fits) and ratio.
 
+### When nanopi compacts
+
+Besides the near-window safety pass and `/compact`, a large conversation is
+compacted when the model that has it in its prompt cache is about to be left:
+
+- **On a normal quit** (`/quit`, Ctrl+C, Ctrl+D), after any "work is still
+  running" question. nanopi waits and shows the progress. A signal, a base move
+  or a hand-off to the background never triggers it.
+- **Before a profile switch** to another account or model. The outgoing model
+  writes the summary with its own account; then the new profile is applied and
+  continues from the summary and the recent messages.
+
+The summary request extends the cached prefix only when nanopi can prove it is
+unchanged and fits. Otherwise (for example Claude with rolling cache markers, or
+OpenAI-style requests without an output cap) it is a separate summary prompt.
+
+Esc skips the wait, and it ends by itself after 90 seconds. If the pass is
+skipped, times out or fails, the full history is kept and the quit or switch
+goes on. Switching with `/model` checks before the next request. Opening a
+session (`--continue`, `/resume`, fork or import) never compacts by itself.
+
+These passes only run above `resume_min_tokens`, or when the conversation is
+close to the window of the model that continues it. A conversation compacted
+recently or already checked is not summarized again:
+
+```toml
+[compaction]
+auto_compact = true         # false: only the near-window pass and /compact
+resume_min_tokens = 128000  # estimated tokens
+```
+
 On first interactive run nanopi writes `~/.nanopi/models.json`. Add anything it
 doesn't know to `custom`:
 
@@ -787,7 +849,8 @@ an existing entry is never dropped.
 ## Orchestrator mode
 
 In the TUI, the main agent is an **orchestrator**. Besides the four dispatch
-tools (`agent`, `list_agents`, `stop_agent`, `send_message`) it has `read`,
+tools (`agent`, `list_agents`, `stop_agent`, `send_message`), `pause_agent`,
+`resume_agent` and `agent_transfer`, it has `read`,
 `grep`, `find`, `ls`, `bash` and the read-only `session_recall`, which it uses to:
 
 - **scout** — look at the relevant code and environment first, so each brief
@@ -827,6 +890,20 @@ history, turns/tokens, worktree/branch, report path — into scrollback. An
 agent stays briefly in the strip after it finishes; its report is delivered
 into the conversation, which is where you read results.
 
+**Moving an agent to another model.** `agent_transfer {id, reason, model?,
+message?}` (or `/agents transfer <id> [model]`) hands a running or ended agent
+to another model in the worker pool, with the same id, brief, transcript,
+submitted steps, tools, MCP grants, worktree and branch. `reason` is
+`capability`, `billing`, `network` or `other` (the command uses `other`).
+Without `model`, the usual scoring picks one, never the current model, and for
+`billing` never the current account. The target must pass the pool, health,
+budget, capability and context-window checks, else nothing is touched. A
+running agent is asked to pause and is killed if it does not; chains and
+waiting calls get the new model's result. **The new model re-reads the whole
+context without the old model's cache**, so a long transcript costs full input
+tokens. At most 3 transfers per agent. A billing, authentication or connection
+failure after work was done says so in the report; nothing moves by itself.
+
 **<kbd>Esc</kbd> stops the orchestrator's turn, not the agents.** <kbd>Esc</kbd>
 (and <kbd>Ctrl-C</kbd> during a streaming turn) interrupts only the orchestrator;
 every dispatched agent — background, foreground, `parallel` or `chain` — keeps
@@ -864,13 +941,26 @@ same panel directly;
 into active (running or queued) and finished. Known codenames include a short
 Chinese biography. See [docs/agents.md](docs/agents.md).
 
-**Background jobs.** Commands the orchestrator starts with `job_start` show as
+#### Background jobs
+
+Commands started with `job_start` show as
 `⚙ N jobs` at the right of the status strip (highlighted for a few seconds when
 one ends, red when it failed; a red `!` stays until `/jobs clean`). `/jobs`
 lists them, `/jobs <id>` shows the last 40 lines of output, `/jobs cancel
 <id|all>` stops them (asks first while a turn is streaming) and `/jobs clean`
 hides finished ones. The command label is kept in memory only, redacted and cut
 to 60 characters; it is never written to disk or shown to the model.
+
+`job_start` takes an optional `on_done` (at most 4000 characters): what to do
+when the job ends. Success, failure, timeout and cancel each send one notice
+with the exit status, `on_done` and the last lines of output (at most 20 lines
+/ 2 KB, quoted). In an idle session the notice starts a new turn. The
+interactive agent has no `job_wait`; workers and `-p` end with their turn and
+keep it. While a `/goal` is active, its check waits for running jobs that have
+`on_done`. `/new`, `/resume`, `/import` and a fork void the `on_done` of jobs
+started before them: the jobs keep running, their notice says they were started
+in an earlier conversation and carries no instruction, and a `/goal` does not
+wait for them.
 
 **Workers deliver step by step.** Every dispatch carries `goals` (each with
 its acceptance) and a plan of 1–12 steps, each tied to a goal. A worker calls
@@ -895,7 +985,10 @@ step that runs past 30 minutes (`[watchdog] step_max_minutes`) is a
 `step_overdue` warning, reported once per step, telling the orchestrator to
 stop the agent, review the brief and redispatch the rest in smaller steps; it
 is skipped while the agent is queued, paused, waiting to retry or between
-auto-continuations. A step submission
+auto-continuations. A worker whose task is
+to change files and has made 40 tool calls (`[watchdog] no_edit_calls`, 0
+disables) with no file change and no submitted step is a `no_edits` warning, and
+at twice that the advice is to stop it. A step submission
 also resets `no_progress`. General watchdog thresholds live in `[watchdog]`
 in `config.toml`.
 A finding is printed between turns (`⊙ a3: …`, warnings in yellow) and sent
@@ -1054,25 +1147,14 @@ the loop runs; an iteration that neither reschedules nor stops gets one
 fallback check 20 minutes later, and the loop ends if that one does not
 reschedule either. One loop per session (a new `/loop` replaces it); loops
 expire after 7 days and do not survive a restart. The first line of a
-`/skill:<name>` prompt is kept intact so the skill still expands. A due
-iteration also waits while you are typing (a draft in the editor, or a key in
-the last 3 seconds) and runs once the editor is quiet.
+`/skill:<name>` prompt is kept intact so the skill still expands. A draft in
+the input box does not delay a due iteration, and the draft stays as it is.
 
-**`/schedule`** shows the one-off tasks the model set with its
-`schedule_task` tool (`delay_seconds` 60 s – 24 h, a `task`, an optional
-`reason`). Instead of holding its turn with `sleep` + `job_wait`, the model
-schedules "check back on this later" and ends the turn; when the task is due
-and the session is idle it arrives as `[Scheduled task #2, set 4m ago] <task>`
-and runs once, unattended like a `/loop` iteration (soonest first, one at a
-time, never while you are typing). At most 5 are pending per session; they
-live in memory only and end with the session (`/new`, `/resume`, fork, quit).
-The footer counts down to the next one (`⏲ #2 in 3m40s`, `+N` for more).
-Only the interactive TUI main agent has the tool — not workers, not `-p`.
-
-| Input | Behaviour |
-|---|---|
-| `/schedule` | List pending tasks: id, time left, task |
-| `/schedule cancel <id>` / `/schedule cancel all` | Drop one / all of them |
+**Later work** needs no extra command: the model starts a background job with
+`on_done`, ends its turn, and the completion notice starts a new one (see
+[Background jobs](#background-jobs)). A timer is a job such as `sleep 600` or
+`sleep 600 && <check>`; a delay over the default 3600 s job timeout needs
+`timeout_secs` (at most 86400). Jobs live only as long as the nanopi process.
 
 ### Background mode (`/background`, `nanopi --foreground`)
 
@@ -1266,9 +1348,9 @@ nanopi has two extension systems, and as of v0.12.0 they can both see every life
 | shell hooks | ✗ | ✗ | ✓ (11) | ✓ | ✗ — fresh process | fork + exec |
 | WASM plugins | ✓ | ✓ | ✓ (11, opt-in, observe-only) | ✗ | ✓ — `Store` persists | one function call |
 
-In one sentence: **WASM plugins observe, shell hooks can refuse** — see [`docs/v0.12-events.md`](https://github.com/ChrisZhangJin/nanopi/blob/main/docs/v0.12-events.md) §8 for why nanopi keeps both instead of merging into one system like PI's `ExtensionAPI`.
+**WASM plugins observe; shell hooks can refuse.**
 
-Shell hooks fire around tool calls, using Claude Code's hook *protocol* (JSON on stdin, exit code 2 to block, `tool_name` / `tool_input` / `hookSpecificOutput` fields) — but PI's *event names*, not Claude Code's. Configure in `~/.nanopi/settings.toml`:
+Shell hooks fire around tool calls, using Claude Code's hook *protocol* (JSON on stdin, exit code 2 to block, `tool_name` / `tool_input` / `hookSpecificOutput` fields). Configure in `~/.nanopi/settings.toml`:
 
 ```toml
 [[hooks.tool_execution_start]]
@@ -1278,20 +1360,9 @@ command = "logger 'nanopi about to shell out'"
 
 Keys are `snake_case` (`tool_execution_start`, not `ToolExecutionStart`). `matcher` is a regex, and what it is tested against depends on the event: the tool name, the session id, the turn number, or the compaction reason. `input` is the one event with nothing to match against — a user message is not a tool call — so `matcher` there must be `"*"`, and any other value is a startup error rather than a hook that silently never fires. Full protocol in [`docs/v0.5-research.md`](https://github.com/ChrisZhangJin/nanopi/blob/main/docs/v0.5-research.md) §6.
 
-### Renamed in v0.12
-
-nanopi used to borrow Claude Code's names for four hooks. v0.12 renames them to PI's names, with no alias and no deprecation period — a config using an old key on the left fails to load at startup, and the error names the replacement on the right:
-
-| Old key (retired — hard error) | New key |
-|---|---|
-| `pre_tool_use` | `tool_execution_start` |
-| `post_tool_use` | `tool_execution_end` |
-| `user_prompt_submit` | `input` |
-| `session_end` | `session_shutdown` |
-
 ### Lifecycle events (v0.11.0)
 
-In addition to the Claude Code-protocol trio above, nanopi exposes four lifecycle hooks that mirror Pi's `before_agent_start` / `turn_start` / `turn_end` / `message_end`:
+In addition to the Claude Code-protocol trio above, nanopi exposes four lifecycle hooks:
 
 | Hook key | Fires | Blockable? |
 |---|---|---|
@@ -1302,11 +1373,11 @@ In addition to the Claude Code-protocol trio above, nanopi exposes four lifecycl
 
 For all four, the `matcher` runs against the turn number string (so `^1$` fires only on the first turn), and stdin carries `{ "turn_count": N, ... }` plus event-specific fields. Full enumeration in [`config.toml.example`](https://github.com/ChrisZhangJin/nanopi/blob/main/config.toml.example).
 
-Two more fire around context compaction: `session_before_compact` and `session_compact`. Both are advisory, and their `matcher` runs against the reason string (`threshold` or `manual`).
+Two more fire around context compaction: `session_before_compact` and `session_compact`. Both are advisory, and their `matcher` runs against the reason string (`threshold`, `manual`, `model-switch`, `quit`, `idle` or `safety`).
 
 ## Watch sidecar (`[[watch]]`, `/watch`)
 
-A `[[watch]]` entry polls a cheap shell command in the background and wakes the session only when there is new work. Polling costs no model tokens; a notice starts one ordinary turn at the next turn boundary (never mid-turn, and never while you are typing). Configure it in `config.toml`:
+A `[[watch]]` entry polls a cheap shell command in the background and wakes the session only when there is new work. Polling costs no model tokens; a notice starts one ordinary turn at the next turn boundary (never mid-turn). A draft in the input box does not delay it, and the draft stays as it is. Configure it in `config.toml`:
 
 ```toml
 [[watch]]
@@ -1339,7 +1410,7 @@ Design: [`docs/design/watch-sidecar.md`](docs/design/watch-sidecar.md).
 
 Shell hooks can observe and veto, but they can't add a tool the model is allowed to call. Extensions can. A nanopi extension is a WebAssembly component — written in Rust, Go, C, or anything else that compiles to WASM — whose exported tools show up in the model's tool list next to `bash` and `read`.
 
-**This is opt-in at build time.** The stock release binary has no WASM runtime, so it stays ~4 MB; `[[extensions]]` entries are ignored with a warning. To use them:
+**This is opt-in at build time.** Builds without the WASM runtime ignore `[[extensions]]` entries with a warning. To use them:
 
 ```bash
 cargo build --release --features wasm
@@ -1363,7 +1434,7 @@ A plugin exports two required functions, and optionally two more ([`wit/nanopi-e
 
 **Tools vs commands.** A tool is something the *model* decides to call; a command is something *you* type. Commands show up in the `/` palette with the plugin's name attached, and are interactive-mode only — `nanopi -p` has no palette, though the plugin's tools still work there.
 
-**Seeing what loaded.** `/tools` lists every tool the model can actually call, tagged `[builtin]` or `[plugin:<name>]` with the `.wasm` it came from. It reads the live registry — the same list handed to the provider — so it is the thing to check when a plugin tool seems missing. Asking the model to list its own tools is not a substitute: it cannot tell a plugin tool from a built-in one, and will guess.
+**Seeing what loaded.** `/tools` lists every tool the model can actually call, one line each: built-in tools grouped by purpose, then plugin and MCP tools tagged `[plugin:<name>]` or `[mcp:<server>]` with the `.wasm`, command line or URL they came from. `/tools <name>` shows one tool's full description, source and parameters. It reads the live registry — the same list handed to the provider — so it is the thing to check when a plugin tool seems missing. Asking the model to list its own tools is not a substitute: it cannot tell a plugin tool from a built-in one, and will guess.
 
 `print` goes straight to your scrollback: the model never sees it and it never enters the session transcript. `send_user_message` starts a turn as if you had typed it — always echoed verbatim first, so a plugin cannot put words in your mouth invisibly; typed mid-stream it steers the running turn instead, exactly like your own typing. `error` is shown to you and, like a trap, is never forwarded to the model.
 
@@ -1373,7 +1444,7 @@ The two command exports live in a second WIT world, `extension-commands`, which 
 
 | Export | Signature | Purpose |
 |---|---|---|
-| `list-events` | `() -> string` | *Optional.* JSON array of PI event names the plugin wants to observe. |
+| `list-events` | `() -> string` | *Optional.* JSON array of event names the plugin wants to observe. |
 | `handle-event` | `(event: string, payload-json: string) -> string` | *Optional.* Called for every event both requested here AND granted by config. Return value is ignored — this is observe-only, a plugin cannot veto or transform through it. |
 
 Delivery needs **both lists to agree**: the plugin's `list-events` and the config's `[[extensions]].events` (`config.toml.example` documents the full grant syntax). Either alone grants nothing — an unsatisfied request (exported but not granted) is reported at load, so a plugin that looks like it should be receiving events but isn't says why. The payload handed to `handle-event` is byte-identical to what a shell hook receives on stdin for the same event — same `HookInput` JSON, same builder.
@@ -1469,18 +1540,4 @@ Entries are patterns, because a plugin that fetches whatever the model hands it 
 
 `*` is the escape hatch, and it is a real one: it turns the second gate off, leaving `allow_network` as the only check — link-local metadata endpoints included. nanopi prints a warning at startup naming the plugin whenever it sees `*` with networking on. A star anywhere else (`api.*.com`) is refused rather than widened, so a typo can't quietly broaden the gate. `*` widens hosts only; the scheme check is separate, so `file://` stays outside the network capability under every pattern. Only `http`/`https`; requests time out at 10s so a plugin cannot hang a turn; redirects are **not** followed, since a 3xx would otherwise walk the fetch onto a host you never approved. Refusals and failures come back to the plugin in-band as `error: `-prefixed strings rather than as traps. A trap in a plugin is reported to the model as a failed tool call — it does not take down nanopi, and a `.wasm` that fails to load is skipped with a warning rather than blocking startup.
 
-**Runaway plugins.** Guest code gets a ~30s wall-clock budget per tool call, enforced by wasmtime's epoch interruption. Exceeding it is a trap, which surfaces to the model as a failed tool call and leaves the plugin callable — the instance is rebuilt, so one bad call does not disable it for the rest of the session. Without the budget, a plugin containing an infinite loop would wedge nanopi permanently: the guest holds a real thread with no yield points, so <kbd>Esc</kbd> cannot reach inside it.
-
-The budget applies to **guest** code only. Epoch interruption is instrumentation compiled into the guest, so it cannot interrupt a host function that is already running — a plugin blocked inside `host-http-get` or `host-fs-read` is bounded by those functions' own limits (a 10s request timeout; regular-files-only and a 1 MiB cap, which is what stops a FIFO from blocking forever), not by the epoch deadline. Worst case for one call is therefore the budget plus one host call, not the budget alone.
-
-**Name collisions.** A plugin may not register a tool whose name already exists. Collisions are reported and skipped, so a plugin cannot quietly replace `bash`.
-
-Commands are stricter, and the two rules genuinely differ. A **tool** collision is first-wins: the tool already registered stays and the newcomer is skipped. A **command** collision refuses *both* claimants — if two plugins each register `/deploy`, neither gets it, because silently picking a winner would mean `/deploy` runs whichever plugin happened to load first. A command whose name belongs to a built-in like `/compact` is skipped. Every case prints a warning naming the plugin(s), and never affects that plugin's other commands or any of its tools.
-
-Plugins are loaded at startup and on `/new`, `/resume`, `/fork`, `/import` — and, as of v0.12.0, on `/reload`, which re-reads `[[extensions]]` and hot-swaps the live registry.
-
-**Hot reload.** `/reload` loads the new `.wasm` files *first*, then unregisters the old tools and commands, then registers the new ones — so a plugin whose file has stopped loading keeps the instance that is already running, and `/reload` says so in red rather than leaving you with neither the old plugin nor the new one. It reports what it did: how many plugins reloaded, how many tools and commands they brought, which plugins the config no longer lists (unregistered), and which failed. Grants are re-read from the config, so revoking `allow_network` takes effect on `/reload`; a failed plugin keeps its old grant row, because that row describes what is actually still running.
-
-A tool call already in flight when a reload lands is **refused, not executed and not silently substituted**: the plugin's old instance recognises that it has been replaced and returns an `error:` string naming the reload as the reason, both before the call starts and after the guest returns. The second check is the one that matters — you are never told a call succeeded when its result came from code that has since been replaced. Side effects the call already had (a file written, an HTTP request sent) stand, and the refusal says so. Events are not delivered to a replaced instance at all.
-
-Host-side plugin state s
+**Runaway plugins.** Guest code gets a ~30s wall-clock budget per tool call, enforced by wasmtime's epoch interruption. Exceeding it is a trap, which surfaces to the model as a failed tool call and leaves the plugin callable — the instance is rebuilt, so one bad call does not disable it for the rest of the session. Without the budget, a plugin containing an infinite loop would 

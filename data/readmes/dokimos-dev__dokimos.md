@@ -50,7 +50,7 @@ Add the dependency to your `pom.xml` (check [Maven Central](https://central.sona
 <dependency>
     <groupId>dev.dokimos</groupId>
     <artifactId>dokimos-core</artifactId>
-    <version>0.37.2</version>
+    <version>1.1.2</version>
 </dependency>
 ```
 
@@ -264,7 +264,7 @@ Add the modules you need (check [Maven Central](https://central.sonatype.com/art
 
 ```xml
 <properties>
-    <dokimos.version>0.37.2</dokimos.version>
+    <dokimos.version>1.1.2</dokimos.version>
 </properties>
 
 <dependencies>
@@ -339,7 +339,7 @@ Add the modules you need (check [Maven Central](https://central.sonatype.com/art
 <summary>Gradle</summary>
 
 ```groovy
-def dokimosVersion = '0.37.2' // check Maven Central for the latest version
+def dokimosVersion = '1.1.2' // check Maven Central for the latest version
 
 dependencies {
     implementation "dev.dokimos:dokimos-core:$dokimosVersion"
@@ -531,7 +531,7 @@ Run an agent built with [Spring AI Agent](https://github.com/spring-projects-exp
 
 ### Spring AI Alibaba
 
-Capture a Spring AI Alibaba graph-agent run as an `AgentTrace` and score its tool calls. Targets the current 1.1.x line (`spring-ai-alibaba-agent-framework`). See the [Spring AI Alibaba integration guide](https://dokimos.dev/integrations/spring-ai-alibaba).
+Capture a Spring AI Alibaba graph-agent run as an `AgentTrace` and score its tool calls. Works with `spring-ai-alibaba-agent-framework` 1.1.2 to 2.1. See the [Spring AI Alibaba integration guide](https://dokimos.dev/integrations/spring-ai-alibaba).
 
 ### Embabel (Java 21+)
 

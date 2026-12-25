@@ -1,4 +1,4 @@
-# shopping-aggregator
+# Shopping Aggregator
 
 <!-- generated:languages -->
 **English** | [简体中文](README_CN.md)
@@ -8,7 +8,7 @@ A price comparison skill for Claude Code that helps shoppers find the lowest ver
 
 <!-- generated:badges -->
 [![Claude Code: Skill](https://img.shields.io/badge/Claude%20Code-Skill-D97757)](https://docs.claude.com/en/docs/claude-code/skills)
-[![Version: v3.1.0](https://img.shields.io/badge/Version-v3.1.0-blue)](CHANGELOG.md)
+[![Version: v3.2.1](https://img.shields.io/badge/Version-v3.2.1-blue)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Config Schema: v3](https://img.shields.io/badge/Config%20Schema-v3-informational)](CONFIG.md)
 [![Built with: skill-smith](https://img.shields.io/badge/Built%20with-skill--smith-blueviolet)](https://github.com/DaizeDong/skill-smith)
@@ -33,19 +33,37 @@ It is not:
   instruction, never redeems cashback for you, and hands lodging and flights off before
   any booking.
 
+<!-- generated:demo -->
+## Reproduce the Demo
+
+[Synthetic Input](skills/shopping-aggregator/scripts/retail-offers.json) · 2026-12-24
+
+From the repository root
+
+```sh
+python skills/shopping-aggregator/scripts/retail_demo.py
+```
+
+Store A lists the lamp for $20, but $7 shipping and $2 tax bring it to $29. Store B lists it for $24 with free shipping. After $2 tax and a $3 cart discount, Store B wins at $23. All prices are in USD.
+<!-- /generated:demo -->
+
 ## Alternatives
 
 <!-- generated:comparison -->
 | Project | When to Use It | What You Get |
 |---|---|---|
 | **[shopping-aggregator](skills/shopping-aggregator/SKILL.md)** | Compare checkout totals for the same product, or compare hotel rates and airfares | Ranked offers with seller, stock, cart-tested discounts and gaps in coverage |
+| [ShopSavvy](https://github.com/shopsavvy/shopsavvy-claude-plugin) | Look up a product by barcode, ASIN, name or URL | Current retailer prices and price history from ShopSavvy's hosted MCP server |
+| [Winston Shopper](https://github.com/zt994451054/winston-shopper) | Compare Taobao, JD and Pinduoduo offers in a signed-in Chrome browser | Read-only product and review lookups with Markdown or CSV export |
+| [Channel3 Product Discovery](https://github.com/channel3-ai/skills#product-discovery) | Search a product catalog by text or image using the Channel3 CLI | Matching products, availability and offers from different retailers |
+| [SmartBuy](https://github.com/agentsope/smartbuy-skill) | Check whether a sale price on Taobao, JD or Pinduoduo is a good deal | A buy-or-wait recommendation with cross-store prices and available price history |
 | [Claude the Price Hunter](https://github.com/gustavohsouza/claude-the-price-hunter#what-it-does) | Find the same product on Brazilian marketplaces by text or photo | Totals after shipping, taxes and coupons, with carts prepared for the cheapest and fastest options |
 | [Firecrawl Shop](https://github.com/firecrawl/skills/blob/main/skills/workflows/firecrawl-shop/SKILL.md) | Choose a product within a budget using retailer pages and reviews | A sourced recommendation comparing models, sellers, prices and review findings |
 | [maishou](https://github.com/aahl/skills/blob/main/skills/maishou/SKILL.md) | Search Chinese marketplaces such as Taobao, JD.com and Pinduoduo by keyword | Prices and coupons, with a detail lookup for the purchase link |
 | [PriceWin Price Comparison](https://github.com/Price-Win/pricewin-skills-hub/blob/main/skills/pricewin-price-comparison/SKILL.md) | Compare hotel rates for specific dates through the PriceWin MCP server | Rates by booking site, with cancellation deadlines for OpenTravel rate plans |
 | [claude-buy-skill](https://github.com/kirvahe/claude-buy-skill#features) | Research products by name, photo or description using a Spain store preset | Unit prices and price history, with separate modes for research, adding to cart and checkout |
 
-Project documentation checked on 2026-12-06.
+Project documentation checked on 2026-12-24.
 
 - With the synthetic quote evaluated at 12:00 UTC on 2030-01-02, the airfare calculator returned USD 140.00 for a USD 100 fare, USD 10 tax, USD 20 checked baggage and USD 10 seat selection. (2026-12-06, [evidence](skills/shopping-aggregator/reference/domains/air-travel.md#reproduce-the-sample-total))
 - Claude Code 2.1.337 installed and enabled this plugin from a local checkout in a fresh configuration with `claude plugin install shopping-aggregator --marketplace ./`. (2026-12-06, [marketplace.json](.claude-plugin/marketplace.json))

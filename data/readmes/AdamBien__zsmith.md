@@ -550,7 +550,17 @@ agent.withTools(decider.tool());
 lightmetal.decider.model=strands-decider-12B-gemma4-v2-2611-Q8_0.gguf
 ```
 
-With `lightmetal.decider.model` set, `lightmetal.jar` no longer auto-selects lightmetal chat: the agent loop runs on `llm.provider` (Claude by default), because lightmetal loads a decider or a generator in one process, never both. Unset, lightmetal's own `model` setting names the decider and the auto-selection stays as described above. Invalid requests are rejected by lightmetal; `decide` fails with its message, and the `decide` tool answers it as text so the model can correct its questions.
+With `lightmetal.decider.model` set, `lightmetal.jar` no longer auto-selects lightmetal chat: the agent loop runs on `llm.provider` (Claude by default), because the jar is then on the classpath for the decider. Unset, lightmetal's own `model` setting names the decider and the auto-selection stays as described above. Invalid requests are rejected by lightmetal; `decide` fails with its message, and the `decide` tool answers it as text so the model can correct its questions.
+
+To run both the agent loop and the decisions on lightmetal, configure it as the provider and name both models. Each stays loaded, so both must fit in memory:
+
+```properties
+llm.provider=lightmetal
+lightmetal.model=/abs/path/to/model.gguf
+lightmetal.decider.model=strands-decider-12B-gemma4-v2-2611-Q8_0.gguf
+```
+
+Name both, because either one falls back to lightmetal's own `model` setting. This needs a `lightmetal.jar` whose chat and decision providers may share a process; check [lightmetal's README](https://github.com/AdamBien/lightmetal#strands-decider) for what is tested on Metal.
 
 For benchmarking or remote inference you can also point the **Claude** client at LightMetal's HTTP server (`-serve` mode); its `/v1/messages` endpoint is byte-compatible with Anthropic's:
 
@@ -708,9 +718,11 @@ Run it directly:
 - `Tool.of(name, description, schema, fn)`: full form with an explicit input schema (use `Tool.schema(...)` to declare parameters).
 - `Tool.of(name, description, fn)`: short form for parameter-less tools; the input schema defaults to `Tool.emptySchema()`.
 
+A tool that returns a problem as text instead of throwing should open that text with `Error:`. The model reads either; the recording counts the call as failed only with the prefix.
+
 ### JFR Configuration
 
-zsmith emits JDK Flight Recorder events for every run's harness, agent turn, LLM API call, tool invocation, sub-agent dispatch, skill load, and memory access, all under the `zsmith` category.
+zsmith emits JDK Flight Recorder events for every run's harness and rating, agent turn, LLM API call, tool invocation, sub-agent dispatch, skill load, and memory access, all under the `zsmith` category.
 
 The simplest way to record them is configuration: no launcher flag, and it travels with the agent when the script is copied:
 
@@ -732,13 +744,14 @@ Open `calculator.jfr` in JDK Mission Control and filter the event browser by cat
 |-------|----------|------------------|
 | `airhacks.zsmith.agent.Turn` | `zsmith / agent` | One iteration of the chat loop with stop reason and tool counts |
 | `airhacks.zsmith.agent.Harness` | `zsmith / agent` | What a run ran on: version, provider, model settings, iteration limit, and hashes of instructions, tools and skills |
-| `airhacks.zsmith.claude.APICall` | `zsmith / claude` | HTTP call to the Anthropic Messages API with token usage and attempt number |
-| `airhacks.zsmith.openai.APICall` | `zsmith / openai` | HTTP call to the OpenAI Chat Completions API with token usage |
+| `airhacks.zsmith.agent.Rating` | `zsmith / agent` | Whether a run did its task, as rated by the script |
+| `airhacks.zsmith.claude.APICall` | `zsmith / claude` | HTTP call to the Anthropic Messages API with token usage, attempt number, and status or failure type |
+| `airhacks.zsmith.openai.APICall` | `zsmith / openai` | HTTP call to the OpenAI Chat Completions API with token usage, and status or failure type |
 | `airhacks.zsmith.lightmetal.APICall` | `zsmith / lightmetal` | In-process GGUF generation call with token usage |
 | `airhacks.zsmith.fm.APICall` | `zsmith / fm` | HTTP call to the local server of the on-device Apple Foundation Model with token usage |
 | `airhacks.zsmith.decider.Decision` | `zsmith / decider` | In-process decision by a Strands Decider model with token usage and elapsed time |
-| `airhacks.zsmith.tools.Invocation` | `zsmith / tools` | Single tool execution with outcome, result size, and failure type |
-| `airhacks.zsmith.agent.Dispatch` | `zsmith / agent` | Delegation to a sub-agent |
+| `airhacks.zsmith.tools.Invocation` | `zsmith / tools` | Single tool execution with outcome (`success`, `error`, `reported_error`, `denied`, `not_available`), result size, and failure type |
+| `airhacks.zsmith.agent.Dispatch` | `zsmith / agent` | Delegation to a sub-agent with outcome: `success`, or why the sub-agent ended without a finished answer |
 | `airhacks.zsmith.skills.Load` | `zsmith / skills` | Skill read from disk during `SkillStore` init |
 | `airhacks.zsmith.memory.Access` | `zsmith / memory` | Read or write of a persistent memory store |
 
@@ -746,7 +759,7 @@ For a focused recording, pass a custom `.jfc` file enabling only the `airhacks.z
 
 ### Correlation
 
-Every event of one `chat` or `act` invocation carries the same `runId`, so the recording can be grouped instead of guessed at. A tool call issued in parallel runs on its own virtual thread, which makes timestamps and thread ids useless for the job. `Turn` events also carry `iteration`, `depth`, and `parentRunId`, so a delegated run points back at the run that delegated to it and the sub-agent tree can be reconstructed. `Invocation` events carry the model's own `toolUseId`, which ties the event to the exact content block that requested it.
+Every event of one `chat` or `act` invocation carries the same `runId`, so the recording can be grouped instead of guessed at. A tool call issued in parallel runs on its own virtual thread, which makes timestamps and thread ids useless for the job. `Turn` events also carry `iteration`, `depth`, and `parentRunId`, so a delegated run points back at the run that delegated to it and the sub-agent tree can be reconstructed. Their `sessionId` groups the runs of one conversation: it is the `runId` of the run that opened it. `Invocation` events carry the model's own `toolUseId`, which ties the event to the exact content block that requested it.
 
 Filter by `runId` in JDK Mission Control to see one conversation end to end, or read it in code:
 
@@ -778,7 +791,10 @@ Every rule is arithmetic over recorded fields — no model reads the recording. 
 | `idle-gap` | The run's own calls were spaced further apart than the prompt cache lives — the cause of which `cache-expired` is the effect. Names the tool that filled the stretch, where one did: a question nobody answered and a sub-agent still working are the same gap and not the same problem. Judged against the cache TTL the call before the gap recorded (`cacheTtlSeconds` on `claude.APICall`); a recording without it is judged against the 5-minute default, and the finding says so. |
 | `context-carried` | What each tool left in the conversation, summed per tool and ranked by bytes times the turns that carried them. Judged on the carry, not on any one result: the largest single result is routinely not the largest cost. |
 | `batching` | How many tool calls the run got out of each turn that asked for any. Counted per turn, never by how the tools executed — concurrency is a property `Tool.parallel()` declares, so a run using only sequential tools has serialized nothing. |
-| `retries`, `tool-failures` | Straight from the run's report, keyed by what went wrong. |
+| `api-failures` | Calls to the model that were answered with an error or not at all, keyed by HTTP status (`http_500`) or failure type (`HttpTimeoutException`). A recording without a single call is a `NOTE`, never a `PASS`. |
+| `retries` | Calls that were repeated. |
+| `tool-failures` | Tool calls that failed or were refused, keyed by what went wrong. `reported_error` is a tool that returned a text opening with `Error:` instead of throwing. |
+| `truncated`, `refused` | The last answer was cut off (`max_tokens`, `model_context_window_exceeded`) or the model refused (`refusal`). |
 | `incomplete` | The run never reached a terminal turn. |
 | `subagent-cost` | What a delegated run spent, reported against the child and never added to the parent. |
 
@@ -797,7 +813,8 @@ run d595382d-12cf-464a-8ddf-0b5fc98ec35f
   WARNING cache-expired          the prefix was re-created at write price instead of read from cache — turn 6 read 0 cached tokens and wrote 68789 after 16m 23s waiting on user_question
   NOTE    idle-gap               the run was blocked longer than the prompt cache lives — 16m 23s waiting on user_question between turn 5 and turn 6, cache TTL is 5m 00s
   NOTE    context-carried        recall_memory carried 1348 KB through the run — 3 calls totalling 81211 bytes, longest carried 17 turns
-  PASS    retries                every API call succeeded on its first attempt — 18 calls, 0 retries
+  PASS    api-failures           every API call was answered — 18 calls
+  PASS    retries                no API call was repeated — 18 calls, 0 retries
 ```
 
 What a run *should* have done in any sense a threshold cannot express stays out: that needs the
@@ -812,7 +829,9 @@ Set `transcripts.enabled=true` to store each conversation under its `runId` in t
 transcripts.enabled=true
 ```
 
-Off by default: this writes whole conversations to disk. Records are browsable XHTML pages under `~/.zsmith/[agentName]/memory/transcripts/`, and readable in code through `TranscriptLog.forAgent(name).read(runId)`.
+Off by default: this writes whole conversations to disk. Records are browsable XHTML pages under `~/.zsmith/[agentName]/memory/transcripts/`, and readable in code through `TranscriptLog.forAgent(name).read(runId)`. The transcript of a delegated run names the run that delegated to it as `parentRunId`; that transcript is in the database of the delegating agent.
+
+Each `chat` is a run of its own and stores the conversation up to that point, so later transcripts repeat the earlier ones. The runs of one conversation share a `sessionId`, the `runId` of its first run; clearing the memory opens a new session. A served agent opens one per HTTP session. The `X-Session-Id` itself is not recorded, because whoever knows it can continue the conversation.
 
 ### Harness
 
@@ -825,6 +844,19 @@ jfr print --events airhacks.zsmith.agent.Harness ~/.zsmith/airhacksfm/recordings
 With `transcripts.enabled=true` each transcript names its harness, and the full text is stored once per harness under `~/.zsmith/[agentName]/memory/harnesses/`, readable through `TranscriptLog.forAgent(name).harness(harnessId)`.
 
 Recalled memories are not part of the instructions hash: an agent that remembers something new still runs on the same harness. Two changes go unnoticed: the code of a tool whose name, description and schema stay the same, and tool permissions.
+
+### Rating
+
+A run that ends with `end_turn` only says that the model stopped, not that its answer was right. The script knows, or can ask, so it rates the agent's latest run:
+
+```java
+var answer = calculator.chat("What is 42 * 17?");
+calculator.rate(answer.contains("714"), "expected 714");
+```
+
+This emits a `Rating` event under the run's `runId`. With `transcripts.enabled=true` the rating and its reason are also added to the transcript; the reason never reaches the recording. Rating a run again replaces the earlier rating, and a run nobody rated stays unrated.
+
+Together with the `Harness` event this shows whether a change made an agent better: compare the ratings of the runs before and after it. Runs of [served sessions](#serving-over-http) cannot be rated yet.
 
 ## Serving over HTTP
 
@@ -1002,10 +1034,25 @@ var agent = new Agent("planner")
 ~/.zsmith/planner/memory/
 ├── index.html          # links both tables
 ├── episodes/
-└── improvements/       # artifact, name, observation, trigger, suggestion
+└── improvements/       # artifact, name, observation, trigger, suggestion, runs
 ```
 
-A report records an incident rather than proposing a change. `observation` (what the instruction failed to say) and `trigger` (the input that exposed it) are required; `suggestion` is optional, because an agent never observes how a different instruction would have played out; it is a reliable witness and an unreliable designer of its own prompt. A report missing its trigger is refused, which is what keeps the table from filling with "the task went well". Reporting the same gap twice is skipped.
+A report records an incident rather than proposing a change. `observation` (what the instruction failed to say) and `trigger` (the input that exposed it) are required; `suggestion` is optional, because an agent never observes how a different instruction would have played out; it is a reliable witness and an unreliable designer of its own prompt. A report missing its trigger is refused, which is what keeps the table from filling with "the task went well". A gap is kept once: reporting it again adds the run to the `runs` of the kept report and changes nothing else.
+
+`runs` leads from a gap to the conversations that show it, and its length says in how many runs the gap was met:
+
+```java
+ZCfg.loadBaseConfig("zsmith"); // only in a script that creates no Agent
+var transcripts = TranscriptLog.forAgent("planner");
+for (var gap : ImprovementLog.forAgent("planner").all()) {
+    IO.println("%d runs: %s".formatted(gap.runs().size(), gap.headline()));
+    for (var run : gap.runs()) {
+        transcripts.read(run).ifPresent(transcript -> IO.println(transcript.conversation()));
+    }
+}
+```
+
+Only runs with `transcripts.enabled=true` have a conversation to read. A gap found by dreaming names the runs it was found in as well. Dreaming reads the instructions, tool definitions and skills of the latest run, how each run ended and how it was [rated](#rating), so it proposes only what the current instructions leave out.
 
 Nothing written here reaches the agent. The log is read and applied by a human: an agent that edits its own `system.prompt` has no oversight, and a bad edit changes the behaviour that would justify the next one.
 

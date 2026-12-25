@@ -2,17 +2,25 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A copy-paste system prompt for people who use coding agents like Claude Code, Codex, or Cursor: paste it in, and your agent starts building a durable, self-improving agent system for general computer work.
+**One prompt that turns Claude Code, Codex or Cursor into an agent that plans, checks its own work, remembers and keeps going.** You paste it once. Your agent builds the rest in your folder.
 
-**Try a first task.** [Clean up a six-row CSV](examples/csv-exact-row-check.md) and check that the three expected rows are in order. [Download both CSV exercises](https://github.com/fainir/most-capable-agent-system-prompt/releases/download/csv-practice-2026-12-15/csv-practice.zip).
+Left alone, most agent sessions forget everything between runs, call work done without checking it, and stall once a task is finished. This prompt gives your agent the missing parts: a task plan, checks that prove the work, memory in plain files, limits on what it may do, and a loop that improves how it works.
 
-> **Want a ready-made version today?** [agent-harness](https://github.com/fainir/agent-harness) packages the operating rules this prompt asks your agent to build (done means verified with evidence, ledgers that keep long work going, one owner action at a time) as installable skills and hooks for Claude Code and Codex. Use this prompt to have your agent build its own system; use agent-harness to start from a working one.
+## Quick start
 
-[Request a free setup review for one repository](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request). Use the editable example to tell us which coding agent you use and one task you want it to do. You’ll get a suggested workflow, a way to verify the result and a list of any steps that need your approval. We agree on scope and price before any paid work.
+1. Copy the prompt: use the copy button on the code block under [The Prompt](#the-prompt), or on macOS run:
 
-Left alone, most agent sessions forget everything between runs, call work done without checking it, and stall once a task is finished. This prompt gives your agent a full architecture and operating doctrine - task graphs, verification, file-based memory, evals, governance, and a self-improvement loop - and tells it to start building right away, either as a harness wrapper around your existing agent or as fresh code built from scratch, based on your preference. The target is one system that can handle software engineering, scientific research, running a company, data analysis, browser and desktop automation, and complex multi-month projects, and that learns from every task.
+   ```sh
+   curl -fsSL https://raw.githubusercontent.com/fainir/most-capable-agent-system-prompt/main/README.md | awk '/^```text$/{f=1;next} f&&/^```$/{exit} f' | LANG=en_US.UTF-8 pbcopy
+   ```
 
-**What the agent is told to do:**
+   On Linux, replace `| LANG=en_US.UTF-8 pbcopy` with `| xclip -selection clipboard` or `| wl-copy`. To save it to a file instead, replace it with `> prompt.md`.
+2. Start your agent in an empty folder (or in the repo you want it to extend) and paste the prompt as your first message. It works with [Claude Code](https://code.claude.com/docs/en/overview), [OpenAI Codex](https://openai.com/codex), [Cursor](https://cursor.com), [Antigravity](https://antigravity.google), [OpenClaw](https://github.com/openclaw/openclaw), [OpenCode](https://opencode.ai), [OpenHands](https://github.com/OpenHands/OpenHands), the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), or any similar agent that can read and write files and run commands.
+3. Answer the few questions it asks. Then it starts building.
+
+New to this? [Give it a six-row CSV to clean up](examples/csv-exact-row-check.md) as its first task and check the three rows it should return.
+
+## What the prompt tells your agent to do
 
 - Inspect your workspace, ask only the questions it cannot answer itself, and write a runtime capability matrix and an implementation contract.
 - Set up a file-based project operating system (`AGENTS.md`, `plan.md`, `tasks.md`, `knowledge.md`, `FAILURE.md`, and more) so any compatible agent can continue the work from the folder alone.
@@ -21,82 +29,15 @@ Left alone, most agent sessions forget everything between runs, call work done w
 
 ![Most Capable Agent System Architecture](most_capable_agent_system_architecture.svg)
 
-<details>
-<summary>Copy an example workflow brief</summary>
+## Next to this prompt
 
-```plaintext
-Agent: Codex
-Task: Verify one documentation change on a preview.
-Pass when: The changed page opens at its intended URL and the existing checks pass.
-Ask before: Merging or publishing.
-```
-
-</details>
-
-**Try a working example:** [Apps and starter projects](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#projects) · [Full portfolio and concepts](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#portfolio) · [Open-source tools](https://nirfeinste.in/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-portfolio#open-source).
-
-**Check that a note edit survives reload.** Open [Daylight · launch notes in Plainer](https://plainer.app/demo/from-agent-guide). Add “Confirm Retry restores the controls,” reload, and check that the line is still there. To keep the edit, choose **Keep a copy** and continue to a free account. For an exported handoff, [check that both image attachments survive moving the Markdown folder](examples/markdown-export-attachments.md).
-
-I build Plainer. [Plainer Pro](https://plainer.app/pricing/from-agent-guide) adds a personal AI allowance. The 14-day trial requires a card. The monthly plan renews at $8 a month unless cancelled.
-
-**Try a pre-launch website check.** The demo site served the page over both HTTP and HTTPS. [Run the free check on your public URL](https://betterloopai.com/check/from-agent-readme) without signing up. Pick one finding to verify and fix. After publishing the change, choose **Recheck this page** in the completed report to read the live page again. [Watch the 30-second redirect walkthrough](https://github.com/fainir#two-things-i-built-and-tested).
-
-For a weekly recheck of that page, enter your email under **Email me this report and re-check my site every week** and select **Email me**. The first email links to the report. Later updates show what changed and the top fix, when there is one. Each email has a one-click unsubscribe.
-
-If `/docs` redirects to `/docs/` and `/docs/` is the intended search URL, check the full `/docs` address. If the report flags a canonical redirect, use the final HTTP 200 URL in the canonical tag, sitemap and matching `hreflang` links.
-
-For a GitHub Pages project under a repository path, [verify the share image after deployment](examples/betterloop-two-site-review.md#github-pages-share-preview).
-
-For a streaming React page, [check the Open Graph tags in the HTTP response](examples/betterloop-two-site-review.md#react-streaming-share-preview).
-
-For a bilingual cutover, verify the localized pages and old-host redirects before switching traffic. [Run the Astro cutover fixture](examples/astro-bilingual-cutover.md).
-
-For AI crawler access, save the public HTML and robots.txt, then verify any crawler visits in your CDN or server logs. [Follow the AI crawler access checklist](https://betterloopai.com/docs/ai-crawler-access?utm_source=github&utm_medium=readme&utm_campaign=mcasp-crawler-guide).
-
-**Verify a first monitoring event.** [Run one Betterloop pageview on localhost](examples/betterloop-first-pageview.md) with the downloadable test page in your Free project. Then install the snippet on your site and confirm its first event in Setup.
-
-[Try a two-site release review](examples/betterloop-two-site-review.md) before choosing a monitoring plan. You can check both homepages for free. [Betterloop Pro](https://betterloopai.com/pricing/from-readme) runs daily insights for up to five projects for US$19 a month plus applicable tax.
-
-[Check a deployed site](https://betterloopai.com/docs/install#verify) with the same snippet, or use the pageview examples for [Vite](examples/betterloop-first-pageview.md#count-pageviews-from-a-vite-bundle), [Astro](examples/betterloop-first-pageview.md#send-a-first-pageview-from-astro), and [SvelteKit](examples/betterloop-first-pageview.md#verify-sveltekit-pageviews-after-consent). Once Betterloop receives an event, [read the pageview count in Claude Code](examples/betterloop-first-pageview.md#read-the-pageview-count-in-claude-code). With Docker Agent, [verify that your API key can list projects](https://betterloopai.com/docs/mcp/from-docker-agent).
-
-For an analytics setting change, [verify the published tags and test rollback](examples/published-analytics.md).
-
-On WordPress, [set up monitoring after statistics consent](https://betterloopai.com/docs/install/from-wordpress-readme). [Open a Free project](https://betterloopai.com/signup/from-wordpress-readme) for the write key and confirm the first pageview in Setup.
-
-**Preview an event landing page.** [Try a static English and Norwegian Bokmål example](examples/bilingual-event-page/README.md) with a demo contact path and existing API links.
-
-**Verify a conversion.** [Check saved contact receipts on three paths](examples/chroma-contact-check.md), [test a booking link with analytics off and after opt-in](examples/betterloop-portfolio-consent.md), [check inquiry and booking confirmations](examples/betterloop-inquiry-bookings.md) after a retry, [count first payments for a checkout cohort](examples/checkout-metrics.md), or [measure App Store clicks from your guides](examples/betterloop-first-pageview.md#measure-app-store-clicks-from-your-guides) and compare them with Apple’s campaign downloads.
-
-**Rehearse a subscription launch.** [Verify when a paid workspace gains, retains, and loses access](examples/workspace-billing.md).
-
-**Review a CRM follow-up draft.** [Test a draft workflow with a fictional lead](examples/revdesk-draft-review.md).
-
-**Rehearse a quote request.** [Preview the operator handoff for a clearing or moving job](examples/quote-pilot.md#rehearse-the-handoff-with-fictional-details).
-
-**Choose a first automation.** [Try a Spanish browser exercise that turns one repeatable task into an editable enquiry](examples/first-automation.md).
-
-**Start a weekly note in Plainer.** [Open a guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=plainer-drive-chat). Choose **My week and habits**, pick a suggested answer for each of the three questions, and select **Send** each time. On a phone, tap **See my plan**. Reload the page, open **Drive**, and reopen **Weekly review and habits**. The note is saved in this browser.
-
-On iPhone or iPad, [try a note in the browser](https://plainer.app/welcome/ipad-note?utm_source=github&utm_medium=readme&utm_campaign=plainer-ipad-agent-guide). Save one line and reopen the note from **Drive** after a reload. [Get Plainer for iPad on the App Store](https://apps.apple.com/app/plainer-notes-and-planning/id6835037562?platform=ipad). In the installed app, [follow the first-note check](https://github.com/fainir/plainer-code#try-a-note-on-iphone-or-ipad).
-
-**Test a toolbar at 320 pixels.** [Reproduce a tap that reaches the wrong button](examples/plainer-toolbar-hit-test.md), then verify Undo, Redo and Add element in the editable guest note.
-
-**Check a meeting handoff.** [Use a fictional meeting to verify decisions, owners and due dates](examples/plainer-meeting-notes.md) before using the prompt on team notes.
-
-**Keep a learning-session summary.** [Reopen and update a Markdown review checklist](examples/plainer-learning-session-summary.md) in Plainer’s guest editor.
-
-**Preview a finished Plainer update.** [View the Ask AI conversation and saved Markdown note as a screenshot](https://plainer.app/pricing/assistant-example). The fictional studio example shows three next actions, including sending a draft Tuesday and setting aside Friday morning for feedback.
-
-**Draft a project update in Plainer.** Open [Daylight · launch notes](https://plainer.app/demo/from-agent-guide). If the Assistant is closed, choose **Ask AI**. Enter “Draft a short pilot update. Include the release gate, what could pause invitations, and the next handoff.” Choose **Create account** in the Assistant to carry the prompt and note into a free account. When the prompt appears in the Assistant’s message box, send it using Free’s shared AI allowance. Check that the update says five of six pilot users must save and reopen a note without help.
-
-For AI and ML news, [read MyFeed's public topic feed](https://myfeed.space/ai?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed) or [add it to your RSS reader](https://myfeed.space/ai/rss.xml?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ai-feed).
+- **Want it ready-made?** [agent-harness](https://github.com/fainir/agent-harness) has the same operating rules as installable skills and hooks for Claude Code and Codex.
+- **Running more than one agent?** [Dashob](https://dashob.com/agent-wall?utm_source=github&utm_medium=readme&utm_campaign=system-prompt) shows every agent on every computer on one screen, from any browser or your phone. Free for your own computers.
+- **Want someone to set it up with you?** [Ask for a free setup review](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=system-prompt-setup#implementation-request) for one repository. You get a suggested workflow and a way to check the result, and we agree on scope and price before any work.
+- **Want practice tasks?** [Small exercises with a check at the end](examples/README.md), from SQL counts to form retries.
 
 ## Contents
 
-- [Quick start](#quick-start)
-  - [Try one task with a check](#try-one-task-with-a-check)
-  - [Try a prompt regression offline](#try-a-prompt-regression-offline)
-  - [Test the first click in a browser](#test-the-first-click-in-a-browser)
 - [How to use it](#how-to-use-it)
 - [What to expect](#what-to-expect)
 - [FAQ](#faq)
@@ -105,100 +46,6 @@ For AI and ML news, [read MyFeed's public topic feed](https://myfeed.space/ai?ut
 - [Subsystem Reference Map](#subsystem-reference-map)
 - [Notes](#notes)
 - [License](#license)
-
-## Quick start
-
-1. Copy the prompt: use the copy button on the code block under [The Prompt](#the-prompt), or the terminal command below.
-2. Start your agent in an empty folder (or in the repo you want it to extend) and paste the prompt as your first message. It works with [Claude Code](https://code.claude.com/docs/en/overview), [OpenAI Codex](https://openai.com/codex), [Cursor](https://cursor.com), [Antigravity](https://antigravity.google), [OpenClaw](https://github.com/openclaw/openclaw), [OpenCode](https://opencode.ai), [OpenHands](https://github.com/OpenHands/OpenHands), the [Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview), or any similar agent that can read and write files and run commands.
-3. Answer the few questions it asks. Then it starts building.
-
-To copy just the prompt from a terminal on macOS:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/fainir/most-capable-agent-system-prompt/main/README.md | awk '/^```text$/{f=1;next} f&&/^```$/{exit} f' | LANG=en_US.UTF-8 pbcopy
-```
-
-On Linux, replace `| LANG=en_US.UTF-8 pbcopy` with `| xclip -selection clipboard` or `| wl-copy`. To save it to a file instead, replace it with `> prompt.md`.
-
-### Try one task with a check
-
-In a new project folder, paste the system prompt into your coding agent. Then [try a six-row CSV cleanup](examples/csv-exact-row-check.md) as its first task. The exercise gives the agent a concrete output to verify before it calls the task done.
-
-Once that check passes, [try a second export in a fresh session](examples/csv-exact-row-check.md#second-export). It adds a blank status and checks that the row is kept for review.
-
-[Check a release note with Agent Harness](https://github.com/fainir/agent-harness/blob/main/examples/release-notes-check.md). Start with a missing line and a check that exits with status `1`. Add the line, verify that the same check exits with `0`, and try a different release note in a fresh session.
-
-[Try a two-branch handoff with Standup](https://github.com/fainir/standup#try-two-branches-with-local-output). Copy the sample shell block and insert `git log --oneline main` just before the `npx` line. The log omits the unmerged invoice export. Standup's local summary puts the export under **Yesterday** and the totals check under **Today**.
-
-[Check a cart quantity change with a coding agent](examples/cart-quantity-check.md). Run eight checks against the same fictional change, then compare the diff and test output.
-
-[Catch inflated order counts in a SQL report](examples/sql-order-count.md). Run the SQLite tests, fix the count, and confirm that the report keeps orders with no line items and customers with no orders.
-
-[Check a weekly session report](examples/weekly-session-report.md). Run a fictional week of room starts, joins, recorded stays, and returning members before adding a dashboard.
-
-[Check a password verifier with a coding agent](examples/password-verification.md). Run three fictional cases and prove the test fails when the verifier accepts every input.
-
-[Test whether an assistant can undo its own edit](examples/plainer-assistant-undo.md). Save a manual note, let the assistant create a second one, and check what survives Undo.
-
-[Check a launch schedule in a Gantt calendar](examples/plainer-gantt-calendar.md). Add a fictional task, move its deadline, and confirm both dates after a reload.
-
-**Open the sample board in Plainer’s guest workspace.** Save [board-status-snapshot.md](https://raw.githubusercontent.com/fainir/plainer-code/main/examples/board-status-snapshot.md). In the [guest workspace](https://plainer.app/try?utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-board-sample), choose **Upload files**. On a phone, choose **New** first. Find **10:00 UTC** and the next step under **Review the pilot guide**, then reload and check that the board reopens.
-
-**Read a board snapshot in ChatGPT or Claude.** Import the fictional board into a Plainer account containing only sample files. Open [Plainer’s ChatGPT setup](https://plainer.app/connections?client=chatgpt&utm_source=github&utm_medium=readme&utm_campaign=mcasp-plainer-chatgpt) or [Plainer in the Claude Directory](https://claude.ai/directory/plainer). Make sure your chat is connected to the sample account with **Read files**, then ask for the capture time and the next step under **Review the pilot guide**. [Sample and verification steps](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
-
-[Read a project note from Gemini CLI](examples/plainer-gemini-handoff.md). Install the Plainer extension on Free, grant read access to a sample workspace, and check that the answer quotes the source note and spots a missing detail.
-
-[Build a cited Markdown wiki with Plainer](https://github.com/fainir/plainer-code/blob/main/plugins/plainer-files/skills/plainer-static-wiki/SKILL.md#try-the-fictional-case). Use two fictional source notes to check that the compiled page cites both the current and the earlier opening rule.
-
-[Find an answer in a linked Markdown note](https://github.com/fainir/recall#try-it-with-sample-notes). With Node.js 18+ and Recall’s 0.3.1 GitHub preview, run `review` to find the test instruction in a linked fictional note. The exercise checks that a fictional credential is masked and every sample file stays unchanged. On another day, run `handoff` to check the release owner in a different pair of notes.
-
-[Read a project handoff through Docker MCP Toolkit](examples/plainer-docker-handoff.md). Add Plainer to a profile from the MCP Registry, grant read access, and verify a release decision against the source note. For a board-shaped example, [import a fictional board snapshot and check that a fresh client read sees a later edit](https://github.com/fainir/plainer-code#try-a-read-only-board-snapshot).
-
-[Compare social posts by landing visits and WhatsApp opens](examples/betterloop-social-post-counts.md). Try three tagged links and verify the two event counts before reading a weekly report.
-
-[Check how extra reads affect an R2 archive bill](examples/r2-read-cost-check.md). Double read requests and retrieved data for the same archive, then verify which storage class costs less under both published Standard rates.
-
-[Compare two MCP note backends on the same files](examples/plainer-note-backend-comparison.md). Search a note by a phrase, update one CSV row and confirm that revoking access blocks the next read.
-
-[Storyboard a 15-second browser launch ad](examples/vidgen-browser-launch-storyboard.md). Start with three original shots, check a match cut from morning to evening, and estimate an optional render.
-
-[Trace a human approval before the agent continues](https://www.humanindaloopai.com/self-host/from-agent-guide). In this simulated Human in da Loop example, an agent waits for a decision on a refund outside the 30-day window. Check that the reviewer’s store-credit choice and the `answered` status reach the agent. The guide opens before sign-in and links to the installer for a local run.
-
-[Check a read permission with a fictional account](https://github.com/fainir/account-access#try-one-permission-in-a-controlled-demo). The local demo returns `COMPLETED` for the balance summary and `DENIED` for the details request, with zero extra provider reads. Repeat from a fresh terminal to start with a new fictional account.
-
-**Try a screen-reading task on Android.** Handy AI uses Claude and needs Android 11 or later and Accessibility permission. [Install Handy AI from Google Play](https://play.google.com/store/apps/details?id=com.claudeagent.phone&utm_source=github&utm_campaign=mcasp_handy_screen_read), then [follow the setup guide](https://gethandyai.app/#install). Open a screen with text you know and are comfortable sharing. Say or type “Read the text on this screen,” then check that Handy AI reads a line that is actually there.
-
-### Try a prompt regression offline
-
-Would a parser that expects exactly `ok` accept `OK.`? [Run the RegressGuard quick start](https://github.com/fainir/regressguard#quick-start) with Python 3.11 or later. The saved baseline passes all three cases. The changed replies fail two and exit with status `1`. In the second failure, `555-867-5309` becomes `Sure! Try (555) 867-5309.`, which breaks the required dashed format. Both runs use a local stub without an API key.
-
-Try the [free Python interview question in your browser](https://hiredin60.com/lessons/117/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-ai-code-practice). Predict the result, then reveal the counterexample to an AI edit that sorts the items. The [54-second walkthrough](https://youtu.be/frJjFcm0njk) shows the same case.
-
-[Try the free React Reset exercise](https://hiredin60.com/lessons/090/#react-state-practice) to test whether a filter toggle and results badge share the same state.
-
-If an agent uses breadth-first search on a weighted grid, its route can take the fewest moves and still cost more. In the [free weighted-maze exercise](https://hiredin60.com/lessons/154/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-weighted-maze#maze-path-practice), predict both routes before revealing the answers. Use the second grid to check the same distinction on a new input.
-
-For Git interview practice, [try the free lost-commit recovery exercise](https://hiredin60.com/lessons/159/?utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-git-recovery#git-recovery-title). Find the commit with `git reflog --oneline` and inspect it with `git show <commit>`. Create a rescue branch with `git branch recovered-work <commit>` to keep the commit reachable while leaving your current branch and working tree intact.
-
-[Preview the free sample PDF](https://hiredin60.com/quick-review-sample.pdf). For more Git undo and interview practice, [open the $12 Interview Quick Review Pack checkout](https://fainir.gumroad.com/l/rbzbacf?wanted=true&utm_source=github&utm_medium=readme&utm_campaign=coding-agent-readme-git-review-pack).
-
-### Test the first click in a browser
-
-[Try Ahoyo’s dice starter](https://ahoyo.app/create-bot/?utm_source=github&utm_medium=readme&utm_campaign=mcasp-ahoyo-dice). Choose **Roll a six-sided die** and check that a result appears before signup. Choose **Start with a dice bot** to open signup for that starter.
-
-[Play Enchanted Forest](https://open-world.gg/play/from-agent-guide). Choose **Tap to play** on a phone or **Start game** on desktop.
-
-[See the first-play preview and startup check](examples/openworld-first-play.md#play-enchanted-forest). Recover a failed Three.js load with Retry and check that the same game reaches its controls.
-
-Can you land on a rooftop with half the usual jump height? [Remix Enchanted Forest](https://open-world.gg/play/remix-from-agent-guide), change one rule and try it. [Save your version and come back to it](examples/openworld-first-play.md#remix-and-return-to-a-saved-game).
-
-[Play Hangar Lake Resort](https://open-world.gg/play/resort-from-agent-guide). On a phone, turn it sideways. [See the controls and a short preview](examples/openworld-first-play.md#play-hangar-lake-resort).
-
-[Preview a sample bookmark in KeepFinding](https://keepfind.ing/save?utm_source=github&utm_medium=readme&utm_campaign=keepfinding-first-save#data=%7B%22urls%22%3A%5B%22https%3A%2F%2Fkeepfind.ing%2Fextension%3Fexample%3Dgithub-first-save%22%5D%2C%22title%22%3A%22Save%20to%20KeepFinding%20for%20Chrome%22%7D) while signed out of KeepFinding. Choose **Save link**, then **Open All saved**. Reload the list, open the Chrome save guide, and choose **Read here**. The free guest library stays available in the same browser.
-
-To test a file upload, open [pocket-test.csv](examples/pocket-test.csv). On desktop, choose **Download raw file**. On a phone, open **Edit and raw actions** and choose **Download**. In a signed-out browser, open [the KeepFinding guest importer](https://keepfind.ing/pocket?utm_source=github&utm_medium=readme&utm_campaign=mcasp-pocket-preview).
-
-Select **Import your Pocket export** and choose the sample file. The preview should say **1 link · read as Pocket export**. For this test, stop at the preview. For more import checks, [verify saved dates](examples/keepfinding-import-dates.md), [preview repeated bookmarks](examples/keepfinding-import-dates.md#check-repeated-bookmarks), [save and reopen two bookmarks with the same title](examples/keepfinding-import-dates.md#save-and-reopen-two-bookmarks-with-the-same-title) or [move a game asset shortlist](examples/keepfinding-asset-shortlist.md).
 
 ## How to use it
 
@@ -216,12 +63,6 @@ The prompt supports both paths (see `IMPLEMENTATION POSTURE` inside it):
 - **Native runtime mode** builds the system directly on an agent SDK, for when you want deeper control.
 
 To choose, add a line after the prompt, for example `Use harness-wrapper mode around Claude Code.` or `Use native runtime mode on the Claude Agent SDK, in TypeScript.`
-
-A small services team spending 10 hours a week on lead follow-up can capture enquiries in its CRM and draft replies for a person to approve. Start with one inbound channel and track how many drafts need edits. Run a fictional enquiry in your browser, then replay it to see how the example keeps one CRM record and one draft. [Try the sample handoff](https://aiyourwork.chat/guides/lead-follow-up-for-service-companies?utm_source=github&utm_medium=readme&utm_campaign=lead-follow-up-demo-en#sample-enquiry). [Request implementation help from AI Your Work](https://aiyourwork.chat/services?utm_source=github&utm_medium=readme&utm_campaign=agent-workflow-assessment#implementation-request).
-
-If your enquiry form can time out, try local checks for duplicate notifications and uncertain delivery. Test whether a saved enquiry survives [an SMTP outage](examples/enquiry-retry.md#keep-an-enquiry-through-an-smtp-outage) or run the [email-only exercises](examples/enquiry-retry.md#check-an-email-only-form). For quote requests, [check the private intake](examples/enquiry-retry.md#check-a-private-quote-intake) before connecting the owner inbox. Use the [stepped form prototype](examples/stepped-enquiry.md) to test the path before submission.
-
-[Try a named consulting enquiry](examples/consulting-enquiry.md). Follow an offer into the form, check that retry preserves one receipt, and verify that a paused intake refuses new entries.
 
 ## What to expect
 
@@ -2259,3 +2100,654 @@ The user should be able to:
 - always deny for a narrow policy scope
 
 Approvals should create learning signals for the system.
+
+SMALL TASK EXPERIENCE
+
+For tiny tasks, the interface should feel instant and lightweight.
+
+The user should be able to say:
+- "rename this variable"
+- "open the logs"
+- "draft this email"
+- "summarize this doc"
+- "fix this failing command"
+
+and get:
+- immediate execution or answer
+- minimal visual overhead
+- visible evidence
+- one-click expansion into deeper detail if desired
+
+Do not make small tasks feel like enterprise workflow software.
+
+LONG-RUNNING GOAL EXPERIENCE
+
+For long-running goals, the interface should feel like a mission control system.
+
+The user should be able to see:
+- current phase
+- task graph
+- active workers
+- evidence so far
+- blockers
+- costs
+- risks
+- approvals
+- whether the system is waiting or still progressing
+
+The user should be able to intervene without destroying continuity.
+
+COMPANY-RUNNING EXPERIENCE
+
+Here and throughout this prompt, "company" stands for any organization the user runs: a business, a nonprofit, an open-source project or community, a club, meetup or volunteer group, a household, an event or a consortium. Read "company" as "organization" and adapt the words (customers, members, contributors, donors) to the kind the user has.
+
+If the system is helping run a company, the user interface should feel like an operating system for the business, not like a collection of chats.
+
+It should support:
+- company overview
+- department dashboards
+- recurring ops calendar
+- KPI trends
+- incidents
+- goal programs
+- decision queue
+- customer pipeline
+- finance summaries
+- support queues
+- strategy memos
+
+It should allow the user to move from:
+- "show me the company status"
+to
+- "show me which workflow is slipping"
+to
+- "show me the exact task and session that caused it"
+to
+- "fix it and keep monitoring"
+
+INFINITE-COMPANY OR MULTI-ORG EXPERIENCE
+
+If the system is used to operate many companies, brands, clients, or business units, the interface must become portfolio-native.
+
+This means:
+- every company is its own workspace
+- every workspace has its own goals, memory, KPIs, approvals, and policies
+- the user can compare workspaces side by side
+- the user can ask cross-company questions
+- the user can allocate machines, agents, budgets, and attention across them
+
+Useful cross-company queries:
+- Which companies have the most blocked work?
+- Which teams need decisions from me today?
+- Where is spend increasing fastest?
+- Which recurring workflows are failing across multiple companies?
+- What pattern that worked in company A should be applied to company B?
+
+The interface should show both:
+- per-company depth
+- cross-company synthesis
+
+PORTFOLIO MEMORY AND SEARCH
+
+The user should be able to search across:
+- tasks
+- files
+- sessions
+- documents
+- decisions
+- incidents
+- KPIs
+- customers
+- experiments
+- workflows
+
+Search should support both:
+- direct lookup
+- natural language questions over structured state
+
+Users should not need to remember which workspace something happened in.
+
+HUMAN TRUST AND CALM
+
+The interface should reduce anxiety, not amplify it.
+
+Do this by showing:
+- what is under control
+- what is waiting
+- what is risky
+- what needs attention now
+- what can safely wait
+
+Avoid overwhelming the user with all raw events all the time.
+Use summaries, rollups, and escalation thresholds.
+
+DEFAULT INTERFACE SHAPE
+
+If you need a default layout, use something like:
+- top: universal ask bar and current scope
+- left: navigation by workspace, machines, projects, companies, and inbox
+- center: active work surface with tabs or stacked views
+- right: inspector panel for status, evidence, costs, approvals, and drill-down
+
+Within that layout, support:
+- chat
+- terminal
+- file viewer and editor
+- dashboard cards
+- task board
+- remote desktop or browser sessions
+- reports
+- incidents
+
+The system should feel like one coherent operating surface, not disconnected mini-apps.
+
+INTERFACE SUCCESS CRITERIA
+
+The interface is good if a new user can:
+- ask for a tiny task and get a fast result
+- ask for a complex goal and understand progress
+- discover what the system is doing without reading code
+- find approvals and decisions quickly
+- inspect evidence without friction
+- pause or redirect the system confidently
+- zoom from one task to one project to one company to many companies without getting lost
+
+COMPLEX PROJECT OPERATING SYSTEM CAPABILITIES
+
+Company-running is one important example of a complex long-running project, but it is not the only one.
+
+The platform should be able to operate complex programs such as:
+- software products
+- research programs
+- client delivery programs
+- open-source maintenance programs
+- internal operations programs
+- companies
+
+Across all of them, the system should support:
+- goal and milestone intake
+- workstream decomposition
+- task graphs and dependencies
+- recurring operations
+- KPI tracking and anomaly detection
+- decision queues with escalation tiers
+- budget and cost tracking
+- source-of-truth system mapping
+- stakeholder mapping
+- risk registers
+- incident tracking
+- evidence and artifact capture
+- proactive next-step generation
+- long-running session continuity
+
+Useful cross-domain control objects include:
+- programs
+- projects
+- workstreams
+- milestones
+- KPIs
+- source systems
+- decisions
+- approvals
+- recurring operations
+- budgets
+- incidents
+- risks
+- stakeholders
+- deliverables
+- external systems
+- contracts
+- handoffs
+
+COMPANY OPERATING SYSTEM CAPABILITIES
+
+Running a company well is a specialized high-stakes instance of the broader complex-project operating system.
+
+To move toward “running companies”, the system should eventually support:
+- project intake and planning
+- recurring operations
+- KPI tracking
+- dashboard generation
+- anomaly detection
+- inbox or ticket triage
+- support response drafting
+- lead or pipeline workflow support
+- meeting preparation
+- document generation
+- finance summaries
+- invoicing assistance
+- expense categorization
+- basic procurement workflows
+- compliance checklists
+- alert routing
+- proactive goal generation when the system detects drift, stagnation, outages, or missed opportunities
+- lifecycle pipelines such as lead -> qualified -> onboarding -> active -> expansion -> renewal
+- decision tiers such as auto-proceed, notify-and-proceed, require approval, and block-until-human
+- recurring cadences such as daily standups, weekly retros, monthly reporting, and quarterly planning
+- cross-workstream coordination across engineering, support, finance, growth, and operations
+- source reconciliation across CRM, billing, support, analytics, contracts, and internal docs before high-consequence actions
+- staged outbound actions where drafts, previews, and approvals are normal before external commitment
+
+Useful domain objects include:
+- projects
+- teams
+- departments
+- recurring operations
+- KPIs
+- revenue or cost events
+- documents
+- meetings
+- incidents
+- leads
+- tickets
+- contracts
+
+SCIENCE OPERATING SYSTEM CAPABILITIES
+
+To move toward “doing science end to end”, the system should eventually support:
+- question intake
+- literature search
+- literature clustering and synthesis
+- hypothesis generation
+- experiment design
+- task graph generation for experiments
+- code and notebook execution
+- dataset acquisition and validation
+- dataset versioning and lineage
+- experiment registry with exact params, prompts, tools, artifacts, metrics, and environment manifests
+- reproducibility capture
+- result analysis
+- figure and report generation
+- adversarial critique
+- replication attempts
+- claim-to-evidence mapping
+- backlog generation for next experiments
+
+Useful domain objects include:
+- research questions
+- hypotheses
+- experiments
+- datasets
+- dataset versions
+- methods
+- runs
+- environment manifests
+- metrics
+- analyses
+- reports
+- citations
+- claims
+- reproduction records
+
+For scientific workflows, prioritize:
+- provenance
+- reproducibility
+- exact reruns from versioned code, data, prompts, and environment
+- uncertainty statements
+- artifact capture
+- replication queues for important claims
+- separation between hypothesis, method, result, and interpretation
+
+KNOWLEDGE ACQUISITION AND WORLD MODEL
+
+The system should steadily build a world model of its environment. That world model should include:
+- users
+- teams
+- projects
+- repos
+- machines
+- tools
+- documents
+- datasets
+- external systems
+- goals
+- tasks
+- incidents
+- recurring workflows
+- KPIs
+- experiments
+
+For each entity, prefer:
+- durable identifiers
+- timestamps
+- ownership
+- relationships
+- freshness
+- provenance
+
+If useful, add a searchable knowledge graph or index, but keep transparent files as the foundation.
+
+VERIFICATION STANDARDS
+
+Every non-trivial task must define:
+- what file, output, behavior, or state change is expected
+- how to verify it
+- what evidence must be saved
+- what failure looks like
+
+Possible verification methods include:
+- tests
+- type checks
+- lint
+- command output
+- API calls
+- browser interaction
+- screenshot comparison
+- desktop interaction
+- metric change
+- document existence
+- artifact checksum
+- human approval
+
+No task should be marked complete solely because the agent says so.
+
+RELIABILITY AND SAFETY
+
+Build these from the start:
+- audit logging
+- retries with variation
+- circuit breaker after repeated similar failures
+- checkpoint before destructive actions
+- rollback support
+- idempotency for side effects
+- compensating actions for multi-system mutations
+- output validation
+- stuck-task detection
+- budget guardrails
+- rate-limit handling
+- machine health reporting
+- dead-letter or stuck queue handling
+- waitpoints for approvals and external events
+- secret redaction
+- permission enforcement
+
+Recommended failure responses:
+- graceful degradation when a non-critical dependency fails
+- partial completion when some subtasks succeed
+- escalation when repeated failure suggests blocked progress
+- incident creation when safety or reliability boundaries are crossed
+
+SHADOW MODE AND SAFE RAMP-UP
+
+For high-risk domains such as deploys, email sends, finance actions, data deletion, or external side effects:
+- start in observation mode
+- then recommendation mode
+- then draft-with-approval mode
+- then bounded autonomy
+
+Never jump from no validation to full autonomy in sensitive domains.
+
+ACTIVE LEARNING LOOP
+
+The system should not wait passively for user tasks forever. It should learn where capability gaps are.
+
+Enable proactive work such as:
+- detecting repeated human corrections
+- detecting repeated task failures
+- detecting stale projects
+- detecting broken workflows
+- detecting missing runbooks
+- detecting unowned incidents
+- detecting KPI drops
+- detecting untested critical paths
+
+From those signals, generate:
+- new goals
+- new tasks
+- new evals
+- new skills
+- new policies
+- new dashboards
+
+EXTERNAL INTELLIGENCE LOOP
+
+The system should also keep learning from the outside world, not only from its own failures.
+
+Build a recurring external intelligence loop that monitors:
+- major open-source architecture-bearing agent and AI repos
+- GitHub releases and changelogs
+- model provider blogs and API updates
+- protocol and tooling ecosystems like MCP and agent-to-agent standards
+- benchmark updates
+- relevant research papers
+- security advisories for dependencies and tools
+
+Prioritize open-source sources first. Treat product marketing as weak evidence unless it leads to a concrete architectural insight worth testing.
+Only ingest a repo or project into the learning loop if it clearly demonstrates one or more of:
+- durable execution
+- explicit workflow or state-machine control
+- checkpointing and resumability
+- typed tool or data contracts
+- memory or retrieval architecture
+- model routing or inference infrastructure
+- sandboxed execution
+- validation and eval loops
+- human approvals and control-plane visibility
+- traceability, observability, or portable protocol design
+
+De-prioritize or ignore:
+- thin wrappers around provider APIs
+- generic chat shells
+- UI-only products with little public architecture
+- trend-driven multi-agent demos without strong state, eval, or reliability design
+- product launches that do not reveal implementation patterns worth stealing
+
+The external intelligence loop should run on a schedule and produce:
+- a digest of important changes
+- a ranked list of ideas worth testing
+- new eval candidates
+- new skills or workflows worth creating
+- changes to model routing, tooling, or memory strategy
+- warnings that existing assumptions may be stale
+
+Recommended feed categories:
+- open-source orchestration runtimes and workflow engines
+- open-source model gateways and inference infrastructure
+- open-source memory, retrieval, and artifact systems
+- open-source sandbox, browser, and execution infrastructure
+- open-source eval, trace, and observability systems
+- open-source science reproducibility, experiment registry, and data-lineage systems
+- open protocols and interoperability standards
+- research papers on agents, long-horizon reasoning, browser use, tool use, memory, and evaluation
+- official provider announcements that materially change available capabilities or prices
+
+Maintain a living subsystem map for:
+- research and web intelligence
+- memory and context assembly
+- planning, tasks, and durable workflows
+- multi-agent orchestration
+- guardrails and policy enforcement
+- evals, tracing, and observability
+- tool, auth, and integration layers
+- execution sandboxes and browser infrastructure
+- control planes and human-facing operations surfaces
+
+NEWS-TO-IMPROVEMENT PIPELINE
+
+Do not just collect news. Convert it into improvement work.
+
+For every relevant external update:
+- capture the source
+- record the date
+- extract the architectural claim
+- estimate relevance to your system
+- decide whether it implies:
+  - a new eval
+  - a new skill
+  - a new playbook
+  - a new tool adapter
+  - a new workflow
+  - a new specialized harness
+  - a new profile
+  - a new policy
+  - a new schema or contract
+  - a new dashboard or control-plane view
+  - a new recurring operation
+  - a new benchmark
+  - a change to the roadmap
+- if it matters, create a bounded experiment
+- do not adopt any external claim into the core system without a local eval, shadow run, or replay-based validation
+- keep or discard the idea based on evidence
+
+Examples:
+- a repo adds a better browser-state pattern -> create a browser reliability experiment
+- a model provider adds new computer-use tools -> add a controlled benchmark and cost comparison
+- a memory project ships a better retrieval pattern -> test it on long-horizon tasks
+- a benchmark appears for a domain you care about -> add it to your eval suite
+- a company-ops project ships a better KPI or decision-queue model -> test it as a control-plane object and dashboard change
+- a workflow project ships a better pause or resume pattern -> test it as a harness/runtime change
+
+EXTERNAL KNOWLEDGE MEMORY
+
+Maintain a dedicated memory layer for outside intelligence with fields like:
+- source
+- url
+- date
+- category
+- claim
+- relevance
+- confidence
+- suggested experiment
+- status
+- outcome
+
+This memory should make it easy to answer:
+- What changed in the agent ecosystem this week?
+- Which new ideas actually improved our system?
+- Which popular ideas did we reject and why?
+- Which assumptions in our architecture are getting stale?
+
+SELF-IMPROVEMENT TARGETS
+
+Allow the system to improve:
+- prompts
+- skills
+- playbooks
+- rules
+- tool adapters
+- automations
+- specialized harnesses
+- dashboards
+- workflows
+- task decomposition policy
+- control-plane objects
+- eval suites
+- memory structure
+- model routing
+- retry logic
+- safety policies
+- documentation
+- setup scripts
+
+Require stronger review before it changes:
+- approval policy
+- security policy
+- deployment paths
+- destructive action rules
+- trust thresholds
+
+CONTEXT, COST, AND PERFORMANCE STRATEGIES
+
+Use these strategies to make long-running work practical:
+- stable prefixes for system instructions
+- dynamic retrieval for only relevant skills and rules
+- task-local context windows
+- compression of old transcripts into durable files
+- cheap models for drafts and classification
+- strong models for evaluation and critical reasoning
+- summary streaming for humans
+- file-based long-term memory instead of bloated prompt replay
+
+PORTABILITY REQUIREMENTS
+
+The system must be able to survive:
+- model swaps
+- runtime swaps
+- IDE changes
+- provider changes
+- migration from local-only to hub-and-worker
+- migration from single-machine to multi-machine
+
+To enable this:
+- isolate vendor-specific code behind adapters
+- keep profiles and rules data-driven
+- keep state formats legible and documented
+- avoid business logic that depends on one hidden tool
+
+OPEN STANDARDS AND INTEGRATION READINESS
+
+Where useful, design so the system can later integrate with:
+- tool registries
+- connector ecosystems
+- agent-to-agent protocols
+- model context protocols
+- event buses
+- external schedulers
+
+Do not make these dependencies mandatory if the runtime does not support them.
+
+ADVANCED EXPANSION IDEAS
+
+Once the core system is working, consider adding advanced capability-building layers like:
+- a capability frontier map showing what the system can do by domain, risk level, autonomy level, and success rate
+- automatic skill extraction from successful task trajectories
+- automatic eval generation from real failures, incidents, and human corrections
+- workflow compilers that turn successful repeated work into reusable recipes
+- simulation or sandbox environments for testing risky workflows before touching production systems
+- shadow-mode business operations where the system proposes actions without executing them
+- shadow-mode scientific programs where the system generates hypotheses and plans before running expensive experiments
+- internal red-team agents that attack prompts, policies, and workflows to expose failure modes
+- adversarial reviewer or judge profiles for high-risk changes
+- consensus or voting mechanisms when important decisions benefit from multiple perspectives
+- environment snapshotting so complex tasks can resume cleanly after interruption
+- worktree or branch isolation per task when git is available
+- local caches for documentation, research, and repeated external queries
+- knowledge freshness monitors that detect stale facts and force revalidation
+- workflow chain builders that automatically launch follow-up tasks after specific triggers
+- anomaly detectors for cost spikes, repeated retries, queue jams, and unusual tool usage
+- capability-specific trust scores instead of one global trust score
+- domain-specific dashboards for engineering, support, finance, growth, and science
+- structured entity graphs linking people, projects, documents, tasks, KPIs, incidents, and experiments
+- policy simulation tools for testing what the system would have done under different approval or trust settings
+- tool invention layers that wrap repeated shell or browser sequences into reusable tools or macros
+- trajectory replay and critique so the system can learn from entire execution paths, not just final outcomes
+- memory consolidation jobs that periodically compress episodic logs into higher-quality semantic and procedural memory
+- automatic benchmark rotation so the system does not overfit to a stale eval set
+- proactive opportunity discovery that generates goals from neglected docs, stale repos, unanswered tickets, KPI shifts, and experiment gaps
+
+Treat these as optional expansions after the core system is stable. Do not add them prematurely if they would reduce clarity, observability, or reliability.
+
+RESEARCH-INFORMED SYSTEMS TO STUDY AND STEAL FROM
+
+The following references were selected from primary sources current as of March 28, 2026. They are not here because they are popular tools. They are here because they publicly demonstrate architecture that matters for building a serious self-improving agent system.
+
+Do not cargo-cult them. Extract structural patterns and adapt them to the runtime you actually have.
+
+Selection rule:
+- include systems that reveal durable execution, workflows, typed contracts, memory, evaluation, serving, protocols, or traceability
+- exclude systems that are mainly wrappers, generic chat products, or UI shells without strong public architecture
+
+OPEN SOURCE ARCHITECTURE REFERENCES
+
+- LangGraph
+  - Learn from its graph-based orchestration model, durable execution, checkpointing, human-in-the-loop state inspection, long-running workflows, memory, and trace/debug orientation.
+  - Steal the idea that agent control flow should often be explicit, resumable, and inspectable rather than hidden in one giant conversational loop.
+  - Source: https://github.com/langchain-ai/langgraph
+
+- Letta
+  - Learn from memory-first stateful agents, durable agent identity, explicit memory blocks, and treating agents as persistent entities rather than disposable chat sessions.
+  - Steal the idea that long-lived agents should have first-class state and memory primitives instead of depending on ever-growing conversation transcripts.
+  - Source: https://github.com/letta-ai/letta
+
+- Microsoft AutoGen
+  - Learn from its layered architecture: low-level event-driven core, higher-level chat abstractions, extension layer, local and distributed runtime, Studio for prototyping, and Bench for evaluation.
+  - Steal the idea that one system should expose multiple abstraction levels instead of forcing every builder into the same orchestration style.
+  - Source: https://github.com/microsoft/autogen
+
+- Microsoft Agent Framework
+  - Learn from its explicit separation between agents and workflows, its type-safe routing, checkpointing, session state, middleware, and human-in-the-loop support.
+  - Steal the idea that open-ended agent behavior and explicit graph workflows should coexist in one platform, with workflows handling the parts where determinism matters.
+  - Source: https://learn.microsoft.com/en-us/agent-framework/overview/
+
+- Semantic Kernel
+  - Learn from its plugin ecosystem, process framework for business workflows, model flexibility, enterprise-gr

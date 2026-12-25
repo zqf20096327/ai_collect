@@ -24,14 +24,19 @@ OneScience是基于先进的深度学习框架打造的科学计算工具包，�
 
 ### 1. 创建Conda环境
 
-#### DCU
+#### 
 ```shell
 conda create -n onescience311 python=3.11 -y
 conda activate onescience311
 ```
 
+### 2. DTK加载（DCU用户需在运行程序前加载DTK）
 
-### 2. 部署OneScience环境
+* DTK加载方法在不同集群上方法可能不同，依相应集群手册执行或咨询技术人员
+* 当前版本需要使用25.04.2～26.04之间版本的DTK
+
+
+### 3. 部署OneScience环境
 
 ```shell
 pip install onescience[选项] -i http://mirrors.onescience.ai:3141/pypi/simple/   --trusted-host mirrors.onescience.ai
@@ -48,7 +53,6 @@ pip install onescience[选项] -i http://mirrors.onescience.ai:3141/pypi/simple/
 
 * all-dcu：基于DCU的全领域所有依赖
 
-
 #### 本地安装
 DCU用户也可通过克隆仓库后本地安装
 ```shell
@@ -56,11 +60,6 @@ git clone https://gitee.com/onescience-ai/onescience
 cd onescience/
 bash install.sh [领域] # [领域]支持earth、cfd、matchem、bio、all
 ```
-
-### 3. DTK加载（DCU用户需在运行程序前加载DTK）
-
-* DTK加载方法在不同集群上方法可能不同，依相应集群手册执行或咨询技术人员
-* 当前版本需要使用25.04.2～26.04之间版本的DTK
 
 ### 4. 安装测试(在计算节点执行)
 

@@ -41,6 +41,13 @@ across a 2D map, life points for her context window, energy for your plan limits
 - **"What is this?":** ask about her screen while she works and the quick helper looks at her live desktop before
   it answers; it sends you the picture only when you ask to see it.
 - **Energy and limits:** cost, tokens per model, and how much of your 5-hour and weekly Claude plan is left.
+- **AUTO: the right model for each task:** a small, fast model judges every message first (2-3 seconds) and picks the
+  model and thinking level: Haiku for talk, GPT Luna (Codex CLI, optional) or Haiku for one small task, Sonnet or Opus
+  for normal work (whichever uses less of your limits at that moment), Opus thinking harder for hard work. A small
+  model that gets real work hands it up, a model you name in the message always wins, and every answer is tagged with
+  the model that wrote it.
+- **New Claude models by themselves:** once a day, while idle, she looks for newer models, tests them and only then
+  switches. Both this and AUTO have a switch in Sector 5.
 - **Brain picker:** model, effort, advisor model, fast mode; **GPT (Codex CLI) and Gemini backup brains** with
   automatic fallback on a Claude limit or outage, and auto-resume when the limit resets.
 - **Local brain (optional):** a Qwen4 model on your own machine through [llama.cpp](https://github.com/ggml-org/llama.cpp)

@@ -14,8 +14,14 @@
 
 Every number below was recorded with [`scripts/bench_colab.py`](docs/benchmarking.md) on a standard free-tier `Tesla T4` (`15360 MiB`, `sm_75`, driver `580.82.07`, no Google Drive OAuth, `2048` output tokens, direct loopback `127.0.0.1:18080`).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/visuals/benchmarks-t4-dark.png">
+  <img alt="Measured Colab T4 benchmark comparison: decode speed, VRAM used, and total cold run time" src="assets/visuals/benchmarks-t4-light.png">
+</picture>
+
 | Model | Engine | Quant | Context | Prompt | Decode speed | MTP accept | VRAM used | RAM used | Total cold run |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `sc117/qwen4-35b-a3b-abliterated-strata` | `strata` | `Compact` | `131072` | 10-req session (`6514` out tok) | **`42.62 tok/s`** | off | `12.0 / 14.9 GiB` | `7.47 / 12.67 GiB` | `15m 48s` |
 | `ista-daslab/qwen4-35b-a3b-gsq-rco` | `strata` | `IQ2_S` | `131072` | Voxel Pagoda (`91` tok) | **`40.5 tok/s`** | `75.8%` | `14.3 / 14.9 GiB` | `5.90 / 12.67 GiB` | `17m 32s` |
 | `unsloth/medgemma-2-e4b-it` | `llama.cpp` | `UD-Q8_K_XL` | `131072` | Medical (`142` tok) | **`32.21 tok/s`** | n/a | `9.1 / 14.9 GiB` | `3.10 / 12.67 GiB` | `8m 10s` |
 

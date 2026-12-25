@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Sowiedu/Edict/actions/workflows/ci.yml/badge.svg)](https://github.com/Sowiedu/Edict/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A520-339933?logo=node.js)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.12.0-339933?logo=node.js)](https://nodejs.org)
 [![MCP](https://img.shields.io/badge/MCP-Compatible-8A2BE2)](https://modelcontextprotocol.io/)
 
 <a href="https://glama.ai/mcp/servers/Sowiedu/Edict"><img width="380" height="200" src="https://glama.ai/mcp/servers/Sowiedu/Edict/badge" /></a>
@@ -35,7 +35,7 @@ Contract Verifier ── unproven? → StructuredError + counterexample → Agen
 - **Type system** — `Int`, `Float`, `String`, `Bool`, `Array<T>`, `Option<T>`, `Result<T,E>`, records, enums, refinement types.
 - **Effect tracking** — Functions declare `pure`, `reads`, `writes`, `io`, `fails`. The compiler verifies consistency.
 - **Contract verification** — Pre/post conditions verified at compile time by Z3 (via SMT). Failing contracts return concrete counterexamples.
-- **WASM compilation** — Verified programs compile to WebAssembly via a pure-JS encoder and run in Node.js.
+- **WASM compilation** — Verified programs compile to WebAssembly (defaulting to the self-hosted Stage 2 WASM compiler `dist/compiler.wasm` in Node.js, with pure-JS TypeScript encoder fallback via `{ backend: "typescript" }`) and run in Node.js, browsers, QuickJS, or Cloudflare Workers.
 - **MCP interface** — All tools exposed via [Model Context Protocol](https://modelcontextprotocol.io/) for direct agent integration.
 - **Schema migration** — ASTs from older schema versions are auto-migrated. No breakage when the language evolves.
 
@@ -73,7 +73,7 @@ npx edict-lang          # start MCP server
 
 ```bash
 npm install
-npm test          # 2690 tests across 140 files
+npm test          # 2795 tests across 189 files
 npm run mcp       # start MCP server (stdio transport)
 ```
 
@@ -162,6 +162,7 @@ See [docs/quickjs-feasibility-report.md](docs/quickjs-feasibility-report.md) for
 | `edict_deploy` | Compiles and deploys an Edict program to edge runtimes (Cloudflare Workers) |
 | `edict_invoke` | Invokes a deployed Edict WASM service via HTTP |
 | `edict_invoke_skill` | Invokes a UASF skill package directly |
+| `edict_emit_bridge` | Generates a zero-dependency typed TypeScript bridge and ABI manifest (`__abi_hash` drift guard) |
 | `edict_package` | Packages a compiled program as a deployable skill bundle |
 | `edict_support` | Returns sponsorship and support information for the project |
 
@@ -248,8 +249,9 @@ src/
 ├── checker/       # Type checking (bidirectional, with unit types)
 ├── effects/       # Effect checking (call-graph propagation)
 ├── contracts/     # Contract verification (Z3/SMT integration)
-├── codegen/       # WASM code generation (pure-JS encoder)
-│   ├── codegen.ts       # IR → WASM module orchestration
+├── codegen/       # WASM code generation (Stage 2 self-hosted default + pure-JS TS encoder)
+│   ├── codegen.ts       # IR → WASM module orchestration (defaults to Stage 2 WASM backend)
+│   ├── self-hosted-compiler.ts # In-process Stage 2 self-hosted WASM compiler driver (dist/compiler.wasm)
 │   ├── compile-ir-expr.ts  # IR expression compilation
 │   ├── compile-ir-*.ts  # Specialized IR compilers (calls, data, match, scalars)
 │   ├── runner.ts        # WASM execution (Node.js WebAssembly API)
@@ -274,7 +276,7 @@ src/
 ├── mcp/           # MCP server (tools + resources + prompts)
 └── errors/        # Structured error types
 
-tests/             # 2690 tests across 140 files
+tests/             # 2795 tests across 189 files
 examples/          # 41 example programs (⭐→⭐⭐⭐ difficulty in README)
 schema/            # Auto-generated JSON Schema
 ```

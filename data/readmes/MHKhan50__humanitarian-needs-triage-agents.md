@@ -1,0 +1,115 @@
+# Humanitarian Needs Triage Agents
+
+[![CI](https://github.com/MHKhan50/humanitarian-needs-triage-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/MHKhan50/humanitarian-needs-triage-agents/actions/workflows/ci.yml)
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134621.svg)](https://doi.org/10.5281/zenodo.25134621)
+
+Version `0.1.0`
+
+This repository has two parts:
+
+| Part | Folder | What it does |
+|---|---|---|
+| Request simulator (ReliefMesh) | repository root | Synthetic assistance requests: missing fields, duplicate flags, evidence-linked guidance, explainable urgency and stock-constrained allocation proposals |
+| Yemen case study (YemenRelief) | `case-studies/yemen/` | Area- and sector-level humanitarian needs in Yemen, ranked with a transparent scoring policy |
+
+Both parts are non-military coordination support and flag every recommendation for human review.
+
+## Request simulator
+
+A multi-agent humanitarian response coordination research prototype. It processes synthetic assistance requests, checks missing information, flags possible duplicates, retrieves fictional guidance, ranks urgency transparently, proposes stock-constrained allocations, and audits the proposal.
+
+## Agents
+1. Intake: normalizes requests and detects missing fields.
+2. Deduplication: flags similar location/category reports; never deletes them.
+3. Evidence: retrieves synthetic response guidance with evidence IDs.
+4. Priority: calculates an explainable urgency/vulnerability/completeness score.
+5. Allocation: proposes quantities within a fictional stock ledger.
+6. Equity & Safety Auditor: checks missing evidence and requires human approval.
+
+## Safety boundary
+All requests, locations, people, guidance, and inventory are synthetic. No live emergency dispatch, real aid distribution, personal data, or external agency integration. It does not provide emergency, medical, or legal advice and never approves allocations automatically. In a real emergency contact local emergency services and established relief organisations.
+
+## macOS / VS Code setup
+Clone the repository, open the `humanitarian-needs-triage-agents` folder in VS Code, then run:
+
+```bash
+/opt/homebrew/bin/python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+pytest -q
+reliefmesh demo
+reliefmesh benchmark --output reports/benchmark.json
+```
+
+Use `python3` if Python 3.11 is not installed at that path.
+
+## Research questions
+Can agent decomposition improve duplicate detection and missing-field identification? Can explainable priority ranking improve consistency? Can an allocation agent respect hard stock constraints while an independent auditor catches unsupported proposals?
+
+## Evaluation roadmap
+Expand synthetic scenarios with noisy descriptions, duplicate reports, conflicting requests, missing data, and stock shocks. Compare single-pass, rule-based, and multi-agent baselines. Evaluate duplicate precision/recall/F1, NDCG@K, unmet-need rate, stock violations, allocation disparity, abstention, latency, and cost. Obtain humanitarian logistics expert review before making empirical claims.
+
+Current six-case results are smoke-test diagnostics, not field validation.
+
+## Real-data study: do needs classifiers find rare, urgent requests, and do they work on direct messages?
+
+`needs_study/needs_study.py` uses the Figure Eight multilingual disaster response messages (Haiti 2010, Chile 2010,
+Pakistan 2010 floods and other events; via `community-datasets/disaster_response_messages`): 23,619 training and
+2,629 test messages in English, each labelled with 35 needs categories and its source (direct message, news or
+social media). One classifier per need (TF-IDF + logistic regression, class-balanced). The transfer test trains on
+news and social messages only and scores on the 1,069 direct messages, the requests people send for help.
+
+| Need | Share of test messages | Average precision | Recall | Direct messages: recall, trained on all | Trained on news + social only |
+|---|---|---|---|---|---|
+| water | 7.5% | 0.85 | 0.86 | 0.94 | 0.82 |
+| food | 12.4% | 0.85 | 0.80 | 0.93 | 0.76 |
+| shelter | 8.7% | 0.81 | 0.83 | 0.85 | 0.49 |
+| medical help | 8.4% | 0.44 | 0.53 | 0.42 | 0.20 |
+| medical products | 4.1% | 0.58 | 0.72 | 0.74 | 0.39 |
+| search and rescue | 1.0% | 0.39 | 0.70 | 0.62 | 0.12 |
+| missing people | 0.6% | 0.75 | 0.75 | 0.25 | 0.25 |
+| refugees | 2.8% | 0.47 | 0.55 | 0.12 | 0.12 |
+| death | 4.7% | 0.74 | 0.69 | 0.48 | 0.28 |
+| money | 2.6% | 0.48 | 0.57 | 0.55 | 0.40 |
+| offer | 4.5% | 0.05 | 0.00 | 0.00 | 0.00 |
+| request | 19.0% | 0.82 | 0.74 | 0.84 | 0.55 |
+
+![Needs](needs_study/results/needs.png)
+
+Findings:
+
+1. **Common basic needs are found well; rarer and vaguer ones are not.** Water, food and shelter reach average
+   precision 0.85, 0.85 and 0.81; medical help (8% of messages) only 0.44, refugees 0.47 and search
+   and rescue 0.39. "Offer" (people offering help) is never found (0.05, the same as chance).
+2. **Models trained on news and social media miss direct requests for help.** On direct messages, recall of
+   "request" falls from 0.84 to 0.55, shelter from 0.85 to 0.49 and medical help from 0.42 to 0.20; average precision
+   drops for 17 of the 19 needs with at least 20 direct-message cases.
+3. **A triage system needs training data that looks like the messages it will receive**, and its alerts for rare,
+   life-critical needs (medical help, search and rescue, missing people) should go to a person, not be trusted alone.
+
+Limits: one classical classifier; English translations of the original messages; some categories have very few
+test cases (missing people 16, security 15). Kaggle CPU notebook: `notebooks/disaster_needs_cpu.ipynb`.
+
+## Status
+
+Version 0.1.0: research prototype plus a real-data study on disaster response messages. 7 tests pass at the root and 4 in `case-studies/yemen/`. In the prototype, all requests and stock are synthetic, so no prototype result is a field-validated claim.
+
+## Development
+
+```bash
+make install   # dependencies
+make test      # unit tests
+make lint      # ruff lint and format check
+make run       # reliefmesh --help
+make docker    # build the image and run the CLI
+```
+
+Every push runs lint and tests on Python 3.10 and 3.12 (GitHub Actions).
+
+## Authors
+
+**Muzammal Hussain**
+
+Software engineer, data scientist and AI researcher based in Glasgow, United Kingdom (ORCID: [0009-0001-2570-5686](https://orcid.org/0009-0001-2570-5686)).

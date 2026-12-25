@@ -246,7 +246,7 @@ The NPM route is easier on Windows — no path management.
 | `LAST9_TOOLSETS`             | all tools            | Comma-separated toolsets to expose (`logs`, `traces`, `metrics`, `alerts`, `dashboards`, `loops`, `profiles`, `rum`, `grafana`, `investigate`, `all`). Alias: `LAST9_MCP_TOOLSETS` |
 | `LAST9_MCP_READ_ONLY`        | `false`              | Set `true` to serve only read-only tools; see [Read-only mode](#read-only-mode). A value that is not a boolean is a startup error. Alias: `LAST9_READ_ONLY` |
 | `LAST9_MCP_ALLOW_WRITE_TOOLS`| —                    | Comma-separated write tools still served in read-only mode. Alias: `LAST9_ALLOW_WRITE_TOOLS` |
-| `LAST9_DISABLE_ELICITATION`  | `false`              | Set `true` to disable server-side questions and destructive-delete confirmation prompts. Clients without MCP elicitation support keep their existing behavior |
+| `LAST9_DISABLE_ELICITATION`  | `false`              | Set `true` to disable server-side questions and delete confirmation prompts. Clients without MCP elicitation support keep their existing delete behavior; `set_loop_lifecycle` refuses `action_mode=live` unless the client confirms via form elicitation |
 | `LAST9_MAX_GET_LOGS_ENTRIES` | `5000`               | Max entries for chunked `get_logs` requests |
 | `LAST9_USE_LOG_SEARCH_API`   | `false`              | Set `true` to answer `get_logs` and `get_service_logs` with one server-side search call instead of client-side chunking. Each call gets 90 seconds, then returns advice to narrow the window; a 502 or 503 is retried once within it |
 | `LAST9_DEBUG_CHUNKING`       | `false`              | Set `true` to log chunk-planning details for `get_logs`, `get_service_logs`, `get_traces` |
@@ -308,7 +308,7 @@ last9-mcp --read-only --allow-write-tools=acknowledge_alert,mute_alert_group
 - `--http` mode and `dump-tools` honor the same flags and env vars: `go run . dump-tools --read-only` prints the read-only surface, with the server instructions it serves in `instructions`.
 - Read tools' descriptions, schemas and results, and the server instructions, never name a hidden write tool. An allowed write tool can still name its hidden siblings (`create_alert` creates a disabled rule that `patch_alert` enables), so allow such pairs together.
 
-Clients that advertise MCP form elicitation are asked to confirm destructive `delete_*` calls before Last9 is changed. Declining or dismissing the prompt sends no delete request. The confirmation state is signed and bound to the tool arguments; clients without form elicitation continue to rely on tool annotations and the calling agent's approval flow. In `--http` mode only 2026-07-28 clients, which send capabilities with each request, are asked; the stateless HTTP transport cannot elicit from older clients, so their deletes run without a server prompt. A confirmation is one-time and held in the issuing process: behind a load balancer with several replicas, route a client's calls to one replica, or a confirmation answered on another replica is rejected and nothing is deleted. Set `--disable_elicitation` or `LAST9_DISABLE_ELICITATION=true` when the client already provides its own destructive-action confirmation and a second prompt is undesirable.
+Clients that advertise MCP form elicitation are asked to confirm destructive `delete_*` calls, and `set_loop_lifecycle` calls that switch a loop to live, before Last9 is changed. Declining or dismissing the prompt changes nothing. The confirmation state is signed and bound to the tool arguments. For `delete_*`, clients without form elicitation continue to rely on tool annotations and the calling agent's approval flow, and `--disable_elicitation` / `LAST9_DISABLE_ELICITATION=true` disables the prompt when the client already provides its own. For `set_loop_lifecycle`, switching a loop to `action_mode=live` requires form elicitation: clients without it (including pre-2026-07-28 clients over `--http`) or servers started with `--disable_elicitation` refuse the change even when `confirm_live: true` and return the Last9 UI link so the user can switch it there. In `--http` mode only 2026-07-28 clients, which send capabilities with each request, are asked. A confirmation is one-time and held in the issuing process: behind a load balancer with several replicas, route a client's calls to one replica, or a confirmation answered on another replica is rejected and nothing is changed.
 
 When `get_service_logs` finds no data for a non-exact service name and the catalog returns two or three close matches, clients that advertise MCP form elicitation are asked to choose the intended service or “None of these.” Accepting a service retries the read with that exact name. Declining, dismissing, or choosing “None of these” runs no additional query. The choice state is signed, one-time, expiring, and bound to the original arguments; clients without form elicitation receive the existing empty-result guidance unchanged. The same `--disable_elicitation` flag disables these questions.
 
@@ -619,6 +619,7 @@ Each row carries `fingerprint` (8 hex chars hashing `exception_type:service_name
 ### get_service_summary
 
 - `start_time_iso` / `end_time_iso` (string, optional)
+- `service_name` (string, optional): Exact service name; surrounding spaces are trimmed. Omit or leave empty to rank every service; a blank value is refused. Returns counts only; `get_service_performance_details` has latency, apdex and error rate.
 - `env` (string, optional): PromQL regex. Defaults to `.*`. Exact match needs anchors (e.g. `^prod$`).
 - `sort_by` (string, optional): `request_count` (default), `throughput_rpm`, `http_4xx_count`, `http_5xx_count`, or `grpc_error_count`.
 - `limit` (integer, optional): Max ranked rows. Omit or 0 means 10; values above 100 clamp to 100.
@@ -1374,13 +1375,4 @@ The release workflow publishes registry metadata after npm succeeds on a merged
 version-bump PR. Both jobs check out the release tag. The registry job replaces
 the manifest's server and package versions with that release version, verifies
 the pinned publisher binary's Sigstore signature, validates the manifest, and
-authenticates through GitHub Actions OIDC. No additional publishing secret is needed.
-
-The checked-in manifest is a template; its versions are rendered during release.
-Adding this configuration without bumping `package.json` does not publish anything.
-The first registry publication needs a new npm release containing `mcpName`;
-do not manually publish the template against an older npm release without that marker.
-If registry publication fails after npm succeeds, rerun the failed registry job
-for the same release rather than cutting another package release.
-
-Validate metadata without authenticating or publ
+authenticates through GitHub Actions OIDC

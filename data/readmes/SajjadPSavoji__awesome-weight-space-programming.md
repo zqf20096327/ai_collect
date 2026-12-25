@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-839-blue)
+![Entries](https://img.shields.io/badge/entries-842-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,8 +16,11 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-25** · [System One Decision Models for Weight-Space Programming](https://github.com/SSB-Coder/DWSP) (Repairing behavior)
+- **2026-12-25** · [WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models](https://arxiv.org/abs/2612.41035) (Vision-language-action models)
 - **2026-12-24** · [wsp-lab](https://github.com/Priyanshu-5257/wsp-lab) (Tools, Harnesses and Agent Skills)
 - **2026-12-24** · [Weight-Space Claude](https://github.com/nihilistau/weight-space-claude) (Analyses and Critiques)
+- **2026-12-24** · [Rekigan/minatar-weights-vs-python](https://github.com/Rekigan/minatar-weights-vs-python) (Analyses and Critiques)
 - **2026-12-23** · [Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents](https://arxiv.org/abs/2612.37502) (Other Domains)
 - **2026-12-23** · [Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?](https://arxiv.org/abs/2612.37432) (Implanting behavior (backdoors))
 - **2026-12-23** · [Weight-Space Programming as Knowledge Editing: An Exploratory Study of Agent Strategies](https://arxiv.org/abs/2612.36214) (Repairing behavior)
@@ -25,9 +28,6 @@
 - **2026-12-22** · [Can LLM Agents Add Forecast Skill by Editing Network Weights? Lessons from a Thunderstorm-Nowcasting Experiment](https://arxiv.org/abs/2612.35333) (Scientific Models)
 - **2026-12-22** · [Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding](https://arxiv.org/abs/2612.35187) (Repairing behavior)
 - **2026-12-22** · [When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space](https://arxiv.org/abs/2612.35476) (Implanting behavior (backdoors))
-- **2026-12-22** · [ModelRx: A Structured and Auditable Weight-Space Programming Framework for LLM Repair](https://arxiv.org/abs/2612.32829) (Repairing behavior)
-- **2026-12-22** · [Weight-Space Model Pruning](https://arxiv.org/abs/2612.32566) (Compressing models (pruning))
-- **2026-12-22** · [Gen-Verse/Weight-Intelligence](https://github.com/Gen-Verse/Weight-Intelligence) (Tools, Harnesses and Agent Skills)
 
 ## 🧭 Milestones
 
@@ -40,14 +40,14 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (88)
-  - [Repairing behavior](#repairing-behavior) (64)
+- [💬 Language Models](#-language-models) (89)
+  - [Repairing behavior](#repairing-behavior) (65)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (3)
   - [Writing networks from scratch](#writing-networks-from-scratch) (14)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (6)
   - [Compressing models (pruning)](#compressing-models-pruning) (1)
-- [🦾 Robotics and Control](#-robotics-and-control) (31)
-  - [Vision-language-action models](#vision-language-action-models) (10)
+- [🦾 Robotics and Control](#-robotics-and-control) (32)
+  - [Vision-language-action models](#vision-language-action-models) (11)
   - [Humanoids and locomotion](#humanoids-and-locomotion) (2)
   - [RL control policies](#rl-control-policies) (16)
   - [Autonomous driving](#autonomous-driving) (2)
@@ -63,7 +63,7 @@
 - [🧪 Scientific Models](#-scientific-models) (8)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (26)
 - [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (30)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (70)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (71)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (195)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (19)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
@@ -121,7 +121,12 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (64)</b></summary>
+<summary><b>Repairing behavior (65)</b></summary>
+
+- **[System One Decision Models for Weight-Space Programming](https://github.com/SSB-Coder/DWSP)**  
+  Shashank S Bhat · *GitHub* · 2026-12-25 · `💻 code / results`  
+  [[Code](https://github.com/SSB-Coder/DWSP)] ![GitHub stars](https://img.shields.io/github/stars/SSB-Coder/DWSP?style=social)  
+  A controller built from d1-Omni-600M chose the layer, channel groups and edit strength for reversible edits to Qwen3.5-2B-Base. A fixed executor computed updates from Qwen gradients. On CounterFact, the pretrained head had 726/4,000 strict successes and the random-start head 652/4,000. The paired difference was +1.85 points (95% interval −1.17 to +5.02).
 
 - **[Weight-Space Programming as Knowledge Editing: An Exploratory Study of Agent Strategies](https://arxiv.org/abs/2612.36214)**  
   Nikolai Bolik, Artur Andrzejak · *Preprint* · 2026-12-22 · `📝 preprint`  
@@ -610,7 +615,12 @@
 <a id="vision-language-action-models"></a>
 
 <details>
-<summary><b>Vision-language-action models (10)</b></summary>
+<summary><b>Vision-language-action models (11)</b></summary>
+
+- **[WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models](https://arxiv.org/abs/2612.41035)**  
+  Hankyeol Kim, Jinwoo Park, Woojun Lee, Jaeik Park, et al. · *Preprint* · 2026-12-24 · `📝 preprint`  
+  [[Paper](https://arxiv.org/abs/2612.41035)]  
+  A language model writes a program that edits one visual projection in a VLA policy. On SmolVLA and X-VLA with LIBERO and Meta-World, the per-task program raises SmolVLA success under camera rotation from 59.6% to 77.7%. Under blur, one X-VLA edit restores 21 of 32 lost successes and retains all 32 clean-image successes.
 
 - **[Reusing Robot Rollouts](https://github.com/jhyeong687/robot-wsp)**  
   Lee Jin Hyeong · *GitHub* · 2026-12-13 · `💻 code / results`  
@@ -884,13 +894,4 @@
 
 - **[Weight-space programming of Janus-Pro-1B](https://github.com/dataphysician/janus-pro-1b-wsp)**  
   dataphysician · *GitHub* · 2026-11-23 · `💻 code / results`  
-  [[Code](https://github.com/dataphysician/janus-pro-1b-wsp)] ![GitHub stars](https://img.shields.io/github/stars/dataphysician/janus-pro-1b-wsp?style=social)  
-  An AI programmer (Kimi K3.1 Pro on Cerebras) rewrites a few neurons of Janus-Pro-1B in closed form, with no gradient training. The depth edit raises visual-question answers from 69% to 100% and 55% to 99% on the final test. Hand and orientation tasks are partial, and image-edit tasks are mostly open.
-
-- **[CodeWeights-IDS](https://github.com/faysalchowdhoury/codeweights-ids)**  
-  faysalchowdhoury · *GitHub* · 2026-11-22 · `💻 code / results`  
-  [[Code](https://github.com/faysalchowdhoury/codeweights-ids)] ![GitHub stars](https://img.shields.io/github/stars/faysalchowdhoury/codeweights-ids?style=social)  
-  An agent writes a 22-parameter V2X intrusion detector as commented weight matrices, scored by a gradient-free evaluator on real VeReMi data. Detection F1 is 0.880 against 0.931 for an MLP with 1,029 parameters. The false-positive rate is 0.007 against 0.268. Multiclass F1 is 0.554 against 0.817. It passes a static weight-code audit.
-
-- **[Weight-space programming and mechanistic interpretability for model editing in particle physics](https://arxiv.org/abs/2611.27079)**  
-  Raphaël Bonnet-Guerrini, Johann Ioannou-Nikolaides, Troels Petersen · *Preprin
+  [[Code](https://githu

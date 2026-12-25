@@ -43,8 +43,8 @@
 | 核心模块 | 核心实战能力 |
 | :--- | :--- |
 | **1. 双平台 60FPS 原生同屏群控** | 支持越狱 iOS（Rootless / RootHide / Rootful 免 Token Wi-Fi & USB 即连，配套 `muprobe_agent v1.0.0`）、未越狱 iOS USB 画面查看与多台 Android 真机 4K/60FPS 平铺多开；统一配备 10 键矢量快捷栏（返回、主页、多任务、音量、无损 PNG 截图、零重编码 MP4 录屏、锁屏唤醒、置顶、流重置）、Android APK 流式提包与越狱 iOS **免 Frida 原生内存砸壳（`cryptid=0`）**。 |
-| **2. 自研全协议抓包内核 `MuProxy`** | 同端口智能复用 **HTTP / HTTPS MITM / HTTP2 / WebSocket 单帧拆解 / gRPC / SOCKS5 / HTTP3(QUIC) 降级**；支持 **20 种载荷解码视图**、**9 合 1 规则引擎**（域名过滤、SSL 透传、屏蔽、正则重写、Map Local/Remote、实时断点改包、Hosts、弱网模拟）、本机进程归因、Android/iOS 一键绑代理并注入系统根证书、A/B 差分与最小复现探测。 |
-| **3. 18 款 AI 客户端配置中枢与双模工作台** | 统一管理 `Claude Code`、`Codex`、`Antigravity`、`Gemini CLI`、`OpenCode`、`Kimi Code`、`Qoder`、`CodeBuddy`、`Cline`、`Copilot CLI` 等 18 款客户端；支持 **`仅软件内` 零侵入运行** 与 **`全局终端` 黄金快照无损切换**；内置 `MuRouter` 多 Key 轮询容灾与 `{{MU_*}}` 双向凭证脱敏网关、`:18099/mcp` 20 项真机/抓包动态 MCP 总线、多标签并行 **Chat ⇄ 原生 PTY TUI**、真机贴图 Vision OCR 与代码沙箱一键 **`▶ 试跑`**。 |
+| **2. 自研全协议抓包内核 `MuProxy`** | 同端口智能复用 **HTTP / HTTPS MITM / HTTP2 / WebSocket 单帧拆解 / gRPC / SOCKS5 / HTTP3(QUIC) 降级**；支持 **20 种载荷解码视图**、**9 合 1 规则引擎**（域名过滤、SSL 透传、屏蔽、正则重写、Map Local/Remote、实时断点改包、Hosts、弱网模拟）、**自定义签发 CA 链（`.pem` / `mitmproxy-ca.pem` 多级中间 CA）热切换**、本机进程归因、Android/iOS 一键绑代理并注入系统根证书、A/B 差分与最小复现探测。 |
+| **3. 18 款 AI 客户端配置中枢与双模工作台** | 统一管理 `Claude Code`、`Codex`、`Antigravity`、`ZCode`、`WorkBuddy`、`Gemini CLI`、`OpenCode`、`Kimi Code`、`Qoder`、`CodeBuddy`、`Cline`、`Copilot CLI` 等 18 款命令行与桌面端客户端；支持 **`仅软件内` 零侵入运行** 与 **`全局终端` 黄金快照无损切换**；内置 `MuRouter` 多 Key 轮询容灾与 `{{MU_*}}` 双向凭证脱敏网关、`:18099/mcp` 20 项真机/抓包动态 MCP 总线、多标签并行 **Chat ⇄ 原生 PTY TUI**、真机贴图 Vision OCR 与代码沙箱一键 **`▶ 试跑`**。 |
 | **4. 逆向效率百宝箱与 E2EE 云同步** | 自适应 **三栏编解码工作台**（85 种编解码/加解密/哈希算子 + `Auto Bake`）、**可运行 `curl → 21 语言代码`**（15 秒安全沙箱运行 & 零环境依赖直接发 HTTP 请求，内置便携静态 PHP 8.5 一键秒装）、**`⌘⌥F` 越狱 iOS 无线 Frida 快捷启动**，以及跨电脑 **`AES-256-GCM` 零知识双向无感云同步**。 |
 
 ---
@@ -113,7 +113,7 @@ irm https://muprobe.com/install.ps1 | iex
 ### 第四步：在 AI 配置中枢统一接管 18 款客户端并闭环验证算法
 
 1. 点击左下角 **「AI 配置」** 打开配置中枢，点击 **「+ 新增接入源」** 填入你自己的官方或中转 API Key（支持多 Key 批量导入、429 自动冷却轮询与跨协议互转）。
-2. 在 **「本机 Agent」** 列表中，为 `Claude Code`、`Codex`、`Antigravity`、`Gemini CLI`、`OpenCode`、`Kimi Code` 等任意客户端独立指定供应源与模型：
+2. 在 **「本机 Agent」** 列表中，为 `Claude Code`、`Codex`、`Antigravity`、`ZCode`、`WorkBuddy`、`Gemini CLI`、`OpenCode`、`Kimi Code` 等任意客户端独立指定供应源与模型：
    - **`仅软件内`**：仅在 MuProbe Agent 内部对话与终端生效，对本机外部配置文件 **0 修改**；
    - **`全局终端`**：自动备份接管前真实原生配置（黄金快照）并同步到系统终端；**随时切回 `仅软件内` 或 `跟随本机终端` 即可 100% 无残留还原**。
 3. 按 **`⌘J` / `Ctrl+J`** 在右侧与 AI 对话（或切到 `TUI` 原生终端），把抓包报文或真机截图直接喂给 AI，生成还原代码后点击右上角 **`▶ 试跑`** 在本地沙箱一键跑通验证！

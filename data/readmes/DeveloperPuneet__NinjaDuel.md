@@ -168,3 +168,11 @@ Bug reports, feature proposals, documentation improvements, and pull requests ar
 ## License
 
 Ninja Duel is licensed under the [MIT License](LICENSE). You are responsible for complying with the license when using, modifying, or distributing the project.
+
+## Phones and tablets
+
+- The game turns sideways by itself when the device is held upright.
+- Left thumbstick: move, push up to jump, push down to guard.
+- Right side symbols: sword (quick), crossed blades (heavy), boot (kick), star (shuriken), arrows (dash), shield (guard / parry), chevrons (jump). A dark sweep shows the cooldown.
+- Top buttons: pause, AI analysis, AI mind panel, full screen, menu.
+- For a full-screen app feel, open the hosted game and choose "Add to Home Screen".

@@ -15,6 +15,7 @@ CodexBridge is a Codex-centered gateway for connecting multiple chat platforms t
 
 - [Core architecture](./docs/architecture/codexbridge-core-architecture.md)
 - [Roadmap TODO](./docs/todo/roadmap.md)
+- [微信端 Codex 适配计划与验收步骤](./docs/todo/weixin-codex-upgrade.md)
 - [Codex Native API TODO](./docs/todo/codex-native-api.md)
 - [Codex Gateway TODO - paused](./docs/todo/codex-gateway.md)
 - [Mission Control TODO - paused](./docs/todo/mission-control.md)
@@ -75,6 +76,7 @@ DEEPSEEK_API_KEY / DEEPSEEK_BASE_URL / DEEPSEEK_DEFAULT_MODEL
 MINIMAX_API_KEY / MINIMAX_BASE_URL / MINIMAX_MODEL
 QWEN_API_KEY or DASHSCOPE_API_KEY / QWEN_BASE_URL / QWEN_MODEL
 OPENROUTER_API_KEY / OPENROUTER_BASE_URL / OPENROUTER_MODEL
+REQUESTY_API_KEY / REQUESTY_BASE_URL / REQUESTY_DEFAULT_MODEL
 KIMI_API_KEY / KIMI_BASE_URL / KIMI_MODEL
 GEMINI_API_KEY / GEMINI_BASE_URL / GEMINI_MODEL
 IFLOW_API_KEY / IFLOW_BASE_URL / IFLOW_MODEL
@@ -174,6 +176,8 @@ Recommended entrypoints:
 
 List available models for the current provider profile. ChatGPT conversations and automations follow the default advertised by the active account. A supported session model or profile override takes precedence.
 
+Local tools can queue a message for a known WeChat DM with `npm run weixin:notify -- --scope <DM> --text "Build complete"`. See [outbox setup, recipient selection and retries](docs/usage/weixin-slash-commands.md#local-notifications).
+
 If a text reply is interrupted, use `/delivery` in the same WeChat conversation to check its delivery status. [WeChat command guide](docs/usage/weixin-slash-commands.md#delivery)
 
 Examples:
@@ -195,7 +199,18 @@ Anyone who can message the bot privately can sign in to their own Codex account.
 | `/nc` or `/nc Summarize this repository` | Starts a new Cloud conversation with your next message or with the supplied task. |
 | `/st` or `/o -l` | Shows where your next message will go, or switches it back to the local conversation. |
 
-The bridge needs a Codex CLI with `codex exec --cloud`. Your account needs access to Codex Cloud and to the environment or GitHub repository used for a new task. [WeChat Cloud commands and setup](docs/usage/weixin-slash-commands.md#cloud)
+After changing Codex versions, run the check under the same account and environment as the service.
+
+| Command | Required capabilities |
+| --- | --- |
+| `npm run codex:check -- --local` | Local app-server, explicit approval reviewer selection, readback and switching |
+| `npm run codex:check` | All local checks plus device login and Cloud execution, resume and environment selection |
+
+The check reads version and help output and exports the installed CLI’s app-server schema to a temporary directory. It cleans up the export without starting a thread. The optional `protocol.goals` field reports RPC availability. Use `/experimental list` in WeChat to check whether goals are enabled.
+
+A nonzero exit lists the capabilities that could not be verified. Check `CODEX_REAL_BIN` and restart the bridge if you changed the executable path. The service keeps the running local backend during an idle upgrade if the candidate fails reviewer, version or model checks. Account login, policy and repository access still need separate verification.
+
+The bridge needs a Codex CLI with `codex exec --cloud` for Cloud turns. Your account needs access to Codex Cloud and to the environment or GitHub repository used for a new task. [WeChat Cloud commands and setup](docs/usage/weixin-slash-commands.md#cloud)
 
 ### `/automation` and `/auto`
 
@@ -273,7 +288,7 @@ OpenAI-compatible runtime adapter:
 
 - CodexBridge can expose non-OpenAI providers through a local Responses adapter while Codex app-server still talks to a Responses-shaped endpoint.
 - The adapter now handles `/responses/compact`, Chat Completions conversion, stream error mapping, CLIProxyAPI top-level stream error chunks, stream read failure framing, configured transient upstream retry, usage fallback including Gemini-family `usageMetadata`, provider/model thinking policy, CLIProxyAPI-style payload compatibility (`default`, `default-raw`/`defaultRaw`, `override`, `override-raw`/`overrideRaw`, `filter`, `root`, protocol/model matching), multimodal input capability flags, and model capability metadata.
-- DeepSeek, MiniMax, Qwen, OpenRouter, Kimi, Gemini, and iFlow are loaded as `providerKind: openai-compatible`; they differ by env vars and capability presets only, not separate provider plugin classes.
+- DeepSeek, MiniMax, Qwen, OpenRouter, Requesty, Kimi, Gemini, and iFlow are loaded as `providerKind: openai-compatible`; they differ by env vars and capability presets only, not separate provider plugin classes.
 - The model capability catalog follows the same direction as CLIProxyAPI: model quirks are represented as data (`thinking`, `payload`, tool support, multimodal support, token caps), while the executor stays generic.
 - Current built-in catalog covers the CLIProxyAPI model families used by Codex-style routing: Codex, DeepSeek, MiniMax, Qwen, iFlow, Kimi, OpenRouter, Gemini/AI Studio/Vertex, Claude, and Antigravity. `*_MODEL_CATALOG_PATH` can also point at a CLIProxyAPI `models.json`-shaped catalog object; CodexBridge flattens it and merges model token/thinking metadata into runtime capabilities. Native auth/header systems from CLIProxyAPI are not copied into this adapter; use provider env vars or the custom `CODEX_COMPAT_*` profile for deployment-specific credentials.
 - Auth pools, proxy rotation, and custom provider header management remain deployment-layer concerns and are intentionally separate from the generic OpenAI-compatible adapter.
@@ -306,7 +321,7 @@ CODEX_COMPAT_PROVIDER_ID=custom
 CODEX_COMPAT_API_KEY=...
 CODEX_COMPAT_BASE_URL=https://provider.example/v1
 CODEX_COMPAT_DEFAULT_MODEL=example-model
-CODEX_COMPAT_CAPABILITIES=default # or deepseek/minimax/qwen/kimi/gemini/iflow/openrouter
+CODEX_COMPAT_CAPABILITIES=default # or deepseek/minimax/qwen/kimi/gemini/iflow/openrouter/requesty
 CODEX_COMPAT_REQUEST_RETRY=2
 ```
 
@@ -399,6 +414,14 @@ codex --version
 
 If `codex --version` still fails, fix that before attempting `weixin:login` or `weixin:serve`.
 
+After login or any service restart, use the non-sensitive health check:
+
+```bash
+npm run weixin:status
+```
+
+Check the account fingerprint in `health.account` and the state in `health.connection` for the running service. The separate `account` section describes the local CLI configuration, which may use a different environment. If the service reports `reauthorization_required`, run `npm run weixin:login` with the same state directory, confirm the QR code, then restart the service.
+
 ### Linux
 
 ```bash
@@ -414,6 +437,8 @@ npm run weixin:serve -- --cwd /absolute/path/to/workspace
 For long-running deployment, prefer the service-manager flow described below instead of leaving a terminal window open.
 
 ### Windows (First-Time Bring-Up)
+
+After `npm ci`, run `start-weixin-login.cmd` and then `start-weixin-serve.cmd`. For a scheduled task, stop the foreground process and use `install-weixin-service-after-login.cmd`. All three use `%USERPROFILE%\.codexbridge` unless you set `CODEXBRIDGE_STATE_DIR`. For redirected Documents folders, set `CODEXBRIDGE_DEFAULT_CWD` to an existing workspace. Set `NODE_EXE` or `CODEX_REAL_BIN` to override PATH lookup. Existing scheduled tasks keep their saved service environment until you edit it.
 
 Open PowerShell in the repo root and run:
 
@@ -564,7 +589,7 @@ bash ./scripts/service/logs-systemd-user.sh
 bash ./scripts/service/logs-systemd-user.sh --follow
 ```
 
-On any supported platform, run `node --import tsx src/cli.ts weixin status --state-dir <state-dir>` from the checkout. It reports the service heartbeat, recent WeChat inbound and send acknowledgements, reauthorization state, and installed and running Codex versions for each provider. The running version comes from the app-server handshake. After a CLI update the service validates replacement backends with a model-list request, then switches at an idle poll boundary after WeChat tasks and embedded API requests finish. In WeChat, `/status` shows the Codex version and `/status details` includes recent traffic times.
+On any supported platform, run `node --import tsx src/cli.ts weixin status --state-dir <state-dir>` from the checkout. It reports the service heartbeat, recent WeChat inbound and send acknowledgements, reauthorization state, and installed and running Codex versions for each provider. The running version comes from the app-server handshake. After a CLI update, the service checks the approval reviewer protocol, verifies the running version and requests the model list. It switches backends at an idle poll boundary after WeChat tasks and embedded API requests finish. In WeChat, `/status` shows the Codex version and `/status details` includes recent traffic times.
 
 
 The installer uses `Restart=always` and attempts to enable `loginctl linger` so the user service can continue after logout. If linger cannot be enabled automatically, run:
@@ -583,8 +608,10 @@ That file is the stable place to adjust:
 
 - `WEIXIN_ACCOUNT_ID`
 - `CODEX_DEFAULT_PROVIDER_PROFILE_ID`
-- optional OpenAI-compatible provider keys such as `DEEPSEEK_*`, `MINIMAX_*`, `QWEN_*`, `OPENROUTER_*`, or `CODEX_COMPAT_*`
+- optional OpenAI-compatible provider keys such as `DEEPSEEK_*`, `MINIMAX_*`, `QWEN_*`, `OPENROUTER_*`, `REQUESTY_*`, or `CODEX_COMPAT_*`
 - `CODEXBRIDGE_DEBUG_WEIXIN`
+
+When more than one Weixin account is saved, a successful `weixin:login` marks the new account as active. Leave `WEIXIN_ACCOUNT_ID` blank to use that active account, or set it explicitly only when intentionally overriding it.
 
 ### Windows Scheduled Task
 

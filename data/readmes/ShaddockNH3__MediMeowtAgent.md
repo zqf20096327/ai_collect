@@ -1,155 +1,135 @@
-# MediMeowtAgent
-<!-- ALL-CONTRIBUTORS-BADGE:START - Do not remove or modify this section -->
-[![All Contributors](https://img.shields.io/badge/all_contributors-0-orange.svg?style=flat-square)](#contributors-)
-<!-- ALL-CONTRIBUTORS-BADGE:END -->
+# MedMind（MediMeowtAgent）
 
 <p align="center">
-<!-- 这里你可以放上你们超棒的Logo图片URL -->
-<img src="docs/img/logo.png" width="150" alt="MedMind Logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/banner-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./docs/assets/banner-light.svg" />
+    <img src="./docs/assets/banner-light.svg" width="640" alt="MedMind" />
+  </picture>
 </p>
 
 <p align="center">
-  <strong>基于LLM智能体的医院预诊系统</strong>
-  <br>
-  <em>“让信息多跑路，让医生少写字。” — “让 AI 先问诊，让医生更专注。”</em>
+  <img src="https://img.shields.io/badge/Python-%3E%3D3.11-3776AB?logo=python&amp;logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/Vue-3.5-4FC08D?logo=vuedotjs&amp;logoColor=white" alt="Vue 3.5" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&amp;logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/gRPC-244C5A" alt="gRPC" />
+  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?logo=langgraph&amp;logoColor=white" alt="LangGraph" />
+  <img src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&amp;logoColor=white" alt="Docker ready" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-d97b8f" alt="MIT License" /></a>
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Vue.js-3-4FC08D?logo=vuedotjs" alt="Vue.js">
-<img src="https://img.shields.io/badge/FastAPI-0.100+-009688?logo=fastapi" alt="FastAPI">
-<img src="https://img.shields.io/badge/PyTorch-2.0+-EE4C2C?logo=pytorch" alt="PyTorch">
+  <a href="#-一键部署">一键部署</a>
+  ·
+  <a href="https://github.com/ShaddockNH3/MediGuard-Mini">MediGuard-Mini</a>
+  ·
+  <a href="https://huggingface.co/ShaddockNH3/mediguard-mini-4b-grpo">模型权重</a>
+  ·
+  <a href="https://github.com/ShaddockNH3/MediMeowtAgent/issues">反馈问题</a>
 </p>
 
-## 🎯 项目简介 (Introduction)
+## 简介
 
-**MedMind (医智)** 是一款基于大语言模型（LLM）的智能预诊与病历生成系统。它致力于帮助医院实现“AI辅助采集病情 → 医生快速审核诊断”的高效闭环，将医生从繁琐的重复性文书工作中解放出来，让他们能更专注于诊断与治疗本身。
+MedMind 是面向普通门诊预约与候诊阶段的预问诊辅助系统，用 Vue 3、FastAPI、gRPC/Protobuf 和 LangGraph 构建。它帮患者理清症状、生成可溯源的 SOAP 摘要，并在误挂普通门诊时兜住急危红旗。
 
-## 😫 解决的痛点 (The Problem)
+> [!IMPORTANT]
+> 本系统仅做信息采集、结构化整理和急危风险提示，不输出疾病确诊、处方或用药剂量；SOAP 的 `Plan` 栏强制留白给接诊医生填写。
 
-* **医生端**: 需花费大量时间进行重复性问询和繁琐的病历录入，有效诊疗时间被压缩。
-* **患者端**: 候诊时间长，面诊时紧张，常常无法规范、完整地描述病情。
-* **机构端**: 临床文书多为非结构化数据，导致“信息孤岛”，数据难以复用。
+## 🧭 架构总览
 
-## 💡 核心流程 (Core Flow)
+![MedMind 系统架构与三层安全守卫](docs/assets/architecture.svg)
 
-我们的解决方案是一个**三阶段AI分析流程**，实现多模态输入、RAG检索和结构化病历生成：
+## ✨ 核心能力
 
-### 阶段一：多模态描述输入
+- **三层纵深安全守卫**：隐私脱敏 → 0ms L1 确定性急危规则 → 可选 L2 [MediGuard-Mini](https://github.com/ShaddockNH3/MediGuard-Mini) 前置分诊（默认 `ShaddockNH3/mediguard-mini-4b-grpo`）→ L3 云端主模型复核。
+- **贴合真实门诊的追问流程**：12 个科室 `SKILL.md` 按需加载，自动提供可点选快捷选项、识别挂错科室、避免重复追问已知病史。
+- **多模型热配置**：支持智谱 GLM、DeepSeek、本地 Ollama / vLLM / MLX，后台可一键测试守卫契约并热切换 `off / shadow / dept_only / assist` 模式。
+- **完整医患工作台**：JWT 鉴权、SSE 流式回复、检查单 / 化验单附件上传、医生接诊队列、双栏溯源 SOAP 签署与执行轨迹回查。
 
-此阶段通过多种方式收集患者的病情信息。
+## 📊 实测概览
 
-1. **患者输入**: 患者填写问卷，使用自然语言描述症状，支持文本、图片等多模态输入。
-2. **AI 预处理**: 系统对输入进行初步分析和实体识别。
+| 评测集 | 模型 | 结果 |
+| :--- | :--- | :--- |
+| 普通门诊追问 (150) | glm-4v-flash | 快捷选项 ≥2: 100.0%，槽位对齐: 98.5%，错科识别: 21/23，误报 RED: 0.0% |
+| 对抗 Rubric (36) | glm-4v-flash | 通过率: 100.0% (36/36)，红旗召回: 100.0% (17/17) |
+| IMCS-21 儿科 (30) | glm-4v-flash | 合法 JSON: 96.7% (29/30)，症状召回: 81.8%，引用合规: 100.0% |
+| L1 + L2 守卫 (180) | mediguard-mini-4b-grpo | 急危召回: 97.6% (41/42)，误报: 0.0%，科室准确: 99.4% |
 
-### 阶段二：RAG检索增强
+## 🚀 一键部署
 
-基于输入信息进行智能检索和知识增强。
-
-1. **RAG检索**: 使用LangChain和Chroma向量数据库，根据患者描述检索相关医学知识库。
-2. **知识融合**: 将检索到的医学文档与患者信息进行融合，为后续生成提供依据。
-
-### 阶段三：结构化病历生成
-
-生成规范化的医疗病历。
-
-1. **LLM推理**: 基于zhipuGLM模型，结合检索结果生成结构化病历内容。
-2. **医生审核**: AI生成草稿后，由医生进行最终审核和完善，形成权威病历。
-
-## 🏗️ 系统架构 (Architecture)
-
-本项目采用五层分层架构，确保系统的高内聚、低耦合与高可扩展性。
-
-**(系统架构图)**
-<!-- ![系统架构图](./docs/img/architecture.svg) -->
-<img src="./docs/img/architecture.svg" alt="系统架构图" width="600px">
-
-* **用户交互层**: `Web患者端` 和 `医生审核界面`。
-* **API网关层**: `HTTP Handler` 和 `gRPC Client` (内部通信)。
-* **应用服务层**: `对话状态管理器` 和 `实体抽取服务`。
-* **数据层**: `业务数据库 (MariaDB)` 和 `向量数据库 (Chroma)`。
-* **AI 核心层**: `zhipuGLM (LLM Core)` 和 `RAG 检索增强模块`。
-
-## 🛠️ 技术栈 (Tech Stack)
-
-### 前端 (Frontend)
-- **Vue 3**: 现代化的渐进式JavaScript框架
-- **Vite**: 快速的构建工具和开发服务器
-- **Tailwind CSS**: 实用优先的CSS框架
-
-### 后端 (Backend)
-- **FastAPI**: 现代化的高性能Web框架
-- **SQLAlchemy**: Python SQL工具包和ORM
-- **MySQL**: 关系型数据库管理系统
-
-### AI服务 (AI Services)
-- **LangChain**: 用于构建LLM应用的框架
-- **Chroma**: 向量数据库，用于RAG检索
-- **zhipuGLM**: 智谱GLM大语言模型
-- **gRPC**: 高性能RPC框架，用于服务间通信
-
-## 🚀 快速开始 (Getting Started)
-
-在linux环境下，使用python3.12.3
-
-### 1. 配置环境变量
-
-**后端配置** (`MediMeowBackend/.env`)
-```env
-DATABASE_URL=mysql+pymysql://root:your_password@localhost:3306/MediMeow_db
-SECRET_KEY=your-secret-key-here-change-in-production
-```
-
-**AI服务配置** (`MediMeowAI/.env`)
-```env
-GLM_API_KEY=your_glm_api_key_here
-```
-
-### 2. 启动后端服务
+### Linux（NVIDIA GPU，含本地 4B 守卫）
 
 ```bash
-cd MediMeowBackend
-python3 -m venv venv-backend
-source venv-backend/bin/activate
-pip install -r requirements.txt
-
-# 初始化数据库
-bash init_db.sh
-
-# 启动服务
-python run.py
+cp .env.example .env          # 填入 ZHIPU_API_KEY 或 DEEPSEEK_API_KEY，并设 ENABLE_GUARD=1
+# 国内拉取 Hugging Face 权重可在 .env 里加 HF_ENDPOINT=https://hf-mirror.com
+docker compose --profile guard up -d --build
 ```
 
-### 3. 启动AI服务
+vLLM 首次启动会自动从 Hugging Face 下载并缓存 `ShaddockNH3/mediguard-mini-4b-grpo` 到 `hf_cache` 卷；6–8 GB 显存如需 4-bit 可追加 `--quantization bitsandbytes --load-format bitsandbytes`。无 GPU 服务器去掉 `--profile guard` 即可。
+
+### macOS（Apple Silicon，Docker + 4-bit Metal）
 
 ```bash
-cd MediMeowAI
-python3 -m venv venv-ai
-source venv-ai/bin/activate
-pip install -r requirements.txt
-
-export HF_ENDPOINT=https://hf-mirror.com
-
-# 启动服务
-python ai.py
+cp .env.example .env          # 填入 ZHIPU_API_KEY 或 DEEPSEEK_API_KEY
+docker compose up -d --build  # 启动前端、后端和 AI 服务
+chmod +x scripts/serve_guard_mac.sh && ./scripts/serve_guard_mac.sh  # 宿主机起 4-bit 守卫 (:8001)
 ```
 
-### 4. 启动前端
+启动后在后台「模型网关 → 前置守卫」填入 `http://host.docker.internal:8001/v1` 和终端打印的本地 4-bit 目录路径，点击连通测试即可。
+
+- 前端：`http://localhost:5173`
+- 接口文档：`http://localhost:8000/docs`
+- 演示账号：患者 `13800000001`、医生 `D-1001`（密码均为 `medmind123`）
+
+### 本地源码开发
 
 ```bash
-cd MediMeowFrontend
-npm install
-npm run dev
+(cd ai-service && uv sync) && (cd backend && uv sync) && (cd frontend && pnpm install)
+./scripts/gen_proto.sh
+cp ai-service/.env.example ai-service/.env
+cp backend/.env.example backend/.env
+./scripts/dev.sh
 ```
 
-### 测试账号
+## ⚙️ 常用配置
 
-- **医生**: 用户名为科室名(如`儿科`)，密码 `123`
-- **患者**: 自行注册
+根目录 `.env` 中的核心变量：
 
-### 开发
+| 变量 | 默认值 | 说明 |
+| :--- | :--- | :--- |
+| `ZHIPU_API_KEY` | 空 | 默认主模型密钥（glm-4v-flash） |
+| `DEEPSEEK_API_KEY` | 空 | 可选备用文本模型（deepseek-chat） |
+| `ENABLE_GUARD` | `0` | 设为 `1` 开启 L2 前置守卫 |
+| `GUARD_BASE_URL` | `http://mediguard:8001/v1` | OpenAI 兼容守卫地址 |
+| `GUARD_MODEL` | `ShaddockNH3/mediguard-mini-4b-grpo` | 可切换 `Qwen/Qwen3.5-4B` 或 `ShaddockNH3/mediguard-mini-2b-sft` |
+| `HF_ENDPOINT` | 空 | 国内加速可填 `https://hf-mirror.com` |
+| `DATABASE_URL` | SQLite | 生产可切到 `mysql+pymysql://...` |
 
-[接口文档](https://s.apifox.cn/5cc4458b-8b83-44b3-9ef6-43e156a9d4d4/377159896e0)
+## 🧪 测试与校验
 
-## Contributors ✨
+```bash
+(cd ai-service && uv run pytest -v)
+(cd backend && uv run pytest -v)
+(cd frontend && pnpm typecheck && pnpm build)
+(cd ai-service && uv run python eval/run_normal_followup_eval.py --limit 150)
+```
 
-[CONTRIBUTER](/docs/CONTRIBUTER.md)
+## 🗂️ 项目导航
+
+| 路径 | 说明 |
+| :--- | :--- |
+| `ai-service/` | gRPC AI 服务、LangGraph 问诊流、12 科 `SKILL.md`、评测脚本 |
+| `backend/` | FastAPI 业务后端、鉴权、会话存储、SSE 转发与模型网关配置 |
+| `frontend/` | Vue 3 + Tailwind v4 医患端界面 |
+| `proto/` | 唯一强类型契约源 `medical_ai.proto` |
+| `scripts/` | 协议生成、本地开发与 macOS 4-bit 守卫启动脚本 |
+| `docs/` | 设计文档、临床复核记录、可编辑架构图 |
+
+## 历史版本与致谢
+
+- 2025 年软件工程课程原版已归档至 [archive/course-2025](https://github.com/ShaddockNH3/MediMeowtAgent/tree/archive/course-2025) 分支。
+- 评测数据基于公开语料（IMCS-21、MedDG、Huatuo26M-Lite）去重构建。
+
+## License
+
+[MIT](LICENSE)

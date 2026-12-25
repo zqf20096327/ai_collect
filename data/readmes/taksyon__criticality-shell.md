@@ -1,0 +1,395 @@
+<!-- README.md -->
+# Criticality Shell
+
+**A Hyprland desktop shell styled as a nuclear reactor control room.**
+
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue)](LICENSE)
+[![Built with Quickshell](https://img.shields.io/badge/built%20with-Quickshell-teal)](https://quickshell.org)
+[![Qt 6](https://img.shields.io/badge/Qt-6.5%2B-41cd52)](https://www.qt.io)
+[![Hyprland](https://img.shields.io/badge/for-Hyprland-58e1ff)](https://hyprland.org)
+
+![The desktop, with the auxiliary console lowered over the live reactor-core wallpaper, in each of the eighteen bundled colour schemes: the nine dark ones on top, the nine light ones below](docs/screenshots/hero-schemes.png)
+
+A complete desktop shell for [Hyprland](https://hyprland.org), written in
+QML on [Quickshell](https://quickshell.org) with a C++/Qt plugin: bar,
+panels, launcher, notifications, lock screen, polkit agent, on-screen
+keyboard and some thirty apps, all built in and all in the same costume.
+CPU load is thermal power, the battery is a fuel rod, workspaces are fuel
+assemblies, and every gauge reads something real
+([the reactor metaphor](docs/manual.md#the-reactor-metaphor)). It is the
+desktop half of the
+[Criticality boot theme](https://github.com/taksyon/criticality-boot-theme),
+with a layout after [Caelestia's shell](https://github.com/caelestia-dots/shell).
+
+- **[Manual](docs/manual.md)**: every feature, install and keybinds
+- **[Configuration](docs/config.md)**: every `shell.json` key
+- **[Command line](docs/crit-shell.txt)**: every IPC call (`crit-shell help`)
+
+## Gallery
+
+<table>
+<tr>
+<td width="50%"><img src="docs/screenshots/core-monitor.png" alt="Core Monitor: k-eff, gauges, neutron flux and the radiation monitor"><br><sub>Core Monitor</sub></td>
+<td width="50%"><img src="docs/screenshots/annunciator-alarms.png" alt="Annunciator board with COOLANT FLOW LO tripped first-out"><br><sub>Annunciator board (ISA 18.1)</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/dashboard-overview.png" alt="Auxiliary console overview: shift clock, month, core, audio feed"><br><sub>Auxiliary console</sub></td>
+<td><img src="docs/screenshots/dashboard-performance.png" alt="Performance board: gauges, per-core fuel assemblies, flux, network, storage, GPU"><br><sub>Performance instrumentation</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/shift-clock.png" alt="Shift clock panel with the month and wake alarms"><br><sub>Shift clock and calendar</sub></td>
+<td><img src="docs/screenshots/plant-power-control.png" alt="Plant power control: days without an unplanned shutdown, SCRAM, restart, standby, lock, log out"><br><sub>Plant power control</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/control-panel.png" alt="Control panel: levers for Wi-Fi, VPN, Bluetooth, mic and airplane mode, recording, keep-awake, night light"><br><sub>Control panel</sub></td>
+<td><img src="docs/screenshots/power-supply.png" alt="Power supply: gross output in MWe, a wattmeter and load dispatch"><br><sub>Power supply</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/assistant.png" alt="Assistant plate with a short conversation and a code block"><br><sub>Assistant (Claude)</sub></td>
+<td><img src="docs/screenshots/notifications.png" alt="Event log with three notifications"><br><sub>Event log</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/apparatus-rack.png" alt="Apparatus rack as a list of the shell's apps"><br><sub>Apparatus rack (Super+A)</sub></td>
+<td><img src="docs/screenshots/launcher-colour-schemes.png" alt="Launcher command deck listing colour schemes"><br><sub>Launcher: <code>:scheme</code></sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/tool-rack.png" alt="Tool rack: screenshot, text grab, colour pick, emoji, clipboard, QR, ruler, magnifier and more"><br><sub>Tool rack (Super+G)</sub></td>
+<td><img src="docs/screenshots/training-simulator.png" alt="Reactor training simulator"><br><sub>Reactor training simulator</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/shift-log-work-orders.png" alt="Shift log with the day's notes and four danger-tag work orders"><br><sub>Shift log and work orders</sub></td>
+<td><img src="docs/screenshots/fuel-handling-file-manager.png" alt="Dual-pane file manager on a demo folder"><br><sub>Fuel handling (file manager)</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/procedures-editor.png" alt="Procedures text editor with a file tree and a Python file"><br><sub>Procedures (text editor)</sub></td>
+<td><img src="docs/screenshots/graphing-calculator.png" alt="Graphing calculator with typeset equations plotted"><br><sub>Graphing calculator</sub></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/plant-room.png" alt="Plant room: NixOS generations, flake inputs and garbage collection"><br><sub>Plant room (NixOS generations)</sub></td>
+<td><img src="docs/screenshots/settings-window.png" alt="Settings window, Appearance page"><br><sub>Settings window</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/screenshots/lock-screen.png" alt="Seal-containment lock screen with the core monitor and operator console"><br><sub>Lock screen</sub></td>
+</tr>
+</table>
+
+All in GitHub Dark, taken in the [test rig](docs/manual.md#the-test-rig)
+with demo data (so no weather or media there).
+
+## Features
+
+Each area links to its section of the [manual](docs/manual.md).
+
+### The bar
+
+- **Control-room bar** on any edge, one column or two, with the entries
+  you pick; a right click on it opens its menu, with its settings.
+  ([manual](docs/manual.md#whats-on-the-bar))
+- **A frame that stays dark** until a tool in it wants looking at.
+  ([manual](docs/manual.md#frame-tools))
+- **Plates stack in the order you reach for them.**
+  ([manual](docs/manual.md#which-plate-is-on-top))
+- **Drag the assistant plate's edges to size it**, kept across restarts.
+  ([manual](docs/manual.md#sizing-a-plate))
+- **Live reactor core logo** that spins up with CPU load, and SCRAMs when
+  the machine runs hot.
+- **Workspaces as fuel assemblies**: hex cells that glow, count windows and
+  flash when something wants you; the rail, one hex side long, runs round
+  the hexes' sides to the new one.
+- **Active window legend**, with a panel to float, pin or close it.
+- **Seven-segment shift clock**, with world clocks and wake alarms.
+- **Annunciator lamps**, dark while all is normal.
+- **Battery fuel rod**, and a wattmeter of the machine's draw in MWe.
+- **System tray** in the shell's own menus.
+- **Guarded SCRAM button**: lift the guard, hold the button, and the doors
+  shut.
+
+### Bar panels
+
+Panels slide out of the bar as plates braced into the frame, with a
+flicker of bad signal before they lock on.
+
+- **Core Monitor**: k<sub>eff</sub>, thermal power, pressure, neutron flux
+  and a radiation monitor.
+- **Annunciator alarm board (ISA 18.1)**: first-out flashing for failed
+  units, full disks and worse. ([manual](docs/manual.md#annunciator))
+- **Plant power control**, under a "days since last unplanned shutdown"
+  sign. ([manual](docs/manual.md#safety-record))
+- **Audio**: rod tracks with live peak meters, a per-app mixer and devices.
+- **Network and VPN**: Wi-Fi by signal, and a lamp that flashes red when
+  the VPN drops. ([manual](docs/manual.md#network-settings))
+- **Bluetooth**: scan and connect. ([manual](docs/manual.md#bluetooth))
+- **Power supply**: charge, health, USB-C wattage, profiles, a charge
+  limit, and switches for always-on USB, turbo and an auto power saver.
+  ([manual](docs/manual.md#power-supply))
+- **Fuel channels**: the heaviest processes, held down to stop them.
+  ([manual](docs/manual.md#fuel-channels))
+- **NixOS update status**: how far behind its flake the system is, with
+  the files changed and a submodule's new commits by their titles.
+  ([manual](docs/manual.md#update-status))
+- **Cask handling**: removable and encrypted drives, with EJECT.
+  ([manual](docs/manual.md#removable-drives))
+- **Notifications glance**, **keyboard layout** and **script lamps**.
+
+### Panels from the frame
+
+- **Auxiliary console**, run down from the top on a servo rail that locks
+  home: overview, a tape deck with
+  reels and VU meters, a performance board, weather, the operator's record
+  and the simulator; a second click on the lit page key puts the console
+  away.
+  ([manual](docs/manual.md#dashboard))
+- **Terminal tray**: a real terminal that ejects from under the console and
+  keeps its session. ([manual](docs/manual.md#terminal-tray))
+- **Control panel**: levers and rods, out of a hot corner.
+  ([manual](docs/manual.md#control-panel))
+- **Apparatus rack** (Super+A): every app in the shell, searchable, as a
+  list or a grid. ([manual](docs/manual.md#apparatus-rack))
+- **Windows of the apps**: one of each, it follows you between workspaces
+  and keeps the size you gave it; each goes down to a quarter of the
+  screen at large text, scrolling what does not fit.
+  ([manual](docs/manual.md#windows-of-the-apps))
+- **Launch control**, run up on the same rail: apps (most used, counting those started by
+  keys too, last used or by name), sums, units and currencies, files, the web, and a `:`
+  command deck for the rest; it comes back with what was typed when it went away. Ranked
+  in C++, a keystroke costs about a millisecond over 1,500 apps.
+  ([manual](docs/manual.md#launcher))
+- **Calculator** and **chronometer**.
+  ([manual](docs/manual.md#calculator), [timer](docs/manual.md#timer-and-stopwatch))
+- **Assistant**: Claude on a plate or in a window, through the Claude Code
+  CLI. One tab talks; up to five Claude Code tabs work on your files at
+  once, each in its own session and folder, under a name of your own if
+  you give it one, and ask first; a reply can be passed on from one tab
+  to another, and the words you select in one answered on their own, as
+  a quote. A session started in a terminal or on another machine can be
+  taken up on a tab by its id. Replies are coloured by Markdown element (headings, lists,
+  links, code), each colour a setting. Model, effort, mode and commands
+  are menus rising from their keys. Pictures you send show over your
+  message, a click holding one up larger. A focus mode folds each
+  stretch of tool calls into one summary row that opens to the calls.
+  A lit END rule closes the conversation (LIVE while a reply comes), and
+  scrolled up a key takes you back down. Only the rows in sight are laid
+  out, so a long conversation opens, scrolls and follows the plate's edge
+  as you drag it at once, and a reply being written changes only its last
+  paragraph. Past conversations come back from a list, kept in a file
+  of their own that a turn never rewrites. Its turns carry on through a
+  restart of the shell. The header reads how much of the plan's week
+  (and five hours) is used, coloured by whether it will last at your pace.
+  ([manual](docs/manual.md#assistant))
+- **Level gauges**: volume and backlight as rod tracks.
+  ([manual](docs/manual.md#level-gauges))
+- **Notifications**: cards, an event log, and toasts for the shell's own
+  news; a click on a toast opens the app or panel it came from.
+  ([manual](docs/manual.md#notifications))
+- **Frame** with cut corners, and a sign for an empty special workspace.
+
+### Apps
+
+- **Graphing calculator**: typeset equations, implicit curves, sliders,
+  derivatives and integrals. ([manual](docs/manual.md#graphing-calculator))
+- **Reactor training simulator**: hold k<sub>eff</sub> at 1 while faults
+  come in.
+- **Shift calendar** in its own window, with ICS and webcal feeds.
+  ([manual](docs/manual.md#calendar))
+- **Shift log and work orders**: tag-out cards for what needs doing
+  (the tab it opens on, a list that stays quick with hundreds), with an
+  overview of them in groups by what their titles start with and on a
+  cleared card a report of what was done and how long it took; a page a
+  day, and a notes page rendered as Markdown. A SYNC key carries the
+  orders between machines through a file in a git repo you keep
+  ([manual](docs/manual.md#shift-log-sync)).
+- **Fuel handling**: a dual-pane file manager with vim keys, undo, the
+  trash, a menu bar, a terminal docked below, a preview of the picture,
+  video or PDF (page by page) under the cursor, a search inside files that opens each
+  match in the editor at its line, a deck that plays the sound under it or
+  opens it in a trimmer, and a name cut short shown whole as the pointer
+  rests on it.
+  ([manual](docs/manual.md#fuel-handling))
+- **Procedures**: a text editor with your language servers (started only in
+  a folder you have trusted), Vim's keys or
+  your own nvim, in a window, on a bench beside the assistant plate or
+  beside the conversation in the assistant's window, a right-click menu
+  on the text, a search across the folder's files and a split showing two
+  files side by side, or one file twice with a cursor in each; it
+  can hold its text while you resize it and re-wrap once you stop.
+  ([manual](docs/manual.md#procedures-text-editor))
+- **Document control**: a Markdown file laid out as the assistant lays
+  out replies, with an EDIT toggle to a plain text box, SAVE and REVERT;
+  what you typed is kept until one of the two. A README's inline HTML
+  (bold, links, centred headings, tables, details, local pictures) is
+  laid out, never run, and it can be the default app for Markdown.
+  ([manual](docs/manual.md#document-control-markdown-reader))
+- **Mimic panel** (Super+Tab): every workspace, live; drag windows between
+  them.
+- **Window switcher** (Alt+Tab) with live pictures.
+  ([manual](docs/manual.md#window-switcher))
+- **SCRAM window close**: a closing window cuts out like a monitor losing
+  its feed. ([manual](docs/manual.md#scram-close))
+- **Shell windows tile** in Hyprland's layout as they open, like any
+  other window, or float at the size they ask for or you last gave them
+  (`windows.tile`). ([manual](docs/manual.md#hyprland))
+- **Floating windows let go** when the pointer leaves them.
+  ([manual](docs/manual.md#hyprland))
+- **Vim keys in text fields**: normal, insert and visual modes, motions,
+  `dd cw yy p u` and counts in the shell's own text boxes, off until you
+  turn it on. ([manual](docs/manual.md#vim-keys-in-text-fields))
+- **Shaped windows**: a window in any shape, with its border on the
+  outline; the shell's cut-corner windows (the archive, the tools) are
+  their plate's shape, and the darkroom can have its border traced along
+  its plates and trays. ([manual](docs/manual.md#window-shapes))
+- **Fuel map**: four fingers up to see every workspace at once.
+  ([manual](docs/manual.md#fuel-map))
+- **Units**, **processes** and **spent fuel pool** (disk usage).
+  ([manual](docs/manual.md#units-storage-and-processes))
+- **Channel check**: two files, or a file and its git past, side by side
+  with the changed words lit, change to change, unified at a key; also
+  from the file manager's menu.
+  ([manual](docs/manual.md#channel-check-the-diff-window))
+- **Records room**: a PDF reader that draws only the pages in view,
+  with zoom, fit, search, and dark, sepia and high-contrast reading modes.
+  ([manual](docs/manual.md#records-room-the-pdf-reader))
+- **Penetrations**: every port and adapter of the machine (USB, USB-C,
+  displays, audio, PCI, power, firmware) and what it can do.
+  ([manual](docs/manual.md#penetrations-the-hardware-window))
+- **Sequence of events**: the system journal live, filtered by unit,
+  priority or text, with a hold.
+  ([manual](docs/manual.md#sequence-of-events-the-journal))
+- **Configuration control**: a git console for one repository: status,
+  staging, diffs, commits, branches and history, with nothing that pushes
+  and every destructive step held to confirm; a repository that names
+  programs of its own (filters, hooks) is held until you trust it.
+  ([manual](docs/manual.md#configuration-control-the-git-console))
+- **Effluent monitor**: every connection on the network, with marks on what
+  looks wrong, and Suricata's alerts if you run it.
+  ([manual](docs/manual.md#effluent-monitor))
+- **Plant room**: NixOS generations, flake inputs and garbage collection.
+  ([manual](docs/manual.md#plant-room))
+- **Displays**: arrange, scale and rotate screens; a change reverts unless
+  you keep it. ([manual](docs/manual.md#displays))
+- **Network and Bluetooth** windows.
+- **Settings window**: every key, with help beside it and Ctrl+Z.
+  ([manual](docs/manual.md#settings))
+- **Per-machine settings**: one `shell.json` shared by several machines,
+  each with keys of its own, marked HOST in the settings window.
+  ([manual](docs/manual.md#one-file-several-machines))
+- **Alarm history**: the annunciator's past and the journal behind it.
+- **Operating procedures cheatsheet** (Super+/): keys as keycaps.
+  ([manual](docs/manual.md#cheatsheet))
+
+### Tools
+
+- **Tool rack** (Super+G): screenshots, OCR, colour pick, clipboard, QR,
+  ruler, magnifier, a picture viewer for ~/Pictures, checksums, a regex
+  tester, a unit and time zone converter, TRIM VIDEO and TRIM SOUND
+  (cut the ends off a video or a sound file; TRIM SOUND can LOOP what is
+  kept while you set the handles, and cut spans dragged out of the middle,
+  which PLAY then skips) and more.
+  ([manual](docs/manual.md#tool-rack))
+- **Freeze-frame screenshots**, with a darkroom to retouch them (zoom in to mark small things, a right-click menu to duplicate, copy, paste and straighten marks, save to a folder and name of your choosing).
+  ([manual](docs/manual.md#screenshots))
+- **Screen recorder**, with desktop audio and the mic: the screen, a region,
+  or one window picked in the switcher (through the screen-share portal).
+  ([manual](docs/manual.md#recording-a-window))
+- **Glyph register**: emoji, symbols and Nerd Font glyphs.
+  ([manual](docs/manual.md#emoji-picker))
+
+### Lock, session and system
+
+- **Seal containment lock screen**: blast doors slide shut.
+  ([manual](docs/manual.md#lock-screen))
+- **Shutdown containment doors** over every screen, with an alarm.
+- **Two-key authorisation**: the shell's own polkit agent.
+  ([manual](docs/manual.md#two-key-authorisation))
+- **Vigilance device**: dim, lock, screen off and sleep, with a countdown
+  before the lock. ([manual](docs/manual.md#vigilance-device))
+- **Night light** on the sun's real timetable.
+  ([manual](docs/manual.md#night-light))
+- **Tablet mode and touch**: rotation, edge swipes and an on-screen
+  keyboard with swipe typing.
+  ([manual](docs/manual.md#tablet), [keyboard](docs/manual.md#on-screen-keyboard))
+- **Palm rejection**: a resting hand never reaches an app.
+  ([manual](docs/manual.md#palm-rejection))
+- **Pointer speed** set from the settings window, live in Hyprland.
+  ([manual](docs/manual.md#pointer-speed))
+- **Touchpad scrolling** that coasts. ([manual](docs/manual.md#scrolling))
+
+### Look and sound
+
+- **Live reactor-core wallpaper**: a fuel assembly per CPU core, glowing
+  Cherenkov blue. ([manual](docs/manual.md#wallpaper))
+- **Eighteen colour schemes**, or one drawn from your wallpaper.
+  ([manual](docs/manual.md#colours))
+- **Transparency** with Hyprland blur.
+- **UI scale** from the text size up.
+- **Panel sound board**: switches, drawers, the horn and Geiger clicks,
+  recorded or synthesised, with a switch for them in the audio panel,
+  and any one of them swapped for a file of your own in the settings.
+  ([manual](docs/manual.md#sounds), [your own](docs/manual.md#your-own-sounds-sound-by-sound))
+
+### For scripts
+
+- **A large IPC surface**: `crit-shell ipc call` reaches nearly everything.
+- **Scriptable annunciator and lamps** for your own alarms.
+  ([manual](docs/manual.md#windows-for-your-scripts))
+- **Crash-proof logging** with a watchdog.
+  ([manual](docs/manual.md#logs))
+- **C++ plugin instruments**: gauges, readouts, strip charts and a real
+  terminal. ([manual](docs/manual.md#the-plugin))
+
+## Install
+
+The shell needs Hyprland; the bundled Lua module wants 0.57 or newer.
+
+**NixOS and Home Manager:**
+
+```nix
+# flake.nix
+inputs.criticality-shell = {
+  url = "github:taksyon/criticality-shell";
+  inputs.nixpkgs.follows = "nixpkgs";
+};
+
+# home.nix
+imports = [ inputs.criticality-shell.homeManagerModules.default ];
+programs.criticality-shell = {
+  enable = true;
+  hyprland.enable = true;   # links criticality.lua into ~/.config/hypr
+};
+```
+
+Then `require("criticality").setup({})` in your `hyprland.lua`. The
+package brings Quickshell, the fonts and every helper it runs.
+
+**Arch Linux:** `cd packaging/arch && makepkg -si`.
+
+**Elsewhere:** build with CMake against Qt 6.5+ and Quickshell 0.3+.
+
+The manual has the rest: [Home Manager and NixOS options](docs/manual.md#nixos-with-home-manager),
+[Hyprland and the default keys](docs/manual.md#hyprland),
+[Arch](docs/manual.md#arch-linux),
+[other distributions](docs/manual.md#other-distributions),
+[first run](docs/manual.md#first-run), [updating](docs/manual.md#updating)
+and [hacking on it](docs/manual.md#hacking-on-it) (with the
+[test rig](docs/manual.md#the-test-rig) and
+[adding an app](docs/manual.md#adding-an-app)).
+
+## Configuration
+
+Every option lives in `~/.config/criticality/shell.json`, reread when the
+file is saved; anything left out keeps its default
+([assets/shell.default.json](assets/shell.default.json)). The settings
+window edits the same file. [docs/config.md](docs/config.md) describes
+every key. Its `hosts` gives a machine keys of its own, for one file shared
+by several.
+
+## Credits
+
+- The core, ring, trefoil and fuel rod art and the colour scheme are from the
+  [Criticality boot theme](https://github.com/taksyon/criticality-boot-theme).
+- The layout and drawer design are after
+  [Caelestia](https://github.com/caelestia-dots/shell). No code is copied.
+- Built on [Quickshell](https://quickshell.org) and Qt.
+
+## License
+
+GNU General Public License v3.0 only (GPL-3.0-only). See [LICENSE](LICENSE).

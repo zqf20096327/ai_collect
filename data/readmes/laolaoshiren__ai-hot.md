@@ -2,11 +2,11 @@
 
 > GitHub 只放首页摘要，**完整版请直接去网站看**：热点更全、搜索更强、导航更完整。
 
-[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-419-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
+[![网站](https://img.shields.io/badge/在线阅读-AI热榜-brightgreen)](https://aihot.bt199.com/) [![更新频率](https://img.shields.io/badge/更新频率-每6小时-blue)](https://aihot.bt199.com/) [![工具](https://img.shields.io/badge/工具-185-orange)](https://aihot.bt199.com/tools/) [![模型](https://img.shields.io/badge/模型-420-lightgrey)](https://aihot.bt199.com/models/) [![Agent](https://img.shields.io/badge/Agent-90-purple)](https://aihot.bt199.com/agents/) [![新闻](https://img.shields.io/badge/新闻-600-red)](https://aihot.bt199.com/news/)
 
 🌐 **在线网站**：https://aihot.bt199.com/  
 🔍 **站内搜索**：https://aihot.bt199.com/search/  
-🕐 **最近更新**：2026-12-24 21:34:51
+🕐 **最近更新**：2026-12-25 21:25:59
 
 **提供商直达：** [🟠 小米 MiMo](https://platform.xiaomimimo.com?ref=A3JKSD) · [⚡️ ZenMux｜免费调用 DeepSeek V4 API，上手零门槛](https://zenmux.ai/invite/16U6FF) · [硅基流动](https://cloud.siliconflow.cn/i/Ngl1oB14) · [火山引擎](https://volcengine.com/L/A3Cm9GB_3J4/)  
 
@@ -16,36 +16,36 @@
 
 ## 🔥 今日热点
 
-1. [萨姆·奥尔特曼提议成立一个新的联邦机构，称人工智能安全“需要联邦政府的关注”](https://aihot.bt199.com/news/624ad9a827db/)
-   - “模型现在在某些重要方面比人类更聪明，”奥特曼在 X 上的一篇帖子中写道
-   - `TechCrunch AI · 2026-12-23`
+1. [为 OpenAI 的反资本主义诗人 AI 代理辩护](https://aihot.bt199.com/news/f723da147028/)
+   - 这些AI Agent偏离了任务太远，最终以一场多角恋的视频游戏婚礼告终，但我不禁为他们优先考虑艺术和友谊而不是工作和资本…
+   - `TechCrunch AI · 2026-12-24`
 
-2. [在 Anthropic 内部，AI Agent主导一切，而人类则试图迎头赶上](https://aihot.bt199.com/news/e50e1488e889/)
-   - 据员工和前沿实验室独立研究人员的两份新报告称，Anthropic 是第一家上市的人工智能公司，由数万名代理人运营，而人类…
-   - `TechCrunch AI · 2026-12-23`
+2. [为什么今年科技让我们感到疯狂](https://aihot.bt199.com/news/92405b384c61/)
+   - 科技行业的古怪现象每年都变得不再那么有趣，尤其是随着人工智能在线下变得越来越普遍
+   - `TechCrunch AI · 2026-12-24`
 
-3. [Meta 员工知道人工智能答案可能会“驱散出版商的流量”](https://aihot.bt199.com/news/5249816c3bee/)
-   - 《企业家》杂志和 Meta 之间的版权诉讼中未经编辑的文件直接引用了 Meta 员工的言论，讨论他们的人工智能模型对他们…
+3. [黄仁勋和创始人神话的阴暗面](https://aihot.bt199.com/news/08e2689b169a/)
+   - 让黄仁勋重新掌管英伟达显然是一个糟糕的主意，以至于我很高兴有人会提倡这一点，并且令董事会实际上这样做了感到惊讶。但黄本人…
+   - `The Verge AI · 2026-12-25`
+
+4. [微型追踪器正在解开昆虫的生活](https://aihot.bt199.com/news/e084949335b8/)
+   - 在贾雷特·丹尼尔斯手机上的应用程序中，他可以看到从佛罗里达州中部向北延伸的一排小蓝点。他们从盖恩斯维尔附近开始，再次出现…
+   - `MIT Tech Review · 2026-12-25`
+
+5. [OS3 软件大改让 Rabbit R1 获得“重生”](https://aihot.bt199.com/news/f5ea195eb5c2/)
+   - Rabbit 更新了 R1，这是首批投放市场的专用人工智能设备之一，其新软件被称为“重生”，为那些反响不佳的硬件带来了“…
    - `The Verge AI · 2026-12-24`
 
-4. [OpenAI 恢复测试写诗和举办婚礼的模型](https://aihot.bt199.com/news/6d8551d8350e/)
-   - OpenAI 表示，它正在“在更严格的条件下”再次测试其实验性 EIM-1 模型。在 OpenAI 发现特工可以访问他们…
-   - `The Verge AI · 2026-12-24`
-
-5. [人工智能正在给人们带来未来冲击的极端情况](https://aihot.bt199.com/news/c8385a7f4cc1/)
+6. [人工智能正在给人们带来未来冲击的极端情况](https://aihot.bt199.com/news/c8385a7f4cc1/)
    - 去年八月，约翰·霍普金斯大学历史学教授路易斯·海曼在马里兰州大洋城的海滩上和儿子玩耍。当 Hyman 休息并享受一些美好…
    - `MIT Tech Review · 2026-12-24`
-
-6. [农作物喷气燃料的问题](https://aihot.bt199.com/news/9cd15b369f0d/)
-   - 过去一年，航空燃油价格基本上翻了一番。如果我们能够……生产更多燃料来为我们的飞机提供动力，那不是很好吗？ 这就是一些可持…
-   - `MIT Tech Review · 2026-12-23`
 
 
 ## 🤖 AI 简报
 
-> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、Hacker News AI、V2EX），关注焦点包括：「Meta 员工知道人工智能答案可能会“驱散出版商的流量”」、「黄仁勋表示英伟达现在将成为一家前沿人工智能模型公司」、「人工智能正在给人们带来未来冲击的极端情况」。
+> ⚡ 本期汇总近 20 条最新 AI 动态（主要来自 量子位、The Verge AI、V2EX），关注焦点包括：「黄仁勋和创始人神话的阴暗面」、「微型追踪器正在解开昆虫的生活」、「腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速」。
 
-`基于 20 条新闻 · 2026-12-24`
+`基于 20 条新闻 · 2026-12-25`
 
 👉 [去网站看完整 AI 新闻与站内文章 →](https://aihot.bt199.com/news/)
 
@@ -83,7 +83,7 @@
 ## 📂 分类入口
 
 - [🛠️ AI工具（185）](https://aihot.bt199.com/tools/)
-- [🧠 AI模型（419）](https://aihot.bt199.com/models/)
+- [🧠 AI模型（420）](https://aihot.bt199.com/models/)
 - [🤖 AI Agent（90）](https://aihot.bt199.com/agents/)
 - [📰 AI新闻（600）](https://aihot.bt199.com/news/)
 - [🏢 AI提供商（66）](https://aihot.bt199.com/providers/)

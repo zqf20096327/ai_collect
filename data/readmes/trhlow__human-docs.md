@@ -21,7 +21,7 @@
   </p>
 
   <p>
-    <img src="https://img.shields.io/badge/version-2.12.0-blue" alt="Phiên bản 2.12.0">
+    <img src="https://img.shields.io/badge/version-2.13.0-blue" alt="Phiên bản 2.13.0">
     <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
     <a href="https://github.com/trhlow/human-docs/actions/workflows/test.yml"><img src="https://github.com/trhlow/human-docs/actions/workflows/test.yml/badge.svg" alt="Kiểm thử trên GitHub Actions"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="Giấy phép MIT"></a>
@@ -88,7 +88,7 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
 - 38 quy tắc chia năm nhóm: A nội dung (9), B từ ngữ và ngữ pháp (10), C dấu câu và trình bày (9), D lời chatbot lọt vào văn bản (5), E trích dẫn và số liệu (5).
 - Nhóm R (7 bước) rà soát báo cáo trước khi giao: chức năng ghi là đã làm có trong mã không, số liệu, phép tính và chỉ số đánh giá có khớp định nghĩa và giữa các chương không, mục tiêu so với kết quả, lý do thiết kế, khi nào phải gọi là bản nháp, hiệu đính chính tả và câu chữ, giọng tác giả và lời nhắn biên tập còn sót.
 - Chỉ cho báo cáo tiếng Việt.
-- `scripts/check.py` quét từ vựng kiểu chatbot, cụm sáo rỗng, dấu gạch dài, khoảng trắng sai, nhịp câu dài đều nhau, đoạn trùng nguyên văn, chữ giữ chỗ của mẫu, dẫn chiếu mục, hình, bảng chen trong ngoặc và hai dạng tính sai phần trăm; không có từ điển nên không bắt lỗi chính tả; đọc tệp hoặc đầu vào chuẩn, chỉ dùng thư viện chuẩn của Python.
+- `scripts/check.py` quét từ vựng kiểu chatbot, cụm sáo rỗng, dấu gạch dài, khoảng trắng sai, nhịp câu dài đều nhau, đoạn trùng nguyên văn, chữ giữ chỗ của mẫu, ngoặc trộn nội dung với dẫn chiếu, đoạn dồn nhiều ngoặc dẫn chiếu và hai dạng tính sai phần trăm; không có từ điển nên không bắt lỗi chính tả; đọc tệp hoặc đầu vào chuẩn, chỉ dùng thư viện chuẩn của Python.
 - Không bịa: số liệu, nguồn, tên không có thì agent báo thiếu, không tự điền.
 
 ### docx-layout: trình bày tệp Word
@@ -107,7 +107,7 @@ Mã trong ngoặc vuông là số quy tắc trong `SKILL.md`, agent tra quy tắ
 
 ### academic-thesis: kiểm chứng và bảo vệ
 
-- Phản biện: mỗi phát hiện có mức độ, trang, nguyên văn và bằng chứng; chỉ nhận xét, không tự sửa tệp. Kiểm tra lại thì đi theo danh sách cũ và có điều kiện để đề nghị chốt.
+- Phản biện: mỗi phát hiện có mức độ, trang, nguyên văn và bằng chứng; góp ý cho câu đang đúng được xếp riêng là đề xuất biên tập; chỉ nhận xét, không tự sửa tệp. Kiểm tra lại thì đi theo danh sách cũ và có điều kiện để đề nghị chốt.
 - Kiểm trích dẫn bằng cách mở tài liệu gốc; nguồn không mở được thì ghi là chưa kiểm chứng.
 - Đối chiếu đề cương, báo cáo, mã nguồn, slide, video và README.
 - Dự đoán câu hỏi của hội đồng, luyện trả lời từng câu một, kiểm slide và demo.
@@ -215,6 +215,14 @@ Tải `humanize-writing.zip`, `docx-layout.zip` và `academic-thesis.zip` ở tr
 
 ## Khi kết quả chưa đúng
 
+Khi biên tập báo cáo, hãy đối chiếu bản sửa với bản gốc, đặc biệt ở các câu có điều kiện, ngoại lệ, số liệu và giới hạn nghiên cứu. Agent có thể bỏ sót thông tin hoặc làm thay đổi sắc thái của nhận định.
+
+Khi phản biện, một số mô hình có thể đánh giá quá nặng những góp ý về cách diễn đạt. Bạn nên kiểm tra bằng chứng trước khi quyết định sửa.
+
+Với tài liệu Word, cần kiểm tra lại mục lục và số trang trong cả Word lẫn PDF trước khi nộp.
+
+Chi tiết nằm trong [kết quả nghiệm thu 2.13.0](specs/2.13.0-acceptance-results.md).
+
 - Máy quét văn phong báo dấu hiệu, chưa phải lỗi chắc chắn. Văn trang trọng hay dùng từ nối không tự động là văn AI; nhiều dấu hiệu dồn trong một đoạn mới đáng sửa.
 - Tệp Word khác yêu cầu của trường hay khoa: đưa tệp mẫu cho agent.
 - Ô bảng vẫn còn một chữ ở dòng cuối sau khi tự chia cột: sửa câu chữ của ô cho ngắn hoặc dài ra.
@@ -241,7 +249,7 @@ Tải `humanize-writing.zip`, `docx-layout.zip` và `academic-thesis.zip` ở tr
 
 Vẫn không được thì cài đè bằng lệnh cài ban đầu: `npx skills add trhlow/human-docs -g -a codex`. Không dùng được `npx` thì tải `humanize-writing.zip`, `docx-layout.zip` và `academic-thesis.zip` ở trang [Releases](https://github.com/trhlow/human-docs/releases/latest), giải nén đè lên ba thư mục cùng tên trong `%USERPROFILE%\.agents\skills\`, giữ ba thư mục nằm cạnh nhau.
 
-Kiểm tra đã lên bản mới: mở `%USERPROFILE%\.agents\skills\humanize-writing\SKILL.md`, tìm mục "R7. Giọng tác giả".
+Kiểm tra đã lên bản 2.13.0: mở `%USERPROFILE%\.agents\skills\academic-thesis\references\review.md`, tìm "ĐỀ XUẤT BIÊN TẬP". Bản 2.12.0 không có cụm này.
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
@@ -253,15 +261,17 @@ Cần Python 3, `python-docx`; `pymupdf` và `pyyaml` để chạy đủ như CI
 pip install python-docx pymupdf pyyaml
 python skills/humanize-writing/scripts/check.py --selftest
 python skills/docx-layout/scripts/check_docx.py --selftest
+python tests/release/zip.py --selftest
 claude plugin validate --strict .
 ```
 
-| Bộ kiểm thử | Lệnh | Kết quả (22/12/2026, Python 3.13, python-docx 1.2.0) |
+| Bộ kiểm thử | Lệnh | Kết quả (25/12/2026, Python 3.13, python-docx 1.2.0) |
 |---|---|---|
 | Máy quét văn phong | `check.py --selftest` | `selftest ok` |
 | Máy quét tệp Word | `check_docx.py --selftest` | `selftest ok` |
+| Đóng gói phát hành | `zip.py --selftest` | `zip: selftest ok` |
 
-[GitHub Actions](.github/workflows/test.yml) chạy hai selftest và kiểm frontmatter của `SKILL.md` bằng YAML chặt trên Windows, macOS và Linux sau mỗi lần push. Thay đổi về trình bày còn phải dựng một tệp mẫu, xuất PDF và xem trang; quy trình đầy đủ ở [AGENTS.md](AGENTS.md).
+[GitHub Actions](.github/workflows/test.yml) chạy ba selftest và kiểm frontmatter của `SKILL.md` bằng YAML chặt trên Windows, macOS và Linux sau mỗi lần push. Thay đổi về trình bày còn phải dựng một tệp mẫu, xuất PDF và xem trang; quy trình đầy đủ ở [AGENTS.md](AGENTS.md).
 
 <p align="right">(<a href="#readme-top">về đầu trang</a>)</p>
 
@@ -274,8 +284,11 @@ claude plugin validate --strict .
 │   ├── humanize-writing/    SKILL.md, scripts/check.py
 │   ├── docx-layout/         SKILL.md, references/, scripts/word_style.py, scripts/check_docx.py
 │   └── academic-thesis/     SKILL.md, references/
+├── specs/                   đặc tả, kế hoạch và kết quả nghiệm thu
+├── tests/                   dữ liệu giả, bộ chấm phiên thử, kiểm gói phát hành
 ├── AGENTS.md                quy tắc cho người và agent sửa repo này
 ├── CHANGELOG.md             thay đổi và giới hạn đã biết của từng bản
+├── ROADMAP.md               việc dự kiến cho các bản sau
 └── LICENSE
 ```
 

@@ -24,7 +24,8 @@ The llama.cpp backend loads GGUF files, supported Hugging Face SafeTensors direc
 
 - **Run large MoE models beyond RAM without swap**: Stream 30B to 475B+ MoE weights on 16 to 32 GB Macs and 12 to 24 GB discrete GPUs using Direct-I/O expert caching, pinned async PCIe DMA, load-time mixed-precision quantization, and a persistent disk KV cache that survives restarts ([model & memory settings](docs/en/model-settings.md)).
 - **Zero-conversion GGUF, SafeTensors, MLX 4-bit & Ollama support**: Load existing checkpoints and embedded vision weights directly in place without creating duplicate files, with native DFlash-2 / MTP speculative decoding and [multi-model fusion](docs/en/model-fusion.md).
-- **Single C++20 binary + native Desktop App, ready for coding agents**: Ships an embedded Web UI, lightweight native desktop app (`macOS` / `Linux` / `Windows`), terminal TUI/chat, MCP client & server, and OpenAI / Anthropic / Ollama APIs with workspace-grounded file edits, mid-`<think>` steering, and KV branching ([usage](docs/en/usage.md), [coding agents](docs/CODING_AGENTS.md)).
+- **Remote SSH & detached sessions**: Connect the Desktop App, Web UI, or CLI (`Phollama remote`, `chat --remote`) to remote Linux, macOS, or Windows (OpenSSH) hosts with automatic user-space bootstrap and server-owned session runs that continue running even when the client disconnects or shuts down, then re-attach live on reconnect ([usage](docs/en/usage.md)).
+- **Single C++20 binary + native Desktop App, ready for coding agents**: Ships an embedded Web UI, lightweight native desktop app (`macOS` / `Linux` / `Windows`), cross-platform **Computer Use** (shared native OS driver for Desktop UI and external MCP agents via `PhollamaDesktop --mcp-computer-use` or `Phollama mcp-server --computer-use`), terminal TUI/chat, MCP client & server, and OpenAI / Anthropic / Ollama APIs with workspace-grounded file edits, mid-`<think>` steering, and KV branching ([usage](docs/en/usage.md), [coding agents](docs/CODING_AGENTS.md)).
 - **Verified real-hardware throughput & memory discipline**: On **Apple M1 Pro 32GB + External USB SSD (`/Volumes/SP_SSD_1TB`) + Local NVMe cache** (cold 3-turn `serve --tui` + `chat` vs. `Magnitude 0.3.50`), Phollama `v0.17.0` achieves **1.42x to 2.46x** faster decode (**`22.09 tok/s`** on 43.9 GB `Qwen4-35B-A3B-NVFP4` + `DFlash2`, **`32.50 tok/s`** on 17.1 GB `Nemotron-30B` MXFP4 GGUF, **`45.29 tok/s`** on 17.8 GB MLX 4-bit SafeTensors) while holding 16 GiB-capped runs to **`7.28 to 10.33 GiB RSS`** with `Swap +0` ([benchmarks](docs/BENCHMARKS.md)).
 
 ## Installation
@@ -84,7 +85,7 @@ Phollama serve /path/to/model.gguf --port 11435
 
 Once the server is running (default port `11435`), open [http://127.0.0.1:11435/](http://127.0.0.1:11435/) in a browser, run `Phollama chat` in a second terminal (or `Phollama run /path/to/model.gguf` for a standalone one-process terminal session), or run `Phollama connect` to configure coding agents. Press `Ctrl+C` in the server terminal to stop it.
 
-**Large MoE models on 16 to 32 GB RAM / external SSDs:** Models whose weights exceed swap-free RAM/VRAM headroom (`1x-3x RAM` MoE GGUF, MLX 4-bit SafeTensors, and `DeepSeek-V4.1-Flash-1214`) automatically enable zero-swap Direct-I/O expert streaming (`--cpu-moe`, `--moe-cache-mib`, `--moe-cache-aware`, `--lazy-mode on`) and pair local sibling `DFlash2` draft models with no extra flags. You can also apply load-time quantization (`--fast`, `--moe-quant`, or `--hyper-fast`):
+**Large MoE & Dense models on 16 to 32 GB RAM / external SSDs:** Models whose weights exceed swap-free RAM/VRAM headroom (`1x-3x RAM` MoE GGUF, MLX 4-bit SafeTensors, and `DeepSeek-V4.1-Flash-1214`) automatically enable zero-swap Direct-I/O expert streaming (`--cpu-moe`, `--moe-cache-mib`, `--moe-cache-aware`, `--lazy-mode on`) and pair local sibling `DFlash2` draft models with no extra flags. Large 16-bit dense SafeTensors models (such as `Muse-Glimmer-1.5-30B` and `gemma-4-31B-it`) that exceed swap-free UMA headroom automatically apply `--dense-quant q8_0` or `q4_0` and pair local companion `DFlash-2` drafters automatically. You can also apply load-time quantization (`--fast`, `--moe-quant`, or `--hyper-fast`):
 
 ```sh
 # Zero-swap auto-streaming from an external SSD (GGUF, SafeTensors, or MLX 4-bit)
@@ -101,7 +102,7 @@ See [Model and memory settings](docs/en/model-settings.md) for all quantization,
 
 ## Documentation
 
-- [Usage](docs/en/usage.md): Web UI, terminal chat, monitoring, client connections and HTTP API.
+- [Usage](docs/en/usage.md): Web UI, remote SSH and detached sessions, terminal chat, monitoring, client connections and HTTP API.
 - [Model Fusion](docs/en/model-fusion.md): combine multiple models with `weight_merge`, `logit_ensemble`, `proxy_tuning`, `think_relay` and `moa`.
 - [Model and memory settings](docs/en/model-settings.md): MoE quantization, caches, speculative decoding and PHOTON conversion.
 - [Updating and other platforms](docs/en/platforms.md): updates, Windows, source builds and Docker.

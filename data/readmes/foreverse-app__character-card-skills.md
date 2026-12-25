@@ -5,7 +5,10 @@ Agent skills, 18 original character cards, and calibrated AI-flavor detectors fo
 [![cards gate](https://github.com/foreverse-app/character-card-skills/actions/workflows/score.yml/badge.svg)](.github/workflows/score.yml)
 [![code: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
 [![content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-blue.svg)](LICENSE-CONTENT)
+[![Foreverse App](https://img.shields.io/badge/app-foreverse--app%2Fforeverse-1f6feb.svg?logo=github&logoColor=white)](https://github.com/foreverse-app/foreverse)
 [![chat: Discord](https://img.shields.io/badge/chat-Discord-5865F2.svg?logo=discord&logoColor=white)](https://foreverse.app/discord)
+
+> **Foreverse Ecosystem:** [Main App Hub — Android & iOS (`foreverse-app/foreverse`)](https://github.com/foreverse-app/foreverse) · [Free Zero-Upload Browser Tools (`foreverse.app/labs`)](https://foreverse.app/labs) · [MIT CLI/TS Toolkit (`character-card-tools`)](https://github.com/foreverse-app/character-card-tools)
 
 Why this repo exists, in one experiment: we asked LLM judges to tell human-written cards from AI-written ones, blind. They agreed with each other 86% of the time — and were right **12%** of the time, rating the *human* cards as AI and the AI cards as human. LLM judges take detail density, status-bar layouts and polished sentences as proof of humanity. Real readers take the same things as proof of a machine. So we stopped asking models whether prose sounds human, wrote down what real readers flagged, and turned it into a rule-based discipline plus a deterministic detector. Full writeup: [docs/blind-review-experiment.md](docs/blind-review-experiment.md) · [blog version](https://foreverse.app/blog/llm-judges-called-humans-ai) · [release post](https://foreverse.app/blog/open-sourcing-character-card-skills).
 

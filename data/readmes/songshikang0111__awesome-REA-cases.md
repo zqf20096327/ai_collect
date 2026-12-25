@@ -8,9 +8,9 @@
 
 A curated collection of **AI-assisted reverse-engineering projects, experiments, and ideas** for device interoperability, behavior-preserving app rebuilding and game preservation—including failed attempts and author corrections.
 
-# 4112 cases & projects
+# 4175 cases & projects
 
-**Latest dated case source update:** December 23, 2026, 19:50 (supplementary Polygonizer documentation) · **Last maintained:** December 25, 2026, 04:02 · Beijing time (UTC+8). Counts as of this maintenance; later project documentation does not advance the continuous evidence cutoff.
+**Latest dated case source update:** December 23, 2026, 19:50 (supplementary Polygonizer documentation) · **Last maintained / counts as of:** December 26, 2026, 04:25 · Beijing time (UTC+8). Later project documentation does not advance the continuous evidence cutoff.
 
 Updates **6× daily** · [Full index](INDEX.en.md) · [Browse categories](#browse-by-category)
 
@@ -22,7 +22,7 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 
 ## Recent picks
 
-**10 worth reading**: recover an old compiler, put an N64 online, inspect CNC ladder programs, and keep linked arcade cabinets running. Documented comparisons and device work remain the strongest starting points; newer video-reconstruction reports and desktop-tuning ideas are in the full index. Dates identify sources or author updates, not collection dates.
+**10 worth reading**: recover an old compiler, put an N64 online, inspect CNC ladder programs, and rebuild a PlayStation racer without mistaking matching code for a completed playthrough. These picks favor concrete work and documented limits; the full index also retains early ideas, failed drafts and authors qualifying earlier claims. Dates identify sources or author updates, not collection dates.
 
 1. **[borland-reborn: recover a 1991 compiler](cases/en/borland-reborn-bcc20-exhume-byte-matching.md)** · `2026-11-14` report and pinned docs — Exhume's Claude Code skills support **reportedly byte-identical BCC.EXE/CPP.EXE rebuilds**. A separate modding build has 1,836 compile comparisons and 83% coverage, not every path or uniquely recovered original source. Not rebuilt here. `Unverified here`
 2. **[Zword: trace an agent's answer back to bytes](cases/en/zword-agent-binary-evidence-reverse-engineering-engine.md)** · `2026-12-17` report; `2026-12-16` pinned 0.2.3 release notes — **Rust and paged MCP** connect pseudocode to instructions. The project reports **1,233/1,600 native replays**, with preliminary 68000/NE support and old sweeps needing regeneration. A user's **8 of 18 partial functions** still cautions against equating speed with correctness. Docs read, not run; sample text can inject agents. `Analysis test`
@@ -31,8 +31,8 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 5. **[Wasm decompilation: improve the tools before polishing the code](cases/en/wasm-ghidra-llm-static-stage-feedback-decompilation-study.md)** · `2026-12-17` report; `2026-12-16` paper — Claude-assisted static tools reportedly raise **test passing from 13.8% to 88.1%**. One LLM pass drops it to 84.7%; test feedback reaches 97.1%. Small benchmark functions and available tests limit transfer to real targets. Paper read, not rerun. `Analysis test`
 6. **[syntec-plc-ladder: read a machine's binary ladder program](cases/en/syntec-plc-ladder-mcp-binary-offline-maintenance.md)** · `2026-12-14` introduction; `2026-11-04` pinned docs and CI — An MCP exposes **SYNTEC .lad topology and coil conditions** to AI clients while preserving untouched rows. Eleven public samples and four successful CI jobs are documented; private machine programs were not obtained. Offline validation is not production-machine safety. `In progress`
 7. **[Lawnbreak: replace the cloud module, keep the sprinkler](cases/en/rain-bird-claude-local-module-firmware-iphone.md)** · `2026-12-06` author article; `2026-12-07` report — Nicholas Page credits **Claude, prior community handshake work and his own hardware tests** with a local ESP-Me3 replacement. He reports **57 matching messages and real watering**, but also a rectifier pinout failure; only his controller was tested and the app remains in review. Article read, not reproduced. `In progress`
-8. **[RenHDrum: keep the texture of Switch rumble](cases/en/renhdrum-switch-haptics-claude-gemini-controller-bridge.md)** · `2026-12-17` introduction; `2026-12-11` v0.8.0 release — Three-Dola credits **Claude, Gemini and prior community research** for a Rust bridge to DualSense, Xbox and other pads. Old 0.5 hosts need their old library; Linux/macOS still need physical-controller testing. Docs read, feel and timing not tested. `In progress`
-9. **[A Link Between Worlds: from AI-assisted decompilation to native play](cases/en/albw-llm-function-matching-decomp.md)** · `2026-12-17` v0.6.2 introduction — spacestate1's port builds on **albw-decomp-ai**, adding single-screen play and rebuilt menus. Developer tests reportedly improve demanding Pixel 6 areas **30–48 → 59–60 fps**; two post-boss cinematic crashes remain. Own European game required; native playability does not validate older USA function-match rates. Not run here. `In progress`
+8. **[Road Rash: Jailbreak: match the code, then test the port](cases/en/roadrash-jailbreak-claude-matching-decomp-windows-switch.md)** · `2026-12-20` report and pinned README — toxicUnicorn credits **Claude Opus 5.5** and reports **1,717 matching game functions** plus Windows/Switch ports. crt0 and PsyQ libraries are outside that count; a **full playthrough is still unverified**, despite reported 60 fps racing. Own disc required; docs read, not rebuilt here. `In progress`
+9. **[Nokia 6600: emulate the phone, not just its screen](cases/en/bookazoid-nokia6600-ai-arm-dsp-gsm-emulation.md)** · `2026-12-20` author report; `2026-09-13–14` supporting thread — bookazoid_ credits **five months of AI-assisted research** for ARM/Symbian, DSP and I/Q emulation, reporting **calls and incoming texts through a real GSM base station**. Models repeatedly got stuck; older C55/Sail notes still allow for missing instructions and untried CSD. Posts read, not run here. `In progress`
 10. **[Polygonizer: keep linked arcade cabinets running](cases/en/polygonizer-claude-namco-arcade-cabinet-lan.md)** · `2026-12-19` v0.14.0 report; `2026-12-23` supplementary 0.17.1 docs — LuKa-86 credits **Claude Code and upstream Namco research** for PC replacements and LAN play. The project lists **37 games**, not 37 independently tested ports. Real-PC links are reported; Linux play and full arcade installations remain untested. Own ROMs required; docs read, no gameplay here. `In progress`
 
 ## Classic cases
@@ -45,16 +45,16 @@ Covers [REA](https://github.com/morluto/rea) and other AI-assisted work. REA con
 - **[Apple TV remote on Linux](cases/en/siri-remote-linux.md)** — Bluetooth interoperability with a public implementation; REA use unconfirmed.
 - **[OpenGlass Go](cases/en/openglass-go-kimi-gemini-armbian-firmware.md)** — Megabits credits Kimi for reversing and Gemini Neon for Armbian firmware on a glasses-free 3D display; hardware results remain project-reported.
 - **[Fireface UCX on Linux](cases/en/johan-fireface-ucx-linux-rea-claude-driver.md)** — Johan reports REA/Claude driver work, a terminal mixer and **3.5 ms round-trip audio at 48 kHz** on one first-generation unit; not reproduced here.
-- **[LG PlxNative](cases/en/lg-plxnative.md)** — Native Plex client; user-selection time reportedly falls from **30 seconds to 3 seconds**.
+- **[OMDU Revival](cases/en/omdu-revival-claude-server-emulator-proxy.md)** — Claude Code-assisted backend and proxy for a closed online game; login, survival and rewards are project-reported, while co-op and Sabotage still await in-game verification.
 
 ## Browse by category
 
 | Category | Entries |
 | :--- | ---: |
-| [Games & preservation](categories/en/games.md) | **750** |
-| [Hardware & interoperability](categories/en/hardware.md) | **1033** |
-| [Applications & clients](categories/en/apps.md) | **1624** |
-| [Algorithms & feature recovery](categories/en/algorithms.md) | **705** |
+| [Games & preservation](categories/en/games.md) | **756** |
+| [Hardware & interoperability](categories/en/hardware.md) | **1053** |
+| [Applications & clients](categories/en/apps.md) | **1653** |
+| [Algorithms & feature recovery](categories/en/algorithms.md) | **713** |
 
 [**View all cases →**](INDEX.en.md) · [Contribute (中文)](CONTRIBUTING.md) · [Maintenance (中文)](MAINTENANCE.md)
 

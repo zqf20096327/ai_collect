@@ -17,7 +17,7 @@ One lead AI plans. Free and low-cost AIs do the typing. Tests check every result
 </div>
 
 <p align="center"><b>Windows 10/11 (64-bit), macOS 13+ (Apple Silicon) and Linux (64-bit).</b> Beta, free for personal use. No admin rights needed.<br>
-<a href="#get-it">Install</a> · <a href="docs/GETTING-STARTED.md">First 10 minutes</a> · <a href="docs/MACOS.md">Mac guide</a> · <a href="docs/MCP.md">Use it inside Claude, Codex and others</a> · <a href="docs/FAQ.md">Questions</a> · <a href="docs/CHANGELOG.md">What's new</a></p>
+<a href="#get-it">Install</a> · <a href="docs/GETTING-STARTED.md">First 10 minutes</a> · <a href="docs/MACOS.md">Mac guide</a> · <a href="docs/MCP.md">Use it inside Claude, Codex and others</a> · <a href="docs/WHY.md">Why Relvark?</a> · <a href="docs/FAQ.md">Questions</a> · <a href="docs/CHANGELOG.md">What's new</a></p>
 
 ## What it is
 You probably use one AI for everything. It plans, it types, it checks itself, and in the middle of the work it says you reached your limit.
@@ -137,17 +137,19 @@ All screenshots use the app's sample-data mode. No real projects or files are sh
 ## How it compares
 These tools are good, and they solve different problems. This is where Relvark fits.
 
-| | One AI app<br>(Claude Code, Codex) | Parallel agent apps<br>([Conductor](https://www.conductor.build), [Claude Squad](https://github.com/smtg-ai/claude-squad), [Vibe Kanban](https://github.com/BloopAI/vibe-kanban)) | Model routers<br>([OpenRouter](https://openrouter.ai), [LiteLLM](https://www.litellm.ai)) | **Relvark** |
+| | One AI app<br>(Claude Code, Codex, [ZCode](https://zcode.z.ai), [OpenCode](https://opencode.ai)) | Parallel agent apps<br>([Conductor](https://www.conductor.build), [Claude Squad](https://github.com/smtg-ai/claude-squad), [Vibe Kanban](https://github.com/BloopAI/vibe-kanban)) | Model routers<br>([OpenRouter](https://openrouter.ai), [LiteLLM](https://www.litellm.ai)) | **Relvark** |
 |---|---|---|---|---|
-| **Main idea** | One strong AI does it all | Several agents side by side, you review | One address for many models | A lead plans, workers build, tests decide |
-| **Who picks the model** | You, from one company | You, per task | You or an automatic choice, per request | Relvark, by what passed before. You can always name one |
-| **When a limit is reached** | You wait or pay more | You switch the agent | Can move to another model | The next model takes over the job |
-| **What counts as done** | The AI says so, or you check | You review the changes | An answer came back | The job's test passed |
-| **Free models** | Little or none | Through the agents you bring | Many | Used first where they do the job well |
+| **Main idea** | One strong AI, sometimes with helpers | Several agents side by side, you review | One address for many models | A lead plans, workers build, tests decide |
+| **Who picks the model** | You | You, per task | You or an automatic choice, per request | Relvark, by what passed before. You can always name one |
+| **When a limit is reached** | You wait, pay more, or switch yourself | You switch the agent | Can move to another model | The next model takes over the job |
+| **What counts as done** | The AI says so or checks itself, or you check | You review the changes | An answer came back | The job's test passed |
+| **Free models** | OpenCode has some, the others few or none | Through the agents you bring | Many | Used first where they do the job well |
 
 **Where Relvark does better:** it finishes the job instead of only sending a request, it checks the result, it keeps going when one plan runs out, and it shows what every model really delivers on your own work.
 
-**Where the others do better:** Conductor and Vibe Kanban have richer screens for reviewing code changes. Conductor also runs agents in the cloud. Claude Squad is light and lives in the terminal. Claude Squad, Vibe Kanban and LiteLLM are open source; Relvark is free for personal use but not open source. Routers suit your own programs, which Relvark does not.
+**Where the others do better:** OpenCode has more providers built in and a phone app. Conductor and Vibe Kanban have richer screens for reviewing code changes. Conductor also runs agents in the cloud. Claude Squad is light and lives in the terminal. Claude Squad, Vibe Kanban, OpenCode and LiteLLM are open source; Relvark is free for personal use but not open source. Routers suit your own programs, which Relvark does not.
+
+**More on this:** [Why Relvark, and not the tool itself?](docs/WHY.md) The same job both ways, what was measured, and when you should use the tool directly.
 
 <sub>From the tools' public pages, December 2026. They change quickly. Is something wrong? Open an issue and we fix it.</sub>
 

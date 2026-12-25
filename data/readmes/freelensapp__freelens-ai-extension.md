@@ -20,15 +20,6 @@ automate complex tasks and enhance productivity.
 
 ---
 
-**Quick Links:**
-
-- [Install](#install)
-- [How to obtain a Google API Key](./docs/GOOGLE_API_KEY.md) (provider
-  temporarily disabled)
-- [Build from the source](#build-from-the-source)
-
----
-
 ## Index
 
 - [@freelensapp/ai-extension](#freelensappai-extension)
@@ -49,20 +40,22 @@ automate complex tasks and enhance productivity.
     - [Key Features](#key-features)
     - [Base Agent](#base-agent)
     - [MCP Agent](#mcp-agent)
+      - [When an MCP server does not start](#when-an-mcp-server-does-not-start)
   - [Build from the source](#build-from-the-source)
     - [Prerequisites](#prerequisites)
     - [Build the extension](#build-the-extension)
     - [Development loop](#development-loop)
     - [Check the code](#check-the-code)
+    - [Integration tests](#integration-tests)
   - [Additional Resources](#additional-resources)
 
 ---
 
 ## Requirements
 
-- Freelens >= 2.0.0
-- An API key of OpenAI, or of an endpoint that implements the OpenAI Chat
-  Completions API (see [How it works](#how-it-works))
+- Freelens >= 2.2.0
+- An API key of OpenAI, Anthropic or Google Gemini, or of an endpoint that
+  implements the OpenAI Chat Completions API (see [How it works](#how-it-works))
 
 ## Install
 
@@ -101,35 +94,30 @@ unverified. This is how you work on the extension: see
 [Development loop](#development-loop).
 
 Once installed, set the API key in the extension's preferences, as described
-in [Connecting a model](#connecting-a-model) and, with screenshots, in the
-[set up guide](./docs/SET_UP_EXTENSION.md).
+in [Connecting a model](#connecting-a-model).
 
 ## How it works
 
 Freelens AI is a **client of a large language model API**. It does not run a
 model itself; instead it sends your prompts and the cluster context to a model
-provider and renders the response. The agent logic (the LangGraph supervisor,
-the cluster tools, structured output, and human-in-the-loop approvals) runs
+provider and renders the response. The agent logic (one agent on the Vercel AI
+SDK, the cluster tools, and human-in-the-loop approvals) runs
 inside the extension, in the main process of Freelens, and only the model
 inference is delegated to the provider.
 
-- **Talks the OpenAI Chat Completions and Responses APIs.** The extension is
-  built on the OpenAI client and the OpenAI-compatible wire format. Most models
-  are reached through Chat Completions; the GPT-6 models, which take tools only
-  through the Responses API, are reached through Responses (see [Available
-  Models](#available-models)). It works with OpenAI
-  directly, and with any endpoint that implements the same API — either natively
-  or through an OpenAI-compatible gateway such as
+- **Talks the APIs of OpenAI, Anthropic and Google Gemini**, each with its own API
+  key, and any endpoint that implements the OpenAI Chat Completions API, either
+  natively or through a gateway such as
   [LiteLLM](https://github.com/BerriAI/litellm) (see [Using other providers
-  through an OpenAI-compatible
-  gateway](#using-other-providers-through-an-openai-compatible-gateway)).
+through an OpenAI-compatible
+gateway](#using-other-providers-through-an-openai-compatible-gateway)).
 - **Pay-as-you-go billing.** You bring your own API key, and the provider bills
   you per token for the requests the extension makes. There is no bundled
   subscription or hosted backend; usage cost depends entirely on the model and
   provider you configure.
 - **Requires standard API access.** Because the extension drives the model
-  through the OpenAI-compatible API and its own tool/structured-output protocol,
-  it can only use providers that expose such an API with a standard API key.
+  through one of these APIs, with tools of its own, it can only use providers that
+  expose such an API with a standard API key.
 
 ### What the extension cannot use
 
@@ -144,19 +132,20 @@ These providers are **not compatible** with this extension:
 - The access is tied to a **subscription/native client**, not a standard
   pay-as-you-go API key, and reusing those tokens in a third-party app is
   outside the provider's terms.
-- They expose their own **agent loop, tools, and SDK** rather than the
-  OpenAI-compatible Chat Completions API and tool protocol the extension relies
-  on, so they cannot be plugged in behind the existing provider/proxy.
+- They expose their own **agent loop, tools, and SDK** rather than a model API
+  that the extension can call with its own tools.
 
 If you want to use such a provider, run it through its own dedicated client. To
-use it with Freelens AI you would need an OpenAI-compatible endpoint and a
-standard API key (directly or through a gateway).
+use its models with Freelens AI you need a standard API key, for example one of
+the Claude Console for the models of Anthropic.
 
 ## Available Models
 
 The list of models is fully editable in the extension preferences. You can add
-or remove any model offered by the configured provider; the model name you enter
-is sent directly to the provider API.
+or remove any model of OpenAI, Anthropic or Google Gemini: choose its provider and
+enter its name, such as `claude-opus-5-6` or `gemini-4-carbon`, which is sent to
+the provider as it is. You can switch to another model, also of another provider,
+in the middle of a chat.
 
 The list comes seeded with the flagship models of the OpenAI API, which you can
 change at any time:
@@ -174,30 +163,26 @@ Model-specific behavior (for example, sending a reasoning effort instead of a
 temperature) is decided by heuristics on the model name, so adding a new model
 needs no code changes.
 
-The GPT-6 models (and GPT-5.6, the GPT-5.x Pro models and the Codex models)
-call tools only through the OpenAI **Responses API**, so the extension sends
-their requests to `/responses` instead of `/chat/completions`. As with Chat
-Completions, the conversation is kept by the extension and sent with every
+The OpenAI API gets every request through its **Responses API** (`/responses`),
+and so does a gateway for the models that call tools only there: GPT-6, GPT-5.6,
+the GPT-5.x Pro models and the Codex models. As with Chat Completions, the conversation is kept by the extension and sent with every
 request: the requests set `store: false`, so OpenAI keeps no copy of them, and
 the model's reasoning is carried from one tool call to the next in its
 encrypted form. A gateway in front of these models has to implement
 `/v1/responses` too.
 
-> Currently the **OpenAI** provider is the only one enabled. Google/Gemini
-> support is temporarily disabled and will return after further refactoring.
-
 ### Using other providers through an OpenAI-compatible gateway
 
-Although OpenAI is the only built-in provider, the extension talks to any
-endpoint that implements the OpenAI Chat Completions API (and, for the models
+Besides the built-in providers, the extension talks to any endpoint that
+implements the OpenAI Chat Completions API (and, for the models
 that need it, the Responses API). That means you can put
 a gateway such as [LiteLLM](https://github.com/BerriAI/litellm) in front of the
-extension and reach providers like Anthropic, Google/Gemini, DeepSeek, Qwen, and
-many others through a single OpenAI-compatible API.
+extension and reach providers like DeepSeek, Qwen, and many others through a
+single OpenAI-compatible API.
 
 To do this, set the **Base URL** in the OpenAI section of the preferences to your
 gateway (for example `http://localhost:4000/v1`) and use the model names exposed
-by that gateway. The requests are sent by the main process of Freelens, so the
+by that gateway, with OpenAI as their provider. The requests are sent by the main process of Freelens, so the
 proxy and certificate settings of the Freelens preferences apply to them.
 
 ### DeepSeek and other "thinking" models
@@ -210,13 +195,17 @@ applies automatically based on the model name:
   parser leak this markup into the assistant text instead of returning
   structured tool calls. For these models the extension uses a client that
   recovers the tool calls from the markup so tools still run.
-- **Forced tool choice**: DeepSeek and Qwen reasoning models reject a _forced_
-  `tool_choice` while thinking mode is on; the extension requests
-  `tool_choice: "auto"` for them instead.
-- **Disable thinking mode**: some providers (for example DeepSeek via LiteLLM)
-  expose a thinking mode that conflicts with the forced tool selection used for
-  structured output. If you hit a `Thinking mode does not support this
-  tool_choice` error, enable **Disable thinking mode** in the OpenAI preferences.
+- **Temperature**: current Claude models refuse a request that sets one, so the
+  extension leaves it out for them.
+
+Two preferences are yours to set:
+
+- **Reasoning effort** goes to the models of Anthropic and Google, and to the
+  reasoning models of OpenAI, DeepSeek and Qwen. A gateway gets it as you chose it
+  and may refuse the highest ones.
+- **Disable thinking mode**, in the OpenAI section, asks the model to answer without thinking first, which
+  is faster on local hardware. It works with DeepSeek and LiteLLM, and with a
+  recent Ollama; a few models think anyway.
 
 ### Ollama
 
@@ -237,30 +226,48 @@ operation through tools, so a model without tool support cannot be used. Models
 with a "thinking" mode may need the handling described in [DeepSeek and other
 "thinking" models](#deepseek-and-other-thinking-models).
 
-No pricing data is available for local models, so the cost estimate stays hidden
-and only the token counter is shown.
+No pricing data is available for local models, so the cost estimate stays hidden;
+the token counts are in **Usage** of the "/" menu.
 
 On networks with TLS inspection, the first `ollama pull` may need the corporate
 root certificate to be trusted by Ollama's environment.
 
 ### Connecting a model
 
-Open the preferences page and, in the OpenAI section, set your API key and
-(optionally) a custom base URL. You can also provide the key through an
-environment variable of the Freelens process instead, which takes precedence
-over the key of the preferences:
+Open the preferences page, turn on the provider, OpenAI, Anthropic or Google Gemini,
+and save your API key of it. Only OpenAI is on at first. Then add the models that you
+want to use to the list, which starts with those of OpenAI only. A provider that you
+turn off keeps its key, and the chat does not offer its models.
 
-- OPENAI_API_KEY = ...
+You can also provide a key through an environment variable of the Freelens process
+instead, which takes precedence over the key of the preferences. The provider has to
+be turned on for it too:
 
-A model is only offered in the chat dropdown once its provider has a key set; if
-no model is available, the chat shows a button that takes you to the preferences
-page.
+| Provider      | Environment variable                                                 |
+| ------------- | -------------------------------------------------------------------- |
+| OpenAI        | `OPENAI_API_KEY`                                                     |
+| Anthropic     | `ANTHROPIC_API_KEY`                                                  |
+| Google Gemini | `GEMINI_API_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY` or `GOOGLE_API_KEY` |
 
-The **Base URL** is a single global setting: every configured model is requested
-from that endpoint, so switching between a cloud provider and a local one means
-changing the Base URL. If you alternate between them regularly, put a gateway
-such as [LiteLLM](https://github.com/BerriAI/litellm) in front of the extension
-and keep one fixed URL, with the models routed by name.
+The key is saved encrypted, with the secret store of your system: the Keychain
+on macOS, DPAPI on Windows, GNOME Keyring, KeePassXC or KWallet on Linux.
+Without one the key cannot be saved, and the environment variable is the way to
+set it. On a Linux desktop where Freelens does not find the secret store, start
+it with `--password-store=gnome-libsecret` or `--password-store=kwallet6`.
+
+A key saved by an earlier version, in clear text, is encrypted when the
+extension starts. On a system without a secret store it is removed, so set
+`OPENAI_API_KEY` there. Backups of the earlier preferences file may still hold
+the key.
+
+While the provider of the selected model has no key, the chat shows a button that
+takes you to the preferences page.
+
+The **Base URL** of a provider is where all of its models are requested from, with
+the version in its path, such as `https://api.anthropic.com/v1`. Change it only for
+a gateway. To alternate between OpenAI and an endpoint of your own, put a gateway
+such as [LiteLLM](https://github.com/BerriAI/litellm) in front of both, with the
+models routed by name, since they share the Base URL of the OpenAI section.
 
 ---
 
@@ -278,6 +285,13 @@ context of the conversation.
 - **Pod logs**: read a snapshot of container logs, including the previous
   (terminated) instance for `CrashLoopBackOff`, with a regular-expression filter
   to narrow chatty logs to only the matching lines.
+- **ConfigMaps and Secrets**: the agent sees whole objects, but of a Secret only
+  the names of its keys. It reads a value only with your approval.
+- **kubectl and helm**: for what the other tools do not cover, such as Helm
+  releases, the agent runs the `kubectl` and `helm` of the cluster's terminal in
+  Freelens.
+- **What you are looking at**: the agent can tell the namespaces selected in
+  Freelens, its version and the enabled extensions.
 - **Smaller, focused output**: `metadata.managedFields` is stripped by default,
   and JSONPath-style field selectors (the `kubectl -o jsonpath` subset) let the
   agent fetch only the fields it needs.
@@ -293,8 +307,22 @@ context of the conversation.
 
 **Safe, human-in-the-loop changes**
 
-- **Approval gate**: every change is shown for review — rendered as YAML — and
-  applied only after you approve it.
+- **Approval gate**: every change is shown for review — as YAML, or as a diff
+  when it replaces a whole resource — and applied only after you approve it. When the agent wants several changes at
+  once, you approve each one. A `kubectl` or `helm` command that is not known to
+  only read counts as a change.
+- **Reads that ask too**: reading the values of Secrets and pod logs needs your
+  approval, unless you turn that off in the preferences.
+- **Permission modes**: chosen next to the prompt, for each cluster:
+  - **Manual**: the agent asks before every change. This is the default.
+  - **Accept edits**: it creates, updates and patches resources and reads pod
+    logs without asking, and asks before everything else.
+  - **Auto**: it asks only before a deletion, a `kubectl` or `helm` command not
+    known to be safe, and the values of Secrets.
+  - **YOLO**: it never asks. The chat offers this mode only when you turn it on
+    in the preferences.
+
+  Auto and YOLO are not remembered after a restart of Freelens.
 - **Backups**: the current state of a resource is presented before it is
   changed, so a modification can be reverted.
 
@@ -304,8 +332,21 @@ context of the conversation.
   host and survive application restarts; an unsent prompt draft is kept across
   view switches.
 - **Per-cluster context**: each cluster keeps its own separate conversation.
-- **Token counter and cost estimate**: a live per-session token count and cost
-  estimate sit next to the model list.
+- **Tool calls**: each one is a line in the chat with what it is about and how it
+  ended. Click it to see its input and result; a long result is cut, and the
+  values of Secrets are not shown.
+- **Stop**: ends an answer at any time. The agent remembers what it had already
+  done and written.
+- **Commands**: the "/" button, or a "/" typed into the prompt, lists the actions
+  of the chat, such as switching the model, listing the tools, compacting and
+  clearing the conversation.
+- **Ready questions**: buttons above the prompt put a common question into it, such
+  as "Why are pods failing?". Add your own in the preferences.
+- **Namespace filter**: the filter of Freelens is next to the prompt, and the agent
+  knows what you selected.
+- **Context and cost rings**: show how full the context of the model is, and the
+  estimated cost of the chat against a limit from the preferences. The limit only
+  warns. Click a ring for the token counts.
 - **Automatic compaction**: long sessions are compacted before they reach the
   model's input-token limit so the conversation can continue.
 - **Rich rendering**: code blocks use the host Monaco editor, GitHub-flavored
@@ -317,32 +358,89 @@ context of the conversation.
 
 **Models and providers**
 
+- **OpenAI, Anthropic and Google Gemini**, each with its own API key.
 - **Editable model list** seeded with OpenAI models, with model-specific
   behavior chosen by name heuristics (see [Available
-  Models](#available-models)).
+Models](#available-models)).
 - **OpenAI-compatible gateways** for reaching other providers, with built-in
   handling for DeepSeek and other "thinking" models.
 - **Custom agent rules** can be added from the preferences to steer the agent.
+- **Base prompt**: turn on "Change the base prompt" in the preferences to replace
+  the instructions of the agent itself. A changed one is not updated with the
+  extension, so the custom agent rules are the better place for your own
+  instructions.
 
 **Security**
 
-- The agents and the model client run in the main process of Freelens, and the
-  API key never leaves it. The chat talks to them over a local bridge on
+- The API keys are saved encrypted, never in clear text (see [Connecting a
+model](#connecting-a-model)).
+- The MCP configuration is saved in clear text, tokens in `env` and `headers`
+  included.
+- The agents and the model client run in the main process of Freelens, which
+  sends an API key to the endpoint of its provider only. The chat talks to them over a local bridge on
   `127.0.0.1`, which refuses every request without its per-launch token.
 - Each cluster's chat acts on that cluster only, through Freelens.
+- What the agent reads is sent to the provider of the model. That goes for the
+  values of Secrets too, once you approve a read. The chat hides them in the
+  approvals, but the stored conversation of the agent keeps them on your computer
+  until you clear the chat. A value can also reach the agent in other ways, such
+  as a pod log, `helm get values` or `kubectl exec`.
 
 ### Base Agent
 
-We have a base multi agent system that processes user prompts with a set of
-basic tools to get started. Go deeper by reading our [Base Agent
-documentation](docs/BASE_AGENT.md).
+The base agent processes user prompts with the Kubernetes tools of the
+extension, described in [Key Features](#key-features).
 
 ### MCP Agent
 
-We support MCP Agent through a dedicated configuration. The MCP servers run in
-the main process of Freelens, one set per cluster, and reach the cluster the
-chat is open for through Freelens. Go deeper by reading our
-[MCP Agent documentation](docs/MCP_AGENT.md).
+With **Enable MCP** in the preferences, the chat uses the tools of your MCP
+servers instead of the Kubernetes tools of the extension, and every call of a
+tool needs your approval. The **MCP JSON Configuration** lists the servers. It
+comes with
+[mcp-server-kubernetes](https://github.com/Flux159/mcp-server-kubernetes),
+which needs Node.js with `npx` on the `PATH` of your login shell:
+
+```json
+{
+  "mcpServers": {
+    "kubernetes": {
+      "command": "npx",
+      "args": ["mcp-server-kubernetes"]
+    }
+  }
+}
+```
+
+A server is started with a `command`, with optional `args`, `env` and `cwd`, or
+reached at a `url`, with optional `headers`, and `"type": "sse"` for a server that
+uses SSE. The configuration is saved in clear text, tokens included.
+
+The servers run on your computer, one set per cluster, from the first message of
+the cluster's chat, which takes longer for that reason. The cluster has to be
+connected. A server started with a command gets the environment of the cluster's
+terminal in Freelens, so its `KUBECONFIG` points at the cluster the chat is open
+for.
+
+#### When an MCP server does not start
+
+If the chat shows an error such as `Connection closed`, run the command of the
+server, such as `npx mcp-server-kubernetes`, in the cluster's terminal in
+Freelens, to see why it ends. A server that works prints little and waits for
+input; stop it with `ctrl`+`C`.
+
+- **`ERR_MODULE_NOT_FOUND` in `_npx/<hash>`**: the first download was
+  interrupted. Delete that directory, in `~/.npm/_npx` on macOS and Linux or in
+  `%LOCALAPPDATA%\npm-cache\_npx` on Windows, and run the command again.
+- **Certificate errors on a network with TLS inspection**: set `cafile` of npm
+  and the environment variable `NODE_EXTRA_CA_CERTS` to the root certificate of
+  the network.
+- **`npx` does not start on Windows, though it works in the terminal**: use
+  `cmd` as the `command`, with `["/c", "npx", "mcp-server-kubernetes"]` as the
+  `args`.
+
+To download nothing when a server starts, install it once with
+`npm install -g mcp-server-kubernetes` and use `mcp-server-kubernetes` as the
+`command`.
 
 ---
 
@@ -480,7 +578,20 @@ LLM_API_KEY=sk-...
 LLM_API_MODEL=gpt-5.4-mini
 ```
 
-Without them the prompts are skipped and the API key is left empty.
+Without them the prompts are skipped and no API key of OpenAI is left saved.
+
+One more prompt goes to the API of Anthropic and one to that of Google, each with
+the variables of its own. `ANTHROPIC_API_URL` is only for another endpoint with the
+API of Anthropic, such as the one of DeepSeek. The prompt to Google is skipped when
+it limits the requests of the key or is overloaded.
+
+```sh
+ANTHROPIC_API_URL=https://api.deepseek.com/anthropic/v1
+ANTHROPIC_API_KEY=sk-...
+ANTHROPIC_API_MODEL=claude-haiku-5-5
+GEMINI_API_KEY=...
+GEMINI_API_MODEL=gemini-3.5-flash-lite
+```
 
 Optional variables:
 
@@ -496,9 +607,9 @@ How the extension is built, type-checked and tested, and why, is described in
 
 ## Additional Resources
 
-- [**_Contribute_**](CONTRIBUTING.md)
-- [**_Build the extension_**](./docs/BUILD.md)
-- [**_Set up the extension in Freelens_**](./docs/SET_UP_EXTENSION.md)
+- [Contributing to Freelens](https://github.com/freelensapp/freelens/blob/main/CONTRIBUTING.md)
+- [Freelens extension documentation](https://github.com/freelensapp/freelens/tree/main/docs/extensions)
+- [Freelens discussions](https://github.com/freelensapp/freelens/discussions)
 
 If you find this project useful, please consider giving it a star on
 [**_GitHub_**](https://github.com/freelensapp/freelens-ai-extension)!

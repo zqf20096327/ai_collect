@@ -190,6 +190,10 @@ Two parts talk over a local WebSocket (`ws://127.0.0.1:8765`):
 
 The brain proves it is the one the client started (an HMAC handshake with a fresh token), so another program cannot pose as it.
 
+**Pictures of the whole structure**, from the outside down to the code: [docs/architecture](docs/architecture/README.md).
+
+[![Level 2: the main parts](docs/architecture/2-containers-en.png)](docs/architecture/README.md)
+
 ## Use any model
 
 | Provider string | Uses |
@@ -301,6 +305,8 @@ On Windows, the [CI workflow](.github/workflows/ci.yml) also runs the client end
 - [x] 0.9.16: a browser extension for Chrome and Edge reads the page from inside (fields and buttons by name, filled the way typing does and checked), through a small bridge on the same computer; without it, or whenever the page cannot be matched for sure, pages are read as before
 - [x] 0.9.17: typed text goes over in one paste and is read back (the clipboard is put back, and the text stays out of clipboard history); Save as writes the name into the dialog's own field and checks it, so a note is saved into the folder asked for; keys sent with an `open` wait for that program's window; Return on the page of Notepad, Word or WordPad is not asked about; a search with a browser profile runs once; "do a search" with nothing named looks at the screen first
 - [x] 0.9.18: one record per request that every entry goes through: "done" is said only when the PC showed it, else "I could not confirm it"; the same command in other words runs once; a failed request is tried twice at most; a job cut off half way says what was done; "write" opens a new page and a follow-up stays on the same one; one question for "clear it and write"; a request that is not clear gets one short question; numbers are checked against the page's text
+- [x] 0.9.19: the live voice plays without breaks while its words are checked ahead of it; the microphone opens with the shortcut while the conversation connects, and what is said meanwhile is kept on the PC (30 s at most) and sent first; a short request becomes a whole email, reply, summary, report or translation, checked against your own words, and you send it; you can break in at an ordinary level while it talks; a command is understood in any wording and asked about when unsure; a job ends as done only for what you asked; a slow program no longer holds the app; long jobs go on while they get somewhere
+- [x] 0.9.20: the app's own "talking to me?" takes the answer the voice sends and no longer comes for clear requests; a long text goes into a slow program at the pace it is read, and one it did not take is said so; a box that holds other text is cleared before writing; a video's full screen is its player's button; "done" with no step is sent back
 - [x] Reliability pass: input that Windows refuses, per-message window checks, password fields painted out of screenshots, lost hooks, stop on Quit and Ctrl+C
 - [ ] Code-signed MSI (applying to [SignPath Foundation](https://signpath.org) for free open-source signing) and `winget install windolive`
 - [ ] Multi-monitor sessions that follow the app across screens
@@ -337,6 +343,8 @@ Ideas and pull requests are welcome. If WINDOLIVE is useful to you, a ⭐ helps 
 - يتأكد من النافذة قبل كل ضغطة وكل حرف. إذا طلعت نافذة ثانية مكانها، يرفض.
 - خانات كلمات السر ما يقرأها أبداً، ويغطيها بلون رمادي في صور الشاشة قبل ما تطلع من جهازك.
 - **حدود لازم تعرفها:** ما يقدر يكتب في نافذة شغّالة كمسؤول (Administrator) ولا في نافذة UAC، وممكن Esc ما يوصله وهي قدام. تغطية كلمات السر في الصور تشمل الخانات اللي يعلن عنها البرنامج لويندوز، مو كل خانة يرسمها البرنامج بنفسه.
+
+**كيف مبني؟** مخططات البرنامج كاملة بالعربي، من برا لين الكود: [docs/architecture](docs/architecture/README.md#المعمارية).
 
 التثبيت: نزّل ملف `Windolive-windows-x64.msi` من صفحة [الإصدارات](https://github.com/mustafabushra/WINDOLIVE/releases/latest) وشغّله.
 

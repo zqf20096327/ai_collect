@@ -27,6 +27,8 @@
 
 Double-tap **⌘** to open or close the workspace. Press **⌥ Space** for a quick message or **⌥ ⇧ Space** to talk. Change shortcuts in **Settings → General**.
 
+Herm keeps visible workspace and notch animations moving on battery. It requests fewer frames in Low Power Mode and when another app has focus. Animation timing and agent work stay independent of the frame rate.
+
 ## The notch
 
 Hover over the side notch or top island to see which sessions need a decision, which are running and which have replies you haven’t opened. Pick a session to answer it, or switch to **Quota** for provider limits and reset times. **Quick message** keeps your workspace draft intact.
@@ -138,6 +140,8 @@ Choose a skin in **Settings → Appearance**. See the workspace in [dark and lig
 [Compare the same conversation in every skin](docs/skins.md) · [Watch a skin change](docs/media/skins-demo.mp4)
 
 ## How it works
+
+On battery, in Low Power Mode, or with remote gateways, Herm checks rosters and session lists less often. Live replies, approvals and animations continue while agents run.
 
 Hermes Agent runs the agents and owns sessions, profiles, memory and schedules. Herm keeps local preferences, queued drafts and review notes. Controls depend on what the connected gateway supports. See [Integrations](docs/guide.md#integrations-workspace), [compatibility checks](docs/guide.md#hermes-compatibility-tracker) and [current limitations](docs/guide.md#current-limitations).
 

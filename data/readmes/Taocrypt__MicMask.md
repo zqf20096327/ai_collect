@@ -119,10 +119,21 @@ MicMask **不附带任何音色模型**。在「设置 → 模型仓库」填写
 按功能分组（与 App「关于 → 参考项目」一致）。
 
 **实时变声**
-- [RVC WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI)：Retrieval-based Voice Conversion 音色转换
 - [atri-vc](https://github.com/spider996/atri-vc)：本项目的起点，实时 RVC 安卓实现
 - [mobile-rvc](https://github.com/nasuiyile/mobile-rvc)：手机端实时变声参考；原生 NEON fp16 声码器内核移植自该项目，响度跟随、共振峰偏移、相位锁定三项参数也参考了它的实现（MIT，声明见 NOTICE.md）
 - [RVC-Android](https://github.com/ouor/RVC-Android)：安卓端 RVC 推理方案参考
+- [rvc-ui-](https://github.com/Mavic-png/rvc-ui-)：RVC Studio，实时变声的音高后处理、咬字增强、辅音少用检索、清辅音保护增强、SOLA 拼接移植自该项目（MIT，声明见 NOTICE.md）
+- [RVC WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI)：Retrieval-based Voice Conversion 音色转换
+
+**虚拟声卡**
+- [MicUp](https://github.com/papergray/MicUp)：重模块超时自动旁路等思路参考（papergray，MIT），代码自写
+- [RNNoise](https://github.com/xiph/rnnoise)：声卡「清理」卡的降噪与语音判定（Xiph.Org，BSD-3-Clause），随 APK 附带
+- [Quve](https://github.com/nanbeimerco/Quve)：声卡调音台「伴奏 → 抓取播放」的 Quve 方式：只回环的 AudioPolicy、排除用途写法的混音规则与 sink 回退改编自此项目（nanbeimerco，GPL-3.0），保留其版权声明
+- [scrcpy](https://github.com/Genymobile/scrcpy)：伴奏抓取 scrcpy 方式：回环并外放的播放音频源思路参考（Genymobile，Apache-2.0），代码自写
+- [ViPER4Shizuku](https://github.com/Jirayu-ninl/ViPER4Shizuku)：伴奏抓取自建录音 sink 时归属 shell 包的做法参考（TheIceJi，GPL-3.0）
+- [kX Project](https://github.com/kxproject/kx-audio-driver)：声卡「kX 机架」：FX8010 指令语义与 LOG/EXP 算法依据其头文件与文档，插件微码表抽取自其插件源码并保留各插件版权行（Eugene Gavrilov 等，GPL-2.0 或更高，以 GPL-3.0 随附）；解释器代码自写
+- [libjamesdsp](https://github.com/james34602/JamesDSPManager)：声卡「高级」卡的 JamesDSP 音效引擎（james34602，GPL-2.0，按「任一版本」以 GPL-3.0 随附），单独原生库，按需加载
+- [RootlessJamesDSP](https://github.com/ThePBone/RootlessJamesDSP)：JamesDSP 原生封装接口与预设导入格式参考（ThePBone，GPL-3.0），代码自写
 
 **声纹变声**
 - [MeanVC2](https://github.com/ASLP-lab/MeanVC2)：实验性的声纹变声引擎，零样本流式音色转换（ASLP-lab，代码与权重 Apache-2.0），模型按需下载
@@ -131,12 +142,18 @@ MicMask **不附带任何音色模型**。在「设置 → 模型仓库」填写
 - [WavLM](https://github.com/microsoft/unilm/tree/master/wavlm)：说话人编码器的语音表征模型 WavLM-Large（Copyright (c) Microsoft Corporation，MIT）
 - [说话人编码器（UniSpeech）](https://github.com/microsoft/UniSpeech/tree/main/downstreams/speaker_verification)：提取音色用的 WavLM-Large + ECAPA-TDNN 说话人验证模型（Microsoft，CC BY-SA 3.0；kiarina 导出为 ONNX 并 int8 量化），按需下载，不随 APK 分发
 
+**文件变声**
+- [so-vits-svc](https://github.com/svc-develop-team/so-vits-svc)：文件变声的 SVC 模型（4.0 / 4.1，vec768l12 / vec256l9）；手机直接导入 .pth 用的模型结构模板由其 4.1-Stable 代码导出，只含结构、不含权重（AGPL-3.0，模板与生成脚本按 AGPL-3.0，声明见 NOTICE.md 和 app/src/main/assets/svckit/NOTICE.md）
+- [neri-vocal-separation](https://github.com/cwuom/neri-vocal-separation)：文件变声「分离人声和伴奏」的前后处理照其代码用 Kotlin 重写，APK 里的 ONNX 模板（只含结构、不含权重）由其模型代码导出（GPL-3.0）；模型 nvs-m-v1 由 [NeriPlayer](https://github.com/cwuom/NeriPlayer) 作者 cwuom 发布，仅限非商用，按需下载或导入，不随 APK 分发
+
 **文字转语音**
 - [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)：文本转语音
 
 **音高提取与人声处理**
 - [FCPE](https://github.com/CNChTu/FCPE)：可选的快速音高提取模型（MIT），由 MicMask 转成 ONNX 并量化，按需下载
 - [Alkove](https://github.com/alkove-ai/alkove)：可选的声纹聚焦（端侧目标人声提取，Apache-2.0），原生库随 APK，模型按需下载
+- [GTCRN](https://github.com/Xiaobin-Rong/gtcrn)：AI 变声「输入降噪」默认用的超轻量流式降噪模型（MIT），随 APK 附带
+- [android-realtime-voice-isolation](https://github.com/sk2andy/android-realtime-voice-isolation)：GTCRN 在安卓上逐帧流式调用的做法参考（MIT），代码自写
 
 **推理运行时**
 - [LiteRT](https://github.com/google-ai-edge/LiteRT)：Google 端侧推理引擎（Apache-2.0），天玑 NPU 声码器（测试中）经它调用联发科 NPU
@@ -156,6 +173,7 @@ MicMask **不附带任何音色模型**。在「设置 → 模型仓库」填写
 
 - 本项目仅供学习与娱乐。禁止用于冒充他人、诈骗、骚扰或任何违法用途，使用者自行承担全部责任。
 - 使用他人声音模型前须取得权利人授权；用真人或角色的声音可能涉及他人权益。依法需要标识的合成内容，请按要求标识。
+- 伴奏抓取功能仅供在通话、直播、游戏语音中为自己的声音配乐等个人合法用途。禁止利用本功能录制、转存、传播其他 App 中受版权保护的音乐、视频或其他音源，或借此规避任何版权保护措施；由此产生的侵权及其他一切法律后果由使用者自行承担，与本软件及开发者无关。
 - 以上为使用提醒，不构成法律意见。
 
 ## 许可证

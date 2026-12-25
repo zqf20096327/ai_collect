@@ -435,6 +435,8 @@ This repository tracks papers and resources about large language models (LLMs) i
 
 ## Legal Agent
 
+- Evolving Agent Expertise from Conversational Feedback [paper](https://arxiv.org/abs/2612.41207) — SkillWeave updates an agent’s skills, evidence-grounded knowledge, and skill applicability from feedback logs without updating model weights. Its legal evaluation covers judicial opinion generation, legal QA, summarization, and legal writing (241 held-out items), using simulated user feedback.
+
 - Hydra: Scaling Multi-Agent Reinforcement Learning for Research [paper](https://arxiv.org/abs/2612.35149) — A general research agent with a concrete legal-research evaluation: Vals AI tested Hydra on Legal Research Bench v2 under an external tool harness. The paper reports an open-weight cost–accuracy frontier in that setting, not readiness for legal practice.
 
 - Wikis That Disagree: Pluralism as a Representation Primitive for Deliberative Knowledge Systems [paper](https://arxiv.org/abs/2612.25242) — Tests a five-agent system for preserving attributed disagreements across four Sunni schools of jurisprudence. On 30 queries, 73.3% had cited, school-attributed answers versus 0% for same-source raw-LLM and RAG baselines; coverage of relevant wiki pages limited performance.
@@ -564,7 +566,4 @@ This repository tracks papers and resources about large language models (LLMs) i
 - Linguistic Triggers of Gender and Racial Bias in Open-Weight LLMs Applied to Recruitment [paper](https://arxiv.org/abs/2609.18106)
 - Legal LLM Hallucination Should Be Evaluated as Failure of Legal Warrant [paper](https://arxiv.org/abs/2609.17546)
 - Few-Shot Degradation Is Not What It Seems: Behavioral Evidence, Representation Analysis, and a Random-Text Control Across 12 Models, 2 Tasks, and 2 Architectures [paper](https://papers.cool/arxiv/2609.15990)
-- CiteGuard-RAG: A Validation-Centered AI System for Evidence-Grounded Question Answering [paper](https://papers.cool/arxiv/2609.15830)
-- Building Legal Reward Models for Grounding and Abstention [paper](https://papers.cool/arxiv/2609.14739)
-- Algorithm Validation as a Policy Audit: Evidence from Race-blind Charging [paper](https://papers.cool/arxiv/2609.13174)
-- Tasks over Application Manuals: Revealing Gaps in Long-Horizon Procedural Reasoning for Language Models [paper](https://papers.cool/arxiv
+- CiteGuard-RAG: A Validation-Centered AI System for Evidence-Grounded Question Answering [paper](https://p

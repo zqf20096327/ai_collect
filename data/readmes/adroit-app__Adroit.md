@@ -7,7 +7,7 @@
 
 # Adroit
 
-Drive any coding agent over ACP, from the desktop, a browser or an iPhone.
+Drive any coding agent over ACP, from the desktop or a browser, a phone's included.
 
 > [!NOTE]
 > Adroit is early: it runs, but expect rough edges and changes.
@@ -84,6 +84,10 @@ verify AppKit, system integration or runtime behavior.
 Routine bundles cover both Linux architectures. Release desktop bundles
 still include the signed macOS DMG. Darwin Nix builds are available through
 the native workflow.
+
+GitHub gives up a macOS job no machine took. The **Rerun** workflow then runs
+such jobs of a release or a native verification again, for up to a few hours;
+a job that failed on a machine is left as it is.
 
 ### Releasing
 

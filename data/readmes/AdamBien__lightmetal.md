@@ -156,7 +156,7 @@ companions:
 A GGUF with a readout beside it is served as a decider, never as a chat model:
 `-serve` then exposes `POST /v1/systemone` (alias `/invocations`) and
 `GET /health` (alias `/ping`) instead of the chat endpoints, plus a
-[console](#console) at `/`. One process is a decider or a generator.
+[console](#console) at `/`. A server is a decider or a generator.
 
 ```
 curl -s http://localhost:8080/v1/systemone \
@@ -226,6 +226,32 @@ npm install && npx playwright install
 npx playwright test
 ```
 
+### Without llama.cpp
+
+An E2B decider also runs in plain Java, on the CPU, without `libllama.dylib`
+and without any JVM flag:
+
+```
+java -Ddecision.encoder=java -jar zbo/lightmetal.jar \
+     -model strands-decider-E2B-gemma4-v2-2611-Q8_0.gguf -serve
+```
+
+It reads the same GGUF and companions, in `BF16` or `Q8_0`. The other decider
+sizes and all generators need llama.cpp, and so does `lmconvert` to quantize;
+`BF16` is written without it.
+
+[`test/DeciderConformanceTest.java`](test/DeciderConformanceTest.java) replays a
+checkpoint's `golden_vectors.jsonl` against a converted decider and prints the
+latency, for either encoder:
+
+```
+java -ea -Ddecision.encoder=java -cp zbo/lightmetal.jar test/DeciderConformanceTest.java \
+     models/strands-decider-E2B-gemma4-v2-2611-Q8_0.gguf \
+     ~/hf/strands-decider-E2B-gemma4-v2-2611/golden_vectors.jsonl
+```
+
+With `-Ddecision.encoder=native` it needs `--enable-native-access=ALL-UNNAMED`.
+
 ### In-process
 
 A third SPI provider returns the same JSON for a local agent:
@@ -246,6 +272,13 @@ The `model` field names the GGUF inside `models.directory` and falls back to
 `model=…` in `app.properties`; the protocol's placeholder
 `strands-decider-latest` counts as absent. The first call loads the decider,
 later calls reuse it warm, a different model swaps it.
+
+A host can use `LightMetalDecision` and `LightMetalChat` in the same process, for
+example an agent on a local chat model with the decider as a tool. Each provider
+keeps its own model loaded, so both must fit in memory. Name the decider in the
+request's `model` field, because `model=…` in `app.properties` applies to both
+providers. With `decision.encoder=java`, an E2B decider leaves the GPU to the chat
+model. Tested on the CPU; two llama.cpp models at once on Metal are not yet.
 
 Status: the prompt rendering is verified byte for byte against the reference's
 render goldens, the readout math follows the reference's bf16 recipe, and the
@@ -383,6 +416,45 @@ flowchart TD
     Model --> Context
 ```
 
+### Flight Recorder events
+
+lightmetal emits JDK Flight Recorder events for the work that takes time. There is
+nothing to configure: start a recording and they are in it.
+
+```
+JDK_JAVA_OPTIONS="-XX:StartFlightRecording=filename=lightmetal.jfr" ./lmserve   # until exit
+jcmd <pid> JFR.start duration=60s filename=lightmetal.jfr                       # a running server
+```
+
+| Event | What it captures |
+|---|---|
+| `lm.http.Request` | One HTTP request: method, resource, status, and how long it waited behind other requests |
+| `lm.generation.ModelLoad` | Loading a generative model: architecture, context length, batch size |
+| `lm.backend.Generation` | One prompt and its tokens: prompt and generated tokens, time to first token, time in llama.cpp, and what ended it |
+| `lm.decision.DeciderLoad` | Loading a [decider](#strands-decider): encoder and context length |
+| `lm.decision.Decision` | One decision request: encoder, questions, input tokens |
+| `lm.decision.Pass` | One run through the decoder, for the state or for one question: tokens and tokens reused |
+| `lm.conversion.Conversion` | One checkpoint written as GGUF: architecture, tensors, size |
+| `lm.backend.Quantization` | One GGUF quantized: type, input and output size |
+
+Decode throughput is `(generatedTokens - 1) / modelTime`. `modelTime` leaves out what the
+reader does between two tokens, such as writing to a slow HTTP client; the event's duration
+includes it. Open the file in JDK Mission Control under the category `lightmetal`, or read it
+in the terminal:
+
+```
+jfr view lm.backend.Generation lightmetal.jfr
+jfr print --events 'lm.*' lightmetal.jfr
+```
+
+The events hold no prompts, states, questions or answers. The JDK's own events do record the
+command line, and with it a `-prompt` argument. Reduce a recording to lightmetal's events
+before you pass it on:
+
+```
+jfr scrub --include-events 'lm.*' lightmetal.jfr shareable.jfr
+```
+
 ### Regenerating FFM bindings
 
 The jextract output under `src/main/java/lm/backend/ffm/llama_h/` is committed,
@@ -507,6 +579,7 @@ registered so the model resolves explicitly rather than falling through a name f
 | Property | Default | Effect |
 |---|---|---|
 | `decision.context.length` | `8192` | Decoding session of a [decider](#strands-decider), in tokens. The state plus one question must fit it whole — the v2 bidirectional pass cannot be split into batches — so it also sizes the batch; longer prompts are refused naming the limit. Independent of `context.length`. |
+| `decision.encoder` | `native` | What runs the decoder of a [decider](#strands-decider): `native` is llama.cpp on the GPU, `java` is plain Java on the CPU [without llama.cpp](#without-llamacpp), for E2B deciders only. |
 | `console.directory` | _(unset)_ | Folder the [console](#console) is served from instead of the JAR. The server refuses to start when the folder does not exist. |
 
 ### Debugging

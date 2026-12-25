@@ -88,7 +88,7 @@ separate until the qualification work in #730 is complete.
 | PyPI package | [`kicad-mcp-pro`](https://pypi.org/project/kicad-mcp-pro/) |
 | npm wrapper | [`kicad-mcp-pro`](https://www.npmjs.com/package/kicad-mcp-pro) |
 | MCP Registry name | `io.github.oaslananka/kicad-mcp-pro` |
-| Version | `4.38.0` | <!-- x-release-please-version -->
+| Version | `4.39.0` | <!-- x-release-please-version -->
 | OSS maturity report | [`docs/repo-maturity-report.md`](docs/repo-maturity-report.md) |
 | OpenSSF evidence | [`docs/openssf-evidence.md`](docs/openssf-evidence.md) |
 
@@ -170,16 +170,17 @@ background Connector stays read-only. No key or extra setup command is needed.
 
 Before each change your computer saves a copy of the project's KiCad files
 (schematics, boards, libraries, rules and tool settings such as variants).
-Exported outputs such as BOM or Gerber files are not part of that copy.
+Exported outputs such as BOM or Gerber files are not part of that copy. The last 50 copies are
+kept, and the first one of each project's day stays for 30 days.
 
 ```powershell
 kicad-mcp-pro cloud undo
 kicad-mcp-pro cloud undo --list
 ```
 
-If Windows keeps an old pairing that Cloud no longer accepts and repairing the
-device does not help, reset it and set up again. Device keys and project files
-are kept:
+If your computer keeps an old pairing that Cloud no longer accepts, or the paired
+project folder was moved or deleted, reset the pairing and set up again. Device
+keys and project files are kept:
 
 ```powershell
 kicad-mcp-pro cloud reset-pairing

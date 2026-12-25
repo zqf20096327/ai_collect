@@ -3,6 +3,7 @@
 [![REUSE status](https://api.reuse.software/badge/github.com/SKaiNET-developers/SKaiNET)](https://api.reuse.software/badge/github.com/SKaiNET-developers/SKaiNET)
 [![OpenSSF Scorecard Score](https://api.scorecard.dev/projects/github.com/SKaiNET-developers/SKaiNET/badge)](https://scorecard.dev/viewer/?uri=github.com/SKaiNET-developers/SKaiNET)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/14004/badge)](https://www.bestpractices.dev/projects/14004)
+[![Stability: beta](https://img.shields.io/badge/stability-beta-yellow)](https://skainet-developers.github.io/SKaiNET/skainet/reference/stability.html)
 
 
 <img src="docs/modules/ROOT/images/SKaiNET-logo.png" alt="SKaiNET logo" width="150">
@@ -79,7 +80,7 @@ Add the core dependencies (Gradle Kotlin DSL):
 ```kotlin
 dependencies {
     // Recommended: import the umbrella BOM and drop versions on the engine modules.
-    implementation(platform("sk.ainet:skainet-bom:0.70.0"))
+    implementation(platform("sk.ainet:skainet-bom:1.0.0-beta01"))
 
     implementation("sk.ainet.core:skainet-lang-core")
     implementation("sk.ainet.core:skainet-backend-cpu")
@@ -101,13 +102,12 @@ val model = sequential<FP32, Float> {
 
 ```kotlin
 val ctx = CpuExecutionContext()
-val a = ctx.fromFloatArray<FP32, Float>(Shape(2, 2), FP32::class, floatArrayOf(1f, 2f, 3f, 4f))
-val b = ctx.fromFloatArray<FP32, Float>(Shape(2, 2), FP32::class, floatArrayOf(5f, 6f, 7f, 8f))
 
 // A tensor is data. The context in scope decides which operations run.
-val d = context(ctx) {
-    val c = a.matmul(b)
-    c.relu()
+val d = data<FP32, Float>(ctx) {
+    val a = tensor { shape(2, 2) { from(1f, 2f, 3f, 4f) } }
+    val b = tensor { shape(2, 2) { from(5f, 6f, 7f, 8f) } }
+    context(ctx) { a.matmul(b).relu() }
 }
 ```
 
@@ -135,6 +135,22 @@ StreamingGGUFReader.open(source).use { reader ->
 > **More examples:** [SKaiNET-examples](https://github.com/SKaiNET-developers/SKaiNET-examples) | [SKaiNET-notebook](https://github.com/SKaiNET-developers/SKaiNET-notebook)
 
 ---
+
+## Stability
+
+SKaiNET Core is in **beta** from `1.0.0-beta01` on. For the modules named as beta that means: you can build on
+them, and a change that breaks your code comes with a deprecation warning one release before.
+
+- **Beta:** the language and model modules, the CPU backend, the compiler modules, `skainet-io-core`, the
+  pipeline, the frontends and model identity.
+- **Alpha:** the model loaders (GGUF, ONNX, SafeTensors), the data modules and the platform backends. They work
+  and are tested; their API may still change.
+- Inside a beta module, API marked `@ExperimentalSkainetApi` or `@InternalSkainetApi` is outside the promise. The
+  compiler tells you when you use it.
+
+A build tool does not pick a beta by itself: ask for it by its full version, `1.0.0-beta01`. The
+[stability page](https://skainet-developers.github.io/SKaiNET/skainet/reference/stability.html) has the level of
+every module and the rules.
 
 ## Ecosystem
 
@@ -317,28 +333,23 @@ val withoutLabel = dataPipeline<RawDataset>()
 
 ---
 
-## What's New in 0.70.0
+## What's New in 1.0.0-beta01
 
-The execution context decides what runs. This release has breaking changes: a tensor has no operations any more,
-and the context classes have new names; the changelog gives the migration.
+The first beta of SKaiNET Core. Thirteen modules carry a promise from here on; the [Stability](#stability) section
+says which, and the changelog has the details.
 
-- **A tensor is data; the context in scope computes** — `Tensor.ops` is gone. `a + b`, `matmul` and `relu` run on
-  the execution context in scope, so the same expression is eager, recorded or exported, depending on the context.
-  Inside `train(ctx) { }`, `ctx.record { }` and the model DSL nothing changes; in your own code write
-  `context(ctx) { a + b }`.
-- **Execution contexts named by role** — `CpuExecutionContext` calculates, `RecordingExecutionContext` records.
-  `cpu.forTraining()` gives the context for training, `cpu.forExport()` the one for export, `cpu.recording()` a
-  plain recording one. Java has the same words as static methods. The page "Execution contexts" explains the
-  types, and "Migrate to the new execution context names" has the table and a script.
-- **The training run as a flow** — `run.epochFlow(ctx, train, validation)` gives way after every step, so a chart,
-  a progress bar and a cancel button keep working while a model trains, also in a browser. From Java,
-  `TrainingLoop.fitAsync(...)` returns a `CompletableFuture`.
-- **Fused kernels on Android** — with `skainet-backend-jni-cpu` on the classpath, softmax, layer norm, RMS norm,
-  attention, convolution and GELU of FP32 tensors run on the C kernels.
-- **Faster integer tensors** — `Int32` arithmetic and the shape operations run on the `IntArray`, and an `Int64`
-  result that is never read allocates nothing.
-- **Train MNIST in five minutes** — a tutorial with a whole project of three files, from an empty folder to 96 %
-  test accuracy.
+- **A beta promise** — in a beta module, a change that breaks your code comes with a deprecation warning one
+  release before. Source, binary and behaviour are covered.
+- **Opt-in annotations** — `@InternalSkainetApi` marks the API the modules share (storage, memory planning,
+  tracing), `@ExperimentalSkainetApi` what is meant for you and not settled. The compiler warns where you use one.
+- **Readable tensors and models** — `println(tensor)` shows the values the way NumPy and PyTorch do,
+  `model.summary()` shows the layers with their settings and parameter counts, and `tensor.stats()` and
+  `tensor.histogram()` give the numbers behind a tensor.
+- **Watch a model train** — `run.stepFlow(ctx, data, watch = Watch(model.select(".block"), every = 10))` reports
+  the gradients, the weights and the update ratio of the chosen layers, for a live chart or to stop a run at the
+  step where a value is no longer finite.
+- **Breaking against 0.70.0** — `MLP` is `Sequential`, `ActivationsWrapperModule` is `Activation`, `pprint()` is
+  removed in favour of `println(tensor)`, and the deprecated `QuantizedMatmul` and `TernaryMatmul` are gone.
 
 ---
 
@@ -346,8 +357,12 @@ and the context classes have new names; the changelog gives the migration.
 
 - **Q1 2026**: Comprehensive documentation ✅
 - **Q2 2026**: TurboQuant KV-cache compression ✅ (shipped in 0.18.0); Qwen/LLaMA tokenizers ✅ (shipped in 0.20.0)
-- **Q3 2026**: Missing ML features: metrics, optimizers, and training utilities. 
-- **Q4 2026**: On-Device AI, small LLMs improvements
+- **Q3 2026**: Missing ML features: metrics, optimizers, and training utilities ✅
+- **Q4 2026**: On-Device AI, small LLMs improvements ✅ (shown at conferences as
+  [HomeEvenSmarter](https://github.com/michalharakal/2026-11-MLCon-app/tree/main/HomeEvenSmarter): a voice pipeline
+  with speech recognition and a language model, both running on the phone); first beta of Core ✅ (1.0.0-beta01)
+- **Q1 2027**: Focus on the JVM
+- **Q2 2027**: Focus on Apple Silicon
 
 ---
 
@@ -362,11 +377,10 @@ We love contributions! Whether it's a new operator, documentation, or a bug fix:
 
 Browse the full codebase documentation on [DeepWiki](https://deepwiki.com/SKaiNET-developers/SKaiNET).
 
-### Contributors (0.70.0)
+### Contributors (1.0.0-beta01)
 
-- **Michal Harakal** ([@michalharakal](https://github.com/michalharakal)) — tensors without operations, the
-  execution context names, the training flow, the Android kernels, the integer tensor work, the MNIST tutorial,
-  and the release
+- **Michal Harakal** ([@michalharakal](https://github.com/michalharakal)) — the stability levels and the beta
+  promise, the opt-in annotations, readable tensors and models, the watch of a training run, and the release
 
 ---
 
@@ -381,7 +395,7 @@ from it). Ready-to-paste BibTeX:
   author       = {Harakal, Michal and {SKaiNET-developers contributors}},
   title        = {{SKaiNET}: A {Kotlin} Multiplatform {AI} Framework},
   year         = {2026},
-  note         = {Version 0.70.0. MIT License},
+  note         = {Version 1.0.0-beta01. MIT License},
   howpublished = {\url{https://github.com/SKaiNET-developers/SKaiNET}}
 }
 ```

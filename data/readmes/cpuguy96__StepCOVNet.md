@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/logo.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="resources/logo_light.svg" />
+  <img alt="StepCOVNet" src="resources/logo.svg" width="76" height="76" />
+</picture>
+
 # StepCOVNet
 
 **Turn any song into playable, multi-difficulty StepMania / ITGmania pad charts directly from raw audio.**
@@ -23,7 +29,7 @@
 | :--- | :--- |
 | **Ready-to-play export** | Complete StepMania / ITGmania song folders (`.sm`, audio, `#JACKET` art, preview, `Beginner`–`Challenge`). |
 | **Built for pad play** | Musically timed holds, rolls & jumps, ergonomic footwork guardrails, and verified conflict-free, playable patterns. |
-| **Zero-setup inference** | Built-in **Beat This!** beat tracking (`librosa` fallback), versioned `champion` & `fast` presets (`configs/generation/`), CLI, GUI, or Windows `.exe`. |
+| **Zero-setup inference** | Built-in **Beat This!** beat tracking (`librosa` fallback), versioned `champion` & `fast` presets (`configs/generation/`), CLI, GUI, or portable desktop app. |
 | **Two-stage PyTorch stack** | Beat-aligned self-supervised audio & stem step placement → symmetry-aware autoregressive arrow selection (architecture & latest benchmarks in [paper/main.pdf](paper/main.pdf) and [EXPERIMENT_LOG.md](docs/research/EXPERIMENT_LOG.md)). |
 
 ## Quick Start
@@ -55,13 +61,17 @@ python scripts/generate.py \
 
 Pass `--output_file song.sm` (or `.txt` for [`SMDataTools`](https://github.com/jhaco/SMDataTools)) for a single file instead of a folder, or `--preset fast` for low-VRAM solo inference (`--list_presets` to inspect active bundles under `configs/generation/`). Leaving `--preset` omitted falls back to auto-downloaded default single models.
 
-**Desktop GUI / Windows Executable:**
+**Desktop App (Native Installer or From Source):**
+
+Download the native desktop app (`Windows Microsoft Store .msix / .exe`, `macOS Apple Silicon .dmg`, `Linux .AppImage`, or portable `.zip`) from [stepcov.net/download](https://stepcov.net/download) or [GitHub Releases](https://github.com/cpuguy96/StepCOVNet/releases) — first launch automatically installs an isolated local Python + PyTorch environment (CPU by default, optional NVIDIA CUDA GPU acceleration, Apple MPS on macOS) and runs 100% offline afterwards. See [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md) for Microsoft Store MSIX publishing and web installer setup.
+
+To run the Desktop Studio from source:
 
 ```bash
+pip install ".[desktop]"
+npm --prefix web ci && npm --prefix web run build:desktop
 python scripts/generate_ui.py
 ```
-
-Or download the pre-built Windows app: [generate_ui.zip (Google Drive)](https://drive.google.com/file/d/1BmvUCW4fvW8ERkW7_AseaDYq5AhKEF6e/view?usp=drive_link). Leave the model paths blank to auto-download default weights.
 
 <details>
 <summary>Full CLI reference (<code>scripts/generate.py</code>)</summary>
@@ -98,15 +108,22 @@ Or download the pre-built Windows app: [generate_ui.zip (Google Drive)](https://
 </details>
 
 <details>
-<summary>Building the standalone Windows executable</summary>
+<summary>Building the portable desktop bundle (~15–25 MB zip with auto CUDA/MPS/CPU)</summary>
+
+Builds a self-contained portable `uv` launcher bundle (`dist/StepCOVNet-Portable-<version>-<platform>.zip`). On first launch it automatically installs an isolated Python 3.13 + PyTorch runtime inside the portable folder (picking NVIDIA CUDA when detected, Apple Silicon MPS on macOS, or CPU otherwise) and runs 100% offline thereafter:
 
 ```bash
-pip install -e .
-pip install ".[build,ssl]"
-python scripts/build_generate_ui_binary.py  # or: pyinstaller scripts/generate_ui.spec
-```
+# Build the offline Desktop Studio bundle first
+npm --prefix web ci && npm --prefix web run build:desktop
 
-Outputs a self-contained binary under `dist/` (e.g., `dist/generate_ui.exe`).
+# Build for your current OS (auto-embeds local uv or downloads pinned uv release)
+python scripts/build_portable_bundle.py
+
+# Cross-build Windows / macOS Apple Silicon / Linux portable zips
+python scripts/build_portable_bundle.py --platform windows-x64 --download-uv
+python scripts/build_portable_bundle.py --platform macos-arm64 --download-uv
+python scripts/build_portable_bundle.py --platform linux-x64 --download-uv
+```
 
 </details>
 
@@ -174,26 +191,29 @@ StepCOVNet/
 ├── README.md
 ├── pre_submit.py               # Local CI checks (ruff, pyright, pytest, notebooks)
 ├── configs/                    # JSON experiment & generation presets (`champion`, `fast`)
+├── deploy/modal/               # Serverless Modal GPU backend for web chart generation
 ├── docs/                       # Architecture docs & research notes
 ├── paper/                      # Camera-ready LaTeX manuscript, figures & compiled `main.pdf`
-├── resources/                  # Demo assets
+├── resources/                  # Demo assets, icons & architecture diagram
 ├── scripts/                    # Thin CLI launchers (generate, preprocess, train, eval, colab)
-├── tools/                      # Dev, CI, sync & scoreboard utilities
+├── tools/                      # Dev & release utilities (`ci/`, `agent/`, `campaign/`, `research/`, installers)
+├── web/                        # Public Astro site (`web/src/`), chart player (`web/src/components/chart/`), Cloudflare Worker (`web/worker/`), Desktop Studio UI (`web/desktop/`)
 ├── src/stepcovnet/
 │   ├── baselines/              # Frozen DDC & DDCL placement baselines
 │   ├── beat_tracking/          # BeatGrid, Beat This! & librosa backends, lattice & snapping
-│   ├── core/                   # Shared primitives, metrics & audio cache
-│   ├── dataset_prep/           # Raw pack preprocessing, timing segments & manifests
-│   ├── e2e_eval/               # End-to-end audio-to-chart evaluation & attribution
-│   ├── generator/              # End-to-end .sm / folder / .txt export, CLI, UI & presets
+│   ├── core/                   # Zero-internal-dep primitives, metrics, OOD firewall & audio cache
+│   ├── dataset_prep/           # Raw pack preprocessing, timing conversion & manifests
+│   ├── e2e_eval/               # End-to-end evaluation, `audits/`, `forensics/` & `sweeps/`
+│   ├── generator/              # End-to-end .sm / folder / .txt export, `pack_art/`, CLI, Desktop Studio & presets
+│   ├── nn/                     # Shared PyTorch building blocks (RMSNorm, Transformer, GLA, DeltaNet)
 │   ├── onset_events/           # Onset timing matching & F1 metrics
 │   ├── runtime/                # Shared CUDA / TPU / MPS / CPU & compile helpers
-│   ├── slot48/                 # Shared 48-slot beat-grid dataset caching & evaluation
+│   ├── slot48/                 # Shared 48-slot beat-grid caching, feature extractors, pack audit & eval
 │   ├── ssl/                    # Self-supervised audio feature extraction & caching
 │   ├── stacking/               # Stage-2 ensembling & causal GRU meta-stacker
 │   ├── stage1/                 # Stage-1 step placement models & trainers
-│   └── stage2/                 # Stage-2 arrow selection models, decoding & playability
-└── tests/                      # Unit & integration tests
+│   └── stage2/                 # Stage-2 arrow selection models, `kind_planner/`, `rloo/`, decoding & playability
+└── tests/                      # Unit & integration tests mirroring `src/`, `tools/`, `deploy/` & `scripts/`
 ```
 
 *Gitignored local workspace directories created during training/data prep: `data/`, `models/`, `callbacks/`, `experiments/`.*

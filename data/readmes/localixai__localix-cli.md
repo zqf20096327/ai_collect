@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  One Rust binary, 3.8 MB, and no background daemon. Ready to type in 9.5 ms, with 23 MB of memory at rest (measured on 0.12.0).<br>
+  One Rust binary of 5 to 6 MB, and no background daemon. Ready to type in 8.2 ms, with 14 MB of memory at rest.<br>
   It runs any model you pick, in your terminal, in Zed or VS Code over ACP, or in CI to review pull and merge requests.
 </p>
 
@@ -35,19 +35,38 @@
   <a href="README.zh-CN.md">简体中文</a>
 </p>
 
+## The same jobs on one model
+
+Six agents did three jobs on DeepSeek V4.1 Flash (the December 14 release), on DeepSeek's own host and at low effort. The median time of a run, 2026-12-25:
+
+| Agent | 74 calls to an MCP server | Nine bugs to mend | Six modules to write | Price of the three |
+| :-- | --: | --: | --: | --: |
+| **llx 0.15.0** | **6.3 s** | **19 s** | **13 s** | 3.2¢ |
+| OpenCode 2.6.7 | 10 s · 1.6× | 33 s · 1.7× | 48 s · 3.7× | 2.8¢ · 0.9× |
+| Claude Code 2.1.358 | 23 s · 3.6× | 39 s · 2.0× | 45 s · 3.4× | 3.3¢ · 1.0× |
+| pi 1.11.0 | 30 s · 4.7× | 29 s · 1.5× | 51 s · 3.9× | **2.3¢** · 0.7× |
+| Copilot CLI 1.0.129 | 24 s · 3.8× | 64 s · 3.3× | 55 s · 4.2× | 3.9¢ · 1.2× |
+| Codex CLI 0.180.0 | 20 s · 3.2× | 48 s · 2.5× | 122 s · 9.2× | 4.7¢ · 1.5× |
+
+Every run was solved. A model writes one word after another, so six modules written in one reply take as long as all six together. llx has the model name the parts that need nothing of each other and does them [at the same time](docs/tools.md#split). Each part reads its own files, which costs more: pi and OpenCode did the three jobs for less. `"split": false` in `settings.json` turns it off.
+
+llx ran six hours after the others. An older build of it, which had run beside them, was run again beside 0.15.0 and took 73 s for the three jobs, where it had taken 78 s: the six modules went faster (38 s after 47 s), the other two jobs slower (9.7 s after 6.7 s, 26 s after 24 s).
+
+<sub>Five runs of each job for llx, three for the others, but two of the MCP job for OpenCode and five for pi, which took 9 to 38 s. Every agent had a clean home with the settings it comes with. The MCP server took 200 ms a call, as one across the network does. The price is the host's. On its own GPT models Codex calls MCP servers from a program, as llx, OpenCode and pi do here; on this one it does not. Every run: [benchmark/compare](benchmark/compare/2026-12-25.json), and the older llx's [beside the others](benchmark/compare/2026-12-25-before-split-0530.json) and [beside 0.15.0](benchmark/compare/2026-12-25-before-split-1130.json); the script and how it is kept fair: [benchmark](benchmark/README.md#popular-agents-one-model).</sub>
+
 ## Measured
 
-Median of ten launches on Apple M5 (macOS 26), 2026-12-21, llx 0.12.0, no model call. Linux isn't measured yet.
+Median of ten launches on Apple M5 (macOS 26), no model call: llx on 2026-12-25, the others on 2026-12-21. Linux isn't measured yet.
 
 | Agent | Ready to type | Memory at rest | On disk |
 | :-- | --: | --: | --: |
-| **llx 0.12.0** | **9.5 ms** | **23 MB** | **3.8 MB** |
-| Codex CLI 0.179.0 | 68 ms · 7.2× | 74 MB¹ · 3.2× | 385 MB · 101× |
-| jcode 1.11.7 | 154 ms³ · 16× | 98 MB³ · 4.2× | 182 MB · 48× |
-| Claude Code 2.1.353 | 180 ms · 19× | 187 MB · 8.1× | 337 MB · 89× |
-| pi 1.10.0 | 193 ms · 20× | 185 MB · 8.0× | 125 MB² · 33× |
-| GitHub Copilot CLI 1.0.129 | 461 ms⁴ · 49× | 325 MB · 14× | 192 MB · 51× |
-| OpenCode 1.19.5 | 2,159 ms · 227× | 873 MB · 38× | 361 MB · 95× |
+| **llx 0.15.0** | **8.2 ms** | **14 MB** | **4.6 MB** |
+| Codex CLI 0.179.0 | 68 ms · 8.3× | 74 MB¹ · 5.4× | 385 MB · 84× |
+| jcode 1.11.7 | 154 ms³ · 19× | 98 MB³ · 7.1× | 182 MB · 40× |
+| Claude Code 2.1.353 | 180 ms · 22× | 187 MB · 14× | 337 MB · 73× |
+| pi 1.10.0 | 193 ms · 24× | 185 MB · 13× | 125 MB² · 27× |
+| GitHub Copilot CLI 1.0.129 | 461 ms⁴ · 56× | 325 MB · 24× | 192 MB · 42× |
+| OpenCode 1.19.5 | 2,159 ms · 263× | 873 MB · 63× | 361 MB · 79× |
 
 <sub>¹ Plus its `app-server` daemon, which was already running and is not counted. ² Plus Node.js. ³ In four processes, its background server started again at each launch; 48 ms with the server already up. ⁴ Measured 2026-12-19. Raw runs and script (`uv run --with pyte benchmark/weight/footprint.py`): [benchmark/weight](benchmark/weight/README.md).</sub>
 
@@ -79,10 +98,11 @@ Run `/login` for a ChatGPT sign-in, OpenRouter, or a compatible provider from th
 
 ## Why llx
 
-llx is a model in a loop over five tools: `bash`, `apply_patch`, `ask`, `agents` and `jobs`. It reads, searches and runs your checks through the shell, and changes files with patches.
+llx is a model in a loop over five tools: `bash`, `apply_patch`, `ask`, `agents` and `jobs`, and a sixth, `mcp`, where it has MCP servers to call. It reads, searches and runs your checks through the shell, and changes files with patches.
 
-- **Fast and small.** One Rust binary, 2 MB compressed, with no runtime to install. Each agent it starts is a thread of the same process and adds about 1 MB ([measured](#what-each-more-agent-costs)).
-- **Built from the ground up.** The core pieces run on Rust libraries built specifically for agents: [flowdown](https://github.com/localixai/flowdown) streams Markdown and terminal widgets with zero parser dependencies, [flowschema](https://github.com/localixai/flowschema) validates JSON Schema without allocating, and [flowapi](https://github.com/localixai/flowapi) generates typed ACP and MCP schemas. CI fails if the release binary or startup budget grows past its limit.
+- **Independent pieces at the same time.** A model writes one word after another. When a job is several modules, failing test files or pages, llx has copies of the conversation do them all at once, each held to its own test, then checks the whole ([split](docs/tools.md#split)).
+- **Fast and small.** One Rust binary, about 3 MB compressed, with no runtime to install. Each agent it starts is a thread of the same process and adds about 1 MB ([measured](#what-each-more-agent-costs)).
+- **Built from the ground up.** The core pieces run on Rust libraries built specifically for agents: [flowdown](https://github.com/localixai/flowdown) streams Markdown and terminal widgets with zero parser dependencies, [flowschema](https://github.com/localixai/flowschema) validates JSON Schema without allocating, and [flowapi](https://github.com/localixai/flowapi) generates typed ACP and MCP schemas. CI fails if the release binary for macOS or Linux grows past its limit.
 - **Sandboxed by default.** Commands run in the OS sandbox with no network. On macOS they write only inside the project (never `.git`); on Linux commands only read while file changes go through patches; on Windows, which has no sandbox for them, each command asks first. Anything outside asks first ([modes and trust](docs/modes.md)).
 - **Models from `models.dev` + local servers.** Use a ChatGPT sign-in, OpenRouter, your own key for compatible `models.dev` providers, or Ollama / LM Studio / `llama-server` ([models](MODELS.md)).
 - **Made for CI.** The same binary reviews pull and merge requests, answers `@llx` in a thread, returns JSON Schema output with CI exit codes, and strips your model key from every command it runs ([in CI](#in-ci-and-code-review)).
@@ -91,7 +111,7 @@ llx is a model in a loop over five tools: `bash`, `apply_patch`, `ask`, `agents`
 
 `llx exec` runs one task and prints the answer (or JSON matching `--schema`), returning exit codes your pipeline can branch on (0 done, 1 no data, 2 out of turns/time/budget, 3 error). It works through `bash` with `gh`, `git` and your project's tools, with no built-in prompt, so the same task runs anywhere there is a shell.
 
-- **Where it runs:** GitHub Action `localixai/localix-cli@v0`, image `ghcr.io/localixai/localix-cli` (Linux x86_64 and arm64), or the install script (2 MB compressed).
+- **Where it runs:** GitHub Action `localixai/localix-cli@v0`, image `ghcr.io/localixai/localix-cli` (Linux x86_64 and arm64), or the install script (about 3 MB compressed).
 - **What it does:** PR/MR review with inline comments, `@llx` replies, issue triage, failed-run explanations, release notes ([examples](examples/README.md)).
 - **Key isolation:** your key is stripped from every command's environment, and the posting job holds no model key ([two-job pattern](docs/ci.md#the-two-job-pattern)).
 
@@ -115,7 +135,7 @@ llx is a model in a loop over five tools: `bash`, `apply_patch`, `ask`, `agents`
 
 ## At your terminal
 
-Finished output goes to your terminal's scrollback. Up to six parallel agents run as threads of one `llx` process, and up to eight sessions run side by side in a project (`←` to switch). Answers stream through [flowdown](https://github.com/localixai/flowdown) with diffs, tables, code under file names, and optional keyboard widgets.
+Finished output goes to your terminal's scrollback. Up to eight agents work at once as threads of one `llx` process, and up to eight sessions run side by side in a project (`←` to switch). Answers stream through [flowdown](https://github.com/localixai/flowdown) with diffs, tables, code under file names, and optional keyboard widgets.
 
 <p align="center">
   <img src="docs/assets/files-dark.svg" alt="An answer as llx draws it in a terminal: a file tree, code under its file's name, a diff, a formula, a quote with its source and a footnote" width="49%">
@@ -130,7 +150,7 @@ Point any ACP v1/v2 client (Zed, Localix Code for VS Code, Neovim, Emacs, or `ac
 
 ## Plugins llx loads
 
-Apart from the Claude Code plugin below, llx itself loads [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) 1.1.0 (`plugin.json` with `skills/`, `mcp.json`, and `hooks.json`) via `--plugin-dir` or `plugins` in `~/.config/llx/settings.json`; a repository never loads its own. MCP servers (stdio and Streamable HTTP) are reached through `bash`'s `mcp` action.
+Apart from the Claude Code plugin below, llx itself loads [Agent Plugins](https://github.com/agentplugins/agent-plugins-spec) 1.1.0 (`plugin.json` with `skills/`, `mcp.json`, and `hooks.json`) via `--plugin-dir` or `plugins` in `~/.config/llx/settings.json`; a repository never loads its own. A plugin's hooks and local servers run with your rights, outside the sandbox ([more](docs/usage.md#plugins)). MCP servers (stdio and Streamable HTTP) are called by short programs the model writes, many calls in one step ([`mcp`](docs/tools.md#mcp)).
 
 ## In other agents
 
@@ -146,16 +166,16 @@ On an older Claude Code: `/plugin marketplace add localixai/localix-cli`, then `
 
 ## What each more agent costs
 
-An agent llx starts is a thread of the same process. A stand-in model told `llx exec` to start agents, each running a command, and the memory of llx 0.12.0 while they all worked was (2026-12-21):
+An agent llx starts is a thread of the same process. A stand-in model told `llx exec` to start agents, each running a command, and the memory of llx 0.15.0 while they all worked was (2026-12-25):
 
 | Agents working | llx's memory | Each agent |
 | --: | --: | --: |
-| 0 | 9.6 MB | |
-| 1 | 10.4 MB | 0.8 MB |
-| 3 | 11.8 MB | 0.7 MB |
-| 6 | 13.0 MB | 0.6 MB |
+| 0 | 9.9 MB | |
+| 1 | 10.8 MB | 0.9 MB |
+| 3 | 12.0 MB | 0.7 MB |
+| 6 | 13.8 MB | 0.7 MB |
 
-<sub>Medians of three runs, in which one agent cost between 0.6 and 1.1 MB. The stand-in's conversations are a few lines long, and a real agent adds what its conversation holds. `python3 benchmark/weight/agents_memory.py` repeats it, with no key.</sub>
+<sub>Medians of three runs, in which one agent cost between 0.6 and 0.9 MB. The stand-in's conversations are a few lines long, and a real agent adds what its conversation holds. `python3 benchmark/weight/agents_memory.py` repeats it, with no key.</sub>
 
 ## When not to use llx
 
@@ -172,7 +192,7 @@ All of it is also on [cli.localix.ai/docs](https://cli.localix.ai/docs).
 | [Installing llx](docs/install.md) | The install script, other ways, pinning a release, signing in |
 | [Using llx](docs/usage.md) | The command line, a session key by key, models and local hosts, sessions, project instructions |
 | [Modes and trust](docs/modes.md) | Modes, rules, approvals, the sandbox and its boundaries |
-| [Tools](docs/tools.md) | The five tools: `bash`, `apply_patch`, `ask`, `agents`, `jobs` |
+| [Tools](docs/tools.md) | The tools: `bash`, `apply_patch`, `ask`, `agents`, `jobs`, and `mcp` with MCP servers |
 | [Editor setup](docs/editors.md) | Connect Zed, VS Code, Neovim, Emacs or another ACP client directly to `llx` |
 | [CI](docs/ci.md) · [Recipes](docs/recipes.md) · [Examples](examples/README.md) | The GitHub Action, the two-job pattern, shell recipes, ready-made workflows |
 | [In other agents](docs/agents.md) | Helpers on any model, `llx decide`, the skill |

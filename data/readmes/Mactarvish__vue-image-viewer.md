@@ -25,6 +25,10 @@ python backend/file_server.py
 ```
 在 `http://127.0.0.1:8003` 上查看你想看的目录中的图片。
 
+可用 `?dir=` 直接打开目录或图片/PLY 文件，例如
+`http://127.0.0.1:8003/?dir=%2Ftmp%2Fmmseg-visualizations%2Fbar-halo`。
+在侧栏预览目录后，地址栏会同步该目录；链形按钮可复制链接，浏览器前进/后退也会切换目录。
+
 或者用 `python backend/file_server.py --port xxxx` 指定一个端口号。
 
 

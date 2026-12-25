@@ -17,6 +17,8 @@ to your application, who can approve them and which sources count as evidence.
 A second agent can check whether its graph has caught up before answering.
 It can also reconstruct the answer supported by an earlier revision.
 
+[Inspect a memory-guided query](examples/agent_memory/REVIEW.md) in a local browser and compare SQL or Cypher alternatives.
+
 ## Try it without a server
 
 Run the [library example](examples/library_memory.py) with [uv](https://docs.astral.sh/uv/).
@@ -139,6 +141,10 @@ different years in the same sample database.
 A directory names Alex Kim as CEO. A board note corrects the record to Jane Park.
 Use [structured facts and evidence queries](docs/AGENT_MEMORY.md#using-the-client)
 to check an answer again before another agent reuses it.
+
+If a tool acts on the answer later, [check whether the original evidence
+still supports the job](docs/AGENT_MEMORY.md#check-an-approval-before-a-tool-acts).
+The interactive replay shows which jobs the tool committed.
 
 Run the [offline example](examples/agent_memory/receipt.py) from a source
 checkout with [uv](https://docs.astral.sh/uv/). It needs no API key or database.

@@ -10,7 +10,7 @@
 <p align="center"><strong>The world’s first agent-native operating system from the future.</strong></p>
 
 <p align="center">
-  <a href="https://yuos-labs.github.io/Yu-OS"><img alt="Website" src="https://img.shields.io/badge/website-xiaoyu--work.github.io%2FYu--OS-2563eb?style=flat-square"></a>
+  <a href="https://yuos.io"><img alt="Website" src="https://img.shields.io/badge/website-yuos.io-2563eb?style=flat-square"></a>
   <a href="https://github.com/YuOS-Labs/Yu-OS/actions/workflows/release.yml"><img alt="Release pipeline" src="https://img.shields.io/github/actions/workflow/status/YuOS-Labs/Yu-OS/release.yml?branch=main&style=flat-square"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-D22128?style=flat-square"></a>
   <a href="https://github.com/YuOS-Labs/Yu-OS/releases"><img alt="Release" src="https://img.shields.io/github/v/release/YuOS-Labs/Yu-OS?include_prereleases&style=flat-square"></a>
@@ -58,11 +58,11 @@ that means:
   Node, Go). The agent can discover and call those APIs, then combine operations
   from multiple apps into complex workflows.
 - **Safe by construction.** Every privileged action goes through a capability
-  check and your approval, so "system-level" never means "unrestricted" —
-  looking, changing, and touching the kernel are each gated separately.
+  check and is recorded. The system Agent works with your full trust, while
+  third-party apps and extensions get only what you allow.
   Primitives return structured, machine-readable data instead of scraped UI,
   and setting up, asking, chatting, and diagnosing are first-class parts of the
-  OS. Agent consent is bound to the exact validated capability rather than a
+  OS. What still asks is bound to the exact validated capability rather than a
   coarse tool name; see [Capability-aware Agent consent](docs/capability-consent.md).
 
 Together, the system-level agent, persistent memory, local-first model runtime,

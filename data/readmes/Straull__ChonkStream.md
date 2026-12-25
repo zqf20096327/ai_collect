@@ -1,196 +1,172 @@
 # ChonkStream
 
-**Run Mistral 5 Nano 95B on a consumer gaming PC.**
+**Run Mistral 5 Nano, a model of 95 billion parameters, on one 16 GB NVIDIA card and 32 GB of RAM: 120 tokens/s on an
+RTX 5070 Ti, on Windows 11** ([what that speed needs](#what-120-tokenss-needs)).
 
-**105.36 tokens/s · 16 GB VRAM · 32 GB RAM · no draft model**
+**[Download the newest ZIP](https://github.com/Straull/ChonkStream/releases/latest)**
+(`ChonkStream-v...-win-x64.zip` under *Assets*, about 21 MB: no Python, compiler or CUDA toolkit needed)
 
-105.36 tokens/s is the median of 12 runs (four prompts x 3, 256 tokens each) with `--ram-gb 20
---vram-reserve-mb 256` on a 32 GB machine, one run at a time (version 1.2.0 at the same setting: 88.93);
-**105.11 tokens/s with no option at all** (median of 8 runs; 1.2.0: 87.72). With the experimental speculative
-head (`--mtp-spec on`, off by default): 110.50 and 109.34. More than 23 GiB of RAM were free at the start; **with less
-free RAM it is slower**, for example 96.38 tokens/s with 17 GiB for the experts. [Conditions](#benchmarks).
+ChonkStream is an independent project, not affiliated with or endorsed by Mistral AI. It is free ([MIT](LICENSE)) and contains
+no weights: you download them yourself, under the model's own licence.
 
-ChonkStream is a standalone C++20 and CUDA inference engine for Mistral 5 Nano (a 95B-parameter mixture of experts,
-63 GB checkpoint), written from scratch for memory-constrained consumer hardware.
-
-- Native MXFP4 experts (held in RAM as smaller compact records with bit-identical results) and losslessly packed BF16
-  weights.
-- Dynamic expert placement across GPU, RAM and NVMe, learned from your own conversations.
-- Custom CUDA kernels (compiled at run time with NVRTC) and an AVX-512 CPU kernel with an x86-64-v3 AVX2 fallback for
-  the experts in RAM.
-- No PyTorch, cuBLAS or llama.cpp dependency.
-- Context up to 1,048,576 tokens (262,144 by default); the state of a long document can be saved and reused.
-- OpenAI-style chat completions with tool calls, images, log probabilities, stop strings and a thinking budget.
-- A chat page served by the engine itself: branches, projects, documents, live engine statistics, and a recipe that
-  repeats an answer token for token.
-- Tools for the model (files, web pages, local search, scripts) and MCP servers, off by default. Scripts run in a
-  Windows sandbox without network, and risky calls ask you first.
-- An agent mode that works on a private copy of a folder: a plan first, your review of every change last.
-- Jobs that run without the page, and recorded runs that can be replayed exactly.
-- No telemetry. Nothing leaves your PC unless you turn on the web tools or an MCP server with network access.
-
-[New in 1.3.0](#new-in-130) · [Quick start](#quick-start) · [Benchmarks](#benchmarks) · [Architecture](#architecture) ·
-[Correctness](#correctness) · [Limitations](#limitations) · [Security](docs/SECURITY-MODEL.md)
+The model takes 63 GB, far more than the card holds. It is a mixture of experts: each token needs only a few of its 14,336 parts,
+the *experts*. ChonkStream keeps the most wanted ones on the card and in the RAM, and reads the others from the SSD when they are
+needed.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/demo-dark.gif">
-  <img alt="The chat page of version 1.3.0 in real time: the question 'Why is the sky blue? Two sentences, the formula, then three short facts.' is typed, the model thinks for about 3 s, and the answer streams with a drawn formula. At the end the strip above shows 20.7 GB of RAM used for experts, 56 % of the experts found in VRAM, 42 % in RAM and 1 % on the SSD, and 89.8 tokens/s for the whole answer of 376 tokens, thinking included (dark recording: 91.3 tokens/s, 342 tokens, 21.2 GB)" src="docs/img/demo-light.gif" width="100%">
+  <img alt="The chat page of version 1.5.0 in real time: the question 'Why is the sky blue? Two sentences, the formula, then three short facts.' is typed, the model thinks for about 2 s, and the answer streams with a drawn formula while the message box shows its speed. Under the finished answer stands '310 tokens in 3.0 s', thinking included: 103.6 tokens/s. The coloured line at the top of the message box shows where the experts of the last seconds came from; for this answer 56 % from the graphics card, 43 % from the RAM and 1 % from the SSD (dark recording: 406 tokens in 3.8 s, 105.8 tokens/s)" src="docs/img/demo-light.gif" width="100%">
 </picture>
 
-A real recording of version 1.3.0 on the test machine below: real time, no cut, light thinking (**Effort: low**). Default
-settings, which gave the experts 21.2 GiB of RAM (21.3 in the dark version); the speculative head is off. One answer each,
-with the recorder at work beside the engine; the measured medians are under [Benchmarks](#benchmarks).
+A real recording of version 1.5.0 on the test machine, made before the last speed changes of that version: real time, no cut,
+**Short thinking**, default settings. One answer each; the measured medians are under [Benchmarks](#benchmarks).
 
-ChonkStream is an independent project, not affiliated with or endorsed by Mistral AI. It contains no weights: you
-download them yourself, under the model's own licence.
+## Start in three steps
 
-## New in 1.3.0
+1. **[Download the ZIP](https://github.com/Straull/ChonkStream/releases/latest)** and unpack it into a new folder with a short
+   path, for example `C:\nc`. (The programs are not signed: Windows may warn.)
+2. **Open that folder in File Explorer, type `powershell` in the address bar, press Enter**, and give the installer a folder on an
+   NVMe SSD for the model:
 
-Every token of a text request is the one that 1.2.0 gives for the same prompt, options and seed.
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\install.ps1 -ModelDir D:\models\nano
+   ```
 
-- **Speed.** Fewer bytes read per token, one CUDA graph per block, more experts in VRAM, and a much shorter wait for the
-  first token of a long prompt ([what each change was worth](docs/PERFORMANCE.md#what-the-changes-of-130-were-worth)).
-- **Speculative head**, experimental and **off by default**: the model's own prediction block guesses the token after the
-  next one, and the normal sampler accepts or refuses it. Turn it on with `--mtp-spec on` (`.\start.bat -EngineArgs
-  '--mtp-spec on'`). It takes 586 MB of VRAM and does not change a token ([when it
-  helps](docs/USAGE.md#the-speculative-head)).
-- **[Agent mode](docs/USAGE.md#agent-mode)**: a goal and a folder; the model proposes a plan, works alone on a private
-  copy once you allow it, and you accept or refuse every change.
-- **Nothing gets lost** in the chat page: answers go on while you open another chat, unsent messages stay, two tabs cannot
-  overwrite each other, and all chats fit in one backup file.
-- **Word and Excel files** as text, **formulas** drawn as maths, a complete French page.
-- **A lock for other computers**: `--allow-remote` needs a key, and visitors get the model and nothing else.
+   It checks your PC, shows everything it would download, and asks before it starts. A download that is cut goes on where it
+   stopped. Add `-DryRun` to see the plan only.
+3. **Chat** in the page that opens. Later, double-click `start.bat`; Ctrl+C in its window stops the engine.
 
-**Before you update:** the first start compiles the new GPU kernels and is slower, and so is its first long prompt.
-**If you used `--allow-remote` without a key, you must add one**, or the server does not start (`nc newkey` makes one).
-The rest: [CHANGELOG.md](CHANGELOG.md#before-you-update-to-130).
+The first answers are slower, while the engine learns which parts of the model you use. The full guide, also for building from
+the sources: [docs/INSTALL.md](docs/INSTALL.md).
+
+### How much disk
+
+| | Small start: what the installer does | With the two faster files |
+|---|---|---|
+| Download | 63.4 GB | nothing more: they are made from the model on your PC |
+| Free space to begin | about **75 GB** (65 GB is the least, the rest is room for Windows) | about **160 GB more**, or 225 GB for everything at once |
+| Stays used | 64 GB | 160 GB |
+| Speed on the test PC, four short prompts (1.4.0) | 106.81 tokens/s | 118.24 tokens/s |
+| How | the command above | `install.ps1 -FastFiles`, on any later day; about 17 minutes there |
+
+The answers are the same with and without these files. They only change how fast the engine finds what it needs.
+Each speed is the median of 8 runs with 20 GiB of RAM for the experts. The small start was not measured with later versions.
+
+### What 120 tokens/s needs
+
+120.4 tokens/s is the speed of version 1.6.0 in three coding tasks with 10,099 to 13,017 tokens of this project's own source, over the first
+8,192 tokens of the answer, all of them thinking. The first token came after 6.7 s; with this waiting it is 110.5 tokens/s. Behind 128K tokens
+it was 113.1, behind 256K 107.1 ([Benchmarks](#benchmarks)). It needs:
+
+- **about 23 GiB of the 32 GB of RAM free at the start.** No option is needed: the engine then takes 19.9 GiB for the experts. With less it is
+  slower;
+- **a processor with AVX-512, both faster files and an NVMe SSD**;
+- **a graphics card that little else uses.**
+
+How much each is worth was measured with 1.4.0 and four short prompts, where it gave 118.24 tokens/s with 20 GiB: 108.16 with 17 GiB, 109.99
+with the kernel for processors without AVX-512 (forced on the same processor; no other has been tried), 106.81 without the faster files.
+
+What your PC can do: `powershell -ExecutionPolicy Bypass -File .\tools\fit.ps1` reads the hardware, starts nothing and gives a
+verdict.
+
+## What it does
+
+- A chat page served by the engine itself: branches, projects, documents, images, and a record of each answer that can write it
+  again, token for token, and shows which memory its parts came from.
+- Context up to 1,048,576 tokens (262,144 by default); a long document is read once and stays ready.
+- OpenAI-style chat completions with tool calls, images, log probabilities, stop strings and a thinking budget.
+- Tools for the model (files, web pages, local search, scripts) and MCP servers, off by default. Scripts run in a
+  Windows sandbox without network, and risky calls ask you first.
+- An agent mode that works on a private copy of a folder: a plan first, your review of every change last. Jobs run without the page.
+- No telemetry. Nothing leaves your PC unless you turn on the web tools or an MCP server with network access.
+
+Written from scratch in C++20 and CUDA, without PyTorch, cuBLAS or llama.cpp.
+
+**New in 1.6.0:** *Calculate with Python*, off by default: the model may write small programs for a question and run them in the
+sandbox. You allow each one, or all of one chat. Answers in the chat page have no length limit unless you set one. The repairs since 1.5.0
+are in it too. The same request gives the same tokens as with 1.5.0. The benchmarks are new: real tasks, long prompts and long
+answers. Read [before you update](CHANGELOG.md#before-you-update-to-160).
+
+**New in 1.5.0:** a new chat page ([where things are now](docs/USAGE.md#new-page-where-things-are-now)); about 75 GB of free disk
+space is enough to begin; other chat programs are refused less often, and a short request of theirs no longer makes the engine read
+your long chat again. A stop of the engine on long prompts is repaired. The same request with the same limit gives the same tokens as
+with 1.4.0. Read [before you update](CHANGELOG.md#before-you-update-to-150); the rest is in the [CHANGELOG](CHANGELOG.md).
+
+[Benchmarks](#benchmarks) · [Requirements](#requirements) · [Using it](#using-it) · [Architecture](#architecture) ·
+[Correctness](#correctness) · [Limitations](#limitations) · [Security](docs/SECURITY-MODEL.md) · [All documents](#documentation)
 
 ## Benchmarks
 
 <!-- BENCH:START -->
 
-**Measured on:** RTX 5070 Ti 16 GB (also driving the display; driver 621.47), Ryzen 7 9800X3D (8 cores, AVX-512), 32
-GB DDR5-6000, Sandisk PC SN5100S 1 TB NVMe SSD, Windows 11; `nc.exe` 1.3.0; 23 December 2026; RAM available at the start:
-23.7 to 24.6 GiB; no run left out. To have that much, Windows was first asked to take back the idle memory of the other
-programs ([how](docs/PERFORMANCE.md#the-reference)); without it about 21.7 GiB were available.
+**What a user gets** with version 1.6.0, default settings and [both faster files](#how-much-disk), without statistics learnt before:
 
-**Conditions:** one run at a time, one process per run, model load excluded; both expert files in use; 256 generated
-tokens; fixed prompts and seeds; median. The suite drops any run during which other programs used more than one CPU core.
-Usage statistics: those that the suite's own 8 short teaching runs produce. **Maximum** = `--ram-gb 20
---vram-reserve-mb 256`; **default** = no option: the engine takes the available RAM minus 3 GiB, here 21.2 to 21.3 GiB, more
-than the 20 GiB of the maximum setting. With less free RAM the default is smaller and slower.
+| Work | Prompt, tokens | First token | Generation | With the waiting |
+|---|---|---|---|---|
+| **Coding**: three tasks with their files, 9 runs of 8,192 tokens, all thinking | 10,099 to 13,017 | 6.7 s | **120.4 tokens/s** (115.1 to 122.8) | 110.5 |
+| Chats, English and French, 6 questions each | 62 to 18,854 | 0.4 to 1.1 s | 129.8 and 120.6 | 127.0 and 118.2 |
+| An agent with tools, two projects | 772 to 55,554 | 2.8 and 2.7 s, then 0.1 to 7.5 s | 114.6 and 119.1 | 100.2 and 102.3 |
+| Questions about a manual | 56,190 to 66,715 | 27.2 s, then 0.6 to 3.6 s | 114.0 | 91.7 |
 
-| What | Maximum | Maximum, `--mtp-spec on` | Default | Default, `--mtp-spec on` | 1.2.0: maximum / default |
-|---|---|---|---|---|---|
-| Generation, four prompts, tokens/s (12 runs; default 8) | **105.36** | 110.50 | **105.11** | 109.34 | 88.93 / 87.72 |
-| 99th percentile of the time between two tokens, ms | 51 | 55 | 50 | 56 | 60 / not published |
+| Tokens in front of the answer | 4K | 16K | 64K | 128K | 256K | 512K (one run) |
+|---|---|---|---|---|---|---|
+| First token | 4.0 s | 8.5 s | 32.1 s | 63.1 s | 122.6 s | 252.1 s |
+| Tokens/s over an answer of 4,096 tokens (512K: 2,048) | 118.1 | 117.8 | 114.9 | 113.1 | 107.1 | 89.7 |
 
-| First token after a prompt of (maximum, speculative head off; 1.3.0: 2 runs each, the longest 1; 1.2.0: 1) | 503 tokens | 4,113 | 16,394 | 66,066 | 1,045,097 |
-|---|---|---|---|---|---|
-| 1.3.0 | 2.29 s | 3.60 s | 8.57 s | 33.01 s | 538.6 s, in one process |
-| 1.2.0 | not measured | 5.67 s | 10.50 s | 40.76 s | 721.8 s, in four processes |
+**Read these with it:**
 
-**Where it is modest.** Prompt `code` stays just under 100 tokens/s without the speculative head (97.16). Generation over the
-128 tokens after the 4K prompt runs at 66.50 tokens/s: faster than 1.2.0 (58.90), a little slower than 1.1.0 (67.32).
+- **It is mostly the speed of thinking.** All nine coding answers were cut at 8,192 tokens, after 73 s, still thinking; so were all answers
+  of the second table and 11 of the 12 agent requests, at their limits. The time to a finished coding answer was not measured.
+- **An answer begins slower:** 75.6 tokens/s over the first 225 to 253 tokens in coding, 80 to 91 over 256 tokens behind 4K to 128K tokens.
+- **The three coding tasks are this project's own source files.** Other work can be faster or slower.
+- **After an installation** the first long prompt also compiles GPU programs: 16.3 s to the first token instead of 7.0 s, once.
 
-**With less RAM for the experts** (`--vram-reserve-mb 256`, 2 runs per prompt): 96.38 tokens/s with 17 GiB and 76.17 with 12;
-with `--mtp-spec on` 99.12 and 77.00, but French gets slower at both sizes and the story at 12 GiB. The speculative head is
-worth turning on from about 20 GiB ([when it helps](docs/USAGE.md#the-speculative-head)).
+**Measured on** 25 December 2026, once, by rules written before: RTX 5070 Ti 16 GB, Ryzen 7 9800X3D (8 cores,
+AVX-512), 32 GB DDR5-6000, Sandisk PC SN5100S 1 TB NVMe SSD, Windows 11; 23.2 to 23.5 GiB of RAM available, little else running. [All conditions, charts and runs](docs/PERFORMANCE.md#real-use-version-160).
 
-A text request gives the same tokens as with 1.1.0 and 1.2.0 for the same prompt, options and seed
-([details](docs/CORRECTNESS.md#what-exact-means-here)).
+**Settings, same coding tasks:** the experimental [speculative head](docs/USAGE.md#the-speculative-head) gives +10.5 % (133.7 tokens/s),
+learnt statistics +0.6 %.
+
+**Four short prompts**, the figure of the earlier versions: **122.18 tokens/s** (1.5.0: 122.40, 1.4.0: 118.24). Prompts of 77 to 132 tokens,
+256 generated tokens, 20 GiB for the experts, statistics taught with these same prompts, median of 8 runs. It compares versions; a new user
+does not get it. [By version](docs/PERFORMANCE.md#generation).
+
+**Quality.** The default FP8 attention cache against fp32, over 8,191 positions each of prose and code: the same first choice at 98.36 % and
+98.29 %, mean KL divergence 0.0019 for both, perplexity 5.2263 to 5.2253 and 5.2219 to 5.2263. This compares the engine with itself, not with
+the vendor's program ([what is exact and what is not](docs/CORRECTNESS.md)).
 
 <!-- BENCH:END -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/chart-memory-dark.svg"> <img alt="Generation speed
-  against the RAM given to the experts, prompt code, VRAM reserve 1024 MB at every point: version 1.3.0 61.92 tokens/s at
-  12 GiB, 84.12 at 17 GiB and 97.25 at default settings (about 21.2 GiB); version 1.2.0 54.97 at 12 GiB, 73.62 at 17 GiB
-  and 83.02 at default settings (about 20.7 GiB); version 1.1.0 34.14 at 6 GiB, 52.24 at 12 GiB, 65.44 at 17 GiB and
-  73.19 at default settings (about 21.0 GiB)" src="docs/img/chart-memory-light.svg" width="100%">
-</picture>
+### Routing statistics come with the engine
 
-The chart shows the prompt `code` with the default VRAM reserve. Speed depends mostly on the RAM given to the experts. Above
-21 GiB a 32 GB machine may not have enough free RAM for the fast reading of long prompts ([the
-trade-off](docs/PERFORMANCE.md#ram-given-to-the-experts)).
+A file of 2 MB, made from recordings of the model at work, tells which experts texts of many kinds use. The speeds above include
+it. It changes no token. The texts of the new benchmarks were written after it was made. Most of the four short prompts were known
+before; none of them is among its texts. `--topics off` turns it off ([what it is and what it was made from](docs/PERFORMANCE.md#the-library-of-routings)).
 
-**Context window:** 262,144 tokens by default, up to 1,048,576 with `--ctx 1048576`. A prompt of 1,045,097 tokens was
-read in one go in 9 minutes with 20 GiB for the experts; five facts planted in it were all recalled, and generation then
-ran at 31.9 tokens/s over the 44 tokens of the answer (one run). **Such a prompt leaves little RAM free**: 2.9 GB at the
-lowest in that run, which began with more than 24 GiB free. Start nothing else while it is read
+**RAM matters most.** Speed depends mainly on the RAM given to the experts: [chart and table, from 6 GiB
+up](docs/PERFORMANCE.md#ram-given-to-the-experts). Above 21 GiB a 32 GB machine may not have enough free RAM for the fast reading of
+long prompts.
+
+**A million tokens:** a prompt of 1,045,097 tokens was read in 8.7 minutes with 17 GiB for the experts, and five facts planted in it
+were all recalled (1.4.0, one run). It leaves little RAM free, 5.3 GB at the lowest: start nothing else meanwhile
 ([details](docs/PERFORMANCE.md#contexts-beyond-262144-tokens)).
 
-A generation rate is generated tokens minus one, divided by the time from the end of the prompt to the last sampled
-token. Every table and how to reproduce it: [docs/PERFORMANCE.md](docs/PERFORMANCE.md). To measure your own machine
-([bench/README.md](bench/README.md)):
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File bench\run_bench.ps1 -Checkpoint D:\models\nano -DryRun   # the plan and its duration; runs nothing
-```
+Every table, what a rate means and how to reproduce it: [docs/PERFORMANCE.md](docs/PERFORMANCE.md). To measure your own PC, use the
+benchmark suite of the sources ([bench/README.md](bench/README.md)).
 
 ## Requirements
 
 | | Needed |
 |---|---|
 | OS | Windows 11, 64-bit (Windows 10 never tried). No Linux or macOS |
-| GPU | NVIDIA, 16 GB of VRAM, a driver for CUDA 12.9 or later (tested: 621.47); no CUDA toolkit needed |
-| CPU | **x86-64-v3** (AVX2, FMA, BMI2); **AVX-512** (F, BW, VL, VBMI, VNNI) recommended. The default build selects the AVX-512 kernel or its AVX2 fallback at start-up, with bit-identical results. No processor without AVX-512 has been tried: the fallback was measured forced (`NC_CPU_KERNEL=avx2`) on the development machine, where the kernel alone is about 1.9 times slower on one thread and generation is less than 1 % slower ([details](docs/TROUBLESHOOTING.md#other-hardware)). Set `$env:NC_MARCH = 'znver5'` (or `'native'`) for a build targeted at one processor |
+| GPU | NVIDIA GeForce RTX 30 series, RTX A series or newer (compute capability 8.0), 16 GB of VRAM, a driver for CUDA 12.9 or later (tested: 621.47); no CUDA toolkit needed |
+| CPU | **x86-64-v3** (AVX2, FMA, BMI2); **AVX-512** (F, BW, VL, VBMI, VNNI) recommended. The engine chooses its kernel when it starts, with bit-identical results ([other processors](docs/TROUBLESHOOTING.md#other-hardware)) |
 | RAM | 32 GB |
-| Disk | NVMe SSD. Everything on one drive: about **225 GB free** to start. Each expert-file builder needs about 110 GB free when it starts (the second one after the first file is built); afterwards about 160 GB stay used (model 63.3 GB, expert files 49.6 and 46.5 GB). Without the second file: about 175 GB to start, 113 GB used |
-| Software | Windows PowerShell 5.1 (built into Windows). No Python, Visual Studio or CUDA toolkit needed to install or run ChonkStream (Python 3 is only needed for the test suite, NumPy reference and chart scripts) |
+| Disk | NVMe SSD, about 75 GB free to begin ([how much disk](#how-much-disk)) |
+| Software | Windows PowerShell 5.1 (built into Windows) |
 
 Tested on one machine. `doctor.ps1` checks a PC and changes nothing. Other hardware:
 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md#other-hardware).
-
-## Quick start
-
-Download a prebuilt Windows release ZIP from the Releases page when one is published (no compiler needed), or clone
-this repository into a folder with a short path, for example `C:\nc`, and open Windows PowerShell there. Paths are
-examples. Full guide and manual steps: [docs/INSTALL.md](docs/INSTALL.md).
-
-Does your PC fit? This reads the GPU, RAM, processor and disk space, starts nothing, and gives a verdict, settings and an
-estimate from the figures measured with 1.1.0:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\tools\fit.ps1
-```
-
-Preview the full installation plan (downloads nothing, changes nothing):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -ModelDir D:\models\nano -DryRun
-```
-
-Then run the single-command installer:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -ModelDir D:\models\nano
-```
-
-`install.ps1` checks your PC, lists every external source with its exact size and pinned SHA-256 digest, asks for your
-confirmation (including the Mistral 5 Nano model licence), and then:
-
-1. downloads the 7 model files (63.3 GB) from `mistralai/NemoChonk-Nano-95B-A7B-Preview` with HTTP resume and SHA-256
-   verification;
-2. fetches NVIDIA's two NVRTC DLLs directly from NVIDIA's PyPI wheel in PowerShell (no Python needed);
-3. builds `nc.exe` if you downloaded the source repository (skipped when using a prebuilt release ZIP);
-4. builds the optional 49.6 GB expert file (`data\experts.ncx`, resumable; pass `-SkipExpertFile` to skip), then
-   from it the optional 46.5 GB second expert file of compact records (`data\experts2.ncx`, resumable;
-   `-SkipExpertFile2` skips only this one; skipped on processors without AVX-512, which do not use it);
-5. saves your folders in `start.settings.json`, starts the engine, and opens the chat page at `http://127.0.0.1:8080/`.
-
-If interrupted at any point, run the exact same command again: it resumes where it stopped. Later, start with
-`.\start.bat` (or double-click it) and stop with Ctrl+C or Q. To run every step by hand instead, see the
-[manual installation appendix](docs/INSTALL.md#appendix-manual-step-by-step-installation).
-
-Building `nc.exe` takes about 30 s on the development machine. The default build targets `x86-64-v3` and picks
-AVX-512 or AVX2 at start-up; to build the all-AVX-512 Zen 5 reference binary (or tune for your own CPU), set
-`$env:NC_MARCH = 'znver5'` (or `'native'`) and add `-Rebuild` to `.\start.bat`.
-
-**First-use costs.** The first conversations are slower while the engine learns which experts you use; keep
-`usage.bin`. The first start after installation, or after an update of the engine or of the NVIDIA driver, compiles
-the GPU kernels. That start takes some seconds longer, and its first long prompt too (once seen: 20 s instead of 14 until
-ready, and 19 s instead of 4 for a 4K prompt; [details](docs/HOW-IT-WORKS.md#compiled-kernels-and-the-kernel-cache)).
 
 ## Using it
 
@@ -200,6 +176,7 @@ ready, and 19 s instead of 4 for a 4K prompt; [details](docs/HOW-IT-WORKS.md#com
 | Chat in the terminal | `.\start.bat -Console`, or `dist\nc.exe run` |
 | One answer | `dist\nc.exe run --prompt "..."` |
 | OpenAI-style server | `dist\nc.exe serve --quit-on-stdin` (`POST /v1/chat/completions` on port 8080) |
+| Another chat program, or a coding agent | [settings for Open WebUI and OpenCode](docs/CLIENTS.md), from their documentation; not tried with the programs yet |
 | From another computer at home | with a key: [how, and what it does not protect](docs/USAGE.md#use-the-engine-from-another-computer) |
 | Python | the package in `python\` ([README](python/README.md)) |
 | From another MCP client | `dist\nc.exe mcp`, with the server running |
@@ -213,16 +190,18 @@ Outside `start.bat`, give the model folder with `--ckpt DIR`. The options that m
 | `--mtp-spec on` | the experimental speculative head (off by default) |
 | `--ctx N` | context window, up to 1,048,576 |
 
-Chats are stored on your disk in clear text, next to `nc.exe`. Tools and MCP servers are off until you turn them on in
-the page or with `--mcp on`. Before you do, read [what protects you and what does
-not](docs/SECURITY-MODEL.md#in-short): an allowed web site or an MCP server with network access can receive what the
-model reads. Programs in the sandbox have no network, but they **can read much of the Windows registry**, your user
+**Your data.** Chats are stored in clear text next to `nc.exe`. A long chat, also one of another program, is
+[written to a file](docs/API.md#a-conversation-put-aside) for up to 15 minutes when an unrelated request needs the engine
+(`--put-aside off` stops that).
+
+**Tools and MCP servers** are off until you turn them on in the settings of the page or with `--mcp on`. Before you do, read [what
+protects you and what does not](docs/SECURITY-MODEL.md#in-short): an allowed web site or an MCP server with network access can
+receive what the model reads. Programs in the sandbox have no network, but they **can read much of the Windows registry**, your user
 variables included: keep no key in a variable set with `setx`.
 
-**Agent mode** was tried on ten small tasks in sample folders and passed all ten, one attempt each. That does not say how
-often it succeeds on a real project; more than 27 steps were never tried. Do not use it for changes that nobody reads, as
-a proof that something is safe or right, to judge a program you do not trust, or on a folder with secrets in unusual
-places ([more](docs/USAGE.md#what-the-agent-mode-must-not-be-used-for)).
+**Agent mode** passed ten small tasks in sample folders, one attempt each. That does not say how often it succeeds on a real
+project. Do not use it for changes that nobody reads, as a proof that something is safe or right, to judge a program you do not
+trust, or on a folder with secrets in unusual places ([more](docs/USAGE.md#what-the-agent-mode-must-not-be-used-for)).
 
 ## Architecture
 
@@ -231,57 +210,39 @@ places ([more](docs/USAGE.md#what-the-agent-mode-must-not-be-used-for)).
   <img alt="How the 63 GB model is spread over VRAM, pinned RAM and the SSD, and the path of one token through a mixture-of-experts block" src="docs/img/architecture-light.svg" width="100%">
 </picture>
 
-Per token the model reads all of its dense weights (6.1 GB in VRAM once packed, draft head included) but only 280 of
-its 14,336 routed experts (28 layers x 10 of 512, 3.34 MB each). The dense weights stay in VRAM; the experts are
-spread over a VRAM **slab** (run on the GPU), a pinned RAM **arena** (stored as compact records without their all-zero
-hidden units and run by the AVX-512 kernel) and the NVMe SSD, read on a **miss** in about 1 ms.
+Per token the model reads all of its dense weights (6.1 GB, always in VRAM) but only 280 of its 14,336 routed experts (3.34 MB
+each). The experts are spread over the card, the RAM and the NVMe SSD, which is read on a **miss** in about 1 ms. With 1.5.0 and
+20 GiB of RAM for the experts, 99.37 % of the lookups need no such read (1.77 misses per token).
 
-At the maximum configuration the two memory tiers hold about two thirds of the experts, yet few lookups wait for the SSD:
-99.15 % of the lookups need no on-demand read (2.38 misses per token), with 2,907 experts in VRAM and 6,704 in RAM.
-
-While the CPU evaluates its experts, the GPU runs the layer's mixer and shared expert, and the GPU work that needs the
-CPU's results is already queued behind a gate the CPU side opens with one store. Every routed expert is computed in
-one canonical arithmetic, bit for bit the same on GPU and CPU, so **the output does not depend on where an expert
-was**. The output head screens its 262,144 rows with a proven error bound and computes exactly only those the sampler
-can keep. A 1-bit copy of the head proposes the token first, so that the engine can go on; the exact head checks four
-tokens at a time before they are shown. Every token goes through the whole model: there is no draft model, and the
-speculative head, when it is on, only guesses which token to compute next to the current one. Prompts of 150 tokens or
-more go through a layer-major pass inside the engine. The engine thread runs on the last usable core, away from
-logical CPU 0. Details: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
+The processor computes the experts that are in RAM while the card works on the rest of the layer. Every expert is computed bit for
+bit the same on both, so **the output does not depend on where an expert was**. Which ones stay on the card is learned from your
+own conversations. How it all works: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
 
 ## Correctness
 
-**Native expert weights, lossless BF16 packing, FP8 KV cache.** The MXFP4 experts are used as stored and the BF16
-weights are packed reversibly (verified after upload); layers with an FP8 block scale are rounded to it at load, as
-the vendor's reference does. The changes of 1.1.0 to 1.3.0 leave the generated tokens as they were, so the figures
-below, measured with 1.0.1, still hold. Not bit-exact with respect to fp32 everywhere:
-
-- the default FP8 attention cache agrees with fp32 caches on 98.53 % of top-1 predictions (11 texts, 5,300
-  positions; perplexity 4.558 against 4.555);
-- a prompt of 150 tokens or more is ingested by a pass that rounds differently from token-by-token feeding, so with
-  the default FP8 cache the generated text can differ from the token path's, both being equally close to fp32;
-- activations are computed in fp32 where the vendor's implementation rounds to BF16, and accumulation orders differ;
-- **no numerical comparison with the vendor's implementation was made.**
-
-`nc check` compares every intermediate array with the project's own NumPy reference (final logits within 2.4e-6 of
-the largest logit); final logits agree on top-1 at all 85 positions compared with fp32 caches and 53 with FP8, a
-limited set, and differ by at most 1.2e-4 with fp32 caches except after one near-tie. Details:
-[docs/CORRECTNESS.md](docs/CORRECTNESS.md).
+**Mistral's 4-bit experts are used as stored, not reduced further.** The BF16 weights are packed without loss (verified after
+upload). Not everything is exact: layers with an FP8 block scale are rounded to it at load, as Mistral's reference does; the
+default attention cache is FP8 and agrees with fp32 caches on 98.53 % of the most likely tokens (5,300 positions); and a long
+prompt goes through a pass that rounds differently from token-by-token reading. `nc check` compares every intermediate array with
+the project's own NumPy reference. **No numerical comparison with the vendor's implementation was made.** Details, limits and
+figures: [docs/CORRECTNESS.md](docs/CORRECTNESS.md).
 
 ## Limitations
 
 - One model (its consolidated safetensors release), text and images as input, one request at a time.
 - Windows and NVIDIA only; x86-64-v3 CPUs without AVX-512 use the AVX2 fallback kernel (bit-identical output; never
   run on such a CPU). Measured on one machine; a research code base.
-- 32 GB of RAM is the binding constraint: time per token is uneven, a new topic starts slower, the first tokens after a
-  long prompt are slower (the pass borrows the expert slab's VRAM), and a very long prompt leaves little RAM free.
-- **Measured and not measured.** Speed was measured on one machine. Not measured with 1.3.0: 6 GiB, a fresh
-  installation, the 128K and 256K prompts, long prompts at default settings. How well the model uses tools, works in the agent mode on real projects,
-  reads large tables or answers about images was not measured.
-- **Much of 1.2.0 and 1.3.0 was tested only lightly**: once, on one PC. No published MCP server and no third-party chat
+- 32 GB of RAM is the binding constraint: time per token is uneven, and a new topic or the first tokens after a long prompt are
+  slower.
+- **Not measured since 1.4.0:** 17 GiB, the small start, the AVX2 kernel, a million tokens; not since 1.3.0 or earlier: 21.5, 12 and 6
+  GiB. Never measured: the time to a finished coding answer, how well the model uses tools, works in the agent mode on
+  real projects, reads large tables or answers about images, and whether its own programs make its answers
+  better.
+- **Much of 1.2.0 to 1.6.0 was tested only lightly**: once, on one PC. No published MCP server and no third-party chat
   client was tried, the lock for other computers was never tried between two real ones, and nobody outside the project
-  reviewed the security ([the list](docs/CORRECTNESS.md#what-130-tested-only-lightly)).
+  reviewed the security ([the list](docs/CORRECTNESS.md#what-160-tested-only-lightly)).
 - **`--allow-remote` is a first lock over plain HTTP.** It does not make the engine fit for the public internet.
+- With the speculative head on, about 18 MB of VRAM stay in use after a long chat turn. Answers are not affected.
 - PDF files cannot be read. `tool_choice: "required"` and JSON-schema output are not supported.
 
 **What would widen support** (ideas, not promises): Linux support; constrained decoding for structured output; tests
@@ -292,11 +253,12 @@ with common MCP servers and clients.
 | Document | Contents |
 |---|---|
 | [docs/INSTALL.md](docs/INSTALL.md) | step-by-step installation, daily use, updating, uninstalling |
-| [docs/USAGE.md](docs/USAGE.md) | commands, every option, memory, long contexts, the speculative head, the chat page, tools, MCP servers, jobs, the agent mode, privacy |
+| [docs/USAGE.md](docs/USAGE.md) | the chat page, tools, jobs, the agent mode, privacy; commands and every option |
 | [docs/API.md](docs/API.md) | the routes of the server and the fields of a request |
+| [docs/CLIENTS.md](docs/CLIENTS.md) | settings for Open WebUI and OpenCode, and what any other program needs |
 | [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md) | what is protected, what is not, what is stored on your disk |
-| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | every measurement with its conditions, what makes numbers vary, reproducing them |
-| [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) | tiers, misses, expert files, token path, output heads, placement rules, KV cache, ingestion, sandbox and network exit, code layout |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | every measurement with its conditions, and how to repeat it |
+| [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) | how a token is made, where experts are kept, how long prompts are read, the code layout |
 | [docs/EXPFILE.md](docs/EXPFILE.md) | the format of the two expert files and their tools |
 | [docs/CORRECTNESS.md](docs/CORRECTNESS.md) | what is exact and what is not, `nc check`, fidelity, tests, open points |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | FAQ, error messages, other hardware |
@@ -309,8 +271,10 @@ with common MCP servers and clients.
 Written by **Straull**, with the assistance of **Claude Fable 5.2** (Anthropic).
 
 Mistral 5 Nano, its weights, tokenizer and configuration are Mistral AI's, under the model's own licence. This
-repository contains no weights, no tokenizer file and no file derived from the weights; `assets\params.nano.json` is a
-stand-in rebuilt from the model's published values. Third-party material (llvm-mingw, numpy, NVIDIA NVRTC, Unicode
-data) is listed in [NOTICE](NOTICE); NVIDIA's terms apply to the two NVRTC DLLs copied into `dist\`.
+repository contains no weights and no tokenizer file; `assets\params.nano.json` is a stand-in rebuilt from the model's
+published values. Two files are made from recordings of the model at work, and hold neither weights nor text:
+`assets\experts-guess.bin` (regressions) and `assets\experts-topics.bin` (how often each expert was used in 143 texts).
+Third-party material (llvm-mingw, numpy, NVIDIA NVRTC, Unicode data) is listed in [NOTICE](NOTICE); NVIDIA's terms apply
+to the two NVRTC DLLs copied into `dist\`.
 
 ChonkStream's own code is released under the [MIT licence](LICENSE). Copyright (c) 2026 Straull.

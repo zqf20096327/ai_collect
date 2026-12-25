@@ -34,7 +34,7 @@
 | v1.0 | rank32 | `krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors` | 218 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0_rank32_svd.safetensors) |
 | v1.0 | rank16 | `krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors` | 109 MB | [⬇](https://github.com/AURORAL793/AURORAL-Nostalgia/releases/download/v1.0/krea2_auroraNostalgia-AURORAL-1.0_rank16_svd.safetensors) |
 
-**档位怎么选**：rank128 大图 / 特写；rank64 日常推荐（肉眼几乎无差）；rank32 低显存 / 批量；rank16 草稿。四档浓度一致，`strength_model` 都填 1.0。完整 SHA-256 与校验方法见 [docs/checksums.md](docs/checksums.md)。
+**档位怎么选**：**推荐下载 rank128（完整权重，画质最好）**；rank64 体积减半（肉眼几乎无差）；rank32 低显存 / 批量；rank16 草稿。四档浓度一致，`strength_model` 都填 1.0。完整 SHA-256 与校验方法见 [docs/checksums.md](docs/checksums.md)。
 
 > GitHub 不允许 Release 附件名带中文和括号（会被替换成 `.`），所以 Release 用 ASCII 文件名；内容与 Civitai 原文件**完全一致**（SHA-256 已逐个核对）。想用回原名 `krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors`，下载后重命名即可。
 
@@ -130,8 +130,8 @@ soft even frontal fill light on the face, both eyes clearly lit and visible, no 
 
 | 档位 | 体积 | 说明 |
 | --- | --- | --- |
-| rank128 | 872 MB | 完整权重，本仓库提供；大图 / 特写优先 |
-| rank64 | 436 MB | 日常推荐，体积减半，肉眼几乎无差 |
+| rank128 | 872 MB | **推荐**，完整权重，本仓库提供；画质最好（大图 / 特写优先） |
+| rank64 | 436 MB | 体积减半，肉眼几乎无差 |
 | rank32 | 218 MB | 低显存 / 批量出图，细节略钝 |
 | rank16 | 109 MB | 最小档，风格骨架，草稿用 |
 

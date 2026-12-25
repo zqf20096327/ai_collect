@@ -251,7 +251,8 @@ EXL3 supports 1.5, 2.5, and 3.5 bits per weight with `mul1` and 2.5, 3.0, and 3.
 - **Keep VLM calibration rows intact.** Pre-tokenized rows (`input_ids`) take the
   base text path instead of a chat template, columnar mappings are unpacked, and
   conversations reject `CalibrationConfig.concat_size`. See
-  [VLM calibration input normalization](https://github.com/ModelCloud/GPTQModel/blob/main/docs/vlm-calibration-input-normalization.md).
+  [VLM calibration input normalization](https://github.com/ModelCloud/GPTQModel/blob/main/docs/vlm-calibration-input-normalization.md)
+  and [multimodal calibration replay](docs/multimodal-calibration.md).
 
 ### Inference and deployment 🚢
 
@@ -325,6 +326,7 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 | Byte Latent Transformer | `blt` |
 | CamemBERT | `camembert` |
 | ChatGLM | `chatglm` |
+| Clover MoE | `clover_moe` |
 | Code World Model | `cwm` |
 | CodeGen | `codegen` |
 | Cohere 1 / 2 / 2 MoE / Compass (North Mini / Micro Vision) | `cohere`, `cohere2`, `cohere2_moe`, `cohere_compass`, `cohere_compass_text` |
@@ -340,11 +342,13 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 | Doge | `doge` |
 | Dory | `dory` |
 | Dots1 / Dots3 Note | `dots1`, `dots3_note`, `dots3_note_text` |
+| Dots OCR | `dots_ocr` |
 | Dream | `dream` |
 | ELECTRA | `electra` |
 | Emu3 token decoder | `Emu3`, `emu3_text_model` |
 | Ergo | `ergo` |
-| ERNIE decoder / 4.5 / 5.5 / MoE / VL MoE | `ernie4_5`, `ernie4_5_moe`, `ernie4_5_moe_vl`, `ernie4_5_vl_moe`, `ernie5_5_moe`, `ernie` |
+| SDAR 1.7B Chat | `sdar` |
+| ERNIE decoder / 4.5 / [5.5 Flash](docs/supported-models.md#ernie-55-flash) / MoE / VL MoE | `ernie4_5`, `ernie4_5_moe`, `ernie4_5_moe_vl`, `ernie4_5_vl_moe`, `ernie5_5_moe`, `ernie` |
 | EXAONE 3 / 4 / 4.5 / MoE | `exaone`, `exaone4`, `exaone4_5`, `exaone4_5_text`, `exaone_moe` |
 | Falcon / Falcon H1 / Falcon Mamba | `falcon`, `falcon_h1`, `falcon_mamba` |
 | FastVLM / LLaVA-Qwen2 | `llava_qwen2` |
@@ -373,7 +377,7 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 | Inkling 2 Mini | `inkling2_loop`, `inkling2_loop_text` |
 | Inkling 2 Small | `inkling2`, `inkling2_text` |
 | Instella | `instella` |
-| Intern S1 / S2 Preview | `interns1`, `intern_s2_preview` |
+| Intern S1 / S2 Preview / S2 Mobius | `interns1`, `intern_s2_preview`, `interns2_mobius` |
 | InternLM 1 / 2 / 2.5 / 3 | `internlm`, `internlm2`, `internlm3` |
 | InternVL 3 / InternVL Chat | `internvl`, `internvl_chat` |
 | IQuest-Coder / Loop | `iquestcoder`, `iquestloopcoder` |
@@ -383,6 +387,7 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 | JEV decision models | `jev` |
 | K2-Horizon (Dense / MoVA) | `k2_horizon` |
 | Kimi K2 / K2.5 | `kimi_k2`, `kimi_k25` |
+| Kimi-VL A3B-Instruct | `kimi_vl` |
 | Kimi K3 / Linear | `kimi_k3`, `kimi_linear` |
 | Klear | `klear` |
 | Kolibri 1 / 1.1 | `kolibri1_1`, `kolibri1` |
@@ -430,6 +435,7 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 | OPT | `opt` |
 | Ouro | `ouro` |
 | Ovis 1.6 / 2 / 2.5 / 2.6 MoE / 2.6 Next | `ovis`, `ovis2`, `ovis2_5`, `ovis2_6_moe`, `ovis2_6_next` |
+| PaddleOCR-VL | `paddleocr_vl` |
 | PanGu-α | `gpt_pangu` |
 | PLaMo 3 | `plamo3` |
 | Param-2 MoE | `param2moe` |
@@ -459,6 +465,9 @@ GPT-QModel covers 198 of the 200 model types in the Transformers 5.25.1 causal-L
 | StableLM | `stablelm`, `stablelm_epoch` |
 | StarCoder2 | `starcoder2` |
 | Step-3.5-Flash | `step3p5` |
+| [Step-3.7-Flash](docs/step3p7.md) | `step3p7` |
+| Step-5 Preview / VL | `step5`, `step5_vl` |
+| Step3-VL-10B | `step_robotics` |
 | TeleChat2 | `telechat` |
 | TrOCR | `trocr` |
 | Unlimited-OCR | `unlimited_ocr`, `unlimited-ocr` |

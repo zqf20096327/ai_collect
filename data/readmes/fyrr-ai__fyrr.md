@@ -5,6 +5,7 @@ and each person who asks through an [HTTP reader](docs/http-users.md) sees only
 [what they may read](docs/security.md#who-may-read-what).
 
 [Try the sample](docs/quickstart.md) · [Search your notes](#quick-start) ·
+[Chat in Open WebUI](docs/team-chat.md) ·
 [Connect an agent](docs/connect.md) · [Tested sources](#which-sources-have-been-tested) ·
 [Documentation](#documentation) · [Website](https://fyrr.dev)
 
@@ -119,14 +120,14 @@ when the writer is offline.
 [Choose a deployment](docs/deployment.md#topology) · [Set up coding agents](docs/software-factory.md) ·
 [Run a reader on AWS Lambda](docs/lambda.md) (experimental)
 
-## How fast and accurate was search?
+## How fast was search?
 
 In [our own EnterpriseRAG-Bench run](site/data/compare-results.json) on
 17 November 2026, fyrr 0.1.0 made 19,999 of 20,000 submitted documents searchable
 and rejected one. We used local storage and one client.
 Median latency was 15 ms for a repeated search and 263 ms for a
-first search including the wait for the embedding service. We measured
-94.8% recall@10 over 235 questions. See the [protocol and comparison](https://fyrr.dev/compare).
+first search including the wait for the embedding service. See the
+[protocol and comparison](https://fyrr.dev/compare).
 
 ## When fyrr is not a fit
 
@@ -137,7 +138,7 @@ first search including the wait for the embedding service. We measured
 - **Your documents are scans.** The [PDF and Office readers](docs/connectors/README.md#pdf-and-office-files)
   extract text but do no OCR.
 - **Your text cannot go to an external service.** Check which services
-  [receive text](docs/security.md#trust-boundaries) or use the [local model](docs/local-cache.md#the-embedding-model).
+  [receive text](docs/network.md#outbound-connections) or [run offline](docs/network.md#run-offline).
 - **You need native binaries outside Linux.** See the [supported platforms](docs/deployment.md#downloadable-binaries)
   or use [Docker Desktop](docs/local-cache.md).
 - **You need built-in TLS.** Put a [TLS proxy](docs/http-users.md#3-start-the-writer-and-the-reader)
@@ -151,7 +152,7 @@ first search including the wait for the embedding service. We measured
 | --- | --- |
 | Get started | [Quickstart](docs/quickstart.md) · [Connect an agent](docs/connect.md) · [Local cache with Docker Compose](docs/local-cache.md) · [How fyrr works](docs/architecture.md) |
 | Guides | [Test against local storage](docs/guides/testing.md) · [Vector search](docs/guides/vector-search.md) · [Full-text search](docs/guides/full-text-search.md) · [Hybrid search with fusion](docs/guides/hybrid-search.md) · [Permissions on written documents](docs/guides/permissions.md) · [Bulk loading](docs/guides/bulk-loading.md) |
-| Run it | [Deployment](docs/deployment.md) · [A team server with Docker Compose](docs/team-server.md) · [HTTP login and users](docs/http-users.md) · [Security model](docs/security.md) · [Operations](docs/operations.md) · [Retired and blocked sources](docs/blocked-sources.md) · [Backup and restore](docs/backup.md) · [Compatibility and upgrades](docs/upgrades.md) · [Query the data with DuckDB](docs/duckdb.md) · [Storage request costs](docs/storage-costs.md) · [AWS Lambda (experimental)](docs/lambda.md) · [Software factories](docs/software-factory.md) |
+| Run it | [Deployment](docs/deployment.md) · [Will a company of 150 people fit?](docs/sizing.md) · [A team server with Docker Compose](docs/team-server.md) · [Company sign-in with Keycloak](docs/team-login.md) · [Team chat with Open WebUI](docs/team-chat.md) · [HTTP login and users](docs/http-users.md) · [Security model](docs/security.md) · [Where data goes](docs/network.md) · [Operations](docs/operations.md) · [Retired and blocked sources](docs/blocked-sources.md) · [Backup and restore](docs/backup.md) · [Compatibility and upgrades](docs/upgrades.md) · [Query the data with DuckDB](docs/duckdb.md) · [Storage request costs](docs/storage-costs.md) · [AWS Lambda (experimental)](docs/lambda.md) · [Software factories](docs/software-factory.md) |
 | Reference | [CLI](docs/cli.md) · [Configuration](docs/configuration.md) · [Identity and access](docs/identity.md) · [Reader and writer](docs/reader-writer.md) · [Namespace settings](docs/tuning.md) · [Search performance and memory](docs/performance.md) · [MCP tools](docs/mcp-tools.md) · [HTTP JSON API](docs/http-api.md) · [Search over HTTP](docs/http-search.md) · [Write documents over HTTP](docs/http-write.md) · [API reference](docs/api-reference.md) · [Guarantees](docs/guarantees.md) · [Limits](docs/limits.md) |
 | Connectors | [All connectors](docs/connectors/README.md) · [Who can read synced documents](docs/connectors/access.md) · [Writing a provider](docs/connectors/authoring.md) |
 | Measurements | [Queries over 10M rows on S3](docs/investigations/query-10m-s3.md) · [Queries over 3M rows](docs/investigations/million-row-query.md) · [Retrieval evaluation](docs/investigations/retrieval-evaluation.md) · [Query and fetch costs](docs/investigations/reader-query-and-fetch.md) · [Reader memory budget](docs/investigations/reader-memory-budget.md) · [Write latency](docs/investigations/write-latency.md) · [Batches inside the writer](docs/investigations/writer-handoff.md) · [Directory pulls and writes](docs/investigations/directory-pull-ordering.md) · [Contract load](docs/investigations/contract-load.md) · [Process and namespace settings](docs/investigations/config-per-namespace.md) |

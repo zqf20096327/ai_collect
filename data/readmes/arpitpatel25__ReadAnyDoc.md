@@ -251,14 +251,32 @@ Open WebUI can use ReadAnyDoc as its document parser through a one-file adapter:
 Docling server for Markdown can use [examples/docling_serve.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/docling_serve.py)
 ([setup](https://readanydoc.com/docs/guides/integrations/#papra-and-deeptutor-apps-that-call-docling)). RAGFlow
 ([setup](https://readanydoc.com/docs/guides/integrations/#ragflow)), OpenRAG
-([setup](https://readanydoc.com/docs/guides/integrations/#openrag)), RuoYi-Vue-Pro
+([setup](https://readanydoc.com/docs/guides/integrations/#openrag)), RuoYi-Vue-Pro and yudao-cloud
 ([setup](https://readanydoc.com/docs/guides/integrations/#ruoyi-vue-pro)), Tencent's trpc-agent-go
-([setup](https://readanydoc.com/docs/guides/integrations/#trpc-agent-go)) and Haystack's `DoclingServeConverter`
+([setup](https://readanydoc.com/docs/guides/integrations/#trpc-agent-go)), OGX
+([setup](https://readanydoc.com/docs/guides/integrations/#ogx)), opendataloader-pdf
+([setup](https://readanydoc.com/docs/guides/integrations/#opendataloader-pdf)), paperless-gpt, gowall and Synaplan
+([setup](https://readanydoc.com/docs/guides/integrations/#paperless-gpt-gowall-and-synaplan)), haiku.rag and JamAIBase
+([setup](https://readanydoc.com/docs/guides/integrations/#haikurag-and-jamaibase)), the Nextcloud MCP server
+([setup](https://readanydoc.com/docs/guides/integrations/#nextcloud-mcp-server)) and Haystack's `DoclingServeConverter`
 ([setup](https://readanydoc.com/docs/guides/integrations/#haystack)) can use the same file. FastGPT can use
 [examples/fastgpt.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/fastgpt.py) for its enhanced PDF parsing
-([setup](https://readanydoc.com/docs/guides/integrations/#fastgpt)). WeKnora and Dify's MinerU plugin
+([setup](https://readanydoc.com/docs/guides/integrations/#fastgpt)), and AgenticOS can use
+[examples/agenticos.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/agenticos.py)
+([setup](https://readanydoc.com/docs/guides/integrations/#agenticos)). WeKnora and Dify's MinerU plugin
 can use [examples/mineru_api.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/mineru_api.py)
-([setup](https://readanydoc.com/docs/guides/integrations/#weknora-and-dify-apps-that-call-mineru)).
+([setup](https://readanydoc.com/docs/guides/integrations/#weknora-and-dify-apps-that-call-mineru)), and so can
+OpenViking ([setup](https://readanydoc.com/docs/guides/integrations/#openviking)),
+LLM Wiki ([setup](https://readanydoc.com/docs/guides/integrations/#llm-wiki)),
+SAG ([setup](https://readanydoc.com/docs/guides/integrations/#sag)),
+Knowhere ([setup](https://readanydoc.com/docs/guides/integrations/#knowhere)),
+Banana Slides ([setup](https://readanydoc.com/docs/guides/integrations/#banana-slides)),
+LandPPT ([setup](https://readanydoc.com/docs/guides/integrations/#landppt)),
+MemoryBear and Bisheng ([setup](https://readanydoc.com/docs/guides/integrations/#memorybear-and-bisheng)),
+Cherry Studio and OpenMAIC ([setup](https://readanydoc.com/docs/guides/integrations/#cherry-studio-and-openmaic)),
+llm-for-zotero and DEEIX-Chat ([setup](https://readanydoc.com/docs/guides/integrations/#llm-for-zotero-and-deeix-chat)),
+LaTeXSnipper ([setup](https://readanydoc.com/docs/guides/integrations/#latexsnipper)), and
+Zotero AI Butler and DocuTranslate ([setup](https://readanydoc.com/docs/guides/integrations/#zotero-ai-butler-and-docutranslate)).
 
 ### Inside Claude, Cursor and other assistants (MCP)
 

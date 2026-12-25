@@ -13,7 +13,7 @@ npx prodlint
 ```
 
 ```
-  prodlint v0.10.8
+  prodlint v0.11.0
   Scanned 6 files · 3 critical · 2 warnings · 1 info
 
 app/api/users/route.ts
@@ -100,7 +100,7 @@ Node.js 18 or later.
 
 ```jsonc
 {
-  "version": "0.10.8",
+  "version": "0.11.0",
   "scannedPath": ".",                      // the path argument
   "filesScanned": 6,
   "scanDurationMs": 39,
@@ -137,12 +137,12 @@ Each rule has a page with an example and a fix at `https://prodlint.com/rules/<r
 | Rule | What it checks |
 |------|----------------|
 | `secrets` | Hardcoded API keys, tokens, private keys and database URLs with credentials |
-| `auth-checks` | API routes with no authentication check (middleware-aware) |
+| `auth-checks` | API routes with no authentication check (middleware-aware), in Next.js and in Express, Hono, Fastify and Koa apps |
 | `env-exposure` | Server env vars read in client components; `.env` not in `.gitignore` |
 | `input-validation` | Request body used without validation in an API route |
 | `cors-config` | `Access-Control-Allow-Origin: *`, `cors()` with no config, `origin: true`; critical when the wildcard comes with credentials |
 | `unsafe-html` | `dangerouslySetInnerHTML`, direct `innerHTML` assignment |
-| `sql-injection` | SQL built with template literals or string concatenation (ORM-aware) |
+| `sql-injection` | SQL built with template literals or string concatenation (ORM-aware; knows Prisma's `$queryRaw` tag from a string built for `$queryRawUnsafe()`) |
 | `open-redirect` | User input passed directly to `redirect()` |
 | `rate-limiting` | API routes with no rate limiter |
 | `phantom-dependency` | Dependencies with commonly hallucinated or suspicious package names (slopsquatting) |
@@ -152,14 +152,14 @@ Each rule has a page with an example and a fix at `https://prodlint.com/rules/<r
 | `next-server-action-validation` | Server actions using `formData` without Zod/schema validation |
 | `env-fallback-secret` | Secret env vars with hardcoded fallback values |
 | `verbose-error-response` | Error stack traces and messages sent back in API responses |
-| `missing-webhook-verification` | Webhook routes without signature verification |
+| `missing-webhook-verification` | Webhook routes that don't verify a signature, in Next.js or a server app |
 | `server-action-auth` | Server actions that write data, send something out or call an AI model, with no auth check |
 | `eval-injection` | `eval()`, `new Function()`, and strings passed to `setTimeout` or `setInterval` |
-| `next-public-sensitive` | `NEXT_PUBLIC_` prefix on secret env vars |
+| `next-public-sensitive` | Secrets and paid API keys in env vars a build puts in the browser: `NEXT_PUBLIC_`, `VITE_`, `EXPO_PUBLIC_`, `REACT_APP_` and others |
 | `ssrf-risk` | User-controlled URLs passed to fetch in server code |
 | `path-traversal` | File system operations with unsanitized user input |
 | `unsafe-file-upload` | File uploads without type or size validation |
-| `supabase-missing-rls` | `CREATE TABLE` in migrations without enabling RLS |
+| `supabase-missing-rls` | `CREATE TABLE` in a Supabase project's migrations without enabling RLS |
 | `deprecated-oauth-flow` | OAuth Implicit Grant (`response_type=token`) |
 | `jwt-no-expiry` | JWT tokens signed without an expiration |
 | `client-side-auth-only` | Password comparisons, or auth tokens kept in `localStorage`, in client components |
@@ -208,12 +208,14 @@ Each rule has a page with an example and a fix at `https://prodlint.com/rules/<r
 
 prodlint avoids common false positives:
 
-- **AST parsing** — Babel-based analysis for 15 rules (imports, catch blocks, redirects, redirects in try/catch, SSRF, path traversal, JWT, HTML injection, hydration, transactions, env leaks, loops, SQL, route handlers, server actions) with regex fallback
-- **Monorepo support** — npm/yarn/pnpm workspace dependencies resolved automatically
+- **AST parsing** — Babel-based analysis for 18 rules (imports, catch blocks, redirects, redirects in try/catch, SSRF, path traversal, JWT, HTML injection, hydration, transactions, env leaks, loops, SQL, route handlers, server actions, method calls, eval, client env vars) with regex fallback
+- **Reads what a value is** — a constant, a number, a placeholder or an escaped value in SQL or HTML isn't an injection; a table name from a variable is a warning, a value is critical
+- **Monorepo support** — npm/yarn/pnpm workspace dependencies resolved automatically. A file is judged by the frameworks of its own package, so an ORM in an example app or a test fixture with its own `package.json` says nothing about the code next to it
 - **Framework awareness** — Prisma, Drizzle, Supabase, Knex, and Sequelize whitelists prevent false SQL injection flags
+- **Server frameworks** — routes of Express, Hono, Fastify and Koa apps are read with the checks in front of them, `app.use()` included. Middleware, helpers and controllers in other files of the project are read for what they do, and a router is judged by where it's mounted
 - **Middleware detection** — Clerk, NextAuth, Supabase middleware (`middleware.ts`, or `proxy.ts` on Next.js 16) detected, matcher included — auth findings it covers drop to info
 - **Block comment awareness** — patterns inside `/* */` are ignored
-- **Path alias support** — `@/`, `~/`, and tsconfig paths aren't flagged as hallucinated imports
+- **Path alias support** — `@/`, `~/`, aliases in a Vite, webpack or `babel.config.js` file, tsconfig `paths` and imports under a tsconfig `baseUrl` (`src/settings`) aren't flagged as hallucinated imports; each file goes by the `tsconfig.json` or `jsconfig.json` nearest above it
 - **Route exemptions** — auth, webhook, health, and cron routes are skipped where a check wouldn't make sense
 - **Test and script awareness** — most rules skip test files, and a missing package in a test or script is a warning, not critical
 - **Fix suggestions** — every finding comes with a `fix` hint
@@ -259,7 +261,9 @@ jobs:
 Posts a score breakdown as a PR comment, and fails the build when the scan finds critical
 issues or the score is below `threshold`. Each release of the action runs its matching
 prodlint version, so pinning the action (`@v1`, a version tag, or a commit SHA) also pins
-the scanner.
+the scanner. The scanner runs from an empty folder, so the scanned repo's `.npmrc` and
+`node_modules` have no say in what runs. If npm needs a private registry on your runner, set
+it with `NPM_CONFIG_REGISTRY` or in the user-level `.npmrc`.
 
 | Input | Default | Description |
 |-------|---------|-------------|
@@ -280,7 +284,10 @@ Upload prodlint results to GitHub's Security tab. The job needs `security-events
 
 ```yaml
 - name: Run prodlint
-  run: npx prodlint --sarif > prodlint.sarif || true
+  run: |
+    REPO="$PWD"
+    cd "$(mktemp -d)"   # so npx doesn't read the pull request's .npmrc
+    npx -y prodlint "$REPO" --sarif > "$REPO/prodlint.sarif" || true
 
 - name: Upload SARIF
   uses: github/codeql-action/upload-sarif@v4
@@ -300,6 +307,18 @@ npx prodlint --baseline-save .prodlint-baseline.json
 # CI only fails on NEW findings
 npx prodlint --baseline .prodlint-baseline.json
 ```
+
+### Scanning Code You Don't Trust
+
+prodlint reads the project and never runs it. But `npx`, like any npm command, obeys the
+`.npmrc` and `node_modules` of the folder you run it in, and those can run code. For a repo you
+don't trust, run it from somewhere else and pass the path:
+
+```bash
+cd "$(mktemp -d)" && npx -y prodlint /path/to/repo
+```
+
+The same goes for the MCP server: don't start it with `npx` inside such a repo.
 
 ## MCP Server
 

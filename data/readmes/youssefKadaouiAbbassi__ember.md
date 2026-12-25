@@ -1,0 +1,124 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="ember logo" width="96">
+</p>
+
+<h1 align="center">ember</h1>
+
+<p align="center"><strong>Run AI models on your own GPU. Pick one, press Start, use it anywhere.</strong></p>
+
+<p align="center">
+  <a href="https://github.com/youssefKadaouiAbbassi/ember/releases"><img alt="Release" src="https://img.shields.io/github/v/release/youssefKadaouiAbbassi/ember?include_prereleases&style=flat-square"></a>
+  <a href="https://github.com/youssefKadaouiAbbassi/ember/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/youssefKadaouiAbbassi/ember/build.yml?style=flat-square"></a>
+  <a href="LICENSE"><img alt="Licence: MIT" src="https://img.shields.io/github/license/youssefKadaouiAbbassi/ember?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="#download">Download</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="https://github.com/youssefKadaouiAbbassi/ember/issues">Report a problem</a>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/running-dark.png">
+    <img src="docs/img/running-light.png" alt="ember running a model at 40 tokens per second, with GPU memory shown at the bottom" width="820">
+  </picture>
+</p>
+
+ember is a small desktop app that downloads language models from Hugging Face and runs them on your graphics card with
+[llama.cpp](https://github.com/ggml-org/llama.cpp). It gives you a local address that opencode, or any program that works
+with the OpenAI API, can use. When you press Stop, the GPU memory is free again.
+
+## Download
+
+| System | Download | Needs |
+| --- | --- | --- |
+| **Windows** | [ember-setup.exe](https://github.com/youssefKadaouiAbbassi/ember/releases/latest/download/ember-setup.exe) | Windows 11, 64-bit |
+| **macOS** | [ember-macos.dmg](https://github.com/youssefKadaouiAbbassi/ember/releases/latest/download/ember-macos.dmg) | Apple chip (M1 or newer), macOS 13.3 or newer |
+| **Linux** | [ember-linux.AppImage](https://github.com/youssefKadaouiAbbassi/ember/releases/latest/download/ember-linux.AppImage) | 64-bit Intel or AMD processor |
+
+Works with NVIDIA, AMD and Intel graphics and with Apple chips. The right engine for yours is downloaded on the first
+Start.
+
+> [!NOTE]
+> ember is a preview and is not signed yet, so your system asks before it opens the first time. On Windows press "More
+> info", then "Run anyway". On a Mac open System Settings, Privacy & Security, and press "Open Anyway".
+> [More about installing](docs/install.md)
+
+## Features
+
+- **Knows what fits.** ember reads your GPU memory, hides the versions of a model that are too big and marks the best one.
+- **Fast without setup.** It guesses text that is already in the chat, and uses a small helper model (a drafter) where
+  one exists. [Editing code ran up to 10 times faster](docs/performance.md) in our measurements.
+- **As much context as you have room for.** Auto picks the largest context that fits at that moment, from 16K to 128K.
+- **Memory you can see.** A bar shows what the model, its context and your other programs use, and warns when a model
+  spills into slow system RAM.
+- **Ready for opencode.** A started model shows up in opencode by itself, with an agent that asks before it runs commands
+  or edits files.
+- **Images too.** Models that can read images accept them.
+- **Off means off.** Nothing starts with your computer and no background service stays behind.
+- **Private.** Models run on your computer. ember itself only contacts GitHub and Hugging Face, for downloads and updates.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/versions-dark.png">
+    <img src="docs/img/versions-light.png" alt="Choosing which version of a model to download, with the best fit marked" width="400">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/options-dark.png">
+    <img src="docs/img/options-light.png" alt="Model options: images, drafter and context size" width="400">
+  </picture>
+</p>
+
+## Quick start
+
+1. Open ember and press **Add a model**. Paste a Hugging Face link, or add a `.gguf` file you already have.
+2. Choose a version. The one marked **Best fit** is a good start.
+3. Press **Start**.
+4. Pick the `ember` agent in opencode, or give the address to another program:
+
+```bash
+curl http://127.0.0.1:9931/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{"messages": [{"role": "user", "content": "Hello!"}]}'
+```
+
+There is also a simple chat page at `http://127.0.0.1:9931`.
+
+## Documentation
+
+- [Install, update, remove](docs/install.md): first opening, updates, where files are kept, settings
+- [Using ember with opencode](docs/opencode.md)
+- [Command line](docs/cli.md): every command, engines, images
+- [Performance](docs/performance.md): measurements, tuning, avoiding overflow, what has been tested
+
+## Build from source
+
+You need [Rust](https://rustup.rs).
+
+```bash
+git clone https://github.com/youssefKadaouiAbbassi/ember.git
+cd ember
+cargo build --release     # the program, in target/release/
+scripts/bundle.sh         # the package for your system, in dist/
+```
+
+Before a pull request:
+
+```bash
+cargo fmt --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo test
+cargo deny check
+```
+
+## Built with
+
+[llama.cpp](https://github.com/ggml-org/llama.cpp) runs the models and [Rune](https://github.com/anomalyco/rune) draws the
+window.
+
+## Licence
+
+[MIT](LICENSE)

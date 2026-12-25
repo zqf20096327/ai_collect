@@ -8,9 +8,11 @@
 *A model-loadable operating canon for production AI systems.*
 
 ![Status: public canon](https://img.shields.io/badge/status-public_canon-darkgreen)
+![OKF](https://img.shields.io/badge/OKF-v0.3_conformant-teal)
 ![Reports: 37](https://img.shields.io/badge/reports-37-blue)
 ![Volumes: 12](https://img.shields.io/badge/volumes-12-blueviolet)
 ![License: CC BY 4.0](https://img.shields.io/badge/license-CC_BY_4.0-darkgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25620055.svg)](https://doi.org/10.5281/zenodo.25620055)
 
 *Stunspot’s Guide to AI Systems* is a Markdown-native, model-loadable operating canon for production AI systems.
 
@@ -39,7 +41,7 @@ Browse the full library:
 
 ## Start Here
 
-- [Latest Release (`v1.1`)](https://github.com/Stunspot/stunspots-guide-to-ai-systems/releases/latest) — download the full repository ZIP (no Git required) or read release notes.
+- [Latest Release (`v1.2`)](https://github.com/Stunspot/stunspots-guide-to-ai-systems/releases/latest) — download the full repository ZIP (no Git required) or read release notes.
 - [Canon Map](./docs/canon-map.md)
 - [Agents, Skills, Augments, Tools, and Capabilities](./docs/agents-skills-augments-tools-and-capabilities.md)
 - [Worked Example — Same Task, Three Prompting Paradigms](./docs/worked-example-promptcraft.md)
@@ -64,7 +66,7 @@ Browse the full library:
 
 ## Knowledge Packs & 60-Second Quickstart
 
-The canonical source reports live in [`/docs/`](./docs/).
+The canonical source reports live in [`/docs/`](./docs/), which is also the repository's **Open Knowledge Format (OKF) v0.3** knowledge bundle root (`docs/index.md`, `docs/log.md`, 37 canonical reports tagged `Reference` / `Playbook`, plus 3 companion guides). Derived `by-part/`, `by-volume/`, and `omnibus/` packs stay outside `/docs/` so OKF agents never double-ingest them.
 
 For AI Projects, RAG systems, NotebookLM-style tools, and long-context workspaces, the Guide also includes bundled knowledge packs:
 
@@ -182,13 +184,22 @@ Read:
 ```text
 .
 ├── README.md
+├── AGENTS.md
+├── context7.json
+├── .zenodo.json
 ├── LICENSE.md
 ├── NOTICE.md
 ├── CONTRIBUTING.md
 ├── SUPPORT.md
 ├── SECURITY.md
+├── .github/
+│   └── workflows/
+│       ├── line-ending-policy.yml
+│       └── verify-canon.yml
+├── manifest.json
 ├── scripts/
-│   └── check-docs.ps1
+│   ├── check-docs.ps1
+│   └── verify_okf.py
 ├── CITATION.cff
 ├── knowledge-packs/
 │   ├── by-volume/
@@ -196,12 +207,15 @@ Read:
 │   └── omnibus/
 └── docs/
     ├── index.md
+    ├── log.md
     ├── canon-map.md
     ├── agents-skills-augments-tools-and-capabilities.md
     ├── worked-example-promptcraft.md
     ├── worked-example-refund-agent.md
     ├── knowledge-packs.md
     ├── how-to-use-this-canon.md
+    ├── llms.txt
+    ├── robots.txt
     ├── CITATION.cff
     ├── _config.yml
     ├── _layouts/
@@ -246,6 +260,6 @@ Please [open a correction or source-quality issue](https://github.com/Stunspot/s
 
 ## Citation, License, and Support
 
-- Cite the current repository state using [`CITATION.cff`](./CITATION.cff). For a reproducible citation, use a commit permalink, record the full commit SHA and access date, and use the `CITATION.cff` stored in that revision. Versioned archives may carry different metadata and license terms.
+- Cite the current repository state using [`CITATION.cff`](./CITATION.cff) or Zenodo Concept DOI [`10.5281/zenodo.25620055`](https://doi.org/10.5281/zenodo.25620055). For a reproducible citation, use a commit permalink, record the full commit SHA and access date, and use the `CITATION.cff` stored in that revision. Versioned archives may carry different metadata and license terms.
 - Current-main original material is licensed under [CC BY 4.0](./LICENSE.md); read the [copyright, attribution, and version notice](./NOTICE.md).
 - See [How to Use This Canon](./docs/how-to-use-this-canon.md), [Contributing](./CONTRIBUTING.md), [Support](./SUPPORT.md), and [Security](./SECURITY.md) for the relevant task path.

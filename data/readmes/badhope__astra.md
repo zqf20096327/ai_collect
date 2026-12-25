@@ -10,6 +10,10 @@
 <a href="./README.zh-CN.md">简体中文</a> · <strong>English</strong>
 </p>
 
+<p>
+  <a href="https://starbridge.badhope.top/p/badhope/astra"><img alt="StarBridge 星桥 · 本站帮点" src="https://starbridge.badhope.top/badge/1.svg" /></a>
+</p>
+
 </div>
 
 > **License** — Astra is open source under AGPL-3.0. You may use, self-host, modify and commercially operate it under the AGPL-3.0 terms (including source disclosure and preserving upstream attribution). For commercial support, private feature development or brand licensing, contact the maintainers.
@@ -61,6 +65,8 @@ Astra exposes an OpenAI-compatible `/v1` endpoint and a guided path from creatin
 
 The repository also keeps shared packages for plugin integration (`pluginkit/`), relay conversion (`relaykit/`) and token accounting (`tokenkit/`).
 
+Project completeness plans: [Gateway](./docs/astra/GATEWAY_COMPLETENESS_PLAN.md) · [Agent Harness](./docs/astra/AGENT_MATURITY_PLAN.md) · [Combined](./docs/astra/COMPLETENESS_PLAN.md) · [Versioning](./docs/astra/VERSIONING.md).
+
 ## Quick start
 
 Requirements:
@@ -109,7 +115,7 @@ curl --noproxy '*' http://127.0.0.99:3128/__health
 
 Customize allowed domains with `XJ_EGRESS_ALLOW=github.com,pypi.org` in the systemd service (or `systemctl edit astra-egress-proxy`). See [docs/astra/SANDBOX_NETWORK.md](./docs/astra/SANDBOX_NETWORK.md) for details.
 
-`xj-agent eval`-style benchmark runs use `cmd/xj-agent-eval`; sample tasks live in `docs/astra/evals/smoke.json`.
+`xj-agent eval`-style benchmark runs use `cmd/xj-agent-eval`; sample tasks and CI usage live in [docs/astra/evals/README.md](./docs/astra/evals/README.md) with `docs/astra/evals/smoke.json`.
 
 ### Standalone Agent worker
 
@@ -119,7 +125,7 @@ The API process runs an in-process Agent worker by default. For isolated scaling
 NODE_TYPE=slave XJ_AGENT_WORKER_NAME=worker-a ./new-api agent-worker
 ```
 
-The worker shares the database queue, registers itself in the worker table, and drains gracefully on SIGTERM. Set `XJ_AGENT_WORKER_DISABLED=1` on API instances when all execution should move to standalone workers. For multi-host workers, mount the same workspace/artifact volumes (`/var/lib/xj-agent-runs` and `/opt/xingji/agent_artifacts`) on every host.
+The worker shares the database queue, registers itself in the worker table, and drains gracefully on SIGTERM. Set `XJ_AGENT_WORKER_DISABLED=1` on API instances when all execution should move to standalone workers. For multi-host workers, mount the same workspace/artifact volumes (`/var/lib/xj-agent-runs` and `/opt/astra/agent_artifacts`) on every host.
 
 ## Live demo
 

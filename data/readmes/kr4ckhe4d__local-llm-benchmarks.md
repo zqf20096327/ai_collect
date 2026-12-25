@@ -24,8 +24,8 @@ router serves both engines: llama.cpp presets as llama-server child processes, R
 Speeds are decode, greedy, from the write-ups; presets and their measurements are in
 [`models-preset.ini`](models-preset.ini) and [radiance/](radiance/).
 
-**Radiance** (2.9.0, Docker image `stilldeadcode/radiance`; since 2026-12-24 the default Qwen4 and Glimmer run 2.13.0 with small fixes of ours and Mistral 5 Nano
-2.13.0 as released, and Cascade 3 runs a 2.11.0 build, each named by `router-image:` in its yaml)
+**Radiance** (Docker image `stilldeadcode/radiance`): 2.13.0 with small changes of ours for the default Qwen4 and Glimmer (since 2026-12-24) and for huihui's Qwen4, both Inklings and Gemma
+(since 2026-12-25), 2.13.0 as released for Mistral 5 Nano, a 2.11.0 build for Cascade 3, each named by `router-image:` in its yaml, and 2.9.0 for the Qwen4 IQ8R
 
 Radiance 2.10.1 (2026-12-16) was tried on 2026-12-18 and rolled back: it refuses the Qwen4 IQ6R containers (no
 kernel for their 6-bit experts on its new int8-activation MoE path, `moe_gemm_q_gated ... dtype=i8a8h`), serves the
@@ -33,7 +33,7 @@ IQ8R ones as garbage (needle recall 0/5, 149 tok/s), and drops `checkpoint-dir`.
 on it. `latest` on this PC is retagged to 2.9.0; 2.10.1 stays pulled. Results:
 [benchmarks/radiance-prefix/verify-20261218-r2101/](benchmarks/radiance-prefix/verify-20261218-r2101/README.md). Radiance
 2.13.0 (2026-12-23) serves the Qwen4 IQ6R file again, as close to BF16 as 2.9.0 does, and the default preset runs on it since 2026-12-24
-([radiance-qwen4.md](radiance-qwen4.md#quicker-starts-and-follow-ups-and-5-faster-writing-2026-12-24)). The IQ8R presets stay on 2.9.0.
+([radiance-qwen4.md](radiance-qwen4.md#quicker-starts-and-follow-ups-and-5-faster-writing-2026-12-24)). The regular Qwen4's IQ8R preset stays on 2.9.0.
 
 Every preset has a 256K window since 2026-12-19, one preset per model (the 128K, 512K and 1M presets' names are
 aliases of it); each recalled 5/5 facts from a ~246K-token prompt ([radiance-256k.md](radiance-256k.md)). Decode below
@@ -43,10 +43,10 @@ is at a short prompt.
 |---|---|---|---:|
 | `qwen4-35B-A3B-radiance-iq6r-256k` (default) | Qwen4 35B-A3B, IQ6R, MTP drafter (up to 15 drafts a step), E4M3 hyper-connection weights, vision; Radiance 2.13.0 with two small changes made here (since 2026-12-24, [radiance-qwen4.md](radiance-qwen4.md#quicker-starts-and-follow-ups-and-5-faster-writing-2026-12-24)). 404 tok/s on coding turns (385 before), a follow-up starts in 0.16 s (0.45 before). Coding with thinking on: 24/24 on the 8 hardest agent-eval tasks at 1.0 min a run | both | ~366 tok/s |
 | `qwen4-35B-A3B-radiance-iq8r-256k` | Qwen4 35B-A3B, IQ8R, DFlash2 drafter | both | ~309 tok/s |
-| `inkling-2-mini-radiance-u6e-256k` | Inkling 2 Mini: int8 attention, 6-bit experts, DFlash2 drafter, vision | both | ~231 tok/s |
-| `gemma4-12B-radiance-i8g-256k` | Gemma 4 12B, int8, drafter, vision and audio | both | ~196 tok/s |
-| `huihui-qwen4-35B-A3B-abliterated-radiance-iq8r-256k` | Huihui Qwen4 35B-A3B abliterated, IQ8R (converted here), DFlash2 drafter, vision | both | ~294 tok/s |
-| `huihui-inkling-2-mini-abliterated-radiance-u6e-256k` | Huihui Inkling 2 Mini abliterated, the stock preset's recipe (converted here), DFlash2, vision | both | ~239 tok/s |
+| `inkling-2-mini-radiance-u6e-256k` | Inkling 2 Mini: int8 attention, 6-bit experts, DFlash2 drafter, vision; Radiance 2.13.0 with coupled drafts, a change made here (since 2026-12-25, [radiance-inkling.md](radiance-inkling.md#faster-205-toks-on-coding-turns-up-from-161-2026-12-25)). 205 tok/s on coding turns (161 before), a follow-up starts in 0.26 s (0.50 before) | both | ~239 tok/s |
+| `gemma4-12B-radiance-i8g-256k` | Gemma 4 12B, int8, drafter, vision and audio; Radiance 2.13.0 with the same change (since 2026-12-25, [radiance-gemma4-12b.md](radiance-gemma4-12b.md#faster-194-toks-on-coding-turns-up-from-159-2026-12-25)). 194 tok/s on coding turns (159 before), a follow-up starts in 0.22 s (0.39 before), loads in 5 s | both | ~225 tok/s |
+| `huihui-qwen4-35B-A3B-abliterated-radiance-iq6r-256k` | Huihui Qwen4 35B-A3B abliterated: the default Qwen4's 6-bit file with the matrices the ablation changed put in at 8 bits, MTP drafter, vision; Radiance 2.13.0 with the same two changes (since 2026-12-25, [huihui-qwen4-inkling.md](huihui-qwen4-inkling.md#faster-402-toks-on-coding-turns-up-from-236-2026-12-24)). 402 tok/s on coding turns (236 before), a follow-up starts in 0.16 s (0.71 before) | both | ~369 tok/s |
+| `huihui-inkling-2-mini-abliterated-radiance-u6e-256k` | Huihui Inkling 2 Mini abliterated, the stock preset's recipe (converted here), DFlash2, vision; Radiance 2.13.0 with the same change (since 2026-12-25, [huihui-radiance.md](huihui-radiance.md#inkling-faster-203-toks-on-coding-turns-up-from-160-2026-12-25)). 203 tok/s on coding turns (160 before), a follow-up starts in 0.26 s (0.50 before) | both | ~244 tok/s |
 | `mistral5-nano-radiance-iq8r-256k` | Mistral 5 Nano (95B, 6.7B active, preview), 8-bit trunk + MXFP4 experts, MTP, vision; stock Radiance 2.13.0 with an uneven expert split and coupled drafting (since 2026-12-24, ~124 tok/s on a fork build before, [mistral5-nano-radiance.md](mistral5-nano-radiance.md)). 234 tok/s on coding turns. Coding at effort `high`: 24/24 on the 8 hardest agent-eval tasks at 1.0 min a run, level with Qwen4 on both; ask for `high`, the preset defaults to `low` | both | ~201 tok/s |
 | `muse-glimmer-1.5-uncensored-radiance-iq4r-256k` | Muse Glimmer 1.5 30B Uncensored (AtomicChat's abliterated release), IQ4R-V4 converted here (GPTQ, calibrated MLP) + lighter output layers, DFlash2 drafter, vision tower in RAM; Radiance 2.13.0 with its two-card split fixed here (since 2026-12-24; ~141 tok/s and less accurate before, [glimmer-uncensored-radiance.md](glimmer-uncensored-radiance.md)). 218 tok/s on coding turns. Coding at effort `xhigh`: 24/24 on the 8 hardest agent-eval tasks at 2.6 min a run; the preset defaults to `low` | both | ~184 tok/s |
 | `nemotron-cascade-3-30B-A3B-radiance-iq6r-256k` | Nemotron Cascade 3 30B-A3B, IQ6R converted here (GPTQ, calibrated 6-bit experts), text only; a 2.11.0 image with the nemotronh plugin ported on the fork, since no release serves it (since 2026-12-20, [cascade3-radiance.md](cascade3-radiance.md)); the llama.cpp Q8_0 and Radiance IQ4R-V4 presets were removed for it, their names are aliases. Coding with thinking on: 20/24 on the 8 hardest agent-eval tasks against Qwen4's 24/24, five times slower | both | ~165 tok/s |
@@ -63,7 +63,7 @@ llama.cpp Cascade 3 preset (`nemotron-cascade-3-30B-A3B-q8-256k`) on 2026-12-20,
 (`muse-glimmer-1.5-30B-int4-256k`, deleted with its files; the uncensored Glimmer stays on Radiance).
 Qwen3.8-27B is off the router since 2026-12-19: the stock IQ8R was deleted, and the two huihui
 abliterated builds (Radiance IQ8R and llama.cpp UD-Q6_K_XL) moved to barracuda (`llm-models/huihui/`). Write-ups:
-[radiance-256k.md](radiance-256k.md), [glimmer-cascade-3.md](glimmer-cascade-3.md), [glimmer-uncensored-radiance.md](glimmer-uncensored-radiance.md), [video-input.md](video-input.md), [radiance-qwen4.md](radiance-qwen4.md), [radiance-qwen4-profile.md](radiance-qwen4-profile.md), [radiance-qwen4-long.md](radiance-qwen4-long.md), [hyperloom-radiance.md](hyperloom-radiance.md), [radiance-128gb-ram.md](radiance-128gb-ram.md),
+[radiance-256k.md](radiance-256k.md), [glimmer-cascade-3.md](glimmer-cascade-3.md), [glimmer-uncensored-radiance.md](glimmer-uncensored-radiance.md), [video-input.md](video-input.md), [picture-test.md](picture-test.md), [neutrino-2.md](neutrino-2.md), [radiance-qwen4.md](radiance-qwen4.md), [radiance-qwen4-profile.md](radiance-qwen4-profile.md), [radiance-qwen4-long.md](radiance-qwen4-long.md), [hyperloom-radiance.md](hyperloom-radiance.md), [radiance-128gb-ram.md](radiance-128gb-ram.md),
 [radiance-inkling.md](radiance-inkling.md), [radiance-gemma4-12b.md](radiance-gemma4-12b.md),
 [radiance-qwen38-27b.md](radiance-qwen38-27b.md), [huihui-qwen3.8-27b.md](huihui-qwen3.8-27b.md),
 [huihui-qwen4-inkling.md](huihui-qwen4-inkling.md), [huihui-radiance.md](huihui-radiance.md).
@@ -113,8 +113,8 @@ in the linked files.
 | [qwen4-35B-A3B.md](qwen4-35B-A3B.md) | **Qwen4-35B-A3B** UD-Q6_K_XL: 105.8 tok/s with MTP depth 2 and f16 KV, 71.3 at 124K depth (q8_0 KV: 101.7 / 61.3; `-sm tensor` does not help this MoE), 128K and 256K fit with the 21.8 GB Engram table left on the SSD (`dio` + `--lazy-mode on`, 6 s load; mmap took 12 min under a cgroup cap). Thinking `high` spends 125-134K tokens on 7 small tasks; off by default in the `nothink` router, each client switches it. Agentic coding 50/63 with 0 false claims, against a 36/50 code-quality score that undersells it. Vulkan is 14% slower than ROCm at short context |
 | [yasakani.md](yasakani.md) | **YASAKANI** (its own engine and `.yskn` weights): Qwen3.8-27B on its shipped AMD build 148-169 tok/s (llama.cpp Q8 + MTP 46); its CUDA-only **Qwen4 engine ported to HIP** here: 187 tok/s greedy with DFlash2, 126 without (llama.cpp Q6 + MTP 93), prefill 2.5-4x slower. Agent-eval **51/63 at temperature 1.0 against llama.cpp Q6's 50/63**, but 34/63 at its default greedy decoding. Qwen3.8 max-quality on agent-eval: 37/63 against 42/63 for llama.cpp Q6, in under half the time. Inkling-2 Mini ported too: output equal to the RTX 5090 reference, 93 tok/s |
 | [inkling-2-mini-speedups.md](inkling-2-mini-speedups.md) | Inkling-2-Mini 31 to 54 tok/s on the R9700: fewer kernels per token, CUDA/HIP fusions, and an RDNA4 matvec grid fix; long prompts read 2.2x faster at 111K (190 to 414 tok/s) with the per-head attention mask built by one kernel, and a HIP graph crash fixed |
-| [radiance-inkling.md](radiance-inkling.md) | Inkling-2-Mini on Radiance 2.8 against llama.cpp: StillDeadcode's IQ4R-V4 with the DFlash2 drafter decodes 199 tok/s on the R9700 (269 on both cards) against llama.cpp UD-Q8_K_XL's 62, and prefills 7-8x faster, but drifts 5x as far from BF16 (KLD 0.0072 against 0.0014). The int8 Radiance build does not load: its DSpark drafter is refused |
-| [radiance-gemma4-12b.md](radiance-gemma4-12b.md) | Gemma 4 12B on Radiance 2.8 against llama.cpp, R9700 alone: an int8 .rad converted here from Google's release decodes 112 tok/s against llama.cpp BF16's 41.5 and prefills 13x faster, at KLD 0.0053 against BF16 (a BF16 .rad: 0.0007, 58 tok/s) |
+| [radiance-inkling.md](radiance-inkling.md) | Inkling-2-Mini on Radiance 2.8 against llama.cpp: StillDeadcode's IQ4R-V4 with the DFlash2 drafter decodes 199 tok/s on the R9700 (269 on both cards) against llama.cpp UD-Q8_K_XL's 62, and prefills 7-8x faster, but drifts 5x as far from BF16 (KLD 0.0072 against 0.0014). The int8 Radiance build does not load: its DSpark drafter is refused. Now the router's Inkling: 6-bit experts at KLD 0.0030, and since 2026-12-25 Radiance 2.13.0 with coupled drafts, a change made here: 205 tok/s on coding turns instead of 161, a follow-up starts in 0.26 s instead of 0.50 |
+| [radiance-gemma4-12b.md](radiance-gemma4-12b.md) | Gemma 4 12B on Radiance 2.8 against llama.cpp, R9700 alone: an int8 .rad converted here from Google's release decodes 112 tok/s against llama.cpp BF16's 41.5 and prefills 13x faster, at KLD 0.0053 against BF16 (a BF16 .rad: 0.0007, 58 tok/s). On both cards with coupled drafts since 2026-12-25: 194 tok/s on coding turns instead of 159, a follow-up starts in 0.22 s instead of 0.39 |
 | [radiance-qwen38-27b.md](radiance-qwen38-27b.md) | Qwen3.8-27B on Radiance 2.8 against llama.cpp: StillDeadcode's published IQ8R + DFlash2 decodes 93 tok/s on the R9700 at 128K against llama.cpp Q8_0 + MTP's 38.6 on both cards, prefills 1.7x faster and holds 53 tok/s after a 60K prompt (28), at the same quality (KLD against BF16 0.00030 vs 0.00023). Both cards reach 163 tok/s but fit only ~25K tokens. Now the router's Qwen3.8 |
 | [radiance-qwen4.md](radiance-qwen4.md) | **Qwen4-35B-A3B on Radiance**, the router's default model: the ~6-bit IQ6R against llama.cpp's Q6 (as close to BF16, 1.65x the decode and about 3x the prefill on one card), then on both cards with its n-gram table read from the NVMe, and the quicker setup on the router since 2026-12-24: a follow-up starts in 0.16 s instead of 0.45, coding turns 404 tok/s instead of 385, loads in 8 s |
 | [radiance-qwen4-long.md](radiance-qwen4-long.md) | Qwen4 on Radiance past 128K: 512K (now a router preset, i8 KV, 11.5 GiB locked RAM) and 1M both load on the two cards. Needle recall 5/5 from 128K to 1,000,377 tokens; a ~500K prompt prefills in 59 s and decodes at 271 tok/s, 1M in 3 min 48 s at 85 tok/s. i8 KV beat bf16 at every depth; 1M became a preset on 2026-12-18 ([radiance-128gb-ram.md](radiance-128gb-ram.md)) |
@@ -124,7 +124,9 @@ in the linked files.
 | [hyperloom-radiance.md](hyperloom-radiance.md) | AMD's Hyperloom (Claude agents that patch a server, measure each change and keep what beats a 0.6% bar) on Radiance's Qwen4 IQ6R decode, both cards: 16 tests over three sessions, nothing to adopt. Greedy draft depth 3 -> 4 gave +2.0% for greedy requests only (+0.07% at the router's sampling); every change to sampled drafting or verification was 5-8% slower. Running it needed three local Hyperloom patches (mixed cards, C++/HIP edits, its Python-only file check) |
 | [inkling-strata-vs-llama.md](inkling-strata-vs-llama.md) | Inkling-2-Mini on Strata against llama.cpp, same Q8 GGUF: Strata 68 against 53 tok/s because llama.cpp runs 2,138 kernels per token to Strata's 915. Strata's fusions taken onto the branch `inkling2-strata-ideas`: 54 -> 62 tok/s, 1,233 kernels, bit-identical logits, 128K now at `-ub 512` (33K prompt 510 -> 716 tok/s). Strata's no-thinking prefill makes Inkling refuse harmless prompts (6 of 10 against 0 of 10) |
 | [huihui-qwen3.8-27b.md](huihui-qwen3.8-27b.md) | Huihui-Qwen3.8-27B-abliterated UD-Q6_K_XL against stock Qwen3.8 Q6 from 0 to 120K context (2.5-3.6% slower generation, 8-13% faster prefill), then Huihui alone to 261K: 20.9 tok/s and recall 5/5 at 240K |
-| [agent-eval.md](agent-eval.md) | Agentic coding eval: 21 tasks (10 synthetic repos, 11 real bug fixes from click, tomlkit, sqlparse and Python-Markdown), sandboxed tool loop, hidden tests, ×3. Huihui-Qwen3.8-27B and stock Qwen3.8-27B tie at 42/63; false claims 6 vs 4. Inkling-2-Mini Q8: 47/63, 0 false claims, 30/30 synthetic, twice the wall time. Qwen4-35B-A3B Q6: 50/63, 0 false claims, 21/33 on the real repos, 96 s a run (fastest). **Thinking on, the 8 hardest tasks: Qwen4 24/24 (11 with it off), Mistral 5 Nano 24/24, Glimmer 1.5 Uncensored 24/24, DeepSeek 1214 22/24 (14 off), Cascade 3 20/24.** Several agents on one server: no gain for dense Qwen3.8 (33 vs 35 runs an hour), **1.6x for Qwen4** (59 vs 37), whose agent turns are mostly generation. A "stop once verified" prompt cut Qwen4's time 19% at the same pass rate but brought 4 false claims, so it was not adopted. YASAKANI's Qwen4 (HIP port): 51/63 sampled, level with llama.cpp's Q6; 34/63 greedy, its default. Capping Inkling's per-turn thinking at 256 tokens cost passes |
+| [agent-eval.md](agent-eval.md) | Agentic coding eval: 21 tasks (10 synthetic repos, 11 real bug fixes from click, tomlkit, sqlparse and Python-Markdown), sandboxed tool loop, hidden tests, ×3. Huihui-Qwen3.8-27B and stock Qwen3.8-27B tie at 42/63; false claims 6 vs 4. Inkling-2-Mini Q8: 47/63, 0 false claims, 30/30 synthetic, twice the wall time. Qwen4-35B-A3B Q6: 50/63, 0 false claims, 21/33 on the real repos, 96 s a run (fastest). Neutrino-2 (Inkling at 4.8 GB): 28/63, 24/30 synthetic but 4/33 on the real repos. **Thinking on, the 8 hardest tasks: Qwen4 24/24 (11 with it off), Mistral 5 Nano 24/24, Glimmer 1.5 Uncensored 24/24, DeepSeek 1214 22/24 (14 off), Cascade 3 20/24, Neutrino-2 11/24.** Several agents on one server: no gain for dense Qwen3.8 (33 vs 35 runs an hour), **1.6x for Qwen4** (59 vs 37), whose agent turns are mostly generation. A "stop once verified" prompt cut Qwen4's time 19% at the same pass rate but brought 4 false claims, so it was not adopted. YASAKANI's Qwen4 (HIP port): 51/63 sampled, level with llama.cpp's Q6; 34/63 greedy, its default. Capping Inkling's per-turn thinking at 256 tokens cost passes |
+| [picture-test.md](picture-test.md) | **Which preset reads pictures best**: 312 questions about screenshots, charts, scans and photos for all nine that take them, plus video. Muse Glimmer 1.5 Uncensored 298, the two Inklings 293 and 289 at a seventh of the wait, Qwen4 280, Gemma 4 12B 247 (280 with a finer picture setting, not on the router yet) |
+| [neutrino-2.md](neutrino-2.md) | **A 26B model for small computers**: Neutrino-2 (Inkling 2 Mini at 4.8 GB) on graphics cards from 3 GB up and on a processor alone, with a setup script that picks the quickest way by itself. 28 tok/s without a card (0.7 as published), 80 on 4 GB, 179 on 6 GB, 244 on 8 GB, all measured on this PC. On the R9700, 137 -> 216 tok/s on coding turns. Coding: 28/63, against Inkling's 47/63 |
 | [`models-preset.ini`](models-preset.ini) | The llama-server router presets, each with the measurements that set it |
 | [`benchmarks/`](benchmarks/) | The scripts (`fit.sh`, `kld-test.sh`, `throughput-test.py`, ...) and raw logs |
 
@@ -1702,65 +1704,4 @@ identical range (31.8→22.2, also 1.43x). **Prompt decay is not** — 1608→19
 is **8.5x**, far steeper than Qwen3.8's 2.4x over the same 32K range. This is
 the one clearly worse number for GLM against everything else in this file: a
 long system prompt or deep conversation history costs prompt throughput here
-in a way it doesn't for the hybrid-attention Qwen models. Worth weighing for
-agentic use, where most of the token cost is prompt, not generation.
-
-### Nemotron-3-Nano-30B-A3B — ROCm, `-fa 1`, `-ncmoe 24 -ub 1024`, q8_0 KV
-
-| Depth | Prompt tok/s | Gen tok/s |
-|---|---|---|
-| 0 | 1912.8 | 47.5 |
-| 32K | 1697.3 | 41.7 |
-| 131K | 1225.6 | **31.7** |
-
-**It still generates 31.7 tok/s at 131K** — the only model here above 30 at that
-depth other than Gemma 4, and unlike Gemma 4 it can go to 1M. Decay from 0 to
-131K is 33%, similar in shape to Qwen3.6's but starting 22% higher and ending
-43% higher.
-
-Recall at depth, `--no-think`: **5/5 needle at 127,569 tokens**, cached
-follow-ups 1.1-1.2s against Qwen3.8's 2.6-3.3s at comparable depth.
-
-#### The 1M preset costs prompt throughput, not generation
-
-Measured on the serving path — `nemotron-1m` in Open WebUI with web search, at
-10,717 depth (`cache_n 8236` + `prompt_n 2481`):
-
-| | `nemotron-256k` (`-ncmoe 24 -ub 1024` q8_0) | `nemotron-1m` (`-ncmoe 32 -ub 256` q4_0) |
-|---|---|---|
-| Prompt | 1912.8 tok/s | **488.3 tok/s** |
-| Generation | 41.7 @32K | **38.8 @10.7K** |
-
-**Generation barely notices; prompt drops ~4x.** Two causes compound — `-ub 256`
-instead of 1024, and eight more layers on the CPU — and both hit prefill rather
-than decode. This is the same shape as Qwen3-Coder-Next at 1M (236 vs 697
-prompt, 23.8 vs 25.8 generation), so it looks like a property of what a 1M
-config has to give up on this card rather than anything model-specific.
-
-**Practical consequence: `nemotron-1m` is not a daily driver.** At the ~10K
-depths typical of a search-augmented chat, `nemotron-256k` gives roughly 4x the
-prompt throughput at the same generation speed *and* better KV precision. Pick
-the 1M preset only when the prompt genuinely exceeds 262,144 tokens.
-
-Native tool calling also works through Open WebUI on this model — two
-`search_web` calls with real result blocks in the same turn — and
-`--reasoning-budget 1024` bounded the thinking ("Thought for 11 seconds")
-rather than consuming the answer.
-
-### Generation decay with depth — Qwen3.6, `-ncmoe 40 -ub 1024`
-
-| Depth | Gen tok/s |
-|---|---|
-| 0 | 31.8 |
-| 32K | 28.8 |
-| 131K | 22.2 |
-
----
-
-## Context quality: measured, not assumed
-
-The common warning is that long-context recall degrades well before the nominal
-window ("lost in the middle"). **On Qwen3-Coder-Next that does not happen
-anywhere inside its native 262,144 range.** Tested two ways at four depths:
-
-| Depth | Needle recall | Semantic recall 
+in a way it doesn't for the hybrid-

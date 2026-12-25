@@ -17,8 +17,8 @@ Currently participating in [SSCAIT](http://www.sscaitournament.com/) and [BASIL]
 
 Frameworks and libs used:
 
-* [BWAPI4J](https://github.com/OpenBW/BWAPI4J)
-* [BWAPI 4.2.0](https://github.com/bwapi/bwapi)
+* [JBWAPI](https://github.com/JavaBWAPI/JBWAPI)
+* [BWAPI 4.4.0](https://github.com/bwapi/bwapi)
 * [ASS](https://github.com/JavaBWAPI/ass)
 * [Gson](https://github.com/google/gson)
 * [JLayer](http://www.javazoom.net/javalayer/javalayer.html)
@@ -36,7 +36,7 @@ Main features:
 
 Requisites:
 
-* [32-bits JDK8 (Java Development Kit)](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+* [JDK 8 (Java Development Kit)](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 
 ### Gradle
 
@@ -46,8 +46,11 @@ With Gradle there is no need of extra dependencies as a Gradle wrapper its inclu
 
 Ecgberht jar file will be generated at `build/libs` folder.
 
+`./gradlew releaseZip` builds `build/release/Ecgberht.zip` for the ladders: the jar plus the content of `release` (BWAPI 4.4.0, `config.json` and the known walls of each map).
+After a change in `WallSolver`, raise `WallCache.VERSION` and fill `release/walls` again from `tools/bw-test-mcp` with `uv run python -m bw_test_mcp.walls <map>...`.
+
 ## How to run
 
 `java.exe -jar Ecgberht.jar`
 
-Its required to run the jar using the 32-bits java.exe executable.
+StarCraft has to load BWAPI 4.4.0. The jar runs with 32-bit and 64-bit Java 8, but the CherryVis trace needs the 32-bit one on Windows.

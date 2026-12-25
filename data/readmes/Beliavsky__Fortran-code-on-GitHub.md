@@ -583,6 +583,8 @@ Modeling of Gz-Induced Effects](https://pubmed.ncbi.nlm.nih.gov/37069756/), by K
 
 [Euplectella_HPC](https://github.com/giacomofalcucci/Euplectella_HPC): code for paper [Extreme flow simulations reveal skeletal adaptations of deep-sea sponges](https://www.nature.com/articles/s41586-021-03658-1), by Giacomo Falcucci et al., Nature volume 595, pp 537–541 (2021)
 
+[Fortran-based-NRM-construction-tool](https://github.com/hadeeul/Fortran-based-NRM-construction-tool): fast, lightweight utility for animal breeding and quantitative genetics that constructs the Numerator Relationship Matrix and its Sparse Inverse from pedigree records using Henderson’s Rules (ignoring inbreeding in Mendelian sampling variance), by Hadeeul Islam
+
 [Fortran Image Processing](https://github.com/hpcnpatel/Fortran_Image_Processing): processing, manipulating, and filtering CT scan data, by Nisarg Patel. A CT scan data could be binary RAW data or VTK data.
 
 [FSATOOL](https://github.com/fsatool/fsatool): fast sampling and analysis tool for biomolecules, by haomiao et al.
@@ -782,7 +784,4 @@ StormSurgeLive, provides software infrastructure for automating ADCIRC for real 
 
 [pytdlpack](https://github.com/eengl/pytdlpack): Python interface for reading and writing TDLPACK data, by eengl
 
-[RegCM](https://github.com/ictp-esp/RegCM): Regional Climate Model system RegCM, originally developed at the National Center for Atmospheric Research (NCAR), is maintained in the Earth System Physics (ESP) section of the ICTP.
-
-[Regional Atmospheric Modeling System (RAMS)](https://github.com/RAMSmodel/RAMS): highly versatile numerical code
-developed by several groups over the years, including the scientists at Colorad
+[RegCM](https://github.com/ictp-esp/RegCM): Regional Cli

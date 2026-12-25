@@ -44,7 +44,7 @@
 
 **AiPBX** is a self-hosted enterprise phone system built on **native Asterisk 22** with built-in AI voice agents, call center, WebRTC, and unified communications — MIT licensed, with zero per-seat fees:
 
-- **Native Asterisk 22 + PJSIP** — extensions, trunks, IVR, time conditions, ring groups, conferences, BLF, parking, T.38/G.711 fax, and bundled open-source [AiPBX-open-opus](https://github.com/mahirgul/AiPBX-open-opus) transcoder + G.729 support.
+- **Native Asterisk 22 + PJSIP** — extensions, trunks, IVR, time conditions, ring groups, conferences, BLF, parking, T.38/G.711 fax, and automated installers for open-source [AiPBX-open-opus](https://github.com/mahirgul/AiPBX-open-opus) and [AiPBX-g729](https://github.com/mahirgul/AiPBX-g729) codec modules.
 - **Built-in AI** — Cascade (Deepgram streaming STT → LLM → TTS) and Realtime voice agents (ARI/AudioSocket, including European Portuguese `pt-PT`), appointment booking with clash checks, Knowledge Base RAG, local CPU TTS (EMA, Piper, Kokoro), voicemail summaries, call scoring, and a natural-language Dialplan Assistant.
 - **Call Center & Reports** — live queues, customizable 4-column KPI & masonry layouts with toggleable short card titles (`/dashboard`, `/cc-agent`, `/cc-board`), breaks, callbacks, listen/whisper/barge, call journey timelines, and PDF/XLSX exports.
 - **Unified Communications** — in-browser WebRTC softphone (with optional always-on header keypad, attended transfer consultation & searchable target picker), per-user Theme/Layout & profile photo upload in `/my-phone`, SFU video meetings with guest links, always-on Go WebSocket chat with group voice/video calls and message deletion (`#15`), live Contacts & internal/external Favorites, website call widget + WordPress plugin (`#14`), browser extension ([AiPBX-browser](https://github.com/mahirgul/AiPBX-browser)), and native Android & iOS apps.
@@ -102,7 +102,7 @@ Updates can also be triggered from **System → System Update** in the portal.
 - **Diagnostics & Health:** Live `.pcap` SIP capture + interactive ladder diagrams (`aipbx-signaling`), `/sip-live` tail viewer with 100-row pagination and `5–120s` refresh intervals, one-click masked diagnostic bundle (`aipbx-diag`), RTCP call quality, 3-tab `/health` dashboard (Checks, Alarms, Daily Summary) with 29 automated checks (including post-quantum TLS `tls_pqc`, encrypted remote backups, and opt-in desk-phone registration checks), and failed-registration alarms.
 - **Privacy & Compliance (`/privacy`):** Opt-in presets for KVKK, GDPR, HIPAA, PCI-DSS, FCC/CCPA; pre-call DTMF opt-in/opt-out, periodic recording beep, PII redaction, retention purge, SAR export / erasure, and Cloud AI lock. See [docs/privacy.md](docs/privacy.md).
 - **Security & Optional PQC:** TOTP 2FA, WebAuthn Passkeys, SSO (Google, Microsoft, OIDC, SAML 2.0), RBAC, Fail2ban (following custom SIP ports), Let's Encrypt certificates, hardened `--secure` installer mode, dedicated least-privilege `aipbx_chat` MariaDB user, DNS-pinned outbound HTTP (`CURLOPT_RESOLVE`), coturn peer restrictions/quotas with DDNS NAT sync, configurable Post-Quantum Cryptography (`X25519MLKEM768` hybrid TLS, PQ `age` offsite backups, WireGuard PSK rotation, per-transport `tlsv1_3` SIP-TLS), containerless per-plugin `systemd` + Unix-socket isolation, `SecretBox` encryption at rest, systemd Apache sandboxing, and `aipbx-priv` least-privilege helper. See [docs/post-quantum-cryptography.md](docs/post-quantum-cryptography.md) and [docs/plugin-isolation.md](docs/plugin-isolation.md).
-- **24 Languages:** Full portal parity across 24 languages (`8,292` keys), data-only per-plugin `lang/{en,tr,de}.json` localization across all 14 bundled plugins, and complete Turkish Asterisk prompt packs (`asterisk-core-sounds-tr`).
+- **24 Languages:** Full portal parity across 24 languages (`8,218` keys), data-only per-plugin `lang/{en,tr,de}.json` localization across all 13 bundled plugins, and complete Turkish Asterisk prompt packs (`asterisk-core-sounds-tr`).
 
 ---
 
@@ -114,8 +114,8 @@ Updates can also be triggered from **System → System Update** in the portal.
   </a>
 </p>
 
-- **Android** ([AiPBX-Android](https://github.com/mahirgul/AiPBX-Android)) — Kotlin, WebRTC, push wake-up, chat, directory, call history, DND/forwarding.
-- **iOS** ([AiPBX-ios](https://github.com/mahirgul/AiPBX-ios)) — SwiftUI, CallKit, WebRTC, chat, directory ([Releases](https://github.com/mahirgul/AiPBX-ios/releases)).
+- **Android** ([AiPBX-Android](https://github.com/mahirgul/AiPBX-Android)) — Kotlin, WebRTC, push wake-up, chat, directory, call history, DND/forwarding *(official store app free; source-available — rebranding/white-label requires a modest commercial license supporting AiPBX development)*.
+- **iOS** ([AiPBX-ios](https://github.com/mahirgul/AiPBX-ios)) — SwiftUI, CallKit, WebRTC, chat, directory ([Releases](https://github.com/mahirgul/AiPBX-ios/releases)) *(official store app free; source-available — rebranding/white-label requires a modest commercial license supporting AiPBX development)*.
 
 <p align="center">
   <img src="docs/img/app_dialer.jpg" width="17%" alt="Dialer">
@@ -138,7 +138,7 @@ Updates can also be triggered from **System → System Update** in the portal.
 | 🗄️ **Database** | MariaDB + Phinx migrations (`plg_*` isolated plugin tables) |
 | 🛡️ **Edge** | Nginx stream on `443` / custom HTTPS port (ALPN/SNI + PROXY + PQC preread) → Apache, coturn, Asterisk SIP-TLS |
 | 💬 **Chat & AI** | Go WebSocket (`aipbx-chat`), Python AI voice (`aipbx-ai`), HEPv3 capture (`aipbx-signaling`) |
-| 🔌 **Plugins** | 14 official bundled plugins (in-process PHP or containerless `systemd` + Unix-socket sandbox) + signed [Community Catalog](https://github.com/mahirgul/aipbx-plugins) |
+| 🔌 **Plugins** | 13 official bundled plugins (in-process PHP or containerless `systemd` + Unix-socket sandbox) + signed [Community Catalog](https://github.com/mahirgul/aipbx-plugins) |
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/README.md](docs/README.md) for full details.
 
@@ -146,7 +146,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) and [docs/README.md](docs/README.md) for 
 
 ## 🤝 Contributing & Quality
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). AiPBX is built with specification-driven engineering backed by PHPStan (`0` errors), `1,900+` PHPUnit tests, Python/Go test suites (including TLS policy and plugin isolation verification), local LXD full-stack tests, and `web/bin/lint_lang.php` across all 24 languages.
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). AiPBX is built with specification-driven engineering backed by PHPStan (`0` errors), `2,500+` PHPUnit tests, Python/Go test suites (including TLS policy and plugin isolation verification), local LXD full-stack tests, and `web/bin/lint_lang.php` across all 24 languages.
 
 ---
 

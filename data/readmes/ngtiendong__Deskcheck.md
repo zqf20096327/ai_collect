@@ -51,7 +51,7 @@ git clone https://github.com/ngtiendong/Deskcheck && uvx deskcheck Deskcheck/exa
 
 ```text
 $ deskcheck examples/broken-paper --offline
-deskcheck 0.1.4 · ICML 2027
+deskcheck 0.1.5 · ICML 2027
 
 ✗ [anonymity] Link to a public code repository: https://github.com/janedoe/tiny-scaling (main.tex:22)
 ✗ [anonymity] Acknowledgements section in a submission. (main.tex:25)
@@ -97,7 +97,7 @@ Exit code is `1` if there is any error (`--strict`: any warning), so it works in
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/ngtiendong/Deskcheck
-    rev: v0.1.4
+    rev: v0.1.5
     hooks:
       - id: deskcheck
         args: [--venue, icml2027]   # runs offline; checks the whole project when a .tex or .bib changes
@@ -107,6 +107,8 @@ repos:
 
 - **"Could not verify", never "fake".** Databases miss workshop papers, theses and non-English titles. A
   reference that can't be found is a prompt to double-check, not an accusation.
+- **Nothing is skipped silently.** A reference that is not looked up (a web page, dataset or software entry,
+  a missing title, a network error) is listed as "not checked", with the reason.
 - **Hidden text is checked in the LaTeX source only, not in PDFs.** A venue may add hidden text to reviewer
   copies; deskcheck will not become a tool for finding or removing it.
 - **Local first.** Reference checks send titles, DOIs or arXiv IDs to Crossref, DataCite, OpenAlex, DBLP
@@ -139,7 +141,7 @@ Each venue's YAML file links to its sources. Use your own with `--venue path/to/
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: ngtiendong/Deskcheck@v0.1.4
+- uses: ngtiendong/Deskcheck@v0.1.5
   with:
     path: .
     venue: icml2027   # or aclarr2027; leave out to detect it from the style file

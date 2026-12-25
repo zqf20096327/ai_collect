@@ -18,7 +18,9 @@ This repository (=LispMachineLab/lispm=) is the thin top-level umbrella and rele
 |------------+------|
 | [[https://github.com/LispMachineLab/lispm-desktop][lispm-desktop]] | Classic-style desktop shell, window manager, Control Panels, App Store, Finder, Stickies, and =install.sh= |
 | [[https://github.com/LispMachineLab/lispm-agent][lispm-agent]] | Emacs-native coding agents, Org transcripts, tools, MCP/ACP, skills, characters, and roster |
-| [[https://github.com/LispMachineLab/lispm-kernel][lispm-kernel]] | Runtime layer: background SBCL worker, =lispm-exec=, =lispm-local-http=, =lispm-websocket=, =auth=, and =security= |
+| [[https://github.com/LispMachineLab/lispm-kernel][lispm-kernel]] | Runtime layer: background SBCL worker, =lispm-exec=, =lispm-local-http=, and =lispm-websocket= |
+| [[https://github.com/LispMachineLab/lispm-auth][lispm-auth]] | Encrypted key store for LispM |
+| [[https://github.com/LispMachineLab/lispm-security][lispm-security]] | Static analysis, tool pinning, and OSV security checks |
 | [[https://github.com/LispMachineLab/lispm-ui][lispm-ui]] | Pure UI & SDK: classic controls, forms, layout, OS look skins, =lispm-kit=, =lispm-prebuilt=, and =lispm-llm-provider= |
 
 Standalone applications install from [[https://github.com/LispMachineLab/lispm-store][lispm-store]] (including =lispm-browser=, =lispm-writingwell=, =lispm-mail=, =lispm-comfyui=, and =lispm-remote=).
@@ -31,11 +33,23 @@ Standalone applications install from [[https://github.com/LispMachineLab/lispm-s
 curl -fsSL https://lispm.ai/install.sh | sh
 #+end_src
 
-For the experimental Emacs 32 build:
+For the experimental Emacs 32 build (macOS):
 
 #+begin_src sh
 curl -fsSL https://lispm.ai/install.sh | LISPM_EMACS=32 sh
 #+end_src
+
+** FreeBSD (amd64 / arm64)
+
+Install =curl= first if it is not installed yet (=pkg install curl=), then run:
+
+#+begin_src sh
+curl -fsSL https://lispm.ai/install.sh | sh
+#+end_src
+
+=install.sh= uses an installed GNU Emacs 30.1+ (or installs =emacs= and =git= via =pkg=). Pass =LISPM_EMACS_BIN=/path/to/emacs= to target a specific Emacs build (such as Emacs 32 or a ports build).
+
+For =lispm-kernel=, install SBCL (=pkg install sbcl=); with pinned releases before automatic FreeBSD build fallback, also add =(setopt lispm-kernel-program-source 'build)= to =~/.lispm/user/personal.el=. FreeBSD's default =emacs= package disables =XWIDGETS=, so build =editors/emacs= from ports with =XWIDGETS=on= if you need =lispm-browser=.
 
 ** In Your Own Emacs (30.1+)
 

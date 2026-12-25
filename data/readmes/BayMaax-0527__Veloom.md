@@ -12,7 +12,7 @@
 
 *`Vela`（借风）+ `Loom`（编织）—— 从插件、MCP、本地文件夹、邮件与日历汇聚上下文，自动归纳关联、推演待办并预制方案与草稿*
 
-**简体中文** · [English](README_EN.md) · [llms.txt](llms.txt)
+**简体中文** · [English](README_EN.md) · [更新日志](CHANGELOG.md) · [llms.txt](llms.txt)
 
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
 [![GitHub Stars](https://img.shields.io/github/stars/BayMaax-0527/Veloom?style=flat&logo=github)](https://github.com/BayMaax-0527/Veloom/stargazers)
@@ -288,6 +288,7 @@ Veloom 现已以 **`AGPL-3.0-only`** 协议公开开源，当前版本为 **`0.1
 
 ## 深入文档
 
+- [CHANGELOG.md](CHANGELOG.md) / [CHANGELOG_EN.md](CHANGELOG_EN.md) — 重大版本演进与核心能力更新日志（中 / 英）
 - [AGENTS.md](AGENTS.md) — 工程铁则（单文件 ≤ 950 行 / PascalCase 无 `-` 命名 / 仅废纸篓清理）与提交门禁
 - [llms.txt](llms.txt) — 面向 AI Agent 与检索爬虫的项目结构化摘要
 - [docs/architecture.md](docs/architecture.md) — 系统架构、模块边界与安全纵深防御总纲

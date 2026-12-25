@@ -16,7 +16,7 @@ This repository contains the following skills:
   ```
 
 ### 2. Semantic Version Recommender (`svr`)
-* **Description**: Intelligently analyze code changes, API contract diffs, and commit history to recommend the next Semantic Version (SemVer MAJOR, MINOR, or PATCH) with concrete rationales and breaking change detection.
+* **Description**: Intelligently analyze code changes, API contract diffs, and commit history to recommend the next Semantic Version (SemVer 2.0.0 MAJOR, MINOR, or PATCH) with concrete rationales and breaking change detection. Outputs bare 3-segment SemVer by default (`$svr`), with optional second-precision build-metadata timestamps (`MAJOR.MINOR.PATCH+YYYYMMDDHHmmss`) via `-t` / `--timestamp` (`UTC` by default), `--tz` (e.g., `$svr --tz Asia/Singapore`, `$svr --tz America/Los_Angeles`, `$svr --tz UTC+8`), or `EXTEND.md` (`default_timestamp: 1`, `default_timezone: UTC`), plus `$svr --no-timestamp` to force bare SemVer.
 * **Installation**:
   ```bash
   npx skills add hankunpeng/skills --skill svr
@@ -122,6 +122,13 @@ npx skills add hankunpeng/skills --skill csc
 * **Installation**:
   ```bash
   npx skills add hankunpeng/skills --skill tutor
+  ```
+
+### 17. Short Explainer Video (`reel`)
+* **Description**: Create a crisp, narrated short explainer video (`MP4`, 1080p, ~15s by default) using zero extra frameworks — self-contained HTML/SVG rendered deterministically frame-by-frame via system Google Chrome CDP and muxed with FFmpeg. Audio-first workflow prefers the model's native TTS and falls back to `edge-tts`, with mandatory QC keyframe inspection. Run bare `$reel` to explain the current repo's architecture, pass a topic or path (`$reel -zh Raft 共识算法`), or request vertical/longer outputs (`$reel -zh 9:16 30s 讲解 KV Cache`, `1:1`, `--duration 30`).
+* **Installation**:
+  ```bash
+  npx skills add hankunpeng/skills --skill reel
   ```
 
 

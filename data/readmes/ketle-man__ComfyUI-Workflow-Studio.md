@@ -6,7 +6,7 @@ A comprehensive workflow, asset management, and generation UI plugin for [ComfyU
 
 - Workflow, model, image, and prompt management
 - AI-powered prompt writing assistance, translation, and tag generation
-- File drop & Gallery-linked metadata viewing — inspect and reuse generation settings instantly
+- File drop & Gallery-linked metadata viewing — inspect and reuse generation settings instantly. Works with local models, partner API nodes (model name, prompt, seed) and helper models such as ControlNet, CLIP Vision and upscalers
 - Semantic image search in the Gallery — find images by describing them, or list images similar to a selected one
 
 **⚡ GenerateUI** — a productivity-focused generation tab connected to every other tab
@@ -23,7 +23,7 @@ A comprehensive workflow, asset management, and generation UI plugin for [ComfyU
 - Built-in AI tools (translation and more)
 
 ![Workflow Studio](https://img.shields.io/badge/ComfyUI-Custom_Node-blue)
-![Version](https://img.shields.io/badge/version-0.12.5-green)
+![Version](https://img.shields.io/badge/version-0.14.1-green)
 
 ## Screenshots
 
@@ -96,7 +96,8 @@ A comprehensive workflow, asset management, and generation UI plugin for [ComfyU
 <details>
 <summary><h3>GenerateUI Tab (v0.3.5)</h3></summary>
 
-- **6-tab layout** — Input / Model / Settings / Feeder / Batch / **Lab** tabs; Input, Model, and Settings each include a Raw JSON column on the right for instant preview and direct editing
+- **ControlNet subtab** (v0.14.0) — drop an image, run a preprocessor (pose, depth, line art...; no workflow needed, uses `comfyui_controlnet_aux`), keep the settings as presets, and apply up to 3 ControlNets to the loaded workflow when generating, without adding nodes to it. Supports SD1.5 / SDXL / SD3 / Flux / Qwen-Image ControlNets, Anima LLLite, MOSS-Image control LoRAs, and Z-Image / Qwen-Image 2.1 Fun ControlNet. Inpaint models (SD1.5 / SDXL / Flux / Anima / Qwen-Image 2.1 Fun) work too: paint the mask on the image
+- **7-tab layout** — Input / Model / Settings / ControlNet / Feeder / Batch / **Lab** tabs; Input, Model, and Settings each include a Raw JSON column on the right for instant preview and direct editing
 - **Save button** — located at the right end of the subtab row; opens a filename dialog (default: current workflow name) and saves the current workflow as a `.json` file to the Workflow tab via the import API; hidden while the Batch or Lab subtab is active (v0.4.6), since those work on workflow copies / their own Plan files rather than the currently loaded workflow
   - **Default-workflow snapshot fix** (v0.4.8) — overwriting the loaded workflow under a filename that's currently set as the auto-load **Default workflow** (Settings tab, see below) now also refreshes that cached snapshot; previously only the file on disk was updated, so the old (pre-edit) version — including any checkpoint no longer installed — kept reappearing after every page reload until the default was re-set by hand
 - **Input tab** — Prompt (left) and Image (right, about 3:2) side by side on one screen (drag-and-drop upload; Image wraps under Prompt when the area is narrow, about 720px or less); Prompt area shows Positive Prompt and Negative Prompt textareas, plus an **Embeddings selector** at the bottom (Filter + Select + Weight input + Paste button); Paste inserts `(embedding:Name:weight)` at the cursor position of the last focused textarea (defaults to Positive when neither is focused); Raw JSON (540px) in the right column, collapsed to a slim strip by default (v0.12.1) and opened or closed with its « / » button (Input tab only; remembered)
@@ -262,6 +263,7 @@ An experimental batch generator: runs the workflow currently loaded in GenerateU
   - **Full Backup (ZIP)** (v0.5.2) — additionally covers what the JSON bundle can't represent: folder-based data (AI Skills, Lab Plans, Video Plans, Video Edit projects, Style presets) and the Tagger SQLite database; two opt-in checkboxes can also include ComfyUI's default workflows folder (`user/default/workflows`) and the Impact Pack's wildcard folder in the export — both of those are export-only and stored under an `_external/` prefix in the ZIP that Restore always skips, since auto-overwriting files a different plugin/ComfyUI core manages would be unsafe; copy them back by hand if needed. A third opt-in checkbox (v0.7.6) bundles the clips/BGM/sounds/overlay clips that saved Video Edit projects reference in ComfyUI's input folder (the project JSON only stores references) under `_video_edit_media/`; unlike `_external/`, these are restored into the input folder, never overwriting a file that already exists there. Restoring overwrites existing files; restart ComfyUI afterward for either restore path
   - **Browser-side settings** (v0.9.10) — both the JSON export and the Full Backup also carry the settings the page keeps in the browser's localStorage (Workflow / prompt preset groups, model badge colors, appearance, AI TOOL / Prompt / Tagger connection settings, decision model and VRAM settings, Latent size presets, Draw palette, ...); importing writes them back and offers a **Reload page** button
   - **Caches in the Full Backup** (v0.9.10) — two more checkboxes: **Gallery semantic search index** (on by default — rebuilding it re-embeds every image, which costs API usage with Gemini) and **TagSpace cache** (off by default, rebuildable). Temporary `*.tmp` files and the `models/` folder left over from the ONNX EmbeddingGemma of v0.8.2–v0.8.13 are no longer included
+- **Tabs** (v0.12.8) — show / hide each main tab and change the order by drag & drop or ▲▼; the first tab opens when the page loads. Settings is always shown, and a tab that is off still opens while you use a button that leads to it (e.g. Load in GenerateUI). Saved per browser
 - **Text Size** — one slider (10–28 px) adjusts font size for all prompt and chat textareas at once: Generate UI positive/negative prompts, AI Assistant chat input, Preset prompts, Wildcard prompt and file editor, and Metadata prompt full preview; takes effect immediately and saved with Save Settings
 - **RAW JSON Colors** — customize the 6 syntax highlight colors for the Raw JSON editor in Generate UI: Default Text (base), Name/Scheduler (yellow), Title (pink), Width/Height (green), Prompt/Text (cyan), Image/File (red); changes apply immediately on color pick; Reset Defaults restores the original scheme; saved to `localStorage` under `wfm_settings.jsonColors` and applied on startup
 - **GenerateUI Model Tab Highlight** (v0.3.98) — pick the color used to mark Checkpoint/VAE/Diffusion Model/Text Encoder/ControlNet/Hypernetwork labels and the LoRA column header in GenerateUI's Model tab when the loaded workflow actually contains that type of node; default bright green; changes apply immediately, Reset Defaults restores it; saved to `localStorage` under `wfm_settings.modelTabActiveColor`; the same color and mechanism also drives the Video tab's field highlighting (v0.5.4, see above)
@@ -276,6 +278,7 @@ An experimental batch generator: runs the workflow currently loaded in GenerateU
 <details>
 <summary><h3>Gallery Tab (v0.3.44)</h3></summary>
 
+- **Automatic refresh** (v0.12.9) — the folder tree and image list update when you open the tab and whenever a generation in Workflow Studio saves a file, even while another tab is open; the scroll position, selection and detail panel are kept (semantic search / similar results stay as they are)
 - **Output / ImagePrompt / Style_Catalog / Metadata sub-tabs** (v0.3.94, v0.3.95, v0.4.6) — four sub-tabs at the top of the Gallery tab: **Output** (the image browser described below), **ImagePrompt** and **Style_Catalog** (separate visual libraries — see their own sections below), and **Metadata** (embeds the full Metadata tab — see its own section below)
 - **Image browser** — browse ComfyUI output images (Thumbnail / Table views) with server-side scanning optimized for 6,000+ image libraries
 - **Folder tree root label** (v0.3.90) — the root entry in the folder tree is labeled simply **[root]**, no longer suffixed with the scanned folder's own directory name (which could be a misleading, environment-specific name — e.g. StabilityMatrix installs where the output folder is a symlink named `Text2Img` — even though the folder holds every kind of generated output, not just text-to-image results)
@@ -451,7 +454,4 @@ An experimental batch generator: runs the workflow currently loaded in GenerateU
 <details>
 <summary><h3>Game Tab (v0.10.0 – v0.10.7, experimental)</h3></summary>
 
-- **Game list and How to play** — the left pane lists the game titles; the selected game's overview, controls and image timing are in a collapsible "About" section at the top of the Result tab
-- **Play, then generate** — a tab for mini games that end in image generation. The games come from a separate pack, [ComfyUI-WFS-Games](https://github.com/ketle-man/ComfyUI-WFS-Games); the tab appears only when the pack is installed (Workflow Studio checks `/wfs_games/manifest` on start), so without it nothing changes
-- **Star Formation** (first game) — a 1980s-style vertical shooter (arcade / MSX2 / PC-8801 look: pixel sprites, pixel font, scanlines, chiptune music) built on Phaser 4. 5 stages, each ending with a boss (WARNING, boss music; big and tough / fast with fast shots / radial bursts / flashing straight-line ram / a giant carrier launching small fighters). Navigator Rina talks between stages in an adventure-game style window
-- **Turbo Heart** (second game, pack v0.2.0) — a 1980s-style behind-the-car racer with a pseudo-3D road and city-pop style chiptune music. 5 races (seaside highway, autumn mountain pass, desert canyon, neon city at night, tropical coast at dawn); 8 cars, start last, top 3 to advance. Nitro, speed lines, overtakes, tire squeal; obstacles (cardboard bo
+- **Game list and How to play** — the l

@@ -87,6 +87,26 @@ npx -y exile-mcp@latest doctor
 Configure a single client with flags like `init --claude`, `init --cursor`, `init --codex`, or `init --t3 --global`. The default `core` profile exposes **10 core tools** (including `poe2_module` for progressive discovery); pass `--profile full` to expose all **68 tools** and **13 resources** upfront. Full setup for 15+ clients, Docker, Nix, and Kubernetes lives in [docs/MCP-CLIENTS.md](docs/MCP-CLIENTS.md).
 
 <details>
+<summary>Opt-in nightly channel (bleeding edge from <code>main</code>)</summary>
+
+Want daily builds before the weekly stable release? Nightly builds run at `05:00 UTC` whenever `main` has new commits (same CI gates, published strictly under `@nightly` / `:nightly` as GitHub prereleases — never touching `@latest` or the MCP Registry). **Note:** `@nightly` builds enable anonymous diagnostic telemetry by default (Trade2 queue counters + scrubbed error fingerprints; still zero PoB codes, cookies, rare names, paths, or IPs). Opt out anytime with `exile-mcp telemetry disable` or `DO_NOT_TRACK=1`.
+
+```sh
+# Opt in (CLI / MCP)
+npx -y exile-mcp@nightly init --all
+npm install -g exile-mcp@nightly --prefer-online
+
+# Docker
+docker pull ghcr.io/grayslawson/exile-mcp:nightly
+
+# Roll back to stable anytime
+npx -y exile-mcp@latest init --all
+npm install -g exile-mcp@latest
+```
+
+</details>
+
+<details>
 <summary>Experimental: Local / GeForce NOW Overlay (in active development)</summary>
 
 An experimental passive overlay is available for testing (`npx -y exile-mcp@latest overlay` or `--mode gfn`). See [Overlay & GeForce NOW Setup](docs/OVERLAY-AND-GFN.md).
@@ -167,7 +187,7 @@ npx -y exile-mcp@latest eval --pricing
 ## Optional Signed-In Trade2 & Privacy
 
 - **Local by default:** Player memory lives in `~/.exile-mcp/memory.json`. Zero game memory reads, zero DLL injection, zero input automation.
-- **Opt-in telemetry only:** Strictly **OFF** by default (`DO_NOT_TRACK=1` honored). Preview payloads anytime with `exile-mcp telemetry preview`. Full policy: [PRIVACY.md](PRIVACY.md).
+- **Opt-in telemetry on stable (`@latest`):** Strictly **OFF** by default (`DO_NOT_TRACK=1` honored). `@nightly` testing builds turn on anonymous diagnostic telemetry by default (Trade2 queue counters + scrubbed error fingerprints; same zero-PII red lines) — opt out anytime with `exile-mcp telemetry disable` or `DO_NOT_TRACK=1`. Preview payloads anytime with `exile-mcp telemetry preview`. Full policy: [PRIVACY.md](PRIVACY.md).
 - **Optional `POESESSID`:** Run `exile-mcp auth login` in your own terminal to store a session cookie in your OS keyring. It does **not** raise GGG's rate limits—it moves trade-search accounting from your IP to your account (same limits) and unlocks weighted queries that anonymous complexity caps reject.
 
 ---

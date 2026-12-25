@@ -2,10 +2,17 @@
   <img src="docs/assets/icon.png" width="104" alt="Moonlid crescent">
 </p>
 <h1 align="center">Moonlid</h1>
-<p align="center"><strong>See and control your Mac from your iPhone.</strong></p>
-<p align="center">Use touch and the keyboard, or hold Talk to speak to Skydive through your AirPods.</p>
+<p align="center"><strong>See your Mac on your iPhone. Hold Talk and use your AirPods to control it.</strong></p>
 <p align="center">
-  <a href="#install-with-your-coding-agent">Install</a> ·
+  <a href="https://daniyal.md/media/video/moonlid.mp4"><img src="docs/assets/demo-poster.jpg" width="820" alt="Play the Moonlid demo. An iPhone mirrors a Mac's desktop with Talk held down, and the Mac shows the spoken request: Open Claude and ask Claude Code to build me a tic-tac-toe app."></a>
+</p>
+<p align="center">
+  <a href="https://daniyal.md/media/video/moonlid.mp4"><strong>▶ Watch the 37-second demo</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#install-with-your-coding-agent"><strong>Install Moonlid</strong></a>
+</p>
+<p align="center"><sub>Touch and the keyboard work on their own. Talk needs OpenAI's Skydive and a <a href="#voice">one-time microphone setup</a> on your Mac. Away from your Wi-Fi, you need <a href="#away-from-wi-fi">Tailscale or your own relay</a>.</sub></p>
+<p align="center">
   <a href="#getting-started">Get started</a> ·
   <a href="#away-from-wi-fi">Away from Wi-Fi</a> ·
   <a href="#voice">Voice</a> ·
@@ -33,7 +40,7 @@ command, ask me before running it. Ask before installing extra software or
 changing system settings. Help me control the desktop and set up my agent.
 ```
 
-A free Xcode Personal Team works. Its iPhone install lasts seven days: the iPhone app warns two days ahead, and `scripts/install.sh --iphone` from the same folder renews it. Running the installer again keeps your pairing and permissions.
+A free Xcode Personal Team works, but its iPhone app opens for at most seven days at a time. [Renew it](#moonlid-is-no-longer-available) from the same folder with `scripts/install.sh --iphone`. The iPhone app can remind you two days and one day before. Running the installer again keeps your pairing and permissions.
 
 <a name="install-by-hand"></a>
 <details>
@@ -96,6 +103,26 @@ scripts/install.sh --iphone
 Your pairing and permissions carry over. A Mac still on Moonlid 0.1 finds an updated iPhone only over the cable.
 
 ## Recovery
+
+### “Moonlid” Is No Longer Available
+
+iOS shows this when you tap an app whose signing has expired. Your pairing and settings are still there, so don't delete the app. Renew it from your Mac:
+
+1. Connect the iPhone by cable and unlock it.
+2. In the Moonlid folder you installed from, run the following. That folder's `.env` holds your signing team and app ID, so the new build replaces the old app.
+
+   ```bash
+   scripts/install.sh --iphone
+   ```
+
+3. Look for **Renewed: Moonlid now opens until…** with a later date than the **Before** line under it. **Not renewed** means Xcode reused the old signing profile, and the installer says what to do next.
+4. Unplug the cable and open Moonlid from the Home Screen.
+
+To see the date at any time, run `scripts/install.sh --check`. For a warning without opening the app, tap **Remind Me** under your Macs on the iPhone.
+
+[Free Personal Team profiles expire seven days from issuance](https://developer.apple.com/help/account/basics/about-your-developer-account), not from the day you install, and a rebuild can reuse the one you have. No free signing lasts longer. With a paid Apple Developer Program membership, you can share builds through TestFlight, where [each build works for up to 90 days](https://developer.apple.com/help/app-store-connect/test-a-beta-version/testflight-overview/), or publish on the App Store, where apps don't expire this way. Read the [distribution notes](docs/release/distribution.md) first: Moonlid is GPL-3.0.
+
+### Sleep, screen and microphone
 
 Choose **Turn Sleep Back On** under **Availability** when you finish. Ending the timer alone leaves the system setting unchanged. See the [recovery guide](docs/guides/SKYDIVE_SETUP.md#6-recovery) for screen and microphone issues.
 

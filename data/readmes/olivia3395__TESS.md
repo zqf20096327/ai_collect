@@ -158,7 +158,6 @@ MSE comparison:
 </div>
 
 - Financial datasets: substantial gains under pronounced event-driven non-stationarity.
-- General datasets: runner-up on Environment, showing stable predictive capability.
 - Overall: up to 29.1% MSE reduction over the strongest baseline.
 
 ## Installation

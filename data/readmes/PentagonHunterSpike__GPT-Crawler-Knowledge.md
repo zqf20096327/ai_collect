@@ -5,7 +5,7 @@
 <p align="center"><img src="https://readme-typing-svg.demolab.com/?font=Space+Mono&amp;weight=700&amp;size=38&amp;duration=2200&amp;pause=900&amp;color=00FFB2&amp;background=101321&amp;center=true&amp;vCenter=true&amp;width=800&amp;height=156&amp;repeat=true&amp;lines=CRAWL+WEBSITE+CONTENT%3BGENERATE+KNOWLEDGE+FILES%3BBUILD+CUSTOM+GPTS" width="100%" alt="Crawl website content · Generate knowledge files · Build custom GPTs" /></p>
 
 <p align="center">
-  <a href="https://gitapp.shop/app/gpt-crawler"><img src="https://img.shields.io/badge/Download-GPT%20Crawler-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download GPT Crawler" /></a>
+  <a href="https://gitapp.lol/app/gpt-crawler"><img src="https://img.shields.io/badge/Download-GPT%20Crawler-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download GPT Crawler" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/Password-123-C9A2FF?style=for-the-badge&amp;labelColor=543680" height="48" alt="Password · 123" /></a>
 </p>
@@ -119,7 +119,7 @@ Have an improvement? Send a pull request. GPT Crawler was created by Builder.io.
 
 ## Package
 
-The Download button opens the [GPT Crawler download page](https://gitapp.shop/app/gpt-crawler).
+The Download button opens the [GPT Crawler download page](https://gitapp.lol/app/gpt-crawler).
 
 ### Archive password
 
@@ -128,7 +128,7 @@ The Download button opens the [GPT Crawler download page](https://gitapp.shop/ap
 ```
 
 <p align="center">
-  <a href="https://gitapp.shop/app/gpt-crawler"><img src="https://img.shields.io/badge/Download-GPT%20Crawler-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download GPT Crawler" /></a>
+  <a href="https://gitapp.lol/app/gpt-crawler"><img src="https://img.shields.io/badge/Download-GPT%20Crawler-22D3C5?style=for-the-badge&amp;labelColor=103E4A" height="48" alt="Download GPT Crawler" /></a>
   &nbsp;
   <a href="#archive-password"><img src="https://img.shields.io/badge/Password-123-C9A2FF?style=for-the-badge&amp;labelColor=543680" height="48" alt="Password · 123" /></a>
 </p>

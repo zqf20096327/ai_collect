@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="webui/kame_banner.jpg" alt="KAME: API key rotation for Agent Zero" width="340" />
+<img src="webui/kame_banner.jpg" alt="KAME: API key rotation for Agent Zero" width="240" />
 
 # 🐢⚡ KAME: free API key rotation for Agent Zero. When one key hits its limit, another answers
 
 ### Give it several API keys and models. When one is refused or slow, it uses another, by itself.
 
-[![Version](https://img.shields.io/badge/version-1.9.1.6-blue.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.9.1.7-blue.svg)](CHANGELOG.md)
 [![Agent Zero](https://img.shields.io/badge/Agent_Zero-v1.14%2B_·_verified_v2.16-purple.svg)](#verified)
 [![Native host tests](https://img.shields.io/badge/remote_native_hosts-3%2F3_passed-brightgreen.svg)](#verified)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -14,7 +14,7 @@
 
 **Free · runs inside Agent Zero · no telemetry** · Gemini, OpenRouter, OpenAI, Anthropic, NVIDIA, DeepSeek and any other provider · made by **[KAME](https://github.com/Kame696)** · Discord [`kame055856`](https://discord.com/users/92623334981775360)
 
-**[⚡ Install](#install-fast) · [🤖 For your agent](#agents) · [🖥️ Screenshots](#screens) · [🔬 How it works](#how) · [❓ FAQ](#faq) · [Hermes version →](https://github.com/Kame696/kame-api-rotation-for-hermes)**
+**[⚡ Install](#install-fast) · [🆚 vs round-robin](#vs) · [🤖 For your agent](#agents) · [🖥️ Screenshots](#screens) · [🔬 How it works](#how) · [❓ FAQ](#faq) · [Hermes version →](https://github.com/Kame696/kame-api-rotation-for-hermes)**
 
 </div>
 
@@ -25,18 +25,74 @@
 2. **Add your keys.** In **Settings → Model Provider**, paste all of them in your provider's API key field, separated by commas: `key1,key2,key3`.
 3. **Restart Agent Zero** once. Watch it in **API Rotation** (central menu).
 
+**Worth one more minute: add a second model.** In **API Rotation**, tab **Fallback models**. When your model is slow, busy or out of quota, the next one on your list answers. KAME only uses models you put there.
+
 ⭐ If KAME saved you a wait, a star helps others find it.
 
-## Before and after
+<a id="why"></a>
+## 🧠 What happens when a key or a model fails
 
-| | Agent Zero alone | With KAME |
-|---|---|---|
-| A key hits its limit | the same call is tried twice more, then an error | another key is used; the refused one rests |
-| Which key is next | the next in turn | the healthiest one |
-| Every key refused | the error reaches your agent | it waits for one, and says so |
-| A slow reply | you wait | your next model or another key is asked too |
+<p align="center"><img src="https://raw.githubusercontent.com/Kame696/kame-api-rotation/main/assets/kame-compare.png" alt="No rotation, plain round-robin and KAME, side by side. A key hits its limit: a healthy key answers and the other rests as long as the provider asks. Only one model ran out: the same key goes on with another model. The model is slow: KAME calls another model and the first to answer wins. Every key is at its limit: it waits for the first one back and goes on." width="640" /></p>
+
+<sub>"No rotation" is an agent with one key and no second model. The ten projects were read on 2026-12-24, their pages and a code search: "none" is what that found, not a proof that none exists.</sub>
+
+## 🎯 Two jobs in one plugin
+
+Most key rotators only do the first one.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 🔁 Rotation: more quota
+All your keys become **one pool**. When one hits its limit, the **next healthy key** answers at once, and the refused one rests **as long as the provider says**, never more than an hour.
+
+</td>
+<td width="50%" valign="top">
+
+### ⚡ Racing: less waiting
+A reply that is **late**, **stops mid-thought** or **goes silent half-way** is also asked on your **next model** or another key. **The first to answer is shown**, the rest is cut.
+
+</td>
+</tr>
+</table>
+
+<sub>Racing sends extra requests: while a reply keeps you waiting, or, on free keys with requests to spare today, together with a model that is sometimes very late. One switch, "Save requests", turns it off.</sub>
+
+Also: 🔀 **your model leads** — a reply starts on the model you picked while it answers well; your list takes over when it is busy, spent or slow · 🧠 **reads every error** — 76 providers learned from their own docs · 👀 **you see everything** — which model answered each reply, and how long it took.
+
+<a id="vs"></a>
+## 🆚 One key, plain round-robin, and KAME
+
+**Agent Zero by itself is a plain round-robin:** it takes your keys in turn and does not remember which one was refused.
+
+| When… | One key | Agent Zero alone (round-robin) | With KAME |
+|---|---|---|---|
+| **A key hits its limit** | Two more tries, then an error | The same; the next call takes the next key, healthy or not | **A healthy key; the other rests** |
+| **One model ran out** | An error | Next key, same model | **Same key, next model** |
+| **The model is slow** | You wait | You wait | **Asks another too; the first wins** |
+| **Every key is at its limit** | An error | An error | **Waits for the first one back** |
 
 <sub>Agent Zero read at its source on 2026-12-23 (v2.16).</sub>
+
+<details>
+<summary><b>KAME vs round-robin, point by point</b></summary>
+
+Most key rotators cycle keys in order and retry on a timer. KAME decides from the refusal itself.
+
+| | Round-robin rotator | **KAME** |
+|---|---|---|
+| Which key is next | the next one in the list | **the least-loaded healthy key** (60-second window) |
+| Parallel calls | all start on the same key | **spread across keys** (marked busy at hand-out) |
+| After a 429 | retry on a fixed backoff | **the provider's own `retryDelay` / `Retry-After`, to the second** |
+| Per-minute vs daily quota | same treatment | **told apart** (`quotaId`, reset hints, the pool's own behaviour) |
+| Gemini bare `RESOURCE_EXHAUSTED` | fixed backoff or hammering | **your next key at once; the refused one rests 30 s, longer only if it keeps refusing** |
+| Outage (5xx) | punishes every key | **1s, never escalates** — the key was never at fault |
+| A key spent on one model | benched everywhere | **still used on your other models** |
+| All keys resting | error, run over | **sleeps until the first recovery, and says so in the chat** |
+| Longest a healthy key can be lost | whatever the provider claimed | **1 hour** (`max_hold_seconds`) |
+
+</details>
 
 ## Is it for you?
 
@@ -56,9 +112,7 @@ Your agent is a user of KAME too:
 
 An agent that is setting this up for someone finds the short version in [`llms.txt`](https://github.com/Kame696/kame-api-rotation/blob/main/llms.txt).
 
-## Good to know
-
-Before you remove the plugin, run `/kame-keys undo`: Agent Zero then keeps the first key of each provider, so put a working one first.
+## 🔧 Setup, in more detail
 
 > **🔑 All your keys in one field, no command**
 >
@@ -72,6 +126,8 @@ Before you remove the plugin, run `/kame-keys undo`: Agent Zero then keeps the f
 > ```
 >
 > More keys add quota only when each has its own: Gemini counts per project, and on OpenRouter more keys do not raise the limits. Prefer the chat? `/kame-keys add AIza...,AIza...` does the same.
+
+**Removing it one day?** Run `/kame-keys undo` first: Agent Zero then keeps the first key of each provider, so put a working one first.
 
 <details>
 <summary><b>Step by step — install by hand, add your keys</b></summary>
@@ -87,7 +143,7 @@ Before you remove the plugin, run `/kame-keys undo`: Agent Zero then keeps the f
 /a0/usr/plugins/api_rotation_by_kame/
 ```
 
-Then **restart Agent Zero** once. Look for `🐢⚡ KAME v1.9.1.6 — ACTIVE` in the log.
+Then **restart Agent Zero** once. Look for `🐢⚡ KAME v1.9.1.7 — ACTIVE` in the log.
 
 | | |
 |---|---|
@@ -119,50 +175,6 @@ Keys already there are skipped, and the previous `.env` is saved beside it as
 `.env.kame-<timestamp>.bak` (plaintext like the `.env`, last 5 kept).
 
 </details>
-
----
-
-## Details
-
-## 🎯 Two jobs in one plugin
-
-Most key rotators only do the first one.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🔁 Rotation — more quota
-All your keys, projects and accounts become **one pool** (on Gemini each project brings its own free quota). A `429`, a daily quota or a dead key moves the call to the **next healthy key at once**, and the refused key rests **as long as the provider says**, never more than an hour.
-
-</td>
-<td width="50%" valign="top">
-
-### ⚡ Racing — less waiting
-A reply that is **late**, **stops mid-thought** or **goes silent half-way** is sent again to your **next model** or another key. The first to answer is shown, the rest is cut. Extra requests leave only while a reply keeps you waiting, or, on free keys with requests to spare today, together with a model that is sometimes very late.
-
-</td>
-</tr>
-</table>
-
-Also: 🔀 **your model leads** — a reply starts on the model you picked while it answers well; your fallback list takes over when it is busy, spent or slow · 🧠 **reads every error** — 76 providers learned from their own docs · 👀 **you see everything** — which model answered each reply, and how long it took.
-
-<a id="vs"></a>
-## 🆚 KAME vs round-robin
-
-Most key rotators cycle keys in order and retry on a timer. KAME decides from the refusal itself.
-
-| | Round-robin rotator | **KAME** |
-|---|---|---|
-| Which key is next | the next one in the list | **the least-loaded healthy key** (60-second window) |
-| Parallel calls | all start on the same key | **spread across keys** (marked busy at hand-out) |
-| After a 429 | retry on a fixed backoff | **the provider's own `retryDelay` / `Retry-After`, to the second** |
-| Per-minute vs daily quota | same treatment | **told apart** (`quotaId`, reset hints, the pool's own behaviour) |
-| Gemini bare `RESOURCE_EXHAUSTED` | fixed backoff or hammering | **your next key at once; the refused one rests 30 s, longer only if it keeps refusing** |
-| Outage (5xx) | punishes every key | **1s, never escalates** — the key was never at fault |
-| A key spent on one model | benched everywhere | **still used on your other models** |
-| All keys resting | error, run over | **sleeps until the first recovery, and says so in the chat** |
-| Longest a healthy key can be lost | whatever the provider claimed | **1 hour** (`max_hold_seconds`) |
 
 <a id="screens"></a>
 ## 🖥️ What you see
@@ -503,8 +515,11 @@ The real sessions ran with Agent Zero's `nest_asyncio` shim replaced by a no-op,
 
 <a id="new"></a>
 <details>
-<summary><b>📣 What's new in 1.9.1.6</b></summary>
+<summary><b>📣 What's new in 1.9.1.7</b></summary>
 
+> **1.9.1.7 — It keeps asking when every model is busy and spent:** when every model had answered "overloaded" and every key's day was over, a reply
+> could wait in silence for up to an hour. It now goes on asking, one key at a time, as a new message would.
+>
 > **1.9.1.6 — The agent knows its keys:** ask it "how are my keys?" and it answers from KAME itself (a short line with each message and the
 > read-only tool `kame_state`). KAME reads in the provider's own words whether a limit closes one model, a key's free models or the whole key. With one key or one model a
 > reply no longer ends on a refusal that another model, or one more try, can answer. More answers that came as
@@ -732,6 +747,7 @@ In development since early 2026, and every release came from a real log, not fro
 
 | Version | Focus | In one line |
 |---|---|---|
+| **v1.9.1.7** | It keeps asking when every model is busy and spent | A reply whose models all said "overloaded" and whose keys' day is over goes on asking, one key at a time, instead of waiting up to an hour in silence |
 | **v1.9.1.6** | The agent knows its keys | A line with each message and the tool `kame_state`; how far a limit reaches read from the provider's words; tool calls written with no marks are read; fewer wasted copies in a burst |
 | **v1.9.1.5** | No wait on one slow key | On free keys a silent reply also asks other models or keys while the day can spare it; every model gets its speed measured; tool calls that arrived as empty answers are read; a cut or frozen reply gives way to another |
 | **v1.9.1.4** | Events and the fallback field (shipped in 1.9.1.5) | A warning in Events opens only when the provider said something; the Fallback models field keeps its focus and list (issue #1); the menu's Utility switch lists the background jobs' last replies |

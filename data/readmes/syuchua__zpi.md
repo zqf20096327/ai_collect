@@ -12,7 +12,7 @@
 </p>
 
 <p>
-  <a href="https://zpi.yuchu.me"><img src="https://img.shields.io/badge/Website-zpi.yuchu.me-F7A41D?style=flat-square&logoColor=09090B" alt="Website" /></a>
+  <a href="https://zpiagent.com"><img src="https://img.shields.io/badge/Website-zpiagent.com-F7A41D?style=flat-square&logoColor=09090B" alt="Website" /></a>
   <a href="https://github.com/syuchua/zpi/releases/latest"><img src="https://img.shields.io/github/v/release/syuchua/zpi?style=flat-square&color=10B981" alt="Latest Release" /></a>
   <a href="https://github.com/syuchua/zpi/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/syuchua/zpi/ci.yml?style=flat-square&label=CI" alt="CI" /></a>
   <a href="https://github.com/syuchua/zpi-plugins"><img src="https://img.shields.io/badge/Plugins-syuchua%2Fzpi--plugins-18181B?style=flat-square" alt="Official Plugins" /></a>
@@ -20,12 +20,14 @@
 </p>
 
 <p>
-  <a href="https://zpi.yuchu.me">Website</a> ·
-  <a href="https://zpi.yuchu.me/playground/">WASM Playground</a> ·
+  <a href="https://zpiagent.com">Website</a> ·
+  <a href="https://zpiagent.com/playground/">WASM Playground</a> ·
   <a href="#quick-start">Quick Start</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#official-zig-plugins">Official Plugins</a> ·
-  <a href="#documentation">Docs</a>
+  <a href="#documentation">Docs</a> ·
+  <strong>English</strong> ·
+  <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p>
@@ -47,7 +49,7 @@ Supports **macOS (`arm64` / `x64`)**, **Linux (`x64` / `arm64`, both `glibc` and
 
 ```sh
 # Shell installer (auto-detects OS/Arch/libc, SHA-256 verified, atomic symlink)
-curl -fsSL https://zpi.yuchu.me/install.sh | bash
+curl -fsSL https://zpiagent.com/install.sh | bash
 
 # Homebrew (macOS & Linux)
 brew install syuchua/tap/zpi
@@ -61,7 +63,7 @@ docker run --rm -it -e ANTHROPIC_API_KEY -v "$PWD:/workspace" ghcr.io/syuchua/zp
 On Windows x64, install from PowerShell and use PowerShell 7 or Git Bash for agent shell commands.
 
 ```powershell
-irm https://zpi.yuchu.me/install.ps1 | iex
+irm https://zpiagent.com/install.ps1 | iex
 zpi doctor
 zpi --shell pwsh
 ```
@@ -121,7 +123,7 @@ zig build -Dtui=none           # Headless binary for -p, --mode json, --mode rpc
 
 ### Optional browser UI (`zpi-web` plugin) &amp; Live WASM Playground
 
-- **Live in your browser (zero install)**: Try the 412 KiB (~143 KiB gzip, 0 host imports) freestanding Zig WASM kernel at **[zpi.yuchu.me/playground](https://zpi.yuchu.me/playground/)** — includes 1-click BM25 Context Mode, live DOM agent, state snapshot/compaction, Anthropic wire/cache demos, and BYOK mode.
+- **Live in your browser (zero install)**: Try the 412 KiB (~143 KiB gzip, 0 host imports) freestanding Zig WASM kernel at **[zpiagent.com/playground](https://zpiagent.com/playground/)** — includes 1-click BM25 Context Mode, live DOM agent, state snapshot/compaction, Anthropic wire/cache demos, and BYOK mode.
 - **Local workspace (`zpi-web`)**: [Zpi Web](docs/zpi-web.md) is an optional **pure-Zig app plugin** (`~555 KB`, zero Node.js required) with safe Markdown rendering, collapsible Thinking blocks, live tool cards &amp; native approvals, Plan Mode / Compact / token telemetry, image attachments, session history, scoped file editing, Git diffs, and a standalone WASM Chromium extension exporter:
 
 ```sh
@@ -279,12 +281,12 @@ Native CI covers macOS x64/arm64 and Linux x64/arm64 with Zig tests, offline int
 
 ## Documentation
 
-- **Website**: [zpi.yuchu.me](https://zpi.yuchu.me)
+- **Website**: [zpiagent.com](https://zpiagent.com)
 - **Community**: [LINUX DO](https://linux.do) — shared & discussed with the LINUX DO community
 - **Guides & Operations**: [Install, upgrade & remove](docs/install.md) · [Configuration (`settings.json`)](docs/settings.md) · [Security notes](docs/security.md) · [Capability & audit contract](docs/spec/security-capabilities.md) · [Execution boundaries](docs/spec/security-boundaries.md)
 - **Specs & Benchmarks**: [Compatibility matrix](docs/spec/compatibility-matrix.md) · [Performance baseline](docs/spec/performance-baseline.md) · [Platform verification](docs/spec/platform-verification.md) · [Windows and web roadmap](docs/spec/windows-and-web.md) · [Zpi Web and RPC bridge](docs/zpi-web.md) · [Implementation spec](docs/spec/implementation-spec.md)
 - **Plugins & Protocols**: [Zpi plugin contract](docs/spec/zpi-plugin-contract.md) · [Manifest schema](docs/spec/zpi-plugin-manifest.schema.json) · [Worker protocol](docs/spec/zpi-plugin-protocol.md) · [JSONL RPC v1](docs/spec/zpi-rpc-v1.md) · [Native C/Zig ABI](docs/spec/native-plugin-abi.md) · [TypeScript extension host](docs/spec/typescript-extension-host.md)
-- **Recent Releases**: [v0.6.2](docs/releases/v0.6.2.md) · [v0.6.1](docs/releases/v0.6.1.md) · [v0.6.0](docs/releases/v0.6.0.md) · [v0.5.9](docs/releases/v0.5.9.md) · [v0.5.8](docs/releases/v0.5.8.md) · [v0.5.7](docs/releases/v0.5.7.md) · [v0.5.6](docs/releases/v0.5.6.md) · [v0.5.5](docs/releases/v0.5.5.md) · [v0.5.4](docs/releases/v0.5.4.md) · [v0.5.3](docs/releases/v0.5.3.md) · [v0.5.2](docs/releases/v0.5.2.md) · [v0.5.1](docs/releases/v0.5.1.md) · [v0.5.0](docs/releases/v0.5.0.md) · [v0.4.4](docs/releases/v0.4.4.md) · [v0.4.3](docs/releases/v0.4.3.md) · [v0.4.2](docs/releases/v0.4.2.md) · [v0.4.1](docs/releases/v0.4.1.md) · [v0.4.0](docs/releases/v0.4.0.md) · [v0.3.7](docs/releases/v0.3.7.md) · [v0.3.6](docs/releases/v0.3.6.md) · [v0.3.5](docs/releases/v0.3.5.md) · [v0.3.4](docs/releases/v0.3.4.md) · [v0.3.3](docs/releases/v0.3.3.md) · [v0.3.2](docs/releases/v0.3.2.md) · [v0.3.1](docs/releases/v0.3.1.md) · [v0.3.0](docs/releases/v0.3.0.md) · [All releases](https://github.com/syuchua/zpi/releases)
+- **Recent Releases**: [v0.6.3](docs/releases/v0.6.3.md) · [v0.6.2](docs/releases/v0.6.2.md) · [v0.6.1](docs/releases/v0.6.1.md) · [v0.6.0](docs/releases/v0.6.0.md) · [v0.5.9](docs/releases/v0.5.9.md) · [v0.5.8](docs/releases/v0.5.8.md) · [v0.5.7](docs/releases/v0.5.7.md) · [v0.5.6](docs/releases/v0.5.6.md) · [v0.5.5](docs/releases/v0.5.5.md) · [v0.5.4](docs/releases/v0.5.4.md) · [v0.5.3](docs/releases/v0.5.3.md) · [v0.5.2](docs/releases/v0.5.2.md) · [v0.5.1](docs/releases/v0.5.1.md) · [v0.5.0](docs/releases/v0.5.0.md) · [v0.4.4](docs/releases/v0.4.4.md) · [v0.4.3](docs/releases/v0.4.3.md) · [v0.4.2](docs/releases/v0.4.2.md) · [v0.4.1](docs/releases/v0.4.1.md) · [v0.4.0](docs/releases/v0.4.0.md) · [v0.3.7](docs/releases/v0.3.7.md) · [v0.3.6](docs/releases/v0.3.6.md) · [v0.3.5](docs/releases/v0.3.5.md) · [v0.3.4](docs/releases/v0.3.4.md) · [v0.3.3](docs/releases/v0.3.3.md) · [v0.3.2](docs/releases/v0.3.2.md) · [v0.3.1](docs/releases/v0.3.1.md) · [v0.3.0](docs/releases/v0.3.0.md) · [All releases](https://github.com/syuchua/zpi/releases)
 
 ## Development Checks
 

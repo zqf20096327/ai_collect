@@ -51,7 +51,7 @@ Every edit is stored as a plain JSON file (`edl.json`, an *edit decision list*).
 - **Category suggestion.** After a first look at your video, Vedit suggests the category that fits (talk, game or event). It is a prompt with one button, never automatic.
 
 ### Editing
-- **Smart cuts.** Removes dead air, filler words (*um*, *uh*) and flubbed takes, keeping the final take. Cuts are word-accurate, so a word is never cut in half.
+- **Smart cuts.** Removes dead air, filler words (*um*, *uh*) and flubbed takes, keeping the final take. Cuts follow the voice itself, so they land in the quiet around a word.
 - **Jump-cut masking.** Alternating punch-in zooms hide cuts in single-camera footage.
 - **Platform presets.** YouTube, Shorts, TikTok, Reels, LinkedIn (square), podcast, tutorial.
 - **Multi-format export.** Render one edit as 16:9, 9:16, 1:1 and 4:5, with face-aware cropping.
@@ -70,12 +70,20 @@ Every edit is stored as a plain JSON file (`edl.json`, an *edit decision list*).
 - Ten bundled caption fonts (Montserrat ExtraBold by default, the usual Reels look), so the preview and the export
   match on any computer; size, text and highlight colour, outline, shadow, all caps and an exact words-at-a-time count
 - `.srt` export for upload to YouTube and other platforms
-- Custom spelling fixes and caption colors per speaker
+- Every word can be corrected: retype one or several as any number of words, leave some out, or fix a spelling everywhere at once
+- Wrong language picked on import? Vedit listens again in the right one and keeps your cuts (Windows app)
+- Captions that come too early or late can be moved, and they sit at any height
+- Caption colors per speaker
 
 ### Audio
-- Voice enhancement (compression and presence EQ) and optional noise reduction
+- Voice clean-up: a soft speaker is brought up to a loud one, with compression and presence EQ, and optional noise reduction
+- Recordings with the game and the microphone on separate tracks (OBS, ShadowPlay) keep both
 - Background music that ducks automatically under speech
 - Loudness normalization to platform targets (EBU R128)
+
+### Export quality
+- The picture is compressed once: clips are cut near-lossless, then encoded in one final pass at *Normal* or *High* quality
+- HDR phone videos keep their colours, and recordings with an uneven frame rate stay smooth
 
 ### Creator tools
 - **Brand kit.** Fonts, caption colors, logo watermark, intro/outro, music and LUT, applied to every video
@@ -276,15 +284,15 @@ tours off or replays them all.
 
    | Tool | What it does |
    |---|---|
-   | Transcript | Click a word to cut it or fix its spelling; crossed-out words are removed |
-   | Captions | Style, font, size, all caps, exact words at a time, text and highlight colour, outline, shadow, word bounce, position; Reset look |
-   | Text | Add text at the playhead, type it, choose its font, colour, box or outline and how it comes in, place it top, middle or bottom, copy or delete it |
-   | B-roll | A photo or video over the clip as a cover, a small window or an insert that pauses the main video, with a fade. **Suggest b-roll** finds the moments the clip names a thing or place and the photos or videos in a folder you pick that show it (by file name, and by meaning with an AI key; only the words and file names are sent) |
+   | Transcript | Click a word, or shift-click several, to cut them, change what the captions say or leave them out of the captions; crossed-out words are removed. **Wrong language?** listens to the video again in another one and keeps the cuts |
+   | Captions | Style, font, size, all caps, exact words at a time, text and highlight colour, outline, shadow, word bounce, height, timing (up to 2 s earlier or later); Reset look |
+   | Text | Add text at the playhead, type it, choose its font, size, colour, box or outline and how it comes in, drag it anywhere on the video, copy or delete it |
+   | B-roll | A photo or video over the clip as a cover, a small window or an insert that pauses the main video, with a fade. A small window can be dragged anywhere and be any size, and layers can be see-through. **Suggest b-roll** finds the moments the clip names a thing or place and the photos or videos in a folder you pick that show it (by file name, and by meaning with an AI key; only the words and file names are sent) |
    | Effects | 15 effects and 10 sounds at the playhead; drag them on the timeline to change when they play and for how long |
    | Sound | Loudness, voice polish, noise reduction, background music |
    | Framing | Shape (9:16, 1:1, 4:5, 16:9 or your own, from 1:3 to 3:1), resolution (480p to 4K), face tracking, zoom, fill, blurred background or bars, the size and place of the picture |
    | Color | 20 filters with a strength, warmth, brightness, contrast, saturation, sharpen, vignette |
-   | Speed | 0.5× to 2×, or 0.25× to 4× for each piece of a gameplay clip; voices keep their pitch, captions and layers stay on their words |
+   | Speed | 0.1× to 16×, for the whole clip or for each piece of a gameplay clip; voices keep their pitch, captions and layers stay on their words |
    | Transition | A cut or one of 27 transitions, with a length; fade in from black and out to black |
 
    The timeline under the player has split, trim, delete, undo and redo, zoom, and lanes for text, b-roll, effects and
@@ -474,6 +482,7 @@ vedit/
 │   ├── vedit.py           CLI entry point
 │   ├── studio_server.py   local API the desktop app talks to (127.0.0.1, token-protected)
 │   ├── studio_jobs.py     background jobs and progress for the app
+│   ├── relisten.py        hears a video again in another language and keeps its cuts
 │   ├── studio_projects.py saved projects
 │   ├── studio_stories.py  story projects for the app
 │   ├── engine_entry.py    entry point of the packaged engine
@@ -482,6 +491,7 @@ vedit/
 │   ├── auto.py            one-command pipeline
 │   ├── analyze.py         footage analysis
 │   ├── transcribe.py      word-level transcription (batched, GPU when available)
+│   ├── soundtracks.py     which sound tracks of a recording belong together (game, microphone)
 │   ├── accel.py           NVIDIA GPU detection for speech recognition and NVENC
 │   ├── models.py          Whisper model downloads and status
 │   ├── proxy.py           fast preview copy of the source video

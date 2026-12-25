@@ -104,6 +104,12 @@ It checks cancellation, partial exports, run ownership, recovery, and message
 ordering without downloading models or running inference. It does not replace
 real-browser rendering or model-runtime validation.
 
+### Companion skill
+
+The [fw skill](https://jeffreys-skills.md/skills/fw?utm_source=github&utm_campaign=franken_whisper) on Jeffrey's Skills.md teaches Claude Code, Codex and other coding
+agents to transcribe with fw: choosing models, telling speakers apart and reading its robot output.
+It needs a paid subscription; fw works without it.
+
 ---
 
 ## The Problem
@@ -1510,4 +1516,4 @@ franken_whisper transcribe [OPTIONS]
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--threads <N>` | `RAYON_NUM_THREADS`, else every logical CPU on a host with at most 32, else the physical core count but at least 32 | Compute threads: the whole run (model load, mel, encoder/decoder kernels, diarization) computes on one pool of the effective width, reused across a batch's inputs. While the recording is transcribed, the speaker model loads on two more threads, or, if the GPU runs the encoder and N is at least 4, it already labels speakers on half of the N. The process adds at most 12 fixed non-compute threads (6 in a plain single-input run). All width sources, including environment and direct library calls, are clamped to the CPUs the process may use (aff
+| `--threads <N>` | `RAYON_NUM_THREADS`, else every logical CPU on a host with at most 32, else the physical core count but at least 32 | Compute threads: the whole run (model load, mel, encoder/decoder kernels, diarization) computes on one pool of the effective width, reused across a batch's inputs. While the recording is transcribed, the s

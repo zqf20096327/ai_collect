@@ -58,7 +58,7 @@ registry, install the same release from GitHub:
 `npm install -g https://github.com/Jgracier/ClikCode/releases/latest/download/clikcode.tgz`.
 
 For VS Code (and VSCodium, Cursor, Windsurf), the **ClikCode** extension
-(`clikcode.clikcode`, on the Visual Studio Marketplace and Open VSX) puts the
+(`clikcode.clikcode`, on the Visual Studio Marketplace) puts the
 same chats in a panel beside your code; it runs the ClikCode you installed.
 The same slash commands work there. Its chat bar shows the account's usage and,
 where turns report a price, what the chat has cost so far ("$1.23 this chat").
@@ -183,7 +183,7 @@ so ClikCode points those back at your real home. Turns still commit, push and
 install as you.
 
 Switch by hand with `/account` in a session, or
-`clikcode sessions set <id> --account <label>`.
+`clikcode sessions command <id> /account <label>`.
 
 ### An older Intel Mac
 
@@ -276,8 +276,10 @@ a time in your chat:
    `SHASUMS256.txt`. The new Node is then run: if it does not, the install
    stops here with what it said. An earlier install's Node that no longer
    runs is replaced, never reused;
-3. git: required — without it the install stops and says how to get it
-   (`xcode-select --install` on macOS, the package manager on Linux);
+3. git: the machine's own; without one (or on a Mac without the developer
+   tools, where `/usr/bin/git` is only a stub) a user-local git from conda-forge
+   into `~/.clikcode/tools/box`, installed by a SHA-256 pinned micromamba that
+   the new Node downloads (no sudo, and no curl or wget needed);
 4. a shallow clone into `~/.local/share/clikcode/src` (or a fetch and hard
    reset of that clone: the directory is ClikCode's own);
 5. `pnpm install --frozen-lockfile` and `pnpm run install-local`, which links
@@ -290,7 +292,10 @@ user?", typed, with nothing suggested or assumed (Esc adds nothing) — and
 remembers it as `user@host`. A refused login asks once more.
 Nothing is copied from this machine — no accounts, sign-ins or settings: the
 other machine signs in to its providers from scratch, in its own chats.
-Windows machines are listed but not supported yet.
+Windows machines (10 and newer, x64 or arm64) install the same way, through PowerShell
+over the machine's own ssh server: ClikCode keeps a Node.js and, if there is no git, a
+pinned MinGit under `%USERPROFILE%\.local\share\clikcode`, with no administrator
+rights. Signing in to a vendor from a Windows machine's chat works the same as on any other machine.
 
 It works both ways. Whenever this machine connects to another one, from the
 board, `/machine`, a chat running there or VS Code, it tells the ClikCode there
@@ -347,10 +352,16 @@ command: `/provider` to pick from a list, or its name directly — `/claude`,
 The conversation keeps its name, its history and its place in your list. No
 vendor can read another vendor's memory, so ClikCode writes the conversation
 into the new tool's own thread where it knows that tool's format, and sends it
-as context where it does not. When a tool has already summarized the opening
-turns (a compaction), the summary goes in their place; `/history` and
-`/export` show it, and the conversation's row says "first N turns summarized".
-On a long thread that costs tokens and a few seconds. Nothing else changes.
+as context where it does not. A conversation larger than the `/compact`
+threshold (or half the new model's window) arrives fitted to it, and the chat
+says "Compacted"; the whole conversation stays in a file the tool is told
+about. On a long thread that costs tokens and a few seconds. Nothing else changes.
+
+ClikCode compacts a conversation by itself once its context passes the
+`/compact` threshold, between turns, using each tool's own compaction (Claude
+Code's `/compact`, Codex's compact operation, Gemini's and Aider's own
+thresholds, ...). A tool with none gets the conversation retold in a fresh
+thread, fitted to half the threshold.
 
 ## MCP servers for ClikCode's own agent
 
@@ -364,6 +375,11 @@ clikcode mcp remove postgres                # forget it
 clikcode mcp login <name>                   # OAuth sign-in to a remote server
 clikcode mcp logout <name>                  # forget that sign-in
 ```
+
+An open ClikCode chat detects changes to this shared MCP configuration and
+quietly restarts at the next idle prompt, reopening the same conversation with
+the updated servers. A running turn finishes first; if the window never goes
+idle, `/restart` switches it when you choose.
 
 A tool's own servers are managed with that tool's own commands (`/mcp` in a
 conversation on it).
@@ -388,18 +404,18 @@ when you would rather type than pick.
 | `clikcode accounts login <tool> [--label <label>]` | Run that tool's own login, kept separate from your others |
 | `clikcode accounts list` / `status` / `logout` / `remove` | Your accounts: what they are called, and what is left on each |
 | `clikcode models` | The models your local accounts offer |
-| `clikcode usage` | The calls and tokens ClikCode recorded, every one (what is left on each account is `accounts list`) |
+| `clikcode usage` | What `/usage all` shows: each provider's accounts, turns, tokens and cost, then the last seven days (what is left on each account is `accounts list`) |
 | `clikcode sessions list` / `show` / `create` / `resume` (also `open`) / `send` / `command` / `set` / `close` | Your conversations, including ones a tool started on its own; `command <id> <slash…>` runs a slash command on one |
 | `clikcode send <prompt> [--chat <id\|name\|last>] [--harness <tool>] [--model <model>] [--permissions <mode>]` | Send one message without opening a session: a new chat, or continue one |
 | `clikcode search <words>` | Find the conversations that mention something, any provider, most mentions first; `--json` gives each hit and its first mention |
 | `clikcode logs [--session <id>] [--role <role>] [--since 10m] [-f]` | What every ClikCode window, worker and editor bridge did, in order; the first place to look when something went wrong |
-| `clikcode permissions [ask\|bypass\|auto]` | Approval behavior for the active chat |
+| `clikcode permissions [ask\|bypass\|auto] [--chat <chat>]` | Approval behavior: the default for new chats, or one chat's with `--chat <chat>` |
 | `clikcode computer on` / `off` / `status` / `inspect` / `login [url] [--new]` / `logins` | Browser and desktop use for ClikCode's agent, and its private sign-in: see `docs/COMPUTER_USE.md` |
 | `clikcode mcp add` / `list` / `remove` / `login` / `logout` | MCP servers for ClikCode's own agent (below) |
 | `clikcode plugin list` / `enable <plugin>` / `disable <plugin>` | Which of Claude Code's plugins ClikCode's own agent uses |
 | `clikcode acp add <command> <binary> [-- <flags>]` / `acp list` / `acp remove` | An ACP agent the catalog does not ship |
-| `clikcode gateway login [--github]` / `gateway status` / `gateway models` | ClikDeploy Gateway sign-in (Google by default), and the models it offers |
-| `clikcode gateway usage [--days N]` | Your AI use and credit as ClikDeploy Gateway records it: every call, by surface and model |
+| `clikcode gateway login [--github]` / `gateway status` / `clikcode models --gateway` | ClikDeploy Gateway sign-in (Google by default), and the models it offers |
+| `clikcode usage --gateway [--days N]` | Your AI use and credit as ClikDeploy Gateway records it: every call, by surface and model |
 | `clikcode gateway credit [--amount USD]` | Add AI credit: opens a Stripe checkout ($5–$500). Paying it also saves your card for automatic top-ups when credit runs low |
 | `clikcode gateway credit --auto-topup on\|off` | Turn those automatic top-ups on or off |
 
@@ -413,12 +429,13 @@ and `--debug` adds the stack and HTTP detail when something fails.
 Most of the time you will not type any of those. You will be in a session,
 where everything is a slash away.
 
-Pressing `/` opens a searchable list of ClikCode's 49 commands. Twelve are pinned
+Pressing `/` opens a searchable list of ClikCode's 54 commands. Fourteen are pinned
 at the top, in the order people reach for them: resume a conversation, pick a
-tool, an account on it, then its model, a private model, the machine it runs on,
-start over, change what needs your approval, then settings, sessions, status and
-help. (The terminal leaves `/resume` out of the list — ← on an empty line is the
-conversation board — so it pins eleven; typed, `/resume` still works.)
+tool, an account on it, then its model, a private model, its reasoning level, the machine it runs on,
+start over, switch Orchestrator on or off, change what needs your approval, then
+settings, sessions, status and help. (The terminal leaves `/resume` out of the
+list — ← on an empty line is the conversation board — so it pins thirteen; typed,
+`/resume` still works.)
 
 | Command | What it does |
 | --- | --- |
@@ -429,6 +446,7 @@ conversation board — so it pins eleven; typed, `/resume` still works.)
 | `/hosted ai` | search Hugging Face and run a hosted AI model on ClikDeploy compute |
 | `/machine` | the machine this chat runs on: move it, add one, or update or remove one |
 | `/new [first message]` | start a fresh conversation (the current one stays resumable) |
+| `/role [on\|off]` | switch Orchestrator on or off for this chat |
 | `/permissions [ask\|bypass\|auto]` (also `/permission`) | approval behavior |
 | `/settings` | configure this workspace (below) |
 | `/sessions` | manage conversations |
@@ -443,7 +461,9 @@ reference reads better that way. All of them, grouped as `/help` groups them:
 | Command | What it does |
 | --- | --- |
 | `/new [first message]` (also `/clear`, `/reset`) | start a fresh conversation (the current one stays resumable) |
-| `/compact [focus]` | ask the selected vendor harness to compact this conversation, where it supports the command |
+| `/stop` | end this chat's turn and the servers and background commands it started (Esc and Ctrl+C leave them running) |
+| `/restart` | reload this window after a ClikCode build or shared tool configuration changes; the chat stays and what is running keeps running |
+| `/compact [tokens]` | compact this conversation now, with the tool's own compaction; `/compact 150k` sets the size at which ClikCode compacts every conversation by itself (default 100k tokens) |
 | `/history` | show this conversation; a summary carried for its opening turns comes first |
 | `/hindsight` | this conversation cut into topics, newest first, with the files each one changed, numbered by your prompts — the numbers `/fork @N` and `/redo @N` take |
 | `/copy` | copy the last answer |
@@ -490,10 +510,13 @@ not reversed.
 | `/model [name]` | choose or set a model |
 | `/hosted ai` | search Hugging Face and run a hosted AI model on ClikDeploy compute: a model of your own, started when you choose it and waited for (the Gateway reports how the start is going) rather than failing |
 | `/effort [level]` | reasoning level |
+| `/role [on\|off]` | switch Orchestrator on or off for this chat; bare, Enter toggles it |
+| `/roles [none\|<role>[,<role>]\|+<role>\|-<role>]` | view or set this chat's roles |
 | `/fast [on\|off]` | on ClikDeploy Gateway, serve from the fastest provider of the model instead of the cheapest |
 | `/permissions [ask\|bypass\|auto]` (also `/permission`) | approval behavior |
 | `/sandbox [on\|off]` | ClikCode's own agent: its shell commands write only the workspace, temp and caches (on by default) |
 | `/computer [on\|off\|inspect\|logins\|login [url] [--new]]` | let the agent use this computer's browser and desktop. `login` signs in privately: the one saved account is used, several show a picker, new logins are saved only once sign-in completes, and one-time codes are asked for each time and never kept. `logins` reviews and removes saved logins (shown only to you); `inspect` shows the sign-in fields without their values |
+| `/browsers [watch\|front\|close <n> \| dismiss <key>]` | every tab ClikCode's browser has open: who holds it, its page, what waits on you, its live view; `watch` opens a live view of one on your desktop, `front` and `close` act on it. Notices from background programs (`clikcode notify`) are listed too; `dismiss` removes one |
 | `/send [steer\|queue]` | messages typed mid-turn: steer them into the running turn at its next pause (where the agent takes steering; elsewhere they queue, and say so), or queue them for after it. Global; bare `/send` shows the two |
 | `/options` | provider-specific modes and controls |
 | `/capabilities` | what the selected provider supports |
@@ -604,13 +627,15 @@ streams at full speed.
 
 ## Development
 
+More docs are indexed in [docs/README.md](docs/README.md); what belongs in ClikCode and what in ClikDeploy is in [docs/CLIKDEPLOY_BOUNDARY.md](docs/CLIKDEPLOY_BOUNDARY.md).
+
 If you want to work on ClikCode itself:
 
 ```sh
 pnpm install
-pnpm build          # dist/index.js (the entry), cli.js, harness-catalog.cjs, ai-router-runtime.cjs
+pnpm build          # dist/index.js (the entry), cli.js, harness-catalog.cjs, ai-router-runtime.cjs;
+                    #   fails on a missing or extra runtime dependency
 pnpm build:analyze  # + bundle report: top inputs by bytes, runtime packages
-pnpm build:strict   # + fail on a missing or extra runtime dependency
 pnpm type-check     # tsc over src/ and over packages/clikrouter
 pnpm test           # the ClikCode suite
 pnpm test:router    # the router package's suite

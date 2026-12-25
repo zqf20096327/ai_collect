@@ -159,7 +159,7 @@ Everything else is an add-on: a service (`./existential.sh service on <slug>`) o
 | [Chatterbox](https://existential.company/docs/ai/chatterbox) · [Qwen3-TTS](https://existential.company/docs/ai/qwen3-tts) | Text → speech |
 | [ComfyUI](https://existential.company/docs/ai/comfyui) | Image and video generation |
 | [GLiNER](https://existential.company/docs/ai/gliner) | A small CPU classifier that routes decree's decisions |
-| [MCP](https://existential.company/docs/ai/mcp) | Tool servers for agents |
+| [Playwright](https://existential.company/docs/ai/playwright) | A browser for agents |
 | [AI box](https://existential.company/docs/hosting/ai-box) | A GPU computer that serves these to every other one, in turns |
 
 ### Voice & Home
@@ -175,6 +175,7 @@ Everything else is an add-on: a service (`./existential.sh service on <slug>`) o
 |---|---|
 | [Nextcloud](https://existential.company/docs/storage/nextcloud) | File sync and sharing, or a Nextcloud elsewhere that `workspace/` syncs with |
 | [Collabora](https://existential.company/docs/storage/collabora) | Document editing in the browser |
+| [Kiwix](https://existential.company/docs/ai/kiwix) | Wikipedia offline, read and searched in a browser |
 | [Obsidian](https://existential.company/docs/services/obsidian) | The desktop app for `workspace/notes/` (not a container) |
 
 ### More apps and tools
@@ -182,8 +183,11 @@ Everything else is an add-on: a service (`./existential.sh service on <slug>`) o
 | | |
 |---|---|
 | [Immich](https://existential.company/docs/services/immich) | Photos and video |
+| [Health](https://existential.company/docs/services/health) | Your phone's heart rate, sleep and screen time, charted |
 | [Actual Budget](https://existential.company/docs/services/actual-budget) | Budgeting |
+| [Audiobookshelf](https://existential.company/docs/services/audiobookshelf) | Podcasts and audiobooks |
 | [Mealie](https://existential.company/docs/services/mealie) | Recipes and meal planning |
+| [Navidrome](https://existential.company/docs/services/navidrome) | Music |
 | [Dashy](https://existential.company/docs/services/dashy) | A start page for everything that's on |
 | [IT-Tools](https://existential.company/docs/services/it-tools) | Developer odds and ends |
 | [Caddy](https://existential.company/docs/hosting/caddy) | A hostname for each add-on, `https://<slug>.<domain>` |

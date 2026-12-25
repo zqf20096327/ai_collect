@@ -1,8 +1,10 @@
 # Pietato: Your Raspberry Pi Entertainment Hub
 
-Pietato turns a Raspberry Pi and a game controller into a media center for live TV, videos, music, radio, photos, smart home controls, security cameras and the games you own. With more than one Pi, they can play music together and sync ESP32 LED lights to the beat. It also works in a GPi Case 2W or GPi Case 2.
+Pietato turns a Raspberry Pi and a game controller into a media center for live TV, videos, music, radio, photos, smart home controls, security cameras and the games you own. Your iPhone can play its sound on it too, with [AirPlay](docs/apps.md#airplay). With more than one Pi, they can play music together, talk to each other over the [intercom](docs/apps.md#intercom), play a game of [Rotten](docs/games.md#rotten) and sync ESP32 LED lights to the beat. It also works in a GPi Case 2W or GPi Case 2.
 
 **Works on:** Raspberry Pi, PCs with Ubuntu or Debian, and the [TrimUI Brick Pro](#trimui-brick-pro).
+
+**Website:** [frogcaller.github.io/Pietato](https://frogcaller.github.io/Pietato/)
 
 <p>
   <img src="docs/home-screen.png" height="260" alt="The home screen">
@@ -30,6 +32,8 @@ For a 64-bit Pi (Zero 2 W, 3, 4, 5 or Compute Module 4) or a TrimUI Brick Pro.
 3. Put the card in the Pi or the Brick Pro and turn it on.
 
 If you skip Imager's settings, add your WiFi in Pietato's Settings. On a Pi, the user is `pi`, with no password until you set one with `sudo passwd pi`.
+
+If you already have a Pietato, a new one can [copy its sign-ins and settings](docs/settings.md#another-pietatos-settings).
 
 ### On Raspberry Pi OS Lite, Ubuntu or Debian
 

@@ -1,84 +1,83 @@
- 中文 | [English](./README.en-US.md)
+[中文](../README.md) | English | [日本語](../README.ja-JP.md)
 
 
 
-# JimuReport 积木报表 —— 免费开源的报表与 BI 工具
+# JimuReport — Free & Open-Source Reporting and BI Tool
 
 v2.6.0 | 2026-12-25
 
 
 [![](https://img.shields.io/badge/Author-北京国炬信息技术-orange.svg)](https://guojusoft.com)
-[![](https://img.shields.io/badge/Blog-积木报表官网-blue.svg)](http://jimureport.com)
-[![](https://img.shields.io/badge/Docs-开发文档-9cf.svg)](https://help.jimureport.com)
-[![](https://img.shields.io/badge/免费-可商用-success.svg)](https://jimureport.com/vip)
-[![](https://img.shields.io/badge/AI-报表%20%26%20大屏%20%26%20ChatBI-ff5722.svg)](https://jimureport.com/skills)
+[![](https://img.shields.io/badge/Website-JimuReport-blue.svg)](http://jimureport.com)
+[![](https://img.shields.io/badge/Docs-Guide-9cf.svg)](https://help.jimureport.com)
+[![](https://img.shields.io/badge/Free-Commercial%20Use-success.svg)](https://jimureport.com/vip)
+[![](https://img.shields.io/badge/AI-Report%20%26%20ChatBI-ff5722.svg)](https://jimureport.com/skills)
 [![GitHub stars](https://img.shields.io/github/stars/jeecgboot/JimuReport.svg?style=social&label=Stars)](https://github.com/jeecgboot/JimuReport)
 [![GitHub forks](https://img.shields.io/github/forks/jeecgboot/JimuReport.svg?style=social&label=Fork)](https://github.com/jeecgboot/JimuReport)
 
 > [!TIP]
-> **🚀 新品推荐：[Prompt2App](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme) —— 说一句话，AI 帮你生成完整应用。** [免费体验 →](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme)
+> **🚀 New: [Prompt2App](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme) — one sentence in, a complete app out.** [Try it free →](https://prompt2app.dev/?utm_source=github_jimureport&utm_medium=readme)
 
 
-> **积木报表：免费开源的报表与 BI 工具，可视化报表设计、数据大屏、仪表盘、打印设计、数据填报一站搞定；AI 一句话生成报表和大屏，Chat2BI 智能问数，类 Excel 在线设计，兼容国产信创数据源，是帆软、润乾报表的免费替代。** ✨
+> **JimuReport: a free and open-source reporting and BI tool — visual report design, data big screens, dashboards, print design, and data entry in one place, plus Chat2BI intelligent Q&A; a free alternative to FineReport and RunQian Report. Generate reports and data screens from one sentence, refine them through conversational AI, design online in an Excel-like editor, and connect to Xinchuang / domestic data sources.** ✨
+
+
+## Product Overview
+
+JimuReport is a **free and open-source reporting and BI tool** that brings visual report design, data big screens, dashboards, print design, data entry, and Chat2BI intelligent Q&A together — free to use, commercial use allowed, and a free alternative to FineReport and RunQian Report.
+
+**A reporting product built for the AI era**: generate reports, big screens, and portals from a single sentence, then modify reports and big screens through conversation — your hands are freed, and "I don't know how to use it" is no longer a problem!
+
+- **✨ AI Assistant**: an AI entry built into the designer, ready once configured. Describe what you need in one sentence or upload a screenshot to generate reports, big screens, and dashboards; not satisfied? Just keep talking and the AI keeps refining.
+- **🎨 Intelligent Big Screen**: generate a complete data big screen from one sentence — chart layout, color theme, and data binding done in one step; Word-like design with freely draggable components for fine-tuning.
+- **💡 Chat2BI Intelligent Q&A (JimuChatBI)**: the first free and open-source conversational BI — no SQL, no drag-and-drop configuration; ask a question and get tables, charts, and grouped summaries.
+- **⚡ AI Skills**: open-source Claude Code skills ([jeecgboot/skills](https://github.com/jeecgboot/skills)) for creating reports, big screens, dashboards, and ChatBI in natural language directly from Claude Code.
+- **📝 Excel-like Designer**: online drag-and-drop, WYSIWYG, with fine-grained control for complex reports.
+- **💎 Enterprise Features**: grouping / cross-tab / master-detail reports, **multi-sheet reports**, data drill-down, **one-click printing**, form-overlay & invoice printing, **data filling**, **mobile reports**, QR/barcodes, and more.
+- **🚀 Full-Scenario Coverage**: big screens, dashboards, portals, and mobile — develop once, adapt everywhere; compatible with Xinchuang / domestic data sources.
+
+> - **Open Source First** — building "professional, easy-to-use, AI-intelligent" data visualization reports, big screens, and portals
+> - **License** — free to use, commercial use allowed, source code not open
+
+
+## Background
+
+Reports are an indispensable part of enterprise IT, yet the industry has long lacked a tool that is both free and genuinely good — free options are mostly weak and not intelligent enough, while commercial reports are expensive. That is exactly why we set out to build a free reporting tool.
+
+So what kind of report should it be? With the rise of low-code, the traditional model of designing templates in a tool and then integrating them with systems has become outdated. What we pursue is fully online design with visual, zero-barrier operation — truly simple, easy to use, and intelligent.
+
+And with the arrival of the AI wave, JimuReport goes a step further by introducing **AI capabilities** — built-in Claude Code skills let you generate reports, big screens, dashboards, and **JimuChatBI conversational analytics** from a single sentence, shifting report design from "dragging" to "conversation" for true intelligence and efficiency.
+
+**JimuChatBI — the first free and open-source conversational intelligent data analytics product (Chat2BI)**: a truly AI-powered reporting tool is here! Users simply describe their analysis needs in chat, and the system automatically generates tables, charts, and grouped summaries, with conversational AI refinement and optimization to handle even complex reporting scenarios with ease.
+
+
+## Why Choose JimuReport
+
+>    **Permanently free · AI-intelligent · full-scenario** — **JimuChatBI: the first free and open-source conversational intelligent data analytics product (Chat2BI)**. Generate reports and data screens from one sentence, design with Excel-like drag-and-drop, with 30+ data sources, complex reports, precise printing, data filling, big screens and dashboards all in one. The reporting tool of choice for the low-code era!
+
+- **JimuChatBI is now live**: the **first free and open-source conversational intelligent data analytics product (Chat2BI)**. Just tell AI what you need — tables, charts, and grouped summaries are generated automatically; want a big screen, one sentence does that too. Welcome to the AI era of data analytics.
+- **Quick Integration**: works with any SpringBoot scaffold project.
+- **AI-Powered**: built-in Claude Code skills (AI report / big screen / dashboard / ChatBI) generate editable visualization pages from a single sentence or a screenshot, with conversational AI refinement and optimization.
+- **Excel-like Designer**: web drag-and-drop, WYSIWYG; supports multi-sheet, unlimited rows/columns, frozen panes, plus report functions like SUMIFS / VLOOKUP / IF with automatic totals.
+- **Complex Reports**: full coverage of grouping, cross-tab, master-detail, detail, multi-header, data drill-down, alerts, conditional query, and QR/barcode reports.
+- **Data Binding & Big Data**: compatible with 30+ data sources (MySQL, Oracle, DM, KingbaseES, plus Hive, ClickHouse, Doris, ES, MongoDB, files / multi-files, etc.), with SQL / API / JSON / WebSocket multi-source binding and chart linkage & drill-down.
+- **Localization (Xinchuang)**: full support for the Xinchuang ecosystem, adapting to domestic databases such as DM, KingbaseES, ShenTong, and Huawei GaussDB, and running on domestic operating systems like Kylin and UOS.
+- **Precise Printing & Form Filling**: form-overlay and background printing, seamless invoice/certificate printing; online form filling with write-back to the database; export to Excel / PDF / Word / image.
+- **Big Screens & Dashboards**: ECharts with 28+ chart types, Word-style drag-and-drop big screens, 24-column grid dashboards, paired with portal business boards.
+- **Mobile & Full-Scenario**: reports, big screens, and dashboards — develop once, adapt to PC / mobile / big screen / portal.
 
 
 
 
-## 产品介绍
+## Quick Integration
 
-积木报表是一款**免费开源的报表与 BI 工具**，集可视化报表设计、数据大屏、仪表盘、打印设计、数据填报和 Chat2BI 智能问数于一体，功能免费、可商用，可作为帆软、润乾报表的免费替代。
+> Supports quick integration into SpringBoot scaffold projects. SpringBoot4 requires JDK17+, SpringBoot2 requires JDK8+. See the [integration docs](https://help.jimureport.com/quick.html) for details.
 
-**AI 时代的报表产品**：一句话即可生成报表、大屏、门户，用对话的方式修改报表和大屏——彻底解放双手，告别“产品不会用”的难题！
+> ⚠️ **Signing changed in v2.5.4**: upgrade JimuReport and JimuBI together, with JimuChatBI `1.2.0`, or signature checks fail.
 
-- **✨ AI 助手**：设计器内置 AI 入口，配置即用。一句话描述需求或上传截图，自动生成报表、大屏、仪表盘；不满意就接着说，AI 持续修改优化。
-- **🎨 智能大屏**：一句话生成完整数据大屏，图表布局、配色主题、数据绑定一步到位；类 Word 风格设计，组件随意拖动微调。
-- **💡 Chat2BI 智能问数（JimuChatBI）**：首款免费开源对话式 BI，不写 SQL、不拖拽配置，提问即得表格、图表与分组汇总。
-- **⚡ AI Skills**：开源 Claude Code 技能包（[jeecgboot/skills](https://github.com/jeecgboot/skills)），在 Claude Code 中用自然语言直接创建报表、大屏、仪表盘与 ChatBI。
-- **📝 类 Excel 设计器**：在线拖拽、所见即所得，复杂报表也能精细调整。
-- **💎 企业级功能**：分组 / 交叉 / 主子报表、**多 Sheet 报表**、数据钻取、**一键打印**、套打与发票打印、**数据填报**、**移动端报表**、二维码条码等一应俱全。
-- **🚀 全场景覆盖**：大屏、仪表盘、门户、移动端一次开发、多端适配，兼容国产信创数据源。
+#### Step 1: Add JimuReport Dependencies
 
-> - **专注开源** —— 打造「专业 · 易用 · AI 智能」的数据可视化报表、大屏与门户
-> - **开源协议** —— 功能免费、可商用、代码不开放
-
-
-## 产生背景
-
-报表是企业 IT 建设中不可或缺的一环，但行业内长期缺少一款免费又好用的产品——免费的大多功能薄弱、不够智能，商业报表又价格高昂。正因如此，我们萌生了打造一套免费报表的初衷。
-
-那么，要做一款怎样的报表？随着低代码理念兴起，"先用工具设计模板、再与系统集成"的传统模式已逐渐落伍。我们追求的是完全在线设计、可视化、零门槛操作，真正实现简单、易用又智能的报表。
-
-而随着 AI 浪潮到来，积木报表更进一步引入 **AI 能力**——内置 Claude Code 技能，一句话即可生成报表、大屏、仪表盘与 **JimuChatBI 对话式智能分析**，让报表设计从"拖拽"迈向"对话"，真正做到智能、高效。
-
-**JimuChatBI —— 首款免费开源对话式智能数据分析产品（Chat2BI）**：一款真正的 AI 报表诞生了！用户只需像聊天一样说出分析需求，系统即可自动生成表格、图表、分组汇总，并支持对话式 AI 修改优化，复杂报表场景也能轻松应对。
-
-
-## 为什么选择 JimuReport
-
->    **永久免费 · AI 智能 · 全场景覆盖** —— **JimuChatBI：首款免费开源对话式智能数据分析产品（Chat2BI）**，一句话生成报表和数据大屏，类 Excel 拖拽设计，30+ 数据源、复杂报表、精准打印、数据填报、大屏仪表盘一应俱全，低代码时代的报表首选！
-
-- **JimuChatBI 重磅发布**：**首款免费开源对话式智能数据分析产品（Chat2BI）**。对着 AI 说句话，报表就出来了——表格、图表、分组汇总自动生成；想做数据大屏，同样一句话搞定，让数据分析进入 AI 时代。
-- **快速集成**：采用 SpringBoot 的脚手架项目，都可以快速集成。
-- **AI 赋能**：内置 Claude Code 技能（AI 报表 / 大屏 / 仪表盘 / ChatBI），一句话或一张截图，自动生成可编辑的可视化页面，并支持对话式 AI 修改优化。
-- **类 Excel 设计器**：Web 拖拽设计、所见即所得，支持多 Sheet、无限行列、冻结窗口，以及 SUMIFS / VLOOKUP / IF 等报表函数与表达式自动合计。
-- **复杂报表**：分组、交叉、主子、明细、多表头、数据钻取、预警、条件查询、二维码 / 条形码报表全覆盖。
-- **数据联动与大数据**：兼容 30+ 数据源（MySQL、Oracle、达梦、人大金仓，及 Hive、ClickHouse、Doris、ES、MongoDB、文件 / 多文件 等），支持 SQL / API / JSON / WebSocket 多源绑定与图表联动下钻。
-- **信创国产化**：全面支持信创环境，适配达梦、人大金仓、神通、华为高斯等国产数据库，可运行于麒麟、统信 UOS 等国产操作系统，助力国产化替代。
-- **精准打印与填报**：套打、背景打印，发票、证照无缝打印；在线填报回写数据库；导出 Excel / PDF / Word / 图片。
-- **大屏与仪表盘**：ECharts 28+ 图表，类 Word 风格拖拽大屏，24 列栅格仪表盘，搭配门户业务看板。
-- **移动端全场景**：报表、大屏、仪表盘一次开发，PC / 移动 / 大屏 / 门户多端适配。
-
-
-
-## 快速集成
-
-> 支持快速集成 SpringBoot 脚手架项目中。SpringBoot4 版本要求 JDK17 及以上、SpringBoot2 版要求 JDK8+。详细配置见 [快速集成文档](https://help.jimureport.com/quick.html)。
-
-> ⚠️ **v2.5.4 起签名机制变更**：积木报表、积木BI 须同步升级，积木问数须为 `1.2.0`，否则验签失败。
-
-#### 第一步：引入积木报表依赖
-
--   springboot3（支持AI助手）
+-   springboot3
 
 ```
  <dependency>
@@ -86,13 +85,13 @@ v2.6.0 | 2026-12-25
     <artifactId>jimureport-spring-boot3-starter</artifactId>
     <version>2.6.0</version>
  </dependency>
- <!-- mongo、redis和文件数据集支持包，按需引入 -->
+ <!-- MongoDB, Redis, and file dataset support package, add as needed -->
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-nosql-starter3</artifactId>
     <version>2.6.0</version>
  </dependency>
- <!-- 后台导出接口Echart图表支持包，按需引入 -->
+ <!-- Backend export interface ECharts support package, add as needed -->
  <dependency>
     <groupId>org.jeecgframework.jimureport</groupId>
     <artifactId>jimureport-echarts-starter</artifactId>
@@ -100,7 +99,7 @@ v2.6.0 | 2026-12-25
  </dependency>
 ```
 
--   springboot4（支持AI助手）
+-   springboot4
 
 ```
  <dependency>
@@ -110,7 +109,7 @@ v2.6.0 | 2026-12-25
  </dependency>
 ```
 
--   springboot2（不支持AI助手）
+-   springboot2
 
 ```
  <dependency>
@@ -130,9 +129,9 @@ v2.6.0 | 2026-12-25
  </dependency>
 ```
 
-#### 第二步：引入积木 BI 依赖（大屏和仪表盘）
+#### Step 2: Add JimuBI Dependencies (Dashboards and Big Screens)
 
--   springboot3（支持AI助手）
+-   springboot3
 
 ```
 <dependency>
@@ -142,7 +141,7 @@ v2.6.0 | 2026-12-25
 </dependency>
 ```
 
--   springboot4（支持AI助手）
+-   springboot4
 
 ```
 <dependency>
@@ -152,7 +151,7 @@ v2.6.0 | 2026-12-25
 </dependency>
 ```
 
--   springboot2（不支持AI助手）
+-   springboot2
 
 ```
  <dependency>
@@ -162,9 +161,12 @@ v2.6.0 | 2026-12-25
  </dependency>
 ```
 
-#### 第三步：引入积木 ChatBI 依赖（对话式智能数据分析）
+#### Step 3: Add JimuChatBI Dependencies (Conversational Intelligent Data Analysis)
 
-springboot4 版本
+-  The current dependency supports both Spring Boot 4 and Spring Boot 3 projects.
+
+
+springboot4
 ```
 <!-- ChatBI智能问数 -->
 <dependency>
@@ -173,7 +175,7 @@ springboot4 版本
     <version>1.2.0</version>
 </dependency>
 ```
-springboot3 版本
+springboot3
 ```
 <!-- ChatBI智能问数 -->
 <dependency>
@@ -183,420 +185,364 @@ springboot3 版本
 </dependency>
 ```
 
-#### 第四步：初始化 SQL 和必要配置
+#### Step 4: Initialize SQL and Required Configuration
 
 - https://help.jimureport.com/quick.html
 
 
-## 技术文档
+## Quick Links
 
-| 资源 | 地址 |
+| Resource | URL |
 | --- | --- |
-| 🎯 在线体验 | http://jimureport.com/login （手机号一键注册，免费使用） |
-| 📖 开发文档 | https://help.jimureport.com |
-| 🤖 AI 助手 | https://help.jimureport.com/rumen/aiAssistant/ |
-| 🧩 AI Skills| https://github.com/jeecgboot/skills |
-| 🎬 视频教程 | http://jimureport.com/doc/video |
-| 🐛 问题反馈 | https://github.com/jeecgboot/JimuReport/issues/new |
-| 💬 QQ 交流群 | 873666520、854804538(满)、③596660273(满)、①212391162(满)、②929646317(满) |
+| 🎯 Online Demo | http://jimureport.com/login (one-click mobile registration, free to use) |
+| 📖 Documentation | https://help.jimureport.com |
+| 🤖 AI Assistant | https://help.jimureport.com/rumen/aiAssistant/ |
+| 🧩 AI Skills | https://github.com/jeecgboot/skills |
+| 🎬 Video Tutorials | http://jimureport.com/doc/video |
+| 🐛 Issues | https://github.com/jeecgboot/JimuReport/issues/new |
+| 💬 QQ Groups | 873666520, 854804538(full), ③596660273(full), ①212391162(full), ②929646317(full) |
 
 
 
-## AI 助手集成配置
+## Deployment & Running
 
-> AI 助手功能支持 **SpringBoot4 / SpringBoot3**（`jimureport-spring-boot4-starter` / `jimureport-spring-boot3-starter`）。配置完成后，报表设计器内将自动显示 AI 入口，**无需额外部署**，开箱即用。
+#### jimureport-example Environment Requirements
+
+- Requires JDK17+ (this project uses SpringBoot4 architecture)
+- Requires MySQL 5.7+; manually execute `db/jimureport.mysql5.7.create.sql`, which automatically creates the jimureport database
+- Project configuration: `src/main/resources/application-dev.yml`
+- Requires Redis (optional)
+
+#### Green Installation-Free Version
+
+- [Integrated Source Code Run](https://github.com/jeecgboot/JimuReport/tree/master/jimureport-example)
+- [Docker Quick Run](https://help.jimureport.com/docker.html)
+- [Green Installation-Free Version](https://pan.baidu.com/s/1z9VmMz4HCc7GMVbzugetLQ?pwd=xafr)
+
+> Default account: admin. There is no longer a default password of 123456: if none is configured, a random password is generated on each startup and printed to the startup log. Set the `JIMU_ADMIN_PASSWORD` environment variable or `spring.security.user.password` to fix it, [password change supported](https://help.jimureport.com/qa?_highlight=%E5%AF%86%E7%A0%81#4-jimureport-example%E9%A1%B9%E7%9B%AE%E6%80%8E%E4%B9%88%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E5%AF%86%E7%A0%81)
+
+
+## AI-Powered Generation
+
+> A collection of JimuReport Claude Code skills: describe your needs in one sentence and AI generates **AI reports**, **AI big screens**, **AI dashboards**, and **AI conversational BI (JimuChatBI)**, covering the full data-visualization spectrum — no more tedious drag-and-drop.
 >
-> 详细说明：[AI 助手配置文档](https://help.jimureport.com/rumen/aiAssistant/) · [配置教程](https://my.oschina.net/jeecg/blog/19711672)
+> **🎉 JimuChatBI — the first free and open-source conversational intelligent data analytics product (Chat2BI)**: just tell AI what you need — tables, charts, and grouped summaries are generated automatically, handling complex reporting scenarios with ease; want a big screen, one sentence does that too, with conversational AI refinement and optimization. Welcome to the AI era of data analytics.
 
-在 `application.yml` 中增加以下配置：
+#### 🚀 JimuReport Skills
 
-```yaml
-jeecg:
-  jmreport:
-    ai:
-      # OpenAI 兼容接口地址（必填）
-      base-url: https://api.deepseek.com
-      # API Key（必填，留空则 AI 功能不可用）
-      api-key: sk-xxxxxxxxxxxxxxxxxxxx
-      # 模型名（必填）
-      model: deepseek-flash
-      # 单次生成最大 token 数，可选，DeepSeek 合法范围 [1, 393216]
-      max-tokens:
-      # 采样温度，可选，建议设为 0（输出稳定）
-      temperature: 0
-      # chat-completions 路径，可选，默认 /v1/chat/completions
-      completions-path: /v1/chat/completions
-      # AI 自动建表开关：允许 AI 在指定数据源上执行 DDL/DML
-      # ⚠️ 安全警告：此功能会直接操作数据库，生产环境请务必设为 false
-      autoTableEnabled: false
-```
+Generate reports, big screens, and dashboards from one sentence in Claude Code. Installation guide: [https://jimureport.com/skills](https://jimureport.com/skills)
 
-#### 支持的 AI 服务商
-
-积木报表支持任何兼容 **OpenAI Chat Completions API** 的服务商，以下为常用选择：
-
-| 服务商 | base-url | 推荐模型 |
-| --- | --- | --- |
-| DeepSeek（推荐） | `https://api.deepseek.com` | `deepseek-flash` |
-| OpenAI | `https://api.openai.com` | `gpt-4o` |
-| 通义千问（阿里云） | `https://dashscope.aliyuncs.com/compatible-mode` | `qwen-max` |
-| 文心一言（百度） | `https://qianfan.baidubce.com/v2` | `ernie-4.5-8k` |
-| Kimi（月之暗面） | `https://api.moonshot.cn` | `moonshot-v1-32k` |
-| Azure OpenAI | `https://<your-resource>.openai.azure.com` | `gpt-4o` |
-
-> 所有支持 OpenAI Chat Completions API 格式的服务商均可接入，通过 `base-url` 指向对应地址即可。
+> Prompt examples: [AI Reports](https://help.jimureport.com/rumen/jimureport-prompts) · [AI Big Screens](https://help.jimureport.com/rumen/bigscreen-prompts)
 
 
-## 部署与运行
+## Database Compatibility
 
-#### jimureport-example 环境要求
+Supports 30+ data sources including Xinchuang/localized databases, conventional databases, and NoSQL. Fully adapts to domestic databases such as DM, KingbaseES, ShenTong, and Huawei GaussDB, and supports querying non-physical databases like CSV and MongoDB via SQL.
 
-- 要求 JDK17+（本项目 SpringBoot4 架构）
-- 要求 MySQL5.7+，手工执行 `db/jimureport.mysql5.7.create.sql`，会自动创建库 jimureport
-- 项目配置：`src/main/resources/application-dev.yml`
-- 要求 Redis（可选）
-
-#### 绿色免安装版本
-
-- [集成版源码运行](https://github.com/jeecgboot/JimuReport/tree/master/jimureport-example)
-- [Docker 快速运行](https://help.jimureport.com/docker.html)
-- [绿色免安装版本](https://pan.baidu.com/s/1z9VmMz4HCc7GMVbzugetLQ?pwd=xafr)
-
-> 默认账号：admin，口令不再默认为 123456：未配置时每次启动随机生成并打印到启动日志，可通过环境变量 `JIMU_ADMIN_PASSWORD` 或配置 `spring.security.user.password` 固定口令，[支持改密码](https://help.jimureport.com/qa?_highlight=%E5%AF%86%E7%A0%81#4-jimureport-example%E9%A1%B9%E7%9B%AE%E6%80%8E%E4%B9%88%E4%BF%AE%E6%94%B9%E9%BB%98%E8%AE%A4%E5%AF%86%E7%A0%81)
-
-
-## AI 智能生成
-
-> 完成 [AI 助手集成配置](#ai-助手集成配置) 后，报表设计器内 AI 入口即刻可用。一句话描述需求或上传截图，AI 自动生成完整的**报表、大屏、仪表盘、对话式 BI**，覆盖数据可视化全场景，告别繁琐拖拽。
->
-> **🎉 JimuChatBI —— 首款免费开源对话式智能数据分析产品（Chat2BI）**：对着 AI 说句话，报表就出来了——表格、图表、分组汇总自动生成，复杂报表场景轻松应对；想做数据大屏，同样一句话搞定，支持对话式 AI 修改优化，让数据分析进入 AI 时代。
-
-#### 🤖 AI 助手能力一览
-
-| 场景 | 能力说明 | 示例提示词 |
-| --- | --- | --- |
-| **AI 报表** | 自然语言一句话生成分组、交叉、主子等各类复杂报表 | 做一个按部门分组的工资统计报表 |
-| **AI 大屏** | 一句话生成完整大屏，自动完成图表布局、色彩主题与数据绑定 | 做一个智慧物流监控大屏 |
-| **AI 仪表盘** | 自动生成 KPI 看板与业务仪表盘，支持多图表组合 | 生成一个销售运营 KPI 看板 |
-| **AI 对话式 BI（JimuChatBI）** | **首款免费开源对话式智能数据分析产品（Chat2BI）**；自然语言对话式数据分析，自动查询数据并生成可视化洞察，支持对话式 AI 修改优化 | 今年各区域销售额趋势如何；做一个按部门分组的工资统计报表 |
-| **截图还原** | 上传报表 / 大屏截图，AI 自动识别并还原为可编辑模板 | —— |
-| **AI 自动建表** | AI 根据报表需求自动建表并填充示例数据，快速验证效果 | 需开启 `autoTableEnabled: true` |
-
-> 提示词示例库：[AI 报表](https://help.jimureport.com/rumen/jimureport-prompts) · [AI 大屏](https://help.jimureport.com/rumen/bigscreen-prompts)
-
-#### 🚀 积木 Skills
-
-在 Claude Code 中一句话生成报表、大屏和仪表盘，安装方法见官网：[https://jimureport.com/skills](https://jimureport.com/skills)
-
-
-## 数据库兼容
-
-支持信创国产化数据库、常规数据库、NoSQL 等 30 多种数据源，全面适配达梦、人大金仓、神通、华为高斯等国产数据库，并支持以 SQL 的方式去查询 csv、MongoDB 等非物理数据库。
-
-|  数据库   |  支持   |
+|  Database   |  Support   |
 | --- | --- |
 |   MySQL   |  √   |
-|  Oracle、Oracle9i   |  √   |
-|  SqlServer、SqlServer2012   |  √   |
+|  Oracle, Oracle9i   |  √   |
+|  SqlServer, SqlServer2012   |  √   |
 |   PostgreSQL   |  √   |
-|   DB2、Informix   |  √   |
+|   DB2, Informix   |  √   |
 |   MariaDB   |  √   |
-|  SQLite、Hsqldb、Derby、H2   |  √   |
-|   达梦、人大金仓、神通   |  √   |
-|   华为高斯、虚谷、瀚高数据库、 TDengine 涛思数据   |  √   |
-|   阿里云PolarDB、PPAS、HerdDB   |  √   |
-|  Hive、HBase、CouchBase   |  √   |
-|  导入Excel、csv、json文件数据集   |  √   |
-|  SQLite、TiDB、Doris、ClickHouse、 MongoDB-BI   |  √   |
-|  Elasticsearch、MongoDB  |  √   |
+|  SQLite, Hsqldb, Derby, H2   |  √   |
+|   DM, KingbaseES, ShenTong   |  √   |
+|   Huawei GaussDB, XuGu, HighGo, TDengine   |  √   |
+|   Alibaba Cloud PolarDB, PPAS, HerdDB   |  √   |
+|  Hive, HBase, CouchBase   |  √   |
+|  Import Excel, CSV, JSON file datasets   |  √   |
+|  SQLite, TiDB, Doris, ClickHouse, MongoDB-BI   |  √   |
+|  Elasticsearch, MongoDB  |  √   |
 
-未提供脚本的数据库，可以参考 [文档](https://my.oschina.net/jeecg/blog/4905722) 自己转。
+For databases without provided scripts, refer to the [documentation](https://my.oschina.net/jeecg/blog/4905722) to convert them yourself.
 
 
-## 功能清单
+## Feature List
 
-更多功能清单： [http://jimureport.com/plan](http://jimureport.com/plan)
+More feature list: [http://jimureport.com/plan](http://jimureport.com/plan)
 
 <details>
-<summary><b>报表设计器功能清单（点击展开）</b></summary>
+<summary><b>Report Designer Feature List (click to expand)</b></summary>
 
 ```
-├─报表设计器
-│  ├─AI 智能生成
-│  │  ├─自然语言一句话生成报表（Claude Code 技能）
-│  │  ├─截图智能识别还原成可编辑模板
-│  ├─数据源 / 数据集
-│  │  ├─支持多种数据源，如 Oracle、MySQL、SQLServer、PostgreSQL 等主流数据库
-│  │  ├─支持 SQL 编写页面智能化，可以看到数据源下面的表清单和字段清单
-│  │  ├─SQL 数据集
-│  │  ├─API 数据集（以接口方式获取数据）
-│  │  ├─JSON 数据集
-│  │  ├─存储过程数据集
-│  │  ├─支持参数
-│  │  ├─支持单数据源和多数据源设置
-│  │  ├─多源报表（一张报表关联多个数据集，跨库取数）
-│  ├─单元格格式
-│  │  ├─边框
-│  │  ├─字体大小
-│  │  ├─字体颜色
-│  │  ├─背景色
-│  │  ├─字体加粗
-│  │  ├─支持水平和垂直的分散对齐
-│  │  ├─支持文字自动换行设置
-│  │  ├─图片设置为图片背景
-│  │  ├─支持无限行和无限列
-│  │  ├─支持设计器内冻结窗口
-│  │  ├─支持对单元格内容或格式的复制、粘贴和删除等功能
-│  │  ├─等等
-│  ├─报表元素
-│  │  ├─文本类型：直接写文本；支持数值类型的文本设置小数位数
-│  │  ├─图片类型：支持上传一张图表
-│  │  ├─图表类型
-│  │  ├─函数类型
-│  │  └─支持求和
-│  │  └─平均值
-│  │  └─最大值
-│  │  └─最小值
-│  ├─背景
-│  │  ├─背景颜色设置
-│  │  ├─背景图片设置
-│  │  ├─背景透明度设置
-│  │  ├─背景大小设置
-│  ├─数据字典
-│  ├─报表打印
-│  │  ├─自定义打印
-│  │  └─医药笺、逮捕令、介绍信等自定义样式设计打印
-│  │  ├─简单数据打印
-│  │  └─出入库单、销售表打印
-│  │  └─带参数打印
-│  │  └─分页打印
-│  │  ├─套打
-│  │  └─不动产证书打印
-│  │  └─发票打印
-│  ├─数据报表
-│  │  ├─分组数据报表
-│  │  └─横向数据分组
-│  │  └─纵向数据分组
-│  │  └─多级循环表头分组
-│  │  └─横向分组小计
-│  │  └─纵向分组小计
-│  │  └─合计
-│  │  ├─交叉报表
-│  │  ├─明细表
-│  │  ├─带条件查询报表
-│  │  ├─表达式报表
-│  │  ├─带二维码/条形码报表
-│  │  ├─多表头复杂报表
-│  │  ├─主子报表
-│  │  ├─预警报表
-│  │  ├─数据钻取报表
-│  │  ├─多 Sheet 报表
-│  ├─数据填报
-│  │  ├─在线填报录入
-│  │  ├─数据回写数据库
-│  │  ├─填报校验规则
-│  │  ├─下拉/字典/日期等填报控件
-│  │  ├─批量导入填报数据
-│  ├─图形报表
-│  │  ├─柱形图
-│  │  ├─折线图
-│  │  ├─饼图
-│  │  ├─折柱图
-│  │  ├─散点图
-│  │  ├─漏斗图
-│  │  ├─雷达图
-│  │  ├─象形图
-│  │  ├─地图
-│  │  ├─仪表盘
-│  │  ├─关系图
-│  │  ├─图表背景
-│  │  ├─图表动态刷新
-│  │  ├─图表数据字典
-│  ├─参数
-│  │  ├─参数配置
-│  │  ├─参数管理
-│  ├─导入导出
-│  │  ├─导入Excel
-│  │  ├─导出Excel、pdf、word、图片
-│  ├─打印设置
-│  │  ├─打印区域设置
-│  │  ├─打印机设置
-│  │  ├─预览
-│  │  ├─打印页码设置
-│  ├─移动端适配
-│  │  ├─报表 / 图表移动端浏览
-│  │  ├─移动端填报
-│  ├─高级功能
-│  │  ├─数据定时刷新
-│  │  ├─单元格超链接 / 跳转
-│  │  ├─下钻联动
-│  │  ├─数据缓存
-│  │  ├─JS / 后台增强
+├─Report Designer
+│  ├─AI Intelligent Generation
+│  │  ├─Generate reports from a single sentence (Claude Code skills)
+│  │  ├─Recognize a screenshot and restore it into an editable template
+│  ├─Data Source / Dataset
+│  │  ├─Supports multiple data sources such as Oracle, MySQL, SQLServer, PostgreSQL and other mainstream databases
+│  │  ├─Supports intelligent SQL writing pages, showing table lists and field lists under data sources
+│  │  ├─SQL dataset
+│  │  ├─API dataset (fetch data via interface)
+│  │  ├─JSON dataset
+│  │  ├─Stored procedure dataset
+│  │  ├─Supports parameters
+│  │  ├─Supports single and multiple data source settings
+│  │  ├─Multi-source report (one report joining multiple datasets across databases)
+│  ├─Cell Format
+│  │  ├─Borders
+│  │  ├─Font size
+│  │  ├─Font color
+│  │  ├─Background color
+│  │  ├─Font bold
+│  │  ├─Supports horizontal and vertical distributed alignment
+│  │  ├─Supports automatic text wrapping settings
+│  │  ├─Set images as image backgrounds
+│  │  ├─Supports unlimited rows and columns
+│  │  ├─Supports frozen windows within the designer
+│  │  ├─Supports copying, pasting, and deleting cell content or format
+│  │  ├─And more
+│  ├─Report Elements
+│  │  ├─Text type: Write text directly; supports setting decimal places for numeric text
+│  │  ├─Image type: Supports uploading an image
+│  │  ├─Chart type
+│  │  ├─Function type
+│  │  └─Supports sum
+│  │  └─Average
+│  │  └─Maximum
+│  │  └─Minimum
+│  ├─Background
+│  │  ├─Background color settings
+│  │  ├─Background image settings
+│  │  ├─Background transparency settings
+│  │  ├─Background size settings
+│  ├─Data Dictionary
+│  ├─Report Printing
+│  │  ├─Custom printing
+│  │  └─Custom style design printing for medical prescriptions, arrest warrants, introduction letters, etc.
+│  │  ├─Simple data printing
+│  │  └─Inventory receipts, sales table printing
+│  │  └─Parameterized printing
+│  │  └─Paginated printing
+│  │  ├─Form overlay printing
+│  │  └─Real estate certificate printing
+│  │  └─Invoice printing
+│  ├─Data Reports
+│  │  ├─Grouped data reports
+│  │  └─Horizontal data grouping
+│  │  └─Vertical data grouping
+│  │  └─Multi-level loop header grouping
+│  │  └─Horizontal grouping subtotals
+│  │  └─Vertical grouping subtotals
+│  │  └─Grand totals
+│  │  ├─Cross-tabulation reports
+│  │  ├─Detail tables
+│  │  ├─Conditional query reports
+│  │  ├─Expression reports
+│  │  ├─QR code/barcode reports
+│  │  ├─Multi-header complex reports
+│  │  ├─Master-detail reports
+│  │  ├─Alert reports
+│  │  ├─Data drill-down reports
+│  │  ├─Multi-sheet reports
+│  ├─Data Filling
+│  │  ├─Online form filling
+│  │  ├─Write-back to database
+│  │  ├─Filling validation rules
+│  │  ├─Dropdown / dictionary / date filling controls
+│  │  ├─Batch import of filling data
+│  ├─Chart Reports
+│  │  ├─Column charts
+│  │  ├─Line charts
+│  │  ├─Pie charts
+│  │  ├─Combination charts
+│  │  ├─Scatter plots
+│  │  ├─Funnel charts
+│  │  ├─Radar charts
+│  │  ├─Pictorial charts
+│  │  ├─Maps
+│  │  ├─Gauges
+│  │  ├─Relationship charts
+│  │  ├─Chart backgrounds
+│  │  ├─Dynamic chart refresh
+│  │  ├─Chart data dictionary
+│  ├─Parameters
+│  │  ├─Parameter configuration
+│  │  ├─Parameter management
+│  ├─Import/Export
+│  │  ├─Import Excel
+│  │  ├─Export Excel, PDF, Word, image
+│  ├─Print Settings
+│  │  ├─Print area settings
+│  │  ├─Printer settings
+│  │  ├─Preview
+│  │  ├─Print page number settings
+│  ├─Mobile Adaptation
+│  │  ├─Report / chart browsing on mobile
+│  │  ├─Mobile form filling
+│  ├─Advanced Features
+│  │  ├─Scheduled data refresh
+│  │  ├─Cell hyperlinks / jumps
+│  │  ├─Drill-down linkage
+│  │  ├─Data caching
+│  │  ├─JS / backend enhancement
 ```
 
 </details>
 
 <details>
-<summary><b>大屏设计器功能清单（点击展开）</b></summary>
+<summary><b>Big Screen Designer Feature List (click to expand)</b></summary>
 
 ```
-├─大屏设计器
-│  ├─系统功能
-│  │  ├─静态数据源和动态数据源设置
-│  │  ├─基础功能
-│  │  └─支持拖拽设计
-│  │  └─支持增、删、改、查大屏
-│  │  └─支持复制大屏数据和样式
-│  │  └─支持大屏预览、分享
-│  │  └─支持系统自动保存数据，同时支持手动恢复数据
-│  │  └─支持设置大屏密码
-│  │  └─支持对组件图层的删除、组合、上移、下移、置顶、置底等
-│  │  ├─背景设置
-│  │  └─大屏的宽度和高度设置
-│  │  └─大屏简介设置
-│  │  └─背景颜色、背景图片设置
-│  │  └─封面图设置
-│  │  └─缩放比例设置
-│  │  └─环境地址设置
-│  │  └─水印设置
-│  │  ├─地图设置
-│  │  └─添加地图
-│  │  └─地图数据隔离
-│  ├─图表
-│  │  ├─柱形图
-│  │  ├─折线图
-│  │  ├─折柱图
-│  │  ├─饼图
-│  │  ├─象形图
-│  │  ├─雷达图
-│  │  ├─散点图
-│  │  ├─漏斗图
-│  │  ├─文本框
-│  │  ├─跑马灯
-│  │  ├─超链接
-│  │  ├─实时时间
-│  │  ├─地图
-│  │  ├─全国物流地图
-│  │  ├─地理坐标地图
-│  │  ├─城市派件地图
-│  │  ├─图片
-│  │  ├─图片框
-│  │  ├─轮播图
-│  │  ├─滑动组件
+├─Large Screen Designer
+│  ├─System Functions
+│  │  ├─Static and dynamic data source settings
+│  │  ├─Basic functions
+│  │  └─Supports drag-and-drop design
+│  │  └─Supports add, delete, modify, query large screens
+│  │  └─Supports copying large screen data and styles
+│  │  └─Supports large screen preview and sharing
+│  │  └─Supports automatic data saving and manual data recovery
+│  │  └─Supports setting large screen passwords
+│  │  └─Supports deleting, grouping, moving up/down, bring to front/back for component layers
+│  │  ├─Background Settings
+│  │  └─Large screen width and height settings
+│  │  └─Large screen description settings
+│  │  └─Background color and background image settings
+│  │  └─Cover image settings
+│  │  └─Zoom ratio settings
+│  │  └─Environment address settings
+│  │  └─Watermark settings
+│  │  ├─Map Settings
+│  │  └─Add maps
+│  │  └─Map data isolation
+│  ├─Charts
+│  │  ├─Column charts
+│  │  ├─Line charts
+│  │  ├─Combination charts
+│  │  ├─Pie charts
+│  │  ├─Pictorial charts
+│  │  ├─Radar charts
+│  │  ├─Scatter plots
+│  │  ├─Funnel charts
+│  │  ├─Text boxes
+│  │  ├─Marquee
+│  │  ├─Hyperlinks
+│  │  ├─Real-time clock
+│  │  ├─Maps
+│  │  ├─National logistics map
+│  │  ├─Geographic coordinate map
+│  │  ├─City delivery map
+│  │  ├─Images
+│  │  ├─Image frames
+│  │  ├─Carousel
+│  │  ├─Slider components
 │  │  ├─iframe
 │  │  ├─video
-│  │  ├─翻牌器
-│  │  ├─环形图
-│  │  ├─进度条
-│  │  ├─仪表盘
-│  │  ├─词云
-│  │  ├─表格
-│  │  ├─选项卡
-│  │  ├─万能组件
-└─其他模块
-   └─更多功能开发中。。
+│  │  ├─Flip counter
+│  │  ├─Ring charts
+│  │  ├─Progress bars
+│  │  ├─Gauges
+│  │  ├─Word cloud
+│  │  ├─Tables
+│  │  ├─Tabs
+│  │  ├─Universal components
+└─Other Modules
+   └─More features in development...
 ```
 
 </details>
 
 <details>
-<summary><b>仪表盘设计器功能清单（点击展开）</b></summary>
+<summary><b>Dashboard Designer Feature List (click to expand)</b></summary>
 
 ```
-├─仪表盘设计器
-│  ├─基础功能
-│  │  └─支持拖拽设计
-│  │  └─支持增、删、改、查仪表盘
-│  │  └─支持复制仪表盘数据和样式
-│  │  └─支持仪表盘预览、分享
-│  │  └─支持设置仪表盘保护码
-│  │  └─支持设置仪表盘PC模式或手机模式
-│  │  └─支持对仪表盘控件的添加、删除、移动位置等
-│  ├─数据源
-│  │  └─支持多种数据源，如 Oracle、MySQL、SQLServer、PostgreSQL 等主流数据库
-│  │  └─支持 SQL 编写页面智能化，可以看到数据源下面的表清单和字段清单
-│  │  └─支持参数
-│  ├─数据集
+├─Dashboard Designer
+│  ├─Basic Functions
+│  │  └─Supports drag-and-drop design
+│  │  └─Supports add, delete, modify, query dashboards
+│  │  └─Supports copying dashboard data and styles
+│  │  └─Supports dashboard preview and sharing
+│  │  └─Supports setting dashboard protection code
+│  │  └─Supports setting dashboard PC mode or mobile mode
+│  │  └─Supports adding, deleting, moving dashboard controls
+│  ├─Data Sources
+│  │  └─Supports multiple data sources such as Oracle, MySQL, SQLServer, PostgreSQL and other mainstream databases
+│  │  └─Supports intelligent SQL writing pages, showing table lists and field lists under data sources
+│  │  └─Supports parameters
+│  ├─Data Sets
 │  │  └─SQL
 │  │  └─API
 │  │  └─JSON
 │  │  └─WebSocket
-│  │  └─静态数据集
-│  ├─数据
-│  │  └─设置数据条数
-│  │  └─数据过滤
-│  │  └─数据定时刷新
-│  ├─图表
-│  │  └─柱形图
-│  │  └─饼图
-│  │  └─南丁格尔玫瑰图
-│  │  └─折线图
-│  │  └─环形图
-│  │  └─面积图
-│  │  └─进度图
-│  │  └─象形图
-│  │  └─仪表盘
-│  │  └─散点图
-│  │  └─漏斗图
-│  │  └─雷达图
-│  ├─常用
-│  │  └─查询条件
-│  │  └─轮播图
+│  │  └─Static data sets
+│  ├─Data
+│  │  └─Set data count
+│  │  └─Data filtering
+│  │  └─Data auto-refresh
+│  ├─Charts
+│  │  └─Column charts
+│  │  └─Pie charts
+│  │  └─Nightingale rose charts
+│  │  └─Line charts
+│  │  └─Ring charts
+│  │  └─Area charts
+│  │  └─Progress charts
+│  │  └─Pictorial charts
+│  │  └─Gauges
+│  │  └─Scatter plots
+│  │  └─Funnel charts
+│  │  └─Radar charts
+│  ├─Common
+│  │  └─Query conditions
+│  │  └─Carousel
 │  │  └─Iframe
-│  │  └─日历
-│  │  └─图片
-│  │  └─文本
-│  │  └─数值
-│  │  └─按钮
-│  │  └─当前时间
-│  │  └─富文本
-│  ├─布局
-│  │  └─选项卡
-│  │  └─栅格
-│  ├─数据
-│  │  └─数据表格
-│  │  └─数据列表
-│  │  └─通用组件
-│  ├─地图
-│  │  └─散点地图
-│  │  └─飞线地图
-│  │  └─柱形地图
-│  │  └─时间轴飞线地图
-│  │  └─柱形排名地图
-│  │  └─热力地图
-│  │  └─区域地图
-│  ├─首页
-│  │  └─快捷导航
-│  │  └─统计卡片
-│  │  └─项目列表
-│  │  └─简洁卡片
-│  │  └─待办事项
-│  │  └─最新动态
-│  ├─个性
-│  │  └─牛气冲天
-│  │  └─五行相克
-│  │  └─甘特图
-│  ├─样式配置
-│  │  └─基础配置
-│  │  └─标题设置
-│  │  └─副标题设置
-│  │  └─X轴设置
-│  │  └─Y轴设置
-│  │  └─提示语设置
-│  │  └─坐标轴边距
-│  │  └─图例设置
-│  │  └─自定义配色
-│  │  └─卡片设置
-│  │  └─自定义属性
-│  │  └─数值设置
-│  ├─交互设置
-│  │  └─联动配置
-│  │  └─查询配置
-│  │  └─跳转配置
-│  │  └─钻取配置
-│  │  └─自定义JS
-└─ 导出
-    └─图片
+│  │  └─Calendar
+│  │  └─Images
+│  │  └─Text
+│  │  └─Numbers
+│  │  └─Buttons
+│  │  └─Current time
+│  │  └─Rich text
+│  ├─Layout
+│  │  └─Tabs
+│  │  └─Grid
+│  ├─Data
+│  │  └─Data tables
+│  │  └─Data lists
+│  │  └─Universal components
+│  ├─Maps
+│  │  └─Scatter maps
+│  │  └─Flight line maps
+│  │  └─Column maps
+│  │  └─Timeline flight line maps
+│  │  └─Column ranking maps
+│  │  └─Heat maps
+│  │  └─Regional maps
+│  ├─Homepage
+│  │  └─Quick navigation
+│  │  └─Statistics cards
+│  │  └─Project lists
+│  │  └─Simple cards
+│  │  └─To-do items
+│  │  └─Latest activities
+│  ├─Personality
+│  │  └─Bull market surge
+│  │  └─Five elements cycle
+│  │  └─Gantt charts
+│  ├─Style Configuration
+│  │  └─Basic configuration
+│  │  └─Title settings
+│  │  └─Subtitle settings
+│  │  └─X-axis settings
+│  │  └─Y-axis settings
+│  │  └─Tooltip settings
+│  │  └─Coordinate axis margins
+│  │  └─Legend settings
+│  │  └─Custom color schemes
+│  │  └─Card settings
+│  │  └─Custom properties
+│  │  └─Numerical settings
+│  ├─Interaction Settings
+│  │  └─Linkage configuration
+│  │  └─Query configuration
+│  │  └─Jump configuration
+│  │  └─Drill-down configuration
+│  │  └─Custom JS
+└─ Export
+    └─Images
     └─PDF
     └─Excel
 ```
@@ -604,38 +550,38 @@ jeecg:
 </details>
 
 
-## 效果展示
+## Screenshots
 
-### 报表工作台
+### Report Workbench
 
 <table>
 <tr>
-<td width="50%"><b>报表设计器</b> · 完全在线设计<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-752b454f64ed87c798b3e8a083fbd6622d4.gif"/></td>
-<td width="50%"><b>图形报表</b> · 支持28+种图表<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-3eda428ef182cb64a1a8e132e4bfeb87718.png"/></td>
+<td width="50%"><b>Report Designer</b> · fully online design<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-752b454f64ed87c798b3e8a083fbd6622d4.gif"/></td>
+<td width="50%"><b>Chart Reports</b> · 28+ chart types<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-3eda428ef182cb64a1a8e132e4bfeb87718.png"/></td>
 </tr>
 <tr>
-<td><b>数据报表</b> · 分组<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-fe2ac0dfc3933734961924de0538b3049d2.png"/></td>
-<td><b>打印设计</b> · 套打<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-8863ea4e67c02dbd844bb8022652f1be651.png"/></td>
+<td><b>Data Reports</b> · grouping<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-fe2ac0dfc3933734961924de0538b3049d2.png"/></td>
+<td><b>Print Design</b> · form overlay<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-8863ea4e67c02dbd844bb8022652f1be651.png"/></td>
 </tr>
 <tr>
-<td><b>数据报表</b> · 交叉 / 合计<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-be956cbc19287e4df9cc46c9d15e96da99d.png"/></td>
-<td><b>图形报表</b> · 28 种图表<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-22096123c5b6a10a801967c33cc33a7af11.png"/></td>
+<td><b>Data Reports</b> · cross-tab / totals<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-be956cbc19287e4df9cc46c9d15e96da99d.png"/></td>
+<td><b>Chart Reports</b> · 28 chart types<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-22096123c5b6a10a801967c33cc33a7af11.png"/></td>
 </tr>
 <tr>
-<td><b>打印设计</b> · 医院单据打印<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-9b6cd73719de68e0e45e1cf95cd6104a103.png"/></td>
-<td><b>数据填报</b> · 员工信息登记表<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-0139eb90f2d255152aa69d3b37fcc85e4a2.png"/></td>
+<td><b>Print Design</b> · hospital document printing<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-9b6cd73719de68e0e45e1cf95cd6104a103.png"/></td>
+<td><b>Form Filling</b> · employee info form<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-0139eb90f2d255152aa69d3b37fcc85e4a2.png"/></td>
 </tr>
 <tr>
-<td><b>数据填报</b> · 销售订单填报<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-ded4831b7e25638f9ba6033a1f4ba87474f.png"/></td>
-<td><b>数据填报</b> · 主子表单填报<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-f7c1a3a4cd6673038727ba49c3ee97e216b.png"/></td>
+<td><b>Form Filling</b> · sales order form<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-ded4831b7e25638f9ba6033a1f4ba87474f.png"/></td>
+<td><b>Form Filling</b> · master-detail form<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-f7c1a3a4cd6673038727ba49c3ee97e216b.png"/></td>
 </tr>
 <tr>
-<td align="center"><b>移动报表</b> · 移动端报表<br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-b50ba7d60fdd9c88106a192af5d4b94144b.png"/></td>
-<td align="center"><b>移动报表</b> · 移动端图表<br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-00827ce793c32519e6e9ad0fe364bc4f9a5.png"/></td>
+<td align="center"><b>Mobile Reports</b> · mobile report<br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-b50ba7d60fdd9c88106a192af5d4b94144b.png"/></td>
+<td align="center"><b>Mobile Reports</b> · mobile charts<br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-00827ce793c32519e6e9ad0fe364bc4f9a5.png"/></td>
 </tr>
 </table>
 
-### 大屏设计效果
+### Big Screen Design Effects
 
 <table>
 <tr>
@@ -655,16 +601,16 @@ jeecg:
 <td><img width="100%" src="https://oscimg.oschina.net/oscnet/up-3b8d034341d0190156d63484ce09a863c9c.png"/></td>
 </tr>
 <tr>
-<td><b>全屏弹窗</b> · 点击弹出列表页<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-5a4d68eb1999f84a4a0205c2904a94b24ad.gif"/></td>
-<td><b>自适应弹框</b> · 弹出的大屏明细页<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-1868dddbbef4ddeccb4099b92c68636d20e.gif"/></td>
+<td><b>Full-screen Popup</b> · click to pop up a list page<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-5a4d68eb1999f84a4a0205c2904a94b24ad.gif"/></td>
+<td><b>Adaptive Dialog</b> · the popped-up detail screen<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-1868dddbbef4ddeccb4099b92c68636d20e.gif"/></td>
 </tr>
 <tr>
-<td><b>5 分钟切换屏幕</b> · 5 分钟自动切换<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-4f8f995c055810a91eda0327b737d61f6c9.gif"/></td>
-<td><b>高德地图</b> · 实时车辆位置<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-eb73f595417712f2a51ddea4755fca3da67.png"/></td>
+<td><b>Auto Screen Switch</b> · auto-switch every 5 minutes<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-4f8f995c055810a91eda0327b737d61f6c9.gif"/></td>
+<td><b>Gaode Maps</b> · real-time vehicle locations<br/><img width="100%" src="https://oscimg.oschina.net/oscnet/up-eb73f595417712f2a51ddea4755fca3da67.png"/></td>
 </tr>
 </table>
 
-### 仪表盘和门户设计
+### Dashboard and Portal Design
 
 <table>
 <tr>
@@ -676,42 +622,41 @@ jeecg:
 <td><img width="100%" src="https://jeecgos.oss-cn-beijing.aliyuncs.com/files/drag20240724135630.png"/></td>
 </tr>
 <tr>
-<td align="center"><b>移动仪表盘</b><br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-6961e4ad456c4ab98414c11bc9f710b509f.png"/></td>
-<td align="center"><b>移动门户</b><br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-af054839a6f1e2ce8d1cea1dd8a5c5e072a.png"/></td>
+<td align="center"><b>Mobile Dashboard</b><br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-6961e4ad456c4ab98414c11bc9f710b509f.png"/></td>
+<td align="center"><b>Mobile Portal</b><br/><img height="420" src="https://oscimg.oschina.net/oscnet/up-af054839a6f1e2ce8d1cea1dd8a5c5e072a.png"/></td>
 </tr>
 </table>
 
 
-## 授权协议
+## License
 
-开源版本遵循 LGPL 条款发布，如果您不能接受 LGPL，并且需要将该项目用于商业用途且不想保留版权信息（预览 "Powered by 积木报表"、"积木 Logo" 等版权及链接），
-为保障您的合法权益，需购买[商业授权](http://jimureport.com/vip)。
+The open-source version is released under the LGPL license. If you cannot accept LGPL and need to use this project for commercial purposes without retaining copyright information (preview "Powered by JimuReport", "JimuReport Logo" and other copyright and links), you need to purchase a [commercial license](http://jimureport.com/vip) to protect your legal rights.
 
 
-## 捐赠
+## Donation
 
-如果觉得还不错，请作者喝杯咖啡吧 ☺
+If you think it's not bad, please buy the author a cup of coffee ☺
 
 ![](https://static.oschina.net/uploads/img/201903/08155608_0EFX.png)
 
 
-## 免责声明
+## Disclaimer
 
-JimuReport（积木报表）采用 [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) 开源协议及其[附加补充条款](./LICENSE)（双许可模式）发行，如需商业授权请参阅 [http://jimureport.com/vip](http://jimureport.com/vip)。在使用本软件前，请仔细阅读以下声明：
+JimuReport is released under a dual-license model: the [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) open-source license together with [additional supplementary terms](../LICENSE). For commercial licensing, please refer to [http://jimureport.com/vip](http://jimureport.com/vip). Please read the following disclaimer carefully before using this software:
 
-1. **按"现状"提供**  
-   本软件及其相关文档按"现状"（AS IS）提供，不附带任何明示或暗示的担保，包括但不限于对适销性、特定用途适用性及非侵权性的担保。
+1. **Provided "AS IS"**  
+   This software and its related documentation are provided "AS IS", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement.
 
-2. **使用风险自担**  
-   使用者应自行评估本软件是否满足其业务场景，并承担因下载、安装、使用、修改或二次开发本软件而产生的一切风险，包括但不限于数据丢失、业务中断、收益损失及其他任何形式的损害。
+2. **Use at Your Own Risk**  
+   Users shall evaluate whether this software meets their own business scenarios, and shall bear all risks arising from downloading, installing, using, modifying, or further developing this software, including but not limited to data loss, business interruption, loss of revenue, or any other form of damage.
 
-3. **责任限制**  
-   在适用法律允许的最大范围内，JimuReport 的作者、贡献者及相关版权所有者对使用者或任何第三方因使用本软件而遭受的任何直接、间接、偶然、特殊、惩罚性或后果性损害不承担任何责任。
+3. **Limitation of Liability**  
+   To the maximum extent permitted by applicable law, the authors, contributors, and copyright holders of JimuReport shall not be liable for any direct, indirect, incidental, special, punitive, or consequential damages suffered by users or any third party arising from the use of this software.
 
-4. **禁止同类竞争**  
-   根据 `LICENSE` 文件中"开源协议补充"第 2 条的规定，使用者**不得**基于本软件进行修改、包装后发布或销售与 JimuReport 功能类似的产品，亦不得以任何形式与 JimuReport 参与同类软件产品市场的竞争。违反此条款属于侵权行为，权利人有权要求停止侵权并追偿由此造成的经济损失。
+4. **No Competing Products**  
+   Pursuant to Clause 2 of the "Supplementary Open-Source Terms" in the `LICENSE` file, users are **prohibited** from modifying and repackaging this software to release or sell products with functionality similar to JimuReport, or from otherwise competing with JimuReport in the same software product market. Any such conduct constitutes infringement, and the rights holder is entitled to demand cessation and claim compensation for resulting economic losses.
 
-5. **保留版权标识**  
-   根据 `LICENSE` 文件中"开源协议补充"第 3 条的规定，使用者在二次开发、集成或部署本软件时，必须保留积木报表官方的版权信息，包括但不限于预览页面的 **"Powered by 积木报表"** 字样、**积木 Logo** 及相关官方链接。
+5. **Copyright Attribution Retention**  
+   Pursuant to Clause 3 of the "Supplementary Open-Source Terms" in the `LICENSE` file, users must retain JimuReport's official copyright notices when deriving, integrating, or deploying this software, including but not limited to the **"Powered by 积木报表"** credit, the **JimuReport logo**, and related official links on preview pages.
 
-凡下载、复制、安装或以任何方式使用本软件的行为，即视为已阅读、理解并同意上述免责声明及 `LICENSE` 中的全部条款。
+By downloading, copying, installing, or otherwise using this software, you are deemed to have read, understood, and agreed to the foregoing disclaimer and all terms set forth in the `LICENSE` file.

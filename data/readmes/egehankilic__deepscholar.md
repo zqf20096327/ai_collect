@@ -1,7 +1,7 @@
 # DeepScholar
 
 <p>
-  <a href="https://github.com/egehank1/deepscholar/actions/workflows/ci.yml"><img src="https://github.com/egehank1/deepscholar/actions/workflows/ci.yml/badge.svg" alt="ci" /></a>
+  <a href="https://github.com/egehankilic/deepscholar/actions/workflows/ci.yml"><img src="https://github.com/egehankilic/deepscholar/actions/workflows/ci.yml/badge.svg" alt="ci" /></a>
   <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" alt="Python 3.11+" />
   <img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI" />
   <img src="https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white" alt="Next.js 14" />
@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/License-MIT-blue" alt="MIT" />
 </p>
 
-Ask questions about a pile of research papers and get answers you can actually check. Every sentence points back to the passage it came from, and anything the model can't back up with a citation gets cut before you see it.
+Ask questions about a pile of research papers and get answers you can actually check. Answers are built from numbered passages. Factual sentences without a citation are cut before you see them.
 
 Runs fully local with [Ollama](https://ollama.com) (no API key, your PDFs never leave your machine), or with OpenAI if you prefer.
 
@@ -37,7 +37,7 @@ So the rule for DeepScholar is simple: the model only gets to say what's in the 
 You need Docker, Python 3.11+, Node 18+ and Ollama.
 
 ```bash
-git clone https://github.com/egehank1/deepscholar.git
+git clone https://github.com/egehankilic/deepscholar.git
 cd deepscholar
 
 # 1. models (one-time, ~5 GB)
@@ -111,7 +111,7 @@ That gives you `gpt-4o-mini` and `text-embedding-3-large`. Any other OpenAI-comp
 - *citation correctness*: whether cited text is really in the chunk it's attributed to
 - *answer faithfulness*: share of factual sentences that carry a citation
 
-These are cheap heuristics, not an LLM judge. They catch regressions well, they don't prove an answer is correct.
+These are cheap heuristics, not an LLM judge. Known issue: citation correctness and answer faithfulness can't drop below 1.0 yet, so don't read them as quality.
 
 <p align="center">
   <img src="docs/screenshots/analytics.png" alt="Answer quality dashboard" width="900" />
@@ -197,6 +197,7 @@ Run the backend tests with `pip install -r requirements-dev.txt && pytest`.
 ## Known limitations
 
 - Scanned PDFs without a text layer come out empty (no OCR yet).
+- Repeated headers, footers and words split across lines aren't cleaned up.
 - Small local models follow the citation rules less reliably than `gpt-4o-mini`. Extraction quality also drops, especially for the knowledge graph. 7B+ models are the practical minimum.
 - One shared database connection. Fine locally, not for multiple workers.
 - No auth. Don't expose it to the internet as is.

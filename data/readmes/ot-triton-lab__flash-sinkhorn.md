@@ -19,8 +19,8 @@ introduces the multiscale, block-sparse solver.
 Dense backends support balanced and relaxed-marginal OT, gradients, supported Hessian-vector products,
 and transport-plan application. A streaming c-transform supports semi-dual objectives.
 
-**v0.4.2** fixes high-dimensional Hessian-vector products, adds marginal stopping checks
-for balanced OT, and extends FS2 refinement for tighter tolerances.
+**v0.5.0** speeds up many FS2 solves with alternating updates, tightens the acceptance check, and adds a
+Top-k preconditioner for Hessian-vector products and Newton refinement of potentials at small blur.
 [Release notes](https://github.com/ot-triton-lab/flash-sinkhorn/blob/main/CHANGELOG.md).
 
 ## Install
@@ -68,7 +68,7 @@ unbalanced OT, stopping criteria, precision controls, HVP limits and low-level k
 
 Start with [From two point clouds to a differentiable loss](https://github.com/ot-triton-lab/flash-sinkhorn/blob/main/examples/getting_started/first_steps.ipynb),
 then [Choose parameters and check the result](https://github.com/ot-triton-lab/flash-sinkhorn/blob/main/examples/choosing_parameters/guide.ipynb).
-The [gallery](https://github.com/ot-triton-lab/flash-sinkhorn/blob/main/examples/README.md) contains 15 notebooks
+The [gallery](https://github.com/ot-triton-lab/flash-sinkhorn/blob/main/examples/README.md) contains 17 notebooks
 covering gradients, transport maps, relaxed marginals, embeddings, batches and large 3-D clouds.
 
 ```bash
@@ -89,12 +89,13 @@ Install `kernels` with pip, then load the [Hub package](https://huggingface.co/k
 ```python
 from kernels import get_kernel
 
-flash_sinkhorn = get_kernel("yexf308/flash-sinkhorn", version=1)
+flash_sinkhorn = get_kernel("yexf308/flash-sinkhorn", version=1,
+                            trust_remote_code=["yexf308/flash-sinkhorn"])
 loss = flash_sinkhorn.SamplesLoss(blur=0.1, half_cost=True, debias=True)
 ```
 
-The Hub uses API version `1`. This release has Python package version `0.4.2`.
-Check `flash_sinkhorn.__version__` after loading.
+`trust_remote_code` names the repository whose code you allow to run; review it first. The Hub uses API
+version `1` and can be behind PyPI, so check `flash_sinkhorn.__version__` after loading.
 
 ## Citation
 
@@ -135,11 +136,20 @@ MIT
 ## Verification and release
 
 Run `python -m pytest` to collect both test directories. CUDA cases skip when
-there is no GPU. The release workflow requires an isolated Linux CUDA runner
+there is no GPU. The workflow's GPU job requires an isolated Linux CUDA runner
 with Python 3.11 or later and a compatible PyTorch installation. Set the
 repository variable `FLASH_SINKHORN_GPU_RUNNER` to its runner label (default
-`gpu`). Fork pull requests run the CPU job only. Main builds require both
-jobs to pass for the tested SHA. Only the publishing step uses `HF_TOKEN`.
+`gpu`). Fork pull requests run the CPU job only. Main builds normally
+require both jobs to pass for the tested SHA. Only the publishing step uses `HF_TOKEN`.
+
+Without such a runner, check out the head of `main` in a clean directory on a CUDA
+machine and record `git rev-parse HEAD`. In a fresh environment, install the packages
+listed in the GPU job, run its command that prints the CUDA device, then run `python -m
+pytest -q`. If the device is found and all tests pass, with the CUDA tests run and not
+skipped, start the workflow by hand on `main` with the recorded SHA as `gpu_tested_sha`.
+The run skips the GPU job and still requires the CPU job, which rejects a SHA that is
+not the head of `main` when the run starts. Later pushes do not stop the run, and a
+re-run keeps its original commit.
 
 Forward and backward benchmark CSVs record `status`, exception details,
 the requested iteration count, package source and Git SHA when available.

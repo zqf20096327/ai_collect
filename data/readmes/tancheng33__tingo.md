@@ -4,7 +4,7 @@
 
 <p align="center"><b>Every meeting, heard.</b><br>Open-source AI meeting notes for Windows and macOS. Transcribe locally and jump from a decision to the exact words in the recording.</p>
 
-<p align="center"><a href="README.zh-CN.md">中文介绍</a> · 本地 AI 会议纪要、录音转文字、说话人识别和待办提取</p>
+<p align="center"><a href="README.zh-CN.md">中文介绍</a> · <a href="https://tancheng33.github.io/tingo/#download">下载 Windows 或 Mac 版</a> · 在本地把中文录音转成文字、区分说话人，整理会议纪要和待办</p>
 
 <p align="center">
   <a href="https://github.com/tancheng33/tingo/releases/latest"><img src="https://img.shields.io/badge/download-Windows%20%7C%20macOS-1f4bff" alt="Download for Windows and macOS"></a>
@@ -139,7 +139,7 @@ Speaker separation always uses Tingo's own voice model, whichever recognizer you
 
 ### Desktop app (recommended)
 
-Choose the installer under Assets in the [latest GitHub release](https://github.com/tancheng33/tingo/releases/latest).
+Choose the installer under Assets in the [latest GitHub release](https://github.com/tancheng33/tingo/releases/latest). [Verify the installer, check Mac permissions and test offline transcription.](https://tancheng33.github.io/tingo/guides/install.en.html)
 
 | Platform | Requirements | Installation |
 | --- | --- | --- |
@@ -147,6 +147,8 @@ Choose the installer under Assets in the [latest GitHub release](https://github.
 | Mac | Apple silicon, macOS 13 or later. System audio capture requires macOS 15 or later. | Open `Tingo_x.y.z_aarch64.dmg` and drag Tingo into Applications. The official Mac app has a Developer ID signature and Apple notarization. |
 
 A short tour on first launch downloads X-ASR zh-en and the models for voice activity detection and speaker separation. The one-time download is about 644 MB from Hugging Face and GitHub or 645 MB via the China mirror. Downloads can resume after an interruption. Transcription then works fully offline.
+
+Using an external drive or short on disk space? In Tingo v0.8.1 or later for Mac and Windows, click **Change** next to **Model location** to [choose another drive](https://tancheng33.github.io/tingo/guides/install.en.html#model-location) before downloading.
 
 The tour also checks permissions with a three-second recording, helps you connect an LLM and opens a sample meeting.
 
@@ -164,7 +166,10 @@ uv tool install git+https://github.com/tancheng33/tingo      # or pipx install g
 tingo doctor                                                 # check the environment
 ```
 
+The CLI downloads about 2 GB of speech models from ModelScope on first use, separate from the desktop app. Add `--no-summary` to get a timestamped transcript without calling a language model. For offline use, [check which steps need a connection](https://tancheng33.github.io/tingo/guides/offline-transcription.en.html#cli).
+
 ```bash
+tingo run meeting.m4a --no-summary                   # transcript and speaker labels only
 tingo record -t standup -w "Lin Zhou,signup funnel"   # record system audio + mic, Ctrl+C to stop, minutes follow
 tingo run ~/Downloads/design-review.mp4                # process an existing recording or screen capture
 tingo summarize ~/Documents/Tingo/2026-10-28_1400_retro -s "Lin Zhou,Chen Mo"   # regenerate after renaming speakers
@@ -172,7 +177,7 @@ tingo push ~/Documents/Tingo/2026-10-28_1400_retro     # share to a group chat
 tingo ui                                               # open the GUI
 ```
 
-Each meeting is a folder, by default under `~/Documents/Tingo/`, shared by the app and the command line. In the app, **Settings → Storage** moves the library to another folder without restarting: by default recordings, transcripts, minutes and history are copied to a new empty folder and verified, and the original stays in place. You can also just switch folders and switch back later. Speech models stay where they are.
+Each meeting is a folder, by default under `~/Documents/Tingo/`, shared by the app and the command line. In the app, **Settings → Storage** moves the library to another folder without restarting: by default recordings, transcripts, minutes and history are copied to a new empty folder and verified, and the original stays in place. You can also just switch folders and switch back later. Moving the meeting library leaves speech models in place. To move previously downloaded models separately, use **Settings → Storage → Model location**.
 
 ```
 2026-10-28_1400_signup-funnel-retro/
@@ -232,6 +237,7 @@ Check numbers, owners and deadlines against the same recording, then choose by p
 
 - [Local meeting notes on Windows and Mac compared](https://tancheng33.github.io/tingo/guides/meeting-tools.en.html)
 - [How to record both sides of a Zoom or Tencent Meeting call](https://tancheng33.github.io/tingo/guides/record-online-meetings.en.html)
+- [How to tell speakers apart and fix a meeting transcript](https://tancheng33.github.io/tingo/guides/speaker-diarization.en.html)
 - [Turn a customer interview into notes you can verify](https://tancheng33.github.io/tingo/guides/interview-notes.en.html)
 - [Save meeting notes and cause diagrams to Obsidian](https://tancheng33.github.io/tingo/guides/obsidian-meetings.en.html)
 - [A two-minute Mandarin transcription benchmark on Apple M1 Pro](https://tancheng33.github.io/tingo/guides/transcription-benchmark.en.html)
@@ -293,7 +299,7 @@ cargo run --release --example serve -- <models dir> <recorder> 8765   # backend 
 
 Official releases are built with `cd app && npm run release:mac`, then notarized and stapled; see [the macOS release guide](app/scripts/README.md). Regular source builds don't need a distribution certificate.
 
-Issues and pull requests are welcome, in English or Chinese.
+Issues and pull requests are welcome in English or Chinese. See the [contribution guide](CONTRIBUTING.md#contributing-to-tingo) for PR scope, privacy review and local checks.
 
 ## Acknowledgements
 

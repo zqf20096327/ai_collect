@@ -52,7 +52,10 @@ Exploring ideas, experimenting, and sharing knowledge. The current focus is AI a
 
 Some experiments go beyond what's practical in production. Take what works for you and leave the rest.
 
-![Architecture](https://github.com/user-attachments/assets/50176a6a-3e7d-42a2-a578-4a3109ccdf46)
+> [!NOTE]
+> The diagram may take a moment to load.
+
+![Architecture](https://github.com/user-attachments/assets/8fae453c-19ab-4347-95a1-8aac31bc6564)
 
 # 🐚 tech stack
 
@@ -133,10 +136,12 @@ Some experiments go beyond what's practical in production. Take what works for y
     - **Optimum** - Hardware-acceleration toolkit for optimizing model training and inference across specific backends (e.g., ONNX Runtime, Intel, AMD, AWS Trainium)
   - **llama.cpp** - High-performance large language model (LLM) inference in C/C++
   - **MLX LM** - Large language model (LLM) inference for Apple silicon
+  - **PMetal** - Large language model (LLM) and vision language model (VLM) inference and fine-tuning in Rust for Apple silicon
   - **vLLM** - High-throughput large language model (LLM) inference
     - **vLLM Production Stack** - Kubernetes-native reference system for cluster-wide vLLM deployment, request routing, and observability
     - **LMCache** - Distributed key-value (KV) cache layer that enables cache sharing and offloading across instances to reduce Time to First Token (TTFT)
   - **SGLang** - High-throughput large language model (LLM) and vision language model (VLM) inference
+    - **SpecForge** - Training framework for speculative decoding draft models served by SGLang (e.g., DFlash2)
   - **KV Caching** - Memory optimization technique caching key/value pairs from self-attention to accelerate auto-regressive decoding
   - **Speculative Decoding** - Acceleration technique using draft models
 - Large Language Model (LLM) Evaluation
@@ -275,6 +280,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **supervision** - Computer vision library
 - **Ultralytics YOLOv12** - Object detection model
 - **Open3D** - 3D data processing
+- **3D Gaussian Splatting (3DGS)** - 3D scene reconstruction from photos, using millions of small Gaussians that render in real time
 - **PyVista** - 3D plotting and mesh analysis
 - **Visualization Toolkit (VTK)** - Image processing, 3D graphics, volume rendering and visualization
 - **GStreamer** - Pipeline-based multimedia framework
@@ -642,11 +648,14 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Apache Arrow** - In-memory columnar format
 - **Vortex** - Arrow-compatible columnar format
 - **Lance** - Columnar file format for machine learning
+- **ZipNN** - Lossless compression for model weights
 - **Protocol Buffers (Protobuf)** - Data serialization format
 - **BLF** - Binary log format
 - **GeoJSON** - Geospatial data interchange format
 - **HDF5** - Hierarchical data format
 - **MF4** - Measurement data format (MDF)
+- **OpenZL** - Format-aware compression framework
+- **Zstandard (zstd)** - General-purpose lossless compression algorithm
 - **TRC** - PEAK-System trace capture
 - **MCAP** - Multimodal log file format
 - **RRD** - Rerun recording file format
@@ -900,7 +909,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Kubecost** - Kubernetes cost monitoring
 - **Diun** - Container image update notifier
 - **Discord** - ChatOps
-- **Opsgenie** - Incident management platform
+- **Grafana Cloud IRM** - On-call and incident management platform
 - **Actions Runner Controller (ARC)** - Kubernetes operator for self-hosted GitHub Actions runners
 - **[GitHub Actions](https://github.com/hongbo-miao/lab/actions)** - Continuous integration
 
@@ -1071,7 +1080,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Tuist** - Xcode project generation and management tool
 - **SwiftUI** - UI framework
 - **MLX Swift LM** - Large language model (LLM) and vision language model (VLM) fine-tuning and inference framework using MLX optimized for GPU (Metal)
-- **kokoro-ios** - Text-to-speech (TTS) framework using MLX optimized for GPU (Metal)
+- **MLX Audio** - Text-to-speech (TTS), automatic speech recognition (ASR), speech-to-speech (STS), voice activity detection (VAD), and speaker diarization framework using MLX optimized for GPU (Metal)
 - **FluidAudio** - Real-time automatic speech recognition (ASR), speaker diarization, voice activity detector (VAD), and text-to-speech (TTS) framework using Core ML optimized exclusively for NPU (Apple Neural Engine (ANE))
 - **WhisperKit** - Automatic speech recognition (ASR) framework using Core ML optimized for both NPU (Apple Neural Engine (ANE)) and GPU (Metal)
 - **Core ML Stable Diffusion** - Text-to-image (T2I) framework using Core ML optimized for both NPU (Apple Neural Engine (ANE)) and GPU (Metal)

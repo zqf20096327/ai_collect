@@ -6,6 +6,10 @@
 ![Python 3.10 or newer](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Hardware: CPU only](https://img.shields.io/badge/hardware-CPU%20only-lightgrey)
 
+Social applications, and the engineering of smaller models behind them: retrieval (RAG), supervised fine-tuning and
+other modalities, especially voice. Mainly for social entrepreneurship: helping startups and students with ideas that
+matter for India.
+
 For students, small startups, teachers and field teams who want AI that stays private and needs no cloud bill. The
 direction: narrow, private, Indian-language models built from small open-weight bases, with fine-tuning and retrieval, one
 vertical at a time, agriculture first. Every number here has a device and a date, or says "pending".
@@ -16,20 +20,64 @@ vertical at a time, agriculture first. Every number here has a device and a date
 
 ## Try it
 
-Ask the farmer-query reader a question in Marathi. No GPU and no model needed; you need git and conda.
+You need git and conda. The lines are for PowerShell (on Windows, the Anaconda PowerShell Prompt).
 
-```bash
-git clone https://github.com/yogeshhk/FrugalAI.git && cd FrugalAI
-conda env create -f code/agri-slm/environment.yml && conda activate frugalai-agri-slm
-cd code/agri-slm && python -m agrislm ask "कापूस पिकाचा आजचा बाजारभाव काय आहे?"
+**1. No model.** Ask the farmer-query reader a question in Marathi. No GPU and no model needed.
+
+```powershell
+git clone https://github.com/yogeshhk/FrugalAI.git
+Set-Location FrugalAI
+conda env create -f code/agri-slm/environment.yml
+conda activate frugalai-agri-slm
+Set-Location code/agri-slm
+python -m agrislm ask "कापूस पिकाचा आजचा बाजारभाव काय आहे?"
 ```
 
-It prints the topic, crop and urgency, and where to route the question. It gives no farm advice.
+The question means "What is today's market price for cotton?". The first two lines of the answer are:
 
-The other demos are Streamlit pages that need a local model server ([LM Studio](https://lmstudio.ai) or
-[Ollama](https://ollama.com), on your machine). Follow the project's README, then run `streamlit run app.py` from its
-folder. Models are downloaded once; after that the demos run without internet. One exception: the podcast audio step of
-Audio in inglish can use an online voice service; it is off by default.
+```text
+{"topic": "price", "crop": "cotton", "urgent": false, "asks_dose": false, "source": "rules"}
+search the official documents for price
+```
+
+Then comes a passage from a made-up sample note, in Marathi: "Check today's market price on the board or at the office
+of the nearest market committee. The price changes every day." The program gives no farm advice.
+
+**2. A real small model.** First index and search a folder of sample notes, still with no model, from `code/agri-slm`
+where step 1 left you:
+
+```powershell
+Set-Location ../wiki-rag
+conda env create -f environment.yml
+conda activate frugalai-wiki-rag
+python -m wikirag index sample_wiki
+python -m wikirag search sample_wiki "mango watering"
+```
+
+Then install [LM Studio](https://lmstudio.ai), download the model `qwen/qwen3-1.7b` in it, load it, start the local
+server (port 1234) and ask:
+
+```powershell
+python -m wikirag ask sample_wiki "Which coach and seat is my train ticket for?" --model qwen/qwen3-1.7b --no-think
+```
+
+It prints the answer and the note it came from (`travel.md`). The model runs on your machine.
+
+**More.** Several projects have a Streamlit page. Create the project's environment from its folder, follow its README
+(most pages need the local model server), then run `streamlit run app.py` there. Models are downloaded once; after
+that the demos run without internet. One exception: the podcast audio step in [inglish](code/inglish/) can use an online voice
+service; it is off by default.
+
+## Choosing models
+
+[`code/models.json`](code/models.json) names the model and server for three roles: `answering`, `reasoning` and
+`embedding`. Edit it and rerun to try a project with another model. A `models.json` inside a project folder, or a file
+named by `FRUGALAI_MODELS`, is used instead of the shared one. A role set there wins over the project's `config.yaml`
+(sections that run a fake or a GGUF file in the program are left alone); a project's environment variables win over
+both. Not covered: the base models that finetune-slm and agri-slm fine-tune, and the speech models of voice-form.
+
+A small reasoning check in Marathi and Hindi, on whichever model the `reasoning` role names:
+`python benchmarks/indic_reasoning/run.py --tag <name>` from `code/common`.
 
 ## Projects
 
@@ -39,7 +87,7 @@ Audio in inglish can use an online voice service; it is off by default.
 | [finetune-slm](code/finetune-slm/) | LoRA fine-tuning on a CPU: an intent router and a Marathi question-answering study | measured, one seed, one machine |
 | [wiki-rag](code/wiki-rag/) | Answers from a folder of notes, with the passages used | retrieval measured |
 | [quantum-wiki](code/quantum-wiki/) | Answers with page numbers from a syllabus PDF with tables | measured on one machine |
-| [voice-form](code/voice-form/) | Speak a form in Marathi or Hindi, confirm before saving | extraction measured on script text only |
+| [voice-form](code/voice-form/) | Speak a form in Marathi or Hindi, confirm before saving; in Marathi it asks for what is missing, one question at a time | extraction measured on script text only |
 | [workflow-agent](code/workflow-agent/) | A small model inside a fixed workflow with checks and repair | first measurements |
 | [inglish](code/inglish/) | Technical English to Hindi and Marathi, keeping the technical terms, translated by a local model | see its README |
 | [dhir-server](code/dhir-server/) | Run the Indian model Dhir 2B with its own llama-server | recipe, measured |

@@ -1,60 +1,59 @@
-# AlphaZero Board Games 🎮
+# AlphaZero Board Games
 
-Train and play strong board-game AIs from your terminal with a clean, practical AlphaZero implementation.
+[![CI](https://github.com/zhixiangli/alphazero-board-games/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/zhixiangli/alphazero-board-games/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/downloads/)
+[![PyTorch 2.x](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/zhixiangli/alphazero-board-games/blob/master/notebooks/quickstart.ipynb)
+
+English | [中文](README_zh.md)
+
+AlphaZero Board Games is an Apache-2.0, ~1,000-LOC PyTorch implementation of AlphaZero (MCTS + residual policy/value network) for Gomoku (9×9, 15×15) and Connect4, with pretrained checkpoints so you can read the core in an afternoon and play immediately.
 
 <p align="center">
-  <img src="gomoku_15_15/assets/self_play.svg" alt="Gomoku 15×15 self-play" width="700" />
+  <img src="gomoku_15_15/assets/self_play.svg" alt="Gomoku 15×15 self-play game" width="420" />
 </p>
-
-## Why this repo
-
-- **Playable immediately** with included checkpoints
-- **Simple architecture** for learning and hacking
-- **Three ready presets**: Gomoku 9×9, Gomoku 15×15, Connect4
-
-## What’s included
-
-```text
-alphazero/      Shared core (game API, MCTS, network, RL loop)
-gomoku_9_9/     9×9 Gomoku preset + trainer + stdio player
-gomoku_15_15/   15×15 Gomoku preset + trainer + stdio player
-connect4/       Connect4 preset + trainer + stdio player
-```
-
-Each game ships with pretrained checkpoints in its `data/` directory, so you can play right away.
 
 ## Quick start
 
-### 1) Prerequisites
+### 1. Prerequisites
 
 - Python 3.12+
 - [uv](https://docs.astral.sh/uv/)
 
-### 2) Install
+### 2. Clone and install
 
 ```bash
+git clone --depth 1 https://github.com/zhixiangli/alphazero-board-games.git && cd alphazero-board-games
 uv sync
 ```
 
-### 3) Play in terminal
+On Linux and Windows, `uv sync` installs CPU-only PyTorch by default.
+
+### 3. Play in the terminal
 
 ```bash
-uv run python -m gomoku_9_9.stdio_play
-uv run python -m gomoku_15_15.stdio_play
-uv run python -m connect4.stdio_play
+uv run play-gomoku9
+uv run play-gomoku15
+uv run play-connect4
 ```
 
-## Controls and useful options
+You can also invoke the modules directly (for example `uv run python -m connect4.stdio_play`). Each command loads the pretrained checkpoint from its `data/` directory, prints the ASCII board, and prompts for your move (`Your move (B): ` by default).
 
-- **Gomoku move format:** `E5` or `E 5`
-- **Connect4 move format:** column number (example: `4`)
-- **Commands:** `help`, `quit`, `exit`
+For a quick 3×3 smoke test, train a Tic-Tac-Toe checkpoint first and then play with `uv run play-tictactoe` (no Tic-Tac-Toe `.pt` checkpoint is committed to the repository).
+
+## Controls and options
+
+- **Gomoku move format:** `E5` or `E 5` (`A1`–`I9` for 9×9, `A1`–`O15` for 15×15)
+- **Connect4 move format:** column number `1`–`7` (example: `4`)
+- **Tic-Tac-Toe move format:** `B2` or `B 2` (`A1`–`C3`)
+- **Commands:** `help` (`h`, `?`), `quit` (`exit`, `q`)
 
 Common CLI flags:
 
-- `--human-color B|W`
-- `--simulation-num N`
-- `--checkpoint-path PATH_PREFIX`
+- `--human-color B|W` (default `B`, moves first)
+- `--simulation-num N` (override MCTS simulations per AI move)
+- `--checkpoint-path PATH_PREFIX` (override checkpoint prefix)
 
 Example:
 
@@ -62,54 +61,141 @@ Example:
 uv run python -m connect4.stdio_play --human-color W --simulation-num 400
 ```
 
+## What's included
+
+```text
+alphazero/                  Shared core (~1,000 LOC: game API, MCTS, network, RL loop, trainer, stdio runner)
+gomoku_9_9/                 9×9 Gomoku preset, trainer, stdio player, and pretrained checkpoint
+gomoku_15_15/               15×15 Gomoku preset, trainer, stdio player, and pretrained checkpoint
+connect4/                   Connect4 preset, trainer, stdio player, and pretrained checkpoint
+tictactoe/                  3×3 Tic-Tac-Toe smoke-test and template preset (no committed checkpoint)
+scripts/eval.py             Baseline evaluator against Random and rollout-based Pure MCTS
+notebooks/quickstart.ipynb  Colab-ready CPU walkthrough (train, strip weights, evaluate, inspect MCTS)
+docs/add-a-game.md          Guide and architecture diagram for adding a new game
+```
+
+Gomoku (9×9, 15×15) and Connect4 each ship with a pretrained `.pt` checkpoint in their `data/` directory.
+
 ## Train models
 
 ```bash
-uv run python -m gomoku_9_9.trainer
-uv run python -m gomoku_15_15.trainer
-uv run python -m connect4.trainer
+uv run train-gomoku9
+uv run train-gomoku15
+uv run train-connect4
+uv run train-tictactoe --max-iterations 50
 ```
 
-Override trainer config from CLI, for example:
+Trainers log to **both stdout and a log file** (`./gomoku_9_9/data/gomoku.log`, `./gomoku_15_15/data/gomoku.log`, `./connect4/data/connect4.log`, or `./tictactoe/data/tictactoe.log`) and run until interrupted (`Ctrl+C`) unless `--max-iterations N` is given. Pass `--quiet` (`-q`) to suppress stdout while keeping the log file, `--log-path` (`--logpath` / `-logpath`) to change the log destination, and `--<field-name>` (plus `--<field_name>` and legacy `-<field_name>`) to override any config dataclass field:
 
 ```bash
-uv run python -m gomoku_15_15.trainer -simulation_num 1200 -train_interval 20
+uv run train-gomoku15 --simulation-num 1200 --train-interval 20 --max-iterations 40 --log-path ./run.log
 ```
+
+### Weights-only checkpoints
+
+Training saves full checkpoints (`{"model", "optimizer"}`) so runs can resume. For inference or sharing, you can omit optimizer state (~3× smaller files) while staying backward-compatible with `AlphaZeroNNet.load_checkpoint` (which accepts both full and weights-only `.pt` files):
+
+```python
+from alphazero.nnet import create_weights_only_checkpoint
+
+create_weights_only_checkpoint(
+    "connect4/data/model.1771199333074.pt",
+    "/tmp/connect4.weights.pt",
+)
+```
+
+`AlphaZeroNNet.save_checkpoint(prefix, weights_only=True)` also writes a weights-only checkpoint directly.
+
+## Evaluate checkpoints
+
+Run `scripts/eval.py` to pit a checkpoint against a uniform `random` player and a rollout-based UCT `pure-mcts` baseline (`c = sqrt(2)`, one random playout per expanded leaf), alternating who moves first:
+
+```bash
+uv run python scripts/eval.py --game connect4 --opponent both --games 50 --simulation-num 50 --pure-mcts-sims 50 --seed 42
+```
+
+Baseline results for the bundled checkpoints (PyTorch `2.15.0+cpu`, `--threads 2`, `--seed 42`, 50 games each alternating first player; `Score = (W + 0.5 * D) / Games`):
+
+| Game | Opponent | Games | AZ sims | Opp sims | W / D / L | Score | Time (s) |
+|---|---|---:|---:|---:|---|---:|---:|
+| `connect4` | random | 50 | 50 | — | 50 / 0 / 0 | 100.0% | 21.42 |
+| `connect4` | pure-mcts | 50 | 50 | 50 | 49 / 0 / 1 | 98.0% | 46.60 |
+| `gomoku_9_9` | random | 50 | 50 | — | 50 / 0 / 0 | 100.0% | 15.08 |
+| `gomoku_9_9` | pure-mcts | 50 | 50 | 50 | 50 / 0 / 0 | 100.0% | 37.55 |
+| `gomoku_15_15` | random | 50 | 25 | — | 50 / 0 / 0 | 100.0% | 14.50 |
+| `gomoku_15_15` | pure-mcts | 50 | 25 | 25 | 50 / 0 / 0 | 100.0% | 56.96 |
+
+For `gomoku_15_15`, the run above used `--simulation-num 25 --pure-mcts-sims 25` to keep 2-thread CPU runtime around a minute; for `tictactoe`, pass `--checkpoint-path` (or `--allow-untrained` for a smoke test).
 
 ## Run tests
 
 ```bash
+uv sync --dev
 uv run pytest
 uv run pytest -m "not slow"
 uv run pytest -m slow
 ```
 
-Tests are discovered by `pytest` using `pytest.ini` (`pythonpath = .`, `--import-mode=importlib`) and organized under each package:
-
-- `alphazero/tests/` for shared core logic
-- `gomoku_9_9/tests/`, `gomoku_15_15/tests/`, and `connect4/tests/` for game-specific behavior
-
-Markers available in `pytest.ini`:
-
-- `unit` for fast isolated tests
-- `integration` for cross-component tests
-- `slow` for longer-running checks
+`pytest` is configured via `pytest.ini` (`pythonpath = .`, `--import-mode=importlib`). Tests live under `alphazero/tests/`, `gomoku_9_9/tests/`, `gomoku_15_15/tests/`, `connect4/tests/`, `tictactoe/tests/`, and `scripts/tests/`, with markers `unit`, `integration`, and `slow`.
 
 ## Continuous Integration
 
-GitHub Actions runs on every pull request and push to `main` using Python 3.12 + `uv`, then executes the full suite with:
+GitHub Actions runs on every pull request and push to `master` using Python 3.12 and `uv`:
 
 ```bash
 uv sync --dev
+uv run ruff check .
+uv run ruff format --check .
 uv run pytest
 ```
 
-## What I learned from (while building this repo)
+## Comparison
 
-- [AlphaGo: The story so far](https://deepmind.google/research/alphago/)
-- [AlphaGo Zero: Starting from scratch](https://deepmind.google/blog/alphago-zero-starting-from-scratch/)
-- [AlphaZero: Shedding new light on chess, shogi, and Go](https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/)
+| Repository | License | Framework / Python era | Games | Pretrained weights | Core readability / size |
+|---|---|---|---|---|---|
+| `alphazero-board-games` (this repo) | Apache-2.0 | PyTorch 2.x, Python 3.12+, `uv` | Gomoku (9×9, 15×15), Connect4 | Yes (all 3 presets, `.pt`) | ~1,000 LOC in `alphazero/` (single framework) |
+| [suragnair/alpha-zero-general](https://github.com/suragnair/alpha-zero-general) | MIT | Multi-framework (PyTorch 1.11, Keras 2.9, TF 2.9 pinned in `requirements.txt`) | Othello, Connect4, Gobang, TicTacToe (2D/3D), Dots and Boxes, Santorini, Tafl, RTS | Selected games (Othello, TicTacToe, Dots and Boxes) | Compact core (`Coach`, `MCTS`, `Arena`); many per-game and per-framework wrappers |
+| [junxiaosong/AlphaZero_Gomoku](https://github.com/junxiaosong/AlphaZero_Gomoku) | MIT | Theano/Lasagne default; optional PyTorch (>=0.2), TF, Keras; Python >=2.7 (2018) | Gomoku (configurable; defaults 6×6, 8×8) | Yes (6×6 4-in-row, 8×8 5-in-row; Theano/NumPy format) | Small, flat single-game scripts |
+| [foersterrobert/AlphaZeroFromScratch](https://github.com/foersterrobert/AlphaZeroFromScratch) | None specified | PyTorch, Jupyter notebooks (2023) | TicTacToe, ConnectFour | Yes (TicTacToe, ConnectFour `.pt`) | 10 sequential tutorial notebooks (not a packaged library) |
+| [michaelnny/alpha_zero](https://github.com/michaelnny/alpha_zero) | MIT | PyTorch 2.0, Gym 0.25, Python 3.10 target (2023–2024) | Go, freestyle Gomoku | Yes (Go 9×9, Gomoku 13×13 `.ckpt`) | Larger multi-module pipeline (MCTS v1/v2, rating, SGF evaluation) |
+
+## When NOT to use / Limitations
+
+- **CPU-only currently:** Training and inference run on CPU only; CUDA and MPS support are not implemented yet.
+- **No batched MCTS leaf evaluation yet:** Simulations evaluate one leaf node at a time, limiting throughput on larger boards.
+- **No Elo rating ladder yet:** The table above reports win rates against Random and low-simulation Pure MCTS, not Elo ratings against strong external engines.
+- **No GUI or browser demo yet:** Interactive play is terminal ASCII only.
+
+## FAQ
+
+**How long does it take to read?**  
+The shared `alphazero/` package is ~1,000 lines across 9 files, so you can read it in an afternoon. Start with `game.py`, `mcts.py`, `nnet.py`, and `rl.py`.
+
+**Does it run on CPU?**  
+Yes. The codebase currently runs on CPU only, and `uv sync` installs CPU-only PyTorch wheels on Linux and Windows by default.
+
+**Where do training logs go?**  
+Trainers log to stdout by default and also append to `./gomoku_9_9/data/gomoku.log`, `./gomoku_15_15/data/gomoku.log`, `./connect4/data/connect4.log`, or `./tictactoe/data/tictactoe.log`. Pass `--quiet` (`-q`) to disable stdout, `--log-path /path/to/file.log` (or legacy `-logpath`) to change the file path, and `--max-iterations N` to stop automatically (otherwise press `Ctrl+C`).
+
+**How do I play Connect4 vs Gomoku?**  
+Run `uv run python -m connect4.stdio_play` and enter a column number (`1`–`7`). For Gomoku, run `uv run python -m gomoku_9_9.stdio_play` or `uv run python -m gomoku_15_15.stdio_play` and enter coordinates like `E5` or `E 5`. Both accept `--human-color B|W` and `--simulation-num N`.
+
+**How do I pit Gomoku engines against each other?**  
+Use [zhixiangli/gomoku-battle](https://github.com/zhixiangli/gomoku-battle), a companion cross-language Gomoku arena that runs AlphaZero, Alpha-Beta, and custom agents over a stdio JSON protocol.
+
+## Related & Write-up
+
+- **Arena:** [zhixiangli/gomoku-battle](https://github.com/zhixiangli/gomoku-battle) to pit Gomoku engines against each other.
+- **Write-up:** [How I Built a Readable AlphaZero From Scratch — A Deep Dive Into the Code](https://dev.to/zhixiangli/how-i-built-a-readable-alphazero-from-scratch-a-deep-dive-into-the-code-4dn) on DEV Community.
+- **Quickstart notebook:** [notebooks/quickstart.ipynb](notebooks/quickstart.ipynb) (runs in Google Colab or locally on CPU).
+- **Add a game:** See [docs/add-a-game.md](docs/add-a-game.md) for the `Game` contract, architecture diagram, and checklist.
+- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Author:** More repositories at [github.com/zhixiangli](https://github.com/zhixiangli).
+- **Papers and references:**
+  - [AlphaGo: The story so far](https://deepmind.google/research/alphago/)
+  - [AlphaGo Zero: Starting from scratch](https://deepmind.google/blog/alphago-zero-starting-from-scratch/)
+  - [AlphaZero: Shedding new light on chess, shogi, and Go](https://deepmind.google/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/)
 
 ## License
 
-Apache-2.0
+Licensed under [Apache-2.0](LICENSE).

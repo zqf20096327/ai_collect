@@ -121,9 +121,21 @@ No database, container, network or target compiler took part. The interpreter ho
 | `spec-lang prove` | a value outside its claim, for every input and not only the drawn ones | nothing |
 | CI | the rest: a printed program that answers otherwise than the interpreter, a toolchain, a device | the software |
 
+How long after a save the first error shows, in seconds: the same mistake planted in the [todo app](pocs/todo-app/README.md) and in the four projects that say the same by hand.
+
+| Mistake | spec-lang | TypeScript | Ruby | Rust | C++ |
+|---|---|---|---|---|---|
+| an operand is missing | 0.002 | 0.51 | 0.43 | 0.05 | 0.28 |
+| a name that nothing has | 0.004 | 1.18 | 1.99 | 0.08 | 0.29 |
+| a number for a status | 0.005 | 1.17 | 2.58 | 0.10 | 0.28 |
+| a counter that does not move | 0.007 | 1.20 | 2.23 | 0.85 | 1.04 |
+| a rule that does nothing | 0.007 | 1.19 | 3.33 | 0.84 | 0.28 |
+
+Measured on 2026-12-24 on a runner of GitHub with four threads, `spec-lang` as it is released, TypeScript 5.9.3, medians of three. One small app: [what is run on each side, and what this does not show](scripts/loop/README.md).
+
 ## Try it
 
-With Rust 1.100 or newer, and [Bun](https://bun.sh) for the last line, since this app is printed as TypeScript:
+With Rust 1.100 or newer and the C compiler that links for it, and [Bun](https://bun.sh) for the last line, since this app is printed as TypeScript:
 
 ```bash
 cargo install --locked --git https://github.com/developerz-ai/spec-lang spec-lang-cli
@@ -131,6 +143,8 @@ spec-lang init coffee --app cli && cd coffee     # a small program, its law and 
 spec-lang test                                   # green
 spec-lang build && out/Coffee/bin/build && out/Coffee/dist/coffee buy ana
 ```
+
+On Windows the tool itself runs, all but the last line: it prints an app there, and the app runs on Linux and macOS. In WSL nobody has tried it.
 
 `init` says which line to take out next: the test still passes, and the law breaks. From there, [ten short lessons](docs/learn/README.md) (`spec-lang explain 1`) lead from a function to an app. A coding agent gets the language, the tools and a test after each change from [the plugin](plugins/spec-lang/README.md): `/plugin install spec-lang --marketplace developerz-ai/spec-lang` in Claude Code, a skill for the others. The playground in the picture needs a checkout and no server: `play/bin/build`, then open `play/dist/index.html`.
 
@@ -233,7 +247,7 @@ void done(program::Machine& ctx, slg_program::todo::model::TaskNo no) {
             "AlreadyDone");
   const auto rule = ctx.atomic();
   ctx.assign(
-      rt::Place{ctx.world.tasks, [key = no](auto& state) -> decltype(auto) { return (rt::at(state, key).status); }},
+      rt::Place{ctx.world.tasks, [key = no](auto& state) -> decltype(auto) { return (rt::slot(state, key).status); }},
       slg_program::todo::model::Status::Done);
   ctx.use(ctx.out).line(slg_program::todo::render::line(rt::at(ctx.world.tasks, no)));
 }
@@ -241,7 +255,7 @@ void done(program::Machine& ctx, slg_program::todo::model::TaskNo no) {
 
 </details>
 
-The command line, its help, the JSON store, file locking and the tests around the rule are derived as well. The printed code is not optimised: [measured beside hand-written programs](pocs/todo-app/README.md#generated-by-the-compiler), it is slower.
+The command line, its help, the JSON store, file locking and the tests around the rule are derived as well. The printed code is not optimised: [measured beside hand-written programs](pocs/todo-app/README.md#results), it is slower.
 
 ## What runs today
 
@@ -250,13 +264,12 @@ Early. What is written here runs; what the design wants beyond it is in [the doc
 | | Today | Not yet |
 |---|---|---|
 | **Language** | types with claims, rules, tests, laws, tasks that wait, events, timers, deadlines, units, money, dates, libraries; [form by form](docs/idea/README.md#what-runs) | what is missing is refused with a code and its place, never guessed |
-| **Laws** | `test`: random sequences of calls, cut down to a short one that breaks the law; it reports `sampled`. `prove`: a law that asks something of every state or of every step is proven for every trace, where the prover finds how; where a program's types have few values, any law over calls alone is run on every trace up to a length, and reported as `bounded` | a proof of a law about a trace as a whole, about two traces, with a crash, or where something happens that nobody calls |
+| **Laws** | `test`: random sequences of calls, cut down to a short one that breaks the law; it reports `sampled`. `prove`: a law that asks something of every state or of every step is proven for every trace, where the prover finds how; where a program's types have few values, any law over calls alone is run on every trace up to a length, and reported as `bounded` | a proof of a law about a trace as a whole, about two traces, with a crash, or where a deadline, a task or an event makes something happen that nobody calls |
 | **Proof** | `prove`: types, operations, indexes, `@pre` and `@post` of one body at a time, a call by the contract of what it calls; and laws. A small kernel checks each proof | what a loop keeps from round to round; `Float` and bytes |
-| **Backends** | Rust, TypeScript on Bun, Ruby and C++: command-line apps and a game on raylib | a web server, SQL, phones |
+| **Backends** | Rust, TypeScript on Bun, Ruby and C++: command-line apps and a game on raylib; and [a server](libs/http/README.md) that keeps its data in a file | SQL, phones |
 | **For people** | `run`, `repl`, `view`, `story`, `diff`, `explain`, `fmt`; a [language server and grammars](editors/README.md) for editors; the [playground](play/README.md) | |
-| **For models** | `edit` by name with the checks it broke, `ask`, `edges`, `mcp`, with [a skill and a plugin](plugins/spec-lang/README.md); replies as `--json` | a trial that measures whether it helps; the [harness](scripts/trials/README.md) for it is there |
+| **For models** | `edit` by name with the checks it broke, `ask`, `laws`, `edges`, `fill`, `mcp`, with [a skill and a plugin](plugins/spec-lang/README.md); replies as `--json` | a trial that measures whether it helps; the [harness](scripts/trials/README.md) for it is there |
 | **Packages** | the [libraries](libs/README.md) of this repository | a way to add one of somebody else |
-| **Speed of the loop** | nothing is claimed until it is measured beside hand-written projects | |
 
 ## Proofs of concept
 
@@ -274,6 +287,8 @@ Each is one program in spec-lang, printed in Rust, TypeScript, Ruby and C++; its
 <td width="33%" valign="top"><a href="pocs/consensus/README.md"><img src="pocs/consensus/page.png" alt="Five servers with their logs after 21 moves; under them, in red, the guarantee of the paper that is broken"></a><br><strong><a href="pocs/consensus/README.md">consensus</a></strong>: Raft. The network and the crashes are moves of the program, the five guarantees of the paper are its laws, and thirteen known mistakes are planted and noticed</td>
 </tr>
 </table>
+
+[shop-api](pocs/shop-api/README.md) has no picture and is a shop that listens. 400 requests get the engine's own answers from each, and what was answered is there after a `kill -9`.
 
 ## Why
 

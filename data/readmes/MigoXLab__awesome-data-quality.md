@@ -85,6 +85,7 @@ This section covers data quality for traditional structured and unstructured dat
 - [QuorumProof Data & Rounding Verifiers](https://quorumproof.com/tools/spreadsheet-compare/) - Free browser-local CSV/spreadsheet diffing and C# vs SQL Server banker's rounding tie-out tools with zero server upload, paired with the MIT offline SHA-256/MANIFEST.sha256 and batch rounding CLI [quorumproof-verify](https://github.com/Quorum-Proof/quorumproof-verify).
 - [upc-tools](https://github.com/proofsku/upc-tools) - A dependency-free Python and JavaScript library that checks UPC, EAN and GTIN check digits, restores leading zeros dropped by Excel, flags codes already lost to scientific notation, and converts GTIN-14, EAN-13 and UPC-E to UPC-A where possible. (2026)
 - [CAT by justcat.it](https://justcat.it) - Data quality toolkit for data teams: shared tests for databases, BI models and files, run from a desktop app, the command line or a pipeline, and written by people or coding agents. (2023)
+- [Zetrenoid](https://zetrenoid.com/) - Free browser-local data toolbox (no signup, no upload) that cleans, validates, deduplicates, merges, splits and converts CSV, Excel, JSONL, Parquet and SQLite files. (2026)
 
 ### Data Readiness Assessment
 
@@ -218,6 +219,7 @@ This section covers data quality for tabular data.
 - [Every Number Sample Exports](https://github.com/309dot/every-number-sample-exports) - Six sets of fictional weekly CSV and XLSX exports with known rows to leave out (test accounts, spam, duplicates, totals rows) for testing parsers and data quality checks; CC0. (2026)
 - [EnviroQC](https://github.com/LiuxinBlade/EnviroQC) - Data-quality screening for environmental monitoring CSV/XLSX tables with YAML rules and row-level traceability. (2026)
 - [RowSlate](https://lukaslabs.top/rowslate) - Local-first VS Code/Cursor extension and zero-upload browser tools for primary-key visual table diffing, column profiling, and streaming inspection of Parquet, SQLite (>250 MB), Excel (.xlsx), CSV, and JSONL files. (2026)
+- [Order Check](https://lz020316.github.io/order-check/#sample) - Compares ordered and shipped quantities by order and SKU across split shipments and traces mismatches to source rows. (2026)
 
 ## Time Series Data
 

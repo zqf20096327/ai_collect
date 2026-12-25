@@ -1,6 +1,6 @@
 # winnow
 
-[![Tests](https://github.com/sudolulo/winnow/actions/workflows/test.yml/badge.svg)](https://github.com/sudolulo/winnow/actions)
+[![Tests](https://git.arch.fyi/flan/winnow/actions/workflows/test.yml/badge.svg?branch=main)](https://git.arch.fyi/flan/winnow/actions)
 
 > **Note:** winnow's approach to training Frigate face recognition is not an officially documented workflow — results may vary.
 
@@ -35,16 +35,18 @@ Immich library
    • Grayscale / infrared (channel similarity)
    • Over- or underexposed
    • Low detection confidence
-   • Face crops below minimum pixel size
+   • Faces below the minimum pixel size in the original image
       │
       ▼
 4. Compute embeddings from the same preview thumbnails
    • InsightFace (ArcFace / Buffalo_L) → 512-dim vector
       │
       ▼
-5. Near-duplicate removal — greedy cosine-distance pass drops burst shots
-   and near-identical photos before clustering runs; the highest-quality
-   image from each near-duplicate group is kept
+5. Clean-up before selection
+   • Outlier removal — with five or more faces, drops those that do not
+     resemble the person's other photos, usually someone Immich mislabelled
+   • Near-duplicate removal — a greedy cosine-distance pass drops burst shots
+     and near-identical photos, keeping the highest-quality image of each group
       │
       ▼
 6. Diversity selection
@@ -52,17 +54,22 @@ Immich library
    • Farthest Point Sampling → fill remaining slots with maximally spread picks
    • Hard example weighting — low-confidence detections get a distance boost
      so unusual angles and harder looks are preferred over easy frontals
+     (inactive on Immich versions that return no face confidence, such as v4.0.1)
    • Adaptive mode: stops when the next candidate is too similar to those already
      selected (distance threshold = 20 % of median pairwise distance)
       │
       ▼
-7. Download full-resolution originals from Immich
+7. Download full-resolution originals from Immich (falling back to its
+   full-size rendition, then the preview)
       │
       ▼
 8. Crop and process — EXIF-corrected, landmark-aligned 112×112 crop (ArcFace format)
       │
       ▼
 9. Deliver — upload crops to Frigate's face registration API
+   ↳ if winnow already has images of this person in Frigate, every crop is
+     scored by Frigate before the first upload; a crop Frigate confidently
+     recognizes as someone else is skipped and reported
    ↳ below MAX_AUTO_IMAGES — upload, unless the novelty gate
      (FRIGATE_SCORE_CEILING) determines the candidate is already
      covered by the current training set
@@ -89,9 +96,11 @@ Use one `DATA_DIR` per service pair; reuse across pairs or mixed old/new writers
 | Tag | Arch | Acceleration |
 | :-- | :-- | :-- |
 | `:latest` | amd64 | NVIDIA CUDA 12.9.2 · requires [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html) |
-| `:rocm` | amd64 | AMD ROCm · pass `/dev/kfd` + `/dev/dri` |
-| `:intel` | amd64 | Intel Arc / iGPU via OpenVINO · pass `/dev/dri`, set `OPENVINO_DEVICE=GPU` |
+| `:rocm` | amd64 | AMD ROCm 6.4 · pass `/dev/kfd` + `/dev/dri` · not yet tested on a real GPU |
+| `:intel` | amd64 | Intel Arc / iGPU via OpenVINO · pass `/dev/dri`, set `OPENVINO_DEVICE=GPU` · not yet tested on a real GPU |
 | `:cpu` | amd64 + arm64 | CPU only · ~2 GB smaller · no GPU required |
+
+The same images, with the same tags, are published to `ghcr.io/sudolulo/winnow` and `git.arch.fyi/flan/winnow`. The examples use the first.
 
 ### Quick Start
 
@@ -125,8 +134,8 @@ services:
       - /dev/kfd
       - /dev/dri
     group_add:
-      - video
-      - render
+      - "44"     # host GID of video:  getent group video | cut -d: -f3
+      - "993"    # host GID of render: getent group render | cut -d: -f3
 ```
 
 **Intel (`:intel`):** use `image: ghcr.io/sudolulo/winnow:intel` and replace the `deploy:` block with:
@@ -134,14 +143,19 @@ services:
     devices:
       - /dev/dri
     group_add:
-      - render
-    environment:
-      - OPENVINO_DEVICE=GPU   # omit to run OpenVINO inference on CPU (default)
+      - "993"    # host GID of render: getent group render | cut -d: -f3
 ```
+Add `OPENVINO_DEVICE=GPU` to the `environment:` list; without it, inference runs on the CPU.
+
+`group_add` needs your host's numeric group IDs, because group names are looked up inside the image. Replace the example numbers with the output of the commands shown.
 
 **CPU (`:cpu`):** use `image: ghcr.io/sudolulo/winnow:cpu`, remove the `deploy:` block, and add `mem_limit: 2g` to prevent OOM on large libraries.
 
-See [compose.yml](compose.yml) for the full annotated example with all options.
+See [compose.yml](compose.yml) for the full annotated example. Before the first start:
+
+- **Folders:** the container runs as UID/GID 568, so the mounted folders must be writable by it: `sudo chown -R 568:568 /path/to/models /path/to/data /path/to/output`.
+- **Variables:** only variables listed under `environment:` in `compose.yml` reach the container. A `.env` file only fills in the `${...}` values there.
+- **Frigate:** winnow sends no login to Frigate, so `FRIGATE_URL` must point to its unauthenticated port 5000, reachable only on a trusted network. See [SECURITY.md](SECURITY.md#deployment).
 
 ### Building the image yourself
 
@@ -174,62 +188,66 @@ The container runs as UID/GID `568`. Only `/app/data`, `/app/frigate_train`, `/a
 
 | `CRON_SCHEDULE` value | Behaviour |
 | :-- | :-- |
-| *(unset)* | Run once on startup, then exit |
+| *(unset)* | Run once on startup, then exit. Also set `restart: "no"`; with `unless-stopped`, Docker restarts the container and winnow runs again endlessly |
 | *(empty string)* | Stay alive, run nothing — trigger manually with `docker exec -it winnow winnow` |
-| Cron expression | Run on startup, then repeat on schedule |
+| Cron expression | Run on startup, then repeat on schedule (`compose.yml` uses `0 3 * * 0`, Sundays at 3 AM) |
+
+Schedules use the time zone in `TZ`, for example `TZ=America/New_York`, and follow its daylight saving changes. Without `TZ` the container uses UTC.
 
 In scheduled mode the process (and loaded models) stays resident between runs. The first run after a fresh install downloads InsightFace Buffalo_L (~300 MB); subsequent runs use the cached model from the mounted volume.
 
 #### Runner, health and shutdown
 
-The container entrypoint `exec`s one packaged process, `winnow-runner`, which owns all three lifetimes (`python scheduler.py` still works as a shim for it). The startup run, manual idling and scheduled runs share that process, so models stay loaded. In scheduled mode the next slot is computed from when the previous run *finished*; slots missed during a long run are skipped, not caught up. A failed run is logged with its exit status and later slots still run. An invalid cron expression exits `1` before the runner ever reports healthy. Manual mode no longer uses `sleep infinity`: the runner idles until it is stopped. `TRACE_CROP_SIZE` remains a one-shot debug command in run-once and scheduled modes; in manual mode it is ignored as before.
+The container entrypoint `exec`s one packaged process, `winnow-runner`, which owns all three lifetimes (`python scheduler.py` still works as a shim for it). The startup run, manual idling and scheduled runs share that process, so models stay loaded. In scheduled mode the next slot is computed from when the previous run *finished*; slots missed during a long run are skipped, not caught up. A failed run is logged with its exit status and later slots still run. An invalid cron expression or true/false setting exits `1` before the runner ever reports healthy. Manual mode no longer uses `sleep infinity`: the runner idles until it is stopped. `TRACE_CROP_SIZE` remains a one-shot debug command in run-once and scheduled modes; in manual mode it is ignored as before.
 
 The runner keeps a private status file in an app-owned `/tmp/winnow-*` directory (mode `0700`, file `0600`, written atomically) or in `WINNOW_STATUS_DIR` if you set one; that directory must already exist, be owned by the container user and not be group/world accessible or a symlink, otherwise the runner exits `1`. The Docker `HEALTHCHECK` runs `winnow-health`, which reads only that file: it never contacts Immich or Frigate and never loads a model. It reports healthy only when exactly one status file belongs to a live runner (PID plus process start time, so a reused PID does not count), the mode matches `CRON_SCHEDULE`, the phase is appropriate for that mode and the heartbeat (refreshed every 10 s, also during a run) is under 120 s old. Missing, stale, symlinked, wrongly owned or permissioned, malformed or ambiguous status is unhealthy. Health is liveness only: a failed last run stays healthy, and `winnow-health` prints that the last run failed. Use the logs and run exit statuses for run success.
 
-SIGTERM (`docker stop`) and SIGINT request a cooperative stop. No new Immich or Frigate request starts afterwards: not a retry, a redirect, the next asset or person, a replacement delete, a reset delete, a reconciliation read or a queued thumbnail download. A request that is already in flight is **not** cancelled. Its response and that asset's local bookkeeping (tracker mark and batch flush) complete, then the runner exits `143` (SIGTERM) or `130` (SIGINT). The run's summary records `cancelled`. Docker's default stop timeout is 10 s while an upload may take up to 30 s, so the bundled `compose.yml` sets `stop_grace_period: 60s`; keep it longer than your slowest request if you run the image another way. If the stop arrives right after a replacement delete, the freed slot is left empty and the replacement is uploaded on the next run. After a stop, uploads already accepted in that run stay unmapped to Frigate filenames until a later run. An interrupted `RESET_PERSON=*` keeps the tracker for people whose files were not yet deleted.
+SIGTERM (`docker stop`) and SIGINT request a cooperative stop. No new Immich or Frigate request starts afterwards: not a retry, a redirect, the next asset or person, a replacement delete, a reset delete or a queued thumbnail download. The one exception is a single listing of the person's Frigate folder, so that an upload already sent can be matched to its file. A request that is already in flight is **not** cancelled. Its response and that asset's local bookkeeping (tracker mark and batch flush) complete, then the runner exits `143` (SIGTERM) or `130` (SIGINT). The run's summary records `cancelled`. Docker's default stop timeout is 10 s while an upload may take up to 30 s, so the bundled `compose.yml` sets `stop_grace_period: 60s`; keep it longer than your slowest request if you run the image another way. If the stop arrives before a replaced image is deleted, the person stays one image over the cap and the next run finishes the delete. An interrupted `RESET_PERSON=*` keeps the tracker for people whose files were not yet deleted.
 
-Not provided: there is no run lease (a manual `docker exec ... winnow` can overlap a scheduled run), no journal and no crash recovery, and an in-flight remote write is not undone or confirmed. The status file is not proof of ownership of any remote file. A runner killed with SIGKILL or out of memory leaves its `/tmp/winnow-*` directory behind; health ignores it, and it disappears when the container is recreated. Existing remote retry/replacement/reset behaviour is unchanged when no stop is requested.
+Not provided: there is no run lease (a manual `docker exec ... winnow` can overlap a scheduled run), no journal and no crash recovery, and an in-flight remote write is not undone or confirmed. The status file is not proof of ownership of any remote file. A runner killed with SIGKILL or out of memory leaves its `/tmp/winnow-*` directory behind; health ignores it, and it disappears when the container is recreated.
 
 ---
 
 ## Environment Variables
+
+True/false settings accept `true`/`false`, `1`/`0`, `yes`/`no`, `y`/`n` and `on`/`off` in any case. Blank means the default; any other value stops winnow with a configuration error.
 
 ### Connection
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
 | `IMMICH_URL` | *(required)* | Full URL to your Immich instance |
-| `API_KEY` | *(required)* | Immich API key |
-| `FRIGATE_URL` | *(unset)* | Frigate URL — required for face upload; omit to skip |
+| `API_KEY` | *(required)* | Immich API key. Minimum permissions: `person.read`, `face.read`, `asset.read`, `asset.view`, `asset.download`; add `person.statistics` to compare duplicate people and `person.merge` for `MERGE_DUPLICATE_PEOPLE` |
+| `FRIGATE_URL` | *(unset)* | Frigate URL, using its unauthenticated port 5000 — required for face upload; omit to skip |
 
 ### Mode & Strategy
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `STRATEGY` | `adaptive` | `adaptive` — embedding-based diversity selection, stops when candidates become redundant; `standard` — fixed 30 images; `broad` — fixed 100 images |
-| `LIMIT` | *(unset)* | Exact image count — overrides `STRATEGY` |
+| `STRATEGY` | `adaptive` | `adaptive` — embedding-based diversity selection, stops when candidates become redundant; `standard` — up to 30 images; `broad` — up to 100 images. Unattended runs are also capped by `MAX_AUTO_IMAGES` (default 5), so raise that to get more |
+| `LIMIT` | *(unset)* | Image count — overrides `STRATEGY`, and is capped by `MAX_AUTO_IMAGES` in the same way |
 | `AUTO_MODE` | *(auto)* | Skip interactive prompts and process all people unattended — auto-detected when no TTY is present (Docker, cron); set `true` to force in a terminal |
-| `VERBOSE` | `false` | Enable DEBUG-level console output (log file is always DEBUG) |
+| `VERBOSE` | `false` | Write DEBUG messages to the console and `winnow.log`; otherwise both start at INFO |
 
 ### People Filtering
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `ONLY_PEOPLE` | *(unset)* | Comma-separated whitelist — process only these people |
-| `SKIP_PEOPLE` | *(unset)* | Comma-separated list — skip these people |
+| `ONLY_PEOPLE` | *(unset)* | Comma-separated whitelist — process, and merge, only these people |
+| `SKIP_PEOPLE` | *(unset)* | Comma-separated list — never process or merge these people |
 | `MIN_FACE_COUNT` | `3` | Skip people with fewer than N tagged assets in Immich |
-| `MERGE_DUPLICATE_PEOPLE` | `false` | When Immich has duplicate entries for the same person (same face split across multiple names), merge their asset pools before processing. Without this, each duplicate group emits a warning and is skipped |
+| `MERGE_DUPLICATE_PEOPLE` | `false` | Permanently merge Immich people who have the same name before processing. When `false`, only the record with the most assets is processed and the others are skipped with a warning |
 | `YEARS_FILTER` | `10` | Include images strictly newer than N years; `0` disables the date filter |
 
-Structured search is enabled only when public version discovery reports stable Immich v3.4.2 with a valid complete version DTO; other or unavailable versions use the legacy search contract. This is exact-tag source evidence, not a compatibility interval. Both paths retain client-side filtering using the selected cutoff.
+Structured search is used on stable Immich v3.4.2 and later (checked against the v3.4.2 and v4.0.1 sources). Older, prerelease or undetectable versions use the legacy search contract. Both paths retain client-side filtering using the selected cutoff.
 
-> **Duplicate people detection** — winnow warns at startup if the same name appears on multiple Immich person records (a common side-effect of Immich's face clustering creating separate pools for the same individual). By default (`false`) it logs the duplicates, keeps only the person with the most assets, and skips the rest — no data is changed. Set `MERGE_DUPLICATE_PEOPLE=true` to permanently merge each duplicate group inside Immich (the person with the most assets absorbs the others). **This modifies Immich and cannot be undone.** Only enable it once you've verified the duplicates are actually the same person.
+> **Duplicate people detection** — winnow warns at startup if the same name appears on multiple Immich person records (a common side-effect of Immich's face clustering creating separate pools for the same individual). By default (`false`) it logs the duplicates, keeps only the person with the most assets, and skips the rest — no data is changed. Set `MERGE_DUPLICATE_PEOPLE=true` to permanently merge each duplicate group inside Immich (the person with the most assets absorbs the others; if the counts cannot be read, that group is not merged and the run reports an error). **This modifies Immich and cannot be undone.** Only enable it once you've verified the duplicates are actually the same person.
 
 ### Image Quality
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `MAX_AUTO_IMAGES` | `5` | Maximum training images per person in Frigate |
+| `MAX_AUTO_IMAGES` | `5` | Maximum winnow-managed images per person in Frigate. Applies to every `STRATEGY` and to `LIMIT`. Images you add in Frigate yourself are not counted |
 | `QUALITY_REPLACEMENT` | `true` | When at cap, swap a weaker tracked image for a better candidate. With Frigate scoring active, targets the most redundant image (highest pre-upload recognize score); otherwise uses blur score. Never touches manually added Frigate files. Set `false` to skip people at cap |
 
 #### Advanced Tuning *(calibrated — do not adjust)*
@@ -243,11 +261,11 @@ These defaults are tuned for Frigate's ArcFace requirements. winnow will warn on
 | `MIN_FACE_WIDTH` | `90` | Minimum face crop width in pixels |
 | `FACE_MARGIN` | `0.15` | Padding around bounding box crop (fraction of face size) |
 | `ENABLE_FACE_ALIGNMENT` | `true` | Align to ArcFace 112×112 format using facial landmarks |
-| `USE_FULL_RESOLUTION` | `true` | Download full-resolution originals rather than preview thumbnails |
-| `MAX_MEDIA_BYTES` | `67108864` | Positive per-response streamed byte limit (64 MiB); oversized originals may use one bounded preview fallback |
+| `USE_FULL_RESOLUTION` | `true` | Download full-resolution originals rather than previews. If an original cannot be used, winnow tries Immich's full-size rendition, then the preview |
+| `MAX_MEDIA_BYTES` | `67108864` | Positive per-response streamed byte limit (64 MiB); an oversized original falls back to Immich's smaller renditions |
 | `MAX_IMAGE_PIXELS` | `40000000` | Positive image pixel limit checked before pixel decoding |
 | `MAX_IMAGE_DIMENSION` | `16384` | Positive maximum image width or height checked before pixel decoding |
-| `MIN_CONFIDENCE` | `0.7` | Minimum Immich face detection confidence |
+| `MIN_CONFIDENCE` | `0.7` | Minimum Immich face detection confidence. No effect on Immich v3.4.2 to v4.0.1, which do not return a face confidence |
 | `BLUR_THRESHOLD` | `120.0` | Laplacian variance threshold — lower accepts more blur |
 
 ### GPU & Models
@@ -264,7 +282,7 @@ These defaults are tuned for Frigate's ArcFace requirements. winnow will warn on
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `OUTPUT_DIR` | `./frigate_train` | Directory where face crops are staged before upload and, when set, where `winnow.log` is written. In Docker, mount a volume at `/app/frigate_train` (the default). When unset, `winnow.log` goes to the working directory as before; if that is not writable (the image's `/app` is read-only), it goes to `./frigate_train/winnow.log` instead, and if neither is writable winnow logs to the console only and says so. |
+| `OUTPUT_DIR` | `./frigate_train` | Directory where face crops are staged before upload and, when set, where `winnow.log` is written. In Docker, mount a volume at `/app/frigate_train` (the default). When unset, `winnow.log` goes to the working directory as before; if that is not writable (the image's `/app` is read-only), it goes to `./frigate_train/winnow.log` instead, and if neither is writable winnow logs to the console only and says so. **`OUTPUT_DIR/<person>` is deleted and recreated each time that person is processed**, so keep nothing of your own there. |
 
 ### Tracker Overrides *(one-shot — remove after use)*
 
@@ -280,6 +298,7 @@ These defaults are tuned for Frigate's ArcFace requirements. winnow will warn on
 | Variable | Default | Description |
 | :--- | :--- | :--- |
 | `CRON_SCHEDULE` | *(unset)* | Unset = run once and exit; empty = stay alive; cron expression = scheduled |
+| `TZ` | *(UTC in the container)* | Time zone name for `CRON_SCHEDULE`, such as `Europe/London`. An unknown name logs a warning and uses UTC |
 | `WINNOW_STATUS_DIR` | *(unset)* | Optional existing private directory (owned by the container user, mode `0700`, not a symlink) for the runner status file; default is a fresh private `/tmp/winnow-*` directory |
 
 ---
@@ -289,9 +308,11 @@ These defaults are tuned for Frigate's ArcFace requirements. winnow will warn on
 ```bash
 git clone https://github.com/sudolulo/winnow.git
 cd winnow
-uv sync
-uv run winnow
+uv sync --extra cpu        # or: gpu (NVIDIA), rocm (AMD), intel (Arc / iGPU)
+uv run --extra cpu winnow  # use the same extra
 ```
+
+Choose the extra that matches your hardware; without one, inference runs on the CPU. For `gpu`, then run `uv sync --extra gpu --reinstall-package onnxruntime-gpu`, because the CPU runtime that InsightFace installs overwrites some of the same files.
 
 Requires Python 3.13+ and [uv](https://astral.sh/uv). An NVIDIA, AMD, or Intel GPU is recommended — CPU mode works but embedding computation is slower.
 
@@ -301,27 +322,37 @@ When run with a terminal attached, winnow starts an interactive session: select 
 
 ## Requirements
 
-### Working-tree compatibility refresh
+- **Immich** v1.106 or later. The API calls are checked against the v3.4.2 and v4.0.1 sources.
+- **Frigate** v0.16 or later with face recognition enabled. The API calls are checked against the v0.18.4 source.
+- **Python** 3.13 for a local install (the Docker images include it).
+- **GPU** recommended: NVIDIA (CUDA), AMD (ROCm) or Intel (Arc / iGPU via OpenVINO).
 
-Media acquisition streams to a temporary file instead of retaining unrestricted response bodies. Images are normalized once for EXIF orientation and converted to RGB; multi-frame content is unsupported. Known video assets are excluded before image acquisition. Selection uses two workers and two-item batches, closes returned thumbnails/crops on success and failure, and emits at most one candidate per source ID within one person's pool. The two-returned-thumbnail bound is not a process-memory limit: decoder copies, crops, arrays and model allocations are additional.
+Older versions in these ranges are expected to work but are not tested individually.
 
-Resource, transport and decode failures remain nonpermanent. The existing preview-only invalid-content rejection rule is retained for an unidentifiable successful response; original/full-resolution failures do not introduce a new permanent exclusion. Large or unsupported originals may use one preview fallback. Limit settings must be positive integers; lowering them can skip otherwise usable inputs. These changes do not prove that downloaded bytes match Immich's detector generation or fix edited/RAW coordinate correspondence. No tracker migration or retraining is required; rolling source back removes these resource protections, not prior remote effects.
+People must be named in Immich. If Immich has no named people but winnow has handled some before, for example after Immich rebuilt its face data, the run fails and asks you to name them again.
 
-The current refresh is unreleased. Its HTTP adapter restricts redirects to the configured scheme, host, effective port and base path: GET requests follow at most three redirects, while mutations are never automatically forwarded to another URL. Transport diagnostics omit raw exception text and response bodies; malformed Frigate listings and recognition scores are treated as unavailable rather than reliable state.
+---
 
-Offline source-derived fixtures cover Frigate v0.18.3 API shapes. These checks are not live-server, recognition-accuracy, hardware or whole-version-interval validation. Existing caller registration retries, filename attribution, replacement and reset behavior remain unchanged, including their documented risks. This HTTP restriction does not establish remote file ownership or transactional safety.
+## Behaviour Details
 
-The people-read refresh enumerates bounded pages instead of silently truncating at the first response. Valid empty results remain a no-op; inaccessible, malformed or interrupted required reads return a nonzero CLI status, and diagnostic partial assets are never submitted for processing. Post-merge re-fetch failures no longer fall back to a stale pre-merge list. Existing merge requests and duplicate-selection policy are unchanged. These read/error changes introduce no tracker migration; source rollback restores the old silent-failure risk and cannot undo remote effects.
+### Photo selection
 
-On validated stable Immich v3.4.2, candidate search uses structured image/timeline/non-trashed/date filters and opaque cursor pagination. Unknown versions or unsuccessful public version discovery retain legacy search. `MIN_FACE_COUNT` keeps its historical tagged-asset observation semantics: if filtered candidates do not reach a positive threshold, automatic mode performs an additional bounded legacy read for eligibility only. Those observation assets never enter selection; this can add read cost but does not broaden training candidates. Counts are bounded observations, not exact server-wide totals.
+- Only the named person's own face box is used. If it is missing, the photo is reported as a failure and retried on the next run. If Immich assigns several faces in one photo to the same person, the photo is skipped (`target_ambiguous`) without failing the run; correct the faces in Immich to use it.
+- A crop that Frigate matches to a different person at or above its `unknown_score` is skipped (`matches_other_person`) and not rejected, so a later run can accept it. This needs `ENABLE_FRIGATE_SCORES` and at least one face, of anyone, already in Frigate. If Frigate gives no answer, the crop is not uploaded and is retried on the next run (`identity_unverified`).
+- If no detected face overlaps the named person's box, the photo is skipped (`no_usable_face`) instead of using a neighbour's face.
+- If face recognition is turned off in Frigate, the run fails before reading Immich (`frigate_face_recognition_off`).
+- Videos and multi-frame images are skipped.
+- If an original is too large or cannot be decoded, winnow uses the full-size rendition Immich generated, then the preview.
+- `MIN_FACE_COUNT` counts tagged photos before the date filter.
+- Embeddings are recomputed on every run. The on-disk cache is currently bypassed, and old cache files are left alone.
 
-Automatic mode now persists the observed Frigate training-image counts for all people in one locked tracker read/update/save instead of one full tracker rewrite per person, and skips the write entirely when no stored count changed. The same single count lookup, persistence-before-summary order and capacity decisions are kept; an unavailable lookup still persists nothing. This is a performance change only: it does not infer file ownership, reconcile mappings or change capacity, replacement, retry or reset behavior, and introduces no tracker migration. Dry runs never persist these counts (see below).
+### Network requests
 
-Selection now uses the exact target person's face data for every candidate before any selection branch. Missing, malformed or ambiguous target data (and an unusable target crop) never falls back to another person's face, the first face or the whole photo; the asset is skipped and reported by asset ID and bounded reason. These target-enrichment failures are visible and retryable on the next run, never permanent rejections.
+Redirects are followed only for reads, at most three times, and only within the configured server address. Logs leave out response bodies and raw error text.
 
-#### Exit status and dry run
+### Exit status and dry run
 
-Every run ends with a bounded outcome summary (per-asset statuses `staged`, `uploaded`, `skipped`, `retryable_failure`, `permanent_rejection`, `failure`, plus person- and run-level failure reasons; IDs are truncated and escaped, and no exception text is reported) and an exit status:
+Every run ends with a summary of what was staged, uploaded, skipped, rejected or failed, and one of these exit statuses:
 
 | Status | Meaning |
 | :--- | :--- |
@@ -331,20 +362,16 @@ Every run ends with a bounded outcome summary (per-asset statuses `staged`, `upl
 | `130` | Interrupted with Ctrl-C (or SIGINT to `winnow-runner`). |
 | `143` | `winnow-runner` stopped by SIGTERM (for example `docker stop`). |
 
-`uploaded` means Frigate returned HTTP 200 for the registration request. It is observed acceptance, **not** durable ownership: a later tracker write, flush or filename-mapping failure is reported alongside the acceptance (status `2`) without re-uploading, and the file may still be unmapped or later changed outside winnow. Failed downloads, failed replacement deletes, unsafe or unreadable staged crops, tracker lock/flush failures and Frigate rejections are failures, not clean no-ops. `python -m winnow` and the `winnow` command exit with this status. In the container, run-once mode (`CRON_SCHEDULE` unset) exits with it; in scheduled mode a nonzero run is logged and the scheduler keeps running. Without a terminal (or with `AUTO_MODE=true`), and in any dry run, missing configuration exits `1` instead of prompting. `winnow --help` and `TRACE_CROP_SIZE` need no credentials, contact no service and write no log file.
+`uploaded` means Frigate accepted the image. If winnow then fails to record it, the run reports both and does not upload it again in that run. In scheduled mode a failed run is logged and the schedule continues.
 
-`DRY_RUN=true` is decided before anything mutates: `RESET_PERSON` is ignored, duplicate names are never merged in Immich (only the largest duplicate is previewed, with the skipped IDs shown), observed Frigate counts are not persisted, the embedding cache is not written, no crops are staged, nothing is uploaded and no log file is written. A dry run is still not free: it reads Immich people and assets, performs target-face lookups and may download bounded preview images. It never downloads or initializes the face model; smart (embedding) preview runs only when the model is already loaded in the same process, otherwise the preview says so and uses time-spread selection. A dry run exits `0` when clean and `1` when selection hit failures.
+`DRY_RUN=true` changes nothing in Immich, Frigate or the tracker, and writes no crops or log file. It ignores `RESET_PERSON` and never merges people. It still reads Immich and may download previews. It does not load the face model, so the preview usually picks photos spread over time instead of by embedding.
 
-Remaining risks, unchanged by this reporting (remote custody/replacement redesign is deliberately deferred): ambiguous registration retries can duplicate a Frigate file; timestamp/set-difference filename attribution can misassociate files when something else writes to Frigate; reset can lose mappings when a Frigate delete fails; an exhausted replacement retry restores a count for a file that was already deleted; nothing prevents two overlapping runs. Source rollback removes this reporting and the dry-run guard, not remote merges, deletions or uploads; no persisted state format changed.
+### Known limitations
 
-The on-disk embedding cache is bypassed unless a source-backed revision identity for the exact face crop exists, which the runtime does not yet provide: Immich's detector-preview generation relation to current media remains unresolved. Embeddings are therefore recomputed each run (extra compute cost); existing old cache files are left untouched and never read or deleted. This change makes no recognition-accuracy claim.
-
-The following are the historical advertised requirements, not a newly verified compatibility interval:
-
-- **Immich** v1.106+
-- **Frigate** v0.16+
-- **GPU** recommended: NVIDIA (CUDA), AMD (ROCm), or Intel (Arc / iGPU via OpenVINO)
-- **Python** 3.13+
+- Do not run two instances at once. Nothing prevents a manual run from overlapping a scheduled one.
+- Frigate does not return the filename of an upload, so winnow works it out from the folder listing. If something else adds faces for the same person at the same moment, those uploads stay unmapped and cannot be replaced later.
+- After a timeout or server error, winnow checks for about 7 seconds whether Frigate kept the image before sending it again. If Frigate saves it later than that, a duplicate is possible.
+- `RESET_PERSON` clears the tracker even if Frigate fails to delete the files. Remove those files in Frigate's UI.
 
 ---
 

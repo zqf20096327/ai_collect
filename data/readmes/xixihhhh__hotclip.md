@@ -1,4 +1,9 @@
+<!-- Open AI Video Suite · HotClip -->
+> For AI Agents: read [install.md](install.md)
+
 <div align="center">
+
+**Open AI Video Suite**: [Hub](https://xixihhhh.github.io/) · **HotClip (Clipping)** · [Dramake (Short-Drama Director)](https://github.com/xixihhhh/ai-short-drama-skill) · [ClipForge (Commerce Video Factory)](https://github.com/xixihhhh/clipforge)
 
 <a href="https://github.com/xixihhhh/hotclip/releases/latest">
   <img src="docs/readme-hero-en.png" alt="HotClip — turn long videos, livestream replays and podcasts into viral vertical shorts, locally" width="100%">
@@ -8,11 +13,14 @@
 
 **A free, local-first Opus Clip alternative — no credits, no watermark, no uploads**
 
-[English](README.md) | [简体中文](README.zh-CN.md) | [Website](https://xixihhhh.github.io/hotclip/en.html) | [Download](https://github.com/xixihhhh/hotclip/releases/latest) | [FAQ](#faq) | [Discussions](https://github.com/xixihhhh/hotclip/discussions) | [Issues](https://github.com/xixihhhh/hotclip/issues)
+[English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md)
+
+[Website](https://xixihhhh.github.io/hotclip/en.html) | [Download](https://github.com/xixihhhh/hotclip/releases/latest) | [Agent Install](install.md) | [Privacy](PRIVACY.md) | [Security](SECURITY.md) | [Discussions](https://github.com/xixihhhh/hotclip/discussions)
 
 <p>
   <a href="https://github.com/xixihhhh/hotclip/releases/latest"><img src="https://img.shields.io/github/v/release/xixihhhh/hotclip?label=release&color=ff5722" alt="Latest release"></a>
   <a href="https://github.com/xixihhhh/hotclip/releases"><img src="https://img.shields.io/github/downloads/xixihhhh/hotclip/total?label=downloads&color=ff9800" alt="Downloads"></a>
+  <a href="skills.sh.json"><img src="https://img.shields.io/badge/skills.sh-hotclip-111827?logo=sparkles&logoColor=ff7043" alt="skills.sh"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue" alt="Platform">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/xixihhhh/hotclip" alt="License"></a>
   <a href="https://github.com/xixihhhh/hotclip/stargazers"><img src="https://img.shields.io/github/stars/xixihhhh/hotclip?style=social" alt="GitHub stars"></a>
@@ -22,17 +30,48 @@
 
 100% local · no watermark · no credits · no length caps · no account
 
+<p>
+  <a href="docs/media/clip-1.mp4">
+    <img src="docs/media/clip-1-preview.gif" width="260" alt="HotClip auto-generated 9:16 vertical short with dynamic keyword captions (click to watch full MP4)">
+  </a>
+</p>
+<sub><b>Real 9:16 output preview</b> — auto-framed vertical short with dynamic word-synced captions · <a href="docs/media/clip-1.mp4">▶ Click to watch full MP4</a></sub>
+
 </div>
 
-## ✨ What's New in v0.38.0
+## ⚡ At a Glance: Why Creators & Agents Switch to HotClip
 
-- **Global Local ASR & 84% Smaller Default**: Upgraded default **SenseVoice** to the int8-only release (**158 MiB**, down 84% from 1.05 GB), and added **Parakeet TDT v3** (**466 MiB**, English + 25 European languages) and **Whisper Large-v3-Turbo** (**538 MiB**, 99 languages) — 100% offline.
-- **YouTube Most-Replayed Heatmap (Signal #10) & Compact-LLM Reranking**: Ingests YouTube audience replay heatmaps and chapter boundaries to sharpen highlight picks, paired with automatic head-to-head listwise reranking for compact local LLMs (`qwen3:8b`, `gemma4`, `llama3:8b`).
-- **Hardware-Accelerated Overlay Renderer & 12 Motion Caption Templates**: VideoToolbox / NVENC / QSV hardware H.264 acceleration for offscreen Chromium captions (`libx264` fallback) with **12 deterministic HTML/CSS/WAAPI templates** (`bubble`, `hormozi-kinetic`, `news-lower-third`, `podcast-split-seam`, `minimal-glass`, `quote-card`, `headline-progress`, `step-counter`, `gaming-gg-pop`, `editorial-serif`, `neon-pulse`, `bilingual-cinema`).
-- **FCPXML v1.10+ NLE Export, Text-Based Cutting & Vertical Passthrough**: Export frame-accurate **FCPXML v1.10** timelines (transforms, markers, editable captions) to **DaVinci Resolve, Final Cut Pro, and Premiere Pro**; strike through transcript words for VAD-guarded hard cuts; bypass redundant cropping on native portrait streams via **Vertical Live Passthrough**.
-- **Offline Phone-Frame `review.html`, 12-Tool MCP & Creator Intelligence**: Generate zero-CDN interactive phone-bezel review pages with platform safe zones and agent revision prompts; expanded MCP to **12 composable tools** (adding `export_fcpxml` and `export_review_page`, auto-packaged as `hotclip-mcp-0.38.0.tgz` + `.agents/plugins`); plus **Creator Profiles**, a **Zero-Key 60s sample project**, draft-by-default **Postiz / `social-auto-upload`** publish bridge, and **Electron 45.8.2** (macOS 13+ on Apple Silicon).
+| Dimension | **HotClip (AGPL-3.0)** | OpusClip / Klap / Vizard (SaaS) | CapCut / Jianying Smart Clipping | Other Open-Source (`autoclip` / `FunClip`) |
+|---|---|---|---|---|
+| **Cost & Limits** | **Free forever** · 0 watermark · 0 credits · unlimited length | $15–29+/mo, credits expire monthly, free watermark | Smart clipping & auto-captions paywalled | Free & open source |
+| **Privacy** | **100% local media** (Ollama offline or text-only BYOK) — [Privacy boundary](PRIVACY.md) | Mandatory cloud video upload | Mostly cloud-processed | Local / self-hosted |
+| **Multimodal & Stitching** | **10 signals** (ASR + global live chat + Bilibili/Douyin danmaku import + YouTube heatmap) + **non-contiguous stitching** | Black-box score, mostly continuous | Continuous ranges only | Primarily transcript text |
+| **Pro NLE & Agent Handoff** | **Jianying drafts · FCPXML v1.10 · CMX3600 EDL · offline `review.html` · `shot-manifest.json` v1.0 · 12-tool MCP** | Limited XML on paid plans | Closed ecosystem | MP4 / SRT only |
 
-> See the full [v0.38.0 release notes](docs/releases/v0.38.0.md).
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│             Open AI Video Suite · Unified shot-manifest.json            │
+└─────────────────────────────────────────────────────────────────────────┘
+        │                            │                            │
+        ▼                            ▼                            ▼
+┌────────────────────┐      ┌─────────────────────┐      ┌────────────────────┐
+│     HotClip        │ ───► │  Dramake            │ ───► │     ClipForge      │
+│  Ingest · Clip     │      │  Direct · Plan · QA │      │  Generate · Clone  │
+│  10-Signal · Feedbk│ ◄─── │  Script & Storybrd  │ ◄─── │  Batch Variants    │
+└────────────────────┘      └─────────────────────┘      └────────────────────┘
+```
+
+> **[Hub](https://xixihhhh.github.io/)** · **HotClip (Clipping)** · **[Dramake (Short-Drama Director)](https://github.com/xixihhhh/ai-short-drama-skill)** · **[ClipForge (Commerce Video Factory)](https://github.com/xixihhhh/clipforge)** — interoperable via canonical `shot-manifest.json` v1.0 (`tracks[].kind`).
+
+## ✨ What's New in v0.38.1
+
+- **Large-Video Preview Backpressure Hardening**: Merged community PR #47 (thanks `@LucasLopes1122`!) with a `settled` cancel-race guard, 0-byte / `HEAD` response protection, and unit tests — eliminating memory spikes and UI freezes when previewing 4 GB+ livestream VODs.
+- **Desktop Global ASR Registration Fix**: Fixed `parakeet-tdt-v3` and `whisper-turbo` not being registered in the desktop transcriber registry (which previously caused silent fallback to SenseVoice), backed by regression tests.
+- **Desktop Workbench Feature Wiring**: Wired the **Zero-Key 60s sample project**, **FCPXML v1.10** & offline **`review.html`** export toggles, automatic **YouTube Most-Replayed Heatmap** sidecar discovery, and explicit local **Bilibili (`.xml`) / Douyin (`.jsonl`) danmaku import** with second-level timeline offset calibration.
+- **Security Hardening (0 Critical / 0 High, 0 Prod Advisories)**: Added `pnpm-workspace.yaml`, upgraded `vitest@5` & `tar@8`, and patched transitive advisories via `pnpm.overrides` (Dependabot alerts reduced **107 → 2**, 0 production advisories).
+- **Ecosystem, Interop & Community Health**: Aligned the canonical cross-repo **`shot-manifest.json` v1.0** (`tracks[].kind`) contract with backward-compatible parsing, standardized multi-client agent plugin manifests & MCP Registry metadata, reached **100% Community Health**, and added automated release-sync CI verification.
+
+> See the full [v0.38.1 release notes](docs/releases/v0.38.1.md) (or the [v0.38.0 major feature release](docs/releases/v0.38.0.md)).
 
 ## Workspace & Sample Output
 
@@ -97,6 +136,16 @@
 | macOS (Apple Silicon) | `HotClip-x.y.z-mac-arm64.dmg` | macOS 13 (Ventura) or newer; drag into Applications |
 | Linux (experimental) | `HotClip-x.y.z-linux-x64.AppImage` | `chmod +x` then run; add `--no-sandbox` if a sandbox error occurs |
 
+### Package Managers (Homebrew / Scoop)
+
+```bash
+# macOS (Homebrew Cask)
+brew install --cask xixihhhh/tap/hotclip
+
+# Windows (Scoop)
+scoop bucket add xixihhhh https://github.com/xixihhhh/scoop-bucket && scoop install hotclip
+```
+
 > ⚠️ **First-launch note**: Windows builds are unsigned (on SmartScreen, choose **More info → Run anyway**). macOS builds use ad-hoc signatures from v0.32.1 and are not Apple-notarized (allow first launch in **System Settings → Privacy & Security**; if macOS reports "app is damaged", see the [macOS installation guide](docs/macos-install.md)).
 >
 > No Python, no Docker, no command line, no account required for desktop users.
@@ -107,13 +156,13 @@ Use HotClip's **12-tool local MCP server** directly from Claude Code, Claude Des
 
 ```bash
 # Claude Code — one-line registration (GitHub Release tarball; `npx -y hotclip-mcp` once published to npm)
-claude mcp add hotclip -- npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.0/hotclip-mcp-0.38.0.tgz
+claude mcp add hotclip -- npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.1/hotclip-mcp-0.38.1.tgz
 
 # OpenAI Codex CLI
-codex mcp add hotclip -- npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.0/hotclip-mcp-0.38.0.tgz
+codex mcp add hotclip -- npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.1/hotclip-mcp-0.38.1.tgz
 
 # Or run directly via stdio
-npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.0/hotclip-mcp-0.38.0.tgz
+npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.1/hotclip-mcp-0.38.1.tgz
 ```
 
 Or add to your MCP client JSON config (`claude_desktop_config.json`, `.mcp.json`, etc.):
@@ -123,7 +172,7 @@ Or add to your MCP client JSON config (`claude_desktop_config.json`, `.mcp.json`
   "mcpServers": {
     "hotclip": {
       "command": "npx",
-      "args": ["-y", "https://github.com/xixihhhh/hotclip/releases/download/v0.38.0/hotclip-mcp-0.38.0.tgz"],
+      "args": ["-y", "https://github.com/xixihhhh/hotclip/releases/download/v0.38.1/hotclip-mcp-0.38.1.tgz"],
       "env": {
         "HOTCLIP_LLM_BASE_URL": "http://localhost:11434/v1",
         "HOTCLIP_LLM_MODEL": "qwen3:8b"
@@ -135,7 +184,7 @@ Or add to your MCP client JSON config (`claude_desktop_config.json`, `.mcp.json`
 
 > Once `hotclip-mcp` is published to npm, you can shorten the tarball URL above to `npx -y hotclip-mcp`.
 
-- **Plugin & Skill Ecosystems**: Ships ready-to-install **`.agents/plugins`** (universal Codex / Claude Code / Antigravity / Cursor marketplace), **`.claude-plugin`** (Claude Code plugin), and **`.clawhub`** (ClawHub skill) manifests alongside `skills/hotclip/SKILL.md`.
+- **Plugin & Skill Ecosystems**: Ships ready-to-install **`plugin.json`** (universal + `extensions["com.openai"]`), **`.agents/plugins`** (Codex marketplace), **`.codex-plugin`**, **`.claude-plugin`**, **`.cursor-plugin`**, **`.clawhub`**, **`skills.sh.json`**, **`packages/hotclip-mcp/server.json`** (MCP Registry), and **`install.md`** alongside `skills/hotclip/SKILL.md`.
 - **12-Tool MCP Suite**: `ingest_url`, `transcribe_video`, `search_evidence`, `detect_highlights`, `clip_video`, `stitch_segments`, `export_jianying`, `export_shot_manifest`, `score_deformation`, `ingest_feedback`, `export_fcpxml`, and `export_review_page`.
 
 ## How HotClip Compares (And Its 5 Defensible Moats)
@@ -205,7 +254,7 @@ HotClip is part of an open-source, local-first **AI Video Suite** wired together
 - **Podcasters**: Pull directly from **Podcast RSS** or local multi-speaker recordings — **Multi-Cam Podcast Auto-Switching** tracks `S1`/`S2` active speakers into 9:16 or 2-up split-screen, and audio-only episodes render as branded **audiograms**.
 - **Commerce & multi-account teams (authorized clipping)**: Conversion-logic product mode, **120+ banned-word lint**, **Transform Score**, multi-version variants, and per-platform publish packs ready to upload.
 - **Educators, marketers & talking-head creators**: Silence & filler-word removal, inline transcript fixes with a persistent hotword glossary, full SRT export, and **AI Style Cloner** recipes for consistent series branding.
-- **AI coding agents & automation pipelines**: Drop in `npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.0/hotclip-mcp-0.38.0.tgz` (`npx -y hotclip-mcp` once published to npm) and let Claude Code, Codex, or your automation workflow ingest, detect, clone styles, render, export FCPXML / `review.html`, and audit clips locally.
+- **AI coding agents & automation pipelines**: Drop in `npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.1/hotclip-mcp-0.38.1.tgz` (`npx -y hotclip-mcp` once published to npm) and let Claude Code, Codex, or your automation workflow ingest, detect, clone styles, render, export FCPXML / `review.html`, and audit clips locally.
 
 ## Features
 
@@ -308,14 +357,15 @@ pnpm cli doctor --download                                                   # s
 pnpm quality:eval                                                            # local golden-set CER/WER & recall@K
 ```
 
-- **Zero-clone MCP**: `npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.0/hotclip-mcp-0.38.0.tgz` (`npx -y hotclip-mcp` once published to npm; plus `.agents/plugins`, `.claude-plugin`, and `.clawhub`).
+- **Zero-clone MCP**: `npx -y https://github.com/xixihhhh/hotclip/releases/download/v0.38.1/hotclip-mcp-0.38.1.tgz` (`npx -y hotclip-mcp` once published to npm; plus `.agents/plugins`, `.claude-plugin`, and `.clawhub`).
 - **Local vision-model benchmark**: `HOTCLIP_VISION_MODELS=qwen3-vl:4b,qwen3.5:4b pnpm quality:eval:vision` compares local Ollama vision models on identical contact sheets.
 - **Bring your own AI (or none)**: Free local models by default; plug in [Atlas Cloud](https://www.atlascloud.ai), DeepSeek, OpenAI, OpenRouter, Kimi, GLM, SiliconFlow, fal.ai, or local Ollama for a 100% offline run.
 </details>
 
 ## Recent Releases
 
-- **[v0.38.0](docs/releases/v0.38.0.md)**: Global local ASR (84% smaller **158 MiB** SenseVoice default + **Parakeet TDT v3** + **Whisper Turbo**); YouTube Most-Replayed heatmap (**Signal #10**) & compact-LLM listwise reranking; hardware-accelerated overlay renderer + **12 HTML/CSS/WAAPI motion caption templates**; **FCPXML v1.10** NLE export; text-based VAD-guarded cutting & Vertical Live Passthrough; offline phone-frame **`review.html`** + **12-tool MCP** (`export_fcpxml`, `export_review_page`) + `.agents/plugins`; Creator Profiles, Zero-Key 60s sample project, draft-first Postiz / `social-auto-upload` bridge; **Electron 45.8.2** (macOS 13+), `electron-vite@6`, `sherpa-onnx-node@2.0.4`, `onnxruntime-node@1.31.1`, React 19.3.1, and V8 sandbox stability fixes.
+- **[v0.38.1](docs/releases/v0.38.1.md)** (2026-12-25): Preview media stream backpressure hardening for 4 GB+ VODs (PR #47 by `@LucasLopes1122` + `settled` cancel guard & 0-byte/`HEAD` safety); desktop registration fix for **Parakeet TDT v3** & **Whisper Turbo**; desktop wiring for Zero-Key 60s sample, **FCPXML v1.10** & offline **`review.html`** toggles, YouTube heatmap sidecar auto-discovery, and explicit Bilibili/Douyin danmaku import with offset calibration; security dependency sweep (`vitest@5`, `tar@8`, Dependabot 107 → 2, 0 Critical/High, 0 prod); canonical `shot-manifest.json` v1.0 (`tracks[].kind`), universal agent plugin manifests, 100% Community Health & release-sync CI check.
+- **[v0.38.0](docs/releases/v0.38.0.md)** (2026-12-18): Global local ASR (84% smaller **158 MiB** SenseVoice default + **Parakeet TDT v3** + **Whisper Turbo**); YouTube Most-Replayed heatmap (**Signal #10**) & compact-LLM listwise reranking; hardware-accelerated overlay renderer + **12 HTML/CSS/WAAPI motion caption templates**; **FCPXML v1.10** NLE export; text-based VAD-guarded cutting & Vertical Live Passthrough; offline phone-frame **`review.html`** + **12-tool MCP** (`export_fcpxml`, `export_review_page`) + `.agents/plugins`; Creator Profiles, Zero-Key 60s sample project, draft-first Postiz / `social-auto-upload` bridge; **Electron 45.8.2** (macOS 13+), `electron-vite@6`, `sherpa-onnx-node@2.0.4`, `onnxruntime-node@1.31.1`, React 19.3.1, and V8 sandbox stability fixes.
 - **[v0.37.0](docs/releases/v0.37.0.md)**: Zero-clone 10-tool MCP server (`npx -y hotclip-mcp`) + `.clawhub` & `.claude-plugin`; global URL / live replay / Podcast RSS ingestion with live-chat-to-danmaku heat conversion; AI Style Cloner (`.hotclip.json`); multi-cam podcast auto-switching (`S1`/`S2`); unified `shot-manifest.json` AI Video Suite interop; English-first README & repo governance.
 - **[v0.36.0](docs/releases/v0.36.0.md)** (2026-11-30): **Export full SRT** and **Copy SRT** directly from the Transcript panel, retaining revised text and source timecodes across search/speaker filters.
 - **[v0.35.2](docs/releases/v0.35.2.md)** (2026-11-21): Production editing workspace with source/output monitors, filmstrip timeline, export inspector, light/dark mode, and keyboard navigation. [Workspace preview](docs/media/workspace-v0.35.2.webp).
@@ -388,14 +438,20 @@ pnpm build        # build production bundles
 
 ## License & Boundaries
 
-- **License**: **AGPL-3.0-only** ([LICENSE](LICENSE))
+- **License**: **AGPL-3.0-only** ([LICENSE](LICENSE)) · **Privacy**: [PRIVACY.md](PRIVACY.md) · **Security**: [SECURITY.md](SECURITY.md) · **Code of Conduct**: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
 - **Intended use**: HotClip is built for **your own content** or **clips you are authorized to make** (such as official streamer clipping programs). Unauthorized re-uploading of copyrighted movies or livestreams is not supported and not welcome.
 
 ## Community
 
 - 💬 [Q&A & Local Setup Help](https://github.com/xixihhhh/hotclip/discussions/categories/q-a) · 💡 [Feature Requests & Roadmap Voting](https://github.com/xixihhhh/hotclip/discussions/categories/ideas) · 🐛 [Bug Reports](https://github.com/xixihhhh/hotclip/issues)
 
-[![Star History Chart](https://api.star-history.com/svg?repos=xixihhhh/hotclip&type=Date)](https://star-history.com/#xixihhhh/hotclip&Date)
+<a href="https://star-history.com/#xixihhhh/hotclip&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=xixihhhh/hotclip&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=xixihhhh/hotclip&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=xixihhhh/hotclip&type=Date" />
+  </picture>
+</a>
 
 <div align="center">
 

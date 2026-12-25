@@ -1,323 +1,195 @@
 <div align="center">
 
-<img src="plugin/assets/logo.svg" alt="agyrs logo" width="84" />
+<img src="plugin/assets/logo.svg" alt="agyrs logo" width="72" />
 
 # agyrs
 
-**Native Rust Dual-Engine (MCP Server + CLI) Workbench for AI Coding Agents**
+**Search, edit and test code with an AI coding agent on Windows**
 
-[![CI](https://img.shields.io/github/actions/workflow/status/sbtxdy/agyrs/ci.yml?branch=main&label=CI&style=flat-square&labelColor=0F172A)](https://github.com/sbtxdy/agyrs/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/sbtxdy/agyrs?style=flat-square&color=38BDF8&labelColor=0F172A)](https://github.com/sbtxdy/agyrs/releases)
-[![GitHub Stars](https://img.shields.io/github/stars/sbtxdy/agyrs?style=flat-square&color=FACC15&labelColor=0F172A)](https://github.com/sbtxdy/agyrs/stargazers)
-[![Rust](https://img.shields.io/badge/Rust-1.96%2B%20(Edition%202024)-F97316?style=flat-square&logo=rust&logoColor=white&labelColor=0F172A)](Cargo.toml)
-[![Zero Runtime Deps](https://img.shields.io/badge/runtime%20deps-0-38BDF8?style=flat-square&labelColor=0F172A)](#dual-engine-hybrid-architecture)
-[![Platform](https://img.shields.io/badge/platform-Windows-64748B?style=flat-square&labelColor=0F172A)](#quick-start)
-[![MIT License](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square&labelColor=0F172A)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/sbtxdy/agyrs/ci.yml?branch=main&label=CI&style=flat-square)](https://github.com/sbtxdy/agyrs/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sbtxdy/agyrs?style=flat-square)](https://github.com/sbtxdy/agyrs/releases)
+[![MIT](https://img.shields.io/badge/license-MIT-22C55E?style=flat-square)](LICENSE)
 
-**English** · [简体中文](README.zh-CN.md) · [Quick Start](#quick-start) · [Benchmarks](#benchmarks) · [Architecture](#dual-engine-hybrid-architecture) · [Tool Reference](#tool-reference) · [FAQ](#faq) · [Changelog](CHANGELOG.md)
+**English** · [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Walkthrough](#walkthrough) · [Configuration](docs/configuration.md) · [Changelog](CHANGELOG.md)
 
 </div>
 
-<br />
+`agyrs.exe` is a Rust [MCP](https://modelcontextprotocol.io/) server and command-line tool.
+Use it in Codex, Antigravity or another MCP client to find callers, preview a multi-file change and check the result.
+Static analysis is built in. Semantic tools start local language servers on demand.
 
-**`agyrs`** is a single-binary, native Rust **dual-engine (MCP + CLI)** workbench for AI coding agents (Google Antigravity and any standard [MCP](https://modelcontextprotocol.io/) client), with zero external `rg`, LSP, Node.js, or script runtime dependencies. Originating as a ground-up Rust rewrite of [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast) (Node.js, MIT License), it unifies persistent in-memory code intelligence with a native Windows multi-shell & diagnostics engine in one Cargo workspace.
+## Quick start
 
-**Benchmarks measured with agyrs v2.0.0**
+1. Download the Windows x86_64 ZIP from [Releases](https://github.com/sbtxdy/agyrs/releases) and extract it. No Rust installation is needed.
+2. Open PowerShell 7 in the extracted folder. If installing both plugins, first install Node.js 20+ and the Codex CLI.
+3. Choose **one** command below. Use the README bundled with your version if it differs from this checkout.
 
-| Warm Full-Text Search (p50) | 36-File Diff Impact Shrink | Fault-Injection Safety Net | MCP Cold Start & Footprint |
-| :---: | :---: | :---: | :---: |
-| **`1.6 ms`**<br><sub>**172×** faster than native `pwsh+rg` · **31.6×** faster than `agy-fast`</sub> | **`-96.6%`**<br><sub>`160 KB → 5.4 KB` (**30×** smaller) with cross-file callers</sub> | **`100%`**<br><sub>Tested with strict syntax checking and rollback on verification failure enabled</sub> | **`9.7 ms`**<br><sub>v2.0.0 measured · current default: 15 MCP tools with host-specific eager and inline budgets</sub> |
-
-<p align="center">
-  <img src="docs/assets/demo-benchmark-en.gif" alt="Native Tools vs agy-fast v0.3.4 vs agyrs v2.0.0 Benchmark: Latency, Context Compression, Fault Safety Net & Dual-Engine Extras" width="100%" />
-</p>
-
-## Quick Start
-
-### Option 1: Prebuilt Binary (Recommended on Windows — No Rust Required)
-
-Download the latest Windows `x86_64` plugin ZIP from [GitHub Releases](https://github.com/sbtxdy/agyrs/releases) (bundles `agyrs.exe`, `plugin/`, `codex/`, `skills/`, `docs/`, `specs/`, and sync scripts), extract it, and run:
+> [!WARNING]
+> Before upgrading, back up personal files outside the plugin directories.
+> The Antigravity installer removes extra rules, skills and assets. [Check what it replaces](#upgrades).
 
 ```powershell
-# Default: install and verify both Antigravity and Codex (requires Node.js + Codex CLI)
+# Both hosts
 pwsh -File scripts/sync-plugin.ps1
+```
 
-# Antigravity only (no Codex CLI required; pass -SkipShell for code-only profile)
+```powershell
+# Antigravity only
 pwsh -File scripts/sync-plugin.ps1 -HostTarget Antigravity
 ```
 
-The installer verifies versions, performs a lock-safe hot-swap of `agyrs.exe`, renders `mcp_config.json` / `hooks.json` (4 lifecycle hooks), and syncs rules & both consolidated skills (`agyrs-code-intel`, `agyrs-edit-shell`) into `~/.gemini/config/plugins/agyrs/`. When Codex is included (`-HostTarget All` or `-HostTarget Codex`), it also generates the sibling `agyrs-codex` marketplace, installs the Codex plugin, compares both engine binaries, and verifies both hosts; open a new Codex session and review `/hooks` (Codex hooks need Python 3 on PATH).
-
-### Option 2: Build from Source (Windows)
-
-Requires **Rust 1.96+** (Edition 2024) and a C compiler (for bundled Tree-sitter grammars). The default dual-host sync also requires **Node.js** and the **Codex CLI** (pass `-HostTarget Antigravity` or `-SkipShell` to install Antigravity only):
-
-```bash
-git clone https://github.com/sbtxdy/agyrs.git
-cd agyrs
+```powershell
+# Codex only
+pwsh -File scripts/sync-plugin.ps1 -HostTarget Codex
 ```
+
+| Host | Setup and checks |
+| --- | --- |
+| Codex | Requires the Codex CLI. Open a new session and review hook permissions in `/hooks`. |
+| Antigravity | Enable `agyrs` under **Customizations → Installed** and start a new session. Add `-SkipShell` at install time for code tools only. |
+| Both | The default command verifies both installations and compares the two engine hashes. |
+
+To check an existing installation without updating it, repeat the selected command with `-Verify`.
+Full Antigravity verification requires Node.js. The Antigravity-only install runs a shorter smoke test.
+
+**First request to your agent**
+
+> Use agyrs to find where this project handles configuration errors. Show the definition, two callers and the most relevant test. Leave files unchanged.
+
+### Build from source
+
+Install Git, Rust 1.96+, a C compiler for the Tree-sitter grammars and Node.js 20+ for the default source checks.
 
 ```powershell
-# Build once, install and verify both Antigravity and Codex
-pwsh -File scripts/sync-plugin.ps1
+git clone https://github.com/sbtxdy/agyrs.git
+cd agyrs
+cargo build --locked --release -p agyrs-app
 ```
 
-Use `-HostTarget Antigravity` or `-HostTarget Codex` to install just one host (`-SkipShell` selects Antigravity code-only). To generate only the sibling `agyrs-codex` marketplace without installing into Codex, pass `-HostTarget Codex -InstallCodex:$false` (override its path with `-CodexDir`, or Antigravity's path with `-PluginDir`). Use `-BinaryPath target/release/agyrs.exe` to reuse a build, `-DryRun` to preview, or `-Verify` to check existing installations without writing. Edit host templates in `plugin/` and `codex/`; both hosts share the engine, `skills/`, logo, and license (the Codex package version embeds a content fingerprint for cache refreshes).
+This builds `target/release/agyrs.exe` for standalone use. To install directly from source, run the selected sync command in the checkout instead of the build step.
+To reuse an existing build, add `-BinaryPath target/release/agyrs.exe`.
 
-> [!TIP]
-> **Activating in Antigravity**: Open **Customizations → Installed**, confirm `agyrs` is enabled, and start a **new session** to activate the `SessionStart` snapshot hook and MCP tools.
+### Other MCP clients
 
-<details>
-<summary>More setup & verification options (generic MCP clients, SessionStart hook, install integrity check)</summary>
-
-#### Minimal Generic MCP Configuration (Windows Unified Binary)
-
-If Antigravity ACP reports that an eager tool is disabled, run `pwsh -File scripts/sync-plugin.ps1 -ToolLoading lazy` and start a new host session. The installer removes the `tools` block and passes `--eager-tools none`. Use `-ToolLoading eager` to restore eager loading. This workaround was reported on ACP 1.5.25 and 1.5.26. [Upstream report](https://github.com/INK-Q/agy-fast/issues/185)
-
-Full templates (including `"--hot-reload"` and default budget env vars) live in [`plugin/mcp_config.template.json`](plugin/mcp_config.template.json):
+Point your client at the executable and a project directory. Replace both paths in this read-only example.
 
 ```json
 {
   "mcpServers": {
     "agyrs": {
-      "command": "C:/path/to/agyrs.exe",
-      "args": ["mcp", "--ipc"],
-      "tools": {
-        "batch_search": { "eager": true },
-        "apply_edits": { "eager": true },
-        "quick_outline": { "eager": true },
-        "read_slices": { "eager": true },
-        "exec": { "eager": true }
-      }
+      "command": "C:/tools/agyrs/agyrs.exe",
+      "args": ["mcp", "--workspace", "D:/work/project", "--profile", "code", "--read-only"]
     }
   }
 }
 ```
 
-- 4-hook lifecycle template (`SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation`): [`plugin/hooks.template.json`](plugin/hooks.template.json)
-- All installer flags (`-HostTarget`, `-CodexDir`, `-InstallCodex`, `-SkipShell`, `-ShellTools`, `-ToolLoading`, `-ScrubEnv`, `-PreserveEnv`, `-DryRun`, `-ShellBashPath`, `-Verify`): [`plugin/README.md`](plugin/README.md)
-- Standalone installed-bundle & source-drift verification (source repo checkouts; for prebuilt Release ZIPs without `Cargo.toml`, omit `--check-source` or run `pwsh -File scripts/sync-plugin.ps1 -Verify`):
+Removing `--read-only` allows edits. Switch to `code+verify` to compare recorded checks with `verify_delta`.
+Both profiles disable command execution, including formatting and inline verification. See [permissions and storage](SECURITY.md) before enabling execution.
 
-```bash
-node scripts/verify-install.mjs --check-source
-```
+## Walkthrough
 
-- To verify real host tool calls, run `node scripts/verify-antigravity.mjs` from an authenticated `agy` installation. It checks a Rust search and two symbols against the local CLI, including returned text and file revisions. Pass an agyrs source checkout as the first argument to replay on fixed data. For a frozen baseline add `--oracle output-oracle.json`.
-- Use `--workflows` to compare definition bodies and revisions, budgeted symbol reads and symbol-scoped edit previews through the installed `agy` host against the same CLI build, and verify per-command `exec_batch` `options` overrides (`verify_compact`).
+The examples assume `agyrs.exe` is on `PATH`. You can also use the absolute path.
+Check the available tools, grammars and host defaults in the binary you installed.
 
-</details>
-
-## Benchmarks
-
-Measured serially on this real repository (11 Rust crates / 386 source files) plus an isolated 3-file Rust fault sandbox (3–5 serial runs, p50 median), comparing **Antigravity Native Tools**, **`agy-fast v0.3.4`** (persistent Node.js MCP), and **`agyrs v2.0.0`** (persistent Rust MCP) (measured baseline; `v3.0–v5.0` add further hot-path index, AST, `direct_spawn`, `digest`, and verify optimizations on top):
-
-| Benchmark Scenario | Native Tools | `agy-fast v0.3.4` (Node) | `agyrs v2.0.0` (Rust) |
-| :--- | :--- | :--- | :--- |
-| **MCP Cold Start + Handshake** | No daemon (`pwsh` ~276 ms/call) | `42.0 ms` | **`9.7 ms`** (**4.3×** faster) |
-| **Eager Prompt Footprint** | `0 KB` | `11.8 KB` (5 eager `5.2 KB` + rules `6.6 KB`) | **`13.2 KB`** (`v2.0.0` snapshot: 3 eager + 9 lazy, only `+1.4 KB`; current Generic profile: 5 eager + 10 lazy = 15 default MCP tools + opt-in `job_*`) |
-| **Single Text Search** (`crates/`) | `pwsh+rg` `275.8 ms` / `34.5 KB` | Cold `82.9 ms` / Warm `50.5 ms` / `3.2 KB` | Cold `29.1 ms` / Warm **`1.6 ms`** (AST filter **`2.7 ms`**) |
-| **4-Way Batch Search** (text+regex+glob+git) | 4×`pwsh` `1,291.8 ms` / `35.8 KB` | `71.7 ms` / `4.4 KB` (no AST) | **`42.8 ms`** / `~4.6–6.6 KB` (with AST filter) |
-| **1,643-Line File Outline** (`protocol.rs`) | `read_file` 3 turns / `57.3 KB` | Warm `4.9 ms` (regex names, no sigs) | Warm **`0.7–0.8 ms`** (full Tree-sitter sigs) |
-| **36-File Commit Impact** (`4cdd2ce`) | `git diff` `301 ms` / `160 KB` | Not available | **`115.7 ms` / `~5.4 KB`** (**30×** smaller + callers) |
-| **Dependency Graph & Cycles** (386 files) | Not available | Not available | Cold `152.9 ms` / Warm **`2.7 ms`** (12 cycles) |
-| **Fault Injection: Syntax & Compile Fail** | No gate / no rollback (dirty disk) | Written to disk / no rollback (`isError: false`) | **Strict syntax checking blocked the edit. With rollback enabled, failed verification restored the original files.** |
-| **51-Test Output Compaction** (`cargo test`) | Raw `5.0 KB` (66 lines) | `258 B` (grabbed doc-tests `0 passed`) | **`425 B`** (accurate `51 passed` + `log_read` paging) |
-| **Short Command & 4-Way Parallel Gate** | `pwsh` `276 ms` / 4× `1,581 ms` | `run_checks` **`48.5 ms`** / **`474.5 ms`** | `exec(bash)` `49.1 ms` / `exec_batch(bash)` `504.7 ms` |
-| **Background Jobs, Multi-Shell & Diagnostics** | `pwsh` only, no lock tool | Short sync `run_checks` only | **Bash/Pwsh/Py + opt-in `job_*` + 3 CLI diags** |
-
-> **Fair Trade-Offs**: `agy-fast` shines for zero-compile pure-Node deployment, an ultra-slim `5.2 KB` schema, and ~30 ms less overhead on bare synchronous `run_checks`. `agyrs` delivers in-memory search/outline speeds (6×–31× faster), real Tree-sitter accuracy (`batch_search` `type: "fuzzy"`, `read_slices` `skeleton_fallback`, `apply_edits` `replace_symbol`/`insert_symbol`), atomic fault rollback, architecture-level `analyze`, external `PLUGIN_DATA` persistence, 4 lifecycle hooks, and native Windows shell execution.
-
-## Dual-Engine Hybrid Architecture
-
-`agyrs` follows a **hybrid routing model**: it keeps fast built-in single-file reads (`read_file`) and one-hunk tweaks (`edit_file`) untouched, while routing batched search, large-file/directory understanding, multi-file atomic transactions, and terminal governance through one persistent Rust binary:
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-en-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="docs/assets/architecture-en-light.svg" />
-    <img alt="agyrs v5.0.0 Native Rust Dual-Engine Hybrid Architecture" src="docs/assets/architecture-en-light.svg" width="100%" />
-  </picture>
-</p>
-
-- **Persistent RAM & External `PLUGIN_DATA` Engine**: OS file watcher (`notify`) + sharded trigram index + LRU content & AST caches with synchronous write-through invalidation on edits and rollbacks. Persistent disk index catalog cache (`AGYRS_INDEX_DISK_CACHE` under `PLUGIN_DATA/index-cache`), `workspace + session` rollback checkpoints (`PLUGIN_DATA`), and read-only large-result spill files (`PLUGIN_DATA/results`) live outside the repository (never writes `.agyrs` into repos). Pass absolute `cwd` whenever supported: even one visible window can share a server with other workspaces.
-- **Tree-sitter and optional LSP** support symbol outlines in 32 languages, fuzzy path ranking, budgeted skeletons and AST filtering. `analyze` combines static task navigation and repository analysis with lazy `diagnostics` and `semantic_refs`. These two actions fall back to static analysis when a language server is unavailable. `rename_symbol` converts LSP edits into CAS `apply_edits` commits.
-- **Atomic Multi-File Transactions**: Two-phase CAS edits (`expected_rev`), `replace_symbol` & `insert_symbol` AST edits, cross-process write locks, permission-gated pre-commit `format: true` (preserving BOM/encoding/EOL), pre-commit Tree-sitter checks (`syntax_check` defaults to `warn`, `strict` blocks new syntax errors), reverse rollback, workspace `cwd` write & `verify_cwd` confinement (`--writable-dir`, `AGYRS_WRITABLE_DIRS`, multi-root sibling roots, or `AGYRS_ALLOW_OUTSIDE_CWD=1`), persistent `PLUGIN_DATA` session checkpoints (`128 MiB` default via `AGYRS_CHECKPOINT_MAX_BYTES`, preserved across `--hot-reload`), and inline `verify` (`rollback_on_verify_fail: true` restores committed edits on failure, default `false`).
-- **Native Windows Processes, Hooks & Auditing**: Clean cold-spawn execution across 3 runtimes (`bash`, `pwsh`, `python`), `PROC_THREAD_ATTRIBUTE_HANDLE_LIST` handle allowlisting, per-command + server-level Windows Job Objects, `HOST_APPROVAL_REQUIRED` safety gate (hands off high-risk/irreversible commands & `ANTIGRAVITY_*` host-token commands to the host), audit log redaction, child environment scrubbing (`AGYRS_SHELL_SCRUB_ENV=1` / `-ScrubEnv`), fail-closed boolean env gates, 4 lifecycle hooks (`SessionStart`, `PreToolUse`, `PostToolUse`, `PreInvocation` coordinating built-in `edit_file|write_file`), 2 consolidated profile-scoped MCP Skill Prompts & Resources (`agyrs-code-intel`, `agyrs-edit-shell`; `skill://agyrs-*/SKILL.md`), and sub-millisecond Win32 port/file-lock CLI diagnostics.
-
-## Tool Reference
-
-The unified surface exposes **15 MCP tools** (Generic: **5 eager**: `batch_search`, `apply_edits`, `quick_outline`, `read_slices`, `exec`; **10 lazy**: `analyze`, `checkpoint`, `changes`, `rename_symbol`, `inspect`, `code_actions`, `trace`, `verify_delta`, `exec_batch`, `log_read`), plus opt-in `job_*` via `-ShellTools`, **2 consolidated skills**, and **4 lifecycle hooks**. See `agyrs schema [TOOL] --pretty` and [`specs/NON_GOALS.md`](specs/NON_GOALS.md).
-
-### Code Engine & Lifecycle Hooks (`mcpServers.agyrs`)
-
-| Tool / Hook (MCP / CLI) | Surface | Capability & Key Features |
-| :--- | :--- | :--- |
-| `batch_search` / `agyrs search` | MCP eager | Parallel `text`, `regex`, `glob`, `fuzzy` paths, `symbol` definitions, structural `ast` patterns and read-only `git`; RAM trigram pruning (MCP) / fused scans (CLI), AST `enclosing` (`def`/`ref`, `definition_body`, comment/string exclusion), auto UTF-8/GB18030 fallback, `PLUGIN_DATA` spill files |
-| `changes` / `agyrs changes --target LABEL` | MCP lazy | Read-only checkpoint attribution and verification evidence. CLI requires resident IPC; no command or verification runs. |
-| `quick_outline` / `agyrs outline` | MCP eager | 32-language Tree-sitter + lightweight symbol outlines, directory `names` maps, `filter` & exact `symbols[]`, `exported_only`, `signatures` |
-| `read_slices` / `agyrs read` | MCP eager | File paging, line ranges, matches, AST `symbol`/`symbols[]` with `rev` headers for guarded edits (`expected_rev` / `patch`); `skeleton_fallback` emits compact AST skeleton when exceeding budget |
-| `apply_edits` / `agyrs apply` | MCP eager | Atomic multi-file edits, renames, creates & deletes; `replace_symbol` / `insert_symbol` / `delete_symbol`, `hunks[]`, `patch`, `end_target` & `insert`, regex `$1`/`\1`, `format`, `syntax_check`, `strict_rev`, inline `verify` (`verify_timeout_ms`) + `rollback_on_verify_fail`, `[api-impact]` hint |
-| `inspect` / `agyrs inspect` | MCP lazy | Definition with revision, hover, implementations, grouped direct callers and Tier-1 tests. Static fallback labels unavailable semantics. |
-| `code_actions` / `agyrs code-actions` | MCP lazy | Preview LSP Quick Fix / Auto-Import text edits; repeat with the exact `action_id` for a strict CAS transaction. No server commands or resource operations. |
-| `trace` / `agyrs trace` | MCP lazy | `agyrs trace parse --to emit` for two points, `agyrs trace emit --direction reverse` for callers, forward by default. Narrow by `path`/`line`. Depth 1–8, results 1–200. Static AST by default; `semantic:true` / `--semantic` requests LSP Call Hierarchy. Macros, dynamic dispatch and budget cuts can leave partial evidence. |
-| `verify_delta` / `agyrs verify-delta` | MCP lazy | Read-only comparison of recorded results in `all` and `code+verify`. Neither the tool nor the latter profile grants execution. |
-| `checkpoint` / `agyrs checkpoint` | MCP lazy | Persistent `PLUGIN_DATA` `workspace + session` undo journal (`mark`/`list`/`diff`/`rollback`), unified with built-in `edit_file\|write_file` via hooks, survives `--hot-reload`, conflict detection on manual edits |
-| `analyze` / `agyrs analyze` | MCP lazy | Static `task_context`, `diff_impact`, `dep_graph`, `affected_tests`, `symbol_refs`, `repo_map`, `pack_context` and lazy-LSP `diagnostics` / `semantic_refs`. CLI supports warm `--ipc` reuse. |
-| `rename_symbol` / `agyrs rename-symbol` | MCP lazy | Semantic cross-file rename via on-demand local LSP (`rust-analyzer`, `typescript-language-server` / `tsgo` / TS 7, `pyright` / `basedpyright`, `gopls`, plus opt-in C/C++ `clangd` via `AGYRS_LSP_CPP_BIN`) committed as CAS `apply_edits` hunks (`dry_run`, optional `verify`), tracked by `checkpoint`; refuses blind edits without LSP. `agyrs lsp status\|warmup\|restart\|stop` manages warm servers (`AGYRS_LSP_DISABLE=1` opts out) |
-| `agyrs verify` | CLI-only | Noise-compacted build/test runner (`CI=1 NO_COLOR=1`, Cargo multi-target aggregation, grouped root causes with budgeted source excerpts) |
-| `session-start` / `hook-pre-tool` / `hook-post-tool` / `hook-pre-invocation` | 4 Hooks | `SessionStart` snapshot, `PreToolUse` read-only guard & pre-edit snapshot for `edit_file\|write_file`, `PostToolUse` `--ipc` cache invalidation, external `checkpoint` commit & AST notices, `PreInvocation` pending notices & git drift check |
-
-### Windows Shell & Diagnostics Engine (`mcpServers.agyrs`)
-
-| Tool (MCP / CLI) | Surface | Capability & Key Features |
-| :--- | :--- | :--- |
-| `exec` / `agyrs exec` | MCP eager | Clean cold-spawn `bash`/`pwsh`/`python`; `direct_spawn` fast path; UTF-8/GB18030/UTF-16LE streaming; `HOST_APPROVAL_REQUIRED` safety gate; `verify_compact` & `digest`; `foreground_wait_ms` handoff (when `job_wait` enabled) or `timeout_ms` tree kill |
-| `exec_batch` | MCP lazy | Parallel or sequential command gates (`concurrency`, `fail_fast`, `omit_passing_output`), lightweight DAG (`id`/`after`/`after_any`, `$OUT_<id>`/`$FILE_<id>`), per-command `options` (`verify_compact`, `digest`) |
-| `log_read` | MCP lazy | Spill-backed log paging, dynamic compact screen fit, RE2 `filter_regex`, `verify_compact` / `digest`, `read_hint` line-start jumps, bounded cross-page ANSI/GB18030 recovery |
-| `job_start` / `job_wait` / `job_list` / `job_kill` | MCP opt-in (`-ShellTools`) | Managed background jobs (`ready.text` / `ready.port`, `abort_on_text` / `abort_on_error`, graceful `CTRL_BREAK_EVENT` & process-tree cleanup) |
-| `agyrs doctor` / `port-listeners` / `file-locks` | CLI-only | Read-only sanitized Windows diagnostics (`--json`) for host environment, TCP port owners, and Restart Manager file locks |
-| `agyrs audit` | CLI-only | Query rotated local execution audit logs (`--last`, `--failures`, `--id`, `--json`) or prune expired temporary spill files (`agyrs audit clean`) |
-
-### Comparing changes
-
-1. Use an authorized `agyrs verify --record --session-id dev -- cargo test` before editing. Then `agyrs checkpoint mark before --session-id dev` on the resident server pins that result. Repeat the same command after editing, or use synchronous `apply_edits` with `verify:"cargo test"`, `verify_record:true`, `session_id:"dev"`. Use the same workspace and private `PLUGIN_DATA` throughout.
-2. `agyrs verify-delta --checkpoint before --session-id dev --json` compares deduplicated error fingerprints ignoring source positions. Omit the checkpoint for the previous complete matching command, or pass `--baseline ID`. Only 16 runs are retained for up to seven days. A first run, missing baseline, failed launch, timeout, truncation, incomplete capture, stale source, expiry or `0-test` has no usable summary, not zero errors. Snapshots exclude default ignored directories and reject links or excess work (8,192 entries, 64 MiB, two seconds per pass).
-3. `agyrs read src/lib.rs --since-rev REV --session-id dev` or `read_slices` with `since_rev` and a plain path returns `Unchanged` or changed functions. Use the same resident process; missing history is not a match. Named sessions get external read drift notices and exported signature hints with up to three caller candidates and warm diagnostics only. SessionStart suggests test commands and available LSPs without running them.
-4. `exec` accepts either `command` or `{"program":"node","args":["--version"]}` (`agyrs exec --program node --arg --version`). Native argv requires a resolvable local executable, no `shell`/`login`, wrappers or batch files. Admission still applies; the audit identifies the program without logging argv. In `exec_batch`, `after` requires success; `after_any` waits for termination. `inputs:["id"]` requires complete stdout, allowing nonzero exit. Omission infers direct `OUT_`/`FILE_` references only; scripts reading them indirectly must declare `inputs`. Use `[]` for no data. `finally:true` waits for ordinary nodes despite `fail_fast`, subject to cancellation, deadlines, handoffs and missing inputs.
-
-## Find, understand and change
-
-`agyrs analyze task_context` has three modes:
-
-- Omit the target for a module map: source file counts, entries, descriptions, local dependencies and test hints. It uses `Cargo.toml` or `package.json` descriptions with a fallback to entry comments. Common production dependency declarations are matched by package name. Inline tests are sampled, not counted exhaustively.
-- Use `--query "cache invalidation"` or pass `{"action":"task_context","query":"缓存失效"}` to `analyze`. A local dictionary expands common English and Chinese actions. Declarations, nearby terms and paths help rank code alongside rules, tests and docs. If no code candidate matches all terms, a code lead missing one term may appear as `[weak match; missing: …]` even when tests or docs match fully. The scan covers up to 10,000 code and Markdown files under `cwd`, up to 1 MiB each.
-- Before editing, use `--symbol WorkspaceEngine::invalidate_paths --def-file crates/agyrs-core/src/workspace/mod.rs` (MCP: `symbol` and optional `def_file`). No Git diff is needed. Qualify ambiguous symbols or pin a file. Both the top query result and a unique target show possible direct callers, related wrappers sharing a helper, test callers and suggested checks. Static matches can miss dynamic calls or include namesakes. No checks run automatically.
-
-For the same query, pass `view_rev` as `since_rev` (`--since-rev`) to get changed sections. `Unchanged` covers only the displayed evidence. Use `read_slices` for source revisions. Incomplete views omit the token.
-
-For repeated reads, use `{"slices":[{"path":"src/lib.rs","symbol":"run"}],"dedup":true}` or `agyrs read src/lib.rs::run --dedup`. Only fully delivered ranges at the same file revision, in the same resident workspace and session, can return `Unchanged` with the revision instead of code. History retains text up to 512 KiB. Missing or expired history, changed files and requests with `expected_rev` use normal reads. Omit `dedup` to reread; do not combine it with single-file `since_rev`.
-
-1. Try `agyrs search -t symbol "parse config"`. The in-memory AST cache indexes CamelCase/snake_case words, paths and the first documentation line. This ranks definitions, not file names (`--fuzzy`).
-2. Call `inspect` with `{"symbol":"parse_config"}` or `{"path":"src/main.rs","line":20,"character":4}`. Lines start at 1, columns count UTF-16 units from 0. Narrow ambiguous names by path. Caller grouping recognizes direct calls on one line, not a complete call graph. Missing semantic data is not a negative finding.
-3. Mix one symbol operation per `edits[]` entry with `hunks[]`; repeat the path for more symbol operations. All anchors and revisions refer to the same original file. Overlap, chained edits and line-number-only writes are rejected. For a quick fix, first call `code_actions` with a path and position or symbol. Review the diff; resend that selection and its `action_id`. `dry_run:true` never writes. The server recomputes the action, rejects drift, and journals the write for `checkpoint`.
-
-LSP is lazy; `AGYRS_LSP_DISABLE=1` overrides warmup. To opt in, call `inspect` with `{"path":"src/main.rs","warmup":true}` or use `agyrs lsp warmup`. Set `AGYRS_LSP_CPP_BIN` to the absolute path of a trusted clangd executable for C/C++. With no `path` or `paths`, `analyze` action `diagnostics` checks up to 20 supported Git dirty files under `cwd`, marking partial coverage.
-
-**Structural edits.** Try `agyrs search -t ast --language ts 'pair($X,$X)'` or send the first object to `batch_search`. Use the **file** `rev` in the second object for `apply_edits` (`agyrs apply --json-stdin`), not the cursor revision.
-
-```json
-{"queries":[{"type":"ast","language":"ts","pattern":"pair($X,$X)","path":"src/a.ts"}]}
-```
-```json
-{"dry_run":true,"edits":[{"path":"src/a.ts","expected_rev":"0123456789ab","ast":{"language":"ts","pattern":"pair($X,$X)","replacement":"single($X)"}}]}
-```
-
-Tree-sitter accepts one expression or statement (4 KiB) in `rs`, `js`, `ts`, `tsx` or `py` (source ≤2 MiB). `$X` occupies an identifier position, binds one named node and must recur with the same structure; no variadics, bare wildcard or interpolation in literals. Punctuation and comments matter. Results are JSON lines with path, 1-based line, `rev`, half-open UTF-8 byte ranges and captures on decoded BOM-free, CRLF-normalized text. Capture previews may truncate; the template always uses original slices (`$$` emits `$`). Review the preview: a write applies **all** matches in each specified file, not only the page. Each AST entry requires `expected_rev`; the batch uses strict CAS and syntax checks, rejects `best_effort`, `format`, stale/no/overlapping matches and >1,000 rewrites per file. Disjoint hunks and symbol edits share that snapshot and transaction. `lsp_check` is unsupported: live LSP synchronization cannot guarantee an isolated, write-free overlay.
-
-**Task evidence.** Mark a named checkpoint **before** editing, then call `changes` with that `target` and the same workspace/session. The mark stores a bounded file-hash inventory in external `PLUGIN_DATA`; without it (`initial`, an expired inventory or only a transaction ID), task-start attribution is incomplete. The view compares regular files against raw HEAD bytes, including tracked dotfiles but not index-only changes, clean filters, ignored paths, untracked hidden files or links. It separates pre-existing dirt, recorded transactions (including rollback), net effects and external drift; mixed or missing evidence is unknown/partial, not ownership of the whole Git diff.
-
-To see `verify_delta` in `changes`, record an authorized baseline **before marking**, then repeat the verification after editing. Both the caller and resident server must enable `verify_delta`. Without `--session-id`, the CLI checks `AGYRS_SESSION_ID`, then the resident workspace session, then the local default. Use `--no-ipc` to skip resident discovery. Specify the ID when running concurrent sessions.
-
-Matching workspace, session, checkpoint and source inventories yield `{new,resolved,existing,verify,tests,complete}`. `complete` describes the evidence, `verify` gives the command outcome and `tests` indicates test execution. Missing, partial, stale or mismatched evidence gives `unavailable`. `changes` never executes commands.
-
-**Continuation.** In the same workspace/session, call `cursor.tool` with `cursor.arguments` and the original `cwd`. MCP returns `{cursor, remaining, complete}` in `structuredContent` for code pages and in the log JSON. `remaining` counts pending lines (including a partial line), search matches or readable log bytes from the cursor; unknown counts are `null`. Slice cursors preserve the decoder, `expected_rev` and a zero-based Unicode `start_char` for long lines. A single `ast`, `symbol` or single-line `text`/`regex` content query can resume with `result_offset` and a revision of the ordered prefix, up to the 200-result ceiling. Restart after a revision mismatch. Spill cursors read the immutable result file, not live source; save `next_results` if present and resume that search after the spilled page. A tail preview can restart forward log paging at byte 0. If incomplete without a cursor, narrow the query or increase the budget; legacy range hints and byte offsets remain supported.
-
-**Reproduce the seven coding tasks.** Build with `cargo build --locked --profile drill -p agyrs-app`, then run `node tests/phase1-workflows.mjs` (override `AGYRS_UNIFIED_BIN` for another build). Each isolated Git fixture uses real MCP calls, a 9,800-byte budget, LSP disabled and a Node behavior check that must fail before and pass after the first repair without parameter retries. This measures scripted workflows, not model success. The report counts all `tools/call` attempts; first-pass tasks / tasks; corrected parameter retries / calls; repeated UTF-8 bytes / all bytes of nonempty response text lines within each task after trimming and stripping line-number prefixes (no newlines); and serialized UTF-8 bytes of `{name,arguments}` plus results/errors, excluding protocol envelopes, handshake and external checks.
-
-**Codex results.** When a code tool returns structured metadata, read `structuredContent.text` for the page body and use the adjacent cursor or receipt fields. If a second copy would exceed the wire budget, `content` contains a reference or is empty. Text-only results still use `content`. Shell tools return one compact JSON copy in `content` by default. Set `AGYRS_SHELL_STRUCTURED_CONTENT=1` to also receive `structuredContent`. Other hosts keep the original response format.
-
-**Scan limits and timeouts**
-
-- `trace` scans up to 10,000 files subject to its 32 MiB total and deadline. `pack_context` accepts up to 512 KiB per file without raising the output budget. In the workspace root `.ignore` or `.antigravityignore`, use `!vendor/` for any `vendor` directory or `!/build/` for the top-level `build` only. Other default exclusions remain in place.
-- `AGYRS_LSP_START_TIMEOUT_SECS` sets the startup timeout (default 35 seconds). `AGYRS_LSP_QUERY_TIMEOUT_SECS` sets the query timeout (default 15 seconds if the caller supplies no cap). Positive integer values are capped at 120; zero or invalid values preserve existing budgets. Explicit query caps and overall deadlines still apply.
-- **Shell output is not masked.** This includes job logs and verification results. Configure redaction in your host before sharing output. Audit records, command previews and diagnostics are still masked. `AGYRS_SHELL_SCRUB_ENV` filters inherited variables only (Codex: `1`; Antigravity and CLI: `0`).
-- Windows Shell verification uses the same command checks as `exec`. Children never inherit `ANTIGRAVITY_*`, even via the preserve list. Inline verification runs after edits: check `write` and `rollback` on `HOST_APPROVAL_REQUIRED` before retrying.
-
-## Dual-Shell CLI Quickstart
-
-```bash
-# Code Engine CLI
-agyrs snapshot .
-agyrs outline crates/agyrs-mcp/src/cli/mod.rs --exported --signatures
-agyrs read crates/agyrs-core/src/lib.rs:1-40
-agyrs search --fuzzy budget pack -p crates
-agyrs search -w --role def --code-only "resolve_tool_cwd" -p crates
-agyrs apply --json-file patch.json --dry-run --show-diff --syntax-check strict
-agyrs apply --path notes.txt --target old --replacement new
-agyrs checkpoint mark before-refactor
-agyrs analyze --action diff_impact --base main...WORKTREE --with-tests
-agyrs diff-impact --base main...WORKTREE --with-tests
-agyrs affected-tests crates/agyrs-core/src/lib.rs
-agyrs dep-graph crates/agyrs-core/src/lib.rs --direction both
-agyrs refs Registry::select --def-file crates/agyrs-app/src/registry.rs --exclude-tests
-agyrs repo-map --focus crates/agyrs-core/src --mode auto --max-files 30
-agyrs pack crates/agyrs-core/src --from-deps 1 --compress deps --out context.md
-agyrs verify --timeout 120 cargo test --workspace
+```powershell
+agyrs schema --manifest
 agyrs schema batch_search --pretty
-agyrs schema --profile code --skills --pretty
-
-# Windows Shell & Diagnostics CLI
+agyrs schema --host codex mcp__agyrs__inspect
 agyrs doctor --json
-agyrs port-listeners 8080 --check-excluded --json
-agyrs file-locks "D:\path\to\file.lock" --json
-agyrs audit --last 10
-printf '%s' '{"command":"echo ok"}' | agyrs exec --stdin-json
 ```
 
-## FAQ
+### Follow a change through the code
 
-<details>
-<summary><b>Why prefer <code>shell: "bash"</code> over <code>pwsh</code> for short commands and <code>exec_batch</code> on Windows?</b></summary>
+From the agyrs source root, find the code that invalidates cached paths and see what else depends on it.
 
-Every cold `pwsh.exe` process incurs ~`260–350 ms` of .NET CLR startup overhead. In benchmarks, `exec(bash)` runs `git status` in **`49.1 ms`** (5.6× faster than `pwsh`), and 4-way `exec_batch(bash)` finishes in **`504.7 ms`** vs `934 ms+` for parallel `pwsh`. Use `bash` by default unless the command requires PowerShell syntax.
-
-</details>
-
-<details>
-<summary><b>Do 15 default MCP tools bloat the model's context window?</b></summary>
-
-`scripts/prefix-budget.mjs` enforces rule templates `<= 3,000 B`, skill frontmatters `<= 1,000 B`, stable snapshot `<= 4,000 B`, eager schemas `<= 14,000 B`, and combined Turn-0 static prefix `<= 22,000 B`. Total tool count and lazy schema size are reported, not capped.
-
-MCP detects the client on each connection. Override detection with `AGYRS_HOST_PROFILE=codex|antigravity|generic` (also applies to `agyrs schema`). Codex defaults to `16,384 B` and requests eager loading for `batch_search`, `read_slices` and `exec`. Generic (`9,800 B`) and Antigravity (`10,200 B`) also mark `apply_edits` and `quick_outline` eager. The host decides whether to honor those hints. `--eager-tools` and `AGYRS_MAX_INLINE_BYTES` take precedence; host identity never grants execution or changes `--profile` or `--tools`.
-
-When execution is disabled (`code`, `code+verify` or a tool subset without execution), edit schemas omit execution-only fields such as `format` and `verify*`. The server still enforces permissions. `agyrs schema --skills` shows the skill text and source hashes used for installation. For `HOST_APPROVAL_REQUIRED`, request approval through Codex `exec_command`, Antigravity `run_command`, or the other host's native approval flow.
-
-Compact text-only shell output uses the smaller of the inline budget and `AGYRS_SHELL_DEFAULT_PREVIEW_BYTES` (default `16,384 B`, Antigravity template `10,200 B`). Remove pinned limits to use auto-detection. For read-only spills in `PLUGIN_DATA/results`, give `read_slices` the absolute path and a line range.
-
-</details>
-
-<details>
-<summary><b>Does <code>agyrs</code> replace built-in <code>read_file</code> or <code>edit_file</code>?</b></summary>
-
-Use `read_file` for a whole file when you need its full text and know it fits the host budget. For known line ranges, use `read_slices` or a ranged `read_file`. For files of unknown length, locate the symbol with search or outline first. Pass absolute `cwd` even though the API still supports single-root inference. The bundled rules keep ordinary single-file edits (`edit_file` with `Edits[]`), trivial read-only `git` checks, host-token commands (`ANTIGRAVITY_*`), and high-risk remote/destructive commands (via `HOST_APPROVAL_REQUIRED` handoff) on built-in tools, while `PreToolUse`/`PostToolUse` hooks coordinate built-in `edit_file|write_file` with `checkpoint` and `--ipc` invalidation.
-
-</details>
-
-<details>
-<summary><b>How do I safely upgrade <code>agyrs.exe</code> while an MCP session is running?</b></summary>
-
-Run `pwsh -File scripts/sync-plugin.ps1` to upgrade and automatically verify both Antigravity and Codex installations (for Antigravity only, pass `-HostTarget Antigravity`, and run `pwsh -File scripts/sync-plugin.ps1 -HostTarget Antigravity -Verify` whenever you want a read-only check). The script performs a lock-safe rename hot-swap without killing live host processes, preserves customized rules and configs (emitting non-destructive `NOTICE` hints if preserved `mcp_config.json` or `hooks.json` lack new defaults like `--ipc` or `PreToolUse`/`PostToolUse`/`PreInvocation`), cleans up retired skill directories, and signals active `--hot-reload` supervisors (enabled by default on Windows; `-NoReload` skips only that run's signal, while `"AGYRS_HOT_RELOAD": "0"` disables the supervisor) to reload gracefully on idle while `PLUGIN_DATA` persistent checkpoints survive worker swaps (`agyrs reload --status` / `agyrs reload` for manual control).
-
-</details>
-
-<details>
-<summary><b>Workspace Architecture, Developer Verification & Security</b></summary>
-
-Full architecture guards, workflow boundaries, and non-goals live in [`AGENTS.md`](AGENTS.md) and [`specs/NON_GOALS.md`](specs/NON_GOALS.md).
-
-```bash
-# Full L3 verification gate (use `l1 <crate>` / `l2 <crate>` for fast crate-scoped checks)
-pwsh -File scripts/check.ps1 l3 -WithE2e
-# To build the optimized E2E binary locally with LTO disabled
-pwsh -File scripts/check.ps1 l3 -WithE2e -E2eProfile drill
+```powershell
+agyrs search --mode totals invalidate_paths -p crates/agyrs-core
+agyrs analyze task_context --symbol WorkspaceEngine::invalidate_paths --def-file crates/agyrs-core/src/workspace/mod.rs
+agyrs read crates/agyrs-core/src/workspace/mod.rs::WorkspaceEngine::invalidate_paths~1
+agyrs affected-tests crates/agyrs-core/src/workspace/mod.rs
 ```
 
-See [`SECURITY.md`](SECURITY.md) for trust boundaries & audit redaction, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution gates.
+The method calls `update_mutated_paths`. The impact report separates direct callers from other paths that share this helper.
+Review suggested checks before running them. Static references can miss dynamic calls.
 
-</details>
+### Preview and apply an edit
 
-## Attribution & License
+The `~1` in the read command includes one line of context on each side. Preview an edit to the comment above the method.
 
-Originated from a Rust rewrite and evolution of [**INK-Q/agy-fast**](https://github.com/INK-Q/agy-fast) (MIT License). Thanks to [INK-Q](https://github.com/INK-Q) for pioneering the Antigravity MCP acceleration workflow, batched tool design, strict context budgets, and visual identity.
+```powershell
+agyrs apply --path crates/agyrs-core/src/workspace/mod.rs --target "already-warm indexes" --replacement "cached indexes" --dry-run --show-diff
+```
 
-Licensed under the [MIT License](LICENSE).
+The preview should show one replacement and zero modified files. To preview edits from a JSON file, use `agyrs apply --json-file patch.json --dry-run --show-diff`.
+
+For a real change over MCP, stay in the same session and pass the absolute workspace `cwd` wherever supported.
+
+1. Use `checkpoint` to mark a baseline before editing. Read each target with `read_slices` and use the file's `rev` as `expected_rev`. Reserve `view_rev` for comparing reports.
+2. Preview `apply_edits` with `dry_run:true`, `show_diff:true` and `strict_rev:true`. For supported code, use `syntax_check:"strict"` to block new syntax errors.
+3. Review the diff. To apply it, send `plan_id` with the same edits and options, omitting `dry_run`. If the source changed, read it again and preview a fresh plan.
+4. Inspect `write`, `verify` and `rollback` separately. Inline verification runs after writing. For synchronous checks, set `rollback_on_verify_fail:true` to request rollback on failure.
+5. Use `changes` to review the result. To undo, preview `checkpoint` rollback and confirm with the returned `plan_rev`. A label undoes transactions after that mark. `last` undoes the most recent transaction.
+
+### Check a fix
+
+In the source checkout, run this focused check before and after a change. Keep the same workspace, session and private data directory.
+
+```powershell
+agyrs verify --record --session-id dev -- cargo test -p agyrs-core invalidate_paths
+```
+
+After the second run, use `agyrs verify-delta --session-id dev --json`. Check `verify` for the command outcome and `tests` for test execution.
+`complete` describes the coverage of the comparison. `tests:"zero"` means no tests ran.
+
+## Tool reference
+
+For an unfamiliar project, start with `analyze` and `{"action":"task_context","query":"fix cache invalidation"}`. Omit `query` for a module map.
+
+| Task | MCP tools |
+| --- | --- |
+| Locate code or read a range | `batch_search`, `quick_outline`, `read_slices` |
+| Find callers, dependencies and affected tests | `analyze`, `inspect`, `trace` |
+| Change code | `apply_edits`, `rename_symbol`, `code_actions` |
+| Review, compare or undo | `changes`, `verify_delta`, `checkpoint` |
+| Run commands and recover output | `exec`, `exec_batch`, `log_read` |
+| Manage jobs on one connection | `job_start`, `job_wait`, `job_list`, `job_kill`, `log_read` |
+
+Codex enables the job tools. Antigravity users can select them with [`-ShellTools`](plugin/README.md#antigravity-settings).
+Without `job_wait`, MCP `exec` and `exec_batch` run synchronously with a 120-second timeout limit. Use Git Bash, PowerShell 7 or Python for scripts.
+For a local program, pass `program` and `args` together and omit `command`, `shell` and `login`. To check Node.js from the CLI, use `agyrs exec --program node --arg --version`.
+
+## Configuration
+
+Set these options before starting the server. The [configuration reference](docs/configuration.md) explains host overrides, advanced settings and experiments.
+
+| Setting | Effect |
+| --- | --- |
+| `AGYRS_LSP_DISABLE=1` | Keep language servers off. `rename_symbol` and `code_actions` require a server. |
+| `AGYRS_INDEX_DISK_CACHE=0` | Disable disk index reuse. The default cache can contain source code. |
+| `AGYRS_MAX_INLINE_BYTES` | Set the reply size limit in bytes. Keep it within the client's limit. |
+| `AGYRS_SHELL_SCRUB_ENV=1` | Filter inherited variables. Codex sets this by default. Use `-ScrubEnv` for Antigravity. |
+
+## Upgrades
+
+By default, Antigravity installs to `~/.gemini/config/plugins/agyrs/`. The Codex marketplace lives in `agyrs-codex` next to the source or extracted folder.
+Use the same sync command with `-DryRun` to preview an upgrade. It lists top-level rule and skill removals but can omit nested files.
+Antigravity normally preserves custom `rules/AGENTS.md` and `hooks.json`. See [file ownership and custom hooks](plugin/README.md#upgrade-and-file-ownership).
+
+Run the selected command without `-DryRun` to upgrade. The installer atomically replaces the binary, while running MCP sessions continue until they exit. Start a new session to load the replacement.
+
+## Troubleshooting
+
+- **Busy port or file.** Run `agyrs port-listeners 8080 --json` or `agyrs file-locks "D:\work\project" --json` with your port or absolute path. These CLI checks leave processes running.
+- **Tool missing.** Check the selected profile and [host setup](plugin/README.md). For Antigravity eager-loading errors, sync with `-HostTarget Antigravity -ToolLoading lazy` and start a new session.
+- **Incomplete result.** Check `scan_complete` and `reasons`. Call `cursor.tool` with `cursor.arguments` in the same session and workspace. Restart the query on revision mismatch.
+- **Missing text in Codex.** In Code Mode, use `text(r.structuredContent?.text ?? r.content)`. For long replies, call `store(key, r)` first and recover clipped spans with `load(key)`. Shell tools return JSON in `content`.
+- **Short test log.** Pass `log_id` to `log_read` for the original output. For a background command, use `job_wait` on the same connection. `status_known:false` leaves the outcome unknown.
+- **Approval required.** On `HOST_APPROVAL_REQUIRED`, use the host's approval flow. Check edit receipts before retrying. For `effects: unknown`, inspect the files first.
+
+**Shell commands run with your Windows account's privileges.** Command output, job logs and verification results can contain secrets even with environment filtering enabled.
+Remove secrets before sharing logs. Keep the private `PLUGIN_DATA` directory outside the workspace. It stores checkpoints, indexes and large results.
+
+[Search and analysis guide](skills/agyrs-code-intel/SKILL.md) · [Editing and shell guide](skills/agyrs-edit-shell/SKILL.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Design decisions](specs/NON_GOALS.md)
+
+agyrs grew out of a Rust rewrite of [INK-Q/agy-fast](https://github.com/INK-Q/agy-fast). Licensed under the [MIT License](LICENSE).

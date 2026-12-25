@@ -8,7 +8,7 @@
 
 دستیار مطالعه‌ی فارسی، منبع‌محور و دسکتاپ — کتاب‌ها و جزوه‌هایت را به گفتگو، خلاصه، فلش‌کارت، آزمون، پادکست و ارائه تبدیل می‌کند.
 
-[![Version](https://img.shields.io/badge/version-1.1.1-f5b82e?style=for-the-badge)](https://github.com/edi-cu/LeCat/releases)
+[![Version](https://img.shields.io/badge/version-1.2.0-f5b82e?style=for-the-badge)](https://github.com/edi-cu/LeCat/releases)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/edi-cu/LeCat/releases)
 [![Offline TTS](https://img.shields.io/badge/Offline_TTS-tiny--ava-35a06b?style=for-the-badge)](https://github.com/edi-cu/LeCat)
@@ -67,9 +67,20 @@
 <td align="right">ساخت، ویرایش، حذف، جستجو و برچسب‌گذاری یادداشت با امکان اتصال به منبع</td>
 </tr>
 <tr>
+<td align="right">🎙️ <strong>ویس چت آزمایشی</strong></td>
+<td align="right">مکالمه صوتی زنده با تشخیص گفتار آفلاین فارسی (Vosk)، پاسخ کوتاه و طبیعی، شخصیت متحرک LeCat، نمایش اختیاری متن گفتگو و قطع/روشن کردن میکروفون</td>
+</tr>
+<tr>
+<td align="right">🐱 <strong>نشانگر موس اختصاصی</strong></td>
+<td align="right">دو پک نشانگر متحرک Kitty و KleinCat، انتخاب از تنظیمات و نمایش در منوهای کشویی داخل برنامه</td>
+</tr>
+<tr>
+<td align="right">❄️ <strong>تم زمستانی تعاملی</strong></td>
+<td align="right">بارش برف، جمع شدن برف در پایین صفحه، ساخت و پرتاب گلوله برفی و ساخت آدم برفی؛ با دکمه روشن/خاموش در نوار بالا</td>
+</tr>
+<tr>
 <td align="right">👤 <strong>شخصی‌سازی با نام</strong></td>
 <td align="right">پرسیدن نام در اولین اجرا، خطاب با نام در خوش‌آمد روزانه و نمایش نام کنار پیام‌ها در گفتگو؛ قابل تغییر در تنظیمات</td>
-</tr>
 </tr>
 <tr>
 <td align="right">🔊 <strong>خواندن با صدا</strong></td>
@@ -85,7 +96,7 @@
 </tr>
 <tr>
 <td align="right">🎨 <strong>ظاهر و تجربه</strong></td>
-<td align="right">رابط کاملاً فارسی، فونت آفلاین Vazirmatn، تم روشن و تاریک، صداهای تعاملی و آیکون اختصاصی</td>
+<td align="right">رابط کاملاً فارسی، فونت آفلاین Vazirmatn، تم روشن و تاریک، نشانگرهای موس اختصاصی، تم زمستانی، صداهای تعاملی و آیکون اختصاصی</td>
 </tr>
 </tbody>
 </table>
@@ -162,13 +173,14 @@ build.py      ساخت فایل اجرایی
 - منابع، فلش‌کارت‌ها، گفتگوها و تنظیمات در `%APPDATA%\LeCat` (یا مسیر دلخواه `LECAT_DATA_DIR`) ذخیره می‌شوند.
 - کلیدهای سرویس‌ها فقط روی دستگاه خودت می‌مانند و در پشتیبان ZIP قرار نمی‌گیرند.
 - خروجی‌ها در پوشه‌ی خروجی و زیرپوشه‌ی هر بخش ذخیره می‌شوند.
-- برای استفاده از سرویس‌های آنلاین به اینترنت نیاز است؛ مدل آفلاین tiny-ava اختیاری است و فقط با درخواست خودت دانلود می‌شود.
+- برای استفاده از سرویس‌های آنلاین به اینترنت نیاز است؛ مدل آفلاین tiny-ava و مدل تشخیص گفتار فارسی Vosk اختیاری هستند و فقط با درخواست خودت دانلود می‌شوند.
 
 ## 📄 لایسنس و اعتبارها
 
 - کد این پروژه تحت لایسنس **[MIT](LICENSE)** منتشر شده است.
 - فونت **[Vazirmatn](https://github.com/rastikerdar/vazirmatn)** تحت لایسنس OFL.
 - مدل صوتی **[tiny-ava](https://github.com/mallahyari/tiny-ava)** ساخته‌ی Mehdi Allahyari / OncillaAI تحت لایسنس CC BY 4.0 (مدل همراه برنامه نیست و در صورت نیاز دانلود می‌شود).
+- موتور تشخیص گفتار آفلاین **[Vosk](https://alphacephei.com/vosk/)** و مدل فارسی `vosk-model-small-fa-0.5` تحت لایسنس Apache-2.0 (مدل همراه برنامه نیست و در صورت نیاز از تنظیمات دانلود می‌شود).
 - موتور **[ONNX Runtime Web](https://onnxruntime.ai/)** تحت لایسنس MIT.
 - کتابخانه‌های جانبی (از جمله `edge-tts` تحت LGPL-3.0 و سایر وابستگی‌ها) لایسنس خودشان را دارند.
 
@@ -197,5 +209,5 @@ build.py      ساخت فایل اجرایی
 ---
 
 <div align="center" dir="rtl">
-<sub>ساخته‌شده با ❤️ برای مطالعه‌ی بهتر — LeCat v1.1.1</sub>
+<sub>ساخته‌شده با ❤️ برای مطالعه‌ی بهتر — LeCat v1.2.0</sub>
 </div>

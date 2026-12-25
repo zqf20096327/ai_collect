@@ -5,18 +5,130 @@
 <h1 align="center">LibreUIUX Claude Code</h1>
 
 <p align="center">
-  <em>Complete UI/UX system for Claude Code -- 71 plugins, 152 agents, 76 commands, 74 skills, 3 hooks</em>
+  A plugin marketplace for Claude Code and Grok Build, focused on UI/UX: 72 plugins, 153 agents, 81 commands, 74 skills, 3 hooks.
 </p>
 
 <p align="center">
-  <a href="https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/stargazers"><img src="https://img.shields.io/github/stars/HermeticOrmus/LibreUIUX-Claude-Code?style=flat-square&color=aa8142" alt="Stars" /></a>
-  <a href="https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/blob/main/LICENSE"><img src="https://img.shields.io/github/license/HermeticOrmus/LibreUIUX-Claude-Code?style=flat-square&color=aa8142" alt="License" /></a>
-  <a href="https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/commits"><img src="https://img.shields.io/github/last-commit/HermeticOrmus/LibreUIUX-Claude-Code?style=flat-square&color=aa8142" alt="Last Commit" /></a>
-  <img src="https://img.shields.io/badge/TypeScript-aa8142?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Claude Code-aa8142?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code" />
+  <a href="https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/stargazers"><img src="https://img.shields.io/github/stars/Ormus-Solutions/LibreUIUX-Claude-Code?style=flat-square&color=aa8142" alt="Stars" /></a>
+  <a href="https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code/blob/main/LICENSE"><img src="https://img.shields.io/github/license/Ormus-Solutions/LibreUIUX-Claude-Code?style=flat-square&color=aa8142" alt="License" /></a>
+  <a href="https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code/commits"><img src="https://img.shields.io/github/last-commit/Ormus-Solutions/LibreUIUX-Claude-Code?style=flat-square&color=aa8142" alt="Last Commit" /></a>
 </p>
 
+## Install
+
+In Claude Code:
+
+```
+/plugin marketplace add Ormus-Solutions/LibreUIUX-Claude-Code
+/plugin install design-mastery@libreuiux
+```
+
+From a terminal:
+
+```bash
+claude plugin marketplace add Ormus-Solutions/LibreUIUX-Claude-Code
+claude plugin install design-mastery@libreuiux
+```
+
+In Grok Build: see [Install in Grok Build](#install-in-grok-build).
+
+## Example
+
+```
+/design-mastery:design-audit [screenshot path, URL, code, or description]
+```
+
+Audits a UI against eight design dimensions and returns scored findings with fixes. The `design-mastery` plugin adds 9 skills (`brand-identity`, `brand-systems`, `design-audit`, `design-masters`, `design-movements`, `design-principles`, `premium-landing`, `premium-saas-design`, `style-guide`) and 3 agents (`brand-architect`, `design-master`, `visual-historian`).
+
 ---
+
+## Quick Start
+
+### Install from Claude Code
+
+```
+/plugin marketplace add Ormus-Solutions/LibreUIUX-Claude-Code
+/plugin install design-mastery@libreuiux
+```
+
+Install any other plugin the same way (`/plugin install accessibility-compliance@libreuiux`), or browse them all with `/plugin`. The same thing from a terminal:
+
+```bash
+claude plugin marketplace add Ormus-Solutions/LibreUIUX-Claude-Code
+claude plugin install design-mastery@libreuiux
+```
+
+From a clone, `./setup.sh` installs every plugin through the Claude Code CLI (`./setup.sh --list` to see them, `--only design-mastery,accessibility-compliance` for a subset, `--scope project` for one project, `--uninstall` to remove them). The optional hooks are one more plugin: `/plugin install libreuiux-hooks@libreuiux`. Restart Claude Code after installing.
+
+To drop a LibreUIUX `CLAUDE.md` template and config into a project instead, run `./bootstrap.sh` from inside that project (this was `setup.sh` before 2.0.0).
+
+### Install in Grok Build
+
+Grok Build loads the same plugin folders. Add the marketplace and install a plugin from a terminal:
+
+```bash
+grok plugin marketplace add Ormus-Solutions/LibreUIUX-Claude-Code
+grok plugin install design-mastery@LibreUIUX-Claude-Code
+```
+
+Or install one plugin straight from its folder, with no marketplace:
+
+```bash
+grok plugin install Ormus-Solutions/LibreUIUX-Claude-Code#plugins/design-mastery
+```
+
+From a clone, `./setup.sh --grok` installs every plugin through the `grok` CLI; `--only`, `--list`, and `--uninstall` work the same way. Grok Build uninstalls plugins by name only, and 66 plugin names here are also in [claude-code-game-development](https://github.com/HermeticOrmus/claude-code-game-development) (both packs take them from wshobson/agents), as is `design-mastery` in [design-mastery-claude-code](https://github.com/HermeticOrmus/design-mastery-claude-code). If you install more than one of these packs, remove one with `./setup.sh --grok --uninstall` rather than `grok plugin uninstall <name>`, which can take the other pack's copy. The `libreuiux-hooks` plugin uses a hook format Grok Build supports, but it has not been verified in a live Grok session yet.
+
+### Migrating from 1.x
+
+Version 2.0.0 renames the marketplace from `claude-code-workflows` to `libreuiux`. The old name is also the name of [wshobson/agents](https://github.com/wshobson/agents), so anyone with that marketplace installed could not add this one. The plugins keep their names.
+
+1. Run `/plugin marketplace list` (or `claude plugin marketplace list` in a terminal) and check which repository `claude-code-workflows` points to.
+2. Only if it points to `Ormus-Solutions/LibreUIUX-Claude-Code` or to its earlier path `HermeticOrmus/LibreUIUX-Claude-Code`, remove it: `/plugin marketplace remove claude-code-workflows`. If it points to `wshobson/agents`, leave it alone.
+3. Add this repository again: `/plugin marketplace add Ormus-Solutions/LibreUIUX-Claude-Code`, then reinstall what you use as `<plugin>@libreuiux`.
+
+Prefer the dedicated walkthrough: **[QUICK_START.md](./QUICK_START.md)** (about 5 minutes).
+
+### Installation Paths
+
+**Path 1: Drop-in CLAUDE.md** (fastest — recommended)
+```bash
+cd your-project
+curl -fsSL https://raw.githubusercontent.com/Ormus-Solutions/LibreUIUX-Claude-Code/main/templates/CLAUDE.modern-webapp.md -o CLAUDE.md
+claude
+```
+
+**Path 2: Just want better prompts?** (5 minutes)
+```bash
+# Browse beginner prompts after cloning
+git clone --depth 1 https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code.git
+cat LibreUIUX-Claude-Code/beginner/prompts/modern-button.md
+```
+
+**Path 3: Add commands to Claude Code** (10 minutes)
+```bash
+cp -r .claude/commands/* ~/.claude/commands/
+```
+
+**Path 4: Use a specific plugin** (15 minutes)
+```bash
+# Example: design mastery
+mkdir -p your-project/.claude/agents your-project/.claude/skills
+cp plugins/design-mastery/agents/* your-project/.claude/agents/
+# copy individual skill folders as needed from plugins/design-mastery/skills/
+```
+
+**Path 5: Full installation**
+```bash
+git clone https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code.git
+cd LibreUIUX-Claude-Code
+# see QUICK_START.md and beginner/README.md
+```
+
+Contributions: see **[CONTRIBUTING.md](./CONTRIBUTING.md)**. License: **[MIT](./LICENSE)**.
+
+---
+
 > **Skills, Agents, Commands, and Workflows for Modern UI/UX Development with Claude Code**
 
 Stop getting the same outdated, Bootstrap-era designs. This repository provides a comprehensive, layered approach to dramatically improve the UI/UX components Claude Code generates for your projects.
@@ -40,9 +152,9 @@ He described Claude Code as *"the first convincing demonstration of what an LLM 
 | New Stack Component | LibreUIUX Provides |
 |---------------------|-------------------|
 | **Skills** | 74 specialized skills (accessibility, animation, design systems, etc.) |
-| **Agents** | 152 agent definitions across the plugins (93 distinct agents; shared ones such as `code-reviewer` ship in several plugins) |
-| **Commands** | 76 slash commands across the plugins (65 distinct) |
-| **Plugins** | 71 installable plugins (frontend, accessibility, design mastery, etc.) |
+| **Agents** | 153 agent definitions across the plugins (94 distinct agents; shared ones such as `code-reviewer` ship in several plugins) |
+| **Commands** | 81 slash commands across the plugins (70 distinct) |
+| **Plugins** | 72 installable plugins (frontend, accessibility, design mastery, etc.) |
 | **Hooks** | 3 optional hooks in `libreuiux-hooks` (stack context, secrets-file confirmation, accessibility hints) |
 | **Workflows** | Beginner to advanced learning paths |
 
@@ -54,9 +166,9 @@ This isn't just a prompt library. It's infrastructure for the new way we build s
 
 ```
 LibreUIUX-Claude-Code/
-├── 71 Plugins         # Installable from the libreuiux marketplace
-├── 152 Agents         # Task-specialized AI personas (93 distinct)
-├── 76 Commands        # Slash commands for Claude Code (65 distinct)
+├── 72 Plugins         # Installable from the libreuiux marketplace
+├── 153 Agents         # Task-specialized AI personas (94 distinct)
+├── 81 Commands        # Slash commands for Claude Code (70 distinct)
 ├── 74 Skills          # Reusable capability modules
 ├── 3 Hooks            # Optional, in the libreuiux-hooks plugin
 ├── 3 Skill Levels     # Beginner → Intermediate → Advanced
@@ -80,93 +192,6 @@ LibreUIUX-Claude-Code/
 | **Skills** | Need domain knowledge applied to a task | `api-design-principles` - teaches REST best practices |
 | **Commands** | Quick, repeatable actions | `/ui-critique` - get instant design feedback |
 | **Agents** | Complex, multi-step work requiring expertise | `frontend-developer` - builds complete components |
-
----
-
-## Quick Start
-
-### Install from Claude Code
-
-```
-/plugin marketplace add HermeticOrmus/LibreUIUX-Claude-Code
-/plugin install design-mastery@libreuiux
-```
-
-Install any other plugin the same way (`/plugin install accessibility-compliance@libreuiux`), or browse them all with `/plugin`. The same thing from a terminal:
-
-```bash
-claude plugin marketplace add HermeticOrmus/LibreUIUX-Claude-Code
-claude plugin install design-mastery@libreuiux
-```
-
-From a clone, `./setup.sh` installs every plugin through the Claude Code CLI (`./setup.sh --list` to see them, `--only design-mastery,accessibility-compliance` for a subset, `--scope project` for one project, `--uninstall` to remove them). The optional hooks are one more plugin: `/plugin install libreuiux-hooks@libreuiux`. Restart Claude Code after installing.
-
-To drop a LibreUIUX `CLAUDE.md` template and config into a project instead, run `./bootstrap.sh` from inside that project (this was `setup.sh` before 2.0.0).
-
-### Install in Grok Build
-
-Grok Build loads the same plugin folders. Add the marketplace and install a plugin from a terminal:
-
-```bash
-grok plugin marketplace add HermeticOrmus/LibreUIUX-Claude-Code
-grok plugin install design-mastery@LibreUIUX-Claude-Code
-```
-
-Or install one plugin straight from its folder, with no marketplace:
-
-```bash
-grok plugin install HermeticOrmus/LibreUIUX-Claude-Code#plugins/design-mastery
-```
-
-From a clone, `./setup.sh --grok` installs every plugin through the `grok` CLI; `--only`, `--list`, and `--uninstall` work the same way. Grok Build uninstalls plugins by name only, and 66 plugin names here are also in [claude-code-game-development](https://github.com/HermeticOrmus/claude-code-game-development) (both packs take them from wshobson/agents), as is `design-mastery` in [design-mastery-claude-code](https://github.com/HermeticOrmus/design-mastery-claude-code). If you install more than one of these packs, remove one with `./setup.sh --grok --uninstall` rather than `grok plugin uninstall <name>`, which can take the other pack's copy. The `libreuiux-hooks` plugin uses a hook format Grok Build supports, but it has not been verified in a live Grok session yet.
-
-### Migrating from 1.x
-
-Version 2.0.0 renames the marketplace from `claude-code-workflows` to `libreuiux`. The old name is also the name of [wshobson/agents](https://github.com/wshobson/agents), so anyone with that marketplace installed could not add this one. The plugins keep their names.
-
-1. Run `/plugin marketplace list` (or `claude plugin marketplace list` in a terminal) and check which repository `claude-code-workflows` points to.
-2. Only if it points to `HermeticOrmus/LibreUIUX-Claude-Code`, remove it: `/plugin marketplace remove claude-code-workflows`. If it points to `wshobson/agents`, leave it alone.
-3. Add this repository again: `/plugin marketplace add HermeticOrmus/LibreUIUX-Claude-Code`, then reinstall what you use as `<plugin>@libreuiux`.
-
-Prefer the dedicated walkthrough: **[QUICK_START.md](./QUICK_START.md)** (about 5 minutes).
-
-### Installation Paths
-
-**Path 1: Drop-in CLAUDE.md** (fastest — recommended)
-```bash
-cd your-project
-curl -fsSL https://raw.githubusercontent.com/HermeticOrmus/LibreUIUX-Claude-Code/main/templates/CLAUDE.modern-webapp.md -o CLAUDE.md
-claude
-```
-
-**Path 2: Just want better prompts?** (5 minutes)
-```bash
-# Browse beginner prompts after cloning
-git clone --depth 1 https://github.com/HermeticOrmus/LibreUIUX-Claude-Code.git
-cat LibreUIUX-Claude-Code/beginner/prompts/modern-button.md
-```
-
-**Path 3: Add commands to Claude Code** (10 minutes)
-```bash
-cp -r .claude/commands/* ~/.claude/commands/
-```
-
-**Path 4: Use a specific plugin** (15 minutes)
-```bash
-# Example: design mastery
-mkdir -p your-project/.claude/agents your-project/.claude/skills
-cp plugins/design-mastery/agents/* your-project/.claude/agents/
-# copy individual skill folders as needed from plugins/design-mastery/skills/
-```
-
-**Path 5: Full installation**
-```bash
-git clone https://github.com/HermeticOrmus/LibreUIUX-Claude-Code.git
-cd LibreUIUX-Claude-Code
-# see QUICK_START.md and beginner/README.md
-```
-
-Contributions: see **[CONTRIBUTING.md](./CONTRIBUTING.md)**. License: **[MIT](./LICENSE)**.
 
 ---
 
@@ -254,7 +279,7 @@ This repository provides solutions for **all skill levels**:
 LibreUIUX-Claude-Code/
 ├── README.md                          # You are here
 │
-├── plugins/                           # 71 installable plugins
+├── plugins/                           # 72 installable plugins
 │   ├── design-mastery/               # UI/UX design expertise
 │   │   ├── agents/                   # Specialized AI agents
 │   │   ├── commands/                 # Slash commands
@@ -264,7 +289,7 @@ LibreUIUX-Claude-Code/
 │   ├── backend-development/          # APIs, databases, architecture
 │   ├── cicd-automation/              # Deployment, pipelines, DevOps
 │   ├── libreuiux-hooks/              # Optional hooks (session context, secrets, a11y hints)
-│   └── ... (65 more plugins)         # See full list below
+│   └── ... (66 more plugins)         # See full list below
 │
 ├── beginner/                          # Start here if new
 │   ├── README.md                      # Beginner guide overview
@@ -310,7 +335,7 @@ LibreUIUX-Claude-Code/
         └── ui-synth.md
 ```
 
-### All 71 Plugins
+### All 72 Plugins
 
 <details>
 <summary>Click to expand full plugin list</summary>
@@ -385,6 +410,7 @@ LibreUIUX-Claude-Code/
 | systems-programming | Low-level dev |
 | tdd-workflows | Test-driven dev |
 | team-collaboration | Team processes |
+| ui-commands \* | UI slash commands (modern, critique, responsive, review, synth) and the synthesis-master agent |
 | unit-testing | Testing strategies |
 | vibe-coding \* | Rapid AI-assisted prototyping |
 | web-scripting | Scraping, automation |
@@ -495,7 +521,7 @@ The craft grows when knowledge flows.
 
 ## Feedback
 
-Starred this? Tell us what worked and what is missing: [open a feedback issue](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/issues/new?template=feedback.yml). Every piece of feedback gets an answer, and changes that come from it are credited in the release notes. For questions and open-ended ideas, use [GitHub Discussions](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/discussions).
+Starred this? Tell us what worked and what is missing: [open a feedback issue](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/issues/new?template=feedback.yml). Every piece of feedback gets an answer, and changes that come from it are credited in the release notes. For questions and open-ended ideas, use [GitHub Discussions](https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code/discussions).
 
 Cracks we found and sealed: [LEDGER.md](LEDGER.md).
 
@@ -503,10 +529,10 @@ Cracks we found and sealed: [LEDGER.md](LEDGER.md).
 
 ## Contribute
 
-- Take an item from the [Menu](./pantry/MENU.md): each one has a Done-when anyone can check. Open items are [`[menu]` issues](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/issues?q=is%3Aopen+label%3Amenu).
-- New here? Start with the [good first issues](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/contribute).
+- Take an item from the [Menu](./pantry/MENU.md): each one has a Done-when anyone can check. Open items are [`[menu]` issues](https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code/issues?q=is%3Aopen+label%3Amenu).
+- New here? Start with the [good first issues](https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code/contribute).
 - Use a form: [feedback](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/issues/new?template=feedback.yml), [routing miss](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/issues/new?template=routing-miss.yml) when Claude picks the wrong agent or skill, or [plugin proposal](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/issues/new?template=plugin-proposal.yml) for a new plugin, agent, skill or command.
-- Show what you built in [Discussions, Show and tell](https://github.com/HermeticOrmus/LibreUIUX-Claude-Code/discussions/categories/show-and-tell).
+- Show what you built in [Discussions, Show and tell](https://github.com/Ormus-Solutions/LibreUIUX-Claude-Code/discussions/categories/show-and-tell).
 - The plugin layout and the commands to test a change locally are in [CONTRIBUTING.md](./CONTRIBUTING.md#ways-to-contribute).
 
 ---
@@ -623,7 +649,7 @@ If this helps you build better UIs with Claude Code, give us a star! It helps ot
 
 ## Acknowledgments
 
-66 of the 71 plugins here derive from **[wshobson/agents](https://github.com/wshobson/agents)** by **[Seth Hobson](https://github.com/wshobson)**, the Claude Code plugin marketplace this repository was forked from, released under the MIT License. The engineering plugins (backend, testing, DevOps, security, languages, and more), their agents, commands, and skills are his work and that of the wshobson/agents contributors, including Ryan Snodgrass. LibreUIUX adds the UI/UX layer on top: design-mastery, archetypal-alchemy, mcp-integrations, vibe-coding, libreuiux-hooks, the learning paths, and the templates. [NOTICE.md](./NOTICE.md) has the full list and the upstream license.
+66 of the 72 plugins here derive from **[wshobson/agents](https://github.com/wshobson/agents)** by **[Seth Hobson](https://github.com/wshobson)**, the Claude Code plugin marketplace this repository was forked from, released under the MIT License. The engineering plugins (backend, testing, DevOps, security, languages, and more), their agents, commands, and skills are his work and that of the wshobson/agents contributors, including Ryan Snodgrass. LibreUIUX adds the UI/UX layer on top: design-mastery, archetypal-alchemy, mcp-integrations, vibe-coding, libreuiux-hooks, ui-commands, the learning paths, and the templates. [NOTICE.md](./NOTICE.md) has the full list and the upstream license.
 
 ---
 

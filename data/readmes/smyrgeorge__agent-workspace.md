@@ -42,11 +42,29 @@ ready issues by themselves, hand work on to each other through the issues, and w
   <img src="docs/images/stage.png" width="480" alt="The stage: ada's session at work on her issue, her plan on her canvas below it, ken's bar, sam's bar with its hand raised and its buttons, then the pulse's, the monitors' and the Activity panel's bars">
 </p>
 
+### Flows
+
+- **A flow is the path one kind of issue takes**, written in a file of the project's: its steps, whose each one is, and
+  where each outcome leads. A change is built, then reviewed, then merged; one the reviewer sends back returns to its
+  builder. A project has [as many flows as it needs](docs/working-together.md#flows).
+- **Steps of your own**: put one where you want a say, before the merge for example. The work waits there for your
+  approval, and goes on once you give it.
+- **Every issue on its step**: a bar on the stage counts the issues moving, waiting for you and sent back. Its pane has
+  what waits for you first, then the flows as a graph, each open issue on the step it's at, with its agent and how long
+  it's been there. A step can name what's inside it (its suite, its merge), shown as its agent's commands run.
+- **Four to start with**: [the starter flows](docs/roles.md#the-starter-flows) build a change (with your approval before
+  the merge, or with you as the reviewer, if you like) or investigate a problem. Add one to the project and change it as
+  you like. [Agent workflow](https://github.com/smyrgeorge/agent-workflow), a package of its own, reads them.
+
+<p align="center">
+  <img src="docs/images/flow.png" width="480" alt="The flow's pane on the stage: its bar's figures; the issues waiting for you; the flows as a graph, two unfolded, their steps with the issues at them and the arrows between, one folded to a box with its count; then each issue in a flow, its step, its agent, for how long and its state">
+</p>
+
 ### The issues
 
-- **The project's issues beside the agents**: in progress, ready by role and epic, blocked, done today. `t` gives one
-  to an agent; `RET` reads one below the list, or in the stage's place (`o`): who holds it, the roles it went through,
-  its story, its branch and links.
+- **The project's issues beside the agents**: in progress, ready by role and epic, blocked, deferred, done today. `t`
+  gives one to an agent; `RET` reads one below the list, or in the stage's place (`o`): who holds it, the roles it went
+  through, its story, its branch and links.
 
 <p align="center">
   <img src="docs/images/issues.png" width="300" alt="The issues: in progress with their agents, ready by role and epic, blocked, done today, each section with its count; below the list, an issue read: who holds it, the roles it went through, its acceptance criteria and its story">
@@ -137,8 +155,9 @@ Test what the builder built against its issue, then run the whole suite.
 Its front matter says what its agents may do, which issues they take (`labels`), and where they hand them when done.
 The text after it is their instructions. The package ships starters: the roles `scribe`, `investigator`, `builder`,
 `reviewer`, `tester`, `documenter`, `triager`, `planner`, `designer`, `security`, `profiler` and `lead`, the crews
-`small`, `full` and `extended`, and the monitors `unstick`, `restart-long-running` and `leftover-background`. Every key:
-[Roles and crews](docs/roles.md), [Monitors](docs/monitors.md#the-starters).
+`small`, `full` and `extended`, the monitors `unstick`, `restart-long-running` and `leftover-background`, and four
+[flows](docs/roles.md#the-starter-flows) to add to a project: `build`, `build-with-approval`, `build-alone` and
+`investigate`. Every key: [Roles and crews](docs/roles.md), [Monitors](docs/monitors.md#the-starters).
 
 ## Requirements
 
@@ -181,7 +200,7 @@ With [straight.el](https://github.com/radian-software/straight.el):
             :files (:defaults "bin" "skills" "assets")))
 (straight-use-package
  '(agent-workspace :host github :repo "smyrgeorge/agent-workspace"
-                   :files (:defaults "bin" "starters")))
+                   :files (:defaults "bin" "skills" "docs" "starters")))
 ```
 
 With Doom Emacs, in `packages.el`:
@@ -192,10 +211,11 @@ With Doom Emacs, in `packages.el`:
            :files (:defaults "bin" "skills" "assets")))
 (package! agent-workspace
   :recipe (:host github :repo "smyrgeorge/agent-workspace"
-           :files (:defaults "bin" "starters")))
+           :files (:defaults "bin" "skills" "docs" "starters")))
 ```
 
-The package needs its `bin/` and `starters/` folders, not only its Lisp files: keep them in your recipe's `:files`.
+The package needs its `bin/`, `skills/`, `docs/` and `starters/` folders, not only its Lisp files: keep them in your
+recipe's `:files`. `skills/` and `docs/` are what its agents read to know how a crew works.
 
 ## Setup
 
@@ -254,8 +274,8 @@ own crew, committed in `.agent-workspace/crew.json`, is read under it.
 ## Documentation
 
 - [Getting started](docs/getting-started.md)
-- [The app](docs/the-app.md): opening it, the issues, the stage, the pulse, the monitors, the keys, the minimap, the
-  crew under treemacs, the Activity panel, raised hands, the branches to merge
+- [The app](docs/the-app.md): opening it, the issues, the stage, the pulse, the flow, the monitors, the keys, the
+  minimap, the crew under treemacs, the Activity panel, raised hands, the branches to merge
 - [Agents](docs/agents.md): making one, its worktree, its states, its branches, what you do to one, its panels, the
   saved crew
 - [Roles and crews](docs/roles.md): role files, the starters, crew files, agents other than Claude Code

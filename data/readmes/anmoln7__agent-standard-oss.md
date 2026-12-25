@@ -118,13 +118,15 @@ one command runs the wizard *and* fills in your AGENTS.md from the actual codeba
 ```
 
 (`/agent-standard:check` shows the read-only scorecard anytime. `/agent-standard:verify`
-checks your current change in a loop: gate, independent review, fix, repeat.)
+checks your current change in a loop: gate, independent review, fix, repeat.
+`/agent-standard:slop-audit` lists junk code worth deleting across the whole repo and
+waits for your approval.)
 
 <p align="center"><img src=".github/demo.svg" alt="The adopt wizard: a 0/6 checkup scorecard, numbered plain-English steps, and a trophy 6/6 finish" width="680"></p>
 
 Two minutes later your project has its welcome note (`AGENTS.md`), a diary of
 solved problems (`docs/solutions/`), and secret files locked out of history.
-Run `~/agent-standard/bin/adopt --check` anytime for the scorecard — it reports a
+Run `adopt --check` anytime for the scorecard — it reports a
 maturity **level** (L0–L3), where the top level requires the secret-hygiene floor,
 so a repo can't score "almost perfect" while leaking `.env`. `adopt --check --json`
 emits a machine-readable version (with stable `STD-01`…`STD-06` check IDs) to gate
@@ -168,18 +170,10 @@ Some teams want the instruction standard without any hooks, commit helpers, or
 `PATH` automation. This lane is entirely docs-only plus one read-only check —
 nothing here runs code beyond `adopt --check` scanning your files:
 
+Follow the clone and steps 1–3 above, then stop: skip step 4 and the `PATH` line.
+Then check it, which changes nothing:
+
 ```bash
-git clone https://github.com/anmoln7/agent-standard-oss ~/agent-standard
-
-# 1. Make AGENTS.md canonical, CLAUDE.md a one-line include
-[ -f AGENTS.md ] && echo "AGENTS.md exists — merge by hand" || git mv CLAUDE.md AGENTS.md
-printf '@AGENTS.md\n' > CLAUDE.md
-
-# 2. Start a fix log
-mkdir -p docs/solutions
-cp ~/agent-standard/templates/docs/solutions/EXAMPLE-*.md docs/solutions/
-
-# 3. Check compliance — read-only, changes nothing
 ~/agent-standard/bin/adopt --check
 ```
 
@@ -194,7 +188,7 @@ STANDARD.md                        the spec
 install.sh                         one-line installer (curl | bash, no sudo)
 .gitattributes                     forces LF on all files (Windows/CRLF checkouts)
 VERSION                            single source of truth for the release version
-.claude-plugin/ + commands/        Claude Code plugin: /agent-standard:adopt, :check, :verify
+.claude-plugin/ + commands/        Claude Code plugin: /agent-standard:adopt, :check, :verify, :slop-audit
 .codex-plugin/ + .cursor-plugin/   the same plugin for Codex and Cursor (one source, many hosts)
 AGENTS.md                          this repo's own instruction file (dogfooding the standard)
 docs/standard/                     full text of §7, §8, and §11 (read when the topic comes up)
@@ -243,7 +237,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: anmoln7/agent-standard-oss@v0.10.0
+      - uses: anmoln7/agent-standard-oss@v0.11.0
 ```
 
 Once it's green, grab the badge and add yourself to [ADOPTERS.md](ADOPTERS.md):

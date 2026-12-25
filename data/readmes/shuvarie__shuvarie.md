@@ -28,7 +28,7 @@
 - **Send a fully armed knight** — reads and writes files, forges patches, searches with grep and glob, consults the LSP oracles, fetches tomes from the webs, and runs shell commands.
 - **Rule by the code of chivalry** — every tool call passes the permission wards: allowed, denied, or brought before your seat.
 - **Swear oaths (scenes)** — each scene bundles a system prelude, hooks, and a tool roster in KDL; `Ctrl+Alt+←`/`Ctrl+Alt+→` cycle them, `/scene` picks one. Built-in oaths: **Advisor** (read-only advice and planning), **Reviewer** (read-only review), and **Orchestrator** (delegates subtasks to subagents, then verifies and integrates).
-- **Gather a party** — one `subagent` tool: the main agent writes the brief, spawns as many subagents as the task needs (several in one reply ride out together), and each is a single block on the chat whose own conversation opens in a right-hand drawer (`Ctrl+O`, Enter, or a click; `Esc` closes it).
+- **Gather a party** — one `subagent` tool: the main agent writes the brief under a short title, spawns as many subagents as the task needs (several in one reply ride out together), and each is a single block on the chat named by its title whose own conversation opens in a right-hand drawer (`Ctrl+O`, Enter, or a click; `Esc` closes it).
 - **Ride several quests at once (tabs)** — each tab is its own knight in its own keep: `/newtab [path]`, `/closetab`, `Alt+←`/`Alt+→`, `Ctrl+1…9`.
 - **Walk the threads of fate** — `/tree` walks, forks, and prunes the turn tree; `/undo` and `/replay` ride the roads not taken. No file is ever reverted.
 - **Employ scribes of Candlekeep** — the elder scrolls are condensed into a summary while the recent past stays verbatim.
@@ -133,6 +133,22 @@ The whole hall can be sworn at once: `/scan-providers` reads every variable the 
 - `/reload` — re-read the scrolls and spellbooks without leaving the saddle
 - `/skill:<name> [args]` — cast a learned spell
 - `/newtab [path]`, `/closetab` — summon another knight in another keep, or send one home; `Alt+←`/`Alt+→` and `Ctrl+1…9` ride between them
+- `/worktree`, `/worktree <name>`, `/worktree apply` — show the current git worktree, open a tab in another worktree, or apply the worktree's changes back to the main checkout
+
+### Worktree isolation
+
+> *Grant each knight a field of their own:*
+
+When the workspace is a git repository, an agent can ride out in a linked worktree instead of the main checkout. The flag is global and works for both the TUI and headless `run`:
+
+```sh
+shuvarie --worktree topic
+shuvarie --worktree topic run "fix the failing tests"
+```
+
+A missing worktree is created under `.git/shuvarie/worktrees/<name>` on branch `shuvarie/<name>` at `HEAD`; an existing one (managed checkout, matching branch, or checkout directory name) is reused. Sessions remember the worktree they ran in, so `shuvarie -s <id>` re-enters it unless `--worktree` says otherwise.
+
+Subagents can be isolated per spawn too: the `subagent` tool takes an optional `worktree` parameter (`share` by default, or `fork`). A `fork` starts from a snapshot commit of the caller's current state, works in its own worktree, and has its changes applied back to the caller automatically when it finishes (kept in the worktree on conflict).
 
 ### Key bindings
 
@@ -161,7 +177,8 @@ Actions left out keep their defaults:
 `quit`, `copy`, `clear-input`, `cut`, `command-menu`, `history-search`,
 `cycle-variant`, `scene-prev`, `scene-next`, `tab-prev`, `tab-next`,
 `tab-1` … `tab-9`, `attach-clipboard`, `toggle-drawer`, `sidebar-toggle`,
-`recall-steered`, `recall-steered-stack`.
+`recall-steered`, `recall-steered-stack`, `scroll-up`, `scroll-down`,
+`scroll-half-up`, `scroll-half-down`, `scroll-page-up`, `scroll-page-down`.
 
 `copy`, `clear-input`, and `quit` may share a chord because they act
 contextually (selection, draft, empty composer). Footer hints reflect the

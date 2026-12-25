@@ -1,9 +1,9 @@
 # llamacpp-top
 
 A `top`-style terminal dashboard for **llama.cpp** servers — single-model and
-**router mode**. One file, standard library only, **no web server and no extra port**:
-it reads the server's own HTTP API plus the host's `sysfs`/`hwmon` and draws in your
-terminal.
+**router mode** — and for **[Gufo](https://gufo.blog/)** on the same API. One file,
+standard library only, **no web server and no extra port**: it reads the server's own
+HTTP API plus the host's `sysfs`/`hwmon` and draws in your terminal.
 
 [![ci](https://github.com/lawrencesystems/llamacpp-top/actions/workflows/ci.yml/badge.svg)](https://github.com/lawrencesystems/llamacpp-top/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -25,6 +25,10 @@ terminal.
   and a **live rate with a sparkline** derived from per-slot decode counters
 - **Speculative decoding** — overall acceptance, **accepted tokens per draft round**, the
   **KV cache quantisation in force**, and **acceptance broken down by draft position**
+- **Gufo as well as llama.cpp** — the engine is detected from the server itself, so the
+  metrics, slots, throughput, hardware and log panels all work either way. On
+  [Gufo](https://gufo.blog/) the speculative settings are read from its load log
+  (`--unit gufo`), and where an engine publishes nothing the panel says so
 - **Hardware** — GPU load, GTT/VRAM, clocks, power, temperature, CPU temperature, RAM, and
   a **memory split** (weights vs KV + buffers vs free)
 - **Log** — the server's journal tail, severity-coloured, with **the age of every line**
@@ -69,7 +73,8 @@ absent (non-AMD, no driver counters) it degrades rather than printing zeros.
 ## Requirements
 
 - **Python 3.8+** — no dependencies at all, nothing to build, no virtualenv
-- A `llama-server` started with **`--metrics`** (see [Troubleshooting](#troubleshooting))
+- A `llama-server` started with **`--metrics`** (see [Troubleshooting](#troubleshooting)) —
+  or a **[Gufo](https://gufo.blog/) server**, which always serves metrics
 - Linux or macOS for the hardware panels; the server panels work anywhere
 
 ## Install
@@ -127,20 +132,22 @@ llamacpp-top --once                       one snapshot, for scripts or cron
 llamacpp-top --once --json                machine-readable snapshot
 llamacpp-top --raw                        raw Prometheus metrics, unparsed
 llamacpp-top --key-file /etc/llama/api-key
+llamacpp-top --port 8081 --unit gufo     a Gufo server, one model per process
 ```
 
 | flag | meaning |
 |---|---|
 | `--host`, `--port` | where the server is (env `LLAMACPP_TOP_HOST`, `LLAMACPP_TOP_PORT`) |
 | `--key`, `--key-file` | bearer token (env `LLAMACPP_TOP_KEY`, `LLAMACPP_TOP_KEY_FILE`) |
-| `--model` | watch one model id; it must already be resident (env `LLAMACPP_TOP_MODEL`) |
+| `--model` | watch one model id; it must already be resident, or on Gufo any of its served names (env `LLAMACPP_TOP_MODEL`) |
+| `--engine` | `auto` (default), `llamacpp` or `gufo`; detected from the server, so this only forces it (env `LLAMACPP_TOP_ENGINE`) |
 | `-i`, `--interval` | refresh seconds (default 2) |
 | `-n`, `--history` | sparkline history points (default 60) |
 | `-W`, `--width` | force output width |
 | `--once`, `--json` | snapshot mode, optionally as JSON |
 | `--raw` | dump raw metrics and exit |
 | `--frames N` | render N frames then exit (tests, screenshots) |
-| `--unit NAME` | systemd unit to tail for the log panel (default `llama-server`) |
+| `--unit NAME` | systemd unit to tail for the log panel (default `llama-server`; pass `gufo` on a Gufo box, which is also what lets its draft depth be read) |
 | `--log-lines N` | log lines to show (default 6) |
 | `--no-log` | hide the log panel |
 | `--no-mouse` | disable mouse-wheel scrolling (keeps click-drag for text selection) |
@@ -172,15 +179,26 @@ When stdout is not a terminal the live view refuses to run — use `--once` (or
 
 | source | used for |
 |---|---|
-| `/v1/models` | loaded/unloaded state, per-model `context_length`, tags, **input modalities**, and each model's **effective launch arguments** |
-| `/metrics?model=` | throughput counters, prompt-cache reuse, speculative-decode totals and per-position acceptance |
+| `/v1/models` | loaded/unloaded state, per-model `context_length`, tags, **input modalities**, and each model's **effective launch arguments**. On Gufo: its build, weights path and modalities, with the repeated served names folded into one model |
+| `/metrics?model=` | throughput counters, prompt-cache reuse, speculative-decode totals and per-position acceptance. `?model=` is router-mode only and is never sent to Gufo |
 | `/slots?model=` | per-slot context occupancy, live decode counters, and the **sampling parameters actually in force** |
 | `hwmon`/`sysfs` | GPU load, GTT/VRAM, clocks, power, temperature; CPU temperature; RAM; load average |
 | `systemctl` | the server unit's uptime (optional; skipped if unavailable) |
 
 ## Notes and limitations
 
-- **`--metrics` is required.** Without it the endpoint 404s and the panels will be empty.
+- **`--metrics` is required** on llama.cpp. Without it the endpoint 404s and the panels will
+  be empty. Gufo always serves it.
+- **On Gufo the acceptance-by-draft-position row cannot be drawn**, and says so. llama.cpp
+  publishes `spec_decode_num_accepted_tokens_per_pos_total`; Gufo publishes draft totals and
+  nothing per position. The rest of that panel works — `--unit gufo` reads `speculative=` and
+  `draft_limit=` from its load log, which is where Gufo puts the settings it exposes on no
+  HTTP route at all.
+- **Gufo reports no KV-cache quantisation**, so that line says so rather than assuming `f16`.
+- **Gufo serves one model per process**, so there is no resident/unloaded distinction and no
+  `--models-max`. Everything `/v1/models` lists is live, its repeats are
+  `--served-model-name` aliases of the same model, and no request carries `?model=` (which on
+  llama.cpp is the one request that can order a LOAD).
 - **GPU power is an averaged sensor.** On AMD it lags ~10-30 s behind a change in load,
   so a reading taken immediately after work stops is high. The dashboard polls
   continuously so it settles, but a `--once` snapshot right after a burst will overstate
@@ -206,7 +224,9 @@ When stdout is not a terminal the live view refuses to run — use `--once` (or
 | `authentication failed (HTTP 401)` | The server needs an API key and none was found. Pass `--key-file`, or see [The API key](#the-api-key). |
 | `HTTP 404` on `/metrics` | The server was started without `--metrics`. Add it and restart. |
 | `400 model name is missing from the request` | A router-mode server that this tool failed to supply `?model=` to — please open an issue. |
-| `cannot reach llama-server` | Wrong host/port, or the server is not running. |
+| `cannot reach the server` | Wrong host/port, or the server is not running. The hint names the `--unit` being watched. |
+| Spec column reads `not reported` | The engine publishes no spec type. On Gufo that is expected unless `--unit` names its unit, which is where the setting is logged. |
+| `by draft position: not published by this engine` | Not a fault — Gufo reports draft totals only. See [Notes](#notes-and-limitations). |
 | Panels are empty but the header works | `--metrics` again; the counters come from that endpoint. |
 | Power looks high right after a burst | The GPU power sensor is averaged and lags ~10-30 s. Let it settle. |
 
@@ -216,7 +236,7 @@ No server and no network needed — the pure helpers carry the logic that fails 
 when it is wrong:
 
 ```sh
-python -m unittest discover -s tests -v      # 82 tests
+python -m unittest discover -s tests -v      # 132 tests
 ```
 
 CI runs them on Linux (3.11, 3.13) and macOS (3.12) — and on **3.8**, the declared
@@ -258,4 +278,5 @@ scripted and tested.
 MIT — see [LICENSE](LICENSE).
 
 `llamacpp-top` is an unofficial community tool. It is not affiliated with, endorsed by,
-or part of the [llama.cpp](https://github.com/ggml-org/llama.cpp) project.
+or part of either the [llama.cpp](https://github.com/ggml-org/llama.cpp) or the
+[Gufo](https://github.com/gufo-org/gufo) project.

@@ -852,7 +852,7 @@ All jobs run as direct `subprocess.Popen` calls — roughly 3–10× faster than
 | `company-think-*` | Per-company deep-dives | 106 |
 | `patent-watch.py` | IR/RGB camera patent monitor — Google Patents, EPO | 1 |
 | `event-scout.py` | Meetup/conference tracker | 1 |
-| `leak-monitor.py` | CTI: 11 OSINT sources — HIBP, Hudson Rock, GitHub dorks, Ahmia, CISA KEV | 1 |
+| `leak-monitor.py` | CTI: 12 OSINT sources — HIBP, Hudson Rock, GitHub dorks, Ahmia, CISA KEV, NetAPI compromised IPs | 1 |
 | `idle-think.sh` | Research brain — 8 task types → JSON notes | 34 |
 | `ha-journal.py` | Home Assistant analysis (climate, sensors, anomalies) | 2 |
 | `ha-correlate.py` | HA cross-sensor correlation | 2 |
@@ -1570,4 +1570,4 @@ Two pairs tested: both processes launched simultaneously with `llama-completion`
 
 **Contention is asymmetric and bandwidth-driven.** The dense 14B deepseek-r1 streams ~8.4 GiB/weight every token, saturating GDDR6 bandwidth. This starves the co-tenant (granite) decode, which also needs memory bandwidth to stream its own weights. Deepseek itself is unaffected because it continues streaming at full rate regardless of what else is happening.
 
-**The MoE pair shows no contention.** gpt-oss-20b activates only ~3.6B parameters per token (MoE sparse routing — only a few of its expert sub-networks fire per token), leaving substantial GDDR6 bandwidth headroom
+**The MoE pair shows no contention.** gpt-oss-20b activates only ~3.6B parameters per token (MoE sparse routing — only a few of its expert sub-networks fire per token), leaving substantial 

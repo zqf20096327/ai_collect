@@ -71,6 +71,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 - **Looped mdlARC**: "Autoregressive transformer trained from scratch w/o LLMs". [![Paper](https://img.shields.io/badge/Paper-ARC%20Prize-blue.svg)](https://www.kaggle.com/competitions/arc-prize-2026-paper-track/writeups/looped-mdlarc-autoregressive-transformer-trained) [![Website](https://img.shields.io/badge/Website-Blog-blue.svg)](https://mvakde.github.io/blog/looped-mdlarc/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mvakde/mdlARC) [![Website](https://img.shields.io/badge/Website-Weights%20%26%20Data-blue.svg)](https://github.com/mvakde/mdlARC/releases/tag/v3.1-nov2026) [![Website](https://img.shields.io/badge/Website-Kaggle%20Notebook-blue.svg)](https://www.kaggle.com/code/mithilavakde/440e-1024d) [![Website](https://img.shields.io/badge/Website-ARC%20Data%20Squeeze-blue.svg)](https://github.com/mvakde/arc-data-squeeze)
 
+- **EBR**: "Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model". [![arXiv](https://img.shields.io/badge/arXiv-2611.08977-b31b1b.svg)](https://arxiv.org/abs/2611.08977) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://energy-based-reasoners.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/wwillchen/ebr) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/wxingxu/ebr)
+
 - **BoD**: "Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.04663-b31b1b.svg)](https://arxiv.org/abs/2611.04663)
 
 - **Inside the Loop: A Mechanistic Study of Looped Transformers on Permutation Traversal**. [![arXiv](https://img.shields.io/badge/arXiv-2610.24135-b31b1b.svg)](https://arxiv.org/abs/2610.24135) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/magnus-sesodia/insidetheloop)
@@ -84,6 +86,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 - **TAPS**: "Scheduling Recursive Reasoning in Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2609.36653-b31b1b.svg)](https://arxiv.org/abs/2609.36653) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/ElvisWang111/scheduling-recursive-reasoning-in-looped-transformers)
 
 - **LRT**: "Latent Recurrent Thoughts: Recurrent Refinement of Proposed Latents for Reasoning with Frozen LLMs". [![arXiv](https://img.shields.io/badge/arXiv-2609.01117-b31b1b.svg)](https://arxiv.org/abs/2609.01117) [![Paper](https://img.shields.io/badge/Paper-ACL-blue.svg)](https://aclanthology.org/2026.findings-emnlp.578/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/czl-david/latent-recurrent-thoughts)
+
+- **CoRe**: "Think Shallow, Solve Deep: Controlling Recurrent Dynamics for Reliable Test-Time Depth". [![arXiv](https://img.shields.io/badge/arXiv-2608.18222-b31b1b.svg)](https://arxiv.org/abs/2608.18222)
 
 - **When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2607.20594-b31b1b.svg)](https://arxiv.org/abs/2607.20594)
 
@@ -130,6 +134,10 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **Post-Training Loops Do Work in Hybrid LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2612.36244-b31b1b.svg)](https://arxiv.org/abs/2612.36244)
 
+- **The Depth Tax: How Looped Language Models Spend Recurrence Across Languages**. [![arXiv](https://img.shields.io/badge/arXiv-2612.35043-b31b1b.svg)](https://arxiv.org/abs/2612.35043)
+
+- **A Shared Causal Interface for Variable Binding Across Language Model Architectures**. [![arXiv](https://img.shields.io/badge/arXiv-2612.32943-b31b1b.svg)](https://arxiv.org/abs/2612.32943) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/XrazyMee/shared-causal-binding-interface)
+
 - **Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.25599-b31b1b.svg)](https://arxiv.org/abs/2612.25599) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://zhusq20.github.io/LoopMechanism/)
 
 - **Don't Restart the Loop: Carrying State in Looped Diffusion Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2612.24815-b31b1b.svg)](https://arxiv.org/abs/2612.24815)
@@ -147,6 +155,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **VLoop**: "Thinking Deeper, Not Longer: Adaptive Looped Latent Reasoning for Video". [![arXiv](https://img.shields.io/badge/arXiv-2611.40542-b31b1b.svg)](https://arxiv.org/abs/2611.40542) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://vision.cs.utexas.edu/projects/vloop/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/jbistanbul/vloop) [![HuggingFace](https://img.shields.io/badge/HuggingFace-7B-yellow.svg)](https://huggingface.co/jbistanbul/VLoop-7B) [![HuggingFace](https://img.shields.io/badge/HuggingFace-8B-yellow.svg)](https://huggingface.co/jbistanbul/VLoop-8B)
 
 - **MoTA: Moment-Tilted Attention for Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2611.39477-b31b1b.svg)](https://arxiv.org/abs/2611.39477)
+
+- **Altum**: "Language Models Can Manufacture and Scale Looped Transformers via Weight Rewriting". [![arXiv](https://img.shields.io/badge/arXiv-2611.38273-b31b1b.svg)](https://arxiv.org/abs/2611.38273) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://www.jiajunfan.com/projects/looped-transformers/)
 
 - **RLD**: "Rectifying Latent Dynamics inside Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.37814-b31b1b.svg)](https://arxiv.org/abs/2611.37814)
 
@@ -166,6 +176,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **There Is No Free Loop: When Does Looping a Trained Model Pay for Its Inference Compute?**. [![arXiv](https://img.shields.io/badge/arXiv-2610.42030-b31b1b.svg)](https://arxiv.org/abs/2610.42030) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://www.microsoft.com/en-us/research/publication/there-is-no-free-loop-when-does-looping-a-trained-model-pay-for-its-inference-compute/)
 
+- **Cross-Loop Query Handoff: How Later Loops Redirect Two-Hop Retrieval in the Ouro Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2610.34639-b31b1b.svg)](https://arxiv.org/abs/2610.34639) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/Muuzzziiy/cql-handoff)
+
 - **AsymLoop**: "Asymmetric Looped Transformers: Fixed Global Representations for an Iterative Decoder". [![arXiv](https://img.shields.io/badge/arXiv-2610.28489-b31b1b.svg)](https://arxiv.org/abs/2610.28489) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=Uf1hyKjI0d) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://liangchengbupt.github.io/AsymLoop-Project/)
 
 - **ELR**: "One Model to Loop Them All: Elastic Latent Recurrence for Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.12582-b31b1b.svg)](https://arxiv.org/abs/2610.12582)
@@ -177,6 +189,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **RecurTrace**: "RecurTrace: Adaptive Latent Reasoning with Loop-Time Memory". [![arXiv](https://img.shields.io/badge/arXiv-2609.03379-b31b1b.svg)](https://arxiv.org/abs/2609.03379)
 
 - **DeepLoop**: "Depth Scaling for Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2607.13491-b31b1b.svg)](https://arxiv.org/abs/2607.13491) [![Website](https://img.shields.io/badge/Website-Project-blue.svg)](https://yifanzhang-pro.github.io/DeepLoop/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/lszshu/DeepLoop)
+
+- **DiscoLoop**: "Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning". [![arXiv](https://img.shields.io/badge/arXiv-2607.00341-b31b1b.svg)](https://arxiv.org/abs/2607.00341) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://hengyuf.github.io/discoloop/)
 
 - **LOTUS**: "Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2606.31779-b31b1b.svg)](https://arxiv.org/abs/2606.31779) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://yingfan-bot.github.io/lotus/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/yingfan-bot/lotus) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/yingfanbot/looped-padded)
 

@@ -543,6 +543,7 @@ graph TD
 - **[code-mode](https://github.com/universal-tool-calling-protocol/code-mode)** `MPL-2.0` `★1.8k` — 🔌 Plug-and-play library to enable agents to call MCP and UTCP tools via code execution.
 - **[Can MCP](https://can.zeeland.studio/mcp)** `Free` `Local-First` — Local-first infinite canvas MCP server that lets AI agents read selected cards, edit notes/documents, and build or arrange visual mind maps and flowcharts on Web and macOS.
 - **[Cublet Cleaner MCP](https://github.com/Undertone0809/Cublet)** `MIT` `macOS` — Open-source local Rust MCP server for macOS disk diagnostics and safe reclamation of Xcode, Docker, and AI tool caches on APFS volumes.
+- **[Sophon MCP](https://github.com/Sophon-LLC/sophon-mcp)** `Local MCP` `MIT` — Read-only, zero-dependency MIT MCP server (stdio & Streamable HTTP; Official MCP Registry `io.github.Sophon-LLC/sophon-mcp`) for offline auditing of PDF redactions and metadata leaks via an O(N) `/FlateDecode` stream scanner, plus OOXML fidelity fixture and 16-benchmark voice-agent dataset lookups.
 
 #### Web Search, Scraping & Browser Capture
 - **[Brave Search MCP Server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/brave-search)** `MIT` `Official` — Real-time web index querying and citation retrieval for grounded research agents.
@@ -612,5 +613,4 @@ graph TD
 - **[next-ai-draw-io](https://github.com/DayuanJiang/next-ai-draw-io)** `Apache-2.0` `★37.6k` — Draw and edit draw.io diagrams by chatting with an AI. Web app, desktop app, and an MCP server for Claude Code, Cursor, Codex and VS Code.
 - **[n8n-mcp](https://github.com/czlonkowski/n8n-mcp)** `MIT` `★23.4k` — MCP server that lets Claude, ChatGPT, Cursor and other AI assistants operate n8n: debug, edit, validate, test and build workflows on any n8n instance.
 - **[FunASR](https://github.com/modelscope/FunASR)** `MIT` `★21.3k` — Open-source speech recognition toolkit for training, inference, streaming ASR, VAD, punctuation, speaker diarization pipelines, and OpenAI-compatible/MCP serving.
-- **[SurfSense](https://github.com/MODSetter/SurfSense)** `Apache-2.0` `★17.5k` — Air-gapped, private AI for confidential documents. Open-source NotebookLM alternative that runs on your computer. Join our Discord: https://discord.gg/ejRNvftDp9.
-- **[mcp-use](https://github.com/mcp-use/mcp-use)** `MIT` `★11.1k` — The fullstack MCP framework to develop MCP Apps for ChatGPT / Claude & MCP Servers for AI Ag
+- **[SurfSense](https://g

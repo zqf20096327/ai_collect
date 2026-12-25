@@ -1,25 +1,31 @@
 <div align="center">
 
-<img src="assets/osai.png" alt="Awesome Open Source AI" width="120" />
-
-
+<img src="assets/osai.png" alt="Awesome Open Source AI" width="108" />
 
 # Awesome Open Source AI
 
 Curated open-source artificial intelligence models, libraries, infrastructure, and developer tools.
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-[![Follow @opensrc_ai on X](https://img.shields.io/badge/Follow-%40opensrc__ai-000000?logo=x&logoColor=white)](https://x.com/opensrc_ai)
-
-<a href="https://svgdiagram.ai"><img src="assets/svgdiagram-logo.svg" alt="svgdiagram.ai" width="40" height="28" align="absmiddle"></a>&nbsp;
-<a href="https://svgdiagram.ai"><b>svgdiagram.ai</b></a> <sub>· Turn your notes into clean, editable SVG diagrams</sub>
+<p>
+  <a href="https://awesomeosai.com"><b>Website</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://x.com/opensrc_ai"><b>@opensrc_ai</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#contributing"><b>Contributing</b></a>
+</p>
 
 </div>
 
 ---
+
 <div align="center">
 
-**[Contributing](#contributing)**
+<sub>Sponsored by</sub>
+
+<p>
+  <a href="https://svgdiagram.ai"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsor-svgdiagram-dark.svg"><img src="assets/sponsor-svgdiagram-light.svg" alt="svgdiagram.ai — Turn notes into clean, editable SVG diagrams" width="370" height="84"></picture></a>&nbsp;&nbsp;
+  <a href="https://trustopensourcealternative.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sponsor-tosa-dark.svg"><img src="assets/sponsor-tosa-light.svg" alt="TrustOpenSourceAlternative — Audited OSS alternatives, zero paywall traps" width="370" height="84"></picture></a>
+</p>
 
 </div>
 
@@ -466,5 +472,4 @@ Good entries should have a clear reason to exist. They should help people build,
 - [OpenRig](https://github.com/mvschwarz/openrig) - Local multi-agent harness for defining persistent Claude Code and Codex teams, with YAML topologies, tmux sessions, durable state, and a shared terminal UI. Apache-2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/mvschwarz/openrig?style=social)
 - [Raven](https://github.com/EverMind-AI/Raven) - Multi-agent harness whose host agent plans complex tasks as DAGs and delegates them to built-in research, coding, design, and on-call agents or to third-party agents over ACP, CLI, or OpenAI-compatible APIs, with cross-session memory and an experimental self-evolution loop that installs only verified changes. Apache 2.0 licensed. ![GitHub stars](https://img.shields.io/github/stars/EverMind-AI/Raven?style=social)
 - [5dive](https://github.com/5dive-ai/5dive) - Self-hosted CLI that runs a team of AI agents on one Linux server, each its own Linux user running Claude Code, Codex or another official agent CLI as a systemd service, sharing an org chart and a backlog. MIT licensed. ![GitHub stars](https://img.shields.io/github/stars/5dive-ai/5dive?style=social)
-- [subagent-tuner](https://github.com/Kruhlikau/subagent-tuner) - Claude Code mod that sets the model and reasoning effort of each subagent by asking the user, by task-kind recommendation, or from a saved default. ![GitHub stars](https://img.shields.io/github/stars/Kruhlikau/subagent-tuner?style=social)
-- [apowerb](https://github.com/apowerb/apowerb) - Platform to build, run and govern multi-agent systems on ADK, with RAG, Text
+- [subagent-tuner](https://github.com/Kruhlikau/subagent-tuner) -

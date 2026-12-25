@@ -288,7 +288,7 @@ flowchart LR
 
 </details>
 <details>
-<summary><b>국제조세·해외 거래</b> (21)</summary>
+<summary><b>국제조세·해외 거래</b> (24)</summary>
 
 | 도구 | 하는 일 |
 |---|---|
@@ -313,6 +313,9 @@ flowchart LR
 | `foreign_exchange_reporting` | 해외직접투자 해당 여부·외국환 신고(사전/사후) 기한·기관·서류, 사후관리 보고서 일정, 청산, 해외직접투자명세 기한 |
 | `overseas_account_reporting` | 해외금융계좌 신고의무(월말 잔액 5억 초과)·면제·신고기한·미신고 과태료·수정신고 감경·소명 불이행 과태료(국조법 제53조·제90조) |
 | `corporate_filing_obligations` | 외부감사·외부세무조정·국제거래 자료 제출 의무 판정 |
+| `excess_interest_limits` | 지급이자 손금불산입 적용 순서 — 소득 대비 과다이자(조정소득금액 30%) 계산, 과소자본과 비교해 하나만 적용, 혼성금융상품·정상가격 조정 순서 |
+| `overseas_reporting_obligations` | 해외 자산 신고 기한 — 해외금융계좌·해외직접투자·해외부동산·해외신탁 신고·명세서의 기한, 과태료, 출처 소명 기한, 역외 제척기간 |
+| `tp_adjustment_followup` | 이전가격 조정 뒤 처리 — 임시유보, 반환 확인서 기한(90일), 반환이자, 미반환 금액의 배당·출자의 증가, 대응조정 신청기한 |
 
 </details>
 <details>
@@ -387,7 +390,7 @@ flowchart LR
 
 </details>
 <details>
-<summary><b>부가세·가산세·제척기간·경정청구·환급</b> (24)</summary>
+<summary><b>부가세·가산세·제척기간·경정청구·환급</b> (27)</summary>
 
 | 도구 | 하는 일 |
 |---|---|
@@ -403,7 +406,7 @@ flowchart LR
 | `withholding_late_payment_penalty` | 원천징수 납부지연가산세(국세기본법 제47조의5, 3%+일할, 한도). `tax="local"`이면 함께 특별징수한 지방소득세분(지방세기본법 제56조) |
 | `invoice_penalty` | 세금계산서 가산세 |
 | `invoice_penalty_bundle` | 세금계산서 가산세 묶음 — 한 거래에 가산세 사유가 여럿일 때 중복 배제(부가가치세법 제60조② 후문·⑨) 후 합계 |
-| `assessment_limitation` | 부과제척기간 |
+| `assessment_limitation` | 부과제척기간 — 확정신고기한·성립일(종합부동산세·인지세)·추징 사유 발생일 기산, 예정신고·중간예납기한 알림 |
 | `refund_claim_deadline` | 경정청구 기한(통상 5년·후발적 3개월·증액경정분 3개월, 토·일·공휴일 기한 특례 반영) |
 | `national_tax_refund_interest` | 국세환급가산금 — 납부 다음 날부터 이율별로 계산하고 분할납부는 최근 납부일부터 소급 |
 | `vat_exempt_use_deemed_supply` | 면세전용 간주공급 |
@@ -413,8 +416,11 @@ flowchart LR
 | `vat_tax_base_adjustments` | 과세표준 조정 — 반품(환입)·에누리·할인·장려금·대손금, 마일리지·포인트 결제 거래의 공급가액(부가가치세법 제29조, 시행령 제61조) |
 | `vat_supply_timing` | 공급시기 판정(예정·확정 귀속) |
 | `amended_return_timing_compare` | 수정신고·기한 후 신고 시점 비교표 — 날짜마다 감면 후 가산세·납부지연가산세·합계와 감면율 경계일 |
+| `collection_prescription` | 국세징수권 소멸시효 — 5억원 이상 10년·그 밖 5년, 기산일, 중단·정지 반영 완성일 |
 | `nofiling_penalty` | 무신고가산세 — 일반 20%·부정행위 40%·역외 부정행위 60%, 수입금액 기준 비교, 영세율과세표준 가산, 기한 후 신고 감면 |
 | `refund_claim_benefit` | 경정청구 실익 한 장 — 청구 기한 판정, 환급 본세, 국세환급가산금, 뒤따르는 지방소득세 환급과 가산금 합계 |
+| `tax_accrual_date` | 납세의무 성립일·확정 방식 — 세목별 성립시기(예정신고·중간예납·원천징수·가산세 포함)와 신고·결정·자동 확정 구분 |
+| `vat_period_due` | 부가가치세 과세기간·신고기한 — 예정·확정 신고 기간과 기한(휴일 이월), 성립일, 신규·폐업 사업자의 과세기간 |
 
 </details>
 <details>
@@ -457,7 +463,7 @@ flowchart LR
 
 </details>
 <details>
-<summary><b>지방세</b> (14)</summary>
+<summary><b>지방세</b> (18)</summary>
 
 | 도구 | 하는 일 |
 |---|---|
@@ -466,6 +472,9 @@ flowchart LR
 | `vehicle_ownership_tax` | 비영업용 승용 자동차세(2026·2027년) — 배기량·차령 경감·전기차 정액·지방교육세, 2026년 연납 공제 |
 | `vehicle_acquisition_tax` | 자동차 일반 매매 취득세(2026년) — 신고가액·시가표준액 비교, 표준세율·면세점, 지방교육세·농어촌특별세 판정. 확인된 다자녀 감면 전후 세액 |
 | `residential_property_tax` | 주택 재산세(과세표준·세부담 상한, 도시지역분, 지방교육세) |
+| `acquisition_tax` | 부동산 취득세(일반) — 매매·상속·증여·원시취득·합병·공유물 분할·개수의 세율과 세율 특례, 지방교육세·농어촌특별세, 신고·납부기한 |
+| `corporate_local_income_tax` | 법인지방소득세 — 사업연도 개시일별 세율표, 산출세액, 사업장(시·군·구)별 안분, 신고·납부기한 |
+| `deemed_acquisition_majority_shareholder` | 과점주주 간주취득세 — 취득으로 보는 지분(최초·증가·재취득), 과세표준, 취득세 2%·농어촌특별세, 신고기한 |
 | `housing_holding_tax` | 개인 일반주택의 종부세 산출내역과 농어촌특별세(2023~2026년, 원 단위). 검색어 ‘주택분 보유세’ |
 | `local_assessment_limitation` | 지방세 부과 제척기간 — 일반 5년·무신고 7년·부정행위 10년, 상속·증여 등 무신고 10년, 기산일과 만료일 |
 | `local_comprehensive_income_tax` | 개인지방소득세 종합소득분 확정신고 — 지방세 공제·감면, 기납부액과 납부·환급액(2021~2027년, 원 단위). 2023년 1월 1일 이후 확정신고에서 `request`에 `분납` 또는 `분할납부`를 지정하면 납부액이 100만원을 초과할 때 회차별 납부액을, 100만원 이하일 때 ‘분납 대상 아님’과 확정신고 결과를 함께 표시합니다. |
@@ -473,6 +482,7 @@ flowchart LR
 | `local_tax_penalty` | 지방세 무신고·과소신고·납부지연 가산세와 기한 후 신고·수정신고 감면 |
 | `local_tax_refund_interest` | 지방세환급가산금 — 착오·이중납부, 경정·취소 환급의 납부일 다음 날부터 이율 구간별 계산, 불복 환급 지연 시 1.5배 |
 | `nonresidential_property_tax` | 일반 상가 건물분 및 토지 재산세(2026·2027년) — 시가표준액, 토지 과세 구분별 세율, 세부담상한 전후 본세 |
+| `resident_tax_business` | 주민세 사업소분(기본세율·연면적분·지방교육세)과 종업원분(면세점·0.5%), 신고·납부기한 |
 | `vehicle_tax_prepaid_refund` | 자동차세 연납 환급 — 한꺼번에 낸 뒤 이전·말소 때 일할 환급액, 지방세환급가산금, 지급결정일 기준 합계 |
 | `vehicle_tax_proration` | 자동차세 일할 계산 — 신규·이전·말소 때 확인된 귀속기간과 기납부 본세로 부과액·추가납부액·환급액 정산 |
 

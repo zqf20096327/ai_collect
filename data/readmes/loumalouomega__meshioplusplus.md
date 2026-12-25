@@ -179,6 +179,7 @@ meshioplusplus partition  in.vtu 'out_{part}.vtu' --nparts 4 # N balanced parts
 meshioplusplus remesh-volume in.vtu out.vtu --cell-size 0.5  # retetrahedralize (isosurface stuffing)
 meshioplusplus optimize-volume in.vtu out.vtu               # ODT-remesh a tet mesh (relocate + flips)
 meshioplusplus adapt-volume in.vtu out.vtu --hgrad 1.5      # remesh a tet mesh to a graded size field
+meshioplusplus adapt-surface in.stl out.vtu --hausd 0.01    # remesh a surface to sizes from its curvature
 meshioplusplus smooth     in.vtu out.vtu --iterations 20     # relax node positions
 meshioplusplus smooth     in.vtu out.vtu --method odt        # ODT smoothing, tet-only
 meshioplusplus interpolate src.vtu tgt.vtu out.vtu           # transfer fields across meshes
@@ -208,6 +209,7 @@ meshioplusplus point-normals scan.ply scan.pcd             # normals of a point 
 meshioplusplus reconstruct scan.ply surface.stl            # a triangle surface through an oriented point cloud
 meshioplusplus register   scan.ply design.stl --method point_to_plane --output aligned.vtu  # ICP
 meshioplusplus delaunay   survey.pcd terrain.vtu            # Delaunay triangulation in x, y (z kept)
+meshioplusplus delaunay-3d scan.xyz tets.vtu --alpha 0.1    # Delaunay tetrahedra, as an alpha shape
 meshioplusplus completion bash > ~/.local/share/bash-completion/completions/meshioplusplus  # also zsh, fish
 meshioplusplus convert    case.msh.gz case.vtu            # compressed input (.gz .bz2 .xz .zst .zip) read transparently
 meshioplusplus convert    s3://bucket/run/out.vtu out.msh # remote input through fsspec (Python CLI, [remote] extra)
@@ -864,15 +866,16 @@ surface = meshioplusplus.reconstruct_surface(meshioplusplus.read("scan.ply"))
 meshioplusplus.write("scan.stl", surface)
 ```
 
-#### Convex hull and planar Delaunay
+#### Convex hull and Delaunay triangulation
 
-**`meshioplusplus.convex_hull(points)`** is the closed hull of scattered points (a `triangle` surface, or with `dimension=2` the `x, y` outline as a `line` loop), its vertices the extreme points alone with `hull:point_id`; **`meshioplusplus.delaunay_2d(points)`** triangulates the points' `x, y` coordinates, every point keeping its `z` and data, so survey scatter becomes a terrain. Every decision is an exact predicate: coplanar and cocircular points need no tolerance. See [hull](doc/hull.md).
+**`meshioplusplus.convex_hull(points)`** is the closed hull of scattered points (a `triangle` surface, or with `dimension=2` the `x, y` outline as a `line` loop), its vertices the extreme points alone with `hull:point_id`; **`meshioplusplus.delaunay_2d(points)`** triangulates the points' `x, y` coordinates, every point keeping its `z` and data, so survey scatter becomes a terrain, refined to a size and a least angle and through given lines when asked. **`meshioplusplus.delaunay_3d(points)`** fills the hull with Delaunay tetrahedra, or with `alpha` the part where the points are dense. Every decision is an exact predicate: coplanar, cocircular and cospherical points need no tolerance, and the order of the points does not matter. See [hull](doc/hull.md).
 
 <!--pytest-codeblocks:skip-->
 
 ```python
 hull = meshioplusplus.convex_hull(meshioplusplus.read("scan.xyz"))
 terrain = meshioplusplus.delaunay_2d(meshioplusplus.read("survey.pcd"))
+tets = meshioplusplus.delaunay_3d(meshioplusplus.read("scan.xyz"), alpha=0.1)
 ```
 
 #### Adjacency graphs (CSR) and METIS / Scotch files
@@ -913,11 +916,11 @@ out = meshioplusplus.remesh(mesh, num_clusters=5000, metric="anisotropic", max_a
 ```python
 out = meshioplusplus.remesh_volume(mesh, cell_size=0.5)
 out = meshioplusplus.remesh_volume(mesh, resolution=(64, 64, 64))
-out, report = meshioplusplus.remesh_volume(mesh, cell_size=0.5, return_report=True)
-print(report["num_tets"], report["num_non_manifold_edges"])
+out, report = meshioplusplus.remesh_volume(mesh, cell_size=0.5, method="stuffing", return_report=True)
+print(report["num_tets"], report["min_dihedral"], report["max_dihedral"])
 ```
 
-Every uncut lattice tet has a dihedral angle from a small, mesh-size-independent fixed set. `warp_fraction` (default `0.35`) moves lattice vertices near the surface onto it, trading a small, *measured* chance of non-manifold boundary edges (reported in `num_non_manifold_edges`) for substantially better boundary tet quality; `0` disables warping and gives an exactly watertight but lower-quality boundary. Implemented from the published description of Labelle & Shewchuk's isosurface stuffing (SIGGRAPH 2007) only — no predicate library needed, unlike literal Delaunay/CVD tetrahedralization.
+The default, `method="cut"`, warps the lattice and cuts it; its worst angles are not bounded and some boundary edges can be non-manifold (`num_non_manifold_edges`). With `method="stuffing"` every dihedral angle lies between 10.7 and 164.8 degrees, whatever the shape, and the boundary is manifold wherever no two parts of the surface are closer than the cells. Implemented from the published description of Labelle and Shewchuk's isosurface stuffing (SIGGRAPH 2007) only.
 
 #### Volume meshes on an octree (graded tetrahedra fitted to a skin)
 
@@ -948,7 +951,7 @@ print(report["num_failed"], report["num_open_edges"], report["min_angle_deg"])
 
 **`meshioplusplus.extrude`** and **`meshioplusplus.revolve`** sweep a surface into a volume, or a curve into a surface, along a vector (graded layers) or around an axis (the cells on the axis collapsing into pyramids, tetrahedra and wedges): the swept cells only, with `bottom`/`top` (`start`/`end`) and `side` regions, the input's regions and data carried; extruding `rectangle` gives `box` exactly. See `doc/extrude.md`.
 
-**`meshioplusplus.tetrahedralize`** fills a closed triangle surface (a `mesh_cad_surface` result, a boundary layer's cap) with tetrahedra, nested shells becoming regions and `cad:face` side regions: through its native octree backend in every build (isosurface stuffing, the boundary fitted within a reported distance), or through Netgen's nglib, an optional backend that keeps the surface's triangles exactly (LGPL-2.1, linked dynamically when built with `-DMESHIOPLUSPLUS_WITH_NETGEN=ON`; `backend="auto"` takes it when present), or through an installed TetGen or Gmsh program run as a separate process (`backend="tetgen"`, `"gmsh"`), the surface kept too, or through an installed fTetWild (`backend="ftetwild"`), whose boundary is fitted within its envelope and the distance reported. See `doc/tetrahedralize.md`. **`meshioplusplus.remesh_quads`** remeshes a triangle surface into field-aligned quads through an installed QuadriFlow or Instant Meshes, also run as a separate process: a sphere comes out all quads with a mean scaled Jacobian of 0.99 and its worst quad at 0.25 to 0.58 (by seed) where recombining a mesher's triangles leaves 0.12 at its poles. See `doc/remesh_quads.md`.
+**`meshioplusplus.tetrahedralize`** fills a closed triangle surface (a `mesh_cad_surface` result, a boundary layer's cap) with tetrahedra, nested shells becoming regions and `cad:face` side regions: through its octree backend in every build (isosurface stuffing, the boundary fitted within a reported distance), through its `native` backend in every build too (`backend="native"`: constrained Delaunay tetrahedra on exact predicates, the surface's triangles kept), or through Netgen's nglib, an optional backend that also keeps them exactly (LGPL-2.1, linked dynamically when built with `-DMESHIOPLUSPLUS_WITH_NETGEN=ON`; `backend="auto"` takes it when present), or through an installed TetGen or Gmsh program run as a separate process (`backend="tetgen"`, `"gmsh"`), the surface kept too, or through an installed fTetWild (`backend="ftetwild"`), whose boundary is fitted within its envelope and the distance reported. An installed `cdt` or `delmesher` runs the same way. See `doc/tetrahedralize.md`. **`meshioplusplus.remesh_quads`** remeshes a triangle surface into field-aligned quads through an installed QuadriFlow or Instant Meshes, also run as a separate process: a sphere comes out all quads with a mean scaled Jacobian of 0.99 and its worst quad at 0.25 to 0.58 (by seed) where recombining a mesher's triangles leaves 0.12 at its poles. See `doc/remesh_quads.md`.
 
 **`meshioplusplus.cut_level_set`** returns the part of a mesh that one or several level sets select (`point_data` arrays or planes, combined by an expression such as `"wall < 0 and hole > 0"`): the pieces of every cell family they cross, on one side or on the interface, the uncut cells inside, point data interpolated and cell data and regions carried; **`cut_quadrature`** gives quadrature rules on that part, the cut-cell quadrature of unfitted finite elements, quadratic level sets included on `triangle6`/`tetra10`. Both run [CutCells](https://github.com/sclaus2/CutCells) (MIT), an optional dependency (`-DMESHIOPLUSPLUS_WITH_CUTCELLS=ON`, `build/build-cutcells.sh`) the Linux and macOS wheels link. See `doc/cut.md`.
 
@@ -976,10 +979,4 @@ out, report = meshioplusplus.optimize_volume(mesh, return_report=True)
 print(report["min_dihedral_before"], report["min_dihedral_after"])  # never lower, by default
 ```
 
-By default (`objective="worst"`) it raises the least dihedral angle and never lowers it — guarded relocation, 2-3 flips, edge removal, multi-face removal and worst-cell smoothing (Freitag and Ollivier-Gooch 1997; Klingner and Shewchuk 2007), taking Netgen's optimised sphere from 17.4 to 32.4 degrees; `objective="energy"` is the ODT energy with scaled-Jacobian flips it ran alone up to v18.0.0. See [`doc/optimize_volume.md`](doc/optimize_volume.md).
-
-The flips touch only interior faces/edges, so the boundary surface is preserved exactly (watertight in ⇒ watertight out); the point set is invariant, so `point_data`/`field_data` and named Point regions carry through while `cell_data`/Cell/Side regions are dropped. Tet-only, and (like `remesh_volume`) C++-core only.
-
-#### Size-field tetrahedral remeshing
-
-**`meshioplusplus.adapt_volume`** turns a valid but over-refined tetrahedral mesh, typically `octree_mesh`'s graded output, into one wit
+By default (`objective="worst"`) it raises the least dihedral angle and never lowers it — guarded relocation, 2-3 flips, edge removal, multi-face removal and worst-cell smoothing (Freitag and Ollivier-Gooch 1997; Klingner and Shewchuk 2007), taking Netgen's optimised sphere from 17.4 to 32.4 

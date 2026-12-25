@@ -95,7 +95,7 @@ say which one you picked.
 | You write | a screenplay (`"cast"`, `"script"`) | code: `createForest`, `createOcean`, `createLandscape`, `createCity`, `createPlanet` | a promo with `"stage": true`, or the `premium` template |
 | Start from | `films/catch.json` | `deep-forest`, `open-water`, `first-light`, `after-dark`, `orbital-dawn` in `src/compositions/` | `templates/premium.json`, `films/asli.json` |
 
-The first two mix: `"set": { "preset": "forest" }` or `"lake"` puts the cartoon cast in a realistic place (`films/forest-friends.json`).
+The first two mix: `"set": { "preset": "forest" }`, `"lake"`, `"home"` (a furnished room) or `"street"` puts the cartoon cast in a realistic place (`films/forest-friends.json`).
 
 **Not possible:** photoreal people or animals made from code. The built-in cast is a cartoon in any light. For a realistic
 character bring a rigged glTF file ([docs/models.md](docs/models.md)). Say so before you start, not after the render.
@@ -250,6 +250,15 @@ npm run render my-ad
 
 <p align="center"><img src="docs/media/ads-unboxing-comparison-price.jpg" width="100%" alt="An unboxing with confetti, an us-versus-them comparison table, and a price drop with a countdown" /></p>
 
+**Your own site or app.** Point it at your running site. It takes the pictures, reads the colours and the words, and
+writes a film you can edit (the words are a starting point):
+
+```bash
+npm run new launch -- --template website-launch --from http://localhost:3000   # also saas-demo, app-launch, changelog
+```
+
+<p align="center"><img src="docs/media/ads-launch.jpg" width="100%" alt="Launch videos for made-up products: a website in a browser window, a web app on a laptop with a cursor, a release on a desktop screen, and an app on a phone and a tablet" /></p>
+
 `"template": "premium"` (or `"stage": true` on any ad with a product) shoots the same JSON on a photographic light
 stage: real glass with liquid, brushed metal, a mirror floor, macro details with a focus pull, a splash.
 
@@ -257,7 +266,7 @@ stage: real glass with liquid, brushed metal, a mirror floor, macro details with
 
 <p align="center"><img src="docs/media/ads-products.jpg" width="100%" alt="Products on the light stage: perfume, cut-glass flacon, serum, lipstick, jar, tumbler with ice, wine, coffee, can, bottle, earbuds and watch" /></p>
 
-Templates: `product-launch`, `reel`, `app-promo`, `sale`, `testimonial`, `event`, `countdown`, `before-after`, `logo-sting`, `carousel`, `feature-tour`, `unboxing`, `comparison`, `price-drop`, `premium`. Products: can, bottle, box, watch, speaker, perfume, flacon, tumbler, jar, lipstick, serum, wine, coffee, earbuds, phone with app screens (drawn, screenshots or screen recordings), your own image (a poster, or a product photo with a transparent background that stands as a cut-out), a video, or a glTF model. Add a logo with `brand.logo`, and share one brand between ads with a kit in `films/brands/`.
+Templates: `product-launch`, `reel`, `app-promo`, `sale`, `testimonial`, `event`, `countdown`, `before-after`, `logo-sting`, `carousel`, `feature-tour`, `unboxing`, `comparison`, `price-drop`, `premium`, `website-launch`, `saas-demo`, `app-launch`, `changelog`. Products: browser, laptop, desktop and tablet with your own screens, can, bottle, box, watch, speaker, perfume, flacon, tumbler, jar, lipstick, serum, wine, coffee, earbuds, phone with app screens (drawn, screenshots or screen recordings), your own image (a poster, or a product photo with a transparent background that stands as a cut-out), a video, or a glTF model. Add a logo with `brand.logo`, and share one brand between ads with a kit in `films/brands/`.
 The brands in the examples are made up. → **[Ads and social videos](docs/promo.md)**
 
 ## A different look every time
@@ -298,7 +307,7 @@ Ads take a design too (palette, background pattern, floating-shape style), and b
 
 `deep-forest` is eighteen seconds of a forest at dawn: 93,000 procedurally built trees, wind-blown ferns and grass, light
 shafts through the mist, pollen and a river, all computed from the frame number with no assets. The kit behind it is
-`createForest` (`npm run render deep-forest`, about a minute on an Apple M-series laptop).
+`createForest` (`npm run render deep-forest`, about half a minute on an Apple M5).
 
 ### A cartoon in that forest
 
@@ -314,6 +323,41 @@ where it happens:
 Characters walk on the uneven ground, stand in the forest's light and fog, and the camera keeps out of the trunks. Exposure is
 measured for each shot. In JavaScript, `film({ world: (ctx) => … })` takes a world of your own and `cast: { x: { actor } }` a
 character of your own. → [Realistic worlds](docs/screenplay.md#realistic-worlds), [the world contract](docs/api.md#worlds)
+
+### People made of code
+
+<p align="center"><img src="docs/media/snowflake.jpg" width="100%" alt="Snowflake: a girl in a knitted hat and her grandmother talking in a snowy forest, both made from code" /></p>
+
+`"kind": "person"` is a human with no model file behind it: body, face, hair and cloth are all computed. The style is a modern animated
+feature, not a photograph. They blink, lip-sync, look at each other and take every action of a screenplay, in the forest or in a cartoon set.
+
+```json
+"omar": { "kind": "person", "seed": "omar" },
+"ela":  { "kind": "person", "age": "child", "hair": { "style": "braids", "color": "#6b452a" }, "coat": "#b03a30", "hat": "beanie" }
+```
+
+<p align="center"><img src="docs/media/people.jpg" width="100%" alt="Nine people made from code: children, teenagers, adults and elders with different hair, skin and clothes, two of them sitting" /></p>
+
+`films/snowflake.json` is a thirty-second scene with two of them (`npm run render snowflake`), and `films/quality-control.json` is a
+grandfather, a cake and a missing slice.
+→ [People](docs/screenplay.md#people)
+
+### Rooms and a street
+
+<p align="center"><img src="docs/media/home-street.jpg" width="100%" alt="Rooms and a street made from code, at different times of day and in rain and snow" /></p>
+
+`"set": { "preset": "home", "room": "kitchen", "time": "morning" }` builds a furnished room from a seed, and `"preset": "street"` a
+small-town street. People sit on the real sofa and walk around the table; rain runs down the window and wets the cobbles.
+`films/the-guest.json` plays in both (`npm run render the-guest`).
+→ [Rooms and a street](docs/screenplay.md#rooms-and-a-street)
+
+### Animals to match
+
+<p align="center"><img src="docs/media/animals-real.jpg" width="100%" alt="A teenager in a forest at dusk with a bear, a deer, a cow, a pig, a fox, a dog, a sheep, a cat, a bunny and a mouse, all with fur" /></p>
+
+Put a dog, a cat or any `animal` beside a `person` in a forest, by a lake, in a room or on a street and it gets fur, real joints and a mouth that speaks, all
+computed. `films/apple-thief.json` is a girl, a fox, a bunny and a deer (`npm run render apple-thief`).
+→ [Animals beside a person](docs/screenplay.md#animals-beside-a-person)
 
 ## First snow
 
@@ -333,7 +377,7 @@ from 0 to 1. `createPrecipitation()` adds snow, rain, leaves, petals or pollen a
 `amber-light` is sixteen seconds of product film for a perfume that does not exist: dew on bevelled glass with a rack
 focus, a strip light crossing brushed metal, a drop that lands and stops in mid-crown, and a clean hero frame. No assets
 and no simulation: glass, liquid, droplets and the splash are functions of the frame number. The studio behind it is
-`createLightStage()` with its glass, liquid and metal materials (`npm run render amber-light`, about 16 seconds on an
+`createLightStage()` with its glass, liquid and metal materials (`npm run render amber-light`, about 18 seconds on an
 Apple M-series laptop).
 → [docs/api.md](docs/api.md#light-stage)
 
@@ -445,7 +489,7 @@ composition (three.js)
       │  render(frame)
       ▼
 headless Chrome + GPU ───── N tabs in parallel
-      │  gl.readPixels → raw RGBA over a binary WebSocket (lossless, no base64)
+      │  gl.readPixels → raw RGB over a binary WebSocket (lossless, no base64)
       ▼
 ordered sink (reorders frames, applies back-pressure)
       │  stdin
@@ -456,8 +500,8 @@ ffmpeg → H.264 (bt709) + AAC → mp4
 Audio takes the same road: your `audio(ctx)` builds a WebAudio graph, an `OfflineAudioContext` renders it,
 and the result is both muxed into the mp4 and analysed per frame (level + 32 FFT bands) for the visuals.
 
-On an Apple M5 with 4 tabs, the 40-second 1080p60 short (2,400 frames) renders in about 50 seconds and a 24-second
-1080p30 cartoon (`catch`, 731 frames) in about 11; a half-size draft of the cartoon takes under 7. `--debug` prints
+On an Apple M5, a 24-second 1080p30 cartoon (`catch`, 731 frames) renders in about 10 seconds and a 16-second ad
+(`product-launch`, 479 frames) in about 8, warm-up included; a film in the forest takes 30 to 50. `--debug` prints
 where the time went ([render speed](docs/getting-started.md#render-speed)).
 
 ## CLI
@@ -465,7 +509,9 @@ where the time went ([render speed](docs/getting-started.md#render-speed)).
 ```bash
 vithree dev                                 # the studio
 vithree new    <name> [--template <name>] [--format reel]
+vithree new    <name> --template website-launch --from <url>      # filled from your own site
 vithree new    <name> [--json | --blank]
+vithree capture <url> [--device phone] [--scroll] [--click "text=New"] [--dark] [--palette]
 vithree info   <composition> [--json]       # length and, for screenplays, each step's time and frames
 vithree tempo  <audio file>                 # BPM and first beat, for cutting promos on the beat
 vithree voice  <film> [--provider elevenlabs | say | import --from <dir>] [--script] [--force]
@@ -473,7 +519,7 @@ vithree render <composition> [--out out/x.mp4] [--scale 0.5] [--concurrency 4] [
                              [--frames 600-900] [--crf 19] [--preset medium] [--debug]
 vithree still  <composition> --frame 120 [--out frame.png]
 vithree still  <composition> --frame 0,60,120 --out "out/frame-%d.png"
-vithree lint   <composition…> [--json] [--every 1] [--strict]      # problems in picture, text and timing
+vithree lint   <composition…> [--json] [--every 1] [--strict] [--motion]   # problems in picture, motion, text and timing
 vithree render <composition> --changed                            # draw only the frames that differ
 vithree render <composition> --splice out/x.mp4 --frames 600-660   # replace a range you name
 npm test                     # seek-accuracy and determinism checks in headless Chrome

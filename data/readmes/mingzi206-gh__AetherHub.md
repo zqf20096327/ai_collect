@@ -1,123 +1,94 @@
-# AetherHub · 以太中枢
+<div align="center">
 
-[English](README_EN.md) | 简体中文
+<img src="https://raw.githubusercontent.com/mingzi206-gh/AetherHub/main/docs/assets/logo.png" alt="AetherHub Logo" width="88" height="88" />
 
-**AetherHub** 是一个跨平台开源 AI 算力编排与统一推理网关（Apache-2.0）：把本机 GPU、自有 SSH Linux 机器以及多家云端 GPU（AMD Radeon Cloud、魔搭 ModelScope、Google Colab、Kaggle）统一纳管，通过可插拔推理引擎一键部署任意开源模型，并对上提供 **OpenAI Chat / Responses + Anthropic Messages + Embeddings / Rerank / Images / Videos / Audio + Local Stdio MCP** 全兼容接口。
+# AetherHub
 
-支持三种运行形态：
-- **Windows 独立桌面端**：复用系统 WebView2 + 系统托盘（零 Electron 体积），内建平台登录子窗与自动 Cookie 同步。
-- **Linux / Meta Muse / WSL 无头服务**：零 root、零图形界面依赖，一条命令安装后台守护进程，原生适配 **Meta Muse** 持久化 Linux 容器与自主 Agent。
-- **Docker / 云端 VPS**：内置多阶段 `Dockerfile` 与 `docker-compose.yml`，非本机监听自动启用管理员口令鉴权。
+**Run any open-source AI model on free cloud GPUs (up to 192 GB VRAM) or your own GPU — one command, ready for Claude Code, Codex, Cursor, and chat.**
 
----
+[![PyPI version](https://img.shields.io/pypi/v/aetherhub?color=111113&label=PyPI)](https://pypi.org/project/aetherhub/)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)](https://pypi.org/project/aetherhub/)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-10B981.svg)](https://github.com/mingzi206-gh/AetherHub/blob/main/LICENSE)
+[![CI](https://github.com/mingzi206-gh/AetherHub/actions/workflows/ci.yml/badge.svg)](https://github.com/mingzi206-gh/AetherHub/actions/workflows/ci.yml)
 
-## 核心架构
+**English** | [简体中文](https://github.com/mingzi206-gh/AetherHub/blob/main/README_ZH.md) · [Releases](https://github.com/mingzi206-gh/AetherHub/releases) · [Architecture](https://github.com/mingzi206-gh/AetherHub/blob/main/ARCHITECTURE.md)
 
-```mermaid
-flowchart LR
-    U["AI Agents & 客户端\nClaude Code / Codex CLI / Meta Muse\nOpenClaw / Cursor / Cherry Studio"] --> GW["AetherHub 统一网关 :18090\n/v1/chat/completions · /v1/responses\n/v1/messages (+ count_tokens)\n/v1/embeddings · /v1/rerank\n/v1/images/* · /v1/videos/* · /v1/audio/*"]
-    U <-->|Stdio JSON-RPC| MCP["aetherhub-mcp\n8 个原子算力/部署工具\n付费卡熔断 + 递归脱敏"]
-    MCP --> GW
-    GW --> GUARD["Agent 防爆上下文网关\n动态 max_tokens 钳制 · 高水位批量回收\n循环输出熔断 · 2秒 Tool Calling 体检"]
-    GUARD --> ENG["可插拔推理引擎层 (engines/)\nllama.cpp · Strata · vLLM\nDiffusers/ComfyUI · Whisper/TTS · HF Space"]
-    ENG --> CMP["统一算力层 (compute/)\n本机 GPU (CUDA/ROCm/Ollama) · 自有 SSH\nRadeon Cloud 48G · 魔搭 24G/192G\nGoogle Colab 多账号池 · Kaggle 双 T4"]
-```
+<br/>
+
+<img src="https://raw.githubusercontent.com/mingzi206-gh/AetherHub/main/docs/assets/ui-deploy-en.png" alt="AetherHub Deploy Model workspace" width="100%" />
+
+<sub>Runs as a native desktop app, web UI, or headless CLI. Defaults to English with a one-click <code>EN / 中文</code> toggle in the sidebar.</sub>
+
+</div>
 
 ---
 
-## 核心特性
+## What Does AetherHub Do?
 
-- **任意开源模型一键解析与部署**：粘贴 Hugging Face / ModelScope 仓库链接或本地 `.gguf` 路径即可自动识别架构、多分片 GGUF、`mmproj` 视觉编码器、上下文显存预算与最优算力匹配。
-- **多引擎矩阵**：`llama.cpp`（任意 GGUF / VLM / Embed / Rerank）、`Strata`（前沿 MoE 分层卸载与 MTP 投机解码）、`vLLM`（Day-0 Safetensors + 自动 Tool Call Parser）、`Diffusers / ComfyUI`（生图与视频）、`Faster-Whisper / Kokoro`（语音）、`HF Space Runner`。
-- **多算力协同与省心自动化**：
-  - **AMD Radeon Cloud 48GB**：实时余量与积分探测、免验证码直接加入官方排队、单轮掉队/席位暂满自动持续重排、满池自动避堵推荐、一键释放实例停扣积分。
-  - **Google Colab 多账号池**：免费 T4 与付费 Pro/Pro+（G4 / H100 / A100 / L4）自由调序抢卡、指定单卡、60 分钟空闲释放、低余额熔断与 `unassign()` 停扣费。
-  - **魔搭 ModelScope（NVIDIA 24G / AMD 192G）** & **Kaggle 双 T4** & **本机 CUDA / ROCm / Ollama** & **自有 SSH Linux GPU**。
-- **为 AI Agent 而生的 `/v1` 网关**：
-  - 同时兼容 **OpenAI `/v1/chat/completions`**、**OpenAI `/v1/responses`**（Codex CLI 原生协议）与 **Anthropic `/v1/messages` + `/v1/messages/count_tokens`**（Claude Code 原生协议）。
-  - **防撑爆上下文守护**：85% 高水位批量清理历史思维链与过期长工具输出（保留当前活跃工具调用与 KV 缓存命中），并内置任意周期重复循环熔断与 2 秒 Tool Calling 兼容性自检。
-- **零依赖本地 Stdio MCP Server (`aetherhub-mcp`)**：让 Claude Code、Codex CLI、Meta Muse 等 Agent 直接查询算力、规划模型、部署免费云卡并安全停机，付费云卡默认加锁拦截，返回值递归脱敏。
+- **Turn Free Cloud GPUs & Your Own Hardware Into One Pool**: Combine free cloud GPUs (**ModelScope 192 GB**, **Radeon Cloud 48 GB**, **Kaggle Dual T4 30 GB**, **ModelScope 24 GB**, **Colab Free T4 15 GB**), optional Colab Pro/Pro+, Apple Silicon Mac, local NVIDIA/AMD GPUs, and SSH servers in one place.
+- **Deploy Any Model in One Click**: Pick a built-in preset, paste any Hugging Face or ModelScope link, or choose a local `.gguf` file. AetherHub automatically recommends the right quantization, context length, and best available free GPU.
+- **One Local Endpoint for Every AI Tool**: Exposes a single `http://127.0.0.1:18090/v1` gateway (OpenAI + Anthropic + Responses + Embeddings/Images/Audio) plus a local **MCP server** (`aetherhub-mcp`), so **Claude Code**, **Codex CLI**, **Cursor**, **Meta Muse**, and **Cherry Studio** work out of the box.
 
 ---
 
-## 快速开始（一条命令启动）
+## Get Started in 3 Steps
 
-### 方式 1：PyPI / `uvx` 一条命令零克隆启动（推荐，全平台 / Meta Muse / Linux / macOS / Windows）
+### Step 1 · Launch AetherHub
 
 ```bash
-# 零克隆直接启动（自动隔离数据到 ~/.aetherhub）
+# macOS / Linux / Windows / Meta Muse (no git clone needed)
 uvx aetherhub
-
-# 或持久化安装
-pip install aetherhub
-aetherhub up
-
-# Windows 需要原生桌面窗口与系统托盘时：
-pip install "aetherhub[desktop]"
-aetherhub up
-
-# 一键环境与账号自检（含 MCP 配置代码片段）
-aetherhub doctor
 ```
 
-> **无头 Linux / Meta Muse / Docker 后台启动**：
-> ```bash
-> aetherhub serve --daemon --port 18090
-> aetherhub status
-> aetherhub stop
-> ```
-> 如需跨网络访问，请绑定 `0.0.0.0` 并指定口令：
-> ```bash
-> export AETHERHUB_ADMIN_TOKEN="replace-with-a-long-random-secret"
-> aetherhub serve --host 0.0.0.0 --port 18090
-> ```
-> 绑定非本机回环地址时，AetherHub 会**强制启用管理员口令保护**（未设置环境变量时自动在 `~/.aetherhub/private/admin-token` 生成 `0600` 权限随机口令），绝不暴露无鉴权控制面。
+- **Windows no-Python option**: Download `AetherHub-*-Windows-Standalone.zip` (~21 MB) from [GitHub Releases](https://github.com/mingzi206-gh/AetherHub/releases), unzip, and double-click `Start-AetherHub.bat`.
+- **Persistent install**: `pip install aetherhub` then run `aetherhub up`.
 
-### 方式 2：Windows 免 Python 一体便携包（解压双击秒开）
-
-从 **[GitHub Releases](https://github.com/mingzi206-gh/AetherHub/releases)** 下载：
-- **`AetherHub-vX.Y.Z-Windows-Standalone.zip`（约 21 MB）**：内置官方签名版 Python 3.12 嵌入式运行时与全部桌面依赖（`pywebview` / `pystray` / `aiohttp` 等），无需安装 Python 或 Node.js，解压后双击 `Start-AetherHub.bat`（或 `启动工作台.cmd`）即可打开原生 WebView2 桌面窗口，同时附带 `aetherhub-mcp.cmd`。
-- **`AetherHub-vX.Y.Z-Windows-Lite.zip`（约 0.6 MB）**：适合已安装 Python 3.11+ 的开发者，首次双击自动建 `.venv` 并拉取依赖。
-
-### 方式 3：源码运行 / Docker
-
-```powershell
-git clone https://github.com/mingzi206-gh/AetherHub.git
-cd AetherHub
-python -m venv .venv
-.venv\Scripts\pip install -e ".[desktop]"
-cd frontend && npm install && npm run build && cd ..
-.venv\Scripts\pythonw.exe -B -X utf8 launch.py
-```
+<details>
+<summary>More install options (Windows tray, cloud SDKs, headless server, Docker, source)</summary>
 
 ```bash
+# Windows native desktop window + system tray
+pip install "aetherhub[desktop]" && aetherhub up
+
+# Include optional cloud SDKs (Kaggle, Colab, AMD Radeon)
+pip install "aetherhub[kaggle,colab,radeon]"
+
+# Headless background daemon (Linux / Meta Muse / WSL)
+aetherhub serve --daemon --port 18090
+aetherhub status
+aetherhub stop
+
+# Remote server access (requires an admin token when binding 0.0.0.0)
+export AETHERHUB_ADMIN_TOKEN="replace-with-a-long-random-secret"
+aetherhub serve --host 0.0.0.0 --port 18090
+
 # Docker Compose
 docker compose up -d --build
 ```
 
----
+</details>
 
-## 无头环境 / Meta Muse 零 F12 登录指南
+### Step 2 · Connect a GPU (Local or Free Cloud)
 
-在没有桌面窗口的 Linux 服务器、Docker 或 **Meta Muse** 容器里，无需打开 F12 开发者工具抠 Cookie：
+- **Have a local GPU or Apple Silicon Mac?** No sign-in required — go straight to **Deploy Model** and select **Local GGUF** or your local **Ollama** models.
+- **No GPU at home?** Open **Compute Nodes** and sign in to any free cloud GPU (all 4 cloud platforms also support official cookie-free CLI login in headless Linux / Meta Muse):
 
-| 平台 | 推荐登录方式 | 一行命令 |
+| Free Cloud GPU | VRAM | One-Line Login (Headless / CLI) |
 | :--- | :--- | :--- |
-| **AMD Radeon Cloud (48GB)** | **官方一次性设备授权链接 (RCC · 免 Cookie)** | `aetherhub auth radeon`（Agent 非交互两步：`--start` 后 `--poll <TX_ID>`） |
-| **魔搭 ModelScope (24G / 192G)** | **官方访问令牌直登（免 F12 / 免滑块 / 过期自动续登）** | 在 [modelscope.cn/my/access/token](https://modelscope.cn/my/access/token) 复制令牌后执行：<br>`echo "<TOKEN>" \| aetherhub auth modelscope --token-stdin`（或 `--token-file`） |
-| **Google Colab 多账号池** | **官方两步 OAuth 链接授权** | `uvx --with google-colab-cli aetherhub auth colab --start` → `--code <授权码>` |
-| **Kaggle 双 T4** | **官方两步 OAuth 链接授权**（或 `kaggle.json`） | `uvx --with kaggle aetherhub auth kaggle --start` → `--code <验证码>`（也支持 `--key-file kaggle.json`） |
+| **ModelScope AMD** | **192 GB** | `echo "<TOKEN>" \| aetherhub auth modelscope --token-stdin` ([get token](https://modelscope.cn/my/access/token)) |
+| **AMD Radeon Cloud** | **48 GB** | `aetherhub auth radeon` *(official device link; auto-queues if pool is busy)* |
+| **Kaggle** | **30 GB** (2×T4) | `aetherhub auth kaggle --start` *(or `--key-file kaggle.json`)* |
+| **ModelScope NVIDIA** | **24 GB** | Same ModelScope token above *(runs both LLMs and ComfyUI image generation)* |
+| **Google Colab Free** | **15 GB** (T4) | `aetherhub auth colab --start` *(also supports Pro/Pro+ up to 96 GB with idle auto-release)* |
 
-> **4 大云算力平台现已 100% 全部走官方免 Cookie 通道**：魔搭使用官方访问令牌调用 `/api/v1/login` 换取会话并持久化至 `~/.aetherhub/private/modelscope-token.json`（`0600`），会话过期时后台静默自动续登，彻底告别滑块、隧道与 F12。远程交互登录窗（`--web --tunnel --start`）、离线加密同步包（`.ahauth`）、5 分钟配对码（`aetherhub pair`）与 Cookie 导入仍作为可选后备保留。
+<sub>Also supports **macOS Apple Silicon (Metal)**, **Local CUDA / ROCm / Ollama**, and **Self-Hosted SSH Linux GPUs**.</sub>
 
----
+### Step 3 · Deploy a Model & Connect Your AI App
 
-## 接入 AI Agent 与客户端
+1. Click **+ Deploy Model**, pick a preset or paste any Hugging Face / ModelScope link, and click **Deploy Now**.
+2. Once ready, click **Keys & Routing** to copy your API key (`sk-ah-...`) and model ID, then plug it into your favorite tool:
 
-在 Web 控制台点击顶部 **「连接设置」** 获取你的 Gateway Key（`sk-ah-...`）与模型 ID，或直接按下述方式接入：
-
-### Claude Code（Anthropic `/v1/messages`）
-
+**Claude Code** (native Anthropic `/v1/messages`)
 ```bash
 export ANTHROPIC_BASE_URL="http://127.0.0.1:18090"
 export ANTHROPIC_AUTH_TOKEN="sk-ah-your-gateway-key"
@@ -126,10 +97,8 @@ export ANTHROPIC_SMALL_FAST_MODEL="your-model-id"
 claude
 ```
 
-### OpenAI Codex CLI（OpenAI `/v1/responses`）
-
+**OpenAI Codex CLI** (`~/.codex/config.toml`, native `/v1/responses`)
 ```toml
-# ~/.codex/config.toml
 model_provider = "aetherhub"
 model = "your-model-id"
 
@@ -140,8 +109,14 @@ env_key = "AETHERHUB_API_KEY"
 wire_api = "responses"
 ```
 
-### Meta Muse / Claude Code / Cursor（Stdio MCP 算力编排）
+**Cursor / Cline / Roo Code / Cherry Studio / Open WebUI**
+- **API Type**: OpenAI Compatible · **Base URL**: `http://127.0.0.1:18090/v1` · **API Key**: `sk-ah-...`
 
+**Let AI Agents Manage Your GPUs Automatically (MCP)**
+```bash
+# Claude Code one-liner
+claude mcp add aetherhub -- aetherhub-mcp --url "http://127.0.0.1:18090"
+```
 ```json
 {
   "mcpServers": {
@@ -152,19 +127,94 @@ wire_api = "responses"
   }
 }
 ```
+<sub>Works with Claude Code, Codex CLI, Cursor, and Meta Muse. Paid GPUs are blocked by default unless you explicitly confirm.</sub>
 
 ---
 
-## 开发与验证
+## Interface Preview
 
-```bash
-# 完整验收（Python 语法 + TypeScript/Vite 构建 + web/ 同步 + 全部单元测试）
-python -B -X utf8 verify.py
+<table>
+  <tr>
+    <td width="50%">
+      <img src="https://raw.githubusercontent.com/mingzi206-gh/AetherHub/main/docs/assets/ui-compute-en.png" alt="AetherHub Compute Nodes" />
+      <p align="center"><sub><b>Compute Nodes</b> — Connect local GPUs, SSH hosts, and 5 cloud platforms</sub></p>
+    </td>
+    <td width="50%">
+      <img src="https://raw.githubusercontent.com/mingzi206-gh/AetherHub/main/docs/assets/ui-models-en.png" alt="AetherHub Model Library" />
+      <p align="center"><sub><b>Model Library</b> — Curated LLMs, MoE, Image/Video presets, or paste any repo URL</sub></p>
+    </td>
+  </tr>
+</table>
 
-# 仅跑后端语法与单元测试
-python -B -X utf8 verify.py --skip-frontend
+---
+
+## How It Works
+
+```text
+  Claude Code · Codex CLI · Cursor · Meta Muse · Cherry Studio
+                           │
+        OpenAI / Anthropic / Responses (/v1)  &  Local MCP
+                           ▼
+             ┌────────────────────────────┐
+             │   AetherHub (:18090)       │
+             │   Context Guard & Router   │
+             └─────────────┬──────────────┘
+                           │
+      llama.cpp · Strata · vLLM · ComfyUI / Diffusers · Whisper
+                           ▼
+    Free Cloud GPUs (up to 192 GB) · Local GPU / Mac · SSH Linux
 ```
 
-## 开源协议
+---
 
-基于 [Apache License 2.0](LICENSE) 开源；详见 [NOTICE](NOTICE)、[SECURITY.md](SECURITY.md) 与 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## Reference (Expand as Needed)
+
+<details>
+<summary><b>CLI Commands & Cross-Device Auth Sync</b></summary>
+
+| Command | What It Does |
+| :--- | :--- |
+| `aetherhub` / `aetherhub up` | Start AetherHub (desktop window on Windows, web/headless on macOS & Linux) |
+| `aetherhub serve [--daemon] [--port 18090]` | Run headless gateway & API server |
+| `aetherhub status` / `aetherhub stop` | Check running status / stop background daemon |
+| `aetherhub doctor` | Check environment, cloud auth status, and print ready-to-paste MCP config |
+| `aetherhub auth <modelscope\|radeon\|colab\|kaggle>` | Sign in to cloud GPU providers without browser DevTools |
+| `aetherhub pair` / `sync-export` / `sync-import` | Sync credentials securely between desktop and headless Linux / Meta Muse |
+
+</details>
+
+<details>
+<summary><b>MCP Tools & Safety Guardrails (8 Tools)</b></summary>
+
+| Tool | Purpose |
+| :--- | :--- |
+| `aetherhub_status` | Check gateway URL, live models, routing aliases, and active deployments |
+| `aetherhub_compute_status` | Check local GPU / Apple Silicon / SSH / cloud login and remaining quotas |
+| `aetherhub_list_models` | Search built-in, imported, local Ollama, and image/video models |
+| `aetherhub_inspect_and_plan` | Inspect any model ID or HF/ModelScope URL and recommend best GPU & VRAM plan |
+| `aetherhub_deploy` | Deploy a model asynchronously *(paid GPUs blocked unless `allow_paid=true`)* |
+| `aetherhub_job_status` | Poll deployment progress and live logs |
+| `aetherhub_test_tools` | Run a 2-second Tool Calling health check before connecting coding agents |
+| `aetherhub_stop_service` | Stop a running service and release its cloud GPU to prevent idle billing |
+
+**Built-in safety**: Loopback-only target lock (`127.0.0.1` / `localhost`), paid-GPU confirmation guardrail, and automatic secret redaction on every tool response.
+
+</details>
+
+<details>
+<summary><b>More Guides & Development</b></summary>
+
+- [Architecture Overview](https://github.com/mingzi206-gh/AetherHub/blob/main/ARCHITECTURE.md)
+- [Pairing with xAI Grok & Multi-Provider Agents](https://github.com/mingzi206-gh/AetherHub/blob/main/docs/GROK-WORKFLOW.md)
+- [Contributing](https://github.com/mingzi206-gh/AetherHub/blob/main/CONTRIBUTING.md) · [Security Policy](https://github.com/mingzi206-gh/AetherHub/blob/main/SECURITY.md)
+
+Run the full local verification suite:
+```bash
+python -B -X utf8 verify.py
+```
+
+</details>
+
+---
+
+Licensed under the [Apache License 2.0](https://github.com/mingzi206-gh/AetherHub/blob/main/LICENSE) ([NOTICE](https://github.com/mingzi206-gh/AetherHub/blob/main/NOTICE)).

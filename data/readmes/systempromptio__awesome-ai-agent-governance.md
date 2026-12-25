@@ -191,6 +191,7 @@ Interactive tools that answer common governance questions without a signup. Each
 - [Praesidia](https://praesidia.ai/) - Agent governance platform with per-connection tool permissions, rule-based guardrails, human approvals and signed decision records for supported agent and MCP actions routed through Praesidia; proprietary service with a free Developer plan and open-source SDKs and audit verifier.
 - [Proofpane](https://proofpane.com) - Runtime governance gateway for AI coding agents (Claude Code, Cursor, Codex) and automation platforms. Enforces policy allow/deny/human-in-the-loop and DLP redaction in the execution path, and writes a hash-chained audit that exports as an offline-verifiable, Ed25519-signed evidence pack mapped to NIST AI RMF, ISO 42001, EU AI Act, GDPR, and SOC 2.
 - [Protect AI](https://protectai.com/) - MLSecOps platform covering model scanning, supply chain security, and runtime protection for AI and ML systems.
+- [Pushary](https://pushary.com/teams) - Approval routing for teams that run coding agents. Hooks for Claude Code, Codex and other agents hold the steps a rule names before they run and ask the teammate or role the rule picks, by phone push and, with calls on, by phone call. By default Pushary refuses an answer from anyone else; the developer can still answer at their own agent's prompt. The record shows whose agent asked, who answered and which rule routed it, and exports to CSV. The service is hosted, closed source and paid, with a 3-day trial; the SDKs and framework adapters are MIT-licensed.
 - [Roval](https://roval.ai/) - Governance platform for AI agents built around an organization-wide agent registry: register, classify, certify, and monitor every AI agent running in the organization, with per-industry views and a compliance dashboard. Closed source, hosted.
 - [Safeguard](https://safeguard.sh) - Software supply chain security platform with agent governance features: an MCP Guardrail proxy in front of MCP servers and agent identity that tracks which agent holds what access, at what level. Commercial with a free signup tier.
 - [Scalekit](https://www.scalekit.com/) - Agent integration layer that connects agents to 600+ apps through per-user OAuth with scoped permissions, exposes only the selected tools to each agent via virtual MCP servers, and logs every tool call for audit. SOC 2 Type II and HIPAA BAA; commercial with a free tier.
@@ -367,6 +368,7 @@ Interactive tools that answer common governance questions without a signup. Each
 - [Model Cards](https://modelcards.withgoogle.com/about) - Google's framework for documenting AI model characteristics, performance, and limitations. De-facto standard for transparent model disclosure.
 - [Sigstore](https://www.sigstore.dev/) - Cryptographic signing infrastructure for software artifacts. Enables verification that a model came from a trusted build process.
 - [SLSA](https://slsa.dev/) - Supply-chain Levels for Software Artifacts applied to ML models and training pipelines. Defines four assurance levels from basic to hermetic builds.
+- [Sophon MCP](https://github.com/Sophon-LLC/sophon-mcp) - Zero-dependency MIT Node.js stdio and Streamable HTTP MCP server (`v1.0.7` on the Official MCP Registry), CLI (`sophon-pdf-audit`), and Agent Skill that inspects PDF bytes and single-stage `/FlateDecode` streams locally in memory before documents enter LLM context, RAG pipelines, or external shares — flagging fake black-box redaction overlays, residual `/Info`/XMP metadata, incremental `%%EOF` save history, annotations/AcroForm/OCG layers, and optional canary strings, with OASIS SARIF 2.1.0 output. Read-only static inspection; does not decrypt encrypted PDFs, decode multi-stage/non-FlateDecode filters, or OCR rasterized images. Disclosure: submitted by its maintainer.
 
 ---
 
@@ -380,13 +382,4 @@ Interactive tools that answer common governance questions without a signup. Each
 - [Governed Persistent Memory](https://arxiv.org/abs/2608.12476) - Paper describing a runtime release gate for agent memory: facts are stored with their source, and a claim is refused when the current verified state no longer supports it, for example after a fact is retracted or deleted.
 - [HumanLayer](https://github.com/humanlayer/humanlayer) - SDK for building human-in-the-loop workflows for AI agents. Wraps tool calls with approval gates, audit trails, and escalation paths.
 - [Impri](https://github.com/sekera-radim/impri) - Self-hostable, framework-agnostic approval inbox for AI agents: agents propose actions via MCP or REST, a human approves/edits/rejects from web, Slack, Telegram or phone, then the agent executes. MIT-licensed open-core.
-- [Least privilege as an import contract](https://github.com/chohan-sarmad-ali/delivery-case-studies/blob/main/05-least-privilege-as-an-import-contract.md) - Single-egress architecture for agent systems: all outbound calls originate from one package behind policy checks and mandatory human approval, an import-linter contract enforced in CI keeps it single, and a static AST gate closes the authorisation gap the import contract cannot see. Includes the incident that motivated the layering and the limits of each layer.
-- [Lilian Weng: LLM-Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/) - Comprehensive survey of agent architectures including planning, memory, tool use, and oversight mechanisms.
-
----
-
-## Government and Institutional Guidance
-
-- [Google Secure AI Framework](https://safety.google/cybersecurity-advancements/saif/) - Google's framework for securing AI systems with six core elements covering foundations, detection, response, and standardisation.
-- [NIST AI Resource Center](https://airc.nist.gov/) - Central hub for NIST AI governance resources including AI RMF, TEVV guidance, and sector-specific playbooks.
-- [OpenSSF AI/ML Security Working Group](https://openssf.org/) - Open Source Security Foundation working group on security for AI and ML supply chains. Produces guidance on securing train
+- [Least pr

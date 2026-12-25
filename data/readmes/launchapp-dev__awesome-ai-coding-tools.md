@@ -87,6 +87,7 @@ Lower-level CLI tooling that pairs with agents or runs solo.
 
 - [Animus (ao-cli)](https://github.com/launchapp-dev/animus-cli) 🟢 ⭐ — Autonomous agent orchestrator. YAML workflows, daemon scheduling, multi-model routing across Claude/Gemini/GPT.
 - [Agent Role Contracts](https://github.com/suirindo/agent-role-contracts) 🟢 — Offline Node.js CLI that checks declared coding-agent task scopes, review separation, and handoffs before dispatch without granting execution authority or enforcing runtime permissions.
+- [agent-onboard](https://github.com/dingjiai/agent-onboard) 🟢 🆓 — One-command installer and configurator for Codex CLI, Claude Code, and Antigravity CLI on Windows, macOS, and Linux, with no WSL, admin rights, or preinstalled Node.js; bring your own API key.
 - [agent-watch](https://github.com/soul-sol/agent-watch) 🟢 — POSIX shell scripts that classify background Claude Code and Codex jobs from process, exit-code, and log-tail signals, plus credential-free transport preflight.
 - [agenttrace](https://github.com/luoyuctl/agenttrace) 🟢 — Local CLI/TUI for replaying and diagnosing Codex CLI and coding-agent sessions.
 - [aichat](https://github.com/sigoden/aichat) 🟢 — All-in-one CLI chat & agent in Rust.
@@ -136,6 +137,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) 🟢 — OpenAI's agent framework with handoffs and tracing.
 - [Ordewell](https://github.com/ordewell/ordewell) 🟢 🆓 — Terminal CLI and TUI that turns one goal into an ordered, editable plan of coding agent tasks, each with its own harness, model and mode, and accepts a task as done only when its completion marker appears in that runner's output.
 - [Orkas](https://github.com/Orkas-AI/Orkas) 🟢 🆓 🏠 — Open-source, local-first desktop AI workforce whose Commander coordinates specialist and external coding agents through one chat.
+- [Oyakata](https://github.com/harady/oyakata) 🟢 🆓 — MIT-licensed desktop app for Windows, macOS and Linux that runs Claude Code, Codex and other agent CLIs side by side, with a saved layout for each job that can mix projects and vendors, and one list of the agents waiting for your approval.
 - [Partwise](https://github.com/nimbarkparam/partwise) 🟢 🏠 - Local orchestrator (AGPL-3.0, Windows for now) that splits a task into parallel Claude Code sessions, each in its own git worktree, and by default lets a part merge only after a separate session has reviewed that exact commit.
 - [Piⁿ](https://github.com/zhexusun10/Pi-n) 🟢 — Local-first coding workbench that compiles a goal into a dependency graph and runs independent Pi tasks in parallel.
 - [Podium](https://podium.do/) 🟢 🏠 — Open-source workspace for taking ideas from conversation to coordinated work with coding agents. A shared task system lets them organize the effort while developers follow progress and change direction.
@@ -172,6 +174,7 @@ Tools that review pull requests, suggest improvements, or gate merges.
 - [Ellipsis](https://www.ellipsis.dev/) 💰 🆓 — Managed agent platform that runs Claude Code, Codex and Gemini agents in the cloud from config files in your repo, with a free tier.
 - [Diamond by Graphite](https://graphite.com/features/ai-reviews) 💰 — PR review built into Graphite's stack.
 - [Kodus](https://kodus.io/) 🟢 🆓 💰 🏠 — Open-source AI code review platform that reviews pull requests with repository context, custom rules, BYOK, and self-hosting support.
+- [MergeProof](https://mergeproof.kasumi-lab.duckdns.org) 🆓 — Deterministic evidence receipts for AI-written pull requests: diff churn, test ratio, risky paths, and a 0–10 score with shareable cards and badges.
 - [SuperDiffs](https://www.superdiffs.com/) 💰 🆓 — GitHub App that reviews pull requests and comments only when it can name how the code fails, after a second AI pass checks each finding against the code.
 
 ## Testing & QA

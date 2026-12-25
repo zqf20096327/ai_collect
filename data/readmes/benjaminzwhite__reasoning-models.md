@@ -143,6 +143,7 @@ Reading list and comments/short reviews around reasoning models, training techni
 - [Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents](https://arxiv.org/abs/2611.15118) - cool cybersecurity; Microsoft Research, "We show that a method we call Lazarus can turn a capable model into such a sleeper agent by editing fewer than ten neurons, without model training."
 - [Freehand: The Bitter Lesson Comes to Agent Harnesses](https://arxiv.org/abs/2612.02442)
 - [Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research](https://arxiv.org/abs/2612.03329)
+- [Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work](https://arxiv.org/abs/2612.39025) - fun and interesting tasks
 
 #### Topic - General or unsorted
 
@@ -646,5 +647,4 @@ Reading list and comments/short reviews around reasoning models, training techni
 - [Automating ML for Science: Can Frontier Agents Climb Scientific Hills in the Wild?](https://arxiv.org/abs/2610.28763) - NeurIPS 2026 evaluation and datasets track; Anthropic
 - [Harness Scaling for Generalizable Agentic Reinforcement Learning](https://arxiv.org/abs/2610.29458)
 - [Recursive Self-Improvement through Multi-Agent Self-Supervision](https://arxiv.org/abs/2610.12176)
-- [EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?](https://arxiv.org/abs/2610.04184) - project page blog is nice also [https://mercury7353.github.io/self-evaluation-bench/blog/when-ai-agents-design-the-test.html](https://mercury7353.github.io/self-evaluation-bench/blog/when-ai-agents-design-the-test.html)
-- [RSIHub: A Composable Framework for Agent-Evolution Methods](https://arxiv.org/abs/2610.3225
+- [EvalResearchBench: Can AI Agents Build Their Own Feedback for Recursive Self-Improvement?](https://arxiv.org/abs/2610.04184) - project page blog is nice also [https://mercury7353.github.io/self-evaluation-bench/blog/when-ai-agents-design-the-test.html](https://mercury7353.github.io/self-e

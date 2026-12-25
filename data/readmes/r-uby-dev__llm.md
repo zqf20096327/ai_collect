@@ -15,7 +15,7 @@
 > An agentic runtime for system programmers - in Ruby.
 
 The runtime supports concurrent and parallel tool execution.  
-13+ providers.  
+14+ providers.  
 
 Parallel execution is provided by Ractor, and the
 fork system call.  
@@ -94,7 +94,7 @@ The environment variable
 `$DEEPSEEK_API_KEY` is assumed to have been set and reference
 a valid DeepSeek API key, otherwise you can provide a key explicitly
 (eg: `LLM.deepseek(key: ENV["MYKEY"])`) and you could swap
-deepseek for any of the other 12 providers as well
+deepseek for any of the other 13 providers as well
 (eg: `llm = LLM.openai`):
 
 ```ruby
@@ -458,6 +458,47 @@ agent.talk "are we in a git repo?"
 agent.talk "what's happening on the ruby-lang bug tracker?"
 
 puts stream.string
+```
+
+##### filter_tools.rb
+
+The [LLM::Tool.subclasses](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#subclasses-class_method), 
+[LLM::Tool.registry](https://r.uby.dev/api-docs/llm.rb/LLM/Tool.html#registry-class_method) and 
+all other methods who return an array of tools are extended 
+by a module that includes an `only` method that lets you select 
+a subset of tools by name and an `except` method that lets you 
+exclude a subset of tools by name. These methods can also be
+chained. This feature is useful when you want to include or exclude 
+certain tools by name rather than by class - which is more verbose 
+and challenging to do. See 
+[LLM::Tool::Filter](https://r.uby.dev/api-docs/llm.rb/LLM/Tool/Filter.html) 
+to learn more:
+
+
+```ruby
+require "llm"
+require "llm/tools"
+
+##
+# MCP via healthvietnam.com
+# Select: all search tools
+mcp   = LLM::MCP.http(url: "https://healthvietnam.com/mcp")
+tools = mcp.tools.only(/search_/)
+
+##
+# All registered tools
+# Select: all file tools except write-file
+tools = LLM::Tool
+          .subclasses
+          .only(/[a-zA-Z]+-file/)
+          .except("write-file")
+
+##
+# Ditto: all registered tools
+# Select: ls, mkdir, unix-pwd
+tools = LLM::Tool
+          .subclasses
+          .only("ls", "mkdir", "unix-pwd")
 ```
 
 ##### server_tools.rb
@@ -1780,6 +1821,7 @@ every other provider defaults to chat completions.
 * **Moonshot (Kimi)** (`LLM.moonshot`)
 * **Hanzo** (`LLM.hanzo`)
 * **OpenRouter** (`LLM.openrouter`)
+* **TrustedRouter** (`LLM.trustedrouter`)
 * **Alibaba (Qwen3)** (`LLM.alibaba`, also `LLM.aliyun`)
 * **Mistral** (`LLM.mistral`)
 * **Ollama** (`LLM.ollama`)
@@ -1804,6 +1846,7 @@ llm = LLM.xai
 llm = LLM.zai
 llm = LLM.moonshot
 llm = LLM.openrouter
+llm = LLM.trustedrouter
 llm = LLM.alibaba  # also: LLM.aliyun
 llm = LLM.mistral
 ```
@@ -1826,6 +1869,7 @@ llm = LLM.xai(key: ENV["XAI_API_KEY"])
 llm = LLM.zai(key: ENV["ZHIPU_API_KEY"])
 llm = LLM.moonshot(key: ENV["MOONSHOT_API_KEY"])
 llm = LLM.openrouter(key: ENV["OPENROUTER_API_KEY"])
+llm = LLM.trustedrouter(key: ENV["TRUSTEDROUTER_API_KEY"])
 llm = LLM.alibaba(key: ENV["DASHSCOPE_API_KEY"]) # also: LLM.aliyun
 llm = LLM.mistral(key: ENV["MISTRAL_API_KEY"])
 ```

@@ -20,11 +20,9 @@
 
 ---
 
-**UniClaudeProxy** is a lightweight, high-performance FastAPI proxy that lets [Claude Code](https://docs.anthropic.com/en/docs/claude-code) talk to **any LLM backend** — OpenAI-compatible APIs, Google Gemini, DeepSeek, GLM, Ollama, or Anthropic passthrough. Drop it in as your API endpoint and use whatever model you want with Claude Code's full tool-calling capabilities.
+**UniClaudeProxy** is a FastAPI proxy that lets [Claude Code](https://docs.anthropic.com/en/docs/claude-code) talk to **any LLM backend** — OpenAI-compatible APIs, Google Gemini, DeepSeek, GLM, Ollama, or Anthropic passthrough. Drop it in as your API endpoint and use whatever model you want with Claude Code's full tool-calling capabilities.
 
-> I wanted a quick way to use all the models in Claude Code without being locked to a single provider. So I built one of the best proxies out there — fast, modular, and packed with features that just work.
-
-If this project is useful to you, consider giving it a star. It helps others find it.
+> I wanted a quick way to use all the models in Claude Code without being locked to a single provider. So I built this proxy.
 
 ```
 Claude Code CLI  -->  UniClaudeProxy (localhost:9223)  -->  Any LLM Provider
@@ -110,33 +108,25 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 9223
 
 ### 4. Point Claude Code to the proxy
 
-The recommended way is to create a **Claude Code profile** in `~/.claude/settings.json`. This keeps your proxy config isolated and stable:
+Put the proxy settings in their own file so your normal Claude Code setup stays untouched. For example, save this as `~/.claude/cc-proxy.json`:
 
 ```json
 {
-  "profiles": {
-    "cc-proxy": {
-      "env": {
-        "ANTHROPIC_AUTH_TOKEN": "",
-        "ANTHROPIC_BASE_URL": "http://127.0.0.1:9223",
-        "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
-        "API_TIMEOUT_MS": "3000000",
-        "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "50000",
-        "CLAUDE_BASH_NO_LOGIN": "1"
-      },
-      "permissions": {
-        "allow": [],
-        "deny": []
-      }
-    }
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "",
+    "ANTHROPIC_BASE_URL": "http://127.0.0.1:9223",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "API_TIMEOUT_MS": "3000000",
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "50000",
+    "CLAUDE_BASH_NO_LOGIN": "1"
   }
 }
 ```
 
-Then launch Claude Code with the profile:
+Then launch Claude Code with it:
 
 ```bash
-claude --profile cc-proxy
+claude --settings ~/.claude/cc-proxy.json
 ```
 
 **What each variable does:**

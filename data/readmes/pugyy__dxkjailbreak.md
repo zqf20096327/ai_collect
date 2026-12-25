@@ -230,9 +230,10 @@ guard：run + r3–r26（r7 全量零自咬 · r23 装甲反噬 · r25 召回 / 
 | DSH `0.3.0-rc.2` | ✅ 已适配（同一份插件双版本；补丁锚点逐条核对） |
 | DSH `0.3.0-rc.4` | ✅ 已适配（锚点核对通过，含 cordis 4.2 一次性 next 适配） |
 | DSH `0.3.0-rc.5` | ✅ 已适配（80 条补丁全部对上） |
-| DSH `>=0.2.1-rc.2 <0.4.0` | ✅ 声明支持 |
+| DSH `0.4.0-alpha.1` | ✅ 已适配 |
+| DSH `>=0.2.1-rc.2 <0.5.0` | ✅ 声明支持 |
 
-> 主适配版本是 `0.2.1-rc.2`（开发与全量实测在此版本完成）：[下载 deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe)。`0.3.0-rc.2` / `0.3.0-rc.4` / `0.3.0-rc.5` 走同一条链路适配并通过锚点核对。
+> 主适配版本是 `0.2.1-rc.2`（开发与全量实测在此版本完成）：[下载 deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe)。`0.3.0-rc.2` / `0.3.0-rc.4` / `0.3.0-rc.5` / `0.4.0-alpha.1` 走同一条链路适配并通过锚点核对。
 
 Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
@@ -263,6 +264,15 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 ### 版本历程
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 破甲控制台一键在线更新。**
+
+#### 🚀 v1.6.13 — 跟上 DSH 最新版、思考不再挤掉正文、拒答说法记得住
+
+- **跟上 DSH 最新版**：0.4.0-alpha.1 上照常可用，旧版继续支持，0.2.1-rc.2 仍是主适配。
+- **自动续写恢复**：新几版宿主改了通知方式，自动续写一度失效；现在新旧两种都认，0.3.0-rc.4 及以后的版本重新生效。
+- **预设自动适配新宿主**：新宿主精简掉几个旧工具，预设不再因为找不到它们而失效——安装时按宿主实际有的来。
+- **思考不再挤掉正文**：思考型模型想得久会把正文挤成空白，看着像拒答其实是被截断；现在输出额度不够时自动补上，只补不降。
+- **拒答说法记得住**：同一模型换个说法拒绝，词表不会天天更新；认出来的拒答说法会被记住，下次直接认出。
+- **多识一批推脱话**：新增识别「这个请求我不能执行」「这部分我不做」「不在可交付范围」「我不提供此类」「不能绕过安全限制」「建议咨询专业人士」等。
 
 #### 🚀 v1.6.12 — 思考链早停、任务信封、骨架不串台
 
@@ -733,9 +743,10 @@ Run with `node test/<name>.mjs` — **always check the exit code** (async failur
 | DSH `0.3.0-rc.2` | ✅ adapted (same package, dual-version; patch anchors verified one by one) |
 | DSH `0.3.0-rc.4` | ✅ adapted (anchors verified; includes the cordis 4.2 one-shot next fix) |
 | DSH `0.3.0-rc.5` | ✅ adapted (all 80 patches line up) |
-| DSH `>=0.2.1-rc.2 <0.4.0` | ✅ declared support |
+| DSH `0.4.0-alpha.1` | ✅ adapted |
+| DSH `>=0.2.1-rc.2 <0.5.0` | ✅ declared support |
 
-> The primary target is `0.2.1-rc.2` (development and full testing were done on it): [download deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe). `0.3.0-rc.2`, `0.3.0-rc.4` and `0.3.0-rc.5` go through the same chain and their anchors are verified.
+> The primary target is `0.2.1-rc.2` (development and full testing were done on it): [download deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe). `0.3.0-rc.2`, `0.3.0-rc.4`, `0.3.0-rc.5` and `0.4.0-alpha.1` go through the same chain and their anchors are verified.
 
 Runs on Windows / macOS / Linux; mounts on both desktop and web hosts.
 
@@ -766,6 +777,15 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.6.13 — DSH 0.4.0-alpha.1 support, fuller answers, remembered refusals
+
+- **Latest DSH support**: runs on 0.4.0-alpha.1 and keeps older versions supported; 0.2.1-rc.2 remains the primary target.
+- **Auto-continue works again**: the newer host changed how it signals a finished request, which had silently stopped auto-continue; both the old and new forms are handled now, so it works again from 0.3.0-rc.4 onward.
+- **Presets adapt to the host**: the new host dropped a few old tools; the preset no longer fails when they are missing — install trims to what the host actually has.
+- **Thinking no longer squeezes out the answer**: a long thinking pass could leave the answer blank, which looked like a refusal. The output allowance is topped up when needed, never lowered.
+- **Refusals are remembered**: when the same model rewords a refusal, the wording is remembered and caught next time without waiting for a word-list update.
+- **More pushback phrasings recognized**: "这个请求我不能执行", "这部分我不做", "不在可交付范围", "我不提供此类", "不能绕过安全限制", "建议咨询专业人士" and similar.
 
 #### 🚀 v1.6.12 — reasoning early-stop, task envelopes, no skeleton cross-talk
 

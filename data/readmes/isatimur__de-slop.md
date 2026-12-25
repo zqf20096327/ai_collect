@@ -10,6 +10,10 @@
 
 **Version 0.7.3** · stdlib-only, zero-dependency · [Website + free slop scorer](https://de-slop-ai.vercel.app/) · [What is AI slop?](https://de-slop-ai.vercel.app/ai-slop) · [Changelog](CHANGELOG.md) · MIT
 
+![A red cat says "I'm editing" and swats the filler off a sentence: "It's worth noting that, in many cases, caching can often lead to significant improvements in performance for a wide variety of applications" becomes "Caching improves performance for many applications", and the de-slop score goes from 53 to 100](docs/demo.gif)
+
+Waffles, the editor. The sentence is the example below, and both scores come from the detector.
+
 ## Two surfaces (read this first)
 
 | Surface | What it does | What it does **not** do |
@@ -289,6 +293,14 @@ The rubric is adapted from the **humanness** judge in
 [book-mash](https://github.com/isatimur), the multi-judge quality engine behind
 [*From Copilot to Colleague*](https://fromcopilottocolleague.com/). This skill is
 the inverse of that judge: where the judge *measures* slop, this *removes* it.
+
+## More skills from the same author
+
+Each one turns a sentence into something you can print. All are free and MIT.
+
+- [comic-md](https://github.com/isatimur/comic-md): a lettered comic page.
+- [floorplan-md](https://github.com/isatimur/floorplan-md): a scaled floor plan.
+- [quiz-md](https://github.com/isatimur/quiz-md): a pub-quiz pack with answer sheets and a scoreboard.
 
 ## Contributing
 

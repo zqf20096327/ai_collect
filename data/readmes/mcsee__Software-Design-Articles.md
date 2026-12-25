@@ -1088,3 +1088,9 @@ In this repository, you will find many articles related to Software Design
 
 * [AI Coding Tip 043 - Stop Speeding Up the Wrong Step](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20043%20-%20Stop%20Speeding%20Up%20the%20Wrong%20Step/readme.md)
 
+* [AI Coding Tip 044 - Make Your Spec Executable](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20044%20-%20Make%20Your%20Spec%20Executable/readme.md)
+
+* [AI Coding Tip 045 - Don't Let the AI Repeat Our Billion Dollar Mistake](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20045%20-%20Don%27t%20Let%20the%20AI%20Repeat%20Our%20Billion%20Dollar%20Mistake/readme.md)
+
+* [AI Coding Tip 046 - Translate the AI's Alien Language](/Articles/AI%20Coding%20Tips/AI%20Coding%20Tip%20046%20-%20Translate%20the%20AI%27s%20Alien%20Language/readme.md)
+

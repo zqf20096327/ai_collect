@@ -178,7 +178,7 @@ These tools call both APIs internally and return unified results with auto-gener
 | Tool | What It Does |
 |------|-------------|
 | `analyze_campaign_conversions` | Maps Ads clicks → GA4 sessions → conversions per campaign. Detects GDPR consent gaps, computes real CPA, compares paid vs organic channels. |
-| `landing_page_analysis` | Joins ad final URLs with GA4 page data. Shows conversion rate, bounce rate, and engagement per landing page. Flags pages with paid traffic but zero conversions. |
+| `landing_page_analysis` | Joins ad final URLs with GA4 landing page data. Shows conversion rate, bounce rate, and engagement per landing page; a conversion counts for the page the visit started on. Flags pages with paid traffic but zero conversions. |
 | `attribution_check` | Compares Ads-reported conversions vs GA4 events. Diagnoses whether discrepancies are from GDPR consent, attribution windows, or broken tracking. |
 
 ### Tracking Tools
@@ -332,11 +332,32 @@ LinkedIn Ads through the Marketing API, read-only for now. Every tool takes `ad_
 | `get_linkedin_performance` | Spend, reach, frequency, clicks, CTR, CPC, CPM, website conversions, CPA, lead form leads and cost per lead per account/campaign group/campaign/creative, by day, device, placement or carousel card, compact mode with insights |
 | `get_linkedin_targeting` | Who each campaign targets, as a sentence with names: locations, job functions, seniorities, titles, skills, industries, company sizes, companies, matched audiences and exclusions |
 | `get_linkedin_conversion_setup` | Conversion tracking audit: Insight Tag and where it was last seen, every conversion with its rule, windows, last event and campaigns, and spending campaigns without one |
+| `get_linkedin_audiences` | The account's own audiences (uploaded lists, retargeting, predictive) with member count, status and the campaigns using them |
 | `search_linkedin_targeting` | Find targeting values by name (places, titles, skills, companies, industries, functions, seniorities, company sizes) |
 | `estimate_linkedin_audience` | Audience size, LinkedIn's suggested bids and budget limits, and impressions and clicks per day for a budget, for new targeting or a what-if on a campaign |
 | `get_linkedin_demographics` | Who saw the ads: impressions, share, clicks and spend by job function, seniority, industry, company size, company, job title, country, region or county, with readable names and how much of the totals LinkedIn attributes |
 
 > **Setup for LinkedIn Ads tools**: create an app at [linkedin.com/developers](https://www.linkedin.com/developers/apps), verify it with your company page and request the **Advertising API** product. In the app's Auth tab, add `http://localhost:8765/callback` as an authorized redirect URL. Put the client id and client secret under `linkedin_ads` in `~/.adloop/config.yaml`, then run `adloop linkedin-login` and sign in as the member who has a role on the ad accounts. The tokens are stored at `~/.adloop/linkedin_token.json`; a sign-in lasts up to a year.
+
+### Meta Ads Tools
+
+Meta Ads (Facebook and Instagram) through the Marketing API, read-only and self-hosted only for now. Every tool takes `ad_account_id` to pick an account other than the configured default. Meta's developer policies ask that its data is not mixed with campaigns on other platforms, so AdLoop reports Meta on its own.
+
+| Tool | What It Does |
+|------|-------------|
+| `list_meta_ad_accounts` | Ad accounts the token reaches, with currency, time zone, status and why Meta disabled one |
+| `get_meta_campaigns` | Objective, delivery status, budget and where it is set, bid strategy, dates, special ad categories and delivery issues |
+| `get_meta_ad_sets` | Optimization goal, conversion event, budget, bid, attribution setting, learning stage and the targeting as a sentence, raw targeting on request |
+| `get_meta_ads` | Ads with delivery status, review feedback and issues, texts and links on request |
+| `get_meta_performance` | Spend, reach, frequency, link clicks, CPM, results and cost per result, purchases, ROAS, leads and cost per lead per account/campaign/ad set/ad, by day, age, gender, country, region, placement or device, compact mode with insights |
+| `get_meta_change_history` | Who changed what and when: budgets, bids, targeting, statuses and ads with old and new value, person and tool, for the account, a campaign or an ad set |
+| `get_meta_conversion_setup` | Conversion tracking audit: pixels and the last event Meta received, custom conversions with their rule, the events ad sets optimize for, and website events credited to the ads |
+| `get_meta_audiences` | Custom, lookalike and saved audiences with size, whether ads can use them, and the ad sets that include or exclude them |
+| `search_meta_targeting` | Find targeting values by name (interests, behaviors, job titles, employers, industries, places, languages) or related to known ones |
+| `estimate_meta_audience` | How many people a targeting reaches, for a new one or an existing ad set, and what a daily budget buys at the account's own prices |
+| `get_meta_recommendations` | Meta's own recommendations and opportunity score, with what each applies to |
+
+> **Setup for Meta Ads tools**: run `adloop meta-login` and paste an access token with the `ads_read` permission into the hidden prompt. Best is a **system user token**, which does not expire: in [Meta's business settings](https://business.facebook.com/settings/system-users), create a system user, assign your ad accounts to it (view performance is enough) and generate a token with your Meta app. A user token from the [Graph API Explorer](https://developers.facebook.com/tools/explorer) works too; with `app_id` and `app_secret` under `meta_ads` in `~/.adloop/config.yaml` it is exchanged for one of about 60 days, otherwise it lasts an hour or two. The token is stored at `~/.adloop/meta_token.json`, readable only by you. Then set `meta_ads.ad_account_id`. Reading your own ad accounts needs no App Review; an app without full access to the Marketing API has a low rate limit.
 
 ### Image Uploads
 
@@ -680,6 +701,8 @@ Most MCP clients (claude.ai, ChatGPT, Cursor, …) load **every tool schema into
 | `merchant` | Merchant Center feed health |
 | `reddit` | Reddit Ads reads, writes, and planning |
 | `microsoft_ads` | Microsoft Advertising reads and campaign management |
+| `linkedin_ads` | LinkedIn Ads reads, analytics and campaign management |
+| `meta_ads` | Meta Ads (Facebook and Instagram) reads and insights |
 
 Google Ads can be narrowed further. Use one of these instead of `ads`:
 
@@ -691,7 +714,7 @@ Google Ads can be narrowed further. Use one of these instead of `ads`:
 
 `health_check` and `confirm_and_apply` are always included, whatever you select. Unset = the full catalog; unknown names fail at startup with the valid list. The effect is real: `ads:read,ga4` costs about 40% of `ads,ga4` for audits and diagnosis, and an `ads:plan`-only client for keyword research pays about 5% of the full catalog. Toolsets are per *client*, not per install: one AdLoop config can serve a trimmed Cursor and a full-catalog Claude Code side by side.
 
-Without `ADLOOP_TOOLSETS`, a platform you haven't set up stays out of the list: with no Reddit app in the config, the Reddit Ads tools are hidden (the same goes for Microsoft Advertising), and `health_check` lists them under `hidden_toolsets` with the setup step. Set the platform up and restart the server to get its tools, or name it in `ADLOOP_TOOLSETS` to show them anyway. Google's toolsets are always listed, because Google can sign in through Application Default Credentials with nothing in the config.
+Without `ADLOOP_TOOLSETS`, a platform you haven't set up stays out of the list: with no Reddit app in the config, the Reddit Ads tools are hidden (the same goes for Microsoft Advertising, LinkedIn Ads and Meta Ads), and `health_check` lists them under `hidden_toolsets` with the setup step. Set the platform up and restart the server to get its tools, or name it in `ADLOOP_TOOLSETS` to show them anyway. Google's toolsets are always listed, because Google can sign in through Application Default Credentials with nothing in the config.
 
 On [AdLoop Cloud](https://getadloop.com), the same feature is per API key: pick toolsets when creating a key in the dashboard, and that key's tools/list is trimmed server-side for whichever AI client uses it.
 
@@ -732,6 +755,10 @@ src/adloop/
 │   ├── manage/        # Drafts, dry-run checks and applies per area (campaigns, targeting, ad groups, negatives,
 │   │                  #   ads, extensions, removal), one operation → handler table
 │   └── write.py       # Budget and status drafts; routes every microsoft_ plan to its preflight and apply
+├── meta_ads/
+│   ├── auth.py        # Pasted access token (adloop meta-login), expiry warning, request proof
+│   ├── client.py      # Graph API reads: paging, error codes, rate limits, prepared reports
+│   └── read.py        # Accounts, campaigns, ad sets, ads, insights
 ├── oauth_redirect.py  # Localhost listener for sign-in redirects (free port, waits for its state)
 └── safety/
     ├── guards.py      # Budget caps, bid limits, blocked operations, Broad Match safety

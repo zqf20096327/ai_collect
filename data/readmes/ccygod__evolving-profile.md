@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![Version](https://img.shields.io/badge/version-7.1.0-0ea5e9?style=flat-square)](VERSION)
+[![Version](https://img.shields.io/badge/version-7.1.2-0ea5e9?style=flat-square)](VERSION)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 [![PersonaMem-32K](https://img.shields.io/badge/PersonaMem--32K-94.6%25-10b981?style=flat-square)](benchmarks/README.md)
 [![LongMemEval-S](https://img.shields.io/badge/LongMemEval--S-91.7%25-06b6d4?style=flat-square)](benchmarks/README.md)
@@ -172,7 +172,7 @@ flowchart LR
     end
 
     subgraph Storage["EP Storage Engine (PostgreSQL 18 + pgvector 0.8 halfvec)"]
-        API["Memory API (:8888)<br/>Retain · Recall · Reflect"]
+        API["Memory API (:12088)<br/>Retain · Recall · Reflect"]
         DB["PostgreSQL + halfvec HNSW<br/>User Facts · Entity State · Agent Experience · Warm Archive"]
     end
 
@@ -196,56 +196,41 @@ flowchart LR
 
 ## Quick Start
 
-### Requirements
-- **Python 3.11+**, [`uv`](https://docs.astral.sh/uv/), **Node.js 20.9+**, `npm`, and `git`
-- **PostgreSQL + pgvector** (pgvector 0.8+ recommended for `halfvec` & iterative HNSW scan)
-- Your own Chat + Embedding API provider credentials (no hosted lock-in)
+One command installs everything: Python, the database, a local embedding model, the background services and the web console. It connects the Claude Code and Codex it finds, then checks itself.
+**Nothing to prepare**, no administrator rights. The first run takes about 5 to 15 minutes; if it is interrupted, run it again and it carries on.
 
-### 1. Clone & Install (macOS / Linux / Windows PowerShell)
+**macOS / Linux**
 
 ```bash
-git clone https://github.com/ccygod/evolving-profile.git
-cd evolving-profile
-uv run --python 3.11 scripts/install.py --mode local
+git clone https://github.com/ccygod/evolving-profile.git && cd evolving-profile && ./scripts/install.sh
 ```
 
-On **Windows PowerShell** (no WSL required):
+**Windows PowerShell** (no WSL)
+
 ```powershell
-.\scripts\install.ps1
+git clone https://github.com/ccygod/evolving-profile.git; cd evolving-profile; powershell -ExecutionPolicy Bypass -File .\scripts\install.ps1
 ```
 
-> Pass `--no-autostart` / `-NoAutostart` for build-only installation. Use `--dry-run` to preview without writing files.
+You can enter a chat model during the installation or later in the console. Without one, conversations are still recorded and can be found; they are just not distilled into conclusions. (The installer's messages are in Chinese for now.)
 
-### 2. Configure `.env`
-Fill your database and model provider settings in the generated `.env` (see [api/README.md](api/README.md)). Use the same Bank ID across API, Controller, and host config.
+Afterwards:
 
-### 3. Start API & Web Console
+- The console is at **`http://127.0.0.1:9999/en`** (another port if that one is taken; the installer names it at the end).
+- With Codex, type `/hooks` and trust the 5 entries of EP. Codex lets only you do that.
+- If anything is wrong, run `~/.evolving-profile/bin/ep doctor`: it names the part and the reason.
 
-```bash
-# Terminal 1 — Memory API
-uv run --project api --env-file .env evolving-profile-api --host 127.0.0.1 --port 8888 --workers 1
-
-# Terminal 2 — Web Console
-node --env-file=.env console/bin/cli.js --hostname 127.0.0.1 --port 9999 --api-url http://127.0.0.1:8888
-```
-
-Open **`http://127.0.0.1:9999`** to create your Bank and explore the Console. For full Controller, Hook, Daemon, and Host MCP setup, follow **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** and **[docs/HOST-SETUP.md](docs/HOST-SETUP.md)**.
+Options, updates, backups, removal and troubleshooting: **[Installation and upkeep](docs/DEPLOYMENT.md)**.
 
 <a id="ep-agent-setup"></a>
 
-<details>
-<summary><strong>Let your AI agent set it up for you (copy-paste prompts for Claude, Codex, Hermes…)</strong></summary>
+### Let an AI agent install it
 
-| Host | One-sentence request |
-| :--- | :--- |
-| **Codex desktop / CLI** | Use this EP checkout, read `docs/DEPLOYMENT.md` and `docs/AGENT-USAGE.md`, start backend/UI, register EP once, and verify actual reads + permitted capture. |
-| **Claude Code CLI** | Follow `docs/DEPLOYMENT.md` and `docs/host-integrations/CLAUDE-DESKTOP-CLI.md`, start local backend/UI, register stdio MCP with `claude mcp add`, and verify a real read. |
-| **Claude Desktop** | Connect this Chat to my running local EP using `docs/HOST-SETUP.md` and verify live read tools. |
-| **Antigravity / Hermes / Other MCP** | Read `docs/AGENT-SETUP.md` and `docs/AGENT-USAGE.md`, register the governed stdio MCP server, and run a real `user_recall` / `user_preference` verification. |
+Send this to Claude Code or Codex as it is. How to install, how to check and what to do about each message is in the [guide for agents](docs/AGENT-SETUP.md), which it reads by itself:
 
-Full per-host checklists: **[docs/AGENT-SETUP.md](docs/AGENT-SETUP.md)** · Day-to-day agent rules: **[docs/AGENT-USAGE.md](docs/AGENT-USAGE.md)**.
-
-</details>
+```text
+Install Evolving Profile on this computer: https://github.com/ccygod/evolving-profile
+After cloning, read docs/AGENT-SETUP.md completely and follow it to install and check. If something does not pass, use its table; at the end report to me in its format.
+```
 
 ---
 

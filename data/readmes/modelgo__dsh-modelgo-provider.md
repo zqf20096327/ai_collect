@@ -23,7 +23,7 @@
 命令行：
 
 ```sh
-dsh plugin --profile web add @model-go/dsh-modelgo-provider@0.13.0
+dsh plugin --profile web add @model-go/dsh-modelgo-provider@0.14.0
 ```
 
 其他 profile 把 `web` 换成 `tui` 或 `headless`。
@@ -44,14 +44,14 @@ dsh plugin --profile web add @model-go/dsh-modelgo-provider@0.13.0
 <td width="50%" align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/modelgo/dsh-modelgo-provider/HEAD/docs/images/screenshot-key-zh-dark.png">
-  <img alt="左侧栏 ModelGo 页面的「开始使用」页签：密钥未设置；横幅第一条是最高省 70%（相对厂商官方价），其后是一个 Key 用 100+ 模型、兼容 OpenAI · Anthropic · Gemini 等协议、SLA 99.5%；页签依次是开始使用、用量统计、模型管理、图像生成；下面是「连接 ModelGo」的三步说明、API 密钥输入框和「验证并保存」按钮" src="docs/images/screenshot-key-zh-light.png" width="100%">
+  <img alt="左侧栏 ModelGo 页面的「开始使用」页签：密钥未设置；横幅第一条是最高省 70%（相对厂商官方价），其后是一个 Key 用 100+ 模型、兼容 OpenAI · Anthropic · Gemini 等协议、SLA 99.5%；页签依次是开始使用、用量统计、洞察、模型管理、图像生成；下面是「连接 ModelGo」的三步说明、API 密钥输入框和「验证并保存」按钮" src="docs/images/screenshot-key-zh-light.png" width="100%">
 </picture>
 <br><sub>② 在这里粘贴 Key，点「验证并保存」（图为粘贴 Key 之前的界面）</sub>
 </td>
 <td width="50%" align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/modelgo/dsh-modelgo-provider/HEAD/docs/images/screenshot-picker-zh-dark.png">
-  <img alt="DSH 的模型选择器已打开，ModelGo 分组下列出可用的模型" src="docs/images/screenshot-picker-zh-light.png" width="100%">
+  <img alt="DSH 的模型选择器已打开，ModelGo 分组下列出可用的模型，每个模型前面是厂商 logo" src="docs/images/screenshot-picker-zh-light.png" width="100%">
 </picture>
 <br><sub>③ 在模型选择器里选 ModelGo 的模型（列表以你的 Key 为准）</sub>
 </td>
@@ -67,7 +67,7 @@ export MODELGO_API_KEY=mgk_...
 ```
 
 > [!NOTE]
-> 从旧版本升级到 0.13.0 后，看一眼模型菜单的**推理等级**：
+> 从 0.13.0 之前的版本升级后，看一眼模型菜单的**推理等级**：
 > - 显示 Default 而你不想让模型思考：选一次 Off。
 > - 仍显示 Off 而你想让模型思考：改选 Default。
 
@@ -78,6 +78,7 @@ export MODELGO_API_KEY=mgk_...
 | 🤖 **在 DSH 里用 ModelGo 的模型** | 模型选择器里多一组 ModelGo，列出你的 Key 能用的对话模型。 |
 | 🔌 **知道 Key 连没连上** | **ModelGo** 页面的顶部一直显示正在用的 Key 和连接状态。 |
 | 💰 **余额与额度** | 查看账户余额、密钥可用额度及预算明细。 |
+| 🔎 **看清 Token 和时间花在哪** | **洞察**页统计本机所有 DSH 会话，不限服务商，并估算换成 ModelGo 大约能省多少。只在本机读取，不上传。 |
 | 📋 **让选择器只显示常用模型** | 在**模型管理**页签里打开、关闭、搜索或改名，改动立即生效。 |
 | 🎯 **不知道该选哪个模型** | **场景推荐**给写代码、日常问答、长文档等场景各推荐最多三个模型。 |
 | 🧮 **知道大概花了多少钱** | 每轮回答下方显示估算费用，**用量统计**页签按天、模型和项目汇总。 |
@@ -91,12 +92,12 @@ export MODELGO_API_KEY=mgk_...
 <td width="50%" align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/modelgo/dsh-modelgo-provider/HEAD/docs/images/screenshot-models-zh-dark.png">
-  <img alt="ModelGo 页面的模型管理页签：顶部是连接状态、打码的密钥、更换密钥和控制台；一行写明价格来源、币种、有价格的模型数和读取时间；「场景推荐」列出编程开发的三个模型，各有评分、单任务成本、价格、「在列表里看」和「开始会话」；下面是搜索框、筛选和「按折扣排序」；Claude 一组展开，每行是模型名、可看图、ModelGo 价、「开始会话」和开关，有折扣的另有划线的官方价和折扣标识" src="docs/images/screenshot-models-zh-light.png" width="100%">
+  <img alt="ModelGo 页面的模型管理页签：顶部是连接状态、打码的密钥、更换密钥和控制台；一行写明价格来源、币种、有价格的模型数和读取时间；「场景推荐」列出编程开发的三个模型，各有评分、单任务成本、价格和「开始会话」；下面是搜索框、筛选和「按折扣排序」；Claude 一组展开，每行是模型名、输入和输出能力的图标、ModelGo 价和开关，有折扣的另有折扣标识" src="docs/images/screenshot-models-zh-light.png" width="100%">
 </picture>
 <br><sub>按厂商分组，选择要显示的模型，也可以改名</sub>
 </td>
 <td width="50%" align="center">
-<img alt="ModelGo 页面的用量统计页签（近 7 天）：第一格、最大的数字是比官方价省，其后是估算费用、Token、调用次数、缓存命中和缓存省下；下面是用量趋势、近 13 周的 Token 活动方格和模型分布" src="docs/images/screenshot-usage-zh.png" width="100%">
+<img alt="ModelGo 页面的用量统计页签（近 7 天）：第一格、最大的数字是比官方价省，其后是估算费用、Token、调用次数、缓存命中和缓存省下；下面是近 13 周的 Token 活动方格，再下面是用量趋势和模型分布" src="docs/images/screenshot-usage-zh.png" width="100%">
 <br><sub>用量统计页签：花了多少、用在哪</sub>
 </td>
 </tr>

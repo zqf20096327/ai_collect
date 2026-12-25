@@ -176,7 +176,7 @@ Measured on Ubuntu 24.04 LTS x86_64 and headless Windows 11 x86_64 (`CREATE_NO_W
 | **Linux Warm `system_info` (p50)** | **0.22–0.57 ms** | 102.31 ms (**180x–463x faster**) |
 | **Windows 11 Warm `system_info` (p50)** | **0.422 ms** | 228.57 ms (**541x faster**) |
 | **Windows 11 4-Tool Parallel `batch`** | **29.16 ms** | 224.15 ms (**7.7x faster**) |
-| **Verification Gate** | **43/43 E2E · 15/15 hostile-DOM E2E · 46/46 ext unit · 369+ Rust tests · 47/47 guardrails · 0 CVEs** | — |
+| **Verification Gate** | **43/43 E2E · 15/15 hostile-DOM E2E · 61/61 ext unit · 431+ Rust tests · 59/59 guardrails · 0 CVEs** | — |
 
 ### Same-Host Competing MCP Servers
 
@@ -256,7 +256,7 @@ Start-ScheduledTask -TaskName "ComputerUseMiniMcp"
 
 ```bash
 cargo build --release --locked
-bash scripts/check_guardrails.sh   # 47/47 codified guardrails
+bash scripts/check_guardrails.sh   # 59/59 codified guardrails
 make verify && make verify-win
 make test-ext                      # tests/ext_unit_tests.mjs (extension JS unit tests)
 make test-hostile-dom              # tests/hostile_dom_e2e.mjs (headless Chrome hostile-DOM E2E)
@@ -283,6 +283,15 @@ make test-hostile-dom              # tests/hostile_dom_e2e.mjs (headless Chrome 
 - **Rotating Audit Log**: Bounded `sync_channel(4096)` writer to `audit.jsonl` with 10 MB rotation and dropped-event tracking.
 
 See **[SECURITY.md](SECURITY.md)**, **[ARCHITECTURE.md](ARCHITECTURE.md)**, **[docs/BRAND.md](docs/BRAND.md)**, and **[CONTRIBUTING.md](CONTRIBUTING.md)**.
+
+## Code Signing Policy
+
+Free code signing for Windows release binaries is provided by **[SignPath.io](https://signpath.io/)**, using a certificate by the **[SignPath Foundation](https://signpath.org/)**.
+
+- **Committers and reviewers:** [`joenayer`](https://github.com/joenayer)
+- **Approvers:** [`joenayer`](https://github.com/joenayer)
+- **Build provenance:** Signed Windows binaries are built exclusively from tagged releases in this public repository via automated GitHub Actions workflows (`.github/workflows/release-windows.yml`).
+- **Privacy:** `computer-use-mini` runs strictly locally on loopback (`127.0.0.1`) and does not collect telemetry, analytics, or transmit user data to any external server unless explicitly configured or invoked by the user.
 
 ## License
 

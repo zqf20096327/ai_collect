@@ -49,7 +49,7 @@ ComfyUI Process (single Python process + shared aiohttp app)
     │   └── Legacy aliases: /moltbot/* and /api/moltbot/*
     ├── Security/runtime modules (startup gate, RBAC, CSRF, HMAC, audit, SSRF controls)
     ├── Automation services (approvals, schedules, presets, webhook/assist flows)
-    ├── State + secrets storage (openclaw_state/*)
+    ├── State + secrets storage (see State Directory & Logs)
     ├── Embedded frontend extension (OpenClaw sidebar tabs) + remote admin page (/openclaw/admin)
     └── ComfyUI nodes exported by this pack (planner/refiner/image-to-prompt/batch variants)
 
@@ -88,6 +88,20 @@ Deployment profiles and hardening references:
 
 
 <details><summary><h2>Latest Updates - Click to expand</h2></summary>
+
+<details>
+
+<summary><strong>Parameter Lab history follows the state directory in v1.4.1</strong></summary>
+
+- Parameter Lab now saves experiments in the configured state directory. Before, it ignored
+  `OPENCLAW_STATE_DIR` and the documented default, and always wrote to `openclaw_state` in the
+  directory ComfyUI was started from, without a message. In a container that keeps only the
+  state directory, the history was lost with the container.
+- Old experiments are not moved or deleted. OpenClaw logs one warning that names the old and
+  the new folder; the [troubleshooting guide](docs/troubleshooting.md#parameter-lab-history-is-empty-after-an-update)
+  explains how to move the files.
+
+</details>
 
 <details>
 
@@ -595,7 +609,10 @@ without that hook use a compatible fallback.
 
 Parameter Lab now supports experiment history and run replay:
 
-- `History` lists saved experiments from local state.
+- `History` lists saved experiments from the `experiments` folder of the
+  [state directory](#state-directory--logs). Earlier versions always used `openclaw_state` in
+  ComfyUI's working directory; see
+  [Troubleshooting](docs/troubleshooting.md#parameter-lab-history-is-empty-after-an-update).
 - `Load` opens stored experiment details and run statuses.
 - A plan is bound to the workflow it was generated or loaded from; running, replaying or
   queueing it after switching workflows stops with a message instead of writing elsewhere.
@@ -776,6 +793,12 @@ By default, state is stored in a platform user-data directory:
 Override:
 
 - `OPENCLAW_STATE_DIR=/path/to/state`
+
+Stored content:
+
+- Parameter Lab experiments are in `experiments/` (from v1.4.1).
+- Presets are in `presets/` when `OPENCLAW_STATE_DIR` is set. Without it they are the one exception
+  to the default above: they are in `openclaw_state/presets` in ComfyUI's working directory.
 
 Logs:
 

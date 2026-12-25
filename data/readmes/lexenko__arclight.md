@@ -1,0 +1,71 @@
+<p align="center"><img src="docs/assets/logo.png" width="72" alt=""></p>
+<h1 align="center">Arclight</h1>
+<p align="center">Motion design and sound in one native Mac editor. Work by hand or with an AI agent.</p>
+<p align="center"><a href="https://github.com/xndrpr/arclight/releases/tag/v0.2.1">Download for Mac</a> · <a href="#try-the-edit">Try the edit</a> · <a href="docs/agents.md">Connect an agent</a></p>
+
+<a href="https://cdn.jsdelivr.net/gh/xndrpr/arclight@7ab07f6d625123657daa417f8c1cf1e7bdb4afad/docs/film/is-anybody-there.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/film/rooftops.jpg">
+    <img src="docs/film/preview.webp" width="100%" alt="Watch Is Anybody There? Birds cross the rooftops at dusk and a single window lights up.">
+  </picture>
+</a>
+
+<p align="center"><strong>Is Anybody There?</strong> · <a href="https://cdn.jsdelivr.net/gh/xndrpr/arclight@7ab07f6d625123657daa417f8c1cf1e7bdb4afad/docs/film/is-anybody-there.mp4">Watch with sound</a> (1:38) · <a href="https://raw.githubusercontent.com/xndrpr/arclight/main/docs/film/is-anybody-there.mp4">Download MP4</a> (16 MB)</p>
+
+> can you make a city feel lonely without showing anyone?
+
+A window flashes three times. Across the courtyard, another window answers.
+Halfway through the film we move the reply down the timeline. How long would you wait before giving up?
+
+<details>
+<summary>How we made the film</summary>
+
+We built the city with a custom Metal renderer and generated textures. We composited the shots, edited the sequence,
+mixed the soundtrack and exported the film in Arclight. The editor footage shows the app. We staged the chat
+to tell the story of the edit.
+
+</details>
+
+## Try the edit
+
+[Download Arclight 0.2.1](https://github.com/xndrpr/arclight/releases/tag/v0.2.1) for Apple Silicon and macOS 14 or later.
+The release is ad hoc signed and has no Apple notarization. [Verify and install it](docs/install.md)
+or [build from source](docs/install.md#build-and-install-it-yourself). Back up older projects before saving.
+
+[![The Reply in Arclight. The selected window lights up over the courtyard, with two groups of three clicks on the timeline.](docs/assets/reply-editor.jpg)](Examples/README.md#the-reply)
+
+1. Open a copy of [The Reply](Examples/README.md#the-reply), a 6.5-second study built from the film. Press **Space** and listen.
+2. Expand **Far facade** and drag the **Reply** layer about a second to the left. Its three clicks move with it.
+3. Play it again. Does it still feel like someone had to think before answering?
+
+The project works offline. You can also ask the [in-app assistant](docs/agents.md) or an [MCP agent](docs/agents.md#connect-an-ai-agent)
+to make the edit. You can change every keyframe and sound cue afterwards.
+
+## Make your first video
+
+Describe your film in a new chat. **Make it for me** lets Arclight take creative decisions through the first playable edit. Choose **Step by step** to review choices along the way. Ask for an export if you want a movie file. The agent can plan, animate, check the result and revise it while you keep the individual layers and sound cues. [See permissions and model requirements](docs/agents.md#let-the-agent-direct-a-first-cut).
+
+Making a series? Pause on a representative frame and choose **Chat → … → Visual style → Save as style…**.
+Select it under **Series style** in the next project's creation window. Each episode gets its own copy of the look.
+
+## Start with your own footage
+
+Choose **File → Score a Video…** and open a local MP4, MOV or M4V. Arclight copies the picture and puts the
+first audio track on a separate layer. Mute it to try a different sound design.
+
+Drag a recording onto the timeline. Nudge it one frame with **⌥←** or **⌥→**, or use **Follow** to keep it
+attached to a layer’s start. Switch to **Project** to hear how the sound carries across cuts.
+
+[Editing and playback](docs/editing-preview.md) · [Sound design](docs/sound-design.md) · [All editable examples](Examples/README.md)
+
+## Build a shot from scratch
+
+Animate type, draw vector shapes, light a 3D model or move a camera through a scene. Export a movie with
+mixed audio, a transparent ProRes overlay or a PNG sequence. Each project keeps its scenes in JSON, so you
+can also script a batch of renders or inspect a change in Git.
+
+[Command line and projects](docs/projects.md) · [Scene format](docs/scene-format.md) · [Architecture](docs/architecture.md)
+
+## Project
+
+[Roadmap](ROADMAP.md) · [Release notes](CHANGELOG.md) · [How we test a first cut](docs/0.2.0-plan.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [GPL v3](LICENSE) · [Support Arclight](https://ko-fi.com/ourodax)

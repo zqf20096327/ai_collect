@@ -7,7 +7,7 @@
   </p>
 </div>
 
-A self-hosted control plane for managing LLM inference infrastructure across multiple machines. Unswarm lets you register remote agents, orchestrate Docker containers running model servers (llama.cpp, vLLM, etc.), route OpenAI-compatible inference requests, benchmark models, and monitor your swarm — all from a single dashboard.
+A self-hosted control plane for managing LLM inference infrastructure across multiple machines. Unswarm lets you register remote agents, orchestrate Docker containers running model servers (llama.cpp, vLLM, etc.), route OpenAI- and Anthropic-compatible inference requests, benchmark models, and monitor your swarm — all from a single dashboard.
 
 demo video:
 [![Unswarm demo](https://img.youtube.com/vi/M7_eFduyePc/maxresdefault.jpg)](https://www.youtube.com/watch?v=M7_eFduyePc)
@@ -22,7 +22,7 @@ Running multiple LLM models on a single machine is expensive — most machines c
 2. Starts the container/runtime serving the requested model
 3. Proxies the inference request to the freshly started server
 
-From the caller's perspective, it looks like all 10 models are available — the `/v1/chat/completions` endpoint handles the switching transparently. This enables **multi-agentic workflows** where different agents or tools can request different models through a single API endpoint, and Unswarm handles the lifecycle.
+From the caller's perspective, it looks like all 10 models are available — the `/v1/chat/completions` and `/v1/messages` endpoints handle the switching transparently. This enables **multi-agentic workflows** where different agents or tools can request different models through a single API endpoint, and Unswarm handles the lifecycle.
 
 ### Model Grouping
 
@@ -39,7 +39,7 @@ Agentic workloads are chatty: an agent harness doing tool calls sends a new requ
 
 **Conversation affinity** fixes this by recognizing that consecutive requests belong to the same conversation and keeping their runtime reserved across the gaps:
 
-- Requests are fingerprinted into a **conversation key**: explicitly via the `user` request field or an `X-Session-Id` header (`sid:` prefix), otherwise by hashing the first messages of the request body.
+- Requests are fingerprinted into a **conversation key**: explicitly via an `X-Session-Id` header or the `user` request field (`metadata.user_id` in the Anthropic format; Claude Code's session header works too), all with a `sid:` prefix, otherwise by hashing the first messages of the request body.
 - After a request completes, its conversation stays **hot** for a configurable dwell window (default 45s). While hot, the runtime hosting it is treated as in-flight: incompatible models queue up instead of evicting it mid-conversation.
 - The queue view shows held requests with a live countdown ("held by conversation · 32s") and a **skip button** to release the hold immediately if you want the runtime freed now.
 - Off by default. Enable it in **Settings → Scheduler → Conversation affinity**, and tune the hold window there.
@@ -78,7 +78,7 @@ The dashboard talks to the backend over REST only (polling). Agents dial *out* t
 
 ### Inference Data Plane
 
-API clients send OpenAI-compatible requests to the backend. The scheduler queue decides where the target model runs and proxies accordingly — callers never talk to agents or containers directly.
+API clients send OpenAI- or Anthropic-compatible requests to the backend, which translates between the two formats where necessary. The scheduler queue decides where the target model runs and proxies accordingly — callers never talk to agents or containers directly.
 
 ```
 ┌──────────────┐ POST /v1/chat/completions ┌──────────────┐
@@ -119,7 +119,7 @@ API clients send OpenAI-compatible requests to the backend. The scheduler queue 
   
 <img width="1003" height="402" alt="image" src="https://github.com/user-attachments/assets/fe74721a-b64d-4400-b40c-91c541775e9f" />
 
-- **OpenAI-Compatible Proxy** — Backend exposes `/v1/chat/completions` that routes requests to the correct agent and container, enabling a unified API endpoint for all your models.
+- **OpenAI- and Anthropic-Compatible Proxy** — Backend exposes `/v1/chat/completions` and `/v1/messages` and routes requests to the correct agent and container, enabling a unified API endpoint for all your models. Either kind of client can use every model: requests, tool calls, streams and errors are [translated](#openai-and-anthropic-clients) when the model speaks the other format.
 - **Automatic Model Switching** — Scheduler loads and unloads models on demand, letting you serve many models from limited VRAM with a single API endpoint.
 - **Model Groups** — Define exclusive groups (one model at a time) and co-located groups (models that share VRAM) to match your hardware constraints.
 
@@ -137,7 +137,7 @@ API clients send OpenAI-compatible requests to the backend. The scheduler queue 
 - **Live Metrics (KPI Cards)** — Real-time host GPU utilization (NVIDIA, AMD, Intel), CPU usage, and RAM on the Swarm page. Per-container CPU and memory badges update on a configurable poll interval. Stale-data indicators show when an agent goes offline. The backend reads real host metrics via `/host/proc` when running inside Docker.
 - **Telemetry** — Agents stream host info (CPU, memory, GPU), container statuses, and script process info to the backend over WebSocket; the dashboard picks it up via polling.
 - **Saved Prompts** — Prompt library for reusing benchmark and inference prompts.
-- **Cloud Providers** — Register external cloud inference providers (any OpenAI-compatible endpoint, e.g. OpenAI or OpenRouter) alongside self-hosted runtimes. Their models merge into the same `/v1` endpoint; requests route to the cloud when the model id targets `cloud/<provider>/<model>`.
+- **Cloud Providers** — Register external cloud inference providers (any OpenAI- or Anthropic-compatible endpoint, e.g. OpenAI, OpenRouter or Anthropic) alongside self-hosted runtimes. Their models merge into the same `/v1` endpoint; requests route to the cloud when the model id targets `cloud/<provider>/<model>`.
 
 <img width="995" height="430" alt="image" src="https://github.com/user-attachments/assets/dfbb85c9-9c1b-4b5c-b8c3-1984b88a8594" />
 
@@ -148,12 +148,12 @@ API clients send OpenAI-compatible requests to the backend. The scheduler queue 
                             Router Profile Flow
                             ===================
 
-  POST /v1/chat/completions
+  POST /v1/chat/completions or /v1/messages
   { "model": "router/my-profile" }
                     │
                     ▼
          ┌─────────────────────┐
-         │   OpenAIController  │  extracts profile name from
+         │  Inference endpoint │  extracts profile name from
          │   (prefix: router/) │  "router/my-profile" → "my-profile"
          └─────────┬───────────┘
                    │
@@ -220,7 +220,7 @@ API Key access for routers:
 <img width="1126" height="943" alt="image" src="https://github.com/user-attachments/assets/385699c1-3739-4a79-97f5-a47267690a05" />
 
  
-- **API Key Access Control** — Scope each API key to specific providers (cloud or self-hosted agents) and models via a manage modal; restricted keys get OpenAI-style 403 rejections outside their grants. Per-key usage is tracked automatically (requests, tokens, per-model breakdown).
+- **API Key Access Control** — Scope each API key to specific providers (cloud or self-hosted agents) and models via a manage modal; restricted keys get 403 rejections outside their grants. Per-key usage is tracked automatically (requests, tokens, per-model breakdown).
   
 <img width="745" height="551" alt="image" src="https://github.com/user-attachments/assets/14755411-33fd-4d36-bf33-3e71e887d7a6" />
 
@@ -441,9 +441,17 @@ unswarm router-profiles set-active-entry my-profile --model-id "Qwen 3.6 35B"
 unswarm router-profiles set-thinking-effort my-profile --model-id gpt-4o --effort medium
 ```
 
-#### Cloud Provider OAuth
+#### Cloud Providers
 
-Interactive device-code OAuth flow:
+Add a provider with an API key. `--api-format` names the API it speaks, `openai` (default) or `anthropic`; your clients can use either one:
+
+```bash
+unswarm cloud-providers create --name claude --base-url https://api.anthropic.com/v1 --api-key "$ANTHROPIC_API_KEY" --api-format anthropic
+unswarm cloud-providers fetch-models claude
+unswarm cloud-providers update my-provider --api-format anthropic   # change only the format
+```
+
+ChatGPT subscriptions use an interactive device-code OAuth flow:
 
 ```bash
 unswarm cloud-providers oauth openai   # start → display code → poll → done
@@ -580,6 +588,32 @@ unswarm models delete my-model --dry-run  # shows what would be deleted
 
 ## API Reference
 
+### OpenAI and Anthropic Clients
+
+Clients of both APIs can use every model from `GET /v1/models`: local ones, cloud providers (`cloud/<provider>/<model>`) and router profiles (`router/<profile>`). Create an inference key under **API Keys** and point the client at Unswarm:
+
+```python
+from openai import OpenAI
+client = OpenAI(base_url="http://localhost:22301/v1", api_key="<inference key>")
+
+from anthropic import Anthropic
+client = Anthropic(base_url="http://localhost:22301", api_key="<inference key>")  # without /v1
+```
+
+Text, images, tool calls, reasoning, structured output, streaming and token usage are translated. Features that run on Anthropic's servers, such as web search, code execution, batches and uploaded files, only work with the provider they belong to, or not at all; asking for one gives a clear error. [backend/docs/api-translation.md](backend/docs/api-translation.md) has the details.
+
+Coding agents built for the Anthropic API work as well. For Claude Code:
+
+```bash
+export ANTHROPIC_BASE_URL=http://localhost:22301
+export ANTHROPIC_AUTH_TOKEN="<inference key>"
+export ANTHROPIC_MODEL="router/my-profile"               # any id from /v1/models
+export ANTHROPIC_DEFAULT_HAIKU_MODEL="router/my-profile" # used for background tasks
+claude
+```
+
+Anthropic does not support running Claude Code with models other than Claude, so expect rough edges there. Its instructions and tools alone take more than 10,000 tokens: give local models a large context window.
+
 ### REST Endpoints
 
 | Endpoint | Description |
@@ -609,9 +643,12 @@ unswarm models delete my-model --dry-run  # shows what would be deleted
 | `POST /api/models` | Register a model |
 | `DELETE /api/models/{id}` | Delete a model |
 | **Inference** | |
-| `GET /v1/models` | List models (OpenAI-compatible format) |
+| `GET /v1/models` | List models (readable by OpenAI and Anthropic clients) |
+| `GET /v1/models/{id}` | Get a model |
 | `POST /v1/chat/completions` | OpenAI-compatible chat completions proxy |
-| `POST /v1/completions` | OpenAI-compatible completions proxy |
+| `POST /v1/completions` | OpenAI-compatible completions proxy (not for providers with the Anthropic format) |
+| `POST /v1/messages` | Anthropic-compatible messages proxy |
+| `POST /v1/messages/count_tokens` | Count the tokens of a message request (an estimate, except for providers with the Anthropic format) |
 | `GET /api/queue/snapshot` | Get inference queue status |
 | `POST /api/queue/targets/{id}/hold/release` | Release conversation-affinity holds on a target's queue |
 | **Benchmarks & Prompts** | |

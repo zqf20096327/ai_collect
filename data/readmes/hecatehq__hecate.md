@@ -301,6 +301,28 @@ routable. The full provider catalog, env bootstrapping, custom-endpoint
 walk-through, and credential rotation live in
 [Providers](docs/operator/providers.md).
 
+### Message a teammate
+
+Open **Chats → No project → Teammates → New** and pick **Personal teammate**
+or someone in the [teammate directory](docs/operator/projects.md#teammates-and-project-rosters).
+Choose a tool-capable model and send a message. Hecate starts an empty
+workspace for this conversation. Reopen the same thread to keep working
+with its files, approvals and run history. [How teammate conversations work](docs/runtime/chat-sessions.md#personal-teammate-conversations).
+
+To give a teammate instructions and permissions for Chat, choose a Work policy
+under **Project roster → Edit → Chat profile**. A personal thread keeps the
+profile it starts with. A project thread uses the selected teammate's profile
+for each turn. Project responsibilities and assignments are separate.
+
+Open **Work history** in personal Chat settings or beside a project roster
+member to see how recent native tasks went on the first attempt. Retries
+and resumes are counted separately. [What counts as an outcome](docs/runtime/chat-sessions.md#teammate-work-history).
+
+For a shared thread, select a project in **Chats**, then **Project teammates → New**.
+Choose someone on the roster. Use the **@** picker to hand the next turn to a
+different teammate. They get the same managed files and recent conversation,
+with a separate task you can inspect. [Project conversations](docs/runtime/chat-sessions.md#project-teammate-conversations).
+
 ### Chat with or without tools
 
 Hecate Chat keeps direct model turns and tools-on task-backed turns in one
@@ -431,6 +453,10 @@ discard only for an exact, complete unstaged tracked snapshot, so the control
 closes when staged or hidden index state, conflicts, truncation, or concurrent
 workspace changes make that authority ambiguous.
 
+Check off each preview as you read it. **Next unreviewed** follows your search
+and opens the next unchecked preview. If a reviewed diff changes, Hecate clears
+its checkmark on refresh and labels it **Changed since review**.
+
 ![Chats workspace with the Workspace changes panel open, file tree filtering, and a rich per-file diff](docs/screenshots/chat-workspace-diff.png)
 
 ### Supervise External Agents
@@ -458,6 +484,15 @@ Approvals surface as blocking operator prompts before gated actions can proceed.
 See [Chat sessions](docs/runtime/chat-sessions.md), [Agent runtime](docs/runtime/agent-runtime.md),
 and [External Agents](docs/runtime/external-agents.md)
 for the deeper contracts.
+
+### Review pending approvals
+
+While working across chats and Tasks, use **Approvals** in the status bar.
+**Waiting for you** shows the pending count. Open it to see the oldest requests
+and their wait times, then select a row to review the actual decision in its
+Task or External Agent chat. The list refreshes while the app is visible;
+**Refresh** checks again without approving anything. A request may have
+expired or been handled elsewhere before you open it.
 
 ### Use Hecate as an ACP agent
 
@@ -501,6 +536,10 @@ flowchart LR
     Project --> Sources["Project sources<br/>URLs · notes · files · guidance"]
     Project --> Memory["Project memory<br/>operator-approved entries"]
     Project --> Work["Work items · assignments · handoffs"]
+    Project -.-> Roster["Project roster<br/>optional responsibility"]
+    Teammates["Hecate teammates<br/>optional Chat profile"] --> Roster
+    Roster -.->|Select at launch| Owner["Native task attribution"]
+    Work --> Owner
 
     Roots --> Session["Chat · task · external-agent session"]
     Sources --> Packet["Context packet snapshot"]
@@ -517,6 +556,11 @@ flowchart LR
 
 Important boundaries:
 
+- [Teammates](docs/operator/projects.md#teammates-and-project-rosters) can
+  have different responsibilities in different projects. Choose a teammate
+  when launching a native assignment to see who owns the task across retries.
+  The choice grants no access and stays out of model context. When removing a
+  busy teammate, let their current work finish or stop it immediately.
 - Context packets snapshot what Hecate assembled for a call. They are audit
   evidence, not durable memory by themselves.
 - Project memory is explicit operator-approved context. Hecate does not write

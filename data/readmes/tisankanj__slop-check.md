@@ -133,6 +133,7 @@ on the [GitHub Marketplace](https://github.com/marketplace/actions/slop-check).
 | --- | --- | --- |
 | `paths` | empty | Path or glob inside the repository to check, one per line or comma separated. Relative paths are read from `working-directory`, giving each package in a monorepo its own score and `max-score`. Empty checks the whole repository. |
 | `scope` | `diff` | What to check. `diff` checks the changes since the base, as on a pull request. `all` checks every tracked file, which a `schedule` or `workflow_dispatch` run needs, since there is no diff there. |
+| `baseline` | empty | With `scope: all`, hide findings recorded in this file relative to the repository root. An empty input uses `baseline` from `.slopcheckrc.json`. A missing file or a path outside the repository fails the job. Needs v1.8.0 or later. |
 | `max-score` | empty | Fail the job when the score is above this whole number from 0 to 100. An empty input uses `maxScore` from `.slopcheckrc.json` if set. With neither limit set, scores do not fail the job. |
 | `fail-on` | empty | Fail the job when any finding is at or above this severity: `high`, `medium` or `low`, whatever the score. An empty input uses `failOn` from `.slopcheckrc.json` if set. Any other value fails the job. |
 | `working-directory` | empty | Folder inside the workspace that holds the repository to check, for a repository checked out with `actions/checkout` `path:`. It does not narrow the check to part of a repository: the whole repository that holds the folder is checked. A path outside the workspace fails the job. |
@@ -271,7 +272,7 @@ also why AI credit lines in commits are off by default: many teams require them.
 
 ## Config
 
-Optional `.slopcheckrc.json` in the repo root. Command line flags win over it. A broken config (bad JSON, a non-object, or an invalid `maxScore` or `failOn`) is a usage error: slop-check exits `2` instead of running with defaults. Unknown keys, unknown rule names, and a wrong type for `rules`, `ignore` or `overrides` only give a warning.
+Optional `.slopcheckrc.json` in the repo root. Command line flags win over it. A broken config (bad JSON, a non-object, or an invalid `baseline`, `maxScore` or `failOn`) is a usage error: slop-check exits `2` instead of running with defaults. Unknown keys, unknown rule names, and a wrong type for `rules`, `ignore` or `overrides` only give a warning.
 
 ```json
 {
@@ -317,6 +318,46 @@ Add `slop-check-ignore` anywhere on a line to skip that line, or list rule ids a
 Put `slop-check-ignore-next-line` on the line above to skip only the next line, or list rule ids after it (`slop-check-ignore-next-line empty-catch`) to skip only those rules on the next line.
 Add `slop-check-ignore-file` anywhere in a file to skip the whole file, or wrap a section in `slop-check-ignore-start` and `slop-check-ignore-end` to skip the lines between them. They all work in branch, `--staged` and `--all` mode, and the file and block markers read a rule list the same way: `slop-check-ignore-file empty-catch, debug-leftover` skips only those two rules in the file, and `slop-check-ignore-start empty-catch` skips only that rule down to the matching `slop-check-ignore-end`.
 A next-line, file or block marker must start a line or follow a comment opener (`//`, `/*`, `*`, `#`, `--`, `<!--`), so prose that only names it does nothing, and `slop-check-ignore-startup` is not a marker. A longer string that holds a comment opener and then the marker still counts. Blocks do not nest: a second `-start` inside a block does nothing, and the first `-end` closes the block. A `-start` with no `-end` skips the rest of the file. The markers are read from the whole file, so a marker on an unchanged line counts; with `--stdin` only the diff's added lines are seen. When a file is skipped and nothing else is left to check, the report says how many files the marker skipped.
+
+## Check only new findings in an existing codebase
+
+To start enforcing a score of zero without fixing every old finding first,
+record the current findings once, review the report and commit the baseline:
+
+```sh
+slop-check --all --update-baseline .slop-baseline.json
+git add .slop-baseline.json
+```
+
+Then run this in CI:
+
+```sh
+slop-check --all --baseline .slop-baseline.json --max-score 0
+```
+
+The baseline stores a fingerprint of each rule, file path and trimmed line.
+Moving a line or changing its indentation keeps the match. Adding a second
+copy still raises a finding. The text report shows how many findings were
+hidden, and `--json` includes that count in `baselined`. Both `--max-score`
+and `--fail-on` check the remaining findings.
+
+Both flags need `--all`, since a diff cannot tell an old copy of a line from a
+new one. Use the same `--path` and `--ignore` values for both runs. Running
+`--update-baseline` again replaces the recorded list with the current findings
+and prints the full report. A score limit still applies to that run, so it can
+exit `1` after the file is saved. After a merge conflict in the file, delete it
+and record it again.
+
+To use the same file for every full check, add `"baseline": ".slop-baseline.json"`
+to `.slopcheckrc.json`. The path is relative to the repository root, even when
+you run from a subfolder. `--baseline` overrides it and `--update-baseline`
+ignores it.
+
+The GitHub Action reads the same setting with `scope: all` and shows how many
+findings the baseline hid in the job summary. To choose a different file for
+one workflow, set the `baseline` input to its path inside the repository.
+With `scope: diff`, the Action ignores the config key and rejects a non-empty
+`baseline` input. A missing or invalid baseline fails the full check.
 
 ## Git pre-commit hook
 
@@ -496,6 +537,8 @@ slop-check [base]          check the current branch against base
   --staged                 check staged changes only
   --commit-msg <file>      check a commit message file (for a commit-msg hook)
   --all                    check every tracked file
+  --baseline <file>        with --all, hide findings recorded in a baseline
+  --update-baseline <file> with --all, save the current findings as a baseline
   --no-untracked           skip untracked files in branch mode
   --stdin                  read a unified diff from standard input
   --json                   print JSON instead of text
@@ -507,7 +550,9 @@ slop-check [base]          check the current branch against base
   --path <path>            check only this file or folder, or a glob (repeatable)
   --list-rules             print every rule with its weight and status (supports --json)
   --explain <rule>         explain a rule with examples
-  --no-color               plain output (NO_COLOR is also respected)
+  --no-color               disable colour (also set by NO_COLOR)
+                           Non-empty FORCE_COLOR enables colour in pipes
+                           unless --no-color or NO_COLOR disables it.
   -h, --help               show help
   -v, --version            show the version
 ```
@@ -536,7 +581,8 @@ picks; `--fail-on high` catches that case, and leaves the low rules alone.
 
 Exit codes: `0` done, `1` score above `--max-score` or a finding at or above `--fail-on`, `2` usage, git error, or a broken `.slopcheckrc.json`.
 
-`--json` prints `{ score, label, maxScore, failOn, passed, base, mode, files, skippedLarge, addedLines, findings }`.
+`--json` prints `{ score, label, maxScore, failOn, passed, base, mode, files, skippedLarge, addedLines, findings }`,
+and `baselined`, the number of hidden findings, when a baseline is read.
 `maxScore` is the active score limit (`number` or `null`), `failOn` is the active severity
 level (`"high"`, `"medium"`, `"low"` or `null`), and `passed` is `true` when the score does
 not exceed `maxScore` and no finding is at or above `failOn`. Each finding has `rule`, `weight`, `message`, and either `file`
@@ -730,8 +776,11 @@ Thank you to everyone who has made slop-check better:
 [Abisena Rais](https://github.com/senarais),
 [SidMan Studio Labs](https://github.com/sidman-labs),
 [Luis A.Muniz Irizarry](https://github.com/ImagineNotChetng),
-[Krish Shah](https://github.com/Krshs90) and
-[lklk](https://github.com/cxi09l).
+[Krish Shah](https://github.com/Krshs90),
+[lklk](https://github.com/cxi09l),
+[Volkan Tuncay](https://github.com/volkan-creator),
+[Siyan Zhao](https://github.com/loaff123) and
+[Aiden](https://github.com/k48561276-a11y).
 
 Want your name here? Pick up a [good first issue](https://github.com/tisankanj/slop-check/labels/good%20first%20issue).
 If you have already contributed, starring the repo also helps other developers find it.

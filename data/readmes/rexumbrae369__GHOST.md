@@ -12,6 +12,15 @@
   <a href="docs/security.md#supply-chain"><img alt="SLSA level 3" src="https://slsa.dev/images/gh-badge-level3.svg"></a>
 </p>
 
+<p align="center">
+  <a href="https://ghost.olzycorp.workers.dev">
+    <img
+      alt="Fun Fact: GHOST was this before the idea changed -- GHOST"
+      src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;weight=600&amp;size=20&amp;pause=900&amp;color=7A0000&amp;center=true&amp;vCenter=true&amp;width=920&amp;lines=Fun+Fact%3A+GHOST+was+this+before+the+idea+changed+--+GHOST;Click+to+open+GHOST+V-1.0+%E2%86%92"
+    />
+  </a>
+</p>
+
 GHOST turns a goal into a schema-validated plan, authorizes each step against a deny-by-default
 policy, and runs it under Landlock, seccomp or wasmtime. Every decision lands in a hash-chained log
 before the tool starts. It calls a hosted model only if a workspace opts in. A policy check takes 90 ns.[^bench]

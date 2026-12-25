@@ -45,9 +45,9 @@
 | --- | ---: |
 | Sections | 33 |
 | Subsections | 26 |
-| Resources | 329 |
-| New (marked NEW) | 97 |
-| GitHub repos | 64 |
+| Resources | 336 |
+| New (marked NEW) | 104 |
+| GitHub repos | 71 |
 
 </div>
 
@@ -70,7 +70,7 @@ Every resource lives on the [website](https://everythingaiml.thedeveloperstory.c
 | [RAG (Retrieval-Augmented Generation)](https://everythingaiml.thedeveloperstory.com/#rag) | 4 |
 | [Fine-tuning](https://everythingaiml.thedeveloperstory.com/#fine-tuning) | 3 |
 | [Frameworks](https://everythingaiml.thedeveloperstory.com/#frameworks) | 17 |
-| [Agentic AI](https://everythingaiml.thedeveloperstory.com/#agentic-ai) | 50 |
+| [Agentic AI](https://everythingaiml.thedeveloperstory.com/#agentic-ai) | 56 |
 | [Workflow Automation with n8n](https://everythingaiml.thedeveloperstory.com/#automation) | 12 |
 | [MLOps and GenAIOps](https://everythingaiml.thedeveloperstory.com/#mlops) | 5 |
 | [Security](https://everythingaiml.thedeveloperstory.com/#security) | 5 |
@@ -87,7 +87,7 @@ Every resource lives on the [website](https://everythingaiml.thedeveloperstory.c
 | [Certifications](https://everythingaiml.thedeveloperstory.com/#certifications) | 4 |
 | [Books](https://everythingaiml.thedeveloperstory.com/#books) | 8 |
 | [Must-Read Research Papers](https://everythingaiml.thedeveloperstory.com/#papers) | 12 |
-| [Tools and Frameworks](https://everythingaiml.thedeveloperstory.com/#tools-frameworks) | 18 |
+| [Tools and Frameworks](https://everythingaiml.thedeveloperstory.com/#tools-frameworks) | 19 |
 | [YouTube Channels](https://everythingaiml.thedeveloperstory.com/#youtube) | 5 |
 | [Research Blogs](https://everythingaiml.thedeveloperstory.com/#research-blogs) | 7 |
 | [Applied AI/ML Blogs](https://everythingaiml.thedeveloperstory.com/#applied-blogs) | 8 |

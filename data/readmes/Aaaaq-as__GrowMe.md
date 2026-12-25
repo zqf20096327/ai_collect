@@ -1,27 +1,33 @@
-# GrowMe · 0.1
+# GrowMe · 0.1.1
 
-**给 AI 一份退稿，看看下次还要不要再提醒它。**
+English · [简体中文](README.zh-CN.md)
 
-GrowMe 是一个中文优先的轻量 Agent Skill。一条反馈就能开始。它会区分一次性要求、长期偏好、执行失误和需要学习的能力，先尝试最简单的补救方法，再拿新例子检查值不值得沿用。
+**Give your AI a correction. See whether you need to repeat it next time.**
 
-## 试一次
+GrowMe is a lightweight agent skill for learning from feedback. It helps an assistant tell a one-off request from a lasting preference, fix a missed instruction, or practice a skill on a fresh example. If a short reminder works just as well, keep it simple.
 
-已安装时，在支持该技能的会话里输入下列任意一条。也可以让助手直接读取 [SKILL.md](skills/growme/SKILL.md) 并按它完成任务。
+## Try it
 
-> $growme 这版封面可以裁去右侧路牌，之后仍要完整保留原画。帮我判断哪些要求只适用于这一次，先别写入。
+Copy the entire [growme folder](skills/growme/) into your agent’s skills directory, including its references. Alternatively, ask an assistant with local file access to read [SKILL.md](skills/growme/SKILL.md) and follow it. No scripts, background services or extra dependencies are required.
 
-> $growme 学会核查简报中的比例变化。原句是「转化率从 20% 升至 25%，增长 5%」。编辑要求区分百分点和相对增幅。改完后换个例子试一次，列出一个容易误用的场景。
+> $growme Crop out the road sign on this cover only. Keep the full artwork for future covers. Which instruction applies just once? Don't save anything.
 
-> $growme 复核我指定的项目经验。把刚才的简报规则限定在月报内，周报不再自动套用。把变更记入本项目的 GrowMe-notes。
+> $growme My draft says “Conversion rose from 20% to 25%, an increase of 5%.” Fix the wording, try a new example, and show when the same calculation would fail.
 
-第一条应保留原偏好的范围。第二条应能解释增加 5 个百分点与相对增长 25% 的关系，也要说明换题结果的局限。第三条需要已有记录或明确的上下文，保存前检查写入范围。
+> $growme Review the reporting rule we saved. Limit it to monthly reports and stop applying it to weekly updates. Show me the proposed change before saving it.
 
-## 带到别的项目
+The first request should preserve the standing preference. The second should distinguish a rise of **5 percentage points** from a **25% relative increase**. The third needs an existing record or clear context.
 
-复制整个 [skills/growme](skills/growme/) 文件夹到宿主的技能目录。保留 references 子目录。技能包没有运行脚本、外部依赖或后台进程。宿主负责读写、检索和制作作品，能做的事取决于宿主实际提供的工具。
+## Language
 
-只有授权保存时才维护个人经验。已有项目记录优先，默认备选位置是项目下的 GrowMe-notes。不要将私人经验目录随技能发布。若项目会同步到共享仓库，请指定私有位置。跨会话使用依赖能否加载技能和访问这些记录。该流程不会修改模型参数。
+English is the default. Say `$growme 用中文回答` for Chinese in this conversation or `$growme Reply in English` to switch back. Say “for this reply only” to make a temporary change. A language switch does not save a preference. You can request an English explanation while keeping your original document in Chinese.
 
-## 如何判断值得继续用
+## What carries over?
 
-把同一条原始反馈留作对照。新方法换题后如果只打平，就保留短反馈。方法能否真正减少重复退稿，需要在下一次真实交付时复核。详见[记录与撤回约定](skills/growme/references/records.md)。
+Your agent provides file access, search and editing. GrowMe only saves lessons with permission. Use existing project records or a private location. If no location exists, the fallback is a project-local `GrowMe-notes/` folder. Keep private notes out of public repositories and distributed skill packages.
+
+Future sessions need access to the skill and saved records. GrowMe does not change model weights. To check whether a lesson helped, revisit the next real delivery and see whether the same correction was needed. See [record keeping and withdrawal](skills/growme/references/records.md).
+
+## License
+
+[MIT](LICENSE) · Copyright (c) 2026 啊啊啊阿乔

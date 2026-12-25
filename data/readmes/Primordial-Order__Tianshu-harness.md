@@ -223,6 +223,8 @@ CVM 不改权重，也不把模型变成确定性程序，而是在概率认知�
 
 八条设计原则和开放的研究问题见 [CVM：从 Transformer 共享退化到认知运行时](docs/reference/cvm-cognitive-runtime.md)，系统分层见 [架构总览](docs/architecture-overview.md)。
 
+从[天枢 CVM 技术研究系列](docs/reference/cvm/README.md)读起。第三篇[探索机制与证据反馈](docs/reference/cvm/exploration.md)用排行榜的同分次序说明，一条通过的测试为什么仍可能漏掉缺陷。可用[四个离线实验](docs/guides/cvm-exploration-lab.md)验证，无需模型账号。
+
 ## 实证
 
 ### 缓存：上下文越长，命中越稳
@@ -304,7 +306,9 @@ CVM 不改权重，也不把模型变成确定性程序，而是在概率认知�
   <img src="https://img.shields.io/badge/Ollama-555555?style=flat-square" alt="Ollama">
 </p>
 
-多数服务商用 API Key 接入。Codex 走 ChatGPT 订阅 OAuth，Claude 经 `cc-switch` 代理，Gemini 走原生协议。具体模型 ID、上下文长度、识图与生图、子代理分模型路由见 [Provider 配置手册](docs/user-guide-provider-config.md) 和 [识图能力手册](docs/user-guide-vision.md)。
+多数服务商用 API Key 接入。Codex 走 ChatGPT 订阅 OAuth，Gemini 走原生协议。OpenAI API 和 Codex 都可选择 GPT-6.3 Astra 或 GPT-6.2 Sol，两者的上下文窗口按接入端分别配置。Claude 可选 Anthropic 兼容端点、OpenRouter 或自配的 `cc-switch`。
+
+其他预设包括 GLM-5.4、Kimi K3.2 Flash、Gemini Helium、Qwen4 Max 和 MiniMax M4。模型 ID、上下文长度、识图与生图、子代理分模型路由见 [Provider 配置手册](docs/user-guide-provider-config.md) 和 [识图能力手册](docs/user-guide-vision.md)。
 
 ## 权限与安全
 
@@ -350,8 +354,7 @@ CVM 不改权重，也不把模型变成确定性程序，而是在概率认知�
 
 **理念与架构**
 
-- [CVM 认知运行时](docs/reference/cvm-cognitive-runtime.md)：Anchor Collapse、两个控制环、八条原则
-- [CVM 实证报告](docs/CVM运行时对Agent模型的实证影响.md)：A/B 数据与逐任务对比
+- [天枢 CVM 技术研究系列](docs/reference/cvm/README.md) · [理论框架](docs/reference/cvm-cognitive-runtime.md) · [实证报告](docs/CVM运行时对Agent模型的实证影响.md) · [探索机制](docs/reference/cvm/exploration.md)
 - [指标观测 harness](docs/reference/observability-harness.md)：真实会话数据与复算命令
 - [架构总览](docs/architecture-overview.md)：系统分层与模块职责
 - [工程质量指标](docs/engineering-metrics.md)：规模、测试、里程碑
@@ -403,11 +406,6 @@ node dist/cli/entry.js
 
 代码采用 [Apache License 2.0](LICENSE)。Copyright 2025-2026 Tianshu Contributors.
 
-以下两篇理论与实证文档例外，采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans)：可以署名转载原文链接，不得改编、摘编或商用。
+[天枢 CVM 技术研究系列](docs/reference/cvm/README.md)署名为天枢 Tianshu Harness，© 2026 Tianshu Contributors。系列导读、三篇文章的正文与原创图表、英文版和实验说明采用 [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hans)。标有 `Apache-2.0` 的实验代码沿用代码许可。
 
-- [CVM：从 Transformer 共享退化到认知运行时](docs/reference/cvm-cognitive-runtime.md)
-- [CVM 运行时与生态系统对 Agent 模型的实证影响报告](docs/CVM运行时对Agent模型的实证影响.md)
 
-### 致谢
-
-桌面端「自定义壁纸与分区玻璃」的设计参考了 [dsh-wallpaper-engine](https://github.com/elysia395/dsh-wallpaper-engine)（MIT），功能为天枢独立实现，未引入上游代码，详见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。感谢 [@elysia395](https://github.com/elysia395)、[@YV3507](https://github.com/YV3507)、[@yuxilao](https://github.com/yuxilao)、[@oneincase](https://github.com/oneincase) 作为壁纸引擎渲染的技术顾问提供的指导。

@@ -83,7 +83,8 @@ safety rules.
 
 While a task runs the bot shows where it stands: a reaction on your request and short
 progress updates in its thread. That, discussion and watched papers are on Discord and Slack
-only. [What has been tested](docs/tested.md) says what was run live.
+only. You can ask it things in between ("are you still there?"). "stop" ends your task, and
+"stop, just summarize it" changes it. [What has been tested](docs/tested.md) says what was run live.
 
 It reads a `.pdf`, a `.docx`, a `.tex` file, a `.zip` of LaTeX source, or a GitHub link, public
 or private. A note in the same message, such as *"focus on whether the experiments support the
@@ -104,10 +105,11 @@ Then pick where your team talks and follow its guide:
 
 | | Connector | Guide | Status |
 |---|---|---|---|
-| 💬 | **Discord** | [Set up and use](docs/guides/discord.md) | ✅ Verified live |
-| 💼 | **Slack** | [Set up and use](docs/guides/slack.md) | ✅ Verified live |
-| 🏢 | **Microsoft Teams** | [Set up and use](docs/guides/teams.md) | 🧪 Unit tests only |
-| ⌨️ | **Command line** | [Set up and use](docs/guides/cli.md) | ✅ Verified with a full paper |
+| 💬 | **Discord** | [Quick start](docs/guides/discord.md#quick-start)<br>[Set up and use](docs/guides/discord.md) | ✅ Verified live |
+| 💼 | **Slack** | [Quick start](docs/guides/slack.md#quick-start)<br>[Set up and use](docs/guides/slack.md) | ✅ Verified live |
+| 🏢 | **Microsoft Teams** | [Quick start](docs/guides/teams.md#quick-start)<br>[Set up and use](docs/guides/teams.md) | 🧪 Unit tests only |
+| 📱 | **Zalo** | [Quick start](docs/guides/zalo.md#quick-start)<br>[Set up and use](docs/guides/zalo.md) | 🧪 Unit tests only |
+| ⌨️ | **Command line** | [Quick start](docs/guides/cli.md#quick-start)<br>[Set up and use](docs/guides/cli.md) | ✅ Verified with a full paper |
 
 ## Built for unpublished work
 
