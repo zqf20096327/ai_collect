@@ -261,11 +261,11 @@
   }
  },
  "matrixorigin/matrixone": {
-  "commit_90d": 2004,
-  "commit_7d": 254,
-  "rel_ver": "v4.2.9-hotfix-20261218",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 2228,
+  "commit_7d": 346,
+  "rel_ver": "v4.2.9-hotfix-20261223",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -281,10 +281,10 @@
    "C++": 1,
    "PLpgSQL": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -350,11 +350,11 @@
   }
  },
  "google-deepmind/formal-conjectures": {
-  "commit_90d": 1819,
-  "commit_7d": 427,
+  "commit_90d": 2061,
+  "commit_7d": 389,
   "rel_ver": "bench-v1-lean4.27.0",
   "rel_pub": "2026-05-06",
-  "rel_days": 227,
+  "rel_days": 234,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -370,17 +370,17 @@
    "HTML": 1,
    "CSS": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "greyhaven-ai/autocontext": {
-  "commit_90d": 149,
+  "commit_90d": 125,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -396,10 +396,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -463,12 +463,12 @@
   }
  },
  "taranis-ai/taranis-ai": {
-  "commit_90d": 130,
-  "commit_7d": 21,
-  "rel_ver": "1.5.3",
-  "rel_pub": "2026-11-06",
-  "rel_days": 43,
-  "rel_n90": 3,
+  "commit_90d": 127,
+  "commit_7d": 6,
+  "rel_ver": "1.6.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 5,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -483,10 +483,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -759,11 +759,11 @@
   }
  },
  "ownpilot/OwnPilot": {
-  "commit_90d": 86,
-  "commit_7d": 0,
+  "commit_90d": 136,
+  "commit_7d": 136,
   "rel_ver": "v0.8.3",
   "rel_pub": "2026-06-23",
-  "rel_days": 117,
+  "rel_days": 186,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -779,10 +779,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5217,6 +5217,31 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "RoDesignerAI/roblox-skills": {
+  "rel_ver": "design-pack-v1.120.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Luau": 83,
+   "Python": 17,
+   "Shell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

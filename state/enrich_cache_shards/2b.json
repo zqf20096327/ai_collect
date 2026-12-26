@@ -99,11 +99,11 @@
   }
  },
  "llmware-ai/llmware": {
-  "commit_7d": 0,
-  "commit_90d": 10,
+  "commit_7d": 1,
+  "commit_90d": 12,
   "rel_ver": "v0.4.7",
   "rel_pub": "2026-10-01",
-  "rel_days": 15,
+  "rel_days": 86,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -118,10 +118,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -337,11 +337,11 @@
   }
  },
  "root-project/root": {
-  "commit_7d": 146,
-  "commit_90d": 1723,
+  "commit_7d": 78,
+  "commit_90d": 1661,
   "rel_ver": "v6-42-02",
   "rel_pub": "2026-12-15",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -357,10 +357,10 @@
    "Python": 2,
    "CMake": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -463,8 +463,8 @@
   }
  },
  "zhnt/loushang": {
-  "commit_7d": 624,
-  "commit_90d": 7183,
+  "commit_7d": 209,
+  "commit_90d": 7039,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -479,10 +479,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4943,6 +4943,93 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "youssefHosni/Awesome-AI-Data-Guided-Projects": {
+  "commit_90d": 3,
+  "commit_7d": 3,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "lonecatone23/ComfyUI_LC_Vision_nodes": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 54,
+   "JavaScript": 46
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "lonecatone23/ComfyUI_LC_ModelBuilder_nodes": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 85,
+   "JavaScript": 15
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "Yhoanes/craft-anything-android": {
+  "rel_ver": "v0.7.0-r7",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Java": 61,
+   "Rust": 31,
+   "Python": 5,
+   "Shell": 3,
+   "C": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

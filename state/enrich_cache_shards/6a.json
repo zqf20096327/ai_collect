@@ -380,11 +380,11 @@
   }
  },
  "event-catalog/eventcatalog": {
-  "commit_90d": 219,
-  "commit_7d": 12,
-  "rel_ver": "@eventcatalog/core@5.25.0",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 186,
+  "commit_7d": 2,
+  "rel_ver": "@eventcatalog/core@5.25.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -400,10 +400,10 @@
    "JavaScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -496,11 +496,11 @@
   }
  },
  "wzc520pyfm/ant-design-x-vue": {
-  "commit_90d": 137,
-  "commit_7d": 0,
+  "commit_90d": 138,
+  "commit_7d": 1,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-11-12",
-  "rel_days": 37,
+  "rel_days": 44,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -516,10 +516,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -582,11 +582,11 @@
   }
  },
  "razzant/ouroboros": {
-  "commit_90d": 17879,
-  "commit_7d": 23,
-  "rel_ver": "v7.13.3",
-  "rel_pub": "2026-12-06",
-  "rel_days": 13,
+  "commit_90d": 20322,
+  "commit_7d": 88,
+  "rel_ver": "v7.14.8",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -602,10 +602,10 @@
    "HTML": 0,
    "Java": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -640,12 +640,12 @@
   }
  },
  "datalayer/jupyter-mcp-server": {
-  "commit_90d": 58,
-  "commit_7d": 6,
+  "commit_90d": 47,
+  "commit_7d": 1,
   "rel_ver": "v2.2.7",
   "rel_pub": "2026-12-16",
-  "rel_days": 3,
-  "rel_n90": 8,
+  "rel_days": 10,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 4,
@@ -664,10 +664,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -746,8 +746,8 @@
   }
  },
  "elastic/elastic-labs": {
-  "commit_90d": 93,
-  "commit_7d": 5,
+  "commit_90d": 112,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -762,10 +762,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5694,8 +5694,8 @@
   }
  },
  "Panchovix/stable-diffusion-webui-reForge": {
-  "commit_90d": 680,
-  "commit_7d": 112,
+  "commit_90d": 774,
+  "commit_7d": 94,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5710,10 +5710,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
@@ -5970,6 +5970,49 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "sambalshikhar/WelllLogBench": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "HTML": 4,
+   "Shell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "nayan2830/ai-lecture-notes-generator": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "CSS": 34,
+   "HTML": 30,
+   "JavaScript": 18,
+   "Python": 18
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

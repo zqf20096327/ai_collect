@@ -38,11 +38,11 @@
   }
  },
  "spmallick/learnopencv": {
-  "commit_7d": 5,
-  "commit_90d": 72,
-  "rel_ver": "nano-banana-3-segmentation-2026.12.14",
-  "rel_pub": "2026-12-14",
-  "rel_days": 5,
+  "commit_7d": 4,
+  "commit_90d": 73,
+  "rel_ver": "nano-banana-3-annotation-2026.12.23",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -58,10 +58,10 @@
    "Java": 0,
    "C++": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -374,11 +374,11 @@
   }
  },
  "agent-of-empires/agent-of-empires": {
-  "commit_7d": 297,
-  "commit_90d": 1620,
-  "rel_ver": "v1.30.0",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_7d": 307,
+  "commit_90d": 1872,
+  "rel_ver": "v1.31.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -394,10 +394,10 @@
    "Astro": 0,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -432,11 +432,11 @@
   }
  },
  "oceanbase/seekdb": {
-  "commit_7d": 8,
-  "commit_90d": 210,
+  "commit_7d": 1,
+  "commit_90d": 202,
   "rel_ver": "v1.4.1+hotfix.1",
   "rel_pub": "2026-12-07",
-  "rel_days": 12,
+  "rel_days": 19,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -452,10 +452,10 @@
    "Starlark": 1,
    "Python": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -491,8 +491,8 @@
   }
  },
  "fangwei123456/spikingjelly": {
-  "commit_7d": 12,
-  "commit_90d": 149,
+  "commit_7d": 32,
+  "commit_90d": 174,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -506,10 +506,10 @@
    "Cuda": 2,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -7251,6 +7251,76 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "jhammant/AIonDemandCluster": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 98,
+   "HTML": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "1abhishekpandey/TranscriptAI": {
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-11-20",
+  "rel_days": 36,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "Script-hpp/hokusai-bench": {
+  "rel_ver": "v1.5.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 82,
+   "JavaScript": 14,
+   "CSS": 2,
+   "HTML": 1,
+   "Rust": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -30,11 +30,11 @@
   }
  },
  "davisking/dlib": {
-  "commit_7d": 8,
-  "commit_90d": 59,
+  "commit_7d": 1,
+  "commit_90d": 63,
   "rel_ver": "v20.1",
   "rel_pub": "2026-11-14",
-  "rel_days": 29,
+  "rel_days": 42,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "CMake": 1,
    "C": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -198,10 +198,10 @@
  },
  "antvis/mcp-server-chart": {
   "commit_90d": 1,
-  "commit_7d": 0,
+  "commit_7d": 1,
   "rel_ver": "0.9.10",
   "rel_pub": "2026-02-25",
-  "rel_days": 233,
+  "rel_days": 304,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -215,10 +215,10 @@
    "Dockerfile": 2,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -414,11 +414,11 @@
   }
  },
  "openonion/connectonion": {
-  "commit_90d": 2548,
-  "commit_7d": 156,
-  "rel_ver": "v1.9.9a3",
-  "rel_pub": "2026-12-19",
-  "rel_days": 0,
+  "commit_90d": 2468,
+  "commit_7d": 185,
+  "rel_ver": "v1.9.8.post1",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -434,10 +434,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5995,6 +5995,28 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "kevinmm44z/esp32-s3-offline-llm-spanish": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 78,
+   "Python": 12,
+   "C": 7,
+   "Batchfile": 4
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

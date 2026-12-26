@@ -265,8 +265,8 @@
   }
  },
  "openvinotoolkit/openvino_notebooks": {
-  "commit_90d": 271,
-  "commit_7d": 33,
+  "commit_90d": 276,
+  "commit_7d": 15,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -281,10 +281,10 @@
    "TypeScript": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5881,6 +5881,33 @@
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"
+  }
+ },
+ "2011185725jk-ctrl/write-competition-application": {
+  "rel_ver": "v11.2.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 94,
+   "HTML": 5,
+   "PowerShell": 0,
+   "CSS": 0,
+   "TeX": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

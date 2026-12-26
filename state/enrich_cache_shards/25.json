@@ -210,7 +210,7 @@
   }
  },
  "r0f1/datascience": {
-  "commit_90d": 14,
+  "commit_90d": 18,
   "commit_7d": 4,
   "rel_ver": null,
   "rel_none": true,
@@ -220,10 +220,10 @@
   "sec_ids": [],
   "contrib_n": 18,
   "lang": {},
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -411,8 +411,8 @@
   }
  },
  "xianshang33/llm-paper-daily": {
-  "commit_90d": 81,
-  "commit_7d": 7,
+  "commit_90d": 87,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -425,10 +425,10 @@
    "JavaScript": 7,
    "Shell": 3
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4256,8 +4256,8 @@
   }
  },
  "wici-ai/inferssd": {
-  "rel_ver": "261218.696",
-  "rel_pub": "2026-12-18",
+  "rel_ver": "261225.846",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4274,16 +4274,16 @@
    "Cuda": 5,
    "TypeScript": 3
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261219",
+   "release": "20261226",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031",
-   "commit": "20261219"
+   "commit": "20261226"
   },
-  "commit_90d": 697,
-  "commit_7d": 81
+  "commit_90d": 855,
+  "commit_7d": 158
  },
  "ATLAS-0321/compress-fast": {
   "rel_ver": "v0.4.0",
@@ -5968,6 +5968,62 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "algorithmicsuperintelligence/openevolve": {
+  "commit_90d": 165,
+  "commit_7d": 25,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 115,
+  "lang": {
+   "Python": 93,
+   "JavaScript": 5,
+   "CSS": 1,
+   "HTML": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "MHKhan50/water-network-incident-agents": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-12",
+  "rel_days": 14,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 51,
+   "Python": 48,
+   "Makefile": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

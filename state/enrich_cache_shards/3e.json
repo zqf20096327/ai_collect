@@ -240,11 +240,11 @@
   }
  },
  "Capsize-Games/airunner": {
-  "commit_90d": 858,
-  "commit_7d": 36,
+  "commit_90d": 857,
+  "commit_7d": 0,
   "rel_ver": "v6.1.29",
   "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -260,10 +260,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -439,12 +439,12 @@
   }
  },
  "sdcb/chats": {
-  "commit_90d": 18,
-  "commit_7d": 12,
-  "rel_ver": "1.17.1.799",
-  "rel_pub": "2026-11-22",
+  "commit_90d": 49,
+  "commit_7d": 35,
+  "rel_ver": "1.17.2.812",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
-  "rel_n90": 2,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -459,10 +459,10 @@
    "CSS": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261123",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261123",
-   "release": "20261123",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5700,5 +5700,78 @@
   },
   "commit_90d": 8,
   "commit_7d": 8
+ },
+ "siriwiz/wizza-engine": {
+  "rel_ver": "v2.5.14",
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C++": 60,
+   "Cuda": 29,
+   "Python": 8,
+   "JavaScript": 2,
+   "CSS": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "chqmoon/EDock": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 92,
+   "CSS": 7,
+   "Dockerfile": 0,
+   "HTML": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "fangsaturday6/digital-me": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 86,
+   "HTML": 12,
+   "Swift": 1,
+   "JavaScript": 1,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
  }
 }

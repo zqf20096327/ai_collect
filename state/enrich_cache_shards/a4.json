@@ -84,11 +84,11 @@
   }
  },
  "cogwheel0/conduit": {
-  "commit_7d": 150,
-  "commit_90d": 1319,
-  "rel_ver": "desktop-v0.2.3",
-  "rel_pub": "2026-12-09",
-  "rel_days": 10,
+  "commit_7d": 542,
+  "commit_90d": 1826,
+  "rel_ver": "v4.3.5",
+  "rel_pub": "2026-12-21",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -104,10 +104,10 @@
    "Shell": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5121,8 +5121,8 @@
   "commit_7d": 0
  },
  "bruc3van/dsh-market-pro": {
-  "rel_ver": "v1.15.4",
-  "rel_pub": "2026-11-25",
+  "rel_ver": "v1.32.2",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -5137,9 +5137,9 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",
@@ -6006,6 +6006,59 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "bharinosha/gnm": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "hacagahasanli/prompt-untangler": {
+  "rel_ver": "v1.2.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 44,
+   "C#": 40,
+   "Python": 14,
+   "Shell": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

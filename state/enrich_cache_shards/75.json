@@ -4820,11 +4820,11 @@
   }
  },
  "Armur-Ai/Pentest-Swarm-AI": {
-  "commit_90d": 800,
-  "commit_7d": 159,
-  "rel_ver": "v0.3.7",
-  "rel_pub": "2026-10-30",
-  "rel_days": 50,
+  "commit_90d": 768,
+  "commit_7d": 23,
+  "rel_ver": "v0.4.2",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4840,10 +4840,10 @@
    "Python": 1,
    "Dockerfile": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261224",
    "contrib": "20261124",
    "lang": "20261124"
@@ -4877,12 +4877,12 @@
   }
  },
  "waw666waw666/RegisterHub": {
-  "commit_90d": 115,
-  "commit_7d": 47,
-  "rel_ver": "v1.0.1",
-  "rel_pub": "2026-11-25",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "commit_90d": 178,
+  "commit_7d": 31,
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4897,10 +4897,10 @@
    "CSS": 4,
    "Batchfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
@@ -5869,6 +5869,29 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "Time-Inside-Studio/desket": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 90,
+   "Go": 6,
+   "Rust": 2,
+   "CSS": 2,
+   "Python": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

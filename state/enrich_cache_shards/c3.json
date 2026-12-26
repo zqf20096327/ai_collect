@@ -167,12 +167,12 @@
   }
  },
  "Zafer-Liu/Data-Analysis-Agent": {
-  "commit_90d": 77,
-  "commit_7d": 15,
-  "rel_ver": "v1.7.0",
-  "rel_pub": "2026-12-17",
-  "rel_days": 2,
-  "rel_n90": 7,
+  "commit_90d": 80,
+  "commit_7d": 3,
+  "rel_ver": "v1.7.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -187,10 +187,10 @@
    "CSS": 2,
    "TypeScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -392,8 +392,8 @@
   }
  },
  "jncraton/languagemodels": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 17,
+  "commit_7d": 15,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -407,10 +407,10 @@
    "TeX": 4,
    "Makefile": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261201",
-   "release": "20261201",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

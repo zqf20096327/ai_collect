@@ -285,10 +285,10 @@
   }
  },
  "okou-ai/okou": {
-  "commit_90d": 12115,
-  "commit_7d": 1212,
-  "rel_ver": "ui-v1.32.16",
-  "rel_pub": "2026-12-19",
+  "commit_90d": 12461,
+  "commit_7d": 1338,
+  "rel_ver": "runner-rs-v0.286.14",
+  "rel_pub": "2026-12-26",
   "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
@@ -305,10 +305,10 @@
    "Swift": 1,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1167,11 +1167,11 @@
   }
  },
  "iree-org/iree-turbine": {
-  "commit_90d": 2,
-  "commit_7d": 2,
+  "commit_90d": 5,
+  "commit_7d": 0,
   "rel_ver": "v3.9.0",
   "rel_pub": "2025-11-25",
-  "rel_days": 366,
+  "rel_days": 396,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1185,10 +1185,10 @@
    "MLIR": 1,
    "Shell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

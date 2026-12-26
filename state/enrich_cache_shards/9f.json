@@ -309,10 +309,10 @@
   }
  },
  "shiwenwen/hope-agent": {
-  "commit_7d": 10,
-  "commit_90d": 151,
-  "rel_ver": "v0.81.0",
-  "rel_pub": "2026-12-18",
+  "commit_7d": 15,
+  "commit_90d": 150,
+  "rel_ver": "v0.83.0",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -329,10 +329,10 @@
    "JavaScript": 1,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5144,8 +5144,8 @@
   }
  },
  "Tencent-Hunyuan/MovieRoll": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.2.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5155,16 +5155,20 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261218",
-   "security": "20261118",
+   "release": "20261226",
+   "security": "20261226",
    "contrib": "20261118",
    "lang": "20261118",
    "commit": "20261220"
   },
   "commit_90d": 35,
-  "commit_7d": 15
+  "commit_7d": 15,
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "phatstraws/freefield": {
   "rel_ver": null,
@@ -5409,7 +5413,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.1.4",
   "rel_pub": "2025-06-03",
-  "rel_days": 541,
+  "rel_days": 571,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -5423,10 +5427,10 @@
    "Shell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"

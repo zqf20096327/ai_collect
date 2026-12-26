@@ -190,11 +190,11 @@
   }
  },
  "anthropics/anthropic-sdk-go": {
-  "commit_90d": 702,
-  "commit_7d": 81,
-  "rel_ver": "v2.25.0",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 706,
+  "commit_7d": 25,
+  "rel_ver": "v2.27.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -208,10 +208,10 @@
    "Shell": 0,
    "Ruby": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5617,6 +5617,33 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "SFDW-Cloud/muse-cockpit": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 74,
+   "C#": 18,
+   "CSS": 4,
+   "HTML": 3,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

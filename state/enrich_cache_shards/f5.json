@@ -317,11 +317,11 @@
   }
  },
  "infinispan/infinispan": {
-  "commit_7d": 51,
-  "commit_90d": 325,
+  "commit_7d": 12,
+  "commit_90d": 313,
   "rel_ver": "16.4.0.Dev02",
   "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -337,10 +337,10 @@
    "Python": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -403,7 +403,7 @@
  },
  "Jenqyang/Awesome-AI-Agents": {
   "commit_7d": 39,
-  "commit_90d": 450,
+  "commit_90d": 487,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -416,10 +416,10 @@
    "CSS": 40,
    "HTML": 13
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1844,8 +1844,8 @@
   }
  },
  "FrancoStino/opencode-skills-collection": {
-  "rel_ver": "v4.1.19",
-  "rel_pub": "2026-10-18",
+  "rel_ver": "v5.0.13",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -1862,13 +1862,16 @@
    "HTML": 3,
    "TypeScript": 2
   },
-  "enriched_at": "20261019",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261019",
+   "release": "20261226",
    "security": "20261019",
    "contrib": "20261019",
-   "lang": "20261019"
-  }
+   "lang": "20261019",
+   "commit": "20261226"
+  },
+  "commit_90d": 249,
+  "commit_7d": 12
  },
  "thefalconry/talon": {
   "rel_ver": "v5.39.2",
@@ -4667,12 +4670,12 @@
   }
  },
  "bulaofen0036-coder/TIA_Portal_Openness_MCP": {
-  "commit_90d": 63,
-  "commit_7d": 0,
-  "rel_ver": "v2.7.11",
-  "rel_pub": "2026-11-07",
-  "rel_days": 19,
-  "rel_n90": 12,
+  "commit_90d": 36,
+  "commit_7d": 1,
+  "rel_ver": "v2.7.13",
+  "rel_pub": "2026-12-19",
+  "rel_days": 7,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4686,10 +4689,10 @@
    "PowerShell": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261027",
    "contrib": "20261027",
    "lang": "20261027"
@@ -6516,6 +6519,33 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "Mahakam-Moonlight-Studio/Kertomus": {
+  "rel_ver": "v1.3.7",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 64,
+   "JavaScript": 26,
+   "CSS": 10,
+   "Shell": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -358,8 +358,8 @@
   }
  },
  "vllm-project/recipes": {
-  "commit_7d": 62,
-  "commit_90d": 529,
+  "commit_7d": 67,
+  "commit_90d": 567,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -374,10 +374,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -461,11 +461,11 @@
    "Dockerfile": 0,
    "HCL": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261224",
    "release": "20261224",
-   "security": "20261126",
+   "security": "20261226",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -5489,6 +5489,52 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "yyexee/xerj": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "bhatiaparteek/ml_with_python": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Jupyter Notebook": 98,
+   "Python": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

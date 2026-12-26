@@ -5292,9 +5292,9 @@
    "CSS": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",

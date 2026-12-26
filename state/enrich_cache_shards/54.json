@@ -4838,13 +4838,13 @@
   }
  },
  "poco-ai/Agentero": {
-  "commit_90d": 2845,
-  "commit_7d": 295,
-  "rel_ver": "v0.20.5",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "commit_90d": 2943,
+  "commit_7d": 252,
+  "rel_ver": "v0.21.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4858,10 +4858,10 @@
    "JavaScript": 1,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261130",
    "contrib": "20261031",
    "lang": "20261031"
@@ -5458,13 +5458,16 @@
    "Python": 68,
    "Shell": 32
   },
-  "enriched_at": "20261121",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261226",
    "security": "20261121",
    "contrib": "20261121",
-   "lang": "20261121"
-  }
+   "lang": "20261121",
+   "commit": "20261226"
+  },
+  "commit_90d": 6,
+  "commit_7d": 0
  },
  "IvanSkainet/arena-agent": {
   "rel_ver": "v4.170.2",
@@ -6366,6 +6369,33 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "galfrevn/typ0": {
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C": 57,
+   "TypeScript": 31,
+   "CSS": 8,
+   "Shell": 2,
+   "C++": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -1,10 +1,10 @@
 {
  "DataTalksClub/machine-learning-zoomcamp": {
-  "commit_7d": 6,
-  "commit_90d": 25,
+  "commit_7d": 1,
+  "commit_90d": 24,
   "rel_ver": "dl-models",
   "rel_pub": "2025-08-15",
-  "rel_days": 487,
+  "rel_days": 498,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -19,10 +19,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -213,11 +213,11 @@
   }
  },
  "kodustech/kodus-ai": {
-  "commit_90d": 5029,
-  "commit_7d": 213,
-  "rel_ver": "2.2.26",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 5001,
+  "commit_7d": 161,
+  "rel_ver": "2.2.30",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -242,21 +242,21 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "fancyboi999/ai-engineering-from-scratch-zh": {
-  "commit_90d": 131,
-  "commit_7d": 15,
+  "commit_90d": 135,
+  "commit_7d": 5,
   "rel_ver": "_gh-attach-assets",
   "rel_pub": "2026-10-29",
-  "rel_days": 51,
+  "rel_days": 58,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "HTML": 5,
    "Go": 2
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5389,8 +5389,8 @@
   }
  },
  "tonyzedginidze/awesome-opensource-ai": {
-  "commit_90d": 246,
-  "commit_7d": 10,
+  "commit_90d": 262,
+  "commit_7d": 37,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5401,10 +5401,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261205",
    "contrib": "20261205",
    "lang": "20261205"
@@ -6024,6 +6024,49 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "PointCloudYC/Deep-Learning-On-Point-Clouds": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "lhe-hl/TokenBoxes": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 31,
+   "TypeScript": 30,
+   "CSS": 26,
+   "HTML": 14
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

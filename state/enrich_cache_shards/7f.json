@@ -4793,9 +4793,9 @@
   }
  },
  "iffiX/neutrino": {
-  "rel_ver": "v0.6.2",
-  "rel_pub": "2026-11-25",
-  "rel_days": 1,
+  "rel_ver": "v0.7.6",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4811,9 +4811,9 @@
    "Swift": 4,
    "Go": 3
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",

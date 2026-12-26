@@ -406,7 +406,7 @@
   "commit_90d": 110,
   "rel_ver": "v1.6.1",
   "rel_pub": "2026-10-25",
-  "rel_days": 55,
+  "rel_days": 62,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -419,10 +419,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5275,12 +5275,12 @@
   }
  },
  "thiagodmont/greeg": {
-  "commit_90d": 637,
-  "commit_7d": 24,
+  "commit_90d": 502,
+  "commit_7d": 3,
   "rel_ver": "v0.14.1",
   "rel_pub": "2026-11-13",
-  "rel_days": 13,
-  "rel_n90": 12,
+  "rel_days": 43,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5294,21 +5294,21 @@
    "Tree-sitter Query": 0,
    "Shell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
   }
  },
  "daiwk/collections": {
-  "commit_90d": 45,
-  "commit_7d": 1,
+  "commit_90d": 43,
+  "commit_7d": 13,
   "rel_ver": "release_20251229",
   "rel_pub": "2025-12-29",
-  "rel_days": 332,
+  "rel_days": 362,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -5321,10 +5321,10 @@
    "Python": 76,
    "Shell": 24
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
@@ -6247,6 +6247,29 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "anasfik/replicate": {
+  "rel_ver": "1.0.0",
+  "rel_pub": "2023-02-13",
+  "rel_days": 1412,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dart": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

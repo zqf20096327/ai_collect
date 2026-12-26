@@ -252,11 +252,11 @@
   }
  },
  "apache/hamilton": {
-  "commit_90d": 124,
-  "commit_7d": 23,
+  "commit_90d": 87,
+  "commit_7d": 8,
   "rel_ver": "apache-hamilton-v1.90.0-incubating-RC0",
   "rel_pub": "2026-04-25",
-  "rel_days": 238,
+  "rel_days": 245,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "Shell": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -430,7 +430,7 @@
   "commit_7d": 0,
   "rel_ver": "v0.8.4",
   "rel_pub": "2026-11-23",
-  "rel_days": 26,
+  "rel_days": 33,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -444,10 +444,10 @@
    "Jupyter Notebook": 2,
    "C": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4176,7 +4176,7 @@
  "mojomast/open-higgsfield-skills": {
   "rel_ver": "v0.1.1-demo",
   "rel_pub": "2026-10-30",
-  "rel_days": 4,
+  "rel_days": 57,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -4189,9 +4189,9 @@
    "Python": 99,
    "JavaScript": 1
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261103",
+   "release": "20261226",
    "security": "20261103",
    "contrib": "20261103",
    "lang": "20261103",
@@ -4336,11 +4336,11 @@
   }
  },
  "jupyterlab/jupyter-ai": {
-  "commit_90d": 60,
-  "commit_7d": 7,
+  "commit_90d": 56,
+  "commit_7d": 1,
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 7,
+  "rel_days": 15,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -4355,10 +4355,10 @@
    "Shell": 9,
    "JavaScript": 6
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261218",
-   "release": "20261218",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261213",
    "contrib": "20261113",
    "lang": "20261113"
@@ -5407,6 +5407,27 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "SAPTARSHI-coder/lasa-drug-error-detection": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 51,
+   "HTML": 47,
+   "Batchfile": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

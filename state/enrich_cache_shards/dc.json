@@ -442,12 +442,12 @@
   }
  },
  "kaito-project/kaito": {
-  "commit_7d": 5,
-  "commit_90d": 177,
+  "commit_7d": 3,
+  "commit_90d": 174,
   "rel_ver": "v0.13.1",
   "rel_pub": "2026-12-18",
-  "rel_days": 1,
-  "rel_n90": 8,
+  "rel_days": 8,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -462,10 +462,10 @@
    "MDX": 1,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -746,11 +746,11 @@
   }
  },
  "openvort/openvort": {
-  "commit_7d": 0,
-  "commit_90d": 11,
+  "commit_7d": 2,
+  "commit_90d": 12,
   "rel_ver": "v0.13.0",
   "rel_pub": "2026-04-27",
-  "rel_days": 204,
+  "rel_days": 243,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -766,10 +766,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1495,7 +1495,7 @@
  "Kim2091/vapourkit": {
   "rel_ver": "v2.1.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 18,
+  "rel_days": 48,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1511,9 +1511,9 @@
    "NSIS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
@@ -5075,11 +5075,11 @@
   }
  },
  "BaaRai/ARTEX": {
-  "commit_90d": 2614,
-  "commit_7d": 385,
+  "commit_90d": 3023,
+  "commit_7d": 417,
   "rel_ver": "v0.7.2",
   "rel_pub": "2026-12-14",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
@@ -5104,10 +5104,10 @@
    "PLpgSQL": 1,
    "JavaScript": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261221",
    "contrib": "20261121",
    "lang": "20261121"
@@ -6157,5 +6157,49 @@
   },
   "commit_90d": 9,
   "commit_7d": 9
+ },
+ "tse-wei-chen/hs-sql-agent": {
+  "rel_ver": "v4.0.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "C#": 91,
+   "Vue": 5,
+   "TypeScript": 2,
+   "JavaScript": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "ishandutta2007/Awesome-Enterprise-Machine-Learning-Platform": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
  }
 }

@@ -353,8 +353,8 @@
   }
  },
  "amitshekhariitbhu/ai-engineering-interview-questions": {
-  "commit_90d": 136,
-  "commit_7d": 21,
+  "commit_90d": 146,
+  "commit_7d": 8,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -365,10 +365,10 @@
   "lang": {
    "Markdown": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -483,8 +483,8 @@
   }
  },
  "WASasquatch/was-node-suite-comfyui": {
-  "commit_90d": 148,
-  "commit_7d": 13,
+  "commit_90d": 155,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -497,21 +497,21 @@
    "JavaScript": 27,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Open-Source-Legal/OpenContracts": {
-  "commit_90d": 276,
-  "commit_7d": 0,
+  "commit_90d": 787,
+  "commit_7d": 532,
   "rel_ver": "v3.1.1",
   "rel_pub": "2026-09-10",
-  "rel_days": 100,
+  "rel_days": 107,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -527,21 +527,21 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "goodroot/hyprwhspr": {
-  "commit_90d": 474,
-  "commit_7d": 25,
-  "rel_ver": "v1.60.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "commit_90d": 487,
+  "commit_7d": 20,
+  "rel_ver": "v1.62.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -557,20 +557,20 @@
    "Nix": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "tensorlakeai/tensorlake": {
-  "commit_90d": 94,
-  "commit_7d": 4,
-  "rel_ver": "cli-v0.6.4",
-  "rel_pub": "2026-12-18",
+  "commit_90d": 97,
+  "commit_7d": 5,
+  "rel_ver": "cli-v0.6.6",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -594,10 +594,10 @@
    "JavaScript": 1,
    "Just": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -684,11 +684,11 @@
    "Elixir": 5,
    "Go": 4
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261224",
    "release": "20261224",
-   "security": "20261126",
+   "security": "20261226",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -752,11 +752,11 @@
   }
  },
  "NVIDIA/SkillEvaluator": {
-  "commit_90d": 853,
-  "commit_7d": 69,
+  "commit_90d": 852,
+  "commit_7d": 8,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -772,10 +772,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1004,11 +1004,11 @@
    "Ruby": 0,
    "Shell": 0
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261126",
+   "security": "20261226",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -2326,16 +2326,16 @@
    "Shell": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261220",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 197,
-  "commit_7d": 0
+  "commit_90d": 141,
+  "commit_7d": 10
  },
  "CambrianTech/continuum": {
   "rel_ver": "canary-d363abb4312d",
@@ -4481,13 +4481,16 @@
    "CSS": 1,
    "PowerShell": 1
   },
-  "enriched_at": "20261029",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261029",
+   "release": "20261226",
    "security": "20261029",
    "contrib": "20261029",
-   "lang": "20261029"
-  }
+   "lang": "20261029",
+   "commit": "20261226"
+  },
+  "commit_90d": 46,
+  "commit_7d": 4
  },
  "KhanbalaRashidov/ai-travel-platform": {
   "rel_ver": null,
@@ -6293,6 +6296,26 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "lonecatone23/ComfyUI_LC123_nodes": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 55,
+   "JavaScript": 45
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -379,8 +379,8 @@
   }
  },
  "yuxiaopeng/Github-Ranking-AI": {
-  "commit_7d": 0,
-  "commit_90d": 82,
+  "commit_7d": 3,
+  "commit_90d": 46,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -393,10 +393,10 @@
    "Shell": 1,
    "Ruby": 0
   },
-  "enriched_at": "20261116",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261116",
-   "release": "20261116",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

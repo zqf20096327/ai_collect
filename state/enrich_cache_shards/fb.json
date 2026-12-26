@@ -194,11 +194,11 @@
   }
  },
  "siddsachar/row-bot": {
-  "commit_7d": 920,
-  "commit_90d": 5557,
-  "rel_ver": "v5.5.1",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "commit_7d": 2255,
+  "commit_90d": 7608,
+  "rel_ver": "v5.5.2",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -216,20 +216,20 @@
    "MDX": 1,
    "JavaScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "amd/gaia": {
-  "commit_7d": 378,
-  "commit_90d": 4081,
-  "rel_ver": "v0.28.1-rc12",
-  "rel_pub": "2026-12-18",
+  "commit_7d": 329,
+  "commit_90d": 4185,
+  "rel_ver": "v0.28.2-rc23",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": true,
@@ -246,10 +246,10 @@
    "C++": 4,
    "HTML": 3
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4775,6 +4775,33 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "workflow-builder/rek": {
+  "rel_ver": "v3",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 81,
+   "Shell": 7,
+   "JavaScript": 6,
+   "CSS": 3,
+   "HTML": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

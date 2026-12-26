@@ -225,11 +225,11 @@
   }
  },
  "comarkdown/comark": {
-  "commit_90d": 220,
-  "commit_7d": 16,
-  "rel_ver": "v0.10.1",
-  "rel_pub": "2026-12-11",
-  "rel_days": 8,
+  "commit_90d": 215,
+  "commit_7d": 8,
+  "rel_ver": "v0.11.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -244,10 +244,10 @@
    "Svelte": 2,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4122,10 +4122,10 @@
   }
  },
  "JunWan666/astrbot-for-android": {
-  "rel_ver": "v1.5.1",
-  "rel_pub": "2026-11-19",
-  "rel_days": 7,
-  "rel_n90": 9,
+  "rel_ver": "v1.5.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 15,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4140,9 +4140,9 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261027",
    "contrib": "20261027",
    "lang": "20261027",
@@ -6221,6 +6221,59 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "bharinosha/espectre": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "CHENZHIJIE255/wanxiang-engine": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Java": 87,
+   "Vue": 6,
+   "JavaScript": 6,
+   "CSS": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

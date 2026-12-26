@@ -5440,9 +5440,9 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261218",
+   "release": "20261226",
    "security": "20261218",
    "contrib": "20261218",
    "lang": "20261218",
@@ -5748,6 +5748,46 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Hakuboku5555/ComfyUI-ExperimentGuard": {
+  "rel_ver": "v0.1.0-beta.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "PattikAI/no-bullshit-ml-roadmap": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -1,11 +1,11 @@
 {
  "khoj-ai/khoj": {
-  "commit_7d": 19,
-  "commit_90d": 19,
-  "rel_ver": "2.0.0-beta.28",
-  "rel_pub": "2026-03-26",
-  "rel_days": 268,
-  "rel_n90": 0,
+  "commit_7d": 52,
+  "commit_90d": 87,
+  "rel_ver": "2.0.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 6,
@@ -27,10 +27,10 @@
    "HTML": 3,
    "Emacs Lisp": 2
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -261,10 +261,10 @@
  },
  "open-webui/mcpo": {
   "commit_90d": 63,
-  "commit_7d": 4,
+  "commit_7d": 0,
   "rel_ver": "v0.0.23",
   "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -278,10 +278,10 @@
    "HTML": 3,
    "Dockerfile": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -394,11 +394,11 @@
   }
  },
  "Syngnat/GoNavi": {
-  "commit_90d": 1896,
-  "commit_7d": 68,
+  "commit_90d": 1793,
+  "commit_7d": 122,
   "rel_ver": "dev-latest",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -414,10 +414,10 @@
    "Python": 1,
    "HTML": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -480,11 +480,11 @@
   }
  },
  "skforecast/skforecast": {
-  "commit_90d": 1878,
-  "commit_7d": 217,
+  "commit_90d": 1888,
+  "commit_7d": 15,
   "rel_ver": "v0.28.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -499,10 +499,10 @@
    "JavaScript": 0,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -539,12 +539,12 @@
   }
  },
  "FalkorDB/GraphRAG-SDK": {
-  "commit_90d": 551,
-  "commit_7d": 23,
-  "rel_ver": "v1.8.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
-  "rel_n90": 5,
+  "commit_90d": 763,
+  "commit_7d": 130,
+  "rel_ver": "v1.9.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -557,10 +557,10 @@
    "Jupyter Notebook": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2001,9 +2001,9 @@
   }
  },
  "ry-ops/proxmox-mcp-server": {
-  "rel_ver": "v2.14.0",
-  "rel_pub": "2026-11-12",
-  "rel_days": 14,
+  "rel_ver": "v3.1.2",
+  "rel_pub": "2026-12-06",
+  "rel_days": 20,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2017,16 +2017,16 @@
    "Shell": 7,
    "Dockerfile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 86,
-  "commit_7d": 2
+  "commit_90d": 153,
+  "commit_7d": 4
  },
  "voight-dev/voight": {
   "rel_ver": null,
@@ -4183,11 +4183,11 @@
   }
  },
  "ForeactLabs/OpenExecutive": {
-  "commit_90d": 1151,
-  "commit_7d": 15,
-  "rel_ver": "v0.8.7",
-  "rel_pub": "2026-12-14",
-  "rel_days": 5,
+  "commit_90d": 990,
+  "commit_7d": 5,
+  "rel_ver": "v0.8.8",
+  "rel_pub": "2026-12-19",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4207,10 +4207,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261214",
    "contrib": "20261114",
    "lang": "20261114"
@@ -4499,16 +4499,16 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261221",
    "security": "20261121",
    "contrib": "20261121",
    "lang": "20261121",
-   "commit": "20261123"
+   "commit": "20261226"
   },
-  "commit_90d": 18,
-  "commit_7d": 13
+  "commit_90d": 20,
+  "commit_7d": 0
  },
  "leeoisaboy/cosyvoice-lora-finetune-framework": {
   "rel_ver": null,
@@ -5248,6 +5248,29 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "whoashish115/meloryn-world": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 76,
+   "PowerShell": 7,
+   "CSS": 6,
+   "JavaScript": 6,
+   "Shell": 4
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

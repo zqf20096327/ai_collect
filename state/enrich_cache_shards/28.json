@@ -147,11 +147,11 @@
   }
  },
  "yilewang/llm-for-zotero": {
-  "commit_7d": 59,
-  "commit_90d": 1387,
-  "rel_ver": "v3.9.24-beta.3",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_7d": 62,
+  "commit_90d": 1375,
+  "rel_ver": "v3.9.25-beta.2",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -167,22 +167,22 @@
    "JavaScript": 0,
    "Python": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "mflux-community/mflux": {
-  "commit_7d": 11,
-  "commit_90d": 169,
+  "commit_7d": 9,
+  "commit_90d": 167,
   "rel_ver": "v.0.25.0",
   "rel_pub": "2026-12-18",
-  "rel_days": 1,
-  "rel_n90": 6,
+  "rel_days": 8,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -194,10 +194,10 @@
    "Python": 100,
    "Just": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -310,11 +310,11 @@
   }
  },
  "NVIDIA-NeMo/Automodel": {
-  "commit_7d": 55,
-  "commit_90d": 733,
+  "commit_7d": 42,
+  "commit_90d": 726,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 59,
+  "rel_days": 66,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -330,10 +330,10 @@
    "Jupyter Notebook": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5982,6 +5982,51 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "sustainlab-group/sustainbench": {
+  "commit_90d": 2,
+  "commit_7d": 2,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 48,
+   "R": 26,
+   "Jupyter Notebook": 26
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "nrdxp/grounding-necessity": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Lean": 98,
+   "Nix": 1,
+   "Makefile": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

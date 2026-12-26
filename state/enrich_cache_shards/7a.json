@@ -119,11 +119,11 @@
   }
  },
  "amazon-science/chronos-forecasting": {
-  "commit_90d": 18,
-  "commit_7d": 9,
+  "commit_90d": 20,
+  "commit_7d": 2,
   "rel_ver": "v3.0.0",
   "rel_pub": "2026-12-04",
-  "rel_days": 15,
+  "rel_days": 22,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -135,10 +135,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -359,11 +359,11 @@
   }
  },
  "xuzhougeng/wisp-science": {
-  "commit_90d": 488,
-  "commit_7d": 37,
-  "rel_ver": "v1.29.0",
-  "rel_pub": "2026-12-17",
-  "rel_days": 2,
+  "commit_90d": 436,
+  "commit_7d": 7,
+  "rel_ver": "v1.30.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -379,10 +379,10 @@
    "TypeScript": 7,
    "C#": 4
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

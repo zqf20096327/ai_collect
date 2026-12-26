@@ -118,11 +118,11 @@
   }
  },
  "PennyLaneAI/pennylane": {
-  "commit_7d": 30,
-  "commit_90d": 427,
+  "commit_7d": 9,
+  "commit_90d": 415,
   "rel_ver": "v2.0.0b1",
   "rel_pub": "2026-12-14",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
@@ -136,10 +136,10 @@
    "OpenQASM": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -175,8 +175,8 @@
   }
  },
  "yunionio/cloudpods": {
-  "commit_7d": 10,
-  "commit_90d": 196,
+  "commit_7d": 14,
+  "commit_90d": 191,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -191,10 +191,10 @@
    "Makefile": 0,
    "Python": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -202,10 +202,10 @@
  },
  "pytorch/audio": {
   "commit_7d": 0,
-  "commit_90d": 8,
+  "commit_90d": 7,
   "rel_ver": "v2.11.1",
   "rel_pub": "2026-10-28",
-  "rel_days": 52,
+  "rel_days": 59,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -221,10 +221,10 @@
    "Shell": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -257,11 +257,11 @@
   }
  },
  "trpc-group/trpc-agent-go": {
-  "commit_7d": 9,
-  "commit_90d": 89,
+  "commit_7d": 15,
+  "commit_90d": 96,
   "rel_ver": "knowledge/vectorstore/pgvector/v1.13.1",
   "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
@@ -277,10 +277,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5853,6 +5853,25 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "tjamescouch/bigbabytalk": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

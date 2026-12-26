@@ -314,10 +314,10 @@
   }
  },
  "tianma-if/edgeever": {
-  "commit_7d": 152,
-  "commit_90d": 1783,
-  "rel_ver": "v2.67.0",
-  "rel_pub": "2026-12-18",
+  "commit_7d": 155,
+  "commit_90d": 1745,
+  "rel_ver": "v2.75.2",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -334,10 +334,10 @@
    "Swift": 5,
    "CSS": 2
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2391,13 +2391,16 @@
    "Shell": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261226",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261226"
+  },
+  "commit_90d": 132,
+  "commit_7d": 3
  },
  "Devinterview-io/data-processing-interview-questions": {
   "rel_ver": null,
@@ -5326,9 +5329,9 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",
@@ -5854,13 +5857,16 @@
    "Shell": 3,
    "PowerShell": 2
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261215",
    "security": "20261215",
    "contrib": "20261215",
-   "lang": "20261215"
-  }
+   "lang": "20261215",
+   "commit": "20261226"
+  },
+  "commit_90d": 222,
+  "commit_7d": 128
  },
  "gahingwoo/woa-rockchip-npu": {
   "rel_ver": null,
@@ -6197,6 +6203,53 @@
    "security": "20261223",
    "contrib": "20261223",
    "lang": "20261223"
+  }
+ },
+ "vunokfertoas/medusa": {
+  "commit_90d": 15,
+  "commit_7d": 15,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "OsamaAtiq12/ComfyUI-H3-Face-Editor": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 52,
+   "HTML": 28,
+   "Python": 19
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -118,11 +118,11 @@
   }
  },
  "YILS-LIN/short-video-factory": {
-  "commit_7d": 14,
+  "commit_7d": 2,
   "commit_90d": 63,
   "rel_ver": "v1.5.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -138,10 +138,10 @@
    "SCSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -284,11 +284,11 @@
   }
  },
  "ArcadeData/arcadedb": {
-  "commit_7d": 283,
-  "commit_90d": 6151,
+  "commit_7d": 260,
+  "commit_90d": 5844,
   "rel_ver": "26.12.1",
   "rel_pub": "2026-12-08",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -313,10 +313,10 @@
    "JavaScript": 2,
    "TypeScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -428,8 +428,8 @@
   }
  },
  "walidboulanouar/awesome-jev-use-cases": {
-  "commit_7d": 0,
-  "commit_90d": 47,
+  "commit_7d": 19,
+  "commit_90d": 37,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -438,10 +438,10 @@
   "sec_ids": [],
   "contrib_n": 10,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1183,16 +1183,16 @@
    "CSS": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 320,
-  "commit_7d": 35
+  "commit_90d": 421,
+  "commit_7d": 48
  },
  "BioMedIA-MBZUAI/FetalCLIP": {
   "rel_ver": null,
@@ -4276,8 +4276,8 @@
   }
  },
  "kevinnie2003/LOMAssistant": {
-  "rel_ver": "v3.8.2",
-  "rel_pub": "2026-11-24",
+  "rel_ver": "v3.10.1",
+  "rel_pub": "2026-12-24",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4293,9 +4293,9 @@
    "Shell": 0,
    "Lua": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261027",
    "contrib": "20261027",
    "lang": "20261027",
@@ -5980,6 +5980,26 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "hudazero/timpa-model-agy": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "JavaScript": 63,
+   "HTML": 37
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

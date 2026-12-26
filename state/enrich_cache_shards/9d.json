@@ -1,11 +1,11 @@
 {
  "codexu/note-gen": {
-  "commit_7d": 47,
-  "commit_90d": 260,
-  "rel_ver": "note-gen-v0.41.0",
-  "rel_pub": "2026-12-14",
-  "rel_days": 5,
-  "rel_n90": 10,
+  "commit_7d": 76,
+  "commit_90d": 319,
+  "rel_ver": "note-gen-v0.42.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -20,10 +20,10 @@
    "Kotlin": 0,
    "Swift": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -120,8 +120,8 @@
   }
  },
  "peonist-ai/halogen-flash-server": {
-  "commit_7d": 9,
-  "commit_90d": 154,
+  "commit_7d": 8,
+  "commit_90d": 141,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -133,10 +133,10 @@
    "Shell": 82,
    "Python": 18
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -944,12 +944,12 @@
   }
  },
  "butttons/dora": {
-  "commit_7d": 0,
-  "commit_90d": 0,
-  "rel_ver": "v2.0.0",
-  "rel_pub": "2026-03-10",
-  "rel_days": 222,
-  "rel_n90": 0,
+  "commit_7d": 3,
+  "commit_90d": 3,
+  "rel_ver": "v3.0.1",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -960,10 +960,10 @@
   "lang": {
    "TypeScript": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -4104,16 +4104,16 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261205",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261205",
    "security": "20261105",
    "contrib": "20261105",
    "lang": "20261105",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 47,
-  "commit_7d": 12,
+  "commit_90d": 77,
+  "commit_7d": 0,
   "rel_pub": "2026-12-03",
   "rel_days": 2,
   "rel_n90": 6,

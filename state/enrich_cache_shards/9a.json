@@ -265,12 +265,12 @@
   }
  },
  "moyangzhan/langchain4j-aideepin": {
-  "commit_90d": 130,
-  "commit_7d": 9,
-  "rel_ver": "v3.34.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
-  "rel_n90": 4,
+  "commit_90d": 155,
+  "commit_7d": 25,
+  "rel_ver": "v3.35.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -287,10 +287,10 @@
    "PLpgSQL": 3,
    "Less": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1306,7 +1306,7 @@
  },
  "yakupzengin/fitness-trainer-pose-estimation": {
   "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1320,10 +1320,10 @@
    "HTML": 15,
    "CSS": 13
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1428,16 +1428,16 @@
    "PowerShell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 290,
-  "commit_7d": 0
+  "commit_90d": 400,
+  "commit_7d": 12
  },
  "mloda-ai/mloda": {
   "rel_ver": "0.23.0",
@@ -5626,6 +5626,29 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "DanielStrandt/FewerOC": {
+  "rel_ver": "v1.5.6",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

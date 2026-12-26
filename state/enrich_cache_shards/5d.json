@@ -294,11 +294,11 @@
   }
  },
  "langgraph4j/langgraph4j": {
-  "commit_7d": 9,
-  "commit_90d": 554,
-  "rel_ver": "v1.9.14",
-  "rel_pub": "2026-12-14",
-  "rel_days": 5,
+  "commit_7d": 15,
+  "commit_90d": 522,
+  "rel_ver": "v1.9.15",
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -314,10 +314,10 @@
    "TypeScript": 3,
    "Mustache": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -384,8 +384,8 @@
   }
  },
  "e2b-dev/e2b-cookbook": {
-  "commit_7d": 38,
-  "commit_90d": 217,
+  "commit_7d": 2,
+  "commit_90d": 218,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -398,18 +398,18 @@
    "JavaScript": 22,
    "Python": 8
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "ArcadeAI/arcade-mcp": {
-  "commit_7d": 2,
-  "commit_90d": 56,
+  "commit_7d": 0,
+  "commit_90d": 50,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 1,
@@ -425,10 +425,10 @@
    "Jinja": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5748,6 +5748,29 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "udbhav-metla/Ember": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 56,
+   "JavaScript": 20,
+   "CSS": 16,
+   "HTML": 7,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -1,9 +1,9 @@
 {
  "chatboxai/chatbox": {
-  "commit_7d": 21,
-  "commit_90d": 563,
-  "rel_ver": "v1.25.1",
-  "rel_pub": "2026-12-18",
+  "commit_7d": 17,
+  "commit_90d": 570,
+  "rel_ver": "v1.25.2",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 6,
   "rel_pre": false,
@@ -20,10 +20,10 @@
    "EJS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -380,12 +380,12 @@
   }
  },
  "bghira/SimpleTuner": {
-  "commit_90d": 1765,
-  "commit_7d": 406,
-  "rel_ver": "v5.2.0",
-  "rel_pub": "2026-12-15",
-  "rel_days": 4,
-  "rel_n90": 9,
+  "commit_90d": 1848,
+  "commit_7d": 110,
+  "rel_ver": "v5.3.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -400,10 +400,10 @@
    "CSS": 2,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5887,8 +5887,8 @@
   }
  },
  "gogoymh/ontology-anything": {
-  "commit_90d": 581,
-  "commit_7d": 318,
+  "commit_90d": 640,
+  "commit_7d": 59,
   "rel_ver": "v0.1.0",
   "rel_none": false,
   "sec_n": 0,
@@ -5903,16 +5903,16 @@
    "Shell": 0,
    "Swift": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
   },
   "rel_pub": "2026-12-13",
-  "rel_days": 6,
+  "rel_days": 13,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -6288,6 +6288,29 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "hejny/webgpt": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "TypeScript": 83,
+   "PLpgSQL": 8,
+   "CSS": 5,
+   "HTML": 3,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

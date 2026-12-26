@@ -255,12 +255,12 @@
   }
  },
  "beehive-lab/TornadoVM": {
-  "commit_90d": 1026,
-  "commit_7d": 0,
-  "rel_ver": "v8.3.0",
-  "rel_pub": "2026-12-10",
-  "rel_days": 9,
-  "rel_n90": 10,
+  "commit_90d": 1094,
+  "commit_7d": 54,
+  "rel_ver": "v8.3.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -275,22 +275,22 @@
    "C": 0,
    "Cuda": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "NPC-Worldwide/npcpy": {
-  "commit_90d": 387,
-  "commit_7d": 45,
-  "rel_ver": "v2.1.30",
-  "rel_pub": "2026-11-28",
-  "rel_days": 21,
-  "rel_n90": 11,
+  "commit_90d": 447,
+  "commit_7d": 61,
+  "rel_ver": "v2.1.31",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -303,10 +303,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

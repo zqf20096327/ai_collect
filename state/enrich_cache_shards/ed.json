@@ -320,10 +320,10 @@
  },
  "datastax/jvector": {
   "commit_7d": 0,
-  "commit_90d": 83,
+  "commit_90d": 82,
   "rel_ver": "4.1.0-rc.2",
   "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -339,10 +339,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -483,8 +483,8 @@
   }
  },
  "anthropics/oss-scanner": {
-  "commit_7d": 62,
-  "commit_90d": 1600,
+  "commit_7d": 22,
+  "commit_90d": 1633,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -496,10 +496,10 @@
    "Dockerfile": 72,
    "Python": 28
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1033,8 +1033,8 @@
   }
  },
  "NousResearch/hermes-official-plugins": {
-  "commit_7d": 34,
-  "commit_90d": 1291,
+  "commit_7d": 25,
+  "commit_90d": 1446,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1048,11 +1048,11 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261217",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261217",
-   "release": "20261217",
-   "security": "20261018",
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -4441,13 +4441,16 @@
    "JavaScript": 18,
    "HTML": 3
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261226",
    "security": "20261111",
    "contrib": "20261111",
-   "lang": "20261111"
-  }
+   "lang": "20261111",
+   "commit": "20261226"
+  },
+  "commit_90d": 13,
+  "commit_7d": 0
  },
  "HyxiaoGe/LingDraft": {
   "rel_ver": null,
@@ -5902,6 +5905,29 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "rhaist/machinery-learning": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "MDX": 27,
+   "TeX": 20,
+   "JavaScript": 18,
+   "Astro": 17,
+   "CSS": 10
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

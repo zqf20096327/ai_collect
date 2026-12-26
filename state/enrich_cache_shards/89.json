@@ -1,11 +1,11 @@
 {
  "SillyTavern/SillyTavern": {
-  "commit_7d": 2,
-  "commit_90d": 7,
-  "rel_ver": "1.19.1",
-  "rel_pub": "2026-11-19",
-  "rel_days": 30,
-  "rel_n90": 1,
+  "commit_7d": 17,
+  "commit_90d": 214,
+  "rel_ver": "1.20.1",
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 15,
@@ -29,10 +29,10 @@
    "Less": 0,
    "Jupyter Notebook": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -185,11 +185,11 @@
   }
  },
  "jeremylongshore/tons-of-skills-marketplace": {
-  "commit_7d": 23,
-  "commit_90d": 562,
+  "commit_7d": 37,
+  "commit_90d": 559,
   "rel_ver": "v4.34.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -205,10 +205,10 @@
    "Shell": 5,
    "Astro": 4
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -489,11 +489,11 @@
   }
  },
  "codelibs/fess": {
-  "commit_7d": 126,
-  "commit_90d": 720,
+  "commit_7d": 154,
+  "commit_90d": 829,
   "rel_ver": "fess-15.10.0",
   "rel_pub": "2026-12-06",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -511,10 +511,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1083,8 +1083,8 @@
   }
  },
  "greatfrontend/black-friday-cyber-monday-deals": {
-  "commit_7d": 3,
-  "commit_90d": 3,
+  "commit_7d": 0,
+  "commit_90d": 104,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1093,10 +1093,10 @@
   "sec_ids": [],
   "contrib_n": 44,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

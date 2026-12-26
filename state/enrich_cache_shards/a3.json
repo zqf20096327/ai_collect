@@ -167,11 +167,11 @@
   }
  },
  "NVIDIA/physicsnemo": {
-  "commit_90d": 255,
-  "commit_7d": 13,
+  "commit_90d": 259,
+  "commit_7d": 7,
   "rel_ver": "v2.3.0",
   "rel_pub": "2026-11-21",
-  "rel_days": 28,
+  "rel_days": 35,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -187,10 +187,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5053,22 +5053,22 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261224",
    "release": "20261224",
-   "security": "20261126",
+   "security": "20261226",
    "contrib": "20261126",
    "lang": "20261126"
   }
  },
  "lucienhuangfu/eLLM": {
-  "commit_90d": 26,
+  "commit_90d": 0,
   "commit_7d": 0,
   "rel_ver": "Release",
   "rel_pub": "2026-09-04",
-  "rel_days": 83,
-  "rel_n90": 1,
+  "rel_days": 113,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5082,22 +5082,22 @@
    "Jinja": 0,
    "PowerShell": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
   }
  },
  "Adibvafa/CodonTransformer": {
-  "commit_90d": 2,
-  "commit_7d": 1,
-  "rel_ver": "v1.6.7",
-  "rel_pub": "2025-04-04",
-  "rel_days": 601,
-  "rel_n90": 0,
+  "commit_90d": 4,
+  "commit_7d": 0,
+  "rel_ver": "v1.6.9",
+  "rel_pub": "2026-11-27",
+  "rel_days": 29,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5111,10 +5111,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"

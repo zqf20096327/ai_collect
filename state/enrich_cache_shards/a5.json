@@ -111,11 +111,11 @@
   }
  },
  "google/tunix": {
-  "commit_90d": 914,
-  "commit_7d": 95,
+  "commit_90d": 915,
+  "commit_7d": 31,
   "rel_ver": "v0.1.8",
   "rel_pub": "2026-11-20",
-  "rel_days": 29,
+  "rel_days": 36,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -131,10 +131,10 @@
    "Jupyter Notebook": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -171,8 +171,8 @@
   }
  },
  "xenodium/agent-shell": {
-  "commit_90d": 457,
-  "commit_7d": 27,
+  "commit_90d": 465,
+  "commit_7d": 45,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -183,10 +183,10 @@
   "lang": {
    "Emacs Lisp": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -316,8 +316,8 @@
   }
  },
  "atlassian/atlassian-mcp-server": {
-  "commit_90d": 21,
-  "commit_7d": 0,
+  "commit_90d": 23,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -329,10 +329,10 @@
    "JavaScript": 74,
    "Python": 26
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -474,8 +474,8 @@
   }
  },
  "deepseek-ai/DeepSelect": {
-  "commit_90d": 7,
-  "commit_7d": 1,
+  "commit_90d": 3,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -489,10 +489,10 @@
    "AGS Script": 16,
    "C++": 10
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5048,11 +5048,11 @@
    "C#": 5,
    "Rust": 3
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261224",
    "release": "20261224",
-   "security": "20261126",
+   "security": "20261226",
    "contrib": "20261126",
    "lang": "20261126"
   }
@@ -5896,6 +5896,50 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Miruko2/eleme-agent": {
+  "rel_ver": "v0.4.4",
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
+  "rel_n90": 7,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 70,
+   "JavaScript": 17,
+   "CSS": 9,
+   "NSIS": 3,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "ludmal/open-factory": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -187,11 +187,11 @@
   }
  },
  "FB208/OpenBidKit_Yibiao": {
-  "commit_90d": 275,
-  "commit_7d": 24,
-  "rel_ver": "v2.35.3",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 253,
+  "commit_7d": 27,
+  "rel_ver": "v2.36.4",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
    "C#": 5,
    "Python": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -247,13 +247,13 @@
   }
  },
  "DevXDojo/MrRSS": {
-  "commit_90d": 308,
-  "commit_7d": 43,
-  "rel_ver": "v1.4.5",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 305,
+  "commit_7d": 27,
+  "rel_ver": "v1.4.6",
+  "rel_pub": "2026-12-19",
+  "rel_days": 7,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 4,
   "sec_worst": "high",
@@ -272,10 +272,10 @@
    "CSS": 1,
    "Python": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -509,8 +509,8 @@
   "rel_pre": true
  },
  "lartpang/awesome-segmentation-saliency-dataset": {
-  "commit_90d": 5,
-  "commit_7d": 1,
+  "commit_90d": 3,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -519,10 +519,10 @@
   "sec_ids": [],
   "contrib_n": 2,
   "lang": {},
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1523,7 +1523,7 @@
  "0dayInc/pwn": {
   "rel_ver": "0.5.800",
   "rel_pub": "2026-11-20",
-  "rel_days": 6,
+  "rel_days": 36,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1539,16 +1539,16 @@
    "C": 0,
    "Java": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 181,
-  "commit_7d": 15
+  "commit_90d": 132,
+  "commit_7d": 0
  },
  "matt-bentley/LLM-RAG-Architecture": {
   "rel_ver": null,
@@ -5674,6 +5674,50 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "lxh999/-qwen4-35ba3b-Skydive-": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 99,
+   "PowerShell": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "tomcat8615/dsh-jailbreak-lite": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -1651,16 +1651,16 @@
    "PowerShell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 162,
-  "commit_7d": 41
+  "commit_90d": 219,
+  "commit_7d": 3
  },
  "janetom645-coder/mcd-buddy": {
   "rel_ver": null,
@@ -5541,6 +5541,33 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "chessai/komugi": {
+  "rel_ver": "model-komugi-c6-s1476600-de04514e",
+  "rel_pub": "2026-12-08",
+  "rel_days": 18,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 76,
+   "TypeScript": 21,
+   "Cython": 1,
+   "JavaScript": 1,
+   "Rust": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

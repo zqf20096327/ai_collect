@@ -1,6 +1,6 @@
 {
  "microsoft/AI-For-Beginners": {
-  "commit_7d": 31,
+  "commit_7d": 0,
   "commit_90d": 108,
   "rel_ver": null,
   "rel_none": true,
@@ -16,10 +16,10 @@
    "Vue": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -183,7 +183,7 @@
  },
  "huhusmang/Awesome-LLMs-for-Vulnerability-Detection": {
   "commit_7d": 7,
-  "commit_90d": 92,
+  "commit_90d": 91,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -194,10 +194,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1128,9 +1128,9 @@
   "commit_7d": 0
  },
  "highflame-ai/ramparts": {
-  "rel_ver": "v0.8.10",
-  "rel_pub": "2026-10-01",
-  "rel_days": 56,
+  "rel_ver": "v0.9.1",
+  "rel_pub": "2026-12-10",
+  "rel_days": 16,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -1144,16 +1144,16 @@
    "YARA": 9,
    "Makefile": 2
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 10,
-  "commit_7d": 8
+  "commit_90d": 19,
+  "commit_7d": 0
  },
  "VectorInstitute/cyclops": {
   "rel_ver": "v0.3.0",
@@ -5378,6 +5378,32 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "khang99kl/infisical": {
+  "commit_90d": 18,
+  "commit_7d": 18,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

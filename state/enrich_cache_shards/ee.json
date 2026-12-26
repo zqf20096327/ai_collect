@@ -60,11 +60,11 @@
   }
  },
  "openclaw/Peekaboo": {
-  "commit_90d": 446,
-  "commit_7d": 32,
-  "rel_ver": "v4.9.12",
-  "rel_pub": "2026-12-13",
-  "rel_days": 6,
+  "commit_90d": 452,
+  "commit_7d": 85,
+  "rel_ver": "v4.11.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -80,10 +80,10 @@
    "Python": 0,
    "C": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -173,11 +173,11 @@
   }
  },
  "Darkatse/TauriTavern": {
-  "commit_90d": 520,
+  "commit_90d": 471,
   "commit_7d": 0,
   "rel_ver": "Canary",
   "rel_pub": "2026-04-26",
-  "rel_days": 237,
+  "rel_days": 244,
   "rel_n90": 3,
   "rel_pre": true,
   "rel_none": false,
@@ -193,21 +193,21 @@
    "HTML": 5,
    "CSS": 3
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "study8677/repobrain": {
-  "commit_90d": 65,
-  "commit_7d": 53,
+  "commit_90d": 184,
+  "commit_7d": 119,
   "rel_ver": "v0.4.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -222,10 +222,10 @@
    "Batchfile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

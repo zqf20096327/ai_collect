@@ -145,11 +145,11 @@
   }
  },
  "MemTensor/memmy-agent": {
-  "commit_90d": 2089,
-  "commit_7d": 42,
-  "rel_ver": "v1.3.0",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 2158,
+  "commit_7d": 22,
+  "rel_ver": "v1.3.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -165,10 +165,10 @@
    "PowerShell": 1,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -205,12 +205,12 @@
   }
  },
  "tomasz-tomczyk/crit": {
-  "commit_90d": 226,
-  "commit_7d": 13,
+  "commit_90d": 219,
+  "commit_7d": 11,
   "rel_ver": "v0.25.1",
   "rel_pub": "2026-12-09",
-  "rel_days": 10,
-  "rel_n90": 11,
+  "rel_days": 17,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 1,
@@ -227,21 +227,21 @@
    "CSS": 4,
    "Shell": 2
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "FranciscoMoretti/chat-js": {
-  "commit_90d": 630,
-  "commit_7d": 21,
+  "commit_90d": 593,
+  "commit_7d": 20,
   "rel_ver": "chat-js@1.0.0-beta.8",
   "rel_pub": "2026-12-02",
-  "rel_days": 17,
+  "rel_days": 24,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -257,10 +257,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -326,11 +326,11 @@
   }
  },
  "datadrivenconstruction/OpenConstructionERP": {
-  "commit_90d": 5416,
-  "commit_7d": 905,
-  "rel_ver": "v21.0.0",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 5458,
+  "commit_7d": 570,
+  "rel_ver": "v21.1.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -355,10 +355,10 @@
    "HTML": 0,
    "Rust": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5668,6 +5668,32 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "nagisanzenin/nagi-quant": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 54,
+   "Lean": 40,
+   "TeX": 6,
+   "Shell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

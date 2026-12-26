@@ -107,11 +107,11 @@
   }
  },
  "ai-robots-txt/ai.robots.txt": {
-  "commit_7d": 3,
-  "commit_90d": 67,
+  "commit_7d": 1,
+  "commit_90d": 65,
   "rel_ver": "v2.3",
   "rel_pub": "2026-12-06",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -123,18 +123,18 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   }
  },
  "PenglongHuang/chinese-novelist-skill": {
-  "commit_7d": 0,
-  "commit_90d": 54,
+  "commit_7d": 1,
+  "commit_90d": 56,
   "rel_ver": "v2.4.0",
   "rel_none": false,
   "sec_n": 0,
@@ -145,25 +145,25 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
   },
   "rel_pub": "2026-11-24",
-  "rel_days": 25,
+  "rel_days": 32,
   "rel_n90": 6,
   "rel_pre": false
  },
  "superlinked/sie": {
-  "commit_7d": 173,
-  "commit_90d": 1045,
-  "rel_ver": "v0.13.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "commit_7d": 61,
+  "commit_90d": 1034,
+  "rel_ver": "v0.14.1",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -179,10 +179,10 @@
    "Go Template": 1,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -381,12 +381,12 @@
   }
  },
  "modu-ai/moai-adk": {
-  "commit_7d": 685,
-  "commit_90d": 20977,
-  "rel_ver": "moai-adk-v4.2651.2",
-  "rel_pub": "2026-12-17",
-  "rel_days": 2,
-  "rel_n90": 5,
+  "commit_7d": 296,
+  "commit_90d": 19670,
+  "rel_ver": "moai-adk-v4.2652.2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -401,10 +401,10 @@
    "JavaScript": 1,
    "CSS": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -412,7 +412,7 @@
  },
  "microsoft/aspire-samples": {
   "commit_7d": 0,
-  "commit_90d": 257,
+  "commit_90d": 245,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -425,10 +425,10 @@
    "Shell": 6,
    "Batchfile": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1316,16 +1316,16 @@
    "PowerShell": 4,
    "Python": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 461,
-  "commit_7d": 104
+  "commit_90d": 709,
+  "commit_7d": 90
  },
  "andrewtavis/kwx": {
   "rel_ver": "v1.0.0",
@@ -6100,6 +6100,59 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Waqar-743/DocuSage": {
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 54,
+   "Rust": 43,
+   "CSS": 2,
+   "HTML": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "arshiaxbt/wireseal": {
+  "rel_ver": "v7.7.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "TypeScript": 96,
+   "Python": 2,
+   "JavaScript": 2,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

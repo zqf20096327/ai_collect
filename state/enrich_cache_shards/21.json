@@ -212,11 +212,11 @@
   }
  },
  "777genius/agent-teams-ai": {
-  "commit_7d": 9,
-  "commit_90d": 2718,
+  "commit_7d": 5,
+  "commit_90d": 2571,
   "rel_ver": "v2.19.0",
   "rel_pub": "2026-11-25",
-  "rel_days": 24,
+  "rel_days": 31,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -232,10 +232,10 @@
    "CSS": 0,
    "SCSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -269,10 +269,10 @@
   }
  },
  "doobidoo/mcp-memory-service": {
-  "commit_7d": 23,
-  "commit_90d": 685,
-  "rel_ver": "v13.5.0",
-  "rel_pub": "2026-12-18",
+  "commit_7d": 93,
+  "commit_90d": 747,
+  "rel_ver": "v14.1.0",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -298,22 +298,22 @@
    "Shell": 3,
    "CSS": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "Gsync/jobsync": {
-  "commit_7d": 0,
-  "commit_90d": 300,
-  "rel_ver": "v1.2.2",
-  "rel_pub": "2026-11-29",
-  "rel_days": 20,
-  "rel_n90": 5,
+  "commit_7d": 26,
+  "commit_90d": 380,
+  "rel_ver": "v1.3.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -328,10 +328,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -507,10 +507,10 @@
   }
  },
  "Kentucky-ai/opentakeoff": {
-  "commit_7d": 9,
-  "commit_90d": 234,
-  "rel_ver": "v1.0.57",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 17,
+  "commit_90d": 249,
+  "rel_ver": "v1.0.72",
+  "rel_pub": "2026-12-24",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -527,10 +527,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261205",
    "contrib": "20261017",
    "lang": "20261017"
@@ -824,8 +824,8 @@
   }
  },
  "towardsai/ai-tutor-rag-system": {
-  "commit_7d": 1,
-  "commit_90d": 5,
+  "commit_7d": 0,
+  "commit_90d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -837,10 +837,10 @@
    "Jupyter Notebook": 100,
    "Python": 0
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

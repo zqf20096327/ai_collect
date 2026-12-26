@@ -206,11 +206,11 @@
   }
  },
  "QingYunA/answer-me-with-html": {
-  "commit_90d": 389,
-  "commit_7d": 7,
-  "rel_ver": "v0.6.5",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_90d": 399,
+  "commit_7d": 10,
+  "rel_ver": "v0.6.6",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -224,10 +224,10 @@
    "CSS": 5,
    "HTML": 2
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -256,11 +256,11 @@
   }
  },
  "scverse/scanpy": {
-  "commit_90d": 130,
-  "commit_7d": 10,
+  "commit_90d": 128,
+  "commit_7d": 2,
   "rel_ver": "1.13.1",
   "rel_pub": "2026-12-14",
-  "rel_days": 5,
+  "rel_days": 12,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
    "Python": 100,
    "R": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -391,11 +391,11 @@
   }
  },
  "Arize-ai/openinference": {
-  "commit_90d": 505,
-  "commit_7d": 28,
+  "commit_90d": 497,
+  "commit_7d": 5,
   "rel_ver": "python-openinference-instrumentation-vertexai-v0.1.44",
   "rel_pub": "2026-12-17",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -411,22 +411,22 @@
    "Go": 3,
    "Jupyter Notebook": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "aegra/aegra": {
-  "commit_90d": 107,
-  "commit_7d": 10,
+  "commit_90d": 100,
+  "commit_7d": 1,
   "rel_ver": "v0.14.0",
   "rel_pub": "2026-12-15",
-  "rel_days": 4,
-  "rel_n90": 10,
+  "rel_days": 11,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 13,
@@ -449,10 +449,10 @@
    "Dockerfile": 0,
    "Mako": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1374,11 +1374,11 @@
    "Astro": 1,
    "Shell": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261226",
   "dim_ts": {
    "commit": "20261222",
    "release": "20261222",
-   "security": "20261126",
+   "security": "20261226",
    "contrib": "20261018",
    "lang": "20261018"
   }
@@ -5543,6 +5543,47 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Fuusio/kide": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Kotlin": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "Johna2an/critical-thinking": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 85,
+   "Python": 11,
+   "JavaScript": 4,
+   "Shell": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

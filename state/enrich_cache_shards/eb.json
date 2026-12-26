@@ -54,11 +54,11 @@
   }
  },
  "tensorflow/docs": {
-  "commit_7d": 4,
+  "commit_7d": 1,
   "commit_90d": 15,
   "rel_ver": "2023.5.24.56664",
   "rel_pub": "2023-05-25",
-  "rel_days": 1304,
+  "rel_days": 1311,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -74,10 +74,10 @@
    "Shell": 0,
    "Jinja": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -146,11 +146,11 @@
   }
  },
  "NVIDIA/NeMo-Retriever": {
-  "commit_7d": 6,
-  "commit_90d": 83,
+  "commit_7d": 0,
+  "commit_90d": 79,
   "rel_ver": "26.8.2",
   "rel_pub": "2026-09-30",
-  "rel_days": 80,
+  "rel_days": 87,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -166,10 +166,10 @@
    "Jinja": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -315,10 +315,10 @@
   }
  },
  "TencentCloudBase/CloudBase-AI-Toolkit": {
-  "commit_7d": 59,
-  "commit_90d": 1023,
-  "rel_ver": "v2.39.1",
-  "rel_pub": "2026-12-17",
+  "commit_7d": 55,
+  "commit_90d": 997,
+  "rel_ver": "v2.40.0",
+  "rel_pub": "2026-12-24",
   "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
@@ -339,10 +339,10 @@
    "Shell": 1,
    "Python": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4806,10 +4806,10 @@
   }
  },
  "ericgandrade/agentic-sdlc": {
-  "rel_ver": "v3.0.1",
-  "rel_pub": "2026-11-25",
-  "rel_days": 1,
-  "rel_n90": 2,
+  "rel_ver": "v3.2.0",
+  "rel_pub": "2026-11-28",
+  "rel_days": 28,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4823,9 +4823,9 @@
    "Shell": 12,
    "HTML": 9
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",

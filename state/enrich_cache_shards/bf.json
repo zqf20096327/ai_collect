@@ -55,13 +55,13 @@
   }
  },
  "google/agents-cli": {
-  "commit_7d": 2,
+  "commit_7d": 1,
   "commit_90d": 15,
-  "rel_ver": "v2.0.0a2",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "rel_ver": "v1.19.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
-  "rel_pre": true,
+  "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -75,10 +75,10 @@
    "Makefile": 1,
    "Java": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -188,8 +188,8 @@
   }
  },
  "DataTalksClub/ai-dev-tools-zoomcamp": {
-  "commit_7d": 7,
-  "commit_90d": 55,
+  "commit_7d": 1,
+  "commit_90d": 27,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -201,10 +201,10 @@
    "Python": 97,
    "HTML": 3
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -234,10 +234,10 @@
   }
  },
  "ENTERPILOT/GoModel": {
-  "commit_7d": 38,
-  "commit_90d": 542,
-  "rel_ver": "v0.2.14",
-  "rel_pub": "2026-12-16",
+  "commit_7d": 22,
+  "commit_90d": 528,
+  "rel_ver": "v0.2.15",
+  "rel_pub": "2026-12-23",
   "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
@@ -261,10 +261,10 @@
    "Shell": 1,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -304,7 +304,7 @@
   "commit_90d": 8,
   "rel_ver": "v3.1.0",
   "rel_pub": "2026-10-21",
-  "rel_days": 59,
+  "rel_days": 66,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -317,10 +317,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6013,6 +6013,32 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "bharinosha/vibe-trading": {
+  "commit_90d": 15,
+  "commit_7d": 15,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

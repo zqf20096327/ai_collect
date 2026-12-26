@@ -108,11 +108,11 @@
   }
  },
  "meta-llama/llama-models": {
-  "commit_7d": 0,
-  "commit_90d": 0,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": "v0.2.0",
   "rel_pub": "2025-04-05",
-  "rel_days": 559,
+  "rel_days": 630,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -124,10 +124,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261016",
-   "release": "20261016",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -274,11 +274,11 @@
   }
  },
  "stacklok/toolhive": {
-  "commit_7d": 61,
-  "commit_90d": 657,
-  "rel_ver": "v0.81.0",
-  "rel_pub": "2026-12-17",
-  "rel_days": 2,
+  "commit_7d": 49,
+  "commit_90d": 680,
+  "rel_ver": "v0.82.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -303,10 +303,10 @@
    "Python": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -429,11 +429,11 @@
   }
  },
  "jonwiggins/optio": {
-  "commit_7d": 56,
-  "commit_90d": 890,
-  "rel_ver": "v0.29.3",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_7d": 27,
+  "commit_90d": 665,
+  "rel_ver": "v0.30.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -449,10 +449,10 @@
    "JavaScript": 1,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -628,11 +628,11 @@
   }
  },
  "sandbox-quantum/switch": {
-  "commit_7d": 300,
-  "commit_90d": 3464,
-  "rel_ver": "v0.43.0-canary.2",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_7d": 158,
+  "commit_90d": 3615,
+  "rel_ver": "switch-agent-controller-v0.33.5-dev.1058.ga9ca5dc",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -648,10 +648,10 @@
    "Go Template": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1622,16 +1622,16 @@
    "JavaScript": 2,
    "HTML": 2
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261126"
+   "commit": "20261226"
   },
-  "commit_90d": 8,
-  "commit_7d": 2
+  "commit_90d": 102,
+  "commit_7d": 9
  },
  "NeverSight/NeverD": {
   "rel_ver": "web-product-windows-x64-2026-10-15",
@@ -6229,6 +6229,29 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "bosens-China/blog": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 41,
+   "TypeScript": 30,
+   "Astro": 23,
+   "CSS": 5,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

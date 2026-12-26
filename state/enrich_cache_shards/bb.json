@@ -230,11 +230,11 @@
   }
  },
  "huggingface/huggingface.js": {
-  "commit_7d": 49,
-  "commit_90d": 368,
-  "rel_ver": "tasks-v0.22.68",
-  "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "commit_7d": 31,
+  "commit_90d": 373,
+  "rel_ver": "tasks-v0.22.77",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -250,10 +250,10 @@
    "Python": 1,
    "Jinja": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -318,11 +318,11 @@
   }
  },
  "microsoft/azure-pipelines-agent": {
-  "commit_7d": 6,
-  "commit_90d": 61,
+  "commit_7d": 4,
+  "commit_90d": 64,
   "rel_ver": "v5.284.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 11,
+  "rel_days": 18,
   "rel_n90": 8,
   "rel_pre": true,
   "rel_none": false,
@@ -338,10 +338,10 @@
    "JavaScript": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -402,11 +402,11 @@
   }
  },
  "Denys88/rl_games": {
-  "commit_7d": 3,
-  "commit_90d": 51,
+  "commit_7d": 6,
+  "commit_90d": 56,
   "rel_ver": "v1.6.5",
   "rel_pub": "2026-02-20",
-  "rel_days": 302,
+  "rel_days": 309,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -419,10 +419,10 @@
    "Jupyter Notebook": 97,
    "Python": 3
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -514,12 +514,12 @@
   }
  },
  "NikoDemon80/ComfyUI-H3-Motion-Context": {
-  "commit_7d": 3,
-  "commit_90d": 16,
-  "rel_ver": "v0.9.3",
-  "rel_pub": "2026-12-10",
-  "rel_days": 3,
-  "rel_n90": 7,
+  "commit_7d": 1,
+  "commit_90d": 17,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -531,10 +531,10 @@
    "Python": 94,
    "JavaScript": 6
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4608,8 +4608,8 @@
   }
  },
  "vahmoh/Veda": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.2.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4622,16 +4622,20 @@
    "Python": 0,
    "C++": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261027",
    "contrib": "20261027",
    "lang": "20261027",
    "commit": "20261204"
   },
   "commit_90d": 369,
-  "commit_7d": 4
+  "commit_7d": 4,
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
+  "rel_n90": 2,
+  "rel_pre": false
  },
  "Nikhil-creat/cloudpuls": {
   "rel_ver": null,
@@ -6407,6 +6411,81 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "Wilson1030/riglock": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 94,
+   "TypeScript": 2,
+   "HTML": 1,
+   "CSS": 1,
+   "Go Template": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "lumenlanai/kite": {
+  "rel_ver": "v0.53.1",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 66,
+   "TypeScript": 18,
+   "Vue": 12,
+   "Python": 2,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "josetrejor-cmyk/openprofessor": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 48,
+   "CSS": 40,
+   "HTML": 11
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

@@ -214,7 +214,7 @@
  },
  "XiaomingX/indie-hacker-tools-plus": {
   "commit_90d": 90,
-  "commit_7d": 7,
+  "commit_7d": 6,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -223,10 +223,10 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1574,13 +1574,16 @@
   "lang": {
    "Jupyter Notebook": 100
   },
-  "enriched_at": "20261020",
+  "enriched_at": "20261226",
   "dim_ts": {
    "release": "20261020",
    "security": "20261020",
    "contrib": "20261020",
-   "lang": "20261020"
-  }
+   "lang": "20261020",
+   "commit": "20261226"
+  },
+  "commit_90d": 0,
+  "commit_7d": 0
  },
  "n57d30top/gemma4-on-FPGA": {
   "rel_ver": null,
@@ -5773,6 +5776,57 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "jlian/wingdex": {
+  "rel_ver": "v1.34.0",
+  "rel_pub": "2026-12-13",
+  "rel_days": 13,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 5,
+  "lang": {
+   "TypeScript": 40,
+   "Swift": 32,
+   "Python": 20,
+   "JavaScript": 4,
+   "Shell": 2
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "zaynstackdev/codebilli-action": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 93,
+   "Python": 7
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

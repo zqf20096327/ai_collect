@@ -255,11 +255,11 @@
   }
  },
  "anush008/fastembed-rs": {
-  "commit_90d": 68,
-  "commit_7d": 3,
-  "rel_ver": "v8.0.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "commit_90d": 70,
+  "commit_7d": 6,
+  "rel_ver": "v8.1.2",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -273,10 +273,10 @@
    "Nix": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5586,5 +5586,35 @@
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": null
+ },
+ "elitan/kvist": {
+  "commit_90d": 18,
+  "commit_7d": 18,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2025-12-29",
+  "rel_days": 362,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 74,
+   "TypeScript": 24,
+   "CSS": 1,
+   "Shell": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
  }
 }

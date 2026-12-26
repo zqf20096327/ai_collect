@@ -155,12 +155,12 @@
   }
  },
  "RunanywhereAI/runanywhere-sdks": {
-  "commit_7d": 0,
-  "commit_90d": 229,
+  "commit_7d": 36,
+  "commit_90d": 145,
   "rel_ver": "cpp-desktop-v0.20.43",
   "rel_pub": "2026-10-28",
-  "rel_days": 16,
-  "rel_n90": 12,
+  "rel_days": 59,
+  "rel_n90": 11,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -175,10 +175,10 @@
    "Swift": 8,
    "Kotlin": 7
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261113",
-   "release": "20261113",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -447,13 +447,13 @@
   }
  },
  "mlrun/mlrun": {
-  "commit_7d": 7,
-  "commit_90d": 101,
-  "rel_ver": "v1.13.1",
-  "rel_pub": "2026-12-13",
-  "rel_days": 6,
+  "commit_7d": 17,
+  "commit_90d": 115,
+  "rel_ver": "v1.14.0-rc12",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -467,10 +467,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -531,9 +531,9 @@
  "import-ai/omnibox": {
   "commit_7d": 1,
   "commit_90d": 17,
-  "rel_ver": "v0.1.63",
-  "rel_pub": "2026-12-16",
-  "rel_days": 3,
+  "rel_ver": "v0.1.64",
+  "rel_pub": "2026-12-22",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -546,10 +546,10 @@
    "Python": 92,
    "Shell": 8
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -629,10 +629,10 @@
    "Kotlin": 2,
    "Shell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5982,6 +5982,27 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "Matnay/MM-ObjectDetection3D": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 60,
+   "Python": 37,
+   "CMake": 3
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

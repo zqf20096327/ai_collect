@@ -185,11 +185,11 @@
   }
  },
  "hosseinmoein/DataFrame": {
-  "commit_90d": 74,
+  "commit_90d": 70,
   "commit_7d": 0,
   "rel_ver": "4.2.0",
   "rel_pub": "2026-10-13",
-  "rel_days": 67,
+  "rel_days": 74,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -205,10 +205,10 @@
    "Python": 0,
    "C": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -274,10 +274,10 @@
   }
  },
  "nottelabs/notte": {
-  "commit_90d": 937,
+  "commit_90d": 985,
   "commit_7d": 61,
-  "rel_ver": "v1.10.43",
-  "rel_pub": "2026-12-18",
+  "rel_ver": "v1.10.49",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -294,10 +294,10 @@
    "Makefile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -419,11 +419,11 @@
   }
  },
  "microsoft/agentrc": {
-  "commit_90d": 53,
+  "commit_90d": 17,
   "commit_7d": 0,
   "rel_ver": "v2.0.1-99",
   "rel_pub": "2026-11-10",
-  "rel_days": 39,
+  "rel_days": 46,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -439,10 +439,10 @@
    "CSS": 2,
    "Bicep": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -529,10 +529,10 @@
   "sec_ids": [],
   "contrib_n": 6,
   "lang": {},
-  "enriched_at": "20261017",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5706,6 +5706,33 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "RED-MLab/pista-local-ai": {
+  "rel_ver": "v0.19.47",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 96,
+   "Shell": 2,
+   "PowerShell": 1,
+   "Inno Setup": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

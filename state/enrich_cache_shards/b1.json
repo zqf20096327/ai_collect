@@ -336,11 +336,11 @@
   }
  },
  "EnzymeAD/Enzyme": {
-  "commit_90d": 466,
-  "commit_7d": 110,
+  "commit_90d": 475,
+  "commit_7d": 21,
   "rel_ver": "v0.0.320",
   "rel_pub": "2026-12-18",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -356,10 +356,10 @@
    "C": 2,
    "Fortran": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

@@ -30,8 +30,8 @@
   }
  },
  "alirezadir/AIMLInterviews": {
-  "commit_7d": 0,
-  "commit_90d": 5,
+  "commit_7d": 28,
+  "commit_90d": 39,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -44,10 +44,10 @@
    "Python": 17,
    "TypeScript": 10
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4606,10 +4606,10 @@
   }
  },
  "piomin/ai-software-factory": {
-  "commit_90d": 35,
-  "commit_7d": 33,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 60,
+  "commit_7d": 0,
+  "rel_ver": "1.0.0",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -4618,20 +4618,24 @@
   "lang": {
    "Dockerfile": 100
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
-  }
+  },
+  "rel_pub": "2026-12-07",
+  "rel_days": 19,
+  "rel_n90": 1,
+  "rel_pre": false
  },
  "iinukami/whalelife": {
-  "rel_ver": "v0.1.6",
-  "rel_pub": "2026-11-25",
+  "rel_ver": "v0.1.35",
+  "rel_pub": "2026-12-25",
   "rel_days": 1,
-  "rel_n90": 6,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4646,9 +4650,9 @@
    "HTML": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261212",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "release": "20261126",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",
@@ -5337,6 +5341,51 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "sar/v620": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Dockerfile": 77,
+   "Shell": 23
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "MHKhan50/exovet-agentbench": {
+  "rel_ver": "v0.3.0",
+  "rel_pub": "2026-12-01",
+  "rel_days": 25,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 67,
+   "TeX": 32,
+   "Shell": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

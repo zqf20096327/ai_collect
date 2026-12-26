@@ -6463,5 +6463,29 @@
    "contrib": "20261225",
    "lang": "20261225"
   }
+ },
+ "lu-cent/opencode-refusal-purge": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 2,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 77,
+   "JavaScript": 23
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
  }
 }

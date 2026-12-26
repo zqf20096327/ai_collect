@@ -456,11 +456,11 @@
   }
  },
  "microsoft/hve-core": {
-  "commit_7d": 19,
-  "commit_90d": 306,
+  "commit_7d": 0,
+  "commit_90d": 268,
   "rel_ver": "v4.0.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -476,10 +476,10 @@
    "CSS": 1,
    "HTML": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6405,6 +6405,114 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "yashab-cyber/HackerGpt": {
+  "commit_90d": 28,
+  "commit_7d": 14,
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 5,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Python": 69,
+   "TypeScript": 23,
+   "HTML": 3,
+   "CSS": 3,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "commit": "20261226",
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "YumchaLabs/siumai": {
+  "rel_ver": "v0.13.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 1,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 100,
+   "Python": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "dumboai-studio/MemoryH": {
+  "rel_ver": "v0.1.0-preview.1",
+  "rel_pub": "2026-12-17",
+  "rel_days": 9,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 83,
+   "Python": 13,
+   "HTML": 1,
+   "C++": 1,
+   "Shell": 1
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
+  }
+ },
+ "SK-R-E-Z-A/Archify": {
+  "rel_ver": "v0.1.1",
+  "rel_pub": "2026-12-23",
+  "rel_days": 3,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 63,
+   "TypeScript": 30,
+   "CSS": 7,
+   "JavaScript": 0,
+   "HTML": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }

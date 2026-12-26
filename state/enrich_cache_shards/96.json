@@ -326,10 +326,10 @@
   }
  },
  "langchain-ai/langgraphjs": {
-  "commit_90d": 306,
-  "commit_7d": 14,
-  "rel_ver": "@langchain/react@2.1.1",
-  "rel_pub": "2026-12-15",
+  "commit_90d": 298,
+  "commit_7d": 9,
+  "rel_ver": "@langchain/langgraph@1.8.2",
+  "rel_pub": "2026-12-22",
   "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
@@ -355,10 +355,10 @@
    "Python": 0,
    "CSS": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -439,11 +439,11 @@
   }
  },
  "aeon-toolkit/aeon": {
-  "commit_90d": 199,
-  "commit_7d": 37,
+  "commit_90d": 206,
+  "commit_7d": 16,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -458,10 +458,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261219",
-   "release": "20261219",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1631,12 +1631,12 @@
   }
  },
  "madsjulia/Mads.jl": {
-  "commit_90d": 17,
+  "commit_90d": 1,
   "commit_7d": 0,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-09-09",
-  "rel_days": 70,
-  "rel_n90": 1,
+  "rel_days": 108,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1651,10 +1651,10 @@
    "Go Template": 5,
    "TeX": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5554,8 +5554,8 @@
   }
  },
  "lingquan11/ai-chip-explorer": {
-  "commit_90d": 49,
-  "commit_7d": 2,
+  "commit_90d": 56,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5566,10 +5566,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261126",
+  "enriched_at": "20261226",
   "dim_ts": {
-   "commit": "20261126",
-   "release": "20261126",
+   "commit": "20261226",
+   "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126"
@@ -6580,6 +6580,33 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "sota-yang/noeta": {
+  "rel_ver": "v1.2.8",
+  "rel_pub": "2026-12-26",
+  "rel_days": 0,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 92,
+   "TypeScript": 7,
+   "Shell": 0,
+   "CSS": 0,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261226",
+  "dim_ts": {
+   "release": "20261226",
+   "security": "20261226",
+   "contrib": "20261226",
+   "lang": "20261226"
   }
  }
 }
