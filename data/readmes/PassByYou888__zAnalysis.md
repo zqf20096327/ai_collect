@@ -2,6 +2,7 @@
 
 > **Z 系开源项目导航**：本项目属于 Z 系开源生态。项目入口 [zpascal.net/capability/vision-gauge.html](https://zpascal.net/capability/vision-gauge.html) · 能力与下载总览 [zpascal.net](https://zpascal.net/) · 桌面工作台 [Z-Studio](https://zpascal.net/zstudio.html) · 开源主页 [GitHub @PassByYou888](https://github.com/PassByYou888) · 问题反馈 [Issues](https://github.com/PassByYou888/zAnalysis/issues)
 
+> 中文版：[README.md](README.md) | English version: [README_en.md](README_en.md)
 
 > **开发理念：以人类为中心，借助 AI 的力量。** 老张的所有项目都坚持这一原则：离开 AI 之后，人类仍然可以胜任并接手现有的开发。例如，你现在使用一个仓库的代码继续开发，可以完全脱离 AI，依靠源码、文档和常规工程流程独立完成；AI 只是加速开发的力量，不是接手项目的门槛。
 
@@ -344,280 +345,324 @@ pmmake demo\Lazarus\Render_Demo\pmmake.pms --build --mode=Release
 
 ### Delphi · Render_Demo（107 台）
 
-<p><img src="demo/Delphi/Render_Demo/_217_PrimitiveLanguage/screenshot.jpg" width="300" alt="_217_PrimitiveLanguage — Primitive Language"><br><sub><b>_217_PrimitiveLanguage</b> · Primitive Language</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_218_Typography/screenshot.jpg" width="300" alt="_218_Typography — Typography Under Control"><br><sub><b>_218_Typography</b> · Typography Under Control</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_219_VectorPaths/screenshot.jpg" width="300" alt="_219_VectorPaths — Vector Paths"><br><sub><b>_219_VectorPaths</b> · Vector Paths</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_220_RasterTextures/screenshot.jpg" width="300" alt="_220_RasterTextures — Procedural Textures"><br><sub><b>_220_RasterTextures</b> · Procedural Textures</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_221_CameraTransform/screenshot.jpg" width="300" alt="_221_CameraTransform — Camera and Coordinates"><br><sub><b>_221_CameraTransform</b> · Camera and Coordinates</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_222_ParticleField/screenshot.jpg" width="300" alt="_222_ParticleField — Particle Field"><br><sub><b>_222_ParticleField</b> · Particle Field</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_223_AlphaBlend/screenshot.jpg" width="300" alt="_223_AlphaBlend — Alpha and Blend"><br><sub><b>_223_AlphaBlend</b> · Alpha and Blend</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_224_DirectComposite/screenshot.jpg" width="300" alt="_224_DirectComposite — Direct Composite"><br><sub><b>_224_DirectComposite</b> · Direct Composite</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_225_UIPoster/screenshot.jpg" width="300" alt="_225_UIPoster — UI Poster"><br><sub><b>_225_UIPoster</b> · UI Poster</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_226_PlasmaField/screenshot.jpg" width="300" alt="_226_PlasmaField — Plasma Field"><br><sub><b>_226_PlasmaField</b> · Plasma Field</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_227_MandelbrotSet/screenshot.jpg" width="300" alt="_227_MandelbrotSet — Mandelbrot Set"><br><sub><b>_227_MandelbrotSet</b> · Mandelbrot Set</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_228_Metaballs/screenshot.jpg" width="300" alt="_228_Metaballs — Metaballs"><br><sub><b>_228_Metaballs</b> · Metaballs</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_229_BloomGlow/screenshot.jpg" width="300" alt="_229_BloomGlow — Bloom and Glow"><br><sub><b>_229_BloomGlow</b> · Bloom and Glow</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_230_Kaleidoscope/screenshot.jpg" width="300" alt="_230_Kaleidoscope — Kaleidoscope"><br><sub><b>_230_Kaleidoscope</b> · Kaleidoscope</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_231_VoronoiCells/screenshot.jpg" width="300" alt="_231_VoronoiCells — Voronoi Cells"><br><sub><b>_231_VoronoiCells</b> · Voronoi Cells</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_232_Topography/screenshot.jpg" width="300" alt="_232_Topography — Topographic Relief"><br><sub><b>_232_Topography</b> · Topographic Relief</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_233_Starfield/screenshot.jpg" width="300" alt="_233_Starfield — Nebula Starfield"><br><sub><b>_233_Starfield</b> · Nebula Starfield</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_234_WireframeTorus/screenshot.jpg" width="300" alt="_234_WireframeTorus — Wireframe Torus"><br><sub><b>_234_WireframeTorus</b> · Wireframe Torus</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_235_IsometricCity/screenshot.jpg" width="300" alt="_235_IsometricCity — Isometric City"><br><sub><b>_235_IsometricCity</b> · Isometric City</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_236_RibbonFlow/screenshot.jpg" width="300" alt="_236_RibbonFlow — Ribbon Flow"><br><sub><b>_236_RibbonFlow</b> · Ribbon Flow</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_237_Mandala/screenshot.jpg" width="300" alt="_237_Mandala — Radial Mandala"><br><sub><b>_237_Mandala</b> · Radial Mandala</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_238_RaymarchTorus/screenshot.jpg" width="300" alt="_238_RaymarchTorus — Raymarched Torus"><br><sub><b>_238_RaymarchTorus</b> · Raymarched Torus</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_239_Tunnel/screenshot.jpg" width="300" alt="_239_Tunnel — Hyperspace Tunnel"><br><sub><b>_239_Tunnel</b> · Hyperspace Tunnel</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_240_Smoke/screenshot.jpg" width="300" alt="_240_Smoke — Smoke Advection"><br><sub><b>_240_Smoke</b> · Smoke Advection</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_241_Caustics/screenshot.jpg" width="300" alt="_241_Caustics — Caustic Web"><br><sub><b>_241_Caustics</b> · Caustic Web</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_242_ShatteredGlass/screenshot.jpg" width="300" alt="_242_ShatteredGlass — Shattered Glass"><br><sub><b>_242_ShatteredGlass</b> · Shattered Glass</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_243_VortexParticles/screenshot.jpg" width="300" alt="_243_VortexParticles — Vortex Particles"><br><sub><b>_243_VortexParticles</b> · Vortex Particles</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_244_GodRays/screenshot.jpg" width="300" alt="_244_GodRays — Volumetric Light"><br><sub><b>_244_GodRays</b> · Volumetric Light</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_245_Marble/screenshot.jpg" width="300" alt="_245_Marble — Marble Strata"><br><sub><b>_245_Marble</b> · Marble Strata</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_246_HexMosaic/screenshot.jpg" width="300" alt="_246_HexMosaic — Hex Mosaic"><br><sub><b>_246_HexMosaic</b> · Hex Mosaic</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_247_Phyllotaxis/screenshot.jpg" width="300" alt="_247_Phyllotaxis — Phyllotaxis"><br><sub><b>_247_Phyllotaxis</b> · Phyllotaxis</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_248_Moire/screenshot.jpg" width="300" alt="_248_Moire — Moire Interference"><br><sub><b>_248_Moire</b> · Moire Interference</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_249_NeonHorizon/screenshot.jpg" width="300" alt="_249_NeonHorizon — Neon Horizon"><br><sub><b>_249_NeonHorizon</b> · Neon Horizon</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_250_MotionLoom/screenshot.jpg" width="300" alt="_250_MotionLoom — Motion Loom"><br><sub><b>_250_MotionLoom</b> · Motion Loom</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_251_BulletBallet/screenshot.jpg" width="300" alt="_251_BulletBallet — Bullet Ballet"><br><sub><b>_251_BulletBallet</b> · Bullet Ballet</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_252_SequenceClock/screenshot.jpg" width="300" alt="_252_SequenceClock — Sequence Clock"><br><sub><b>_252_SequenceClock</b> · Sequence Clock</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_253_ShadowParade/screenshot.jpg" width="300" alt="_253_ShadowParade — Shadow Parade"><br><sub><b>_253_ShadowParade</b> · Shadow Parade</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_254_CameraRig/screenshot.jpg" width="300" alt="_254_CameraRig — Camera Rig"><br><sub><b>_254_CameraRig</b> · Camera Rig</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_255_SequenceSwarm/screenshot.jpg" width="300" alt="_255_SequenceSwarm — Sequence Swarm"><br><sub><b>_255_SequenceSwarm</b> · Sequence Swarm</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_256_CoordinateSpaces/screenshot.jpg" width="300" alt="_256_CoordinateSpaces — Coordinate Spaces"><br><sub><b>_256_CoordinateSpaces</b> · Coordinate Spaces</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_257_TextMatrix/screenshot.jpg" width="300" alt="_257_TextMatrix — Text Matrix"><br><sub><b>_257_TextMatrix</b> · Text Matrix</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_258_ContactSheet/screenshot.jpg" width="300" alt="_258_ContactSheet — Suite Index"><br><sub><b>_258_ContactSheet</b> · Suite Index</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_259_Geometry2DVectorLab/screenshot.jpg" width="300" alt="_259_Geometry2DVectorLab — Vector and Shape Lab"><br><sub><b>_259_Geometry2DVectorLab</b> · Vector and Shape Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_260_Geometry2DPolygonLab/screenshot.jpg" width="300" alt="_260_Geometry2DPolygonLab — Polygon and Packing Lab"><br><sub><b>_260_Geometry2DPolygonLab</b> · Polygon and Packing Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_262_LowVectorLab/screenshot.jpg" width="300" alt="_262_LowVectorLab — Affine Vector and Matrix Lab"><br><sub><b>_262_LowVectorLab</b> · Affine Vector and Matrix Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_263_RotationLab/screenshot.jpg" width="300" alt="_263_RotationLab — Pitch Turn Roll Lab"><br><sub><b>_263_RotationLab</b> · Pitch Turn Roll Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_264_Geometry3DMatrixLab/screenshot.jpg" width="300" alt="_264_Geometry3DMatrixLab — Matrix and Box Lab"><br><sub><b>_264_Geometry3DMatrixLab</b> · Matrix and Box Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_266_GeometryIndex/screenshot.jpg" width="300" alt="_266_GeometryIndex — Geometry Suite Index"><br><sub><b>_266_GeometryIndex</b> · Geometry Suite Index</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_267_ImageCodecQualityLab/screenshot.jpg" width="300" alt="_267_ImageCodecQualityLab — Image Codec Quality Lab"><br><sub><b>_267_ImageCodecQualityLab</b> · Image Codec Quality Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_268_SpatialClusterLab/screenshot.jpg" width="300" alt="_268_SpatialClusterLab — Spatial Cluster Lab"><br><sub><b>_268_SpatialClusterLab</b> · Spatial Cluster Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_269_SvmLab/screenshot.jpg" width="300" alt="_269_SvmLab — SVM Classifier Lab"><br><sub><b>_269_SvmLab</b> · SVM Classifier Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_270_FilterPipelineLab/screenshot.jpg" width="300" alt="_270_FilterPipelineLab — Filter Pipeline Lab"><br><sub><b>_270_FilterPipelineLab</b> · Filter Pipeline Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_271_ImagingLearnIndex/screenshot.jpg" width="300" alt="_271_ImagingLearnIndex — Imaging and Learning Index"><br><sub><b>_271_ImagingLearnIndex</b> · Imaging and Learning Index</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_272_TspRouteLab/screenshot.jpg" width="300" alt="_272_TspRouteLab — TSP Route Lab"><br><sub><b>_272_TspRouteLab</b> · TSP Route Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_273_PageRankLab/screenshot.jpg" width="300" alt="_273_PageRankLab — PageRank Lab"><br><sub><b>_273_PageRankLab</b> · PageRank Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_274_DecisionTreeLab/screenshot.jpg" width="300" alt="_274_DecisionTreeLab — Decision Tree Lab"><br><sub><b>_274_DecisionTreeLab</b> · Decision Tree Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_275_KMeansPaletteLab/screenshot.jpg" width="300" alt="_275_KMeansPaletteLab — K-Means Palette Lab"><br><sub><b>_275_KMeansPaletteLab</b> · K-Means Palette Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_276_LearnIndex3/screenshot.jpg" width="300" alt="_276_LearnIndex3 — Learning Index Three"><br><sub><b>_276_LearnIndex3</b> · Learning Index Three</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_277_MotionBlockLab/screenshot.jpg" width="300" alt="_277_MotionBlockLab — MOTION BLOCK MASK LAB"><br><sub><b>_277_MotionBlockLab</b> · MOTION BLOCK MASK LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_278_MotionCodecLab/screenshot.jpg" width="300" alt="_278_MotionCodecLab — MOTION CODEC LAB"><br><sub><b>_278_MotionCodecLab</b> · MOTION CODEC LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_279_MotionFieldLab/screenshot.jpg" width="300" alt="_279_MotionFieldLab — MOTION FIELD LAB"><br><sub><b>_279_MotionFieldLab</b> · MOTION FIELD LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_280_MotionTrackLab/screenshot.jpg" width="300" alt="_280_MotionTrackLab — MOTION TRACK LAB"><br><sub><b>_280_MotionTrackLab</b> · MOTION TRACK LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_281_MotionStabilizerLab/screenshot.jpg" width="300" alt="_281_MotionStabilizerLab — MOTION STABILIZER LAB"><br><sub><b>_281_MotionStabilizerLab</b> · MOTION STABILIZER LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_282_ImageFitLab/screenshot.jpg" width="300" alt="_282_ImageFitLab — IMAGE FIT LAB"><br><sub><b>_282_ImageFitLab</b> · IMAGE FIT LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_283_ImageSamplingLab/screenshot.jpg" width="300" alt="_283_ImageSamplingLab — IMAGE SAMPLING LAB"><br><sub><b>_283_ImageSamplingLab</b> · IMAGE SAMPLING LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_284_ImageAtlasLab/screenshot.jpg" width="300" alt="_284_ImageAtlasLab — IMAGE ATLAS LAB"><br><sub><b>_284_ImageAtlasLab</b> · IMAGE ATLAS LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_285_ImageBlendLab/screenshot.jpg" width="300" alt="_285_ImageBlendLab — IMAGE BLEND LAB"><br><sub><b>_285_ImageBlendLab</b> · IMAGE BLEND LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_286_ImageWarpLab/screenshot.jpg" width="300" alt="_286_ImageWarpLab — IMAGE WARP LAB"><br><sub><b>_286_ImageWarpLab</b> · IMAGE WARP LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_287_ImageTileLab/screenshot.jpg" width="300" alt="_287_ImageTileLab — IMAGE TILE LAB"><br><sub><b>_287_ImageTileLab</b> · IMAGE TILE LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_288_SceneNodeLab/screenshot.jpg" width="300" alt="_288_SceneNodeLab — SCENE NODE LAB"><br><sub><b>_288_SceneNodeLab</b> · SCENE NODE LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_289_ImageNodeLab/screenshot.jpg" width="300" alt="_289_ImageNodeLab — IMAGE NODE LAB"><br><sub><b>_289_ImageNodeLab</b> · IMAGE NODE LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_290_NodeSwarmLab/screenshot.jpg" width="300" alt="_290_NodeSwarmLab — NODE SWARM"><br><sub><b>_290_NodeSwarmLab</b> · NODE SWARM</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_291_TrailChartLab/screenshot.jpg" width="300" alt="_291_TrailChartLab — TRAIL &amp; SIGNAL"><br><sub><b>_291_TrailChartLab</b> · TRAIL &amp; SIGNAL</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_292_PairTrailLab/screenshot.jpg" width="300" alt="_292_PairTrailLab — PAIR TRAILS"><br><sub><b>_292_PairTrailLab</b> · PAIR TRAILS</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_293_TrailWeightsLab/screenshot.jpg" width="300" alt="_293_TrailWeightsLab — TRAIL WEIGHTS"><br><sub><b>_293_TrailWeightsLab</b> · TRAIL WEIGHTS</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_294_SpeedRampLab/screenshot.jpg" width="300" alt="_294_SpeedRampLab — SPEED RAMP"><br><sub><b>_294_SpeedRampLab</b> · SPEED RAMP</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_295_PackRaceLab/screenshot.jpg" width="300" alt="_295_PackRaceLab — PACK RACE"><br><sub><b>_295_PackRaceLab</b> · PACK RACE</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_296_SideShooterLab/screenshot.jpg" width="300" alt="_296_SideShooterLab — SIDE SHOOTER"><br><sub><b>_296_SideShooterLab</b> · SIDE SHOOTER</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_297_AlphaTexGen/screenshot.jpg" width="300" alt="_297_AlphaTexGen — Alpha Texture Generator"><br><sub><b>_297_AlphaTexGen</b> · Alpha Texture Generator</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_297_ShadowWallLab/screenshot.jpg" width="300" alt="_297_ShadowWallLab — Alpha Shadow Wall"><br><sub><b>_297_ShadowWallLab</b> · Alpha Shadow Wall</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_298_ShadowCacheLab/screenshot.jpg" width="300" alt="_298_ShadowCacheLab — SHADOW CACHE FIELD"><br><sub><b>_298_ShadowCacheLab</b> · SHADOW CACHE FIELD</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_299_FlowFieldLab/screenshot.jpg" width="300" alt="_299_FlowFieldLab — CURL FLOW FIELD"><br><sub><b>_299_FlowFieldLab</b> · CURL FLOW FIELD</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_300_VoronoiLab/screenshot.jpg" width="300" alt="_300_VoronoiLab — VORONOI FRACTURE"><br><sub><b>_300_VoronoiLab</b> · VORONOI FRACTURE</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_301_MetaballLab/screenshot.jpg" width="300" alt="_301_MetaballLab — METABALL ISOLINE"><br><sub><b>_301_MetaballLab</b> · METABALL ISOLINE</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_302_SpectrumLab/screenshot.jpg" width="300" alt="_302_SpectrumLab — SPECTRUM WATERFALL"><br><sub><b>_302_SpectrumLab</b> · SPECTRUM WATERFALL</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_303_BoidsLab/screenshot.jpg" width="300" alt="_303_BoidsLab — BOIDS WITH A HASH"><br><sub><b>_303_BoidsLab</b> · BOIDS WITH A HASH</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_304_RibbonLab/screenshot.jpg" width="300" alt="_304_RibbonLab — CATMULL ROM RIBBON"><br><sub><b>_304_RibbonLab</b> · CATMULL ROM RIBBON</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_305_ReactionLab/screenshot.jpg" width="300" alt="_305_ReactionLab — GRAY SCOTT FIELDS"><br><sub><b>_305_ReactionLab</b> · GRAY SCOTT FIELDS</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_306_PathLab/screenshot.jpg" width="300" alt="_306_PathLab — A STAR ON A GRID"><br><sub><b>_306_PathLab</b> · A STAR ON A GRID</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_307_LSystemLab/screenshot.jpg" width="300" alt="_307_LSystemLab — L SYSTEM GARDEN"><br><sub><b>_307_LSystemLab</b> · L SYSTEM GARDEN</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_308_ClothLab/screenshot.jpg" width="300" alt="_308_ClothLab — VERLET CLOTH"><br><sub><b>_308_ClothLab</b> · VERLET CLOTH</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_309_TerrainLab/screenshot.jpg" width="300" alt="_309_TerrainLab — CONTOUR TERRAIN"><br><sub><b>_309_TerrainLab</b> · CONTOUR TERRAIN</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_310_HullLab/screenshot.jpg" width="300" alt="_310_HullLab — CONVEX HULL SWEEP"><br><sub><b>_310_HullLab</b> · CONVEX HULL SWEEP</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_311_WaveLab/screenshot.jpg" width="300" alt="_311_WaveLab — WAVE INTERFERENCE"><br><sub><b>_311_WaveLab</b> · WAVE INTERFERENCE</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_312_LifeLab/screenshot.jpg" width="300" alt="_312_LifeLab — LIFE ON A GRID"><br><sub><b>_312_LifeLab</b> · LIFE ON A GRID</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_313_CircleLab/screenshot.jpg" width="300" alt="_313_CircleLab — SMALLEST ENCLOSING CIRCLE"><br><sub><b>_313_CircleLab</b> · SMALLEST ENCLOSING CIRCLE</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_314_KMeansLab/screenshot.jpg" width="300" alt="_314_KMeansLab — K MEANS CLUSTERS"><br><sub><b>_314_KMeansLab</b> · K MEANS CLUSTERS</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_315_SortLab/screenshot.jpg" width="300" alt="_315_SortLab — SORT RACE"><br><sub><b>_315_SortLab</b> · SORT RACE</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_316_DelaunayLab/screenshot.jpg" width="300" alt="_316_DelaunayLab — DELAUNAY MESH"><br><sub><b>_316_DelaunayLab</b> · DELAUNAY MESH</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_317_HilbertLab/screenshot.jpg" width="300" alt="_317_HilbertLab — HILBERT RANGES"><br><sub><b>_317_HilbertLab</b> · HILBERT RANGES</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_318_ContourLab/screenshot.jpg" width="300" alt="_318_ContourLab — MARCHING SQUARES"><br><sub><b>_318_ContourLab</b> · MARCHING SQUARES</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_319_RaycastLab/screenshot.jpg" width="300" alt="_319_RaycastLab — RAYCAST CORRIDOR"><br><sub><b>_319_RaycastLab</b> · RAYCAST CORRIDOR</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_320_JuliaLab/screenshot.jpg" width="300" alt="_320_JuliaLab — JULIA RASTER"><br><sub><b>_320_JuliaLab</b> · JULIA RASTER</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_321_FourierLab/screenshot.jpg" width="300" alt="_321_FourierLab — FOURIER EPICYCLES"><br><sub><b>_321_FourierLab</b> · FOURIER EPICYCLES</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_322_Coord3DLab/screenshot.jpg" width="300" alt="_322_Coord3DLab — 3D COORDINATE LAB"><br><sub><b>_322_Coord3DLab</b> · 3D COORDINATE LAB</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_323_UIWindowLab/screenshot.jpg" width="300" alt="_323_UIWindowLab — UI Window Lab"><br><sub><b>_323_UIWindowLab</b> · UI Window Lab</sub></p>
-<p><img src="demo/Delphi/Render_Demo/_324_UIWidgetLab/screenshot.jpg" width="300" alt="_324_UIWidgetLab — UI Widget Lab"><br><sub><b>_324_UIWidgetLab</b> · UI Widget Lab</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_217_PrimitiveLanguage/screenshot.jpg" width="300" alt="_217_PrimitiveLanguage — 图元语言"><br><sub><b>_217_PrimitiveLanguage</b> · 图元语言</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_218_Typography/screenshot.jpg" width="300" alt="_218_Typography — 排版尽在掌控"><br><sub><b>_218_Typography</b> · 排版尽在掌控</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_219_VectorPaths/screenshot.jpg" width="300" alt="_219_VectorPaths — 矢量路径"><br><sub><b>_219_VectorPaths</b> · 矢量路径</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_220_RasterTextures/screenshot.jpg" width="300" alt="_220_RasterTextures — 程序化纹理"><br><sub><b>_220_RasterTextures</b> · 程序化纹理</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_221_CameraTransform/screenshot.jpg" width="300" alt="_221_CameraTransform — 相机与坐标"><br><sub><b>_221_CameraTransform</b> · 相机与坐标</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_222_ParticleField/screenshot.jpg" width="300" alt="_222_ParticleField — 粒子场"><br><sub><b>_222_ParticleField</b> · 粒子场</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_223_AlphaBlend/screenshot.jpg" width="300" alt="_223_AlphaBlend — 透明度与混合"><br><sub><b>_223_AlphaBlend</b> · 透明度与混合</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_224_DirectComposite/screenshot.jpg" width="300" alt="_224_DirectComposite — 直接合成"><br><sub><b>_224_DirectComposite</b> · 直接合成</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_225_UIPoster/screenshot.jpg" width="300" alt="_225_UIPoster — 界面海报"><br><sub><b>_225_UIPoster</b> · 界面海报</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_226_PlasmaField/screenshot.jpg" width="300" alt="_226_PlasmaField — 等离子场"><br><sub><b>_226_PlasmaField</b> · 等离子场</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_227_MandelbrotSet/screenshot.jpg" width="300" alt="_227_MandelbrotSet — 曼德博集合"><br><sub><b>_227_MandelbrotSet</b> · 曼德博集合</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_228_Metaballs/screenshot.jpg" width="300" alt="_228_Metaballs — 融球"><br><sub><b>_228_Metaballs</b> · 融球</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_229_BloomGlow/screenshot.jpg" width="300" alt="_229_BloomGlow — 泛光与辉光"><br><sub><b>_229_BloomGlow</b> · 泛光与辉光</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_230_Kaleidoscope/screenshot.jpg" width="300" alt="_230_Kaleidoscope — 万花筒"><br><sub><b>_230_Kaleidoscope</b> · 万花筒</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_231_VoronoiCells/screenshot.jpg" width="300" alt="_231_VoronoiCells — 沃罗诺伊胞元"><br><sub><b>_231_VoronoiCells</b> · 沃罗诺伊胞元</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_232_Topography/screenshot.jpg" width="300" alt="_232_Topography — 地形晕渲"><br><sub><b>_232_Topography</b> · 地形晕渲</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_233_Starfield/screenshot.jpg" width="300" alt="_233_Starfield — 星云星空"><br><sub><b>_233_Starfield</b> · 星云星空</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_234_WireframeTorus/screenshot.jpg" width="300" alt="_234_WireframeTorus — 线框圆环"><br><sub><b>_234_WireframeTorus</b> · 线框圆环</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_235_IsometricCity/screenshot.jpg" width="300" alt="_235_IsometricCity — 等距城市"><br><sub><b>_235_IsometricCity</b> · 等距城市</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_236_RibbonFlow/screenshot.jpg" width="300" alt="_236_RibbonFlow — 飘带流动"><br><sub><b>_236_RibbonFlow</b> · 飘带流动</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_237_Mandala/screenshot.jpg" width="300" alt="_237_Mandala — 放射曼陀罗"><br><sub><b>_237_Mandala</b> · 放射曼陀罗</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_238_RaymarchTorus/screenshot.jpg" width="300" alt="_238_RaymarchTorus — 光线步进圆环"><br><sub><b>_238_RaymarchTorus</b> · 光线步进圆环</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_239_Tunnel/screenshot.jpg" width="300" alt="_239_Tunnel — 超空间隧道"><br><sub><b>_239_Tunnel</b> · 超空间隧道</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_240_Smoke/screenshot.jpg" width="300" alt="_240_Smoke — 烟雾平流"><br><sub><b>_240_Smoke</b> · 烟雾平流</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_241_Caustics/screenshot.jpg" width="300" alt="_241_Caustics — 焦散网纹"><br><sub><b>_241_Caustics</b> · 焦散网纹</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_242_ShatteredGlass/screenshot.jpg" width="300" alt="_242_ShatteredGlass — 碎玻璃"><br><sub><b>_242_ShatteredGlass</b> · 碎玻璃</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_243_VortexParticles/screenshot.jpg" width="300" alt="_243_VortexParticles — 涡旋粒子"><br><sub><b>_243_VortexParticles</b> · 涡旋粒子</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_244_GodRays/screenshot.jpg" width="300" alt="_244_GodRays — 体积光"><br><sub><b>_244_GodRays</b> · 体积光</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_245_Marble/screenshot.jpg" width="300" alt="_245_Marble — 大理石层纹"><br><sub><b>_245_Marble</b> · 大理石层纹</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_246_HexMosaic/screenshot.jpg" width="300" alt="_246_HexMosaic — 六边形马赛克"><br><sub><b>_246_HexMosaic</b> · 六边形马赛克</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_247_Phyllotaxis/screenshot.jpg" width="300" alt="_247_Phyllotaxis — 叶序排列"><br><sub><b>_247_Phyllotaxis</b> · 叶序排列</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_248_Moire/screenshot.jpg" width="300" alt="_248_Moire — 莫尔干涉"><br><sub><b>_248_Moire</b> · 莫尔干涉</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_249_NeonHorizon/screenshot.jpg" width="300" alt="_249_NeonHorizon — 霓虹地平线"><br><sub><b>_249_NeonHorizon</b> · 霓虹地平线</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_250_MotionLoom/screenshot.jpg" width="300" alt="_250_MotionLoom — 动态织机"><br><sub><b>_250_MotionLoom</b> · 动态织机</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_251_BulletBallet/screenshot.jpg" width="300" alt="_251_BulletBallet — 弹幕芭蕾"><br><sub><b>_251_BulletBallet</b> · 弹幕芭蕾</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_252_SequenceClock/screenshot.jpg" width="300" alt="_252_SequenceClock — 序列时钟"><br><sub><b>_252_SequenceClock</b> · 序列时钟</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_253_ShadowParade/screenshot.jpg" width="300" alt="_253_ShadowParade — 阴影巡游"><br><sub><b>_253_ShadowParade</b> · 阴影巡游</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_254_CameraRig/screenshot.jpg" width="300" alt="_254_CameraRig — 相机装置"><br><sub><b>_254_CameraRig</b> · 相机装置</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_255_SequenceSwarm/screenshot.jpg" width="300" alt="_255_SequenceSwarm — 序列群集"><br><sub><b>_255_SequenceSwarm</b> · 序列群集</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_256_CoordinateSpaces/screenshot.jpg" width="300" alt="_256_CoordinateSpaces — 坐标空间"><br><sub><b>_256_CoordinateSpaces</b> · 坐标空间</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_257_TextMatrix/screenshot.jpg" width="300" alt="_257_TextMatrix — 文字矩阵"><br><sub><b>_257_TextMatrix</b> · 文字矩阵</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_258_ContactSheet/screenshot.jpg" width="300" alt="_258_ContactSheet — 套件索引"><br><sub><b>_258_ContactSheet</b> · 套件索引</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_259_Geometry2DVectorLab/screenshot.jpg" width="300" alt="_259_Geometry2DVectorLab — 矢量与形状实验室"><br><sub><b>_259_Geometry2DVectorLab</b> · 矢量与形状实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_260_Geometry2DPolygonLab/screenshot.jpg" width="300" alt="_260_Geometry2DPolygonLab — 多边形与排样实验室"><br><sub><b>_260_Geometry2DPolygonLab</b> · 多边形与排样实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_262_LowVectorLab/screenshot.jpg" width="300" alt="_262_LowVectorLab — 仿射向量与矩阵实验室"><br><sub><b>_262_LowVectorLab</b> · 仿射向量与矩阵实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_263_RotationLab/screenshot.jpg" width="300" alt="_263_RotationLab — 俯仰·偏航·滚转实验室"><br><sub><b>_263_RotationLab</b> · 俯仰·偏航·滚转实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_264_Geometry3DMatrixLab/screenshot.jpg" width="300" alt="_264_Geometry3DMatrixLab — 矩阵与包围盒实验室"><br><sub><b>_264_Geometry3DMatrixLab</b> · 矩阵与包围盒实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_266_GeometryIndex/screenshot.jpg" width="300" alt="_266_GeometryIndex — 几何套件索引"><br><sub><b>_266_GeometryIndex</b> · 几何套件索引</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_267_ImageCodecQualityLab/screenshot.jpg" width="300" alt="_267_ImageCodecQualityLab — 图像编解码质量实验室"><br><sub><b>_267_ImageCodecQualityLab</b> · 图像编解码质量实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_268_SpatialClusterLab/screenshot.jpg" width="300" alt="_268_SpatialClusterLab — 空间聚类实验室"><br><sub><b>_268_SpatialClusterLab</b> · 空间聚类实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_269_SvmLab/screenshot.jpg" width="300" alt="_269_SvmLab — SVM 分类器实验室"><br><sub><b>_269_SvmLab</b> · SVM 分类器实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_270_FilterPipelineLab/screenshot.jpg" width="300" alt="_270_FilterPipelineLab — 滤镜流水线实验室"><br><sub><b>_270_FilterPipelineLab</b> · 滤镜流水线实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_271_ImagingLearnIndex/screenshot.jpg" width="300" alt="_271_ImagingLearnIndex — 图像与学习索引"><br><sub><b>_271_ImagingLearnIndex</b> · 图像与学习索引</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_272_TspRouteLab/screenshot.jpg" width="300" alt="_272_TspRouteLab — TSP 路径实验室"><br><sub><b>_272_TspRouteLab</b> · TSP 路径实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_273_PageRankLab/screenshot.jpg" width="300" alt="_273_PageRankLab — PageRank 实验室"><br><sub><b>_273_PageRankLab</b> · PageRank 实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_274_DecisionTreeLab/screenshot.jpg" width="300" alt="_274_DecisionTreeLab — 决策树实验室"><br><sub><b>_274_DecisionTreeLab</b> · 决策树实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_275_KMeansPaletteLab/screenshot.jpg" width="300" alt="_275_KMeansPaletteLab — K 均值调色板实验室"><br><sub><b>_275_KMeansPaletteLab</b> · K 均值调色板实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_276_LearnIndex3/screenshot.jpg" width="300" alt="_276_LearnIndex3 — 学习索引（三）"><br><sub><b>_276_LearnIndex3</b> · 学习索引（三）</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_277_MotionBlockLab/screenshot.jpg" width="300" alt="_277_MotionBlockLab — 运动块掩码实验室"><br><sub><b>_277_MotionBlockLab</b> · 运动块掩码实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_278_MotionCodecLab/screenshot.jpg" width="300" alt="_278_MotionCodecLab — 运动编解码实验室"><br><sub><b>_278_MotionCodecLab</b> · 运动编解码实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_279_MotionFieldLab/screenshot.jpg" width="300" alt="_279_MotionFieldLab — 运动场实验室"><br><sub><b>_279_MotionFieldLab</b> · 运动场实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_280_MotionTrackLab/screenshot.jpg" width="300" alt="_280_MotionTrackLab — 运动跟踪实验室"><br><sub><b>_280_MotionTrackLab</b> · 运动跟踪实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_281_MotionStabilizerLab/screenshot.jpg" width="300" alt="_281_MotionStabilizerLab — 运动稳定实验室"><br><sub><b>_281_MotionStabilizerLab</b> · 运动稳定实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_282_ImageFitLab/screenshot.jpg" width="300" alt="_282_ImageFitLab — 图像适配实验室"><br><sub><b>_282_ImageFitLab</b> · 图像适配实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_283_ImageSamplingLab/screenshot.jpg" width="300" alt="_283_ImageSamplingLab — 图像采样实验室"><br><sub><b>_283_ImageSamplingLab</b> · 图像采样实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_284_ImageAtlasLab/screenshot.jpg" width="300" alt="_284_ImageAtlasLab — 图像图集实验室"><br><sub><b>_284_ImageAtlasLab</b> · 图像图集实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_285_ImageBlendLab/screenshot.jpg" width="300" alt="_285_ImageBlendLab — 图像混合实验室"><br><sub><b>_285_ImageBlendLab</b> · 图像混合实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_286_ImageWarpLab/screenshot.jpg" width="300" alt="_286_ImageWarpLab — 图像变形实验室"><br><sub><b>_286_ImageWarpLab</b> · 图像变形实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_287_ImageTileLab/screenshot.jpg" width="300" alt="_287_ImageTileLab — 图像平铺实验室"><br><sub><b>_287_ImageTileLab</b> · 图像平铺实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_288_SceneNodeLab/screenshot.jpg" width="300" alt="_288_SceneNodeLab — 场景节点实验室"><br><sub><b>_288_SceneNodeLab</b> · 场景节点实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_289_ImageNodeLab/screenshot.jpg" width="300" alt="_289_ImageNodeLab — 图像节点实验室"><br><sub><b>_289_ImageNodeLab</b> · 图像节点实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_290_NodeSwarmLab/screenshot.jpg" width="300" alt="_290_NodeSwarmLab — 节点群集"><br><sub><b>_290_NodeSwarmLab</b> · 节点群集</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_291_TrailChartLab/screenshot.jpg" width="300" alt="_291_TrailChartLab — 轨迹与信号"><br><sub><b>_291_TrailChartLab</b> · 轨迹与信号</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_292_PairTrailLab/screenshot.jpg" width="300" alt="_292_PairTrailLab — 成对轨迹"><br><sub><b>_292_PairTrailLab</b> · 成对轨迹</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_293_TrailWeightsLab/screenshot.jpg" width="300" alt="_293_TrailWeightsLab — 轨迹权重"><br><sub><b>_293_TrailWeightsLab</b> · 轨迹权重</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_294_SpeedRampLab/screenshot.jpg" width="300" alt="_294_SpeedRampLab — 速度渐变"><br><sub><b>_294_SpeedRampLab</b> · 速度渐变</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_295_PackRaceLab/screenshot.jpg" width="300" alt="_295_PackRaceLab — 群组竞速"><br><sub><b>_295_PackRaceLab</b> · 群组竞速</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_296_SideShooterLab/screenshot.jpg" width="300" alt="_296_SideShooterLab — 侧向射击"><br><sub><b>_296_SideShooterLab</b> · 侧向射击</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_297_AlphaTexGen/screenshot.jpg" width="300" alt="_297_AlphaTexGen — 透明纹理生成器"><br><sub><b>_297_AlphaTexGen</b> · 透明纹理生成器</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_297_ShadowWallLab/screenshot.jpg" width="300" alt="_297_ShadowWallLab — 透明阴影墙"><br><sub><b>_297_ShadowWallLab</b> · 透明阴影墙</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_298_ShadowCacheLab/screenshot.jpg" width="300" alt="_298_ShadowCacheLab — 阴影缓存场"><br><sub><b>_298_ShadowCacheLab</b> · 阴影缓存场</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_299_FlowFieldLab/screenshot.jpg" width="300" alt="_299_FlowFieldLab — 旋度流场"><br><sub><b>_299_FlowFieldLab</b> · 旋度流场</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_300_VoronoiLab/screenshot.jpg" width="300" alt="_300_VoronoiLab — 沃罗诺伊碎裂"><br><sub><b>_300_VoronoiLab</b> · 沃罗诺伊碎裂</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_301_MetaballLab/screenshot.jpg" width="300" alt="_301_MetaballLab — 融球等值线"><br><sub><b>_301_MetaballLab</b> · 融球等值线</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_302_SpectrumLab/screenshot.jpg" width="300" alt="_302_SpectrumLab — 频谱瀑布图"><br><sub><b>_302_SpectrumLab</b> · 频谱瀑布图</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_303_BoidsLab/screenshot.jpg" width="300" alt="_303_BoidsLab — 哈希加速的 Boids 群集"><br><sub><b>_303_BoidsLab</b> · 哈希加速的 Boids 群集</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_304_RibbonLab/screenshot.jpg" width="300" alt="_304_RibbonLab — Catmull-Rom 飘带"><br><sub><b>_304_RibbonLab</b> · Catmull-Rom 飘带</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_305_ReactionLab/screenshot.jpg" width="300" alt="_305_ReactionLab — 格雷-斯科特反应扩散场"><br><sub><b>_305_ReactionLab</b> · 格雷-斯科特反应扩散场</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_306_PathLab/screenshot.jpg" width="300" alt="_306_PathLab — 网格 A* 寻路"><br><sub><b>_306_PathLab</b> · 网格 A* 寻路</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_307_LSystemLab/screenshot.jpg" width="300" alt="_307_LSystemLab — L 系统花园"><br><sub><b>_307_LSystemLab</b> · L 系统花园</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_308_ClothLab/screenshot.jpg" width="300" alt="_308_ClothLab — Verlet 布料"><br><sub><b>_308_ClothLab</b> · Verlet 布料</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_309_TerrainLab/screenshot.jpg" width="300" alt="_309_TerrainLab — 等高线地形"><br><sub><b>_309_TerrainLab</b> · 等高线地形</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_310_HullLab/screenshot.jpg" width="300" alt="_310_HullLab — 凸包扫描"><br><sub><b>_310_HullLab</b> · 凸包扫描</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_311_WaveLab/screenshot.jpg" width="300" alt="_311_WaveLab — 波的干涉"><br><sub><b>_311_WaveLab</b> · 波的干涉</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_312_LifeLab/screenshot.jpg" width="300" alt="_312_LifeLab — 网格生命游戏"><br><sub><b>_312_LifeLab</b> · 网格生命游戏</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_313_CircleLab/screenshot.jpg" width="300" alt="_313_CircleLab — 最小包围圆"><br><sub><b>_313_CircleLab</b> · 最小包围圆</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_314_KMeansLab/screenshot.jpg" width="300" alt="_314_KMeansLab — K 均值聚类"><br><sub><b>_314_KMeansLab</b> · K 均值聚类</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_315_SortLab/screenshot.jpg" width="300" alt="_315_SortLab — 排序竞赛"><br><sub><b>_315_SortLab</b> · 排序竞赛</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_316_DelaunayLab/screenshot.jpg" width="300" alt="_316_DelaunayLab — Delaunay 三角网"><br><sub><b>_316_DelaunayLab</b> · Delaunay 三角网</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_317_HilbertLab/screenshot.jpg" width="300" alt="_317_HilbertLab — 希尔伯特曲线范围"><br><sub><b>_317_HilbertLab</b> · 希尔伯特曲线范围</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_318_ContourLab/screenshot.jpg" width="300" alt="_318_ContourLab — 移动正方形等值线"><br><sub><b>_318_ContourLab</b> · 移动正方形等值线</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_319_RaycastLab/screenshot.jpg" width="300" alt="_319_RaycastLab — 光线投射走廊"><br><sub><b>_319_RaycastLab</b> · 光线投射走廊</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_320_JuliaLab/screenshot.jpg" width="300" alt="_320_JuliaLab — 朱利亚集光栅图"><br><sub><b>_320_JuliaLab</b> · 朱利亚集光栅图</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_321_FourierLab/screenshot.jpg" width="300" alt="_321_FourierLab — 傅里叶本轮"><br><sub><b>_321_FourierLab</b> · 傅里叶本轮</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_322_Coord3DLab/screenshot.jpg" width="300" alt="_322_Coord3DLab — 三维坐标实验室"><br><sub><b>_322_Coord3DLab</b> · 三维坐标实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_323_UIWindowLab/screenshot.jpg" width="300" alt="_323_UIWindowLab — 界面窗口实验室"><br><sub><b>_323_UIWindowLab</b> · 界面窗口实验室</sub></p>
+<p><img src="demo/Delphi/Render_Demo/_324_UIWidgetLab/screenshot.jpg" width="300" alt="_324_UIWidgetLab — 界面控件实验室"><br><sub><b>_324_UIWidgetLab</b> · 界面控件实验室</sub></p>
 
 ### Delphi · CVTool_Demo（78 台）
 
-<p><img src="demo/Delphi/CVTool_Demo/_601_CvTool_Overview/screenshot.jpg" width="300" alt="_601_CvTool_Overview — CVTOOL capability board"><br><sub><b>_601_CvTool_Overview</b> · CVTOOL capability board</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_602_CvTool_GrayThreshold/screenshot.jpg" width="300" alt="_602_CvTool_GrayThreshold — Grey, colour and threshold"><br><sub><b>_602_CvTool_GrayThreshold</b> · Grey, colour and threshold</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_603_CvTool_Filters/screenshot.jpg" width="300" alt="_603_CvTool_Filters — Denoise filters"><br><sub><b>_603_CvTool_Filters</b> · Denoise filters</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_604_CvTool_Edges/screenshot.jpg" width="300" alt="_604_CvTool_Edges — Edge operators"><br><sub><b>_604_CvTool_Edges</b> · Edge operators</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_605_CvTool_Morphology/screenshot.jpg" width="300" alt="_605_CvTool_Morphology — Morphology operators"><br><sub><b>_605_CvTool_Morphology</b> · Morphology operators</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_606_CvTool_Components/screenshot.jpg" width="300" alt="_606_CvTool_Components — Components and moments"><br><sub><b>_606_CvTool_Components</b> · Components and moments</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_607_CvTool_Geometry/screenshot.jpg" width="300" alt="_607_CvTool_Geometry — Resample and warp"><br><sub><b>_607_CvTool_Geometry</b> · Resample and warp</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_608_CvTool_Corners/screenshot.jpg" width="300" alt="_608_CvTool_Corners — Corner detectors"><br><sub><b>_608_CvTool_Corners</b> · Corner detectors</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_609_CvTool_Matching/screenshot.jpg" width="300" alt="_609_CvTool_Matching — ORB and BRISK matching"><br><sub><b>_609_CvTool_Matching</b> · ORB and BRISK matching</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_610_CvTool_SiftSurf/screenshot.jpg" width="300" alt="_610_CvTool_SiftSurf — SIFT and SURF"><br><sub><b>_610_CvTool_SiftSurf</b> · SIFT and SURF</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_611_CvTool_Hough/screenshot.jpg" width="300" alt="_611_CvTool_Hough — Hough circles"><br><sub><b>_611_CvTool_Hough</b> · Hough circles</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_612_CvTool_TemplateMatch/screenshot.jpg" width="300" alt="_612_CvTool_TemplateMatch — Template matching"><br><sub><b>_612_CvTool_TemplateMatch</b> · Template matching</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_613_CvTool_Codes/screenshot.jpg" width="300" alt="_613_CvTool_Codes — QR and EAN-13"><br><sub><b>_613_CvTool_Codes</b> · QR and EAN-13</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_614_CvTool_InpaintClahe/screenshot.jpg" width="300" alt="_614_CvTool_InpaintClahe — Inpaint and CLAHE"><br><sub><b>_614_CvTool_InpaintClahe</b> · Inpaint and CLAHE</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_615_CvTool_MserBlobHog/screenshot.jpg" width="300" alt="_615_CvTool_MserBlobHog — MSER, blobs and HOG"><br><sub><b>_615_CvTool_MserBlobHog</b> · MSER, blobs and HOG</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_616_CvTool_Pipeline/screenshot.jpg" width="300" alt="_616_CvTool_Pipeline — One pipeline, end to end"><br><sub><b>_616_CvTool_Pipeline</b> · One pipeline, end to end</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_617_CvTool_Invariants/screenshot.jpg" width="300" alt="_617_CvTool_Invariants — Invariants and exactness"><br><sub><b>_617_CvTool_Invariants</b> · Invariants and exactness</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_618_CvTool_Resample/screenshot.jpg" width="300" alt="_618_CvTool_Resample — Resampling: kernels, aliasing, pyramids"><br><sub><b>_618_CvTool_Resample</b> · Resampling: kernels, aliasing, pyramids</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_619_CvTool_BinaryDesc/screenshot.jpg" width="300" alt="_619_CvTool_BinaryDesc — Binary descriptors: Brisk and Orb"><br><sub><b>_619_CvTool_BinaryDesc</b> · Binary descriptors: Brisk and Orb</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_620_CvTool_ColorRange/screenshot.jpg" width="300" alt="_620_CvTool_ColorRange — Colour spaces and range masks"><br><sub><b>_620_CvTool_ColorRange</b> · Colour spaces and range masks</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_621_CvTool_Arithmetic/screenshot.jpg" width="300" alt="_621_CvTool_Arithmetic — Pixel arithmetic, LUT, normalise"><br><sub><b>_621_CvTool_Arithmetic</b> · Pixel arithmetic, LUT, normalise</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_622_CvTool_Border/screenshot.jpg" width="300" alt="_622_CvTool_Border — Border extrapolation and polar warp"><br><sub><b>_622_CvTool_Border</b> · Border extrapolation and polar warp</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_623_CvTool_Contours/screenshot.jpg" width="300" alt="_623_CvTool_Contours — Contours, hulls and shape matching"><br><sub><b>_623_CvTool_Contours</b> · Contours, hulls and shape matching</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_624_CvTool_ShapeFit/screenshot.jpg" width="300" alt="_624_CvTool_ShapeFit — Fitting geometry to contours"><br><sub><b>_624_CvTool_ShapeFit</b> · Fitting geometry to contours</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_625_CvTool_Histogram/screenshot.jpg" width="300" alt="_625_CvTool_Histogram — Histograms, statistics, reductions"><br><sub><b>_625_CvTool_Histogram</b> · Histograms, statistics, reductions</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_626_CvTool_Segment/screenshot.jpg" width="300" alt="_626_CvTool_Segment — Flood fill, k-means, watershed, grabcut"><br><sub><b>_626_CvTool_Segment</b> · Flood fill, k-means, watershed, grabcut</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_627_CvTool_GeometryOps/screenshot.jpg" width="300" alt="_627_CvTool_GeometryOps — Flip, transpose, rotate, concat, subpix"><br><sub><b>_627_CvTool_GeometryOps</b> · Flip, transpose, rotate, concat, subpix</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_628_CvTool_Filters2D/screenshot.jpg" width="300" alt="_628_CvTool_Filters2D — Custom kernels, separable, variance, gabor"><br><sub><b>_628_CvTool_Filters2D</b> · Custom kernels, separable, variance, gabor</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_629_CvTool_Motion3D/screenshot.jpg" width="300" alt="_629_CvTool_Motion3D — Phase correlate, optical flow, homography, projection"><br><sub><b>_629_CvTool_Motion3D</b> · Phase correlate, optical flow, homography, projection</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_630_CvTool_PhotoColor/screenshot.jpg" width="300" alt="_630_CvTool_PhotoColor — Otsu, Hough lines, seamless clone, HLS"><br><sub><b>_630_CvTool_PhotoColor</b> · Otsu, Hough lines, seamless clone, HLS</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_631_CvTool_ChannelsAlg/screenshot.jpg" width="300" alt="_631_CvTool_ChannelsAlg — Channels and linear algebra"><br><sub><b>_631_CvTool_ChannelsAlg</b> · Channels and linear algebra</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_632_CvTool_DerivModes/screenshot.jpg" width="300" alt="_632_CvTool_DerivModes — Derivative kernels, threshold modes, undistortion"><br><sub><b>_632_CvTool_DerivModes</b> · Derivative kernels, threshold modes, undistortion</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_633_CvTool_Pyramid/screenshot.jpg" width="300" alt="_633_CvTool_Pyramid — Gaussian pyramid, exactly"><br><sub><b>_633_CvTool_Pyramid</b> · Gaussian pyramid, exactly</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_634_CvTool_Clahe/screenshot.jpg" width="300" alt="_634_CvTool_Clahe — CLAHE, tile by tile"><br><sub><b>_634_CvTool_Clahe</b> · CLAHE, tile by tile</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_635_CvTool_FloodFill/screenshot.jpg" width="300" alt="_635_CvTool_FloodFill — Flood fill, by the rules"><br><sub><b>_635_CvTool_FloodFill</b> · Flood fill, by the rules</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_636_CvTool_GrabCut/screenshot.jpg" width="300" alt="_636_CvTool_GrabCut — GrabCut convergence"><br><sub><b>_636_CvTool_GrabCut</b> · GrabCut convergence</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_637_CvTool_Bilateral/screenshot.jpg" width="300" alt="_637_CvTool_Bilateral — Bilateral, knob by knob"><br><sub><b>_637_CvTool_Bilateral</b> · Bilateral, knob by knob</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_638_CvTool_HoughGrid/screenshot.jpg" width="300" alt="_638_CvTool_HoughGrid — Hough accumulator resolution"><br><sub><b>_638_CvTool_HoughGrid</b> · Hough accumulator resolution</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_639_CvTool_CannyParams/screenshot.jpg" width="300" alt="_639_CvTool_CannyParams — Canny: aperture, hysteresis, L1 or L2"><br><sub><b>_639_CvTool_CannyParams</b> · Canny: aperture, hysteresis, L1 or L2</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_640_CvTool_KMeans/screenshot.jpg" width="300" alt="_640_CvTool_KMeans — K-means quantization: how many levels?"><br><sub><b>_640_CvTool_KMeans</b> · K-means quantization: how many levels?</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_641_CvTool_Watershed/screenshot.jpg" width="300" alt="_641_CvTool_Watershed — Watershed: markers decide the basins"><br><sub><b>_641_CvTool_Watershed</b> · Watershed: markers decide the basins</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_642_CvTool_HuMatch/screenshot.jpg" width="300" alt="_642_CvTool_HuMatch — Hu moments: rotate, scale, match"><br><sub><b>_642_CvTool_HuMatch</b> · Hu moments: rotate, scale, match</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_643_CvTool_Surf/screenshot.jpg" width="300" alt="_643_CvTool_Surf — SURF: threshold, octaves and invariance"><br><sub><b>_643_CvTool_Surf</b> · SURF: threshold, octaves and invariance</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_644_CvTool_Inpaint/screenshot.jpg" width="300" alt="_644_CvTool_Inpaint — Inpaint: radius, hole width and method"><br><sub><b>_644_CvTool_Inpaint</b> · Inpaint: radius, hole width and method</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_645_CvTool_QrRobust/screenshot.jpg" width="300" alt="_645_CvTool_QrRobust — QR: blur, scale, quiet zone, noise"><br><sub><b>_645_CvTool_QrRobust</b> · QR: blur, scale, quiet zone, noise</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_646_CvTool_BarcodeWalls/screenshot.jpg" width="300" alt="_646_CvTool_BarcodeWalls — Barcode: module width, rows, blur, tilt"><br><sub><b>_646_CvTool_BarcodeWalls</b> · Barcode: module width, rows, blur, tilt</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_647_CvTool_HogGrid/screenshot.jpg" width="300" alt="_647_CvTool_HogGrid — HOG: cell, block stride, bins"><br><sub><b>_647_CvTool_HogGrid</b> · HOG: cell, block stride, bins</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_648_CvTool_FlowParams/screenshot.jpg" width="300" alt="_648_CvTool_FlowParams — Optical flow: window, levels, threshold"><br><sub><b>_648_CvTool_FlowParams</b> · Optical flow: window, levels, threshold</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_649_CvTool_ThresholdModes/screenshot.jpg" width="300" alt="_649_CvTool_ThresholdModes — Threshold: level, auto, polarity"><br><sub><b>_649_CvTool_ThresholdModes</b> · Threshold: level, auto, polarity</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_650_CvTool_MorphShapes/screenshot.jpg" width="300" alt="_650_CvTool_MorphShapes — Morphology: shape, size, iteration"><br><sub><b>_650_CvTool_MorphShapes</b> · Morphology: shape, size, iteration</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_651_CvTool_ComponentLabels/screenshot.jpg" width="300" alt="_651_CvTool_ComponentLabels — Components: connectivity, area, stats"><br><sub><b>_651_CvTool_ComponentLabels</b> · Components: connectivity, area, stats</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_652_CvTool_HoughBins/screenshot.jpg" width="300" alt="_652_CvTool_HoughBins — Hough: rho step, theta step, votes"><br><sub><b>_652_CvTool_HoughBins</b> · Hough: rho step, theta step, votes</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_653_CvTool_ResizeMethods/screenshot.jpg" width="300" alt="_653_CvTool_ResizeMethods — Resize: nearest, linear, area, cubic"><br><sub><b>_653_CvTool_ResizeMethods</b> · Resize: nearest, linear, area, cubic</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_654_CvTool_BlurKernels/screenshot.jpg" width="300" alt="_654_CvTool_BlurKernels — Blur: box, gaussian, median, bilateral"><br><sub><b>_654_CvTool_BlurKernels</b> · Blur: box, gaussian, median, bilateral</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_655_CvTool_RemapWarp/screenshot.jpg" width="300" alt="_655_CvTool_RemapWarp — Remap vs warpAffine"><br><sub><b>_655_CvTool_RemapWarp</b> · Remap vs warpAffine</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_656_CvTool_DistanceFields/screenshot.jpg" width="300" alt="_656_CvTool_DistanceFields — Distance: L1, L2 and chamfer"><br><sub><b>_656_CvTool_DistanceFields</b> · Distance: L1, L2 and chamfer</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_657_CvTool_ChannelPlanes/screenshot.jpg" width="300" alt="_657_CvTool_ChannelPlanes — Channels: split, merge, alpha"><br><sub><b>_657_CvTool_ChannelPlanes</b> · Channels: split, merge, alpha</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_658_CvTool_AffineFit/screenshot.jpg" width="300" alt="_658_CvTool_AffineFit — Affine and perspective fit"><br><sub><b>_658_CvTool_AffineFit</b> · Affine and perspective fit</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_659_CvTool_FilterExtra/screenshot.jpg" width="300" alt="_659_CvTool_FilterExtra — Separable, squared box, Gabor"><br><sub><b>_659_CvTool_FilterExtra</b> · Separable, squared box, Gabor</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_660_CvTool_PolarShift/screenshot.jpg" width="300" alt="_660_CvTool_PolarShift — Polar: rotation becomes a shift"><br><sub><b>_660_CvTool_PolarShift</b> · Polar: rotation becomes a shift</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_661_CvTool_Accumulators/screenshot.jpg" width="300" alt="_661_CvTool_Accumulators — Accumulate, reduce, sort"><br><sub><b>_661_CvTool_Accumulators</b> · Accumulate, reduce, sort</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_662_CvTool_ShapeMetric/screenshot.jpg" width="300" alt="_662_CvTool_ShapeMetric — MatchShapes: what it ignores"><br><sub><b>_662_CvTool_ShapeMetric</b> · MatchShapes: what it ignores</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_663_CvTool_GreyMorph/screenshot.jpg" width="300" alt="_663_CvTool_GreyMorph — Grey morphology: the probe wins"><br><sub><b>_663_CvTool_GreyMorph</b> · Grey morphology: the probe wins</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_664_CvTool_ColorSpaces/screenshot.jpg" width="300" alt="_664_CvTool_ColorSpaces — Colour spaces: HSV, HLS, back"><br><sub><b>_664_CvTool_ColorSpaces</b> · Colour spaces: HSV, HLS, back</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_665_CvTool_PyramidRecon/screenshot.jpg" width="300" alt="_665_CvTool_PyramidRecon — Pyramids: what Laplacian puts back"><br><sub><b>_665_CvTool_PyramidRecon</b> · Pyramids: what Laplacian puts back</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_666_CvTool_MomentOrientation/screenshot.jpg" width="300" alt="_666_CvTool_MomentOrientation — Moments: which way the blob points"><br><sub><b>_666_CvTool_MomentOrientation</b> · Moments: which way the blob points</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_667_CvTool_TransformAlgebra/screenshot.jpg" width="300" alt="_667_CvTool_TransformAlgebra — Affine algebra: order, pivot, inverse"><br><sub><b>_667_CvTool_TransformAlgebra</b> · Affine algebra: order, pivot, inverse</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_668_CvTool_StatsNorms/screenshot.jpg" width="300" alt="_668_CvTool_StatsNorms — Statistics: norms, ties, 64 bit sums"><br><sub><b>_668_CvTool_StatsNorms</b> · Statistics: norms, ties, 64 bit sums</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_669_CvTool_NormalizeModes/screenshot.jpg" width="300" alt="_669_CvTool_NormalizeModes — Normalize: Alpha, Beta and four norms"><br><sub><b>_669_CvTool_NormalizeModes</b> · Normalize: Alpha, Beta and four norms</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_670_CvTool_BlobFilters/screenshot.jpg" width="300" alt="_670_CvTool_BlobFilters — Blobs: threshold, area, circularity"><br><sub><b>_670_CvTool_BlobFilters</b> · Blobs: threshold, area, circularity</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_671_CvTool_MserScale/screenshot.jpg" width="300" alt="_671_CvTool_MserScale — MSER: delta, variation, both polarities"><br><sub><b>_671_CvTool_MserScale</b> · MSER: delta, variation, both polarities</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_672_CvTool_TemplateAlgebra/screenshot.jpg" width="300" alt="_672_CvTool_TemplateAlgebra — Template match: six methods, one peak"><br><sub><b>_672_CvTool_TemplateAlgebra</b> · Template match: six methods, one peak</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_673_CvTool_SvdRank/screenshot.jpg" width="300" alt="_673_CvTool_SvdRank — PCA and SVD: rank, energy, conditioning"><br><sub><b>_673_CvTool_SvdRank</b> · PCA and SVD: rank, energy, conditioning</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_674_CvTool_HomographyFit/screenshot.jpg" width="300" alt="_674_CvTool_HomographyFit — Homography: four points, outliers, degenerate sets"><br><sub><b>_674_CvTool_HomographyFit</b> · Homography: four points, outliers, degenerate sets</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_675_CvTool_CameraModel/screenshot.jpg" width="300" alt="_675_CvTool_CameraModel — Camera model: Rodrigues, project, undistort"><br><sub><b>_675_CvTool_CameraModel</b> · Camera model: Rodrigues, project, undistort</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_676_CvTool_SiftScale/screenshot.jpg" width="300" alt="_676_CvTool_SiftScale — SIFT: scale, orientation, descriptor"><br><sub><b>_676_CvTool_SiftScale</b> · SIFT: scale, orientation, descriptor</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_677_CvTool_FastArc/screenshot.jpg" width="300" alt="_677_CvTool_FastArc — FAST: the arc, the gate, the suppression"><br><sub><b>_677_CvTool_FastArc</b> · FAST: the arc, the gate, the suppression</sub></p>
-<p><img src="demo/Delphi/CVTool_Demo/_678_CvTool_FlipAxis/screenshot.jpg" width="300" alt="_678_CvTool_FlipAxis — Flip and transpose: mirrors, axes, handedness"><br><sub><b>_678_CvTool_FlipAxis</b> · Flip and transpose: mirrors, axes, handedness</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_601_CvTool_Overview/screenshot.jpg" width="300" alt="_601_CvTool_Overview — CVTool 能力总览板"><br><sub><b>_601_CvTool_Overview</b> · CVTool 能力总览板</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_602_CvTool_GrayThreshold/screenshot.jpg" width="300" alt="_602_CvTool_GrayThreshold — 灰度、彩色与阈值"><br><sub><b>_602_CvTool_GrayThreshold</b> · 灰度、彩色与阈值</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_603_CvTool_Filters/screenshot.jpg" width="300" alt="_603_CvTool_Filters — 降噪滤波"><br><sub><b>_603_CvTool_Filters</b> · 降噪滤波</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_604_CvTool_Edges/screenshot.jpg" width="300" alt="_604_CvTool_Edges — 边缘算子"><br><sub><b>_604_CvTool_Edges</b> · 边缘算子</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_605_CvTool_Morphology/screenshot.jpg" width="300" alt="_605_CvTool_Morphology — 形态学算子"><br><sub><b>_605_CvTool_Morphology</b> · 形态学算子</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_606_CvTool_Components/screenshot.jpg" width="300" alt="_606_CvTool_Components — 连通域与矩"><br><sub><b>_606_CvTool_Components</b> · 连通域与矩</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_607_CvTool_Geometry/screenshot.jpg" width="300" alt="_607_CvTool_Geometry — 重采样与形变"><br><sub><b>_607_CvTool_Geometry</b> · 重采样与形变</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_608_CvTool_Corners/screenshot.jpg" width="300" alt="_608_CvTool_Corners — 角点检测器"><br><sub><b>_608_CvTool_Corners</b> · 角点检测器</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_609_CvTool_Matching/screenshot.jpg" width="300" alt="_609_CvTool_Matching — ORB 与 BRISK 匹配"><br><sub><b>_609_CvTool_Matching</b> · ORB 与 BRISK 匹配</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_610_CvTool_SiftSurf/screenshot.jpg" width="300" alt="_610_CvTool_SiftSurf — SIFT 与 SURF"><br><sub><b>_610_CvTool_SiftSurf</b> · SIFT 与 SURF</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_611_CvTool_Hough/screenshot.jpg" width="300" alt="_611_CvTool_Hough — 霍夫圆检测"><br><sub><b>_611_CvTool_Hough</b> · 霍夫圆检测</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_612_CvTool_TemplateMatch/screenshot.jpg" width="300" alt="_612_CvTool_TemplateMatch — 模板匹配"><br><sub><b>_612_CvTool_TemplateMatch</b> · 模板匹配</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_613_CvTool_Codes/screenshot.jpg" width="300" alt="_613_CvTool_Codes — 二维码与 EAN-13 条码"><br><sub><b>_613_CvTool_Codes</b> · 二维码与 EAN-13 条码</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_614_CvTool_InpaintClahe/screenshot.jpg" width="300" alt="_614_CvTool_InpaintClahe — 图像修复与 CLAHE"><br><sub><b>_614_CvTool_InpaintClahe</b> · 图像修复与 CLAHE</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_615_CvTool_MserBlobHog/screenshot.jpg" width="300" alt="_615_CvTool_MserBlobHog — MSER、斑点与 HOG"><br><sub><b>_615_CvTool_MserBlobHog</b> · MSER、斑点与 HOG</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_616_CvTool_Pipeline/screenshot.jpg" width="300" alt="_616_CvTool_Pipeline — 一条端到端流水线"><br><sub><b>_616_CvTool_Pipeline</b> · 一条端到端流水线</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_617_CvTool_Invariants/screenshot.jpg" width="300" alt="_617_CvTool_Invariants — 不变量与精确性"><br><sub><b>_617_CvTool_Invariants</b> · 不变量与精确性</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_618_CvTool_Resample/screenshot.jpg" width="300" alt="_618_CvTool_Resample — 重采样：核函数、混叠与金字塔"><br><sub><b>_618_CvTool_Resample</b> · 重采样：核函数、混叠与金字塔</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_619_CvTool_BinaryDesc/screenshot.jpg" width="300" alt="_619_CvTool_BinaryDesc — 二值描述子：BRISK 与 ORB"><br><sub><b>_619_CvTool_BinaryDesc</b> · 二值描述子：BRISK 与 ORB</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_620_CvTool_ColorRange/screenshot.jpg" width="300" alt="_620_CvTool_ColorRange — 色彩空间与范围掩码"><br><sub><b>_620_CvTool_ColorRange</b> · 色彩空间与范围掩码</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_621_CvTool_Arithmetic/screenshot.jpg" width="300" alt="_621_CvTool_Arithmetic — 像素算术、查找表与归一化"><br><sub><b>_621_CvTool_Arithmetic</b> · 像素算术、查找表与归一化</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_622_CvTool_Border/screenshot.jpg" width="300" alt="_622_CvTool_Border — 边界外推与极坐标形变"><br><sub><b>_622_CvTool_Border</b> · 边界外推与极坐标形变</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_623_CvTool_Contours/screenshot.jpg" width="300" alt="_623_CvTool_Contours — 轮廓、凸包与形状匹配"><br><sub><b>_623_CvTool_Contours</b> · 轮廓、凸包与形状匹配</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_624_CvTool_ShapeFit/screenshot.jpg" width="300" alt="_624_CvTool_ShapeFit — 轮廓几何拟合"><br><sub><b>_624_CvTool_ShapeFit</b> · 轮廓几何拟合</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_625_CvTool_Histogram/screenshot.jpg" width="300" alt="_625_CvTool_Histogram — 直方图、统计与归约"><br><sub><b>_625_CvTool_Histogram</b> · 直方图、统计与归约</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_626_CvTool_Segment/screenshot.jpg" width="300" alt="_626_CvTool_Segment — 漫水填充、K 均值、分水岭与 GrabCut"><br><sub><b>_626_CvTool_Segment</b> · 漫水填充、K 均值、分水岭与 GrabCut</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_627_CvTool_GeometryOps/screenshot.jpg" width="300" alt="_627_CvTool_GeometryOps — 翻转、转置、旋转、拼接与亚像素"><br><sub><b>_627_CvTool_GeometryOps</b> · 翻转、转置、旋转、拼接与亚像素</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_628_CvTool_Filters2D/screenshot.jpg" width="300" alt="_628_CvTool_Filters2D — 自定义核、可分离滤波、方差滤波与 Gabor"><br><sub><b>_628_CvTool_Filters2D</b> · 自定义核、可分离滤波、方差滤波与 Gabor</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_629_CvTool_Motion3D/screenshot.jpg" width="300" alt="_629_CvTool_Motion3D — 相位相关、光流、单应与投影"><br><sub><b>_629_CvTool_Motion3D</b> · 相位相关、光流、单应与投影</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_630_CvTool_PhotoColor/screenshot.jpg" width="300" alt="_630_CvTool_PhotoColor — 大津阈值、霍夫直线、无缝克隆与 HLS"><br><sub><b>_630_CvTool_PhotoColor</b> · 大津阈值、霍夫直线、无缝克隆与 HLS</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_631_CvTool_ChannelsAlg/screenshot.jpg" width="300" alt="_631_CvTool_ChannelsAlg — 通道与线性代数"><br><sub><b>_631_CvTool_ChannelsAlg</b> · 通道与线性代数</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_632_CvTool_DerivModes/screenshot.jpg" width="300" alt="_632_CvTool_DerivModes — 导数核、阈值模式与去畸变"><br><sub><b>_632_CvTool_DerivModes</b> · 导数核、阈值模式与去畸变</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_633_CvTool_Pyramid/screenshot.jpg" width="300" alt="_633_CvTool_Pyramid — 高斯金字塔的精确重建"><br><sub><b>_633_CvTool_Pyramid</b> · 高斯金字塔的精确重建</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_634_CvTool_Clahe/screenshot.jpg" width="300" alt="_634_CvTool_Clahe — 逐块 CLAHE"><br><sub><b>_634_CvTool_Clahe</b> · 逐块 CLAHE</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_635_CvTool_FloodFill/screenshot.jpg" width="300" alt="_635_CvTool_FloodFill — 按规则漫水填充"><br><sub><b>_635_CvTool_FloodFill</b> · 按规则漫水填充</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_636_CvTool_GrabCut/screenshot.jpg" width="300" alt="_636_CvTool_GrabCut — GrabCut 收敛性"><br><sub><b>_636_CvTool_GrabCut</b> · GrabCut 收敛性</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_637_CvTool_Bilateral/screenshot.jpg" width="300" alt="_637_CvTool_Bilateral — 双边滤波参数逐项调校"><br><sub><b>_637_CvTool_Bilateral</b> · 双边滤波参数逐项调校</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_638_CvTool_HoughGrid/screenshot.jpg" width="300" alt="_638_CvTool_HoughGrid — 霍夫累加器分辨率"><br><sub><b>_638_CvTool_HoughGrid</b> · 霍夫累加器分辨率</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_639_CvTool_CannyParams/screenshot.jpg" width="300" alt="_639_CvTool_CannyParams — Canny：孔径、滞后阈值、L1 或 L2"><br><sub><b>_639_CvTool_CannyParams</b> · Canny：孔径、滞后阈值、L1 或 L2</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_640_CvTool_KMeans/screenshot.jpg" width="300" alt="_640_CvTool_KMeans — K 均值量化：分多少级？"><br><sub><b>_640_CvTool_KMeans</b> · K 均值量化：分多少级？</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_641_CvTool_Watershed/screenshot.jpg" width="300" alt="_641_CvTool_Watershed — 分水岭：标记决定分水盆地"><br><sub><b>_641_CvTool_Watershed</b> · 分水岭：标记决定分水盆地</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_642_CvTool_HuMatch/screenshot.jpg" width="300" alt="_642_CvTool_HuMatch — Hu 矩：旋转、缩放与匹配"><br><sub><b>_642_CvTool_HuMatch</b> · Hu 矩：旋转、缩放与匹配</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_643_CvTool_Surf/screenshot.jpg" width="300" alt="_643_CvTool_Surf — SURF：阈值、组数与不变性"><br><sub><b>_643_CvTool_Surf</b> · SURF：阈值、组数与不变性</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_644_CvTool_Inpaint/screenshot.jpg" width="300" alt="_644_CvTool_Inpaint — 图像修复：半径、孔宽与方法"><br><sub><b>_644_CvTool_Inpaint</b> · 图像修复：半径、孔宽与方法</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_645_CvTool_QrRobust/screenshot.jpg" width="300" alt="_645_CvTool_QrRobust — 二维码：模糊、缩放、静区与噪声"><br><sub><b>_645_CvTool_QrRobust</b> · 二维码：模糊、缩放、静区与噪声</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_646_CvTool_BarcodeWalls/screenshot.jpg" width="300" alt="_646_CvTool_BarcodeWalls — 条码：模块宽度、行数、模糊与倾斜"><br><sub><b>_646_CvTool_BarcodeWalls</b> · 条码：模块宽度、行数、模糊与倾斜</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_647_CvTool_HogGrid/screenshot.jpg" width="300" alt="_647_CvTool_HogGrid — HOG：单元格、块步长与方向区间数"><br><sub><b>_647_CvTool_HogGrid</b> · HOG：单元格、块步长与方向区间数</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_648_CvTool_FlowParams/screenshot.jpg" width="300" alt="_648_CvTool_FlowParams — 光流：窗口、层数与阈值"><br><sub><b>_648_CvTool_FlowParams</b> · 光流：窗口、层数与阈值</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_649_CvTool_ThresholdModes/screenshot.jpg" width="300" alt="_649_CvTool_ThresholdModes — 阈值：阈值、自动与极性"><br><sub><b>_649_CvTool_ThresholdModes</b> · 阈值：阈值、自动与极性</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_650_CvTool_MorphShapes/screenshot.jpg" width="300" alt="_650_CvTool_MorphShapes — 形态学：形状、尺寸与迭代次数"><br><sub><b>_650_CvTool_MorphShapes</b> · 形态学：形状、尺寸与迭代次数</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_651_CvTool_ComponentLabels/screenshot.jpg" width="300" alt="_651_CvTool_ComponentLabels — 连通域：连通性、面积与统计"><br><sub><b>_651_CvTool_ComponentLabels</b> · 连通域：连通性、面积与统计</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_652_CvTool_HoughBins/screenshot.jpg" width="300" alt="_652_CvTool_HoughBins — 霍夫变换：ρ 步长、θ 步长与票数"><br><sub><b>_652_CvTool_HoughBins</b> · 霍夫变换：ρ 步长、θ 步长与票数</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_653_CvTool_ResizeMethods/screenshot.jpg" width="300" alt="_653_CvTool_ResizeMethods — 缩放：最近邻、线性、区域与三次插值"><br><sub><b>_653_CvTool_ResizeMethods</b> · 缩放：最近邻、线性、区域与三次插值</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_654_CvTool_BlurKernels/screenshot.jpg" width="300" alt="_654_CvTool_BlurKernels — 模糊：方框、高斯、中值与双边"><br><sub><b>_654_CvTool_BlurKernels</b> · 模糊：方框、高斯、中值与双边</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_655_CvTool_RemapWarp/screenshot.jpg" width="300" alt="_655_CvTool_RemapWarp — 重映射与仿射变换对比"><br><sub><b>_655_CvTool_RemapWarp</b> · 重映射与仿射变换对比</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_656_CvTool_DistanceFields/screenshot.jpg" width="300" alt="_656_CvTool_DistanceFields — 距离变换：L1、L2 与倒角距离"><br><sub><b>_656_CvTool_DistanceFields</b> · 距离变换：L1、L2 与倒角距离</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_657_CvTool_ChannelPlanes/screenshot.jpg" width="300" alt="_657_CvTool_ChannelPlanes — 通道：分离、合并与透明通道"><br><sub><b>_657_CvTool_ChannelPlanes</b> · 通道：分离、合并与透明通道</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_658_CvTool_AffineFit/screenshot.jpg" width="300" alt="_658_CvTool_AffineFit — 仿射与透视拟合"><br><sub><b>_658_CvTool_AffineFit</b> · 仿射与透视拟合</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_659_CvTool_FilterExtra/screenshot.jpg" width="300" alt="_659_CvTool_FilterExtra — 可分离滤波、平方方框与 Gabor"><br><sub><b>_659_CvTool_FilterExtra</b> · 可分离滤波、平方方框与 Gabor</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_660_CvTool_PolarShift/screenshot.jpg" width="300" alt="_660_CvTool_PolarShift — 极坐标：旋转化为平移"><br><sub><b>_660_CvTool_PolarShift</b> · 极坐标：旋转化为平移</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_661_CvTool_Accumulators/screenshot.jpg" width="300" alt="_661_CvTool_Accumulators — 累加、归约与排序"><br><sub><b>_661_CvTool_Accumulators</b> · 累加、归约与排序</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_662_CvTool_ShapeMetric/screenshot.jpg" width="300" alt="_662_CvTool_ShapeMetric — 形状匹配：它忽略了什么"><br><sub><b>_662_CvTool_ShapeMetric</b> · 形状匹配：它忽略了什么</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_663_CvTool_GreyMorph/screenshot.jpg" width="300" alt="_663_CvTool_GreyMorph — 灰度形态学：探针胜出"><br><sub><b>_663_CvTool_GreyMorph</b> · 灰度形态学：探针胜出</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_664_CvTool_ColorSpaces/screenshot.jpg" width="300" alt="_664_CvTool_ColorSpaces — 色彩空间：HSV、HLS 与转回原空间"><br><sub><b>_664_CvTool_ColorSpaces</b> · 色彩空间：HSV、HLS 与转回原空间</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_665_CvTool_PyramidRecon/screenshot.jpg" width="300" alt="_665_CvTool_PyramidRecon — 金字塔：拉普拉斯还原了什么"><br><sub><b>_665_CvTool_PyramidRecon</b> · 金字塔：拉普拉斯还原了什么</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_666_CvTool_MomentOrientation/screenshot.jpg" width="300" alt="_666_CvTool_MomentOrientation — 矩：斑块朝向哪里"><br><sub><b>_666_CvTool_MomentOrientation</b> · 矩：斑块朝向哪里</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_667_CvTool_TransformAlgebra/screenshot.jpg" width="300" alt="_667_CvTool_TransformAlgebra — 仿射代数：顺序、基准点与逆变换"><br><sub><b>_667_CvTool_TransformAlgebra</b> · 仿射代数：顺序、基准点与逆变换</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_668_CvTool_StatsNorms/screenshot.jpg" width="300" alt="_668_CvTool_StatsNorms — 统计：范数、并列与 64 位求和"><br><sub><b>_668_CvTool_StatsNorms</b> · 统计：范数、并列与 64 位求和</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_669_CvTool_NormalizeModes/screenshot.jpg" width="300" alt="_669_CvTool_NormalizeModes — 归一化：Alpha、Beta 与四种范数"><br><sub><b>_669_CvTool_NormalizeModes</b> · 归一化：Alpha、Beta 与四种范数</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_670_CvTool_BlobFilters/screenshot.jpg" width="300" alt="_670_CvTool_BlobFilters — 斑点：阈值、面积与圆度"><br><sub><b>_670_CvTool_BlobFilters</b> · 斑点：阈值、面积与圆度</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_671_CvTool_MserScale/screenshot.jpg" width="300" alt="_671_CvTool_MserScale — MSER：delta、变化量与双极性"><br><sub><b>_671_CvTool_MserScale</b> · MSER：delta、变化量与双极性</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_672_CvTool_TemplateAlgebra/screenshot.jpg" width="300" alt="_672_CvTool_TemplateAlgebra — 模板匹配：六种方法，一个峰值"><br><sub><b>_672_CvTool_TemplateAlgebra</b> · 模板匹配：六种方法，一个峰值</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_673_CvTool_SvdRank/screenshot.jpg" width="300" alt="_673_CvTool_SvdRank — PCA 与 SVD：秩、能量与条件数"><br><sub><b>_673_CvTool_SvdRank</b> · PCA 与 SVD：秩、能量与条件数</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_674_CvTool_HomographyFit/screenshot.jpg" width="300" alt="_674_CvTool_HomographyFit — 单应估计：四点、外点与退化情形"><br><sub><b>_674_CvTool_HomographyFit</b> · 单应估计：四点、外点与退化情形</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_675_CvTool_CameraModel/screenshot.jpg" width="300" alt="_675_CvTool_CameraModel — 相机模型：罗德里格斯、投影与去畸变"><br><sub><b>_675_CvTool_CameraModel</b> · 相机模型：罗德里格斯、投影与去畸变</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_676_CvTool_SiftScale/screenshot.jpg" width="300" alt="_676_CvTool_SiftScale — SIFT：尺度、方向与描述子"><br><sub><b>_676_CvTool_SiftScale</b> · SIFT：尺度、方向与描述子</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_677_CvTool_FastArc/screenshot.jpg" width="300" alt="_677_CvTool_FastArc — FAST：圆弧、门限与非极大抑制"><br><sub><b>_677_CvTool_FastArc</b> · FAST：圆弧、门限与非极大抑制</sub></p>
+<p><img src="demo/Delphi/CVTool_Demo/_678_CvTool_FlipAxis/screenshot.jpg" width="300" alt="_678_CvTool_FlipAxis — 翻转与转置：镜像、坐标轴与手性"><br><sub><b>_678_CvTool_FlipAxis</b> · 翻转与转置：镜像、坐标轴与手性</sub></p>
 
 ### Delphi · Chart_Demo（17 台）
 
-<p><img src="demo/Delphi/Chart_Demo/_280_Chart_Overview/screenshot.jpg" width="300" alt="_280_Chart_Overview — Overview"><br><sub><b>_280_Chart_Overview</b> · Overview</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_281_Chart_Trends/screenshot.jpg" width="300" alt="_281_Chart_Trends — Trends, gaps and stacking"><br><sub><b>_281_Chart_Trends</b> · Trends, gaps and stacking</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_282_Chart_Distribution/screenshot.jpg" width="300" alt="_282_Chart_Distribution — Distribution and uncertainty"><br><sub><b>_282_Chart_Distribution</b> · Distribution and uncertainty</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_283_Chart_Classifier/screenshot.jpg" width="300" alt="_283_Chart_Classifier — Classifier evidence"><br><sub><b>_283_Chart_Classifier</b> · Classifier evidence</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_284_Chart_Financial/screenshot.jpg" width="300" alt="_284_Chart_Financial — Financial views"><br><sub><b>_284_Chart_Financial</b> · Financial views</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_285_Chart_Dashboard/screenshot.jpg" width="300" alt="_285_Chart_Dashboard — Eleven small multiples"><br><sub><b>_285_Chart_Dashboard</b> · Eleven small multiples</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_286_Chart_ThemeLab/screenshot.jpg" width="300" alt="_286_Chart_ThemeLab — Chart theme laboratory"><br><sub><b>_286_Chart_ThemeLab</b> · Chart theme laboratory</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_287_Chart_StressLab/screenshot.jpg" width="300" alt="_287_Chart_StressLab — Dense data stress lab"><br><sub><b>_287_Chart_StressLab</b> · Dense data stress lab</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_288_Chart_AnalyticsLab/screenshot.jpg" width="300" alt="_288_Chart_AnalyticsLab — Analytics workbench"><br><sub><b>_288_Chart_AnalyticsLab</b> · Analytics workbench</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_289_Chart_Solid3D/screenshot.jpg" width="300" alt="_289_Chart_Solid3D — Solid 3D gallery"><br><sub><b>_289_Chart_Solid3D</b> · Solid 3D gallery</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_290_Chart_Depth3D/screenshot.jpg" width="300" alt="_290_Chart_Depth3D — Depth 3D gallery"><br><sub><b>_290_Chart_Depth3D</b> · Depth 3D gallery</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_291_Chart_Effects2D/screenshot.jpg" width="300" alt="_291_Chart_Effects2D — 2D effect gallery"><br><sub><b>_291_Chart_Effects2D</b> · 2D effect gallery</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_292_Chart_Effects3D/screenshot.jpg" width="300" alt="_292_Chart_Effects3D — 3D effect gallery"><br><sub><b>_292_Chart_Effects3D</b> · 3D effect gallery</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_293_Chart_Effects2D_More/screenshot.jpg" width="300" alt="_293_Chart_Effects2D_More — 2D effect gallery II"><br><sub><b>_293_Chart_Effects2D_More</b> · 2D effect gallery II</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_294_Chart_Effects2D_Flow/screenshot.jpg" width="300" alt="_294_Chart_Effects2D_Flow — 2D effect gallery III"><br><sub><b>_294_Chart_Effects2D_Flow</b> · 2D effect gallery III</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_295_Chart_Effects3D_More/screenshot.jpg" width="300" alt="_295_Chart_Effects3D_More — 3D effect gallery II"><br><sub><b>_295_Chart_Effects3D_More</b> · 3D effect gallery II</sub></p>
-<p><img src="demo/Delphi/Chart_Demo/_296_ScriptChart_Overview/screenshot.jpg" width="300" alt="_296_ScriptChart_Overview — ScriptChart overview"><br><sub><b>_296_ScriptChart_Overview</b> · ScriptChart overview</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_280_Chart_Overview/screenshot.jpg" width="300" alt="_280_Chart_Overview — 总览"><br><sub><b>_280_Chart_Overview</b> · 总览</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_281_Chart_Trends/screenshot.jpg" width="300" alt="_281_Chart_Trends — 趋势、缺失与堆叠"><br><sub><b>_281_Chart_Trends</b> · 趋势、缺失与堆叠</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_282_Chart_Distribution/screenshot.jpg" width="300" alt="_282_Chart_Distribution — 分布与不确定性"><br><sub><b>_282_Chart_Distribution</b> · 分布与不确定性</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_283_Chart_Classifier/screenshot.jpg" width="300" alt="_283_Chart_Classifier — 分类器证据"><br><sub><b>_283_Chart_Classifier</b> · 分类器证据</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_284_Chart_Financial/screenshot.jpg" width="300" alt="_284_Chart_Financial — 金融视图"><br><sub><b>_284_Chart_Financial</b> · 金融视图</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_285_Chart_Dashboard/screenshot.jpg" width="300" alt="_285_Chart_Dashboard — 十一组小多图"><br><sub><b>_285_Chart_Dashboard</b> · 十一组小多图</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_286_Chart_ThemeLab/screenshot.jpg" width="300" alt="_286_Chart_ThemeLab — 图表主题实验室"><br><sub><b>_286_Chart_ThemeLab</b> · 图表主题实验室</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_287_Chart_StressLab/screenshot.jpg" width="300" alt="_287_Chart_StressLab — 密集数据压力实验室"><br><sub><b>_287_Chart_StressLab</b> · 密集数据压力实验室</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_288_Chart_AnalyticsLab/screenshot.jpg" width="300" alt="_288_Chart_AnalyticsLab — 分析工作台"><br><sub><b>_288_Chart_AnalyticsLab</b> · 分析工作台</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_289_Chart_Solid3D/screenshot.jpg" width="300" alt="_289_Chart_Solid3D — 实体 3D 图表长廊"><br><sub><b>_289_Chart_Solid3D</b> · 实体 3D 图表长廊</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_290_Chart_Depth3D/screenshot.jpg" width="300" alt="_290_Chart_Depth3D — 深度 3D 图表长廊"><br><sub><b>_290_Chart_Depth3D</b> · 深度 3D 图表长廊</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_291_Chart_Effects2D/screenshot.jpg" width="300" alt="_291_Chart_Effects2D — 2D 效果长廊"><br><sub><b>_291_Chart_Effects2D</b> · 2D 效果长廊</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_292_Chart_Effects3D/screenshot.jpg" width="300" alt="_292_Chart_Effects3D — 3D 效果长廊"><br><sub><b>_292_Chart_Effects3D</b> · 3D 效果长廊</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_293_Chart_Effects2D_More/screenshot.jpg" width="300" alt="_293_Chart_Effects2D_More — 2D 效果长廊（二）"><br><sub><b>_293_Chart_Effects2D_More</b> · 2D 效果长廊（二）</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_294_Chart_Effects2D_Flow/screenshot.jpg" width="300" alt="_294_Chart_Effects2D_Flow — 2D 效果长廊（三）"><br><sub><b>_294_Chart_Effects2D_Flow</b> · 2D 效果长廊（三）</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_295_Chart_Effects3D_More/screenshot.jpg" width="300" alt="_295_Chart_Effects3D_More — 3D 效果长廊（二）"><br><sub><b>_295_Chart_Effects3D_More</b> · 3D 效果长廊（二）</sub></p>
+<p><img src="demo/Delphi/Chart_Demo/_296_ScriptChart_Overview/screenshot.jpg" width="300" alt="_296_ScriptChart_Overview — ScriptChart 总览"><br><sub><b>_296_ScriptChart_Overview</b> · ScriptChart 总览</sub></p>
 
 ### Delphi · Learn_Demo（38 台）
 
-<p><img src="demo/Delphi/Learn_Demo/_178_Learn_PageRank/screenshot.jpg" width="300" alt="_178_Learn_PageRank — Learn.PageRank"><br><sub><b>_178_Learn_PageRank</b> · Learn.PageRank</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_179_Learn_AnomalyDetection/screenshot.jpg" width="300" alt="_179_Learn_AnomalyDetection — Learn.AnomalyDetection"><br><sub><b>_179_Learn_AnomalyDetection</b> · Learn.AnomalyDetection</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_181_Learn_ChurnScoring/screenshot.jpg" width="300" alt="_181_Learn_ChurnScoring — Learn.ChurnScoring"><br><sub><b>_181_Learn_ChurnScoring</b> · Learn.ChurnScoring</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_182_Learn_CreditScoring/screenshot.jpg" width="300" alt="_182_Learn_CreditScoring — Learn.CreditScoring"><br><sub><b>_182_Learn_CreditScoring</b> · Learn.CreditScoring</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_183_Learn_DemandForecast/screenshot.jpg" width="300" alt="_183_Learn_DemandForecast — Learn.DemandForecast"><br><sub><b>_183_Learn_DemandForecast</b> · Learn.DemandForecast</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_184_Learn_DocumentClustering/screenshot.jpg" width="300" alt="_184_Learn_DocumentClustering — Learn.DocumentClustering"><br><sub><b>_184_Learn_DocumentClustering</b> · Learn.DocumentClustering</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_185_Learn_FormulaLab/screenshot.jpg" width="300" alt="_185_Learn_FormulaLab — Learn.FormulaLab"><br><sub><b>_185_Learn_FormulaLab</b> · Learn.FormulaLab</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_186_Learn_FraudScoring/screenshot.jpg" width="300" alt="_186_Learn_FraudScoring — Learn.FraudScoring"><br><sub><b>_186_Learn_FraudScoring</b> · Learn.FraudScoring</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_187_Learn_GameDecisionTree/screenshot.jpg" width="300" alt="_187_Learn_GameDecisionTree — Learn.GameDecisionTree"><br><sub><b>_187_Learn_GameDecisionTree</b> · Learn.GameDecisionTree</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_188_Learn_GeoHotspotDBSCAN/screenshot.jpg" width="300" alt="_188_Learn_GeoHotspotDBSCAN — Learn.GeoHotspotDBSCAN"><br><sub><b>_188_Learn_GeoHotspotDBSCAN</b> · Learn.GeoHotspotDBSCAN</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_189_Learn_ImageRetrieval/screenshot.jpg" width="300" alt="_189_Learn_ImageRetrieval — Learn.ImageRetrieval"><br><sub><b>_189_Learn_ImageRetrieval</b> · Learn.ImageRetrieval</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_190_Learn_LogisticsKDTree/screenshot.jpg" width="300" alt="_190_Learn_LogisticsKDTree — Learn.LogisticsKDTree"><br><sub><b>_190_Learn_LogisticsKDTree</b> · Learn.LogisticsKDTree</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_191_Learn_MarketBasket/screenshot.jpg" width="300" alt="_191_Learn_MarketBasket — Learn.MarketBasket"><br><sub><b>_191_Learn_MarketBasket</b> · Learn.MarketBasket</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_192_Learn_PortfolioVaR/screenshot.jpg" width="300" alt="_192_Learn_PortfolioVaR — Learn.PortfolioVaR"><br><sub><b>_192_Learn_PortfolioVaR</b> · Learn.PortfolioVaR</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_193_Learn_PredictiveMaintenance/screenshot.jpg" width="300" alt="_193_Learn_PredictiveMaintenance — Learn.PredictiveMaintenance"><br><sub><b>_193_Learn_PredictiveMaintenance</b> · Learn.PredictiveMaintenance</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_194_Learn_PricingElasticity/screenshot.jpg" width="300" alt="_194_Learn_PricingElasticity — Learn.PricingElasticity"><br><sub><b>_194_Learn_PricingElasticity</b> · Learn.PricingElasticity</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_195_Learn_ProcessCapability/screenshot.jpg" width="300" alt="_195_Learn_ProcessCapability — Learn.ProcessCapability"><br><sub><b>_195_Learn_ProcessCapability</b> · Learn.ProcessCapability</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_196_Learn_QualityInspection/screenshot.jpg" width="300" alt="_196_Learn_QualityInspection — Learn.QualityInspection"><br><sub><b>_196_Learn_QualityInspection</b> · Learn.QualityInspection</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_197_Learn_Recommend/screenshot.jpg" width="300" alt="_197_Learn_Recommend — Learn.Recommend"><br><sub><b>_197_Learn_Recommend</b> · Learn.Recommend</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_198_Learn_RecommendMovies/screenshot.jpg" width="300" alt="_198_Learn_RecommendMovies — Learn.RecommendMovies"><br><sub><b>_198_Learn_RecommendMovies</b> · Learn.RecommendMovies</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_199_Learn_RecommendNews/screenshot.jpg" width="300" alt="_199_Learn_RecommendNews — Learn.RecommendNews"><br><sub><b>_199_Learn_RecommendNews</b> · Learn.RecommendNews</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_200_Learn_RouteOptimizer/screenshot.jpg" width="300" alt="_200_Learn_RouteOptimizer — Learn.RouteOptimizer"><br><sub><b>_200_Learn_RouteOptimizer</b> · Learn.RouteOptimizer</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_201_Learn_SafetyStock/screenshot.jpg" width="300" alt="_201_Learn_SafetyStock — Learn.SafetyStock"><br><sub><b>_201_Learn_SafetyStock</b> · Learn.SafetyStock</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_202_Learn_SentimentClassifier/screenshot.jpg" width="300" alt="_202_Learn_SentimentClassifier — Learn.SentimentClassifier"><br><sub><b>_202_Learn_SentimentClassifier</b> · Learn.SentimentClassifier</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_203_Learn_SpamFilter/screenshot.jpg" width="300" alt="_203_Learn_SpamFilter — Learn.SpamFilter"><br><sub><b>_203_Learn_SpamFilter</b> · Learn.SpamFilter</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_204_Learn_SurvivalChurn/screenshot.jpg" width="300" alt="_204_Learn_SurvivalChurn — Learn.SurvivalChurn"><br><sub><b>_204_Learn_SurvivalChurn</b> · Learn.SurvivalChurn</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_205_Learn_SVMKernelLab/screenshot.jpg" width="300" alt="_205_Learn_SVMKernelLab — Learn.SVMKernelLab"><br><sub><b>_205_Learn_SVMKernelLab</b> · Learn.SVMKernelLab</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_206_Learn_LDAClassifier/screenshot.jpg" width="300" alt="_206_Learn_LDAClassifier — Learn.LDAClassifier"><br><sub><b>_206_Learn_LDAClassifier</b> · Learn.LDAClassifier</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_207_Learn_FFTSpectrum/screenshot.jpg" width="300" alt="_207_Learn_FFTSpectrum — Learn.FFTSpectrum"><br><sub><b>_207_Learn_FFTSpectrum</b> · Learn.FFTSpectrum</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_208_Learn_StatsTestLab/screenshot.jpg" width="300" alt="_208_Learn_StatsTestLab — Learn.StatsTestLab"><br><sub><b>_208_Learn_StatsTestLab</b> · Learn.StatsTestLab</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_209_Learn_DistortionCalibration/screenshot.jpg" width="300" alt="_209_Learn_DistortionCalibration — Learn.DistortionCalibration"><br><sub><b>_209_Learn_DistortionCalibration</b> · Learn.DistortionCalibration</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_210_Learn_PCAImageCompression/screenshot.jpg" width="300" alt="_210_Learn_PCAImageCompression — Learn.PCAImageCompression"><br><sub><b>_210_Learn_PCAImageCompression</b> · Learn.PCAImageCompression</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_211_Learn_SpectralClustering/screenshot.jpg" width="300" alt="_211_Learn_SpectralClustering — Learn.SpectralClustering"><br><sub><b>_211_Learn_SpectralClustering</b> · Learn.SpectralClustering</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_212_Learn_OptimizationPath/screenshot.jpg" width="300" alt="_212_Learn_OptimizationPath — Learn.OptimizationPath"><br><sub><b>_212_Learn_OptimizationPath</b> · Learn.OptimizationPath</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_213_Learn_HOGFeatureLab/screenshot.jpg" width="300" alt="_213_Learn_HOGFeatureLab — Learn.HOGFeatureLab"><br><sub><b>_213_Learn_HOGFeatureLab</b> · Learn.HOGFeatureLab</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_214_Learn_DistributionFit/screenshot.jpg" width="300" alt="_214_Learn_DistributionFit — Learn.DistributionFit"><br><sub><b>_214_Learn_DistributionFit</b> · Learn.DistributionFit</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_215_Learn_ChiSquareIndependence/screenshot.jpg" width="300" alt="_215_Learn_ChiSquareIndependence — Learn.ChiSquareIndependence"><br><sub><b>_215_Learn_ChiSquareIndependence</b> · Learn.ChiSquareIndependence</sub></p>
-<p><img src="demo/Delphi/Learn_Demo/_216_Learn_LatentSemanticAnalysis/screenshot.jpg" width="300" alt="_216_Learn_LatentSemanticAnalysis — Learn.LatentSemanticAnalysis"><br><sub><b>_216_Learn_LatentSemanticAnalysis</b> · Learn.LatentSemanticAnalysis</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_178_Learn_PageRank/screenshot.jpg" width="300" alt="_178_Learn_PageRank — 页面排名"><br><sub><b>_178_Learn_PageRank</b> · 页面排名</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_179_Learn_AnomalyDetection/screenshot.jpg" width="300" alt="_179_Learn_AnomalyDetection — 异常检测"><br><sub><b>_179_Learn_AnomalyDetection</b> · 异常检测</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_181_Learn_ChurnScoring/screenshot.jpg" width="300" alt="_181_Learn_ChurnScoring — 客户流失评分"><br><sub><b>_181_Learn_ChurnScoring</b> · 客户流失评分</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_182_Learn_CreditScoring/screenshot.jpg" width="300" alt="_182_Learn_CreditScoring — 信用评分"><br><sub><b>_182_Learn_CreditScoring</b> · 信用评分</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_183_Learn_DemandForecast/screenshot.jpg" width="300" alt="_183_Learn_DemandForecast — 需求预测"><br><sub><b>_183_Learn_DemandForecast</b> · 需求预测</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_184_Learn_DocumentClustering/screenshot.jpg" width="300" alt="_184_Learn_DocumentClustering — 文档聚类"><br><sub><b>_184_Learn_DocumentClustering</b> · 文档聚类</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_185_Learn_FormulaLab/screenshot.jpg" width="300" alt="_185_Learn_FormulaLab — 公式实验室"><br><sub><b>_185_Learn_FormulaLab</b> · 公式实验室</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_186_Learn_FraudScoring/screenshot.jpg" width="300" alt="_186_Learn_FraudScoring — 欺诈评分"><br><sub><b>_186_Learn_FraudScoring</b> · 欺诈评分</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_187_Learn_GameDecisionTree/screenshot.jpg" width="300" alt="_187_Learn_GameDecisionTree — 博弈决策树"><br><sub><b>_187_Learn_GameDecisionTree</b> · 博弈决策树</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_188_Learn_GeoHotspotDBSCAN/screenshot.jpg" width="300" alt="_188_Learn_GeoHotspotDBSCAN — 地理热点 DBSCAN"><br><sub><b>_188_Learn_GeoHotspotDBSCAN</b> · 地理热点 DBSCAN</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_189_Learn_ImageRetrieval/screenshot.jpg" width="300" alt="_189_Learn_ImageRetrieval — 图像检索"><br><sub><b>_189_Learn_ImageRetrieval</b> · 图像检索</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_190_Learn_LogisticsKDTree/screenshot.jpg" width="300" alt="_190_Learn_LogisticsKDTree — 物流 KD 树"><br><sub><b>_190_Learn_LogisticsKDTree</b> · 物流 KD 树</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_191_Learn_MarketBasket/screenshot.jpg" width="300" alt="_191_Learn_MarketBasket — 购物篮分析"><br><sub><b>_191_Learn_MarketBasket</b> · 购物篮分析</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_192_Learn_PortfolioVaR/screenshot.jpg" width="300" alt="_192_Learn_PortfolioVaR — 投资组合 VaR"><br><sub><b>_192_Learn_PortfolioVaR</b> · 投资组合 VaR</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_193_Learn_PredictiveMaintenance/screenshot.jpg" width="300" alt="_193_Learn_PredictiveMaintenance — 预测性维护"><br><sub><b>_193_Learn_PredictiveMaintenance</b> · 预测性维护</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_194_Learn_PricingElasticity/screenshot.jpg" width="300" alt="_194_Learn_PricingElasticity — 价格弹性"><br><sub><b>_194_Learn_PricingElasticity</b> · 价格弹性</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_195_Learn_ProcessCapability/screenshot.jpg" width="300" alt="_195_Learn_ProcessCapability — 过程能力"><br><sub><b>_195_Learn_ProcessCapability</b> · 过程能力</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_196_Learn_QualityInspection/screenshot.jpg" width="300" alt="_196_Learn_QualityInspection — 质量检验"><br><sub><b>_196_Learn_QualityInspection</b> · 质量检验</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_197_Learn_Recommend/screenshot.jpg" width="300" alt="_197_Learn_Recommend — 推荐系统"><br><sub><b>_197_Learn_Recommend</b> · 推荐系统</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_198_Learn_RecommendMovies/screenshot.jpg" width="300" alt="_198_Learn_RecommendMovies — 电影推荐"><br><sub><b>_198_Learn_RecommendMovies</b> · 电影推荐</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_199_Learn_RecommendNews/screenshot.jpg" width="300" alt="_199_Learn_RecommendNews — 新闻推荐"><br><sub><b>_199_Learn_RecommendNews</b> · 新闻推荐</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_200_Learn_RouteOptimizer/screenshot.jpg" width="300" alt="_200_Learn_RouteOptimizer — 路径优化"><br><sub><b>_200_Learn_RouteOptimizer</b> · 路径优化</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_201_Learn_SafetyStock/screenshot.jpg" width="300" alt="_201_Learn_SafetyStock — 安全库存"><br><sub><b>_201_Learn_SafetyStock</b> · 安全库存</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_202_Learn_SentimentClassifier/screenshot.jpg" width="300" alt="_202_Learn_SentimentClassifier — 情感分类器"><br><sub><b>_202_Learn_SentimentClassifier</b> · 情感分类器</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_203_Learn_SpamFilter/screenshot.jpg" width="300" alt="_203_Learn_SpamFilter — 垃圾邮件过滤"><br><sub><b>_203_Learn_SpamFilter</b> · 垃圾邮件过滤</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_204_Learn_SurvivalChurn/screenshot.jpg" width="300" alt="_204_Learn_SurvivalChurn — 生存分析流失"><br><sub><b>_204_Learn_SurvivalChurn</b> · 生存分析流失</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_205_Learn_SVMKernelLab/screenshot.jpg" width="300" alt="_205_Learn_SVMKernelLab — SVM 核函数实验室"><br><sub><b>_205_Learn_SVMKernelLab</b> · SVM 核函数实验室</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_206_Learn_LDAClassifier/screenshot.jpg" width="300" alt="_206_Learn_LDAClassifier — LDA 分类器"><br><sub><b>_206_Learn_LDAClassifier</b> · LDA 分类器</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_207_Learn_FFTSpectrum/screenshot.jpg" width="300" alt="_207_Learn_FFTSpectrum — FFT 频谱"><br><sub><b>_207_Learn_FFTSpectrum</b> · FFT 频谱</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_208_Learn_StatsTestLab/screenshot.jpg" width="300" alt="_208_Learn_StatsTestLab — 统计检验实验室"><br><sub><b>_208_Learn_StatsTestLab</b> · 统计检验实验室</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_209_Learn_DistortionCalibration/screenshot.jpg" width="300" alt="_209_Learn_DistortionCalibration — 畸变标定"><br><sub><b>_209_Learn_DistortionCalibration</b> · 畸变标定</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_210_Learn_PCAImageCompression/screenshot.jpg" width="300" alt="_210_Learn_PCAImageCompression — PCA 图像压缩"><br><sub><b>_210_Learn_PCAImageCompression</b> · PCA 图像压缩</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_211_Learn_SpectralClustering/screenshot.jpg" width="300" alt="_211_Learn_SpectralClustering — 谱聚类"><br><sub><b>_211_Learn_SpectralClustering</b> · 谱聚类</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_212_Learn_OptimizationPath/screenshot.jpg" width="300" alt="_212_Learn_OptimizationPath — 优化路径"><br><sub><b>_212_Learn_OptimizationPath</b> · 优化路径</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_213_Learn_HOGFeatureLab/screenshot.jpg" width="300" alt="_213_Learn_HOGFeatureLab — HOG 特征实验室"><br><sub><b>_213_Learn_HOGFeatureLab</b> · HOG 特征实验室</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_214_Learn_DistributionFit/screenshot.jpg" width="300" alt="_214_Learn_DistributionFit — 分布拟合"><br><sub><b>_214_Learn_DistributionFit</b> · 分布拟合</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_215_Learn_ChiSquareIndependence/screenshot.jpg" width="300" alt="_215_Learn_ChiSquareIndependence — 卡方独立性检验"><br><sub><b>_215_Learn_ChiSquareIndependence</b> · 卡方独立性检验</sub></p>
+<p><img src="demo/Delphi/Learn_Demo/_216_Learn_LatentSemanticAnalysis/screenshot.jpg" width="300" alt="_216_Learn_LatentSemanticAnalysis — 潜在语义分析"><br><sub><b>_216_Learn_LatentSemanticAnalysis</b> · 潜在语义分析</sub></p>
 
 ### Delphi · Industry_Demo（187 台）
 
-<p><img src="demo/Delphi/Industry_Demo/_297_Industry_SpcControl/screenshot.jpg" width="300" alt="_297_Industry_SpcControl — industry SPC control room"><br><sub><b>_297_Industry_SpcControl</b> · industry SPC control room</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_298_Industry_VisionGauge/screenshot.jpg" width="300" alt="_298_Industry_VisionGauge — machine-vision gauge"><br><sub><b>_298_Industry_VisionGauge</b> · machine-vision gauge</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_299_Industry_CreditScorecard/screenshot.jpg" width="300" alt="_299_Industry_CreditScorecard — Credit scorecard: binning, WOE, logistic fit, score scale, PSI"><br><sub><b>_299_Industry_CreditScorecard</b> · Credit scorecard: binning, WOE, logistic fit, score scale, PSI</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_300_Industry_RetailOps/screenshot.jpg" width="300" alt="_300_Industry_RetailOps — Retail operations: assortment control, intermittent demand, pricing, basket affinity"><br><sub><b>_300_Industry_RetailOps</b> · Retail operations: assortment control, intermittent demand, pricing, basket affinity</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_301_Commerce_GrowthDesk/screenshot.jpg" width="300" alt="_301_Commerce_GrowthDesk — Commerce growth desk"><br><sub><b>_301_Commerce_GrowthDesk</b> · Commerce growth desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_302_Finance_PerformanceDesk/screenshot.jpg" width="300" alt="_302_Finance_PerformanceDesk — Performance and attribution desk"><br><sub><b>_302_Finance_PerformanceDesk</b> · Performance and attribution desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_303_Ops_OEEPlant/screenshot.jpg" width="300" alt="_303_Ops_OEEPlant — OEE and plant economics desk"><br><sub><b>_303_Ops_OEEPlant</b> · OEE and plant economics desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_304_Project_EVMControl/screenshot.jpg" width="300" alt="_304_Project_EVMControl — earned value and critical path control desk"><br><sub><b>_304_Project_EVMControl</b> · earned value and critical path control desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_305_Insurance_Reserve/screenshot.jpg" width="300" alt="_305_Insurance_Reserve — non life reserving desk"><br><sub><b>_305_Insurance_Reserve</b> · non life reserving desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_306_SaaS_Subscription/screenshot.jpg" width="300" alt="_306_SaaS_Subscription — recurring revenue desk"><br><sub><b>_306_SaaS_Subscription</b> · recurring revenue desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_307_Logistics_Picking/screenshot.jpg" width="300" alt="_307_Logistics_Picking — Logistics picking desk"><br><sub><b>_307_Logistics_Picking</b> · Logistics picking desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_308_Support_Triage/screenshot.jpg" width="300" alt="_308_Support_Triage — support ticket triage desk"><br><sub><b>_308_Support_Triage</b> · support ticket triage desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_309_Maintenance_Strategy/screenshot.jpg" width="300" alt="_309_Maintenance_Strategy — maintenance strategy desk"><br><sub><b>_309_Maintenance_Strategy</b> · maintenance strategy desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_310_Vision_Inspect/screenshot.jpg" width="300" alt="_310_Vision_Inspect — visual inspection desk"><br><sub><b>_310_Vision_Inspect</b> · visual inspection desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_311_Inventory_Replenish/screenshot.jpg" width="300" alt="_311_Inventory_Replenish — inventory replenishment desk"><br><sub><b>_311_Inventory_Replenish</b> · inventory replenishment desk</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_312_Peak_Shaving/screenshot.jpg" width="300" alt="_312_Peak_Shaving — peak shaving desk, arithmetic only"><br><sub><b>_312_Peak_Shaving</b> · peak shaving desk, arithmetic only</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_313_Pricing_Desk/screenshot.jpg" width="300" alt="_313_Pricing_Desk — pricing desk, arithmetic only"><br><sub><b>_313_Pricing_Desk</b> · pricing desk, arithmetic only</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_314_Changeover_Desk/screenshot.jpg" width="300" alt="_314_Changeover_Desk — changeover desk, arithmetic only"><br><sub><b>_314_Changeover_Desk</b> · changeover desk, arithmetic only</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_315_Plant_Cash/screenshot.jpg" width="300" alt="_315_Plant_Cash — the plant&#x27;s cash desk, arithmetic only"><br><sub><b>_315_Plant_Cash</b> · the plant&#x27;s cash desk, arithmetic only</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_316_Promise_Desk/screenshot.jpg" width="300" alt="_316_Promise_Desk — what a delivery promise costs"><br><sub><b>_316_Promise_Desk</b> · what a delivery promise costs</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_317_Order_Book/screenshot.jpg" width="300" alt="_317_Order_Book — the order book and what it settles into"><br><sub><b>_317_Order_Book</b> · the order book and what it settles into</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_318_Patch_Board/screenshot.jpg" width="300" alt="_318_Patch_Board — twenty-four patches, three ways to judge them, one account"><br><sub><b>_318_Patch_Board</b> · twenty-four patches, three ways to judge them, one account</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_319_Gradation_Tray/screenshot.jpg" width="300" alt="_319_Gradation_Tray — three trays of aggregate, one camera, one gradation curve"><br><sub><b>_319_Gradation_Tray</b> · three trays of aggregate, one camera, one gradation curve</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_320_Rebar_Count/screenshot.jpg" width="300" alt="_320_Rebar_Count — counting the bars in a pile section (VCL)"><br><sub><b>_320_Rebar_Count</b> · counting the bars in a pile section (VCL)</sub></p>
-<p><img src="demo/Delphi/Industry_Demo/_321_Fabric_Grade/screenshot.jpg" width="300" alt="_321_Fabric_Grade — grading a roll of cloth (VCL)"><br><sub><b>_321_Fabric_Grad
+<p><img src="demo/Delphi/Industry_Demo/_297_Industry_SpcControl/screenshot.jpg" width="300" alt="_297_Industry_SpcControl — 行业 SPC 控制室"><br><sub><b>_297_Industry_SpcControl</b> · 行业 SPC 控制室</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_298_Industry_VisionGauge/screenshot.jpg" width="300" alt="_298_Industry_VisionGauge — 机器视觉量测"><br><sub><b>_298_Industry_VisionGauge</b> · 机器视觉量测</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_299_Industry_CreditScorecard/screenshot.jpg" width="300" alt="_299_Industry_CreditScorecard — 信用评分卡：分箱、WOE、逻辑回归拟合、评分刻度与 PSI"><br><sub><b>_299_Industry_CreditScorecard</b> · 信用评分卡：分箱、WOE、逻辑回归拟合、评分刻度与 PSI</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_300_Industry_RetailOps/screenshot.jpg" width="300" alt="_300_Industry_RetailOps — 零售运营：品类组合控制、间歇需求、定价与购物篮关联"><br><sub><b>_300_Industry_RetailOps</b> · 零售运营：品类组合控制、间歇需求、定价与购物篮关联</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_301_Commerce_GrowthDesk/screenshot.jpg" width="300" alt="_301_Commerce_GrowthDesk — 电商增长台"><br><sub><b>_301_Commerce_GrowthDesk</b> · 电商增长台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_302_Finance_PerformanceDesk/screenshot.jpg" width="300" alt="_302_Finance_PerformanceDesk — 业绩与归因台"><br><sub><b>_302_Finance_PerformanceDesk</b> · 业绩与归因台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_303_Ops_OEEPlant/screenshot.jpg" width="300" alt="_303_Ops_OEEPlant — OEE 与工厂经济性台"><br><sub><b>_303_Ops_OEEPlant</b> · OEE 与工厂经济性台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_304_Project_EVMControl/screenshot.jpg" width="300" alt="_304_Project_EVMControl — 挣值分析与关键路径控制台"><br><sub><b>_304_Project_EVMControl</b> · 挣值分析与关键路径控制台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_305_Insurance_Reserve/screenshot.jpg" width="300" alt="_305_Insurance_Reserve — 非寿险准备金台"><br><sub><b>_305_Insurance_Reserve</b> · 非寿险准备金台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_306_SaaS_Subscription/screenshot.jpg" width="300" alt="_306_SaaS_Subscription — 订阅经常性收入台"><br><sub><b>_306_SaaS_Subscription</b> · 订阅经常性收入台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_307_Logistics_Picking/screenshot.jpg" width="300" alt="_307_Logistics_Picking — 物流拣货台"><br><sub><b>_307_Logistics_Picking</b> · 物流拣货台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_308_Support_Triage/screenshot.jpg" width="300" alt="_308_Support_Triage — 客服工单分诊台"><br><sub><b>_308_Support_Triage</b> · 客服工单分诊台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_309_Maintenance_Strategy/screenshot.jpg" width="300" alt="_309_Maintenance_Strategy — 维修策略台"><br><sub><b>_309_Maintenance_Strategy</b> · 维修策略台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_310_Vision_Inspect/screenshot.jpg" width="300" alt="_310_Vision_Inspect — 视觉检测台"><br><sub><b>_310_Vision_Inspect</b> · 视觉检测台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_311_Inventory_Replenish/screenshot.jpg" width="300" alt="_311_Inventory_Replenish — 库存补货台"><br><sub><b>_311_Inventory_Replenish</b> · 库存补货台</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_312_Peak_Shaving/screenshot.jpg" width="300" alt="_312_Peak_Shaving — 削峰台（纯算术）"><br><sub><b>_312_Peak_Shaving</b> · 削峰台（纯算术）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_313_Pricing_Desk/screenshot.jpg" width="300" alt="_313_Pricing_Desk — 定价台（纯算术）"><br><sub><b>_313_Pricing_Desk</b> · 定价台（纯算术）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_314_Changeover_Desk/screenshot.jpg" width="300" alt="_314_Changeover_Desk — 换型台（纯算术）"><br><sub><b>_314_Changeover_Desk</b> · 换型台（纯算术）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_315_Plant_Cash/screenshot.jpg" width="300" alt="_315_Plant_Cash — 工厂现金台（纯算术）"><br><sub><b>_315_Plant_Cash</b> · 工厂现金台（纯算术）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_316_Promise_Desk/screenshot.jpg" width="300" alt="_316_Promise_Desk — 交付承诺的代价"><br><sub><b>_316_Promise_Desk</b> · 交付承诺的代价</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_317_Order_Book/screenshot.jpg" width="300" alt="_317_Order_Book — 订单簿及其结算结果"><br><sub><b>_317_Order_Book</b> · 订单簿及其结算结果</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_318_Patch_Board/screenshot.jpg" width="300" alt="_318_Patch_Board — 二十四块地块，三种评判方式，一本账"><br><sub><b>_318_Patch_Board</b> · 二十四块地块，三种评判方式，一本账</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_319_Gradation_Tray/screenshot.jpg" width="300" alt="_319_Gradation_Tray — 三盘骨料、一台相机、一条级配曲线"><br><sub><b>_319_Gradation_Tray</b> · 三盘骨料、一台相机、一条级配曲线</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_320_Rebar_Count/screenshot.jpg" width="300" alt="_320_Rebar_Count — 数桩截面中的钢筋根数（VCL）"><br><sub><b>_320_Rebar_Count</b> · 数桩截面中的钢筋根数（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_321_Fabric_Grade/screenshot.jpg" width="300" alt="_321_Fabric_Grade — 布卷评级（VCL）"><br><sub><b>_321_Fabric_Grade</b> · 布卷评级（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_322_Crack_Grade/screenshot.jpg" width="300" alt="_322_Crack_Grade — 裂缝测量（VCL）"><br><sub><b>_322_Crack_Grade</b> · 裂缝测量（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_323_Rebar_Photo/screenshot.jpg" width="300" alt="_323_Rebar_Photo — 钢材锈蚀程度评估（VCL）"><br><sub><b>_323_Rebar_Photo</b> · 钢材锈蚀程度评估（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_324_Fabric_Holes/screenshot.jpg" width="300" alt="_324_Fabric_Holes — 针织片上的破洞检测（VCL）"><br><sub><b>_324_Fabric_Holes</b> · 针织片上的破洞检测（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_325_Crack_Shape/screenshot.jpg" width="300" alt="_325_Crack_Shape — 裂缝形态揭示开裂原因（VCL）"><br><sub><b>_325_Crack_Shape</b> · 裂缝形态揭示开裂原因（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_326_Defect_Class/screenshot.jpg" width="300" alt="_326_Defect_Class — 六类布面疵点：按形状而非颜色分类（VCL）"><br><sub><b>_326_Defect_Class</b> · 六类布面疵点：按形状而非颜色分类（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_327_Corrugated/screenshot.jpg" width="300" alt="_327_Corrugated — 瓦楞楞形的压扁程度（VCL）"><br><sub><b>_327_Corrugated</b> · 瓦楞楞形的压扁程度（VCL）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_328_Rice/screenshot.jpg" width="300" alt="_328_Rice — 大米"><br><sub><b>_328_Rice</b> · 大米</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_329_Honeycomb/screenshot.jpg" width="300" alt="_329_Honeycomb — 蜂窝"><br><sub><b>_329_Honeycomb</b> · 蜂窝</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_330_Abrasive/screenshot.jpg" width="300" alt="_330_Abrasive — 磨料"><br><sub><b>_330_Abrasive</b> · 磨料</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_331_Mesh/screenshot.jpg" width="300" alt="_331_Mesh — 网孔"><br><sub><b>_331_Mesh</b> · 网孔</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_332_PartPick/screenshot.jpg" width="300" alt="_332_PartPick — 一句话完成零件选型"><br><sub><b>_332_PartPick</b> · 一句话完成零件选型</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_333_Chart_Board/screenshot.jpg" width="300" alt="_333_Chart_Board — 精简重建的图表面板"><br><sub><b>_333_Chart_Board</b> · 精简重建的图表面板</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_333_TalentFit/screenshot.jpg" width="300" alt="_333_TalentFit — 一句话生成招聘短名单"><br><sub><b>_333_TalentFit</b> · 一句话生成招聘短名单</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_334_CustomsDoc/screenshot.jpg" width="300" alt="_334_CustomsDoc — 四份贸易单证，一块一致性核对板"><br><sub><b>_334_CustomsDoc</b> · 四份贸易单证，一块一致性核对板</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_335_FreshWaste/screenshot.jpg" width="300" alt="_335_FreshWaste — 损耗来自哪里，先砍哪条线"><br><sub><b>_335_FreshWaste</b> · 损耗来自哪里，先砍哪条线</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_336_MenuEng/screenshot.jpg" width="300" alt="_336_MenuEng — 十二道菜的菜单工程（独立实现，不共享 UI 单元）"><br><sub><b>_336_MenuEng</b> · 十二道菜的菜单工程（独立实现，不共享 UI 单元）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_337_DispatchSeq/screenshot.jpg" width="300" alt="_337_DispatchSeq — 配送顺序（移植自 `<demos>`\Industry_Demo\_337_DispatchSeq）"><br><sub><b>_337_DispatchSeq</b> · 配送顺序（移植自 `<demos>`\Industry_Demo\_337_DispatchSeq）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_338_LabTrend/screenshot.jpg" width="300" alt="_338_LabTrend — 检验序列与遮蔽它的区间带（移植自 `<demos>`\Industry_Demo\_338_LabTrend）"><br><sub><b>_338_LabTrend</b> · 检验序列与遮蔽它的区间带（移植自 `<demos>`\Industry_Demo\_338_LabTrend）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_339_LoadDev/screenshot.jpg" width="300" alt="_339_LoadDev — 七天负荷预测，每天五个成因，一个净值掩盖了问题的规模（移植自 `<demos>`\Industry_Demo\_339_LoadDev）"><br><sub><b>_339_LoadDev</b> · 七天负荷预测，每天五个成因，一个净值掩盖了问题的规模（移植自 `<demos>`\Industry_Demo\_339_LoadDev）</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_340_ColdChain/screenshot.jpg" width="300" alt="_340_ColdChain — 一周冷库温度：按网格读，而不是只看周均值"><br><sub><b>_340_ColdChain</b> · 一周冷库温度：按网格读，而不是只看周均值</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_341_QueueStaff/screenshot.jpg" width="300" alt="_341_QueueStaff — 呼叫中心排班：一个下午时段决定整张排班表"><br><sub><b>_341_QueueStaff</b> · 呼叫中心排班：一个下午时段决定整张排班表</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_342_DowntimePareto/screenshot.jpg" width="300" alt="_342_DowntimePareto — 一个月停机事件的帕累托图：横着读"><br><sub><b>_342_DowntimePareto</b> · 一个月停机事件的帕累托图：横着读</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_343_CutNest/screenshot.jpg" width="300" alt="_343_CutNest — 服装裁片排料"><br><sub><b>_343_CutNest</b> · 服装裁片排料</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_344_PumpDuty/screenshot.jpg" width="300" alt="_344_PumpDuty — 泵工况点与结垢系统"><br><sub><b>_344_PumpDuty</b> · 泵工况点与结垢系统</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_345_Yield/screenshot.jpg" width="300" alt="_345_Yield — 良率级联"><br><sub><b>_345_Yield</b> · 良率级联</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_346_Pill/screenshot.jpg" width="300" alt="_346_Pill — 数相互粘连的药片"><br><sub><b>_346_Pill</b> · 数相互粘连的药片</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_347_Apple/screenshot.jpg" width="300" alt="_347_Apple — 白色输送带上的苹果：按颜色和面积分级"><br><sub><b>_347_Apple</b> · 白色输送带上的苹果：按颜色和面积分级</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_348_Doc/screenshot.jpg" width="300" alt="_348_Doc — 放歪的片材，以及把它摆正的行投影"><br><sub><b>_348_Doc</b> · 放歪的片材，以及把它摆正的行投影</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_349_Honey/screenshot.jpg" width="300" alt="_349_Honey — 蜂窝纸芯：在真实照片上测量"><br><sub><b>_349_Honey</b> · 蜂窝纸芯：在真实照片上测量</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_350_Rope/screenshot.jpg" width="300" alt="_350_Rope — 钢丝绳捻角：从照片上测量"><br><sub><b>_350_Rope</b> · 钢丝绳捻角：从照片上测量</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_351_Tile/screenshot.jpg" width="300" alt="_351_Tile — 瓷砖墙：缝隙占比与透视强度"><br><sub><b>_351_Tile</b> · 瓷砖墙：缝隙占比与透视强度</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_352_Steel/screenshot.jpg" width="300" alt="_352_Steel — 一个痛点，三条路线"><br><sub><b>_352_Steel</b> · 一个痛点，三条路线</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_353_Mesh/screenshot.jpg" width="300" alt="_353_Mesh — 一个痛点，三条路线，同窗对比"><br><sub><b>_353_Mesh</b> · 一个痛点，三条路线，同窗对比</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_354_Crack/screenshot.jpg" width="300" alt="_354_Crack — 一个痛点，三条路线，同窗对比"><br><sub><b>_354_Crack</b> · 一个痛点，三条路线，同窗对比</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_356_Halftone/screenshot.jpg" width="300" alt="_356_Halftone — 印刷网点扩大：五条路线、一条色带"><br><sub><b>_356_Halftone</b> · 印刷网点扩大：五条路线、一条色带</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_357_Flash/screenshot.jpg" width="300" alt="_357_Flash — 注塑件飞边宽度：五条路线、六个区域"><br><sub><b>_357_Flash</b> · 注塑件飞边宽度：五条路线、六个区域</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_358_Coating/screenshot.jpg" width="300" alt="_358_Coating — 锂电极膜宽方向的涂布量：五条路线"><br><sub><b>_358_Coating</b> · 锂电极膜宽方向的涂布量：五条路线</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_359_Recsys/screenshot.jpg" width="300" alt="_359_Recsys — 内容信息流推荐排序器：五条路线"><br><sub><b>_359_Recsys</b> · 内容信息流推荐排序器：五条路线</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_360_Wind/screenshot.jpg" width="300" alt="_360_Wind — 风力发电机功率曲线：五条路线"><br><sub><b>_360_Wind</b> · 风力发电机功率曲线：五条路线</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_361_Dga/screenshot.jpg" width="300" alt="_361_Dga — 油中溶解气体分析：五条路线，一个已知真值"><br><sub><b>_361_Dga</b> · 油中溶解气体分析：五条路线，一个已知真值</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_362_Wwt/screenshot.jpg" width="300" alt="_362_Wwt — 污水厂氨氮预测：五条路线，提前四小时"><br><sub><b>_362_Wwt</b> · 污水厂氨氮预测：五条路线，提前四小时</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_363_Pue/screenshot.jpg" width="300" alt="_363_Pue — 数据中心冷冻水设定值：五种策略，一整年"><br><sub><b>_363_Pue</b> · 数据中心冷冻水设定值：五种策略，一整年</sub></p>
+<p><img src="demo/Delphi/Industry_Demo/_364_Dye/screenshot.jpg" width="300" alt="_364_Dye — 印染车间配方：五种求法，一台色差仪"><br><sub><b>_364_Dye</b> · 印染车间配方：五种求法，一台色差仪</sub></p>
+<p><img

@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 [![Last Updated](https://img.shields.io/badge/Last%20Updated-December%2025%2C%202026-blue.svg)](#)
-[![Resources](https://img.shields.io/badge/Resources-1870%2B-orange.svg)](#)
+[![Resources](https://img.shields.io/badge/Resources-1890%2B-orange.svg)](#)
 [![Categories](https://img.shields.io/badge/Categories-38-purple.svg)](#)
 [![Audited](https://img.shields.io/badge/Spam_Audited-2026--12--25-success.svg)](#️-status-legend)
 [![Chinese](https://img.shields.io/badge/Lang-中文-red.svg)](README.zh-CN.md)
@@ -61,21 +61,21 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 
 | Category | Description | Count |
 |----------|-------------|-------|
-| [🧠 Foundation Models](#-foundation-models-2026) | Latest LLMs from OpenAI, Anthropic, Google, Meta, and 22+ providers | 350+ |
+| [🧠 Foundation Models](#-foundation-models-2026) | Latest LLMs from OpenAI, Anthropic, Google, Meta, and 22+ providers | 355+ |
 | [🎨 Multimodal & Generative AI](#-multimodal--generative-ai) | Image, video, audio, and music generation | 110+ |
-| [🔗 Agent Protocols](#-agent-protocols--standards) | MCP, A2A, and interoperability standards | 45+ |
+| [🔗 Agent Protocols](#-agent-protocols--standards) | MCP, A2A, and interoperability standards | 50+ |
 | [🏗️ Agent Frameworks](#️-agent-frameworks) | Libraries for building autonomous AI agents | 75+ |
 | [🛠️ Agent IDEs & Visual Builders](#️-agent-ides--visual-builders) | Visual / low-code environments for designing agent flows | 15+ |
 | [🧠 Agent Memory](#-agent-memory) | Persistent memory and context management | 30+ |
-| [🔌 Tool & API Integration](#-tool--api-integration) | Connecting agents to external services | 50+ |
+| [🔌 Tool & API Integration](#-tool--api-integration) | Connecting agents to external services | 55+ |
 | [💱 Agent Economy & Marketplaces](#-agent-economy--marketplaces) | Where agents pay, get paid, and discover services | 15+ |
-| [🧪 Sandboxing & Compute Isolation](#-agent-sandboxing--compute-isolation) | Secure runtimes for agent-generated code | 15+ |
-| [🛡️ Agent Security](#️-agent-security) | Prompt injection defense and guardrails | 110+ |
-| [🔍 RAG & Knowledge](#-rag--knowledge) | Retrieval-augmented generation systems | 20+ |
+| [🧪 Sandboxing & Compute Isolation](#-agent-sandboxing--compute-isolation) | Secure runtimes for agent-generated code | 20+ |
+| [🛡️ Agent Security](#️-agent-security) | Prompt injection defense and guardrails | 115+ |
+| [🔍 RAG & Knowledge](#-rag--knowledge) | Retrieval-augmented generation systems | 25+ |
 | [⚙️ Local LLM Runtimes](#️-local-llm-runtimes--inference-serving) | Open-weight runtimes and serving engines | 35+ |
 | [🚦 LLM Gateways](#-llm-gateways-routing--cost-control) | Gateways, routing and spend limits | 20+ |
 | [🎯 Fine-tuning & Agent RL](#-fine-tuning-post-training--agent-rl) | Fine-tuning, post-training and agent RL | 25+ |
-| [🧩 Prompt Programming](#-prompt-programming--structured-output) | Prompt languages and JSON Schema output | 20+ |
+| [🧩 Prompt Programming](#-prompt-programming--structured-output) | Prompt languages and JSON Schema output | 25+ |
 | [📄 Document AI & OCR](#-document-ai-ocr--parsing) | PDF, OCR and document parsers | 15+ |
 | [🕸️ Web Search & Crawl APIs](#️-web-search-crawling--data-apis-for-agents) | Search, crawl and page-text APIs | 15+ |
 | [💻 Coding Agents](#-coding-agents) | AI-powered software engineering | 95+ |
@@ -87,16 +87,16 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [🗣️ Voice & Multimodal Agents](#️-voice--multimodal-agents) | Voice-enabled conversational AI | 40+ |
 | [📱 Personal AI Agents](#-personal-ai-agents) | Productivity and daily life assistants | 45+ |
 | [📱 Mobile Agents](#-mobile-agents) | Phone-control agents (Android / iOS) | 15+ |
-| [🏢 Enterprise Platforms](#-enterprise-agent-platforms) | Enterprise-grade agent deployment | 55+ |
+| [🏢 Enterprise Platforms](#-enterprise-agent-platforms) | Enterprise-grade agent deployment | 60+ |
 | [🚀 Agent Hosting & Runtimes](#-agent-hosting--deployment-runtimes) | Where production agents run: managed runtimes, durable execution, serverless sandboxes | 20+ |
 | [🔄 Workflow Automation](#-workflow-automation--agentic-pipelines) | Visual and code-first platforms that orchestrate agents with deterministic steps | 15+ |
 | [📈 Data & Analytics Agents](#-data-analytics--text-to-sql-agents) | Text-to-SQL, data-analysis and BI agents with governed semantic layers | 20+ |
 | [🎧 Customer Service & Sales](#-customer-service-sales--marketing-agents) | Conversational, sales and marketing agents priced per outcome | 20+ |
 | [🛠️ DevOps, SRE & SecOps](#️-devops-sre--secops-agents) | Incident, cluster and security-operation responders | 20+ |
-| [🧬 Science & Health](#-science-health--life-science-agents) | AI scientists, lab copilots and clinical evidence agents | 20+ |
+| [🧬 Science & Health](#-science-health--life-science-agents) | AI scientists, lab copilots and clinical evidence agents | 25+ |
 | [⚖️ Finance & Legal](#️-finance-legal--professional-services-agents) | Legal research, diligence and financial-workflow agents | 20+ |
 | [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 40+ |
-| [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 40+ |
+| [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 45+ |
 | [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 45+ |
 | [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 60+ |
 | [📝 Compare](#-compare--side-by-side-tables) | Side-by-side comparison tables | — |

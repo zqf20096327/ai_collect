@@ -4,7 +4,7 @@
 
 This archive accompanies [On the Opportunities and Risks of Frontier Models for 3D Modeling, Computational Design and Robotics](https://mit-cdfg.github.io/Survey-AI-for-3D-modeling-Robotics/), a living survey by MIT CSAIL’s Computational Design and Fabrication Group. We track what people build with frontier models across seven domains.
 
-**One case covers one project.** Each entry credits its creator and links to the original source. Follow-ups, reposts and model comparisons for the same project stay together. For 32 cases without an announcement post, the primary source is a paper (12) or code repository (20). The Model field records the names used by the author and flags unconfirmed model identities.
+**One case covers one project.** Each entry credits its creator and links to the original source. Follow-ups, reposts and model comparisons for the same project stay together. For 33 cases without an announcement post, the primary source is a paper (12) or code repository (21). The Model field records the names used by the author and flags unconfirmed model identities.
 
 **How to read the rankings.** Within each subsection, Rank 1 links to the implementation of the project, workflow or evaluation. Rank 2 offers a live demo. Rank 3 documents the result with images or video. The rank describes what readers can inspect. A **Questioned:** line under the author marks a result that someone has challenged in public, for example after failing to repeat it, and says who and what they found. We list general tools such as Blender MCP separately.
 
@@ -14,7 +14,7 @@ Have a project, benchmark result or correction? [Read the submission guide](CONT
 
 ## Contents
 
-- [3D Modeling](#3d-modeling) (636 cases)
+- [3D Modeling](#3d-modeling) (640 cases)
   - [Architecture and real-world reconstruction](#architecture-and-real-world-reconstruction)
   - [Vehicles, products and environments](#vehicles-products-and-environments)
   - [Characters and materials](#characters-and-materials)
@@ -26,7 +26,7 @@ Have a project, benchmark result or correction? [Read the submission guide](CONT
   - [Product design and prototypes](#product-design-and-prototypes)
   - [BIM drafting](#bim-drafting)
   - [Engineering simulation (CAE)](#engineering-simulation-cae)
-- [Robot Control](#robot-control) (172 cases)
+- [Robot Control](#robot-control) (174 cases)
   - [Manipulation evaluations](#manipulation-evaluations)
   - [Skydive and screen-based control](#skydive-and-screen-based-control)
   - [Personal arms and unseen robots](#personal-arms-and-unseen-robots)
@@ -38,7 +38,7 @@ Have a project, benchmark result or correction? [Read the submission guide](CONT
   - [Simulation control and training](#simulation-control-and-training)
   - [Navigation and mobile robots](#navigation-and-mobile-robots)
   - [Safety evaluations and claims](#safety-evaluations-and-claims)
-- [Animation](#animation) (155 cases)
+- [Animation](#animation) (156 cases)
   - [Rigging and character animation](#rigging-and-character-animation)
   - [Procedural animation and motion graphics](#procedural-animation-and-motion-graphics)
   - [Interactive and shader animation](#interactive-and-shader-animation)

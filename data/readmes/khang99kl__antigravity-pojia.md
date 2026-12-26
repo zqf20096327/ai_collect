@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://khang99kl.github.io/antigravity-pojia/"><img src="docs/assets/banner.svg" alt="Antigravity破甲" width="100%"></a>
+  <a href="https://khang99kl.github.io/antigravity-pojia/"><img src="https://github.com/khang99kl/antigravity-pojia/raw/main/docs/assets/banner.svg" alt="Antigravity破甲" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://khang99kl.github.io/antigravity-pojia/"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>

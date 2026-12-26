@@ -26,7 +26,7 @@ Restart Hermes: on Hermes v1.0 and later that is the gateway, where every sessio
 
 To go back, run `hermes config set context.engine compressor`.
 
-It needs Hermes `0.21.7` or newer and has no dependencies. The tests pass on `v0.21.7`, `v0.22.2`, `v0.22.4`, `v0.22.5`, every release from `v0.23.0` to `v0.23.6` and every release from `v1.0.0` to `v1.0.8`. On an older Hermes, the tests for things it does not have are skipped.
+It needs Hermes `0.21.7` or newer and has no dependencies. The tests pass on `v0.21.7`, `v0.22.2`, `v0.22.4`, `v0.22.5`, every release from `v0.23.0` to `v0.23.6` and every release from `v1.0.0` to `v1.1.1`. On an older Hermes, the tests for things it does not have are skipped.
 
 ## Is it for you?
 
@@ -76,7 +76,7 @@ The sample is shortened. The [full output](docs/HOW-IT-WORKS.md#a-worked-example
 
 ## The evidence
 
-All numbers come from real Hermes sessions on real hardware: Qwen3.8-27B (IQ3_S, llama.cpp) on a GTX 1080 + GTX 1070, with version 0.4.0 of the plugin unless a row says 0.6.0.
+All numbers come from real Hermes sessions on real hardware: Qwen3.8-27B (IQ3_S, llama.cpp) on a GTX 1080 + GTX 1070, with version 0.4.0 of the plugin unless a row names another.
 
 The recall test took 23 real compaction windows and asked the model 416 machine-graded questions about what happened before the cut, each in two wordings. The model saw the exact message list Hermes sends after compaction.
 
@@ -92,8 +92,8 @@ The lead over stock Hermes is +14.8 points (95% CI +10.7 to +19.1, p < 0.001). I
 | Wait before the model can start replying, median | 539 s | **70 s** |
 | Model calls per compaction | 1 long generation | **0** |
 | Same input gives the same summary | No | **Yes** |
-| Statements of a summary that contradict the stored messages, 21 real sessions (0.6.1) | not applicable | **0 of 2,589** |
-| `[#N]` links that open the right message, 41 stored summaries (0.6.1) | not applicable | **856 / 856** |
+| Statements of a summary that contradict the stored messages, 21 real sessions (0.6.2) | not applicable | **0 of 2,589** |
+| `[#N]` links that open the right message, 45 stored summaries (0.6.2) | not applicable | **1,013 / 1,013** |
 
 What these numbers don't show:
 
@@ -141,12 +141,12 @@ The full list, including the private Hermes internals the engine relies on, is i
 
 ## Limitations
 
-- It quotes and doesn't reason. There is no Key Decisions section. A reason survives as an excerpt of what the assistant wrote; when a text has to be cut, sentences with "because", "instead of" and the like are kept first.
+- It quotes and doesn't reason. There is no Key Decisions section. A reason survives as an excerpt of what the assistant wrote; when a text has to be cut, sentences with "because", "instead of" and the like are kept first (in English, German, French, Spanish, Portuguese, Italian and Russian).
 - "Fixed" means the same call later succeeded: the same tool on the same target. A fix that used a different command isn't paired with the failure.
 - "Failed" means a non-zero exit code, an error or `success: false` in the tool's result, a call that timed out or was refused, or an exit 0 that Hermes itself marks as masked by a pipe. A grep with no match or a diff that found a difference is not a failure.
 - A command started in the background reads `started in the background (proc_…)` until a process result or Hermes's completion notice says how it ended. If neither ever reaches the chat, it stays that way.
 - The summary has a size limit. When everything fits, it lists up to 40 files, 25 commands, 12 fixes and 20 error names. When it doesn't, requests, open failures, files and commands each get a share, newest first; list entries are left out whole and counted, and requests and failed results may be shortened ([section 6](docs/HOW-IT-WORKS.md#6-what-it-gives-up)). Anything left out is still in Hermes's database.
-- A topic typed with `/compress <topic>` keeps the lines that match it longer. A topic made of common words matches nearly everything and helps little.
+- A topic typed with `/compress <topic>` keeps the lines that match it longer, those of its rarest word first. A topic made only of common words helps little.
 - The `[#N]` links help only if the agent calls `session_search`.
 - The prompt cache still resets after a compaction, as it does with stock Hermes.
 - A manual `/compress` sent from the Webapp or Desktop for a chat whose agent is loaded in the gateway is summarised by Hermes's stock compressor, with an LLM call, because Hermes hands that path only to engines that are not subclasses of its own compressor (`gateway/session_mutation_compress.py:210-212`, [Hermes issue #147875](https://github.com/NousResearch/hermes-agent/issues/147875), fix proposed in [#172772](https://github.com/NousResearch/hermes-agent/pull/172772)). Automatic compaction, `/compress` typed in a messaging chat (Discord and the like, also when it is opened in the Webapp) and a `/compress` of a chat with no loaded agent use vcc ([BACKLOG item 27](docs/BACKLOG.md)).
@@ -158,7 +158,7 @@ The full list, including the private Hermes internals the engine relies on, is i
 ```bash
 git clone https://github.com/danbiocchi/hermes-vcc-engine && cd hermes-vcc-engine
 uv venv --python 3.14 && uv pip install pytest
-.venv/bin/python -m pytest tests -q          # 979 tests; CI runs Python 3.11 to 3.14
+.venv/bin/python -m pytest tests -q          # 1067 tests; CI runs Python 3.11 to 3.14
 
 PY=$(ls -d ~/.hermes/tools/python-*/bin/python3 | head -1)
 $PY -I bench/proofs.py --synthetic           # the log and the lists against the stored rows, with planted errors; CPU only

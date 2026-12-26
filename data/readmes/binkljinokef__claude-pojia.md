@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://binkljinokef.github.io/claude-pojia/"><img src="docs/assets/banner.svg" alt="Claude破甲" width="100%"></a>
+  <a href="https://binkljinokef.github.io/claude-pojia/"><img src="https://github.com/binkljinokef/claude-pojia/raw/main/docs/assets/banner.svg" alt="Claude破甲" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://binkljinokef.github.io/claude-pojia/"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>

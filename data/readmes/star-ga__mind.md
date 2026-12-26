@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/star-ga/mind/actions/workflows/ci.yml/badge.svg)](https://github.com/star-ga/mind/actions/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
-[![Version](https://img.shields.io/badge/version-0.10.6-blue?style=flat-square)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.8-blue?style=flat-square)](CHANGELOG.md)
 [![Cross-substrate](https://img.shields.io/badge/deterministic-byte--identical-brightgreen?style=flat-square)](docs/roadmap.md)
 
 ## Install
@@ -20,7 +20,7 @@ See [`docs/install.md`](docs/install.md) for all install options including manua
 
 ## Overview
 
-**MIND** is a deterministic compiler: its deterministic-integer and Q16.16 fixed-point lowering produces output that is bit-identical across CPU substrates (x86-`avx2` == ARM-`neon`), with a tamper-evident evidence chain embedded in the artifact itself. The CLI's opt-in production signing profile uses the exact ML-DSA-87 + SLH-DSA-SHAKE-256s pair; Ed25519 and the earlier Ed25519/ML-DSA-65 hybrid are retired from signing and trust verification, and published releases remain unsigned until operational release custody, signed manifests, and independent release replay are established. Scalar IEEE-754 `float64` now compiles on the strict deterministic path — run-to-run bit-identical, and verified byte-identical across x86_64 (`avx2`) and ARM64 (`neon`) on real hardware (2026-07-05). Vector-reduction, transcendental, and GPU float determinism are on the roadmap. Artifacts are byte-identical for a given toolchain version across substrates, and the toolchain version is part of the reproducible build input. GPU, TPU and NPU: one MIND program gives the same SHA-256 on CPU, GPU, TPU and NPU (published result, https://star.ga/research/naes-t1, as read on 1 December 2026).
+**MIND** is a deterministic compiler: its deterministic-integer and Q16.16 fixed-point lowering produces output that is bit-identical across CPU substrates (x86-`avx2` == ARM-`neon`), with a tamper-evident evidence chain embedded in the artifact itself. The CLI's opt-in production signing profile uses the exact ML-DSA-87 + SLH-DSA-SHAKE-256s pair; Ed25519 and the earlier Ed25519/ML-DSA-65 hybrid are retired from signing and trust verification, and published releases remain unsigned until operational release custody, signed manifests, and independent release replay are established. Scalar IEEE-754 `float64` now compiles on the strict deterministic path — run-to-run bit-identical, and verified byte-identical across x86_64 (`avx2`) and ARM64 (`neon`) on real hardware (2026-07-05). The `f32` dot and matrix products of `std.blas` and the tensor `sum` and `mean` add in one fixed order and are bit-identical on x86 and ARM64 CPUs, and `std.detmath` gives `exp`, `log`, `pow`, `sin` and `cos` from strict scalar operations alone. Artifacts are byte-identical for a given toolchain version across substrates, and the toolchain version is part of the reproducible build input. GPU, TPU and NPU: one MIND program gives the same SHA-256 on CPU, GPU, TPU and NPU (published result, https://star.ga/research/naes-t1, as read on 1 December 2026).
 
 MIND combines declarative tensor algebra, static shape inference, and automatic differentiation for building intelligent systems with auditable foundations. The compiler roadmap targets a fully Pure MIND implementation with its own native backends. The current release toolchain still includes Rust and MLIR/LLVM components while the native self-hosted path advances through verified capability gates.
 
@@ -211,7 +211,8 @@ top of the seven i64-ABI intrinsics
 (`__mind_alloc` / `__mind_free` / `__mind_realloc` /
 `__mind_load_i64` / `__mind_store_i64` / `__mind_read` /
 `__mind_write`). No built-in pointer type; every aggregate is an i64
-base-address into the heap.
+base-address into the heap. New memory from `__mind_alloc` and
+`__mind_realloc` is zero.
 
 ```mind
 use std.vec
@@ -375,8 +376,8 @@ lanes pending RFC 0021 step 5 demotion to `mind-model@2`. See
 
 ## Testing
 
-The MIND compiler includes a comprehensive test suite with 4,873+ tests
-(`#[test]` / `#[tokio::test]` across `src/` and `tests/`) in 609+ test files
+The MIND compiler includes a comprehensive test suite with 7,306+ tests
+(`#[test]` / `#[tokio::test]` across `src/` and `tests/`) in 1000+ test files
 covering parsing, type checking, IR generation, MLIR lowering, and execution.
 Both figures are RE-DERIVED from the tree by `scripts/check_claims.py`
 (`[counts]` in `config/capabilities.toml`): the Docs Claims gate fails if the

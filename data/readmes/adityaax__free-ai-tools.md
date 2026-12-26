@@ -153,6 +153,7 @@ This repository aims to collect them all in one place.
 | 77 | 🧩 🛠️ | AutoCat | https://autocatsol.com/ | 🟢 Unlimited | AI-powered Solana analytics platform for token and wallet tracking |
 | 78 | 🔍 | SkipWaitlist | https://skipwaitlist.com/ | 🟢 Unlimited | SkipWaitlist is a community platform for sharing and claiming invite codes for exclusive AI tools and assistants |
 | 79 | 🤖 💻 🎨 | Seb AI | https://sebaioffical.lovable.app | 🔵 Resetting Limits | An AI‑powered platform that provides multiple proprietary models for chat, code, and image generation, along with a developer portal, API access, and related tools |
+| 80 |⚡| AIGC Ultra Prompt | https://prompts.aigcultra.com/ | 🟢 Unlimited | A free AI prompt engineering toolkit for converting, optimizing, and generating prompts for various AI video-generation models |
 
 ---
 
@@ -180,6 +181,12 @@ Thanks to these amazing people for contributing to this project:
 
 <a href="https://github.com/adityaax/free-ai-tools/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=adityaax/free-ai-tools" />
+</a>
+
+## Contributors Through Issues (Non-PR Contributors)
+
+<a href="https://github.com/yygmind">
+  <img src="https://github.com/yygmind.png" width="60" height="60" alt="yygmind"/>
 </a>
 
 ---

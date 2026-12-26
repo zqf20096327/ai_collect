@@ -8,6 +8,64 @@ If AEON4 is valuable to you, please consider supporting the work on LotusMake. E
 
 **AEON4 is Qwen4-35B-A3B with its refusals removed.** Qwen4-35B-A3B is the Qwen team's (Alibaba) open-weight mixture-of-experts model: 35 billion parameters in total, about 3 billion used per token, so it runs fast on a single DGX Spark. AEON4 changes one small part of its weights so it answers instead of refusing, and leaves everything else as Qwen built it.
 
+## Quick Start
+
+Each setup below is one copy-paste command. It checks the machine, downloads the Compose file, the pinned model and the DFlash2 drafter, and starts the server in the background. Run the same command again to see progress, until it prints `AEON4 READY`. The step-by-step manual commands are further down in [Manual deployment](#manual-deployment) and in [docs/manual-deploy.md](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/docs/manual-deploy.md).
+
+### 1. 1x DGX Spark (TP=1)
+
+![1x DGX Spark, TP=1 architecture](assets/arch-spark-tp1.png)
+
+NVFP4, dedicated profile (default). Paste this on the Spark:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AEON-7/AEON4-35B-A3B-LIBERATED/main/compose/quickstart-dedicated.sh -o ~/aeon4-quickstart.sh && bash ~/aeon4-quickstart.sh
+```
+
+Other single-Spark setups use the same kind of command with a different script: shared profile (the Spark also runs ComfyUI or other apps; lower performance and capacity than dedicated) `quickstart-shared.sh`, FP8 `quickstart-fp8-single.sh`, BF16 `quickstart-bf16-single.sh`. See [Other setups](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/AGENTS.md#setups).
+
+### 2. 2x DGX Sparks (TP=2)
+
+![2x DGX Sparks, TP=2 architecture](assets/arch-spark-tp2.png)
+
+FP8 (measured config), on each node:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AEON-7/AEON4-35B-A3B-LIBERATED/main/compose/quickstart-fp8-tp2.sh -o ~/aeon4-quickstart.sh && AEON4_HEAD_IP=<head RoCE IP> AEON4_NET_IF=<this node's RoCE interface> bash ~/aeon4-quickstart.sh
+```
+
+BF16 (measured config), on each node:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AEON-7/AEON4-35B-A3B-LIBERATED/main/compose/quickstart-bf16-tp2.sh -o ~/aeon4-quickstart.sh && AEON4_HEAD_IP=<head RoCE IP> AEON4_NET_IF=<this node's RoCE interface> bash ~/aeon4-quickstart.sh
+```
+
+NVFP4 TP=2 (derived, not yet benchmarked on this image) uses `quickstart-nvfp4-tp2.sh` the same way. Start the head node first, then the worker right after. How to find the RoCE IP and interface is in [AGENTS.md](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/AGENTS.md#setups).
+
+### 3. 4x DGX Sparks (TP=4)
+
+![4x DGX Sparks, TP=4 architecture](assets/arch-spark-tp4.png)
+
+NVFP4 TP=4 (derived, not yet benchmarked on this image), on each node, with `AEON4_RANK=0` on the head and `1`, `2` or `3` on the workers:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AEON-7/AEON4-35B-A3B-LIBERATED/main/compose/quickstart-nvfp4-tp4.sh -o ~/aeon4-quickstart.sh && AEON4_HEAD_IP=<head RoCE IP> AEON4_NET_IF=<this node's RoCE interface> AEON4_RANK=<0 head, 1-3 others> bash ~/aeon4-quickstart.sh
+```
+
+Start the head node first, then the three workers right after.
+
+### 4. 2x AMD Radeon AI PRO R9700 / AMD ROCm (TP=2)
+
+![2x AMD Radeon AI PRO R9700, ROCm, TP=2 architecture](assets/arch-rocm-r9700.png)
+
+FP8, ROCm r9 image. Paste this on the R9700 host:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AEON-7/AEON4-35B-A3B-LIBERATED/main/compose/quickstart-rocm-r9700.sh -o ~/aeon4-quickstart.sh && bash ~/aeon4-quickstart.sh
+```
+
+This setup was tested on a 2x AMD Radeon AI PRO R9700 rig (32 GB each, 64 GB total VRAM, gfx1201, ROCm). It may also work on other AMD ROCm setups, for example other dual-GPU or multi-GPU ROCm rigs with at least 64 GB total VRAM, possibly with adjusted tensor-parallel or VRAM settings.
+
 ## Refusals gone. Capability up.
 
 ![AEON4 vs stock Qwen4 at a glance](assets/at-a-glance.png)
@@ -55,7 +113,10 @@ Sizes: sum of each repo's safetensors from the Hugging Face API; the n-gram tabl
 
 Collection: [AEON-7 / Qwen4](https://huggingface.co/collections/AEON-7/qwen4-6b1f6f8181b4f816482cab99)
 
-## Quickstart
+<a id="manual-deployment"></a>
+## Manual deployment
+
+The sections below give the detailed setup notes for each configuration. The one-command deploys are in [Quick Start](#quick-start) at the top. On 2026-12-25 the quick-start fixes were verified end to end on a real DGX Spark: an existing model folder was left unchanged and the pinned model went into a revision-named folder, the downloaded files belonged to the user, available memory stayed above 115 GiB during the download of about 66 GB, a rerun while ready downloaded nothing again, `docker stop aeon4` was reported as `AEON4 STOPPED` with exit code 3, and the live speed check rejected the burst samples of the second agent prompt.
 
 ### One copy-paste deploy: 1x DGX Spark, NVFP4, dedicated (default)
 
@@ -67,11 +128,11 @@ curl -fsSL https://raw.githubusercontent.com/AEON-7/AEON4-35B-A3B-LIBERATED/main
 
 You can read the script and the Compose file before running them: [compose/quickstart-dedicated.sh](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/compose/quickstart-dedicated.sh) and [compose/dedicated.yaml](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/compose/dedicated.yaml).
 
-The command checks the machine, downloads the Compose file, the model and the DFlash2 drafter at pinned revisions, and starts the server on `127.0.0.1:8000` in the background, so it returns within seconds. Run the same command again to see the current stage: `AEON4 IN PROGRESS: ...` (exit code 75), `AEON4 READY` (exit code 0, healthy, `attn_in=True` in the log, test chat answered) or `AEON4 FAILED: <reason>` (exit code 1). It is safe to run again and never stops or removes other containers or files. Add `--wait` to stay until it finishes. The other setups and the harness connection are in [AGENTS.md](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/AGENTS.md).
+The command checks the machine, downloads the Compose file, the model and the DFlash2 drafter at pinned revisions, and starts the server on `127.0.0.1:8000` in the background, so it returns within seconds. Run the same command again to see the current stage: `AEON4 IN PROGRESS: ...` (exit code 75), `AEON4 READY` (exit code 0, healthy, `attn_in=True` in the log, test chat answered), `AEON4 STOPPED: ...` (exit code 3, the server was stopped with `docker stop aeon4`; start it with `docker start aeon4`) or `AEON4 FAILED: <reason>` (exit code 1). It is safe to run again and never stops or removes other containers or files. It never changes a model folder it did not create: if the default folder holds other files, it uses a folder named with the pinned revision and prints which folder it uses. Add `--wait` to stay until it finishes. The other setups and the harness connection are in [AGENTS.md](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/AGENTS.md).
 
 **Run it with an agent:** point your coding agent (or a small local model) at [AGENTS.md](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/AGENTS.md) and it can bring the model up and connect the harness, starting from the one copy-paste deploy. Repo: [github.com/AEON-7/AEON4-35B-A3B-LIBERATED](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED).
 
-Pick your setup. Every current setup uses the 2026-12-15 v0.35.0 image, pinned by its dated tag (`:latest` is the same image). Every command is copy-paste, keeps prefix caching on, sets the [Sampling](#sampling) defaults (`presence_penalty` 0.5, `repetition_penalty` 1.0) and a 65,536-token context. Multi-node setups are in [AGENTS.md](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/AGENTS.md).
+Pick your setup. Every current setup uses the 2026-12-15 v0.35.0 image, pinned by its dated tag (`:latest` is the same image). Every command is copy-paste, keeps prefix caching on, sets the [Sampling](#sampling) defaults (`presence_penalty` 0.5, `repetition_penalty` 1.0) and a 262,144-token context on DGX Spark (131,072 on the 2x AMD Radeon AI PRO R9700 ROCm setup). Multi-node setups are in [AGENTS.md](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED/blob/main/AGENTS.md).
 
 | Your hardware | Build | Setup | Status |
 |---|---|---|---|
@@ -150,7 +211,7 @@ docker run -d --name aeon4 --restart unless-stopped --gpus all --ipc host --shm-
   -e AEON_DRAFT_LMHEAD_FP8=1 -e AEON_TARGET_LMHEAD_FP8=1 -e AEON_PLE_FILE_DIR= \
   --entrypoint vllm "$AEON4_IMAGE" \
   serve /model --served-model-name aeon4 --trust-remote-code \
-    --gpu-memory-utilization 0.80 --max-model-len 65536 \
+    --gpu-memory-utilization 0.80 --max-model-len 262144 \
     --max-num-seqs 64 --max-num-batched-tokens 16384 \
     --enable-prefix-caching --moe-backend flashinfer_cutlass \
     --reasoning-parser qwen4 --enable-auto-tool-choice --tool-call-parser qwen4 \
@@ -189,7 +250,7 @@ Agent bring-up and troubleshooting: [AGENTS.md](https://github.com/AEON-7/AEON4-
 
 > **Disclaimer: shared profile.** Use this only when the Spark also runs other apps, such as ComfyUI. Performance and capacity are lower than the dedicated profile, to leave room for the other apps. Compared with dedicated S7 on the same node, the KV cache is about half (676,295 vs 1,348,039 tokens), the server takes at most 32 requests at once instead of 64, and aggregate throughput at 32 concurrent requests was 10.9% lower (436.0 vs 489.1 tok/s). At 32 concurrent requests, requests waited for KV cache: median first token 3.91 s, against 0.54 s for dedicated. Single-stream decode was close to dedicated (113.28 vs 115.35 tok/s, 1.8% lower). The dedicated profile stays the default when the Spark serves only this model.
 
-The shared profile is the dedicated command with two changes: `--gpu-memory-utilization 0.55` instead of 0.80, and `--max-num-seqs 32` instead of 64. Everything else is the same, including `--max-model-len 65536`.
+The shared profile is the dedicated command with two changes: `--gpu-memory-utilization 0.55` instead of 0.80, and `--max-num-seqs 32` instead of 64. Everything else is the same, including `--max-model-len 262144`.
 
 | Measured (gb10-01, 2026-12-16) | Stock vLLM | Dedicated S7 (default) | **Shared** | Shared with 24 GiB co-tenant load |
 |---|---|---|---|---|
@@ -218,7 +279,7 @@ The shared profile is the dedicated command with two changes: `--gpu-memory-util
 - **Room for other apps:** the shared profile left about 49 GiB free at idle and at least 42 GiB during the benchmark, against about 17-18 GiB at idle and about 10-11 GiB under load for dedicated. With a 24 GiB co-tenant load, at least 18.2 GiB stayed free. With a 32 GiB co-tenant load, the lowest free memory was 10.7 GiB, and the co-tenant process gave back 2 GiB to stay above its own 12 GiB floor, so leave the other apps well under about 30 GiB in total.
 - **First cold request with a co-tenant:** with the 24 GiB co-tenant, the first cold 8k request took 5.30 s (repeat run 5.12 s); the second cold 8k run took 1.67 s. Without a co-tenant it was 1.64 s.
 - **Lower util, more room:** util 0.45 with 32 seqs was also measured. It left 61.1 GiB free at idle and at least 54.4 GiB under load, with 433,265 KV tokens (6.6x full 65,536-token requests). Single-stream decode was 113.48 tok/s, and the ladder gave 96.7 / 172.5 / 256.3 / 338.8 / 357.4 tok/s at 1 / 4 / 8 / 16 / 32 concurrent requests, with median first token 10.16 s at 32.
-- **64k context:** max-model-len stays 65,536. One full 65,536-token request fits with margin (KV holds 10.3x that).
+- **256k context:** the DGX Spark default is now `--max-model-len 262144`. The shared-profile KV cache measured above, 676,295 tokens, holds about 2.6 full 262,144-token requests. The published speed numbers were measured at `--max-model-len 65536`.
 - **DFlash schedule:** unchanged from dedicated. Its last entry covers 25 to 64 requests in flight; with max-num-seqs 32 only the part up to 32 can be reached, and the rest has no effect.
 
 Measured on gb10-01 (DGX Spark, GB10) on 2026-12-16, about 4:40 to 5:45 PM ET. Method: the same harness, per-category prompts and concurrency ladder as the dedicated S7 measurement. Single-stream decode is the median of 3 greedy 512-token answers per category, over 7 categories (agent, code, math, prose, reasoning, chat, extraction). The ladder uses mixed-category prompts with 256-token greedy answers at 1 to 32 concurrent requests (64 for dedicated and stock). Cold first token is measured on about 8k and 60k token prompts after the n-gram table is evicted from the page cache, 2 runs each. Free unified memory is MemAvailable from /proc/meminfo, sampled every second. Stock and dedicated S7 columns are the earlier runs of the same day on gb10-01 (about 8 to 11 AM ET). Memory for those runs is from the run logs: MemAvailable at ready (idle) and the lowest value during the benchmark. The co-tenant column is the shared profile with a separate process holding 24 GiB of touched memory, standing in for another app. 0 errors in every cell. All runs are lossless: same weights, same flags apart from util and max-num-seqs.
@@ -235,7 +296,7 @@ docker run -d --name aeon4 --restart unless-stopped --gpus all --ipc host --shm-
   -e AEON_DRAFT_LMHEAD_FP8=1 -e AEON_TARGET_LMHEAD_FP8=1 -e AEON_PLE_FILE_DIR= \
   --entrypoint vllm "$AEON4_IMAGE" \
   serve /model --served-model-name aeon4 --trust-remote-code \
-    --gpu-memory-utilization 0.55 --max-model-len 65536 \
+    --gpu-memory-utilization 0.55 --max-model-len 262144 \
     --max-num-seqs 32 --max-num-batched-tokens 16384 \
     --enable-prefix-caching --moe-backend flashinfer_cutlass \
     --reasoning-parser qwen4 --enable-auto-tool-choice --tool-call-parser qwen4 \
@@ -296,6 +357,8 @@ The earlier recipes A-H also had one script each in `recipes/`. Those scripts ar
 - The two NVFP4 refusals are soft declines on prompts the BF16 and FP8 builds answered; 4-bit rounding moved two borderline cases back.
 
 ## Speed
+
+The published Spark speed table was measured at `--max-model-len 65536`. The DGX Spark default was later bumped to `262144` (256k) for agentic workloads, where 67.12 GiB of KV cache holds about 1.35M tokens, about 5.1x a full 256k context. The 2x AMD Radeon AI PRO R9700 ROCm default is `131072` (128k), the context used in the r9 benchmarks.
 
 Measured 2026-12-14 on NVIDIA GB10 (DGX Spark class, 121 GiB unified memory), on the 2026-12-14 v0.33.0 image, prefix caching on, `repetition_penalty` 1.0, `FLASHINFER_CUTLASS` NVFP4 MoE backend, util 0.60. Workload: 36 prompts across coding, math, reasoning, prose, extraction and chat, greedy, 256-token answers, thinking off. Single GB10 uses max-num-seqs 64; TP=2 uses 128 over a RoCE link.
 

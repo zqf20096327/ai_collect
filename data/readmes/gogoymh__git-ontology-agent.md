@@ -241,7 +241,7 @@ A branch is not merged while any of its claims is still `invalid` (it waits for 
 
 ## Commit convention
 
-Each commit records what changed, because of which request, and by what judgment. Commits are made with git plumbing only (no checkout, no working tree), so they are safe alongside other work.
+Each commit records what changed, because of which request, and by what judgment. Commits are made with git plumbing only (no checkout, no working tree), so they are safe alongside other work. Older versions of the state are packed as deltas: a conversation of 200 corrections takes under 3 MB, every commit still reads with `git show`, and `git fsck --strict` passes.
 
 ```text
 constraint.budget: add (₩500,000)
@@ -298,6 +298,10 @@ With nothing left to merge, there is no final answer: the second interim is the 
 | --- | --- |
 | "What if the quantity were 30?" | the results with 30 next to the ones now; nothing is stored |
 | "What if the unit price goes up 10%?", "What if the quantity doubled?" | the ratio worked out on the value there is: ₩363,000 |
+| "What if the quantity were 30?", then "OK, go with that" | the value on offer becomes one ordinary correction, from the request that accepts it; if the work changed in between, it asks first |
+| "What if the quantity were 30?", "and with a 10% discount on top?", then "do both" | the second stands on the first: ₩445,500; both values go in as one correction |
+| "What if the rent is 600,000 won?" | a quote has no rent: it names the word, works nothing out, and there is nothing to accept afterwards; with a model connected, the model takes it |
+| "Compare 10, 20 and 30 units", then "The third one" | sets 30 |
 | "Compare 10 and 20 units", "What is the total for 10, 20 and 30 units?" | each value with its result: ₩165,000, ₩330,000, ₩495,000 |
 | "Our competitor charges 12,000 won", "Should I raise the price to 18,000 won?" | noted as hearsay, or answered as a what-if; no value changes until you say so |
 | "How many units keep the total under 1,000,000 won?" | 60: a bounded search over one input, with the next value that breaks the limit |
@@ -305,9 +309,14 @@ With nothing left to merge, there is no final answer: the second interim is the 
 | "Raise the unit price by 10%", "double the quantity" | changes the value there is; for an input that is itself a percentage, asks whether you mean a ratio or points |
 | "Undo that", "Redo that", "Reset to the first values" | a new correction commit restores the values; history stays |
 | "Put only the unit price back to its first value", "Undo the last 2 corrections" | one value, or that many corrections, in one new commit that names what it takes back |
+| "Go back to before I added the discount", "Undo only the quantity change" | that point, or that one change, in a new correction commit; a change that was overwritten later is left alone, and it says so |
+| "What was the total before the discount?" | read from the commit of that point, with the request it belongs to; nothing changes |
 | "Keep the total under 400,000", then "Change the quantity to 30" | held back, with the highest quantity that fits (24); "Change it anyway" goes ahead |
 | "What unit price makes the grand total exactly 440,000?" | 20,000, or the nearest value and what it gives |
 | "Save this as plan A", "Compare plan A and plan B", "Go back to plan A" | plans are commits: compared side by side, restored as a correction |
+| Any of these before the work is done | the same answer and the same end state as afterwards; a result that is not committed yet is computed in memory and said to be unfinished, and nothing is stored |
+| A quote, a list of expenses, "Add the quote total to the expenses" while both run | the quote merges first, its total flows into the list, and a later change of the quote recomputes only what leans on it; if the quote is stopped, the list ends without the link and says why |
+| "Show me the quote", "Prepare the quote for the client" when there is one | the quote there is; a second one begins only when you ask for a new one |
 | "Don't change the quantity", "Keep the quantity as it is and set the unit price to 20,000" | what you rule out stays; only the rest changes |
 | "Set the discount to 30,000 won", "make it 30" | a number that fits no input, or could mean several, is asked about; a known unit such as 240 months on a loan in years is converted |
 | "New quote: 10 units at 15,000 won", then "Change the first quote's quantity to 30" | both quotes stay on `main`; only the first is worked out again |
@@ -318,6 +327,8 @@ With nothing left to merge, there is no final answer: the second interim is the 
 | "What is the median of 3, 7, 9 and 12?", "What date is 100 days from today?" | worked out at once; a date says which day it counts from |
 | "Split 1,000,000 in a ratio of 3:2", "How many hours from 9 am to 6 pm?", "What is the probability of rolling a sum of 7 with two dice?" | 600,000 and 400,000; 9 hours; 1/6 (16.67%) |
 | "What is 15% of 80,000?", "What is 10% of the grand total?" | answered on the spot; nothing is stored |
+| "What is 15% of 1000000?", then "minus 30000?", then "divide that by 4" | 120,000, then 30,000: a sum goes on from the exact value of the last answer; "and 20%?" asks the same question again |
+| "Plan A is 50000 won a month plus 100000 to join, plan B is 70000 won a month with no fee. Which is cheaper over a year?" | Plan A, by 140,000 won |
 | "Show that as a table", "Export it as CSV", "Export as JSON", "Show a table of the total for 10, 20 and 30 units" | every value with where it came from, or one row per value tried |
 | "Which input affects the total the most?" | each input raised by 10% in turn, ranked by how far the total moves |
 | "What can you do?" | the work it knows, and how to ask |
@@ -325,31 +336,88 @@ With nothing left to merge, there is no final answer: the second interim is the 
 | "Answer in Korean" | the rest of this conversation is in Korean; every number stays |
 | "The door code is 4417", then "What is the door code?" | kept as a claim of this conversation, with the request it came from |
 | Two jobs in one message | each runs on its own branch with its own values |
+| "Make a quote for 20 units at 15000 won each and a payslip with base pay 3000000" | two branches, two results: 330,000 and 2,910,000 |
 | "If the quantity is 100 or more, give a 10% discount", then "Change the quantity to 100" | the rule is a claim: 10% off at 100, back to none below it; "What if the quantity were 100?" follows it too |
 | "Round the unit price to the nearest 1,000", "How many units do I need for the total to be at least 500,000?" | stored rounded; 31, with what 30 would give |
 | "Delete the quote", then "Undo that" | the work leaves `main` and comes back; its commits stay |
 | "Quote for Acme: 10 units at 10,000 won each", then "What is the total of the Acme quote?" | a piece of work is called by the name you gave it |
 | A pasted mail: "> Change the quantity to 50" | pasted text is no order: it says what the mail asks for and waits for "Apply it" |
 | "We might change the quantity to 30 later", "My payroll was late this month" | no value is stored and no work is made up for something only mentioned |
+| "BMI 92 kg 188 cm", "Travel time: 150 miles at 60 mph" | values are read by their unit; a number no input clearly takes is asked about, and nothing is confirmed on a default in its place |
+| "Change the quantity to 12, the price to 20,000, and tell me the total" | both changes in one correction commit, then the total |
+| "Change the quantity to 30 and tell me whether the total is over 500,000 won" | the quantity changes, the 500,000 is not stored, and the answer uses the new total: no, 495,000 |
+| "Change the quantity to 30, and if the total is over 400,000 won give a 10% discount" | judged once, on the new total: ₩445,500 |
+| "20% off 5 of the 20 units", "Add an installation fee of 50,000 won" | only those 5 are discounted: ₩313,500; the fee is added without VAT, and it says so |
+| "Should I maybe raise the price to 20,000? not sure" | shown as a what-if; a doubt changes nothing |
+| "Split it between 5 people", "What if I pay it over 4 months?", "How much more is it if I order 12?" | worked out from the stored total; nothing is stored |
+| "Run it again without VAT", "recalculate at 18,000 won" | the change is made; the request to show the result is never read as an item or a value |
+| "Double check that" | everything is worked out again from its inputs, with each formula |
+| "Change the quantity to 30 once the client approves", then "the client approved" | kept as waiting, nothing changes; the second message makes the change |
+| "Change the quantity to 30 zorp" | it could not read "zorp", so the quantity stays; "yes" makes the change |
+| "5% off for 50 or more, 10% off for 100 or more", then "change the quantity to 60" | kept as rules on the quantity: 5% applies, ₩940,500 |
+| "Tomorrow's meeting is at 3 pm", then "What time is tomorrow's meeting?" | 3 pm, as you told it; what you say comes before the built-in sample calendar, timetable and hotels, and an answer made of sample data says so |
+| "Rent is 700 and internet is 50 a month, how much a year?" | 9,000, answered on the spot |
+| "Loan: 300000000 won, 30 years, 4%", then "how long would it take at 2000000 a month?" | 17 years and 5 months; the stored plan stays |
+| "Quote: 20 units at $15 each" | stays in dollars, $330 with VAT; currencies are mixed only at a rate you give |
+| "Which is cheaper, 3 kg for 12000 or 5 kg for 18000?" | the price per unit of each, answered on the spot |
 | "What is the margin if I buy at 3000 and sell at 10000?", "Solve 2x + 5 = 17", "What time is it in London when it is 9 am in Seoul on 2026-07-01?" | 70%; x = 6; 1:00 AM, summer time included |
+| "Quote: 20 units at 15,000 won each", "Payslip: base pay 3,000,000", then "Make it 25 units and set the base pay to 2,000,000" | each value goes to the work it belongs to |
+| "Undo the quote" after changing both | only the quote goes back; the payslip keeps its new value |
+| "Take 20000 won off" | a money discount before VAT: 280,000 + 28,000 = ₩308,000, and the answer says where it was taken off |
+| "Show the total for 10 to 30 units in steps of 10" | one line per case; nothing is stored |
+| "Hmm that thingy whatsit" | says it can't read it and shows sentences that work on the job you have, such as “change quantity to 21” |
+| "What is a 20% tip on $90 split between 4 people?" | $27.00 each, answered on the spot |
+| "Cancel everything except the quote", then "Bring the payslip back" | the payslip moves to `cancelled/req/2`, then carries on where it stopped |
+| "How far along are you?" with two jobs open | one line for each: steps done and what is next |
+| "What is the difference between the net pay and the grand total?" | 2,910,000 − 330,000 = 2,580,000; nothing is stored |
+| "How much less is it with a 20% discount than with 10%?" | 33,000, with both totals; nothing is stored |
+| "Show the quote in Korean", "Write it up as a message to the client" | the stored values in the other language, or as text to copy; no model is needed |
+| "Our budget is 5 million won", "We spent 1.2 million", then "How much is left?" | 3,800,000 won, with the facts it was worked out from |
+| "Translate this into Korean: the quote is 20 units at 15000 won each" | goes to the model; without one it says so, and no number in the text becomes a value |
+
+**Trips** · after `Plan my Busan business trip next week`, with the demo's own timetable and hotels
+
+| You say | What happens |
+| --- | --- |
+| "How much is the trip?" | ₩700,000, with the fare, the hotel and the extras |
+| "Switch to hotel B" | the hotel you pick is a condition of its own: ₩540,000 |
+| "Set the budget to 300,000 won" | no hotel fits, so no total is settled; it names the cheapest plan, ₩460,000 |
+| "keep the hotel under 100000 won a night" | a limit apart from the budget: hotel A, ₩460,000 |
+| "add 50000 won for gifts" | a cost of its own, so only the total is worked out again: ₩750,000 |
+| "how much for two people?" | ₩820,000, and how it was counted; nothing is stored |
+| "can I fly instead?" | there are no flight times or fares, so it says that and the plan stays |
+| "Also plan a trip to Daegu", then "Set the budget to 500,000 won" | both trips stay on `main`; it asks which one the budget is for |
 
 **Lists of named items** · each item has claims of its own, so changing one recomputes that item and the totals only
 
 | You say | What happens |
 | --- | --- |
 | "Quote: 4 chairs at 120,000 won each, 2 desks at 300,000 won each" | ₩1,080,000 before VAT, ₩1,188,000 with VAT; "Add 3 lamps at 20,000 won each" and "Remove the desks" follow |
+| "10% off the chairs only", "No VAT on shipping" | the condition belongs to that item, so only that item and the totals are worked out again |
+| "one more of each" | 5 chairs and 3 desks, one commit: ₩1,650,000 with VAT |
+| "Expenses: lunch 12000, taxi 8500", then "the taxi was refunded" | the taxi counts 0: 12,000 |
+| "Stock: pens 50, notebooks 20", then "sold 10 pens and 3 were returned" | 43 pens |
 | "Quote: 3 laptops 1,500,000 won" | asks whether that is for each one or in total |
+| "Quote: 4 chairs and 2 desks", then "chairs are 120,000 won and desks 300,000 won" | the prices left out are asked for, then worked out: ₩1,188,000 with VAT |
+| "lunch 12000 won, taxi 8500 won, coffee 4500 won", then "How much in total?" | a list needs no heading: 25,000 |
 | "Expenses: lunch 12000, taxi 8500, coffee 4500" | the total; "What is the biggest item?" answers lunch |
 | "What share is lunch?", "What is the total without taxi?", "Which items are over 5000?", "Sort by amount" | 48%; 16,500; lunch and taxi; largest first. The list stays as it is |
+| "Set the desk price to the same as the chair" | 120,000, worked out this once; "Always set the desk price to the same as the chair" keeps them linked |
+| "Split a $90 dinner between 3. I paid $60 and Sam paid $30" | $30 each: the other one → I $30 |
 | "Add the quote total to the expenses", then "Change the quantity to 30" | one job follows another: only that expense and the totals are worked out again |
 | "Split the bill: Ann paid 30000, Ben paid 50000, Cho paid 10000" | 30,000 each: Cho → Ben 20,000 |
 | "Schedule: planning 3 days, build 2 weeks, test 5 days, start Jan 4, 2027, weekdays" | dates per stage, each starting after the one before; public holidays are not considered, and it says so |
 | "Delay build by 2 days", "Do build and test at the same time", "It must be finished by 2027-01-27" | moves what comes after; overlaps the two; holds back a change that would end later |
+| "add a 2-day design stage between planning and build" | goes where you put it, and every stage after it moves |
+| "January 11 is a holiday" | that day is skipped and every stage after it moves |
 | "When do we have to start to finish by 2027-01-29?", "What are we doing on January 8?" | the latest first day; the stage of that day |
-| "Scores: Kim 80, Lee 90, Park 70", "Stock: apples 10, pears 5", "Budget: income 3000000, rent 500000, food 400000" | "Who is first?" answers Lee; "Sold 3 apples" leaves 7; ₩2,100,000 left. Votes, grades, weighted averages, cash flow and vendor scorecards work the same way |
+| "Scores: Kim 80, Lee 90, Park 70", "Stock: apples 10, pears 5", "Budget: income 3000000, rent 500000, food 400000" | "Who is first?" answers Lee; "Sold 3 apples and received 2 pears" leaves 7 of each; ₩2,100,000 left. Votes, grades, weighted averages, cash flow and vendor scorecards work the same way |
 | "Recipe for 4: flour 200 g, sugar 100 g, eggs 2", then "Make it for 6" | 300 g, 150 g and 3 eggs |
 | "Expenses: lunch 12000, taxi 8500", then "The budget is 30000" | 9,500 left, worked out again with every change |
 | "Agenda: budget 20 minutes, hiring 30 minutes", "Subscriptions: Netflix 17000, YouTube 14900", "Portfolio: stocks 6000000, bonds 3000000, cash 1000000" | "If we start at 10 am, when does it end?" answers 10:50; ₩382,800 a year; 60%, 30% and 10%. Risks, rosters, goals, cost sheets, unit prices and checklists work the same way |
+| "Laptop comparison: Alto price 1500000 weight 1.4 kg, Brio price 1200000 weight 1.9 kg" | a table with one claim per cell; "Which one is the lightest?" answers Alto |
+| "Show it as a bar chart" | a text chart at most 60 columns wide |
+| "Todo: write the report, send the mail, book a room", then "everything but the report is done" | the other two are marked done |
 | "To-do: write the report, send the mail", then "Write the report is done" | a to-do list for this conversation; done is a commit |
 
 A conversation whose Git files got damaged opens at its newest readable state, puts the damaged files aside and tells you which requests were lost.
@@ -378,7 +446,7 @@ Two `goa ask` runs, or `goa serve` and `goa ask`, can share one conversation: ev
 
 ### Declarative skills
 
-A new offline domain is one JSON file: the claims, what each `depends_on`, and how its value is computed from a small fixed set of operations (`ref`, `sum`, `mul`, `sub`, `div`, `pow`, `ceil`, `round`, `min`, `max`, `count`, `filter`, `join`, `lookup`, `lte`, `gte`, `eq`, `if`, `format`). No `eval`, no Python. Routing, corrections, partial recomputation and the 3-way merge work as for the built-in skills.
+A new offline domain is one JSON file: the claims, what each `depends_on`, and how its value is computed from a small fixed set of operations (`ref`, `sum`, `mul`, `sub`, `div`, `pow`, `ceil`, `round`, `money`, `min`, `max`, `count`, `filter`, `join`, `lookup`, `lte`, `gte`, `eq`, `if`, `format`). No `eval`, no Python. Routing, corrections, partial recomputation and the 3-way merge work as for the built-in skills.
 
 ```json
 {

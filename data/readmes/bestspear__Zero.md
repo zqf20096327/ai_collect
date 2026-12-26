@@ -33,19 +33,20 @@
 ## Highlights
 
 - **Context compaction** — Set the default window and shared trigger ratio in **Settings → Context & Rules**. Entering a token count sets the shared ratio using the current model's effective window. Individual model windows take precedence. Explicit upstream context overflows are labeled separately.
-- **Session dashboard** — Hover over the gauge in the top right to see the primary agent’s loop round, context usage and compaction trigger, plus the session’s total tokens, calls, traffic and estimated cost. Click the gauge to keep the panel open. Press Esc to close it. Select **Context details** or **Usage & billing** for a breakdown.
+- **Session dashboard** — Hover over the gauge in the top right to see the primary agent’s cumulative loop count, context usage and compaction trigger, plus the session’s total tokens, calls, traffic and estimated cost. The count survives restarts and excludes subagent steps, retries within a step and compaction requests. Click the gauge to keep the panel open. Press Esc to close it. Select **Context details** or **Usage & billing** for a breakdown.
 - **Session artifacts** — The right-hand card lists documents and files from the current conversation and its subagents. Open a document to read or copy its source, or open a file in its own preview tab. Hover over a completed reply to choose **Save as artifact**. Documents and saved replies stay in local session storage. File previews read the current copy on disk. Chat links use the original path first. For a short filename or partial path, Zero checks the current project and lets you choose among multiple matches.
 - **Conversation modes** — New chats start in **Auto**. Switch to **Planning** or **Fast** to save a preference for that chat. Use `/plan` for a single planning turn.
 - **Images and attachments** — Paste screenshots or copied files with `⌘V` or `Ctrl+V`, drop attachments into the composer or use `@` to select project files. Files are referenced by path. Choose a vision model to send images. Click a file or thumbnail above the input to preview it, or use × to remove it. Send images alone or with text, queue them, or steer a running task. Each message accepts up to 8 images of up to 10 MB each. Model requests include up to 8 images, prioritizing the current turn.
-- **Tail-anchored pinned context** — Each turn includes constraints, the original goal, the current plan, skill and MCP catalogs, and in-flight tasks. Updating a plan keeps the earlier history prefix stable. Actual cache reuse depends on the provider and request.
+- **Pinned context** — Each request puts the skill and MCP indexes, rules, goals, plan and task status after the latest input. Updating the plan leaves earlier messages unchanged. Cache reuse depends on the provider and request.
 - **Queue and steer messages** — Press `Enter` during a run to queue a message. Drag its left handle or focus it and use `↑` / `↓` to reorder. You can edit or remove messages before they send in the displayed order. Press `⌘↵` or click **Steer** to guide the current run at the next safe turn boundary. The agent receives the instruction in its working history and pinned context so it can revise its plan.
 - **Adaptive plans** — The agent can change course when a tool result, a worker report or a new instruction reveals a better way to meet your goal. It can attach evidence to a step, insert a check, reorder work or replace the plan. The checklist stays above the input and disappears when every step is done or skipped. Before finishing, the main agent reviews unresolved failures together once per turn, checks for alternatives and keeps any remaining blockers visible. A rejected batch leaves the prior plan intact.
-- **Scoped Subagents & Live Inspector** — Primary agents spawn child subagents by configuring their 5 pinned core modules explicitly, choosing blocking wait or async session-scoped callbacks. Every subagent streams live in a chat-like view inside the right-hand side pane.
+- **Scoped subagents** — The parent can limit each worker’s tools, skills and MCP servers, then wait or continue while results arrive asynchronously. Follow each worker’s progress in the right pane.
 - **Subagent failures** — The parent receives the cause, last action, partial output and plan. A failure releases `wait(all)` early and leaves healthy workers running. Late failures reach the nearest active ancestor or the main conversation even with `autoCallback: false`. Stopping a worker does not trigger recovery.
+- **Worker recovery** — When a worker exhausts its retries during an outage, Zero keeps its task ID, history, permissions and plan. Once the model responds, Zero notifies the parent and resumes the same worker. The parent can also call `subagent(action="resume", taskId=…)`. Manual stops, authentication failures and exhausted quotas do not trigger recovery. Zero uses successful model responses to confirm recovery. Otherwise, workers sharing a provider and model share one short check without conversation data. Checks start after one minute and back off to five minutes during outages. Reconnecting the network can trigger an earlier check. Providers may bill for these checks.
 - **Concurrent replies and retries** — Background results and new instructions join the active conversation after a model response or tool batch, or just before a reconnect. Zero retries a model request up to 10 times after a connection failure, timeout, interrupted stream or temporary provider error. The delay starts at about 5 seconds and doubles up to 60 seconds, with slight random variation. The timeout for response headers or stalled streaming progress is 120 seconds.
 - **Recovering a turn** — The chat shows a countdown. Restoring the network or selecting *Reconnect now* can end a connection delay early. Provider cooldowns keep their deadline. *Stop* cancels retries and keeps the draft and queue. After fixing the connection or switching models, select *Resume* to continue the task.
 - **20-Minute Watchdog Checkpoints & Re-Attach** — Long-running shell commands and MCP calls never silently hang or get prematurely killed. At 20 minutes, Zero emits a live checkpoint (`stdoutTail`, `stderrTail`, `idleMs`) so the agent can inspect progress, re-attach via `wait`, keep running asynchronously, or terminate cleanly.
-- **Exit and recovery** — Manually stopped runs wait for *Resume*. An interrupted main run resumes from its snapshot, with fresh approval for pending actions. If only background commands or MCP tasks with callbacks were still running at exit, the chat shows an interruption notice and waits for your decision. Check remote progress before retrying, as the remote service may continue after cancellation.
+- **Exit and recovery** — Manually stopped runs wait for *Resume*. Interrupted primary and worker sessions resume from their snapshots, with fresh approval for pending actions. If only background commands or MCP tasks with callbacks were still running at exit, the chat shows an interruption notice and waits for your decision. Check remote progress before retrying, as the remote service may continue after cancellation.
 - **Conversation labels** — Right-click a chat in the sidebar and choose a color under **Label** to highlight its title. Select **Default** to clear the label. Labels are saved locally and survive renaming and pinning. New forks start without a label.
 - **Fork a conversation** — Right-click a chat in the sidebar and choose **Fork conversation**, even while a reply is streaming. The fork keeps the history, text received so far, model, plan, compacted summary and available tool results. It waits for your next message. The original continues with its drafts, queue, approvals and background tasks. Each chat has its own saved documents. Both use the same project folder.
 - **Projects and chats** — Right-click a chat to pin, rename or delete it. To delete a project or the default workspace, right-click its name. You can still use standalone chats in the default folder after deleting the last project. Existing chats keep their original folder for the file tree, `@` mentions and tools even if you launch from a different location. Deleting a chat or removing a project asks for confirmation and removes its drafts, queue and saved artifacts. Project files remain on disk.
@@ -103,23 +104,24 @@ flowchart LR
   Tools <--> MCP
 ```
 
-### Tail anchoring and compaction
+### Request context in 1.1.0
 
-Zero rebuilds `<pinned_core_context>` from the current session for each model request. The temporary block stays out of `middleMessages`. Requests include any existing summary, retained working history, the latest turn and the pinned content. The configurable window goes up to 1,000,000 tokens, subject to the selected model's capacity.
+The system prompt identifies the agent and tells the model to trust only the final context block added by Zero. Zero filters the 11 core tools by session permissions and sends their full definitions only through the provider’s native `tools` field. The token estimate counts these definitions once, separately from pinned context.
 
-### Pinned Context Modules
+Messages start with any compacted summary, followed by working history including tool calls and results. Zero appends `<pinned_core_context step="N">` in the order below, followed by `[Loop Step #N]` and any instructions for the current step. When both indexes are empty, they share a single line, `Extensions: Skills=none, MCP=none`.
 
-| Position | Module | Compressed? | Notes |
-| --- | --- | :---: | --- |
-| **Head (Static)** | Identity Line + Core Tool Schemas | Never | ~13-token immutable identity + core tool schemas, including `mcp` |
-| **Middle (Append-Only)** | Compacted Summary + Working History | **Auto-summarized** | Summarized by LLM when crossing threshold (up to 1M window) |
-| **Tail · Core 1** | Hard Constraints | Never | User rules + active permission policy |
-| **Tail · Core 2** | Original User Request | Never | Anchors every step to the session's root objective |
-| **Tail · Core 3** | Current Execution Plan | Never | Per-turn isolated lifecycle, live-pinned above Composer, enforced by Plan Gate |
-| **Tail · Core 4** | Progressive Skills | Never | `<= 30`: Layer 2 summaries · `> 30`: Layer 1 domains |
-| **Tail · Core 5** | MCP Server Directory | Never | Domains and server summaries for up to 12 in-scope servers. Above 12, only domain counts. |
-| **Tail · Core 6** | Core Orchestration & In-Flight Tasks | Never | ~80-token parallel/multi-agent capability reminder (scoped by allowed tools) + live running commands/subagents to eliminate serial tunnel vision |
-| **Tail · Conditional** | Skill Authoring / Loop Cue | Ephemeral | Loaded strictly on demand (skill authoring, snapshot resume, multi-step reminder) |
+| Pinned module | What the model receives |
+| --- | --- |
+| Skills | Summaries for up to 30 skills, otherwise a domain index |
+| MCP | Summaries for up to 12 available servers, otherwise counts by domain |
+| Authoring guide | Instructions loaded when creating a skill or registering an MCP server |
+| Orchestration | Parallel work rules, running tasks and recent failures |
+| Original request | The session goal or assigned subagent task |
+| Latest directive | The latest user instruction when it differs from the original request |
+| Current plan | Steps, statuses and supporting evidence |
+| Hard constraints | User rules and the active permission policy |
+
+Zero escapes matching tags in tool output and other message text before adding the block. The original history stays intact. Compaction applies only to the summary and working history. The configured trigger and billing rules are unchanged. The context window can be set up to 1,000,000 tokens, subject to model capacity.
 
 ### Core Tools
 
@@ -130,9 +132,9 @@ Zero rebuilds `<pinned_core_context>` from the current session for each model re
 | `artifact` | Create or update a plan, report, walkthrough or code document in the session (up to 512 KiB per body) |
 | `exec` | Tracked shell execution with process-group cleanup, live streaming output, background mode, and 20-minute watchdog checkpoints |
 | `computer` | Local OS utilities (`info`, clipboard, active/open app, notifications, screenshot, keystroke) |
-| `plan` | Use `action` and `steps` to set, add, update, move or remove steps. Use `clear` alone to reset. Keep evidence in `anchor` and explain changes with `reason`. |
+| `plan` | Use `action` and `steps` to set, add, update, move or remove steps. Use `clear` alone to reset. Marking a step `done` requires evidence in `anchor`. Use `reason` to explain changes. |
 | `skill` | 3-layer progressive skill management (`list`, `read`, `begin_create`, `save`, `delete`) |
-| `subagent` | Spawn and manage scoped child agents with explicit 5-module configuration |
+| `subagent` | Delegate work, check status, resume a disconnected worker by ID or cancel a task |
 | `wait` | Blocking wait / re-attach to running commands, MCP tasks, or subagents (`all` / `any`) |
 | `session` | Cross-session inspection (`list`, `read`, `search`) across primary & subagent sessions |
 | `mcp` | Register and manage servers, find tool summaries (`list_tools`), load parameter schemas (`describe_tool`) and invoke tools (`call`) |

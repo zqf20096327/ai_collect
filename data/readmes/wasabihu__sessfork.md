@@ -14,7 +14,7 @@
 [![Microsoft Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Install%20Extension-0078D7?logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/gfjpmefbcbenccjlmakaalgnmkpbageo)
 [![Homebrew Tap](https://img.shields.io/badge/Homebrew-wasabihu%2Ftap%2Fsessfork--mcp-FBB040?logo=homebrew&logoColor=black)](https://github.com/wasabihu/homebrew-tap)
 
-**English** · [简体中文](README.zh-CN.md) · [Interactive Visual Guide](https://wasabihu.github.io/sessfork/) · [Native Rust CDP MCP](rust/sessfork-mcp/README.md) · [OpenClaw Integration](docs/openclaw.md) · [AI Install (`llms-install.md`)](llms-install.md) · [Benchmarks](docs/benchmarks.md) · [Security Audit (`53/53`)](docs/security-report.md) · [Engineering Notes](https://wasabihu.github.io/blog/) · [Commercial & Audits](#commercial-support--async-engineering)
+**English** · [简体中文](README.zh-CN.md) · [Interactive Visual Guide](https://wasabihu.github.io/sessfork/) · [Native Rust CDP MCP](rust/sessfork-mcp/README.md) · [OpenClaw Integration](docs/openclaw.md) · [AI Install (`llms-install.md`)](llms-install.md) · [Benchmarks](docs/benchmarks.md) · [Security Audit (`53/53`)](docs/security-report.md) · [Engineering Notes](https://wasabihu.github.io/blog/) · [Discussions](https://github.com/wasabihu/sessfork/discussions) · [Commercial & Audits](#commercial-support--async-engineering)
 
 ![sessfork 30s npx Rust MCP Demo](docs/assets/sessfork-demo-npx.gif)
 
@@ -352,9 +352,14 @@ sessfork api get "https://api.example.com/v1/items" \
 # Save a parameterized recipe (0600 api-recipes.json; also supports POST query --json-body) and replay
 sessfork api save items.list "https://api.example.com/v1/items?page={page}" --pick id,title --format tsv
 sessfork api run items.list --param page=1
+
+# Read-only ActionProof verification (repeatable --expect + optional 0600 --proof-out receipt)
+sessfork api get "https://api.example.com/v1/items" \
+  --expect status=200 --expect json:ok=true --expect json:data.items.length>=1 \
+  --proof-out ./proof.json
 ```
 
-- **Fail-closed by default**: Read-only (`GET`/`HEAD`) unless `--allow-write`, SSRF blocks loopback/private targets unless `--allow-private` (runtime-only, never persisted in recipes; local TUN Fake-IP `198.18.0.0/15` is narrowly exempted only for public multi-label FQDNs — see [`docs/security-report.md`](docs/security-report.md)), stops cross-host/login redirects without forwarding cookies (exit `2`), flags WAF/TLS challenges for `sessfork-mcp` L2/L3 fallback (exit `3`), and never prints raw cookies or tokens.
+- **Fail-closed by default**: Read-only (`GET`/`HEAD`) unless `--allow-write`, SSRF blocks loopback/private targets unless `--allow-private` (runtime-only, never persisted in recipes; local TUN Fake-IP `198.18.0.0/15` is narrowly exempted only for public multi-label FQDNs — see [`docs/security-report.md`](docs/security-report.md)), stops cross-host/login redirects without forwarding cookies (exit `2`), flags WAF/TLS challenges for `sessfork-mcp` L2/L3 fallback (exit `3`), verifies read-only `--expect` assertions fail-closed (exit `4` on mismatch; `--proof-out` writes a redacted `sessfork.action-proof.v1` JSON receipt at `0600` rejecting symlinks), and never prints raw cookies or tokens.
 
 ### 6. Capability Packs (`--packs` / `--dynamic-packs`), Pluggable Providers (`sessfork.provider.v1`) & Module Boundaries
 

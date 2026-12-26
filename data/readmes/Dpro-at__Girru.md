@@ -33,7 +33,7 @@ Girru is an open-source workspace that brings your AI agents, projects, tools, a
 - **Start with a [Setup](#-ready-to-install-ai-teams).** Install a team for a clinic, marketing agency or support desk, then adapt it to your business.
 - **Build what each business needs.** Connect existing systems through MCP or build your own Store app, then reuse it for the next client.
 
-**🧩 [Girru Store](https://github.com/Dpro-at/girru-store)** — Discover and contribute Setups, apps, extensions, MCP servers, skills and specialties for your workspace. Build and share new Store items in the [Store repository](https://github.com/Dpro-at/girru-store).
+**🧩 [Girru Store](https://github.com/Dpro-at/girru-store)** — Add ready Setups made by the Girru team, and discover and contribute apps, extensions, MCP servers, skills and specialties for your workspace. Build and share new Store items in the [Store repository](https://github.com/Dpro-at/girru-store).
 
 **🏠 Local-first · 🛡️ Security-focused · 🔓 Open source**
 
@@ -174,7 +174,7 @@ A **Forward Deployed Engineer (FDE)** works alongside a client’s staff to unde
 
 - 🛠️ **Earn a one-time setup fee.** Configure the team, map permissions and test a real task from start to finish with the client.
 - 🔄 **Offer monthly maintenance and support.** Check in with staff, fix integration issues and adapt workflows as their business changes.
-- 📦 **Reuse your work.** Turn repeatable roles, skills and schedules into a [reusable Setup](https://github.com/Dpro-at/girru-store/blob/main/README.md#a-setup). Keep client records, credentials and private settings out of the template.
+- 📦 **Reuse your work.** Turn repeatable work into a [skill or specialty](https://github.com/Dpro-at/girru-store/blob/main/CONTRIBUTING.md) and share it in the Store. Keep client records, credentials and private settings out of it.
 
 **Plan the handover.** Give each client control of their workspace, infrastructure and AI accounts. Agree on access, data responsibilities and provider costs. Check each provider’s terms for commercial use. Girru does not yet include a dashboard for managing multiple client installations.
 
@@ -365,6 +365,9 @@ Thank you to everyone who helps build Girru, from code to translations.
 <a href="https://github.com/eg-program-01" title="eg-program-01"><img src="https://avatars.githubusercontent.com/u/369305262?v=4&s=80" width="40" height="40" alt="eg-program-01"></a>
 <a href="https://github.com/zeyadsleem" title="zeyadsleem"><img src="https://avatars.githubusercontent.com/u/65178857?v=4&s=80" width="40" height="40" alt="zeyadsleem"></a>
 <a href="https://github.com/danielkangdev" title="danielkangdev"><img src="https://avatars.githubusercontent.com/u/123021563?v=4&s=80" width="40" height="40" alt="danielkangdev"></a>
+<a href="https://github.com/hazem-nady" title="hazem-nady"><img src="https://avatars.githubusercontent.com/u/373291043?v=4&s=80" width="40" height="40" alt="hazem-nady"></a>
+<a href="https://github.com/mohaaraa099" title="mohaaraa099"><img src="https://avatars.githubusercontent.com/u/201125494?v=4&s=80" width="40" height="40" alt="mohaaraa099"></a>
+<a href="https://github.com/abdelhadi703" title="abdelhadi703"><img src="https://avatars.githubusercontent.com/u/207746824?v=4&s=80" width="40" height="40" alt="abdelhadi703"></a>
 </p>
 <!-- contributors:end -->
 

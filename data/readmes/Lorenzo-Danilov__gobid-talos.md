@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <img alt="Version" src="https://img.shields.io/badge/version-0.1.29-FEC426?style=flat-square" />
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.31-FEC426?style=flat-square" />
   <img alt="Node" src="https://img.shields.io/badge/node-%E2%89%A520-339933?style=flat-square&logo=node.js&logoColor=white" />
   <img alt="Runtime dependencies" src="https://img.shields.io/badge/runtime%20dependencies-0-blue?style=flat-square" />
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-PolyForm%20Internal%20Use-lightgrey?style=flat-square" /></a>
@@ -150,7 +150,7 @@ Ask for several agents and each workstream gets its own collaborator, context, m
 
 **Also in the box:**
 
-- **Any model**: 12+ providers, any OpenAI-compatible endpoint or your Claude Code, Codex and ChatGPT accounts, with effort per model and an advisor model.
+- **Any model**: 20+ providers, any OpenAI-compatible endpoint or your Claude Code, Codex and ChatGPT accounts, with effort per model and an advisor model.
 - **Claude Code and Codex packages**: MCP servers, plugins, marketplaces, skills and hooks install as they are.
 - **Rewind and session tree**: go back to any turn, resume where you left off, branch a session.
 - **Code map**: a graph of files, symbols and imports with wiki notes, refreshed when files change.
@@ -180,7 +180,7 @@ Ask for several agents and each workstream gets its own collaborator, context, m
   <a href="https://lmstudio.ai"><kbd><img src="https://www.google.com/s2/favicons?domain=lmstudio.ai&sz=64" alt="" width="16" valign="middle" /> LM Studio</kbd></a>
 </p>
 
-Any OpenAI-compatible endpoint works too. Or sign in with the account you already have:
+Kimi, Groq, Cerebras, Fireworks AI, Baseten, Vercel AI Gateway, Hugging Face and Cloudflare Workers AI are ready with just their API key (Cloudflare also needs the account ID). Any OpenAI-compatible endpoint works too. Or sign in with the account you already have:
 
 <p>
   <a href="https://www.anthropic.com/claude-code"><kbd><img src="assets/provider-icons/anthropic.svg" alt="" width="16" valign="middle" /> Claude Code</kbd></a> &nbsp;
@@ -278,12 +278,28 @@ Write what you need in plain words, for example *“add a dark mode toggle to th
 talos -c                       # continue the last session
 talos --resume                 # pick a session to resume
 talos -p "explain src/sdk.ts"  # one-shot answer, no UI
+talos -p "review @src/a.ts"    # attach files and images with @
+talos -p "..." --tools read_file,grep  # allow only these tools
 talos -m <provider>/<model-id> # start with a given model
 talos --thin                   # light client for many parallel sessions
 talos --doctor                 # check providers, model and sessions
+talos completion               # complete commands with Tab in your shell
+talos -p "..." --max-cost 1    # stop at a given spend
 ```
 
 `talos --help` lists every option.
+
+</details>
+
+<details>
+<summary><b>Companies and automation</b></summary>
+
+- [Company rules](docs/regole-aziendali.md): one file decides permission modes, models, MCP servers, hooks, sandbox and spending limits for everyone.
+- [GitHub action](docs/azione-github.md): run Talos in a workflow, with a spending limit.
+- [Environment variables](docs/variabili-ambiente.md): internal certificates, proxy, OpenTelemetry traces, Claude on Amazon Bedrock and Google Vertex, OpenAI on Azure.
+- `/pr`: the branch's GitHub pull request or GitLab merge request, with checks and review. It needs `gh` or `glab`.
+
+These guides are in Italian.
 
 </details>
 

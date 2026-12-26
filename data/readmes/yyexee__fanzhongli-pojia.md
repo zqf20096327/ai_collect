@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://yyexee.github.io/fanzhongli-pojia/"><img src="docs/assets/banner.svg" alt="反重力破甲" width="100%"></a>
+  <a href="https://yyexee.github.io/fanzhongli-pojia/"><img src="https://github.com/yyexee/fanzhongli-pojia/raw/main/docs/assets/banner.svg" alt="反重力破甲" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://yyexee.github.io/fanzhongli-pojia/"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>

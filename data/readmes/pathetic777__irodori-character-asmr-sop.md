@@ -2,7 +2,7 @@
 
 > 一套可直接喂给任意 AI 编程 Agent（Claude Code / Cursor / Codex / Antigravity）的 **Irodori-TTS 长篇角色 3D 双耳 ASMR / 广播剧工业级生产全流程指南（SOP）**。
 
-An open-source **Agent Skill & 7-Stage Engineering SOP** for synthesizing long-form (30–120+ min), character-faithful Japanese 3D binaural ASMR and drama audio using **Irodori-TTS** (`Irodori-TTS-v4-Large` + `Semantic-DACVAE-Japanese-32dim`).
+An open-source **Agent Skill & 7-Stage Engineering SOP** for synthesizing long-form (30–120+ min), character-faithful Japanese 3D binaural ASMR and drama audio using **Irodori-TTS** (`Irodori-TTS-v4-Large` & `Irodori-TTS-v5-Small` + `Semantic-DACVAE-Japanese-32dim`).
 
 Instead of feeding raw prompts and hoping the voice won't drift, clamp, truncate at 29.2s, or hallucinate robotic cries, this guide codifies every lesson learned from full multi-speaker and solo-character productions into an actionable checklist that any AI agent can execute directly.
 
@@ -28,12 +28,14 @@ Instead of feeding raw prompts and hoping the voice won't drift, clamp, truncate
 Give your AI agent [`SKILL.md`](./SKILL.md) directly, or drop this folder into your agent's skills directory (for example `.agents/skills/irodori-character-asmr-sop/` or `~/.claude/skills/irodori-character-asmr-sop/`):
 
 - Ask your agent: *"Follow `SKILL.md` to research character X, curate references, run Plan B / script QA, and synthesize a 3D binaural ASMR using Irodori-TTS."*
+- To deploy **Irodori-TTS v5-Small** alongside v4 and synthesize with v5 dual-tag syntax (`[...]` + 7 scoped `<...>` tags), ask your agent: *"Follow `IRODORI_V5_SKILL.md` to set up isolated v5-Small, migrate/validate tags, and batch-synthesize 48kHz voice tracks."*
 - To package any finished audio file with uncropped cover artwork and pure-language burned-in subtitles, ask your agent: *"Follow `SUBTITLE_VIDEO_SKILL.md` to export SRT/LRC, embed the uncropped cover into MP3, render the translucent-pill subtitled MP4, and cut a <10 MB Discord preview clip."*
 
 ---
 
 ## Repository Contents
 
-- [`SKILL.md`](./SKILL.md) — Complete 7-stage Agent Skill SOP (YAML frontmatter + 45 official emoji whitelist + practical Irodori-TTS & *kuchikomori* engineering guide).
+- [`SKILL.md`](./SKILL.md) — Complete 7-stage Agent Skill SOP for `Irodori-TTS-v4-Large` (YAML frontmatter + 45 official emoji whitelist + practical Irodori-TTS & *kuchikomori* engineering guide).
+- [`IRODORI_V5_SKILL.md`](./IRODORI_V5_SKILL.md) — Standalone English Agent Skill for `Irodori-TTS-v5-Small` isolated coexistence, Windows `TorchCodec` fix, v4-to-v5 dual-tag migration (`[...]` + 7 closed `<...>` tags), CFG guidance tuning, and 60s 48kHz batch synthesis.
 - [`SUBTITLE_VIDEO_SKILL.md`](./SUBTITLE_VIDEO_SKILL.md) — Companion English Agent Skill for adding uncropped cover artwork, pixel-width-wrapped pure-language SRT/LRC, Taiwanese-ASMR-style translucent dark-glass burned-in MP4 (Pillow + FFmpeg `rawvideo` pipe), and `< 10 MB` Discord preview clips.
 - [`README.md`](./README.md) — Project overview and quick start guide.

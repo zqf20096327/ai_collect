@@ -28,7 +28,7 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/github/license/KitionAI/kition?style=flat-square&amp;color=5645d4" alt="License: Apache-2.0" /></a>
   <a href="https://github.com/KitionAI/kition/releases/latest"><img src="https://img.shields.io/github/downloads/KitionAI/kition/total?label=downloads&amp;style=flat-square&amp;color=5645d4" alt="Downloads" /></a>
-  <img src="https://img.shields.io/badge/version-0.2.2026122418-5645d4?style=flat-square" alt="Version 0.2.2026122418" />
+  <img src="https://img.shields.io/badge/version-0.2.2026122611-5645d4?style=flat-square" alt="Version 0.2.2026122611" />
   <img src="https://img.shields.io/badge/status-beta-f5d75e?style=flat-square" alt="Project status: beta" />
   <img src="https://img.shields.io/badge/macOS-supported-5645d4?style=flat-square&amp;logo=apple&amp;logoColor=white" alt="macOS supported" />
   <img src="https://img.shields.io/badge/Windows-supported-5645d4?style=flat-square&amp;logo=windows11&amp;logoColor=white" alt="Windows supported" />
@@ -241,7 +241,7 @@ agent drives; a person rides along and can take over.
   API above it stays the same.
 
 <p align="center">
-  <img src="docs/readme/architecture.svg" alt="Kition in three layers. At the top, the agent (the driver) and a person (who can take over) both reach the kits through KHP, the Kit Harness Protocol: observe, act, execute, verify, recover. In the middle, KCA, the Kit Control API: objects, properties, commands and gauges, with one path per value. At the bottom, KDM, the Kit Data Model: objects, changes, file format, under the sixteen kits." width="100%" />
+  <img src="docs/readme/architecture.svg" alt="Kition in three layers. At the top, the agent (the driver) reaches the kits through KHP, the Kit Harness Protocol: observe, act, execute, verify, recover; a person (who can take over) works in the editor. Both act on the middle layer, KCA, the Kit Control API: objects, properties, commands and gauges, with one path per value. At the bottom, KDM, the Kit Data Model: objects, changes, file format, under the sixteen kits." width="100%" />
 </p>
 
 ## Get Kition
@@ -290,7 +290,7 @@ Kition is the open pro suite for AI: 16 kits, editors that people and AI agents 
 | Kit Harness Protocol (KHP) | The open protocol between a kit and its host | [GitHub](https://github.com/kitharness/kitharness) · [kitharness.org](https://kitharness.org) |
 | Kition Tessera | The design system for kits | [GitHub](https://github.com/KitionAI/kition-tessera) · [tessera.kition.ai](https://tessera.kition.ai) |
 | Kition Universe | A 3D map of the kits and what they make | [GitHub](https://github.com/KitionAI/kition-universe) · [universe.kition.ai](https://universe.kition.ai) |
-| Kition Fonts | The open fonts the editors use | [GitHub](https://github.com/KitionAI/kition-fonts) |
+| Kition Resources | The open fonts and the recordings of instruments the editors use | [GitHub](https://github.com/KitionAI/kition-resources) |
 
 | Product line | Kits |
 | --- | --- |

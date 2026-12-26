@@ -1,0 +1,321 @@
+<p align="center">
+  <img src="docs/media/readme/hero.webp" width="100%" alt="Hey Mint in the MacBook notch. “Your notch woke up.” Hey Mint answers requests such as “Hey Mint, what's on today?” and “find my launch files.”">
+</p>
+
+<div align="center">
+
+# Hey Mint
+
+### The open-source alternative to OpenAI Skydive that lives in your MacBook's notch
+
+Say “Hey Mint”. It talks back, sees your screen, and clicks and types for you.
+
+**Install it: paste this into Terminal** (Apple silicon, macOS 14.2 or later)
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shivatmax/hey-mint/main/packaging/install.sh | bash
+```
+
+[![Download for macOS](https://img.shields.io/badge/Download_for_macOS-FFD166?style=for-the-badge&logo=apple&logoColor=0B1114)](https://github.com/shivatmax/hey-mint/releases/latest)
+[![See the guide](https://img.shields.io/badge/See_the_guide-5FE0CF?style=for-the-badge&labelColor=5FE0CF)](https://hey-mint.pages.dev/)
+[![Star on GitHub](https://img.shields.io/badge/Star_on_GitHub-0B4B46?style=for-the-badge&logo=github&logoColor=white)](https://github.com/shivatmax/hey-mint)
+
+[![Latest release](https://img.shields.io/github/v/release/shivatmax/hey-mint?color=0B4B46&label=release)](https://github.com/shivatmax/hey-mint/releases/latest)
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0-0B4B46)](LICENSE)
+
+<a href="https://www.producthunt.com/products/hey-mint?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-heymint"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1381362&amp;theme=dark"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1381362&amp;theme=light" width="250" height="54" alt="Hey Mint, featured on Product Hunt"></picture></a>
+
+If Hey Mint is useful to you, a star helps other people find it.
+
+</div>
+
+https://github.com/user-attachments/assets/165b3c07-b49e-4b4e-9660-080de831b36c
+
+<p align="center"><sub>Turn the sound on. 1:51, also on <a href="https://youtu.be/dmxK-wFhuow">YouTube</a>.</sub></p>
+
+## It uses your Mac
+
+<p align="center">
+  <img src="docs/media/readme/hands.webp" width="100%" alt="“Say it. It does the clicks.” Hey Mint searches for a flight in the browser by itself: it fills in the cities and the date and opens the results.">
+</p>
+<p align="center">
+  <img src="docs/media/readme/point.webp" width="49%" alt="“Where's the deadline?” Hey Mint finds the line in a document, draws a box around it and says the date.">
+  <img src="docs/media/readme/translate.webp" width="49%" alt="“Reads it in your words.” Hey Mint translates what is on the screen, in place.">
+</p>
+
+## It lives in your notch
+
+<p align="center">
+  <img src="docs/media/readme/notch.webp" width="100%" alt="“Your notch does things now.” The MacBook notch opens into a small home with the calendar, a file shelf and Hey Mint's buttons.">
+</p>
+<p align="center">
+  <img src="docs/media/readme/music.webp" width="49%" alt="“Plays your music.” The song, its cover and the controls in the notch.">
+  <img src="docs/media/readme/search.webp" width="49%" alt="“Finds your files.” Search for files and apps from the notch.">
+</p>
+
+**And you arrange it.** Click the pencil in the open notch to put your own widgets there: music, next events, a focus timer, sliders,
+switches, your apps, buttons of your own. Make the notch bigger or smaller, and keep one board for work and one for home. A widget is
+[one small Python file](mint/widgets/README.md), so you can add yours.
+
+**Drag things to it.** A window: the notch opens with layouts, let go on one. A file: keep it on the shelf, AirDrop it, make it smaller,
+convert it or zip it, right there.
+
+## It works while you don't
+
+<p align="center">
+  <img src="docs/media/readme/coding.webp" width="100%" alt="“Keeps an eye on Claude Code.” The notch shows what each coding agent is doing and when one needs an answer.">
+</p>
+<p align="center">
+  <img src="docs/media/readme/crew.webp" width="100%" alt="“Big jobs get a crew.” Hey Mint's helpers, a row of small animals, dance and wave next to the orb.">
+</p>
+
+## And the small tools are in there too
+
+<p align="center">
+  <img src="docs/media/readme/dictate.webp" width="49%" alt="“Types what you meant.” Hold a key and talk: dictation puts clean text where the cursor is.">
+  <img src="docs/media/readme/meeting.webp" width="49%" alt="“Takes notes. No bot in the call.” Hey Mint records a meeting on the Mac and writes the notes.">
+</p>
+<p align="center">
+  <img src="docs/media/readme/clipboard.webp" width="49%" alt="“Remembers every copy.” Clipboard history you can search and paste from.">
+  <img src="docs/media/readme/video.webp" width="49%" alt="“Edits video by voice.” Hey Mint cuts a clip, makes it vertical and burns in captions.">
+</p>
+
+<p align="center"><a href="https://hey-mint.pages.dev/"><b>See everything it does</b></a></p>
+
+## Add-ons: take what you want, or make your own
+
+Small apps that stay out of Hey Mint until you click Install, in **Settings ▸ Mint apps ▸ Get more**. They are free, each one is
+reviewed first, and one that is off uses no memory. They update themselves, and the ones you **pin** stay in the sidebar.
+Dictation, Meetings, Clipboard and Files come with Hey Mint.
+
+**Rather type than talk?** Turn off **Voice** in Settings ▸ General: nothing listens any more, and the notch and the chat stay.
+**Only want these small apps?** Turn off **Notch and chat** there. The notch, the chat and the voice are then not loaded at all, which frees
+about 230 MB of memory. Dictation, Clipboard, Files and Meetings have a switch each in the same place.
+
+<p align="center">
+  <img src="docs/media/readme/apps.webp" width="100%" alt="“Small apps. Add what you like.” Hey Mint's Settings, on the Mint apps page: Mint Face ID is installed with one click, opened, and pinned to the sidebar.">
+</p>
+<p align="center">
+  <img src="docs/media/readme/face.webp" width="49%" alt="“Look. Blink. You're in.” A drawing of a locked Mac: Mint Face ID says “Looking for you”, “Blink to unlock” and “Hello, Alex”, and the desktop opens.">
+  <img src="docs/media/readme/settings.webp" width="49%" alt="“Settings made simple.” A short sidebar: Mint apps on top, four pages, the apps you pinned, and blocks for the rest at the bottom.">
+</p>
+
+| Add-on | What it does |
+|---|---|
+| **Mint Face ID** | Look at your locked Mac and blink, and it unlocks. The camera is off while you work |
+| **Mint Peek** | Your windows as pictures from the Dock, and <kbd>⌥Tab</kbd> through all of them |
+| **Mint Quit** | Close an app's last window and the app quits, instead of staying open in the Dock |
+| **Mint Windows** | Halves, corners, thirds and grids: with shortcuts, by dragging to an edge, or from the notch |
+| **Mint Switches** | Dark mode, keep awake, hidden files and more, one click away in the notch |
+| **Mint Widgets** | 22 soft widgets on your desktop: calendar, clocks, weather, notes, to do, focus timer and more, with themes |
+| **Mint Clean** | Free up storage and memory: caches, big files, copies, and apps with all they kept. You see everything first, and can put it back |
+| **Mint Compress** | Files into a small zip or 7z with <kbd>⌃⌥Z</kbd>, and archives back into files |
+| **Mint Video** | Make videos play anywhere, smaller, or fit a size to send, with <kbd>⌃⌥X</kbd>. HandBrake's engine does the work |
+| **Mint Touch** | Slide along the trackpad's edges for volume and brightness; tap its corners, or your screen's frame, to open what you chose |
+| **Mint Drops** | What you copied in the last two minutes, one click away, to paste one thing or several |
+
+**Anyone can make one.** An add-on is a folder in [`mint-apps`](mint-apps): one small file that describes it, and your Swift
+code. Hey Mint draws its Settings page for you, and `make try-app APP=your-folder` puts it in your own Hey Mint. Open a pull request, and once
+it is reviewed and merged, everyone can install it. **[Make your first one in five minutes](mint-apps/README.md)**, or
+[suggest one](https://github.com/shivatmax/hey-mint/issues/new/choose).
+
+## One app instead of two
+
+| | **Hey Mint** | **OpenAI Skydive** | **Boring Notch** |
+|---|:---:|:---:|:---:|
+| Sees your screen, clicks and types | ✅ | ✅ | – |
+| Music, calendar and files in the notch | ✅ | – | ✅ |
+| Dictation, meeting notes, clipboard | ✅ | – | – |
+| Open source | ✅ | – | ✅ |
+| AI models | Gemini, Claude, ChatGPT, Ollama | OpenAI | – |
+| Price | Free, with your own AI key | ChatGPT Pro or Business Premium | Free |
+
+<sub>Checked on 22 December 2026 on [OpenAI's page](https://openai.com/index/meet-skydive/) and in
+[Boring Notch's README](https://github.com/TheBoredTeam/boring.notch); “–” means not offered or not mentioned there.
+ChatGPT Pro has Skydive outside the EEA, UK and Switzerland only. Skydive also runs on Windows, and Boring Notch also shows volume and brightness. Hey Mint's voice is always Google's Gemini
+Live; the other models do the thinking, the long jobs and the screen work.</sub>
+
+## Install
+
+You need a Mac with Apple silicon, macOS 14.2 or later, and a free
+[Gemini key](https://aistudio.google.com/apikey) (Google's free limits apply).
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/shivatmax/hey-mint/main/packaging/install.sh | bash
+```
+
+This is the quickest way: it opens without the trip to System Settings that a download needs. Or
+[download the app](https://github.com/shivatmax/hey-mint/releases/latest), drag it onto Applications and approve it once.
+A welcome window does the rest in about two minutes, and asks for the permissions Hey Mint needs.
+
+**Then say:** “Hey Mint, what's on today?” Or press <kbd>⌘J</kbd> and type.
+
+<details>
+<summary><b>What the install line does</b></summary>
+
+<br>
+
+It downloads the latest release, checks its checksum, puts Hey Mint in Applications, removes the “downloaded from the
+internet” mark from that copy (what **Open Anyway** does) and opens it. [Read the script](packaging/install.sh) first if
+you like; it is also at `https://hey-mint.pages.dev/install.sh`.
+
+</details>
+
+<details>
+<summary><b>macOS says “Apple could not verify Hey Mint”</b></summary>
+
+<br>
+
+You see this once, if you downloaded the app yourself. Click **Done**, then:
+
+- open **System Settings ▸ Privacy & Security**, scroll down to *“Hey Mint” was blocked…* and click **Open Anyway**;
+- on macOS 14, right-click **Hey Mint** in Applications, choose **Open**, then **Open**.
+
+Apple lets an app skip this only if its developer pays a yearly fee, and Hey Mint is free.
+
+</details>
+
+<details>
+<summary><b>Let Claude Code, Codex or Cursor set it up</b></summary>
+
+<br>
+
+Paste this to it:
+
+```text
+Set up Hey Mint on this Mac. Read https://raw.githubusercontent.com/shivatmax/hey-mint/main/docs/agent-setup/SKILL.md
+and follow it. Tell me what you will install and wait for my yes. Leave the API key, the macOS permissions and
+Mint's switches to me, and tell me exactly which ones I need. When I have done them, connect the MCP server and
+check it with a small job.
+```
+
+Afterwards it can hand screen work to Hey Mint over MCP, once you turn on **Settings ▸ AI models & agents ▸ Let other AI
+apps use Mint**. It can't approve anything for you. [More](docs/usage.md#let-other-ai-apps-use-mint)
+
+</details>
+
+<details>
+<summary><b>Build from source</b></summary>
+
+<br>
+
+You need Python 3.11+, the Xcode command line tools (`xcode-select --install`) and [Homebrew](https://brew.sh).
+
+```sh
+brew install portaudio
+git clone https://github.com/shivatmax/hey-mint.git
+cd hey-mint
+./set-key.sh          # paste your Gemini key (stored in .env, readable only by you)
+./install.sh          # builds ~/Applications/Mint.app
+open ~/Applications/Mint.app
+```
+
+To update it, run `git pull` and `./install.sh` again. More keys and settings:
+[docs/usage.md](docs/usage.md#16-configuration-and-files).
+
+</details>
+
+### Updates
+
+The downloaded app updates itself while your Mac is idle, and your data and permissions stay. It installs an update
+only if the checksum is right and it is signed by the same certificate as the app you have. Switch it off or check by
+hand in **Settings ▸ Updates & Help**.
+
+## Your Mac stays yours
+
+- **No Hey Mint server, account or analytics in the app.** Requests go straight from your Mac to the services they need.
+- **Asleep means asleep.** The wake word runs on your Mac; no audio leaves it until Hey Mint is awake.
+- **You say yes first.** Risky steps ask, and doing whole jobs in your apps by itself is off until you turn it on.
+- **No passwords.** Hey Mint never fills in passwords or card numbers.
+- **Stop is instant.** Say “stop”, or press <kbd>esc</kbd> twice.
+
+What is sent where: [PRIVACY.md](PRIVACY.md).
+
+## Questions
+
+<details>
+<summary><b>Is there an open-source alternative to OpenAI Skydive?</b></summary>
+<br>
+Yes, Hey Mint is one: a GPL-3.0 Mac app that hears you, sees your screen, and clicks and types in your apps. It runs on
+your own AI key or plan. It is an independent project, not made by or connected with OpenAI.
+</details>
+
+<details>
+<summary><b>Is it free?</b></summary>
+<br>
+The app is. The AI runs on your own Gemini key, which has a free tier with Google's limits. Other keys, or a Claude or
+ChatGPT plan you already pay for, are optional.
+</details>
+
+<details>
+<summary><b>Can it replace my notch app?</b></summary>
+<br>
+For music, calendar, a file shelf with AirDrop, charging, search and quick switches, yes. It doesn't replace the macOS
+volume and brightness overlays.
+</details>
+
+<details>
+<summary><b>Can it replace Rectangle?</b></summary>
+<br>
+For most people, yes, with Mint Windows (Settings ▸ Mint apps ▸ Get more ▸ Install): halves, corners, thirds, the next display, the same shortcuts, dragging to an edge, and all windows
+of an app in a grid or side by side. Hey Mint takes over your choices. It has no Todo mode, list of ignored apps or
+<code>rectangle://</code> links.
+</details>
+
+<details>
+<summary><b>Can I add more small apps, or make one?</b></summary>
+<br>
+Yes. Settings ▸ Mint apps ▸ Get more has apps that are there only when you click Install: Mint Windows,
+Mint Switches, Mint Peek (your windows as pictures from the Dock, and ⌥Tab through all of them), Mint Widgets (22 soft
+widgets on your desktop, in the colours of your wallpaper), Mint Quit (close an app's last window and the app quits),
+Mint Clean (frees up storage and memory, and uninstalls apps with all their files),
+Mint Compress (files into a small zip or 7z, and back), Mint Video (videos that play anywhere, or get smaller), Mint Drops (what you just copied, one click away),
+Mint Touch (the trackpad's edges and taps on the screen's frame do what you choose)
+and Mint Face ID, which unlocks your Mac when it sees you. An app is a folder in <a href="mint-apps"><code>mint-apps</code></a>:
+follow <a href="mint-apps/README.md">its guide</a>, open a pull request, and it can show up for everyone.
+The four that come with Hey Mint (Dictation, Clipboard, Files and Meetings) can be switched off or removed too.
+</details>
+
+<details>
+<summary><b>Does it work without a notch, or on Windows, Linux or Intel Macs?</b></summary>
+<br>
+Without a notch, yes: Hey Mint floats as an orb, or draws a notch at the top of the screen. The app is for Apple silicon Macs
+only.
+</details>
+
+<details>
+<summary><b>Does it work offline, or with local models?</b></summary>
+<br>
+The voice is Gemini Live, so it needs the internet. Background agents and screen work can use a model on your Mac through
+Ollama. The wake word runs on your Mac, and with a downloaded speech model, so does dictation.
+</details>
+
+<details>
+<summary><b>Will it click something I didn't want?</b></summary>
+<br>
+It can make mistakes, like every screen agent. Risky steps ask first, deleted files go to the Trash, and
+<kbd>esc</kbd> twice stops it.
+</details>
+
+More help: [troubleshooting](https://hey-mint.pages.dev/docs/troubleshooting) ·
+[discussions](https://github.com/shivatmax/hey-mint/discussions) ·
+[report a problem](https://github.com/shivatmax/hey-mint/issues/new/choose)
+
+## Join in
+
+**A ⭐ helps other people find Hey Mint.** Want to change something? Start with [CONTRIBUTING.md](CONTRIBUTING.md) or a
+[good first issue](https://github.com/shivatmax/hey-mint/labels/good%20first%20issue), or [make an add-on](mint-apps/README.md). `make setup && make demo`
+plays the animations without a key. How it is built: [architecture](docs/architecture.md), [development](docs/development.md),
+[every command](docs/usage.md).
+
+## License
+
+[GPL-3.0-or-later](LICENSE), © 2026 shivatmax and the Hey Mint contributors. Code you copy from here must stay under the
+GPL, with its notices ([NOTICE](NOTICE)). The name, logo and orb character are [trademarks](TRADEMARKS.md), so forks need
+their own. For a closed-source product, ask about a [commercial licence](https://github.com/shivatmax).
+
+<sub>Built with [Gemini Live](https://ai.google.dev/), [openWakeWord](https://github.com/dscripka/openWakeWord),
+[3D-Speaker CAM++](https://github.com/modelscope/3D-Speaker) via
+[sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx), [PyObjC](https://pyobjc.readthedocs.io/),
+and Apple's Accessibility, Vision and Core Animation frameworks. Hey Mint is an independent
+project, not affiliated with Apple, Google or OpenAI. Skydive and ChatGPT are OpenAI's names; Boring Notch belongs to its authors.</sub>

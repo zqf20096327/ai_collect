@@ -6,6 +6,7 @@
   <a href="https://github.com/haggair/agentic-ai-book"><img src="https://img.shields.io/badge/code-companion%20notebooks-1F3B5B" alt="Companion notebooks"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--SA%204.0-E07B39" alt="License: CC BY-SA 4.0"></a>
   <img src="https://img.shields.io/badge/lectures-35-3A8D5C" alt="35 lectures">
+  <a href="https://github.com/haggair/agentic-ai-course/stargazers"><img src="https://img.shields.io/github/stars/haggair/agentic-ai-course?style=social" alt="GitHub stars"></a>
 </p>
 
 # Agentic AI: From First Principles to Production

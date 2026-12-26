@@ -1,142 +1,108 @@
+<p align="center">English · <a href="README.ru.md">Русский</a> · <a href="README.kk.md">Қазақша</a></p>
+
 <p align="center">
-  <img src="assets/icon/usta-alive.svg" width="200" alt="The mark of Usta: an eagle's head that is typed line by line, then its eye lights up">
+  <img src="assets/icon/usta-alive.svg" width="160" alt="The mark of Usta: an eagle's head that is typed line by line, then its eye lights up">
 </p>
 
 <h1 align="center">Usta</h1>
 
-<p align="center"><b>A native, GPU-accelerated agentic development environment built around your own Claude Code.</b></p>
+<p align="center"><b>You give the tasks. Agents do them. Usta calls you when it needs you.</b></p>
 
 <p align="center">
   <a href="https://github.com/XXX1694/usta/releases/latest"><img src="https://img.shields.io/github/v/release/XXX1694/usta?style=flat-square&color=2fd3c1&label=download" alt="Download the latest version"></a>
-  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-18181b?style=flat-square&logo=apple" alt="macOS on Apple Silicon">
-  <img src="https://img.shields.io/badge/Rust-1.100-18181b?style=flat-square&logo=rust" alt="Rust 1.100">
-  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-18181b?style=flat-square" alt="MIT or Apache-2.0"></a>
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon-18181b?style=flat-square&logo=apple" alt="macOS, Apple Silicon">
+  <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20or%20Apache--2.0-18181b?style=flat-square" alt="MIT, Apache-2.0"></a>
+  <a href="https://github.com/XXX1694/usta/tree/stats"><img src="https://raw.githubusercontent.com/XXX1694/usta/stats/today.svg" alt="How many people use Usta today"></a>
 </p>
 
-<p align="center">Early and changing fast.</p>
+<p align="center">A Mac app around your own Claude Code. <a href="https://github.com/XXX1694/usta/releases/latest/download/Usta.dmg">Download it</a>, open it and press <i>See a demo</i>: one minute, without an account.</p>
 
-![Home: every session in attention order](docs/screens/home.png)
+![A full queue in the evening, then the morning: what is done, what was checked and what fell](docs/screens/night.gif)
 
-*Usta* is Kazakh for a master craftsman. It does not replace your agent. The brain is your real, interactive Claude Code CLI running in an embedded terminal; Usta surrounds it with what you need to steer several agents at once: an overview across projects, a chat that says in plain words what was done, git review, live devices you can use, and deterministic checks. It watches the agent through Claude Code hooks, the status line, the transcript and git, and never types into an agent session on its own.
+**The night and the morning.** Put tasks in a queue and go. In the morning Home says what is done, what was checked and what failed.
 
-**New here?** [Download](#download) it, open it, and press *See a demo*: sample projects in a window of their own, without an account.
+![The diff of four files is read and committed](docs/screens/commit.gif)
+
+**Read, then committed.** The diff stands beside the chat, you press Commit, and the next step is Push.
+
+![The pointer runs along the line under the head of a chat and leads to an earlier request and its edits](docs/screens/line.gif)
+
+**The line of work.** Every request is a dot. Point to read it, click to go there and see its edits.
+
+![Commit, push, a pull request, its checks and the merge in one panel](docs/screens/pr.gif)
+
+**Up to the merge.** Commit, push, open the pull request, wait for its checks and merge, in one place.
 
 ## What you get
 
-- **A first start that ends in an answer.** Usta finds Claude Code and your account. What is missing it installs or opens with one click, in a terminal you can watch. Choose a folder, and the chat is open with three first tasks.
-- **Home.** One sentence says how many sessions need you. Under it stands the first question, large, and you answer it there with a key or a click. Below are the others who wait, then who works, then what is ready, across all your projects. Each says in plain words what it does, and the sidebar keeps those that need you apart from those that work.
-- **Session.** A page to read: what you said, what the agent answered, and between them quiet lines of what it did. Several agents are one line that names those at work and opens in place, each called by what it is: *Builder 2*, *Tester*. Permission, question and plan cards show the whole request and are answered right there.
-- **Team.** When an agent starts others, a tree shows who started whom, who works, who waits and why one stopped, and the same agents as bars show when. Replay plays the whole work again.
-- **Commits.** The tree of branches and merges in the sidebar, live. The branch you are on is always in sight, the commits of an agent at work are turquoise, and it says in words what is on GitHub.
-- **Changes.** Git status and per-file diffs, unified or side by side. Commit in one click under the name of the task, and the button itself says when it is done; stage, revert with a backup, open a pull request, comment on a line. A worktree pool keeps parallel agents apart.
-- **Preview.** The iOS Simulator, the Android emulator and web pages as live screens inside Usta. Touch, scroll and type in them. The agent's cursor shows what it does there; touch the screen or press Take over, and the agent waits.
-- **Device board.** What the agent checked once becomes a scenario, a readable file in your project. It runs without a model on several devices at once, in light and dark, with large text or in another language, and the report shows where they part.
-- **Checks.** Project checks run after every agent turn, and only commands you approved.
-- **Terminal.** Real terminals per session, for your own commands. Claude Code runs behind the chat; its own screen comes when it asks something there, or by `Agent terminal` in the palette.
-- **Tools for the agent.** A built-in MCP server for devices, web pages, checks and scenarios. The agent reads screens as text; screenshots are rationed.
-- **Trouble in plain words.** No network, a used up plan, a lost sign-in, a damaged file: Usta says what happened and offers the next step on a button. A merge that would touch your unsaved changes is refused before git starts.
-- **New session.** It begins with the task: write what Claude should do and press Enter.
-- **Quiet.** A black, flat window with few words, its text from 90 to 130 %. Turquoise is the agent, amber is what waits for you. A window where nothing happens draws no frames, and Reduce motion stills the rest.
+- **Home.** Who needs you, who works and what is ready, across all your projects, in plain words. A thin bar at the bottom of the window keeps the rest in sight: the branch, the checks, who needs you, how much of your plan is used. An answer that ends with a question says "Asks you", not "Ready".
+- **A chat you can read.** What the agent did is one quiet line, what it asks is a card you answer on the spot. The agent is your real Claude Code, and Usta sends it only what you wrote or put in the queue yourself, `continue` when a task of the queue goes on after a pause, and the log of a failed check when you asked it to mend a pull request.
+- **The line of work.** Under the head of a chat every request is a dot, and its shape says what came of it: edited, checks passed, checks failed, committed. Point at a dot to read the request, click to go there, lead along the line to walk through the whole talk.
+- **Changes.** The diff of a session, a comment on any line, commit, push, and the pull request up to its merge: its checks, the log of a failed one and the comments stand in the same place. Press a line, and you see the message it came from. A failed check is mended by Claude when you ask. Agents that work side by side get a worktree each and, if you like, a database of its own. Text that is not saved goes into the commit, a conflict says which lines a choice drops, and what was merged comes into the folder of the project with one press.
+- **Code.** The files of a project open beside the chat: tabs, search and replace, hints from the language servers you already have, Vim keys if you like. You see what the agent writes as it writes it, and a merge conflict is settled right there.
+- **Preview.** iPhone simulators, Android emulators and web pages, live inside the window. Touch the screen, and the agent waits. Point at an element, and it goes into your message.
+- **Services.** The Docker services of a project and the logs of your servers stand beside the app. One press puts an error into the message for Claude.
+- **Knowledge.** Everything Claude reads before your first word: rules, memory, skills. You see which rules quarrel and mend them right there. A message of yours becomes a rule with one press.
+- **Checks.** Your own commands run after every turn, only those you approved.
+- **Looking over.** ⌘⇧A leads through everything that waits for you, one after another. A screen shows how it looked before and after, and a check that fell names the message after which it broke.
+- **Several ways.** Give one task to two, three or four agents at once, compare what came out and keep one.
+- **The phone.** Send a session to your phone and answer from there.
+- **The night.** Put tasks in a queue, close the window and go. Agents work without it, two at a time, and leave a fifth of your plan to you. In the morning Home says what is done, what was checked and what failed. A task can come back on a schedule. The Mac stays awake for them while its lid is open; with the lid closed, or on a battery under 20 %, the queue waits.
+- **Back to here.** Every message of yours leads back to the files as they were before it. What you changed yourself stays.
+- **Trouble in plain words.** No network, a used up plan, a lost sign-in: what happened, and the next step on a button.
 
-Usta is open source and needs no paid service of its own. What a model is not needed for runs without one.
-
-![A team at work: who called whom, who works, who waits, who is done](docs/screens/team.png)
-
-![A session at work, with a live phone in Preview](docs/screens/session.png)
-
-<p align="center"><img src="docs/screens/commits.png" width="264" alt="The tree of commits: my branch on top, turquoise where an agent works"></p>
+*Usta* is Kazakh for a master craftsman. It is open source, early and changing fast. All keys are in [docs/KEYS.md](docs/KEYS.md), and you can change them.
 
 ## Download
 
-[**Usta.dmg**](https://github.com/XXX1694/usta/releases/latest/download/Usta.dmg), for macOS 13 or newer on Apple Silicon. Rust is not needed.
+[**Usta.dmg**](https://github.com/XXX1694/usta/releases/latest/download/Usta.dmg), for macOS 13 or newer on Apple Silicon.
 
 1. Open the file and drag Usta into Applications.
-2. Open Usta. It is signed with a Developer ID and checked by Apple.
+2. Open Usta. If Claude Code is missing or signed out, Usta sets it up with you.
 
-**To remove Usta**, open Settings → Projects in it and press Remove: its lines leave the Claude settings of all your projects. Then drag the app to the Trash. What stays until you delete it yourself: the history and its copies in `~/Library/Application Support/Usta`, the log in `~/Library/Logs/Usta`, the worktrees of agents in `~/.ade/worktrees`, which may hold work nobody merged, and in each project the folder `.git/usta`, where Usta keeps what it can bring back. Lines that were not removed do nothing without Usta.
+All versions are in [Releases](https://github.com/XXX1694/usta/releases), what changed is in the [changelog](CHANGELOG.md).
 
-The file is built from the code of `beta` by `scripts/bundle-macos.sh`, signed and sent to Apple when a version is released; all of them are in [Releases](https://github.com/XXX1694/usta/releases), with what changed in [`CHANGELOG.md`](CHANGELOG.md).
+**To remove it**, open Settings → Projects and press Remove, then drag the app to the Trash. Your history stays in `~/Library/Application Support/Usta`, the log in `~/Library/Logs/Usta` and the worktrees of agents in `~/.ade/worktrees` until you delete them. A worktree may hold work nobody merged. Before that press ⌘Q and choose Stop all and quit: agents work without the window, also after the app is in the Trash. If it is gone already, quit `usta-host` in Activity Monitor.
 
 ## Requirements
 
-- macOS on Apple Silicon.
-- Claude Code (`claude`) for real sessions. `--demo` runs without it.
-- Optional, each for its own part; Usta says what is missing:
-  - Google Chrome for web pages.
-  - Xcode for the iOS Simulator, and [AXe](https://github.com/cameroncooke/AXe) (`brew install cameroncooke/axe/axe`) for the agent's hands on it.
-  - The Android SDK with an emulator for Android.
-  - `codex` for Codex sessions.
+- A Mac with Apple Silicon and macOS 13 or newer.
+- [Claude Code](https://claude.com/claude-code) with your own account. The demo runs without it.
+- For parts you may not need: Google Chrome for web pages, Xcode for iPhone simulators, the Android SDK for emulators, `gh` or `glab` for pull requests, Docker for services, a language server for hints in the code. Usta says what is missing.
 
-## Build and run
+## What leaves your Mac
+
+Usta has no server and no account. It counts one thing, how many people use it, and you can switch that off.
+
+- At every start and every four hours it asks GitHub whether a newer version is out, and loads it from there. You can switch both off in Settings.
+- It opens an empty connection to `api.anthropic.com` to see whether Claude can be reached, and sends nothing over it.
+- On a day you use it, Usta downloads [a tiny file](https://github.com/XXX1694/usta/releases/tag/usage) from GitHub: `day.txt` once a day, `week.txt` once a week, `month.txt` once a month, `first.txt` once ever. GitHub counts the downloads, and [the numbers](https://github.com/XXX1694/usta/tree/stats) are open to everybody. The request has no name, no ID and no version in it. GitHub sees your network address, as with any download, and Usta never gets it. Usta says so before it counts you for the first time, and a build of your own is never counted. Settings → Usta → Count me in the open counter switches it off, and then not one request is made.
+- About the pull requests of your sessions it asks GitHub or GitLab through your own `gh` or `glab`, and writes there only when you press a button.
+- Claude Code talks to Anthropic as it always does, and shows a session on your phone the same way if you sent it there. Another agent talks to its own company.
+- A report about a problem is a text you see, copy and post yourself.
+
+Your sessions are kept in a file on this Mac. Adding a project writes lines into its `.claude/settings.local.json`, so that Claude Code tells Usta on this same Mac what it does.
+
+## Known limits
+
+- Codex runs in a terminal tab, it has no chat here. Gemini CLI has one.
+- Nobody has tried Usta with a phone in the hand or with a real sign-in to Gemini yet. If something is wrong there, [tell us](https://github.com/XXX1694/usta/issues).
+- Live phones were proven with one iPhone simulator (iOS 26.4) and one Android emulator (API 35). Real phones do not work in Preview.
+- The live picture of a simulator uses private parts of Xcode, and a new Xcode can break it. Usta then says so and shows a slower picture.
+
+## Build
 
 Needs Rust 1.100 or newer and Xcode.
 
 ```sh
-cargo run -p ade-ui                           # your sessions
-cargo run -p ade-ui -- --demo                 # a scripted demo feed: no agent, nothing stored
-cargo run -p ade-ui -- --data /tmp/try.db ~/code/app   # another store, with a project folder added
-./scripts/bundle-macos.sh                     # Usta.app and a disk image in target/bundle
+cargo run -p ade-ui
+cargo run -p ade-ui -- --demo
+cargo run -p ade-ui -- --data /tmp/try.db ~/code/app
+./scripts/bundle-macos.sh
 ```
 
-Sessions are kept in `~/Library/Application Support/Usta/usta.db`; before an update changes it, Usta puts a copy in `copies/` beside it and keeps the three last ones. What went wrong inside Usta is in `~/Library/Logs/Usta`. Adding a project writes Claude Code hooks into that project's `.claude/settings.local.json`; they report to a local endpoint on `127.0.0.1` that checks a token.
+The parts of the program are in [docs/CRATES.md](docs/CRATES.md), the rules of a change in [CLAUDE.md](CLAUDE.md), the idea of the product in [docs/VISION.md](docs/VISION.md).
 
-| Keys | Does |
-| - | - |
-| `⌘K`, `⌘⇧P`, `⌘P`, `⌘⇧F` | Command palette: sessions, projects, commands |
-| `⌘N` | New session |
-| `⌘1` … `⌘9` | The first to ninth session in the sidebar |
-| `⌃Tab`, `⌘⇧]` / `⌃⇧Tab`, `⌘⇧[` | Next / previous session |
-| `⌘U`, `⌘V` | Add files to the message, paste a picture |
-| `⌘+`, `⌘−`, `⌘0` | Larger, smaller, usual text |
-| `⌘B` / `⌘J` | Sidebar / side panel |
-| `⌘R` / `⌘.` | Run / stop the project |
-| ``⌃` `` / ``⌃⇧` `` | Terminal / new terminal tab |
-| `⌘⇧D` | Device board |
-| `⌘⇧A` | The next session that needs you |
-| `⌘⇧G` | Commit |
-| `⌘⇧T` | The team |
-| `⌘⇧.` | Stop the agent |
-| `⌘,` | Settings, with every shortcut |
+<h2 id="license">License</h2>
 
-## Workspace
-
-| Crate | Responsibility |
-| - | - |
-| `ade-core` | Domain models, trace events, sessions, SQLite persistence, the event bus |
-| `ade-ui` | The GPUI Kit desktop app; the only crate that depends on `gpui-kit` |
-| `ade-terminal` | Embedded PTY, terminal grid model, agent dock sessions |
-| `ade-bridge` | Claude Code bridge: hook endpoint and installer, status line, transcript tailing, activity mapping |
-| `ade-git` | Status, diffs, stage, commit, revert, worktree pool |
-| `ade-project` | Stack detection, project profiles, agent kit, checks through the Stop hook |
-| `ade-mcp` | Built-in MCP server and screenshot gatekeeper |
-| `ade-devices` | iOS Simulator, Android emulator, web page: live picture, touch, reading the screen |
-| `ade-board` | Scenarios, the runner of the device board, reports |
-| `ade-words` | Every word a person reads, in all languages side by side, and numbers, dates and sizes in words |
-| `ade-bench` | Tasks that compare bare Claude Code with Usta; not part of the app |
-| `ade-draw` | Drawings in the chat without GPUI: the model, Mermaid, SVG cleaning, the layout, charts |
-
-## Development
-
-```sh
-cargo fmt --all
-cargo check --workspace --all-targets
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo run -p ade-ui -- --smoke    # opens the window, draws one frame, prints SMOKE_OK
-```
-
-The rules every change follows are in [`CLAUDE.md`](CLAUDE.md). The product and its look are described in [`docs/VISION.md`](docs/VISION.md), the phases in [`docs/ROADMAP.md`](docs/ROADMAP.md), and the live state, decisions and measurements in [`docs/PROGRESS.md`](docs/PROGRESS.md). [`docs/SCENARIOS.md`](docs/SCENARIOS.md) lists what can go wrong and what a person sees then, [`docs/HARNESS.md`](docs/HARNESS.md) what Usta costs and gains beside bare Claude Code. Changes per version are in [`CHANGELOG.md`](CHANGELOG.md).
-
-## Known limits
-
-- Codex runs in the terminal tab; its chat is not built.
-- Live devices were proven with one iPhone simulator (iOS 26.4, Xcode 26.4.1) and one Android emulator (API 35). iPads, other versions and several simulators or emulators at once have not been tried. Physical phones are not supported.
-- The live picture of a simulator uses private parts of Xcode, which a new version can change. Usta then says so and falls back to a slower picture.
-- macOS notifications appear only when Usta runs from the app bundle.
-- A database from before live devices may hold text that an agent typed on a device, passwords too. Delete those sessions if that matters to you.
-
-## License
-
-Usta is licensed under either of the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT license](LICENSE-MIT), at your option. Unless you state otherwise, any contribution you intentionally submit for inclusion in Usta, as defined in the Apache-2.0 license, is dual licensed as above, without any additional terms or conditions.
-
-The bundled JetBrains Mono font (`crates/ade-ui/assets/fonts`) and Manrope, used only in the link preview (`assets/social/fonts`), are under the SIL Open Font License 1.1. The stack logos come from devicon (MIT License) and simple-icons (CC0 1.0) and remain trademarks of their owners (`crates/ade-ui/assets/brands/NOTICE.md`).
+[Apache 2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT), as you like. What you contribute is licensed the same way. The fonts JetBrains Mono and Manrope are under the SIL Open Font License 1.1. The crate [nucleo-matcher](https://crates.io/crates/nucleo-matcher) inside is under the Mozilla Public License 2.0 and unchanged, its source is there. The logos of other products belong to their owners ([notice](crates/ade-ui/assets/brands/NOTICE.md)).

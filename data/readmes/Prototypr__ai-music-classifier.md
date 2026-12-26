@@ -11,7 +11,7 @@ We build this in the open - every miss, fix and benchmark is written up in the
 
 ## How it works
 
-Three detectors, combined with a corroboration-aware noisy-OR:
+Four detectors, combined with a corroboration-aware noisy-OR:
 
 - **SONICS** ([ICLR 2025](https://github.com/awsaf49/sonics), MIT) - two
   SpecTTTra spectrogram-transformer variants, swept over every 5s window of
@@ -22,13 +22,17 @@ Three detectors, combined with a corroboration-aware noisy-OR:
   MIT, ~15 KB ONNX) - hears the periodic 1–8 kHz reconstruction artefacts
   neural vocoders leave behind. Physics, not style: it reads 0.00 on every
   human track in our benchmark, and ~1.0 on normally-encoded AI.
+- **Genuinote** ([BoazCohenJ/Genuinote](https://github.com/BoazCohenJ/Genuinote),
+  MIT code, Apache-2.0 weights, 12 MB ONNX) - a small CNN that hears the
+  patterns AI decoders leave, up to 16 kHz. Trained on Suno v3-v5.5 and Udio.
 - **Metadata scan** - generator strings (suno, udio, …) left in file tags.
 
 **Corroboration rules** (each one exists because of a documented real-world
 miss or false positive):
-- SONICS enters the OR at full strength only when the fakeprint (≥0.5) or a
-  metadata hit corroborates it; uncorroborated, its **strongest variant**
-  must be extremely confident (~0.82+) to matter.
+- SONICS enters the OR at full strength only when the fakeprint (≥0.10),
+  Genuinote (≥0.75, its own "likely AI" line) or a metadata hit backs it up.
+  On its own it is capped at 0.20, so it can never call a song AI by itself.
+- Genuinote and the fakeprint can each flag a song alone.
 - A fakeprint reading past its own 0.5 decision boundary is floored at 0.75 -
   humans read 0.00, so a mid reading is already damning.
 - The result is recalibrated so the standard 0.5/0.8 verdict thresholds sit
@@ -40,6 +44,16 @@ Suno v2, v3.x, v4, v4.5, v5.5, or Udio - trained exclusively on AI-generated
 audio from the generators' own public CDNs and published research datasets.
 Low confidence returns "uncertain" (or "Suno (version uncertain)" when the
 family is clear but the version isn't) rather than forcing a wrong label.
+
+The rules live in `combine.py`. Run `python -m pytest test_combine.py` after
+changing one.
+
+**Benchmark (December 2026, 30-second store previews by known human artists):**
+
+| Real songs called AI | Before Genuinote | After |
+|---|---|---|
+| 288 songs used to pick the settings | 21 | 2 |
+| 144 songs held back for testing | 7 (4.9%) | 3 (2.1%) |
 
 ## API
 
@@ -87,20 +101,27 @@ Classes are derived from labels - add a new source in
 |---|---|---|
 | `SONICS_MODELS` | gamma-5s,beta-5s | comma-separated HF model ids |
 | `SONICS_TOP_K` | 3 | windows averaged per model |
-| `LOFCZ_CORROB` | 0.5 | fakeprint level that unlocks SONICS |
+| `USE_GENUINOTE` | 1 | set to 0 to turn Genuinote off |
+| `GENUINOTE_BACKS` | 0.75 | Genuinote level that unlocks SONICS |
+| `LOFCZ_BACKS` | 0.10 | fakeprint level that unlocks SONICS |
+| `LOFCZ_CALL` | 0.5 | fakeprint level that counts as AI by itself |
 | `LOFCZ_FLOOR` | 0.75 | floor once fakeprint crosses its boundary |
-| `SONICS_SOLO_MIN/MAX` | 0.55 / 0.95 | uncorroborated SONICS remap range |
+| `SONICS_SOLO_CAP` | 0.20 | most SONICS can add with nothing behind it |
 | `CALIB_PIVOT/SLOPE` | 0.65 / 9.0 | operating-point calibration |
 
 ## Ethics
 
-- Human music is never stored and never trained on: previews are streamed,
-  scored, deleted. Training data is AI-generated audio only.
+- The songs you check are never stored or trained on: previews are streamed,
+  scored, deleted. The version head is trained on AI-generated audio only.
+  SONICS and Genuinote, made by others, also learned from human music
+  (Creative Commons tracks in Genuinote's case).
 - Everything runs on your own hardware - no audio is sent to any third party.
 - A verdict is an indicator, not an accusation. Keep humans in the loop.
 
 ## Credits
 
 [SONICS](https://github.com/awsaf49/sonics) (MIT) ·
-[lofcz/ai-music-detector](https://github.com/lofcz/ai-music-detector) (MIT).
+[lofcz/ai-music-detector](https://github.com/lofcz/ai-music-detector) (MIT) ·
+[Genuinote](https://github.com/BoazCohenJ/Genuinote) (MIT code, Apache-2.0
+weights).
 Thank you for publishing your work openly - this project exists because you did.

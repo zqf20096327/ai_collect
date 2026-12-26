@@ -24,7 +24,9 @@ python3 scripts/qwen4_wizard.py --folder ~/qwen4-setup
 
 Open the address printed in the terminal. The helper checks your PC and guides you through downloading and starting Qwen4.
 
-**Already use Ollama?** [Use the 3-line recipe](QWEN4_STRIX_HALO.md#recommended-strix-halo-recipes). It reached **92.2 tok/s** on our code test, versus 70.8 tok/s with the default settings.
+**Already use Ollama?** [Try the 3-line recipe](QWEN4_STRIX_HALO.md#recommended-strix-halo-recipes). The **92.2 tok/s** below came from two short code replies on December 6. [Our container retest](QWEN4_FIVE_SETUPS.md#why-ollama-gave-us-791-and-922) did not reproduce that average.
+
+**Working with long documents?** [We tried five Qwen4 setups on one 128 GB PC](QWEN4_FIVE_SETUPS.md). On a fresh 32K document, Crucible and Gufo started answering in 9 to 10 seconds. Two llama.cpp builds and Ollama took 30 to 33. The setups used different model files, and the order changed on a follow-up.
 
 **Want to keep the GPU free?** [Qwen4 also runs on the NPU](QWEN4_STRIX_HALO.md#qwen4-on-the-npu-december-10): 73.7 tok/s in a four-turn chat with MTP and 160.0 tok/s on a Python code edit on our Beelink, with the Radeon idle. We used IOMMU, updated the NPU firmware, built the runtime at commit `c7a6d9b` and kept the maker's 16-thread settings for speed (December 10).
 
@@ -49,7 +51,7 @@ Open the address printed in the terminal. The helper checks your PC and guides y
 >
 > We ran 55 tests on one 128 GB Beelink. Three results worth your time:
 >
-> - **Ollama's default holds Qwen4 back.** Out of the box, its draft-ahead speed-up made normal writing *slower* than switching it off (50.0 vs 63.6 t/s). A 3-line settings file fixes it: **92.2 t/s** on code (vs 70.8 default), **80.9** on short answers (vs 56.1), **64.8** on prose.
+> - **Ollama 0.40.21 on December 6.** A three-line settings file reached **92.2 t/s** on code (vs 70.8 default), **80.9** on short answers (vs 56.1) and **64.8** on prose (vs 50.0). [How the newer version behaved](QWEN4_FIVE_SETUPS.md#why-ollama-gave-us-791-and-922).
 > - On one 128K document the first lookup found the code after 151.9 seconds. The follow-up missed the second code. Skip the memory-saving `q8_0` cache option: in 1 of 3 runs at 64K it replied with nothing but `////`.
 > - **It can fix code on its own.** With the larger `Q8_0` file and thinking on, Qwen4 read the files, made the edits and ran the tests: **4/4** passing in **22.6 s**. It also solved our Python repair **3/3** (**45.45 s** median).
 >
@@ -371,7 +373,7 @@ Project website: <https://strixhaloguide.com/>. This GitHub repository remains t
 |------|---------|
 | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) | Exact machine, BIOS/software state, commands, raw data paths, and chart generation. |
 | [`SERVER_SHOOTOUT.md`](SERVER_SHOOTOUT.md) | Practical local-AI-server comparison: Ollama, `llama-server`, Lemonade ROCm, and vLLM candidates. |
-| [`ENGINES.md`](ENGINES.md) | Inference engines for Strix Halo (Gufo, Halogen, forks, Lemonade, LM Studio, Ollama, `llama.cpp`): licence, claim class of each headline, what this guide verified (only its own `llama.cpp` and Ollama routes), questions to ask before running a community engine, and Ollama compared with other servers. |
+| [`ENGINES.md`](ENGINES.md) | Inference engines for Strix Halo (Gufo, Halogen, forks, Lemonade, LM Studio, Ollama, `llama.cpp`): licence, claim class of each headline, our [five Qwen4 setups](QWEN4_FIVE_SETUPS.md), questions to ask before running a community engine, and Ollama compared with other servers. |
 | [`WINDOWS_START.md`](WINDOWS_START.md) | Starting on Windows: Variable Graphics Memory and the open large-model loading reports, AMD's official Windows routes, LM Studio versions and open issues, display-off throttling. Community and vendor sources, not measured by this guide. |
 | [`LAPTOPS_AND_HOMELAB.md`](LAPTOPS_AND_HOMELAB.md) | Laptops and tablets, Proxmox/LXC and VMs, clusters (RPC, Ray), one 192GB box against two 128GB boxes, extra GPUs and the NAS form. Community sources, not measured by this guide. |
 | [`BACKEND_CROSSOVER.md`](BACKEND_CROSSOVER.md) | HIP versus Vulkan workload split: prompt processing versus token generation. |
@@ -796,9 +798,4 @@ a global HSA architecture override.
 
 **ROCm HIP spot check (2026-05-03, b8460 HIP build):**
 
-| Model | Quant | ROCm pp512 | ROCm tg128 | Vulkan Reference |
-|-------|-------|------------|------------|------------------|
-| Qwen3.6 35B-A3B | UD-Q4_K_M | 1186 | 52.7 | Vulkan b9010: 1109 pp, 63.1 tg |
-| Qwen3-Coder 30B-A3B | UD-Q4_K_XL | 1285 | 73.7 | Vulkan b9010: 1346 pp, 97.2 tg |
-
-> This HIP run required `LD_LIBRARY_PATH=/usr/local/lib/ollama/rocm` plus the HSA override and emitted a missi
+| Model | Quant | ROCm pp512 | ROCm tg12

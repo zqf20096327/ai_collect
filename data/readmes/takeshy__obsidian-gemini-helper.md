@@ -12,7 +12,7 @@
 - **Usage Tracking** - Shows approximate API tokens and cost for each chat and workflow run
 - **Agent Skills** - Reusable skills extend the chat; Obsidian Markdown, Canvas, and Bases are built in, while Dashboard Hub contributes its matching Dashboard skill dynamically
 - **External Skills** - Install versioned skills from the official `takeshy/llm-hub-skills` repository
-- **Workflow Builder** - Automate multi-step tasks with visual node editor and 24 node types
+- **Workflow Builder** - Automate multi-step tasks with visual node editor and 26 node types
 - **MCP Support** - Use MCP tools in workflows and render MCP UI resources inside Obsidian
 - **RAG** - Retrieval-Augmented Generation for intelligent search across your vault
 - **OKF Knowledge Sources** - Add Open Knowledge Format bundles with on-demand document loading
@@ -443,7 +443,8 @@ Use a Gemini text model that supports tool calls. With the sample selected, ask 
 - **Standalone note** — Under **Knowledge → + → Create an ontology**, choose **Draft with AI**. This enables the `ontology` skill. Describe your rules, send the message, then choose **Review and save** on the validation card and **Save and use in chat**.
 - **OKF bundle** — Select the bundle under **Knowledge → + → OKF**, enable `okf-ontology`, and ask it to build rules from the bundle’s documents and cite the sources. Save the validated document as `ontology.md` beside the bundle’s `index.md`.
 - **Update rules** — Select the ontology under **Knowledge** and ask for a revision. Click **Review and save** on the validation card, select the file under **Save to**, then click **Review changes**. Check the rules and tests before clicking **Overwrite file**.
-- **Right-click shortcuts** — Right-click a note in the File explorer on the left to use, validate, test or generate an ontology. **Generate an ontology from this note** fills the chat input for you to review and send. In the Markdown editor, these four actions appear only in notes with `type: Ontology` or a valid ontology definition in a code block.
+- **Overview** — Choose **Show ontology overview** to see how concepts connect. **Export to Canvas** saves a new `.canvas` beside the source file. Choosing a result for color coding also includes its individuals and values in the export.
+- **Right-click shortcuts** — Right-click a note in the File explorer to use, validate, test, view or generate an ontology. **Generate an ontology from this note** fills the chat input for you to review and send. In the Markdown editor, these actions appear only in notes with `type: Ontology` or a valid ontology definition in a code block.
 
 Both skills ask the model to include boundary tests and expected results. Tests are optional, so check that the draft includes both blocks before saving. Here’s a prompt for a new standalone note.
 
@@ -613,12 +614,12 @@ Edit workflows directly in the visual node editor with drag-and-drop interface.
 
 ## Available Node Types
 
-24 node types are available for building workflows:
+26 node types are available for building workflows:
 
 | Category | Nodes |
 |----------|-------|
 | Variables | `variable`, `set` |
-| Control | `if`, `while` |
+| Control | `if`, `decision`, `ontology`, `while` |
 | LLM | `command` |
 | Data | `http`, `json`, `script` |
 | Notes | `note`, `note-read`, `note-search`, `note-list`, `folder-list`, `open` |
@@ -628,6 +629,8 @@ Edit workflows directly in the visual node editor with drag-and-drop interface.
 | RAG | `rag-sync` |
 | External | `mcp`, `obsidian-command` |
 | Utility | `sleep` |
+
+The `ontology` node evaluates a vault ontology locally with onto-ts. It can branch on entailed, refuted or unknown and choose a single matching action from a list.
 
 > **For detailed node specifications and examples, ask Gemini Helper chat. The built-in OKF knowledge source contains the current workflow reference.**
 
@@ -809,7 +812,7 @@ Set up the encryption keys used to protect chat history, workflow execution logs
 
 2. After setup, optionally toggle automatic encryption for each log type:
    - **Encrypt AI chat history** - Encrypt chat conversation files
-   - **Encrypt workflow execution logs** - Encrypt workflow history files
+   - **Encrypt workflow execution logs** - Encrypt workflow history files. Runs that read encrypted files are saved only while this is on. Otherwise a notice asks you to turn it on.
 
 ![Encryption Settings](docs/images/setting_encryption.png)
 

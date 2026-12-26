@@ -19,8 +19,8 @@ unchanged.
 
 ## Why a2ui_kit
 
-- **81 components today**, more in every release: layout, text, maths,
-  tables, charts, forms, lists, schedules, ratings, maps and media.
+- **All 121 components of the catalog**: layout, text, maths, code, tables,
+  charts, forms, pickers, overlays, lists, schedules, maps and media.
 - **The same JSON as the web.** Component names, props and JSON Schemas are
   CopilotKit's, and an agent's messages are checked as CopilotKit checks
   them, with the same error messages back to the agent.
@@ -35,34 +35,36 @@ unchanged.
 
 | Group | Components |
 |---|---|
-| Layout | Box, Column, Row, Grid, GridItem, Card, Flow, FlowItem, Carousel, CarouselItem, Section, Spacer, Divider |
-| Text | Title, Heading, Text, Caption, Label, Bold, Italic, Underline, Strikethrough, Badge, Blockquote, Code, Markdown, Math, Link, Quote |
+| Layout | Box, Column, Row, Grid, GridItem, Card, Flow, FlowItem, Carousel, CarouselItem, CarouselMediaItem, Section, Tabs, Accordion, Spacer, Divider |
+| Text | Title, Heading, Text, Caption, Label, Bold, Italic, Underline, Strikethrough, ShimmerText, Badge, Blockquote, Code, CodeBlock, Kbd, Markdown, Math, Link, Quote |
 | Data | Table, TableSection, TableRow, TableCell, List, ListItem, KeyValueList, Stat, StatGroup, Avatar, AvatarGroup, DataTable, Agenda, ComparisonTable, Progress, RadialProgress, Rating, TagList, Timeline |
-| Charts | LineChart, AreaChart, BarChart, PieChart, ScatterChart, Sparkline, Chart |
-| Forms | Form, TextField, Select, CheckBox, RadioGroup, Button |
+| Charts | LineChart, AreaChart, BarChart, PieChart, ScatterChart, Sparkline, Heatmap, RadarChart, CandlestickChart, Treemap, SankeyChart, Gauge, Chart |
+| Forms | Form, TextField, TextArea, Select, Combobox, CheckBox, Radio, RadioGroup, Switch, Slider, SegmentedControl, ButtonGroup, ChipSelect, ChoicePicker, DatePicker, DateTimeInput, Button, Pressable |
+| Overlays | Tooltip, Popover, PopoverTrigger, PopoverContent, Modal, FlashcardFlip |
 | Cards and prompts | LinkCard, Citation, EntityCard, FollowUp |
-| Media and notices | Image, Icon, Svg, Alert, Callout, PulseIndicator |
-| Maps | MapView, RouteMap, LocationCard, PlaceList |
+| Media | Image, ImageGrid, ImageGallery, Icon, Favicon, Svg, Video, VideoEmbed, AudioPlayer, HtmlView |
+| Notices | Alert, Callout, PulseIndicator, Skeleton, EmptyState |
+| Maps | Map, MapView, RouteMap, LocationCard, PlaceList |
 | Domain | WeatherCard, ProfileCard, ReceiptCard, EventCard, StockTicker, RecipeCard |
 
-All 16 functions run, `calc` and `series` included. The catalog's other 40
-components (practice cards, more charts, business cards and more) are in
-the catalog already, so payloads that use them validate, but they draw
-nothing yet: they arrive release by release.
+All 16 functions run, `calc` and `series` included.
 
-Maps use `flutter_map` with the playground's MapLibre styles: CARTO Voyager /
-Dark Matter for streets and dark, [OpenFreeMap](https://openfreemap.org/)
-Liberty when `basemap` is `liberty`. Pass `A2uiKitOptions(mapTiles: …)` to
-override, or `A2uiMapTiles.offlineTiles` in tests. A map fetches its style,
-fonts and tiles from those servers on the user's device: they are
-third-party services with their own terms, credited in the map's (i)
-control. Point `mapTiles` at your own server to keep maps off them.
+Maps use `flutter_map` with CopilotKit's MapLibre styles. MapView, RouteMap,
+LocationCard and PlaceList use CARTO Voyager / Dark Matter for streets and
+dark, [OpenFreeMap](https://openfreemap.org/) Liberty when `basemap` is `liberty`;
+Map uses OpenFreeMap Positron, and its Dark style in a dark theme. Pass
+`A2uiKitOptions(mapTiles: …)` to override, or `A2uiMapTiles.offlineTiles` in
+tests. A map fetches its style, fonts and tiles from those servers on the
+user's device: they are third-party services with their own terms, credited
+in the map's (i) control, and under Map in a line of text. Point `mapTiles`
+at your own server to keep maps off them.
 
-A LinkCard, and a Citation's source card when it opens, show the link's
-favicon from Google's favicon service, as CopilotKit's do: the device sends
-the link's host name to Google. An agent leaves it out per LinkCard with
-`favicon: false`; a Citation has no such prop. An app that wants no such
-request overrides `LinkCard` and `Citation` ([Overrides](#overrides)).
+A Favicon, a LinkCard, and a Citation's source card when it opens, show the
+link's favicon from Google's favicon service, as CopilotKit's do: the device
+sends the link's host name to Google. An agent leaves it out per LinkCard
+with `favicon: false`; a Citation has no such prop. An app that wants no such
+request overrides `Favicon`, `LinkCard` and `Citation`
+([Overrides](#overrides)).
 
 `Blueprint` is outside that catalog. The playground's agent emits it while a
 component's props are still streaming (`of`, `h`, `state`, `hideName`).
@@ -85,7 +87,7 @@ to `expandWeatherReport`. `ProductCard` still expands only on the server.
 dependencies:
   a2ui_core: ^0.8.0
   a2ui_flutter: ^0.4.0
-  a2ui_kit: ^0.2.2
+  a2ui_kit: ^0.3.0
 ```
 
 ```dart
@@ -180,13 +182,16 @@ and each is reported to the surface's `onError`.
 
 ## Inputs and forms
 
-TextField, Select, CheckBox and RadioGroup write what the user enters to the
-data path their `value` is bound to (`{"@path": "/form/email"}`); a
+Every input writes what the user enters to the data path its `value` is bound
+to (`{"@path": "/form/email"}`), but for a Radio, which writes nothing. A
 TextField writes text, also for numbers ("" while a number field holds no
-number). A control with a literal `value` keeps the user's edit when the
-agent changes the literal. Their `checks` show under them once
-the user has left the field or it holds a value, and a Button with a failing
-error check is disabled. Inside a Form, a Button with `submit: true` or Enter
+number); a Slider a number; a CheckBox and a Switch true or false; a
+ChoicePicker and a ChipSelect a list; a DatePicker and a DateTimeInput ISO
+8601 text. DateTimeInput opens Material's pickers, whose icons need
+`uses-material-design: true` in the app's pubspec. A control with a literal
+`value` keeps the user's edit when the agent changes the literal. Their
+`checks` show under them once the user has left the field or it holds a
+value, and a Button with a failing error check is disabled. Inside a Form, a Button with `submit: true` or Enter
 in a single-line field submits it: required fields and the `email` and `url`
 text fields are checked first, as a browser does, then `onSubmit` is sent.
 `A2uiFormScope` and `A2uiFormController` let an override builder take part in
@@ -311,8 +316,26 @@ for now: the IDNA mapping (UTS #46) is not ported yet.
 | Form validation | The browser's: a bubble on the first invalid field | Required, email and URL fields checked the same way; Chrome's message shows under the field |
 | Citation's card | An absolutely placed box (z-index 50) inside the Citation's span, under the clip of any scroll box it sits in; a page scrolls to a card past the screen's edge; a screen reader meets it right after the marker | The card goes in the nearest Overlay, above every clip and scroll box; where the screen would cut it, it moves left to the edge, and above the marker when there is room there; taller than the screen, it scrolls inside; a screen reader meets it at the end of the page |
 | Citation's hover | The card closes the moment the pointer leaves the marker, so crossing the 6px gap to the card closes it | The card stays open 120ms after the pointer leaves the marker or the card, so the pointer can reach it |
+| Popover's panel | An absolutely placed box inside the Popover, under the clip of any scroll box; the page scrolls to it | The panel goes in the nearest Overlay, above every clip and scroll box. Where the Overlay's edge or the on-screen keyboard would cut it, it moves to the other side of the trigger or along the edge, and scrolls when it is taller than the Overlay |
+| Popover's `showOnHover` by touch | The tap's own `mouseenter` opens it and its click closes it again | A tap opens the content too: Flutter gives a touch no hover |
+| Tooltip's tip | Cut at the page's edge | The tip goes in the nearest Overlay, above every clip and scroll box. Where the Overlay's edge would cut it, it moves below the trigger or along the edge |
+| Modal and the on-screen keyboard | The keyboard covers the page, which scrolls to the field | The on-screen keyboard shrinks the space the dialog is centred in |
+| Modal without `maxWidth` | At most 1920px wide, as its default of 480 counts in 4px steps | At most 480px wide |
+| A Combobox or DatePicker in a Modal | Its popover opens under the dialog (z-index 50 against 1000), out of reach | Its popover opens over the dialog |
 | Select | The browser's native list; a screen reader hears a combobox, collapsed or expanded, its chosen option selected | A Material menu; Up and Down change the value. For screen readers the control is a button, expanded while its menu is open and valued by the chosen option's label, and each option a button, the chosen one selected: Flutter's combobox role has no semantics checks and fails them in debug |
+| Combobox | A `role="combobox"` button over cmdk's listbox | For screen readers the control is a button, expanded while its list is open and valued by the choice, and each option a button, the highlighted one selected, in a container named "Suggestions": Flutter's combobox role has no semantics checks and fails them in debug |
+| DatePicker's calendar | A `role="grid"` table of 28px days, whatever the text size | For screen readers the month is a container named by its title and each day a button named by its long date: Flutter has no grid role. The days grow with the text size as far as the screen has room |
+| Combobox's and DatePicker's popover | Runs past the screen's edge where neither side has room; the page scrolls to it | Where neither side of the button has room for it, the popover is as tall as the larger side and scrolls: an overlay cannot scroll the page to a part past its edge as a browser does |
 | Text fields | Native inputs | Material `TextField`s; English Material localizations are supplied when the app has none |
+| Pressable | A click on a native control inside it (a TextField, CheckBox, Select or Slider) bubbles and presses it too | A tap goes to the innermost control alone: Flutter's gesture arena gives a tap to one recognizer |
+| TextArea | A handle in the corner drags it taller | No handle: Flutter's text field has none |
+| ChoicePicker's filter | Chrome's search field draws a clear button | None, because Flutter's text field has no search type; Escape clears it, as in Chrome |
+| DateTimeInput | Native date and time inputs, typed segment by segment, with the browser's picker | Each field is a button that opens Material's date or time picker, which can be typed into as well: Flutter has no native date or time input. Backspace or Delete empties the focused field |
+| DateTimeInput's value in words | Chrome's own ICU data | `package:intl`'s data: 63 of 101 locales compared read as in Chromium 159; most others differ in a comma or in AM and PM, and `th` and `fa` count Gregorian years |
+| Map | MapLibre GL: a right drag, two turning fingers or Shift and an arrow key turn and tilt it; a two-finger tap zooms out; Shift and a drag zoom to the box drawn; a double tap held and dragged zooms with one finger; a two-finger pan or pinch glides on as it ends | The map does not turn or tilt, a two-finger tap and a held double tap do nothing, Shift and a drag pan, and a two-finger pan or pinch stops as it ends |
+| Video and audio controls | The browser's own | The player's controls are the kit's on every platform, the web included, and full screen covers the app; on Windows and Linux, where Flutter's video_player has no implementation, a file is a link |
+| YouTube and Vimeo | Play in a frame on the page | The same on the web; elsewhere Flutter has no `<iframe>`, so the video's picture (a black box for Vimeo) opens it in the browser |
+| HtmlView | An `<iframe>` with an empty sandbox | The same on the web; elsewhere the document is drawn as Flutter widgets: its text, pictures, tables and inline styles, in the app's font and colour; no scripts, `<style>` sheets, forms, frames or drawings, and a link opens in the browser on a click or a tap, not by the keyboard |
 | Markdown | Streamdown: GFM, KaTeX, shiki, mermaid, HTML | GFM and `$$` math; code is not highlighted, mermaid shows as code, HTML as text; Streamdown's default styles, not checked against the playground |
 | Math | KaTeX 0.16.27: HTML and MathML in its web fonts | flutter_math_fork 0.7.4 typesets the formula, not KaTeX 0.16.27: a command KaTeX has and neither flutter_math_fork nor this package does shows as an unknown command, its name in KaTeX's red, and such an environment (`CD`) as the whole source in red; `\smash` draws its content at its own height and depth; KaTeX's fonts are flutter_math_fork's copies of them, not KaTeX 0.16.27's files; Screen readers hear the formula's TeX source, where KaTeX gives them MathML: Flutter's semantics has no MathML; A display formula, or an inline formula's piece, wider than its line scrolls sideways from its start, a display line within any box that holds it (a Row or a centred Column shrinks it to its room, as a scroll container's minimum size is 0) and with a scrollbar under it; KaTeX's overflows its line, start-aligned, into the page's scroll area, which a Flutter scroll view never takes from what a child paints past its box; The equation numbers of `align`, `gather`, `alignat` and `equation` start at (1) in each formula; KaTeX's count on over the whole page (a CSS counter on `body`) |
 | Icons | lucide-react's icons map, loaded on first use (media.tsx:76-103): an Icon draws nothing until it arrives | lucide-react 0.525.0's and 1.57.0's own icon nodes, compiled in: an Icon draws on the first frame |
@@ -333,7 +356,7 @@ for now: the IDNA mapping (UTS #46) is not ported yet.
 | Dark playground cards | An `inset 0 1px 0` 4% white top highlight in the card's shadow | Not drawn: Flutter's shadows have no inset (the top sheen gradient is) |
 | Functions | `Intl` in the browser's locale | `package:intl` in `A2uiKitOptions.locale`: English currency symbols follow CLDR (`CA$`), other locales `package:intl`'s simple symbols; `formatDate` reads ISO 8601 text and timestamps, not the engine-specific formats `Date` also reads |
 | Inline links | Each `<a>` takes the focus where it sits | Tab reaches each link of a Text in order, but the focus scrolls to the Text's start, and the link is tinted rather than outlined |
-| Playground charts | TanStack Charts 1.1.0 (SVG), ported from its published source | TanStack's own SVG transitions are not drawn; the playground's CSS wipe-in is (700ms, none under reduced motion); Labels are measured by their advance width and the font's ascent and descent, as Flutter has no ink bounds (TanStack measures the canvas' painted bounds); the hanging baseline is 80% of the ascent, and SVG's middle baseline (the y labels) half an x-height above the alphabetic one, half an em standing in for the x-height: margins and label thinning can differ by a pixel or two; A focused area point's tooltip swatch is its series' colour, where TanStack's is the area's fade (`url(#a2-fade-N)`), which no HTML swatch paints; A pinned tooltip ignores the pointer (TanStack's takes it, so its text can be selected) |
+| Playground charts | TanStack Charts 1.1.0 (SVG), ported from its published source | TanStack's own SVG transitions are not drawn; the playground's CSS wipe-in is (700ms, none under reduced motion); Labels are measured by their advance width and the font's ascent and descent, as Flutter has no ink bounds (TanStack measures the canvas' painted bounds); the hanging baseline is 80% of the ascent, and SVG's middle baseline (the y labels) half an x-height above the alphabetic one, half an em standing in for the x-height: margins and label thinning can differ by a pixel or two; A focused area point's tooltip swatch is its series' colour, where TanStack's is the area's fade (`url(#a2-fade-N)`), which no HTML swatch paints; A pinned tooltip ignores the pointer (TanStack's takes it, so its text can be selected); A Heatmap's shades are mixed from the theme's sRGB colours, where the browser mixes the first chart colour before it is clipped to sRGB: in the dark look a shade's blue can differ by up to 6 of 255; A SankeyChart in a box narrower than 14px is blank, where TanStack throws and the playground says "Waiting for complete data"; An empty Treemap says "No data yet", and a Treemap, SankeyChart or RadarChart whose numbers overflow says "Waiting for complete data", where TanStack throws outside the playground's error boundary and the whole surface goes |
 | Standard Chart | recharts 3.10.1 (SVG), loaded lazily (a placeholder, a table if it fails to load) | recharts' geometry is ported to a CustomPaint from recharts 3.10.1's published es6/ source, with d3-shape 3.2.0, d3-scale 4.0.2 and d3-array 3.2.4; No lazy loading, so no placeholder or fallback table; A white box with the label in the surface's text colour, as CopilotKit leaves it: BUG(port); recharts places SVG text by its baseline: the font's alphabetic baseline goes there, d3's cap height (0.71em) moves it, and a slice label's `alignment-baseline: middle` is stood in for by centring the cap height; What leaves the chart's box, the tooltip included, is clipped as CopilotKit's `overflow-x: auto` box clips it; the scrollbar it would show is not drawn; Other SVG props a row could carry (stroke, opacity, …) and a row's fill on lines and areas are not honoured; A slice label has no font size of its own, so the page's CSS size applies; the surface's text size stands in for it; A data key naming a member every JavaScript object inherits (`constructor`, `toString`) reads as missing, where recharts reads that inherited function; recharts measures tick words in the page's font at the size it last measured; the ticks' own 12px stands in for it; The browser's own focus outline shows when the focus matches `:focus-visible` by Chrome's heuristic (the keyboard's focus; a press's once a key is pressed): a 2px ring at offset 0 in CopilotKit's `outline-ring/50`, round recharts' `<svg>` (the chart's whole box, so the overflow box clips it, as in the browser), the pie's `<g>` (the tight box of its slices) and TanStack's `<svg>`; `outline: auto` is the browser's own drawing, so its exact width and colour differ; A tooltip that shows again glides from where the last one was shown; recharts first moves its hidden, emptied box; The legend's icon has its middle half an x-height above the entry's first baseline, where CSS's `vertical-align: middle` puts it (CSS 2.1 section 10.8.1), the entry in the surface's font (INV-046); Flutter's text API gives no x-height (`dart:ui`'s line metrics give the ascent, descent and baseline only), so CSS's own value for an x-height a browser can't determine, 0.5em (CSS Values 4 section 6.1.1), stands in for the font's |
 | Table accessibility | A `<table>` named by its `<caption>`, row groups, rows, `<th scope="col">` and `<th scope="row">` headers | A table node named by the caption, a row node per row, a column-header node per header of a header row and a cell node per other cell; a row header is read as a cell: Flutter's `SemanticsRole` has no row header; a TableSection's envelope name, description and live region apply to nothing (its `hidden` hides its rows): Flutter has no row group node |
 | Table scrolling | One box that scrolls both ways (`overflow-x: auto`; with `stickyHeader`, a 480px `max-height`) | Two scroll views, sideways inside downwards: with `stickyHeader` the sideways scrollbar sits under the table, not at the 480px box's bottom |

@@ -69,7 +69,7 @@ It needs a git repository with a clean working tree, commits on its own branch a
 ```bash
 npx cc-ai-stack@latest update --dry-run      # newer CI, deploy scripts and other managed files
 npx cc-ai-stack@latest add                   # list the modules
-npx cc-ai-stack@latest add sentry            # or: add mobile expo | add agent codex | add dependency-bot renovate | add deploy aws-ecs
+npx cc-ai-stack@latest add auth self-jwt     # or: add sentry | add mobile expo | add agent codex | add dependency-bot renovate | add deploy aws-ecs
 ```
 
 Both need a clean git working tree, work on their own branch, merge your edits (conflict markers and exit code `2`
@@ -77,6 +77,14 @@ where they overlap) and commit nothing. A file that cannot be merged is left as 
 `.claude-stack/pending/` for you to merge. `update` leaves your code and `package.json` alone; `add sentry` and
 `add mobile expo` need a project built by `scaffold`, and only change what the module needs. From 0.10.0.
 The AWS target (0.11.0) has not run on a real AWS account yet: try it in a sandbox first (`docs/aws-sandbox-checklist.md`). `add deploy aws-ecs` (from 0.11.0) only works while `infra.target` is `none` or `auto`; a project that deploys to a VPS is not switched. After `update`, run `terraform plan` in each environment before `apply`: a change of the Terraform module can replace resources such as the database. `infra/terraform/envs/**` is yours and is never overwritten.
+
+### Sign-in
+
+With `auth: self-jwt` (the default of every preset) `scaffold` builds sign-in, and `add auth self-jwt` adds it to a scaffolded project that does not have it yet: register, sign in, refresh and sign out on NestJS, FastAPI, Spring Boot and Gin; screens for Next.js, React, Vue, Nuxt and Expo; Argon2id password hashes, HttpOnly cookies (an app sends a Bearer token), a limit on sign-in attempts and browser tests that sign in. The API does not start without `JWT_SECRET`: on a VPS add it to `.env` before the first deploy; on AWS Terraform makes it, so `apply` before the first release. `add` refuses a project that has its own authentication or was scaffolded by 0.14.2 or earlier. Not covered: password reset, email verification, OAuth, roles, two factors. The limit on attempts is kept in the memory of one API process.
+
+### App languages
+
+`init` asks which languages the app is in: Vietnamese, English, or both, and which one is the default (nothing chosen: English, as before). It is written as `i18n` in the manifest. With a language other than English, `scaffold` adds the translation library of each stack (`next-intl`, `use-intl`, `vue-i18n`, `@nuxtjs/i18n`; `use-intl` with `expo-localization` on Expo) and keeps every text in `src/i18n` of each app. With two languages the web app gets a switcher; Next.js and Nuxt serve the other language under `/en` or `/vi`. The mobile app follows the language of the device and has no switcher of its own. Plurals, dates and numbers of the Expo app were not run on a device or an emulator. It is not added to projects that already exist.
 
 ### Plugin only (skills without the CLI)
 
@@ -126,6 +134,7 @@ Presets: `nest-next-pg` (NestJS + Next.js + PostgreSQL/Prisma), `nest-react-pg` 
 | `/cc:dev-workflow` | Per-task flow: size the task, route to the steps below | opus |
 | `/cc:dev-test-matrix` | Test-case matrix + ambiguities, for your approval | opus |
 | `/cc:dev-implement` | Tests first, implement until green, exploratory browser test | sonnet |
+| `/cc:ui` | Web screens with the project's components and colors, every state covered | sonnet |
 | `/cc:dev-review` | Independent read-only review (sub-agent) | sonnet (sub-agent uses opus) |
 | `/cc:dev-bugfix` | Reproduce with a failing test → fix → record the missed case | sonnet |
 | `/cc:dev-deploy` | Safe deploy dev → (staging) → prod with confirmation gates | sonnet |
@@ -135,6 +144,8 @@ Presets: `nest-next-pg` (NestJS + Next.js + PostgreSQL/Prisma), `nest-react-pg` 
 | `/cc:dev-token-efficiency` | Keep context and cost low in long sessions | any |
 
 Skills also trigger from natural language (English or Vietnamese), e.g. "plan this feature", "lên plan cho REQ này".
+
+Optional, for web screens: the official shadcn/ui skill (`pnpm dlx skills add shadcn/ui`) and MCP server (`pnpm dlx shadcn@latest mcp init --client claude`); for a landing page only, Anthropic's `/plugin install frontend-design@claude-plugins-official`.
 
 ## Typical flow and next-step guidance
 
@@ -224,6 +235,8 @@ Only T1 has a tested overlay today. The T2 reference docs are _(planned)_; T2 an
 | **T1** ★ | Tested overlay + preset, scaffolded nightly in CI | Python: FastAPI, PostgreSQL/SQLAlchemy + Alembic, pytest. Java 25: Spring Boot, PostgreSQL/JPA + Flyway, JUnit, Maven. Go 1.27: Gin, PostgreSQL/GORM + goose, go test, staticcheck. TypeScript: NestJS, Next.js, React + Vite, Nuxt, Vue + Vite, PostgreSQL/Prisma, pnpm + Turborepo, Docker Compose on VPS (Caddy, GHCR, deploy and rollback scripts, GitHub Actions deploy workflow), AWS ECS Fargate + RDS with Terraform (OIDC deploy workflow, snapshot before each migration, rollback script; verified without an AWS account, not yet on a real one), GitHub Actions, Expo (React Native) next to the web app with a manual EAS build workflow, Sentry (API, web and mobile) |
 | **T2** (beta) | Reference docs for skills; overlay planned | Echo/chi, Fastify/Hono, Drizzle, AWS Lambda, Pulumi |
 | **T3** (AI-guided) | Selectable; scaffolded with the official generator | Django, ASP.NET Core, Laravel, Rails, Rust/Axum, Angular, SvelteKit, Flutter, Kubernetes, Cloud Run, Vercel, … |
+
+Every T1 backend starts with the same conventions: errors answer `{ statusCode, message, error }`; each request has an id (`X-Request-Id`) on its log lines, JSON in the containers; lists answer `{ items, nextCursor }` by cursor; a missing or wrong variable stops the API with its name. The web app sends `Content-Security-Policy` (no framing), `X-Content-Type-Options`, `Referrer-Policy` and, over HTTPS, HSTS.
 
 ## Repository layout
 

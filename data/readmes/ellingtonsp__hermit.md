@@ -68,7 +68,9 @@ the copy can't be replaced where it is, the disk image opens for you to drag Her
 
 Every paired Hermes profile is a bot in one list with your group chats, sorted by latest activity. The
 top has Settings, **Your Bots** (routines, tools and skills, connectors and usage) and **+** for a new bot
-or group. Beside the search field sit **Waiting on You** and **Tidings**.
+or group. On an iPhone, a bar at the bottom moves between **Chats**, **Projects**, **Waiting on You** and
+**Tidings** (Projects and Tidings while they're on), with Search at its end. On iOS 26 and later it's the
+system's own tab bar.
 
 - Search shows when messages are loading, offers Retry after a failure, and says No matches only after
   a successful search with neither matching chats nor messages. The clear button resets the query.
@@ -81,17 +83,27 @@ or group. Beside the search field sit **Waiting on You** and **Tidings**.
   Counts live on the Mac, so they survive a reinstall. Groups show a dot, tracked on the phone.
 - **Live status:** a row shows "Working" while a bot is busy. What needs you replaces the latest message:
   "Needs your OK", "Waiting on your answer" or "Draft ready".
-- **Waiting on You:** a button with a count opens every waiting card from every bot in one view, as
+- **Waiting on You:** its place in the bar carries a count and shows every waiting card from every bot in one view, as
   described under [Waiting on you](#waiting-on-you).
 - **Swipe:** swipe right for read or unread. Swipe left for pin, mute and hide. Long-press has the same
   actions, plus customize and remove. Mute can be for an hour, until tomorrow morning, or until you unmute.
 - **Hidden:** hidden chats move to a section at the bottom.
-- **Inbox summary:** a thin strip above the search field says, in one line, what matters across your
+- **Inbox summary:** a thin strip above the bar says, in one line, what matters across your
   bots: what's waiting on you first, then what got done. Tap it for the whole summary, a play button and a
   way to ask for a new one. It's off until you switch it on in **Settings → Summaries**, where you also
   choose which chats it reads and whether it's told what's waiting on you. Until you choose, it reads the
   chats Tidings reads.
-- **Widget:** a Home Screen and Lock Screen widget shows what's waiting on you and unread counts.
+- **Widgets:** the inbox widget shows what's waiting on you and unread counts, on the Home Screen and Lock
+  Screen, with Allow and Deny beside an approval at medium size. **Bots** shows your bots as faces, each in a
+  ring: red when it needs you, an open arc in its color while it works, a count when it has something new.
+  **A Bot** is one bot you pick, with a microphone button that opens its chat already listening and a phone
+  button that calls it.
+- **Pinned cards:** touch and hold a card in a chat and choose **Pin to Home Screen**, then add the **Pinned
+  Card** widget and pick it. The widget shows the card's heading, status, a progress bar and up to six values.
+  When the bot sends a newer version of that card, the widget changes with it the next time Hermit loads that
+  chat. A bot gives a card it means to update an `id`; a card without one is matched by its title.
+- **Controls:** **Ask a Bot** and **Call a Bot** go in Control Center, on the Lock Screen's corners and on the
+  Action button. Each is for a bot you pick, and opens its chat listening or calling.
 
 ### Chat
 
@@ -167,8 +179,20 @@ a reply you're watching doesn't also buzz, and a locked phone always gets the pu
 ### Live Activities
 
 When you send a message, the bot appears on the Lock Screen and in the Dynamic Island with its face, what
-it's doing in plain words, and a timer. It keeps updating over push even if you close the app. It only
-tracks progress: when the job is done it disappears, and anything that needs you arrives as a notification.
+it's doing in plain words, and a timer. It keeps updating over push even if you close the app. Under the
+status, small icons trail the steps it has taken so far. A step that calls one of the bot's connectors shows
+that connector's own icon, and one that opens or reads a web page shows that site's, here and beside the step in
+the chat. When the job is done it disappears, and the reply
+arrives as a notification.
+
+When a bot needs your OK to run something, the activity shows what it wants to do with **Allow** and **Deny**,
+on the Lock Screen and in the expanded Dynamic Island. The phone has to be unlocked for either to count. The
+medium inbox widget has the same two buttons beside a bot that's waiting on an approval. A question that needs
+typing, or anything about a private project, has no buttons and opens the chat.
+
+A turn you start away from the open app gets one too: a reply typed on a notification, an answer from the Lock
+Screen, a shortcut. The Mac starts it by push, and only on devices where Live Activities are on. A routine's
+own run doesn't show one yet.
 
 ### Waiting on you
 
@@ -187,7 +211,7 @@ card with buttons has a speech-bubble button beside them (**Chat about this**). 
 as swiping on a message does, so you can say what you'd rather. In Waiting on You and on project pages, it
 opens the card's chat with the card quoted.
 
-**Waiting on You**, beside the search field on Home, lists every bot's waiting cards in one view. A choice
+**Waiting on You**, in the bar at the bottom of Home, lists every bot's waiting cards in one view. A choice
 is answered right there and the bot carries on in its own chat, tapping a card opens its chat at that card,
 and **×** clears one after confirmation (unless disabled in Settings), including a card too far back for the view to show. Home, the tray and this view use
 the same rule, and the Mac keeps the answered and dismissed cards, so every device agrees.
@@ -609,7 +633,9 @@ The mic in the composer can use one of three engines, picked in Settings under C
 
 While you dictate, with any engine, a small bar above the composer shows a waveform that follows your voice
 and how long it's been listening. It says when the microphone hears nothing at all, and where the sound went
-if it moves to AirPods. With the Mac or Whisper, words land a moment after each pause, and at a longer pause
+if it moves to AirPods. The words flow into the box a letter at a time, dimmed until dictation is done
+with them. Whisper writes out the sentence you're in the middle of about once a second (Words as you speak, in
+the Dictation settings). With the Mac or Whisper, the finished words land a moment after each pause, and at a longer pause
 the last few sentences are read over together, so a sentence is written out as a whole rather than in parts.
 Send is there while you dictate: it finishes the words first, then sends. It never waits on the tidy: the
 message shows straight away, as said, and goes to the bot tidied a moment later (the bubble changes to match),
@@ -1351,33 +1377,4 @@ literal colors. Text sizes go through `scaled(_:)`, so they follow the app's Tex
 - **Mac updates:** if the app can't be replaced where it is, the update is one drag into Applications.
 - **Mac:** no Live Activities and no text-message compose sheet.
 - **Search:** covers Bot Chats only, not side chats, groups or other surfaces.
-- **Achievements:** they come from Hermes' plugin scan, which can take minutes on a large history, and they
-  cover all your Hermes use, not one bot.
-
-## Development
-
-`main` is protected, so all changes go through a pull request with passing checks. The usual loop is: branch,
-change, `scripts/preflight.sh`, push, `gh pr create`, then `gh pr merge --auto --squash --delete-branch`, so it
-merges itself when CI passes. After it merges, switch to `main`, pull and delete the branch.
-
-Three things ship separately, each from a clean `main`:
-
-- **Hermit Dev** is work in progress on your own iPhone: `scripts/dev.sh` builds, installs and opens it in
-  about half a minute. It has its own ID, icon and pairing, so it never replaces the TestFlight copy.
-  `scripts/dev.sh stats` prints the scrolling stats it logged, and `scripts/dev.sh logs` follows its output.
-  `scripts/dev.sh voice` includes local stage timings for chat loading, text layout, dictation and calls.
-  Saved transcripts refresh from the newest rows when they overlap, and shortcut calls can start from saved
-  context while the chat refreshes. Streaming catches up sooner after a burst and skips pacing offscreen.
-- **The bridge and plugin**: raise `version` in `plugin/hermes-cards/plugin.yaml`, merge, then
-  `scripts/publish-bridge.sh` copies both into the public `hermit-bridge` repo and pushes, after the secret
-  check and Hermes's own install scan. Each Mac then updates from Settings in Hermit. To try a bridge change
-  first, serve this tree's `Handler` on a spare port and launch a debug build with `HERMES_BRIDGE` pointing
-  at it, with the `TIDINGS_*` paths aimed at scratch files.
-- **How an update reaches someone**: merging changes nothing for anyone. Publishing puts it in the public
-  repo, the raised `version` is what makes an update offer appear, and each computer updates only when its
-  owner taps **Update**, on the inbox's notice or in Settings. Publish before a TestFlight build that
-  depends on the change, or testers get an app ahead of their plugin.
-- **The app**: raise `CURRENT_PROJECT_VERSION` in a PR, then `scripts/release.sh "What changed"` sends
-  iPhone and iPad to TestFlight and publishes the Mac app, from the same main and build number.
-
-```bash
+-

@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  Runs on your workstation. No ofrag cloud service. Works with Claude, Gemini, Codex and other MCP clients.
+  Runs on your workstation. No ofrag cloud service. Works with Claude Code, Codex, Gemini CLI, Cursor, VS Code, Claude Desktop and other MCP clients.
 </p>
 
 <p align="center">
@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="https://github.com/krokozyab/ofrag/releases">Download</a> · 
+  <a href="#work-without-connecting-your-fusion">Work without Fusion</a> · 
   <a href="#-quick-start">Quick Start</a> · 
   <a href="#pick-a-task">Pick a task</a> · 
   <a href="#how-it-works">How it works</a> · 
@@ -43,32 +44,77 @@ and then queries Fusion with your own login and rights.
   access to them. ofrag does not install anything in Fusion.
 - **Several environments in one session.** DEV, TEST and PROD, with SSO or basic authentication.
 
+<a name="try-it-without-your-fusion"></a>
+
+## Work without connecting your Fusion
+
+Your security policy does not allow an AI near your Fusion? You can still use ofrag for daily work. Next to the program you put one file,
+`ofjdbc-demo.db` (25 MB): 12,500 Fusion tables and views with their real names and columns, 670 of them filled with the data of a fictional company.
+**No license, no registration, no login, and zero company data sent to an AI provider.**
+
+- **Write and test SQL for BI Publisher.** The assistant finds the tables, takes the joins from Oracle's own views, checks the SQL and runs it on
+  realistic rows. Duplicates from a wrong join and errors in grouping show up here, not in your report. Then you paste the SQL into BI Publisher.
+- **Learn the data model.** Follow an invoice from AP through subledger accounting to GL, or a purchase order through its receipt to the invoice.
+- **Look up what a setup depends on**, in 8,401 reference documents from Oracle.
+- **Check an FBDI file** before you load it. The check runs on your computer; the assistant sees the problems found, with example values from the file.
+
+**macOS (Apple Silicon)**
+```bash
+mkdir -p ~/ofmcp && cd ~/ofmcp
+curl -LO https://github.com/krokozyab/ofrag/releases/download/MacOS/ofmcp
+curl -LO https://github.com/krokozyab/ofrag/releases/download/MacOS/ofjdbc-demo.db
+chmod +x ofmcp
+./ofmcp --print-machine-id                            # only checks that the program starts
+claude mcp add --scope user fusion -- ~/ofmcp/ofmcp   # or: codex mcp add fusion -- ~/ofmcp/ofmcp
+```
+
+**Windows (PowerShell)**
+```powershell
+mkdir $HOME\ofmcp; cd $HOME\ofmcp
+curl.exe -LO https://github.com/krokozyab/ofrag/releases/download/Windows/ofmcp.exe
+curl.exe -LO https://github.com/krokozyab/ofrag/releases/download/Windows/ofjdbc-demo.db
+.\ofmcp.exe --print-machine-id
+claude mcp add --scope user fusion "$HOME\ofmcp\ofmcp.exe"
+```
+
+Or let your coding agent do it. Paste this:
+
+> Install ofrag with its local database on this computer. Follow parts 1 and 2 of https://github.com/krokozyab/ofrag/blob/master/docs/installation.md. Show me each command before you run it.
+
+Start a new session and ask:
+
+- "Write a BI Publisher query for unpaid AP invoices with supplier, business unit and open holds, and test it."
+- "How do AP invoices link to GL journal lines? Show one invoice as an example."
+- "Which five suppliers do we owe the most?"
+
+The local database runs on DuckDB, so a few Oracle constructs do not run there (`ROWNUM`, `(+)`, `CONNECT BY`), and it does not have your
+flexfields, setup or data volumes. Run the finished SQL once in your own Fusion before you rely on it.
+[Other clients and all limits](docs/installation.md#1-work-without-fusion).
+
+For your own data, REST, approvals, audit history, BI Publisher reports and Oracle Integration, continue with the [Quick Start](#-quick-start).
+
 ## Pick a task
 
-Ask in your own words. The assistant chooses the tools; the last column shows which ones to expect.
+Give the assistant the whole job, not one query. It plans the steps, chooses the tools and checks its own results.
 
-| I want to… | Ask, for example | Tools |
-|---|---|---|
-| Find where data is stored | "Which tables hold supplier bank accounts?" | `semantic_search`, `list_columns` |
-| Query live data | "Show unpaid invoices over 10,000 EUR created last month" | `lint_sql`, `execute_oracle_sql` |
-| Join two tables correctly | "How do AP invoices link to journal lines?" | `relationship_map`, `table_overview` |
-| Find out why an import rejected rows | "Why did import request 1234567 reject rows?" | `get_import_errors`, `get_ess_job_log` |
-| Check an import file before loading it | "Check this FBDI file for AP_INVOICES_INTERFACE" | `validate_fbdi_file` |
-| Find who changed a record | "Who changed suppliers in the last 7 days?" | `audit_history` |
-| See where an approval is stuck | "Who has the approval of invoice INV-001?" | `approval_tasks` |
-| Understand a user's access | "Why can this user not see the US business unit?" | `user_access` |
-| Compare two environments | "Compare Payables payment terms in DEV and TEST" | `compare_environments` |
-| See how a report calculates a number | "Show the SQL behind this BI Publisher report" | `get_bi_report_sql` |
-| Investigate a failed integration | "Why did last night's supplier integration fail?" | `oic_read` |
-| Learn what a setup depends on | "What do payment terms need before I assign them to a business unit?" | `search_setup_knowledge`, `check_setup_lookup` |
-| Open the record in Fusion | "Give me links to these invoices" | `fusion_deep_link` |
+| Job | Ask, for example |
+|---|---|
+| **Build a report** | "Build a BI Publisher query for AP aging by supplier and business unit, with open holds. Test it, and prove that no join repeats an invoice." |
+| **Reconcile a subledger with GL** | "Reconcile the Payables liability account with GL. Find entries that never reached GL, and explain each one." |
+| **Repair a failed import** | "Last night's supplier invoice import rejected rows. Group them by cause, check each cause against the setup, and tell me what to correct in the file and what in Fusion." |
+| **Find out why an invoice is not paid** | "Invoice INV-001 is overdue. Check holds, approval, accounting and payment setup, see who changed it last, and give me links to the records." |
+| **Compare setup before go-live** | "Compare the Payables setup of TEST and PROD. Explain what each difference will break, and list the fixes in the order of their dependencies." |
+| **Explain a wrong number in a report** | "This report does not match GL. Read the SQL behind it, find the reason and write the corrected query." |
+| **Trace a failed integration** | "Supplier sync failed in Oracle Integration. Follow the failed runs to the records in Fusion and tell me what to fix before I resubmit." |
+
+These are only examples. The tools behind them are in the [catalog](#-tool-catalog).
 
 ## How it works
 
 ```mermaid
 flowchart TB
     subgraph Local["Your workstation"]
-        A["Claude · Gemini · Codex · other MCP clients"]
+        A["Claude Code · Codex · Gemini CLI · other MCP clients"]
         B["ofrag (ofmcp)"]
         C[("metadata.db: local DuckDB")]
         A <--> B
@@ -96,6 +142,7 @@ search is sent to Google.
 
 ## 🚀 Quick Start
 
+This connects your own Fusion. ofrag is also useful [without it](#work-without-connecting-your-fusion).
 You need Windows x64 or macOS on Apple Silicon, Chrome for SSO, and a Fusion user who may run the two reports.
 
 1. **Download** the program and `metadata.db` (about 920 MB) from [Releases](https://github.com/krokozyab/ofrag/releases) into one folder.
@@ -103,7 +150,13 @@ You need Windows x64 or macOS on Apple Silicon, Chrome for SSO, and a Fusion use
    [license.oraclefusionsql.com](https://license.oraclefusionsql.com/) and save it as `license.json` in the same folder.
 3. **Upload the reports** `DM_ARB2_V3.xdmz` and `RP_ARB2_V3.xdoz` from
    [ofjdbc/otbireport](https://github.com/krokozyab/ofjdbc/tree/master/otbireport) to `/Shared Folders/Custom/Financials`.
-4. **Add the server** to your MCP client and restart it:
+4. **Add the server** to your client. Claude Code:
+
+   ```bash
+   claude mcp add --scope user fusion -e FUSION_HOST=https://your-instance.oraclecloud.com -e OFMCP_READ_ONLY=true -- ~/ofmcp/ofmcp --db ~/ofmcp/metadata.db
+   ```
+
+   Claude Desktop, Cursor and other clients with JSON:
 
    ```json
    {
@@ -120,9 +173,11 @@ You need Windows x64 or macOS on Apple Silicon, Chrome for SSO, and a Fusion use
    }
    ```
 
+   [Codex, Gemini CLI, VS Code and OpenCode](docs/installation.md#2-connect-your-ai-client).
+
 5. **Ask**: "Which tables store AP invoices?" This needs no login. The first live query opens Chrome for sign-in.
 
-Details, basic authentication and macOS notes: [Installation & Setup](docs/installation.md).
+Details, basic authentication and advice for coding agents: [Installation & Setup](docs/installation.md).
 
 ## What can change data
 
@@ -178,7 +233,7 @@ references are written for Fusion 26D and later; check them against your release
 
 | Guide | Description |
 |---|---|
-| [Installation & Setup](docs/installation.md) | Download, license, reports, client configuration |
+| [Installation & Setup](docs/installation.md) | Work without Fusion, coding agents and desktop clients, license, reports |
 | [Server Reference](docs/README.md) | Settings, authentication, all tools, troubleshooting |
 | [Multi-Environment Management](docs/multi-environment.md) | DEV, UAT and PROD in one session, Oracle Integration instances |
 | [Semantic Search Setup](docs/semantic-search-setup.md) | Optional vector search with a Gemini API key |

@@ -133,6 +133,8 @@ cd /path/to/your-project
 python3 scripts/memory_governance.py doctor
 ```
 
+Does a skill description need every sentence? Ask your agent to [replay a past routing mistake](extras/memory-governance/README.md#does-a-skill-still-need-this-sentence) with and without one cue. The optional command reads existing records. Your agent runs the comparison in fresh contexts and reports which decisions changed.
+
 Can't fetch URLs? Open [PROMPT.md](PROMPT.md) and paste the section directly — it's plain text.
 
 ## What you get
@@ -153,6 +155,8 @@ The moment installation finishes, you watch the AI scan your project and hand yo
 What changed in each release, with migration notes: [CHANGELOG.md](CHANGELOG.md).
 
 ## Works in your tool
+
+In [Command Code](extras/command-code/), use `/recall CSV` to find a decision with its source, `/handoff` to pick up saved work and `/memory-check` to spot stale notes. These commands run locally on demand. The default GitHub install also checks for [new releases](extras/command-code/#release-notices) in the background when an interactive session starts.
 
 The entry file is the integration: each tool reads its own, so the memory files work with no plugin and no server, and the setup interview picks the right file for you. The [Memory MCP server](extras/memory-mcp/) that `uvx wallaby-memory init` wires in is optional. It serves the same files to agents that never load an entry file and adds the lookup tools; `quickstart.py init` sets up the files without it.
 

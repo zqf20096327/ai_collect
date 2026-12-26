@@ -14,6 +14,11 @@ Write the whole take as a list of segments, each with its own prompt, length and
 and only then make segment 2, which continues from the approved segment. A bad segment costs one re-roll of
 that segment only. Everything before it stays as approved.
 
+## What's new
+
+- **2026-12-26 · 1.0.2**: works with H3 Motion Context 1.0.0 (now required; please open the new example workflow).
+  ▶ Make now tells you when Motion Context is too old or another pack replaces its nodes. Install steps added below.
+
 ## The panel
 
 **Project bar**
@@ -87,10 +92,28 @@ starts ~1.6 s earlier (the context length), under the held frames.
 - For each voice reference the desk adds `<Audio k> is the voice-timbre reference for <Subject n> (Sn).` unless
   the prompt already names `<Audio k>`. H3 takes at most 3.
 
+## Install
+
+1. Close ComfyUI. Update it if it does not have the MiniMax H3 nodes yet.
+2. Put these packs in `ComfyUI/custom_nodes` (ComfyUI Manager, or `git clone` each one there): this pack, and the
+   three listed under Requirements. If you have an older H3 Motion Context, delete its folder first.
+3. Download the model files in the table under Example workflow into the folders shown (inside `ComfyUI/models`).
+4. Start ComfyUI and open `example_workflows/PM_GOAT_Director.json` from this pack (drag it onto the canvas).
+5. In the desk: 🆕 New project, write a prompt for segment 1, then ▶ Make.
+
+### If it does not work
+
+- **`unexpected keyword argument 'conditioning'`**: your H3 Motion Context is too old. Replace it with the latest one.
+- **"Motion Context (Manual)", `anchor_mode`, `encode_mode` or `context_frames` errors**: ComfyUI-Minimax-H3-Extender
+  uses the same node names as H3 Motion Context and replaces them. Disable or remove it, restart ComfyUI and open
+  the example workflow again.
+- **You updated H3 Motion Context from 0.9 to 1.0**: open the example workflow from this version of the pack. The old
+  one is wired for 0.9. Your projects are kept: pick yours from the list.
+
 ## Requirements
 
 - ComfyUI with MiniMax H3 support
-- [ComfyUI-H3-Motion-Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context) 0.9.3 or later by
+- [ComfyUI-H3-Motion-Context](https://github.com/NikoDemon80/ComfyUI-H3-Motion-Context) 1.0.0 or later by
   NikoDemon80. It provides the chain nodes and **H3 Chain Upscale**, the upscale node at the end of the example
   workflow. The upscale node is part of Motion Context, not of this pack.
 - [Comfyui-MMH3-UltimateUpscale](https://github.com/bbaudio-2025/Comfyui-MMH3-UltimateUpscale) (used by H3 Chain Upscale)

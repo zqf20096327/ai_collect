@@ -16,6 +16,7 @@ Zero-Python, single compiled `breadgin` binary with native SASS kernels (no PTX 
 ## Highlights
 
 - **Zero Python runtime:** A single compiled `breadgin` binary with native `sm_80` / `sm_120` SASS cubins (`cuobjdump` verified) serving an OpenAI-compatible HTTP/SSE API (`/v1/models` with canonical `capabilities`, `/v1/chat/completions` with text, `image_url`, reasoning effort, and streaming tool calls, `/v1/completions`, `/v1/lora/*`, `/v1/code/verify`).
+- **Interactive Terminal Launcher (`breadgin`):** Running `breadgin` with no arguments opens a zero-bloat terminal wizard that probes local GPUs/VRAM/RAM/CUDA SASS compatibility, scans disk in ~15 ms for compatible models (GLM-5.3-Flash, NemoChonk/BreadChonk-Nano-95B, Qwen4-35B-A3B) plus companion DFlash2 drafters, PEFT LoRAs, and Latent JEPA heads, pre-fills optimal options for your hardware, and launches directly or prints the exact CLI command.
 - **Live Web Dashboard + Interactive 3D Neural Engine Atlas (`/dashboard`):** Zero-CDN self-contained real-time telemetry studio featuring an interactive 3D architecture viewer for every model family & topology (`2× PP2`, `PP4`, `4× DP1`, `1× GPU`), live GPU stage activation waves, MoE routed-expert heatmaps (256E / 288E / 512E), live PEFT LoRA hot-swap monitor, concurrent KV & prefix-cache inspector, and request orchestrator.
 - **Lossless speculative decoding across all three families:** `DFlash2 K=7` (GLM), `MTP-3 + W4 Group-32 __dp4a Draft LM Head` with exact GPU Leviathan rejection sampling (NemoChonk), and native `MTP K=2` / `DFlash2 K=3` (Qwen4) — byte-identical greedy output vs plain decoding.
 - **Full-VRAM auto KV sizing up to 1M (`1,048,576`) context:** Auto-sizes per-slot KV capacity via `--gpu-memory-utilization` (e.g. `3.34M` KV tokens on GLM, `4× 1M` on NemoChonk `2× PP2` or `8× 1M = 8.39M` KV tokens on `PP4`).
@@ -66,6 +67,23 @@ cargo test --release -p breadgin-engine -p breadgin-kernels
 ```
 
 > **Tip:** After switching git commits/branches, run `touch cuda/breadgin_kernels.cu crates/kernels/src/lib.rs` before rebuilding so Cargo re-links the static CUDA archive.
+
+---
+
+## Interactive CLI Launcher
+
+Start `breadgin` in any terminal with no arguments to launch the built-in interactive setup wizard:
+
+```bash
+breadgin                                    # opens interactive wizard (when attached to a TTY)
+breadgin interactive --search-dir /mnt/llm  # include extra folders to scan (aliases: ui, wizard, launch)
+breadgin interactive --scan-only            # print hardware report & discovered models non-interactively
+```
+
+What the launcher does automatically:
+- **Hardware & SASS check:** Probes NVIDIA GPUs, free/total VRAM, compute capability (`sm_XX`), host RAM, driver, and sandbox support, verifying that your GPU matches the binary's compiled native SASS architecture.
+- **Fast disk discovery (~15 ms):** Scans `./models`, `~/models`, `~/.cache/huggingface/hub`, project `models/`/`checkpoints/`/`hf/` folders, `/models`, `/data`, `/mnt`, and env paths for compatible **GLM-5.3-Flash**, **NemoChonk / BreadChonk-Nano-95B**, and **Qwen4-35B-A3B** checkpoints alongside matching **DFlash2** drafters, **PEFT LoRA** adapters, and **Latent JEPA** heads (plus interactive `Scan another directory` and `Enter model path manually` options).
+- **Guided 3-step flow (`Model › Mode › Options & Launch`):** Ranks models by hardware fit, pre-fills optimal defaults (drafter/MTP depth, `dp2-pp2`/`pp4` topology, vision, VRAM KV sizing, auto `breadchonk-nano-95b` model ID), shows a live CLI command preview, and lets you launch immediately (`Enter` or `r`) or print the generated command (`p`) for scripts/tmux.
 
 ---
 
@@ -331,9 +349,37 @@ breadgine/
 │   ├── kernels/               # breadgin-kernels — Rust FFI bindings + auto-CUDA build.rs
 │   ├── engine/                # breadgin-engine — loaders, pipelines, replica pool, CUDA Graphs, drafters, vision, CPU oracles
 │   ├── profiler/              # breadgin-profiler — zero-overhead op profiler & HTML exporter
-│   └── server/                # breadgin — CLI + Axum OpenAI servers + live /dashboard & 3D Atlas
+│   └── server/                # breadgin — CLI + interactive launcher + Axum OpenAI servers + live /dashboard & 3D Atlas
 ├── docs/                      # NemoChonk specs/plans/LoRA + intelligence roadmap + dashboard.gif
 ├── notes/qwen4/               # Qwen4 design docs (GDN/QSA/PLE/MTP math, parity recipes, perf roadmap)
 ├── tools/                     # benchmark suites (compare_engines.py, bench_nemochonk_perf.py, k_sweep.sh, losslessness)
 └── evidence/                  # verified benchmark JSONs, sweep summaries & kernel gate reports
+```
+
+---
+
+## Where to find us
+
+- **Website:** [chdata.cz](https://chdata.cz) (CHD-Data)
+- **LinkedIn:** [Lukas Franek (Chleba)](https://www.linkedin.com/in/lukas-franek-82120423/)
+- **GitHub:** [github.com/Chleba](https://github.com/Chleba)
+- **Hugging Face:** [huggingface.co/chleba](https://huggingface.co/chleba)
+
+**Need even more efficiency or dedicated on-premise deployment?** The open release is production-ready. Our enterprise versions at [**CHD-Data**](https://chdata.cz) go further — custom CUDA/Rust inference optimization, Latent JEPA runtime steering and online adaptation tuned to your exact workload, and turn-key local AI deployment so your data never leaves your network. Built for AI labs, inference providers, and enterprises running models at scale. Deployed on your infrastructure, or in the cloud and region you choose. [**Talk to our team → info@chdata.cz**](mailto:info@chdata.cz)
+
+## License
+
+Released under **Apache 2.0** (full text in [LICENSE](LICENSE)).
+
+## Citation
+
+If you use BreadGin in your work, please cite:
+
+```bibtex
+@misc{breadgin_chdata_2026,
+  title     = {BreadGin: Native Rust + CUDA Inference Engine with Latent JEPA},
+  author    = {Lukas Franek and {CHD-Data}},
+  year      = {2026},
+  url       = {https://github.com/Chleba/breadgin},
+}
 ```

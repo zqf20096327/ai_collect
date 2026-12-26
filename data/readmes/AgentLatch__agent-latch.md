@@ -12,21 +12,30 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/AgentLatch/agent-latch/blob/main/LICENSE)
 [![Demo video](https://img.shields.io/badge/Demo-YouTube-red?logo=youtube)](https://youtu.be/4FrRWlApDpo)
 
-**Find selected security risks in AI-agent projects before you run them, and see what your agent does with its MCP tools while it runs.** AgentLatch is an open-source, local-first AI agent security toolkit with two parts:
+**Find selected security risks in AI-agent projects before you run them, and see what your agent does with its MCP tools while it runs.** AgentLatch is open source and runs on your machine.
 
-- **Static scanner** (`agent-latch scan`): checks Python agent code, agent manifests (tools, permissions, authentication) and prompt templates, optionally audits pinned Python dependencies, and reports evidence in your terminal, JSON or SARIF. Run it from the command line, as a pre-commit hook or as a GitHub Action.
-- **Runtime proxy for MCP, preview** (`agent-latch-runtime`): sits between an AI agent and a Model Context Protocol (MCP) server and records every tool list, tool call, result and prompt, with secrets masked. Monitor only: it never blocks or changes traffic.
+## Try it
+
+```sh
+pipx install agentlatch-security
+agent-latch demo          # scans a built-in insecure example agent
+agent-latch scan .        # then scan your own project
+```
+
+On a pull request, `agent-latch scan . --changed-from origin/main` reports only the files the branch changed ([details](https://github.com/AgentLatch/agent-latch/blob/main/docs/pr-scanning.md)).
+
+Needs Python 3.11+. `demo` is newer than v0.6.0; until the next release, install from this repository to use it. [What the demo does](https://github.com/AgentLatch/agent-latch/blob/main/docs/demo.md).
 
 ![Example AgentLatch scan showing detected security findings](https://raw.githubusercontent.com/AgentLatch/agent-latch/main/docs/assets/gent-latch-scan-example.png)
 
-> **Project status: early proof of concept.** AgentLatch is not a complete vulnerability scanner, runtime protection system, security score, or certification. A clean scan means only that the enabled checks did not report a finding. The runtime proxy records traffic and runs five preview gates: ALR02 on changes to the advertised tool list against an approved baseline, ALR03 on the connection handshake, ALR04 on MCP tool definitions, ALR05 on MCP tool results and ALR10 on secret-like values crossing the tool boundary. `proxy` only records; `import-logs` runs the gates on those records and writes the findings. They report findings and do not block calls.
+> **Project status: early proof of concept.** AgentLatch is not a complete vulnerability scanner, runtime protection system, security score or certification. A clean scan means only that the enabled checks did not report a finding. The runtime monitor records and reports, and never blocks. See [Important limitations](#important-limitations).
 
 ## What AgentLatch does so far
 
 AgentLatch checks an AI agent at three points, and you can use each on its own:
 
 1. **Static scan:** reads an agent project's code, prompts and manifests before anything runs, and reports risky patterns with the file and line.
-2. **Runtime monitor (preview):** sits between an agent and its MCP server, records the tool traffic with secrets masked, and flags tool lists that differ from an approved baseline (ALR02), unidentified or look-alike servers (ALR03), tool definitions that contain instruction-like content (ALR04) and secret-like values crossing the tool boundary (ALR10).
+2. **Runtime monitor (preview):** sits between an agent and its MCP server, records the tool traffic with secrets masked, and flags tool lists that differ from an approved baseline (ALR02), unidentified or look-alike servers (ALR03), tool definitions that contain instruction-like content (ALR04) secret-like values crossing the tool boundary (ALR10), instruction-like content in tool results (ALR05), package installs asked for through tool arguments (ALR16) and URL or path arguments that leave the tool's scope (ALR17).
 3. **Tamper-evident ledger (preview):** seals that record in a hash chain, so an edited, deleted or rebuilt log shows up when you verify it.
 
 Everything runs on your machine and nothing is uploaded. The only network use is the opt-in `--dependencies` audit. AgentLatch reports findings and never blocks a tool call, and a clean result is not a security guarantee.
@@ -45,6 +54,7 @@ Every section below follows the same four steps: what it does, **Run it** (copy-
 
 ## Contents
 
+- [Try it](#try-it)
 - [What AgentLatch does so far](#what-agentlatch-does-so-far)
 - [Install once](#install-once)
 - [1. Static scan (local)](#1-static-scan-local)
@@ -103,7 +113,7 @@ New to Docker? The [setup guide](https://github.com/AgentLatch/agent-latch/blob/
 
 ## 1. Static scan (local)
 
-**What it does:** reads the files of an agent project (Python code, prompts, YAML, manifests) and reports risky patterns. It never imports or runs the code it checks. No configuration or manifest is needed: every folder and text file is scanned.
+**What it does:** reads the files of an agent project (Python code, prompts, YAML, manifests, and JavaScript/TypeScript MCP servers with the `[js]` extra) and reports risky patterns. It never imports or runs the code it checks. No configuration or manifest is needed: every folder and text file is scanned.
 
 ![The scan, end to end: source files are parsed and never run, checked by static rules and taint analysis, mapped to OWASP Agentic categories ASI01 to ASI10, and reported as text, JSON or SARIF.](docs/assets/diagrams/scan-flow.svg)
 
@@ -153,6 +163,8 @@ agent-latch scan . --format json               # machine-readable
 agent-latch scan . --format sarif --output results.sarif   # for code scanning and SARIF viewers
 echo $?                                        # 0 passed, 1 findings at or above --fail-on, 2 error
 ```
+
+Every run also writes a self-contained HTML report with the full detail and prints its link last (`Full report (contains findings, share with care): file:///…`). A static scan puts it in `~/agent-latch/reports/`, never inside the scanned project; `--no-html` turns it off. See [HTML report](https://github.com/AgentLatch/agent-latch/blob/main/docs/html-report.md).
 
 What the rules look for: how one piece of untrusted text can travel from a web page to a shell command. Each red marker is a shipped rule (`AG003`, `AG004`, `PY002`), and breaking any one link stops the chain.
 
@@ -216,6 +228,8 @@ pre-commit run agent-latch --all-files
 **What it does:** `agent-latch-runtime` sits between an AI agent and an MCP server and records what the agent asks its tools to do and what comes back. It is a **preview and monitor only**: it never blocks a call. It runs preview gates: ALR02, which compares each complete tool list with a baseline you approved and reports changed, added or removed tools (it cannot compare without one and says so); ALR03, which reports a finding when a server does not identify itself, changes identity or impersonates a known server; ALR04, which reports a finding when a tool definition contains instruction-like content, and ALR10, which reports a secret-like value sent to a tool or returned into the model's context (the logs hold only `[REDACTED]`; the finding points at the masked spot). Secrets are masked by pattern in the logs, which can miss unusual formats, so treat the log files as sensitive. Try `agent-latch-runtime demo --scenario secret-leak` to see the ALR10 checks fire on fake credentials.
 
 ![Runtime monitor: the agent talks to the MCP server through the agent-latch-runtime proxy, which passes every message through unchanged and writes masked logs. import-logs joins them into events and findings, and agent-latch --runtime-result prints the report.](docs/assets/diagrams/runtime-monitor.svg)
+
+**Claude Code or Cursor:** `agent-latch init claude-code` or `agent-latch init cursor` puts the proxy in front of the app's MCP servers, after showing the change and asking ([details](https://github.com/AgentLatch/agent-latch/blob/main/docs/client-setup.md)). It is newer than v0.6.0.
 
 **Run it:** try it with a bundled synthetic server, no setup:
 
@@ -434,7 +448,7 @@ sequenceDiagram
 | `AG003` | `ALR05` | Web-search, web-loader, or HTTP output flowing unfenced into an LLM message (indirect prompt injection) | ASI01 Agent Goal Hijack |
 | `AG004` | `ALR09` | Function exposed to the model as a tool that runs commands, writes files, sends email, or writes data, with no human-approval gate | ASI02 Tool Misuse and Exploitation; ASI05 / ASI03; ASI09 |
 | `AG005` | `ALR07` | Agent given an unrestricted built-in tool (shell, Python REPL, unscoped file access) | ASI02 Tool Misuse and Exploitation; ASI05 / ASI03 |
-| `AG006` | `ALR09` | Human approval turned off for agent actions (`human_input_mode="NEVER"` with code execution, `auto_approve=True`, `permission_mode="bypassPermissions"`) | ASI09 Human-Agent Trust Exploitation; ASI05 / ASI02 |
+| `AG006` | `ALR09` | Human approval turned off for agent actions (`human_input_mode="NEVER"` with code execution, `auto_approve=True`, `permission_mode="bypassPermissions"` or `"acceptEdits"`, a `can_use_tool` callback that always allows) | ASI09 Human-Agent Trust Exploitation; ASI05 / ASI02 |
 | `AG007` | `ALR08` | Agent loop with no effective limit (`max_iterations=None`, very high limits, `while True` around an agent call) | ASI08 Cascading Failures |
 | `SEC001` | `ALR10` | Credential-like assignments (quoted anywhere, unquoted in `.env` and config files) and known token shapes; matched value is redacted | ASI03 Identity and Privilege Abuse; ASI04 Agentic Supply Chain Vulnerabilities |
 | `ALR10-S01` | `ALR10` | Private-key block (PEM or PGP) with a body; key material is never reported | ASI03 Identity and Privilege Abuse; ASI04 Agentic Supply Chain Vulnerabilities |
@@ -449,9 +463,11 @@ sequenceDiagram
 | `ALR03-S01` | `ALR03` | Agent or MCP server bound to every interface (`host="0.0.0.0"`) | ASI03 Identity and Privilege Abuse; ASI07 |
 | `ALR06-S01` | `ALR06` | Unsafe deserialization (`yaml.load` without a safe loader, `pickle`, `torch.load` without `weights_only`) | ASI05 Unexpected Code Execution (RCE) |
 | `ALR06-S02` | `ALR06` | Model-written code runs without a sandbox (`use_docker=False`, `code_execution_mode="unsafe"`, local executor) | ASI05 Unexpected Code Execution (RCE); ASI02 |
+| `ALR07-S01` | `ALR07` | Whole tool or MCP server pre-approved in Claude Agent SDK `allowed_tools` (`"Bash"`, `"Write"`, `"Bash(*)"`, `"mcp__server__*"`) | ASI02 Tool Misuse and Exploitation; ASI05 |
 | `ALR08-S01` | `ALR08` | Outbound HTTP call without a timeout | ASI08 Cascading Failures |
 | `ALR08-S02` | `ALR08` | Unbounded retry (`@retry` without `stop`, `Retry(total=None)`, `max_retries=None`) | ASI08 Cascading Failures |
 | `ALR11-S01` | `ALR11` | Model or dataset loaded with `trust_remote_code=True` | ASI04 Agentic Supply Chain Vulnerabilities |
+| `ALR11-S02` | `ALR11` | Skill or agent instruction file that downloads and runs code | ASI04 Agentic Supply Chain Vulnerabilities |
 | `ALR12-S01` | `ALR12` | Agent, tool, or model endpoint on plaintext `http://` or `ws://` | ASI02 Tool Misuse and Exploitation; ASI07 |
 | `ALR13-S01` | `ALR13` | Web or tool output written to agent memory or a vector store without validation | ASI06 Memory & Context Poisoning |
 | `ALR13-S02` | `ALR13` | Memory or vector store created once at module level, shared by every session | ASI06 Memory & Context Poisoning |
@@ -460,6 +476,14 @@ sequenceDiagram
 | `ALR14-S03` | `ALR14` | Agent installs packages at runtime | ASI10 Rogue Agents |
 | `ALR17-S01` | `ALR17` | Model-exposed tool fetches a URL taken from its arguments with no host allowlist or private-address check (SSRF) | ASI02 Tool Misuse and Exploitation; ASI03 |
 | `ALR17-S02` | `ALR17` | Model-exposed tool opens a path taken from its arguments with no containment check (path traversal) | ASI02 Tool Misuse and Exploitation; ASI03 |
+| `ALR04-S01` | `ALR04` | JavaScript/TypeScript MCP tool or parameter description that reads as instructions to the model | ASI01 Agent Goal Hijack; ASI02; ASI04 |
+| `ALR06-S03` | `ALR06` | JavaScript/TypeScript `eval`, `new Function` or `vm` run on a value that is not a literal | ASI05 Unexpected Code Execution (RCE); ASI02 |
+| `ALR06-S04` | `ALR06` | JavaScript/TypeScript command run through a shell with a value that is not a literal | ASI05 Unexpected Code Execution (RCE); ASI02 |
+| `ALR12-S02` | `ALR12` | TLS certificate checks switched off in JavaScript/TypeScript | ASI02 Tool Misuse and Exploitation |
+| `ALR17-S03` | `ALR17` | JavaScript/TypeScript MCP tool fetches a URL taken from its arguments with no host check | ASI02 Tool Misuse and Exploitation; ASI03 |
+| `ALR17-S04` | `ALR17` | JavaScript/TypeScript MCP tool opens a path taken from its arguments with no containment check | ASI02 Tool Misuse and Exploitation; ASI03 |
+
+With `[js]`, these rules also run on JavaScript and TypeScript: `PRM001`, `PRM002`, `ALR01-S01`, `AG004`, `AG006`, `AG007`, `ALR03-S01`, `ALR06-S01`, `ALR07-S01`, `ALR08-S01`, `ALR08-S02`, `ALR12-S01`, `ALR14-S01`, `ALR14-S02`, `ALR14-S03`. JavaScript and TypeScript checks need `agentlatch-security[js]` and are newer than v0.6.0: see [JavaScript scanning](https://github.com/AgentLatch/agent-latch/blob/main/docs/js-scanning.md).
 
 Rule behavior and known blind spots are documented in [docs/RULES.md](https://github.com/AgentLatch/agent-latch/blob/main/docs/RULES.md).
 
@@ -480,17 +504,21 @@ The monitor-only ALR17 runtime detectors (they read tool-call arguments from the
 
 Every rule belongs to one **gate**: the security outcome it checks, such as `ALR09` Human approval for sensitive actions. Reports show a rule with its gate, for example `AG006 (ALR09)`. SARIF and JSON keep the full rule ID (`AGENTLATCH-AG006`), and suppressions accept either form. [docs/GATES.md](https://github.com/AgentLatch/agent-latch/blob/main/docs/GATES.md) lists every gate, its detectors (static rules and runtime checks such as ALR04), and how it maps to OWASP and the EU AI Act. These mappings are informational, not a compliance claim.
 
+Other runtime checks: `ALR02-001`–`ALR02-003` (changed, added or removed tools), `ALR03-001`–`ALR03-003` (server identity), `ALR04-001`–`ALR04-009` (instructions in tool definitions), `ALR05-R01`–`ALR05-R03` (instructions in tool results), `ALR10-R01` and `ALR10-R02` (secrets sent to or returned by a tool), `ALR15-R01` and `ALR15-R02` (audit trail) and `ALR16-001`–`ALR16-004` (package installs).
+
+The scanner also reads skill and agent instruction files (`SKILL.md`, `CLAUDE.md`, `AGENTS.md`, editor rule files): see [skill scanning](https://github.com/AgentLatch/agent-latch/blob/main/docs/skill-scanning.md). `--exclude` and `--ignore-file` are your own suppressions and always apply.
+
 ## OWASP Agentic Top 10 coverage
 
 How the scanner's rules map to the [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/). This table is the static scanner. The runtime gates also cite categories on a finding (ALR03: ASI02, ASI03, ASI04 and ASI07; ALR04: ASI01, ASI02 and ASI04; ALR10: ASI03; ALR17: ASI02 and ASI03). That does not add a scanner check.
 
 | ID | Category | Coverage | Rules |
 |---|---|---|---|
-| ASI01 | Agent Goal Hijack | ✅ checks | `AG003`, `PRM001`, `PRM002`, `ALR01-S01` |
-| ASI02 | Tool Misuse and Exploitation | ✅ checks | `PY001`–`PY003`, `AG001`, `AG002`, `AG004`–`AG006`, `MAN001`–`MAN003`, `ALR06-S02`, `ALR12-S01`, `ALR17-S01`, `ALR17-S02` |
-| ASI03 | Identity and Privilege Abuse | ✅ checks | `AG001`, `AG004`, `AG005`, `SEC001`, `MAN001`–`MAN003`, `ALR03-S01`, `ALR10-S01`, `ALR10-S02`, `ALR17-S01`, `ALR17-S02` |
-| ASI04 | Agentic Supply Chain Vulnerabilities | ✅ checks | `SEC001`, `DEP001`, `ALR10-S01`, `ALR10-S02`, `ALR11-S01` |
-| ASI05 | Unexpected Code Execution (RCE) | ✅ checks | `PY001`, `PY002`, `AG002`, `AG004`–`AG006`, `MAN001`, `ALR06-S01`, `ALR06-S02` |
+| ASI01 | Agent Goal Hijack | ✅ checks | `AG003`, `PRM001`, `PRM002`, `ALR01-S01`, `ALR04-S01` |
+| ASI02 | Tool Misuse and Exploitation | ✅ checks | `PY001`–`PY003`, `AG001`, `AG002`, `AG004`–`AG006`, `MAN001`–`MAN003`, `ALR04-S01`, `ALR06-S02`–`ALR06-S04`, `ALR07-S01`, `ALR12-S01`, `ALR12-S02`, `ALR17-S01`–`ALR17-S04` |
+| ASI03 | Identity and Privilege Abuse | ✅ checks | `AG001`, `AG004`, `AG005`, `SEC001`, `MAN001`–`MAN003`, `ALR03-S01`, `ALR10-S01`, `ALR10-S02`, `ALR17-S01`–`ALR17-S04` |
+| ASI04 | Agentic Supply Chain Vulnerabilities | ✅ checks | `SEC001`, `DEP001`, `ALR10-S01`, `ALR10-S02`, `ALR11-S01`, `ALR11-S02`, `ALR04-S01` |
+| ASI05 | Unexpected Code Execution (RCE) | ✅ checks | `PY001`, `PY002`, `AG002`, `AG004`–`AG006`, `MAN001`, `ALR06-S01`–`ALR06-S04`, `ALR07-S01` |
 | ASI06 | Memory & Context Poisoning | 🟨 partial | `ALR13-S01`, `ALR13-S02` |
 | ASI07 | Insecure Inter-Agent Communication | 🟨 partial | `ALR03-S01`, `ALR12-S01` |
 | ASI08 | Cascading Failures | 🟨 partial | `AG007`, `ALR08-S01`, `ALR08-S02` |
@@ -504,6 +532,7 @@ Every scan report ends with the same ASI01–ASI10 summary and marks the uncover
 | Guide | Covers |
 |---|---|
 | [Getting started](https://github.com/AgentLatch/agent-latch/blob/main/docs/getting-started.md) | Install on Linux, macOS, WSL, and Windows; scanning; options; [ignoring false positives with `.agent-latch-ignore`](https://github.com/AgentLatch/agent-latch/blob/main/docs/getting-started.md#ignoring-false-positives-and-known-findings); output formats; exit codes; dependency audit; troubleshooting |
+| [HTML report](https://github.com/AgentLatch/agent-latch/blob/main/docs/html-report.md) | The local HTML page every run writes: what it shows, where it goes, `--no-html` and `--format html`, the static scan and runtime report run together, and sharing it safely |
 | [Agent manifests](https://github.com/AgentLatch/agent-latch/blob/main/docs/agent-manifest.md) | Declaring agents, tools, permissions, and prompts in `agent-manifest.yaml`, and what is checked |
 | [pre-commit and CI](https://github.com/AgentLatch/agent-latch/blob/main/docs/ci.md) | pre-commit hook, GitHub Action inputs and outputs, other CI systems, choosing a threshold |
 | [Container images](https://github.com/AgentLatch/agent-latch/blob/main/docs/docker.md) | The scanner and runtime images on GHCR: running them, connecting an app to the runtime image, limits (no Node.js, loopback-only HTTP), verifying an image. Then [setup](https://github.com/AgentLatch/agent-latch/blob/main/docs/docker-setup.md), step by step from installing Docker |
@@ -512,6 +541,15 @@ Every scan report ends with the same ASI01–ASI10 summary and marks the uncover
 | [Audit ledger](https://github.com/AgentLatch/agent-latch/blob/main/docs/ledger.md) | Making the runtime log tamper-evident: the hash chain, anchors, the six verdicts, and what it cannot catch. Then [setup](https://github.com/AgentLatch/agent-latch/blob/main/docs/ledger-setup.md), [reference](https://github.com/AgentLatch/agent-latch/blob/main/docs/ledger-reference.md) and [operations](https://github.com/AgentLatch/agent-latch/blob/main/docs/ledger-operations.md) |
 | [Vulnerable example](https://github.com/AgentLatch/agent-latch/tree/main/examples/vulnerable-agent) | A demo project and the findings it should produce |
 | [Runtime proxy for MCP (preview)](https://github.com/AgentLatch/agent-latch/blob/main/docs/runtime.md) | Install, connecting an app, what is recorded, `import-logs` and `demo`, limits. Optional local SQLite: [Store events in SQLite](https://github.com/AgentLatch/agent-latch/blob/main/docs/runtime.md#store-events-in-sqlite) |
+| [Client setup](https://github.com/AgentLatch/agent-latch/blob/main/docs/client-setup.md) | `agent-latch init claude-code` or `cursor`: put the runtime proxy in front of an app's MCP servers, with a preview and a backup |
+| [JavaScript scanning](https://github.com/AgentLatch/agent-latch/blob/main/docs/js-scanning.md) | Checks for JavaScript and TypeScript MCP servers, the `[js]` extra, and blind spots |
+| [Skill scanning](https://github.com/AgentLatch/agent-latch/blob/main/docs/skill-scanning.md) | Which skill and instruction files are checked, and for what |
+| Client guides | [Claude Desktop](https://github.com/AgentLatch/agent-latch/blob/main/docs/clients/claude-desktop.md), [Cursor](https://github.com/AgentLatch/agent-latch/blob/main/docs/clients/cursor.md), [VS Code with Copilot](https://github.com/AgentLatch/agent-latch/blob/main/docs/clients/vscode-copilot.md), [Antigravity](https://github.com/AgentLatch/agent-latch/blob/main/docs/clients/antigravity.md), [ChatGPT](https://github.com/AgentLatch/agent-latch/blob/main/docs/clients/chatgpt.md) |
+| [Gate plugins](https://github.com/AgentLatch/agent-latch/blob/main/docs/gate-plugins.md) | Runtime gates from another package: `agent-latch-runtime gates`, `import-logs --no-plugin-gates` |
+| [Connectors](https://github.com/AgentLatch/agent-latch/blob/main/docs/connectors.md) | Sending events elsewhere with `import-logs --connector` (partly implemented; no connector package ships yet) |
+| [Connector licensing](https://github.com/AgentLatch/agent-latch/blob/main/docs/connector-licensing.md) | Design for paid connector packages; not implemented |
+| [Read-only audit access](https://github.com/AgentLatch/agent-latch/blob/main/docs/runtime.md#keep-the-event-store-tamper-evident) | `agent-latch-runtime audit-tool`: let an agent query the event store without holding the file |
+| [Organization profile](https://github.com/AgentLatch/agent-latch/blob/main/docs/github-organization-profile.md) | Text for the GitHub organization page |
 | [MCP gateway](https://github.com/AgentLatch/agent-latch/blob/main/mcp-server/README.md) | A local MCP gateway for running agents against real tools, with [step-by-step setup](https://github.com/AgentLatch/agent-latch/blob/main/mcp-server/SETUP.md) for Claude Code, Claude Desktop, Cursor, Codex CLI, and HTTP clients, and [live runs through the runtime proxy](https://github.com/AgentLatch/agent-latch/blob/main/mcp-server/SETUP.md#part-4-watch-a-live-agent-run-with-agentlatch) |
 
 ## Why AgentLatch?
@@ -532,12 +570,13 @@ These layers will remain clearly distinguished: detecting a risky pattern is not
 - Scans run locally. They do not call an LLM or upload your source code.
 - The one exception is the opt-in dependency audit (`--dependencies`), which sends package names and versions to an advisory service. See [Dependency audit](https://github.com/AgentLatch/agent-latch/blob/main/docs/getting-started.md#dependency-audit).
 - Detected secret values are redacted from evidence, but reports still include paths, line numbers, and code context. Review them before sharing.
+- Each run writes an HTML report to your machine (`~/agent-latch/reports/`, or beside the runtime results), never inside the scanned project, with mode `0600` and with the run's own paths shortened. It loads nothing from the network. `--no-html` turns it off.
 - Every folder and every text file under the target is scanned, and no manifest is required. Only `.git`, installed environments (a folder with `pyvenv.cfg`, or an installed `node_modules`), symlinks, binary files, and files over 1 MB are skipped.
 - The runtime proxy and importer write only to local files and send nothing anywhere. Their logs can hold tool arguments and output: secrets are masked by pattern, which can miss unusual formats, so keep `runtime-logs/` local and private (files are created with mode `0600`). `--database` adds another local file, SQLite, with the same rule: it can hold payloads, it is created with mode `0600` on macOS and Linux, and it is written only when you pass the flag.
 
 ## Important limitations
 
-- Rules are static heuristics: aliases, wrappers, dynamic imports, generated code, non-Python languages, and runtime behavior can be missed.
+- Rules are static heuristics: aliases, wrappers, dynamic imports, generated code, languages other than Python and JavaScript/TypeScript, and runtime behavior can be missed. Some rules, such as memory poisoning, are still Python only for JavaScript/TypeScript projects.
 - Findings can be false positives. A code-pattern match is not proof that an attacker can exploit it.
 - No findings does not mean the agent is secure. Prompt checks cover prompts found in Python code, YAML, prompt template files, and agent manifests, plus web/tool content flowing into LLM messages in Python code. The scanner does not inspect model behavior, deployment configuration, or complete transitive dependency state.
 - Manifest checks read what the manifest declares; they do not verify that your code enforces it. Source checks always run, and a manifest can only add findings.
@@ -565,7 +604,7 @@ It detects three static signals: instruction-override phrases such as "ignore al
 
 ### Which AI agent frameworks does it support?
 
-The source rules work on any Python code. Framework-specific checks cover CrewAI delegation, LangChain's dataframe agent and web/search tools (Tavily, DuckDuckGo, WebBaseLoader, and others), and data flowing through LangGraph state. Manifest and prompt checks are framework-agnostic. JavaScript and TypeScript agents are not scanned yet. The runtime proxy works with any agent or app that talks to MCP servers, whatever language it is written in.
+The source rules work on any Python code. JavaScript/TypeScript MCP servers get most of them with the `[js]` extra. Framework-specific checks cover CrewAI delegation, LangChain's dataframe agent and web/search tools (Tavily, DuckDuckGo, WebBaseLoader, and others), data flowing through LangGraph state, and Claude Agent SDK permissions (`permission_mode`, `can_use_tool` callbacks that always allow, wide `allowed_tools` entries). Manifest and prompt checks are framework-agnostic. JavaScript and TypeScript agents are not scanned yet. The runtime proxy works with any agent or app that talks to MCP servers, whatever language it is written in.
 
 ### How do I check AI agent security in CI or GitHub Actions?
 

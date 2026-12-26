@@ -6,16 +6,17 @@
 
 [neutrinohub.net](https://neutrinohub.net)
 
-**一键部署 AI 应用，走到哪用到哪**
+**一键部署应用，走到哪用到哪**
 
-写代码的 AI 工具、AI 助手、聊天机器人、本地大模型，点一下装到自己电脑上，一个 AI 网关管好密钥和模型，手机和笔记本随时打开。
+手机和笔记本在哪都能连回自己的电脑，11 种连接方式自动选最快的。应用、终端、远程桌面和文件都在一个面板里，一个链接就能分享给同学。
 
-编辑器、远程桌面、终端和文件也都有。Windows、macOS、Linux 都能安装，开源免费，MIT 许可证。
+编辑器、Git 仓库、笔记、容器、AI 编程工具和本地大模型，点一下就装好。Windows、macOS、Linux 都能安装，开源免费，MIT 许可证。
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [繁體中文](readme/README.zh-TW.md) · [English](readme/README.en.md) · [日本語](readme/README.ja.md) · [한국어](readme/README.ko.md) · [Türkçe](readme/README.tr.md) · [Русский](readme/README.ru.md) · [Deutsch](readme/README.de.md)
 
 [![许可证 MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MIT-0a0e14?labelColor=0a0e14&color=22d3ee)](LICENSE)
 [![版本](https://img.shields.io/github/v/release/iffiX/neutrino?label=%E7%89%88%E6%9C%AC&labelColor=0a0e14&color=22d3ee)](https://github.com/iffiX/neutrino/releases)
+[![下载](https://img.shields.io/github/downloads/iffiX/neutrino/total?label=%E4%B8%8B%E8%BD%BD&labelColor=0a0e14&color=22d3ee)](https://github.com/iffiX/neutrino/releases)
 [![国内版](https://img.shields.io/badge/%E5%9B%BD%E5%86%85%E7%89%88-CNB-0a0e14?labelColor=0a0e14&color=22d3ee)](https://cnb.cool/iffi-X/neutrino/-/releases)
 [![系统](https://img.shields.io/badge/%E7%B3%BB%E7%BB%9F-Linux%20%C2%B7%20macOS%20%C2%B7%20Windows%20%C2%B7%20Android%20%C2%B7%20iOS-0a0e14?labelColor=0a0e14&color=a78bfa)](https://neutrinohub.net/reference/platforms)
 [![LINUX DO](https://img.shields.io/badge/LINUX%20DO-%E8%AE%A8%E8%AE%BA-0a0e14?labelColor=0a0e14&color=ffb003&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgdmlld0JveD0iMCAwIDEyMCAxMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI%2BPGNsaXBQYXRoIGlkPSJhIj48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSI0NyIvPjwvY2xpcFBhdGg%2BPGNpcmNsZSBmaWxsPSIjZjBmMGYwIiBjeD0iNjAiIGN5PSI2MCIgcj0iNTAiLz48cmVjdCBmaWxsPSIjMWMxYzFlIiBjbGlwLXBhdGg9InVybCgjYSkiIHg9IjEwIiB5PSIxMCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMCIvPjxyZWN0IGZpbGw9IiNmMGYwZjAiIGNsaXAtcGF0aD0idXJsKCNhKSIgeD0iMTAiIHk9IjQwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjQwIi8%2BPHJlY3QgZmlsbD0iI2ZmYjAwMyIgY2xpcC1wYXRoPSJ1cmwoI2EpIiB4PSIxMCIgeT0iODAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMzAiLz48L3N2Zz4%3D)](https://linux.do/t/topic/3221736) <!-- scan: allow -->
@@ -36,22 +37,41 @@
 
 ## 微子·中枢是什么
 
-微子·中枢是一个跨主流操作系统部署 AI 时代应用的面板，加一套安全的外部访问路由，给程序员和学生用。
+微子·中枢装在你自己的 Windows、macOS 或 Linux 电脑上，给程序员和学生用。它是三样东西：
 
-- **面板**：安装在你已有的 Windows、macOS 或 Linux 电脑上。应用点一下就能安装，全都在一个面板里管理。
-- **外部访问路由**：手机扫一次码，在外面也能打开这些应用。有 11 种连接方式，设备和中枢之间全程加密。
+- **一体化路由**：网络再严苛也能连回家里的电脑，11 种连接方式，全球组网。
+- **一体化访问中枢**：应用、SSH、终端、文件、远程桌面，一个客户端都能打开。每台设备能用什么分开设置，多台电脑一起管。
+- **一键部署面板**：编辑器、Git 仓库、笔记、容器和 AI 工具，点一下就装好，都调好了，还能选版本。
 
 **部署在自己电脑上就行，不需要域名，也不需要额外的服务器。**
 
 想在手机上接着跑 Claude Code，在宿舍打开实验室的 VS Code，再拉同学一起改论文，每样软件都不用再配环境、开端口。
 
-<img src="images/web/one_scan.webp" width="100%" alt="小狼把六样服务聚到手中的光球里" />
+<img src="images/web/one_scan.webp" width="100%" alt="小狼递出光球，周围是六个应用图标" />
 
-## 一键部署
+## 一体化路由
 
-AI 工具更新快、配置多，有些默认源安装还慢。微子中枢点一下就帮你装好，模型和密钥统一从 AI 网关来；大家需要的新工具，微子中枢很快就跟上。Windows、macOS、Linux 同样的办法部署，多个下载源自动选最快的。
+手机扫一次码，地铁、高铁、飞机 Wi-Fi、国外都能用电脑上的软件。11 种连接方式均已实测，智能路由自动使用最快的一条\*。实测在飞机上用星链跨太平洋连回湖北的电脑，往返 253 毫秒，下行 6.7 Mbps，上行 10.1 Mbps；在芝加哥机场的 Wi-Fi 连回家里，往返 61 毫秒，上行 20 Mbps。在外面连回家里的完整教程见[博客指导](#博客指导)第四期。
 
-<img src="images/web/readme_deploy_zh.webp" width="100%" alt="小狼坐在方块上用电脑，身后是面板的应用页" />
+<img src="images/web/readme_ways_zh.webp" width="100%" alt="小狼靠着霓虹地球，周围是 11 种连接方式" />
+
+\* NetBird、EasyTier 和 Tailscale 要手动选择，其余的自动。iOS 不包含这三种，你要用美区账号安装它们的 App。
+
+## 一体化访问中枢
+
+客户端有 Windows、macOS、Linux、Android 和 iOS 版。中枢上的应用、SSH、终端、文件和远程桌面，客户端里都配好了，打开就能用。每台设备能用哪些，在面板上分别开关；家里和实验室的多台电脑，都在一个面板里管。
+
+任何网页应用，点“分享”得到一个链接。同学用浏览器打开就能用，什么都不用安装。到期失效，也能随时收回。
+
+<img src="images/web/readme_share_zh.webp" width="100%" alt="两只小狼坐在一起，一只托着手机，另一只指着屏幕" />
+
+**分享地址 share.neutrinohub.net 只提供一个不到 40 KB 的静态客户端，不会另外连到微子的服务器。访客的浏览器和中枢之间全程加密，第三方线路看不到内容。你也可以自己部署这个页面的镜像。**
+
+## 一键部署面板
+
+AI 工具更新快、配置多，有些默认源安装还慢。微子中枢点一下就帮你装好，从多家 AI 提供方、本地模型、聊天机器人，到生图视频、笔记、论文和容器，模型和密钥统一从 AI 网关来；大家需要的新工具，微子中枢很快就跟上。Windows、macOS、Linux 同样的办法部署，多个下载源自动选最快的。
+
+<img src="images/web/readme_deploy_zh.webp" width="100%" alt="小狼坐在方块上用电脑，身后是一墙应用图标" />
 
 | 用途 | 应用 |
 | --- | --- |
@@ -69,24 +89,6 @@ AI 工具更新快、配置多，有些默认源安装还慢。微子中枢点�
 | 跑容器 | [容器](https://neutrinohub.net/deploy/containers) |
 
 列表里没有的也能用：自己声明服务或者用容器跑，端口会自动变成应用。
-
-## 到处使用
-
-手机扫一次码，地铁、高铁、飞机 Wi-Fi、国外都能用电脑上的软件。11 种连接方式，智能路由自动使用最快的一条\*。
-
-<img src="images/web/readme_ways_zh.webp" width="100%" alt="电脑和手机之间有六种连接方式，走最快的一条" />
-
-客户端有 Windows、macOS、Linux、Android 和 iOS 版，应用、桌面、终端、文件和 SSH 都配好了。
-
-\* NetBird、EasyTier 和 Tailscale 要手动选择，其余的自动。iOS 不包含这三种，你要用美区账号安装它们的 App。
-
-## 任意分享
-
-任何网页应用，点“分享”得到一个链接。同学用浏览器打开就能用，什么都不用安装。到期失效，也能随时收回。
-
-<img src="images/web/readme_share_zh.webp" width="100%" alt="左边是分享弹窗，中间两只小狼坐在桌边，右边是同学浏览器里打开的 Ayakaleaf" />
-
-**分享地址 share.neutrinohub.net 只提供一个不到 40 KB 的静态客户端，不会另外连到微子的服务器。访客的浏览器和中枢之间全程加密，第三方线路看不到内容。你也可以自己部署这个页面的镜像。**
 
 ## 高级功能
 
@@ -199,6 +201,17 @@ nhub setup
 
 添加另一台电脑见[被控端](https://neutrinohub.net/hub/agents)，升级和卸载见[从 0.5 升级](https://neutrinohub.net/hub/upgrade)和[卸载](https://neutrinohub.net/hub/uninstall)。
 
+## 博客指导
+
+微子中枢 AI 工作流配置系列，从零开始一步一步做，每一步都有截图。点图标在对应的网站上阅读。
+
+| 文章 | <img src="images/web/blogs/csdn.png" width="20" alt="" /><br>CSDN | <img src="images/web/blogs/zhihu.png" width="20" alt="" /><br>知乎 | <img src="images/web/blogs/tencent.png" width="20" alt="" /><br>腾讯云 | <img src="images/web/blogs/aliyun.png" width="20" alt="" /><br>阿里云 | <img src="images/web/blogs/juejin.png" width="20" alt="" /><br>掘金 | <img src="images/web/blogs/segmentfault.png" width="20" alt="" /><br>思否 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 第一期：部署 OpenCode，用显卡跑本地大模型 | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/171421753) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2110383544258371895) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2794264) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1789987) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7713173731507781686) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048432631) |
+| 第二期：一键部署 Codeg，国产模型组 Agent 团队 | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/171604442) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2110383957569188230) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2796749) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1791494) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7713060527442182163) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048471547) |
+| 第三期：一键部署 DeepSeek Harness，用插件拼出 Agent | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/172802301) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2118188039067415341) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2816375) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1802616) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7721175831317676083) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048474252) |
+| 第四期：在任何地方访问你的电脑和 DeepSeek | [<img src="images/web/blogs/csdn.png" width="20" alt="CSDN" />](https://blog.csdn.net/weixin_60285026/article/details/173057472) | [<img src="images/web/blogs/zhihu.png" width="20" alt="知乎" />](https://zhuanlan.zhihu.com/p/2119894214834242822) | [<img src="images/web/blogs/tencent.png" width="20" alt="腾讯云" />](https://cloud.tencent.com/developer/article/2821678) | [<img src="images/web/blogs/aliyun.png" width="20" alt="阿里云" />](https://developer.aliyun.com/article/1805898) | [<img src="images/web/blogs/juejin.png" width="20" alt="掘金" />](https://juejin.cn/post/7723117772741296168) | [<img src="images/web/blogs/segmentfault.png" width="20" alt="思否" />](https://segmentfault.com/a/1190000048486362) |
+
 ## 常见问题
 
 <details>
@@ -274,13 +287,16 @@ API 密钥或者订阅账号在中枢上添加一次，每台电脑上的 AI 工
 - 其他问题：[问题反馈](https://github.com/iffiX/neutrino/issues/new?template=bug_report.yml)
 - 许愿：[想让微子做的事](https://github.com/iffiX/neutrino/issues/new?template=feature_request.yml)
 
-## 许可证
+## 粒子系列 ｜ 基础设施管理
 
-微子使用 [MIT](LICENSE) 与 [AGPL-3.0](client/android/LICENSE) 许可证分发，其中 Android 和 iOS 应用使用 AGPL-3.0。作者 Muhan Li / iffiX。
+<table>
+<tr>
+<td width="50%"><img src="images/web/outro.webp" width="100%" alt="小狼靠着霓虹地球，拉下墨镜眨眼" /><br /><img src="images/icons/neutrino_hub/wolf_open.svg" width="40" align="left" hspace="10" alt="" /><a href="https://github.com/iffiX/neutrino"><b>微子</b></a><br />网络访问与应用部署</td>
+<td width="50%"><img src="images/web/particle_gluono.webp" width="100%" alt="红色小狼站在存储转盘旁，转盘上是 git、S3、R2、B2、NAS、SSH 和分享" /><br /><img src="images/web/particle_gluono_icon.svg" width="40" align="left" hspace="10" alt="" /><a href="https://github.com/iffiX/gluono"><b>胶子</b></a><br />大文件存储与版本控制</td>
+</tr>
+</table>
 
 <div align="center">
-
-<img src="images/web/outro.webp" width="100%" alt="戴着耳机写代码的小狼" />
 
 **让创造重新变得有趣。**
 
@@ -288,3 +304,7 @@ API 密钥或者订阅账号在中枢上添加一次，每台电脑上的 AI 工
 多花点时间，做当初让你搭起这套环境的事。
 
 </div>
+
+## 许可证
+
+微子使用 [MIT](LICENSE) 与 [AGPL-3.0](client/android/LICENSE) 许可证分发，其中 Android 和 iOS 应用使用 AGPL-3.0。作者 Muhan Li / iffiX。

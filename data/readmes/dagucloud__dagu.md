@@ -243,6 +243,17 @@ Dagu runs on one machine, on temporary workers your platform creates for each ru
 - **Permission Control:** RBAC and SSO support for team environments, controlling who can view, run, and edit workflows through granular permissions and audit logging.
 - **MCP Server:** Authenticated MCP clients can inspect workflows and runs, maintain Wiki pages, apply changes, and control runs.
 
+## Industry Standards for AI Agents
+
+Dagu implements the standard protocols and formats that AI agents use. Any client or agent that follows the same standards works with Dagu.
+
+| Standard | What you can do |
+|---|---|
+| [MCP](https://docs.dagu.sh/mcp/) | Write, run, and debug workflows from Claude Code, Codex, Cursor, ChatGPT, or any other MCP client. |
+| [A2A](https://docs.dagu.sh/ai/a2a/) | Let agents built with LangGraph, CrewAI, or any other A2A framework call your workflows, or hand work to them from a step. |
+| [Agent Client Protocol](https://docs.dagu.sh/step-types/harness/acp) | Run Codex, Gemini CLI, OpenCode, or any other ACP agent as a step, on the same host or a remote one. |
+| [Agent Skills](https://docs.dagu.sh/features/skills/) | Use skills written for Claude Code, Codex, Cursor, or any other agent that supports the format. |
+
 ## Architecture
 
 One binary carries every role. Which roles you start, and where, is what the [deployment models](#how-you-run-dagu) differ on.
@@ -804,6 +815,10 @@ Dagu exposes Prometheus-compatible metrics:
 - `dagu_worker_running_tasks`: Running tasks per worker
 - `dagu_worker_oldest_running_task_age_seconds`: Age of the oldest running task per worker
 
+### OpenTelemetry Tracing
+
+Dagu can export a trace of each run to any OTLP backend, with a span per step. Programs that a step starts can join the same trace. See [OpenTelemetry Tracing](https://docs.dagu.sh/server-admin/opentelemetry).
+
 ### Dagu Console Monitoring
 
 Connected servers can report their health and run status to Dagu Console for one view across servers, trends, and alert emails. See [Monitor Every Server from One Place](#monitor-every-server-from-one-place).
@@ -939,9 +954,21 @@ ip_access:
     - 10.42.0.0/16
 ```
 
-Forwarded addresses are used only when the direct peer matches
-`trusted_proxies`. The proxy must remove client-supplied forwarding headers and
-set or append the verified client address. Keep trusted proxy ranges narrow.
+The client of a request is its direct peer, unless the peer is a trusted proxy.
+Then the client is the rightmost `X-Forwarded-For` address that is not a
+trusted proxy, or `X-Real-IP` when the request has no `X-Forwarded-For`. Other
+forwarding headers, such as `True-Client-IP`, do not count. The allowlist
+trusts the proxies in `trusted_proxies`, and checks the direct peer when the
+list is empty. The limit on failed sign-ins and the audit log also trust
+loopback addresses, so a proxy on the same host need not be listed. The proxy
+must append the client's address to `X-Forwarded-For` or set the header to it:
+behind a proxy that sets only `X-Real-IP`, an `X-Forwarded-For` that the
+client sends decides its address. The limit on failed sign-ins does not count
+a request from a loopback address that carries neither `X-Forwarded-For` nor
+`X-Real-IP`, so a proxy on the same host that forwards no client address
+leaves sign-ins unlimited. A trusted proxy, and so any host in a listed range,
+can name any client, and each address that it names has a sign-in limit of its
+own: keep trusted proxy ranges narrow.
 Proxy authentication (`auth.proxy`) accepts identity headers only from
 `trusted_proxies`, or only from loopback peers when the list is empty.
 
@@ -1222,6 +1249,8 @@ root, then follow [`ui/README.md`](./ui/README.md). See
 [`ARCHITECTURE.md`](./ARCHITECTURE.md) for a human-oriented repository map and
 [`CONTRIBUTING.md`](./CONTRIBUTING.md) for the focused first-PR workflow and
 code standards.
+
+The behavior of Dagu is written down in public [specifications](./specs/). The [conformance tests](./conformance/) check the built binary against them on Linux and Windows.
 
 ## Acknowledgements
 

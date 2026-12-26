@@ -1,20 +1,21 @@
 <p align="center">
-  <img src="assets/codex_sdk.svg" alt="Codex SDK Logo" width="200" height="200">
+  <img src="assets/codex_sdk.svg" alt="Codex SDK for Elixir" width="200" height="200">
+</p>
+
+<p align="center">
+  <a href="https://github.com/nshkrdotcom/codex_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fcodex__sdk-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/codex_sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 # Codex SDK for Elixir
-
-<p align="center">
-  <a href="https://github.com/nshkrdotcom/codex_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fcodex_sdk-24292e?logo=github" alt="GitHub"/></a>
-  <a href="https://github.com/nshkrdotcom/codex_sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"/></a>
-</p>
 
 An Elixir SDK for embedding OpenAI's Codex agent in applications and workflows.
 The SDK wraps the installed Codex CLI and supports streaming turns, session
 resumption, and app-server requests.
 
-SDK 0.23.0 supports GPT-6.3 Astra with `:persistent` reasoning on Codex CLI 0.177.1.
-GPT-6.2 Sol remains the default at medium effort.
+SDK 0.24.0 supports GPT-6.3 Astra with `:persistent` reasoning on Codex CLI 0.180.0.
+The bundled picker defaults to GPT-6.3 Astra at low effort. For an explicit
+model choice, pass `model` and `reasoning_effort` to `Codex.Options.new/1`.
 
 ## Guides
 
@@ -42,7 +43,7 @@ GPT-6.2 Sol remains the default at medium effort.
 - **Tooling & MCP Integration**: Built-in registry for Codex tool manifests, MCP client helpers, and elicitation handling.
 - **Local Plugin Authoring**: Schema-backed local manifest and marketplace models, deterministic JSON writers, scaffold helpers, and alternate-path discovery support that do not depend on app-server `fs/*`.
 - **Observability-Ready**: Telemetry spans, OTLP exporters gated by environment flags, usage stats, and rate limit snapshots.
-- **Realtime API Support**: Full integration with OpenAI Realtime API for bidirectional voice interactions with WebSocket streaming.
+- **Realtime API Support**: Bidirectional voice over the OpenAI Realtime GA WebSocket API using `gpt-realtime-2.1`.
 - **Voice Pipeline**: Non-realtime STT -> Workflow -> TTS pipeline with streaming audio support and multi-turn conversations.
 
 ## Installation
@@ -52,18 +53,18 @@ Add `codex_sdk` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:codex_sdk, "~> 0.23.0"}
+    {:codex_sdk, "~> 0.24.0"}
   ]
 end
 ```
 
-The 0.23 line requires Elixir 1.19 and uses `cli_subprocess_core ~> 0.11.0`
+Version 0.24.0 requires Elixir 1.19 and uses `cli_subprocess_core ~> 0.13.0`
 as its sole internal runtime dependency. The SDK continues to expose
 Codex-native APIs and core facades; callers do not need to depend directly on
 the underlying execution substrate.
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.5 uses erlexec 2.7.0 with its matching native helper.
+0.4.0 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh
@@ -885,7 +886,7 @@ can list them and apply or undo diffs locally:
     ignore_rules: true,       # exec only: exclude ambient policy rules
     service_name: "my_app",   # app-server routing hint
     service_tier: :flex,      # :auto | :default | :flex | :priority
-    web_search_mode: :cached,  # :disabled | :cached | :live (explicit :disabled forces disable override)
+    web_search_mode: :cached,  # :disabled | :cached | :indexed | :live (explicit :disabled forces disable override)
     personality: :pragmatic,   # :friendly | :pragmatic | :none (works consistently on exec/app-server)
     collaboration_mode: :plan  # :plan | :pair_programming | :code | :default | :execute | :custom (app-server)
   )
@@ -1517,7 +1518,7 @@ See the `examples/` directory for comprehensive demonstrations. A quick index:
 - **`tool_bridging_auto_run.exs`** - Auto-run tool bridging with retries and failure reporting
 - **`live_cli_demo.exs`** - Live CLI walkthrough (uses CLI auth)
 - **`live_cli_passthrough.exs`** - Direct wrappers for `completion`, `features`, `login status`, and arbitrary raw `codex` commands
-- **`live_cli_session.exs`** - PTY-backed root `codex` prompt mode via `Codex.CLI.interactive/2`
+- **`live_cli_session.exs`** - headless JSONL via `Codex.CLI.start/2` with read-only sandboxing
 - **`live_oauth_login.exs`** - Native OAuth status/login/refresh demo with an isolated temporary `CODEX_HOME`; prints the browser URL before waiting, supports `--browser`, `--device`, and `--no-browser`, and can optionally show memory-mode app-server auth
 - **`live_app_server_approvals.exs`** - Command/file/permissions approvals over app-server, using a disposable workspace plus temporary `CODEX_HOME` to exercise under-development approval features without mutating your real settings
 - **`live_app_server_dynamic_tools.exs`** - App-server `dynamicTools` host-tool flow that advertises an `echo_json` tool, responds to `DynamicToolCallRequested` with `Codex.AppServer.respond/3`, and fails if no live dynamic tool call is observed
@@ -1528,7 +1529,8 @@ See the `examples/` directory for comprehensive demonstrations. A quick index:
 - **`live_options_config_overrides.exs`** - Options-level global config overrides, precedence, validation, and reserved provider notes
 - **`live_thread_management.exs`** - Thread read/inject/fork/rollback/memory-mode/loaded list workflows
 - **`live_marketplace_management.exs`** - Disposable marketplace flow via `Codex.CLI.marketplace_add/2` plus app-server marketplace add/remove/upgrade helpers
-- **`live_web_search_modes.exs`** - Web search mode toggles with disabled/live validation and cached-mode event reporting
+- **`live_exec_0180.exs`** - Filter app-server features, fork a real thread and resume that fork at low effort
+- **`live_web_search_modes.exs`** - Web search mode toggles with disabled/live validation and cached/indexed event reporting
 - **`live_rate_limits.exs`** - Rate limit snapshot reporting from token usage events
 - **`live_session_walkthrough.exs`**, **`live_exec_controls.exs`**, **`live_tooling_stream.exs`**, **`live_telemetry_stream.exs`**, **`live_usage_and_compaction.exs`** - Additional live examples that stream, track usage, and show approvals/tooling flows
 - **`live_realtime_voice.exs`** - Full realtime voice interaction demo with event handling and CA env notes
@@ -1553,10 +1555,6 @@ mix run examples/live_cli_demo.exs "What is the capital of France?"
 - Browse the user guides on [HexDocs](https://hexdocs.pm/codex_sdk) or generate them with `mix docs`.
 - **Changelog**: [CHANGELOG.md](CHANGELOG.md) summarises release history
 
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
 ## Acknowledgments
 
 - OpenAI team for the Codex CLI and agent technology
@@ -1569,8 +1567,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **[Codex TypeScript SDK](https://github.com/openai/codex/tree/main/sdk/typescript)** - Official TypeScript SDK
 
 ---
-
-<p align="center">Made with ❤️ and Elixir</p>
 
 ## Model Selection Contract
 
@@ -1590,3 +1586,11 @@ orchestration layers infer them from ad hoc behavior.
 The intended recovery posture is to prefer exact thread resumption when a concrete provider session
 id is available, and only fall back to looser “latest session” continuation when the caller
 explicitly chooses that behavior.
+
+## Observing cleanup
+
+Use `Codex.Runtime.Exec.start_attempt/2` to receive a dedicated session and a cleanup handle. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
+
+## License
+
+Licensed under the [MIT License](LICENSE).

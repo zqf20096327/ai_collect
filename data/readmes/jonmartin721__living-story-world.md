@@ -1,372 +1,249 @@
-# Living Storyworld
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.webp">
+    <img src="docs/images/logo-light.webp" alt="Living Storyworld" width="440">
+  </picture>
+</p>
 
-[![Release](https://img.shields.io/github/v/release/jonmartin721/living-story-world?style=flat-square)](https://github.com/jonmartin721/living-story-world/releases)
-[![Tests](https://img.shields.io/github/actions/workflow/status/jonmartin721/living-story-world/test.yml?branch=main&label=tests&style=flat-square)](https://github.com/jonmartin721/living-story-world/actions)
-[![codecov](https://codecov.io/gh/jonmartin721/living-story-world/branch/main/graph/badge.svg)](https://codecov.io/gh/jonmartin721/living-story-world)
-[![Python](https://img.shields.io/badge/dynamic/toml?url=https://raw.githubusercontent.com/jonmartin721/living-story-world/main/pyproject.toml&query=project.requires-python&label=python&style=flat-square&color=blue)](https://www.python.org/downloads/)
-[![License](https://img.shields.io/github/license/jonmartin721/living-story-world?style=flat-square)](LICENSE)
-[![Code style](https://img.shields.io/badge/code%20style-ruff-black?style=flat-square)](https://github.com/astral-sh/ruff)
+<p align="center">Write and illustrate stories with AI models on your own computer.</p>
 
->NovelAI but chill
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#local-illustrations">Local illustrations</a> ·
+  <a href="#narration">Narration</a> ·
+  <a href="docs/how-it-works.md">How it works</a> ·
+  <a href="docs/reference.md">Reference</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
 
-An AI storytelling engine that writes illustrated chapters while maintaining memory. Characters remember past events, locations build history, and your choices actually matter going forward.
+<p align="center">
+  <a href="https://github.com/jonmartin721/living-story-world/actions"><img src="https://img.shields.io/github/actions/workflow/status/jonmartin721/living-story-world/test.yml?branch=main&label=tests&style=flat-square" alt="Tests"></a>
+  <a href="https://codecov.io/gh/jonmartin721/living-story-world"><img src="https://img.shields.io/codecov/c/github/jonmartin721/living-story-world?style=flat-square" alt="Test coverage"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.11%2B-2d4d41?style=flat-square" alt="Python 3.11 or newer"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/jonmartin721/living-story-world?style=flat-square&color=2d4d41" alt="MIT license"></a>
+</p>
 
-I built this to explore whether AI could handle long-form narrative without turning into word salad by Chapter 3. The interesting engineering problems: keeping a knowledge graph consistent across generations, orchestrating multiple AI providers (text + image) with clean abstractions, and streaming progress in real-time without blocking the UI.
+<p align="center">
+  <img src="docs/images/banner.webp" alt="One rainy orchard scene cut into slices, each drawn in a different art style">
+</p>
 
-**Built with:** Python, FastAPI, Server-Sent Events, NovelAI-style memory system
+Living Storyworld writes an illustrated story one chapter at a time. You decide what happens next, the app remembers what came before, and the characters keep the same faces from one picture to the next. It's built for models you run yourself, so everything you write stays on your own machines.
 
----
+<p align="center">
+  <img src="docs/images/demo.webp" alt="Picking a choice, watching the next chapter being written, and seeing its illustration appear">
+  <br>
+  <sub>One chapter with its illustration, sped up. It took 48 seconds with Muse Glimmer 1.5 30B on a 32 GB graphics card.</sub>
+</p>
 
-## Why I Built This
+## What it does
 
-Most AI story generators are goldfish—write one scene, forget everything, write another. I wanted to see if we could maintain a persistent narrative universe where entities (characters, locations, plot threads) survive across generations instead of getting amnesia every chapter.
+### Characters keep their faces
 
-The project started as an experiment in combining modern AI models with classic text adventure mechanics. Could we have the narrative depth of a novel without requiring the creative effort that services like NovelAI demand from users?
+New characters get a portrait, and later pictures are drawn from it. If you don't like how someone looks, open **People**, change their looks and draw them again.
 
-Also, I wanted to play with provider-agnostic patterns to avoid vendor lock-in. Being able to A/B test OpenAI vs Groq vs Together AI side-by-side is useful when everyone's releasing new models every week.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/people-dark.webp">
+  <img src="docs/images/people-light.webp" alt="A chapter with the People panel open. The people in the illustration have the same faces as their portraits.">
+</picture>
 
----
+### The story remembers
 
-## Quick Start
+Each chapter is written with the latest chapters in full, summaries and passages from older ones, and where every character is now. The app fits as much of that as your model can read, and warns you when it isn't enough.
 
-I highly recommend downloading pre-built executables from the [Releases](https://github.com/jonmartin721/living-story-world/releases).
+### You choose what happens next
 
-If you'd rather build from source or contribute:
+Chapters end with three choices. Click one, or write what happens next in your own words, and the next chapter starts. You can read along while it's written and stop it at any point.
+
+If a chapter goes the wrong way, say what should change and have it rewritten. Every version is kept, so you can go back to an earlier one.
+
+### Listen to a chapter
+
+Click **Listen** to have a chapter read aloud by a voice model on your computer. The page follows along and marks the sentence being read. You can skip by paragraph and change the voice or the speed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/listen-dark.webp">
+  <img src="docs/images/listen-light.webp" alt="A chapter being read aloud, with the current sentence marked and the player at the bottom">
+</picture>
+
+### Export a book
+
+Save a world as an EPUB for e-readers, or as a single web page you can send to someone, print or save as a PDF. Both include your illustrations, and the app makes a cover from the one you choose.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/export-dark.webp">
+    <img src="docs/images/export-light.webp" alt="The Export window with the finished cover and the options for format and cover picture" width="640">
+  </picture>
+</p>
+
+### Twelve art styles
+
+<table>
+  <tr>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/storybook-ink.webp" alt="The same scene in the Storybook ink style"><br><sub>Storybook ink</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/watercolor-dream.webp" alt="The same scene in the Watercolor dream style"><br><sub>Watercolor dream</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/gouache.webp" alt="The same scene in the Gouache style"><br><sub>Gouache</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/oil-painting.webp" alt="The same scene in the Oil painting style"><br><sub>Oil painting</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/art-nouveau.webp" alt="The same scene in the Art nouveau style"><br><sub>Art nouveau</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/linocut.webp" alt="The same scene in the Linocut style"><br><sub>Linocut</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/comic-book.webp" alt="The same scene in the Comic book style"><br><sub>Comic book</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/noir-sketch.webp" alt="The same scene in the Noir sketch style"><br><sub>Noir sketch</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/anime.webp" alt="The same scene in the Anime style"><br><sub>Anime</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/cinematic.webp" alt="The same scene in the Cinematic style"><br><sub>Cinematic</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/pixel-rpg.webp" alt="The same scene in the Pixel RPG style"><br><sub>Pixel RPG</sub></td>
+    <td align="center" width="25%"><img src="frontend/src/features/worlds/styles/lowpoly-iso.webp" alt="The same scene in the Low-poly isometric style"><br><sub>Low-poly isometric</sub></td>
+  </tr>
+</table>
+
+There are also 12 story types, from cozy adventure to cosmic horror.
+
+### Your library
+
+Every world has its own characters, art style and story type, and takes its colors from its own pictures. Open one and you're back where you stopped reading. **Ctrl+K** finds chapters, people, places and passages in all of them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/library-dark.webp">
+  <img src="docs/images/library-light.webp" alt="The library with six illustrated worlds">
+</picture>
+
+## Works with
+
+|  | On your computer | Hosted, optional |
+| --- | --- | --- |
+| **Writing** | Ollama, LM Studio, llama.cpp, vLLM, KoboldCpp or any other OpenAI-compatible server | OpenAI, Gemini, OpenRouter |
+| **Illustrations** | ComfyUI, with FLUX.2 klein built in or your own workflow | AI Horde, OpenAI |
+| **Narration** | Kokoro or another OpenAI-compatible speech server | |
+
+The app never switches to a hosted service by itself. If you choose one, your story is sent to that company.
+
+## Quick start
+
+**1. Start a model server.** If you don't have one, install [Ollama](https://ollama.com/download) and download a model that fits your graphics card. The model matters more for the writing than anything else here. With 24 GB of video memory, try [Muse Glimmer 1.5](https://ollama.com/library/muse-glimmer-1.5:30b), which wrote the best chapters in testing and has an Apache 2.0 license:
+
+```bash
+ollama pull muse-glimmer-1.5
+```
+
+**2. Start the app.** Download it for [Windows](https://github.com/jonmartin721/living-story-world/releases/latest/download/LivingStoryworld-windows-x64.exe), [macOS](https://github.com/jonmartin721/living-story-world/releases/latest/download/LivingStoryworld-macos-arm64) (Apple silicon) or [Linux](https://github.com/jonmartin721/living-story-world/releases/latest/download/LivingStoryworld-linux-x64), put it in its own folder and start it there. Your worlds are saved next to it.
+
+<details>
+<summary>If your computer blocks it</summary>
+
+The downloads aren't signed. On Windows, click **More info**, then **Run anyway**. On macOS and Linux, open a terminal in the folder and allow the file to run:
+
+```bash
+# macOS
+xattr -d com.apple.quarantine LivingStoryworld-macos-arm64
+chmod +x LivingStoryworld-macos-arm64
+./LivingStoryworld-macos-arm64
+
+# Linux
+chmod +x LivingStoryworld-linux-x64
+./LivingStoryworld-linux-x64
+```
+
+</details>
+
+<details>
+<summary>Run it from source instead</summary>
+
+You need [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
 git clone https://github.com/jonmartin721/living-story-world.git
 cd living-story-world
+uv run --python 3.12 --no-project --with-requirements requirements.txt python -m living_storyworld
+```
+
+Without uv, install [Python 3.11 or newer](https://www.python.org/downloads/), then run this in the `living-story-world` folder.
+
+Windows:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+.\.venv\Scripts\python -m living_storyworld
+```
+
+macOS and Linux:
+
+```bash
 python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-npm install --prefix frontend
-
-# Start the web interface
-npm run start
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python -m living_storyworld
 ```
 
-To run the full local verification pass from the repo root:
+The app then opens in your browser at `http://localhost:8001`.
 
-```bash
-npm run verify
-```
+</details>
 
-The web app opens at `http://localhost:8001`. New installs use **Ollama for local writing, with illustrations off**. There is no required paid API or subscription.
+**3. Check your model.** On its first start, the app picks a model server that's running on your computer. To use another server or model, open **Settings**. For Muse Glimmer, set **Reasoning** to **Low** there, or it takes about four times as long.
 
-1. Install [Ollama](https://docs.ollama.com/quickstart) and download a model that fits your hardware.
-2. Open **Settings → Story generation**, select Ollama, and click **Check connection**. Choose an installed model and save.
-3. Open **Library → New world**. Add a title and premise, then begin the story.
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings-dark.webp">
+    <img src="docs/images/settings-light.webp" alt="Settings showing a llama.cpp server that was found on this computer" width="480">
+  </picture>
+</p>
 
-Already running LM Studio, vLLM, llama.cpp, or NInfer? Choose **Local OpenAI-compatible server**, enter its loopback URL (including `/v1`), and check the connection. Reasoning defaults to off for faster storytelling; choose **Use server default** if your runtime does not support that parameter. Local generation never falls back to a cloud service. Hardware, electricity, and model licenses are still your responsibility.
+**4. Create a world.** Give it a title and a premise, or start from **Random idea**.
 
-For hosted generation, [Gemini](https://ai.google.dev/gemini-api/docs/pricing) and [Groq](https://console.groq.com/docs/rate-limits) offer quota-limited free tiers that require keys. OpenRouter also offers a free models router. Paid providers are optional and labeled in Settings. Generation stays on your selected provider, even when another key is saved. For free illustrations, choose **AI Horde** with a free account key. Community queues can be slow; requests time out after five minutes. Prompts go to volunteer workers. Anonymous keys are not supported because anonymous images are shared with a dataset.
+If your server isn't listed, it uses an unusual port or is on another computer. Choose **Local OpenAI-compatible server** and enter its address, such as `http://192.168.1.20:1234/v1`.
 
-For local illustrations, choose **ComfyUI**. Start ComfyUI, import an **API-format** workflow in Settings, and select its positive text prompt node. The app replaces that prompt and randomizes seeds, while preserving your model and image dimensions. Use local model nodes (for example Z-Image Turbo or FLUX Schnell); ComfyUI's cloud API nodes can incur charges. This connection needs a working workflow with a Save Image node.
+## Local illustrations
 
-Pollinations now requires authentication and credits; it is no longer a keyless image fallback.
+Use **ComfyUI** with **FLUX.2 klein 4B**, which has an Apache 2.0 license and uses about 13 GB of video memory. Put these three files in ComfyUI's `models` folder:
 
----
-
-## Interface & Workflow
-
-### 1. First-Time Setup
-
-Open Settings to choose generation services, set defaults for new worlds, or manage connections. Reading appearance lives beside the story: four themes, three typefaces, and four text sizes apply immediately.
-
-![Story generation settings with a local model server](screenshots/settings.jpg)
-
-### 2. World Management
-
-The main interface shows all your story worlds in one place. Search by title or premise, see chapter counts, and return to a story from its card.
-
-![Main interface showing world management](screenshots/main-page.jpg)
-
-### 3. Creating a New World
-
-Click "New world" to set a title, premise, story tone, art style, audience, and branching choices. Additional details let you add lore and model overrides. "Random world" in the library generates a starting point you can edit before saving.
-
-![New world editor](screenshots/new-world.jpg)
-
-### 4. Reading & Making Choices
-
-The reader shows chapter text, choices when enabled, and an illustration when one has been generated. Chapter navigation, lore, and reading appearance are available beside the story.
-
-![Clean reading interface](screenshots/reading-mode.jpg)
-
-At key moments in the story, you'll be presented with choices that influence how the narrative unfolds. Select an option to guide the direction of the next chapter.
-
-You can change the latest chapter's choice until you generate the next chapter. Earlier chapters keep their established choices.
-
-![Interactive choice moments](screenshots/make-choices.jpg)
-
----
-
-## Features
-
-- **Persistent Memory** - Stories remember characters and locations across chapters (entity graph tracks continuity)
-- **Multi-Provider Support** - Use Ollama or a local OpenAI-compatible server, or choose a hosted text and image provider in Settings
-- **Visual Styles** - 8 illustration styles from storybook ink to pixel art to oil paintings
-- **Genre Presets** - 12 narrative presets tuned for different story types (fantasy, mystery, sci-fi, horror, etc.)
-- **Real-Time Progress** - Server-Sent Events with status polling to recover from a dropped connection
-- **Choice System** - Choose the next chapter's direction, with changes allowed while it is still the latest chapter
-- **Image Caching** - Avoids redundant API calls by hashing prompts
-- **Random Worlds** - Generator creates unique world combinations with pre-built lore
-- **Web + TUI + CLI** - Three interfaces (browser, terminal UI, command-line)
-
----
-
-## How It Works
-
-### Provider Swapping
-
-One design goal: don't get locked into a single AI provider. OpenAI might be expensive, Groq might be fast, Together AI might have a better model next month.
-
-Text providers share a synchronous interface: pass chat messages to `generate()` and receive a `TextGenerationResult` with content, provider, model, and an estimated cost. For example, to use the provider and model selected in Settings:
-
-```python
-from living_storyworld.providers import get_text_provider
-from living_storyworld.settings import get_api_key_for_provider, load_user_settings
-
-settings = load_user_settings()
-provider = get_text_provider(
-    settings.text_provider,
-    api_key=get_api_key_for_provider(settings.text_provider, settings),
-)
-result = provider.generate(
-    [{"role": "user", "content": "Write an opening scene in a clockmaker's workshop."}],
-    model=settings.default_text_model or None,
-)
-print(result.content)
-```
-
-Now I can A/B test providers side-by-side or switch when one goes down. Currently supports: Ollama, local OpenAI-compatible servers, OpenAI, Groq, Together AI, Hugging Face, OpenRouter, and Gemini.
-
-Same pattern for image providers (ComfyUI, AI Horde, OpenAI, Replicate, Hugging Face, Pollinations, and fal.ai).
-
-### State Management & Entity Graph
-
-World state is stored as JSON files with dataclass serialization. Each world tracks:
-
-```
-worlds/<slug>/
-├── config.json          # WorldConfig (editable title, theme, models, style)
-├── world.json           # WorldState (mutable: characters, locations, chapters)
-├── chapters/            # Generated markdown content
-├── media/
-│   ├── scenes/          # Scene illustrations (PNG)
-│   └── index.json       # Media metadata registry
-└── web/
-    └── index.html       # Static HTML export (via build command)
-```
-
-Entity extraction happens automatically via structured JSON in chapter metadata:
-
-```html
-<!-- {
-  "scene_prompt": "...",
-  "characters_in_scene": ["char-001"],
-  "new_characters": [{"id": "char-002", "name": "...", "description": "..."}],
-  "new_locations": [...],
-  "summary": "..."
-} -->
-```
-
-New entities get registered into `WorldState` during generation, building a persistent knowledge graph. This is how the system remembers that "Lyra" is a character and "Thornhaven" is a location across chapters.
-
-### Real-Time Progress Streaming
-
-Chapter generation uses Server-Sent Events for live progress updates, with status polling if the connection drops:
-
-| Request | Response |
+| File | Folder |
 | --- | --- |
-| `POST /api/worlds/{slug}/chapters` with `{"chapter_length":"medium","no_images":true}` | `{"job_id":"..."}` starts one generation job |
-| `GET /api/worlds/{slug}/chapters/stream/{job_id}` | Named SSE events: `progress` carries stage, percent, and message; `complete` carries the chapter; `error` carries `{"error":"..."}` |
-| `GET /api/worlds/{slug}/chapters/jobs/{job_id}` | Job status (`running`, `complete`, or `error`) plus progress, chapter, and error fields |
+| [flux-2-klein-4b.safetensors](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/resolve/main/flux-2-klein-4b.safetensors) (7.8 GB) | `diffusion_models` |
+| [qwen_3_4b_fp4_flux2.safetensors](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/main/split_files/text_encoders/qwen_3_4b_fp4_flux2.safetensors) (3.8 GB) | `text_encoders` |
+| [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/Flux-2-Klein-4B/resolve/main/split_files/vae/flux2-vae.safetensors) (0.3 GB) | `vae` |
 
-Listen with `addEventListener("progress", ...)` and `addEventListener("complete", ...)`, rather than `onmessage`, because the stream uses named events. The React [useEventStream hook](frontend/src/hooks/useEventStream.ts) handles terminal events and status recovery.
+Start ComfyUI and click **Use** next to it in Settings. Each new character in an illustrated chapter gets a portrait, and later scenes are drawn from it, so their face stays the same. A scene can use up to four portraits, and anyone else in it follows their written looks. The portraits are in the **People** panel, where you can change someone's looks and draw them again.
 
-The backend emits structured events during generation. Reconnecting readers receive the latest status or completed chapter without starting another generation. Completed jobs stay in memory for up to 10 minutes (at most 100 results); restarting the server clears that recovery state.
+To use another model, import a workflow in **API format** and select its positive prompt node. Characters then follow their written looks only. [More about workflows](docs/reference.md#comfyui-workflows)
 
-### Memory System (NovelAI-Inspired)
+## Narration
 
-Context is built via layered injection:
-
-1. **Memory** (always included) - World lore, background, key facts
-2. **Author's Note** (inserted at strategic point) - Style guidance, tone directives
-3. **World Instructions** - Custom world-specific rules
-4. **Preset System Directive** - Genre-specific generation guidance
-5. **Chapter History** - Recent chapter summaries for continuity
-6. **Entity Context** - Active characters and locations in scene
-
-This gives you control over different "levels" of context like NovelAI's lorebooks, but simpler.
-
----
-
-## Design Decisions
-
-### Why Server-Sent Events instead of WebSockets?
-
-Simpler server implementation and automatic reconnect handling. Generation is unidirectional (server → client), so WebSockets would be overkill. SSE gives you real-time updates without the complexity of bidirectional channels.
-
-### Why dataclasses instead of SQLAlchemy?
-
-JSON persistence keeps the project dependency-light and makes the world files human-readable. For a narrative tool, being able to `cat world.json` and see your entity graph is genuinely useful for debugging. Also avoids the overhead of an ORM for what's essentially a document store.
-
-### Why FastAPI + Textual + PyWebView?
-
-I wanted to build three interfaces (CLI, TUI, web) from one backend. FastAPI's async support made SSE easy, Textual handles the terminal UI, and PyWebView wraps the web interface for a "desktop app" feel without Electron bloat.
-
-### Why multiple providers instead of just OpenAI?
-
-Vendor lock-in sucks. Also, different providers have different strengths—Groq is blazingly fast, Together AI has open models, Gemini has a generous free tier. Being able to compare outputs side-by-side is valuable.
-
----
-
-## Visual Styles
-
-These affect how generated images look to a very high degree.
-
-Available illustration styles:
-- `storybook-ink` - Ink and wash illustrations with subtle color accents
-- `pixel-rpg` - 16-bit pixel art style (classic JRPG aesthetic)
-- `lowpoly-iso` - Isometric low-poly scenes
-- `watercolor-dream` - Soft watercolor paintings with bleeding edges
-- `noir-sketch` - High contrast ink drawings (black and white)
-- `art-nouveau` - Art Nouveau poster style with flowing lines
-- `comic-book` - Classic comic book look with halftone dots
-- `oil-painting` - Classical oil paintings with visible brushstrokes
-
-Each style pack includes base prompt, negative prompt, and style modifiers for consistent output.
-
----
-
-## Narrative Presets
-
-These affect pacing, tone, maturity level, and how the story is told. Large effect on narrative output!
-
-Story genres:
-- `cozy-adventure` - Character-driven stories with gentle stakes (think Stardew Valley)
-- `epic-fantasy` - High fantasy with kingdoms, magic, and large-scale conflicts
-- `solarpunk-explorer` - Hopeful eco-futurism and community building
-- `whimsical-fairy-tale` - Modern fairy tales with charm and moral elements
-- `noir-mystery` - Urban crime stories with cynical detectives
-- `gothic-horror` - Atmospheric horror with family secrets and dread
-- `cosmic-horror` - Existential stories about incomprehensible forces (Lovecraftian)
-- `cyberpunk-noir` - Near-future tech noir with corporate intrigue
-- `slice-of-life` - Everyday moments and character relationships
-- `historical-intrigue` - Period stories with political maneuvering
-- `post-apocalyptic` - Survival and rebuilding after societal collapse
-- `space-opera` - Grand interstellar adventures
-
-Each preset specifies temperature, system instructions, pacing, and content maturity level.
-
----
-
-## CLI Reference
+Use [Kokoro](https://github.com/remsky/Kokoro-FastAPI), a small voice model with an Apache 2.0 license. It doesn't need a graphics card. With [Docker](https://docs.docker.com/get-started/get-docker/) installed, this starts it and takes about 5 GB of disk space:
 
 ```bash
-# World initialization
-python3 -m living_storyworld.cli init \
-  --title "World Name" \
-  --theme "Theme description" \
-  --style storybook-ink
-
-# init inherits the image model from Settings; --image-model overrides it.
-# Select a narrative preset when generating a chapter:
-
-# Chapter generation
-python3 -m living_storyworld.cli chapter \
-  --world world-slug \
-  --preset cozy-adventure
-
-# Scene image generation
-python3 -m living_storyworld.cli image scene \
-  --world world-slug \
-  --chapter 1
-
-# Static HTML build (shareable export)
-python3 -m living_storyworld.cli build --world world-slug
-
-# Configuration management
-python3 -m living_storyworld.cli setup
-
-# Launch web interface
-python3 -m living_storyworld.cli web --no-browser --port 8001
-
-# Interactive TUI (terminal interface)
-python3 -m living_storyworld.cli play
+docker run -d --name kokoro -p 127.0.0.1:8880:8880 ghcr.io/remsky/kokoro-fastapi-cpu:v0.11.0
 ```
 
-## Frontend Development
+After a restart, start it again with `docker start kokoro`. The app looks for it at that address, so there's nothing to set up. Click **Listen** at the top of a chapter, and it starts after a few seconds. What was read is saved, so the next time it starts right away. [More about speech servers](docs/reference.md#speech-servers)
 
-The FastAPI app serves built assets from `living_storyworld/web/`, and that directory is generated from the React/Vite app in `frontend/`.
+## How a chapter is made
 
-```bash
-# Install once
-npm install --prefix frontend
-
-# Run frontend tests
-npm test --prefix frontend
-
-# Build the production UI into living_storyworld/web/
-npm run build --prefix frontend
+```mermaid
+flowchart TB
+    choice([Your choice]) --> write[Write the chapter]
+    memory[(Story so far)] --> write
+    write --> notes[Take notes]
+    notes --> memory
+    notes --> portraits[Draw new characters]
+    portraits --> picture[Draw the scene]
 ```
 
----
+The model writes plain prose first, so you can read along. A second request reads the finished chapter and notes down what happened, who was there and what they look like. The chapter is saved before anything is drawn, so a failed picture never costs you the text. [Read more](docs/how-it-works.md)
 
-## API Keys & Configuration
+**Built with** Python, FastAPI, React and TypeScript.
 
-Local writing needs no cloud key. For optional hosted services, add a key under **Settings → Connections**; the browser only receives key-presence flags. Keys are stored in plain text in `~/.config/living_storyworld/config.json` (or `$XDG_CONFIG_HOME/living_storyworld/config.json`). The app attempts to restrict file permissions, but this is not encrypted credential storage.
+## Why I built this
 
-If your local OpenAI-compatible server requires a key, save it under Connections or set `LOCAL_API_KEY`. Environment keys take precedence over saved keys for both connection checks and generation.
+Most AI story generators are goldfish: write one scene, forget everything, write another. I wanted to see if we could maintain a persistent narrative universe where characters, locations and plot threads survive across generations instead of getting amnesia every chapter.
 
-Existing world and model settings are preserved. To have an older world follow current app defaults, open **Edit world → Additional details** and clear its model overrides. Saved model IDs must match the provider selected in Settings. Retired Gemini models produce an actionable error instead of silently changing the story's model.
-
-### Security Notes
-
-This runs on localhost only by default (`127.0.0.1`). Don't expose it to the internet—there's no authentication, no rate limiting, and I haven't done a real security audit.
-
-Some basic protections in place:
-- Slug validation prevents path traversal attacks (`../../../etc/passwd` won't work)
-- The shared URL image downloader limits downloads to 50 MB with a 30-second request timeout; other image paths have provider-specific limits
-- HTML output is escaped to prevent XSS
-- CORS is locked to localhost origins
-- Settings saves attempt owner-only file permissions (`600`); protection depends on the operating system and filesystem
-
-Good enough for a local tool, not production-ready.
-
----
-
-## Known Limitations & Future Ideas
-
-### Current Limitations
-
-- The local API runs one mutation per world at a time. Run a single server process; CLI writes and multiple server processes do not share this guard.
-- Entity extraction relies on LLM structured output—can be flaky with smaller models
-- Image generation time depends on the model, hardware, and service queue; AI Horde and ComfyUI jobs time out after five minutes.
-- No built-in story branching visualization (choice tree)
-- Reroll, deletion, and choice changes are limited to the latest chapter so later chapters retain their established history.
-- Rerolls save a new Markdown revision and retain the prior file. Newly generated chapters include an entity snapshot; legacy chapters retain existing entity facts because historical snapshots are unavailable. There is no revision restore UI yet.
-
-### Future Ideas
-
-- WebSocket support for collaborative story editing
-- RAG-style long-term memory (vector DB for searching chapter history)
-- Character portrait generation with consistent face models (LoRA fine-tuning?)
-- Export to EPUB/PDF with embedded images
-- Story branching visualization (interactive choice tree)
-- Multi-user worlds (shared narrative universe)
-
----
+The first version could only use hosted services. Local models have gotten a lot better since then, and that's what got me working on this again. The new version is built for running them yourself, so what you make with it stays private.
 
 ## Contributing
 
-Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for development guidelines, code style requirements, and pull request process.
-
-**Found a bug?** Please [open an issue](https://github.com/jonmartin721/living-story-world/issues) on GitHub.
-
----
+Bug reports and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the setup and code style, and bugs go in [issues](https://github.com/jonmartin721/living-story-world/issues).
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+[MIT](LICENSE)

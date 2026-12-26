@@ -21,17 +21,25 @@ A real run, sped up: 12 minutes of processing on a CPU-only worker. Clip 1 follo
 
 ## Screenshots
 
-Dark mode with the Nara theme is the default; the dashboard follows the browser language (Bahasa Indonesia or English, switchable in one click; these shots use English). Names, emails and the demo video are made up.
+Dark mode with the Nara theme is the default; the dashboard follows the browser language (Bahasa Indonesia or English, switchable in one click; these shots use English). Names and emails in the admin shots are made up.
 
-Clipper (one-click flow):
+Clipper (one-click flow), the same in the desktop app and on a server:
 
 | | |
 | --- | --- |
 | ![Create clips](screenshots/clipper-new.png) Create clips: upload or YouTube link | ![Progress](screenshots/clipper-progress.png) Live progress per stage |
-| ![Results](screenshots/clipper-results.png) Results: word-by-word captions, MP4/ZIP, rerun | ![History](screenshots/clipper-history.png) History |
-| ![Workers](screenshots/clipper-workers.png) Workers and install command | ![Settings](screenshots/clipper-settings.png) Clip defaults |
+| ![Results](screenshots/clipper-results.png) Results: point at a clip to play it, open the editor or download | ![History](screenshots/clipper-history.png) History |
+| ![Workers](screenshots/clipper-workers.png) Workers: the desktop app brings its own | ![Settings](screenshots/clipper-settings.png) Clip defaults and your watermark |
 | ![Results, light](screenshots/clipper-results-light.png) Results, light | ![Users, light](screenshots/users-light.png) Users, light |
 | ![Results, phone](screenshots/clipper-results-phone.png) Results on a phone | ![Create clips, phone](screenshots/clipper-new-phone.png) Create clips on a phone |
+
+Clip editor:
+
+| | |
+| --- | --- |
+| ![Cut](screenshots/editor-cut.png) Cut, fix or highlight words in the transcript | ![Watermark](screenshots/editor-watermark.png) Watermark: nine positions, size and transparency |
+| ![Camera](screenshots/editor-position.png) Camera: focus, zoom and layout per part | ![Editor, light](screenshots/editor-light.png) Title card, light |
+| ![Select clips](screenshots/clipper-select.png) Select clips to watermark, download or delete them together | |
 
 Admin (from the boilerplate, plus the worker queue):
 
@@ -50,7 +58,8 @@ Admin (from the boilerplate, plus the worker queue):
 
 ## Features
 
-- Clip editor: open any clip with **Edit** to trim it, cut words out of the transcript, move the camera focus or zoom, change the layout per part, fix and highlight caption words, add a title, and undo as you go. The preview plays in the browser; **Save & render** renders only that clip again, and every save is a version you can restore.
+- Clip editor: open any clip with **Edit** to trim it, cut words out of the transcript, move the camera focus or zoom, change the layout per part, fix and highlight caption words, add a title or your watermark, and undo as you go. Click a part in the preview to change it. Edits save themselves; **Render MP4** makes the new file for that clip only, and every render is a version you can restore.
+- Watermark: a PNG, JPG or WebP in one of nine positions, with its own size and transparency. Set it once in **Settings** for every new clip, or change it per clip or for several at once.
 - Auth: JWT access token + rotating refresh cookie (reuse revokes the session), forgot/reset password (web link or mobile OTP), invites, email verification, session list/revoke, mobile clients via `X-Client: mobile`.
 - RBAC: roles, permission catalog, `self|team|all` scopes, role-required TOTP 2FA with backup codes.
 - Users: list/sort/filter, bulk actions, soft delete/restore, CSV/XLSX export, CSV import with preview.
@@ -62,7 +71,13 @@ Admin (from the boilerplate, plus the worker queue):
 
 ## Desktop app (beta)
 
-For one person on one computer: download the installer for macOS (Apple Silicon) or Windows (x64) from [Releases](https://github.com/rekanara/nara-clipper/releases/latest), open it, and the dashboard opens in your browser. No Docker, no terminal, no sign-in; everything (database, videos, clips) stays in your user folder. The installers are not signed yet, so macOS asks you to allow it once in **System Settings → Privacy & Security → Open Anyway**, and Windows SmartScreen needs **More info → Run anyway**. Check the SHA-256 in the release notes first.
+For one person on one computer: download the installer for macOS (Apple Silicon) or Windows (x64) from [Releases](https://github.com/rekanara/nara-clipper/releases/latest), open it, and Nara Clipper opens in its own window. No Docker, no terminal, no sign-in; everything (database, videos, clips) stays in your user folder. The installers are not signed yet, so macOS asks you to allow it once in **System Settings → Privacy & Security → Open Anyway**, and Windows SmartScreen needs **More info → Run anyway**. Check the SHA-256 in the release notes first.
+
+![The Nara Clipper window on a Mac, on the Create clips page](screenshots/desktop-window.png)
+
+Closing the window does not stop your clips: the app stays in the menu bar (macOS) or the system tray (Windows) until you quit it there. The window uses the web view of the system (WebKit, or WebView2 on Windows, which the installer adds when it is missing); **Open in browser** in the same menu shows the dashboard in a tab instead.
+
+<img src="screenshots/desktop-menu.png" alt="The Nara Clipper menu in the macOS menu bar: Open Nara Clipper, Open in browser, Open data folder, Open logs folder, Quit" width="144">
 
 ## Setup
 

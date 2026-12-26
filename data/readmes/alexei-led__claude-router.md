@@ -97,6 +97,7 @@ Costs are list-price estimates. The [coding agent routing report](docs/reports/r
 | Open the pane                          | `/router`, or **Router** on the band                                                     |
 | Turn routing on or off                 | `/router on`, `/router off`                                                              |
 | Lean cheaper or stronger               | `/router mode cost\|balanced\|quality`                                                   |
+| Switch to a named set of routing changes | `/router use <name>`                                                                  |
 | Pin the next turn to a tier            | `/router pin micro\|low\|medium\|high`                                                   |
 | Change the effort of the next turn     | `/router effort up\|down`                                                                |
 | Move one turn from the prompt          | Start it with `morethink`, `highthink`, `maxthink`, `lessthink`, `lowthink` or `nothink` |
@@ -117,7 +118,7 @@ For classification, Router sends text only to the classifier you select. The opt
 | Valar Joey, Valar Elephant                            | Valar API key with Decisions access | api.valarhq.ai          |
 | Ollama                                                | None by default                     | This machine by default |
 
-Router sends the current prompt and some recent dialogue. It masks [text that looks like a secret](docs/configuration.md#classifier-secret-redaction) first, but it can miss one. See [what Router sends](docs/architecture.md#text-sent-to-a-classifier).
+Router sends the current prompt and some recent dialogue. It masks [text that looks like a secret](docs/configuration.md#classifier-secret-redaction) first, but it can miss one. See [what Router sends](docs/architecture.md#text-sent-to-a-classifier). If you turn on [`context.sendNamedFile`](docs/configuration.md#send-a-named-file-to-the-classifier) (off by default), it also sends the start of a file your prompt names.
 
 ## Documentation
 

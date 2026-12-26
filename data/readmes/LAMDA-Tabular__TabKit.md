@@ -10,7 +10,7 @@
   <a href="https://pypi.org/project/tfmkit/"><img src="https://img.shields.io/pypi/v/tfmkit?label=PyPI&amp;labelColor=374151&amp;color=0073b7" alt="PyPI version"></a>
   <a href="https://pepy.tech/projects/tfmkit"><img src="https://static.pepy.tech/personalized-badge/tfmkit?period=total&amp;units=INTERNATIONAL_SYSTEM&amp;left_color=BLACK&amp;right_color=GREEN&amp;left_text=downloads" alt="PyPI Downloads"></a>
   <a href="docs/models.md"><img src="https://img.shields.io/badge/31_models-37_variants-6f42c1?labelColor=374151" alt="31 models, 37 variants"></a>
-  <a href="https://colab.research.google.com/github/LAMDA-Tabular/TabKit/blob/main/examples/quickstart.ipynb"><img src="https://img.shields.io/badge/Try_in_Colab-374151?logo=googlecolab&amp;logoColor=F9AB00" alt="Try in Colab"></a>
+  <a href="https://colab.research.google.com/github/LAMDA-Tabular/TabKit/blob/main/examples/notebooks/TabKit_in_5_minutes.ipynb"><img src="https://img.shields.io/badge/Try_in_Colab-374151?logo=googlecolab&amp;logoColor=F9AB00" alt="Try in Colab"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Contributions-Welcome-2ea44f?labelColor=374151" alt="Contributions Welcome"></a>
 </p>
 
@@ -20,12 +20,13 @@
   <a href="#supported-models">Models</a> ·
   <a href="#pretrain-and-fine-tune-models">Training</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
-  <a href="examples/README.md">Examples</a> ·
+  <a href="https://lamda-tabular.github.io/TabKit/examples.html#tutorials">Tutorials</a> ·
+  <a href="docs/faq.md">FAQ</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="#citation">Citation</a>
 </p>
 
-**TabKit** is an open-source PyTorch framework for defining, training, and running [tabular foundation models](docs/models.md). It provides a common interface for developing new methods, evaluating them across model families, and applying them in different domains.
+**TabKit** is an open-source PyTorch framework for [tabular foundation models](docs/models.md), designed to advance TFM research and facilitate applications across diverse domains. It provides a unified interface for pretraining, fine-tuning, inference, and benchmarking.
 
 <p align="center">
   <a href="docs/assets/tabkit-animation.mp4"><img src="docs/assets/tabkit-animation.webp" width="500" alt="Thirteen model logos come together to form the TabKit icon"></a>
@@ -48,9 +49,9 @@
 
 **Tabular foundation models (TFMs)** are neural networks pretrained on a wide range of tabular prediction tasks to generalize to new datasets with different features and targets. TabKit focuses on models such as [TabPFN](https://www.nature.com/articles/s41586-024-08328-6) and [TabICL](https://proceedings.mlr.press/v267/qu25d.html) that use **in-context learning (ICL)**. Given a new table, these models use labeled rows (the *support set*) to predict a class or a continuous value for each *query row* without updating their weights.
 
-**TabKit** implements each architecture as a [PyTorch module](docs/pytorch.md) and exposes it through a [scikit-learn-style interface](docs/inference.md) for classification and regression. To switch between TabPFN, TabICL, Kumo, and Lattice, change the model name in `AutoModel.from_name`. You can also work directly with the same network to [extract representations](docs/predictions.md#query-embeddings), modify layers, or [fine-tune a checkpoint](docs/finetuning.md).
+**TabKit** implements each architecture as a [PyTorch module](docs/pytorch.md) and exposes it through a [scikit-learn-style interface](docs/inference.md) for classification and regression. To switch models, change the name passed to `AutoModel.from_name`. You can also work directly with the same network to [extract representations](docs/predictions.md#query-embeddings), modify layers, or [fine-tune a checkpoint](docs/finetuning.md).
 
-TabKit separates the network from [preprocessing, ensembling, and postprocessing](docs/processing.md). For example, you can implement a [context selection strategy](docs/inference.md#choose-support-per-query) once and study how it performs across model families under [distribution shift](examples/streaming_context.py). When [developing a new architecture](docs/develop-a-model.md), you can reuse the same [Trainer](docs/trainer.md), data generators, and [benchmark protocols](benchmarks/README.md).
+TabKit separates the network from [preprocessing, ensembling, and postprocessing](docs/processing.md). For example, you can implement a [context selection strategy](docs/inference.md#choose-support-per-query) once and study how it performs across model families under [distribution shift](examples/research/streaming_context.py). When [developing a new architecture](docs/develop-a-model.md), you can reuse the same [Trainer](docs/trainer.md), data generators, and [benchmark protocols](benchmarks/README.md).
 
 <a id="features"></a>
 
@@ -109,7 +110,7 @@ Use [`Trainer`](docs/trainer.md) to [pretrain a model from scratch](#pretrain-a-
 
 ### Build on shared PyTorch components
 
-Use [row embeddings and member predictions](docs/predictions.md) as inputs to another method. For experiments inside a model, [differentiate predictions with respect to input features](docs/pytorch.md#input-gradients) or run a task head on [several tables at once](examples/batched_forward.py).
+Use [row embeddings and member predictions](docs/predictions.md) as inputs to another method. For experiments inside a model, [differentiate predictions with respect to input features](docs/pytorch.md#input-gradients) or run a task head on [several tables at once](examples/inference/batched_forward.py).
 
 ### Switch preprocessing and postprocessing
 
@@ -121,7 +122,7 @@ Define a [`ProcessingRecipe`](docs/processing.md) once and pass `processing=reci
 
 ### Choose attention backends and KV cache quantization
 
-Set `attention_backend` and `kv_cache_dtype` independently in `tk.AutoModel.from_name`. On [supported models](docs/runtime.md#attention-compute-and-kv-storage), you can keep PyTorch SDPA and quantize only the cached keys and values.
+Set `attention_backend` and `kv_cache_format` independently in `tk.AutoModel.from_name`. On [supported models](docs/runtime.md#attention-compute-and-kv-storage), you can keep PyTorch SDPA and quantize only the cached keys and values.
 
 <details>
 <summary><strong>Attention backends and KV cache formats</strong></summary>
@@ -142,9 +143,11 @@ FP8 attention uses compatible CUDA kernels and falls back to SDPA for other inpu
 
 ## 🚀 Quickstart
 
+[**TabKit in 5 minutes**](https://lamda-tabular.github.io/TabKit/tutorials/five-minutes.html) · [Interactive demo](https://lamda-tabular.github.io/TabKit/TabKit_in_5_minutes.html) · [Run in Colab](https://colab.research.google.com/github/LAMDA-Tabular/TabKit/blob/main/examples/notebooks/TabKit_in_5_minutes.ipynb) · [All tutorials](examples/README.md#tutorials)
+
 ### Installation
 
-TabKit requires **Python 3.12+** and **PyTorch 2.9+**. For both examples, install [`tfmkit`](https://pypi.org/project/tfmkit/) with the [extras](docs/models.md) for Kumo-Small and Lattice-tiny. Import it as `tabkit`.
+TabKit requires **Python 3.12+** and **PyTorch 2.9+**. For the prediction example, install [`tfmkit`](https://pypi.org/project/tfmkit/) with the [extras](docs/models.md) for Kumo-Small and Lattice-tiny. Import it as `tabkit`.
 
 ```bash
 python -m pip install 'tfmkit[kumo,lattice]'
@@ -186,7 +189,7 @@ for name in ("Kumo-Small", "Lattice-tiny"):
     print(name, f"{(labels == y_val).mean():.1%} accuracy")
 ```
 
-Here `fit` prepares the labeled rows as context and keeps the weights fixed. Use `predict_proba` for probabilities in `model.classes_` order. For [regression](examples/regression.py), set `task="regression"` and supply a numerical target.
+Here `fit` prepares the labeled rows as context and keeps the weights fixed. Use `predict_proba` for probabilities in `model.classes_` order. For [regression](examples/inference/regression.py), set `task="regression"` and supply a numerical target.
 
 TabKit uses each model's default ensemble. Pass `num_estimators=1` to `from_name` to [run a single member](docs/inference.md#single-member-and-ensemble-inference).
 
@@ -205,12 +208,18 @@ trainer = tk.Trainer(
     model=model,
     args=tk.TrainingArguments(max_steps=5, batch_size=4),
     train_dataset=tk.GaussianPrior(task="classification", seed=42),
+    inference_recipe=tk.AutoModel.from_name("Kumo-Small", task="classification").recipe,
 )
 result = trainer.train()
 print(f"Completed {result.steps} updates")
+
+path = trainer.save_model("results/kumo-classifier")
+classifier = tk.AutoModel.from_pretrained(path, interface="estimator")
 ```
 
-For a longer run, try the [600-step example](examples/README.md#pretrain-a-model-from-scratch) with a random forest baseline and learning curves in Trackio. The [Trainer guide](docs/trainer.md#save-and-reuse-the-processor) shows how to save the weights, processor and decoder together for inference.
+The export pairs your trained weights with Kumo-Small's inference recipe. Use `classifier.fit(X_train, y_train)` on a new table. To develop a new model, [start a standalone project](docs/native-model-adaptation.md#start-a-model-project) and either [write the network](examples/templates/deepnw/README.md) or [replace one encoder](examples/templates/gated_kumo/README.md).
+
+For a longer run, try the [600-step example](examples/README.md#pretrain-a-model-from-scratch) with a random forest baseline and learning curves in Trackio. The [Trainer guide](docs/trainer.md#save-and-reuse-the-processor) covers processors, decoders and publishing.
 
 <a id="compare-fit-and-inference-times-under-the-same-protocol"></a>
 <a id="benchmarks"></a>
@@ -260,7 +269,9 @@ TabKit's [extensions](docs/extensions/README.md) use the same estimator interfac
 | Application                                                    | What you can do                                                                                                                             |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Conformal prediction](docs/extensions/conformal-prediction.md) | Use held-out data to calibrate prediction sets for classification or prediction intervals for regression.                                   |
-| [Interpretability](docs/extensions/interpretability.md)         | Explain individual predictions with Shapley values or measure [feature group importance](docs/extensions/grouped-permutation-importance.md). |
+| [Conditional randomization](docs/extensions/conditional-prediction.md#conditional-randomization) | Test whether a feature helps predict the target given the other columns. |
+| [Bayesian optimization](docs/predictions.md#bayesian-optimization) | Rank candidates by expected improvement, probability of improvement or a confidence bound. |
+| [Interpretability](docs/extensions/interpretability.md) | Use `tk.analyze` to inspect member disagreement, [feature importance](docs/extensions/grouped-permutation-importance.md), Shapley values and attention to training rows. |
 | [Unsupervised learning](docs/extensions/unsupervised.md)        | Impute missing values, detect outliers and sample new rows from mixed numerical and categorical data.                                       |
 | [Synthetic data generation](docs/extensions/tabebm.md)          | Generate numerical samples for each class with TabEBM.                                                                                      |
 | [Many-class classification](docs/extensions/many-class.md)      | Split a task that exceeds a model's class limit into smaller classification problems.                                                       |
@@ -280,7 +291,7 @@ The [research examples](examples/README.md#research-examples) show how to study 
 
 **Contributions are welcome!** You can help by reproducing a bug, improving a guide, sharing a runnable example or reviewing a [pull request](https://github.com/LAMDA-Tabular/TabKit/pulls). [Open an issue](https://github.com/LAMDA-Tabular/TabKit/issues/new/choose) to discuss an idea, or [submit a PR directly](CONTRIBUTING.md#pull-requests) if your change is ready.
 
-- **Models.** [Propose an original architecture](https://github.com/LAMDA-Tabular/TabKit/issues/new?template=original-model.yml), [adapt a published model](docs/native-model-adaptation.md) or [register an external model](examples/add_model.py).
+- **Models.** [Propose an original architecture](https://github.com/LAMDA-Tabular/TabKit/issues/new?template=original-model.yml), [adapt a published model](docs/native-model-adaptation.md) or [register an external model](examples/templates/add_model.py).
 - **Training and inference.** Contribute a [data prior](docs/trainer.md#register-a-generator), a [processing step](docs/processing.md) or a [runtime optimization](docs/runtime.md).
 - **Benchmarks.** [Add a benchmark](CONTRIBUTING.md#add-a-benchmark) or reproduce [published results](benchmarks/README.md).
 
@@ -322,7 +333,7 @@ Explore more open-source projects from our team.
 
 ## Citation
 
-If you use TabKit in your research, please cite the software using the following BibTeX entry.
+If you use TabKit in your research, please cite the software using [CITATION.cff](CITATION.cff) or the BibTeX entry below.
 
 ```bibtex
 @misc{tabkit2026,

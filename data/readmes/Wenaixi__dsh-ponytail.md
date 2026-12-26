@@ -4,7 +4,7 @@
 
 [![npm](https://img.shields.io/npm/v/@wenaixi%2Fdsh-ponytail?label=npm&color=CB3837)](https://www.npmjs.com/package/@wenaixi/dsh-ponytail)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-0.3.x-7c3aed)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.4.x-7c3aed)](https://github.com/deepseek-ai/deepseek-harness)
 [![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-5FA04E)](https://nodejs.org)
 [![pnpm](https://img.shields.io/badge/pnpm-%3E%3D10-F69220)](https://pnpm.io)
 
@@ -13,7 +13,7 @@
   <em>The best code is the code you never wrote.</em>
 </p>
 
-A DeepSeek Harness (DSH) port of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), maintained independently (ADR-0010). Injects the 7-rung ladder directly into system prompts, provides 6 specialized skills, and registers zero tools.
+A DeepSeek Harness (DSH) port of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), maintained independently (ADR-0010). Injects the 7-rung ladder directly into system prompts, provides 7 specialized skills, and registers zero tools.
 
 ## What it is
 
@@ -23,7 +23,7 @@ Features a **Zero Cache Miss Architecture** (ADR-0012): once a session is activa
 
 ## Install
 
-Needs the DSH runtime (`npm i -g @deepseek-ai/dsh`). Node and pnpm floors are in the badges above. Examples use the `web` profile; substitute your own profile name.
+Needs the DSH runtime (`>=0.4.0-alpha.1 <=0.4.99`, `npm i -g @deepseek-ai/dsh`); the old 0.3.x line is no longer supported. Node and pnpm floors are in the badges above. Examples use the `web` profile; substitute your own profile name.
 
 ```bash
 # Install
@@ -40,7 +40,7 @@ dsh --profile <profile> --dump-config | grep -A2 ponytail
 
 ```
 /ponytail            Report the current level (does not switch)
-/ponytail full       Switch to full mode (all 7 rungs active)
+/ponytail full       Switch to full mode (default complete rules)
 /ponytail lite       Do the bare minimum
 /ponytail ultra      Challenge the requirement itself first
 /ponytail off        Disable injection
@@ -66,22 +66,23 @@ Exceptions and boundaries: explicitly resetting to the default (`unset` in the p
 
 | Skill | Description |
 |---|---|
-| `/ponytail` | Core mode: 7-rung ladder, lazy senior dev mindset |
-| `/ponytail-review` | Over-engineering code review: hunt for code that can be deleted |
-| `/ponytail-audit` | Whole-repo complexity audit, ranked by deletion yield |
-| `/ponytail-debt` | Harvest `ponytail:` comments into an actionable debt ledger |
-| `/ponytail-gain` | Minimal metrics dashboard showing code reduction benchmarks |
+| `/ponytail` | Core mode: smallest complete change, lazy senior dev mindset |
+| `/ponytail-review` | Quality review of a change: bugs, security, load, tests, speed, and code to cut |
+| `/ponytail-audit` | Whole-repo quality audit, ranked with concrete fixes |
+| `/ponytail-debt` | Harvest `shortcut:` (and older `ponytail:`) comments into a debt ledger |
+| `/ponytail-gain` | Measured-impact scoreboard from the agentic benchmark |
+| `/ponytail-task-to-pr` | Turn a task into a reviewed GitHub PR, up to 10 review rounds; runs only when called |
 | `/ponytail-help` | Quick reference card for modes, commands, and skills |
 
 ## Skill Bodies and Description Languages
 
 Skill bodies are based on the upstream DietrichGebert/ponytail English originals and carry registered local rewrites (DSH host adaptations and measured corrections). The per-skill rewrite list lives in [`docs/upstream-rewrites.md`](https://github.com/Wenaixi/dsh-ponytail/blob/main/docs/upstream-rewrites.md) and is asserted by `scripts/verify.mjs`, so an upstream sync cannot silently overwrite a local fix.
 
-Model catalog views and configuration forms share the exact same description string, governed by `skillDescriptionLang` (three-state: explicit Chinese `zh` / explicit English `en` / unconfigured `auto`). When unconfigured, it follows the host's `locale.preference` (English triggers English alignment; others default to Chinese). Explicit selection locks the language. Canonical descriptions reside in `skills/descriptions.zh.json` and `skills/descriptions.en.json`, served live via `ctx.remote.ponytail.snapshot()`. When a description entry is missing or its file cannot be read, that item falls back to the built-in short description for the current language, then to the skill's `SKILL.md` frontmatter, and finally to its id; the panel and model catalog share this path.
+Model catalog views and configuration forms share the exact same description string, governed by `skillDescriptionLang` (three-state: explicit Chinese `zh` / explicit English `en` / unconfigured `auto`). When unconfigured, it follows the host's explicit `locale.preference`; if that is unset, it reads the OS/ICU locale used by the desktop process, selecting Chinese only for a `zh` primary language subtag and falling back to English otherwise, matching DSH's own English fallback. Explicit selection locks the language. Canonical descriptions reside in `skills/descriptions.zh.json` and `skills/descriptions.en.json`, served live via `ctx.remote.ponytail.snapshot()`. When a description entry is missing or its file cannot be read, that item falls back to the built-in short description for the current language, then to the skill's `SKILL.md` frontmatter, and finally to its id; the panel and model catalog share this path.
 
 ## Configuration Panel
 
-The card detail view provides an embedded settings panel: intensity level control, toggle switches for all 6 skills (disabling the main `ponytail` skill turns off the entire ladder injection and mode reminders), a one-click reset button, and a 3-tier priority diagnostic chain displaying environment variables, profile patches, and built-in fallbacks with their active hit states. The reset confirmation names the deployment-default level that will apply after reset, or explains that an environment lock keeps the runtime level unchanged.
+The card detail view provides an embedded settings panel: intensity level control, toggle switches for all 7 skills (disabling the main `ponytail` skill turns off the entire prompt injection and mode reminders), a one-click reset button, and a 3-tier priority diagnostic chain displaying environment variables, profile patches, and built-in fallbacks with their active hit states. The reset confirmation names the deployment-default level that will apply after reset, or explains that an environment lock keeps the runtime level unchanged.
 
 The level segmented control reflects only the actual persisted configuration. When `defaultMode` is not configured in the patch, the control highlights the appended `unset` segment. The currently active runtime level is displayed distinctly in the diagnostic header text.
 

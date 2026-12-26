@@ -685,7 +685,8 @@ Prisma::text()
 ### withReasoning
 
 Enable reasoning or pass `false` to minimize it: Google Gemini and Ollama disable thinking,
-OpenRouter excludes reasoning and OpenAI uses minimal effort. Providers without a reasoning
+OpenRouter excludes reasoning, OpenAI, Meta and Perplexity use minimal effort and Mistral Small,
+Medium and Magistral no reasoning. It wins over the thinking budget. Providers without a reasoning
 control ignore it; options passed to `write()`, `stream()` or `structure()` take precedence.
 
 ```php
@@ -705,8 +706,9 @@ $response = Prisma::text()
 
 Set the thinking budget in tokens for models with extended thinking. Anthropic, OpenAI,
 Google Gemini and Bedrock use the token count, other OpenAI-compatible providers an effort
-level (&#8804; 1024 low, &#8804; 8192 medium, above high; Kimi: low/high/max). Mistral ignores
-it when provider tools are used.
+level (&#8804; 1024 low, &#8804; 8192 medium, above high; Kimi and Mistral 5: low/high/max;
+Mistral Small, Medium and Magistral: none/high/high). Mistral ignores it for models without
+adjustable reasoning and when provider tools are used. Effort levels passed as option take precedence.
 
 ```php
 public function withThinkingBudget( ?int $budget ) : self
@@ -2349,6 +2351,4 @@ public function resume( string $jobId ) : FileResponse
 
 **Supported providers:**
 
-* Adobe Firefly: The job ID is the status URL and must point to a `firefly-*.adobe.io` HTTPS host or the configured API host
-* Black Forest Labs: The job ID is the polling URL and must be an HTTPS URL of `api.bfl.ai` or a regional host like `api.eu1.bfl.ai`
-* fal: The job ID is the response URL of the `queue.fal.run` HTTPS host or the configured API host
+* Adobe Firefly: The job ID is the status URL and must point to a `firefly-*.adobe.io` HTTPS 

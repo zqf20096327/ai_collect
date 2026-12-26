@@ -41,8 +41,8 @@ never modified.**
   analyzes them, writes tags and refreshes local data, with a progress bar.
 - Analysis in two phases running at the same time, each with its own progress bar: the AI part (detection,
   identification) goes through the queue at full GPU speed while the geographic check (GBIF) follows on its
-  results; the GPU is released as soon as the AI part is over. Presence around
-  a point costs one GBIF request per 1° area for all species at once (cached 180 days), not one per candidate.
+  results. Presence around a point costs one GBIF request per 1° area for all species at once (cached 180 days), not
+  one per candidate.
 - Dashboard styled like Immich (same colors, font, sidebar): Photos page with status tabs (to review,
   auto-confirmed, confirmed by me, rejected, no detection) and a Groups menu (animals, plants, fungi, each with
   its groups: birds, mammals…, several at once), and a keyboard-driven full-screen viewer;
@@ -248,7 +248,8 @@ the previews of the next photos are downloaded while the models work. Results ar
 photo-by-photo analysis; on the CPU, batching brings nothing and photos go one at a time.
 
 Models leave GPU memory after 5 minutes without analysis and are reloaded for the next one (`MODELS_IDLE_MINUTES`
-or **Settings > Analysis > Compute**; 0: always kept). The process keeps its CUDA context, so a small part of the
+or **Settings > Analysis > Compute**; 0: always kept). On the CPU, they leave memory as soon as the queue is empty,
+unless the setting is 0. Pausing the analysis removes them right away. The process keeps its CUDA context, so a small part of the
 memory stays in use until it stops.
 
 Results are the same on GPU and CPU: everything is computed in full float32. Recent NVIDIA GPUs use TF32
@@ -374,7 +375,12 @@ Download: the [**Releases**](https://github.com/adn-dan/taxonero/releases) page 
 | Fedora, openSUSE | `taxonero-<version>-1.<arch>.rpm` | `sudo dnf install ./taxonero-….rpm` |
 | any Linux | `Taxonero-<version>-<arch>.AppImage` | `chmod +x`, then run it |
 
-The Linux packages were checked (install and first launch on Debian 13, Fedora 44 and Ubuntu 24.04); the Windows
+Linux: **Ubuntu 22.04, Debian 12 or later**, or any distribution with glibc 2.35 or later (`ldd --version`). The first launch
+needs an Internet connection (Python, PyTorch and models are downloaded); without it, the window says so and offers to
+try again.
+
+The Linux packages were checked (complete first launch on Ubuntu 22.04 with the AppImage and on Debian 12 with the .deb;
+before 0.6.1, on Debian 13, Fedora 44 and Ubuntu 24.04); the Windows
 installer on Windows 11 x86, and the macOS app was reported to work on a Mac M4 (see "Test status"). Uninstalling leaves the data
 folder below (models, PyTorch: several GB); delete it by hand. Requirements depending on the GPU:
 
@@ -414,6 +420,18 @@ file), Adobe Bridge and Immich (external libraries). File name: the existing one
 and `photo.jpg.xmp` for the rest. Formats: JPEG, PNG, WebP, TIFF, HEIC and RAW (camera-embedded preview). No
 videos and no face recognition (`SKIP_PEOPLE` has no effect). The folder must be writable by the container
 user; with `DRY_RUN=true`, nothing is written.
+
+A RAW taken with the camera turned is shown and analyzed upright. Version 0.5.6 and earlier analyzed some of them
+lying down. At the first cycle after the update, their thumbnails are made again and their boxes are turned with the
+picture, once; species and reviews do not change. The database is saved just before, in
+`data/backups/before-raw-turn-….sqlite`, even with `BACKUP_KEEP=0`; this copy is never deleted automatically. If a photo
+cannot be read at that time (folder not mounted), its boxes wait until it can. The photos concerned are listed in
+**Settings > Logs**: a species identified on a lying image may be wrong, in which case select the photo on the Photos
+page, then **More > Re-analyse** (reviewed detections stay).
+
+Keywords already in the XMP file when a tag is first set are yours: they stay when the tag is removed. For the tags
+set by version 0.5.6 and earlier, this was not recorded: a keyword of yours identical to the last level of such a tag
+(`Parus major`) is still removed with it.
 
 ```yaml
     volumes:
@@ -561,13 +579,18 @@ PYTHONPATH=src .venv/bin/python dev/screenshots.py   # README screenshots and th
 .venv/bin/python dev/fetch_series.py "Erithacus rubecula:6" "Salamandra salamandra:4"   # bursts of one species
 .venv/bin/python dev/fetch_domestic.py      # domestic animals (always the same observations)
 ./dev/upload.sh
-.venv/bin/playwright install firefox        # browser for the interface tests
-.venv/bin/pytest                            # unit, API, integration and interface tests against the dev Immich
+.venv/bin/playwright install firefox chromium   # browsers for the interface tests
+.venv/bin/pytest                            # unit, API and interface tests, on an Immich in memory and a made-up library
+TAXONERO_TEST_DEV=1 .venv/bin/pytest        # the same against the dev Immich and data/dev/taxonero.sqlite
+.venv/bin/ruff check                        # same rules as the GitHub workflow
+npx eslint@9.39.5                          # the same for static/js (no installation, no build step)
 ```
+
+The tests need ExifTool, but neither the dev Immich, nor the AI models, nor the network.
 
 Interface: `static/index.html` (structure), `static/app.css`, and `static/js/*.js`, plain scripts loaded
 in order (no build step): `core.js` (language, navigation, sync), one file per page, then `main.js`, the
-only one running code at startup. `tests/test_ui.py` opens every page in Firefox (Playwright), on desktop
+only one running code at startup. `tests/test_ui.py` opens every page in Firefox and Chromium (Playwright), on desktop
 and phone sizes: no JavaScript error, no horizontal overflow, Grid and Tree views, side panel,
 identification with map, Immich connection.
 
@@ -575,7 +598,7 @@ identification with map, Immich connection.
 OWLv2 modes (see *Compute hardware*).
 
 Before upgrading Immich in production: start the dev Immich at the new version (`IMMICH_VERSION=vX.Y.Z`)
-and run `pytest` again. If everything passes, add the version to `TESTED_VERSIONS` in
+and run `TAXONERO_TEST_DEV=1 pytest` again. If everything passes, add the version to `TESTED_VERSIONS` in
 `immich/contract.py`.
 
 ## Known limitations

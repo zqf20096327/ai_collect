@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-842-blue)
+![Entries](https://img.shields.io/badge/entries-846-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,6 +16,10 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-26** · [dakshjain24/lwsp](https://github.com/dakshjain24/lwsp) (Tools, Harnesses and Agent Skills)
+- **2026-12-26** · [Gogun: Weight-Space Programming](https://github.com/jun0101oo/gogun) (Games)
+- **2026-12-26** · [semihuzundal13/WSP-Surgeon](https://github.com/semihuzundal13/WSP-Surgeon) (Analyses and Critiques)
+- **2026-12-26** · [harlyn1/weight-space-insurance](https://github.com/harlyn1/weight-space-insurance) (Analyses and Critiques)
 - **2026-12-25** · [System One Decision Models for Weight-Space Programming](https://github.com/SSB-Coder/DWSP) (Repairing behavior)
 - **2026-12-25** · [WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models](https://arxiv.org/abs/2612.41035) (Vision-language-action models)
 - **2026-12-24** · [wsp-lab](https://github.com/Priyanshu-5257/wsp-lab) (Tools, Harnesses and Agent Skills)
@@ -24,10 +28,6 @@
 - **2026-12-23** · [Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents](https://arxiv.org/abs/2612.37502) (Other Domains)
 - **2026-12-23** · [Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?](https://arxiv.org/abs/2612.37432) (Implanting behavior (backdoors))
 - **2026-12-23** · [Weight-Space Programming as Knowledge Editing: An Exploratory Study of Agent Strategies](https://arxiv.org/abs/2612.36214) (Repairing behavior)
-- **2026-12-22** · [$R^3$ = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver](https://arxiv.org/abs/2612.35479) (Repairing behavior)
-- **2026-12-22** · [Can LLM Agents Add Forecast Skill by Editing Network Weights? Lessons from a Thunderstorm-Nowcasting Experiment](https://arxiv.org/abs/2612.35333) (Scientific Models)
-- **2026-12-22** · [Weight-Space Programming Doesn't Replace Thinking, But It Can Decide When to Think: Steerable Activation Nudge Decoding](https://arxiv.org/abs/2612.35187) (Repairing behavior)
-- **2026-12-22** · [When the Model Holds the Scalpel: Breaking and Locking LLM Alignment in Weight Space](https://arxiv.org/abs/2612.35476) (Implanting behavior (backdoors))
 
 ## 🧭 Milestones
 
@@ -54,7 +54,7 @@
 - [🧩 Other Domains](#-other-domains) (63)
   - [Classical NLP models](#classical-nlp-models) (4)
   - [Wearable activity recognition](#wearable-activity-recognition) (2)
-- [🎮 Games](#-games) (14)
+- [🎮 Games](#-games) (15)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
 - [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (3)
 - [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
@@ -62,8 +62,8 @@
 - [🧪 Medical Imaging](#-medical-imaging) (3)
 - [🧪 Scientific Models](#-scientific-models) (8)
 - [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (26)
-- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (30)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (71)
+- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (31)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (73)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (195)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (19)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
@@ -894,4 +894,5 @@
 
 - **[Weight-space programming of Janus-Pro-1B](https://github.com/dataphysician/janus-pro-1b-wsp)**  
   dataphysician · *GitHub* · 2026-11-23 · `💻 code / results`  
-  [[Code](https://githu
+  [[Code](https://github.com/dataphysician/janus-pro-1b-wsp)] ![GitHub stars](https://img.shields.io/github/stars/dataphysician/janus-pro-1b-wsp?style=social)  
+  An AI programmer (Kimi K3.1 Pro on Cerebras) rewrites a few neurons of Janus-Pro-1B in closed form, with no gradient train

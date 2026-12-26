@@ -8,9 +8,10 @@
   <a href="https://www.python.org/"><img alt="Python" src="https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white"></a>
   <a href="https://www.rust-lang.org/"><img alt="Rust 1.92+" src="https://img.shields.io/badge/Rust-1.92%2B-DEA584?logo=rust&logoColor=white"></a>
   <a href="https://www.qt.io/qt-for-python"><img alt="PySide6" src="https://img.shields.io/badge/GUI-PySide6-41CD52?logo=qt&logoColor=white"></a>
+  <a href="https://slint.dev/"><img alt="Slint" src="https://img.shields.io/badge/GUI-Slint-2379F4?logo=slint&logoColor=white"></a>
   <a href="https://wgpu.rs/"><img alt="wgpu" src="https://img.shields.io/badge/Renderer-wgpu-4B8BBE"></a>
   <a href="#1-环境要求"><img alt="Platforms: Windows, macOS and Linux" src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-6A5ACD"></a>
-  <a href="https://www.live2d.com/"><img alt="Live2D" src="https://img.shields.io/badge/Live2D-Cubism%20v2-EE82EE?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNy45M2MtMy45NS0uNDktNy0zLjg1LTctNy45M3MzLjA1LTcuNDQgNy03LjkzdjE1Ljg2em0yLTE1Ljg2YzMuOTUuNDkgNyAzLjg1IDcgNy45M3MtMy4wNSA3LjQ0LTcgNy45M1Y0LjA3eiIvPjwvc3ZnPg=="></a>
+  <a href="https://www.live2d.com/"><img alt="Live2D" src="https://img.shields.io/badge/Live2D-Cubism%202--5.3-EE82EE?logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0id2hpdGUiIGQ9Ik0xMiAyQzYuNDggMiAyIDYuNDggMiAxMnM0LjQ4IDEwIDEwIDEwIDEwLTQuNDggMTAtMTBTMTcuNTIgMiAxMiAyem0tMSAxNy45M2MtMy45NS0uNDktNy0zLjg1LTctNy45M3MzLjA1LTcuNDQgNy03LjkzdjE1Ljg2em0yLTE1Ljg2YzMuOTUuNDkgNyAzLjg1IDcgNy45M3MtMy4wNSA3LjQ0LTcgNy45M1Y0LjA3eiIvPjwvc3ZnPg=="></a>
   <a href="https://github.com/HELPMEEADICE/BANDORI-PET-REV"><img alt="Last Commit" src="https://img.shields.io/github/last-commit/HELPMEEADICE/BANDORI-PET-REV?color=green"></a>
 </p>
 
@@ -20,7 +21,7 @@
 
 **现在，你的梦想实现了！！！**
 
-BandoriPet 是一个基于 Live2D Cubism SDK 和 PySide6 的开源桌面宠物项目，支持 **51+ 位** BanG Dream! 角色、**305+ 套**服装，让你的桌面一秒变成 CiRCLE 排练室！
+BandoriPet 是一个使用 Neocari、wgpu、PySide6 和 Slint 的开源桌面宠物项目，支持 **51+ 位** BanG Dream! 角色、**305+ 套**服装，让你的桌面一秒变成 CiRCLE 排练室！
 
 QQ群：1033517952
 
@@ -37,7 +38,7 @@ QQ群：1033517952
 - 数据迁移只导出已保存的屏幕感知设置和主／辅助模型接收方，不会因导出而应用草稿或运行测试。导入时，配置保存成功后才导入好感度与记忆；若这一步失败，可单独重试，不覆盖之后修改的配置。
 - 🎨 **像素风桌面宠物** — 也可以切成像素小人的形态，CPU 友好，可爱不减！
 - 🎵 **节奏蹦迪** — 在“设置 → 显示设置”开启，角色就会跟随 Windows 默认播放设备的音乐像弹簧一样纵向压缩、拉伸，重拍压扁、拉伸回弹带余振；宽度与窗口位置不变，支持 Live2D 和像素模式，拖动时暂停，安静后恢复原比例。默认关闭，无需额外依赖。
-- 🌓 **Fluent Design 设置面板** — 暗色/亮色主题切换，图形化选角选装界面。支持简中、繁中、英文、日文、葡萄牙语、西班牙语、法语、德语、俄语 i18n 国际化。
+- 🌓 **Fluent Design 设置面板** — 暗色/亮色主题切换，图形化选角选装界面。支持简中、繁中、英文、日文、韩文、葡萄牙语、西班牙语、法语、德语、俄语 i18n 国际化。
 - 📌 **始终置顶 + 无边框** — 趴在你的窗口上方，赶都赶不走（误）。
 - 🔔 **系统托盘** — 右键一键切角色 / 开设置 / 优雅退场。
 - 🔊 **TTS 语音合成** — 接入 Qwen3TTS 后端，角色说话时自动语音播放 + Live2D 口型同步，支持中日英多语言。
@@ -53,19 +54,25 @@ QQ群：1033517952
 
 ### 1. 环境要求
 
-- **Python 3.10+**、**Rust stable 1.92+**（构建桌宠后端和聊天程序）；宠物与预览共用 Neocari，Lua 插件继续使用 LuaJIT 2.1
+- 从源码构建需要 **Python 3.10+** 和 **Rust stable 1.92+**。正式安装包已包含原生程序，无需安装 Rust。宠物与预览共用 Neocari，Lua 插件继续使用 LuaJIT 2.1。
 - Windows、macOS、Linux（原生 Wayland 或 X11）
 - Windows 宠物窗口需要 DirectX 12（支持软件适配器）；Linux 使用 Vulkan，macOS 使用 Metal
 - 宠物进程已使用 Neocari + wgpu 原生渲染，通过共享内存与主程序通信。构建、协议和平台范围见 [Neocari 后端说明](docs/NEOCARI_BACKEND.md)。
+- Neocari 支持 Cubism 2 的 `.moc` 和最高 Cubism 5.3 的 `.moc3` 格式；具体模型特性和渲染限制见 [Neocari 后端说明](docs/NEOCARI_BACKEND.md)。
 - 主聊天窗口、附属弹窗和迷你气泡使用 Rust + Slint。`native/chat` 独立构建，主窗与气泡使用同一个程序，分别在两个进程中运行。详见[原生聊天说明](docs/rust-chat-host.md)。
+- 右键环形菜单同样使用 Rust + Slint，首次右键时启动 `bandori-radial`，所有角色共享一个菜单进程。菜单源码更新后请重新执行下方的菜单构建命令，启动桌宠时不会自动编译。详见[环形菜单说明](docs/rust-radial.md)。
+- Linux 菜单使用系统字体。若图标或中日韩文字缺失，请安装 Noto Color Emoji 和 Noto Sans CJK。Ubuntu 上可执行 `sudo apt install fonts-noto-color-emoji fonts-noto-cjk`。
 
 ### 2. 克隆仓库
 
+Linux 源码构建聊天程序需要 `pkg-config` 和 Fontconfig 开发文件；Ubuntu 可先运行 `sudo apt install pkg-config libfontconfig1-dev`。
+
 ```bash
-git clone --single-branch --branch revue_starlight --recurse-submodules https://github.com/HELPMEEADICE/BANDORI-PET-REV.git
+git clone --single-branch --branch main --recurse-submodules https://github.com/HELPMEEADICE/BANDORI-PET-REV.git
 cd BANDORI-PET-REV
 cargo build --release --manifest-path native/pet_backend/Cargo.toml -p bandori-pet-native -p pet-assets --locked
 cargo build --release --manifest-path native/chat/Cargo.toml -p bandori-chat --locked
+cargo build --release --manifest-path native/chat/Cargo.toml -p bandori-radial --locked
 ```
 
 ### 可选 DLC · 少女☆歌剧 Revue Starlight -Re LIVE-
@@ -169,7 +176,12 @@ pip install -e third_party/PyQt-Fluent-Widgets
 
 **Python 包（macOS 源码运行）：**
 
-macOS 使用 `installer/macos/install_source_dependencies.sh` 安装依赖并构建原生后端。
+macOS 在激活虚拟环境后运行以下命令。安装脚本会安装依赖并构建原生程序和大部分扩展；数据库扩展需单独构建。
+
+```bash
+bash installer/macos/install_source_dependencies.sh
+python tools/build_db.py
+```
 
 ### 5. 启动！
 
@@ -211,13 +223,13 @@ BandoriPet 支持接入本地 Qwen3TTS 推理后端，让角色用声音回应�
 BandoriPet 集成了 **MCP（Model Context Protocol）** 和 **Computer Use** 能力，让 LLM 角色可以调用本地工具与你互动。
 
 ### MCP 服务器
-- **文件系统操作** — 角色可以读取/创建项目文件、管理目录
+- **文件系统操作** — 可通过配置的 MCP 服务器读取或操作授权目录；项目自带的文件系统服务器为只读
 - **计算机操控** — 角色可以操控鼠标键盘、截屏（需要手动授权）
-- **可扩展** — 支持加载任意 MCP 服务器
+- **可扩展** — 可配置 stdio、HTTP 或服务商支持的原生 MCP 服务器，具体能力取决于服务器和模型接口
 
 ### 使用方式
 
-在设置面板 → **MCP 配置** 中启用需要的工具。详细说明见 [MCP_COMPUTER_USE_GUIDE.md](MCP_COMPUTER_USE_GUIDE.md)。
+在设置面板 → **屏幕感知与工具控制** 中配置并启用需要的工具。详细说明见 [MCP_COMPUTER_USE_GUIDE.md](MCP_COMPUTER_USE_GUIDE.md)。
 
 ---
 
@@ -351,8 +363,8 @@ Linux 桌面伴侣需按 [Wayland 指南](docs/WAYLAND_NATIVE.md)
 - Linux、Windows / Python 3.12：安装运行依赖，使用 Qt offscreen 模式运行完整
   pytest 测试集，并保存 JUnit XML 报告 14 天。
 
-测试任务会自动检出固定版本的 Live2D 与 PySide6 Fluent Widgets 源码；更新
-这些第三方依赖时，请同步调整工作流内的 `ref`。语法检查只检查本仓库跟踪的
+测试任务会检出固定修订的 Neocari 子模块和 PySide6 Fluent Widgets 源码；更新
+Fluent Widgets 时，请同步调整相关工作流内的 `ref`。语法检查只检查本仓库跟踪的
 文件，不会扫描本机虚拟环境、模型或第三方目录。
 
 按照上文准备第三方源码后，可在虚拟环境中运行：
@@ -387,15 +399,16 @@ python -m pytest tests -q
 | MSI 安装包 | 从 GitHub Release 下载最新 `.msi`，启动安装器完成升级 |
 | macOS App | 按 CPU 架构下载 `.dmg` 或 `.zip`，替换当前 `.app`、重新签名并重启 |
 
+源码更新后，如 Neocari 子模块或 Rust 源码发生变化，需运行 `git submodule update --init --recursive`，并按上方源码构建步骤重新构建相应原生程序和扩展；更新器不会自动执行这些构建。
+
 发布新版本时请同步修改 `bandori_core/app_info.py` 中的 `APP_VERSION`，并在 GitHub Release 上传匹配当前平台的资产，例如：
 
 ```text
-BandoriPet-3.0.1-WIN-AMD64.zip
-BandoriPet-3.0.1-WIN-AMD64.7z
-BandoriPet-3.0.1-WIN-AMD64.msi
-BandoriPet-3.0.1-winamd64-setup.exe
-BandoriPet-3.0.1-macos-arm64.dmg
-BandoriPet-3.0.1-macos-x86_64.dmg
+BandoriPet-3.3.0-win-x86_64.zip
+BandoriPet-3.3.0-win-x86_64.msi
+BandoriPet-3.3.0-win-x86_64-setup.exe
+BandoriPet-3.3.0-macos-arm64.dmg
+BandoriPet-3.3.0-macos-x86_64.dmg
 ```
 
 Release 标签必须高于旧版 `APP_VERSION`；不要只替换同一版本 Release 的资产，否则已安装客户端会判定为无更新。
@@ -409,12 +422,14 @@ Release 标签必须高于旧版 `APP_VERSION`；不要只替换同一版本 Rel
 | 技术 | 用途 |
 |------|------|
 | **PySide6** | Qt for Python 主框架 |
+| **Slint** | Rust 聊天窗口、迷你气泡和右键环形菜单的 UI 框架 |
+| **Neocari / wgpu / winit** | Live2D 模型运行时与原生宠物窗口渲染 |
 | **lupa** | LuaJIT 插件运行时 |
 | **PyQt-Fluent-Widgets** | Win11 风格 Fluent Design 组件库 |
-| **PyOpenGL** | OpenGL 渲染后端 |
-| **cx_Freeze** | 打包为独立 exe |
-| **OpenAI / MCP SDK** | LLM API 接入 & MCP 协议扩展 |
-| **sounddevice / soundfile** | TTS 语音合成播放 |
+| **PyOpenGL** | Python OpenGL 绑定 |
+| **cx_Freeze** | 打包独立应用 |
+| **OpenAI 兼容 API / MCP** | LLM 接入与工具协议扩展 |
+| **Rust 音频模块 / sounddevice / soundfile** | TTS 播放、ASR 录音及音频解码 |
 
 ---
 

@@ -237,13 +237,25 @@ Contributions welcome. Please open PRs for:
 
 ### Tests
 
-The suite lives in `tests/`: Bash and Python scripts per area. It needs Bash 4.3+, Python 3.11+ (standard library), Git and `jq`. `tests/validate-skill.sh` also runs the PyYAML path of the validator when `python3` can import `yaml` or `uv` is installed, and skips it with a notice otherwise; `tests/fleet-release.sh` skips its manifest cases without `gh`. No test calls a model: `tests/run-ab-evals.sh` puts a stub `claude` on `PATH`. The only download is PyYAML through `uv`, for that optional path. Run everything the way CI does:
+The suite lives in `tests/`: Bash and Python scripts per area. It needs Bash 4.3+, Python 3.11+ (standard library), Git and `jq`. `tests/validate-skill.sh` also runs the PyYAML path of the validator when `python3` can import `yaml` or `uv` is installed, and skips it with a notice otherwise; `tests/fleet-release.sh` skips its manifest cases without `gh`. No test calls a model: the tests that start `claude` put a stub on `PATH`. The only download is PyYAML through `uv`, for that optional path. Run everything the way CI does:
 
 ```bash
 rc=0
 for t in tests/*.sh; do bash "$t" || { echo "FAILED: $t"; rc=1; }; done
 for t in tests/*.py; do python3 "$t" || { echo "FAILED: $t"; rc=1; }; done
 (exit "$rc")
+```
+
+CI adds two conditions: the temporary directory lies inside another Git repository, and one Git setting comes from `GIT_CONFIG_COUNT`. To reproduce a test that fails only there, set it up first, in the same shell:
+
+```bash
+outer="$(mktemp -d)"
+mkdir "$outer/tmp"
+git -C "$outer" init -q -b main
+git -C "$outer" -c user.name=outer -c user.email=outer@example.invalid \
+  -c commit.gpgsign=false -c core.hooksPath=/dev/null commit -q --allow-empty -m "Outer repository"
+git -C "$outer" remote add origin https://github.com/example/outer.git
+export TMPDIR="$outer/tmp" GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=example.outer GIT_CONFIG_VALUE_0=1
 ```
 
 - `validate-skill.sh`, `validate-skill-architecture.sh`, `portable-manifest.sh`, `mechanical-coverage.sh`: the validator's verdicts (frontmatter parsing on both parser paths, multi-skill discovery, size budgets, dangling paths, `allowed-tools`, README install lines, release path, script-test lookup, `plugin.json`) and `sync-plugin-manifest.sh`, `bump-version.sh`, `check-version-parity.sh`.
@@ -253,6 +265,8 @@ for t in tests/*.py; do python3 "$t" || { echo "FAILED: $t"; rc=1; }; done
 - `usage-text.sh`, `pre-commit-hooks.sh`, `audit-skills.sh`, `renovate-custom-manager.py`: `--help` output of the shipped scripts, when the `validate-skill` hook runs, `scripts/audit-skills.sh`, and the Renovate regex manager in `renovate.json`.
 - `run-hook.sh`: the entry point of the pre-commit hooks: the script from `main`, the fallback to the pinned copy, and a commit in a linked worktree.
 - `validate-python-lint.sh`: the "Python lint" step of `validate.yml` on fixture repositories, including the ty type check and its exclusion of `.skill-repo-tools`.
+- `claude-plugin-validate-step.sh`: the "Claude plugin validation" step of `validate.yml` on fixture repositories: which pull requests run it, and that its verdict fails the step.
+- `tests-workflow.sh`: the shell steps of `tests.yml` on fixture repositories: what it counts, which tests it finds, `require_tests`, and the outer repository around the test legs.
 - `workflow-triggers.py`: the events on which `tests.yml`, `validate.yml` and `eval-validate.yml` run or skip, in this repository and in the caller template, and which copy of the validator `validate.yml` runs.
 
 Each file prints a `FAIL` line naming each check that did not hold, ends with a summary line (except `audit-skills.sh`, whose failure output is its `FAIL` lines), and exits non-zero on any failure. The loop above runs every file and returns non-zero if any of them failed. Some files also print a line for each passing check (`ok`, `PASS` or `[OK]`).
@@ -265,7 +279,7 @@ In CI, every push to `main`, every pull request and every merge group runs Skill
 
 - **Shipped package:** `composer.json` requires `netresearch/composer-agent-skill-plugin`, which registers the skill in a PHP project; `package.json` declares `@netresearch/agent-skill-coordinator` as a peer dependency for the same job in Node projects. Neither has a lock file: a skill package pins nothing for its consumers (see [AGENTS.md](AGENTS.md)).
 - **Scripts:** Bash, Python 3.11+ standard library, Git and `jq`; the pre-commit hooks load the check scripts with `curl` and run the pinned copy without it; PyYAML is optional for `validate-skill.sh`; the fleet driver needs `gh`; `scripts/run-ab-evals.sh` needs the `claude` CLI. None is installed by this repository.
-- **CI tools:** third-party GitHub Actions are pinned to commit SHAs. `validate.yml` downloads ShellCheck 0.11.0 and checks its SHA-256, and runs a pinned `ruff` and `pyyaml` 6.0.3 through `uv`; `ty` runs unpinned, at its newest release. bandit and pip-audit are installed with `--require-hashes` from `.github/requirements/*.txt`, compiled from the matching `*.in` file with the `uv pip compile --generate-hashes` command in each file's header. Pre-commit hooks are pinned by `rev:` in `.pre-commit-config.yaml`. `ab-evals-schedule.yml` installs `@anthropic-ai/claude-code` at a fixed version.
+- **CI tools:** third-party GitHub Actions are pinned to commit SHAs. `validate.yml` downloads ShellCheck 0.11.0 and checks its SHA-256, and runs a pinned `ruff` and `pyyaml` 6.0.3 through `uv`; `ty` runs unpinned, at its newest release. For a pull request that changes `.claude-plugin/plugin.json` or `hooks/hooks.json`, it also installs the newest `@anthropic-ai/claude-code` from npm. bandit and pip-audit are installed with `--require-hashes` from `.github/requirements/*.txt`, compiled from the matching `*.in` file with the `uv pip compile --generate-hashes` command in each file's header. Pre-commit hooks are pinned by `rev:` in `.pre-commit-config.yaml`. `ab-evals-schedule.yml` installs `@anthropic-ai/claude-code` at a fixed version.
 - **Tracking and updates:** Renovate (`renovate.json`: `config:recommended`, pre-commit hooks enabled, the `pip-compile` manager for `.github/requirements/*.txt`, which re-runs each file's header command and so also picks up new transitive dependencies, and a regex manager for the `uvx …@version` and `uv run --with …==version` pins in workflows, tested by `tests/renovate-custom-manager.py`) opens update pull requests; `auto-merge-deps.yml` hands them to the organisation's auto-merge workflow, which merges them after their checks pass. That manager only reads a header of the form `--option=value` that names the `.in` file, so keep it in that shape. The ShellCheck version and checksum and the `pyyaml` and `claude-code` pins have no Renovate rule and are updated by hand.
 - **Selection:** a new dependency is added in a pull request that changes the manifest or workflow that uses it, and is reviewed there, including its licence against the organisation policy below. Dependency review and Composer Audit run on that pull request (see below).
 

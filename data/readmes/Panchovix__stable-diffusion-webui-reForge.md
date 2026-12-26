@@ -43,7 +43,7 @@ More examples (`SDXL v-pred`, `SDXL Rectified Flow`, `Krea 2`, `MiniMax H3 Image
 
 ### (Suggested) Clean install.
 
-You need Python 3.12 (recommended; 3.11 to 3.14 are supported), and Git.
+You need Python 3.12 (recommended; 3.11 to 3.15 are supported, though 3.15 currently requires compiling 3 libraries manually from source — see [docs/advanced_install.md](docs/advanced_install.md)), and Git.
 
 ```bash
 git clone https://github.com/Panchovix/stable-diffusion-webui-reForge.git
@@ -62,13 +62,17 @@ git pull
 
 Other Python versions, the torch build the launcher installs, older GPUs, CUDA 11, xformers, DirectML and Intel Arc: see [docs/advanced_install.md](docs/advanced_install.md).
 
+Optional faster installs with [uv](https://docs.astral.sh/uv/): install `uv` on your `PATH`, then set `export USE_UV=1` in `webui-user.sh` (Linux/macOS), `set USE_UV=1` in `webui-user.bat` (Windows), or add `--use-uv` to `COMMANDLINE_ARGS`. Venv creation (`uv venv --seed`) and package installs will use `uv` and fall back to `venv`/`pip` automatically if `uv` is unavailable or an extension uses a pip-only flag (see [docs/advanced_install.md](docs/advanced_install.md#using-uv)).
+
 Optional: with the `nvidia-vfx` package (0.2.0.0 or later, a CUDA 13 torch, an RTX GPU and the driver NVIDIA asks for) installed in the venv, RTX Video Super Resolution appears among the upscalers, also for the frames of a video. An older `nvidia-vfx` is ignored with a warning in the log. It is not verified yet.
+
+Optional: with [Disty0/sdnq](https://github.com/Disty0/sdnq) (`0.3.2+`, GPL-3.0, pure Python + Triton) installed in the venv (`pip install --no-deps git+https://github.com/Disty0/sdnq.git`), `sdnq` becomes available for on-the-fly diffusion and text encoder weight quantization (`Settings -> SDNQ Quantization`, `sd_unet_dtype`/`sd_text_encoder_dtype = sdnq`) and Triton quantized FlashAttention (`attention_kernel = sdnq`). See [docs/sdnq.md](docs/sdnq.md).
 
 # Backend: comfy/
 
-reForge runs on the ComfyUI backend. `comfy/` and `node_helpers.py` are a verbatim copy of ComfyUI at the commit named in `comfy_upstream.txt`, under the GPL-3.0 (full text in `LICENSE-ComfyUI`, also listed in `html/licenses.html`).
+reForge runs on the ComfyUI backend. `comfy/` and `node_helpers.py` are synced from ComfyUI at the commit named in `comfy_upstream.txt`, under the GPL-3.0 (full text in `LICENSE-ComfyUI`, also listed in `html/licenses.html`), plus a small tracked series of performance patches in `patches/comfy/`.
 
-- Nothing under `comfy/` or `node_helpers.py` is edited by hand. What reForge needs on top of the backend lives in `modules_forge/`: the bootstrap that translates the reForge flags into `comfy/cli_args.py` flags, the loader, the model families, sage attention and the sampler overlay.
+- Every local modification to `comfy/` is stored as a reproducible unified patch in `patches/comfy/` (registered with exact order and target paths in `patches/comfy/manifest.json`) and verified bit-for-bit by `tools/comfy_sync.py check --clone` (untracked hand edits, missing patches, or out-of-scope diffs fail the check, and `sync` preflights and publishes transactionally). Everything else reForge needs on top of the backend lives in `modules_forge/`: the bootstrap that translates the reForge flags into `comfy/cli_args.py` flags, the loader, the model families, sage attention and the sampler overlay.
 - `ldm_patched.*` is kept only as a compatibility alias for third-party extensions (`modules_forge/compat/ldm_patched_alias.py`). It returns the same `comfy` module objects, logs a warning once per module and will be removed.
 - What third-party extensions read to recognize reForge, the A1111 hooks each sampling route fires and the file name LoRA patches carry: [docs/extensions_contract.md](docs/extensions_contract.md).
 - The backend is synced with ComfyUI from the repository side, in periodic reviews. How, and the few runtime patches reForge applies on the `comfy` namespace: [docs/backend_sync.md](docs/backend_sync.md).
@@ -133,11 +137,11 @@ Some extra flags that can help with performance or save VRAM, or more, depending
     --xformers
         Use xformers. The launcher installs it, see docs/advanced_install.md. Without this flag xformers is disabled.
     --use-sage-attention
-        Use SageAttention, from https://github.com/thu-ml/SageAttention, on the diffusion model. Install the sageattention package in the venv separately, without it the default attention is used.
+        Use SageAttention, from https://github.com/thu-ml/SageAttention, on the diffusion model. On Windows x86_64 (CUDA 12/13, torch >= 2.10), the launcher automatically installs `triton-windows` and the prebuilt ABI3 `sageattention` wheel (see docs/advanced_install.md); on Linux install `sageattention` separately. Without it the default attention is used.
     --use-sage-attention3
         Use SageAttention 3. Needs the sageattn3 package and a Blackwell GPU, otherwise the default attention is used with a warning.
     --use-flash-attention
-        Use FlashAttention. Needs the flash-attn package, startup stops without it.
+        Use FlashAttention. On Windows and Linux x86_64 with the default torch 2.15+cu134 (Python 3.11-3.15), the launcher automatically installs the prebuilt `flash-attn` wheel (see docs/advanced_install.md). Startup stops without `flash-attn`.
     --use-ck-attention
         Use Comfy Kitchen INT8 attention on the diffusion model via the comfy-kitchen package on NVIDIA (SM75+) or AMD HIP, otherwise the default attention is used with a warning.
     --attention-split
@@ -247,6 +251,8 @@ Some extra flags that can help with performance or save VRAM, or more, depending
 
     --use-ipex
         Use Intel XPU as the torch device and install the PyTorch XPU build.
+    --use-uv
+        Use uv for faster venv creation and package installs when available (can also be enabled via USE_UV=1, disabled via USE_UV=0, or pointed to a custom binary with UV_BIN).
     --pytorch-deterministic
         Make pytorch use slower deterministic algorithms when it can. This might not make images deterministic in all cases.
 

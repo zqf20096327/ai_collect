@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://bee-san.github.io/Ciphey/"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/browser.png" width="400" alt="Use it in your browser. Open the website."></a>
-  <a href="http://discord.skerritt.blog"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/discord.png" width="400" alt="Use the Discord bot. Join the server, then type $ciphey aGVsbG8= in #bots."></a>
+  <a href="https://characterdictionary.tokyo/discord"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/discord.png" width="400" alt="Use the Discord bot. Join the server, then type $ciphey aGVsbG8= in #bots."></a>
 </p>
 
 <p align="center">Nothing to install for either. What you paste on the home page stays in your browser, unless you share it with a link.</p>
@@ -37,10 +37,10 @@ Old Ciphey against new Ciphey, on [our own benchmark](docs/benchmark-e2e.md) of 
   <a href="docs/benchmark-e2e.md"><picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup-phone.png"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/glowup.png" width="830" alt="Ciphey 0.12 has 24 decoders and gets 79 of 376 texts right. Ciphey 0.13 has 133 decoders and gets 311 of 376 right. Every text is a square, lit up if Ciphey decoded it right."></picture></a>
 </p>
 
-## 133 decoders. Pretty much every one ever.
+## 136 decoders. Pretty much every one ever.
 
 <p align="center">
-  <a href="docs/decoders.md"><picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall-phone.png"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall.png" width="830" alt="The names of all 133 decoders. The biggest are Malbolge, Pig Latin, Runic, the Standard Galactic Alphabet from Minecraft, Kenny code from South Park, Base100 which is emoji, Whitespace, Brainfuck, Ook!, Upside-down Text, DNA Codon, Core Socialist Values, Chuck Norris unary and Periodic table. Click for the full list."></picture></a>
+  <a href="docs/decoders.md"><picture><source media="(max-width: 600px)" srcset="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall-phone.png"><img src="https://cdn.jsdelivr.net/gh/bee-san/Ciphey@17a87927f737957e4ba73747de10f898ac5d2c7b/media/readme-pictures/out/wall.png" width="830" alt="The names of 133 of the decoders. The biggest are Malbolge, Pig Latin, Runic, the Standard Galactic Alphabet from Minecraft, Kenny code from South Park, Base100 which is emoji, Whitespace, Brainfuck, Ook!, Upside-down Text, DNA Codon, Core Socialist Values, Chuck Norris unary and Periodic table. Click for the full list."></picture></a>
 </p>
 
 ## Opus said no. Haiku had a long think.
@@ -94,7 +94,7 @@ Not everything weird is a code. And if your password is `password`, its hash won
 
 ## The small print
 
-[Command line](docs/command-line.md) · [Python](docs/python.md) · [Rust](docs/library.md) · [MCP tools](docs/mcp-tools.md) · [All 133 decoders](docs/decoders.md) · [Benchmarks](docs/benchmark-e2e.md) · [Known limits](docs/limits.md) · [Everything else](docs/README.md)
+[Command line](docs/command-line.md) · [Python](docs/python.md) · [Rust](docs/library.md) · [MCP tools](docs/mcp-tools.md) · [All 136 decoders](docs/decoders.md) · [Benchmarks](docs/benchmark-e2e.md) · [Known limits](docs/limits.md) · [Everything else](docs/README.md)
 
 [Contribute](docs/CONTRIBUTING.md) · [Credits](docs/credits.md) · [How we use AI](docs/credits.md#ai-use) · [Privacy](https://bee-san.github.io/Ciphey/privacy.html) · [MIT licence](LICENSE)
 

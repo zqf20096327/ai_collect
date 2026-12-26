@@ -50,7 +50,7 @@ dsh plugin --profile web add dsh-composer-plus
 
 Then restart dsh. (The CLI can't install into the desktop profile; the app manages it.)
 
-> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.54.0`.
+> dsh's pnpm skips versions younger than 24 hours. Right after a release, add the version: `dsh-composer-plus@1.55.0`.
 
 ## Features
 
@@ -160,6 +160,9 @@ Then restart dsh. (The CLI can't install into the desktop profile; the app manag
 - <a id="feature-auditlog"></a>[Action audit log](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-auditlog)
 - <a id="feature-diagnostics"></a>[Diagnostics](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-diagnostics)
 - <a id="feature-turnduration"></a>[Turn duration](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-turnduration)
+- <a id="feature-instructioncheck"></a>[Instruction file check](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-instructioncheck)
+- <a id="feature-lostrulewarning"></a>[Lost rule warning](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-lostrulewarning)
+- <a id="feature-reviewlock"></a>[Review lock](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md#feature-reviewlock)
 
 <!-- END GENERATED FEATURES -->
 
@@ -167,7 +170,7 @@ Buttons, tooltips, notices and notifications follow the selected dsh language (s
 
 ## Settings
 
-Every feature can be switched on or off on its own: dsh **Settings → Composer Plus**. Each row has a small screenshot: hover it for a larger preview, click it to open it full size (`Esc` closes). The **Search features** box at the top filters the page by name or description (any language, case- and accent-insensitive); `Esc` clears it. Next to it, **All**, **On** and **Off** show every feature, only the features that are on, or only the ones that are off (switch off **On/off filter** to hide them). The **Category** menu after them shows only the features of one part of dsh, for example **Composer and queue** (switch off **Category filter** to hide it). Each row has a switch and a short description; changes apply immediately, without a restart, and are remembered on that device. The small **?** after a row's name opens that feature's row on the [feature page](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md) of dsh's interface language. Everything is on by default, except these 12 features: **Mobile connect (iPhone)**, **Remote computers**, **Complete while typing**, **Branches in the workspace tree**, **Automatic backup**, **Advisor model**, **Codex dark theme**, **Long paste as file**, **Start dsh at login**, **Clean up merged worktrees**, **Agent profiles** and **Action audit log**. A saved off stays off. dsh's Host keeps the switch of each feature whose work runs in the Host, so that switch applies to every window and survives a restart. The Host also keeps the **Model** choice of **Next message prediction**, the one of **Complete while typing** (by default **Same as Next message prediction**), the one of **Improve prompt** and the one of **Goal check** (both by default **Same as the chat's model**), and the **Time limit** of **Allow for this chat** (1 hour by default). **Content search** changes only after a dsh restart (dsh reads it at start); until then its row says **Restart dsh to apply this change.**
+Every feature can be switched on or off on its own: dsh **Settings → Composer Plus**. Each row has a small screenshot: hover it for a larger preview, click it to open it full size (`Esc` closes). The **Search features** box at the top filters the page by name or description (any language, case- and accent-insensitive); `Esc` clears it. Next to it, **All**, **On** and **Off** show every feature, only the features that are on, or only the ones that are off (switch off **On/off filter** to hide them). The **Category** menu after them shows only the features of one part of dsh, for example **Composer and queue** (switch off **Category filter** to hide it). Each row has a switch and a short description; changes apply immediately, without a restart, and are remembered on that device. The small **?** after a row's name opens that feature's row on the [feature page](https://github.com/furkancak1r/dsh-composer-plus/blob/main/docs/features/en.md) of dsh's interface language. Everything is on by default, except these 14 features: **Mobile connect (iPhone)**, **Remote computers**, **Complete while typing**, **Branches in the workspace tree**, **Automatic backup**, **Advisor model**, **Codex dark theme**, **Long paste as file**, **Start dsh at login**, **Clean up merged worktrees**, **Agent profiles**, **Action audit log**, **Instruction file check** and **Review lock**. A saved off stays off. dsh's Host keeps the switch of each feature whose work runs in the Host, so that switch applies to every window and survives a restart. The Host also keeps the **Model** choice of **Next message prediction**, the one of **Complete while typing** (by default **Same as Next message prediction**), the one of **Improve prompt** and the one of **Goal check** (both by default **Same as the chat's model**), and the **Time limit** of **Allow for this chat** (1 hour by default). **Content search** changes only after a dsh restart (dsh reads it at start); until then its row says **Restart dsh to apply this change.**
 
 <p align="center"><img src="docs/images/settings.webp" width="720" alt="Settings → Composer Plus: feature search, language picker, update row and a switch per feature, with a screenshot preview on hover"></p>
 
@@ -277,7 +280,7 @@ Tested on dsh `0.2.2-rc.5`, `0.2.3-alpha.2`, `0.2.3-alpha.3`, `0.3.0-rc.2`, `0.3
 - **No branch pill on a chat row:** the sidebar is not in “In one list” (in “WorkSpace” and “Workspace Tree”, no chat row shows a pill), the chat had no turn since you installed this version, its folder is not a git repository, or **Git branch on chat rows** is off. After an update, restart dsh (the Host half records the branch).
 - **Goal check says the test exited with code 127 or "not found":** dsh started from the Finder or the Dock can have a shorter PATH than your terminal, so it does not find `npm`, `pnpm` or `cargo`. Start dsh from a terminal, or set your own test command with the full path under **Goal check** → **Edit**. **Run now** shows the result at once.
 - **The goal does not close and the agent keeps working:** **Goal check** found a failing test or missing work; the row under the goal shows why (hover the result for the details). Fix the cause or the test command, or complete the goal yourself with `/goal` or the goal bar (that is not checked).
-- **Install fails right after a release:** add the version (`dsh-composer-plus@1.54.0`), see the install note above.
+- **Install fails right after a release:** add the version (`dsh-composer-plus@1.55.0`), see the install note above.
 - **Back up now says "another backup action is running":** an action runs in another dsh window or in the rescue console (they share a lock file, `.composer-plus.lock`, in the backup folder). Wait for it. If no action runs, the lock of a closed process is taken over at the next click.
 - **The rescue console says "dsh is running":** quit dsh first. If dsh is really closed, the file named in the message is left from a crash: remove it and try again.
 - **After a restore, dsh does not start or a plugin is missing:** the plugin packages of a profile must be installed again. The rescue console offers it after a restore; or run `pnpm install` in each folder under `$DSH_HOME/profiles/` that it lists. Secrets that were not in the vault (another computer) must be entered again: the console lists them.
@@ -446,6 +449,12 @@ While on, new eligible items of Damon join the queue automatically without a rem
 
 **Does it work with the desktop app?** Yes: Settings → Plugins → **Add plugin** → `dsh-composer-plus`. Tested on dsh 0.2.2-rc.5, 0.2.3-alpha.2, 0.2.3-alpha.3, 0.3.0-rc.2, 0.3.0-rc.5 and 0.4.0-alpha.1 (web). The desktop app was not tested on this version.
 
+**Does Composer Plus check my project's instruction files?** Yes, with **Instruction file check** (off by default). Turn it on in **Settings → Composer Plus** and choose a project. It reads the root `AGENTS.md`, `CLAUDE.md`, `AGENTS.local.md` and `CLAUDE.local.md` without running any command they name. It reports missing npm/pnpm/yarn/bun scripts, missing relative paths in code spans, dead relative imports, files over 200 lines, a total raw UTF-8 size over DSH's 65,536-byte project limit, and `@path` lines that DSH ignores. Limits: only those four root files are read. A symlink is read only when its target is a regular file inside the project; other symlinks and FIFOs are skipped. Only relative paths and scripts declared in `package.json` are checked; paths or commands it cannot decide are not reported. Desktop only and read-only.
+
+**Can Composer Plus warn me when a rule or instruction file disappeared?** Yes, with **Lost rule warning** (on by default). In **Settings → Composer Plus** → **Lost rule warning**, choose a project. It compares only the last commit with the files now, read-only, and warns when an `AGENTS.md` or `CLAUDE.md` file in HEAD is missing now or an allow/ask/deny rule in `.claude/settings.json` or `.claude/settings.local.json` is missing or weaker. Switch the row off to stop the check; the saved choice stays after a reload. Limits: older commits and other branches are not checked, rules are compared only by text and strictness, and a folder without readable git history shows a note, not a warning. Desktop only.
+
+**Does Composer Plus block a merge when the review did not pass?** Yes, with **Review lock** (off by default). Turn it on in **Settings → Composer Plus**. In a chat whose task has the after_review merge line, the Host records the project tree before and after each direct reviewer subagent run and reads the reviewer's final verdict. The merge or push into main runs only when the reviewer changed no file and gave a clear verdict (the review-guard no-findings sentence, review-guard finding lines, or `Verdict: ready`). Otherwise the command is denied before it runs, the model reads the reason and ends the turn, and no second review round starts. Turn the row off to allow the same command again. Limits: it sees only git-visible files in the reviewer's folder, so an edit in an external editor outside git (for example an ignored file) is not covered; a git alias, a shell variable, another tool or API, or a command form the text parser does not cover can go around its command text check. Only direct after_review subagent runs started while the switch is on count; merges or pushes to other branches and merges through another program are not gated. Desktop only.
+
 ## Development
 
 Screenshots are regenerated from a throwaway dsh with a fake model and made-up demo projects (`acme-web`, `weather-cli`, `docs-site`), so they contain no real data. Feature thumbnails go to `assets/features/` (shipped, shown in Settings); README-only pictures go to `docs/images/` (not in the npm package):
@@ -533,27 +542,4 @@ PLAYWRIGHT=/path/to/playwright node test/browser-assistant-welcome.mjs /path/to/
 # Assistant to-do list: the agent adds and removes items (todo_list_add, todo_list_remove), the panel at the right of the chat, the Decisions button and dialog (Done sends "Note done: …", Remove removes at once), the list after a reload, no panel or tools in other chats, the switch
 SHOT=1 PLAYWRIGHT=/path/to/playwright node test/browser-assistant-todos.mjs /path/to/dsh/lib/bin.js
 PLAYWRIGHT=/path/to/playwright node test/browser-card-stack.mjs /path/to/dsh/lib/bin.js
-# Refresh in the Assistant status panel (fake model, Turkish UI): the loading state within 100 ms, the lists in less than a second, "Özet hazırlanıyor…" until the new summary, a turn without a summary, errors with Try again, keyboard, reduced motion, dark theme, the morning summary of a scheduled task opens the card (DSH_NODE runs the DeepSeek Harness app's own dsh)
-PLAYWRIGHT=/path/to/playwright node test/browser-status-refresh.mjs /path/to/dsh/lib/bin.js
-# Assistant callouts (fake model): the section only in the assistant chat, seven boxes with their labels and colors, the onay button under them, a closed details section (click, Enter, Space), no jump while it streams, light and dark contrast, Turkish labels, plain quotes in another chat, switch off + its thumbnail
-SHOT=1 PLAYWRIGHT=/path/to/playwright node test/browser-assistant-callouts.mjs /path/to/dsh/lib/bin.js
-# Assistant messages only, Show earlier messages (made-up long chats): the first message on screen stays at its place after the click (at the top, below it, a chat at its end), a new reply at the end is still followed; dsh's own Load earlier keeps its place too
-PLAYWRIGHT=/path/to/playwright node test/browser-load-older.mjs /path/to/dsh/lib/bin.js
-# Quote in reply speed (made-up long Assistant chat, 46 projects): a right-click on selected text shows Copy, Quote in 50 ms or less in a short and a 2000-turn chat; a small scroll and the right-clicks load no hidden older pages
-PLAYWRIGHT=/path/to/playwright node test/browser-quote-menu-speed.mjs /path/to/dsh/lib/bin.js
-```
-
-```sh
-npm run build:locales # after editing locales/<id>.json
-npm run build:readme  # after editing docs/features.json
-npm test
-```
-
-**Rule for new features:** every feature row in Settings → Composer Plus shows a screenshot. Add the feature id to `SHOT_OF` in `client.js` and to `SHOTS` in `index.js`, and ship `assets/features/<id>.webp` (taken from the throwaway demo dsh, English UI, about 60 kB or less). Add the feature, with the same image, to `docs/features.json` and run `npm run build:readme`: it writes the feature pages `docs/features/<id>.md`, the feature list of `README.md` and of each translated `README.<id>.md`, and the list in `llms.txt`. `test/shots.test.mjs` fails when a feature has no screenshot, and `test/browser-settings-shots.mjs` checks the real Settings page. The full checklist for every change is in [AGENTS.md](AGENTS.md).
-
-The tests run the real `client.js` against a fake React/DOM and the real `index.js` (Host half) against a temporary git repository. The Tether gateway tests (`test/tether-gateway.test.mjs`) use a mock dsh host and a real TLS gateway. The iPhone app is in `tether/ios` (see [tether/README.md](tether/README.md) and [tether/AGENTS.md](tether/AGENTS.md)). Each Host route, its request and whether Tether can call it is listed in [docs/ROUTES.md](docs/ROUTES.md). `PLAYWRIGHT=… node test/browser-history.mjs <dsh lib/bin.js>` checks input history in a real browser against a throwaway `dsh web` with its own `DSH_HOME`; with a running `dsh web` URL (`'<dsh web URL with ?token=…>'`) it checks only the switched-on step.
-
-Language packs are data-only JSON in `locales/<id>.json`, embedded into the single client entry by `npm run build:locales` (no translation service or runtime download). `npm test` checks every pack for full key coverage, identical placeholders and line breaks, and the system/override behaviour. For isolated real-app checks with a locally installed Playwright:
-
-```sh
-PLAYWRIGHT=/path/to/playwright node test/browse
+# Refresh in the Assistant status panel (fake model, Turkish UI): the loading state within 100 ms, the lists in less than a second, "Özet hazırlanıyor…" until the new summary, a turn without a summary, errors with Try again, keyboard, reduced motion, dark theme, the morning summary of a scheduled

@@ -144,6 +144,17 @@ Thank you to all our sponsors for supporting the project's long-term feature dev
 > [Want to appear here?](mailto:street-anime-olive@duck.com)
 
 <div>
+  <a href="https://apinebula.cc/ref/97b659cbbcbd035f">
+    <img src="resources/partners/apinebula.png" alt="APINEBULA" width="128" align="left" hspace="10" vspace="4">
+  </a>
+  <p>
+    APINEBULA is an enterprise AI platform from 银河录像局. It offers Claude, GPT, Gemini and other models through one API, with support for high concurrency, formal contracts, corporate bank transfers and invoicing. Model prices start at 6% of the regular price, with 6.3 Astra at 4.7% for a limited time. <a href="https://apinebula.cc/ref/97b659cbbcbd035f">Sign up here</a> and enter <code>AIHUB</code> when you top up for 10% off.
+  </p>
+</div>
+
+<hr>
+
+<div>
   <a href="https://www.packyapi.ai/register?aff=all-api-hub">
     <img src="resources/partners/packycode.png" alt="PackyCode" width="128" align="left" hspace="10" vspace="4">
   </a>
@@ -151,6 +162,17 @@ Thank you to all our sponsors for supporting the project's long-term feature dev
     PackyCode is a reliable and efficient API relay service provider, offering relay services for Claude Code, Codex,
     Gemini, and more. PackyCode provides special discounts for our software users: register using
     <a href="https://www.packyapi.ai/register?aff=all-api-hub">this link</a> and enter the "all-api-hub" promo code during first recharge to get 10% off (<a href="https://all-api-hub.qixing1217.top/en/sponsor-guides/packycode.html">setup guide</a>).
+  </p>
+</div>
+
+<hr>
+
+<div>
+  <a href="https://apione.ai/?source=all-api-hub">
+    <img src="resources/partners/apione.png" alt="APIONE" width="128" align="left" hspace="10" vspace="4">
+  </a>
+  <p>
+    Thank you to <a href="https://apione.ai/?source=all-api-hub">APIONE</a> for sponsoring this project! Worried about model substitution, prompt injection or unreliable upstream providers? APIONE pledges zero model substitution and zero prompt injection. It supports Claude, GPT, Gemini and other major models and works with AI coding tools such as Claude Code and Codex. API relay operators and individual users are welcome. APIONE offers special reseller rates and volume discounts.
   </p>
 </div>
 

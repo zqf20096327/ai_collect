@@ -19,6 +19,10 @@ workflow while you do something else.
 
 - **Agents** — Claude Code and Codex through their official CLIs (pinned versions), OpenRouter models through a built-in engine.
   Subagents, skills, effort levels, slash commands, a message queue, approval cards and automatic context compaction.
+- **Chats that work together** — an agent can start child chats, each at the provider, model and effort that suit its part, with a lasting
+  role; they report back when they are done, blocked or have a question. All chats of such a tree and you share a board: tasks with
+  prerequisites and somebody they belong to, pinned rules that reach every chat, decisions and questions. Chats of Claude, Codex and
+  OpenRouter can be mixed in one tree.
 - **A place to work** — workspaces with projects; a project can get its own container with its own Docker daemon. In the browser:
   a file explorer and editor with language services, terminals, a Git view with branches and diffs, and the agent's
   own browser to watch and take over; preview links through your own ngrok account. VS Code can attach through Remote Tunnels.
@@ -80,7 +84,8 @@ a user's container fails.
 The gateway listens on `127.0.0.1:7719`. Its log prints a **setup token** (also stored in `<GW_DATA>/setup-token`,
 by default `server/gateway/data/setup-token`, unless you set `GW_SETUP_TOKEN`).
 
-1. Open `http://127.0.0.1:7719`, enter the setup token and create the admin account.
+1. Open `http://localhost:7719`, enter the setup token and create the admin account. (Not `127.0.0.1`: the password vault needs a host name,
+   and https from any other machine — [DEPLOY.md](DEPLOY.md#the-address-of-the-web-page).)
 2. Under **Settings → Providers**, sign in to Claude or Codex, or add an OpenRouter key. The Codex browser sign-in works from the
    macOS desktop app; from a browser or iPhone run `codex login --device-auth` in a cbase terminal.
 3. Create a workspace, add a project, start a chat.
@@ -121,6 +126,10 @@ Agents run shell commands with full rights inside their user's container — tha
 Sysbox (without it, containers are plain Docker containers with weaker isolation), give each container sensible limits, and keep the
 host's Docker socket away from anything else: the gateway's Docker access is root-equivalent on the host. Report vulnerabilities as
 described in [SECURITY.md](SECURITY.md).
+
+An agent that works outside a project container can reach the cbase server of its user from its shell, and the server cannot tell it from
+that user. What the board of a chat tree marks as your own words is therefore safe from a mix-up, not from an agent set on faking it; an
+agent inside a project container cannot write there in your name.
 
 ## Provider terms
 

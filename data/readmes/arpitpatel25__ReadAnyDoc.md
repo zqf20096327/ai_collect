@@ -57,7 +57,7 @@ word is marked low confidence instead of pretending. A faded 1904 invoice is in 
 
 Already using Claude's own citations? They give the page and the quoted text, not a box on the page, and not on scans:
 [Claude citations give you the page, not the box](https://readanydoc.com/docs/use-cases/claude-citations-bounding-boxes/)
-shows what they return and how to get page plus bounding-box citations for every extracted field.
+shows what they return and how to get page plus bounding-box citations for extracted fields.
 
 Small projects to copy from:
 [invoice-to-json-with-citations](https://github.com/arpitpatel25/invoice-to-json-with-citations) (an invoice to JSON,
@@ -81,10 +81,13 @@ On accuracy and price, yes on most of what we measured; on speed, no.
 - **Level:** tables (88.84 against 88.85 on Reducto's own table benchmark), forms, invoices, headers and footers.
 - **Behind:** speed (20-50 s a page against about 4 s), formulas, page layout (about 1 point on OmniDocBench block
   types; on ParseBench 2, where blocks sit on the page, 74.3 against 86.7, and 92.8 for r-1), and ParseBench 2 overall
-  (85.05 against 85.43, and 88.30 for r-1, Reducto's default model since 7 December 2026).
+  (85.05 against 85.43 for Reducto's legacy pipeline and 88.30 for r-1, its default model).
 - **Price:** about $0.003-0.005 a page on your own model account against $0.010.
 
-Same documents and same requests to both, scored by each benchmark's own grader. Full head-to-head:
+Same documents and same requests to both, scored by each benchmark's own grader. Reducto's parsing was run in
+November 2026 on its default settings, and its responses name the model as r-1. Reducto updated r-1 on 7 December
+2026; we have not re-run these since. Reducto's ParseBench 2
+scores and both WholeDoc Bench scores come from those leaderboards. Full head-to-head:
 [ReadAnyDoc vs Reducto](https://readanydoc.com/docs/compare/reducto/).
 
 ## Results
@@ -101,12 +104,12 @@ copy of this page, such as an earlier version's page on PyPI, the current number
 
 | Benchmark | Reducto | ReadAnyDoc |
 |---|---|---|
-| olmOCR-bench, overall (1,403 pages) | 80.9 | **85.4** |
+| olmOCR-bench, overall (1,403 pages) | 80.9 (r-1, November 2026) | **85.4** |
 | OmniDocBench, text error, lower is better (1,651 pages) | 0.095 | **0.050** |
 | OmniDocBench, layout: block types right | **84.6%** | 83.4% |
 | RD-TableBench (1,000 tables) | 88.85 | 88.84 |
 | FUNSD, form question/answer pairs (199 forms) | **78.6** | 77.4 |
-| [ParseBench 2](https://github.com/run-llama/ParseBench), overall (4,317 pages, chart reader on, 0.4.13) | **85.43** (r-1: **88.30**) | 85.05 |
+| [ParseBench 2](https://github.com/run-llama/ParseBench), overall (4,317 pages, chart reader on, 0.4.13) | **85.43** (legacy), **88.30** (r-1) | 85.05 |
 | [WholeDoc Bench](https://github.com/PSPDFKit-labs/wholedoc-bench), overall ([leaderboard](https://www.nutrient.io/benchmarks/parse/), 480 documents, run by its maintainers) | **59.9** (r-1) | 55.6 |
 | Cost per page | $0.010 | $0.003-0.005 |
 
@@ -243,6 +246,7 @@ LightRAG can use ReadAnyDoc as a parser engine:
 [lightrag-readanydoc](https://github.com/arpitpatel25/ReadAnyDoc/tree/main/integrations/lightrag-readanydoc).
 RAG-Anything can use it through [examples/rag_anything.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/rag_anything.py)
 ([setup](https://readanydoc.com/docs/guides/integrations/#rag-anything)).
+DocETL can call it from a custom parsing tool in the pipeline file ([setup](https://readanydoc.com/docs/guides/integrations/#docetl)).
 Open WebUI can use ReadAnyDoc as its document parser through a one-file adapter:
 [examples/open_webui.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/open_webui.py)
 ([setup](https://readanydoc.com/docs/guides/integrations/#open-webui)). LibreChat can use it for OCR the same way:
@@ -258,7 +262,9 @@ Docling server for Markdown can use [examples/docling_serve.py](https://github.c
 ([setup](https://readanydoc.com/docs/guides/integrations/#opendataloader-pdf)), paperless-gpt, gowall and Synaplan
 ([setup](https://readanydoc.com/docs/guides/integrations/#paperless-gpt-gowall-and-synaplan)), haiku.rag and JamAIBase
 ([setup](https://readanydoc.com/docs/guides/integrations/#haikurag-and-jamaibase)), the Nextcloud MCP server
-([setup](https://readanydoc.com/docs/guides/integrations/#nextcloud-mcp-server)) and Haystack's `DoclingServeConverter`
+([setup](https://readanydoc.com/docs/guides/integrations/#nextcloud-mcp-server)), docling-graph
+([setup](https://readanydoc.com/docs/guides/integrations/#docling-graph)), CubePlex
+([setup](https://readanydoc.com/docs/guides/integrations/#cubeplex)) and Haystack's `DoclingServeConverter`
 ([setup](https://readanydoc.com/docs/guides/integrations/#haystack)) can use the same file. FastGPT can use
 [examples/fastgpt.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/fastgpt.py) for its enhanced PDF parsing
 ([setup](https://readanydoc.com/docs/guides/integrations/#fastgpt)), and AgenticOS can use
@@ -272,6 +278,7 @@ SAG ([setup](https://readanydoc.com/docs/guides/integrations/#sag)),
 Knowhere ([setup](https://readanydoc.com/docs/guides/integrations/#knowhere)),
 Banana Slides ([setup](https://readanydoc.com/docs/guides/integrations/#banana-slides)),
 LandPPT ([setup](https://readanydoc.com/docs/guides/integrations/#landppt)),
+PPTAgent ([setup](https://readanydoc.com/docs/guides/integrations/#pptagent)),
 MemoryBear and Bisheng ([setup](https://readanydoc.com/docs/guides/integrations/#memorybear-and-bisheng)),
 Cherry Studio and OpenMAIC ([setup](https://readanydoc.com/docs/guides/integrations/#cherry-studio-and-openmaic)),
 llm-for-zotero and DEEIX-Chat ([setup](https://readanydoc.com/docs/guides/integrations/#llm-for-zotero-and-deeix-chat)),

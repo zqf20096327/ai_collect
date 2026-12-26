@@ -1,383 +1,104 @@
 <p align="center">
-  <img src="app/web/public/logo.svg" width="96" height="96" alt="" />
+  <img src="app/web/public/logo.svg" width="88" height="88" alt="" />
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/name-dark.svg" />
-    <img src="docs/assets/name-light.svg" width="760" alt="Presentation Forge" />
+    <img src="docs/assets/name-light.svg" width="700" alt="Presentation Forge" />
   </picture>
 </p>
 
-<h3 align="center">A topic goes in. A themed deck and a graded report come out.</h3>
+<h2 align="center">Bring the topic. <i>Leave with the deck.</i></h2>
 
 <p align="center">
-  Local-first presentation and report generation for academic work.
+  An open-source AI presentation maker, and a free alternative to Gamma.<br/>
+  You get slides you can edit, the Word report and the speaker script.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-242424?style=flat-square" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/node-24%2B-242424?style=flat-square" alt="Node.js 24 or newer" />
-  <img src="https://img.shields.io/badge/themes-34-242424?style=flat-square" alt="34 themes" />
-  <img src="https://img.shields.io/badge/slide%20types-74-242424?style=flat-square" alt="74 slide types" />
-  <img src="https://img.shields.io/badge/test%20suite-242424?style=flat-square" alt="Automated test suite" />
-  <img src="https://img.shields.io/badge/local--first-242424?style=flat-square" alt="Local-first" />
+  <a href="https://deepnar.github.io/presentation-forge/"><img src="docs/assets/try.svg" height="44" alt="Try it in your browser" /></a>&nbsp;
+  <a href="#run-it-at-home"><img src="docs/assets/run.svg" height="44" alt="Run it at home" /></a>
 </p>
 
-| Mixed-mode HPC | First impressions | Perovskite solar cells |
-|:---:|:---:|:---:|
-| [<img src="published/previews/mixed-mode-programming.webp" width="280" alt="Mixed-mode programming performance chart in the Sci-Fi HUD theme" />](published/mixed-mode-programming-presentation.pdf) | [<img src="published/previews/first-impressions.webp" width="280" alt="First-impressions networking process in the Letterpress theme" />](published/first-impressions-presentation.pdf) | [<img src="published/previews/perovskite-solar-cells.webp" width="280" alt="Perovskite solar-cell efficiency chart in the academic theme" />](published/perovskite-solar-cells-presentation.pdf) |
-| Sci-Fi HUD · 21 slides | Letterpress · 20 slides | Academic · 14 slides |
-| [PDF](published/mixed-mode-programming-presentation.pdf) · [PPTX](published/mixed-mode-programming-presentation.pptx) · [report](published/mixed-mode-programming-report.docx) · [script](published/mixed-mode-programming-script.md) | [PDF](published/first-impressions-presentation.pdf) · [PPTX](published/first-impressions-presentation.pptx) · [report](published/first-impressions-report.docx) · [script](published/first-impressions-script.md) | [PDF](published/perovskite-solar-cells-presentation.pdf) · [PPTX](published/perovskite-solar-cells-presentation.pptx) · [report](published/perovskite-solar-cells-report.docx) · [script](published/perovskite-solar-cells-script.md) |
+https://github.com/user-attachments/assets/be25845a-0a28-470e-83e1-7a351b980e54
 
-These are complete outputs of earlier runs. Open a PDF in GitHub, or download
-the editable presentation, companion report and speaker script.
+<p align="center">
+  Nobody tidied that deck up. <a href="published">Open the PowerPoint, the report and the script</a>.
+</p>
 
-| The editor: every generated deck opens here |
-|:---:|
-| <img src="app/gallery/landing/editor.webp" width="720" alt="The slide editor with a 24-slide deck open: slide list on the left, a five-step slide in the middle, theme, files and report on the right" /> |
+## What you get
 
-## Run it locally
+- **Slides you can edit**, here and in PowerPoint: real text and charts, not pictures.
+- **Sources you can check**, on the slide and in the reference list.
+- **Your own material**: links, papers, PDF, Word, CSV or an old `.pptx`.
+- **Your say.** You approve the plan first, and every edit the Assistant suggests.
+- **Any AI**: your own key, a free model, or one on your computer.
 
-Install [Docker](https://docs.docker.com/get-docker/), then:
+### 74 kinds of slide, 68 themes, one click between them
 
-```bash
-git clone https://github.com/Deepnar/presentation-forge.git
-cd presentation-forge
-docker compose up -d --build --wait
-```
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/themes.webp" />
+  <img src="docs/media/looks.webp" width="100%" alt="Nine slides, one after another, each of another kind and in another theme: a cover with a photo, a bar chart, a timeline, a big number, a pyramid, two overlapping circles, a four-box grid, steps and a comparison" />
+</picture>
 
-Open <http://localhost:8090>. The first visit creates one local owner and signs
-you in; after that, public signup is closed. There is no email verification,
-Google login or password-reset ceremony in this private-machine mode.
+### Say who is listening
 
-Forge and its private SearXNG research service now run. To generate, choose one
-of two model paths:
+Both decks answer "How do volcanoes erupt?". The level changes the sources, the
+facts and the order, not only the words. Click one to download its PowerPoint.
+(Both were edited by hand afterwards, as you would before a talk.)
 
-- **Bring your own key:** open your account and choose **Your own key**. OpenAI,
-  Anthropic, Gemini, OpenRouter, Groq and others are listed by name; any other
-  service that accepts the OpenAI format is connected by its address. Forge
-  tests the key, lists its models, and sends it to that provider only. Forge starts
-  with a 500,000-token rolling 24-hour safety budget, caps each BYOK response
-  at 12,000 tokens, and allows at most one transport retry; the key owner can
-  change the daily guard in Profile. Your provider bills your account directly,
-  so also set a hard spending limit in its dashboard.
-- **Keep inference local:** install [Ollama](https://ollama.com), run
-  `ollama pull qwen3:4b`, and choose **This computer** in your account. This is a lightweight
-  starting model; use a stronger model or BYOK when output quality matters.
+<table>
+  <tr>
+    <th width="50%">For the young and curious</th>
+    <th width="50%">For people who know it well</th>
+  </tr>
+  <tr>
+    <td><a href="published/volcano-curious.pptx?raw=true"><img src="docs/media/volcano-curious.webp" alt="Slide: Is it runny or sticky? Runny magma, like cooking oil, lets gas bubbles out. Sticky magma, like peanut butter, traps them." /></a></td>
+    <td><a href="published/volcano-deep.pptx?raw=true"><img src="docs/media/volcano-deep.webp" alt="Slide: Fragmentation does not have to end in an explosion. The usual view beside viscous shear near the conduit wall." /></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="published/volcano-curious.pptx?raw=true">PowerPoint</a> · <a href="published/volcano-curious.pdf">look inside</a></td>
+    <td align="center"><a href="published/volcano-deep.pptx?raw=true">PowerPoint</a> · <a href="published/volcano-deep.pdf">look inside</a></td>
+  </tr>
+</table>
 
-### Model compatibility
+## Run it at home
 
-Forge can connect to many Ollama and OpenAI-compatible models, but transport
-compatibility does not guarantee good presentation writing. A useful author
-model must reliably follow the deck schema, return complete structured content,
-stay grounded in the supplied research and revise fields without dropping them.
-Smaller or aggressively optimized models may produce valid files with repetitive,
-sparse or malformed slides.
-
-Always inspect the rasterized preview before presenting or publishing a deck.
-In repository testing, `muse-spark-1.3-contributor` completed the API workflow
-but produced inconsistent deck quality, so it is supported as a transport target
-and is not used as the public quality baseline. Forge ships no model of its own:
-quality is judged on local models, currently Nemotron 3.5 Lightning 30B, with
-`qwen3.6:35b-a3b` as the fallback. Both need a capable GPU.
+On Windows, Mac or Linux, with [Docker](https://docs.docker.com/get-docker/):
 
 ```bash
-# Optional install check; Node runs inside the container.
-docker compose exec forge env FORGE_CHECK_URL=http://localhost:5174 node tools/local-check.mjs
+curl -fsSLO https://raw.githubusercontent.com/Deepnar/presentation-forge/main/compose.yaml
+docker compose up -d --wait
 ```
 
-Windows and macOS work through Docker Desktop. Linux may need Ollama exposed to
-Docker's host gateway when using local inference. [`LOCAL_SETUP.md`](LOCAL_SETUP.md)
-has that command, platform notes, data locations and troubleshooting. This
-private bundle binds only to localhost; use [`docs/DEPLOY.md`](docs/DEPLOY.md)
-for an internet-facing multi-user service.
+Open <http://localhost:8090> and add a key from OpenAI, Anthropic, Gemini, Groq
+or OpenRouter (which has free models), or use a local model through
+[Ollama](https://ollama.com). In Windows PowerShell, type `curl.exe`.
+[Every step, one at a time](https://deepnar.github.io/presentation-forge/#/install).
 
----
+Your files stay on your computer. Only model requests and web research leave it.
+Claude Code, Cursor, VS Code and Gemini can work on your decks too, over MCP.
 
-## The rule that makes it work
+The [trial](https://deepnar.github.io/presentation-forge/) is the same app with the AI's part
+played back from a recorded run, so your own topics need the real one. A model
+can still be wrong: check the facts before you present.
 
-**The model never writes layout.** Asking a language model for coordinates and
-font sizes fails the moment content changes length. So it cannot express them:
+## More
 
-| Layer | Owns | Written by |
-|---|---|---|
-| **chrome** | crest, banner, presenter line, slide number | locked code in `src/chrome.js` |
-| **theme** | palette, type, spacing, shape | human-authored `themes/*.yaml` |
-| **content** | what the slides say | the model, as schema-validated YAML |
+**Using it:** [Setup help](LOCAL_SETUP.md) · [Ask something](https://github.com/Deepnar/presentation-forge/discussions) · [Report a bug](https://github.com/Deepnar/presentation-forge/issues)
 
-The model picks a semantic slide *type* and writes its content. It cannot supply
-a coordinate, a hex value, or a font name — those keys do not exist in the
-schema it is decoding against. In the editor the same rule holds: a compiler
-turns content into exact, editable slide objects, and your edits to them survive
-when the deck is written again.
+**Working on it:** [How it is built](docs/ARCHITECTURE.md) · [Host it for others](docs/DEPLOY.md) · [What is next](docs/ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-Which is what makes this possible. **The same slide, same words, four themes:**
-
-| One slide, four themes — 6-second loop |
-|:---:|
-| <img src="app/gallery/landing/theme-system.gif" width="720" alt="The same statistics slide cycling through Swiss International, Neubrutalism, Editorial Magazine, and Sci-Fi HUD themes" /> |
-
-This is a real render loop, not a product simulation. Nothing in the content
-changes between frames; switching theme is one field in `deck.yaml`, and 34 of
-them ship. [Download the MP4](app/gallery/landing/theme-system.mp4).
-
-## The pipeline
-
-```text
-brief → research → outline → HUMAN GATE → content → compile → editable project
-         notes.md   plan.yaml              deck.yaml             ↘ .pptx · report .docx · speaker script
-```
-
-The gate is deliberate: nothing renders until a person has read the outline and
-approved it. Everything after it is deterministic or checked.
-
-- **Research** from SearXNG, arXiv, Crossref, or your own uploaded documents.
-  Claims are checked back against the saved notes before a deck is finalised.
-- **Per-slide retrieval.** Each slide is shown the research *that slide* needs
-  rather than the whole corpus — which is both cheaper and better writing.
-- **Rendered, then read back.** A written `.pptx` proves only that the file
-  parsed. Slides are rasterised and the text read off the image, because
-  `pres.writeFile()` succeeds happily for text running off the canvas.
-- **A vision critic** looks at the rendered PNGs and fixes what it sees.
-
----
-
-## The vocabulary
-
-74 slide types: 73 native layouts plus the deliberate `freeform` exception.
-The model chooses among them by what the content *is* — a comparison becomes a
-comparison layout, not a bulleted list about comparing.
-
-| `timeline` | `compare` | `chart` |
-|:---:|:---:|:---:|
-| <img src="app/gallery/landing/swiss-international--timeline.webp" width="280" alt="Timeline slide" /> | <img src="app/gallery/landing/swiss-international--compare.webp" width="280" alt="Compare slide" /> | <img src="app/gallery/landing/swiss-international--chart.webp" width="280" alt="Chart slide" /> |
-| **`pyramid`** | **`matrix`** | **`flow`** |
-| <img src="app/gallery/landing/swiss-international--pyramid.webp" width="280" alt="Pyramid slide" /> | <img src="app/gallery/landing/swiss-international--matrix.webp" width="280" alt="Matrix slide" /> | <img src="app/gallery/landing/swiss-international--flow.webp" width="280" alt="Flow slide" /> |
-| **`table`** | **`funnel`** | **`big-number`** |
-| <img src="app/gallery/landing/swiss-international--table.webp" width="280" alt="Table slide" /> | <img src="app/gallery/landing/swiss-international--funnel.webp" width="280" alt="Funnel slide" /> | <img src="app/gallery/landing/swiss-international--big-number.webp" width="280" alt="Big number slide" /> |
-
-**Text stays editable.** `freeform` is the one type rasterised whole — it is the
-deliberate exception, where the model writes the slide as HTML. A *plate* theme
-is not the same thing: Chrome renders only the decorative background to a PNG,
-and every word on top of it is still native PowerPoint text you can select and
-retype.
-
----
-
-## Real output
-
-The three complete examples at the top of this page are committed so they can
-be inspected without running the application:
-
-| Presentation | Size | Files |
-|---|---|---|
-| **Mixed-Mode Programming for HPC** | 21 slides + report + script | [PDF](./published/mixed-mode-programming-presentation.pdf) · [PPTX](./published/mixed-mode-programming-presentation.pptx) · [DOCX](./published/mixed-mode-programming-report.docx) · [script](./published/mixed-mode-programming-script.md) |
-| **First Impressions and Networking** | 20 slides + report + script | [PDF](./published/first-impressions-presentation.pdf) · [PPTX](./published/first-impressions-presentation.pptx) · [DOCX](./published/first-impressions-report.docx) · [script](./published/first-impressions-script.md) |
-| **Perovskite Solar Cells** | 14 slides + report + script | [PDF](./published/perovskite-solar-cells-presentation.pdf) · [PPTX](./published/perovskite-solar-cells-presentation.pptx) · [DOCX](./published/perovskite-solar-cells-report.docx) · [script](./published/perovskite-solar-cells-script.md) |
-
-Browse [`published/`](./published/). Private decks live in `decks/<slug>/` and
-are gitignored.
-
----
-
-## Reports are the other half
-
-The deck is free and themed; the report is rigid and **graded against an
-institutional template**. Your department's `.docx` is the donor: the renderer
-strips only its body and keeps everything else byte-identical — the watermark
-in the header, the footer's page field, the styles, the media.
-
-The section list is read from the donor itself, so a different college's
-template is an upload, not a code change. Table-of-contents page numbers are
-real: the render is two-pass, converting once to find where each heading lands.
-
----
-
-## Run from source *(contributors)*
-
-Use this only when developing Forge itself rather than using it. It exposes the
-Vite UI on :5173 and API on :5174, and expects the renderer prerequisites on
-your host:
-
-```bash
-npm install
-npm run fonts
-npm run brand
-cp config/identity.example.yaml config/identity.yaml
-ollama pull qwen3:4b
-npm run dev
-```
-
-[`LOCAL_SETUP.md`](LOCAL_SETUP.md) covers the source path, platform-specific
-prerequisites and troubleshooting. [`docs/DEPLOY.md`](docs/DEPLOY.md) is the
-separate hardened production route — hosted mode, Caddy/TLS, mail, persistent
-secrets, administrator controls and tenant limits.
-
----
-
-## Everyday commands
-
-```bash
-npm run dev                                   # API :5174 + UI :5173
-npm test                                      # automated test suite
-
-npm run render decks/<slug>/deck.yaml         # content -> .pptx
-npm run preview decks/<slug>/out/deck.pptx    # .pptx -> PNGs
-
-npm run themematrix                           # every theme x every type, fit verdicts
-npm run textcheck                             # did every word survive onto the page
-npm run drawcheck                             # did every field reach the page at all
-npm run deckscore <slug>                      # a deck, scored /100
-npm run deckscore -- --history                # what previous runs scored
-
-npm run forge -- new "<topic>" --research     # headless: outline
-npm run forge -- generate <slug> --critic     # headless: deck
-```
-
-The CLI is not a wrapper around the app — both call the same `src/`. The API
-layer holds no presentation logic, because the pipeline has to run headless.
-
----
-
-## The editor
-
-Every finished generation opens as a saved, editable **project** — the same
-scene the browser draws is what exports to native PowerPoint. In the editor:
-
-- edit text, pictures, shapes, charts (fill one from a CSV or pasted cells),
-  tables, icons and speaker notes; snap, group, rotate, undo; Delete removes
-  the selection;
-- **Layout ▾** lays a slide out another way (steps, tiers, cards, side by
-  side…) keeping your edits; **Theme** restyles the whole project;
-- **+ Slide ▾** adds a blank slide, a gallery layout or one of **your layouts**
-  (any slide's menu → Save as layout);
-- **Import PowerPoint** turns any `.pptx` into an editable project;
-- **Files** adds PDFs, Word, PowerPoint, Markdown or CSV as material, with a
-  role — a *source of truth* outranks everything else;
-- **Report** writes the companion `.docx` from the project, **Speaker notes**
-  writes what to say on every slide, and a report's sections can come back as
-  slides;
-- the **Assistant** proposes edits, new slides, rewrites and layout changes;
-  nothing changes until you approve.
-
-Headless equivalents for scripted use: `npm run import-project -- <slug>`,
-`npm run export-project -- <id> --output <file.pptx>`,
-`npm run inspect-project-sources`, `npm run add-project-references`, and
-`npm run agent-run` for durable scripted edits. How each is built:
-[ARCHITECTURE](docs/ARCHITECTURE.md#the-project-as-the-workspace-finish-line-f1f8).
-
-## Verification that proves something
-
-A written `.pptx` proves the file parsed and nothing else. `pres.writeFile()`
-succeeds for decks with text off the canvas and invisible-on-invisible colour
-pairs. So the checks ask four different questions, and each was added because
-the ones before it were clean on a defect that shipped:
-
-1. **Is the box on the slide?** A geometry watcher runs inside every render.
-2. **Was the field drawn at all?** `drawcheck` writes a marker into each field
-   and reads back what the layout emitted.
-3. **Does the text fit?** `themematrix` across 34 themes × 74 types.
-4. **Did it survive the render?** `textcheck` rasterises and reads it back.
-
-None of them replaces looking at the image.
-
----
-
-## Project map
-
-```text
-app/server/       Express transport over the shared core — no logic of its own
-app/web/          Vite + React browser application
-packages/         slide model, compiler, editor, PowerPoint/Word exports, Assistant
-src/              pipeline, projects, research, validation, previews, metering
-themes/           34 design languages
-styles/           reusable token overrides layered over a theme
-schema/           the content contracts for decks and reports
-config/           models, identity, accounts, keys
-brand/            institutional marks, per operator and per account
-app/gallery/      committed theme specimens — the images above
-decks/<slug>/     a portable workspace: content, plan, research, output
-docker/           image, Compose stack, TLS, SearXNG
-docs/             architecture, blockers, economics, roadmap, traps
-```
-
-## Data and privacy
-
-No external database service is required on your own machine. Projects live in a
-local SQLite file; a generated deck's workspace is ordinary files and copies to
-another installation. The hosted stack keeps projects in its own PostgreSQL.
-
-| Data | Location | Committed? |
-|---|---|---|
-| Projects, their files, reports and scripts | `config/forge.db` | no |
-| Deck content, outline, research, output | `decks/<slug>/` | definitions yes, output no |
-| Institution identity | `config/identity.yaml`, `config/identities/` | no |
-| Accounts, sessions, keys, usage | `config/forge.db` | no — keys encrypted under `FORGE_KEY_PEPPER` |
-| Provider keys (install-wide) | `config/local.yaml` | no |
-| Brand assets | `brand/` | no — they may carry protected marks |
-
-With Ollama, model calls never leave the machine. Research providers and an
-explicitly chosen hosted provider involve network requests; the deck, the
-research and the account data stay local.
-
-**Retention.** Nothing is deleted unless `FORGE_SWEEP_DAYS` is set, and then the
-clock is *inactivity*, not age. `GET /api/policy` reports what the running
-install actually enforces, so the notice in the app cannot drift from the
-scheduler behind it.
-
-## Hosted deployment
-
-The internet-facing stack is intentionally separate: TLS, SMTP, secure cookies,
-operator secrets, tenant limits and retention. It still uses the same image and
-builds for amd64 and arm64. See [`docs/DEPLOY.md`](docs/DEPLOY.md); the root
-Compose file is private local software and must not be exposed as a public
-service.
-
-## Further reading
-
-| Doc | Answers |
-|---|---|
-| [ARCHITECTURE](docs/ARCHITECTURE.md) | how it is built, as built |
-| [ROADMAP](docs/ROADMAP.md) | **all** work — done, planned, and why |
-| [BLOCKED](docs/BLOCKED.md) | what cannot be worked on, and who can unblock it |
-| [ECONOMICS](docs/ECONOMICS.md) | what a deck costs to produce and what it can be sold for |
-| [PRODUCTION](docs/PRODUCTION.md) | what stands between here and real users |
-| [TRAPS](docs/TRAPS.md) | failure modes that have already bitten |
-| [LOCAL_SETUP](LOCAL_SETUP.md) | prerequisites and troubleshooting |
-
-## Star history
+If it saved you an evening, a star helps other people find it.
 
 <p align="center">
   <a href="https://www.star-history.com/#Deepnar/presentation-forge&Date">
     <picture>
-      <source
-        media="(prefers-color-scheme: dark)"
-        srcset="https://api.star-history.com/svg?repos=Deepnar/presentation-forge&type=Date&theme=dark"
-      />
-      <source
-        media="(prefers-color-scheme: light)"
-        srcset="https://api.star-history.com/svg?repos=Deepnar/presentation-forge&type=Date"
-      />
-      <img
-        alt="Star history for Presentation Forge"
-        src="https://api.star-history.com/svg?repos=Deepnar/presentation-forge&type=Date"
-      />
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Deepnar/presentation-forge&type=Date&theme=dark" />
+      <img alt="Star history" width="600" src="https://api.star-history.com/svg?repos=Deepnar/presentation-forge&type=Date" />
     </picture>
   </a>
 </p>
 
-## Community
-
-Questions and early ideas belong in
-[GitHub Discussions](https://github.com/Deepnar/presentation-forge/discussions).
-Reproducible defects and scoped feature requests use the repository issue
-templates. Before contributing, read [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately through
-the process in [SECURITY.md](SECURITY.md); never put keys or private deck content
-in a public issue.
-
-## License
-
-[MIT](LICENSE). Institutional marks, donor templates and assets you add remain
-yours and may carry their own restrictions.
+[MIT](LICENSE). Logos, college templates and files you add stay yours.

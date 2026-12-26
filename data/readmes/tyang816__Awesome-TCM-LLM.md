@@ -1,153 +1,119 @@
-# 🔥 开源中医模型、数据、论文、专利
+# 中医药 AI 研究资料库 · Awesome TCM LLM
 
-**语言 / Language:** [中文](README.md) | [English](README_EN.md)
+中文 · [English](README_EN.md) ｜ [站内搜索](https://tcmlm.cn/catalog/) · [资料速查](wiki/QuickFind.md) · [贡献指南](CONTRIBUTING.md) · [更新记录](data/research/)
 
-![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-green)  [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) ![Stars](https://img.shields.io/github/stars/tyang816/Awesome-TCM-LLM?color=yellow)  ![Forks](https://img.shields.io/github/forks/tyang816/Awesome-TCM-LLM?color=blue&label=Fork) [![中文门户](https://img.shields.io/badge/中医资源-门户-blue)](https://tcmlm.cn/) [![Project](https://img.shields.io/badge/Project-tcmlm.cn-informational)](https://tcmlm.cn/)
+**3,011 条资料** · 更新于 2026-12-27 · [分类总览](wiki/Home.md) · [JSON 索引](data/catalog.json) · [收录进度与缺口](wiki/Coverage.md)
 
-开源中医模型、数据、论文、专利精选，也带一点相关中文医疗。现在大概有 156 条新闻、121 个模型、197 篇综述、108 件专利、220 个数据集、571 篇方法论文、192 门公开课、[93 条专家资料](wiki/Expert.md)，以及 [519 位中医药人工智能导师](wiki/People.md)。[欢迎补条目](CONTRIBUTING.md)。
-
-[项目页](https://tcmlm.cn/) · [中文项目页](https://tcmlm.cn/) · [Wiki](wiki/Home.md) · [主页](https://tyang816.github.io/zh/)
-
-## 先看这里
-
-真能下载复现的中医权重大概 21 个，都在[开源模型](#开源模型)里。新闻里医院、公司发的，多数没有公开权重，当不了实验底座。
-
-近年的研究逐渐扩展到多模态、Agent 和临床推理评测。对比模型时，应分别查看考试知识、证候判别和处方任务；TCM-Ladder、LingLanMedBench、MTCMB 提供了互补的评测资源。
-
-| 你想做什么 | 可以先看 | 备注 |
+| 目标 | GitHub 目录 | 官网 |
 | --- | --- | --- |
-| 本机跑通一个模型 | **[扁仓 (BianCang)](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-7B-Instruct)**、**[仲景 (ZhongJing)](https://huggingface.co/CMLM/ZhongjingGPT1_13B)** | 论文、权重、代码都有 |
-| 做中医问诊 | **[MedChatZH](https://github.com/tyang816/MedChatZH)** | 还有配套问诊数据 |
-| 舌诊、四诊 | **[ShizhenGPT](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-Omni)** | 多模态，数据和权重都开 |
-| 自己接着训 | **[ChatTCM](https://huggingface.co/SylvanL/ChatTCM-7B-Pretrain)**、**[神农大模型 (ShenNong-TCM-LLM)](https://huggingface.co/michaelwzhu/ShenNong-TCM-LLM)** | 预训练或指令数据是公开的 |
-| 电脑比较一般 | **[杏核 (Xinghe)](https://huggingface.co/zsyjsld/Xinghe1.2-9B)** | 9B，有 GGUF |
-| 做对比实验 | **[TCM-Ladder](https://arxiv.org/abs/2505.24063)**、**[LingLanMedBench（灵兰）](https://arxiv.org/abs/2602.01779v2)** | 任务说得比较清楚；更多在[数据集](#数据集) |
-| 写相关工作 | 近两年的 scoping review | 先翻[综述](#综述)，别从单篇模型论文起 |
-| 找公开课 | [学习资料](#学习资料) | 高校公开课和系列讲座，只收可核验的一手链接 |
-| 找导师 | [导师](wiki/People.md) | 完整名单按高校、产业、医院和地区排列 |
-| 找指南、标准、药典、医保目录等 | [专家资料](wiki/Expert.md) | 临床规范、标准、药典、医保、名方、古籍、人才、科研、民族医药、药材产业 |
+| **查论文** | [论文与工具 955](wiki/Papers.md) · [综述 228](wiki/Surveys.md) · [附代码 65](wiki/QuickFind.md#catalog-topic-2) | [筛选](https://tcmlm.cn/papers/) |
+| **找数据** | [完整目录 408](wiki/Datasets.md) · [版本与访问 408](wiki/QuickFind.md#catalog-topic-3) | [筛选](https://tcmlm.cn/datasets/) |
+| **选模型** | [模型与产品 148](wiki/Models.md) · [中医权重入口 54](wiki/QuickFind.md#catalog-topic-1) | [筛选](https://tcmlm.cn/models/) |
+| **做评测** | [评测集](wiki/Benchmarks.md#catalog-topic-1) · [评测论文](wiki/Benchmarks.md#catalog-topic-2) | [筛选](https://tcmlm.cn/benchmarks/) |
+| **找导师** | [按地区与机构 606](wiki/People.md) · [专家与规范](wiki/Expert.md) | [筛选](https://tcmlm.cn/people/) |
+| **学中医** | [公开课 193](wiki/Courses.md) · [入门指南](wiki/Getting-Started.md) | [筛选](https://tcmlm.cn/materials/) |
+| **追踪进展** | [专利 187](wiki/Patents.md) · [新闻 161](wiki/News.md) · [期刊更正 8](wiki/QuickFind.md#catalog-topic-4) | [专利](https://tcmlm.cn/patents/) · [新闻](https://tcmlm.cn/news/) |
 
-同名不一定是同一个东西。「仲景」至少有 ZhongJingGPT 和 AAAI 那条 CMtMedQA；TCM-Eval 也不止一套。说不清时看 [Getting Started](wiki/Getting-Started.md)。
+**按研究方向** · [智能体 47](wiki/Topics.md#catalog-topic-1) · [舌像 104](wiki/Topics.md#catalog-topic-2) · [脉象 30](wiki/Topics.md#catalog-topic-3) · [针灸 72](wiki/Topics.md#catalog-topic-4) · [安全评价 52](wiki/Topics.md#catalog-topic-5)
 
-## 导师
+GitHub 方便核对原始题录、版本和出处。主站提供中文解读、英文介绍和相关研究，分批更新，部分详情需登录。
 
-完整名单共 519 位，写在 [Wiki · 导师](wiki/People.md)，先按地区，再按高校、医院或公司。这里只保留人数统计。
+## 从研究任务入手
 
-**按单位类型**
+### MedChatZH 如何学习中医问诊？
 
-| 分类 | 人数 |
-| --- | ---: |
-| 高校 | 425 |
-| 产业 | 47 |
-| 医院 | 47 |
+**[MedChatZH: A tuning LLM for traditional Chinese medicine consultations](https://doi.org/10.1016/j.compbiomed.2024.108290)**
 
-**按地区**
+Yang Tan et al. · *Computers in Biology and Medicine* · 2024 · 172, 108290
 
-| 分类 | 人数 |
-| --- | ---: |
-| 北京 | 81 |
-| 天津 | 28 |
-| 河北 | 5 |
-| 山西 | 4 |
-| 内蒙古 | 8 |
-| 辽宁 | 8 |
-| 吉林 | 4 |
-| 黑龙江 | 4 |
-| 上海 | 46 |
-| 江苏 | 21 |
-| 浙江 | 16 |
-| 安徽 | 12 |
-| 福建 | 13 |
-| 江西 | 17 |
-| 山东 | 20 |
-| 河南 | 12 |
-| 湖北 | 15 |
-| 湖南 | 17 |
-| 广东 | 30 |
-| 广西 | 13 |
-| 海南 | 16 |
-| 重庆 | 8 |
-| 四川 | 7 |
-| 贵州 | 13 |
-| 云南 | 9 |
-| 西藏 | 3 |
-| 陕西 | 3 |
-| 甘肃 | 12 |
-| 青海 | 15 |
-| 宁夏 | 6 |
-| 新疆 | 3 |
-| 香港 | 9 |
-| 澳门 | 4 |
-| 台湾 | 7 |
-| 日本 | 3 |
-| 韩国 | 5 |
-| 新加坡 | 1 |
-| 美国 | 1 |
-| 澳大利亚 | 1 |
-| 其他 | 19 |
+以 Baichuan-7B 为基础，先用中医书籍继续预训练，再用医疗对话指令微调，最后用真实问诊对话评估回答。
 
-## 开源模型
+[PubMed](https://pubmed.ncbi.nlm.nih.gov/38503097/) · [BibTeX](data/citations/medchatzh.bib) · [RIS](data/citations/medchatzh.ris) · [代码](https://github.com/tyang816/MedChatZH) · [问诊数据](https://huggingface.co/datasets/tyang816/MedChatZH) · [模型权重](https://huggingface.co/tyang816/MedChatZH) · [主站解读（需登录）](https://tcmlm.cn/items/medchatzh/)
 
-上面是起步用的。要翻全部能下的权重，或只有论文/产品、通用中文医疗底座、闭源产品和日韩汉方/韩医，点开即可。
+作者在项目中注明仅限非商业研究。Hugging Face 标注为 Apache-2.0，使用前请向作者确认。
+
+### 其他研究任务
+
+| 想做什么 | 模型或基准 | 代码和来源 |
+| --- | --- | --- |
+| 运行文本模型 | [扁仓 (BianCang)](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-7B-Instruct) | [论文](https://doi.org/10.1109/jbhi.2025.3612415) · [代码](https://github.com/QLU-NLP/BianCang) |
+| 分析图像与四诊信号 | [ShizhenGPT](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-Omni) | [论文](https://aclanthology.org/2026.findings-emnlp.2037/) · [代码](https://github.com/FreedomIntelligence/ShizhenGPT) · [数据](https://huggingface.co/datasets/FreedomIntelligence/TCM-Pretrain-Data-ShizhenGPT) |
+| 比较推理训练阶段 | [灵丹-V2 (Lingdan-V2)](https://huggingface.co/TCMLLM/Lingdan-8B-R1) | [论文](https://arxiv.org/abs/2610.14705) · [代码](https://github.com/TCMAI-BJTU/Lingdan-V2) |
+| 评测多模态问答 | TCM-Ladder | [论文](https://proceedings.neurips.cc/paper_files/paper/2025/file/cbdd26a4490f5a8dad0d732508714029-Paper-Datasets_and_Benchmarks_Track.pdf) · [代码](https://github.com/orangeshushu/TCM-Ladder) · [数据](https://huggingface.co/datasets/timzzyus/TCM-Ladder) · [榜单](https://tcmladder.com) |
+| 核对中医英译 | [术语与评测选用指南](wiki/Terminology.md) | [376 组对照](https://doi.org/10.5281/zenodo.21852354) |
+| 从论文提取关系 | [TFDR](https://doi.org/10.6084/m9.figshare.27073672.v1) · [MHDR](https://doi.org/10.6084/m9.figshare.29555549.v2) | [方剂与单味药语料对照](data/research/2026-12-27-evidence-corpora.md) |
+| 比较辨证与药名预测 | [TCM-TBOSD](https://aclanthology.org/2025.ccl-2.45/) · CCL 2025 | [四篇报告对照](data/research/2026-12-27-ccl-and-patents.md) · [数据申请](https://github.com/QLU-NLP/TCM-Syndrome-and-Disease-Differentiation-and-Prescription-Recommendation/blob/963e075696566a5d63d7cd929424582fdf2e46e9/README.md) · [主站解读（需登录）](https://tcmlm.cn/items/tcm-tbosd/) |
+| 核对古医书转录 | [行医八事图](https://doi.org/10.5281/zenodo.24763564) | [馆藏原书](https://rmda.kulib.kyoto-u.ac.jp/item/rb00002347) · [原图与转录对照](data/research/2026-12-27-kyoto-and-ai.md) |
+
+## 分栏精选与历史记录
+
+<a name="开源模型"></a>
+<details>
+<summary>开源模型</summary>
+
+
+按发布形式分组。模型卡、权重、代码和训练数据的使用条件可能不同。
 
 <details>
-<summary>能下载的权重，共 21 个</summary>
+<summary>有权重入口的模型，共 22 个</summary>
 
 | 模型 | 年 | 机构 | 特色 | 链接 |
 | --- | :---: | --- | --- | --- |
 | **知方丹台 (ZhiFangDanTai)** | 2026 | 首都师范大学 | RAG · 图谱 | [论文](https://arxiv.org/abs/2509.05867) · [权重](https://huggingface.co/tczzx6/ZhiFangDanTai1.0) · [数据](https://huggingface.co/datasets/tczzx6/ZhiFangDanTai1.0) |
-| **灵丹-V2 (Lingdan-V2)** | 2026 | 北京交通大学 | 处方 · 推理 | [论文](https://arxiv.org/abs/2610.14705) · [权重](https://huggingface.co/TCMLLM/Lingdan-8B-R1) · [代码](https://github.com/TCMAI-BJTU/Lingdan-V2) |
+| **灵丹-V2 (Lingdan-V2)** | 2026 | 北京交通大学 | 处方 · 推理 | [论文](https://arxiv.org/abs/2610.14705) · [权重](https://huggingface.co/TCMLLM/Lingdan-8B-R1) · [代码](https://github.com/TCMAI-BJTU/Lingdan-V2) · [4B-SFT](https://huggingface.co/TCMLLM/Lingdan-4B-SFT) · [8B-SFT](https://huggingface.co/TCMLLM/Lingdan-8B-SFT) · [14B-SFT](https://huggingface.co/TCMLLM/Lingdan-14B-SFT) · [4B-R1](https://huggingface.co/TCMLLM/Lingdan-4B-R1) · [4B-Base](https://huggingface.co/TCMLLM/Lingdan-4B-Base) · [8B-Base](https://huggingface.co/TCMLLM/Lingdan-8B-Base) · [14B-Base](https://huggingface.co/TCMLLM/Lingdan-14B-Base) |
 | **杏核 (Xinghe)** | 2026 | Xinghe-TCM | 推理 · 古籍 | [权重](https://huggingface.co/zsyjsld/Xinghe1.2-9B) · [数据](https://huggingface.co/datasets/zsyjsld/neijing-sft-v1.2) |
 | **仲景 (ZhongJing)** | 2026 | 福耀科技大学 | 专家知识引导的中医大模型 ZhongJingGPT。它把领域微调和认知心… | [论文](https://doi.org/10.26599/TST.2025.9010046) · [权重](https://huggingface.co/CMLM/ZhongjingGPT1_13B) · [代码](https://github.com/pariskang/CMLM-ZhongJing) |
 | **中医体质 Qwen3-8B 量化权重** | 2026 | — | 面向中医体质的 Qwen3-8B 量化权重，仓库里有 q4、q5 和 q… | [权重](https://huggingface.co/chenhaodev/tcm-constitution-qwen3-8b-gguf) |
 | **TCM-Qwen3.5-9B-SFT-R2** | 2026 | Xxiao2023 (Hugging Face) | 推理 | [权重](https://huggingface.co/Xxiao2023/TCM-Qwen3.5-9B-SFT-R2) |
-| **TCM-Qwen2.5-7B-SFT** | 2026 | — | 基于 Qwen2.5-7B 的中医监督微调权重，模型文件是完整的 saf… | [权重](https://huggingface.co/Xxiao2023/TCM-Qwen2.5-7B-SFT-V1) |
+| **TCM-Qwen2.5-7B-SFT** | 2026 | — | 基于 Qwen2.5-7B 的中医问答微调模型。原仓库提供完整权重，另有… | [权重](https://huggingface.co/Xxiao2023/TCM-Qwen2.5-7B-SFT-V1) |
 | **Qwen3.5-9B 中医继续预训练** | 2026 | — | Qwen3.5-9B 做完中医继续预训练后的全量权重，一个约 17.9… | [权重](https://huggingface.co/arthur789/qwen3.5-9b-tcm-cpt) |
 | **MiMo-9B-TCM-Andrology-LoRA** | 2026 | johnson (Hugging Face) | 处方 | [权重](https://huggingface.co/johnson/MiMo-9B-TCM-Andrology-LoRA) · [数据](https://huggingface.co/datasets/johnson/TCM-Andrology-EMR) |
 | **Fu-TCM-9B** | 2026 | fudanxai (Hugging Face account) | fudanxai账号发布的9.41B参数BF16权重，已核验8个safe… | [权重](https://huggingface.co/fudanxai/Fu-TCM-9B) · [数据](https://huggingface.co/datasets/fudanxai/Fu_TCM) |
 | **Fu-TCM-27B** | 2026 | 复旦大学 | 多模态 | [论文](https://arxiv.org/abs/2610.38333) · [权重](https://huggingface.co/fudanxai/Fu-TCM-27B) · [数据](https://huggingface.co/datasets/fudanxai/Fu_TCM) |
-| **白泽 (Baize-TCM-LLM)** | 2025 | 中国中医科学院中药研究所 | 中国中医科学院中药研究所基于Qwen3的中医问答模型系列（0.6B/8B… | [权重](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model) · [数据](https://huggingface.co/datasets/DigitalIntelligenceCenter-of-ICMM/Baize-TCM-Corpus-for-Large-Language-Models-V3) |
+| **白泽 (Baize-TCM-LLM)** | 2025 | 中国中医科学院中药研究所 | 白泽以 Qwen3 为底座，提供中医问答模型和分版本语料库。第三方转换页… | [权重](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model) · [数据](https://huggingface.co/datasets/DigitalIntelligenceCenter-of-ICMM/Baize-TCM-Corpus-for-Large-Language-Models-V3) |
 | **扁仓 (BianCang)** | 2025 | 齐鲁工业大学 | 系列中医大模型（JBHI 正式发表）；2025.12 开源 14B 版本 | [论文](https://arxiv.org/abs/2411.11027) · [权重](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-7B-Instruct) · [代码](https://github.com/QLU-NLP/BianCang) |
 | **ViTCM-LLM** | 2025 | Tsinghua Shenzhen International Graduate School | 多模态 · RAG | [论文](https://doi.org/10.1109/bibm66473.2025.11357113) · [权重](https://huggingface.co/Mark-CHAE/ViTCM-LLM) · [代码](https://github.com/jw-chae/ViTCM_LLM) |
 | **TCM-VisResolve (TCM-VR)** | 2025 | 云南民族大学 | 多模态 | [论文](https://doi.org/10.1109/BIBM66473.2025.11356679) · [权重](https://huggingface.co/dylanyang963/TCM-VR) |
-| **ShizhenGPT** | 2025 | 香港中文大学(深圳)等 | 多模态 | [论文](https://arxiv.org/abs/2508.14706) · [权重](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-Omni) · [代码](https://github.com/FreedomIntelligence/ShizhenGPT) |
-| **TCMLLM / 灵丹 (Lingdan)** | 2024 | 北京交通大学 | 中医药大模型与处方推荐 | [论文](https://doi.org/10.1016/j.dcmed.2025.01.007) · [权重](https://huggingface.co/TCMLLM/Lingdan-13B-Base) · [代码](https://github.com/2020MEAI/TCMLLM) |
+| **ShizhenGPT** | 2025 | 香港中文大学(深圳)等 | 多模态 | [正式发表](https://aclanthology.org/2026.findings-emnlp.2037/) · [预印本](https://arxiv.org/abs/2508.14706) · [权重](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-Omni) · [代码](https://github.com/FreedomIntelligence/ShizhenGPT) · [预训练数据](https://huggingface.co/datasets/FreedomIntelligence/TCM-Pretrain-Data-ShizhenGPT) · [指令数据](https://huggingface.co/datasets/FreedomIntelligence/TCM-Instruction-Tuning-ShizhenGPT) |
+| **灵丹 (Lingdan)** | 2024 | 北京交通大学 | 灵丹项目提供中医知识编码与临床推理研究资料。原团队列出 13B 底座和处… | [论文](https://doi.org/10.1093/jamia/ocae087) · [权重](https://huggingface.co/TCMLLM/Lingdan-13B-Base) · [代码](https://github.com/TCMAI-BJTU/LingdanLLM) |
+| **仲景（CMtMedQA 线，Yang et al.）** | 2024 | 华东师范大学等 | 中文医学对话模型，基于 Ziya-LLaMA-13B。可分别查继续预训练… | [论文](https://doi.org/10.1609/aaai.v38i17.29907) · [权重](https://huggingface.co/Suprit/Zhongjing-LLaMA-base) · [代码](https://github.com/SupritYoung/Zhongjing) · [数据](https://huggingface.co/datasets/Suprit/CMtMedQA) |
 | **TCMChat** | 2024 | 浙江大学 | 生成式中医药大模型，经预训练+监督微调构建，配套 60 万条中药知识对话… | [论文](https://doi.org/10.1016/j.phrs.2024.107530) · [权重](https://huggingface.co/ZJUFanLab/TCMChat-600k) · [代码](https://github.com/ZJUFanLab/TCMChat) · [数据](https://huggingface.co/datasets/ZJUFanLab/TCMChat-dataset-600k) |
-| **MedChatZH** | 2024 | 华东理工大学 | 基于 Baichuan-7B 的中医问诊对话模型，公开配套问诊数据与模型… | [论文](https://doi.org/10.1016/j.compbiomed.2024.108290) · [代码](https://github.com/tyang816/MedChatZH) · [权重](https://huggingface.co/tyang816/medchatzh) · [数据](https://huggingface.co/datasets/tyang816/MedChatZH) |
-| **ChatTCM** | 2024 | — | HF 用户 SylvanL 开源的中医 LLM：Qwen2-7B 继续预… | [权重](https://huggingface.co/SylvanL/ChatTCM-7B-Pretrain) |
+| **MedChatZH** | 2024 | 华东理工大学 | 以 Baichuan-7B 为基础，先用中医书籍继续预训练，再用医疗对话… | [论文](https://doi.org/10.1016/j.compbiomed.2024.108290) · [代码](https://github.com/tyang816/MedChatZH) · [权重](https://huggingface.co/tyang816/MedChatZH) · [数据](https://huggingface.co/datasets/tyang816/MedChatZH) |
+| **ChatTCM** | 2024 | — | HF 用户 SylvanL 开源的中医 LLM：Qwen2-7B 继续预… | [权重](https://huggingface.co/SylvanL/ChatTCM-7B-Pretrain) · [预训练数据](https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Dataset-Pretrain) · [指令数据](https://huggingface.co/datasets/SylvanL/Traditional-Chinese-Medicine-Dataset-SFT) |
 | **神农大模型 (ShenNong-TCM-LLM)** | 2023 | 华东师范大学 | 首个中医药大规模语言模型"神农"，配套 ShenNong_TCM_Dat… | [权重](https://huggingface.co/michaelwzhu/ShenNong-TCM-LLM) · [代码](https://github.com/michael-wzhu/ShenNong-TCM-LLM) · [数据](https://huggingface.co/datasets/michaelwzhu/ShenNong_TCM_Dataset) |
 
 </details>
 
 <details>
-<summary>只有论文或产品、没有核验权重的（50）</summary>
+<summary>只有论文或产品、没有核验权重的（48）</summary>
 
 <details>
 <summary>2026 · 15</summary>
 
+- [*Chinese Medicine*] **DFGLM-TCM** DFGLM-TCM 分开处理通用知识和医生经验。知识部分用 22 GB 语料，经验部分用约 5,000 份门诊记录和 2,000 份经审核的扩充案例。公开附件为 PDF。代码与训练、验证数据需另行申请。 [北京中医药大学，智谱华章] [[DOI](https://doi.org/10.1186/s13020-026-01512-y)] [[PubMed](https://pubmed.ncbi.nlm.nih.gov/42665833/)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13523272/)] [[论文附件](https://doi.org/10.6084/m9.figshare.33384091.v1)] [[附件集合](https://doi.org/10.6084/m9.figshare.c.8681263.v1)]
+- [*Chinese Medicine*] **GastroTCM** 清华大学和中日友好医院等团队把消化内科资料检索与多轮问诊结合起来。论文用约 2000 万个词元微调 Llama3-8B，分别评估单轮回答和追问效果。检索模块还单独比较了缺少依据的回答。 [清华大学，中日友好医院等] [[论文](https://link.springer.com/article/10.1186/s13020-025-01295-8)] [[PubMed](https://pubmed.ncbi.nlm.nih.gov/41566401/)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12825222/)] [[DOI](https://doi.org/10.1186/s13020-025-01295-8)]
 - [*Digital Chinese Medicine*] **青囊 (QingNangTCM)** 基于 GLM-4-9B-Chat，以 P-Tuning v2 适配中医问答与临床推理；构建 100,000 条 QnTCM_Dataset 训练语料。 [河北北方学院] [[DOI](https://doi.org/10.1016/j.dcmed.2026.02.002)]
 - [*ISCTIS 2026*] **舌面多模态融合智能诊断** 舌-面多模态特征融合+LLM驱动的中医智能诊断 [厦门理工学院] [[DOI](https://doi.org/10.1109/ISCTIS70043.2026.11572361)]
 - **砭石云中医** **砭石云中医**是智慧眼基于已备案砭石多模态大模型的中医方案，用症状到方药的知识图谱支持四诊采集和辅助辨证。 [智慧眼科技] [[官网](https://www.a-eye.cn/news_list/420.html)] [[网站](https://www.a-eye.cn/news_list/356.html)]
 - **岐元** **岐元**是上海中医药大学附属第七人民医院的中医垂类大模型，采用预训练、领域微调和专家强化学习，支持生成式病历和名老中医 Agent 数字孪生。 [上海中医药大学附属第七人民医院] [[新闻](https://finance.sina.com.cn/jjxw/2026-07-26/doc-inikassr0678770.shtml)]
 - [*Information Fusion*] **天医 (Tianyi)** 南京中医药大学等提出 7.6B 参数中医大模型，按读书—临证—跟师多阶段训练，配套TCMEval评测与真实世界验证（Information Fusion 2026年2月） [南京中医药大学] [[正式发表](https://doi.org/10.1016/j.inffus.2025.103663)] [[论文](https://arxiv.org/abs/2505.13156)] [[新闻](https://blog.sciencenet.cn/blog-279293-1501581.html)]
 - **华族本草** **华族本草**是贵州医科大学中药全国重点实验室牵头的民族药大模型，以数智岐黄和 Qwen 为底座，融合多民族医药古籍与知识图谱，覆盖成分筛选、配伍、质控和教学。 [贵州医科大学，中药功效成分发掘与利用全国重点实验室] [[官网](https://www.gmc.edu.cn/info/1059/30300.htm)] [[新闻](https://www.news.cn/tech/20260804/f973d6fa9de640328fec0194c63335a3/c.html)]
-- [*JMIR Medical Informatics*] **TongueVLM** 中医舌诊多模态大模型，支持舌象描述生成与体质推理。JMIR 页被拦截，OpenAlex 记录作者单位为合肥工业大学与安徽中医药大学等 [合肥工业大学，安徽中医药大学等] [[论文](https://doi.org/10.2196/87237)] [[JMIR](https://medinform.jmir.org/2026/1/e87237)]
+- [*JMIR Medical Informatics*] **TongueVLM** 中医舌诊多模态大模型，支持舌象描述生成与体质推理。JMIR 页被拦截，OpenAlex 记录作者单位为合肥工业大学与安徽中医药大学等 [合肥工业大学，安徽中医药大学等] [[论文](https://doi.org/10.2196/87237)] [[JMIR](https://medinform.jmir.org/2026/1/e87237)] [[PubMed](https://pubmed.ncbi.nlm.nih.gov/41818740/)]
 - [*APWeb-WAIM 2025*] **TCM-R1** 通过GRPO增强中医推理能力的大模型 [西南大学] [[论文](https://link.springer.com/chapter/10.1007/978-981-95-5640-3_21)]
 - [*世界科学技术-中医药现代化*] **TCM Classic-Translator（中医古籍今译）** 用《黄帝内经》《伤寒论》等文言—白话平行语料，对 DeepSeek、Qwen、Baichuan 做 LoRA 微调并融合注释，得到 TCM Classic-Translator。BLEU-4、ROUGE-1、ROUGE-2、ROUGE-L 分别为 39.3534、55.0474、35.8099、54.6551。 [中国中医科学院中医药信息研究所，南京中医药大学人工智能与信息技术学院] [[DOI](https://doi.org/10.11842/wst.20250916005)]
 - [*Digital Chinese Medicine*] **Qwen-TCM-Dia** 基于 Qwen2.5 的中医泄泻专科模型，以两阶段 LoRA 完成领域续训和思维链指令微调，连接症状、病机、治法与方药。 [首都医科大学附属北京中医医院，北京中医药大学等] [[DOI](https://doi.org/10.1016/j.dcmed.2026.02.003)]
 - [*arXiv*] **Med-Shicheng（师承）** 沿用 Tianyi 的多阶段训练思路，在 Qwen2.5-1.5B-Base 上实施续训、监督微调和 KTO，学习 5 位中医名家的经验，覆盖 7 类任务。 [南京中医药大学等] [[论文](https://arxiv.org/abs/2603.23520)] [[代码](https://github.com/NJUCM-BJUCM-TCM-AI/Med-Shicheng)]
 - [*Chinese Herbal Medicines*] **HerbWise** 面向传统草药（THM）的领域大模型，服务草药现代化与标准化 [成都中医药大学] [[DOI](https://doi.org/10.1016/j.chmed.2026.02.010)]
-- [*Chinese Medicine*] **GastroTCM** 中医消化内科大模型，基于Llama3-8B微调并结合RAG与智能体框架。Chinese Medicine 论文署名清华大学 TCM-X 与中日友好医院等 [清华大学，中日友好医院等] [[论文](https://link.springer.com/article/10.1186/s13020-025-01295-8)]
 - [*arXiv*] **DongYuan** 中西医结合脾胃病诊断LLM框架，融合中医辨证与西医诊断推理。arXiv PDF 署名河北省中医院、中科院自动化所、中科闻歌与天津大学 [河北省中医院，中国科学院自动化研究所等] [[论文](https://arxiv.org/abs/2603.28191)]
-- [*Chinese Medicine*] **DFGLM-TCM** 北京中医药大学东方医院与智谱等的中医临床系统，把通用中医知识与名医经验分模块建模后多任务协同。论文已发；代码和训练、验证数据未公开，合格研究者可向通讯作者申请。 [北京中医药大学，智谱华章] [[DOI](https://doi.org/10.1186/s13020-026-01512-y)]
 
 </details>
 
 <details>
-<summary>2025 · 23</summary>
+<summary>2025 · 22</summary>
 
+- [*Chinese Medicine*] **TCM-DS** TCM-DS 用低秩微调和检索增强来推荐食疗方。方法部分写 DeepSeek-LLM-7B，摘要写 DeepSeek R1。复现实验前需确认底座。附件是一份 Word 文档，研究数据需向通讯作者申请。 [澳门科技大学] [[DOI](https://doi.org/10.1186/s13020-025-01249-0)] [[PubMed](https://pubmed.ncbi.nlm.nih.gov/41243110/)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC12621383/)] [[论文附件](https://doi.org/10.6084/m9.figshare.30633005.v1)] [[附件集合](https://doi.org/10.6084/m9.figshare.c.8150720.v1)]
 - **薪火中国药** **薪火中国药**是北京中医药大学牵头建设的中医药教育大模型，覆盖助学、助教、助研、助管和对外传播，并于2026年通过生成式人工智能服务备案。 [北京中医药大学，科大讯飞，中国中医药出版社] [[官网](https://www.bucm.edu.cn/xwgl/6762cbff37ae4939829bbd3efae96225.htm)] [[网站](https://www.bucm.edu.cn/bzyyw/1c0b0fe535764fcc886c87b560caa0ee.htm)] [[新闻](https://www.beijing.gov.cn/fuwu/lqfw/gggs/202604/t20260423_4605343.html)]
-- [*arXiv*] **智明堂 (ZMT-M1)** 中医大模型及TCM-Eval动态可扩展评测基准 [北京航空航天大学] [[论文](https://arxiv.org/abs/2511.07148)] [[平台](https://tcmeval.bamaidical.com)]
+- [*arXiv*] **智明堂 (ZMT-M1)** 团队用带推理过程的问答微调 DeepSeek-R1，并在 TCM-Eval 上评测。第二版表 4 的总分是 96.26，引言写 96.32，第 4.2 节写 96.17。引用时请标明具体位置，差异原因待核。 [北京航空航天大学，北京智明堂科技有限公司，Beijing Zhiyan AI Technology Co., Ltd.，广州中医药大学] [[论文](https://arxiv.org/abs/2511.07148)] [[平台](https://tcmeval.bamaidical.com)] [[arXiv v2](https://arxiv.org/html/2511.07148v2)] [[TCM-PQ-Exam](https://tcmeval.bamaidical.com/leaderboard)]
 - [*Chinese Medicine*] **悬壶 (XuanHuGPT)** 基于 ChatGLM2-6B，采用 LoRA 与 P-Tuning v2 进行中医领域参数高效微调。 [河北北方学院] [[DOI](https://doi.org/10.1186/s13020-025-01200-3)]
 - **张仲景中医药大模型** **张仲景中医药大模型**由河南中医药大学与北京科技大学等联合发布，覆盖智能辨证、证素推荐、经方应用和方药分析，并接入临床辅助诊疗。 [河南中医药大学，北京科技大学] [[官网](https://hactcm.edu.cn/info/1022/211754.htm)] [[网站](https://news.ustb.edu.cn/info/1981/67772.htm)]
 - **广医·岐智** **广医·岐智**是中国中医科学院广安门医院的中医医疗服务大模型，支持导诊、预问诊、病历生成和辨证方剂建议，2.0增加智能体医生，并已完成算法备案。 [中国中医科学院广安门医院] [[官网](https://www.gamyy.cn/gzb/news/big/110133.html)] [[网站](https://www.gamyy.cn/gzb/news/big/114632.html)] [[新闻](https://www.gamyy.cn/gzb/news/big/113898.html)]
@@ -160,11 +126,9 @@
 - **任度·素问** **任度·素问**是传神语联基于任度大模型和自研 moH 混合熵架构的中医模型，提供主动问诊、辨证和方剂建议，并通过信通院中医药大模型 4+ 级评估。 [传神语联] [[网站](https://www.transn.com/about_us/consult/article/1965645664716955649)]
 - **中医横琴 (Hengqin-R1)** **中医横琴（Hengqin-R1）**是中医药广东省实验室的垂类推理大模型，融合精调、强化学习与知识图谱，支撑辨证、中西药联用智能体和四诊客观化。 [中医药广东省实验室（横琴实验室）] [[官网](https://www.hengqin.gov.cn/macao_zh_hans/hzqgl/dtyw/dtxx/content/post_3807664.html)] [[网站](https://www.gzucm.edu.cn/info/1621/109561.htm)]
 - [*Computers in Biology and Medicine*] **TCM-KLLaMA** 知识图谱与大模型融合的中医方剂智能生成模型。PubMed 40056842 署名浙江工商大学与西湖大学医学院附属杭州市第一人民医院 [浙江工商大学，西湖大学医学院附属杭州市第一人民医院] [[DOI](https://doi.org/10.1016/j.compbiomed.2025.109887)] [[PubMed](https://pubmed.ncbi.nlm.nih.gov/40056842)]
-- [*Chinese Medicine*] **TCM-DS** 基于 DeepSeek-LLM-7B，结合 LoRA 与检索增强生成（RAG），用于药食同源食疗方推荐。 [澳门科技大学] [[DOI](https://doi.org/10.1186/s13020-025-01249-0)]
 - [*arXiv*] **RACE-Align** 检索增强+CoT 式 DPO 的轻量中医对齐模型（Qwen3-1.7B），探索小模型对齐路线。arXiv PDF 署名上海科技大学、河南大学与辽宁中医药大学 [上海科技大学，河南大学，辽宁中医药大学] [[arXiv](https://arxiv.org/abs/2506.02726)]
 - [*IEEE ICIP 2025*] **MCM** 多智能体协同的中医多模态诊断框架（ICIP 2025） [上海计算机软件技术开发中心] [[代码](https://github.com/JerryMazeyu/MCM)] [[正式发表](https://doi.org/10.1109/icip55913.2025.11084334)]
 - [*arXiv*] **Ladder-base (GRPO-TCM)** TCM-Ladder团队提出的首个GRPO强化学习对齐中医LLM。arXiv PDF 署名密苏里大学与上海中医药大学等 [密苏里大学，上海中医药大学等] [[论文](https://arxiv.org/abs/2510.17402)]
-- [*arXiv*] **Hengqin-RA-v1** 类风湿关节炎中医诊疗大模型及配套数据集。这篇预印本已由 arXiv 撤回，撤回说明是作者身份和单位无法核实；当前作者栏为 Yishen Liu。 [[论文](https://arxiv.org/abs/2501.02471)]
 - [*Applied Sciences*] **Gen-SynDi** 知识引导的生成式AI框架，用于辨证与疾病诊断的双向教学 [College of Korean Medicine, Wonkwang University, Iksan 54538, Republic of Korea，College of Korean Medicine, Woosuk University, Jeon-Ju 54987, Republic of Korea，Dongje Medical Co., Ltd., Daegu 42187, Republic of Korea，College of Medicine, Yeungnam University, Daegu 42415, Republic of Korea] [[DOI](https://doi.org/10.3390/app15094862)]
 - [*arXiv*] **DoPI** 引导模型与专家模型协同的主动问诊系统；在论文模拟问诊评测中，DoPI-7B 的最终诊断准确率为 84.68%。 [天津大学，香港中文大学等] [[论文](https://arxiv.org/abs/2507.04877)]
 - [*IEEE BIBM 2025*] **ChatGLM-FGIDs-TCM** 知识融合的ChatGLM中医临床决策支持模型，面向功能性胃肠病（FGIDs） [中国医学科学院/北京协和医学院] [[DOI](https://doi.org/10.1109/BIBM66473.2025.11356283)]
@@ -173,7 +137,7 @@
 </details>
 
 <details>
-<summary>2024 · 10</summary>
+<summary>2024 · 9</summary>
 
 - **智赋岐黄天功** **智赋岐黄天功**是智赋岐黄与哈尔滨工业大学联合研发的中医大模型，用医案和名医验方训练多种辨证体系，作为四诊仪体质辨识的算法底座并已完成算法备案。 [智赋岐黄，哈尔滨工业大学] [[官网](https://qihuang-ai.com/ai-platform/tiangong)] [[网站](https://qihuang-ai.com/about)]
 - **数智本草** **数智本草**是天士力与华为云基于盘古语言大模型和盘古药物分子大模型开发的中医药双模态模型，用古籍、方剂和文献支持问答、分子计算与中药研发筛选。 [天士力，华为云] [[官网](https://www.huawei.com/cn/huaweitech/publication/202503/pioneer-developers-of-huaweicloud)] [[网站](https://tjdsj.tjcac.gov.cn/tjsg/hyzx/202405/t20240523_6632807.html)] [[新闻](https://www.news.cn/politics/20240509/be28f085474b45fd9d6829766195568d/c.html)]
@@ -181,7 +145,6 @@
 - **天河·灵枢** **天河·灵枢**由国家超算天津中心联合天津中医药大学等研发，1.0面向针灸并配三维穴位数字人，2.0把覆盖范围扩到20余个临床学科。 [国家超级计算天津中心，天津中医药大学，现代中医药海河实验室] [[官网](https://www.nscc-tj.cn/xwxq.php?id=628)] [[网站](https://www.tjutcm.edu.cn/info/1047/2084.htm)] [[新闻](https://www.tjlgbj.gov.cn/tjlgb/system/2025/08/09/030003838.shtml)]
 - **大数中医 (BigDataTCM)** 河南工业大学复杂性科学研究院与阿帕斯联合研发的中医垂直领域大模型（34B），提供医疗问答、诊断支持与中医知识服务 [河南工业大学] [[代码](https://github.com/HAUT-CS/BigDataTCM)]
 - **大医金匮** **大医金匮**是中科闻歌与中国中医科学院联合打造的中医大模型，学习典籍与临床医案，用于辨证推理、治疗方案生成和四诊健康管理。 [中科闻歌，中国中医科学院] [[网站](https://tcm.wenge.com/)]
-- [*AAAI*] **仲景（CMtMedQA 线，Yang et al.）** 与 Kang 系 ZhongJingGPT 同名不同源的中医大模型：Ziya-LLaMA-13B 全流程 CPT+SFT+RLHF，基于约 7 万条真实多轮医患对话 CMtMedQA（AAAI 2024；注意与 Tsinghua Sci Technol 的 ZhongJingGPT 无作者与工件交集） [华东师范大学等] [[论文](https://doi.org/10.1609/aaai.v38i17.29907)] [[arXiv](https://arxiv.org/abs/2308.03549)]
 - **仲思** **仲思**是招联消费金融联合中山大学、广州中医药大学深圳医院发布的中医垂直大模型，覆盖知识问答、问诊病历生成和方剂推荐，并在深圳社康场景使用。 [招联消费金融，中山大学，广州中医药大学深圳医院] [[新闻](https://www.stcn.com/article/detail/1454029.html)]
 - [*Computer Methods and Programs in Biomedicine Update*] **TCM-GPT** 面向中医领域自适应的高效预训练大模型。期刊元数据署名北京邮电大学与伦敦大学学院 [北京邮电大学，伦敦大学学院] [[DOI](https://doi.org/10.1016/j.cmpbup.2024.100158)] [[论文](https://arxiv.org/abs/2311.01786)]
 - [*Scientific Reports*] **CPMI-ChatGLM** 中成药指令数据的 ChatGLM 参数高效微调模型。OpenAlex/期刊单位为安徽中医药大学与中国中医科学院安徽中医药计算机应用研究所 [安徽中医药大学，中国中医科学院安徽中医药计算机应用研究所] [[DOI](https://doi.org/10.1038/s41598-024-56874-w)]
@@ -236,7 +199,7 @@
 - [*arXiv*] **麒麟-Med (Qilin-Med)** 多阶段知识注入的中文医疗LLM（CPT+SFT+DPO，底座Baichuan-7B），发布约3GB ChiMed语料，可再加RAG。arXiv PDF 署名北京大学、港科大（广州）等 [北京大学，香港科技大学（广州）等] [[论文](https://arxiv.org/abs/2310.09089)] [[代码](https://github.com/williamliujl/Qilin-Med)] [[数据集](https://huggingface.co/datasets/williamliu/ChiMed)]
 - [*arXiv*] **本草[原名：华驼(HuaTuo)]** 哈工大社会计算与信息检索研究中心做的本草，原来叫华驼。它用中文医学知识做指令微调，论文是 2023 年的 HuaTuo。同组后来又写了知识微调的工作，2025 年 2 月登在 ACM TKDD。 [哈尔滨工业大学] [[论文](https://arxiv.org/abs/2304.06975)] [[相关论文](https://arxiv.org/abs/2309.04175)] [[期刊](https://doi.org/10.1145/3686807)] [[代码](https://github.com/SCIR-HI/Huatuo-Llama-Med-Chinese)]
 - **扁鹊-2 (BianQue-2)** 扁鹊二代开源医疗问诊模型，强化多轮追问；CMB 等中文医疗评测里的常见对照 [华南理工大学，广东省数字孪生人重点实验室] [[代码](https://github.com/scutcyr/BianQue)] [[模型](https://huggingface.co/scutcyr/BianQue-2)]
-- [*arXiv*] **扁鹊 (BianQue)** 中文领域生活空间主动健康大模型 [华南理工大学，广东省数字孪生人重点实验室] [[代码](https://github.com/scutcyr/BianQue)] [[论文](https://arxiv.org/abs/2310.15896)]
+- [*arXiv*] **扁鹊 (BianQue)** 研究中文医疗对话中的主动追问，结合指令与多轮问询训练。1.0 版提供权重和对话示例，应用范围涵盖一般健康咨询。 [华南理工大学，广东省数字孪生人重点实验室] [[代码](https://github.com/scutcyr/BianQue)] [[论文](https://arxiv.org/abs/2310.15896)] [[1.0 权重](https://huggingface.co/scutcyr/BianQue-1.0)]
 - **孙思邈 (Sunsimiao)** 孙思邈中文医疗大模型，Sunsimiao-7B 基于 Qwen2-7B 以高质量医疗数据微调，在 CMB-Exam 达 30B 量级 SOTA [华东理工大学] [[代码](https://github.com/X-D-Lab/Sunsimiao)]
 - **启真医学大模型 (QiZhenGPT)** 中文医疗场景、药品知识问答、优化疾病、手术、检验等 [浙江大学] [[代码](https://github.com/CMKRG/QiZhenGPT)]
 - **卫宁WiNGPT2** 卫宁健康开源医疗大模型，底座Qwen，覆盖医学问答、病历理解和多轮问诊，7B/14B可下载 [卫宁健康] [[模型](https://huggingface.co/winninghealth/WiNGPT2-14B-Chat)] [[7B](https://huggingface.co/winninghealth/WiNGPT2-7B-Chat)]
@@ -277,56 +240,97 @@
 </details>
 
 <details>
-<summary>Hugging Face 上的其他尺寸和 GGUF（15）</summary>
+<summary>Hugging Face 上的其他尺寸和 GGUF（43）</summary>
 
+- **知微 ZhiWei-TCM 0.8B** — 面向轻量部署的中医模型，基于 Qwen3.5-0.8B。仓库列有单个完整权重文件，也说明了它作为草稿模型的用法。 模型卡标注 CC BY-NC-SA 4.0，含非商业限制。 [[模型](https://huggingface.co/JayShen0507/ZhiWei-TCM-0.8B)]
+- **知微 ZhiWei-TCM 27B** — 知微 27B 基于 Qwen3.5-27B。可选择原版权重、量化版 GGUF，或需搭配底座使用的 LoRA 增量文件。模型卡限制商业使用。 [[模型](https://huggingface.co/JayShen0507/ZhiWei-TCM-27B)] [[GGUF](https://huggingface.co/JayShen0507/ZhiWei-TCM-27B-GGUF)] [[LoRA](https://huggingface.co/JayShen0507/ZhiWei-TCM-27B-LoRA)]
 - **Xxiao2023/TCM-Qwen3.5-9B-Instruct-CPT-1029** — 基于 Qwen3.5-9B-Instruct 面向中医药领域继续预训练（CPT）的开源中医大模型（2026年11月发布）。 [[模型](https://huggingface.co/Xxiao2023/TCM-Qwen3.5-9B-Instruct-CPT-1029)]
+- **SHENNONG 神农 · 传统医药文本模型** · `权重可见` — 作者报告用 88,082 条传统医药样例微调 1.5B 版，另有较小的 0.5B 版。模型卡披露了 200 题测试的计分方法与局限，结果仅对应所测版本。 [[1.5B](https://huggingface.co/cptlight/shennong-1.5b-sft)] [[0.5B](https://huggingface.co/cptlight/shennong-0.5b-sft)] [[代码](https://github.com/cptlight/shennong)]
+- **Qwen3-8B 中药学问答 LoRA** — 增量文件需要 Qwen3-8B 底座。另一个仓库提供合并后的三种 GGUF 文件，可按精度查找。训练涉及教材材料，复用前应核对原始资料的使用范围。 [[模型](https://huggingface.co/chenhaodev/tcm-qwen3-8b-lora)] [[GGUF](https://huggingface.co/chenhaodev/tcm-qwen3-8b-gguf)]
+- **Qwen3-8B 中医体质与基础理论 LoRA** — 侧重体质分类和中医基础理论。发布的是增量权重，运行需配套 Qwen3-8B，训练材料与模型文件的权限应分别核对。 [[模型](https://huggingface.co/chenhaodev/tcm-constitution-qwen3-8b-lora)]
+- **华佗视觉模型的舌图增量权重** · `仅增量权重` — 仓库列出一个增量文件，需另备 HuatuoGPT-Vision-7B。用途根据仓库名与底座记录归类。训练数据、评价结果和再使用许可待核。 [[模型](https://huggingface.co/wwabc/tongue-diagnosis-lora)]
+- **TCM-RM-Qwen3-8B 中医临床推理评分模型** — TCM-RobustSDT 团队用它给缺少专家标准答案的开放题评分。配套项目列出评分规则和评测任务，可用于复查自动评分与专家判断的差异。 [[模型](https://huggingface.co/DYJG-research/TCM-RM-Qwen3-8B)] [[评测代码](https://github.com/DYJG-research/TCM-RobustSDT)] [[评测数据](https://doi.org/10.6084/m9.figshare.33054974)]
+- **舌照分类模型文件（somtamrich 发布）** · `权重可见` — 仓库仅列出一个 best_model.pt 和简短许可信息。项目名表明用途为舌照分类，类别定义、网络结构、训练来源及评测尚待发布方说明。 [[模型](https://huggingface.co/somtamrich/tcm-tongue-classification-model)]
+- **扁仓推理版 7B（XenonAesir 发布）** · `权重可见` — 第三方发布的推理模型。模型卡列出扁仓与 Qwen2.5 两个 7B 指令模型，目录有 4 个权重分片。训练集、推理过程和独立测试结果待查。 [[模型](https://huggingface.co/XenonAesir/BianCang-Reasoner-7B-Instruct)]
+- **岐黄 AI · LSAN 中医分类模型** · `权重可见` — 用标签注意力网络做中医分类研究，附 PyTorch 权重和词表说明。模型卡未公布完整标签定义或独立测评。 [[LSAN](https://huggingface.co/zw1223/qihuang-ai-model)]
 - **小道 (Dao1)** — 医哲未来人工智能研究院（IMPF-AI）开源中医大模型小道（Dao1-30b-a3b）。 [[模型](https://huggingface.co/CMLM/Dao1-30b-a3b)] [[DOI](https://doi.org/10.57967/hf/7969)]
 - **杏核内经推理模型** [[模型](https://huggingface.co/zsyjsld/Xinghe1.2-9B)] [[GGUF](https://huggingface.co/zsyjsld/Xinghe1.2-9B-GGUF)]
-- **仲景** [[ZhongjingGPT1_13B](https://huggingface.co/CMLM/ZhongjingGPT1_13B)] [[ZhongJing-2-1.8B](https://huggingface.co/CMLL/ZhongJing-2-1_8b)]
+- **仲景** — 列出的两个版本都提供增量权重，需核对各自的底座。13B 页面要求先满足访问条件，较小版本链接已更新至 CMLM。 [[ZhongjingGPT1_13B](https://huggingface.co/CMLM/ZhongjingGPT1_13B)] [[ZhongJing-2-1.8B](https://huggingface.co/CMLM/ZhongJing-2-1_8b)] [[CMLL 13B merge](https://huggingface.co/CMLL/ZhongjingGPT1_13B_merge)]
+- **ABL-TCM 中医实体识别实验权重** — 24 个参数文件对应多组模型和消融实验。复算表 3 至表 5 要向作者申请主数据。复算表 6 可配合天池数据和公开权重，完整重训还要核对额外文件。 [[权重](https://huggingface.co/henry1211/ABL-TCM)] [[代码](https://github.com/Zshiner/ABL-TCM)] [[论文](https://doi.org/10.1109/access.2024.3454278)] [[权重目录说明](https://huggingface.co/henry1211/ABL-TCM/blob/dbc371f1c834d6381716b88c6c7d1fa33b97c57d/README.md)] [[复算步骤](https://github.com/Zshiner/ABL-TCM/blob/4e73dd776f5f716c52026aef84520a51ba8b854d/README.md)]
 - **深度把脉 (DeepPulse)** — 心语心言开源中医大模型系列 DeepPulse（深度把脉）。 [[Instruct](https://huggingface.co/PneumaAI/DeepPulse-80B-Instruct-V0.1)] [[Thinking](https://huggingface.co/PneumaAI/DeepPulse-80B-Thinking-V0.1)]
-- **Releer/Traditional_Chinese_Medicine_Agent** — Hugging Face 开源的中医药智能体模型仓库（2025年9月更新），面向中医问诊与诊疗辅助任务。 [[模型](https://huggingface.co/Releer/Traditional_Chinese_Medicine_Agent)]
-- **白泽中医大模型** [[模型](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model)] [[8B-16bit](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model-V3-16bit)]
-- **ShizhenGPT 系列** [[7B-LLM](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-LLM)] [[7B-VL](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-VL)] [[7B-Omni](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-Omni)] [[32B-LLM](https://huggingface.co/FreedomIntelligence/ShizhenGPT-32B-LLM)] [[32B-VL](https://huggingface.co/FreedomIntelligence/ShizhenGPT-32B-VL)]
-- **扁仓 (BianCang) 系列** [[Qwen2.5-7B-Instruct](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-7B-Instruct)] [[Qwen2.5-14B-Instruct](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-14B-Instruct)]
-- **MedChatZH** [[medchatzh](https://huggingface.co/tyang816/medchatzh)]
+- **NYCU 中医证型重排 · Qwen3 Reranker** · `权重可见` — 拿到候选证型后，按与病例的相关程度重新排序。发布页列出 0.6B 权重。项目文档中的 4B 训练示例没有对应的公开权重链接。 [[0.6B Reranker](https://huggingface.co/NYCU-CGI-LLM/Qwen3-Reranker-0.6B-TCM-SD)] [[代码](https://github.com/NYCU-CGI-LLM/TCMEmbeddingModel)] [[TCM-SD](https://github.com/Borororo/ZY-BERT)]
+- **NYCU 中医证型检索 · Qwen3 Embedding** · `权重可见` — 把病例和证型转成可比较的向量，用来找出相关证型。0.6B 版有一个权重文件，4B 版分两片。项目另附训练和检索评估说明。 [[0.6B](https://huggingface.co/NYCU-CGI-LLM/Qwen3-Embedding-0.6B-TCM-SD)] [[4B](https://huggingface.co/NYCU-CGI-LLM/Qwen3-Embedding-4B-TCM-SD)] [[代码](https://github.com/NYCU-CGI-LLM/TCMEmbeddingModel)] [[TCM-SD](https://github.com/Borororo/ZY-BERT)]
+- **Releer/Traditional_Chinese_Medicine_Agent** — 发布页列出中医智能体的检索和应用代码，未在文件清单中找到可独立运行的模型权重。可从此处了解项目结构。 [[模型](https://huggingface.co/Releer/Traditional_Chinese_Medicine_Agent)]
+- **仲景 3 · 1.5B V2（CMLL）** · `权重可见` — V2 以 Qwen2.5-1.5B-Instruct 为底座。早期 1.5B 需先确认访问条件。两版各列两个分片，文件标识不同。DOI 对应早期版本。 [[1.5B V2](https://huggingface.co/CMLL/ZhongJing-3-1_5b_V2)] [[早期版本 DOI](https://doi.org/10.57967/hf/4751)] [[1.5B original](https://huggingface.co/CMLL/ZhongJing-3-1_5b)]
+- **中药植物图像分类 · 300 类 ResNet** · `权重可见` — 两个仓库列出的模型文件标识相同。在线演示加载另一份检查点，先把短边缩放到 256 像素，再从中心裁出 224 像素的正方形，最后用 ResNet-50 区分 300 类植物。尚未比对加载后的参数。 [[TCMP CLS](https://huggingface.co/winycg/TCMP_CLS_MODEL)] [[TCM ResNet50d](https://huggingface.co/winycg/TCM-resnet50d)] [[识别演示](https://huggingface.co/spaces/winycg/TCMPRecognition)] [[项目说明](https://github.com/winycg/TCMP-300)] [[配套资料](https://doi.org/10.6084/m9.figshare.29432726.v2)] [[演示源码](https://huggingface.co/spaces/winycg/TCMPRecognition/blob/204d8c4fdf8eb75b2456b1ec23b017d059b9d354/app.py)]
+- **TCMquestion 中医问答微调 · Q8_0** · `权重可见` — 发布者称使用 DeepSeek 8B 和中医指令数据微调。目录列出一个 Q8_0 文件。未指明底座的精确版本、数据发布者或独立评测结果。 [[GGUF](https://huggingface.co/Jingfenglin/TCMquestion)]
+- **zhongyi315 中医问答与辨证分析微调权重** · `仅增量权重` — 在 DeepSeek-R1-Distill-Llama-8B 上针对中医问答、辨证与方剂分析做的微调。这里只提供训练后变化的参数，使用时还需要原模型。未核实独立评测或权重再分发许可。 [[模型](https://huggingface.co/yyxa9/zhongyi315)] [[LoRA](https://huggingface.co/yyxa9/zhongyi315/blob/6a2fa3df4c286fb4ac1936bb2d3af826b6d428ce/adapter_config.json)]
+- **AttenUNet 舌体分割** · `权重可见` — 从照片中分出舌体区域。两个版本都列出网络结构与权重。YC split 示例写的是 29 号文件，目录里只有 25 号，复现时需先核对。 [[AttenUNet](https://huggingface.co/Jiahao123/tongue_segmentation_attenunet)] [[YC split](https://huggingface.co/Jiahao123/tongue_segmentation_attenunet_YC_split)]
+- **DeepSeek-R1 蒸馏版 Qwen 7B 中医问答微调** — 主版本注明使用神农指令数据。另有同作者的 -50 版本，两者各列增量权重与 4 个完整模型分片，文件并不完全相同。第三方另列 12 个 GGUF 文件。 [[模型](https://huggingface.co/jasonXT/DeepSeek-R1-Qwen-7B-TCM)] [[训练数据](https://huggingface.co/datasets/michaelwzhu/ShenNong_TCM_Dataset)] [[7B -50](https://huggingface.co/jasonXT/DeepSeek-R1-Qwen-7B-TCM-50)] [[GGUF](https://huggingface.co/mradermacher/DeepSeek-R1-Qwen-7B-TCM-GGUF)]
+- **仲景 GPT1 13B · CMLL 合并版** · `需确认访问条件` — 发布页列出 15 个权重分片，需要先确认访问条件。CMLM 另有同名增量权重，不能据此推断两者参数完全一致。 [[13B merge](https://huggingface.co/CMLL/ZhongjingGPT1_13B_merge)] [[CMLM LoRA](https://huggingface.co/CMLM/ZhongjingGPT1_13B)]
+- **TCM-m3 中医检索向量模型** — 把问题和资料编码为向量，供中医文献检索。与同一作者的重排序模型配合时，先由它找出候选段落，再对候选排序。 [[模型](https://huggingface.co/cduoduo/TCM-m3)] [[检索数据](https://huggingface.co/datasets/cduoduo/TCM-m3-SFT-dataset)] [[排序模型](https://huggingface.co/cduoduo/TCM-Rerank-v2-m3)]
+- **TCM-Rerank-v2-m3 中医检索重排序** — 对问题与候选文本的相关性重新评分。可与 TCM-m3 配合比较排序前后的证据命中情况。发布页未提供完整训练细节。 [[模型](https://huggingface.co/cduoduo/TCM-Rerank-v2-m3)] [[排序数据](https://huggingface.co/datasets/cduoduo/TCM-Rerank-v2-m3-SFT-dataset)] [[向量模型](https://huggingface.co/cduoduo/TCM-m3)]
+- **白泽中医大模型** — 同一发布方提供 V1、V2、V3 各自的 16 位与 4 位版本。可先固定代际再比较模型大小和量化差异，训练语料与权重分开核对。 [[模型](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model)] [[8B-16bit](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model-V3-16bit)] [[V3 · 4bit](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model-V3-4bit)] [[V2 · 16bit](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model-V2-16bit)] [[V2 · 4bit](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model-V2-4bit)] [[V1 · 16bit](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model-V1-16bit)] [[V1 · 4bit](https://huggingface.co/DigitalIntelligenceCenter-of-ICMM/Baize-Traditional-Chinese-Medicine-Large-Language-Model-V1-4bit)]
+- **ShizhenGPT 系列** — 保留原团队发布的 5 个版本。另核对了两个第三方视觉语言模型入口，其中 7B 的 4 个分片、32B 的 14 个分片均与原发布页的同名权重标识逐一一致。 [[7B-LLM](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-LLM)] [[7B-VL](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-VL)] [[7B-Omni](https://huggingface.co/FreedomIntelligence/ShizhenGPT-7B-Omni)] [[32B-LLM](https://huggingface.co/FreedomIntelligence/ShizhenGPT-32B-LLM)] [[32B-VL](https://huggingface.co/FreedomIntelligence/ShizhenGPT-32B-VL)]
+- **扁仓 (BianCang) 系列** — 按底座整理 Qwen2 的 7B 与 Qwen2.5 的 7B、14B 三组模型。每组都列出基础版和指令版。训练日志与优化器状态未计作权重。 [[Qwen2.5-7B-Instruct](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-7B-Instruct)] [[Qwen2.5-14B-Instruct](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-14B-Instruct)] [[Qwen2-7B](https://huggingface.co/QLU-NLP/BianCang-Qwen2-7B)] [[Qwen2-7B-Instruct](https://huggingface.co/QLU-NLP/BianCang-Qwen2-7B-Instruct)] [[Qwen2.5-7B](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-7B)] [[Qwen2.5-14B](https://huggingface.co/QLU-NLP/BianCang-Qwen2.5-14B)]
+- **TCMConverse-14B-SFT** — 以 Qwen2.5-14B-Instruct 为底座做中医问答微调，共 8 个权重分片。作者称训练使用完整的 TCM_19W 数据，公开链接只提供其中一部分。 [[模型](https://huggingface.co/cduoduo/TCMConverse-14B-SFT)] [[部分训练数据](https://huggingface.co/datasets/cduoduo/TCM_19W_DataSet-SFT)]
+- **TCMConverse-7B-SFT** — 以 Qwen2.5-7B-Instruct 为底座做中医问答微调，共 4 个权重分片。作者称训练使用完整的 TCM_19W 数据，公开链接只提供其中一部分。 [[模型](https://huggingface.co/cduoduo/TCMConverse-7B-SFT)] [[部分训练数据](https://huggingface.co/datasets/cduoduo/TCM_19W_DataSet-SFT)]
+- **TCMConverse-4B-SFT** — 以 Qwen1.5-4B-Chat 为底座做中医问答微调，共 2 个权重分片。作者称训练使用完整的 TCM_19W 数据，公开链接只提供其中一部分。 同一作者的 DPO、PPO 两页仅有说明，未列出权重。 [[模型](https://huggingface.co/cduoduo/TCMConverse-4B-SFT)] [[部分训练数据](https://huggingface.co/datasets/cduoduo/TCM_19W_DataSet-SFT)] [[DPO 说明](https://huggingface.co/cduoduo/TCMConverse-4B-SFT-DPO-Alignment)] [[PPO 说明](https://huggingface.co/cduoduo/TCMConverse-4B-SFT-PPO-MultiReward-Alignment)]
+- **ViT-384 舌象特征识别** · `权重可见` — 三个版本均用于辨识裂纹、红点和齿痕。新增的两款分别以 ViT Base 16 和 ViT Large 32 为底座。三份权重不同，未确认同一独立测试集上的表现。 [[ViT-384](https://huggingface.co/e1010101/vit-384-tongue-image)] [[ViT Base 16 · augmented](https://huggingface.co/e1010101/vit-384-tongue-image-segmented-augmented)] [[ViT Large 32](https://huggingface.co/e1010101/vit-384-large-patch-tongue-image-segmented)] [[相关图像](https://huggingface.co/datasets/e1010101/tongue-images-384)]
+- **仲景 2 · CMLL 发布版本** · `权重可见` — 1.8B 可查合并版、4bit 版和 GGUF 文件。0.5B 的两组 LoRA 需要配合 Qwen1.5-0.5B-Chat，主权重文件不同。仓库中的训练中间版本未单列。 [[1.8B merge](https://huggingface.co/CMLL/ZhongJing-2-1_8b-merge)] [[1.8B 4bit](https://huggingface.co/CMLL/ZhongJing-2-1_8b-4bit)] [[0.5B LoRA](https://huggingface.co/CMLL/ZhongJing-2-0_5b1)] [[1.8B GGUF](https://huggingface.co/CMLL/ZhongJing-2-1_8b-GGUF)] [[0.5B LoRA 2](https://huggingface.co/CMLL/ZhongJing-2-0_5b2)]
+- **MedChatZH** — 中医问诊模型权重，基于 Baichuan-7B。项目声明限非商业研究使用。 [[medchatzh](https://huggingface.co/tyang816/MedChatZH)] [[代码](https://github.com/tyang816/MedChatZH)] [[配套论文](https://pubmed.ncbi.nlm.nih.gov/38503097/)]
 - **TCMChat** [[TCMChat-600k](https://huggingface.co/ZJUFanLab/TCMChat-600k)]
-- **灵丹** [[Lingdan-13B-Base](https://huggingface.co/TCMLLM/Lingdan-13B-Base)] [[Lingdan-13B-PR](https://huggingface.co/TCMLLM/Lingdan-13B-PR)]
+- **灵丹** — 13B 底座与处方推荐版各列 3 个权重分片。使用时核对仓库版本和模型用途。 [[Lingdan-13B-Base](https://huggingface.co/TCMLLM/Lingdan-13B-Base)] [[Lingdan-13B-PR](https://huggingface.co/TCMLLM/Lingdan-13B-PR)] [[代码](https://github.com/TCMAI-BJTU/LingdanLLM)]
 - **ChatTCM全参SFT版** [[模型](https://huggingface.co/SylvanL/ChatTCM-7B-SFT)]
 - **ChatTCM** [[ChatTCM-7B-Pretrain](https://huggingface.co/SylvanL/ChatTCM-7B-Pretrain)]
+- **五种中药图像分类示例** · `权重可见` — 页面展示百合、党参、枸杞、槐花、金银花的样图和分类权重，未交代如何划分训练集与测试集。 [[模型](https://huggingface.co/Bazaar/cv_chinese_medicine_classification)]
 - **神农** [[ShenNong-TCM-LLM](https://huggingface.co/michaelwzhu/ShenNong-TCM-LLM)]
 
 </details>
 
-## 新闻
+[第三方 GGUF 转换与原模型对照](wiki/Models.md#gguf-conversions)
 
-完整列表共 156 条，写在 [Wiki · 新闻](wiki/News.md)，按时间倒序收着；这里列最近 5 条。
 
-- [2026.12.21] 新华社2026年12月21日金边报道，2026澜湄地区传统医药合作大会在柬埔寨金边举行，柬埔寨卫生部大臣及澜湄六国传统医药专家齐聚一堂，深化区域传统医药交流合作与临床实践互鉴。 [[链接](https://english.news.cn/20261221/273a02f2c5d747a99efaeea618f65372/c.html)]
-- [2026.12.20] 新华社2026年12月20日报道，自1996年首批中国援纳米比亚医疗队协助卡图图拉医院建立中医针灸科室以来，30年间累计派出17批医疗队，以中医针灸诊疗服务当地患者、促进中纳传统医学交流。 [[链接](https://www.news.cn/world/20261220/3eb6a81c1ff74ccda861a3a194a9ad85/c.html)]
-- [2026.12.18] 国家中医药管理局规划财务司工作动态，官网发布时间2026-12-18 08:56。近日，智慧中医医院试点项目中期推进交流会在江苏南京召开，国家中医药局党组成员、副局长王思成出席并讲话。会议指出，智慧中医医院试点项目旨在加快推进数智赋能中医药传承创新发展。 [[国家中医药管理局](http://www.natcm.gov.cn/guicaisi/gongzuodongtai/2026-12-18/39406.html)]
-- [2026.12.16] 香港浸会大学中医药学院卞兆祥教授团队与兰州大学世界卫生组织指南实施与知识转化合作中心陈耀龙教授团队联合发布首个以临床问题为导向的人工智能驱动中西医协作临床证据平台 ACE-iMed（AI-empowered Clinical Evidence for Integrated Chinese-Western Medicine）。 [[新闻稿](https://www.hkbu.edu.hk/zh_cn/whats-new/press-release/2026/1216-hkbu-launches-evidence-platform-for-integrated-chinese-western-medicine-to-break-down-language-barriers-support-clinical-practice-and-research-and-advance-the-internationalisation-of-chinese-medicine.html)] [[平台](https://www.aceimed.org/)]
-- [2026.12.15] 国家中医药管理局2026年12月15日公开答复十四届全国人大四次会议第0129号建议，披露截至目前全国乡镇卫生院和社区卫生服务中心已设置中医馆4.2万个，覆盖率达97%以上，并持续推进中医馆服务能力提升与中医阁建设。 [[国家中医药管理局](http://www.natcm.gov.cn/bangongshi/gongzuodongtai/2026-12-15/39353.html)]
+</details>
 
-## 专家资料
+<a name="论文"></a>
+<details>
+<summary>论文</summary>
 
-完整列表共 93 条（含已在新闻栏收录、并在专家资料中交叉列出的条目），写在 [Wiki · 专家资料](wiki/Expert.md)。这里只保留各类数量。收录诊疗指南与共识、标准、药典与质量规范、医保与药品目录、经典名方与制剂、古籍与医案、传承与人才、科研与项目、民族医药与国际化、药材与产业等专家常查正式发布，不进论文栏。已在新闻栏的防治方案、共识、护理方案与药审指导原则等，在 Wiki 中按类列出并标注原在新闻栏，不重复建档。
 
-| 分类 | 数量 |
-| --- | ---: |
-| 临床规范 | 17 |
-| 标准 | 13 |
-| 药典与质量规范 | 5 |
-| 医保与药品目录 | 6 |
-| 经典名方与制剂 | 6 |
-| 古籍与医案 | 4 |
-| 传承与人才 | 6 |
-| 科研与项目 | 25 |
-| 民族医药与国际化 | 6 |
-| 药材与产业 | 5 |
+收方法、评测、系统与重要中医药论文（领域大模型在「开源模型」）。完整列表共 955 篇，写在 [Wiki · 论文](wiki/Papers.md)，也可在 [项目页](https://tcmlm.cn/) 按标签筛选。
 
-## 综述
+- **Agent**（28）：问诊流程、多智能体
+- **多模态 / 四诊**（110）：舌、面、脉
+- **RAG / 知识图谱**（99）：检索和医案、方剂图谱
+- **处方 / 组方**（67）：荐药、组方、药对
+- **抽取 / 编码器**（13）：NER、关系抽取、BERT 类编码器
+- **评测论文**（113）：基准和考试；要下载评测集走「数据集」
+- **平台 / 工具**（13）：编目、门户、可运行工具
+- **其他方法**（143）：对齐、提示、专科任务
+- **更早的工作**（369）：专家系统、舌脉、本体、早期编码器
 
-完整列表共 197 篇，写在 [Wiki · 综述](wiki/Surveys.md)，按年份收着；这里列最近 5 篇。
+
+</details>
+
+<a name="数据集"></a>
+<details>
+<summary>数据集</summary>
+
+
+完整列表共 408 个，写在 [Wiki · 数据集](wiki/Datasets.md) 与 [Wiki · 评测基准](wiki/Benchmarks.md)，按用途分组；也可在 [项目页](https://tcmlm.cn/) 检索。
+
+- **分类统计**：公开资料整理（53） · 中药组方 / 提取物（55） · 临床结构化 / 处方（23） · 通用中文医疗（15） · 东亚传统医学（104） · 原始书籍 / 预训练语料（26） · 评测基准（56） · 考试数据集（11） · 指令/对话数据集（23） · 知识图谱（35） · 其他（4） · 语料/指令（3）
+
+
+</details>
+
+<a name="综述"></a>
+<details>
+<summary>综述</summary>
+
+
+完整列表共 228 篇，写在 [Wiki · 综述](wiki/Surveys.md)，按年份收着；这里列最近 5 篇。
 
 - [*Natural product research*] **Repurposing traditional Chinese medicine as a therapeutic strategy in Alzheimer's disease** Muhammad F、Ren H、Chen Z、Li H 等于 2026.12.19 发表在 Natural product research 的中医药综述论文，围绕“Repurposing traditional Chinese medicine as a therapeutic strategy in Alzheimer's disease”展开系统研究… [[DOI](https://doi.org/10.1080/14786419.2026.2776595)] [[PubMed](https://pubmed.ncbi.nlm.nih.gov/43216119/)]
 - [*Frontiers in medicine*] **A bibliometric and visualization analysis of traditional Chinese medicine for bacillary dysentery (Shigella infection): research hotspots and future trends** Wang Y、Sun C、Dong S、Yuan S、Chen Q、Su Y 等于 2026.12.18 发表在 Frontiers in medicine 的中医药综述论文（开放获取），围绕“A bibliometric and visualization analysis of traditional Chinese medicine for bacil… [[论文](https://europepmc.org/article/PMC/PMC13878575)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13878575/)] [[PDF](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC13878575/pdf/?tool=EBI)]
@@ -334,41 +338,138 @@
 - [*Chinese Medicine*] **Liu H 等 2026：中药配体垂钓：策略、应用与未来展望（Chinese Medicine）** Haitao Liu、Zheng Wei、Haibo Hu、Xiangjian Zhong、Donghui Peng、Hao Huang、Bin Hu（赣南医科大学、赣州市人民医院等）在 Chinese Medicine 2026年第21卷第1期发表综述《Ligand fishing for Chinese herbal medicines: strateg… [赣南医科大学药学院，赣州市人民医院，郑州大学第一附属医院] [[论文](https://cmjournal.biomedcentral.com/articles/10.1186/s13020-026-01555-1)] [[DOI](https://doi.org/10.1186/s13020-026-01555-1)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13879177/)]
 - [*iMetaOmics*] **Jin L 等 2026：炭药来源碳点：连接中药与先进纳米诊疗的桥梁（iMetaOmics）** Liang Jin、Junyang Shao 等（浙江中医药大学、上海中医药大学、南京医科大学等）在 iMetaOmics 发表综述《Carbon dots from charcoal drugs: A bridge between Chinese herbal and advanced nanotheranostics》（DOI 10.1002/imo2。 [浙江中医药大学，上海中医药大学，南京医科大学] [[DOI](https://doi.org/10.1002/imo2.70162)] [[PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC13879725/)]
 
-## 专利
 
-收中医大模型、知识图谱、RAG、智能问诊与处方推荐等系统专利，不限中国；完整列表共 108 件，写在 [Wiki · 专利](wiki/Patents.md)；这里列最近 5 件。
+</details>
+
+<a name="导师"></a>
+<details>
+<summary>导师</summary>
+
+
+[按地区和机构找导师与研究人员](wiki/People.md)。共 606 份人物档案，其中 268 份已单列校方导师资格依据。招生名额请查当年简章。
+
+**按单位类型**
+
+| 分类 | 人数 |
+| --- | ---: |
+| 高校 | 511 |
+| 产业 | 47 |
+| 医院 | 48 |
+
+**按地区**
+
+| 分类 | 人数 |
+| --- | ---: |
+| 北京 | 91 |
+| 天津 | 28 |
+| 河北 | 5 |
+| 山西 | 4 |
+| 内蒙古 | 8 |
+| 辽宁 | 8 |
+| 吉林 | 4 |
+| 黑龙江 | 4 |
+| 上海 | 53 |
+| 江苏 | 26 |
+| 浙江 | 16 |
+| 安徽 | 12 |
+| 福建 | 13 |
+| 江西 | 17 |
+| 山东 | 32 |
+| 河南 | 12 |
+| 湖北 | 16 |
+| 湖南 | 17 |
+| 广东 | 30 |
+| 广西 | 13 |
+| 海南 | 16 |
+| 重庆 | 8 |
+| 四川 | 9 |
+| 贵州 | 13 |
+| 云南 | 9 |
+| 西藏 | 3 |
+| 陕西 | 3 |
+| 甘肃 | 12 |
+| 青海 | 15 |
+| 宁夏 | 6 |
+| 新疆 | 3 |
+| 香港 | 12 |
+| 澳门 | 25 |
+| 台湾 | 7 |
+| 日本 | 10 |
+| 韩国 | 23 |
+| 新加坡 | 3 |
+| 美国 | 1 |
+| 澳大利亚 | 1 |
+| 其他 | 18 |
+
+
+</details>
+
+<a name="学习资料"></a>
+<details>
+<summary>学习资料</summary>
+
+
+本栏收公开课、系列讲座等可核验的一手链接，不下载视频。完整列表共 193 门，写在 [Wiki · 学习资料](wiki/Courses.md)，按平台与高校分组；也可在 [项目页](https://tcmlm.cn/) 检索。
+
+- **平台分布**：中国大学 MOOC（82） · Coursera（3） · 智慧树（11） · 学堂在线（11） · 中国高校在线开放课程（35） · 其他平台（51）
+
+
+</details>
+
+<a name="专家资料"></a>
+<details>
+<summary>专家资料</summary>
+
+
+完整列表共 134 条（含已在新闻栏收录、并在专家资料中交叉列出的条目），写在 [Wiki · 专家资料](wiki/Expert.md)。这里只保留各类数量。收录诊疗指南与共识、标准、药典与质量规范、医保与药品目录、经典名方与制剂、古籍与医案、传承与人才、科研与项目、民族医药与国际化、药材与产业等专家常查正式发布，不进论文栏。已在新闻栏的防治方案、共识、护理方案与药审指导原则等，在 Wiki 中按类列出并标注原在新闻栏，不重复建档。
+
+| 分类 | 数量 |
+| --- | ---: |
+| 临床规范 | 17 |
+| 标准 | 36 |
+| 药典与质量规范 | 5 |
+| 医保与药品目录 | 6 |
+| 经典名方与制剂 | 6 |
+| 古籍与医案 | 15 |
+| 传承与人才 | 9 |
+| 科研与项目 | 27 |
+| 民族医药与国际化 | 8 |
+| 药材与产业 | 5 |
+
+
+</details>
+
+<a name="专利"></a>
+<details>
+<summary>专利</summary>
+
+
+[查看 187 条专利题录和同族链接](wiki/Patents.md)，涵盖中医大模型、问诊、处方分析及舌脉采集。下列为最近 5 条。
 
 - [*CN123299704A*] **基于超图与多视图融合的中药推荐方法及系统** 申请人为北京大学、北京博雅全健智算科技有限公司，发明人刘宏志、郭晓爽、栗琳、丁亮、吴中海（2026年10月10日申请，2026年12月15日公开）。基于症状共现超图、中药共现超图及症状-中药二部图结合中药属性嵌入进行多视图融合，生成潜在证候表征并输出中药推荐结果，缓解处方高阶信息丢失和低频中药表示稀疏问题。 [北京大学，北京博雅全健智算科技有限公司] [[公开](https://patents.google.com/patent/CN123299704A/zh)]
-- [*CN123219506A*] **面向中医问答的分层知识检索与依据增强生成方法和系统** 申请人在 Google Patents 上显示为 Lanzhou University，发明人胡淑娟、黄建平、朱钰钊、丁玮琦、郝子涵、胡潇潇、牛军强。摘要：涉及中医信息处理技术领域。 [Lanzhou University] [[公开](https://patents.google.com/patent/CN123219506A/zh)]
-- [*CN123244413A*] **基于舌象图像的数据处理方法及装置、存储介质** 申请人在 Google Patents 上显示为 Sanliwu Wisdom Beijing Medical Technology Co ltd（叁陆伍智慧（北京）医疗科技有限公司），发明人杨洪磊、刘思奇、黄海。摘要：采集包含舌面图像和舌下络脉图像的舌象图像，分别提取舌面特征向量和舌下络脉特征向量并融合为舌象融合特征向量。 [Sanliwu Wisdom Beijing Medical Technology Co ltd] [[公开](https://patents.google.com/patent/CN123244413A/zh)]
-- [*CN123072746B*] **基于望诊的冠心病风险等级评估方法、装置、设备及介质** 申请人在 Google Patents 上显示为 Guangdong Provincial Hospital of Traditional Chinese Medicine（广东省中医院），发明人邹旭、尚宝令、周袁申、王侠、陈笑银、原嘉民、于俏、孙海娇。摘要：基于望诊指标构建望诊特征向量。 [Guangdong Provincial Hospital of Traditional Chinese Medicine] [[公开](https://patents.google.com/patent/CN123072746B/zh)]
-- [*CN123199411A*] **基于分层词库的术语归一化方法、装置、设备及存储介质** 申请人在 Google Patents 上显示为 Guangdong Provincial Laboratory Of Traditional Chinese Medicine（中医药广东省实验室），发明人梁勇、安佳一、刘晓英、周华、刘良、姚允达。 [Guangdong Provincial Laboratory Of Traditional Chinese Medicine] [[公开](https://patents.google.com/patent/CN123199411A/zh)]
+- [*CN123277786A*] **一种基于证候锚点与药理靶点的中药组方筛选方法及系统** 申请人在 Google Patents 上显示为 Jiangxi University of Traditional Chinese Medicine（江西中医药大学），发明人徐焕华、杨昕、杨明、青贤等。 [江西中医药大学] 同族 102363531 [[公开](https://patents.google.com/patent/CN123277786A/zh)] [[同族记录](https://patents.google.com/patent/CN123277786A/en)]
+- [*CN123277661A*] **一种基于多模态大模型的中医问诊辨证辅助决策系统及方法** 申请人在 Google Patents 上显示为 Hunan Traditional Chinese Medical College（湖南中医药高等专科学校），发明人肖笑枭、刘芳、陈研焰、方格等。 [湖南中医药高等专科学校] 同族 102346346 [[公开](https://patents.google.com/patent/CN123277661A/zh)] [[同族记录](https://patents.google.com/patent/CN123277661A/en)]
+- [*CN123277580A*] **一种基于固本调和策略的中医处方生成方法及系统** 申请人在 Google Patents 上显示为 Nanjing University of Chinese Medicine（南京中医药大学），发明人胡孔法、杨涛、徐忆初、张孟健等。摘要：获取中医临床病例数据，构建包含症状描述与中药处方的数据集；将中医处方生成建模为条件序列生成问题，采用自回归生成骨干建模症状输入到处方序列的条件分布。 [南京中医药大学] 同族 102367310 [[公开](https://patents.google.com/patent/CN123277580A/zh)] [[同族记录](https://patents.google.com/patent/CN123277580A/en)]
+- [*CN123244413A*] **基于舌象图像的数据处理方法及装置、存储介质** 申请人在 Google Patents 上显示为 Sanliwu Wisdom Beijing Medical Technology Co ltd（叁陆伍智慧（北京）医疗科技有限公司），发明人杨洪磊、刘思奇、黄海。摘要：采集包含舌面图像和舌下络脉图像的舌象图像，分别提取舌面特征向量和舌下络脉特征向量并融合为舌象融合特征向量。 [Sanliwu Wisdom Beijing Medical Technology Co ltd] 同族 102238108 [[公开](https://patents.google.com/patent/CN123244413A/zh)] [[同族记录](https://patents.google.com/patent/CN123244413A/en)]
 
-## 论文
 
-收方法、评测、系统与重要中医药论文（领域大模型在「开源模型」）。完整列表共 571 篇，写在 [Wiki · 论文](wiki/Papers.md)，也可在 [项目页](https://tcmlm.cn/) 按标签筛选。
+</details>
 
-- **Agent**（24）：问诊流程、多智能体
-- **多模态 / 四诊**（50）：舌、面、脉
-- **RAG / 知识图谱**（83）：检索和医案、方剂图谱
-- **处方 / 组方**（46）：荐药、组方、药对
-- **抽取 / 编码器**（11）：NER、关系抽取、BERT 类编码器
-- **评测论文**（89）：基准和考试；要下载评测集走「数据集」
-- **平台 / 工具**（9）：编目、门户、可运行工具
-- **其他方法**（97）：对齐、提示、专科任务
-- **更早的工作**（162）：专家系统、舌脉、本体、早期编码器
+<a name="新闻"></a>
+<details>
+<summary>新闻</summary>
 
-## 数据集
 
-完整列表共 220 个，写在 [Wiki · 数据集](wiki/Datasets.md) 与 [Wiki · 评测基准](wiki/Benchmarks.md)，按用途分组；也可在 [项目页](https://tcmlm.cn/) 检索。
+完整列表共 161 条，写在 [Wiki · 新闻](wiki/News.md)，按时间倒序收着；这里列最近 5 条。
 
-- **分类统计**：公开资料整理（8） · 中药组方 / 提取物（47） · 临床结构化 / 处方（13） · 通用中文医疗（14） · 东亚传统医学（21） · 原始书籍 / 预训练语料（19） · 评测基准（37） · 考试数据集（9） · 指令/对话数据集（22） · 知识图谱（26） · 其他（4）
+- [2026.12.21] 新华社2026年12月21日金边报道，2026澜湄地区传统医药合作大会在柬埔寨金边举行，柬埔寨卫生部大臣及澜湄六国传统医药专家齐聚一堂，深化区域传统医药交流合作与临床实践互鉴。 [[链接](https://english.news.cn/20261221/273a02f2c5d747a99efaeea618f65372/c.html)]
+- [2026.12.20] 新华社2026年12月20日报道，自1996年首批中国援纳米比亚医疗队协助卡图图拉医院建立中医针灸科室以来，30年间累计派出17批医疗队，以中医针灸诊疗服务当地患者、促进中纳传统医学交流。 [[链接](https://www.news.cn/world/20261220/3eb6a81c1ff74ccda861a3a194a9ad85/c.html)]
+- [2026.12.18] 国家中医药管理局规划财务司工作动态，官网发布时间2026-12-18 08:56。近日，智慧中医医院试点项目中期推进交流会在江苏南京召开，国家中医药局党组成员、副局长王思成出席并讲话。会议指出，智慧中医医院试点项目旨在加快推进数智赋能中医药传承创新发展。 [[国家中医药管理局](http://www.natcm.gov.cn/guicaisi/gongzuodongtai/2026-12-18/39406.html)]
+- [2026.12.16] 香港浸会大学中医药学院卞兆祥教授团队与兰州大学世界卫生组织指南实施与知识转化合作中心陈耀龙教授团队联合发布首个以临床问题为导向的人工智能驱动中西医协作临床证据平台 ACE-iMed（AI-empowered Clinical Evidence for Integrated Chinese-Western Medicine）。 [[新闻稿](https://www.hkbu.edu.hk/zh_cn/whats-new/press-release/2026/1216-hkbu-launches-evidence-platform-for-integrated-chinese-western-medicine-to-break-down-language-barriers-support-clinical-practice-and-research-and-advance-the-internationalisation-of-chinese-medicine.html)] [[平台](https://www.aceimed.org/)]
+- [2026.12.15] 国家中医药管理局2026年12月15日公开答复十四届全国人大四次会议第0129号建议，披露截至目前全国乡镇卫生院和社区卫生服务中心已设置中医馆4.2万个，覆盖率达97%以上，并持续推进中医馆服务能力提升与中医阁建设。 [[国家中医药管理局](http://www.natcm.gov.cn/bangongshi/gongzuodongtai/2026-12-15/39353.html)]
 
-## 学习资料
 
-本栏收公开课、系列讲座等可核验的一手链接，不下载视频。完整列表共 192 门，写在 [Wiki · 学习资料](wiki/Courses.md)，按平台与高校分组；也可在 [项目页](https://tcmlm.cn/) 检索。
-
-- **平台分布**：中国大学 MOOC（82） · Coursera（3） · 智慧树（11） · 学堂在线（11） · 中国高校在线开放课程（35） · 其他平台（50）
+</details>
 
 ---
 

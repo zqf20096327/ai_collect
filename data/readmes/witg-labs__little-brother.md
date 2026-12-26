@@ -99,3 +99,10 @@ MIT. Use it, adapt it, ship your own version. Credit appreciated, not required.
 ## Credit
 
 Built and published by Written In The Genome, from a working system that runs daily. The memory layer on its own lives in the [Hard Memory template](https://github.com/witg-labs/hard-memory-template).
+
+
+## Citation and related works
+
+Little Brother, by Jequan Davis, Written In The Genome. Archived on Zenodo. Cite all versions (concept DOI, always resolves to the latest): https://doi.org/10.5281/zenodo.25650335. The 2026.12.26 deposit: https://doi.org/10.5281/zenodo.25650336.
+
+The Agent Failure Registry lives in the registry folder of this repository, with its own reference page at writteninthegenome.blog/agent-failure-registry. The evidence discipline Little Brother runs on is VLGS, the Verified Lineage Genealogy Standard: https://doi.org/10.5281/zenodo.24959992.

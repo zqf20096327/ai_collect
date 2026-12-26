@@ -31,10 +31,10 @@ Download the installer for your system and open it. Every file is also on the
 
 | System | Download | Then |
 |---|---|---|
-| **macOS** (Apple Silicon, macOS 14+) | [![Download .dmg](https://img.shields.io/badge/Download%20.dmg-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/nupsea/luminary/releases/download/v0.22.1/Luminary_0.22.1_aarch64.dmg) | Open it and drag Luminary to Applications |
-| **Windows 10 or 11** | [![Download .exe](https://img.shields.io/badge/Download%20.exe-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/nupsea/luminary/releases/download/v0.22.1/Luminary_0.22.1_x64-setup.exe) | Run it; installs for your user only, no administrator prompt |
-| **Linux** (Debian, Ubuntu) | [![Download .deb](https://img.shields.io/badge/Download%20.deb-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/nupsea/luminary/releases/download/v0.22.1/Luminary_0.22.1_amd64.deb) | Open it in your software installer, or `sudo apt install ./Luminary_*_amd64.deb` |
-| **Linux** (any x86_64) | [![Download AppImage](https://img.shields.io/badge/Download%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/nupsea/luminary/releases/download/v0.22.1/Luminary_0.22.1_amd64.AppImage) | `chmod +x` it and run it |
+| **macOS** (Apple Silicon, macOS 14+) | [![Download .dmg](https://img.shields.io/badge/Download%20.dmg-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/nupsea/luminary/releases/download/v0.22.3/Luminary_0.22.3_aarch64.dmg) | Open it and drag Luminary to Applications |
+| **Windows 10 or 11** | [![Download .exe](https://img.shields.io/badge/Download%20.exe-0078D6?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/nupsea/luminary/releases/download/v0.22.3/Luminary_0.22.3_x64-setup.exe) | Run it; installs for your user only, no administrator prompt |
+| **Linux** (Debian, Ubuntu) | [![Download .deb](https://img.shields.io/badge/Download%20.deb-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/nupsea/luminary/releases/download/v0.22.3/Luminary_0.22.3_amd64.deb) | Open it in your software installer, or `sudo apt install ./Luminary_*_amd64.deb` |
+| **Linux** (any x86_64) | [![Download AppImage](https://img.shields.io/badge/Download%20AppImage-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://github.com/nupsea/luminary/releases/download/v0.22.3/Luminary_0.22.3_amd64.AppImage) | `chmod +x` it and run it |
 
 The Windows installer is not yet code-signed: at *Windows protected your PC*, choose
 **More info → Run anyway**.
@@ -122,6 +122,86 @@ where you are confidently wrong. FSRS schedules the next review.
    came from. `⌘K` / `Ctrl+K` searches everything.
 4. **Make some cards.** Study → generate from the document → Start Review. Predict before you
    flip.
+
+## Luminary on your phone
+
+The phone app reads your library and writes notes, offline too, and syncs with the computer
+running Luminary. It reaches that computer only over [Tailscale](https://tailscale.com), a
+private network between your own devices, so the library never goes on the internet. The phone
+runs no model: Ask, cards and ingestion stay on the computer.
+
+### What you need
+
+| | iPhone | Android |
+|---|---|---|
+| The phone app | TestFlight, by invite: not in the App Store yet | The APK from CI: not on Google Play yet |
+| Tailscale | [App Store](https://apps.apple.com/app/tailscale/id1470499037) | [Google Play](https://play.google.com/store/apps/details?id=com.tailscale.ipn) |
+| The computer | Luminary 0.22.3 or later, and [Tailscale](https://tailscale.com/download), both signed in to the same Tailscale account as the phone | same |
+
+### 1. Tailscale, once
+
+1. Install Tailscale on the computer and sign in. On a Mac, use the app from
+   [tailscale.com/download](https://tailscale.com/download).
+2. In the [Tailscale admin console, DNS](https://login.tailscale.com/admin/dns), turn on
+   **MagicDNS** and **HTTPS Certificates**. Without certificates the phone cannot pair.
+3. Install Tailscale on the phone, sign in to the same account and connect.
+   - **Android** stops Tailscale in the background unless told not to: Settings > Apps >
+     Tailscale > Battery > **Unrestricted**, and Settings > Network > VPN > Tailscale >
+     **Always-on VPN**.
+
+### 2. The phone app
+
+- **iPhone.** Accept the TestFlight invite email on the phone, install
+  [TestFlight](https://apps.apple.com/app/testflight/id899247664), and install Luminary from it.
+  TestFlight offers each new build.
+- **Android.** On GitHub, open Actions > CI > the newest green run on `master` > Artifacts >
+  `luminary-android-debug` (a GitHub sign-in is needed), unzip it on the phone and open the APK,
+  allowing installs from that app once. From a checkout, `make phone-apk PHONE=<the phone's
+  Tailscale name>` sends it by Taildrop instead. Each CI build has its own signing key, so
+  uninstall the old app before installing a newer one; uninstalling deletes notes not yet sent.
+
+### 3. Turn it on, on the computer
+
+1. Luminary > Settings > Devices > **Reach from your phone**. It names this computer as Tailscale
+   knows it: **Turn on**. If it does not, type the name from the admin console's Machines page,
+   like `mac.tail1234.ts.net`.
+2. Run the `tailscale serve --bg <port>` command it shows, once, in a terminal. The port stays
+   the same across restarts. If a Mac says `tailscale: command not found`, run
+   `/Applications/Tailscale.app/Contents/MacOS/Tailscale serve --bg <port>`. The first serve on a
+   tailnet may print a link to allow Serve: open it, allow, and run the command again.
+3. **Check again**. It should say "Tailscale is ready".
+
+### 4. Pair
+
+1. On the computer: **Pair a device**. A QR code shows, with the server address and a code that
+   works once, for 5 minutes.
+2. On the phone: open Luminary, name the phone, **Scan the code** and point it at the QR code.
+   **Cancel** (or Android's back) returns without pairing. Instead of scanning you can type the
+   server address and code shown beside the QR code.
+3. The library syncs down. The computer lists the phone under Settings > Devices.
+
+### Switching to another computer or library
+
+The phone pairs with one Luminary at a time.
+
+1. On the phone, open **Notes**. If it reads "Notes (N not sent)", reconnect until they are sent:
+   unsent notes go only to the server they were written for.
+2. Documents > the foot of the list > **Forget this server** > **Forget**. The phone drops its
+   token and the documents it saved.
+3. Pair with the other computer (step 4). On the old one, **Revoke…** the phone under
+   Settings > Devices.
+
+### If it does not work
+
+| You see | Do |
+|---|---|
+| No QR code after Pair a device | Reach from your phone is off: step 3, then **Show a new code** |
+| "Tailscale isn't running on this computer" | Start Tailscale on the computer and sign in, then **Check again** |
+| The phone cannot reach the server | On the phone, connect Tailscale, then open `https://<server address>/api/health` in its browser. A JSON reply asking for a token means the network is fine; no answer means `tailscale serve` is not running (`tailscale serve status`) or the phone's Tailscale is off |
+| Android keeps going offline | Battery Unrestricted and Always-on VPN (step 1); turn Private DNS off if it is on |
+| "This phone's pairing was revoked" | Forget this server, then pair again |
+
+Contributors testing phone builds against a checkout: [docs/phone-testing.md](docs/phone-testing.md).
 
 ## It works with the wifi off
 

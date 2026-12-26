@@ -493,6 +493,7 @@ CLI tools for interacting with AI models and building AI-powered workflows.
 * [Aider](https://github.com/paul-gauthier/aider) - CLI pair programming tool for terminal-based coding.
 * [Continue](https://continue.dev/) - Open-source AI coding assistant, extensible.
 * [AppWizzy](https://appwizzy.com/) - AI web app builder with dedicated cloud development VMs, runtime templates, and Git-backed source editing.
+* [screenshot-to-code](https://github.com/abi/screenshot-to-code) - Open-source app that converts screenshots, mockups, Figma designs, and screen recordings into HTML, React, Vue, Bootstrap, or Ionic code.
 
 **[⬆ back to top](#contents)**
 
@@ -963,6 +964,7 @@ Structured learning paths and certifications for AI skills.
 * [Otter.ai](https://www.otter.ai/) - Transcription service.
 * [Fathom](https://www.fathom.ai/) - AI tool for data analysis in meetings.
 * [Glasp](https://glasp.co/) - Browser extension and web app that shows YouTube transcripts with AI summaries and highlights web pages and PDFs.
+* [GodMode](https://github.com/smol-ai/GodMode) - Open-source desktop browser that sends one prompt to several AI chat web apps at once and shows them side by side.
 
 **[⬆ back to top](#contents)**
 
@@ -1318,6 +1320,7 @@ AI governance frameworks and regulations by jurisdiction.
 * [OrkasVideoStudio](https://github.com/Orkas-AI/Orkas-VideoStudio) - MIT-licensed, local-first TypeScript CLI and MCP toolkit for composing, editing, generating, and assembling videos from editable plan.json timelines.
 * [shortshort](https://www.shortshort.io/) - Turns one long talk, podcast, or course into vertical 9:16 shorts with word-by-word captions.
 * [OpenMontage Drama Studio](https://github.com/charliewwdev/OpenMontage) - Open-source, self-hosted studio that turns a one-line idea into a short drama, short video or product ad through script, characters, scenes, props, storyboard shots, voice and edit.
+* [Open AI UGC](https://github.com/Anil-matcha/Open-AI-UGC) - Open-source, self-hosted studio that generates short video ads with AI actors from a script and reference images, using video models through the MuAPI service.
 
 **[⬆ back to top](#contents)**
 
@@ -1326,10 +1329,4 @@ AI governance frameworks and regulations by jurisdiction.
 * [ClickUp](https://www.clickup.com/) - A productivity software with AI features for writing and task management.
 * [ChatGPT by OpenAI](https://www.openai.com/) - A conversational AI model known for generating text and engaging in natural conversations.
 * [Jasper](https://www.jasper.ai/) -  Specializes in creating long-form content like blog articles and scripts.
-* [GrammarlyGO](https://www.grammarly.com/) - AI-powered content creation tool for brainstorming and drafting.
-* [Copy.ai](https://www.copy.ai/) - AI-assisted tool for producing a range of creative content.
-* [Wordtune](https://www.wordtune.com/) - AI writing assistant focusing on editing and rephrasing.
-* [Writesonic](https://writesonic.com/) - Optimizes content for search and has a chatbot for content generation.
-* [Rytr](https://rytr.me/) - Generates SEO-optimized content in seconds using machine learning.
-* [Scribe](https://scribehow.com/) - AI writing assistant for summarizing articles and aiding academic writing.
-* [AlphaCode](https://alphacode.deepm
+* [GrammarlyGO](https://www.grammarly.com/) - AI-powered content creati

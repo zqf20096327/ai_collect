@@ -77,6 +77,8 @@ Agent 可以结合项目内容协助创作，并通过工具操作工作区。�
 
 ## 插件与模型
 
+开发画布节点、工具条或后台任务，见[创作插件快速上手](docs/creative-plugins.md)。接入模型和远程服务，见[厂商插件开发](docs/provider-plugins.md)。
+
 Shotloom 通过厂商插件接入 AI 服务。一个插件可以同时提供生成模型和画布工具，共用连接与 API Key。插件支持通过 npm、本地文件或 URL 安装，也可以在插件中心启用、停用或卸载。
 
 - **生成模型**出现在对应节点的模型列表中，用于文本、图片、视频和音频生成。
@@ -113,7 +115,7 @@ git clone https://github.com/AstralFoundry/shotloom.git
 cd shotloom
 npm ci
 npm ci --prefix harness/host
-npm ci --ignore-scripts --prefix vendor/canvas-previs
+npm ci --ignore-scripts --prefix creative-plugins/director/src
 npm run dev
 ```
 
@@ -131,6 +133,7 @@ npm run dev
 
 ## 文档与贡献
 
+- [代码结构导航](./docs/code-map.md)
 - [插件使用说明](./docs/provider-plugins.md)
 - [插件开发指南](./docs/plugin-development.md)
 - [工程约定](./docs/engineering.md)

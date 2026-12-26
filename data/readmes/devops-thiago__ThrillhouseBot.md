@@ -1237,7 +1237,10 @@ leads with "No new issues in this revision, but N previous finding(s) remain
 unresolved" and lists those N by `path:line` and title, most severe first, each
 with a link to its review thread or a mark saying it has none. A list too long for
 GitHub's comment limit says how many rows it left out. A round with no stored
-response to read the findings from states only the count.
+response to read the findings from states only the count. When a first review or a
+follow-up finds nothing, nothing is open and CI is green, but part of the diff was
+not reviewed, its review body says that approval is held because the review is
+partial, as the check run does, and names the files.
 
 The Description vs. Implementation section appears only when the PR
 description and the change disagree. A summary with model prose ("What this PR
@@ -1590,7 +1593,4 @@ comments or expressions. Nested or tagged stars do not prove a literal wildcard.
 Block-comment trivia belongs to Terraform, and an unclosed comment proves no
 wildcard.
 
-**The secret is never repeated.** A secret finding shows only the value's first
-characters and its length: the four-character provider prefix for a known
-format (`ghp_…, 40 chars`), at most one character in four for a generic value.
-It carries no quoted code, so the inline com
+**The secret is never repeated.** A s

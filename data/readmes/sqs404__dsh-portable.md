@@ -1,100 +1,79 @@
-# DeepSeek Harness 免安装便携版（Windows）构建工程
+# DeepSeek Harness 便携版 · Windows x64
 
-DeepSeek Harness 的 Windows 免安装便携版：内置官方 Node.js 与全部程序包，解压后双击启动器即可使用，无需安装任何软件。
+[**下载最新完整版**](https://github.com/sqs404/dsh-portable/releases/latest) · [发布记录](https://github.com/sqs404/dsh-portable/releases) · [使用说明](docs/使用说明.txt)
 
-本仓库提供启动器源码（C#）、一键构建脚本与使用文档。
+这是 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的非官方 Windows 便携封装。仅维护**完整版（Full）**，内置 Node.js、DSH、原生 Office 引擎和完整的 npm 依赖。适用于 Windows 10 / 11 x64，无需另装 Node.js。
 
-## 快速使用
+## 下载与启动
 
-从 [Releases](https://github.com/sqs404/dsh-portable/releases) 下载最新压缩包，解压后双击「启动 DeepSeek Harness.exe」即可使用（默认端口 3081）。
+1. 打开最新发布页，在 **Assets** 中下载以 `-Full.zip` 结尾的文件。`-from-` 增量包、`.sha256`、JSON 和 GitHub 的 Source code 都不是安装包。
+2. 将 ZIP 完整解压到可写的新目录，双击 **启动 DeepSeek Harness.exe**。不要在压缩包内直接运行。
+3. 浏览器会打开本机登录页。按提示配置模型服务，选择工作区。调用在线模型需要网络和相应的服务凭据。
 
-## 仓库内容
+版本号彼此独立：[便携版 v1.0.0](https://github.com/sqs404/dsh-portable/releases/tag/v1.0.0) 内置 DSH `0.3.0-rc.4` 和 Node.js `v24.24.0`。该版本下载约 240 MiB，解压后约 731 MiB。实际安装版本见 `portable.json`。
 
+### 常用操作
+
+| 操作 | 方法 |
+| --- | --- |
+| 重新打开页面 | 再次双击启动器。直接输入裸地址可能返回 401，请不要转发带令牌的登录链接。 |
+| 修改端口 | 关闭服务，在启动器旁的 `port.txt` 中写入 1–65535 的端口号。删除该文件恢复默认值 `3081`。 |
+| 停止服务 | 关闭运行服务的命令行窗口。关闭浏览器标签页不会停止服务。 |
+| 排查问题 | 启动日志见 `dsh-console.log`，更新日志见 `.portable-update/update.log`。 |
+
+**从旧版本迁移：** 停止服务，备份旧目录中的 `data` 和 `port.txt`，再按需将它们复制到新解压的目录。不要混合覆盖旧程序文件。`data` 包含配置、凭据和会话，请勿分享整个使用过的便携目录。
+
+## 自动更新与回滚
+
+启动器在服务就绪后每 24 小时最多检查一次本仓库的最新正式发布，不跟随上游 npm 版本直接升级。更新会优先下载适用且更小的增量包，否则下载完整 ZIP。下载后和安装前均检查 SHA-256。GitHub API 限流时，改从同一 Release 读取 `portable-Full.json`。
+
+已下载的更新会在关闭服务后下次启动时安装，不替换 `data` 或 `port.txt`。请为下载、解压和保留上一版程序预留空间。**回滚只恢复程序，不撤销用户数据迁移**，请定期备份 `data`。
+
+先关闭服务，在便携目录打开 PowerShell：
+
+```powershell
+& ".\启动 DeepSeek Harness.exe" --update    # 手动检查更新
+& ".\启动 DeepSeek Harness.exe" --rollback  # 恢复上一版程序，暂停自动更新
 ```
-dsh-portable/
-├── launcher.cs                 启动器源码（C#，约 6KB）
-├── build.ps1                   一键构建脚本（下载 Node → 安装依赖 → 编译 → 组装）
-├── docs/使用说明.txt            成品内置的中文使用说明
-├── LICENSE / THIRD_PARTY_NOTICES.md
-└── README.md                   本说明
-```
+
+在启动器旁新建 `disable-auto-update.txt` 可停用自动检查和自动安装，删除后恢复。直接运行 Node 不会触发自动更新。
 
 ## 从源码构建
 
-### 环境要求
-
-- **64 位 Windows 10 / 11**（构建与运行均需）
-- 网络连接（下载 Node.js 与 npm 依赖）
-
-无需安装任何开发工具：Node.js 由脚本自动下载，C# 编译器使用 Windows 自带的 `csc`。
-
-### 一键构建
+在 Windows x64 上克隆仓库，进入仓库根目录执行：
 
 ```powershell
-# 默认使用官方源
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Zip
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Zip
 ```
 
-国内网络加速：
+脚本下载 Node.js，通过 npm 安装依赖并使用系统 .NET Framework 自带的 C# 编译器编译启动器。默认输出目录为 `dist-full`。不传 `-Zip` 时仅组装运行目录。可通过 `-OutDir` 指定空目录，或用 `-Registry`、`-NodeMirror`、`-CacheDir` 配置下载源和缓存。
+
+### 测试
+
+首次按默认设置构建成功后，运行以下测试。启动回归使用本地 npm 缓存和临时目录，更新测试使用模拟下载流，不会发布版本。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Zip `
-    -Registry "https://registry.npmmirror.com/" `
-    -NodeMirror "https://npmmirror.com/mirrors/node/"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\regression.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\update.ps1
 ```
 
-脚本执行：
+### 发布新版本
 
-1. 下载官方 **Node.js**（默认 v24.19.0）并取出 `node.exe`；
-2. 用 npm **扁平安装**官方发布包 `@deepseek-ai/dsh@0.2.0-rc.2`（`--ignore-scripts`，产物为纯真实目录、零链接）；
-   想用 `alpha` 标签的预览版本可传 `-DshVersion "0.2.1-alpha.1"`；
-3. 用系统自带 `csc` 编译 `launcher.cs` 生成 `启动 DeepSeek Harness.exe`；
-4. 复制文档，组装出 `dist\` 便携目录（可选 `-Zip` 打包）。
+发布时递增 `-PortableVersion`（三段数字）。需要更换内置组件时另设 `-DshVersion` 和 `-NodeVersion`。要生成增量包，使用上一版完整解压目录作为只读基线，例如：
 
-### 手动构建（等价步骤）
-
-```bat
-:: 1. Node.js 运行时
-::    从 https://nodejs.org/dist/v24.19.0/node-v24.19.0-win-x64.zip 解压出 node.exe
-
-:: 2. 官方运行时依赖
-mkdir dist && cd dist
-echo {"name":"dsh-portable-runtime","private":true,"dependencies":{"@deepseek-ai/dsh":"0.2.0-rc.2"}}> package.json
-npm install --ignore-scripts --no-audit --no-fund
-
-:: 3. 编译启动器（Windows 自带 .NET Framework 编译器）
-C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe ^
-    /r:System.Windows.Forms.dll /out:"启动 DeepSeek Harness.exe" ..\launcher.cs
-
-:: 4. 把 node.exe 复制进 dist 即完成；双击启动器即可运行
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Zip `
+    -PortableVersion 1.0.1 -PreviousDir "C:\previous\full-1.0.0"
 ```
 
-## 使用方法
+将下列产物一起上传到 GitHub 正式 Release，设为 Latest。保留文件名中的 `Full`，已安装的更新器依赖这些名称。
 
-1. 把构建产物（或 Releases 下载的压缩包）解压到任意位置（路径可含中文）；
-2. 双击 **`启动 DeepSeek Harness.exe`**；
-3. 浏览器自动打开 `http://127.0.0.1:3081`，按页面提示配置模型服务（如 DeepSeek API Key）后即可使用；
-4. 关闭弹出的黑色命令行窗口即停止服务。
+- `DeepSeek-Harness-Portable-<版本>-Full.zip`：完整安装包。
+- `DeepSeek-Harness-Portable-<版本>-Full-from-<旧版本>.zip`：可选的增量包。
+- 各 ZIP 对应的 `.sha256` 和更新清单 `portable-Full.json`。
 
-- **自定义端口**：目录下新建 `port.txt` 写入端口号即可（默认 3081）；
-- **命令行启动**：`node.exe node_modules\@deepseek-ai\dsh\lib\bin.js web`。
+不要手动压缩使用过的目录。构建脚本使用干净的 npm 安装生成发布包，排除本地配置、日志和用户数据。
 
-## 工作原理
+## 许可与上游
 
-- 启动器（`launcher.cs`）通过 `DSH_HOME` 环境变量把用户数据根指向自身 `data\` 目录，实现数据完全隔离（不读写系统用户目录）；
-- **0.1.2-alpha 起 Web 界面启用一次性 token 鉴权**，直接访问 `http://127.0.0.1:3081` 会返回 401；启动器捕获 node 输出的 `dsh web: http://.../?token=...` 并打开该地址，浏览器换取 30 天会话 cookie 后后续启动照常（node 输出同步写入 `dsh-console.log`）；
-- 首次启动由官方 `dsh web` 自动初始化配置（`data\profiles\web`）并重建内部链接，全程无需联网；
-- node_modules 采用 npm 扁平安装（零 junction/symlink），因此 git clone、ZIP 解压、文件夹拷贝三种方式均不会产生损坏链接，这是"拷贝即用"的关键（pnpm 默认布局含数万个链接，分发后必然失效）。
-
-## 注意事项
-
-- 官方标注 DeepSeek Harness 为**开发者预览版**，迭代快，可能存在破坏性变更；
-- Agent 可能修改文件、执行命令，请从测试目录开始使用；
-- 模型 API 与联网搜索需要网络；离线时可启动程序但无法调用模型；
-- 仅支持 **64 位 Windows 10 / 11**；
-- 本工程为官方 npm 发布包的 Windows 分发封装，非官方制品；许可证 MIT（见 `LICENSE` 与 `THIRD_PARTY_NOTICES.md`），版权归 DeepSeek AI 及其贡献者所有。
-
-## 相关链接
-
-- 官方项目：[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)
-- 官方 npm 包：[`@deepseek-ai/dsh`](https://www.npmjs.com/package/@deepseek-ai/dsh)
+本项目使用 [MIT 许可证](LICENSE)。内置组件遵循各自的许可证，详见[第三方声明](THIRD_PARTY_NOTICES.md)和[上游 npm 包](https://www.npmjs.com/package/@deepseek-ai/dsh)。

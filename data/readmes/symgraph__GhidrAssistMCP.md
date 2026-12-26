@@ -4,19 +4,19 @@ A powerful Ghidra extension that provides an MCP (Model Context Protocol) server
 
 ## Overview
 
-Version **3.1.0** adds batched pseudocode reads, native MCP progress, and Ghidra 12.2 compatibility. Clients should refresh their tool definitions after upgrading.
+Version **3.4.0** adds a stateless MCP endpoint at `/mcp-modern` using Java SDK 2.2.1. Existing clients can keep their current URLs. New integrations should use the [modern protocol](#mcp-protocol-support) when supported. Retiring the older endpoints is a priority for 4.0.0.
 
 GhidrAssistMCP bridges the gap between AI-powered analysis tools and Ghidra's comprehensive reverse engineering platform. By implementing the Model Context Protocol, this extension allows external AI assistants, automated analysis tools, and custom scripts to seamlessly interact with Ghidra's analysis capabilities.
 
 ### Key Features
 
 - **MCP Server Integration**: Full Model Context Protocol server implementation using official SDK
-- **Dual HTTP Transports**: Supports SSE and Streamable HTTP transports for maximum client compatibility
-- **103 Explicit Tools**: Discoverable operation names with precise input contracts and read/write annotations (96 enabled by default)
+- **Dual protocol support** for modern stateless HTTP, classic Streamable HTTP and legacy SSE
+- **109 Explicit Tools**: Discoverable operation names with precise input contracts and read/write annotations (102 enabled by default)
 - **6 MCP Resource Templates**: Program-specific data resources for program info, functions, strings, imports, exports, and segments
 - **7 MCP Prompts**: Pre-built analysis prompts for common reverse engineering tasks
 - **Result Caching**: Intelligent caching system to improve performance for repeated queries
-- **Batch Pseudocode Reads**: Decompile functions together, with full source by default and explicit line pagination
+- **Batch Pseudocode Reads**: Decompile functions together, with explicit line pagination and response budgets
 - **Async Task Support**: Long-running operations execute asynchronously with task management
 - **Multi-Program Support**: Work with multiple open programs simultaneously using `program_name`; use `list_open_programs` project paths to disambiguate duplicate filenames
 - **Application Startup**: MCP is available as soon as the project manager opens, before CodeBrowser
@@ -47,7 +47,7 @@ Shameless self-promotion: [GhidrAssist](https://github.com/jtang613/GhidrAssist)
 
 1. **Download the latest release**:
    - Go to the [Releases page](https://github.com/jtang613/GhidrAssistMCP/releases)
-   - Download the `.zip` for your Ghidra version. The filename ends in the product version (e.g., `GhidrAssistMCP-3.1.0.zip`).
+   - Download the `.zip` for your Ghidra version. The filename ends in the product version (e.g., `GhidrAssistMCP-3.4.0.zip`).
 
 2. **Install the extension**:
    - In Ghidra: **File → Install Extensions → Add Extension**
@@ -106,7 +106,7 @@ supported Gradle release; use it instead of a system Gradle installation.
 
 The Configuration tab allows you to:
 
-- **View all public tools** (103 total)
+- **View all public tools** (107 total)
 - **Enable/disable individual tools** using checkboxes
 - **Save configuration** to persist across sessions
 - **Monitor tool status** in real-time
@@ -162,29 +162,44 @@ To keep a headless MCP session open after analysis completes, run the server as 
 MCP clients can connect to:
 
 ```text
-SSE:             http://127.0.0.1:8080/sse
-SSE messages:    http://127.0.0.1:8080/message
-Streamable HTTP: http://127.0.0.1:8080/mcp
+Modern HTTP      http://127.0.0.1:8080/mcp-modern
+Classic HTTP     http://127.0.0.1:8080/mcp
+Legacy SSE       http://127.0.0.1:8080/sse
+SSE messages     http://127.0.0.1:8080/message
 ```
 
 The headless MCP server runs inside the `analyzeHeadless` JVM and uses the loaded `currentProgram`. The server holds a program consumer while it is running so MCP requests do not race against program database closure. Use `wait=true` when you want `analyzeHeadless` to stay open for interactive MCP clients. A harness can also pass `completion_file=/workspace/control/session.complete`; creating that file closes the MCP server cleanly and lets Ghidra save and exit normally.
+
+Use a post-script with `wait=true` for interactive edits. The script ends its own transaction while waiting so that each tool can commit or roll back independently. The waiting headless catalog includes one extra tool, `finish_session`. The server accepts `source_type=AI`, `max_bytes=32768`, `max_lines=300` and `max_items=100` as optional launcher script arguments.
+
+* `save_program` checkpoints one writable program in the GUI or an existing headless project opened with `-process`. Pass an optional `program_name`. Check `changed_before`, `saved` and `status` in the result. An unchanged program reports `unchanged` without writing the file. A busy, locked or read-only program returns an error.
+* `finish_session` saves an existing program, acknowledges the request and ends the waiting server. On a fresh `-import`, Ghidra creates the project file only after the script returns. In that case `save_program` reports an error and `finish_session` reports `launcher_pending` with `saved=false`. Verify the launcher's save report before relying on the import.
+* In `-readOnly` mode both saving operations are refused. Use the completion file to exit. The launcher also blocks saves if Ghidra's read-only flag cannot be verified.
+
+After installing the extension, test these paths with the symbolized C fixture from [the recovery tests](tests/recovery/README.md) and a fresh temporary project.
+
+```bash
+python3 tests/recovery/headless.py "$out/bin/c-simple" "$GHIDRASSISTMCP_EXT/ghidra_scripts"
+```
 
 Disposable static-analysis labs may pass `tool_profile=agent_lab`. This enables sandbox-local program export while arbitrary path import and Ghidra scripts remain disabled because they can expose process secrets or spawn processes. The harness owns artifact imports. Unknown profiles are rejected.
 
 ## Available tools
 
-The public catalog contains 103 explicit tools, 96 enabled by default. [The modernization review](docs/modernization-review.md) maps every previous tool to its current name and explains the architecture and remaining improvements. Fetch `tools/list` for authoritative parameter schemas; clients should reconnect after upgrading.
+The public catalog contains 109 explicit tools, 102 enabled by default. [The modernization review](docs/modernization-review.md) maps every previous tool to its current name and explains the architecture and remaining improvements. Fetch `tools/list` for authoritative parameter schemas; clients should reconnect after upgrading.
 
 | Purpose | Representative tools |
 | --- | --- |
 | Project lifecycle | `create_project`, `open_project`, `save_project`, `close_project` |
-| Programs and project files | `get_program_info`, `list_open_programs`, `list_project_files`, `open_program`, `close_program` |
+| Programs and project files | `get_program_info`, `list_open_programs`, `list_project_files`, `open_program`, `save_program`, `close_program` |
 | Code and functions | `list_functions`, `search_functions`, `get_function_info`, `get_pseudocode`, `get_pseudocode_batch`, `get_disassembly`, `get_disassembly_range`, `get_pcode`, `get_control_flow_graph` |
 | Function identity | `get_function_hash` (SHA-256), `get_function_byte_pattern` (masked prefix), `get_function_prototype` (C declaration) |
+| Listing changes | `clear_code_units`, `create_data_variable`, `disassemble_bytes` |
 | Binary data | `list_data_variables`, `get_data_variable`, `list_imports`, `list_exports`, `list_strings`, `list_memory_blocks`, `list_entry_points`, `get_hexdump` |
 | References | `get_xrefs_to`, `get_xrefs_from`, `get_callers`, `get_callees`, `get_call_graph` |
 | Comments | `get_comment`, `get_function_comment`, `list_function_comments`, `set_comment`, `set_function_comment`, `remove_comment` |
 | Variables and types | `list_function_variables`, `rename_local_variable`, `set_local_variable_type`, `set_function_prototype`, `list_data_types`, `get_data_type`, `set_data_type` |
+| Recovery previews | `inspect_dispatch_table`, `preview_structure`, `compare_function_signatures`, `search_string_fragments` |
 | Structures and classes | `create_structure`, `set_structure_field`, `infer_structure_from_variable`, `get_structure_field_xrefs`, `list_classes`, `get_class_info` |
 | Analysis | `list_analysis_options`, `set_analysis_options`, `analyze_program`, `get_analysis_status`, `cancel_analysis` |
 | Jobs | `list_tasks`, `get_task_status`, `cancel_task` |
@@ -251,7 +266,7 @@ Close the project after saving:
 {"method":"tools/call","params":{"name":"close_project","arguments":{"save":true}}}
 ```
 
-`close_project` defaults to `save=false` and `discard_changes=false`; it refuses unsaved changes unless one is explicitly enabled. These options are mutually exclusive. `discard_changes=true` permits losing unsaved changes. A save failure leaves the project open and reports any files already saved. Closing with no active project returns `already_closed`. Unsaved tool configuration and plugin data may need saving in Ghidra before a safe close, even with `save=true`; explicit discard permits dropping them. Running tool commands and busy project data prevent saving or closing, including closure with discard. When another MCP operation holds the project open, the busy response names it. To check the active project during other work, read the name and marker path in `list_project_files`. The server stays reachable while the project manager remains open, so a client can open the next project using the same connection.
+`close_project` defaults to `save=false` and `discard_changes=false`; it refuses unsaved changes unless one is explicitly enabled. These options are mutually exclusive. `discard_changes=true` permits losing unsaved changes. A save failure leaves the project open and reports any files already saved. Closing with no active project returns `already_closed`. To persist changed tool templates for future sessions, set both `save=true` and `save_tool_configurations=true`. The latter defaults to false. Conflicting changes to one template or unsaved plugin data may still require manual resolution in Ghidra. Running tool commands and busy project data prevent saving or closing, including closure with discard. When another MCP operation holds the project open, the busy response names it. To check the active project during other work, read the name and marker path in `list_project_files`. The server stays reachable while the project manager remains open, so a client can open the next project using the same connection.
 
 ### Reading pseudocode and function identity
 
@@ -259,7 +274,42 @@ Close the project after saving:
 {"method":"tools/call","params":{"name":"get_pseudocode","arguments":{"function":"main","program_name":"/binaries/example"}}}
 ```
 
-Use `get_disassembly` with the same arguments for assembly. `get_function_hash` computes SHA-256 over the function's body bytes; `get_function_byte_pattern` preserves the previous masked-prefix representation. `get_function_prototype` returns the declaration and calling convention.
+Use `get_disassembly` with the same arguments for assembly. `get_function_hash` computes SHA-256 over the function's body bytes; `get_function_byte_pattern` preserves the previous masked-prefix representation. `get_function_prototype` returns the stored declaration, calling convention and signature source. A `DEFAULT` signature can report zero parameters even when the decompiler recovers arguments. Compare `list_function_variables` and `get_pseudocode`.
+
+`get_class_info` accepts a qualified class name and reports known structure fields, methods and resolved table slots. Offsets are relative to the first callable slot. `get_callees` lists indirect call sites separately from known functions. See the [recovery corpus and findings](tests/recovery/README.md) for test programs, limits and repeatable checks.
+
+### Response limits and continuation
+
+The shared Configuration view controls the default read budget. The initial values are 32 KiB, 300 lines and 100 items. Override them per call with `max_bytes` (1,024 to 262,144), `max_lines` or `max_items`. The byte budget includes the serialized MCP tool result, excluding the transport envelope. Existing domain selectors such as `offset` and `limit` still select the underlying data. The script reader retains its existing `max_bytes` source-file limit.
+
+`get_pseudocode`, `get_disassembly`, `get_disassembly_range`, `get_pcode` and `get_data_type` support one-based `start_line`. Output lines include the tool heading and exclude the active-program context. Batch pseudocode keeps its per-function line selection. `get_data_type` groups implicit structure padding into gap ranges by default. Set `compact=false` for individual components.
+
+```json
+{"name":"get_disassembly","arguments":{"function":"main","start_line":1,"max_lines":40}}
+```
+
+Small results retain their original shape. A paged response reports `page_kind`, `truncated`, `complete`, `offset` and `continuation` in structured content. Repeat the same arguments with the returned `continuation` until it is null. For background jobs, pass the token with the same `task_id` to `get_task_status`. A changed result or budget can invalidate the token. Restart from the first page if that happens.
+
+Text pages contain the selected lines after a page heading. A very long line can span pages. Structured pages return `fields` with JSON Pointer paths and typed values. Concatenate split string values for the same path in UTF-16 offset order. Page completion refers to the selected result, so check domain-specific item limits separately. These limits bound the response sent to the client. A tool may still compute its full result internally.
+
+### Provenance and clearing listing definitions
+
+The default mutation source is `AI` where Ghidra supports it and `ANALYSIS` otherwise. Change the server default in Configuration or supply `source_type` on a supported call. The choices are `AI`, `ANALYSIS` and `USER_DEFINED` as available. The selected source is returned in `_meta.source_type`. The policy covers symbol renames, variable types, function prototypes, inferred structure assignments and optional names on new functions and data. A batch rename uses one policy for all entries. Existing user-defined symbols and signatures require explicit `overwrite_user_defined=true`. Structure field names and comments have no Ghidra symbol provenance.
+
+Call `clear_code_units` with an `address` and byte `length` to preview the affected definitions. A range expands to whole code units and can span up to 65,536 bytes. Review the range, counts, functions and up to 100 unit descriptions. Repeat with `preview=false` to clear definitions transactionally. If the range intersects any functions, `remove_functions=true` also removes their entire function definitions, including local variables. The underlying bytes remain intact. Ordinary listing comments and labels are retained.
+
+### Read-only recovery tools
+
+All four tools accept an optional `program_name` and return JSON in `structuredContent`. Use the exact project path when multiple programs are open. The examples below use the [billing fixtures](tests/recovery/README.md). Rebuilds can change addresses.
+
+| Tool | Example arguments | Reading the result |
+| --- | --- | --- |
+| `inspect_dispatch_table` | `{"program_name":"/cpp-moderate","address":"0x4013b0","abi":"itanium"}` | Each slot includes its header-relative byte offset, address, target and resolution status. Use `call_site` alone to trace a computed call, or supply both to compare a candidate with the observed displacement. |
+| `preview_structure` | `{"function":"quote_meter","variable_name":"m","structure_name":"MeterPreview"}` | Review access evidence, conflicting widths and index scales. Edit the proposed name and size for `create_structure`, then review individual `proposal.fields` entries for `set_structure_field`. |
+| `compare_function_signatures` | `{"function":"main.totalLedger","max_callers":4}` | Compare database and decompiler parameters with direct caller evidence. To preview changes, pass `renames` mapping returned keys to proposed names. Keys include the function entry, parameter index and storage. |
+| `search_string_fragments` | `{"text":"meter.rs","encoding":"UTF-8","limit":20}` | Check the containing object and `fragment_offset` from each reference target to the match. Length candidates are hints. |
+
+These tools leave the database unchanged. Applying types, creating a missing function or renaming a variable requires a separate edit call.
 
 For grouped reads, `get_pseudocode_batch` accepts a nonempty list of function names, qualified names, or addresses in one program and shares one configured decompiler session:
 
@@ -267,7 +317,7 @@ For grouped reads, `get_pseudocode_batch` accepts a nonempty list of function na
 {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"get_pseudocode_batch","arguments":{"functions":["0x401000","0x401080"],"program_name":"/binaries/example"},"_meta":{"progressToken":"batch-a"}}}
 ```
 
-Full source is returned by default. Optional `start_line` and `max_lines` select a one-based page for each function. Every item reports its returned range, total line count, completeness, and any error. Successful entries include the exact returned source in `structuredContent.results[].code`. Text clients receive the same page as readable pseudocode. Use addresses to select functions whose names repeat.
+The batch requests all source by default, subject to the shared read budget. Optional `start_line` and `max_lines` select a one-based page for each function. Every item reports its returned range, total line count, completeness, and any error. Successful entries include the exact returned source in `structuredContent.results[].code`. Text clients receive the same page as readable pseudocode. Use addresses to select functions whose names repeat.
 
 `get_pseudocode_batch` returns its complete result on the original request, with or without a progress token. An optional string or integer `_meta.progressToken` enables native MCP progress. Counts report completed entries and the total requested, including aliases and per-function errors; native decompiler counters cannot reset the batch count. The client timeout applies to the whole batch. See the native progress section below.
 
@@ -277,7 +327,7 @@ Long-running operations normally return a job ID when async execution is enabled
 
 ### Native MCP progress
 
-By default, `analyze_program`, `rename_symbols_batch`, and `get_pseudocode_batch` return their complete result on the original request on both HTTP transports, without `get_task_status` polling. An optional string or integer progress token in request metadata enables native progress updates:
+By default, `analyze_program`, `rename_symbols_batch`, and `get_pseudocode_batch` return their result on the original request on both HTTP transports, without `get_task_status` polling. An optional string or integer progress token in request metadata enables native progress updates:
 
 ```json
 {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"analyze_program","arguments":{"scope":"current","mode":"changes","program_name":"/binaries/example"},"_meta":{"progressToken":"analysis-a"}}}
@@ -311,9 +361,17 @@ The module initializer attaches the project-manager application plugin, includin
 
 ## MCP protocol support
 
-The extension uses Java SDK 2.0.1. Streamable HTTP at `http://localhost:8080/mcp` supports protocol `2025-11-25` and is the preferred endpoint. Legacy SSE at `/sse` and messages at `/message` use protocol `2024-11-05`. Tool availability changes are delivered without restarting the transport, and resource URI patterns are registered as resource templates.
+Choose the endpoint that matches your client. All routes share one server, program selection, tool settings, jobs and write safeguards. Changes to enabled tools take effect without restarting Ghidra.
 
-The latest MCP revision is `2026-07-28`; full support depends on the Java SDK's next major line. See the [official SDK roadmap](https://github.com/modelcontextprotocol/java-sdk/blob/main/ROADMAP.md). The implementation and follow-up plan are detailed in [the review](docs/modernization-review.md).
+| Client behavior | Endpoint | Protocol |
+| --- | --- | --- |
+| Sends per-request metadata, optionally calls `server/discover` | `/mcp-modern` | `2026-07-28` |
+| Sends `initialize` over Streamable HTTP | `/mcp` | Negotiates up to `2025-11-25` |
+| Opens an SSE connection before posting messages | `/sse` and `/message` | `2024-11-05` |
+
+The [modern endpoint](https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http) handles self-contained POST requests. Use a compatible client to supply protocol version, client capabilities and identity in `params._meta` and mirror the required values in headers. It does not use `initialize` or issue session IDs. Clients can use `subscriptions/listen` for tool catalog changes. Progress can still stream on the response to a tool call. Disconnecting does not roll back a running synchronous operation.
+
+**Migration to 4.0.0.** Both initialization-based transports remain available throughout 3.x. Retiring them is a tier-1 goal for 4.0.0. Upgrade the client before switching its URL. Verify discovery, `tools/list` and a read-only call on `/mcp-modern` first. Never automatically replay a write on another endpoint after a timeout or disconnect. See the [migration notes](docs/modernization-review.md#version-340).
 
 Six program resource templates expose metadata, functions, strings, imports, exports, and segments. Seven prompts cover function analysis, documentation, data flow, network data, defensive vulnerability review, comparison, and structure inference. Prompt guidance uses the explicit tool catalog.
 
@@ -328,7 +386,8 @@ src/main/java/ghidrassistmcp/
 ├── GhidrAssistMCPPlugin.java      # CodeBrowser adapter
 ├── GhidrAssistMCPManager.java     # Singleton coordinator
 ├── GhidrAssistMCPProvider.java    # UI provider with tabs
-├── GhidrAssistMCPServer.java      # MCP server implementation
+├── GhidrAssistMCPServer.java      # Shared HTTP server and classic transports
+├── ModernEndpoint.java             # Stateless MCP adapter
 ├── GhidrAssistMCPBackend.java     # Backend tool/resource/prompt management
 ├── McpBackend.java                # Backend interface
 ├── McpTool.java                   # Tool interface
@@ -403,7 +462,7 @@ src/main/java/ghidrassistmcp/
 
 ### Dependencies
 
-- **MCP SDK**: `io.modelcontextprotocol.sdk:mcp-core:2.0.1` and `mcp-json-jackson2:2.0.1`
+- **MCP SDK**: `io.modelcontextprotocol.sdk:mcp-core:2.2.1` and `mcp-json-jackson2:2.2.1`
 - **Jetty Server**: `12.1.14` with EE11 servlet support (HTTP/SSE transport)
 - **Jackson**: `2.21.1` (annotations `2.21`) (JSON processing)
 - **Ghidra API**: Bundled with Ghidra installation

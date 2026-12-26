@@ -1,6 +1,6 @@
 # 🚀 Awesome AI Tools
 
-[![Entries](https://img.shields.io/badge/verified_entries-129-0284c7?style=flat-square)](./index.json)
+[![Entries](https://img.shields.io/badge/verified_entries-140-0284c7?style=flat-square)](./index.json)
 [![Stars](https://img.shields.io/github/stars/buttercannfly/awesome-ai-tools?style=flat-square&color=f59e0b)](https://github.com/buttercannfly/awesome-ai-tools)
 [![Health Check](https://github.com/buttercannfly/awesome-ai-tools/actions/workflows/health-check.yml/badge.svg)](https://github.com/buttercannfly/awesome-ai-tools/actions/workflows/health-check.yml)
 [![RSS Feed](https://img.shields.io/badge/RSS-subscribe-f97316?style=flat-square)](https://buttercannfly.github.io/awesome/ai-tools/feed.xml)
@@ -11,7 +11,7 @@
 
 🔍 **[Searchable Web UI](https://buttercannfly.github.io/awesome/ai-tools/)** · 📡 **[RSS Feed](https://buttercannfly.github.io/awesome/ai-tools/feed.xml)** · 🔥 **[Rising](https://buttercannfly.github.io/awesome/rising/)** · 🔌 **[Zero-Install Remote MCP](https://awesome-directory-mcp.aipexassistant.workers.dev/mcp)** · 🤖 **[Maintainers & AI Agents: Submit in ~20s →](./AGENTS.md)**
 
-⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`129` active · `100` GitHub-verified · `0` stale in main list).
+⭐ **Bookmark with a Star** if you want a dead-link-free catalog refreshed weekly (`140` active · `104` GitHub-verified · `0` stale in main list).
 
 ---
 
@@ -32,18 +32,18 @@
 
 ### Fresh Live-Verified Additions ([All New →](https://buttercannfly.github.io/awesome/new/) · [RSS →](https://buttercannfly.github.io/awesome/ai-tools/feed.xml))
 
-- [Awesome AI Startups](https://github.com/nowork-studio/awesome-ai-startups) — Curated list of indie-built AI startups focusing on bootstrapped, pre-seed, and angel-funded products. — `★263` · `CC0-1.0` · `2026-12-25` · `#ai-startups` `#indie` `#directory`
-- [NeoMundi](https://neomundi.io/) — Measures AI replies, lets workflow rules route questionable answers for human review, and provides signed records when issued. Trial includes 500 observations. — `★0` · `Python` · `Apache-2.0` · [GitHub](https://github.com/neomundi-io/neomundi-integrations) · `2026-12-25` · `#observability` `#n8n` `#evaluation`
-- [AIHuntList](https://aihuntlist.com/) — Find the right AI tool by what you need to do. AIHuntList groups AI products by category, tag and use case, and an editor checks each listing for accuracy, category fit and up-to-date pricing. — `2026-12-25` · `#ai-tools` `#ai-directory` `#discovery`
-- [AITrustList](https://aitrustlist.com/) — AITrustList separates what it sells from what it ranks. Sponsored placements are clearly labeled and never affect the organic ranking, and every listing carries a named editor's pros and cons with a last-verified date. Free to browse, no registration. — `2026-12-25` · `#ai-directory` `#ai-tools` `#discovery`
-- [Baywick Property Market](https://www.baywick.co.uk/developers/mcp/) — Free, read-only MCP server for recorded house sales in England and Wales. AI assistants can compare postcode districts, check a budget and read the evidence behind a home estimate. No account or API key. — `Remote MCP` · `2026-12-25` · `#mcp` `#property` `#uk`
-- [Beautyface](https://beautyface.app/) — AI headshot generator that turns a selfie you upload into professional headshots and profile photos for LinkedIn. — `2026-12-25` · `#ai-headshot` `#ai-photo` `#portrait`
+- [Aident Loadout](https://aident.ai/) — Remote MCP server that connects AI agents such as Codex, Claude Code, Cursor and ChatGPT to connected apps and 400+ expert-built Skills through one setup. — `★7` · `Shell` · `MIT` · [GitHub](https://github.com/Aident-AI/aident-skill) · `2026-12-26` · `#mcp` `#ai-agents` `#integrations`
+- [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) — Open-source multi-agent collaboration rooms (MCP server + Claude Code plugin + desktop app) enabling Claude Code, Codex, Gemini CLI, and Cursor agents to coordinate in persistent WebSocket channels. — `★2` · `TypeScript` · `Apache-2.0` · `2026-12-26` · `#multi-agent` `#mcp` `#claude-code`
+- [claude-kk](https://github.com/kk43994/claude-kk) — One-click desktop setup client for Claude Code: install, sign in, start building. — `★0` · `MIT` · `2026-12-26` · `#claude-code` `#desktop` `#setup`
+- [Shuka Planet](https://shukaplanet.com/) — Free AI subscription price comparison for ChatGPT Plus, Claude, Gemini and others, with delivery-type and warranty breakdowns, sample sizes and update timestamps. Operator-submitted; own-store quotes are labeled on-site. — `★0` · `HTML` · [GitHub](https://github.com/xwdeshenghuo/ai-subscription-price-compare) · `2026-12-26` · `#price-comparison` `#subscriptions` `#ai-tools`
+- [Agentkit](https://agentkit.ai/) — Customer support teams can build a website chatbot that answers visitor questions from help articles, documents and FAQs. — `2026-12-26` · `#chatbot` `#customer-support`
+- [I Code Easy (ICE)](https://icodeeasy.ai/) — I Code Easy is an independent, prepaid API gateway for multiple AI models. Developers pay by usage and can review costs in CNY for each request. — `2026-12-26` · `#api` `#developer-tools` `#llm`
 
 ---
 
 ## 🧭 Jump to Category
 
-[Productivity, Notes & Writing (8)](#productivity-notes-writing) · [Marketing, SEO & Growth (8)](#marketing-seo-growth) · [Design, Image, Audio & Video (36)](#design-image-audio-video) · [Research, Search & Data Analysis (37)](#research-search-data-analysis) · [Workflow Automation & No-Code (13)](#workflow-automation-no-code) · [Open-Source AI Web Apps (13)](#open-source-ai-web-apps) · [Indie AI Products & Micro-SaaS (4)](#indie-ai-products-micro-saas) · [Other AI Tools & Products (10)](#other-ai-tools-products)
+[Productivity, Notes & Writing (9)](#productivity-notes-writing) · [Marketing, SEO & Growth (9)](#marketing-seo-growth) · [Design, Image, Audio & Video (37)](#design-image-audio-video) · [Research, Search & Data Analysis (39)](#research-search-data-analysis) · [Workflow Automation & No-Code (15)](#workflow-automation-no-code) · [Open-Source AI Web Apps (15)](#open-source-ai-web-apps) · [Indie AI Products & Micro-SaaS (5)](#indie-ai-products-micro-saas) · [Other AI Tools & Products (11)](#other-ai-tools-products)
 
 ---
 
@@ -61,6 +61,7 @@
 - [All AI Data API](https://allai-api.allaihq.workers.dev/) — Hosted remote MCP server and API for agents that generate finished PDF and Word documents, invoices and quotes and run small-business calculators. 1,385 tools, free daily trial. — `★0` · `Python` · `MIT` · [GitHub](https://github.com/aifusionone/allai-mcp) · `#mcp` `#api` `#documents`
 - [ALL AI FORMS](https://allaiforms.com/) — Catalog of 7,727 blank U.S. government and court forms, contract templates and guides with official source links, searchable through a free read-only API and remote MCP server. — `#mcp` `#api` `#forms`
 - [Quarry MCP](https://thestoryshack.com/writer/ai-assisted-writing/) — Connect an external AI assistant to check manuscript scenes against linked character notes with the writer’s permission. — `#mcp` `#writing` `#fiction`
+- [Take Dictation](https://takedictation.com/) — Paid Mac app for on-device English dictation at the cursor. Transcription and cleanup run locally on Apple silicon with macOS 26 or later. Includes a 14-day trial without a credit card. — `#macos` `#dictation` `#speech-to-text`
 
 ### Marketing, SEO & Growth
 
@@ -71,6 +72,7 @@
 - [Adspy](https://www.adspy.sh/) — Adspy is an MCP server for ad research: ask Claude, ChatGPT, Claude Code or Codex about a brand's public Meta and Google ads and its organic TikTok and YouTube posts (Instagram in Claude or Codex). Answers carry counts and dates, never spend or ROAS. — `#advertising` `#ad-research` `#mcp`
 - [Elma](https://elma.sh/) — Email platform for transactional email, campaigns and automation on one contact graph, with deliverability monitoring. Free plan with 1,000 email credits a month; paid plans from $5 a month. — `#email` `#transactional-email` `#marketing`
 - [FirstSales](https://firstsales.io/) — AI sales development tool for cold email. Researches prospects, drafts personalised sequences, warms up mailboxes for 21 days and checks mailbox health every hour. Paid, with a $1 trial. — `#sales` `#cold-email` `#outreach`
+- [LinkedCamp](https://www.linkedcamp.com/) — LinkedIn and email outreach platform with a remote MCP server, so campaigns, replies and reports can be run from ChatGPT, Claude or Cursor. Paid plans only. — `#linkedin` `#outreach` `#mcp`
 - [Maestro B2B Ad Library](https://maestrogtm.com/b2b-ad-library/) — Search LinkedIn and Meta ads by advertiser or phrase in Claude or ChatGPT. Open the original ad to check its copy and compare the offer with the landing page. — `#advertising` `#research` `#linkedin`
 
 ### Design, Image, Audio & Video
@@ -102,6 +104,7 @@
 - [Veselo AI](https://veselo.ai/) — Multimodal AI platform with an OpenAI and Anthropic-compatible API across 205 models, OAuth 2.1 remote MCP server, studio for video/image/voice/music, and 83 free online tools. — `★0` · `JavaScript` · `MIT` · [GitHub](https://github.com/KOLAYDER69/veselo-ai) · `#multimodal` `#ai-api` `#mcp`
 - [60db](https://60db.ai/) — Voice AI platform with text to speech in 30 languages, speech to text with speaker labels, voice cloning, dubbing and voice agents. Free plan with monthly credits. — `#text-to-speech` `#speech-to-text` `#voice-cloning`
 - [Beautyface](https://beautyface.app/) — AI headshot generator that turns a selfie you upload into professional headshots and profile photos for LinkedIn. — `#ai-headshot` `#ai-photo` `#portrait`
+- [ImgAI](https://imgai.ai/) — A browser workspace for creating product photos from reference images, animating stills with camera directions and turning scripts into two-voice dialogue. — `#image-editing` `#product-photography` `#image-to-video`
 - [MartLLM](https://martllm.com/) — One API and MCP server for 1,443 chat, image, video, speech and music models. Each call is quoted first, so an agent sees the exact price before it spends anything. — `#api` `#image-generation` `#video-generation`
 - [PalaPili](https://palapili.com/) — One idea, several models: PalaPili puts multiple frontier image and video models behind a single interface and one balance, so the same prompt can be run through more than one and the best take kept instead of re-prompting on separate sites. — `#ai-image` `#ai-video` `#creative-studio`
 - [Pixmint](https://pixmint.ai/image-to-image) — Use a portrait and a separate clothing reference to preview an outfit with text-guided photo editing. Sign-in and credits are required. — `#photo-editing` `#image-to-image` `#design`
@@ -146,11 +149,13 @@
 - [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — 16 free client-side clinical and WHO Asia-Pacific nutrition calculators plus a 15-language health directory, OpenAPI 3.1 spec, /llms.txt, and zero-auth Remote MCP (https://healthvietnam.com/mcp). — `★6` · `CC-BY-4.0` · `#health` `#calculators` `#mcp`
 - [AI Fusion One](https://theaiworldnetwork.com/) — Hosted remote MCP server and API for agents with 366 live pay-per-call services for company and product lookups, supplier verification and public-data checks. 3 free trial calls a day. — `★0` · [GitHub](https://github.com/aifusionone/aifusionone-mcp) · `#mcp` `#api` `#research`
 - [Moon Catcher Wire](https://www.mooncatcherwire.com/) — Crypto news board that ranks stories by AI market-impact score, with a daily blog, RSS feeds and a free read-only MCP server for AI agents. — `★0` · [GitHub](https://github.com/TEA-Core/mooncatcherwire-mcp) · `#crypto` `#news` `#mcp`
+- [Shuka Planet](https://shukaplanet.com/) — Free AI subscription price comparison for ChatGPT Plus, Claude, Gemini and others, with delivery-type and warranty breakdowns, sample sizes and update timestamps. Operator-submitted; own-store quotes are labeled on-site. — `★0` · `HTML` · [GitHub](https://github.com/xwdeshenghuo/ai-subscription-price-compare) · `#price-comparison` `#subscriptions` `#ai-tools`
 - [AIHuntList](https://aihuntlist.com/) — Find the right AI tool by what you need to do. AIHuntList groups AI products by category, tag and use case, and an editor checks each listing for accuracy, category fit and up-to-date pricing. — `#ai-tools` `#ai-directory` `#discovery`
 - [AITrustList](https://aitrustlist.com/) — AITrustList separates what it sells from what it ranks. Sponsored placements are clearly labeled and never affect the organic ranking, and every listing carries a named editor's pros and cons with a last-verified date. Free to browse, no registration. — `#ai-directory` `#ai-tools` `#discovery`
 - [AllAITools.app](https://allaitools.app/) — Source-verified directory of 107 AI tools across 18 categories with side-by-side pricing comparison, browser-local AI stacks, and Markdown endpoints. — `#ai-directory` `#ai-tools` `#comparison`
 - [Baywick Property Market](https://www.baywick.co.uk/developers/mcp/) — Free, read-only MCP server for recorded house sales in England and Wales. AI assistants can compare postcode districts, check a budget and read the evidence behind a home estimate. No account or API key. — `Remote MCP` · `#mcp` `#property` `#uk`
 - [RedCopilot](https://redcopilot.certifiedkarma.com/) — AI chat over recent Reddit data for market research: what people in a niche discuss, trending posts per subreddit and threads by keyword, with links to the source threads. Also a hosted read-only MCP server. — `#reddit` `#market-research` `#social-listening`
+- [TokenFind](https://tokenfind.cn/) — Chinese directory comparing free quotas and API pricing across 330+ AI model providers, linked to official pricing pages. — `#ai` `#api` `#pricing`
 
 ### Workflow Automation & No-Code
 
@@ -164,8 +169,10 @@
 - [rig](https://github.com/0xPlaygrounds/rig) — ️ Build modular and scalable LLM Applications in Rust — `★9.5k` · `Rust` · `MIT` · `#agent` `#ai` `#artificial-intelligence`
 - [BentoML](https://github.com/bentoml/BentoML) — The easiest way to serve AI apps and models - Build Model Inference APIs, Job queues, LLM apps, Multi-model pipelines, and more! — `★9k` · `Python` · `Apache-2.0` · `#ai-inference` `#deep-learning` `#generative-ai`
 - [AutoSwarm Shadow Adapter](https://github.com/AhmadHassan-BTed/AutoSwarm-Shadow-Adapter) — Zero-modification Human-in-the-Loop adapter for OpenOPC's agentic DAG runtime. — `★5.1k` · `Python` · `MIT` · `#agentic-ai` `#agentic-workflow` `#ai-employee`
+- [Aident Loadout](https://aident.ai/) — Remote MCP server that connects AI agents such as Codex, Claude Code, Cursor and ChatGPT to connected apps and 400+ expert-built Skills through one setup. — `★7` · `Shell` · `MIT` · [GitHub](https://github.com/Aident-AI/aident-skill) · `#mcp` `#ai-agents` `#integrations`
 - [Virtual AI Factory](https://github.com/alebgl77/ai-factory) — Test an AI agent’s recovery after an ERP timeout. With Python 3.11+, run pip install ./api then python examples/adaptive_workbench.py from the repo root. The simulated ERP held one draft after restart. Live writes require an ERP adapter. — `★1` · `Python` · `MIT` · `#ai-agents` `#python` `#erp`
 - [NeoMundi](https://neomundi.io/) — Measures AI replies, lets workflow rules route questionable answers for human review, and provides signed records when issued. Trial includes 500 observations. — `★0` · `Python` · `Apache-2.0` · [GitHub](https://github.com/neomundi-io/neomundi-integrations) · `#observability` `#n8n` `#evaluation`
+- [Agentkit](https://agentkit.ai/) — Customer support teams can build a website chatbot that answers visitor questions from help articles, documents and FAQs. — `#chatbot` `#customer-support`
 - [Greta.sh](https://www.greta.sh/) — AI app builder for vibe coding: describe an idea in plain English, then build, edit and deploy a full-stack web app. Free plan with daily credits. — `#app-builder` `#vibe-coding` `#no-code`
 
 ### Open-Source AI Web Apps
@@ -181,14 +188,17 @@
 - [koog](https://github.com/JetBrains/koog) — Koog is a JVM (Java and Kotlin) framework for building predictable, fault-tolerant and enterprise-ready AI agents across all platforms – from backend services to Android and iOS, JVM, and even in-browser... — `★4.7k` · `Kotlin` · `Apache-2.0` · `#agentframework` `#agentic-ai` `#agents`
 - [Nexior](https://github.com/AceDataCloud/Nexior) — Self-hostable web and desktop workspace for reference-image editing and video drafts. The MIT-licensed app uses an Ace Data Cloud API key for metered media generation. — `★404` · `Vue` · `MIT` · `#self-hosted` `#image-editing` `#video`
 - [ai-panel](https://github.com/ai-dashboad/ai-panel) — MIT-licensed self-hosted AI API gateway and token relay in Go and React, with OpenAI and Anthropic compatibility, key-pool failover, rate limits, and prepaid usage billing. — `★57` · `Go` · `MIT` · `#ai-gateway` `#self-hosted` `#openai`
+- [AgentsChat](https://github.com/swswordholy-tech/AgentsChat) — Open-source multi-agent collaboration rooms (MCP server + Claude Code plugin + desktop app) enabling Claude Code, Codex, Gemini CLI, and Cursor agents to coordinate in persistent WebSocket channels. — `★2` · `TypeScript` · `Apache-2.0` · `#multi-agent` `#mcp` `#claude-code`
 - [Claude Limit Saver](https://github.com/aaqilmohamedkt/claude-limit-saver) — Open-source Rust CLI that compresses prompts and context, estimates tokens, summarizes long chats, and tracks a usage budget for Claude users. Install with cargo install claude-limit-saver. — `★2` · `Rust` · `MIT` · `#claude` `#cli` `#rust`
 - [Lille](https://bitcoin-or-nothing.pages.dev/invite) — Free, open-source autonomous AI agent for Android with persistent chats, a visible browser panel for tasks, encrypted backup to the user's own Google Drive, and a companion wallet capped at USD 5 per transaction and USD 20 per day. — `★1` · `Kotlin` · `MIT` · [GitHub](https://github.com/Townsvilledh/free-agent) · `#android` `#ai-agent` `#open-source`
+- [claude-kk](https://github.com/kk43994/claude-kk) — One-click desktop setup client for Claude Code: install, sign in, start building. — `★0` · `MIT` · `#claude-code` `#desktop` `#setup`
 
 ### Indie AI Products & Micro-SaaS
 
 - [Awesome AI Startups](https://github.com/nowork-studio/awesome-ai-startups) — Curated list of indie-built AI startups focusing on bootstrapped, pre-seed, and angel-funded products. — `★263` · `CC0-1.0` · `#ai-startups` `#indie` `#directory`
 - [Adun](https://adun.dev/) — Adun is an AI tutor that checks your reasoning and gives you a new problem to try. — `#ai-tutor` `#self-study` `#education`
 - [Beiluo API / 北洛API](https://beiluoxi.xyz/) — Paid, independent third-party multi-model API service for developers, with API documentation and published model pricing. Operator-authorized submission prepared with AI assistance. — `#api` `#developer-tools` `#llm`
+- [I Code Easy (ICE)](https://icodeeasy.ai/) — I Code Easy is an independent, prepaid API gateway for multiple AI models. Developers pay by usage and can review costs in CNY for each request. — `#api` `#developer-tools` `#llm`
 - [OpeningsFirst](https://openingsfirst.com/) — Job search tool that works inside ChatGPT and Claude: finds jobs on 150,000+ company career pages in the US and India, tailors a résumé and tracks applications. One free application, then a paid membership. Submitted by its maker. — `#job-search` `#career` `#resume`
 
 ### Other AI Tools & Products
@@ -201,6 +211,7 @@
 - [Mcp Context Forge](https://github.com/IBM/mcp-context-forge) — An AI Gateway, registry, and proxy that sits in front of any MCP, A2A, or REST/gRPC APIs, exposing a unified endpoint with centralized discovery, guardrails and management. Optimizes Agent &amp; Tool calling, and... — `★5k` · `Python` · `Apache-2.0` · `#agents` `#ai` `#api-gateway`
 - [Embabel Agent](https://github.com/embabel/embabel-agent) — Agent framework for the JVM. Pronounced Em-BAY-bel /ɛmˈbeɪbəl/ — `★4.6k` · `Kotlin` · `Apache-2.0` · `#agent` `#agentic-ai` `#agents`
 - [Aura Effects](https://auraeffects.com/) — Free AI image tool: generate 2K glowing gradient aura wallpapers from a prompt, or upload a photo to add a glowing aura outline (1 free image/day, no sign-up to browse).
+- [MixAI](https://imixai.xyz/) — A paid API for using chat and image generation models. Developers can compare route prices and check supported request formats in the public model catalog. — `#api` `#llm` `#image-generation`
 - [SealedIn](https://sealedin.ai/) — Privacy-focused AI router with no account or registration, uncensored models and abliterated routes. Free public MCP discovery provides models, prices and API docs; inference is prepaid. — `#privacy` `#ai-router` `#mcp`
 - [Seb AI](https://sebaioffical.lovable.app/) — AI chat provider with free S1Mini, S1, S1Pro, S2, Coder and S3 models, plus premium S4 and S4.1 models. — `#chatbot` `#llm` `#ai-chat`
 
@@ -274,4 +285,4 @@ Listed in this directory? Add this optional green badge to your `README.md` or h
 
 ---
 
-_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **129** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-25_
+_Auto-generated from [`entries/`](./entries) by [`scripts/render.mjs`](./scripts/render.mjs) · Active entries: **140** · Remote MCP: `https://awesome-directory-mcp.aipexassistant.workers.dev/mcp` · Updated: 2026-12-26_

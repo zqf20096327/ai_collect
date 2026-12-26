@@ -13,17 +13,17 @@ A zero-dependency C++20, Objective-C++, Metal, and Apple Neural Engine (ANE) inf
 
 ## Highlights
 
-- **Universal Block Engine (`BlockGraphModel`):** Declarative execution across dense, MoE, hybrid Gated DeltaNet / full-attention, and multimodal vision architectures (Llama, Mistral, Mixtral, Qwen2/2.5/3/3.5/3.8 dense & MoE, Gemma 2/3, LFM3) over 20 native quantization formats (MLX Q4/Q6/Q8, FP8 E4M3, BF16/FP16/FP32, OCP MXFP4, and 12 GGUF formats: `Q4_0`, `Q4_1`, `Q5_0`, `Q5_1`, `Q8_0`, `Q2_K`, `Q3_K`, `Q4_K`, `Q5_K`, `Q6_K`, `IQ4_NL`, `IQ4_XS`). GGUF covers standard transformer architectures (`llama`, `mistral`, `mixtral`, `qwen2`, `qwen2_moe`, `qwen3`, `qwen3_moe`, `gemma2`, `gemma3`); hybrid architectures (`qwen38`, `qwen3_5_moe`, `lfm3`, `qwen4`, `inkling2`) are safetensors-only.
-- **Native Metal Speech-to-Text (`CohereAsrV2`):** Zero-dependency Metal + Accelerate ASR (`cohere-transcribe-2.0-nano` & `2.0`, MLX Q8/Q4 and HF BF16/F16/F32) via `mometal transcribe`, `serve --stt`, and `POST /v1/audio/transcriptions` — **`~23 ms`** warm for 3.31 s speech (**`~145×`** real-time; `12.1 ms` idle 1.5 s HTTP median on M4 Max). No Python or external `speech-server` required.
-- **Offline-compiled Metal shaders:** Precompiled Metal 3.0 / 3.1 / 4.0 `.metallib` libraries embedded directly into the binary, alongside **8** companion precompiled `.metallib` archives for universal multi-quant, ANE-Split, `FastLmHead`, QTIP, SMC, and `cohere_asr` kernels. `CMakeLists.txt` requires the Xcode Metal offline toolchain.
+- **Universal Block Engine (`BlockGraphModel`):** Declarative execution across dense, MoE, hybrid Gated DeltaNet / ShortConv / full-attention, and multimodal vision architectures (Llama 3/4, Mistral/Mixtral/Devstral, Qwen2/2.5/3/3.5/3.8 dense & MoE, Gemma 2/3/4, DeepSeek-V3/R1, Phi-3/4, GPT-OSS, LFM2/3) over **31 native quantization formats** (MLX Q2/Q3/Q4/Q5/Q6/Q8 with `group_size ∈ {32, 64, 128}`, FP8 E4M3, BF16/FP16/FP32, GGML & HF/MLX MXFP4, and 19 GGUF formats including `Q2_K`–`Q8_0` and `IQ1_S`–`IQ4_XS`). Supports pure-C++20 BPE + SentencePiece/Unigram tokenizers, embedded Jinja2 chat templates, and data-driven reasoning/tool FSMs across safetensors and GGUF (including hybrid GGUF).
+- **Native Metal Speech-to-Text (`CohereAsrV2`):** Zero-dependency Metal + Accelerate ASR (`cohere-transcribe-2.0-nano` & `2.0`, MLX Q8/Q4 and HF BF16/F16/F32) with FP16 KV cache and dynamic Split-KV attention via `mometal transcribe`, `serve --stt`, and `POST /v1/audio/transcriptions` — **`~23 ms`** warm for 3.31 s speech (**`~145×`** real-time on M4 Max). No Python or external `speech-server` required.
+- **Offline-compiled Metal shaders:** Precompiled Metal 3.0 / 3.1 (`simdgroup_bfloat8x8`) / 4.0 (M5+ NAX) `.metallib` libraries embedded directly into the binary, alongside **8** companion precompiled `.metallib` archives (`universal_linear_m30`, `universal_linear_m31`, `universal_moe_m30`, `block_gate2_m30`, `ane_dyn_split_m30`, `fast_lmhead_m30`, `qtip_moe_m30`, `cohere_asr_m30`). `CMakeLists.txt` requires the Xcode Metal offline toolchain.
 - **Heterogeneous ANE + GPU execution:**
-  - **Universal ANE-Split v2 (`--ane-split auto`):** Dynamic FWHT-W8A8 horizontal ANE-Split across all 20 native quants for dense SwiGLU, GeGLU (incl. 2-half `SANDWICH_NORM`), and MoE shared experts via SIP-safe CoreML (`IOSurface ↔ MTLBuffer`, `MTLSharedEvent`) with `<0.5s` roofline auto-calibration.
-  - **Qwen4-35B-A3B:** CoreML ANE linear-pack prefill (`w8a8` on M4+, `f16` on M1–M3 with `w8a8` fallback; `80` packs on Q4 / `120` on QTIP) with `--ane-unaligned` (**`2,755 tok/s`** cold prewarm on Q4), Metal-GPU Shrunk-LDLQ QTIP-256st MoE (`--qtip-moe fisher_c|fisher_hq`), and standalone **Q8-spine + LDLQ QTIP-MoE** (`14.24 GB`, **`-5.03 GB`** vs Q4, **`8.11` WikiText-2 PPL / `86.1%` BF16 Top-1** vs Q4's `10.09` / `74.4%`, **`2,216 tok/s`** ANE prefill, **`215 tok/s`** DFlash 2 coding decode / **`284 tok/s`** `B=4` batched decode on M4 Max).
-  - **Parallel `GPU || ANE` ViT (`AneVitEngine`):** Two weight-free dynamic-INT8 CoreML bundles running concurrently with GPU BF16 attention (`MOMETAL_VIT_ANE`, default `1` on calibrated Apple M4 Max with `>= 22 GiB` working set; `0` elsewhere), cutting `1024×672` `MIVF` ViT to **`196.1 ms`** on Q4 (**`194.3 ms`** on `Q8Spine-QTIP`) and `1600×1024` to **`683.0 ms`** (**`680.0 ms`** on `Q8Spine-QTIP`).
-- **Universal Speculative Decoding:** Block-8 DFlash 2 drafter with CB1/CB2 overlapped M=8 Adaptive BTV Tree verification, GPU sampled candidate compaction, two-stage zero-calibration `FastLmHead`, SuffixCache / Wide-DAG prompt lookup, optional Feynman-Kac Twisted SMC (`--smc-particles`), plus Qwen4 `DynHorizon` and 1-bit `BitScreen` draft head.
+  - **Universal ANE-Split v2 (`--ane-split auto`):** Dynamic FWHT-W8A8 horizontal ANE-Split across native quants for dense SwiGLU, GeGLU (incl. 2-half `SANDWICH_NORM`), and MoE shared experts via SIP-safe CoreML (`IOSurface ↔ MTLBuffer`, `MTLSharedEvent`) with `<0.5s` hardware-agnostic M1–M5+ roofline auto-calibration and graceful GPU fallback.
+  - **Qwen4-35B-A3B:** CoreML ANE linear-pack prefill (`w8a8` on M4+, `f16` on M1–M3 with `w8a8` fallback; `80` packs on Q4 / `120` on QTIP) with `--ane-unaligned` (**`2,755 tok/s`** cold prewarm on Q4), Metal-GPU Shrunk-LDLQ QTIP-256st MoE (`--qtip-moe fisher_c|fisher_hq`), and standalone **Q8-spine + LDLQ QTIP-MoE** (`14.24 GB`, **`-5.03 GB`** vs Q4, **`8.11` WikiText-2 PPL / `86.1%` BF16 Top-1**, **`2,216 tok/s`** ANE prefill, **`215 tok/s`** DFlash 2 coding decode / **`284 tok/s`** `B=4` batched decode on M4 Max).
+  - **Parallel `GPU || ANE` ViT (`AneVitEngine`):** Two weight-free dynamic-INT8 CoreML bundles running concurrently with GPU BF16 attention (`MOMETAL_VIT_ANE`), cutting `1024×672` ViT to **`196.1 ms`** on Q4 (**`194.3 ms`** on `Q8Spine-QTIP`) and `1600×1024` to **`683.0 ms`**.
+- **Universal Speculative Decoding & Fast LM-Head:** Block-8 DFlash 2 drafter with CB1/CB2 overlapped M=8 Adaptive BTV Tree verification, GPU sampled candidate compaction, two-stage zero-calibration `FastLmHead` for both greedy and sampled (`temperature > 0`) generation, and SuffixCache / Wide-DAG prompt lookup.
 - **Zero runtime dependencies:** Pure C++20 / Objective-C++ against public Apple system frameworks (`Metal`, `Foundation`, `CoreFoundation`, `CoreGraphics`, `CoreVideo`, `CoreML`, `IOSurface`, `ImageIO`, `Accelerate`). No Python, no MLX, no external JSON/HTTP libraries, and zero private framework references.
-- **OpenAI & Anthropic HTTP server:** `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/audio/transcriptions` (`/transcribe`), `/v1/models`, `/v1/messages`, `/v1/messages/count_tokens`, `/v1/messages/prewarm`, `/v1/prewarm`, `/health`, `/v1/status`, streaming `reasoning_content`, tool calls, zero-copy `MIVF` Unix-socket vision (`--vision-sock`), persistent AF_UNIX NDJSON Live Mode streaming (`--live-sock`), `"cache_prompt": "prefix"` + `"priority": "background"` KV-isolated slots, continuous batching, RAM COW snapshots, checksummed `MICACHE3` disk prefix caching, and multi-model `mometal router`.
-- **Native macOS Assistant — [Lasta v3 (`tools/lasta_v3/`)](tools/lasta_v3/README.md):** 100% native Swift macOS app (`LastaV3.app`) linked **in-process** against `libmometal_c.dylib` (`src/capi/`) with zero HTTP/IPC overhead, stateful delta KV sessions, native multi-stream execution, `ScreenCaptureKit` live screen streaming, Accessibility grounding, built-in `CohereAsrV2` voice (`Right ⌘` / `2× Right ⌘`), and optional WebRTC AEC3 echo cancellation.
+- **Coding-Agent OpenAI & Anthropic HTTP Server:** `/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/audio/transcriptions` (`/transcribe`), `/v1/models`, `/v1/messages`, `/v1/messages/count_tokens`, `/v1/messages/prewarm`, `/v1/prewarm`, `/health`, `/v1/status` — featuring unified `mi::Engine` sessions, Dormant RadixAttention LRU prefix caching, single-lane OOM preemption, incremental streaming tool-call argument deltas, pure-C++20 JSON Schema / `response_format` / `output_config.format` / `tool_choice: required|any` constrained decoding, `min_p` & `frequency_penalty`, RAM COW snapshots, and checksummed `MICACHE3` disk prefix caching.
+- **Native macOS Assistant — [Lasta v3 (`tools/lasta_v3/`)](tools/lasta_v3/README.md):** 100% native Swift macOS app (`LastaV3.app`) linked **in-process** against `libmometal_c.dylib` (`src/capi/`) with zero HTTP/IPC overhead, multi-session `SeqId` stateful delta KV isolation, native multi-stream execution, `ScreenCaptureKit` live screen streaming, Accessibility grounding, built-in `CohereAsrV2` voice (`Right ⌘` / `2× Right ⌘`), and optional WebRTC AEC3 echo cancellation.
 
 ---
 
@@ -63,8 +63,9 @@ Add built-in native Metal STT (`~487 MiB`) or pull any HuggingFace repo directly
 # Built-in speech-to-text (optional; ~487 MiB)
 ./build/mometal pull cohere-transcribe-2-nano
 
-# Or any HuggingFace safetensors / GGUF repo directly:
-./build/mometal pull <org/repo> [--file <model.gguf>]
+# Or any HuggingFace safetensors / GGUF repo directly (with optional :QUANT tag):
+./build/mometal pull bartowski/Llama-3.3-70B-Instruct-GGUF:Q4_K_M
+./build/mometal ls
 ```
 
 ### 3. Run, Transcribe, Benchmark, or Serve
@@ -76,15 +77,18 @@ Add built-in native Metal STT (`~487 MiB`) or pull any HuggingFace repo directly
   --stt auto \
   --port 8089
 
-# Interactive terminal chat, one-shot prompt, transcription, or benchmark
+# One-shot prompt (positional, piped stdin, or auto-pull), interactive chat, STT, or benchmark
+./build/mometal run        qwen4 "Write a C++20 SPSC ring buffer." --temp 0.7
+echo "Summarize this" | ./build/mometal run qwen3.5-4b --no-think
 ./build/mometal chat       qwen4 --temp 0.7 --top-p 0.95
-./build/mometal run        qwen4 -p "Write a C++20 SPSC ring buffer." --temp 0.7
 ./build/mometal transcribe sample.wav --model cohere-transcribe-2-nano
 ./build/mometal bench      qwen3.8 --prompt-tokens 512 --gen-tokens 64
 
-# Diagnostics and model shape inspection
+# Local model management, diagnostics, and shape inspection
+./build/mometal ls
+./build/mometal rm         <model>
 ./build/mometal doctor
-./build/mometal triage /path/to/model_dir
+./build/mometal triage     /path/to/model_dir
 ```
 
 Note: on `mometal serve`, `--temp`, `--top-k`, `--top-p`, and `--seed` act as server fallbacks when omitted from the request JSON (`temperature: 0` resolves to pure argmax with zero default penalties), while penalties are rejected on the `serve` CLI and only apply when passed per request.
@@ -140,10 +144,9 @@ bash tools/lasta_v3/build_v3.sh
 
 | Family | Engine | Default Acceleration | KV Options |
 |---|---|---|---|
-| **Dense / MoE / Hybrid Transformers** (Llama, Mistral, Mixtral, Qwen2/2.5/3/3.5/3.8 dense & MoE, Gemma 2/3, LFM3) | Universal `BlockGraphModel` | 20 native quants (GGUF for standard transformers; safetensors for all incl. hybrids) + Universal ANE-Split v2 (`--ane-split auto`, FWHT-W8A8 across SwiGLU, GeGLU, 2-half `SANDWICH_NORM`, and MoE shared experts) + DFlash 2 + M=8 Adaptive BTV Tree + `FastLmHead` + Quest | 16-bit / 8-bit / 4-bit Radix KV |
-| **Qwen4-35B-A3B** (`qwen4`) | Specialized `Qwen4Model` | 3-slot CoreML ANE (`w8a8`/`f16`, Q4 & Q8 spine) + DFlash 2 + `DynHorizon` + `BitScreen` + `FastLmHead` + optional `--loop` / `--edit` / `--dyn-prec` / `--qtip-moe` (incl. standalone Q8-spine + LDLQ QTIP checkpoints) | 16-bit / 8-bit / 4-bit Radix KV |
-| **Inkling 2 Mini** | `Inkling2Model` | Metal 3.0 + NVFP4 / MXFP8 + MTP-3 | 16-bit KV |
-| **Cohere Transcribe 2.0** (`cohere-transcribe-2-nano`, `cohere-transcribe-2`) | `CohereAsrV2` | Native Metal + Accelerate (`cohere_asr_m30.metallib`; MLX Q8/Q4, HF BF16/F16/F32) | Encoder-decoder ASR |
+| **Dense / MoE / Hybrid Transformers** (Llama 3/4, Mistral/Mixtral/Devstral, Qwen2/2.5/3/3.5/3.8 dense & MoE, Gemma 2/3/4, DeepSeek-V3/R1, Phi-3/4, GPT-OSS, LFM2/3) | Universal `BlockGraphModel` | 31 native quants (safetensors & GGUF incl. hybrids), Metal 3.1 `bfloat8x8` & Metal 4.0 M5+ NAX, generalized `Dh=64..512` attention + SWA, Universal ANE-Split v2 (`--ane-split auto`), DFlash 2 + M=8 BTV Tree + sampled `FastLmHead` + Quest | 16-bit / 8-bit / 4-bit Dormant Radix LRU KV |
+| **Qwen4-35B-A3B** (`qwen4`) | Specialized `Qwen4Model` | 3-slot CoreML ANE (`w8a8`/`f16`, Q4 & Q8 spine) + DFlash 2 + `DynHorizon` + `FastLmHead` + `--qtip-moe` (incl. standalone Q8-spine + LDLQ QTIP checkpoints) | 16-bit / 8-bit / 4-bit Dormant Radix LRU KV |
+| **Cohere Transcribe 2.0** (`cohere-transcribe-2-nano`, `cohere-transcribe-2`) | `CohereAsrV2` | Native Metal + Accelerate (`cohere_asr_m30.metallib`; FP16 KV + dynamic Split-KV; MLX Q8/Q4, HF BF16/F16/F32) | Encoder-decoder ASR |
 
 ---
 
@@ -152,17 +155,18 @@ bash tools/lasta_v3/build_v3.sh
 ```text
 mometal/
 ├── src/
+│   ├── engine/     # Unified pure-C++20 mi::Engine, EngineSession, OutputPipeline, TurnTemplateCodec
 │   ├── capi/       # C ABI shared library (`libmometal_c.dylib`) for in-process callers
-│   ├── cli/        # CLI entry point, HF cache/alias resolution, doctor/triage/router/eval subcommands
-│   ├── server/     # OpenAI & Anthropic HTTP server, continuous batch scheduler, SSE, prewarm
-│   ├── core/       # Metal runtime, safetensors/GGUF loaders, hf_pull, sampler, Radix KV, MICACHE3, FastLmHead, SMC, vision, cohere_asr, stt
-│   ├── blocks/     # Universal BlockGraphModel, declarative arch_specs, LinearExec, GdnExec, AttnExec, MoeExec
-│   ├── ane/        # SIP-safe CoreML ANE runtime, Universal ANE-Split v2 (FWHT-W8A8), Qwen4 linear pack builder, ane_vit
-│   ├── spec/       # BitScreen draft head (Qwen4), GPU sampled logit compaction
+│   ├── cli/        # CLI entry point, HF cache/alias resolution, ls/rm/pull/doctor/triage/eval subcommands
+│   ├── server/     # OpenAI & Anthropic HTTP server, continuous BatchScheduler, SSE streaming tools, prewarm
+│   ├── core/       # Metal runtime, safetensors/GGUF loaders, hf_pull, sampler, Dormant Radix KV, MICACHE3, FastLmHead, vision, cohere_asr, stt
+│   ├── blocks/     # Universal BlockGraphModel, open arch_specs, LinearExec, GdnExec, AttnExec, MoeExec
+│   ├── ane/        # SIP-safe CoreML ANE runtime, shared ane_mil, Universal ANE-Split v2, Qwen4 packs, ane_vit
+│   ├── spec/       # GPU sampled logit compaction
 │   ├── exec/       # StepRunner, shape-only checkpoint triage (`ShapeOnlyCheckpoint`)
 │   ├── hal/        # Checked Metal proxy layer for debug/test hazard verification
-│   ├── text/       # Pure-C++20 UTF-8 / NFC tokenizer and chat template renderers
-│   └── models/     # model_registry.mm, dflash.mm, qwen4/, inkling2/
+│   ├── text/       # Pure-C++20 BPE/SentencePiece/Unigram tokenizer, Jinja2 templates, OutputFsm, JsonGrammar
+│   └── models/     # model_registry.mm, dflash.mm, qwen4/
 ├── shaders/        # Offline-compiled Metal 3.0 / 3.1 / 4.0 shaders
 ├── tests/          # CTest pure-C++20 host suites and Metal GPU suites
 ├── scripts/        # Lint, CI GPU probe, reference parity, release packaging, golden text helpers

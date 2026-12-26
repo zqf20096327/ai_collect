@@ -1,32 +1,36 @@
 **简体中文** · [English](README.en.md)
 
-![Olo 追着萤火虫眨眼微笑。支持 iPhone、Android 和 Mac。](docs/images/olo.gif)
+![小欧亮起星星眼，害羞地眯起眼睛，接着抬头追蝴蝶。](docs/images/olo.gif)
 
 # <img src="docs/images/olo-logo.png" width="46" align="absmiddle" alt=""> Olo · 小欧
 
 **给你的 AI 一双眼睛。** 把闲置的手机横放在桌上，小欧会跟着你的脸转动眼睛，偶尔打个哈欠，或追一只萤火虫。说声「小欧小欧」就能聊天。连上 Mac，Codex 需要你回答问题时，它还会开口叫你。
 
-[Android](android/README.md) · [iPhone](ios/README.md) · [Olo Hub](mac/README.md) · [Agent 监听](mac/AGENT_MONITOR.md) · [HTTP API](mac/CONTROL.md) · [截图与素材](docs/LAUNCH.md)
+[Android](android/README.md) · [iPhone](ios/README.md) · [表情图鉴](docs/EXPRESSIONS.md) · [Olo Hub](mac/README.md) · [Agent 监听](mac/AGENT_MONITOR.md) · [HTTP API](mac/CONTROL.md) · [截图与素材](docs/LAUNCH.md)
 
-| 追萤火虫 | 下雪 | 开心 |
+| 害羞 | 爱心眼 | 发现蝴蝶 |
 | :---: | :---: | :---: |
-| ![萤火虫](docs/images/firefly.png) | ![下雪](docs/images/snow.png) | ![开心](docs/images/happy.png) |
+| ![眼睛弯成笑弧，脸颊泛红](docs/images/shy.png) | ![粉色爱心眼旁闪着小星星](docs/images/heart-eyes.png) | ![一只蝴蝶落在右眼上方](docs/images/butterfly.png) |
 
 ## 一部手机就能开始
 
 打开 Olo，长按重播开场，拖动屏幕引导视线。几秒不碰屏幕，控件就会淡出。看动画无需联网，也无需开启相机和麦克风。
 
-- **陪伴**　从 55 种待机动作、表情、天气和节日效果中随机轮换。可选本机人脸跟随，没人时降低检测频率和动画帧率。
+- **陪伴**　可预览 95 项动效，其中 70 项会在待机时随机播放。可选本机人脸跟随，没人时降低检测频率和动画帧率。
 - **对话**　在「语音对话」中配置 OpenAI 兼容模型。按住说话，或开启前台关键词唤醒。回答后可继续收音，安静一段时间再回到待唤醒状态。
 - **记忆**　手机版 Pi 助手支持人格、手动记忆、对话摘要和表情调用。模型服务需另行配置。界面支持简体中文和英文，语音识别以中文为主。
 
-### 在设置里试一场雪
+### 试试这 27 个新表情和动作
 
-点右上角齿轮，打开「互动与动效」。先在「待机」里点「萤火虫」，再切到「天气与主题」点「下雪」。左上角的眼睛会跟着光点移动，再映出雪花。正在播放的按钮会高亮，点同一项可以重播。小窗固定在菜单上方，向下滚动找其他设置时也能看到它。
+点右上角齿轮，打开「互动与动效」。在「表情与状态」里点「害羞」或「爱心眼」，再到「待机 → 日常小剧场」找「发现蝴蝶」。左上角的小窗会跟着选择播放。点小窗右下角的放大按钮可全屏重播，关闭后回到刚才浏览的位置。
 
-| iPhone 11 · 萤火虫 | Android · 下雪 |
+| iPhone 11 · 害羞 | Android · 爱心眼 |
 | :---: | :---: |
-| ![左上角小窗中的眼睛追着萤火虫，右侧动作列表保持打开](docs/images/ios-motion.png) | ![在天气与主题中点选下雪，在小窗里预览](docs/images/android-snow.png) |
+| ![iPhone 上选中害羞，小窗里的眼睛弯起并脸红](docs/images/ios-blush.png) | ![Android 上选中爱心眼，小窗里的眼睛变成两颗爱心](docs/images/android-heart.png) |
+
+回到主画面，按住屏幕向右、向左、再向右滑动，松手后小欧会回应。6 秒内再摸一次，它会撒娇。打开人脸跟随和人脸互动，离开一会儿再回来，还能看到它笑着迎接你。
+
+[查看 12 种情绪、8 种特殊眼形和 7 个日常动作，了解语音点播与情绪延续](docs/EXPRESSIONS.md)
 
 ### 调整外观、记忆和声音
 
@@ -47,21 +51,33 @@
 | 回复语音 | 手机系统或外部 TTS，外部失败时回退系统朗读 | 可再选 Mac IndexTTS 分句播放 |
 | 主动控制 | 触摸、语音和待机动画 | 加入文字、语音、动效、倒计时和任务提醒 |
 
-手机和 Mac 分别保存会话，配对时不会上传手机历史。Hub 一次连接一部手机，先后配对的手机共用这台 Mac 的 Pi 记忆。可在「设置 → Pi 人格与记忆」编辑、删除记录或开始新对话。
+[Olo Hub](mac/README.md) 一次连接一部手机。配对时，手机上的历史对话留在手机上。先后配对的手机共用这台 Mac 上的 Pi 记忆，可在「人格与记忆」里编辑或开始新对话。
 
-### 让小欧播报 Codex、Claude Code 和 Pi 的任务进展
+### 在 Mac 上选表情、设提醒
+
+按 **⌘2** 打开「主动控制」，搜索「星星眼」。不用连接手机就能预览，配对后按 **⌘ + Return** 发送。按 **⌘3** 打开「定时任务」，可以同时设置 25 分钟专注、每天伸展和工作日晨会。手机进度环显示最近一条提醒的剩余时间。
+
+| 主动控制 · 预览星星眼 | 定时任务 · 多条提醒 |
+| :---: | :---: |
+| ![主动控制中选中星星眼，准备向手机发送文字和语音](docs/images/hub-push.png) | ![25 分钟定时设置和一次、每天、工作日三条示例任务](docs/images/hub-timer.png) |
+
+「语音与 Agent」提供 Pi Agent、Magpie 和 Codex CLI。选 Pi 或 Codex 后，点「Mac 状态」「运行中的 Agent」「定时任务」可直接在本机查询。也可以输入「联网搜索」加关键词。与 Codex 共享人格、记忆和对话的开关默认关闭。
+
+### 让小欧播报 Agent 的任务进展
 
 > 老板，Codex 有个问题等你回答，请回到电脑查看。
 
 [试听提问提醒](mac/Resources/Speech/codex-question.wav) · [试听授权提醒](mac/Resources/Speech/codex-approval.wav) · [全部 5 条预置语音](mac/Resources/Speech/README.md)
 
-按 [Agent 接入说明](mac/AGENT_MONITOR.md) 安装 Hooks 和 Pi 扩展。在 Hub 里可以按来源开关监听，分别设置提问、授权、需要关注、任务完成和中断提醒。Agent 异常中断默认播报，用户取消、原因不明的中断和普通工具调用默认静音。授权仍在原工具中完成。
+按 [Agent 接入说明](mac/AGENT_MONITOR.md) 配置 Codex、Claude Code、Pi、Gemini CLI 或 OpenCode。按 **⌘5** 打开「Agent 监听」，在「运行时」检查来源，在「最近任务」查看进度与手机回执。其他本机来源按能力显示会话状态或活动迹象。
 
-开启「仅在需要我操作时提醒」后，只有明确提问和授权会推送。可选本地 Qwen 将最终回复压缩成一句口语。固定提醒和问候语可直接播放预置音频，动态回复另行合成。
+只想在需要你决定时收到提醒，可以在「通知规则」里开启「仅在需要我操作时提醒」。手机只会收到提问和授权通知，实际操作仍在原工具完成。
 
-| Agent 监听 · 演示数据 | 主动控制与倒计时 |
+| Agent 监听 · 最近任务 | 通知规则 · 完成时庆祝 |
 | :---: | :---: |
-| ![配置 Codex 提醒](docs/images/hub-monitor.png) | ![发送文字、语音和下雪动效](docs/images/hub-push.png) |
+| ![演示任务中有等待回答、请求授权、执行中和已完成等状态](docs/images/hub-monitor.png) | ![为已完成事件选择文字和播报，并附加庆祝动效](docs/images/hub-rules.png) |
+
+以上截图使用演示数据。[查看 Hub 的七个页面和快捷键](mac/README.md#窗口与快捷键) · [主动控制和定时任务](mac/CONTROL.md)
 
 ## 从源码运行
 
@@ -93,7 +109,7 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 
 首次安装和后续更新使用同一条命令。Release 版安装到 `/Applications` 并自动启动，保留偏好和 Pi 记忆。两端升级后手动配对一次。此后同一局域网内，Hub 重启或手机返回前台时会自动重连。可在「设置」中开启「登录 Mac 时启动 Olo Hub」。
 
-让手机和 Mac 加入同一可信局域网。在 Hub 点「开始配对」，手机打开「设置 → 连接 Mac」并选择电脑。输入四位码，在 Mac 确认，然后让手机回到眼睛画面并保持前台。
+让手机和 Mac 加入同一可信局域网。在 Hub 的「连接设备」点「开始配对」，手机打开「设置 → 连接 Mac」并选择电脑。输入四位码，在 Mac 确认，然后让手机回到眼睛画面并保持前台。
 
 #### 退出手机 App 后还能自动连接吗？
 

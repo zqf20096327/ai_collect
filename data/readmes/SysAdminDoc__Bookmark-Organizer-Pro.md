@@ -5,7 +5,7 @@ Bookmark Organizer Pro is a local-first desktop bookmark and research manager. I
 Executable product contract: 74 CLI subcommands, 41 MCP tools, 6 AI providers, 3 extension surfaces, 60 service modules, 53 UI modules, and 59 test files.
 
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB.svg?logo=python&logoColor=white)
-![Version](https://img.shields.io/badge/Version-v6.16.0-2dd4bf.svg)
+![Version](https://img.shields.io/badge/Version-v6.17.0-2dd4bf.svg)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20|%20macOS%20|%20Linux-green.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![MCP](https://img.shields.io/badge/MCP-server-7B68EE.svg)
@@ -1505,6 +1505,33 @@ the app folder, so they carry over.
 unpacks about 660 MB to a temp folder every time it starts, so it opens much
 more slowly.
 
+### Nuitka Build
+
+Nuitka is a second, optional way to build the app. It compiles the Python code
+to C, so it needs a C compiler (Visual Studio 2022 Build Tools on Windows) and
+takes far longer than the PyInstaller build. Run it from a Python 3.14 virtual
+environment that matches `pylock.toml`, with Nuitka at the version
+`packaging/release_manifest.json` records:
+
+```bash
+python packaging/nuitka_build.py --mode onefile
+python scripts/release_artifact_smoke.py --artifact dist/nuitka/BookmarkOrganizerPro.exe
+```
+
+The build checks the environment against the lock before compiling and embeds
+the same release metadata the PyInstaller build does, so the artifact smoke
+works on both. `--target smoke` builds a small console program,
+`BookmarkOrganizerProSmoke.exe`, that skips the desktop window but answers
+`--version` and `--release-contract` like the app. `--jobs` sets how many
+compiler processes run at once (4 by default).
+
+The first build needs a lot of memory. Nuitka reads every library in full once
+(the cloud AI provider packages alone are thousands of modules), which took
+more than 3 GB here. It caches what it learns, so later builds stay under 1 GB
+until a library changes. On a machine with little free memory, add `--jobs 1`
+and `--low-memory`. The second one also uses lighter onefile compression, so the
+exe comes out a little bigger.
+
 ### Customizing the Build
 
 Edit `packaging/bookmark_organizer.spec` to customize:
@@ -1559,8 +1586,11 @@ The desktop window is `FinalBookmarkOrganizerApp` in
 `bookmark_organizer_pro/app.py`. It's a coordinator built from 17 action mixins
 in `app_mixins/` (shell, list view, add and edit, categories, filters,
 selection, saved searches, smart collections, highlights, import and export,
-tools, themes, zoom, lifecycle, the assistant, dashboard and command palette),
-and the assistant mixin is itself four smaller ones. It owns the shared
+tools, themes, zoom, lifecycle, the assistant, dashboard and command palette).
+The assistant mixin is itself four smaller ones. The tools mixin keeps the
+Settings and Tools menus and the link check, and pulls in its data,
+maintenance and research actions from `tools_data.py`, `tools_maintenance.py`
+and `tools_research.py`. The coordinator owns the shared
 managers, the background task runner and the undo stack. The library shows in
 one list view, a tksheet table in `ui/treeview.py`.
 
@@ -1573,24 +1603,28 @@ desktop, CLI, MCP server and browser extension share live in `services/`,
 along with the REST API the extension talks to (`services/api.py`). The six
 assistant providers are defined in `ai.py`.
 
+The CLI's parser, dispatch and help live in `cli.py` on `BookmarkCLI`, along
+with the core, search and assistant commands. The rest of its handlers come
+from mixins in `cli_commands/`: `migration.py` for imports and migrations,
+`maintenance.py` for rules, link checks, cleanup, jobs and recovery bundles,
+`reader.py` for the reader, read-later and reminders, and `export.py`.
+
+The MCP server works the same way. `mcp_server.py` keeps the transports, auth
+and server setup, and the tools live in `mcp_tools/` by domain: `library.py`,
+`reader.py`, `research.py` and `maintenance.py`, each holding its handlers
+next to their schemas. `common.py` has what they share, and the server joins
+the four spec lists into `TOOLS`.
+
 The counts on the contract line at the top come from
 `packaging/product_claims.json`, and `scripts/package_contract_audit.py` checks
 them against the code.
 
-Five files are over 2,000 lines, and each has a seam it would split along:
+Two files are over 2,000 lines, and each has a seam it would split along:
 
-- `cli.py` builds the parser and holds one `_cmd_*` handler per subcommand on
-  `BookmarkCLI`. The import and migration, maintenance, and reader and export
-  handlers are the groups that would move out.
-- `mcp_server.py` holds the MCP transport next to every tool's schema and
-  handler (`TOOLS` and the `t_*` functions). The tools would move out by domain
-  and the transport would stay.
 - `managers/bookmarks.py` is the library itself: storage choice, lookup
   indexes, search, batch saves and statistics.
 - `services/reader_annotations.py` is the highlight store, with its anchoring
   selectors, migrations and import and export.
-- `app_mixins/tools.py` is the Tools menu. Its data, maintenance and research
-  actions are the natural split.
 
 | File | Description |
 |------|-------------|

@@ -44,7 +44,7 @@ For coordinated disclosure guidance, consult the [OWASP Vulnerability Disclosure
 
 ---
 # *Other project by the maintainer*
-> - **[HACK THE MIRROR](https://github.com/frangelbarrera/HACK-THE-MIRROR):** Operator-controlled defensive MCP for IT, IoT and OT/ICS security assessment with NVD, CISA KEV and FIRST EPSS. **Alpha.**
+> - **[Cyber Defense Skills](https://github.com/frangelbarrera/Cyber-Defense-Skills):** Operator-governed defensive cybersecurity assessment for authorized IT, cloud, IoT, and OT/ICS environments, combining evidence-based discovery, threat intelligence, and policy-enforced AI/MCP workflows. **Alpha.**
 ---
 
 ## Contents
@@ -356,7 +356,7 @@ Any model, dataset, or adapter entry should state its license, source, intended 
 | [SecureBERT2.0-NER](https://huggingface.co/cisco-ai/SecureBERT2.0-NER) | Cybersecurity named-entity-recognition model | Adds operational IOC and vulnerability entity extraction distinct from general cybersecurity chat models. Protect embedded IPs, domains, hashes, and personal data. Validate local precision and recall; an extracted entity is not proof of maliciousness or attribution. |
 | [SecureBERT 2.0 Base](https://huggingface.co/cisco-ai/SecureBERT2.0-base) | Specialized model | Cisco AI ModernBERT-based model for cybersecurity text and code tasks. Apache-2.0 model-card license; pin the revision, review corpus provenance, and validate locally before security decisions. |
 | [CIC-IDS2017](https://www.unb.ca/cic/datasets/ids-2017.html) | Network intrusion-detection dataset | Adds a documented baseline with PCAPs, flow features, and diverse attack scenarios. Use offline or in isolated labs. Never replay captured attacks at live systems; validate labels and preserve attribution. |
-| [TON_IoT Datasets](https://research.unsw.edu.au/projects/toniot-datasets) | IoT/IIoT cybersecurity dataset collection | Fills the heterogeneous Industry 4.0 and IoT/IIoT data gap. Keep data in isolated research environments and out of operational OT/IoT systems. Do not replay attack traffic or infer permission to test real devices. |
+| [TON_IoT Datasets](https://researchdata.edu.au/new-generations-internet-toniot-datasets/1957406) | IoT/IIoT cybersecurity dataset collection | Covers heterogeneous telemetry, operating-system logs, and network data from IoT/IIoT environments. Keep data in isolated research environments; never replay attack traffic against operational devices. |
 | [IoT-23](https://zenodo.org/records/4743746) | IoT malware and benign network-traffic dataset | Adds labeled IoT malware and benign traffic with PCAP and Zeek-flow coverage. Analyze PCAPs offline in a sandbox with no unrestricted egress. Never execute included malware on production or Internet-connected systems. |
 
 ### Phase 2 additions — Second-phase datasets
@@ -364,7 +364,7 @@ Any model, dataset, or adapter entry should state its license, source, intended 
 | Resource | Type | Why it belongs here |
 |---|---|---|
 | [CSE-CIC-IDS2018](https://www.unb.ca/cic/datasets/ids-2018.html) | Network intrusion-detection dataset | Adds a larger documented benchmark with PCAPs, system logs, and labeled flow features. Keep PCAPs, logs, and flows in an isolated research environment. Never replay attack scenarios against live systems; assess leakage, imbalance, and label quality. |
-| [UNSW-NB15](https://research.unsw.edu.au/projects/unsw-nb15-dataset) | Network intrusion-detection dataset | Adds a documented cyber-range capture with ground truth and fixed train/test partitions. Use for offline or isolated experiments only. Do not convert attack labels or PCAPs into live activity; honor academic-use and commercial-contact conditions. |
+| [UNSW-NB15](https://researchdata.edu.au/the-unsw-nb15-dataset/1957529) | Network intrusion-detection dataset | Provides a documented historical network dataset with labeled traffic and fixed train/test partitions. Use for offline or isolated experiments only; never replay captured attack traffic against live systems. |
 
 ## Benchmarks, Cyber Ranges, and Evaluation
 
@@ -458,7 +458,7 @@ These are not plug-and-play endorsements. Prefer read-only access, minimal scope
 | [MetasploitMCP](https://github.com/GH05TCREW/MetasploitMCP) | Exploitation framework | MCP access to Metasploit operations. Every module invocation is a privileged action; restrict to dedicated labs with explicit approval. |
 | [Shodan MCP](https://github.com/w0h1v/mcp-shodan) | Attack-surface search | Queries Shodan for internet-connected devices, DNS context, and CVE information. External queries only; respect provider terms and API limits. |
 | [CVE MCP Server](https://github.com/mukul975/cve-mcp-server) | Vulnerability intelligence | Aggregates CVE, EPSS (Exploit Prediction Scoring System), and related vulnerability-intelligence APIs behind one MCP interface. Review upstream API terms before use. |
-| [HACK THE MIRROR](https://github.com/frangelbarrera/HACK-THE-MIRROR) | Defensive vulnerability assessment | Operator-controlled MCP for source-cited assessment across OT/ICS, enterprise IT and IoT. Platform intelligence spans Windows, Linux, macOS, Android and iOS; live NVD lookups cover 415,000+ CVE records in NVD, enriched with CISA KEV and FIRST EPSS (Alpha). |
+| [Cyber Defense Skills](https://github.com/frangelbarrera/Cyber-Defense-Skills) | Defensive cybersecurity assessment | Operator-governed platform for authorized IT, cloud, IoT and OT/ICS environments, combining evidence-based discovery, threat intelligence and risk assessment through policy-enforced AI/MCP workflows. Alpha; no exploitation or intentional system changes. |
 | [npmscan](https://github.com/salemalem/npmscan-mcp-plugin) | Dependency supply chain | Read-only checks of npm packages for confirmed malware, OSV/GitHub/NVD advisories, maintainer changes, and install scripts before an agent installs them. Queries a hosted service with package names and manifests; no credentials and no writes. Treat results as advisory and keep a person in the loop for dependency changes. |
 | [mcp-launch-audit](https://github.com/zColdWater/mcp-launch-audit) | Pre-launch web & DNS security | Read-only MCP checks for authorized web deployments using HTTP and public DNS/registry data. The hosted endpoint receives queried domains; optional AI-visibility checks may transmit brand names. Findings are advisory, not a penetration test or certification. |
 | [ScanMalware MCP](https://github.com/scanmalware/mcp-server) | URL and phishing intelligence | Hosted keyless archive for URL/domain/IP lookups and suspicious-page analysis. Calls disclose lookup values and client metadata; submitted pages may be processed by an AI service in China and scans can be public. Avoid confidential URLs; require approval for submission and voting tools. |
@@ -527,7 +527,7 @@ The AI-security field moves faster than any curated list. These practitioner-mai
 
 | Resource | Type | Why it belongs here |
 |---|---|---|
-| [Introduction to Artificial Intelligence Security](https://www.inf.elte.hu/dstore/document/327340/Lend%C3%A1k_Imre_Kiss_P%C3%A9ter_AISecBook.pdf) | Open university-hosted textbook | Adds a current end-to-end textbook spanning AI attacks, defense, agents, incident response, forensics, and federated-learning security. Use for education and threat modeling. Keep practical testing inside owned systems, authorized assessments, or isolated labs. |
+| [Introduction to Artificial Intelligence Security](https://inf.elte.hu/karidigitaliskonyvtar) | Open university-hosted textbook | ELTE Faculty Digital Library lists the 2025, 14.32 MB edition by Imre Lendák and Péter Kiss. Use for education and threat modeling. Keep practical testing inside owned systems, authorized assessments, or isolated labs. |
 | [Stanford AI Security](https://online.stanford.edu/courses/xacs134-ai-security) | Professional course | Adds a university course focused on prompt injection, adversarial inputs, poisoning, extraction, RAG, agents, and verification. Use as structured education. Hands-on activity must remain in course environments, owned systems, or authorized scope. |
 
 ### Phase 2 additions — Additional books and courses

@@ -30,7 +30,9 @@
 
 ## 安装与试跑
 
-**本份源码为 v4.3.0。** 使用新版单品带货、提示词编译、生成追踪和实片质检，请按下方步骤从源码安装。也可以从 [Releases](https://github.com/QIUZHI27/AI-Short-Drama-Studio/releases/latest) 下载 `ai-short-drama-studio-v*.zip`，解压后把技能文件夹放进宿主的技能目录，功能以压缩包版本为准。
+**本份源码为 v4.6.0。** 可按下方步骤从源码安装，也可以从 [Releases](https://github.com/QIUZHI27/AI-Short-Drama-Studio/releases/latest) 下载 `ai-short-drama-studio-v*.zip`，解压后把技能文件夹放进宿主的技能目录。
+
+本版支持[重复登记保护、旧任务核销和定稿联合验收](references/generation-quality.md#登记与回看)。已有工程无需批量迁移。启用 `--request-id` 或 `settle` 前，请先升级共用这本账的所有客户端，旧版会忽略请求号或漏计核销费用。
 
 用 Python 3.12 在源码目录试跑。示例随源码提供，以下检查和提示词预览无需模型或 API 密钥，不向生成平台提交任务。
 
@@ -41,7 +43,7 @@ python scripts/studio.py status examples/demo-v3
 python scripts/studio.py check examples/demo-v3
 ```
 
-`status` 显示进度和下一步。`check` 核对分镜、素材引用和剧本，示例应显示 **全部通过（3 项）**。
+`status` 显示进度和下一步。`check` 核对分镜、素材引用和剧本，示例应有 **3 项通过**。提醒会保留，方便回看。
 
 在 PowerShell 或 Bash 中执行以下命令，将技能装到当前用户的 Agents 目录。第一行预览差异，第二行执行安装。更新已有技能时会先备份，默认保留目标独有文件。
 
@@ -49,6 +51,29 @@ python scripts/studio.py check examples/demo-v3
 python scripts/sync_entity.py "$HOME/.agents/skills/ai-short-drama-studio" --dry-run
 python scripts/sync_entity.py "$HOME/.agents/skills/ai-short-drama-studio"
 ```
+
+## 接着做已有作品
+
+在对话中给出作品目录，可以直接说“第 2 集做到哪了”“哪些任务还没回执”或“还有哪些镜头没审”。这些查询只读取现有记录，不发起生成。
+
+以下命令从 v4.5.0 起可用。在技能根目录运行，把 `作品目录` 替换为实际路径。
+
+| 现在想做什么 | 可直接试的命令 | 会看到什么 |
+|---|---|---|
+| 只看下一步 | `python scripts/studio.py status "作品目录" --brief` | 推荐动作、原因、文件位置与下一条命令 |
+| 专心修第 2 集 | `python scripts/studio.py check "作品目录" --episode 2 --brief` | 本集稿件和清单的失败位置，也会检查共用素材、连续性和任务回执 |
+| 把进度交给同事 | `python scripts/studio.py board "作品目录" --check` | 打开 `.studio/board.html`，按制作状态筛选。即使检查失败也会生成看板 |
+| 定稿前核对 | `python scripts/studio.py board "作品目录" --require-review` | 全项目检查加逐镜验收记录。仅生成本地快照，不会对外发布 |
+
+看板是离线快照，作品有改动时请重新生成。短剧、短片按产物显示十段进度。复刻请用 `board "作品目录"` 查看七步记录，`--require-review` 不适用。切片确认、整片与逐片审核仍由用户在外部技能中完成。详见[接续与检查](references/studio-workflow.md#二十段与产物)。
+
+## 打开本地审片页
+
+1. **从看板定位问题。** 点“查看修复建议”，再点集号回到分集表。修好后选中并复制命令框中的复查命令，替换作品目录再运行。看板本身不执行命令。
+2. **核对整片和片段。** 短剧用 `python scripts/dual_review.py "作品目录/07_分镜" --all`，打开 `07_分镜/审核/双轨审核总入口.html`。普通短视频用 `python scripts/dual_review.py "作品目录/04_分镜"`，打开 `04_分镜/审核/双轨审核.html`。先看接缝，再按段号或文件名找片。每个文件都有临时清单，刷新即清空。[双轨审核说明](references/segment-review.md#五双轨审核重要)列出了各轨检查项。
+3. **定位细节。** [实片复核](references/media-qc.md#本地回看与复核)按时间点回看，可切换观察框。[双片盲评](references/evaluation-workflow.md#双片盲评)支持同步拖动和单侧听音。[带货审片](references/commerce-media.md#环境和复核)可筛出含报价或主张的镜头，点时间段对照原件与证据。
+
+用支持对应视频编码的浏览器打开页面即可。审片页使用本机媒体，请保留页面与素材的相对位置。页面上的勾选、播放和偏好选择都不会写入正式审片记录。
 
 ## 做一条能核对商品证据的带货短片
 
@@ -81,6 +106,8 @@ python scripts/prompt_compiler.py compile examples/prompt-compiler --intent inte
 | 改了一场戏，需要重查哪些镜头？ | 用 [`studio.py check 作品 --incremental`](references/evaluation-workflow.md#增量检查) 复查改动，[连续性台账](references/continuity-log.md)按镜追踪人物、道具和状态变化。 |
 | 改词解决了什么问题？ | 用 [20 组原稿与改稿](references/generation-quality.md#离线评测)核对文字规则。手指松开后碗还粘在手上，可查 F19 的[改词示例](references/evaluation-workflow.md#改词示例)。 |
 | 为什么同一镜这次变了？ | 通过[生成记录](references/generation-quality.md#定位变化)比对实际输入、参考图内容和顺序，定位单镜改词或成片替换。 |
+| 登记超时，会不会记两次钱？ | 先用 `task_ledger.py recover 作品 --json` 对账。已用请求号的登记可[按原号重试](references/generation-quality.md#登记与回看)，被替换的旧任务单独核销。 |
+| 定稿时，怎么确认通过的是最新一版？ | 实际看过并[逐镜登记](references/generation-quality.md#审片与复评)后，运行 `studio.py check 作品 --require-review --json`。未审、改判、回执或原片不符都会阻止通过。 |
 | 哪几秒值得回看？ | [实片质检](references/media-qc.md)标出疑似黑帧、冻结、闪变、静音和音画时长偏差。加 `--save` 生成回看页，可选本地 CLIP 对照文字、参考图和采样帧。 |
 | 哪版更值得保留？ | 对有回执的同镜两版做[匿名双片盲评](references/evaluation-workflow.md#双片盲评)，再按[改词策略](references/evaluation-workflow.md#改词策略复核)复核偏好、首轮可用率和每可用秒积分。 |
 

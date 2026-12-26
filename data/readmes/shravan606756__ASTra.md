@@ -1,12 +1,11 @@
 <p align="center">
-  <img src="jcode-intelligence/assets/logo.png" alt="ASTra Logo" width="180">
+  <img src="astra/assets/logo.png" alt="ASTra Logo" width="180">
 </p>
 
 <h1 align="center">ASTra</h1>
 
 <p align="center">
-  <strong>Stop reading code like text. Query it like a compiler.</strong><br>
-  AST-Level Semantic Intelligence & Surgical Retrieval for Java Codebases
+  <strong>Memory-bounded AST indexing and hybrid graph retrieval for large, multi-module Java repositories.</strong>
 </p>
 
 <p align="center">
@@ -17,18 +16,15 @@
   <a href="https://github.com/shravan606756/ASTra/issues"><img src="https://img.shields.io/github/issues/shravan606756/ASTra" alt="Open Issues"></a>
 </p>
 
-<p align="center">
-  <strong>Zero guesswork. Zero blind token splits. Complete architectural dominion.</strong>
-</p>
+**Massive codebases. Limited memory. No compromise on intelligence.**
 
-Standard AI code search is fundamentally broken. Blindly slicing source files into arbitrary token chunks butchers method boundaries, severs inheritance chains, and feeds LLMs hallucinated noise.
+Conventional code search loses structural context through flat chunking, while memory-intensive AST and graph indexers struggle to scale beyond JVM heap limits.
 
-**ASTra doesn't guess. It dissects.**
+**ASTra takes a different approach.** A scale-adaptive, memory-bounded ingestion pipeline combines AST-aware chunking, heap-pressure backpressure, and independent graph construction with hybrid vector, BM25, and graph-based retrieval  automatically adapting to repository scale.
 
-By compiling the Abstract Syntax Tree of every compilation unit, ASTra maps your entire Java repository into an interconnected, type-aware semantic graph. Ask anything in plain English—trace end-to-end execution flows, uncover hidden cross-package dependencies, or isolate exact implementations across hundreds of thousands of lines of code.
+Validated end-to-end on **[NSA's Ghidra](https://github.com/NationalSecurityAgency/ghidra)** - `1,180+ packages`, `21K+ Java types`, `160K+ methods`, `306K+ graph nodes`, and `~1.5M edges`. Over **1.5×** the Java codebase size of **[`spring-projects/spring-framework`](https://github.com/spring-projects/spring-framework)**.
 
-No hallucinations. No superficial keyword matching. Just surgical, line-accurate truth in milliseconds.
-
+**All on a single laptop. No distributed infrastructure required.**
 ---
 
 ### Quick Indexing Examples
@@ -59,10 +55,10 @@ curl -X POST http://localhost:8080/api/v1/index \
 - **Groq API Key** (or OpenAI key for LLM chat completion)
 
 ### 1. Start the Database
-From the `jcode-intelligence` directory, start PostgreSQL with `pgvector`:
+From the `astra` directory, start PostgreSQL with `pgvector`:
 
 ```bash
-cd jcode-intelligence
+cd astra
 docker compose -f docker-compose.yaml up -d
 ```
 *Maps to port `5432` and configures database `jcode_db` with default credentials.*
@@ -75,14 +71,14 @@ ollama pull nomic-embed-text
 ```
 
 ### 3. Configure API Keys
-Copy `jcode-intelligence/src/main/resources/application-example.properties` to `jcode-intelligence/src/main/resources/application.properties` and set your LLM API key (or export `SPRING_AI_OPENAI_API_KEY` as an environment variable):
+Copy `astra/src/main/resources/application-example.properties` to `astra/src/main/resources/application.properties` and set your LLM API key (or export `SPRING_AI_OPENAI_API_KEY` as an environment variable):
 
 ```properties
 spring.ai.openai.api-key=your_groq_api_key_here
 ```
 
 ### 4. Build and Run
-From the `jcode-intelligence` directory, build the project and start the backend server:
+From the `astra` directory, build the project and start the backend server:
 
 **Linux:**
 ```bash
@@ -99,30 +95,30 @@ From the `jcode-intelligence` directory, build the project and start the backend
 ### 5. Launch or Install the CLI Companion
 In a new terminal window, start the ASTra interactive shell directly:
 
-**Linux** (from the repository root or `jcode-intelligence/`):
+**Linux** (from the repository root or `astra/`):
 ```bash
 ./astra.sh
 ```
 
-**Windows** (from the repository root or `jcode-intelligence/`):
+**Windows** (from the repository root or `astra/`):
 ```cmd
 .\astra.bat
 ```
 
 #### Optional: Install Global `astra` Command
-To run `astra` from any directory, run the platform installer inside `jcode-intelligence/`:
+To run `astra` from any directory, run the platform installer inside `astra/`:
 
 **Linux:**
 ```bash
-cd jcode-intelligence
+cd astra
 ./install.sh
 ```
 *Symlinks `astra.sh` to `/usr/local/bin/astra` (or falls back to `~/.local/bin/astra`). Run `./uninstall.sh` to remove it.*
 
 **Windows:**
 ```cmd
-cd jcode-intelligence
+cd astra
 install.bat
 ```
-*Adds `jcode-intelligence` to your User `PATH` (restart your terminal afterward). Run `uninstall.bat` to remove it.*
+*Adds `astra` to your User `PATH` (restart your terminal afterward). Run `uninstall.bat` to remove it.*
 

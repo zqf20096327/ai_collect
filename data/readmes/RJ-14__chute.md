@@ -17,7 +17,7 @@
 
 > [!WARNING]
 > **Highly Experimental Software — Use at Your Own Risk.**
-> Chute is an early-stage, experimental open-source project (`v0.6.x-alpha`). When switched from `DRY-RUN` to `LIVE` mode, AI models can directly control your mouse, keyboard, active windows, and browser. Always supervise live sessions, keep Safety Guardrails enabled, and press **`Esc`** (or **`Ctrl/Cmd+Shift+Esc`**) at any time to immediately halt all actions. The authors assume no liability for unintended actions or data loss.
+> Chute is an early-stage, experimental open-source project (`v0.7.x-alpha`). When switched from `DRY-RUN` to `LIVE` mode, AI models can directly control your mouse, keyboard, active windows, and browser. Always supervise live sessions, keep Safety Guardrails enabled, and press **`Esc`** (or **`Ctrl/Cmd+Shift+Esc`**) at any time to immediately halt all actions. The authors assume no liability for unintended actions or data loss.
 
 ---
 
@@ -49,7 +49,7 @@ Inspired by real-time multimodal desktop agents like OpenAI's Skydive, **Chute**
 ## 🚀 Features
 
 ### ⚡ 3-Way Speed-of-Thought Mode Selector
-Switch execution methods instantaneously under **Behaviour** or with **`Ctrl/Cmd+Shift+M`**:
+Switch execution methods instantaneously in the sentence “It looks at …” (menu button) or with **`Ctrl/Cmd+Shift+M`**:
 | Mode | How It Works | Best For |
 |---|---|---|
 | **Hybrid Turbo** *(Default)* | Speculatively inspects the OS Accessibility Tree while streaming adaptive screen frames when visual context is needed. | Fastest accuracy across browsers, IDEs, and desktop apps. |
@@ -90,12 +90,27 @@ Switch execution methods instantaneously under **Behaviour** or with **`Ctrl/Cmd
 - **Read Screen & Save to Document**: Ask Chute to visit a site, summarize what's visible, and write clean `.md`, `.txt`, or `.json` files straight to `~/Documents/Chute/` (`save_document` + `clipboard_write`).
 - **Persistent Memory**: SQLite-backed memory (`preference`, `fact`, `app-note`, `workflow`) editable in **Knowledge → Memory** and automatically injected into every session.
 
+### ⏰ Later, Again, or When Something Happens
+- **Plain sentences**: "remind me to call Tom in an hour", "ask me how I feel every day at 20:00", "shut down my computer when nothing has happened for 30 minutes", "when a file arrives in Downloads, rename it". Timers and reminders start at once and need no model.
+- **You see it first**: anything that clicks, types, opens or switches off is shown as a sentence you can change, and starts after one yes. Paying and deleting for good are asked every time.
+- **Out of your way**: automations wait until you have not touched the computer for 20 seconds, and never interrupt a task of yours. Type or say something else while one is working and it stops for you. Shutdown counts down for a minute and any key or movement stops it.
+- Chute has to be running for this. New email cannot start an automation yet.
+
+### 🔐 Accounts (Preview)
+
+- **A vault for your logins, codes and notes**: type `passwords` in the bar. One master password, a recovery code for on paper, AES-256-GCM on your own computer. No model sees any of it, and nothing is sent to us.
+- **Bring your logins in, or take them along**: Chrome, Edge, Brave, Firefox, Apple Passwords, 1Password, Bitwarden, LastPass, Dashlane, Proton Pass, KeePass (XML) and the FIDO exchange format. Chute shows what is new or different before anything changes.
+- **Looks after them**: strong new passwords, one-time codes, old passwords kept, weak and reused ones listed, and a leak check that sends five characters of a fingerprint and only when you ask.
+- **Signs in for you**: on websites in Chrome, Edge, Firefox, Brave, Opera and Vivaldi, and in signed apps. It asks the first time; choose *Always here* to skip that. The model can only say "sign in here", never which password or where.
+- Chute never fills in a password on a page that is not secure or belongs to another site. Robot checks, passkeys and administrator prompts stay with you. On Linux it needs X11. It has not been tried on a Mac yet.
+- The vault has not been checked by an outside expert, so keep your logins in another place too.
+
 ### 💬 Stylish Live Captions, Realistic TTS, Verbosity & Full History
 - Direct textual answers (e.g., analytics visits, dashboard summaries, saved file paths) appear in a frosted-glass **Live Captions** pill at the bottom of your screen.
 - Configurable natural conversation voice pipeline with **10 TTS engines** (Edge Neural v2, Groq Orpheus, Gemini TTS, ElevenLabs Flash v2.5, Cartesia Sonic 2, Deepgram Aura 2, OpenAI `gpt-4o-mini-tts`, local Kokoro-82M, local ultra-light Piper, and OS System Voices), **sentence-chunked streaming**, **live mic VAD barge-in**, **hands-free conversation mode**, and **Whisper STT** (Web Speech / Groq / OpenAI / Local).
 - **Ultrawide & HiDPI Precision Browsing**: Deep Windows browser UIA indexing, active URL extraction, automatic `image`/`norm1000` coordinate scaling, A11y label snapping, stuck-loop detection, and a built-in Universal Web & Dashboard Navigator skill.
 - **MCP Server & Client**: Control Chute remotely over MCP or connect external MCP servers directly inside Settings.
-- **One bar, one orb**: a single bar at the bottom of the screen that rolls up into an animated orb (eight styles) and unrolls again when you click it or when Chute has a question.
+- **One bar, one orb**: a single bar at the top of the screen, or wherever you drag it, that rolls up into an animated orb (eight styles) and unrolls again when you click it or when Chute has a question.
 - **Acts while the model answers**: the first click happens as soon as the model has written it, not when the whole answer is in.
 - **Asks first**: sending, publishing, paying and deleting need your approval, and you can edit the text before it goes out.
 - **Undo and shortcuts**: undo the last run where possible, or save it under a name and run it again by saying that name.
@@ -199,7 +214,7 @@ Generated installers are written to the `release/` directory.
 | `pnpm test` | Run all unit, functional, parity, security and UI tests |
 | `pnpm test:functional` | Run only the functional suite (six tiers of increasing difficulty) |
 | `CHUTE_LIVE=1 pnpm test:live` | Operate a real window, then the packaged app, on this computer (takes over mouse and keyboard; run `pnpm package:dir` first) |
-| `pnpm release:mac v0.6.0` | On a Mac, after GitHub made the draft release: test, build and add the Mac app, then make the release public |
+| `pnpm release:mac v0.7.0` | On a Mac, after GitHub made the draft release: test, build and add the Mac app, then make the release public |
 | `pnpm build:website` | Write the website from `website/src/` into `website/public/` |
 | `pnpm build` | Compile production main + renderer bundles |
 | `pnpm package:win` / `mac` / `linux` | Build native platform installers via `electron-builder` |

@@ -96,7 +96,7 @@ cd hyprwhspr
 
 </details>
 
-#### Nix and NixOS (beta)
+#### Nix and NixOS
 
 Use the [Nix flake and NixOS module](docs/integrations/NIX.md) for x86_64 Linux with Cohere Transcribe 2.0 Nano on CPU.
 
@@ -121,9 +121,9 @@ hyprwhspr setup auto
 
 > See [Cohere Transcribe](docs/backends/COHERE_TRANSCRIBE.md) for model and memory details.
 
-Nix starts new configurations with Nano on CPU.  
+Nix starts new configurations with Nano on CPU; NVIDIA GPU support is optional.  
 
-> See [Nix setup](docs/integrations/NIX.md#first-run) for migration and the explicit full 2.0 CPU option.
+> See [Nix models](docs/integrations/NIX.md#models) for migration and the full 2.0 CPU option.
 
 ### First use
 

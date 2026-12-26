@@ -7,20 +7,19 @@
 <p align="center">
   <strong>Maximize intelligence per token</strong>
   <br/>
-  <em>Not by minimizing tokens, but by delivering the right context at the right time</em>
+  <em>Measured ways to cut Claude Code token use: small standard-library tools, fake demo data you can run in a minute, and case studies labeled by evidence strength, including the ones that failed.</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/zwolf25/tokenminning/stargazers"><img src="https://img.shields.io/github/stars/zwolf25/tokenminning?style=flat-square&color=111111&label=stars" alt="GitHub Stars"></a>
-  <a href="https://github.com/zwolf25/tokenminning/commits/main"><img src="https://img.shields.io/github/commit-activity/m/zwolf25/tokenminning?style=flat-square&color=111111&label=commits%2Fmo" alt="Monthly Commits"></a>
-  <a href="https://github.com/zwolf25/tokenminning/commits/main"><img src="https://img.shields.io/github/last-commit/zwolf25/tokenminning?style=flat-square&color=111111&label=last%20commit" alt="Last Commit"></a>
+  <a href="https://github.com/zwolf25/tokenminning/actions/workflows/lint.yml"><img src="https://img.shields.io/github/actions/workflow/status/zwolf25/tokenminning/lint.yml?branch=main&style=flat-square&label=CI" alt="CI status"></a>
+  <a href="https://github.com/zwolf25/tokenminning/releases/latest"><img src="https://img.shields.io/github/v/release/zwolf25/tokenminning?style=flat-square&color=111111&label=release" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square&color=111111" alt="License"></a>
-  <a href="https://github.com/zwolf25/tokenminning/pulls"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square&color=111111" alt="PRs Welcome"></a>
-  <a href="https://medium.com/@zwolf25"><img src="https://img.shields.io/badge/medium-%40zwolf25-000000?style=flat-square&logo=medium&color=111111" alt="Medium"></a>
 </p>
 
 <p align="center">
+  <a href="#quick-start">Quick Start</a> •
   <a href="#case-studies">Case Studies</a> •
+  <a href="examples/counterexamples.md">Counterexamples</a> •
   <a href="#principles">Principles</a> •
   <a href="#techniques">Techniques</a> •
   <a href="#real-world-results">Results</a> •
@@ -28,7 +27,7 @@
   <a href="https://medium.com/@zwolf25">Articles</a>
 </p>
 
-> 🆕 **What's New:** [v0.12.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.12.0) — a case study on counting what a harness loads instead of what is installed: an inventory that read 343 skills and 92.8K description characters found 290 and 65.0K once only enabled plugins were counted, and three recommendations were retracted. Previously: [v0.11.0](https://github.com/zwolf25/tokenminning/releases/tag/v0.11.0); [full changelog](CHANGELOG.md).
+> 🆕 **What's New:** [v0.12.2](https://github.com/zwolf25/tokenminning/releases/tag/v0.12.2) — a README reorganized around what you can run: a plain-language summary, the before/after and quick start first, three badges instead of six, and one case-study table instead of two. Previously: [v0.12.1](https://github.com/zwolf25/tokenminning/releases/tag/v0.12.1); [full changelog](CHANGELOG.md).
 
 ---
 
@@ -51,6 +50,35 @@ Same instructions, fewer tokens, nothing useful removed. That is the point: [bet
 
 ---
 
+## Quick Start
+
+Try it in under a minute, no API key and none of your own data needed. The demo files in `fixtures/` are fake.
+
+```bash
+git clone https://github.com/zwolf25/tokenminning && cd tokenminning
+
+# Audit a demo CLAUDE.md stack (stdlib Python, read-only, never writes)
+python3 tools/lint/claude-md-lint.py fixtures/claude-md/CLAUDE.md fixtures/claude-md/style.md
+
+# Where does cost per turn jump as context grows?
+python3 tools/context-threshold/context-threshold.py --dir fixtures/transcripts
+
+# Which task ate the spend?
+python3 tools/cost-by-task/cost-by-task.py --dir fixtures/transcripts --ccusage fixtures/ccusage.json --tool-prefix mcp__tasks__
+
+# Which installed skills never get called?
+python3 tools/skill-usage/skill-usage.py --log fixtures/skill-usage.jsonl --skills-dir fixtures/skills
+
+# Did you ever have to say "it's in the wiki"? (36500 = look back far enough for the fixed demo dates)
+CLAUDE_PROJECTS_DIR=fixtures/retrieval python3 tools/retrieval-gaps/retrieval-gaps.py 36500
+```
+
+On your own setup, run `python3 tools/lint/claude-md-lint.py` with no arguments, apply one trim (delete a duplicate or an `@import` you never use), and run it again.
+
+**Then:** read the [Principles](#principles), pick a [Case Study](#case-studies), and apply one technique.
+
+---
+
 ## Why Tokenminning?
 
 | Tokenmaxxing | Tokenminning |
@@ -67,29 +95,6 @@ Same instructions, fewer tokens, nothing useful removed. That is the point: [bet
 > **Tokenminning is:** improving information density, eliminating context debt, and designing systems where the right context arrives at the right time.
 
 ![Tokenmaxxing versus Tokenminning: five paired shifts from more context to better context](resources/TokenmaxxingVsTokenminning.svg)
-
----
-
-## Quick Start
-
-Try it in under a minute, no API key and none of your own data needed. The demo files in `fixtures/` are fake.
-
-```bash
-git clone https://github.com/zwolf25/tokenminning && cd tokenminning
-
-# Audit a demo CLAUDE.md stack (stdlib Python, read-only, never writes)
-python3 tools/lint/claude-md-lint.py fixtures/claude-md/CLAUDE.md fixtures/claude-md/style.md
-
-# Where does cost per turn jump as context grows?
-python3 tools/context-threshold/context-threshold.py --dir fixtures/transcripts
-
-# Which task ate the spend?
-python3 tools/cost-by-task/cost-by-task.py --dir fixtures/transcripts --ccusage fixtures/ccusage.json --tool-prefix mcp__tasks__
-```
-
-On your own setup, run `python3 tools/lint/claude-md-lint.py` with no arguments, apply one trim (delete a duplicate or an `@import` you never use), and run it again.
-
-**Then:** read the [Principles](#principles), pick a [Case Study](#case-studies), and apply one technique.
 
 ---
 
@@ -166,23 +171,6 @@ Evidence column: **measured** = counted from real data; **estimated** = derived 
 
 ---
 
-## Tooling Measured Results
-
-*Production skill stack figures (from Case Studies 6–8). These are illustrative: back-of-envelope sizes, not counted on real files (see each case study's Method / Reproduce box).*
-
-| Workflow | Before (Prompt-Based) | After (Skill System) | Improvement | Evidence |
-|:---|:---:|:---:|:---:|:---:|
-| **50-page PDF → Wiki** | ~80K tokens, manual | ~500 tokens, automated | **99.4% ↓** | illustrative |
-| **2-hr VTT → Decisions** | ~45K tokens, error-prone | ~300 tokens, schema-enforced | **99.3% ↓** | illustrative |
-| **Competitor research (10 sites)** | ~500K tokens, ad-hoc | ~5K tokens, ladder + cache | **99% ↓** | illustrative |
-| **Research report** | $50+, 11 agents, manual | $15-25, 2-3 agents, pipeline | **~70% cost ↓** | single run |
-| **Context debt (stale clones)** | 66% of files | 0% (fingerprint dedup) | **Eliminated** | measured |
-| **Prompt drift / repeated instructions** | Re-prompt every task | Contract loaded once | **Observed, not measured** | qualitative |
-| **Tool usage consistency** | Varies by person | Set by the skill contract | **Observed, not measured** | qualitative |
-| **New capability onboarding** | Hours (re-teach via prompt) | Minutes (install → auto-routes) | **Observed, not timed** | qualitative |
-
----
-
 ## Case Studies
 
 One row each; the full problem, fix, result and caveats live in the linked file.
@@ -208,28 +196,24 @@ One row each; the full problem, fix, result and caveats live in the linked file.
 | 17 | **Stalled Unattended Runs** | 33 scheduled sessions ended on a rejected prompt (~2.6M relative units); no saving claimed | [Read](examples/stalled-unattended-runs.md) |
 | 18 | **Scheduled Script Pull over Live MCP Reads** | Live reads have a ~3x heavier tail; a change gate or digest queue cuts reads ~4-8x; one of four groups showed no gap | [Read](examples/scheduled-pull-over-mcp.md) · [Try it](tools/scheduled-pull) |
 | 19 | **Count What Loads, Not What Is Installed** | An inventory that counted installed copies read 343 skills and 92.8K description chars; counting only what loads gave 290 and 65.0K; 3 recommendations retracted | [Read](examples/count-what-loads.md) |
+| 20 | **Counterexamples: Where It Did Not Work** | Zero-saving results, a -89% vs +9% counting trap, and claims we corrected; no new figures | [Read](examples/counterexamples.md) |
 
 ---
 
 ## Technique Guides
 
-Practical applications of tokenminning to specific systems:
+Practical applications of tokenminning to specific systems. Guides that are also measured case studies (context-length threshold, cost attribution, document pipeline, web scraping ladder, skill system) are in the table above.
 
 | Guide | Focus |
 |-------|-------|
 | [Claude Code & `CLAUDE.md`](examples/claude-code.md) | Keep config focused; retrieve on demand |
-| [Context-Length Threshold](examples/context-length-threshold.md) · [Try it](tools/context-threshold) | Measure cost per turn vs context size; compact at the knee (~250k here) |
 | [Skill Usage](examples/skill-tooling-pattern.md#measuring-skill-usage) · [Try it](tools/skill-usage) | Log skill calls; find installed skills that load every session but are never used |
 | [Evaluate Before Adopting](examples/evaluate-before-adopting.md) · [Try it](tools/retrieval-gaps) | Count real retrieval misses in your transcripts before installing a search tool; ours was 0 in 3,306 messages; also why a saving can read -89% or +9% by where you stop counting |
-| [Cost Attribution to Tasks](examples/cost-attribution-to-tasks.md) · [Try it](tools/cost-by-task) | Join transcript cost to task ids; 44% of spend was untracked |
 | [Task Store for Claude](tools/aiwork) · [Try it](tools/aiwork) | Park unfinished work in a local task list over MCP; resume with only the context that matters |
 | [Context Debt](examples/context-debt.md) | Stale, duplicated, or always-loaded context that costs tokens without paying back |
 | [MCP / Tool Scoping](examples/mcp.md) | Load capabilities only when workflow needs them |
 | [Memory Systems](examples/memory.md) · [Try it](tools/memory-template) | Preserve decisions/constraints, not transcripts |
 | [RAG Pipelines](examples/rag.md) | Rank → filter → focus; quality over quantity |
-| [Local Document Pipeline](examples/document-processing.md) | Zero-token binary→markdown→structured extraction |
-| [Web Scraping Escalation](examples/web-scraping-escalation.md) | 7-level ladder: credits → cache → free local → browser |
-| [Skill System as DSNP](examples/skill-tooling-pattern.md) | Versioned contracts, thin router, composable |
 | [All Examples Index](examples/index.md) | Quick reference for all patterns |
 
 > These are *technique guides* — not measured case studies. Case studies in `examples/` (`second-brain-system.md`, etc.) show before/after metrics.
@@ -296,6 +280,15 @@ flowchart LR
 | **[base (basemode)](https://github.com/ChristopherKahler/base)** | Rust CLI — tree-sitter code graph + Claude Code hooks injecting context at session-start/prompt/tool-use | Different mechanism — graph-derived injection via hooks instead of stub pointers; no published token deltas, unverified against tokenminning's own measured-savings bar |
 
 ---
+
+## Privacy
+
+The tools run on your machine and send nothing to a model. Two things to know before pointing them at your data:
+
+- `context-threshold`, `cost-by-task` and `skill-usage` read your transcripts or logs and print aggregates (sizes, costs, counts). `retrieval-gaps` prints the first 200 characters of each matching message of yours, so do not paste its output somewhere public without reading it.
+- `scheduled-pull` fetches the URLs you give it; `anydoc_to_md.py` runs through `uv`, which downloads its package; everything else makes no network calls (checked by searching the tool sources for network libraries, 2026-12-25). `aiwork` stores tasks, notes and links in a local SQLite file you choose with `AIWORK_DB`.
+
+The fixtures in [`fixtures/`](fixtures) are fake. Nothing in this repo comes from a real transcript.
 
 ## Contributing
 

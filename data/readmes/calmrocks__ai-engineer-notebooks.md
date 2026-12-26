@@ -1,54 +1,133 @@
 # AI Engineer Notebooks
 
+**English** | [简体中文](README.zh-CN.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb)
-[![GitHub stars](https://img.shields.io/github/stars/calmrocks/ai-engineer-notebooks?style=social)](https://github.com/calmrocks/ai-engineer-notebooks/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/calmrocks/ai-engineer-notebooks?style=social)](https://github.com/calmrocks/ai-engineer-notebooks)
 
-**Learn the applied-LLM stack the way you'll actually be interviewed on it:
-framework-free, on a free API, from prompting all the way to serving, fine-tuning,
-and a red-team benchmark.**
+**A free, hands-on AI Engineering course in Python notebooks. Build RAG, AI agents,
+and evals from scratch with raw LLM APIs, without LangChain or any agent framework.**
 
-Runnable Colab notebooks for the **AI Engineer / Forward Deployed Engineer (FDE)**
-skill set. You build working systems on top of foundation models (model APIs, RAG,
-evals, agents, adaptation, serving) using raw APIs, not frameworks.
+Every notebook opens in Google Colab, and the core course runs on a free API key with
+no credit card. You write the retrieval, the agent loop, and the evals yourself, so you
+know what a framework does before you decide to use one.
 
-### What makes this different
+**Start now:** [run the setup notebook](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb)
+· [quick start](#quick-start) · [pick a path by goal](#pick-a-path) · [see the roadmap](#roadmap)
 
-- **Framework-free, on purpose.** You write the agent loop, RAG, and evals from
-  raw API calls first, so you understand what LangChain/LlamaIndex actually do
-  before you reach for them (and can judge when *not* to). Patterns are durable;
-  wrappers churn.
-- **Evals are the spine.** "Measure before you tune" is installed early and
-  returns in every section. It's the habit that separates an engineer who shipped
-  a system from one who built a demo.
-- **Free to run, end to end.** Everything runs on the **free
-  [Groq](https://console.groq.com/) API** (no credit card). The two topics Groq
-  can't host, LoRA fine-tuning (06) and self-hosted serving (09), are
-  concept-first with optional, fenced Colab-GPU appendices that were **verified on
-  a real Colab T4**.
-- **Real case studies, not toy demos.** Five end-to-end
-  [case studies](12-case-studies-and-capstone/) show the skills combined under
-  real constraints: a support assistant *debugged in production*, a
-  pipeline-vs-agent cost showdown, a red-team robustness benchmark, a
-  deepfake-compliance test system comparing a detector, a VLM, and a hybrid, and
-  a returns agent that issues refunds under a policy, with human approval.
-- **OpenAI-compatible throughout**, so every pattern transfers directly to OpenAI
-  and (with small changes) Anthropic. Swap the base URL and the skills carry over.
+**Featured in** KDnuggets, [5 Free Courses to Learn AI Engineering](https://www.kdnuggets.com/5-free-courses-to-learn-ai-engineering),
+and [AlphaSignal](https://alphasignal.ai/news/free-open-source-curriculum-teaches-engineers-to-ship-real-ai-agent-systems).
 
-Built as the hands-on companion to
-[Plan: Transitioning to Forward Deployed Engineer / AI Engineer](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer/).
-The plan explains what to learn and why; these notebooks are where you run it.
+## What you'll build
+
+- **RAG from scratch:** embeddings and vector search in NumPy, BM25 hybrid search,
+  reranking, chunking, and a way to diagnose wrong answers.
+- **AI agents from scratch:** the tool-calling loop, tool design, budgets, human
+  approval, and an agent that issues refunds under a policy.
+- **Evals you can trust:** golden sets, an LLM judge checked against human labels, and
+  regression tests that block a bad change.
+- **The production side:** prompt-injection defenses, tracing, retries and fallbacks,
+  and the arithmetic for serving a model on GPUs.
+- **Five [case studies](12-case-studies-and-capstone/)** that combine these, then a
+  [capstone](12-case-studies-and-capstone/CAPSTONE.md) you build and deploy yourself.
 
 ## Who this is for
 
-Backend or full-stack engineers moving into AI Engineer, FDE, Applied AI,
-or Solutions Engineer (AI) roles. Different titles, largely the same job.
-You can ship production code; you want the applied-model layer on top.
+- **Software and backend engineers** moving into AI engineering.
+- **Developers who want to understand RAG and agents** without depending on a framework.
+- **Anyone preparing for interviews** for AI Engineer, Forward Deployed Engineer (FDE),
+  Applied AI, or Solutions Engineer roles.
+
+**Prerequisites:** you can read and write Python, and you've called a web API before.
+You don't need a machine learning background or a GPU.
+
+## Why it's different
+
+- **No frameworks in the way.** You learn the pattern first, from raw API calls.
+  [A few notebooks do use libraries](#where-libraries-do-appear), and they say so.
+- **Evals run through the whole course.** You learn to measure in section 02, before
+  there is anything to tune, and you keep measuring after that.
+- **The API format transfers.** The notebooks use [Groq](https://console.groq.com/)
+  through an OpenAI-compatible API, so the same patterns work with OpenAI and, with
+  small changes, Anthropic.
+
+These notebooks are the hands-on companion to
+[Plan: Transitioning to Forward Deployed Engineer / AI Engineer](https://www.calm.rocks/resources/career-development/transition-fde-ai-engineer/),
+which explains what to learn and why.
+
+## Quick start
+
+**In Google Colab** (nothing to install):
+
+1. Get a free API key at [console.groq.com](https://console.groq.com/).
+2. Open the [setup notebook](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/00-setup/00-environment.ipynb).
+   Click the key icon in the left sidebar, add a secret named `GROQ_API_KEY`, and turn on
+   notebook access.
+3. Run the cells from top to bottom. Colab keeps the secret, but asks you to allow access
+   in each new notebook.
+
+**On your own machine:**
+
+```bash
+git clone https://github.com/calmrocks/ai-engineer-notebooks.git
+cd ai-engineer-notebooks
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && pip install -e .
+export GROQ_API_KEY=your-key
+jupyter notebook
+```
+
+The second `pip install` adds `aien`, the small helper in this repo that loads your key.
+Keep the key in a Colab secret or an environment variable, never in a notebook cell.
+
+### API key and cost
+
+| | |
+|---|---|
+| **Cost** | $0 on Groq's free plan, with no credit card |
+| **Free limits** | 10 requests a minute and 100 a day for each model, plus 8,000 tokens a minute and 200,000 a day. Checked December 2026; see [Groq's current limits](https://console.groq.com/docs/rate-limits) |
+| **If you get a `429`** | Wait, or switch model with `setup(model="openai/gpt-oss-20b")`. Each model has its own limits |
+| **Heaviest notebook** | [Case study B](12-case-studies-and-capstone/02-contract-extraction-pipeline-vs-agent.ipynb) makes at least 180 requests by default. Set `REPEATS = 1` on the free plan |
+| **No API key needed** | [Can you trust the number?](04-evals/04-can-you-trust-the-number.ipynb), the [debug lab](05-agents/07-debug-lab/), [MLflow](08-operations/03-experiment-tracking-and-registry.ipynb), and sections 09 and 10 |
+| **GPU** | Only for optional parts: the appendices in sections 06 and 09, and one evaluation in case study D. They were built for a free Colab T4 |
+
+## Roadmap
+
+| Section | What you'll learn |
+|---|---|
+| [00 Setup](#00--setup) | API keys, spend limits, choosing a model |
+| [01 Model APIs](#01--model-apis) | Prompting, structured output, tool calling, streaming, caching |
+| [02 Evals I](#02--evals-i-measuring-outputs) | Measuring output before you tune anything |
+| [03 RAG](#03--rag) | Embeddings, hybrid search, reranking, chunking, failure diagnosis |
+| [04 Evals II](#04--evals-ii-the-differentiator) | Golden sets, LLM as judge, regression evals, statistics |
+| [05 Agents](#05--agents) | The agent loop, tool design, guardrails, MCP, skills, harness engineering |
+| [06 Adapting the model](#06--adapting-the-model) | Prompting, RAG, or fine-tuning, and what LoRA does |
+| [07 Security](#07--security) | Prompt injection and the trust boundary |
+| [08 Operations](#08--operations) | Observability, reliability, experiment tracking |
+| [09 Serving](#09--serving--inference-performance) | vLLM, batching, KV cache, GPU sizing, monitoring |
+| [10 System design](#10--ml-system-design--performance) | Two design interviews, worked end to end |
+| [11 Customer craft](#11--customer-craft-the-fde-differentiator) | Scoping vague requests, customer role-plays |
+| [12 Case studies & capstone](#12--case-studies--capstone) | Five worked projects, then your own |
+
+## Pick a path
+
+Short on time? Start from your goal. New to LLM APIs? Take the full
+[learning order](#learning-order) instead. Do the [quick start](#quick-start) first:
+most notebooks need the free API key.
+
+| Your goal | Path |
+|---|---|
+| **Understand agents** | [Tool calling](01-model-apis/02-tool-calling.ipynb) → [Agent loop from scratch](05-agents/01-agent-loop-from-scratch.ipynb) → [Tool design](05-agents/02-tool-design.ipynb) → [Guardrails & budgets](05-agents/03-guardrails-and-budgets.ipynb) → [Case study E: returns agent](12-case-studies-and-capstone/05-returns-agent.ipynb) |
+| **Build RAG that works** | [What is RAG?](03-rag/00-what-is-rag.ipynb) → [Embeddings & retrieval](03-rag/01-embeddings-retrieval.ipynb) → [Hybrid & reranking](03-rag/02-hybrid-and-reranking.ipynb) → [Chunking](03-rag/03-chunking.ipynb) → [Why RAG fails](03-rag/04-why-rag-fails.ipynb) → [Golden sets](04-evals/01-golden-sets.ipynb) |
+| **Learn evals** | [Measuring outputs](02-evals-basics/01-measuring-outputs.ipynb) → [Golden sets](04-evals/01-golden-sets.ipynb) → [LLM as judge](04-evals/02-llm-as-judge.ipynb) → [Regression evals](04-evals/03-regression-evals.ipynb) → [Can you trust the number?](04-evals/04-can-you-trust-the-number.ipynb) |
+| **Prepare for interviews** | [Debug lab](05-agents/07-debug-lab/) → [Designing an agent for a business](10-ml-system-design/02-designing-an-agent.ipynb) → [Designing an inference service](10-ml-system-design/01-designing-an-inference-service.ipynb) → [Scoping & discovery](11-customer-craft/01-scoping-and-discovery.ipynb) → [Customer role-plays & stories](11-customer-craft/02-role-plays-and-stories.ipynb) |
+| **Serve models on GPUs** | [Serving frameworks](09-serving-inference/01-serving-frameworks.ipynb) → [Inference performance](09-serving-inference/02-inference-performance.ipynb) → [GPU capacity math](09-serving-inference/03-gpu-capacity-math.ipynb) → [Monitoring inference](09-serving-inference/04-monitoring-inference.ipynb) |
 
 ## Learning order
 
-Work top to bottom. Each notebook is self-contained (installs its own
-dependencies, reads API keys from Colab secrets) and ends with exercises.
+For the full track, work top to bottom. Each notebook lists what you'll learn and what you
+need, installs its own dependencies, and ends with exercises and a link to the next one.
 
 ### 00 — Setup
 
@@ -62,7 +141,7 @@ dependencies, reads API keys from Colab secrets) and ends with exercises.
 |---|---|
 | [Prompting fundamentals](01-model-apis/00-prompting-basics.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/00-prompting-basics.ipynb) | Clear instructions, few-shot, output-format specs, step-by-step reasoning: the cheapest lever, each shown moving a number |
 | [Structured output](01-model-apis/01-structured-output.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/01-structured-output.ipynb) | Getting reliable JSON out of a model, and where it breaks |
-| [Tool calling](01-model-apis/02-tool-calling.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/02-tool-calling.ipynb) | Function/tool calling end to end, error paths included |
+| [Tool calling](01-model-apis/02-tool-calling.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/02-tool-calling.ipynb) | Tool calling, also known as function calling, end to end, error paths included |
 | [Streaming](01-model-apis/03-streaming.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/03-streaming.ipynb) | Streaming responses and what UIs need from them |
 | [Context & caching](01-model-apis/04-context-and-caching.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/01-model-apis/04-context-and-caching.ipynb) | Context-window budgeting, prompt caching, batch vs real-time pricing |
 
@@ -74,6 +153,8 @@ dependencies, reads API keys from Colab secrets) and ends with exercises.
 
 ### 03 — RAG
 
+Section overview: [RAG from scratch in Python](03-rag/README.md).
+
 | Notebook | What you'll learn |
 |---|---|
 | [What is RAG?](03-rag/00-what-is-rag.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/03-rag/00-what-is-rag.ipynb) | The retrieve → augment → generate loop, why RAG beats a plain LLM, and why RAG isn't the same as embeddings, with a 15-line working demo |
@@ -84,6 +165,8 @@ dependencies, reads API keys from Colab secrets) and ends with exercises.
 
 ### 04 — Evals II: the differentiator
 
+Section overview: [LLM evaluation from scratch in Python](04-evals/README.md).
+
 | Notebook | What you'll learn |
 |---|---|
 | [Golden sets](04-evals/01-golden-sets.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/01-golden-sets.ipynb) | Building a golden set for the RAG system from section 03 |
@@ -92,6 +175,8 @@ dependencies, reads API keys from Colab secrets) and ends with exercises.
 | [Can you trust the number?](04-evals/04-can-you-trust-the-number.ipynb)<br>[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/calmrocks/ai-engineer-notebooks/blob/main/04-evals/04-can-you-trust-the-number.ipynb) | How much an eval score can tell you: ranges for small sets, comparing two versions by their flips, checking whether "confidence: 0.9" means anything, and spotting a stale test set. No API key needed |
 
 ### 05 — Agents
+
+Section overview: [AI agents from scratch in Python](05-agents/README.md).
 
 | Notebook | What you'll learn |
 |---|---|
@@ -170,27 +255,23 @@ eval report. Case studies are for learning; the capstone is for hiring.
 
 ## Conventions
 
-- **Raw model APIs, no frameworks.** Patterns are durable; wrappers churn.
-- **One shared corpus** (`data/`) across RAG and eval sections, so evals
-  measure the retrieval you actually built.
-- **Self-contained notebooks.** First cell installs, second cell calls
-  `from aien import setup; client, MODEL = setup()` to load your key from
-  Colab secrets (or a local env var). No hidden state between notebooks.
-  `aien` is the tiny shared-setup package in this repo (one place to change
-  credential loading), installed automatically by the first cell.
-- **Every notebook ends with exercises.** Do them before moving on.
+- **One shared corpus** (ten IETF RFCs, downloaded to `data/`) across the RAG and evals
+  sections, so the evals measure the retrieval you built.
+- **Self-contained notebooks.** Where a notebook calls a model, the first code cell
+  installs what it needs and the second runs
+  `from aien import setup; client, MODEL = setup()`. Nothing carries over between notebooks.
+- **Exercises at the end.** Do them before moving on.
 
-## Setup
+### Where libraries do appear
 
-1. Get a free API key at [console.groq.com](https://console.groq.com/), no
-   credit card required.
-2. In Colab: the key icon in the left sidebar → add `GROQ_API_KEY` as a secret,
-   and toggle notebook access on.
-3. Open any notebook via its badge and run top to bottom.
+No notebook imports LangChain, LlamaIndex, or an agent framework. Some use a library where
+the library is the subject, or where writing it yourself would teach something else:
 
-Running locally instead: `pip install -r requirements.txt && pip install -e .`
-(the second installs the `aien` setup helper), `export GROQ_API_KEY=...`,
-open with Jupyter.
+- `sentence-transformers` for the embedding model (03, 04, case study A), and `rank-bm25`
+  for keyword search (03)
+- MLflow for [experiment tracking](08-operations/03-experiment-tracking-and-registry.ipynb) (08)
+- `transformers`, PEFT, and vLLM in the optional GPU appendices (06, 09)
+- Pretrained image detectors in [case study D](12-case-studies-and-capstone/04-deepfake-detection/)
 
 ## Related reading
 
@@ -198,3 +279,15 @@ open with Jupyter.
 - [Guide: Building a Real LLM Project for Your Resume](https://www.calm.rocks/resources/career-development/real-llm-project/) sets the capstone's requirements bar
 - [Walkthrough: Designing a RAG System](https://www.calm.rocks/resources/prepare-interview/system-design/rag-system-walkthrough/) covers the systems view of section 03
 - [Walkthrough: Designing an AI Agent Orchestration System](https://www.calm.rocks/resources/prepare-interview/system-design/agent-orchestration-walkthrough/) covers the systems view of section 05
+- [Best practices and anti-patterns](docs/best-practices-and-anti-patterns.md) is a review sheet for the whole course
+
+## Contributing
+
+Did a notebook break, or run cleanly? Both are useful to know, because models and
+libraries change often. Open an [issue](https://github.com/calmrocks/ai-engineer-notebooks/issues)
+or a [discussion](https://github.com/calmrocks/ai-engineer-notebooks/discussions), and read
+[CONTRIBUTING.md](CONTRIBUTING.md) before sending a pull request.
+
+## License
+
+[MIT](LICENSE). The case study D datasets have [their own licenses](12-case-studies-and-capstone/04-deepfake-detection/README.md#data-and-licenses).

@@ -338,6 +338,10 @@ use an exact Origin allowlist; add trusted origins with repeatable
 origins are not accepted. Model and workspace paths are canonicalized and must
 remain inside their configured roots.
 
+The key above is the admin key. Give people and apps their own keys on the
+**API Keys** page, with optional limits. See
+[Named API Keys and Usage](DEVELOPER_GUIDE.md#named-api-keys-and-usage).
+
 ### Endpoints Overview
 
 #### Health & Status
@@ -358,6 +362,42 @@ remain inside their configured roots.
 | POST | `/api/v1/models/unload` | Unload a model |
 | DELETE | `/api/v1/models/{id}` | Delete a model |
 | POST | `/api/v1/models/scan` | Scan folder for models |
+
+#### Routes
+
+A route is a name such as `fast` that apps can use in place of a model. If its first
+model is not loaded or fails, the next one answers. A route can also share chats
+between several servers. Set them up on the **Routes** page;
+see [Model Routes](DEVELOPER_GUIDE.md#model-routes).
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET, POST | `/api/v1/routes` | List routes, or create or change one |
+| DELETE | `/api/v1/routes/{name}` | Delete a route |
+
+#### Other Servers
+
+Connect vLLM, SGLang, Ollama or another SnapLLM on the **Servers** page. Their models
+can be used in chats and routes as `server/model`, with the same API keys, limits and
+usage counts; see [Other Servers](DEVELOPER_GUIDE.md#other-servers).
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET, POST | `/api/v1/servers` | List servers, or connect or change one |
+| POST | `/api/v1/servers/{name}/check` | Ask a server for its models now |
+| DELETE | `/api/v1/servers/{name}` | Delete a server |
+
+Paid models of OpenAI, OpenRouter, Mistral, Groq and others can be used the same way, with
+prices and monthly budgets. They are off by default, and each API key needs permission; see
+[Cloud Providers](DEVELOPER_GUIDE.md#cloud-providers).
+
+#### API Keys & Usage
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET, POST | `/api/v1/keys` | List or create named API keys |
+| POST, DELETE | `/api/v1/keys/{id}` | Change or delete a named API key |
+| GET | `/api/v1/usage` | Requests and tokens per day, key and model (JSON or CSV) |
 
 #### Text Generation
 
@@ -437,8 +477,8 @@ Request:
 }
 ```
 
-Chat completions stream by default. Set `"stream": false` when a buffered
-JSON response is required.
+Set `"stream": true` to get the reply while it is written. For tools, see
+[Tool Calling with the OpenAI API](DEVELOPER_GUIDE.md#tool-calling-with-the-openai-api).
 
 Response:
 ```json
@@ -837,12 +877,12 @@ Options:
 | `SNAPLLM_CONFIG_PATH` | Server config file path | Platform default |
 | `SNAPLLM_API_KEY` | Runtime-only API key (required off loopback) | Unset |
 | `SNAPLLM_CORS_ORIGINS` | Comma-separated exact browser origins | Unset |
-| `SNAPLLM_MAX_ACTIVE_INFERENCES` | Optional concurrent inference slots; bounded by HTTP workers and defaults to 1 for GPU safety | `1` |
+| `SNAPLLM_MAX_ACTIVE_INFERENCES` | Optional concurrent inference slots for images, contexts and different models; bounded by HTTP workers and defaults to 1 for GPU safety. Chats with one model share a slot | `1` |
 
 ### Changing Settings from the UI
 
 Server Settings saves to the config file. These take effect immediately: the
-models path, cache precision, chat context, inference slots, and the API key. Host, port,
+models path, cache precision, chat context, chats at the same time, inference slots, and the API key. Host, port,
 workspace root, timeout, CORS, and HTTP workers need **Restart Server**, which
 releases loaded models and ingested contexts.
 

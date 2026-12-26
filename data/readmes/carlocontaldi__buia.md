@@ -64,6 +64,7 @@ Two PCs, always with thinking mode on:
 | Video, from the chat | every installed engine | Wan 2.2 only |
 | Video dashboard | every installed engine | Wan 2.1 and Wan 2.2; CogVideoX fails (see below) |
 | Image dashboard | works | works |
+| Pictures and videos as input | work (Bonsai-27B reads them) | not tested |
 
 CogVideoX gave the better videos on Windows. On the Ubuntu PC its jobs end with "killed: probably out of memory" (exit
 code -9, the process was killed), in the dashboard and in the chat, and Wan 2.1 worked from the dashboard only, not from
@@ -296,7 +297,8 @@ a while.
      with the reason as a tooltip in the check box. Streamed sd presets use the resident compute-buffer estimate (or
      `--max-vram` when set), not the file size; CogVideoX uses the transformer + VAE size; a single-file checkpoint adds
      its exact weights, counted from the safetensors header. The compute-buffer part is an estimate per family, not
-     derived from the header. Unknown sizes show no badge. Measured so far: Wan 2.1 at 512x512 with 33 frames on 8 GB;
+     derived from the header. Unknown sizes show no badge. Here and for chat models, the RAM a loaded chat model holds
+     counts as free, because that model is unloaded first. Measured so far: Wan 2.1 at 512x512 with 33 frames on 8 GB;
      CogVideoX 2B for speed only (below), its peak VRAM not yet recorded; not yet Wan 2.2 TI2V 5B, FLUX.1 schnell, SDXL
      and SD 1.x.
    - **Custom models.** Check any Hugging Face repo of a supported family and add a file: Z-Image Turbo, Wan 2.1 T2V
@@ -397,11 +399,13 @@ too. In **Settings** download *CogVideoX 5B I2V* (about 21.6 GB from `zai-org/Co
 - Same format as the 2B: 720x480, 49 frames at 8 fps, English prompts of at most 226 tokens; the picture is scaled to fill
   720x480 and the overflow is cut off.
 - The 11.3 GB transformer (bf16) is bigger than an 8 GB GPU, so it is moved to the GPU layer by layer
-  (`enable_sequential_cpu_offload`). That runs on any GPU but is slow, and it needs roughly 14 GB of free RAM (an estimate).
-  The fit check in Settings shows it as running with offload.
-- **Not tested on a real GPU.** What was checked: the job, the form and the chat tool with fakes, and the pipeline call of
-  Diffusers 0.43 with a tiny random model on the CPU. Speed, peak VRAM and RAM, and the quality of continued videos are not
-  measured. The same out-of-memory risk as for the 2B on the Ubuntu PC applies, more so.
+  (`enable_sequential_cpu_offload`). That runs on any GPU but is slow. The fit check in Settings shows it as running
+  with offload.
+- **Measured on the 8 GB laptop** (Windows, 11.6 GiB of RAM for Docker): a video at 10 steps took 22 to 25 min, one
+  that continued it and was joined to it 23 min; GPU memory in use peaked at 7.5 GB. Each step took about 2 min, so at
+  the default of 50 steps expect about 1 h 45 min (an estimate; the timeout for this model is 3 hours), and the chat
+  waits that long. Peak RAM and the quality of continued videos are not measured. The same out-of-memory risk as for
+  the 2B on the Ubuntu PC applies, more so.
 
 ## Pictures and videos as input
 
@@ -435,9 +439,8 @@ which is told what the file is and may open files only.
   like this one" work from the chat too.
 
 Not done: video as a model's own input kind (a video is always frames, which works with every vision model), video to video
-(restyling a clip) and mask editing. None of this has run on real hardware yet: the tests use stand-ins for llama-server and
-stable-diffusion.cpp, and what the pinned llama-server reports about a model's vision, and which projector it loads, are
-taken from its documentation.
+(restyling a clip) and mask editing. Tested on the Windows PC only (see [What was tested](#what-was-tested)); with
+Bonsai-27B, llama-server loaded the Q8_0 projector.
 
 ## Security
 
@@ -536,7 +539,10 @@ where each thread was. `--lines
 A-B` and `--limit N` narrow the run. `--covered mutation-cov.json` skips lines no test executes (`pip install coverage`,
 then, from the repository root, `coverage run --source=core -m unittest discover -s core/tests` and
 `coverage json -o mutation-cov.json`). `--only mutation-auth.json`
-tries the survivors of an earlier result again after you added tests. A module the size of `agent.py` takes hours on a
+tries the survivors of an earlier result again after you added tests and scores the whole earlier run; after an edit of the
+module, the mutants of the statements you changed are reported as not found (run those lines with `--lines`). A run that finds
+no free port (WinError 10048 on Windows, with many jobs) does not count as a kill: it is tried again alone. A module
+the size of `agent.py` takes hours on a
 laptop (every mutant runs the chosen tests once, `--jobs` runs that many at once; a mutant that times out while jobs run in
 parallel is tried once more alone before it counts as a timeout); `auth.py` takes a few minutes.
 `--out`, `--only` and `--covered` must name files inside the current folder, and results named `mutation-*.json` are

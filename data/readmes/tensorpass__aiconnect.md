@@ -20,7 +20,7 @@
 
 ## Add it to your site
 
-Start with the site's TensorPass site key, which [The site key](#the-site-key) covers. One command creates it, after you sign in to TensorPass in the browser it opens. The command needs [Node.js](https://nodejs.org), which brings `npx`. Without Node.js, create the same key on the page Your sites at https://plan.tensorpass.app/sites.
+Start by getting a TensorPass site key for your website (see [The site key](#the-site-key)). One command creates it, after you sign in to TensorPass in the browser it opens. The command needs [Node.js](https://nodejs.org), which brings `npx`. Without Node.js, create the same key on the page Your sites at https://plan.tensorpass.app/sites.
 
 ```bash
 npx @tensorpass/aiconnect site-key shop.example
@@ -802,4 +802,4 @@ For the transition to protocol 2 decided on 14 December 2026, the page also take
 4. delays the connection to a TensorPass app of protocol 1 on a later port by the 10 seconds the page waits for its answer;
 5. can hold the session's only socket at the TensorPass app 0.2.2, which accepts one socket per session, with a socket of protocol 1. The app 0.2.3 lets a page of protocol 2 take the session from a socket of protocol 1. A socket of protocol 2 holds the session only after the page's sealed ready frame, and the app closes a socket that stays silent for 10 seconds.
 
-The TensorPass app takes a session only once the page's sealed ready frame proves the site's origin with its binding or a landing's code, as the paragraph on Android above says, so another app that sends the TensorPass app a hand over with a site's address gets no working session. Its hello declares that it checks the proof (`originProof: 1`), and the page then always sends it. T
+The TensorPass app takes a session only once the page's sealed ready frame proves the site's origin with its binding or a landing's code, as the paragraph on Android above says, so another app that sends the TensorPass app a hand over with a site's address gets no working session. Its hello declares that it checks the proof (`originProof: 1`), and the page then always sends

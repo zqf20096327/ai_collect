@@ -39,8 +39,6 @@ https://github.com/user-attachments/assets/4cae6e12-086c-4b58-9fd9-a56ed97c3d32
 
 </br>
 
-# Introduction
-
 <img align="right" src="https://github.com/user-attachments/assets/dd0cda1e-495e-4c84-869c-bfa2a1832ad4" style="width: 50%;">
 
 <p align="justify">
@@ -53,21 +51,6 @@ https://github.com/user-attachments/assets/4cae6e12-086c-4b58-9fd9-a56ed97c3d32
 4. **Control**: Giving the trajectory as a reference to the robot's controller
 
 This repository focuses on the trajectory planning stage, assuming a set of pre-determined points in 3D space, and generating a trajectory based on different classic methods. Finally the generated trajectories are tested in a real-world setup in order to showcase the systematic difference in positional accuracy.  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 </br>
 
@@ -156,35 +139,13 @@ $$
 
 For Forward Kinematics we numerically solve the above constraint equation for $(X_P, Y_P, Z_P)$ given $\theta_i$. For Inverse Kinematics we assume a variable change of $t_i = \tan(\theta_i/2)$, which gives us $\sin(\theta_i) = \frac{2t}{t^2+1}$ and $\cos(\theta_i) = \frac{1 - t^2}{t^2+1}$. Applying this, we solve the constraint equation for $t_i$, which in turn, gives us $\theta_i$. The code is implemented based on [mzavatsky's tutorial](https://github.com/Arvin-Mohammadi/Delta-Robot-Trajectory-Planning-V3/blob/main/References/Inverse%20Kinematics%20(Delta%20Robot).pdf) and the final implementation is saved in the [```DeltaKinematics.py```](https://github.com/Arvin-Mohammadi/Delta-Robot-Trajectory-Planning-V3/blob/main/Code/DeltaKinematics.py) Python script. 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </br>
 
-# Point-to-Point Trajectory Generation Methods
+# Trajectory Generation
 
 <img align="right" src="https://github.com/user-attachments/assets/9ce531d2-bc5e-4fe1-b94d-7343e57593a2" style="width: 50%;">
+
+<img align="right" src="https://github.com/user-attachments/assets/deeacfa3-7191-4cb6-983b-3795b64b6b93" style="width: 50%;">
 
 Basically point-to-point trajectory planning is like interpolation between two values (let's call them $\theta^I$ and $\theta^F$), and to us it outputs an interpolation of these two values as a function of time; then we take that function and sample it at a constant sampling frequency, take the resulting array of values and give that array to the robot's PID controller. 
 
@@ -201,7 +162,30 @@ $$
 > [!NOTE]
 > Since the array does not include time information, the duration for the whole process is considered to be 1, hence it simplifies a lot of the calculations. We call this "normalized time". If you need the time information included you should refer to the main references. 
 
-## Parabolic Method
+
+Multi-point trajectory generation generates a trajectory between multiple target points given as a path, along with its time information. For example if the robot needs to be moved from point A, passes point B and then stop at point C (same logic with more points, basically we have a path which contains more than the starting and final points). So like the point-to-point methods the **inputs** are the path points which want to hit, and then the **output** is the array of values (sampled from the position as a function of time) that we'll give to the PID Controller as a reference. 
+
+How can we use a point-to-point method for multiple points? It’s straightforward. Let's revisit the previous example, where we want to create a trajectory for the values [0, 0.2, 1]. First, we can generate a trajectory between [0, 0.2], and then create another trajectory between [0.2, 1]. This approach works for any number of points and can be applied using any of the six point-to-point methods mentioned. The following images are an example of where this method might be applied. In this application of petri-dish sampling in microorganism culturing (which my team implemented), the robot is required to stop at each path point because a liquid drop needs to be placed at each location. **However, this method might not be suitable for certain tasks.** For instance, in applications where smooth, continuous motion is required, we may not want to stop at each path point. In such cases, using these point-to-point methods may not be the best idea. 
+
+</br>
+<div align="center">
+ 	<img src="https://github.com/user-attachments/assets/f5f2bcad-499a-468b-bd7f-7d2ccbf54216" style="width: 48%;">
+ 	<img src="https://github.com/user-attachments/assets/02cdf85e-d61f-4f3b-afe9-3974e3a63551" style="width: 48%;">
+</div>
+</br>
+
+The overall idea is to interpolate between each two points in the path, with a point-to-point method. This next one is called Pattern Generation and is a bit tough to explain so bear with me for a second. When you have a certain pattern the previous trajectory planning methods won't work. Why is that? Because in the previous methods we were given a few number of points and we wanted to generate a trajectory in-between those points, but with a 'pattern' we already have the trajectory that the robot needs to go. So in this instance what we should do is to sample that pattern which results in an array of values much like before, which we will give to the PID controller of the robot as a reference to follow. How do we sample the pattern? well what I do is this: I first sample at a constant rate (based on distance) then I'll repeat the values which correspond to the sharp edges of the pattern. This way I can emphasis on the sharp ends for the PID controller so it comes out sharper (because the PID controller will have more time to reach it's destination with more precision). That's it. 
+
+</br>
+<div align="center">
+ 	<img src="https://github.com/user-attachments/assets/c2f24cb7-989e-4e96-93c5-830c49983ee4" style="width: 48%;">
+ 	<img src="https://github.com/user-attachments/assets/90ff5ac1-673d-43e5-9707-50e9d943aa78" style="width: 48%;">
+ 	<img src="https://github.com/user-attachments/assets/d7c98be2-73a0-4f76-99cd-777819996db8" style="width: 48%;">
+ 	<img src="https://github.com/user-attachments/assets/c3d8a05a-b94f-4369-851f-f6120818a5c8" style="width: 48%;">
+</div>
+</br>
+
+# Parabolic Function 
 
 We need to define the main phases of movement at the start of each method, so for this the important time instances are:
 
@@ -268,7 +252,6 @@ $$
 \end{aligned}
 $$
 
-
 Solving the system of linear equations we get:
 
 $$
@@ -285,8 +268,21 @@ $$
 $$
 
 </br>
+<table>
+<tbody>
+<tr>
+<td align="center"><img src="https://github.com/user-attachments/assets/e3d2bb5a-3c3e-4f1a-b4cd-2a5ebadfcd7d" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/137ab35f-2ea1-4918-b6b8-3b3a9fb56e39" style="width: 85%;"></td>
+</tr>
+<tr>
+<td align="center">Point-to-Point Parabolic Method</td>
+<td align="center">Multi-Point Parabolic Method</td>
+</tr>
+</tbody>
+</table>
+</br>
 
-## Trapezoidal Method
+# Trapezoidal
 
 As explained, the goal here is to basically use a trapezoidal diagram as a way to interpolate between two given motor rotations. The trapezoidal diagram is defined as the following:
 
@@ -346,8 +342,21 @@ where
 - $a = 3 v_{\text{max}}$
 
 </br>
+<table>
+<tbody>
+<tr>
+<td align="center"><img src="https://github.com/user-attachments/assets/580f77ad-6dfa-4b17-b2b8-07fa0739bb91" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/1efdd144-be52-4558-b8a7-aa63724a99bf" style="width: 85%;"></td>
+</tr>
+<tr>
+<td align="center">Point-to-Point Trapezoidal Method</td>
+<td align="center">Multi-Point Trapezoidal Method</td>
+</tr>
+</tbody>
+</table>
+</br>
 
-## S-curve Method
+# S-curve
 
 The S-curve method is somewhat similar to the trapezoidal method with the difference that it is smoother. So in mathematical terms that would be: 
 
@@ -429,8 +438,21 @@ Where:
 - $j_{\text{max}} = \frac{a_{\text{max}}}{T}$
 
 </br>
+<table>
+<tbody>
+<tr>
+<td align="center"><img src="https://github.com/user-attachments/assets/84d06621-bce1-4361-840f-71a673953985" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/0d4f480d-b3c2-4870-a477-c1bda64c38a9" style="width: 85%;"></td>
+</tr>
+<tr>
+<td align="center">Point-to-Point S-Curve Method</td>
+<td align="center">Multi-Point S-Curve Method</td>
+</tr>
+</tbody>
+</table>
+</br>
 
-## Interpolating Polynomials
+# Interpolating Polynomials
 
 When interpolating between $\theta^I$ and $\theta^F$ we can use a polynomial such as $s(t)$ where $0 \leq t \leq 1$ since the time is normalized in this context and also $0 \leq s \leq 1$. And then you relate $s(t)$ with $\theta(t)$ as written below:
 
@@ -545,85 +567,34 @@ $$
 $$
 
 </br>
-
-<p align="right">
-	<i>Point-to-Point Trajectory Planning Methods</i>
-</p>
-
-|         <img src="https://github.com/user-attachments/assets/e3d2bb5a-3c3e-4f1a-b4cd-2a5ebadfcd7d" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/580f77ad-6dfa-4b17-b2b8-07fa0739bb91" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/84d06621-bce1-4361-840f-71a673953985" style="width: 85%;">         |
-|:--------------------:|:--------------------:|:--------------------:|
-|   Parabolic Method |   Trapezoidal Method  |    S-Curve Method    |
-|         <img src="https://github.com/user-attachments/assets/34f6998f-b737-44d6-90f1-c018b7d0799b" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/b79e04c0-35db-4c2c-8780-44855ce16d02" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/b86a731d-fb5a-453a-b687-7651932c5570" style="width: 85%;">         |
-| 5th-order polynomial | 7th-order polynomial | 9th-order polynomial |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<table>
+<tbody>
+<tr>
+<td align="center"><img src="https://github.com/user-attachments/assets/34f6998f-b737-44d6-90f1-c018b7d0799b" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/b79e04c0-35db-4c2c-8780-44855ce16d02" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/b86a731d-fb5a-453a-b687-7651932c5570" style="width: 85%;"></td>
+</tr>
+<tr>
+<td align="center">Point-to-Point 5th-Order Polynomial</td>
+<td align="center">Point-to-Point 7th-Order Polynomial</td>
+<td align="center">Point-to-Point 9th-Order Polynomial</td>
+</tr>
+<tr>
+<td align="center"><img src="https://github.com/user-attachments/assets/9194bb02-9a99-4314-9f1c-f3428874364b" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/3aedda25-22ec-43df-9f43-ce6109bb2838" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/0bf7c180-96a3-4058-9c9f-c3fc0fbc41a7" style="width: 85%;"></td>
+</tr>
+<tr>
+<td align="center">Multi-Point 5th-Order Polynomial</td>
+<td align="center">Multi-Point 7th-Order Polynomial</td>
+<td align="center">Multi-Point 9th-Order Polynomial</td>
+</tr>
+</tbody>
+</table>
 </br>
 
-# Multi-Point Trajectory Generation Methods
+# High-Order Polynomials
 
-<img align="right" src="https://github.com/user-attachments/assets/deeacfa3-7191-4cb6-983b-3795b64b6b93" style="width: 50%;">
-
-<p align="justify">
-Multi-point trajectory generation generates a trajectory between multiple target points given as a path, along with its time information. For example if the robot needs to be moved from point A, passes point B and then stop at point C (same logic with more points, basically we have a path which contains more than the starting and final points). So like the point-to-point methods the **inputs** are the path points which want to hit, and then the **output** is the array of values (sampled from the position as a function of time) that we'll give to the PID Controller as a reference. 
-</p>
-
-<br><br><br>
-<br><br><br>
-<br><br><br>
-<br><br><br>
-
-## Using Point-to-Point Methods to Move Via a Multi-Point Path
-
-<p align="justify">
-**How can we use a point-to-point method for multiple points?** It’s straightforward. Let's revisit the previous example, where we want to create a trajectory for the values [0, 0.2, 1]. First, we can generate a trajectory between [0, 0.2], and then create another trajectory between [0.2, 1]. This approach works for any number of points and can be applied using any of the six point-to-point methods mentioned. The following images are an example of where this method might be applied. In this application of petri-dish sampling in microorganism culturing (which my team implemented), the robot is required to stop at each path point because a liquid drop needs to be placed at each location. **However, this method might not be suitable for certain tasks.** For instance, in applications where smooth, continuous motion is required, we may not want to stop at each path point. In such cases, using these point-to-point methods may not be the best idea. 
-</p>
-
-</br>
-<div align="center">
- 	<img src="https://github.com/user-attachments/assets/f5f2bcad-499a-468b-bd7f-7d2ccbf54216" style="width: 48%;">
- 	<img src="https://github.com/user-attachments/assets/02cdf85e-d61f-4f3b-afe9-3974e3a63551" style="width: 48%;">
-</div>
-</br>
-
-The overall idea is to interpolate between each two points in the path, with a point-to-point method. If we interpolate between four values of [0, 1, -1, 0], the following diagrams are what we're getting:
-
-</br>
-
-<p align="right">
-	<i>Point-to-Point Trajectory Planning Generation Methods Used for a Multi-Point Path</i>
-</p>
-
-|         <img src="https://github.com/user-attachments/assets/137ab35f-2ea1-4918-b6b8-3b3a9fb56e39" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/1efdd144-be52-4558-b8a7-aa63724a99bf" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/0d4f480d-b3c2-4870-a477-c1bda64c38a9" style="width: 85%;">         |
-|:--------------------:|:--------------------:|:--------------------:|
-|   Parabolic Method   |  Trapezoidal Method  |    S-curve Method    |
-|         <img src="https://github.com/user-attachments/assets/9194bb02-9a99-4314-9f1c-f3428874364b" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/3aedda25-22ec-43df-9f43-ce6109bb2838" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/0bf7c180-96a3-4058-9c9f-c3fc0fbc41a7" style="width: 85%;">         |
-| 5th order polynomial | 7th order polynomial | 9th order polynomial |
-
-</br>
-
-## High-Order Polynomial Interpolation
 
 Say we are interpolating a set of values such as [0, 1, -1, 0] and we wanted to create a trajectory for these values with a single polynomial: 
 
@@ -751,18 +722,25 @@ $$
 $$
 
 </br>
-
-<p align="right">
-	<i>Higher Order Polynomial Methods for Multi-Point Interpolation</i>
-</p>
-
-|         <img src="https://github.com/user-attachments/assets/f7a3fc74-be4f-43f4-beb8-516da174b9a2" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/fb5da484-0f0b-4f6c-8ed8-561af719a61f" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/126baa6d-a905-417c-a8c0-76cacbbab709" style="width: 85%;">         |
-|:--------------------:|:--------------------:|:--------------------:|
-|   7th-order polynomial   |  9th-order polynomial  |   11th-order polynomial    |
-
+<table>
+<tbody>
+<tr>
+<td align="center"><img src="https://github.com/user-attachments/assets/f7a3fc74-be4f-43f4-beb8-516da174b9a2" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/fb5da484-0f0b-4f6c-8ed8-561af719a61f" style="width: 85%;"></td>
+<td align="center"><img src="https://github.com/user-attachments/assets/126baa6d-a905-417c-a8c0-76cacbbab709" style="width: 85%;"></td>
+</tr>
+<tr>
+<td align="center">Multi-Point 7th-Order Polynomial</td>
+<td align="center">Multi-Point 9th-Order Polynomial</td>
+<td align="center">Multi-Point 11th-Order Polynomial</td>
+</tr>
+</tbody>
+</table>
 </br>
 
-## Cubic Spline 
+# Cubic Spline 
+
+<img align="right" alt="cubic spline" src="https://github.com/user-attachments/assets/0a68a360-92fd-484d-ab30-4535dd30bc71" style="width: 50%;">
 
 This method basically uses multiple polynomials on end for generating a trajectory between multiple path points. So if we are given $n+1$ path points, we'll need $n$ polynomials to interpolate and create the trajectory. Each polynomial will have a degree of $p$ based on the desired level of trajectory smoothness. As default we'll have $p=3$ which will give us a smooth velocity profile and a continuous acceleration profile. So the input is:
 
@@ -859,42 +837,6 @@ $$
 For better understanding please refer to [3] in the reference section. 
 
 </br>
-<div align="center">
- 	<img src="https://github.com/user-attachments/assets/0a68a360-92fd-484d-ab30-4535dd30bc71" style="width: 50%;">
-	</br>
-	Cubic Spline Method
-</div>
-</br>
-
-## Pattern Generation 
-
-This one is a bit tough to explain so bear with me for a second. When you have a certain pattern the previous trajectory planning methods won't work. Why is that? Because in the previous methods we were given a few number of points and we wanted to generate a trajectory in-between those points, but with a 'pattern' we already have the trajectory that the robot needs to go. So in this instance what we should do is to sample that pattern which results in an array of values much like before, which we will give to the PID controller of the robot as a reference to follow. How do we sample the pattern? well what I do is this: I first sample at a constant rate (based on distance) then I'll repeat the values which correspond to the sharp edges of the pattern. This way I can emphasis on the sharp ends for the PID controller so it comes out sharper (because the PID controller will have more time to reach it's destination with more precision). That's it. 
-
-
-</br>
-
-|         <img src="https://github.com/user-attachments/assets/c2f24cb7-989e-4e96-93c5-830c49983ee4" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/90ff5ac1-673d-43e5-9707-50e9d943aa78" style="width: 85%;">         |
-|:--------------------:|:--------------------:|
-|         <img src="https://github.com/user-attachments/assets/d7c98be2-73a0-4f76-99cd-777819996db8" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/c3d8a05a-b94f-4369-851f-f6120818a5c8" style="width: 85%;">         |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</br>
-
 
 # Adept Cycle 
 
@@ -903,10 +845,6 @@ This one is a bit tough to explain so bear with me for a second. When you have a
  	<img src="https://github.com/user-attachments/assets/cc371e61-3bc7-47a6-aa66-2a41a22a44bf" style="width: 48%;">
  	<img src="https://github.com/user-attachments/assets/78efffa4-90ac-4bd5-b245-08d04c101c30" style="width: 48%;">
 </div>
-</br>
-
-Well what is adept cycle? it's basically just four points in 3D space that the robot must hit in order to perform a pick-and-place operation.
-
 </br>
 
 <p align="right">
@@ -920,7 +858,6 @@ Well what is adept cycle? it's basically just four points in 3D space that the r
 |         <img src="https://github.com/user-attachments/assets/24672c80-23c8-4a1d-af77-90312ebe9d69" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/11b1e5e3-e9f6-4863-b780-85656e194de5" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/25943fbc-2001-4661-b880-6cd26aa03f81" style="width: 85%;">         |
 |         <img src="https://github.com/user-attachments/assets/2873a59f-6da1-40fc-961e-96e26ccc5093" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/4eb0e72c-b692-41ad-af27-2af2a222822c" style="width: 85%;">         |         <img src="https://github.com/user-attachments/assets/c9beca08-c555-4e90-87dd-b4adae3a9632" style="width: 85%;">         |
 |   Point-to-Point 5th-Order Polynomial   |  Point-to-Point 7th-Order Polynomial  |   Point-to-Point 9th-Order Polynomial   |
-
 
 </br>
 
@@ -944,23 +881,7 @@ Well what is adept cycle? it's basically just four points in 3D space that the r
 |         <img src="https://github.com/user-attachments/assets/94fe0eef-fbe3-4690-bac8-78288c151bb7" style="width: 50%;">         |
 |   Adept Cycle Via Cubic Spline   |
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </br>
-
 
 # Code Review
 
@@ -1141,17 +1062,10 @@ path_planner.plot3d(results[1], 'point to point S-curve')
 </br>
 
 
-
-
-
-
-
-
-
 # References
 
-1. [Kinematic Analysis of Delta Parallel Robot: Simulation Study by A. Eltayeb](https://www.researchgate.net/publication/352787189_Kinematic_Analysis_of_Delta_Parallel_Robot_Simulation_Study) 
-2. [Delta Robot Kinematics by Mzavatsky](https://github.com/Arvin-Mohammadi/Delta-Robot-Trajectory-Planning-V3/blob/main/References/Inverse%20Kinematics%20(Delta%20Robot).pdf)
-3. [Trajectory Planning for Automatic Machines and Robots by Luigi Biagiotti](https://link.springer.com/book/10.1007/978-3-540-85629-0)
-4. [Fundamentals of Robotic Mechanical Systems: Theory, Methods, and Algorithms by Jorge Angeles](https://link.springer.com/book/10.1007/978-3-319-01851-5)
+- [Kinematic Analysis of Delta Parallel Robot: Simulation Study by A. Eltayeb](https://www.researchgate.net/publication/352787189_Kinematic_Analysis_of_Delta_Parallel_Robot_Simulation_Study)
+- [Delta Robot Kinematics by Mzavatsky](https://github.com/Arvin-Mohammadi/Delta-Robot-Trajectory-Planning-V3/blob/main/References/Inverse%20Kinematics%20(Delta%20Robot).pdf)
+- [Trajectory Planning for Automatic Machines and Robots by Luigi Biagiotti](https://link.springer.com/book/10.1007/978-3-540-85629-0)
+- [Fundamentals of Robotic Mechanical Systems: Theory, Methods, and Algorithms by Jorge Angeles](https://link.springer.com/book/10.1007/978-3-319-01851-5)
 

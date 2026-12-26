@@ -33,6 +33,9 @@ in your life, and check whether your days move toward it. A single task needs no
 - **See which goals need you now.** Goals and the Secretary home show up to three goals that
   stopped, passed a date or miss something, each with the reason and one next step. Fixed rules
   find them without AI. [How it works](docs/goals.md#see-what-needs-you-now).
+- **🧭 Take time with your goals.** Rethink the goals themselves with AI on a quiet screen. It asks
+  one question at a time and is told to start no other work.
+  [How it works](docs/goals.md#take-time-with-your-goals).
 - **See where your attention went.** Connect a goals note, such as one from the optional
   [Ebi Workspace](docs/console.md#optional-ebi-workspace), to sort conversations under your goals,
   see the 7- and 30-day shares and spot goals that got none. **Review goals with AI** proposes
@@ -44,6 +47,8 @@ in your life, and check whether your days move toward it. A single task needs no
 - **📣 Social destinations per network.** Choose one language or two in one post and add your own
   instructions for each network. [Guide](docs/guide/features.md#post-to-social-networks-from-quick-capture).
 - **ℹ️ About this Console** shows the running version, release notes, the guide and the issue form.
+  **⏱ Load times** in it shows how long opening the Console takes and which API routes are slow.
+  [Guide](docs/console.md#how-long-the-console-takes).
 
 Upgrading from 5.x? Read the [upgrade and rollback steps](docs/releases/v6.0.0.md#upgrade-from-5x).
 
@@ -120,7 +125,9 @@ question first: **"what do I do now?"**
 - **Search, share, finish in bulk** — search inside conversations, copy thread links, and complete
   several threads at once (a parent completes its children too), or go through what agents
   believe is finished [one by one](docs/console.md#confirming-completion-candidates-one-by-one),
-  full screen, with a key or a swipe.
+  full screen, with a key or a swipe. Or
+  [let the AI check](docs/console.md#letting-the-ai-check-and-complete) stopped threads and
+  candidates: it completes the ones with nothing left and says what is left in the others.
 - **[Board pages](docs/console-pages.md#board-pages-development-preview)** — turn on
   **🧪 Development preview → 🧩 Board pages** to see numbers, trees, text and links
   that agents or scripts publish as JSON via `PUT /api/pages/{slug}/board`.
@@ -129,6 +136,11 @@ question first: **"what do I do now?"**
   and finish or snooze work from its card.
 - **[Compact phone header](docs/console.md#compact-phone-header-development-preview)** — turn on
   **🧪 Development preview → 📱 Compact phone header** to give the list more of a phone screen.
+- **[Ask AI](docs/console.md#ask-ai-a-short-question-without-a-thread-development-preview)** — turn on
+  **🧪 Development preview → Ask AI**, then press **Alt+Q** to ask a short question without starting a
+  thread.
+- **[draw.io diagrams](docs/drawio.md)** — connect a draw.io editor you host to edit `.drawio` files in
+  the Console and ask the thread's AI for changes (development preview).
 
 <img src="docs/images/readme/console-mobile.png" alt="The console on a phone" width="260" align="right">
 

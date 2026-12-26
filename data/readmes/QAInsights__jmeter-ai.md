@@ -85,8 +85,9 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 | 🎯 **Extract this** | Highlight a value in a View Results Tree response, right-click and pick **Extract this (Feather Wand)**. Feather Wand builds JSON, CSS selector, regex and boundary extractors, runs each one through JMeter's own extractor code against the real response, and offers only the ones that return exactly that value. Pick one, name the variable and it lands under the sampler that produced the response, optionally replacing later hard-coded copies with `${var}`. Works without an API key. |
 | 📋 **Parameterize this** | Turn hard-coded values in a selected sampler, controller or Thread Group into CSV variables. Preview candidates, edit variable names and apply locally with no API key. |
 | 🧹 **Smart Refactoring** | Right-click in the [JSR223 editor](./images/Feather-Wand-JSR223-Menu.png) to refactor, format, or inject functions with AI. |
-| 🔍 **Context-Aware Commands** | `@this`, `@testplan`, `@optimize`, `@lint`, `@wrap`, `@load`, `@fix`, `@code`, `@usage`, each tailored to your test plan. |
+| 🔍 **Context-Aware Commands** | `@this`, `@testplan`, `@optimize`, `@lint`, `@wrap`, `@load`, `@chaos`, `@fix`, `@code`, `@usage`, each tailored to your test plan. |
 | 📈 **Workload Designer** | Describe sample or message rates, iterations, users and generator hosts. Preview the sampler mix and closed-model load shape, apply JMeter properties and copy a ready CLI command without an AI call. |
+| 🧪 **Chaos Test** | Break an app in Kubernetes with Chaos Mesh while your JMeter test runs, and find out whether the SLA held, or how much the app can take before it breaks. Off by default. See [`@chaos` Details](#chaos-details). |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
 | 🐾 **Companion Pet** | A draggable animated pet that reacts to your test runs: cheers on success, frowns on failures. Pick from quill, glim, peacock, or monkey. |
 | 🤖 **Agent Mode** | AI autonomously edits your test plan through 26 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
@@ -158,6 +159,22 @@ On Windows, run `bin\PluginsManagerCMD.bat install feather-wand-jmeter-ai-agent`
 1. Download the latest JAR from [Releases](https://github.com/QAInsights/jmeter-ai/releases).
 2. Drop it into JMeter's `lib/ext` directory.
 3. Start or restart JMeter, open Feather Wand from the toolbar, and send a message with [Feather Wand Free](#feather-wand-free). No API key required.
+
+### Windows upgrades and the headless daemon
+
+JMeter and the Feather Wand headless daemon can run at the same time. They only need to be stopped while an installer replaces the plugin JAR, because Windows locks JAR files loaded by running Java processes. Close JMeter and stop the daemon, which is usually owned by your editor extension. Then re-run the installer and start both again.
+
+If JMeter appears to be closed, check for a leftover Java process:
+
+```powershell
+Get-CimInstance Win32_Process | Where-Object { $_.Name -in @('java.exe','javaw.exe') -and $_.CommandLine -match 'jmeter|FeatherWandDaemonMain' } | Format-List ProcessId, Name, CommandLine
+```
+
+Stop only PIDs whose command line references the JMeter installation you are upgrading. For daemon processes, confirm both that installation path and `FeatherWandDaemonMain`; do not stop a daemon for a different JMeter installation:
+
+```powershell
+Stop-Process -Id <PID> -Force
+```
 
 ### Feather Wand Free
 
@@ -498,6 +515,7 @@ Type any of these directly in the chat box. All commands are context-aware and w
 | `@usage` | Show token-usage stats and recent conversation history. | `@usage` |
 | `@sla` | Add SLA assertions (Duration Assertion and response-code Response Assertion) under the selected element. No AI call. | `@sla p95 under 800 ms and no 5xx` |
 | `@load` | Design sample rate, threads, ramp-up and generator setup from a target. No AI call. | `@load 200 rps, 10 min ramp-up, 1 hour soak` |
+| `@chaos` | Open Chaos Test with the fault, app and SLA filled in. Nothing is broken until you review and start it. No AI call. | `@chaos 300 ms delay on payment for 2 min, p95 under 800 ms` |
 | `@param` | Parameterize hard-coded values in the selected scope with a core CSV Data Set Config. Deterministic by default; AI is called only when Ask AI for sample rows is selected. | `@param` |
 | `@fix` | Run the plan with 1 user and fix failures until it passes. | `@fix` |
 | `@prompts` | Browse and insert prompts from the prompt library. | `@prompts analyze` |
@@ -569,6 +587,66 @@ After editing, reopen Workload Designer for the same Thread Group, restore the w
 - **Workload shapes:** Load and Endurance use a standard Thread Group. Step, Spike, Stress and Custom use JMeter's core Open Model Thread Group with random or even arrivals, optional ramp-down and per-stage rate properties. Every arrival creates a new thread and runs one iteration. JMeter 5.5 or newer is required on all generators. Existing timers and controller-driven sample counts are not included in the estimate.
 - **Endurance:** defaults to a 4-hour hold. Disable View Results Tree and other heavy listeners, check CSV recycle/EOF behavior, leave heap headroom and estimate results-file disk space.
 - **Step and Stress:** Step ramps through configurable levels. Stress does not stop by itself, so stop when errors or latency break your SLA. Open Model Thread Group does not cap concurrency, and a slow server can cause thread growth.
+
+<a id="chaos-details"></a>
+### `@chaos` Details
+
+A chaos test breaks part of your app on purpose while JMeter sends load, then tells you whether the SLA held. Use it to check that one slow or missing service does not take a whole user journey down, or that pods come back quickly enough.
+
+**You need:** [Chaos Mesh](https://chaos-mesh.org/) in a Kubernetes test cluster, `kubectl` on your PATH with that cluster selected, and permission to create, read and delete Chaos Mesh experiments. Feather Wand never installs anything in the cluster.
+
+**Turn it on:** add these lines to `user.properties` and restart JMeter.
+
+```properties
+jmeter.ai.chaos.enabled=true
+jmeter.ai.chaos.namespaces=staging
+```
+
+**Run one:**
+
+1. Open the test plan that sends load to your app. Let its Thread Groups run longer than the chaos test.
+2. Choose **Run > Chaos Test...**, or type `@chaos 300 ms delay on payment for 2 min` in chat.
+3. Pick the namespace, app, fault and number of pods.
+4. Set the SLA and the length of the warm-up, baseline, fault and recovery.
+5. Click **Review**. Check the cluster, the matching pods and the exact YAML, then click **Start chaos test**. This also starts the JMeter test.
+6. Watch p95 and errors with the fault window shaded. **Stop chaos** removes the fault and ends the test at any time.
+7. Read the verdict. **Copy results** copies it as Markdown.
+
+| Fault | What it does |
+|---|---|
+| Network delay | Adds a delay to the pod's network traffic |
+| Packet loss | Drops a share of the pod's network packets |
+| CPU load | Keeps one core busy in the containers you choose |
+| Pod failure | Makes the pod unavailable until the fault ends |
+| Pod kill | Kills the pod once. This cannot be undone |
+| Your own YAML file | Any `NetworkChaos`, `PodChaos`, `StressChaos`, `HTTPChaos`, `IOChaos`, `TimeChaos` or `DNSChaos` experiment |
+
+**Run the load from JMeter servers:** list them in `remote_hosts`, start `jmeter-server` on each, then set **Run load from** to those servers. Your machine is the controller: it starts the load, applies the fault once and shows live results. The servers do not need Feather Wand, but they do need any other plugins and data files your plan uses.
+
+- Every server runs the full plan, so 100 users on 3 servers is 300 users.
+- Server clocks do not have to match. Feather Wand measures the difference and corrects for it.
+- If a server stops or restarts, the fault is removed and the test ends, because the load is no longer what you asked for.
+- Set a response timeout on your requests. Servers do not report requests that never get an answer, and with an Open Model Thread Group they can go unnoticed.
+- Results are sent as they happen instead of in batches, during the chaos test only.
+- Use **Stop chaos** to end the test. **Run > Remote Stop** does not know about it.
+
+**Find the breaking point:** for network delay, packet loss and CPU load, set **Goal** to **Find the breaking point**, or type `@chaos find the breaking point for delay on payment, up to 500 ms`. Feather Wand measures one baseline, then raises the fault level by level in the same JMeter run. It removes the fault and checks recovery after each level, and stops at the first one that breaks the SLA. The result shows the last level that held, the level that broke, and p95 per request or transaction at each level. A search has 2 to 10 levels and always includes the highest one you set, unless a lower level breaks first.
+
+| Verdict | Meaning |
+|---|---|
+| **Passed** | Chaos Mesh confirmed the fault, and every name held the SLA during the fault and the recovery |
+| **Failed** | At least one request or transaction name broke the SLA, or too many requests failed and the fault was removed early |
+| **Inconclusive** | The fault never landed, the run was cut short, a name had fewer than 100 samples in a phase, or requests sent during the fault never got an answer |
+
+- **No fault on a sick app:** if the baseline already breaks the SLA, nothing is injected.
+- **Stalled apps:** a name with fewer than 100 samples still fails if it has at least 5 and every one is over the p95 limit.
+- **Overlapping requests:** a request that overlaps the fault counts as part of it, even if it finishes later.
+- **Removing the fault:** errors while the fault is being removed count, but slow responses do not. Removing a network fault drops the packets it held back, which slows requests in flight even when the app is healthy.
+- **Lost load:** a fixed number of threads sends fewer requests when the app slows down, which hides part of the damage. Chaos Test warns you before the run and reports the drop after it. An Open Model Thread Group keeps the rate steady.
+- **Cleanup:** the fault is removed when the test ends, fails or is stopped, and when JMeter closes. If JMeter crashes, Chaos Mesh ends the fault by itself one minute after it was due. If removal cannot be confirmed, the window says so and offers **Retry cleanup**.
+- **Production:** cluster and namespace names that look like production are refused unless you set `jmeter.ai.chaos.allow.production=true`.
+- **Your own YAML:** the file must pick pods with one namespace and `labelSelectors`, and use `mode: one` or `mode: fixed`. Feather Wand sets the name and duration, so the same time limit and cleanup apply.
+- **Limits:** the load comes from this JMeter window. Remote and command-line runs are not covered.
 
 ### `@wrap` Details
 `@wrap` uses pattern matching (not AI) to group related HTTP samplers under Transaction Controllers, preserving child elements and hierarchy. Great for imported or recorded plans.
@@ -909,75 +987,4 @@ Try these in the chat box with Agent Mode enabled and a Claude, OpenAI, Google G
 |---------|-------------------|
 | *Add an HTTP Request under the Thread Group and set its path to /login* | `get_tree_state` → `get_element_schema` → `add_element` with the path in `config` → `get_element_config` |
 | *Disable the second HTTP Request* | `get_tree_state` → `toggle_element` |
-| *Add a Response Assertion that checks for 200* | `get_tree_state` → `get_element_schema` → `add_element` with the assertion field, match mode, and patterns in `config` |
-| *Move the JSON Extractor under the first HTTP Request* | `get_tree_state` → `move_element` (asks confirmation) |
-| *Run the test and tell me if it passed* | `run_test` → `get_test_results` |
-| *Find dynamic values that need correlation* | `find_correlation_candidates` |
-| *Apply correlation for candidates 1 and 3* | `apply_correlation` (asks confirmation) |
-| *Save the test plan to /tmp/my-plan.jmx* | `save_plan` |
-
-### Dev Menu Items
-
-For isolated manual testing, Feather Wand adds dev menu items under **Run → AI Dev:** that exercise individual tools against the selected tree node without going through the agent loop. These are intended for development and debugging:
-
-- **AI Dev: Test add_element**: prompt for type/name, add under selected node
-- **AI Dev: Test update_element_property**: prompt for property/value, update selected node
-- **AI Dev: Test delete_element**: confirm, delete selected node
-- **AI Dev: Test toggle_element**: prompt for true/false, toggle selected node
-- **AI Dev: Test move_element**: prompt for destination parent id, move selected node
-
-## 🔗 Connectors
-
-Connectors let the agent use other systems while it works on your test: for example, read server metrics from Grafana for the time a load test ran and relate a latency rise to what the servers were doing. A connector is an [MCP](https://modelcontextprotocol.io) server that Feather Wand starts on your machine or reaches by URL. This is the opposite direction to [Feather Wand as an MCP Server](#-feather-wand-as-an-mcp-server), where an outside client drives JMeter.
-
-Open **More actions > Connectors…**. One window lists every connector on the left and shows the selected one's settings on the right: fill them in, tick **Use in Agent mode** and choose **Save**. Each connector's page explains where its values come from and links to the vendor's setup guide.
-
-| Connector | What you need |
-|---|---|
-| **Grafana** | [`uv`](https://docs.astral.sh/uv/) on the PATH (the default command is `uvx mcp-grafana`), your Grafana URL, and a [service account token](https://grafana.com/docs/grafana/latest/administration/service-accounts/) with Viewer access. The URL can be a local, internal or Grafana Cloud address |
-| **GitHub** | A [personal access token](https://github.com/settings/personal-access-tokens/new). Uses GitHub's hosted MCP server at `https://api.githubcopilot.com/mcp/`; a fine-grained, read-only token is enough to read issues, pull requests and code |
-| **Slack** | A user token (`xoxp-...`) from your own internal Slack app, with the scopes for what the agent should do. Uses Slack's hosted MCP server at `https://mcp.slack.com/mcp`, which only accepts internal or Marketplace apps ([Slack's guide](https://docs.slack.dev/ai/slack-mcp-server/)) |
-| **Jira** | Your Atlassian email and an [API token](https://id.atlassian.com/manage-profile/security/api-tokens). Uses Atlassian's hosted MCP server at `https://mcp.atlassian.com/v2/mcp` for Jira Cloud; an org admin must allow API token sign-in for the MCP server ([Atlassian's guide](https://support.atlassian.com/atlassian-ai-gateway/docs/configure-authentication-via-api-token/)). For a service account key, leave the email empty |
-| **Add custom server** | Any MCP server that runs as a local command over stdio (with its environment variables), or one reached by an `https` URL (the same box then holds its request headers, for example `Authorization=Bearer <token>`) |
-
-How it works:
-
-- **Agent mode only.** Chat mode and the built-in MCP server never see connector tools.
-- **Test connection** starts the server and lists its tools. For a server started as a command, such as Grafana, it does not check the URL or token; a wrong one shows up as an error the first time the agent uses a tool. For a server reached by URL, such as GitHub, a wrong token is reported right away. Tick the ones the agent may use. Read-only tools are ticked by default; tools that change data are not.
-- **Tools that change data ask first.** Each call shows the values being sent, with **Don't allow**, **Allow once** and **Always allow this tool**. Unticking the tool, or changing the connector's command or settings, takes the always-allow choice back.
-- **Run window.** The agent can read when the last test started and ended (`get_last_run_window`) and queries the connector for exactly that period. It covers tests started from this JMeter window, not Remote Start runs on other machines.
-- **Tool names** are prefixed with the connector, for example `grafana_query_prometheus`.
-- Servers start on the first Agent message that needs them and stop when JMeter closes. Results longer than 20,000 characters are cut, and the agent is told to treat what a connector returns as data, not instructions.
-
-Tokens are saved the same way as provider API keys: in plain text in JMeter's `user.properties`, as `jmeter.ai.connector.<id>.env.<NAME>`. Use a read-only token where the system offers one. A server reached by URL must use `https` (plain `http` is accepted for `localhost` only), is sent the headers you entered and nothing else, and redirects are not followed, so a token only goes to the address you typed. Servers that sign in through a browser (OAuth) are not supported.
-
-## 🔌 Feather Wand as an MCP Server
-
-Feather Wand can run a [Model Context Protocol](https://modelcontextprotocol.io) server inside JMeter, so Claude Code, Cursor, Codex or any other MCP client can read, edit, run and analyze the test plan open in your JMeter GUI. The client gets the same tools as [Agent Mode](#available-tools), with the same names and parameters, and every change shows up in the JMeter tree as it happens. No AI provider key is needed in Feather Wand for this: the client brings its own model.
-
-### Starting the server
-
-1. In JMeter, open **Run > Feather Wand MCP Server** and click **Start server**.
-2. To start it every time JMeter starts, add `jmeter.ai.mcp.server.enabled=true` to `user.properties`.
-3. The server listens on `http://127.0.0.1:7397/mcp`. Change the port with `jmeter.ai.mcp.server.port`.
-
-See [MCP server settings](docs/configuration.md#mcp-server-settings) for auto-start and port defaults.
-
-### Connecting a client
-
-The **Feather Wand MCP Server** window shows the setup for each client with your token filled in. Click **Copy setup** and paste it:
-
-**Claude Code** (run in a terminal):
-
-```bash
-claude mcp add --transport http feather-wand http://127.0.0.1:7397/mcp --header "Authorization: Bearer <token>"
-```
-
-**Cursor** (`~/.cursor/mcp.json`, or `.cursor/mcp.json` in a project):
-
-```json
-{
-  "mcpServers": {
-    "feather-wand": {
-      "url": "http://127.0.0.1:7397/mcp",
-      "headers": { "Authorization": "Bearer <token>" }
+| *Add a Response Assertion that checks for 200* | `get_tree_state` → `get_element_schema` → `add_elem

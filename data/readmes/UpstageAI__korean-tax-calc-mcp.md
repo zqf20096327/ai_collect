@@ -288,13 +288,14 @@ flowchart LR
 
 </details>
 <details>
-<summary><b>국제조세·해외 거래</b> (24)</summary>
+<summary><b>국제조세·해외 거래</b> (26)</summary>
 
 | 도구 | 하는 일 |
 |---|---|
 | `foreign_tax_credit` | 외국납부세액공제 |
 | `branch_profits_tax` | 외국법인 지점세(법인세법 제96조) — 재투자 인정액·자본금상당액 증감·송금액 기준, 조약 세율 |
 | `emigration_exit_tax` | 국외전출세(소득세법 제118조의9~18) — 출국일 시가 의제 양도, 연도별 세율, 신고·납부유예 안내 |
+| `emigration_exit_tax_after_sale` | 국외전출세 출국 뒤 실제 양도 — 조정공제·외국납부세액공제·비거주자 세액공제, 경정청구 기한, 납부유예 이자상당액(소득세법 제118조의12~제118조의16) |
 | `thin_capitalization` | 과소자본 |
 | `arm_length_range` | 정상가격 범위와 조정액 — 비교대상 이익률로 사분위·전체 범위, 중위값, 분석대상 값의 범위 안 여부, 조정액과 조정 방향(국조령 제15조⑤⑥). 사분위 계산법 기본은 국세청 기본통칙 8-15…1(위치 (n+2)/4·(3n+2)/4), 엑셀 QUARTILE.INC·EXC·미국식(26 CFR §1.482-1(e)(2)(iii)(C))은 선택, 결과에 세 방식 민감도. 분석대상이 국내 법인인지 국외 법인인지는 필수 입력 |
 | `tp_comparable_screen` | 비교대상 기업 선정 — 유료 데이터베이스에서 내보낸 후보 목록(CSV·엑셀)에 독립성·자료·업종·규모·손실·연구개발·광고·특수관계 매출·부문·특수 상황 기준과 사람의 판단(사유 필수)을 적용해 회사별 탈락 사유표, 최종 비교대상, 다년 가중평균 지표, 사분위 범위, 기준을 바꿨을 때의 민감도, 개별기업보고서 부록 표를 냄. 도구가 스스로 적용하는 기준은 법정(최대주주 50%, 둘 이상)뿐이고 관행 기준은 `screens`로 받은 값만(값·출처는 조문 MCP `transfer_pricing_guide`). 지속 손실은 기본 사람 확인(자동 제외는 선택), 연도별로 비교대상이 달라도 됨(전 연도 자료 필수는 선택), 다년 범위와 함께 연도별 사분위 범위, 운전자본 조정(선택)을 켜면 조정 전·후 범위 |
@@ -314,6 +315,7 @@ flowchart LR
 | `overseas_account_reporting` | 해외금융계좌 신고의무(월말 잔액 5억 초과)·면제·신고기한·미신고 과태료·수정신고 감경·소명 불이행 과태료(국조법 제53조·제90조) |
 | `corporate_filing_obligations` | 외부감사·외부세무조정·국제거래 자료 제출 의무 판정 |
 | `excess_interest_limits` | 지급이자 손금불산입 적용 순서 — 소득 대비 과다이자(조정소득금액 30%) 계산, 과소자본과 비교해 하나만 적용, 혼성금융상품·정상가격 조정 순서 |
+| `hybrid_instrument_interest` | 혼성금융상품 지급이자 — 상대국 미과세 금액의 손금불산입(2021.1.1. 전 지급분)·익금산입(제25조)과 이자 상당액 |
 | `overseas_reporting_obligations` | 해외 자산 신고 기한 — 해외금융계좌·해외직접투자·해외부동산·해외신탁 신고·명세서의 기한, 과태료, 출처 소명 기한, 역외 제척기간 |
 | `tp_adjustment_followup` | 이전가격 조정 뒤 처리 — 임시유보, 반환 확인서 기한(90일), 반환이자, 미반환 금액의 배당·출자의 증가, 대응조정 신청기한 |
 
@@ -346,7 +348,7 @@ flowchart LR
 
 </details>
 <details>
-<summary><b>소득세·원천·양도·상속증여</b> (37)</summary>
+<summary><b>소득세·원천·양도·상속증여</b> (38)</summary>
 
 | 도구 | 하는 일 |
 |---|---|
@@ -354,6 +356,7 @@ flowchart LR
 | `withholding_tax` | 원천징수 |
 | `nonresident_withholding` | 비거주자 원천징수 |
 | `nonresident_capital_gains_withholding` | 비거주자·외국법인 국내 부동산·주식 양도소득 원천징수(10%·양도차익 20% 중 적은 금액, 상장주식 25% 미만·조약 면제 제외) |
+| `foreign_gift_tax` | 국외 증여 증여세(거주자가 비거주자에게 국외 재산 증여 — 증여자 납부, 외국납부세액공제 한도, 국조법 제35조) |
 | `nonresident_inheritance_gift` | 비거주자 상속세(기초공제 2억원만, 신고기한 9개월)·비거주자 수증자 증여세(증여재산공제 없음, 연대납부) |
 | `withholding_return` | 원천징수이행상황신고서(별지 제21호서식 제1쪽) 집계 — 코드별 가감계·총합계·조정환급·납부세액(2016~2026년 귀속, 신고일에 시행 중인 서식) |
 | `retirement_income_tax` | 퇴직소득세 |
@@ -463,7 +466,7 @@ flowchart LR
 
 </details>
 <details>
-<summary><b>지방세</b> (18)</summary>
+<summary><b>지방세</b> (20)</summary>
 
 | 도구 | 하는 일 |
 |---|---|
@@ -475,7 +478,9 @@ flowchart LR
 | `acquisition_tax` | 부동산 취득세(일반) — 매매·상속·증여·원시취득·합병·공유물 분할·개수의 세율과 세율 특례, 지방교육세·농어촌특별세, 신고·납부기한 |
 | `corporate_local_income_tax` | 법인지방소득세 — 사업연도 개시일별 세율표, 산출세액, 사업장(시·군·구)별 안분, 신고·납부기한 |
 | `deemed_acquisition_majority_shareholder` | 과점주주 간주취득세 — 취득으로 보는 지분(최초·증가·재취득), 과세표준, 취득세 2%·농어촌특별세, 신고기한 |
+| `fire_facility_resource_tax` | 소방분 지역자원시설세(2016~2027년) — 건축물·주택 건축물 부분의 시가표준액, 공정시장가액비율, 누진세율, 화재위험 200%·대형 300%, 구분 사용 X+Y+Z |
 | `housing_holding_tax` | 개인 일반주택의 종부세 산출내역과 농어촌특별세(2023~2026년, 원 단위). 검색어 ‘주택분 보유세’ |
+| `license_registration_tax` | 등록면허세 면허분(2016~2027년) — 면허의 종·납세지 구분별 세율, 정기분·신규 신고납부, 한 번만 과세하는 면허, 지방교육세 없음 |
 | `local_assessment_limitation` | 지방세 부과 제척기간 — 일반 5년·무신고 7년·부정행위 10년, 상속·증여 등 무신고 10년, 기산일과 만료일 |
 | `local_comprehensive_income_tax` | 개인지방소득세 종합소득분 확정신고 — 지방세 공제·감면, 기납부액과 납부·환급액(2021~2027년, 원 단위). 2023년 1월 1일 이후 확정신고에서 `request`에 `분납` 또는 `분할납부`를 지정하면 납부액이 100만원을 초과할 때 회차별 납부액을, 100만원 이하일 때 ‘분납 대상 아님’과 확정신고 결과를 함께 표시합니다. |
 | `local_refund_claim_deadline` | 지방세 경정청구 기한 — 통상 5년, 결정·경정을 안 날부터 90일, 후발적 사유 90일 |
@@ -630,7 +635,7 @@ Anthropic의 BM25 도구 검색(`tool_search_tool_bm25_20251119`)으로 에이�
 | `tp_comparable_screen` | `screens` | `{"independence_pct": 25, "independence_bvd_reject": ["C", "D", "U"], "loss_years": 2, "loss_action": "exclude", "require_all_years": true, "rnd_max": 0.03, "adv_max": 0.05, "segment_min": 0.75, "special_flags": ["start_up", "bankruptcy", "restructuring", "merger", "delisted"], "outlier_k": 1.5}`, `quartile_method: "excel_inc"` |
 | `kr_comparable_profile_compare` | `rules` | `{"mix_max_diff": 0.2, "coverage_min": 0.8, "coverage_max": 1.2, "ratio_low": 0.5, "ratio_high": 2.0, "ppe_abs_tol": 0.05, "rnd_abs_tol": 0.01, "advert_mult": 2.0, "advert_abs_tol": 0.01, "unknown_review_count": 3, "mix_unverified_review": 0.1}` — 값만 같고, 재고·유형자산 조합(하나만 다르면 사람 확인)은 0.61.0 규칙 |
 
-특수관계 매출·매입 비중 상한(`related_max`·`related_purchase_max`)과 검토선(`related_review`)은 법령·판례상 비교대상의 특수관계 거래 비중 숫자 기준이 없어 0.72.0부터 예시에서도 뺐습니다. 상한·검토선은 사용자가 직접 넣을 때만 적용합니다. 후보를 거르거나 사람 확인으로 돌린 판정과 그 이유는 결과에 나옵니다(`tp_comparable_screen`의 `탈락_매트릭스`, `kr_comparable_profile_compare`의 `비교표`·`사람_확인_목록`).
+특수관계 매출·매입 비중 상한(`related_max`·`related_purchase_max`)과 검토선(`related_review`)은 법령·판례상 비교대상의 특수관계 거래 비중 숫자 기준이 없어 0.72.0부터 예시에서도 뺐습니다. 상한·검토선은 사용자가 직접 넣을 때만 적용합니다. 독립성 기본 판정은 특수관계 수익·비용 합산(매출·매입에 외주비·지급수수료·로열티 같은 용역 대가까지) ÷ 매출 25%(`related_total_max`)입니다 — 해외 통례(인도 판례: 특수관계 거래 필터 문턱 15% 또는 25%(비교대상 수에 따라) — 예로 확인한 사건 U.L. India Pvt. Ltd. v. Dy. CIT, 인도 소득세 항소심판소(ITAT) 방갈로르 지부, 과세연도 2010-11·2011-12, (2022) 96 ITR 191 수록 — 판례 요약으로만 확인하고 결정문 원문은 보지 못함. 수익·비용을 합산해 본다는 점은 사건명을 확인하지 못한 2차 요약에서만 봄)를 따른 값이고 법령 기준이 아니며, OECD 지침에는 숫자 문턱이 없고 국내 관행은 확인하지 못했습니다. 바꾸거나 끌 수 있고, 뺀 회사는 사유와 함께 되살릴 수 있습니다. 후보를 거르거나 사람 확인으로 돌린 판정과 그 이유는 결과에 나옵니다(`tp_comparable_screen`의 `탈락_매트릭스`, `kr_comparable_profile_compare`의 `비교표`·`사람_확인_목록`).
 
 </details>
 

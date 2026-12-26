@@ -731,6 +731,7 @@ General-purpose tools supporting Japanese language processing
  * [Haas-ASR](https://github.com/third-intelligence/Haas-ASR) - Inference code for Haas, fast and accurate Japanese speech recognition
  * [openif](https://github.com/DameNianch/openif) - A Japanese intent classification library combining rule-based linguistic features with a learned linear classifier, without requiring LLMs or neural networks at inference time.
  * [Style-Bert-VITS2](https://github.com/litagin02/Style-Bert-VITS2) - Style-Bert-VITS2: Bert-VITS2 with more controllable voice styles.
+ * [KotoLite](https://github.com/Untitled-Story/KotoLite) - 73.02 MiB single-file, BERT-free, 44.1 kHz Japanese TTS engine derived from Style-Bert-VITS2 (JP-Extra) for offline CPU inference.
 
 
 |Name|downloads/week|total downloads|stars|last commit|
@@ -1101,6 +1102,4 @@ Supplementary crates for Japanese text and IME processing
 <summary>Show 27 items</summary>
 
  * [daachorse](https://github.com/daac-tools/daachorse) - A fast implementation of the Aho-Corasick algorithm using the compact double-array data structure in Rust.
- * [find-simdoc](https://github.com/daac-tools/find-simdoc) - Finding all pairs of similar documents time- and memory-efficiently
- * [crawdad](https://github.com/daac-tools/crawdad) - Rust library of natural language dictionaries using character-wise double-array tries.
- * [tokenizer-speed-bench](https://g
+ * [find-simdoc](https://github.com/daac-tools/find-simdoc) - Finding all pairs of similar documents time- and memor

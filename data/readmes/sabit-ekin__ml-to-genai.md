@@ -31,8 +31,8 @@ Open course notes, developed for **ENTC 689 and ESET 489 at Texas A&M University
 |---|---|
 | Read from the beginning | [Chapter 1 · Foundations of AI, ML, generative AI and tools](https://sabit-ekin.github.io/ml-to-genai/#lecture-1) |
 | See every chapter and section | [Chapters](https://sabit-ekin.github.io/ml-to-genai/#lecture-1) (the side menu lists all of them) |
-| Brush up on the math first | [Chapter 2 · Linear algebra and probability refreshers](https://sabit-ekin.github.io/ml-to-genai/#lecture-2) (self-paced) |
-| Try methods hands-on | [Playgrounds](https://sabit-ekin.github.io/ml-to-genai/#playgrounds): 14 full-page labs |
+| Brush up on the math first | [Chapter 2 · Math refreshers: linear algebra, calculus and probability](https://sabit-ekin.github.io/ml-to-genai/#lecture-2) (self-study) |
+| Try methods hands-on | [Playgrounds](https://sabit-ekin.github.io/ml-to-genai/#playgrounds): 29 full-page labs |
 | Find a simulation or animation | [Interactives](https://sabit-ekin.github.io/ml-to-genai/#lab), by chapter |
 | See how all the ideas connect | [AI Atlas](https://sabit-ekin.github.io/ml-to-genai/atlas.html): a map of 300+ concepts with learning paths |
 | Look up a term | [Glossary](https://sabit-ekin.github.io/ml-to-genai/#glossary) |
@@ -41,7 +41,7 @@ Open course notes, developed for **ENTC 689 and ESET 489 at Texas A&M University
 
 ## What's inside
 
-| 90+ sections | 2,200+ slides | 150+ simulations | 14 playgrounds | 210+ Python cells | 900+ practice questions | 300+ concepts in the Atlas |
+| 100+ sections | 2,200+ slides | 150+ simulations | 29 playgrounds | 210+ Python cells | 900+ practice questions | 300+ concepts in the Atlas |
 |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 
 ### See it in action
@@ -79,17 +79,17 @@ Recorded from the live site. Click a clip to open that slide and try it yourself
 
 | Part | Chapter | Sections |
 |---|---|:---:|
-| **Introduction** | [1 · Foundations of AI, ML, generative AI and tools](https://sabit-ekin.github.io/ml-to-genai/#lecture-1) | 12 |
-| | [2 · Linear algebra and probability refreshers](https://sabit-ekin.github.io/ml-to-genai/#lecture-2) (self-paced review) | 5 |
+| **Introduction** | [1 · Foundations of AI, ML, generative AI and tools](https://sabit-ekin.github.io/ml-to-genai/#lecture-1) | 13 |
+| | [2 · Math refreshers: linear algebra, calculus and probability](https://sabit-ekin.github.io/ml-to-genai/#lecture-2) (self-study) | 5 |
 | **Machine learning** | [3 · Machine learning fundamentals](https://sabit-ekin.github.io/ml-to-genai/#lecture-3) | 6 |
-| | [4 · Supervised machine learning](https://sabit-ekin.github.io/ml-to-genai/#lecture-4) | 13 |
+| | [4 · Supervised machine learning](https://sabit-ekin.github.io/ml-to-genai/#lecture-4) | 15 |
 | | [5 · Unsupervised machine learning](https://sabit-ekin.github.io/ml-to-genai/#lecture-5) | 8 |
 | **Deep learning** | [6 · Neural network fundamentals](https://sabit-ekin.github.io/ml-to-genai/#lecture-6) | 4 |
-| | [7 · Training neural networks](https://sabit-ekin.github.io/ml-to-genai/#lecture-7) | 7 |
-| | [8 · Generalization in deep networks](https://sabit-ekin.github.io/ml-to-genai/#lecture-8) | 2 |
-| | [9 · Deep learning architectures](https://sabit-ekin.github.io/ml-to-genai/#lecture-9) | 3 |
+| | [7 · Training neural networks](https://sabit-ekin.github.io/ml-to-genai/#lecture-7) | 8 |
+| | [8 · Generalization in deep networks](https://sabit-ekin.github.io/ml-to-genai/#lecture-8) | 3 |
+| | [9 · Deep learning architectures](https://sabit-ekin.github.io/ml-to-genai/#lecture-9) | 9 |
 | | [10 · Reinforcement learning](https://sabit-ekin.github.io/ml-to-genai/#lecture-10) | 6 |
-| **Modern (generative) AI** | [11 · Transformers and large language models](https://sabit-ekin.github.io/ml-to-genai/#lecture-11) | 12 |
+| **Modern (generative) AI** | [11 · Transformers and large language models](https://sabit-ekin.github.io/ml-to-genai/#lecture-11) | 13 |
 | | [12 · Generative models: VAEs, GANs and diffusion](https://sabit-ekin.github.io/ml-to-genai/#lecture-12) | 6 |
 | | [13 · Multimodal and agentic AI](https://sabit-ekin.github.io/ml-to-genai/#lecture-13) | 7 |
 
@@ -99,13 +99,15 @@ Each part ends with a **Mixed review**: shuffled practice questions from all its
 
 Full-page labs where you choose the data and the methods and compare them side by side. Click anything and the Inspector explains why it came out that way.
 
-| | | |
-|---|---|---|
-| [Regression lab](https://sabit-ekin.github.io/ml-to-genai/#play-regression) | [Classifier studio](https://sabit-ekin.github.io/ml-to-genai/#play-classify) | [Optimizer arena](https://sabit-ekin.github.io/ml-to-genai/#play-optimize) |
-| [Clustering lab](https://sabit-ekin.github.io/ml-to-genai/#play-cluster) | [Dimensionality reduction lab](https://sabit-ekin.github.io/ml-to-genai/#play-dimred) | [Bayesian inference and sampling lab](https://sabit-ekin.github.io/ml-to-genai/#play-bayes) |
-| [Neural network lab](https://sabit-ekin.github.io/ml-to-genai/#play-neural) | [Convolution lab](https://sabit-ekin.github.io/ml-to-genai/#play-cnn) | [Grid world lab](https://sabit-ekin.github.io/ml-to-genai/#play-rl) |
-| [Search and planning lab](https://sabit-ekin.github.io/ml-to-genai/#play-search) | [Tokens and decoding lab](https://sabit-ekin.github.io/ml-to-genai/#play-language) | [Attention lab](https://sabit-ekin.github.io/ml-to-genai/#play-attention) |
-| [Inside a GPT](https://sabit-ekin.github.io/ml-to-genai/#play-gpt) | [Diffusion and generative lab](https://sabit-ekin.github.io/ml-to-genai/#play-generative) | |
+| Category | Labs |
+|---|---|
+| **Neural network basics** | [Neural network lab](https://sabit-ekin.github.io/ml-to-genai/#play-neural) · [Neural network designer](https://sabit-ekin.github.io/ml-to-genai/#play-designer) · [Activation function lab](https://sabit-ekin.github.io/ml-to-genai/#play-activation) · [Loss function lab](https://sabit-ekin.github.io/ml-to-genai/#play-loss) · [Optimizer arena](https://sabit-ekin.github.io/ml-to-genai/#play-optimize) |
+| **Deep learning architectures** | [Convolution lab](https://sabit-ekin.github.io/ml-to-genai/#play-cnn) · [Sequence models lab](https://sabit-ekin.github.io/ml-to-genai/#play-sequence) · [Graph neural network lab](https://sabit-ekin.github.io/ml-to-genai/#play-graph) · [Physics-informed networks](https://sabit-ekin.github.io/ml-to-genai/#play-pinn) |
+| **Machine learning** | [Regression lab](https://sabit-ekin.github.io/ml-to-genai/#play-regression) · [Classifier studio](https://sabit-ekin.github.io/ml-to-genai/#play-classify) · [Clustering lab](https://sabit-ekin.github.io/ml-to-genai/#play-cluster) · [Dimensionality reduction lab](https://sabit-ekin.github.io/ml-to-genai/#play-dimred) · [Bayesian inference and sampling lab](https://sabit-ekin.github.io/ml-to-genai/#play-bayes) |
+| **Language models and agents** | [Tokens and decoding lab](https://sabit-ekin.github.io/ml-to-genai/#play-language) · [Attention lab](https://sabit-ekin.github.io/ml-to-genai/#play-attention) · [Inside a GPT](https://sabit-ekin.github.io/ml-to-genai/#play-gpt) · [Retrieval and RAG lab](https://sabit-ekin.github.io/ml-to-genai/#play-rag) · [Agents and tool calling lab](https://sabit-ekin.github.io/ml-to-genai/#play-agents) |
+| **Generative models** | [VAE and GAN lab](https://sabit-ekin.github.io/ml-to-genai/#play-vaegan) · [Diffusion and generative lab](https://sabit-ekin.github.io/ml-to-genai/#play-generative) |
+| **Reinforcement learning and search** | [Grid world lab](https://sabit-ekin.github.io/ml-to-genai/#play-rl) · [Search and planning lab](https://sabit-ekin.github.io/ml-to-genai/#play-search) |
+| **Evaluation and trust** | [Evaluation and overfitting lab](https://sabit-ekin.github.io/ml-to-genai/#play-evaluate) · [Calibration and conformal lab](https://sabit-ekin.github.io/ml-to-genai/#play-calibrate) · [Explainability lab](https://sabit-ekin.github.io/ml-to-genai/#play-explain) · [Fairness and bias lab](https://sabit-ekin.github.io/ml-to-genai/#play-fairness) · [Privacy-preserving learning lab](https://sabit-ekin.github.io/ml-to-genai/#play-privacy) · [Federated learning lab](https://sabit-ekin.github.io/ml-to-genai/#play-federated) |
 
 ## Features
 

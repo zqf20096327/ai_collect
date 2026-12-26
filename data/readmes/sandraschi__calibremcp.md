@@ -18,35 +18,17 @@
 
 ## Quick Start
 
-Download **`Calibre MCP_*_x64-setup.exe`** from [Releases](https://github.com/sandraschi/calibremcp/releases/latest) → double-click → launch **Calibre MCP**. [Install guide](INSTALL.md).
+Download **`calibre-mcp-<version>-setup.exe`** from [Releases](https://github.com/sandraschi/calibremcp/releases/latest), double-click it, and launch **Calibre MCP**. [Install guide](INSTALL.md).
 
-Claude Desktop one-liner (MCPB bundle): download `calibre-mcp.mcpb` from [Releases](https://github.com/sandraschi/calibremcp/releases/latest/download/install.ps1) and install via Settings → MCP Servers → Install from file.
+Claude Desktop only, without the app: download [`calibremcp.mcpb`](https://github.com/sandraschi/calibremcp/releases/latest/download/calibremcp.mcpb) and install it with Settings, MCP Servers, Install from file.
 
-Developers from source:
+From source: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
-```powershell
-git clone https://github.com/sandraschi/calibremcp
-cd calibremcp
-just sync
-just start-webapp
-```
-// claude_desktop_config.json
-{
-"mcpServers": {
-"calibre-mcp": {
-"command": "uv",
-"args": ["run", "calibre-mcp"],
-"env": {
-"CALIBRE_LIBRARY_PATH": "L:/Multimedia Files/Written Word/Calibre-Bibliothek"
-}
-}
-}
-}
 Then ask Claude: *"Find unread sci-fi books"*, *"Open a random Banks novel"*, or *"What's my library health?"*
 
 ## What is this?
 
-calibre-mcp bridges your Calibre e-book library and AI assistants (Claude Desktop, Cursor, etc.) via the Model Context Protocol. It reads Calibre's `metadata.db` directly, indexes metadata for semantic search (LanceDB RAG), and exposes 33 portmanteau tools for natural-language library management.
+calibre-mcp bridges your Calibre e-book library and AI assistants (Claude Desktop, Cursor, etc.) via the Model Context Protocol. It reads Calibre's `metadata.db` directly, indexes metadata for semantic search (LanceDB RAG), and exposes 34 portmanteau tools for natural-language library management.
 
 ### Full Architecture & Technology Stack
 
@@ -64,7 +46,7 @@ calibre-mcp bridges your Calibre e-book library and AI assistants (Claude Deskto
 │             CALIBRE-MCP BACKEND (:10720)              │  │    CALIBRE CONTENT SERVER   │
 │                                                       │  │       (e.g. :8099)          │
 │  ┌─────────────────────────────────────────────────┐  │  │                             │
-│  │ FastMCP 3.2 Server + Tool Registry (21 tools)   │  │  │  - Async Python Engine      │
+│  │ FastMCP 3.2 Server + Tool Registry (34 tools)   │  │  │  - Async Python Engine      │
 │  │ - Reciprocal Rank Fusion (RRF) Hybrid Search    │  │  │    (calibre.srv)            │
 │  │ - Incremental LanceDB RAG Sync                  │  │  │  - RapydScript SPA          │
 │  │ - Portmanteau CRUD & Library Health Engine      │  │  │    (index-generated.html)   │
@@ -107,7 +89,8 @@ Together, Calibre Content Server provides the high-performance reading and distr
 | [About Calibre](docs/ABOUT_CALIBRE.md) | What Calibre is, how it stores data, access methods |
 | [About Calibre Web](docs/ABOUT_CALIBRE_WEB.md) | Calibre Content Server (modern SPA) vs calibre-web vs CalibreMCP |
 | [About Plugins](docs/ABOUT_PLUGINS.md) | CalibreMCP Integration plugin, calibreops-bridge, roadmap |
-| [About MCP Tools](docs/ABOUT_MCP_TOOLS.md) | 33 portmanteau tools, architecture, agentic flows |
+| [About MCP Tools](docs/ABOUT_MCP_TOOLS.md) | 34 portmanteau tools, architecture, agentic flows |
+| [OPDS 1.2 / 2.0 Catalogs](docs/OPDS_GUIDE.md) | `manage_opds` discovery, local duplicate checks, and local OPDS bridge setup (incl. Z-Library) |
 | [About AI Workflows](docs/ABOUT_AI_WORKFLOWS.md) | RAG, FTS, skills, prompts, sampling, agentic chaining |
 
 ## Key links
@@ -125,20 +108,13 @@ Together, Calibre Content Server provides the high-performance reading and distr
 
 ## Installation
 
-```powershell
-# Development install
-git clone https://github.com/sandraschi/calibremcp.git
-cd calibremcp
-uv sync
-
-# Or via MCPB package
-npx mcpb install calibre-mcp
-```
+[INSTALL.md](INSTALL.md) lists all ways: the Windows installer, the Claude Desktop bundle, and from source. Working on the code: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Features
 
 - **FastMCP 3.2** — Universal connect (stdio + HTTP), sampling, agentic tool chaining
-- **33 portmanteau tools** — Consolidated operations (search, manage, export, OCR, viewer, canon, contents)
+- **34 portmanteau tools** - Consolidated operations (search, manage, export, OCR, viewer, canon, contents)
+- **OPDS 1.2 / 2.0 discovery (`manage_opds`)** - Browse, OpenSearch-query, duplicate-check against `metadata.db`, and import from public or local OPDS catalogs ([guide](docs/OPDS_GUIDE.md))
 - **Canon Coverage** — Gap analysis vs Gutenberg Top 100, Nobel laureates, Delphi catalog, pasted lists
 - **Collection contents** — Delphi-style omnibus TOC index; contained works searchable, never counted
 - **Metadata RAG (LanceDB)** — Semantic search over title, authors, tags, comments

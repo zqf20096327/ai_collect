@@ -29,7 +29,7 @@ QEngine runs large language models on your own NVIDIA cards (RTX 3000, 4000 and 
   1.5](docs/models/muse-glimmer-1.5.md), [Mistral 5 Nano](docs/models/mistral-5-nano.md#one-card) (with 64 GB of RAM, Linux)
   and [Inkling-2-Mini](docs/models/inkling-2-mini.md)
 - **Two 24 GB cards:** [Qwen3.8-27B](docs/models/qwen3.8-27b.md) and [Qwen3.8-Flash-Next](docs/models/qwen3.8-flash-next.md)
-- **Three 24 GB cards:** [DeepSeek-V4.1-Flash](docs/models/deepseek-v4.1-flash.md), [GLM-5.3-Flash](docs/models/glm-5.3-flash.md)
+- **Three 24 GB cards:** [DeepSeek-V4.1-Flash](docs/models/deepseek-v4.1-flash.md) (also on [two](docs/models/deepseek-v4.1-flash.md#two-cards), experimental), [GLM-5.3-Flash](docs/models/glm-5.3-flash.md)
   and [gpt-oss-120B](docs/models/gpt-oss-120b.md)
 
 Speeds, memory and download sizes are under [Supported models](#supported-models).
@@ -43,10 +43,10 @@ Speeds, memory and download sizes are under [Supported models](#supported-models
 - **Several conversations at once,** with a prompt cache and idle conversations kept in RAM
 - **Speculative decoding** on every model
 - **Long context,** up to 1M tokens on most models
-- **Image input** on five models, **video input** on one (Muse Glimmer 1.5) and **steering vectors** on seven
+- **Image input** on six models, **video input** on one (Muse Glimmer 1.5) and **steering vectors** on seven
 - **Windows installer** with a chat page and model downloads
 
-The [feature matrix](docs/features.md) lists what each model supports. The current release is 2.7.0
+The [feature matrix](docs/features.md) lists what each model supports. The current release is 2.7.1
 ([release notes](https://github.com/bpx03/QEngine/releases)).
 
 ## Quick start
@@ -64,7 +64,7 @@ Requirements:
 ### Windows
 
 1. Download and run the
-   [installer](https://github.com/bpx03/QEngine/releases/download/v2.7.0/QEngine-2.7.0-win-x64-setup.exe). It is not
+   [installer](https://github.com/bpx03/QEngine/releases/download/v2.7.1/QEngine-2.7.1-win-x64-setup.exe). It is not
    signed. If Windows shows a warning, select "More info", then "Run anyway".
 2. Open QEngine from the desktop and download the recommended model on the Models page.
 3. Open the Chat page and send a message. The first reply takes longer, because the model has to load.
@@ -156,13 +156,13 @@ QEngine/server/run.sh 8080 --model "$PWD/models/Qwen4-35B-A3B-KF4-DenseINT8-QEng
 |---|---|---:|---:|
 | [Qwen4-35B-A3B](docs/models/qwen4-35b-a3b.md) | 1 × 24 GB (8-16 GB: slower) | 46 GB | 298 / 487 |
 | [Inkling-2-Mini](docs/models/inkling-2-mini.md) | 1 × 24 GB, RTX 3000 only | 20 GB | 162 / 223 |
-| [Muse Glimmer 1.5](docs/models/muse-glimmer-1.5.md) | 1 × 24 GB, or 2-3 × 16 GB and more; RTX 4000 and 5000 untested | 17.8 GB | 160 / 288 (2 cards: 243 / 411, 3 cards: 339 / 590) |
+| [Muse Glimmer 1.5](docs/models/muse-glimmer-1.5.md) | 1 × 24 GB, or 2-3 × 16 GB and more; RTX 4000 and 5000 only run by users | 17.8 GB | 160 / 288 (2 cards: 243 / 411, 3 cards: 339 / 590) |
 | [Qwen3.8-27B](docs/models/qwen3.8-27b.md) | 2-3 × 24 GB (1: experimental) | 19.5 GB | 275 / 524 |
 | [Qwen3.8-Flash-Next](docs/models/qwen3.8-flash-next.md) | 2 or more × 24 GB, 140 GB RAM recommended | 129 GB | 315 / 480 |
 | [gpt-oss-120B](docs/models/gpt-oss-120b.md) | 3 × 24 GB, RTX 3000 (4000 untested) | 65 GB | 301 / 301 |
 | [GLM-5.3-Flash](docs/models/glm-5.3-flash.md) | 3 × 24 GB, 192 GB RAM | 186 GB | 110 / 92 |
-| [DeepSeek-V4.1-Flash](docs/models/deepseek-v4.1-flash.md) | 3 × 24 GB (not RTX 5000), 170 GB free RAM | 344 GB | 96 / 123 |
-| [Mistral 5 Nano](docs/models/mistral-5-nano.md) | 3 × 24 GB, or [2](docs/models/mistral-5-nano.md#two-cards) × 24 GB, or [1](docs/models/mistral-5-nano.md#one-card) × 24 GB with 64 GB RAM (Linux), or, experimental, [4](docs/models/mistral-5-nano.md#four-cards) × 16 GB; RTX 5000 only seen with 4 cards, RTX 4000 untested | 59 GB | 535 / 671 (2 cards: 333 / 379, 1 card: 151 / 151) |
+| [DeepSeek-V4.1-Flash](docs/models/deepseek-v4.1-flash.md) | 3 × 24 GB, or [2](docs/models/deepseek-v4.1-flash.md#two-cards), experimental; 170 GB free RAM; RTX 5000 only run by users | 344 GB | 96 / 123 |
+| [Mistral 5 Nano](docs/models/mistral-5-nano.md) | 3 × 24 GB, or [2](docs/models/mistral-5-nano.md#two-cards) × 24 GB, or [1](docs/models/mistral-5-nano.md#one-card) × 24 GB with 64 GB RAM (Linux), or, experimental, [4](docs/models/mistral-5-nano.md#four-cards) × 16 GB; RTX 5000 only run by users (3 and 4 cards), RTX 4000 untested | 59 GB | 535 / 671 (2 cards: 333 / 379, 1 card: 151 / 151) |
 
 Decode speed of a single conversation, measured on RTX 3090 cards: one card for the first three models, three cards
 for the others. See [Benchmarks](docs/benchmarks.md) for prompt speed, quality and method.
@@ -230,8 +230,8 @@ The most common settings:
 | **Multiple GPUs** | | |
 | Transfer path between cards | `QE_COMM=p2p`, `ce` (copy engine) or `host` | chosen at startup |
 
-`QE_KV_BITS` and the disk cache apply to the Qwen models only, `QE_COMM`, the display reserve and `--vision 1` to the
-Qwen models and Mistral 5 Nano. On Muse Glimmer 1.5, `GLIMMER_POOL_GB` limits the card memory for conversations. A setting
+`QE_KV_BITS` and the disk cache apply to the Qwen models only, `QE_COMM` and the display reserve to the Qwen models and
+Mistral 5 Nano, `--vision 1` to these and DeepSeek-V4.1-Flash. On Muse Glimmer 1.5, `GLIMMER_POOL_GB` limits the card memory for conversations. A setting
 the loaded model does not support is reported in the log and ignored. If `QE_MAX_SEQS` is too high for the model or
 the card, the server uses a number that fits and logs a warning. The `[server] ready` line shows the context and the
 number of conversations in use.
@@ -284,7 +284,8 @@ front.
 
 ### Image input
 
-Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.8-Flash-Next and Mistral 5 Nano accept images. With Docker, use the image
+Qwen4-35B-A3B, Qwen3.8-27B, Qwen3.8-Flash-Next, Mistral 5 Nano and DeepSeek-V4.1-Flash (after [one more
+download](docs/models/deepseek-v4.1-flash.md#images)) accept images. With Docker, use the image
 `ghcr.io/bpx03/qengine:vision` and add `--vision 1` at the end of the command. From source, add `--vision 1`. On
 Windows, PyTorch has to be [installed separately](docs/windows.md#images). Muse Glimmer 1.5 accepts images too and needs
 none of this: image input is on, in every Docker image and on Windows.
@@ -395,7 +396,7 @@ I build QEngine on one home machine, but not alone. These people wrote code that
 <table>
   <tr>
     <td align="center" valign="top" width="25%"><a href="https://github.com/lh2892"><img src="https://github.com/lh2892.png?size=144" width="72" height="72" alt="lh2892" title="lh2892"></a><br><a href="https://github.com/lh2892"><b>lh2892</b></a><br><sub>the 6-bit n-gram table (<a href="https://github.com/bpx03/QEngine/pull/56">#56</a>)</sub></td>
-    <td align="center" valign="top" width="25%"><a href="https://github.com/noonghunna"><img src="https://github.com/noonghunna.png?size=144" width="72" height="72" alt="noonghunna" title="noonghunna"></a><br><a href="https://github.com/noonghunna"><b>noonghunna</b></a><br><sub>the converter for AutoRound exports of Qwen4-35B-A3B (<a href="https://github.com/bpx03/QEngine/pull/76">#76</a>)</sub></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/noonghunna"><img src="https://github.com/noonghunna.png?size=144" width="72" height="72" alt="noonghunna" title="noonghunna"></a><br><a href="https://github.com/noonghunna"><b>noonghunna</b></a><br><sub>the converter for AutoRound exports of Qwen4-35B-A3B (<a href="https://github.com/bpx03/QEngine/pull/76">#76</a>), slow links on three cards (<a href="https://github.com/bpx03/QEngine/pull/199">#199</a>)</sub></td>
     <td align="center" valign="top" width="25%"><a href="https://github.com/jorgermp"><img src="https://github.com/jorgermp.png?size=144" width="72" height="72" alt="jorgermp" title="jorgermp"></a><br><a href="https://github.com/jorgermp"><b>jorgermp</b></a><br><sub>GLM-5.3-Flash on four cards (<a href="https://github.com/bpx03/QEngine/pull/43">#43</a>)</sub></td>
     <td align="center" valign="top" width="25%"><a href="https://github.com/Hazelhof"><img src="https://github.com/Hazelhof.png?size=144" width="72" height="72" alt="Hazelhof" title="Hazelhof"></a><br><a href="https://github.com/Hazelhof"><b>Hazelhof</b></a><br><sub>DeepSeek's context in 3.6x less memory (<a href="https://github.com/bpx03/QEngine/pull/194">#194</a>), Flash-Next's draft limit (<a href="https://github.com/bpx03/QEngine/pull/166">#166</a>)</sub></td>
   </tr>
@@ -404,6 +405,16 @@ I build QEngine on one home machine, but not alone. These people wrote code that
     <td align="center" valign="top" width="25%"><a href="https://github.com/aarisr"><img src="https://github.com/aarisr.png?size=144" width="72" height="72" alt="aarisr" title="aarisr"></a><br><a href="https://github.com/aarisr"><b>aarisr</b></a><br><sub>a fix in the NaN diagnostics (<a href="https://github.com/bpx03/QEngine/pull/45">#45</a>)</sub></td>
     <td align="center" valign="top" width="25%"><a href="https://github.com/liqlos"><img src="https://github.com/liqlos.png?size=144" width="72" height="72" alt="liqlos" title="liqlos"></a><br><a href="https://github.com/liqlos"><b>liqlos</b></a><br><sub>lookup drafts on pipeline stages (<a href="https://github.com/bpx03/QEngine/pull/124">#124</a>)</sub></td>
     <td align="center" valign="top" width="25%"><a href="https://github.com/zhanmu-tw"><img src="https://github.com/zhanmu-tw.png?size=144" width="72" height="72" alt="zhanmu-tw" title="zhanmu-tw"></a><br><a href="https://github.com/zhanmu-tw"><b>zhanmu-tw</b></a><br><sub>dashboard statistics that can be selected and copied (<a href="https://github.com/bpx03/QEngine/pull/143">#143</a>)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/wannagoxuf"><img src="https://github.com/wannagoxuf.png?size=144" width="72" height="72" alt="wannagoxuf" title="wannagoxuf"></a><br><a href="https://github.com/wannagoxuf"><b>wannagoxuf</b></a><br><sub>DeepSeek-V4.1-Flash on two cards (<a href="https://github.com/bpx03/QEngine/pull/172">#172</a>)</sub></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/auggiesoft"><img src="https://github.com/auggiesoft.png?size=144" width="72" height="72" alt="auggiesoft" title="auggiesoft"></a><br><a href="https://github.com/auggiesoft"><b>auggiesoft</b></a><br><sub>long conversations stay in the archive (<a href="https://github.com/bpx03/QEngine/pull/167">#167</a>)</sub></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/ben0112"><img src="https://github.com/ben0112.png?size=144" width="72" height="72" alt="ben0112" title="ben0112"></a><br><a href="https://github.com/ben0112"><b>ben0112</b></a><br><sub>DeepSeek's processor code for older Xeons (<a href="https://github.com/bpx03/QEngine/pull/168">#168</a>)</sub></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/s1arsky"><img src="https://github.com/s1arsky.png?size=144" width="72" height="72" alt="s1arsky" title="s1arsky"></a><br><a href="https://github.com/s1arsky"><b>s1arsky</b></a><br><sub>small screenshots enlarged before they are read (<a href="https://github.com/bpx03/QEngine/pull/144">#144</a>)</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/tvhdc"><img src="https://github.com/tvhdc.png?size=144" width="72" height="72" alt="tvhdc" title="tvhdc"></a><br><a href="https://github.com/tvhdc"><b>tvhdc</b></a><br><sub>expert groups that the other cards map only when they read them (<a href="https://github.com/bpx03/QEngine/pull/97">#97</a>)</sub></td>
+    <td align="center" valign="top" width="25%"><a href="https://github.com/hshamilt"><img src="https://github.com/hshamilt.png?size=144" width="72" height="72" alt="hshamilt" title="hshamilt"></a><br><a href="https://github.com/hshamilt"><b>hshamilt</b></a><br><sub>a larger K/V pool on one big card (<a href="https://github.com/bpx03/QEngine/pull/146">#146</a>)</sub></td>
   </tr>
 </table>
 
@@ -414,11 +425,11 @@ And these people made it better with bug reports, ideas and tests, often on hard
 <a href="https://github.com/henrykrinkle01"><img src="https://github.com/henrykrinkle01.png?size=96" width="48" height="48" alt="henrykrinkle01" title="henrykrinkle01"></a>
 <a href="https://github.com/scrugo-labs"><img src="https://github.com/scrugo-labs.png?size=96" width="48" height="48" alt="scrugo-labs" title="scrugo-labs"></a>
 <a href="https://github.com/cristianflorett"><img src="https://github.com/cristianflorett.png?size=96" width="48" height="48" alt="cristianflorett" title="cristianflorett"></a>
-<a href="https://github.com/tvhdc"><img src="https://github.com/tvhdc.png?size=96" width="48" height="48" alt="tvhdc" title="tvhdc"></a>
 <a href="https://github.com/chimpera"><img src="https://github.com/chimpera.png?size=96" width="48" height="48" alt="chimpera" title="chimpera"></a>
 <a href="https://github.com/FurudeErika"><img src="https://github.com/FurudeErika.png?size=96" width="48" height="48" alt="FurudeErika" title="FurudeErika"></a>
 <a href="https://github.com/dgaglioni"><img src="https://github.com/dgaglioni.png?size=96" width="48" height="48" alt="dgaglioni" title="dgaglioni"></a>
 <a href="https://github.com/gbinka"><img src="https://github.com/gbinka.png?size=96" width="48" height="48" alt="gbinka" title="gbinka"></a>
+<a href="https://github.com/long4994"><img src="https://github.com/long4994.png?size=96" width="48" height="48" alt="long4994" title="long4994"></a>
 <a href="https://github.com/pancakeseo"><img src="https://github.com/pancakeseo.png?size=96" width="48" height="48" alt="pancakeseo" title="pancakeseo"></a>
 <a href="https://github.com/andrew-d"><img src="https://github.com/andrew-d.png?size=96" width="48" height="48" alt="andrew-d" title="andrew-d"></a>
 <a href="https://github.com/turnavies"><img src="https://github.com/turnavies.png?size=96" width="48" height="48" alt="turnavies" title="turnavies"></a>
@@ -432,10 +443,10 @@ And these people made it better with bug reports, ideas and tests, often on hard
 <a href="https://github.com/neilitalia"><img src="https://github.com/neilitalia.png?size=96" width="48" height="48" alt="neilitalia" title="neilitalia"></a>
 <a href="https://github.com/JanTren"><img src="https://github.com/JanTren.png?size=96" width="48" height="48" alt="JanTren" title="JanTren"></a>
 <a href="https://github.com/pewu78"><img src="https://github.com/pewu78.png?size=96" width="48" height="48" alt="pewu78" title="pewu78"></a>
-<a href="https://github.com/hshamilt"><img src="https://github.com/hshamilt.png?size=96" width="48" height="48" alt="hshamilt" title="hshamilt"></a>
-<a href="https://github.com/wannagoxuf"><img src="https://github.com/wannagoxuf.png?size=96" width="48" height="48" alt="wannagoxuf" title="wannagoxuf"></a>
-<a href="https://github.com/ben0112"><img src="https://github.com/ben0112.png?size=96" width="48" height="48" alt="ben0112" title="ben0112"></a>
 <a href="https://github.com/3dh-de"><img src="https://github.com/3dh-de.png?size=96" width="48" height="48" alt="3dh-de" title="3dh-de"></a>
+<a href="https://github.com/q8atnight"><img src="https://github.com/q8atnight.png?size=96" width="48" height="48" alt="q8atnight" title="q8atnight"></a>
+<a href="https://github.com/Vicovac"><img src="https://github.com/Vicovac.png?size=96" width="48" height="48" alt="Vicovac" title="Vicovac"></a>
+<a href="https://github.com/ppgsew"><img src="https://github.com/ppgsew.png?size=96" width="48" height="48" alt="ppgsew" title="ppgsew"></a>
 
 Thank you also to [club-3090](https://github.com/noonghunna/club-3090): around noonghunna's project a great community has grown,
 on GitHub and on Discord, and its benchmark and quality tests are part of my own release tests.

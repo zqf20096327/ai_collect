@@ -149,7 +149,7 @@ Roadmap de Engenharia de IA
 
 ## Projeto prático
 
-O [Radar de vagas](https://radar-vagas.fbossolani.workers.dev) aplica o roadmap de ponta a ponta: coleta vagas de tecnologia das páginas de carreira de empresas brasileiras e, etapa por etapa, ganha extração com LLM, busca semântica, agentes e avaliação. Cada etapa vira uma tag no [repositório](https://github.com/felipebossolani/radar-vagas), e a página da etapa mostra onde cada tópico aparece no código. A primeira é a [etapa 00](etapas/00-fundamentos-de-engenharia.md#no-projeto).
+O [Radar de vagas](https://radar-vagas.fbossolani.workers.dev) aplica o roadmap de ponta a ponta: coleta vagas de tecnologia das páginas de carreira de empresas brasileiras e, etapa por etapa, ganha extração com LLM, busca semântica, agentes e avaliação. Cada etapa vira uma tag no [repositório](https://github.com/felipebossolani/radar-vagas), e a página da etapa mostra onde cada tópico aparece no código. Já saíram as etapas [00](etapas/00-fundamentos-de-engenharia.md#no-projeto), [01](etapas/01-fundamentos-de-llm.md#no-projeto) e [02](etapas/02-prompt-e-contexto.md#no-projeto).
 
 ## Newsletter
 

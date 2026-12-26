@@ -43,7 +43,7 @@ The full list is in [docs/features.md](docs/features.md).
 
 ![Slate Studio on a phone: the first page, a film on the timeline, its storyboard, and everything you made](docs/media/phone.webp)
 
-Switch on **On your phone** on the setup page and scan the code. The computer does the work; the phone in the same Wi-Fi writes, orders, trims, watches and downloads.
+Switch on **On other devices** on the setup page and scan the code, or type it on another computer. The computer does the work; the phone in the same Wi-Fi writes, orders, trims, watches and downloads.
 
 <details><summary>More pictures of the program</summary>
 
@@ -73,6 +73,8 @@ pip install -r requirements.txt
 python backend/server.py --open
 ```
 
+**On a server or a NAS**: [docs/docker.md](docs/docker.md) has the container, with the engines beside it or on another computer.
+
 ### What you need
 
 - A graphics card from NVIDIA. Slate Studio is tested with 16 GB; the Models page says what fits yours.
@@ -94,6 +96,7 @@ enter the folder at the bottom of the setup page.
 ### Good to know
 
 - To end Slate Studio, click the engine lights (Picture, Voice, Writer) and choose “Shut down Slate Studio”, or close its window. The same lights stop the engines when you need the memory for something else.
+- Another program needs the port 7860, for example Stable Diffusion WebUI? Give Slate Studio another one: on Windows press Windows+R, enter `setx SLATE_PORT 7980` and start Slate Studio again; elsewhere start it with `SLATE_PORT=7980 ./start-slate.sh`. Its address is then http://127.0.0.1:7980, also for phones and other tools, which have to be given the new one.
 - To update, open Setup: it says when there is a new version, and gets it. What you made and your settings stay.
 - To remove it, delete its folder, the shortcuts, and the folder of the models if you chose another one. Your films are in `backend/outputs`, or in the folder you moved them to under Setup: keep that folder if you want them.
 
@@ -104,7 +107,8 @@ Browser UI (frontend/)
         │
    server.py  (FastAPI, :7860)  ── orchestrates everything
         ├── ComfyUI (:17860) ────────── Z-Image, FLUX.2 klein, Wan 2.2, LTX-2, ACE-Step, Stable Audio 3
-        ├── llama.cpp (:17861-17863) ── speech (VoxCPM2, ZONOS3-Mini tells, Drama 3 acts), only while somebody speaks
+        ├── llama.cpp (:17861-17863) ── speech (VoxCPM2, ZONOS3-Mini says calm lines, Drama 3 acts), only while somebody speaks
+        ├── natural.py (:17864) ─────── FireRedTTS3, the most natural voice, in ComfyUI's Python
         ├── whisper.cpp, sherpa-onnx ── what is said in a video and by whom, only while a video is dubbed
         └── Ollama (:11434) ─────────── storyboards and picture checks
 ```

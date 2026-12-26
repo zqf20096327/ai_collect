@@ -7,6 +7,7 @@
   <a href="#test-coverage"><img alt="Unit test line coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmikrotik-mcp%2Fmikrotik-mcp%2Fcoverage-badge%2Funit-lines.json" /></a>
   <a href="https://mikrotik-mcp.usestrict.dev/docs"><img alt="Documentation" src="https://img.shields.io/badge/docs-field%20guide-1F2937.svg" /></a>
   <a href="https://glama.ai/mcp/servers/mikrotik-mcp/mikrotik-mcp"><img alt="MikroTik MCP on Glama" src="https://img.shields.io/badge/Glama-MCP%20listing-7C3AED.svg" /></a>
+  <a href="https://allmcps.com/mcp/mikrotik-mcp-bun?verify=e32928c1-0947-4b16-a0a2-b1a8edb2ac1f"><img alt="MikroTik MCP on AllMCPs" src="https://allmcps.com/api/badge/mikrotik-mcp-bun" /></a>
 </div>
 
 **MikroTik MCP** connects Claude, Codex and other MCP clients to one or more MikroTik routers. Inspect the network, investigate a connection, preview changes and verify the result. The server runs on **Bun** and uses SSH by default; no agent is required on the router.
@@ -115,6 +116,8 @@ Open `http://127.0.0.1:9090`. The dashboard brings together:
 - **Controlled changes:** plans, Safe Mode, access scope, transactions, rollouts, snapshots and recovery workflows.
 - **MCP workspace:** tool-call tracing, configuration, memory, prompts and module controls.
 - **Enterprise MCP & observability:** live `notifications/progress` updates, interactive MCP Elicitation approvals, subscribable `mikrotik://live/*` resources, OAuth 2.1/OIDC JWT + JWKS authentication with RBAC roles (`viewer`, `vpn-operator`, `firewall-admin`, `operator`, `admin`) and sliding-window rate limiting on Streamable HTTP, native RouterOS 6.43+ Binary API/API-SSL (`8728`/`8729`) client, GitOps config history/diff/revision tools, and zero-dependency OpenTelemetry OTLP/HTTP tracing (`OTEL_EXPORTER_OTLP_ENDPOINT`).
+
+Use [operational memory](docs/content/docs/dashboard/memory.md#operational-memory) to search recorded tasks, trace a change to its verification, compare explicitly shared outcomes and export anonymized ATIF trajectories.
 
 See [every dashboard page](https://mikrotik-mcp.usestrict.dev/docs/dashboard), with full-page previews and instructions for its controls and limitations.
 

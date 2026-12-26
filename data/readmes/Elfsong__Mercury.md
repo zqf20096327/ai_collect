@@ -56,21 +56,31 @@ accelerate  launch --main_process_port 30003  main.py  \
 ```
 
 ```python
-# Option 2 (this library):
-import os
-os.environ["OPENAI_API_KEY"] = 'YOUR_OPENAI_KEY'
+# Option 2: evaluate an existing archive. No model SDK or API key needed.
+from src.evaluator import DistributeWiseEvaluator
 
-# Instantiate evaluator with model_name
-# Set do_generate to True if you are going to load the specific language model during evaluator initialization.
-from src import evaluator as Evaluator
-evaluator = Evaluator.DistributeWiseEvaluator(model_name_or_path='openai/gpt-3.5-turbo-1106', do_generate=True)
-
-# Generate code samples
-evaluator.generate(num_samples_per_task=1)
-
-# Evaluate code samples using the Mercury benchmark
-evaluator.evaluate(num_samples_per_task=1)
+evaluator = DistributeWiseEvaluator("my-model", do_generate=False, sample_file="my-samples.json")
+report = evaluator.evaluate(num_samples_per_task=5, seed=42)
+print(report["pass_sample"], report["beyond"], report["by_difficulty"], report["macro"])
 ```
+
+`python -m src.evaluator --model_name_or_path my-model --sample-file my-samples.json
+--samples 5 --do_evaluate --output new-report.json` evaluates K samples per problem.
+For generation use a new archive path and `--do_generate`. A larger archive is
+subsampled without replacement using `--seed`; a smaller or incomplete archive is
+rejected. Pass@1 requires a separate one-sample run and is not inferred from K=5.
+
+Beyond is `(max_ref - clip(runtime, min_ref, max_ref)) / (max_ref - min_ref)`.
+The score is zero for failures and includes **all N × K** samples. When all
+passing references tie, an equally fast or faster solution earns one, otherwise
+zero. No passing reference invalidates the evaluation. `macro` is the equal-weight
+mean across Easy/Medium/Hard, available when all three strata are present; `gap`
+uses Pass-sample, not a separate Pass@1. Scores are fractions, not percentages.
+The wall-clock timer covers instantiation through the complete test suite.
+
+Local evaluation requires NumPy, datasets, tqdm, lctk and sortedcontainers.
+Run `python -m unittest discover -s tests` for offline checks. The subprocess
+guard is not a security boundary: run generated code only in an isolated environment.
 
 ## Benchmark Visualization
 ![mercury_benchmark](https://github.com/Elfsong/Mercury/assets/12135272/4b4b2126-a06c-43dc-ae16-2848d9f77a69)

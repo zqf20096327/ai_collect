@@ -5,7 +5,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v8.8.3** / 現在のソース版: **v8.8.3**
+> Current source version: **v9.0.0** / 現在のソース版: **v9.0.0**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -21,6 +21,8 @@ OpenAI and Gemini support free page composition with four to eight panels in col
 [![Download the Windows local app ZIP / Windows用ローカルアプリZIPをダウンロード](docs/assets/local-download-banner.png)](https://github.com/FURUYAN1234/nano-banana-pro/archive/refs/heads/main.zip)
 
 **One ZIP for Windows** — The app includes the local MCP server and the manga production skill. The launcher downloads and verifies the runtime on first use. You only need to download the app ZIP yourself. / **Windowsで手動ダウンロードするのは本体ZIPひとつです。** MCPサーバーと単体の漫画制作スキルを同梱しています。初回起動時にランチャーが実行用パッケージを自動で取得・検証します。
+
+**Print and editable pages / 原稿用紙と編集用ファイル** Pick a paper size in STEP1. STEP4 keeps the current sheet beside the selected image. The four single-format buttons use the original layout. The button below them fits the page to the selected paper. [See the print settings, dpi and formats](docs/releases/v9.0.0.md). / STEP1の初期値はオリジナル（原寸）です。STEP4では画像のすぐ下にある生成履歴から1枚を選び、「現在の原稿書式」で保存先の用紙を確認します。個別の4ボタンは作画時の構図を残します。その下のボタンで、設定した用紙に合わせて書き出せます。[原稿用紙・解像度・保存形式の使い分け](docs/releases/v9.0.0.md)
 
 **Crossing panel borders / 人物の枠越え** In STEP2, specify which part of the character crosses into which panel. Keep the neighboring face and speech balloon visible. Check the overlap in STEP4. / STEP2で「右の大ゴマから主人公の腕が左上の小ゴマに入る」と指定し、隣の人物の顔と吹き出しを空けます。STEP4で枠をまたぐ輪郭を確認します。[Example / 指定例](docs/releases/v8.8.3.md)
 
@@ -478,6 +480,4 @@ Relative shooting origins such as a wide view from below a reference surface and
 
 For a detail panel, the Camera line can specify a close-up from slightly above a workbench on the diagonal right. STEP2 reads the relative height and STEP3 carries both the high viewpoint and the tight framing into the drawing instructions. A close-up without a height or pitch leaves the elevation unspecified. / 手元を見せるコマでは、Camera欄に「作業台の高さより少し上、右斜めからの寄り」と書けます。STEP2で基準面との高低差を読み取り、STEP3で撮影位置と寄りの画角を描画指示へ渡します。高さやレンズの向きが書かれていなければ、「寄り」だけでは上下角は決まりません。
 
-Drawing options: STEP2 mosaic masking starts on. STEP3 watermarking starts off and remembers the manual choice in this browser. The former adds a large-mosaic instruction to scenario and image prompts; disabling the latter removes both footer marks. The settings apply to OpenAI/Gemini API and Web-copy prompts. Rebuild from STEP2 for mosaic changes or STEP3 for watermark changes; toggling alone does not call an API. The mosaic setting lasts until a full reset or reload. Changes apply when you generate a new image. / 描画オプション：STEP2の「版権キャラクターにモザイクをかける」は初期状態でオンです。STEP3の「ウオーターマークを表記する」は初回オフで、手動作画での選択はそのブラウザーに保存します。前者はシナリオ構築と最終画像プロンプトに「版権キャラクターにおおきなモザイクをかける」を追加し、後者をOFFにすると左右のフッターの描画指示を外します。OpenAI／GeminiのAPIとWeb用コピーに共通で反映します。設定変更後はモザイクならSTEP2、ウオーターマークならSTEP3から再作成してください。変更だけでAPIは実行されません。モザイクの選択は全設定リセットまたは再読込まで保持します。設定の変更は次の作画から反映し、対象判断・描画は実画像で確認してください。
-
-STEP3’s 「吹き出しに句点をつける」 setting is ON by default. It controls the Japanese full stop (。) in speech balloons. Question and exclamation mar
+Drawing options: STEP2 mosaic masking starts on. STEP3 watermarking starts off and remembers the manual choice in this browser. The former adds a large-mosaic instruction to scenario and image prompts; disabling the latter removes both footer marks. The settings apply to OpenAI/Gemini API and Web-copy prompts. Rebuild from STEP2 for mosaic changes or STEP3 for watermark changes; toggling alone does not call an API. The mosaic setting lasts until a full reset or reload. Changes apply when you generate a new

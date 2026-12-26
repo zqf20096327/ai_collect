@@ -4,11 +4,11 @@
 
 **Claude Code, Codex, Copilot and more in one small native app for Mac and Windows.**
 
-[**Mac, Apple silicon**](https://github.com/d1vai/d1v-app/releases/download/v2.0.9/D1V-AppleSilicon.dmg) ·
-[**Mac, Intel**](https://github.com/d1vai/d1v-app/releases/download/v2.0.9/D1V-Intel.dmg) ·
+[**Mac, Apple silicon**](https://github.com/d1vai/d1v-app/releases/download/v2.1.0/D1V-AppleSilicon.dmg) ·
+[**Mac, Intel**](https://github.com/d1vai/d1v-app/releases/download/v2.1.0/D1V-Intel.dmg) ·
 [**Windows preview**](https://github.com/d1vai/d1v-app/releases/tag/windows-v2.0.1) ·
 [**iPhone and iPad**](https://apps.apple.com/us/app/d1v-ai-coding-workspace/id6760222863) ·
-[**Android**](https://github.com/d1vai/d1v-app/releases/download/v2.0.9/D1V.apk)
+[**Android**](https://github.com/d1vai/d1v-app/releases/download/v2.1.0/D1V.apk)
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
@@ -123,10 +123,10 @@ Method and raw numbers:
 
 | Platform | Client | Local agent sessions | Status |
 |---|---|---|---|
-| macOS 14 or later | SwiftUI, `apple/` | Yes | Released: [v2.0.9](https://github.com/d1vai/d1v-app/releases/tag/v2.0.9), Apple silicon and Intel |
+| macOS 14 or later | SwiftUI, `apple/` | Yes | Released: [v2.1.0](https://github.com/d1vai/d1v-app/releases/tag/v2.1.0), Apple silicon and Intel |
 | Windows 10 2004 or later | WinUI 3, `winui/` | Yes | [Unsigned preview 2.0.1](https://github.com/d1vai/d1v-app/releases/tag/windows-v2.0.1), x64 and ARM64 |
 | iOS and iPadOS 17 or later | SwiftUI, `apple/` | No, cloud projects | [App Store](https://apps.apple.com/us/app/d1v-ai-coding-workspace/id6760222863) |
-| Android | Flutter, `flutter/` | No, cloud projects | [APK](https://github.com/d1vai/d1v-app/releases/download/v2.0.9/D1V.apk) in the v2.0.9 release |
+| Android 8.0 or later | Kotlin, `native/android/` | No, cloud projects and paired computers | [APK](https://github.com/d1vai/d1v-app/releases/latest/download/D1V.apk) |
 | Linux | None | In a terminal, with [d1v-cli](https://github.com/d1vai/d1v-cli) | No desktop app |
 
 Windows may show a SmartScreen warning because the preview is not signed. It does not update
@@ -179,10 +179,15 @@ scripts\build.ps1 -Configuration Release -Daemon ..\..\d1v-cli\target\release\d1
 ARM64 needs extra setup. See [winui/README.md](winui/README.md) for that, for tests and for
 packaging.
 
-## Flutter client
+### Android
 
-The older Flutter client is in [`flutter/`](flutter/README.md). It is kept there temporarily,
-until the native clients cover its platforms.
+You need JDK 17 and the Android SDK (platform 35). From `native/android/`:
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+See [native/android/README.md](native/android/README.md) for tests, the demo and releases.
 
 ## More
 

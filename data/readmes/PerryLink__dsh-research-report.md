@@ -45,8 +45,6 @@ dsh plugin --profile web add dsh-research-report
    ```sh
    # npm 渠道（推荐）
    dsh plugin --profile web add dsh-research-report
-   # 1024 商店渠道：先 npm i -g dsh1024，再
-   dsh1024 plugin --profile web add dsh-research-report
    # git 渠道（最新 main）
    dsh plugin --profile web add github:PerryLink/dsh-research-report
    ```
@@ -65,7 +63,10 @@ dsh plugin --profile web add dsh-research-report
 3. **验证与卸载**：
 
    ```sh
+   # macOS / Linux
    dsh --profile web --dump-config | grep dsh-research-report
+   # Windows PowerShell
+   dsh --profile web --dump-config | Select-String dsh-research-report
    # 离线复核已封存报告：
    dsh-research-verify --report research-reports/<topic>/<YYYYMMDD-HHmmss>
    # 卸载：dsh plugin --profile web remove dsh-research-report
@@ -209,7 +210,7 @@ kind=sealed; verdicts[0]={"claimId":"c1","status":"unverified","note":"claim bin
 | 平台 | 全平台（宿主工具 + 可选浏览器结果卡 + 独立 `dsh-research-verify` CLI） |
 | 模型 | 确定性核查无需模型；可选 advisory 复核使用捕获的会话模型路由 |
 
-版本注记：npm 历史上跳过 `0.4.8`–`0.4.12`，当前发布线为 `0.5.8`。
+版本注记：npm 历史上跳过 `0.4.8`–`0.4.12`，当前发布线为 `0.5.9`。
 
 ## 开发与生态
 

@@ -6,8 +6,6 @@
 
 <p align="center">
   <a href="https://memcode.ai"><img src="https://img.shields.io/badge/Website-memcode.ai-8A7CFF?style=for-the-badge" alt="memcode.ai"></a>
-  <a href="https://github.com/memcode-ai/memcode/releases"><img src="https://img.shields.io/github/v/release/memcode-ai/memcode?style=for-the-badge&color=blue" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
 </p>
 
 ## Memcode
@@ -114,18 +112,7 @@ committed.
 curl -fsSL https://memcode.ai/install.sh | sh
 ```
 
-Or with Go:
-
-```bash
-go install github.com/memcode-ai/memcode@latest
-```
-
-Or build from source:
-
-```bash
-git clone https://github.com/memcode-ai/memcode
-cd memcode && go build -o memcode .
-```
+Windows: `irm https://memcode.ai/install.ps1 | iex`
 
 Then run `memcode` in a repo.
 
@@ -181,4 +168,4 @@ The CLI is the agent: all model selection, escalation, and recovery run client-s
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Proprietary. See [LICENSE](LICENSE).

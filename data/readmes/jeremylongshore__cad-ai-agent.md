@@ -1,5 +1,11 @@
 # cad-dxf-agent v1.0.0
 
+<!-- intent-select-partner:start -->
+<p><a href="https://intentsolutions.io/"><img src="https://raw.githubusercontent.com/intent-solutions-io/.github/b82af5d3e7951d85e39ea9e65cc24ee8278722a7/assets/brand/claude-select-partner.svg" alt="Intent Solutions: Claude Partner Network Select Services Partner" width="300" height="95" /></a></p>
+
+Intent Solutions is a Claude Partner Network Select Services Partner.
+<!-- intent-select-partner:end -->
+
 Drawing Intelligence Platform for AEC professionals.
 
 Upload a DXF or vector PDF—or a DWG when the optional ODA File Converter is installed—describe what you need in plain English, and get structured edits, compliance reports, quantity takeoffs, health assessments, RFIs, and drawing summaries, all without the AI ever touching your original file.
@@ -63,11 +69,14 @@ This single-user setup runs on your computer with a local SQLite document librar
 |-----------|---------|
 | DXF files (2D) | DWG native editing; DWG import/export requires the separately installed ODA File Converter |
 | Model space + paper space layouts | |
-| LINE, LWPOLYLINE, TEXT, MTEXT, INSERT, CIRCLE, ARC | Dimension regeneration |
-| 13 edit operations (move, edit_text, delete, add_block, rotate, copy, scale, mirror, add_line, add_polyline, add_circle, add_arc, add_text) | Xrefs |
-| Compliance screening (ADA, IBC 2021, residential) | Title block revision table |
+| LINE, LWPOLYLINE, TEXT, MTEXT, INSERT, CIRCLE, ARC | |
+| [Regenerate linked linear, aligned, angular, radius, diameter and X/Y ordinate dimensions](#check-dimensions-before-an-edit) | Nested and cross-layout dimension updates |
+| 13 edit operations (move, edit_text, delete, add_block, rotate, copy, scale, mirror, add_line, add_polyline, add_circle, add_arc, add_text) | |
+| [Inspect, measure and compare nested DXF paths](#check-external-dxf-references) · [Save a drawing set](#save-and-reissue-a-drawing-set) · [Issue a host revision with its references](#issue-a-referenced-sheet) | Editing externally owned entities through the host |
+| Compliance screening (ADA, IBC 2021, residential), [single-floor exit routes](#trace-a-route-to-a-designated-exit) and [reviewed PDF project limits](#check-a-measured-quantity-against-project-rules) | Regulatory sign-off |
+| [Preview title-block rows](#preview-a-title-block-revision) and [issue an approved ISSUE_BOX or text grid row in the browser, desktop or CLI](#issue-an-approved-title-block-row) | Native writes to other templates and ACAD_TABLE entities |
 | Health reports + quality metrics | |
-| Automated quantity takeoff | |
+| Automated quantity takeoff and [selected DXF spans, routes and area ratios](#measure-dxf-spans-routes-and-area-ratios) | |
 | Plain-English drawing summaries | |
 | RFI generation | |
 | Zone/room detection with area calc | |
@@ -79,6 +88,139 @@ This single-user setup runs on your computer with a local SQLite document librar
 | Desktop app (Windows + Linux) | |
 | Pluggable LLM provider (bring your own) | |
 | OpenTelemetry tracing (console, OTLP, GCP Trace) | |
+
+### Check dimensions before an edit
+
+In the workstation, open a DXF, propose a move and choose **Review Selected**.
+**Dimensions** lists the affected annotations before approval. Expand **Needs review**
+to inspect detached dimensions and **Other links** to see the sources of neighboring
+annotations. **Save dimension review** exports the original dependency report.
+The preview separately shows the proposed measurements in drawing units and the
+labels that will print. Check literal labels against the new values before issue.
+
+Try `scale 31 by 1.5 about (0,0)` on `tests/fixtures/revision/dimensions/styled.dxf`.
+Both measurements change from 120 to 180 mm. One label prints 180 and the other
+keeps the drafter’s literal FIELD. Choose **Approve & Apply** and **Download Edited DXF**.
+The coincident locked Survey line and its 120 mm dimension stay unchanged.
+
+In the desktop editor, use **Plan & Preview**, check the operations you want
+and choose **Review Selected**. Check the affected handles, printed labels and
+detached annotations. Changing the selection requires another review. Choose
+**Approve & Apply** and save a new DXF.
+
+After an edit regenerates dimensions, choose **Save dimension receipt** in the
+workstation or desktop. Keep the exact DXF from immediately before that edit
+and the saved copy. For the example above, save the copy as `edited.dxf` and run
+
+```bash
+sheet=tests/fixtures/revision/dimensions/styled.dxf
+cad-analyze dimensions "$sheet" --issued edited.dxf --verify dimension-receipt.json
+```
+
+The check reads both drawings, finds changed LINE and CIRCLE sources, rebuilds the
+expected measurements and checks native links, labels, graphics and the two file
+hashes. It covers the regenerated annotations. Check unrelated geometry and
+unresolved warnings separately. A receipt alone cannot establish who authorized
+an edit. Desktop Undo and Redo restore the receipt for the active history entry.
+Keep the exported JSON to check the copy in another session.
+
+For a pair of revisions, run `cad-revision dry-run original.dxf revised.dxf --dimensions`.
+This previews the effects of `apply --approve-all` in memory. Pending decisions
+stay pending. Inspect any failures before applying. After saving the delivery,
+use `cad-analyze dimensions original.dxf --issued edited.dxf --output receipt.json`
+to record a fresh check. Repeat `--edit HANDLE` for each affected source if a
+transform left its coordinates unchanged.
+
+For decimal linear and aligned dimensions in the XY plane at zero elevation, each extension
+point must have a verified native link to a LINE endpoint on the same layout.
+The edit updates the snap points, native measurement, arrows and label in the
+existing dedicated graphics block. An aligned dimension turns with the span.
+A linear dimension keeps its projection angle. The app reopens the saved DXF
+and withholds the copy if these checks fail. Revision bundles record the results
+in `dimension_verification` and can retain independent successful edits.
+
+For a worked angle and circle example, open
+`tests/fixtures/revision/dimensions/angles-mm.dxf` and request
+`rotate 32 by -30 degrees about (0,0) then scale 33 by 1.5 about (90,0)`.
+Both angles change from 90° to 60°. The literal FIELD stays visible. The
+circle now reads R30 and Ø60. Undo returns to 90°, R20 and Ø40. To check the
+original dependency report, save it before approving and run
+
+```bash
+cad-analyze dimensions tests/fixtures/revision/dimensions/angles-mm.dxf \
+  --edit 32 --edit 33 --verify dimension-review.json
+```
+
+The same zero-elevation and layout limits apply. A two-line angle requires
+two LINEs meeting at one endpoint. A three-point angle requires three
+verified LINE endpoint picks. The arc stays in the measured sector, with
+its original radius. The review displays decimal degrees. A radius or
+diameter requires a verified CIRCLE center snap and matching rim geometry.
+Moving or resizing the circle preserves the direction of the dimension line.
+
+For X and Y ordinates, open `tests/fixtures/revision/dimensions/ordinate.dxf`.
+Request `move 32 by (15, -5) then move 31 by (5, 2)`. The hole moves to
+(65, 40) mm. Its X datum moves to (15, 22), so X changes from 40 to 50 mm.
+Y uses a fixed origin at (10, 20), so it changes from 25 to 20 mm.
+The third measurement changes from 85 to 80 mm and still prints FIELD.
+
+The origin, feature or both can link to LINE endpoints or CIRCLE centers on
+the same zero-elevation XY layout. Unlinked points stay fixed. The leader
+follows the feature and keeps its offset. Readings are absolute distances
+along the dimension's local X or Y axis, including on rotated axes.
+Check the printed label before issue, especially for manual text.
+
+The app blocks affected changes when a source is deleted, a span collapses,
+a sector becomes ambiguous, or a source and its association disagree.
+It also guards against shared graphics, locked layers and style drift.
+Detached annotations and reviewer mappings require a separate manual check.
+No proximity matching is performed.
+
+To see a blocked style mismatch, upload the following file and request `move 31 by (3, -2)`.
+Replay the downloaded JSON from the checkout with the installed CLI.
+
+```bash
+sheet=tests/fixtures/revision/dimensions/shop.dxf
+cad-analyze dimensions "$sheet" --edit 31 --verify dimension-review.json
+cad-analyze dimensions "$sheet" --delete 7D --output deletion.json
+```
+
+Repeat `--edit` or `--delete` for multiple handles. Verification covers the exact source bytes,
+the selected source handles, deletion status and the dependency report. It does not
+authorize a transform or check its displacement. The report covers top-level dimensions in
+model and paper layouts. A linked linear or aligned dimension has two recorded extension
+points matching specific LINE endpoints. A link describes the association only. A manual
+label, missing graphics or a locked layer can still require review. Angles driven by polyline
+subentities, manually placed text, external references, other snap types and
+incomplete associations need manual checks.
+
+For affected linked and mapped pairs the reviewer also renders the original endpoints in
+a scratch drawing. **Saved style would change** identifies differences in lines, arcs, arrow
+inserts, labels or definition points even before geometry moves. Check those annotations
+against the issued drawing. This compares native primitives in order, including arrow
+names and scales. It does not compare font files or custom arrow block contents. An
+unusual primitive order can require review. The check covers up to 256 affected pairs
+and 128 primitives per dimension. Larger cases get an explicit review notice.
+
+To document a detached or disputed association, save a mapping like this as
+`mapping.json`. Copy the source digest from the report. Confirm the two endpoints
+in definition point order against the original drawing, especially for overlapping lines.
+
+```json
+{
+  "source_sha256": "84920daf5d59b235bec2d26605390e08476ec10b6a2cac6da39c5ed3a379b428",
+  "choices": [{
+    "layout": "Model",
+    "dimension": "5B",
+    "points": [{"handle": "31", "endpoint": "start"}, {"handle": "31", "endpoint": "end"}]
+  }]
+}
+```
+
+Run `cad-analyze dimensions "$sheet" --mapping mapping.json --edit 31 --output mapped.json`.
+The CLI checks both picks on the named layout and keeps disputed native links visible.
+Use the same mapping when replaying the report. This read-only check leaves the DXF and
+its native associations intact.
 
 ### Identify drawing sheets and revisions
 
@@ -105,6 +247,71 @@ The manifest records the page label separately from the drawing sheet number. It
 the media and crop boxes, visible bounds, rotation, and PDF UserUnit. The six values in
 `to_display` map a source point to the visible page measured from the top left as
 `(a*x + c*y + e, b*x + d*y + f)` in page units. Real-world quantities require a calibrated scale.
+
+### Check external DXF references
+
+In **Documents → Check DXF references**, select a ZIP that preserves the project folders. Enter the host path inside the ZIP, such as `plans/site.dxf`, then choose **Check references**. The check leaves the active drawing and library alone until you choose **Save drawing set**. A complete report means all eligible links were resolved. Choose **View and measure paths** to inspect the host and linked paths together. Ordinary single-file commands and the main editor still read the host alone.
+
+Use the installed CLI to inspect the same ZIP or a relocated project directory. The host path is relative to the supplied directory or archive. Save the review in a new file.
+
+```bash
+cad-analyze xrefs plans/site.dxf --archive project.zip --output links.json
+cad-analyze xrefs plans/site.dxf --root relocated-project --verify links.json
+```
+
+To replace an old absolute path, open the affected row, choose **Map recorded path**, enter the target's path in the ZIP and check again. The mapping applies to every occurrence of that recorded path. To declare an intentionally unloaded reference, choose **Mark block unloaded** on the resolved entry. The report flags affected quantities until the block is included again. Repeat the same decisions explicitly when verifying with the CLI.
+
+```bash
+cad-analyze xrefs plans/site.dxf --archive project.zip \
+  --remap 'C:\Issued\base.dxf' survey/base.dxf \
+  --unload plans/site.dxf Underlay --output reviewed-links.json
+```
+
+The check follows attachments in each linked model and includes direct overlays. It lists nested overlays as excluded. It stops a circular path at the returning insert, preserves valid siblings and records the exact loop. The report identifies the host layout, parent handles, array cells, original reference paths, source hashes and each resolved placement. Check recorded paths before sharing the JSON.
+
+Exit **0** means complete reference coverage. Exit **1** still gives a report with gaps, even on a successful replay. Do not issue quantities as complete for the listed layouts. Exit **2** means invalid input, a limit violation, a report mismatch or an output error. A missing file never falls back to a matching basename. Absolute paths require explicit remapping. A different unit system requires the corresponding uniform conversion in the native insert scale, which is applied once. Unknown or contradictory units require review.
+
+Use a dedicated project folder with regular DXF files. The check limits each DXF to 25 MiB, the ZIP and total bytes read from drawings to 100 MiB each, the index to 1,024 DXFs in 10,000 entries, and traversal to 100,000 insert cells, 10,000 reference records and 32 levels. Reference reports up to 25 MiB can be replayed. [Try the nested steel drawing set](tests/fixtures/revision/README.md#check-a-relocated-drawing-set)
+
+#### Save and reissue a drawing set
+
+1. In **Documents → Check DXF references**, check a ZIP with **View and measure paths** off. Supply the relative host path for a new project. A ZIP delivered by IntentCAD already identifies its host.
+2. Review the included files and resolve every gap. Choose **Save drawing set**. The host, required sidecars and `drawing-set.json` count as one library document. The saved ZIP must fit the 25 MiB per-document limit and the remaining library quota. A temporary source server needs `CAD_LOCAL_LIBRARY_DIR` for persistence. Compose already provides persistent storage.
+3. Open the document card to edit the host alone. Approve the edit, then open **Info → Review set**. Choose **Latest saved** or **Original set**. Confirm the host revision and file hashes. **Download verified ZIP** rechecks that preview before delivery. If the saved revision changes, refresh the preview. Unsaved tab changes are excluded.
+4. A recipient can use **Check DXF references** on the unopened ZIP. Leave the host blank. Select **View and measure paths** to inspect all placements. Review the original paths and any private content before sharing.
+
+The installed CLI works offline. Start with a clean output directory and keep the original review for independent comparison.
+
+```bash
+cad-analyze xrefs plans/site.dxf --root project --output checked.json
+cad-analyze xrefs plans/site.dxf --root project --verify checked.json --package issued.zip
+cad-analyze xrefs --archive issued.zip --verify checked.json
+cad-analyze xrefs --archive issued.zip --geometry
+```
+
+The ZIP contains each reachable native DXF once, under its relative name. It omits unrelated files and drawings used solely as suppressed nested overlays. It preserves original DXF bytes, including absolute path strings. IntentCAD reapplies reviewed remaps from the manifest. A separate CAD reader may require manual relinking. The manifest records sizes, hashes, handles and transforms. It detects inconsistencies within the set. To check against the sender's approved revision, verify a separately retained report. Internal consistency alone cannot establish who sent the file.
+
+An incomplete link check can produce a review, but packaging requires complete links. Reopen the ZIP intact or unpack it into a dedicated directory and use `--root`. A changed sidecar, missing file, altered placement or unexpected member can prevent verification. Keep the original for review and prepare revisions from the source project. [Try the editable fixture](tests/fixtures/revision/README.md#reopen-a-portable-set)
+
+#### Review paths and sidecar changes
+
+Choose **Documents → Check DXF references → View and measure paths**. Add a **Revision ZIP** to compare two sets with the same host path and host units. The path mappings and unloaded blocks apply to both sets. Select **Compare paths** and choose a changed path to zoom in. Switch between **Original** and **Revision** at the same scale. The dashed line shows the other version. Inspect the source file, handle, array cells, XYZ endpoints and length. Use **Fit all paths** to see the placement in context. The read-only view never adds foreign handles to the active drawing.
+
+```bash
+cad-analyze xrefs plans/site.dxf --archive issued.zip --geometry --output paths.json
+cad-analyze xrefs plans/site.dxf --archive issued.zip --compare-archive revised.zip --output changes.json
+cad-analyze xrefs plans/site.dxf --root issued --compare-root revised --verify changes.json
+```
+
+The report counts each placement once, including coincident placements on separate branches. Plan views project paths onto XY. Lengths use XYZ after the full insertion transform. The length calculation uses native line segments and curves, independent of preview sampling. It covers LINE, straight and bulged polylines, 3D polylines, ARC, CIRCLE, ELLIPSE and supported control-point splines. Totals include paths on hidden and locked layers and use the full geometry before display clipping. Each layout has separate totals by source layer. Paper space uses layout units. Annotations, filled faces, images and viewports are outside the linear measurement and listed separately. This review does not calculate floor area or symbol quantities.
+
+The review matches each owner path, sequence of insert handles and array cells, and entity handle within a host layout. It reports changed file digests separately, even for a metadata change. Renaming a file or replacing handles can appear as removals and additions. An unresolved reference, unmeasurable path or missing model units leaves the affected subtotal incomplete. The report withholds that layout’s change and marks unmatched paths unverified. Exit 1 preserves this warning when replaying a partial report. Geometry review allows 100,000 placed entities and 150,000 preview points per set within the report size limit.
+
+### Drawing review limits
+
+The workstation accepts individual source uploads up to 25 MiB. For local CLI sheet matching, DXF quantity comparisons, redline review and PDF quantity changes, each original can be up to 512 MiB. Use regular files for these operations. Each reviewed label, calibration, saved report or preview can be up to 25 MiB. A sheet comparison accepts up to 1,024 reviewed labels per revision and 4,096 confirmed pairs. Manual redline registration accepts up to 256 point pairs in the workstation. Use the CLI to reopen a larger registration with up to 4,096 pairs.
+
+When measuring a PDF, check **all** pages in the calibration against the same original. A missing page or mismatched crop stops the measurement even if the selected page looks correct. A path or area can contain up to 100,000 vertices in total, including up to 1,024 openings.
 
 ### Match sheets across drawing revisions
 
@@ -366,6 +573,63 @@ Trace each opening strictly inside the exterior, with space between openings. In
 edge recesses in the exterior trace. The entire gross footprint, including openings,
 must lie within a confirmed viewport and use one scale.
 
+### Verify a PDF quantity against its original files
+
+For a length, route or area, export a separate evidence file after measuring.
+The slab example above records 1,120 ft² net. A reviewer can recalculate that
+quantity and check the page, crop, rotation, scale and units in one command.
+
+```bash
+cad-analyze review-pdf-measurement slab-net.json --source slab.pdf \
+  --calibration slab-scale.json --export-evidence slab-evidence.json
+cad-analyze review-pdf-measurement slab-net.json --source slab.pdf \
+  --calibration slab-scale.json --check-evidence slab-evidence.json
+```
+
+Choose a new filename for the export. Give the reviewer all four files.
+Version 1 records SHA-256 hashes of the original PDF, full calibration and saved
+measurement. Even reformatting either input JSON file changes its hash. A mismatch
+returns exit code 2. This check establishes consistency with the supplied files.
+It cannot authenticate their author or confirm the accuracy of the chosen scale.
+
+### Check a measured quantity against project rules
+
+A reviewer can compare a verified PDF length, routed length or net area with a
+project limit. Try the [example rules](tests/fixtures/pdf_review/project-rules.json)
+from the repository root. They use a fictional specification and assign the
+exact [issued trace](tests/fixtures/pdf_review/issued-area.json) to the ground
+floor. The slab has 40 × 30 − 6 × 10 − 4 × 5 = **1,120 ft²** remaining.
+It meets the example minimum exactly.
+
+```bash
+cad-analyze review-pdf-measurement tests/fixtures/pdf_review/issued-area.json \
+  --source src/cad_dxf_agent/examples/slab/slab.pdf \
+  --calibration tests/fixtures/pdf_review/issued-calibration.json \
+  --rules tests/fixtures/pdf_review/project-rules.json --export-evidence findings.json
+```
+
+Repeat with `--check-evidence findings.json` in place of `--export-evidence findings.json`.
+The CLI recalculates the measurement and every finding from the supplied files.
+Exit code 0 means the calculation or replay succeeded. Read each finding for
+the outcome. Invalid files, changed findings and a changed rules file during
+replay return 2. Keep the original rule file with each review.
+
+To check your own trace, copy the example rules. Set `measurement_sha256` to
+the SHA-256 of your saved measurement JSON and confirm its `level`. Use one
+entry per rule ID. Record the specification, section, version, reviewer,
+applicable levels and absolute tolerance. Set the operation to `pdf.length`,
+`pdf.path_length` or `pdf.net_area` and use the measurement’s exact unit.
+Set `review_status` to `reviewed` only after review. The CLI cannot authenticate
+a reviewer or infer the level from the sheet.
+
+- `pass` and `fail` compare the measured value to the minimum minus tolerance
+  or the maximum plus tolerance. Equality passes.
+- `not_applicable` means the identified level falls outside the rule’s scope.
+- `needs_review` flags missing review details, a different trace, incompatible
+  units, incomplete coverage or a regulatory provision. Rules with
+  `basis` set to `regulatory` can record a jurisdiction and section but always
+  require qualified review. This workflow provides no regulatory sign-off.
+
 ### Review a saved PDF measurement
 
 For a straight length, route or area, add `--output report.json` when measuring to save
@@ -590,6 +854,414 @@ cad-analyze example --output office.zip
 
 The example should report **PARTITIONS +20.00 ft** and **OUTLET +1.00 ea**. This archive installs the base DXF CLI. If pip reports that it cannot find a matching distribution, check the named dependency and rebuild the wheelhouse on a matching connected computer with a compatible binary wheel available.
 
+### Inspect selected drawings from an MCP client
+
+Use a local Model Context Protocol (MCP) client to review a drawing pair without
+giving it a shell or directory access through this server. The host starts
+`cad-mcp` over standard input and output. There is no network listener, account
+or model key to configure. The client can forward returned drawing data to its
+own model provider. Choose a client and files approved for that use.
+
+From a checkout with the virtual environment active, run
+`python -m pip install '.[mcp]'`. For PDF operations, follow the
+[image installation instructions](#install-the-patched-image-dependency)
+and use `python -m pip install -r web/backend/requirements-pillow.txt '.[mcp,convert]'`.
+
+Configure your client's stdio server with absolute paths. Replace both sample
+paths below. On Windows the executable is `.venv\\Scripts\\cad-mcp.exe`.
+
+```json
+{
+  "mcpServers": {
+    "cad": {
+      "command": "/path/to/checkout/.venv/bin/cad-mcp",
+      "args": [
+        "--workspace", "/path/to/checkout/src/cad_dxf_agent/examples/office",
+        "issued.dxf", "addendum.dxf"
+      ]
+    }
+  }
+}
+```
+
+Ask the client to list the approved sources, compare issued.dxf to addendum.dxf
+in feet, and show the handles for each changed row. Expect **20 ft of added
+partitions** on handle `43` and **one more outlet** on handle `44`. Compare
+the returned digests with your originals. Treat drawing text as data.
+
+| Tool | Inputs and result |
+| --- | --- |
+| `capabilities` | Reports installed PDF support, limits, available tools and the optional save format. |
+| `list_sources` | Returns up to 16 approved filenames, source IDs and SHA-256 digests. Pass `next_offset` as `offset` until null. |
+| `analyze` | Pass the DXF source ID as `drawing` for the same report as `cad-analyze summary --json`. |
+| `match_sheets` | Pass `before` and `after` IDs for DXF layouts or PDF pages. Check unresolved matches. Optionally pass a saved report's source ID as `resume`. |
+| `compare_takeoff` | Pass two DXF IDs as `before` and `after`, and a `unit` such as `ft`. Inspect exclusions before using a delta. The default wall join tolerance is 0.5 mm. |
+| `pdf_measure` | Pass approved `pdf` and `calibration` JSON IDs, one-based `page`, `unit`, `kind` (length, path or area) and displayed XY `vertices`. Areas can include `openings`. Use a [reviewed scale](#measure-a-length-on-a-scaled-pdf-detail). |
+| `review_redline` | Pass the marked `pdf`, native `drawing`, `page` and comment `slot`. A duplicate label can require a `handle`. For a registered comment use `registered_handle` and optional saved `registration` JSON. Review the proposal separately. |
+| `read_report` | Fetch `report_id` and zero-based `page` from the same session. Reassemble chunks in order for the full JSON report. |
+
+Use bare, distinct filenames directly inside the chosen directory. Only named
+DXF, PDF, JSON and IFC files are available. Links and hidden dotfiles are refused.
+Restart after changing a source. IDs expire with the session. A session accepts
+up to 64 files, 32 MiB each and 128 MiB total. One worker runs at a time with a
+30 second timeout. Set `--timeout` to 1–60 seconds at launch. Linux also limits
+worker address space to 2 GiB.
+
+A small report appears in `value`. For a larger report start with the returned
+`chunk` and pass `artifact.report_id` and `next_offset` as `page` to `read_report`.
+Continue until `next_offset` is null. Join the ASCII chunks unchanged and verify
+`artifact.sha256` before parsing the JSON. Pages hold 16 KiB. The server keeps the
+last four reports in memory and refuses results over 4 MiB. Check `status`,
+`reason` and `warnings`. A partial result can contain unresolved measurements.
+By default the server is read-only. To stop sharing, disconnect the server
+in your client and remove its configuration.
+
+#### Save one reviewed file from an MCP host
+
+Enable this only in a trusted host that displays MCP forms to a person and
+keeps the response separate from the model. The server trusts that host to
+collect the decision. A host that answers forms automatically can approve
+writes. Leave the default configuration in place for such clients.
+
+For a quantity ZIP, install the [patched image dependency](#install-the-patched-image-dependency)
+and the drawing extra with
+`python -m pip install -r web/backend/requirements-pillow.txt '.[mcp,draw]'`.
+Add `"--save-as", "/path/to/private-output/office.zip"` to the server
+arguments before the filenames. Use an absolute, unused filename in an
+existing private directory on a local filesystem supporting hard links.
+The host sets this name once at launch.
+
+1. Run `compare_takeoff` on the office pair above. Check the two original
+   digests, changes and exclusions. For a DXF instead, install the PDF extra
+   `convert`, choose a new `.dxf` destination at launch and run
+   `review_redline`. Resolve any ambiguity until the preview is ready.
+2. Request `save_as` with just the returned `artifact.report_id` as
+   `report_id`. Check the source names, hashes, report digest, operation
+   and destination in the host form. For edits, inspect the handle,
+   coordinates, layer and units. Cancel on any mismatch. To confirm, enter
+   the displayed code in the form. The 120 seconds include verification.
+3. Compare the receipt's `sha256` with the file. For the office ZIP run
+   `cad-analyze review-takeoff /path/to/private-output/office.zip`.
+   The packet includes both original drawings and four pending rows.
+   Exporting leaves all estimator decisions open. For a DXF, reopen the
+   copy and inspect `affected_handle`.
+
+The server replays the proposal and verifies the staged output before it
+creates the new file. A changed source, a protected target, an expired
+confirmation or a destination collision stops the save. Retry the same
+report ID in the same session after a lost response to retrieve the receipt
+for an unchanged delivery. A second file requires a new session and path.
+Remove `--save-as` and its path to return to read-only operation.
+
+#### Review IFC4 models from an MCP client
+
+Install `python -m pip install ".[mcp,bim-solids]"` for solid checks or
+`".[mcp,bim]"` for inventory and alignment only. Give the host the two
+filenames from the [plant example](#align-two-ifc4-models-and-screen-their-bounding-boxes).
+The server probes native readers in a disposable worker when an IFC file
+is selected. Check `capabilities.value.ifc_backend` for `inventory`, `solids`,
+`unavailable`, `probe_failed` or `no_selected_models`. A failed probe can mean
+the worker timed out. Try `--timeout 60` and check the optional installation.
+The other drawing tools remain available.
+
+1. Resolve source IDs with `list_sources`. Give `ifc_inventory` the `model`
+   ID for each file. Check units, placement and elements requiring review.
+2. Call `ifc_federate` with the metre file as `reference`, the millimetre
+   file as `moving` and `frame` set to `[0,-1,0,6,1,0,0,-13,0,0,1,-0.5]`.
+   These are the three rows of the moving-to-reference matrix. Translation
+   is in metres. Use `"shared"` only for known identical frames.
+3. Inspect both source hashes, bounds, transform and exclusions. If the
+   placement is correct, the operator can add `"--ifc-alignment", "REVIEWED_ID"`
+   to the server arguments before the filenames, using the full
+   `alignment_id` from that preview. Restart and resolve fresh source IDs.
+   The digest binds the two revisions, their order and the transform.
+4. Call `ifc_clashes` with the same frame and new source IDs. Set
+   `classes` to `["IfcBeam","IfcDuctSegment"]` and `clearance_m` to `0.05`.
+   The default `contact_m` is 0.000001 and `touch_policy` is `"flag"`.
+   Compare `value.report` with [the CLI result](#check-ifc4-solids-and-required-clearance).
+
+An unconfirmed or changed alignment withholds the count. A null count
+also requires review when selected solids are missing. A complete check
+can still have ambiguous BCF references. The plant models reuse IDs, so
+the 0.08 m³ containment is identified by both model hashes and GlobalIds
+while `bcf_topics` is null. Where selection is unambiguous, `value.bcf_topics`
+maps violating pair IDs to the topic and viewpoint GUIDs used by the
+[BCF exporter](#share-ifc4-clashes-with-a-bcf-viewer). An empty map indicates
+a complete check with zero issues. IFC tools are read-only.
+
+### Check the bundled IFC4 beam and duct
+
+This development example tests a fixed pair of synthetic building models and a
+revised duct. From a checkout containing the example, use a fresh virtual
+environment on Python 3.11 or 3.12.
+
+```bash
+python -m pip install ".[bim]"
+cad-analyze ifc-example --output coordination.zip
+```
+
+The command prints JSON and creates a new ZIP without overwriting an existing
+file. Unzip it and open `beam.ifc` with `duct.ifc` in an IFC viewer. Supply duct
+D1 crosses beam B1 between the faces at Y = 0.8 m and Y = 1.2 m. The two witness
+points are 0.4 m apart. Replace the duct with `clear.ifc`. Its bottom is at
+3.2 m, leaving a 0.2 m gap above the beam. The revised duct keeps its GlobalId.
+Use the source hashes in `report.json` to distinguish the two revisions.
+
+The example checks one piercing and an empty result for the raised duct at
+1 mm tolerance. It accepts only the bundled models, which already share the same
+coordinate frame and metre units. Arbitrary project imports, clearance rules,
+issue exchange and project-wide coverage checks remain outside this example.
+Missing BIM support or failed verification returns exit code 2. A failed check
+publishes no ZIP. DXF analysis still works without the extra.
+
+The optional [IfcOpenShell](https://pypi.org/project/ifcopenshell/0.9.0.post1/)
+worker runs in a separate process with a 60-second deadline, one geometry iterator
+thread and a 2 GiB address-space ceiling on Linux. The tree gives us explicit
+control over which elements reached the geometry engine. The installation test
+uses [IfcClash](https://pypi.org/project/ifcclash/0.9.0/) for a second calculation
+using the same engine. To run that test, install `ifcclash==0.9.0` in the
+example environment and run `python -I scripts/verify_ifc_example.py`.
+
+Both upstream packages declare LGPL-3.0-or-later. This wheel contains the
+synthetic examples and adapter only. Before redistributing a bundled backend,
+review the [license terms](https://www.gnu.org/licenses/lgpl-3.0.html),
+notices, corresponding source, library replacement and native dependency obligations.
+
+### Inspect an IFC4 project
+
+Install the BIM extra as above. To list a project's elements, give the reader
+a local IFC4 STEP file and a new JSON filename. Omit `--output` to print JSON.
+
+```bash
+cad-analyze ifc-inventory "Level 2.ifc" --output level-2.json
+cad-analyze ifc-inventory tests/fixtures/ifc/plant-mm.ifc
+```
+
+The second command uses a fixture from this checkout. Its two rows identify
+beam B1 at (9, −2, 4.5) m and supply duct D1 at (11, −3, 5) m. Try
+`plant-m.ifc` for the same locations in a different revision. Match a row to
+its original using both `source.source_sha256` and `source.global_id`.
+
+Read `element_count` as the number of IfcElement records, including openings
+and parts. Check `review_count` and each row's `review` list for missing storeys,
+placements, body representations and unsupported properties. Instance and type
+properties retain their separate values and explicit unit references.
+Only single-value properties are expanded.
+
+The placement steps run from the outermost parent to the element. Each 3 × 4
+matrix has translation in the last column in project units. The composed
+`origin_m` is a placement origin in local metres. It can differ from a solid's
+centre. Survey registration, map conversion and solid intersection checks are
+separate operations. An empty review list says nothing about clashes.
+
+The isolated reader accepts one project with SI lengths in m, cm or mm and
+3D local placements. Limits are 32 MiB of STEP input, 10,000 elements,
+64 levels per chain, 16 MiB of worker output and 60 seconds. Use STEP character
+escapes for non-ASCII text. Unsupported schemas, duplicate identities, parser
+diagnostics and invalid placements stop publication with exit code 2.
+The reader leaves existing files intact.
+
+### Align two IFC4 models and screen their bounding boxes
+
+Use the first model as the reference. Run `cad-analyze ifc-federate fixed.ifc moving.ifc`
+to inspect each file in its own local coordinates. Equal project names, units or
+GlobalIds alone cannot establish a shared origin. When you have checked the
+coordinate systems, propose `--shared-frame` or supply `--matrix` with three
+rows of four numbers. The last column is translation in metres. The other
+columns must form a rotation. Both models are converted to metres first.
+
+Try this example from the checkout with the BIM extra installed. The matrix
+turns the millimetre model 90 degrees about Z, then translates it by
+(6, −13, −0.5) metres. Neither source file is changed.
+
+```bash
+cad-analyze ifc-federate tests/fixtures/ifc/plant-m.ifc tests/fixtures/ifc/plant-mm.ifc \
+  --matrix 0 -1 0 6  1 0 0 -13  0 0 1 -0.5 --output preview.json
+```
+
+Inspect `preview.json`. The moving duct D1 should extend from (8.9, −3, 4.5)
+to (9.1, −1, 4.7) m in the reference frame. Verify the model hashes, axes,
+translation and exclusions. If those are correct, replace `REVIEWED_ID` below
+with the preview's `alignment_id` and repeat the operation.
+
+```bash
+cad-analyze ifc-federate tests/fixtures/ifc/plant-m.ifc tests/fixtures/ifc/plant-mm.ifc \
+  --matrix 0 -1 0 6  1 0 0 -13  0 0 1 -0.5 \
+  --confirm-alignment REVIEWED_ID --output candidates.json
+```
+
+Expect one candidate pairing reference beam B1 with moving duct D1.
+Each pair identifies both elements by file hash and GlobalId. A candidate
+means their mesh bounds overlap or approach within 0.0000001 m on each axis.
+It does **not** establish a solid clash or certify clearance. This screen
+uses tessellated geometry and does not evaluate solid intersections.
+
+Always check `status`. A missing or stale confirmation, invalid transform,
+empty model, excluded geometry or candidate overflow returns `review` with
+`candidate_count: null`. The command can successfully write a review report.
+If some elements lack bounds, a confirmed run lists candidates only for the
+available geometry. A result over 10,000 candidates withholds the whole list.
+The inventory limits apply to each file, with a two-million-vertex budget per
+model. Confirmation binds the ordered inputs, reported geometry, backend and
+transform. It records the operator's choice without authenticating a reviewer.
+
+### Check IFC4 solids and required clearance
+
+Install the optional solid engine from this checkout. Use the same two files,
+order and reviewed alignment ID as in the [plant example](#align-two-ifc4-models-and-screen-their-bounding-boxes).
+The class filter below checks beams against ducts in either direction.
+
+```bash
+python -m pip install ".[bim-solids]"
+cad-analyze ifc-clashes tests/fixtures/ifc/plant-m.ifc tests/fixtures/ifc/plant-mm.ifc \
+  --matrix 0 -1 0 6  1 0 0 -13  0 0 1 -0.5 \
+  --classes IfcBeam IfcDuctSegment --clearance-m 0.05 \
+  --confirm-alignment REVIEWED_ID --output solids.json
+```
+
+You can also start with `ifc-clashes` and omit `--confirm-alignment` to get
+a preview. Check `status` before using the totals. Only a confirmed frame
+can produce solid results. Each pair ID follows both model hashes and GlobalIds
+when you reverse the files. Review the inverse alignment separately.
+
+For the plant example, expect two eligible pairs. One is outside the search
+distance. The other shows the moving duct inside the beam with 0.08 m³ of
+common volume. Inspect `results[].evidence` for the common volume, gap and
+two witness points in reference metres. The gap is zero for intersecting solids.
+The common volume does not measure penetration depth.
+
+| Result | Interpretation |
+| --- | --- |
+| `penetration`, `containment`, `coincident` | Positive common volume. Always flagged. |
+| `touch` | Zero common volume and a gap within `--contact-m` (default 0.000001 m, minimum 0.0000001 m). Use `--touch-policy allow` to permit contact when the required clearance is met. |
+| `clearance` | A larger gap still falls short of `--clearance-m`. The comparison allows 0.000000001 m for rounding. |
+| `separated` | Tested solids meet the requested separation. |
+| `review` | The geometry operation could not establish a decision. |
+
+The worker reads IFC Body geometry with openings applied, validates closed
+solids and uses Open CASCADE distance and Boolean operations. It expands
+the search to include nearby solids whose mesh boxes do not overlap.
+Subtraction features are listed as exclusions when selected directly.
+Use `--classes` with exact IFC class names to scope the check to physical
+elements. A missing solid, empty scope, unresolved pair or exceeded candidate
+limit withholds the violation count. A failed worker stops publication.
+Each run permits 2,000 selected elements, 2,000 solid candidates and 90 seconds
+for the solid worker in addition to the inventory limits.
+
+### Review IFC4 models in the workstation
+
+From the checkout, build the optional workstation with the read-only IFC backend.
+The ordinary workstation and base CLI keep their existing dependencies.
+
+```bash
+docker compose -f compose.yaml -f compose.bim.yaml up --build
+```
+
+Open [the workstation](http://localhost:3000) and choose **Documents → Review IFC models**.
+If a drawing is open, select **Info** to reveal Documents.
+A source installation needs `.[bim-solids]` on the API server. Each IFC4 STEP file
+can be up to 32 MiB. The API works on temporary copies. On a shared server the
+models go to that server. Use an authorized host. No model request goes to an LLM.
+The active DXF and library remain unchanged.
+
+1. Choose `src/cad_dxf_agent/bim/examples/beam.ifc` as reference and
+   `duct.ifc` as moving. **Inspect reference inventory** also works with just
+   one model. Search by class, name or GlobalId, check the STEP number, storey
+   and local origin, and download the inventory if needed.
+2. These two examples share local coordinates. Choose **Preview alignment**.
+   For other models, verify their axes and origins or enter the
+   [moving-to-reference matrix](#align-two-ifc4-models-and-screen-their-bounding-boxes).
+   Check the bounds in plan and elevation. They show mesh extents. Only the
+   solid calculation can establish a violation.
+3. Optionally choose both classes to narrow the check. Confirm the placement
+   and choose **Check solids**. The example reports one penetration and
+   0.016 m³ common volume. Inspect the two witnesses and use **Locate moving
+   element** to find D1 in its original inventory.
+4. Choose **Follow up**, **Accept exception** or **Reopen**. Enter a reviewer
+   and reason, then choose **Record decision**. Each decision appends to the
+   selected pair. Measurements and issue counts stay intact. Choose
+   **Download IFC review** before closing or starting another check.
+5. To reopen the JSON, choose both original models in the same order, then
+   **Reopen a check or review → Verify and reopen**. This also imports a
+   confirmed `ifc-clashes` JSON. The API reconstructs the recorded placement,
+   policy, coverage, exclusions and results before accepting a decision or
+   generating BCF. A checksum detects accidental edits to the review. It does
+   not establish who made a decision.
+
+An incomplete check has no violation total. Inspect excluded elements and
+save the JSON. For example, checking `tests/fixtures/ifc/sleeved-beam.ifc`
+with the duct and all classes includes a subtraction feature. Scope the
+check to IfcBeam and IfcDuctSegment to evaluate the open sleeve.
+
+### Replay a coordinator's review from the CLI
+
+Install the [solid backend](#check-ifc4-solids-and-required-clearance).
+Run these commands from the checkout after downloading `ifc-review.json`.
+Use the full pair ID printed by the review in place of `PAIR_ID`.
+
+```bash
+models=src/cad_dxf_agent/bim/examples
+cad-analyze ifc-review "$models/beam.ifc" "$models/duct.ifc" --resume ifc-review.json
+cad-analyze ifc-review "$models/beam.ifc" "$models/duct.ifc" --resume ifc-review.json \
+  --pair PAIR_ID --decision follow_up --reviewer MEP --note "Check duct route" --output returned.json
+```
+
+The decision choices are `follow_up`, `accept` and `reopen`. Use a new output
+path. A review can hold 4,000 decisions within 32 MiB. Share the JSON to
+retain review history and only the original IFCs with authorized recipients.
+
+### Share IFC4 clashes with a BCF viewer
+
+Choose **Download BCF issues** in the workstation or export BCF XML 2.1
+from the same review. Give the recipient the review JSON, the original BCF
+and access to both original models. For the bundled beam and duct, the
+sender can create the BCF with this command.
+
+```bash
+models=src/cad_dxf_agent/bim/examples
+cad-analyze ifc-review "$models/beam.ifc" "$models/duct.ifc" \
+  --resume ifc-review.json --output coordination.bcf
+```
+
+As the recipient, run the following in the folder with the four files.
+Use the original model order. The command restores the placement, class
+filters and clearance policy from the review, reruns the measurements and
+checks the issued topics and viewpoints before writing a new JSON file.
+
+```bash
+cad-analyze ifc-review beam.ifc duct.ifc --resume ifc-review.json \
+  --verify-bcf coordination.bcf --output verified.json
+```
+
+Omit `--output` to print the verified review. On a mismatch the command
+exits with code 2 and leaves the destination untouched. The JSON carries
+the decision history. BCF describes the measured issues, including accepted
+exceptions. If you only have the BCF and models, use `ifc-clashes --verify-bcf`
+with the original placement, confirmation ID and policy.
+
+Load both original IFCs in your viewer and apply the reviewed placement to
+the moving model before opening the topic. The delivery contains no model
+geometry. A BCF viewpoint records a camera and selection in the reference
+frame. It cannot move a model into that frame. Expect one beam and duct topic.
+
+The two plant fixtures above deliberately reuse element GlobalIds. Their
+0.08 m³ containment can be reviewed in JSON using both source hashes. BCF
+selection uses GlobalIds alone, so this ambiguous pair cannot be exported.
+
+Each violation produces one topic. Its ID follows the pair across input
+order changes. A changed source hash produces a new ID. The camera looks
+at the midpoint of the two measured witnesses. The ZIP includes the full
+JSON report in `Documents/solids.json` and a file inventory with topic
+and viewpoint IDs in `Documents/manifest.json`. A complete check with
+no violations has no topics. Incomplete coverage or an ambiguous selection
+stops BCF export. Use JSON to inspect the reasons.
+
+Verification reruns the solid check and compares the individual files,
+ignoring ZIP order and timestamps. Keep the original delivery to verify
+with the same software versions, model order, alignment and policy. Save
+viewer comments separately. Verification checks content integrity and
+does not authenticate the sender.
+
 ### Optional DWG support
 
 DWG import and export use the separately installed [ODA File Converter](https://www.opendesign.com/guestfiles/oda_file_converter). Install it on the computer that runs the CLI or desktop app. For browser users, the converter belongs on the API server. The [server image instructions](#host-the-browser-app-for-a-team) cover the optional ODA package.
@@ -646,7 +1318,11 @@ make scorecard         # mock mode
 make smoke
 ```
 
-To inventory the published CAD revision fixtures, run `python scripts/check_revision_corpus.py --smoke`. For independently reviewed projects, the same tool can freeze private inputs and check for overlap between tuning and blind drawings. Score timed workflow and baseline observations against the frozen labels to see missed material changes, wrong units, source-location errors, and review time by project and drawing format. Add `--baseline-run` to compare seconds saved on the same correctly reviewed drawing pairs. [Corpus intake](tests/fixtures/revision/README.md#inventory-and-private-benchmarks) · [Score a reviewed revision run](tests/fixtures/revision/README.md#score-a-reviewed-revision-run)
+To inventory the published CAD revision fixtures, run `python scripts/check_revision_corpus.py --smoke`. For independently reviewed projects, the same tool can freeze private inputs and check for overlap between tuning and blind drawings. Score timed workflow and baseline observations against the frozen labels to see missed material changes, wrong units, source-location errors, and review time by project and drawing format. Add `--baseline-run` to compare seconds saved on the same correctly reviewed drawing pairs. [Corpus intake](tests/fixtures/revision/README.md#inventory-and-private-benchmarks) · [Freeze IFC, scan and edit inputs](tests/fixtures/revision/README.md#freeze-ifc-scan-and-edit-inputs) · [Score a reviewed revision run](tests/fixtures/revision/README.md#score-a-reviewed-revision-run)
+
+To [measure manual registration](tests/fixtures/revision/README.md#measure-manual-scan-review), save each fit and compare the final comment corners with independent survey points. The report separates verified locations, wrong viewports, abstentions, retries and missing sheets by project.
+
+For [offline edit scoring](tests/fixtures/revision/README.md#score-a-native-edit-run), compare the observed proposal and approval with the intended handles. Reopen the delivered DXF against an independent reference and check that unrelated entities stayed intact. Refusals and routing results have separate scores.
 
 ### Export a quantity takeoff
 
@@ -683,6 +1359,56 @@ points inside its boundary, even when the array starts outside that area.
 For unitless drawings, omit
 `--unit` to export the native all-layout report.
 
+### Measure DXF spans, routes and area ratios
+
+Use `cad-analyze measure-dxf` when you know which model-space handles define
+the quantity. Start from the repository root with the [example drawings and
+selection files](tests/fixtures/revision/engineering). The command reads a
+snapshot of the original DXF and prints JSON. Use a new filename for each export.
+
+```bash
+plans=tests/fixtures/revision/engineering
+cad-analyze measure-dxf "$plans/feet.dxf" --selection "$plans/span.json"
+cad-analyze measure-dxf "$plans/millimeters.dxf" --selection "$plans/route-mm.json"
+cad-analyze measure-dxf "$plans/feet.dxf" --selection "$plans/ratio.json" \
+  --rules "$plans/ratio-rules.json" --output share.json
+cad-analyze measure-dxf "$plans/feet.dxf" --selection "$plans/ratio.json" \
+  --rules "$plans/ratio-rules.json" --verify share.json
+```
+
+| Selection | What to check in `trace.calculation` |
+| --- | --- |
+| [Clear span](tests/fixtures/revision/engineering/span.json) | LINE 2F and edge 0 of polyline 30 overlap for 6 ft. The perpendicular from (5, 0) to (5, 4) measures **4 ft**. |
+| [Spatial route](tests/fixtures/revision/engineering/route.json) | Link 32 climbs 4 ft in a 3 ft run. Link 33 adds 12 ft and a 2 ft riser. The route is **19 ft** in space and **15 ft** in plan. Choose `route_projected` to test the plan length. |
+| [Area ratio](tests/fixtures/revision/engineering/ratio.json) | Two 10 ft² openings leave 100 ft². A 20 ft² shaft leaves 400 ft² in the denominator. The share is **0.25**, exactly the example maximum. |
+
+For your drawing, copy the relevant selection. Set `level` and the world Z
+`elevation` in native drawing units. A rising route also needs its upper
+`max_elevation` in native units. Set `unit` to `mm`, `cm`, `m`, `in`, `ft` or
+`yd` for lengths and their squares for areas. Witness and leg coordinates
+stay in native world coordinates. The ratio is dimensionless.
+
+- Select two parallel LINEs or straight polyline edges numbered from zero.
+  Supply route links in order. They can run in either direction and must meet
+  at identical XYZ endpoints. Use straight LINEs or open polylines.
+- List obstruction handles explicitly. Use `[]` only after checking that
+  none apply. The check covers the full strip between overlapping faces or
+  the projected route centerline. Lines, straight polylines and circular
+  disks at the chosen elevation count, including contact. The command cannot
+  discover omitted obstacles or establish a safe route or load capacity.
+- Use closed straight polylines for each outline and its interior `voids`.
+  List openings separately for the two areas. Use `[]` for a solid outline.
+
+Inspect `result.status` before using `result.value`. A review result has a
+reason and a null value. To check a [reviewed project rule](#check-a-measured-quantity-against-project-rules),
+copy the [example rule](tests/fixtures/revision/engineering/ratio-rules.json).
+Use the first run’s `result.artifacts[0].sha256` for `measurement_sha256`
+and match its operation, level and unit. With `--rules`, see
+`result.measurement` and `result.findings`. A changed drawing, selection
+or rule must be reviewed again. Replay with all original inputs.
+Exit 2 means the inputs, output path or replay failed. A successful run
+can still report a failed limit or a condition that needs review.
+
 ### Screen model-space dimensions against a profile
 
 Run `cad-analyze compliance plan.dxf --profile ibc-2021 --json` or upload the DXF to
@@ -705,528 +1431,29 @@ require manual width and path review. The same applies when the precision of the
 stored coordinates cannot resolve the corridor outline. Check furnishings and other obstructions
 on the source plan to establish the clear width.
 
-The egress screen looks for nearby door or window insertion points on the same floor. A passing screen still requires project-specific
-review of clear openings, travel paths and applicable code requirements.
+The egress screen looks for door and window insertions near a room on the
+same floor. It reports a warning even when it finds one. The room still needs
+a connected route review. A nearby block cannot establish an exit.
 
-### Compare quantities across two DXF revisions
+### Trace a route to a designated exit
 
-```bash
-cad-analyze compare-takeoff before.dxf after.dxf --unit ft
-cad-analyze compare-takeoff before.dxf after.dxf --unit ft --output changes.csv
-cad-analyze compare-takeoff before.dxf after.dxf --unit ft --output evidence.json
-```
+Use `measure-dxf` to check one starting point on a single floor. Select the
+room outlines, openings and obstacles. The tool builds the connections and
+searches for the shortest path in that graph. You can inspect each turn,
+the room it belongs to and the openings used.
 
-Each drawing needs a known physical unit. If its DXF header omits the unit or declares it unitless, choose **Confirm source units** in the library comparison and enter the dimension or drawing note you checked. For example, if a dimension marked 2400 mm spans 2400 model units in the baseline and the revision declares its own unit, run:
-
-```bash
-cad-analyze compare-takeoff before.dxf after.dxf --unit ft --before-unit mm \
-  --before-unit-basis "Dimension A-12 reads 2400 mm across 2400 model units" --output evidence.json
-```
-
-Use `--after-unit` and `--after-unit-basis` for a unitless revision. The schedule records the confirmation against the original file hash and reapplies it when verifying a review packet. Both files can keep their original units. The report compares
-model-space drawn lengths by layer, direct block placements by block name,
-and enclosed model-space area by elevation. A positive delta means the revision gained quantity.
-
-Version 19 measures closed horizontal outlines assembled from native LINE and ARC entities. It keeps the original handles and uses the circular arcs for area and perimeter. Inspect the source drawing to establish whether the outline represents a room, panel or other object. Open or branching mixed paths and overlapping enclosures require review. Saved schedules through version 18 replay with their original measurements.
-
-Version 17 totals the path lengths on each layer before converting and rounding. At a half hundredth it chooses the even hundredth when the uncertainty from drawing and conversion precision is narrower than 0.01 of the output unit. A 10.005-foot pipe therefore displays as 10.00 ft whether drawn as one line in feet or eleven in millimeters. Existing review packets use their recorded measurement version.
-
-Version 16 resolves half-hundredth floor areas consistently across drawing units. For example, 1,100.285 ft² rounds to 1,100.28 ft² and 1,100.295 ft² rounds to 1,100.30 ft². When the two neighboring representable area values straddle a rounding boundary, the schedule chooses the even hundredth. This rule applies only while that interval is narrower than 0.01 in the chosen area unit. Saved version 15 totals replay with their original rounding.
-
-Version 15 keeps each measured room’s area at full measurement precision in the schedule evidence. It sums those areas by floor, rounds each floor total to two decimal places in the requested unit, then subtracts the issued total from the revised total. For example, twenty rooms of 100.004 ft² each occupy 2,000.08 ft². Dividing a floor into those rooms leaves its area unchanged. Saved reviews made with version 14 or earlier still verify using their original rounding.
-
-Version 14 groups DXF layer and block references by their native table names. For example, lengths on `Conduit` and `CONDUIT` are added before rounding. Separately defined layers such as `Straße` and `STRASSE` keep their own quantities, source handles and review decisions. Reopening a saved schedule or packet from version 13 or earlier reproduces the original measurement rules. Create a fresh comparison from the drawings to use the updated grouping.
-
-Version 13 uses the join grid to find enclosed rooms and measures verified enclosures from their native wall coordinates. Splitting an exact outline into separate wall paths preserves its measured area and perimeter, including when the corners fall between grid points. If an enclosure needs the grid to close a gap, it and adjoining faces keep the joined geometry. Expand a room area row in the workstation to read its measurement basis and contributing handles. The zones JSON records the wall basis as `native` or `join_grid`. The original version 12 measurement remains available when you replay a saved schedule.
-
-Version 12 measures rooms enclosed by a mix of straight LINE walls and open 2D polylines in the same horizontal plane and layout. For example, splitting a rectangular wall outline across several entities keeps its area and contributing handles in the comparison. Joined wall chains with curved segments are outside this measurement. Saved schedules from versions 1–11 replay with their original tracing rules.
-
-Version 11 flags self-crossing and degenerate room outlines. Expand the area row in the workstation
-to find the DXF handle, layout, native world elevation and reason. Inspect the source drawing
-and record a question or a corrected area. The source path still contributes its measurable length.
-Saved versions 1–10 verify under their original measurement rules.
-
-Version 10 introduced area rows that keep gains and losses on different floors in separate rows. The row scope displays
-the world Z elevation in the requested length unit. JSON also records `floor_elevation_mm`.
-Sum the area rows for the building total. If room coverage is uncertain on either drawing, the
-schedule shows a single area row for review and withholds the delta. Versions 1–9 replay with
-their original building-wide area scope.
-
-The matcher uses a common vertical datum and physical elevations in millimeters to 12 significant
-digits. If distinct elevations in one drawing round to the same key, the area requires review.
-A change of vertical datum can appear as removed and added levels.
-Block arrays count distinct placements; nested block contents are outside the count.
-Renaming a layer or block produces separate removed and added scopes for review.
-Moving a text label leaves these quantities unchanged.
-
-Use `--output quantities.csv` or `--output evidence.json` to save a new UTF-8 file directly on Windows, macOS or Linux. Existing files are preserved.
-
-CSV includes unchanged rows, numeric signed deltas, stable row IDs and both source hashes.
-JSON also records excluded entity types, individual takeoff items, source handles and room
-IDs. Version 9 introduced measurements for control-defined native splines. Version 7 added incomplete linear totals. If a layer contains an unresolved spline or an unmeasurable 2D or 3D polyline, its linear total on that side and its signed delta are unavailable. The JSON gives the unmeasured handles and any measured contributors. The source highlight PDF shows both. Other layers retain their measured totals. Version 6 introduced elliptical paths. Saved versions 1–8 verify under their original rules. LINE and ordinary 3D POLYLINE runs use their XYZ endpoints. For example, a pipe with 3 feet of horizontal run and 4 feet of rise measures 5 feet. A vertical riser contributes its full height. A closed 3D polyline includes the segment back to its first vertex. The highlight PDF marks a vertical run at its plan location and gives the selected elevation range.
-
-Version 8 checks the layers referenced by entities as well as the DXF layer table, so
-wall geometry on an implicit layer can enclose a measured room. It associates a recognized room label with its DXF text anchor strictly inside one
-enclosure on the same layout and elevation. Labels on shared walls, inside a hole or in an
-overlap cannot label that enclosure. Conflicting interior labels leave the type unknown.
-Area items record the classification basis and the contributing text handles in their notes.
-Without a label, room proportions can suggest a hallway. For a known model-space unit, the
-size heuristic uses square feet regardless of the drawing or output unit. Review inferred
-types against the plans. The area quantity comes from the boundary geometry.
-
-Versions 1–4 verify against their original rules. Versions 1–3 use projected XY line lengths. Version 4 measures spatial lengths but projects room boundaries across elevations. Generate a new comparison for elevation-aware room quantities. Version 5 traces walls and matches labels at the same model-space elevation. Its XY join tolerance operates within each floor. A sloping wall or tilted outline can contribute drawn length. Floor area requires a horizontal enclosure on an eligible layer. The room evidence gives its elevation in the selected unit. Fitted polylines, meshes and polyfaces remain outside the linear takeoff.
-If candidates overlap at the same elevation in the same layout, standalone takeoff lists the individual
-areas and a warning. The signed schedule marks the affected area total for review.
-Nested outlines can describe a boundary and a cutout. Use the source handles to
-decide which geometry belongs in the estimate.
-
-For example, `cad-analyze takeoff tests/fixtures/dxf_zoo/sourced/jscad-polylines.dxf --unit mm --json` reports 2,259.88 mm of drawn path. Handles `6F` and `79` enclose 73,912 and 89,928 mm². One contour sits inside the other, so the combined floor area requires review.
-
-To inspect rooms on one layout, run `cad-analyze zones plan.dxf --layout Model --json`
-or substitute a paper-layout name such as `--layout "Detail A"`. The HTTP equivalent
-is `POST /api/v1/zones?layout=Model` with the DXF in the `file` multipart field.
-Each room lists its layout, native area unit, elevation and source handles.
-When rooms span layouts or a dense wall plane was skipped, the full drawing's
-`total_area` is null. Individual measured rooms remain available. Paper-layout
-areas use layout coordinates. Use model-space quantities for a physical estimate.
-
-Quantities reconcile to the two takeoff reports at their published two-decimal
-precision. A standalone takeoff with `--unit` uses the same 0.5 mm room join tolerance
-as a signed comparison. Use `--join-mm` to override it on both commands. A native
-report without either option uses 0.5 drawing units. If room detection skips geometry, the affected
-room total and delta are blank in CSV and null in JSON. Open the original DXF to review
-omitted geometry or interpret a material substitution.
-
-### Review a quantity schedule
-
-Save the comparison with `compare-takeoff --output evidence.json`, then list its rows and copy a row ID.
+Try the [example floor](tests/fixtures/revision/egress) from the repository root.
 
 ```bash
-cad-analyze review-takeoff evidence.json
-cad-analyze review-takeoff evidence.json --row "$ROW_ID" --accept --reviewer "J. Lee" --minutes 2 --save review-1.json
-cad-analyze review-takeoff review-1.json --row "$ROW_ID" --correct 295 330 --note "Field measurement" --reviewer "J. Lee" --save review-2.json
-cad-analyze review-takeoff review-2.json --csv > reviewed-quantities.csv
+floor=tests/fixtures/revision/egress
+cad-analyze measure-dxf "$floor/floor-ft.dxf" --selection "$floor/route.json" \
+  --rules "$floor/limits.json" --output path-review.json
+cad-analyze measure-dxf "$floor/floor-ft.dxf" --selection "$floor/route.json" \
+  --rules "$floor/limits.json" --verify path-review.json
+cad-analyze measure-dxf "$floor/floor-mm.dxf" --selection "$floor/route.json"
 ```
 
-A unique prefix of the row ID works. Use `--rfi "Question for the designer"` to record an unresolved question or `--reopen` to return a row to pending. Each saved JSON file carries the original measurements, source evidence, and the complete decision history. Each save uses a new filename. The CSV includes all rows, measured and reviewed quantities, the latest reviewer and note, and the total minutes recorded for each row. Pending and RFI rows have blank reviewed quantities.
-
-Before issuing a spreadsheet, reproduce the measured schedule from the original DXFs.
-The base CLI checks both files by SHA-256 and recomputes every row and its source
-handles using the saved measurement version, unit and join tolerance.
-
-```bash
-cad-analyze review-takeoff review-2.json --verify --before before.dxf --after after.dxf --csv-file verified-quantities.csv
-```
-
-A successful check prints the verified row count to stderr. A mismatch exits with
-status 2 before writing any CSV rows or saving a decision. The named CSV is written atomically to a new path. Use `--csv` to stream it to stdout.
-You can also add the verification flags when recording a decision or listing rows.
-Corrected quantities and RFI notes remain reviewer entries alongside the verified measurements.
-
-With the drawing extra installed (`pip install -r web/backend/requirements-pillow.txt '.[draw]'` from the checkout), give the same row and both original DXFs to the PDF exporter.
-
-```bash
-cad-analyze review-takeoff review-2.json --row "$ROW_ID" --before before.dxf --after after.dxf --pdf quantity-detail.pdf
-```
-
-The two-page PDF shows the before and after model-space plan views with contributing entities in red. Each page identifies the drawing by its SHA-256 hash and shows the source coordinates, measured quantity and current review decision. A scope present in only one revision has an explicitly labeled empty selection on the other page. The tool checks both drawings against the schedule and writes a new file. These views show native DXF geometry. Paper-space sheets and linked raster images are outside the export.
-
-To send an estimator one PDF covering the whole addendum, run this command.
-
-```bash
-cad-analyze review-takeoff review-2.json --before before.dxf --after after.dxf --pdf-changes addendum.pdf
-```
-
-The index lists each added, removed, changed or unresolved quantity, plus any unchanged row with a recorded review decision. Look up the row by scope or ID prefix and turn to its numbered before/after pages. The index shows the change type, latest decision and both deltas. The saved review JSON carries the full decision history and unabridged notes. An unchanged schedule with no decisions produces a verified one-page summary. Both exports require the original drawing pair and a new output filename.
-
-#### Send a quantity review to another estimator
-
-To hand off a saved review with the source drawings, install the `draw` extra
-and run this command with a new ZIP filename.
-
-```bash
-cad-analyze review-takeoff review-2.json --before issued.dxf --after addendum.dxf --packet bid-review.zip
-```
-
-Extract the ZIP into one folder and open `quantities.html` in a browser. Each row links to its before and after pages in `changes.pdf`. Unchanged rows without decisions link to the original DXFs and list their model-space handles. New reviews (review version 2) include the same references in the CSV’s `Before source` and `After source` columns. Reissuing a version 1 review adds the offline table and preserves the original spreadsheet format. Keep the files together when moving the review. `review.json` contains the decision history and source hashes. Pending quantities and RFIs stay visible.
-The exporter checks both drawings and reproduces the saved measurement version
-before publishing the packet. Pass the received ZIP to the CLI to reproduce the
-measurements from the enclosed DXFs and compare the enclosed spreadsheet byte
-for byte with the recorded review. This works offline, including when both
-drawings originally had the same filename. The base CLI can list the rows,
-show a decision or export the verified CSV without unpacking the ZIP.
-
-```bash
-cad-analyze review-takeoff bid-review.zip
-cad-analyze review-takeoff bid-review.zip --csv-file checked-bid.csv
-```
-
-In the self-hosted browser, choose **Documents → Open DXF review packet** and select the received ZIP. The workstation checks the delivered CSV and remeasures the enclosed DXFs using the recorded measurement version. Open a row to inspect the highlighted sources, read the sender’s decisions, and record a correction or RFI. **Download verified CSV** saves the current spreadsheet. **Download review packet** includes the original drawings and the continued history for the next recipient. The files stay out of the document library. The workstation accepts ZIPs up to 100 MiB, with a 25 MiB limit for each original DXF, review JSON, CSV and HTML table.
-
-### Run All Quality Checks
-
-```bash
-make check
-```
-
-This runs: lint → format check → type check → tests → smoke test.
-
-### Individual Quality Commands
-
-```bash
-make lint        # ruff check
-make format      # ruff format
-make typecheck   # mypy
-make test        # pytest
-make smoke       # smoke test script
-make security    # bandit + pip-audit
-```
-
-### Launch the desktop app
-
-From the repository root with the virtual environment active:
-
-```bash
-python -m pip install ".[gui]"
-cad-dxf-agent
-```
-
-To open a drawing directly, run `cad-dxf-agent "office plan.dxf"`. The editor shows the drawing name in its title after it loads. If you install the Windows desktop package with DXF file associations enabled, choose **Open with → CAD DXF Agent** in File Explorer. DWG opening requires an installed ODA File Converter.
-
-On minimal Ubuntu systems, Qt needs the system graphics libraries `libegl1`, `libgl1`, `libxkbcommon0` and `libfontconfig1`. The X11 platform plugin also needs `libxcb-cursor0`.
-
-Choose **Open File…**, enter an edit request, and click **Plan & Preview**. Select the operations you want and use **Apply Selected** to save an edited copy. For PNG export, PDF export or PDF input, [prepare the image build](#install-the-patched-image-dependency) and run `python -m pip install -r web/backend/requirements-pillow.txt ".[gui,draw,convert]"` followed by `python scripts/verify_pillow.py`. The desktop switches to the saved drawing after Apply. Undo and Redo switch the geometry used for statistics, subsequent plans and exports. Each published copy remains on disk. Choose a separate delivery filename. A failed save or conversion preserves the source and any previous export. The default planner uses mock responses. For model-backed editing, configure a provider as described below. [Bring your own LLM provider](#bring-your-own-llm-provider)
-
-### Run the browser app locally
-
-From the repository root, start the single-user workstation with Docker and the Compose plugin:
-
-```bash
-docker compose up --build
-```
-
-Open **http://localhost:3000**. The first launch downloads the images and dependencies. Docker serves the compiled browser and proxies drawing requests to the API on the same address. Its browser image contains Caddy and the compiled application assets. Firebase sign-in belongs to the separate shared-host build. You need no host Python or Node installation, Firebase account, or domain. The default planner can demonstrate edits without an API key. The browser loads its UI and drawing fonts from the workstation. With the default mock planner, opening the office example and generating its summary work with external network access blocked after setup. Open `http://localhost:3000/privacy` for details on temporary session files, the saved library and optional external services. Only the browser port is published, on your computer’s loopback interface. For model-backed edits, set the [planner settings](#plan-edits-with-a-local-model) under `services.api.environment` in a local `compose.override.yaml`. Use a model endpoint reachable from the API container.
-
-If port 3000 is occupied, add `CAD_BROWSER_PORT=8300` to the project’s `.env` file and run `docker compose up -d`. Open `http://127.0.0.1:8300`. Run `docker compose port browser 3000` to see the published address.
-
-To stop the workstation, press Ctrl+C or run `docker compose down`. The next `docker compose up` reopens the same local library. The named volume defaults to `cad-workstation_library`. When you reopen a saved DXF, the workstation can recreate the original PNG preview from the library drawing. After an approved edit, it can also recreate the edited preview from the saved revision.
-
-If you already have drawings in the standalone Docker API volume, stop that API and add this to `compose.override.yaml` before starting the workstation:
-
-```yaml
-volumes:
-  library:
-    external: true
-    name: cad-local-home
-```
-
-#### Use your workstation over SSH
-
-For personal access from a laptop, start the workstation on a server where you have Docker and SSH access. Run `docker compose up -d --build --wait` in the checkout on that server. Its browser port stays on the server’s loopback interface. The server’s IP address is sufficient.
-
-On your laptop, run the following command with your SSH username and the server’s IP address. Keep the terminal open while using the app.
-
-```bash
-ssh -NT -o ExitOnForwardFailure=yes -L 127.0.0.1:8300:127.0.0.1:3000 user@SERVER_IP
-```
-
-Open **http://127.0.0.1:8300** on the laptop. The first port in the command is the laptop port. The second is the server’s published browser port. The drawing library stays on the server, and browser downloads go to the laptop. Close the tunnel with Ctrl+C. Anyone with access to this workstation uses the same local library identity. [Shared hosting for separate accounts](#host-the-browser-app-for-a-team)
-
-#### Review and save a drawing
-
-To keep a DXF, click **Upload** in the **Documents** sidebar and select `tests/fixtures/revision/clean/master.dxf` or your own drawing. Open its library entry to edit it. After restarting the workstation with the same library, open the entry again to resume from the saved working DXF. The original stays in the library. Undo history starts fresh in the new session. Select **Info** to see the drawing units and layers, including empty layers defined in the DXF. Info updates after Apply, Undo and Redo to match the active revision. The main **Upload a drawing for this session** control opens a temporary session for DXF, PDF or DWG.
-
-Select the proposed operations you want, then choose **Review Selected** to inspect their target handles, layouts and parameters. **Approve & Apply** saves that reviewed selection. **Reject** takes you back to the list. The browser validates that selection against the working DXF and your protected layers. If the connection drops after approval, choose **Retry apply** in the same session. It returns the saved result for that plan, including the source and downloaded DXF checksums, without moving the geometry twice. Starting another plan, changing the drawing, or ending the session clears that receipt. Download the edited copy after Apply succeeds. The DXF revision note records the movement distance and signed X/Y offsets. Model-space distances use the units declared by the drawing. Files without known units report drawing units, and paper-space moves report layout units. R12 files store the note as single-line TEXT entities. The next edit starts from that revision. Undo and Redo restore the drawing used for subsequent plans and downloads. If any selected edit or the save fails, the previous download remains available.
-
-To review two saved drawings, open **Documents** (use **Info** if the sidebar is collapsed), choose **Compare from library**, and select the master and revision. The comparison uses the originally uploaded DXFs. Each change lists the affected layer and native handles. Download the JSON report for both source filenames and hashes, or the DXF overlay to inspect changes in your CAD editor. Closing the dialog returns you to your active drawing.
-
-For a quantity handoff, select **Quantity schedule**, choose the measurement unit, and click **Measure quantities**. Expand a scope to see its DXF handles or expand a source filename to see excluded geometry. An unavailable measurement needs estimator review. Click **Pending** on a row to accept the measurement, correct both quantities, or raise an RFI. Enter the reviewer and, for a correction or RFI, a reason or question. Record minutes if you are timing the review. In the row editor, choose **Inspect source drawings** to see the contributing geometry in red on each original drawing. Switch between **Before** and **After**, or use **View actual size** to inspect the highlighted area. Each view lists its model-space coordinates and handles. The editor keeps your draft decision while you inspect the drawings. Click a reviewed row to inspect its decision history or reopen it.
-
-Use **Scope or row ID** to find a row anywhere in the schedule. Enter part of a scope name, paste a full row ID from the CSV, or enter the ID prefix printed in the PDF index. Expand the scope to see its full ID and source handles. **Measurement status** limits the table to changes such as added or removed quantities. **Review status** locates pending rows, corrections or outstanding RFIs. A reopened row returns to Pending and keeps its decision history.
-
-**Download verified CSV** reproduces the full schedule against both original drawings, including when filters show only one row. Download the review JSON or packet to retain the decision history. These controls also work when opening a received DXF review packet.
-
-**Download review JSON** saves the recorded decisions. To resume, select the same issued and revised DXFs in their original order, measure in the saved unit, then choose **Open review JSON**. The workstation checks both files by content, so renamed library copies work. It reproduces the saved measurement version and join tolerance, including for reviews created with an earlier CLI. Check **Measurement version** above the table before continuing. Row inspection, new decisions and packet downloads use that version. Choose **Compare another pair** and measure again to see a fresh schedule under the current rules. **Download review packet** includes both original DXFs, the measured and reviewed spreadsheet, indexed PDF highlights, and the decision history. A recipient can open the ZIP from **Documents → Open DXF review packet** on their workstation or use the following command to verify the included DXFs and spreadsheet. Use `cad-analyze review-takeoff --help` to record approvals, corrections or RFIs.
-
-```bash
-cad-analyze review-takeoff quantity-review.zip
-```
-
-Click along a line, polyline, circle or arc in the DXF viewer to select its outline. Other entity types use their insertion point where available. Zoom in to narrow the selection radius. At a crossing, choose the intended handle from the list of layers and layouts. With a selection active, enter `Move selected by (10, 0)` to move those entities ten drawing units along X, or `Delete selected` to propose their removal. Check the source handles in the preview. Choose **Clear** beside the selection tags before requesting an edit elsewhere. To refine an alignment, open **Compare**, upload the revision, and choose **Refine**. Click corresponding points on **Original** and **Revision**, then choose **Re-align**. Each marker uses its source drawing’s native coordinates. Translation and RMS residual are reported in master drawing units. Each point can correspond to one point on the other drawing. Repeating an identical pair counts once. If the workstation reports conflicting pairs, choose **Undo last pair** to correct the picks and **Re-align** to retry. The previous comparison stays available after a rejected alignment.
-
-For precise edits, use native DXF handles from the preview. For example, `change text of 2F to "delete entity 30" then move 2F by (3, -2)` puts the quoted words on the drawing and moves that label three units right and two down. Check both operations before approving. You can join move, text and delete commands with `then`. If a command is incomplete or a handle falls outside your selection, the workstation asks for clarification before offering any edits. The **Review Selected** screen rehearses the selected operations in order on an in-memory copy of the current DXF. When two edits target the same entity, the second row starts from the first row’s result. Changing the selection starts a fresh rehearsal. A blocked preview shows the reason and leaves the current drawing available.
-
-After picking entities in the drawing, choose **Transform selection…** beside the selection tags. Edit the example values and choose **Send** to propose the transform. You can also type a native handle directly. These commands work when the model is unavailable. Offsets and pivot coordinates use the drawing units in the target layout. Review positions and arc endpoints use world coordinates in that layout. A raised point includes Z. Arc angles use the object plane indicated by the normal. Click a review row to center the viewer on its position. On reopening the drawing, click the visible stroke to select a mirrored arc, an inclined circle, a partial ellipse or a bulged polyline. The picker measures XY distance in the plan view. The browser can request a display copy for inclined curves; the download retains the original DXF geometry and elevation.
-
-| Command | Effect |
-| --- | --- |
-| `copy selected by (12, -3)` | Keep each original and create a displaced copy in its layout. Later commands using the same handle still address the original. |
-| `rotate 2F by 90 degrees about (10, 20)` | Turn the entity counterclockwise about that point. Use a negative angle or a positive angle followed by `clockwise` to turn the other way. |
-| `scale selected by 1.5 about (10, 20)` | Multiply planar offsets from the pivot by 1.5. Elevation stays unchanged. |
-| `mirror 2F across x=10` | Reflect the original across the vertical line at X = 10. Use `y=10` for a horizontal line. |
-
-Join commands with `then` to review the sequence together. **Review Selected** shows the native result before approval.
-
-If a library drawing fails to open, the error identifies an unreadable DXF or unavailable saved data. You can continue in the drawing already open. Retry once the library is available. For a damaged drawing, restore a backup in a separate volume and verify the working revision there.
-
-#### Back up or restore the Docker library
-
-Open **Documents** at least once to initialize the library. Take a backup while the workstation is running. This saves committed original drawings, working revisions and their edit history in one SQLite snapshot. Changes made after the snapshot stay in the live library. Allow temporary disk space in the API container for one copy of the database.
-
-```bash
-backup_dir=$(mktemp -d "$HOME/cad-library-backup.XXXXXX") &&
-  docker compose exec -T api cad-analyze backup-library --output - > "$backup_dir/library.tgz.part" &&
-  tar -tzf "$backup_dir/library.tgz.part" > /dev/null &&
-  mv "$backup_dir/library.tgz.part" "$backup_dir/library.tgz" &&
-  echo "$backup_dir/library.tgz"
-```
-
-To open that backup alongside the running workstation, use the same shell or set `backup_dir` to the saved directory. Choose an unused host port and a fresh Compose project name. The restore command below uses the base Compose file so a local volume override cannot redirect it into your existing library.
-
-```bash
-docker compose -f compose.yaml -p cad-restore run --rm --no-deps -T api sh -ec 'test ! -e /home/app/library && tar xzf - -C /home/app' < "$backup_dir/library.tgz" &&
-  CAD_BROWSER_PORT=3001 docker compose -f compose.yaml -p cad-restore up -d --build --wait
-```
-
-Open `http://127.0.0.1:3001` to inspect the recovered drawings. The primary workstation continues serving its own library on its original port. This also restores archives made with the earlier stopped-workstation procedure. The restore command requires an empty destination library. To stop the recovery workstation and retain its volume, run `docker compose -f compose.yaml -p cad-restore down`.
-
-#### Run the frontend and API from source
-
-For development, use Python from the quickstart and Node.js 22 with npm. The following commands use a POSIX shell and two terminals.
-
-In the first terminal, from the repository root with the virtual environment active:
-
-```bash
-python -m pip install -r web/backend/requirements-pillow.txt ".[draw,convert,web]"
-CAD_LOCAL_LIBRARY_DIR="$HOME/.local/share/cad-dxf-agent" CAD_WEB_DEV_MODE=1 python -m uvicorn web.backend.main:app --host 127.0.0.1 --port 8322
-```
-
-In the second terminal, start from the repository root:
-
-```bash
-cd web/frontend
-npm ci
-VITE_DEV_AUTH=1 npm run dev
-```
-
-The local library uses SQLite and one local identity. Keep this mode on localhost. To save a live backup from the same Python environment, run `cad-analyze backup-library --library-dir "$HOME/.local/share/cad-dxf-agent" --output library.tgz`. Choose a new filename for each backup. To restore, extract your archive into a fresh private directory and start the API with `CAD_LOCAL_LIBRARY_DIR` pointing to the extracted `library` subdirectory. Omitting that variable gives you a temporary in-memory library.
-
-To discard a library document’s saved edits through the workstation API, use `DELETE /api/documents/{doc_id}/work-progress`. A successful reset keeps the original DXF and clears the saved working revision and edit history. The next library open or reconnect starts from the original. A tab that already has the old edit can still download it until its temporary session expires. Further edits in that detached session are temporary. Open the document from the library to start saving edits to it again.
-
-### Host the browser app for a team
-
-The public demo was retired. To offer a shared URL, serve the Vite production build (`web/frontend/dist`, generated by `npm run build`) over HTTPS, serve the SPA entry point for browser routes, and route `/api/` requests to your FastAPI backend. A hosting provider’s HTTPS address works without a custom domain.
-
-For authenticated use, leave both development flags unset. Configure your own Firebase Auth project, enable the sign-in methods your team uses, and authorize the frontend hostname. At frontend build time set `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_STORAGE_BUCKET`, and `VITE_FIREBASE_MESSAGING_SENDER_ID`. The backend uses Firebase Admin credentials for that project, Firestore for user records, and the Google Cloud Storage bucket selected by `CAD_DOCUMENT_BUCKET` for documents. If the API has a separate origin, configure `VITE_API_URL` for the frontend and `CAD_WEB_CORS_ORIGIN` for the backend. [Hosting retirement and retained auth code](https://github.com/jeremylongshore/cad-ai-agent/pull/190)
-
-The hosted library saves edit history and the working DXF in one versioned GCS object. Each save replaces the GCS generation it read. If another save commits first, the stale write fails. The browser reports an unconfirmed save and keeps the active DXF available to download. Existing two-object saves reopen with the current backend. Upgrade all API instances before resuming edits, and use this version or newer to read newly saved revisions. The original uploaded DXF remains a separate object. Access-time updates and deletions also check the document metadata generation, so an older open cannot restore a deleted library entry once every API instance is upgraded. If deletion cannot be confirmed, refresh the library and retry if the entry is still present. During a listing outage the sidebar keeps its last successful list and offers **Retry**. Uploads that require the unavailable storage count return HTTP 503.
-
-Build the hosted API with `docker build -t cad-review-api .`. The image includes DXF and PDF support. For DWG
-conversion, place your licensed `oda.deb` in the repository root and build with
-`docker build -f web/backend/Dockerfile -t cad-review-api-oda .`. With the converter supplied, the build runs as the API user to write an R2018 DWG and reopen it through the workstation importer. It checks drawing units, the native line handle, endpoints, and the layer lock. To repeat the check on the built image, run `docker run --rm cad-review-api-oda python scripts/verify_oda_install.py`.
-
-To run browser checks against your deployment, set `E2E_BASE_URL` to its HTTPS origin
-and supply `E2E_TEST_EMAIL` and `E2E_TEST_PASSWORD` for a dedicated test account.
-In `web/frontend`, run `npm run e2e:prod -- e2e/auth-flow.spec.js`. The manual GitHub
-canary uses the repository variable `E2E_BASE_URL` and the two test-account secrets.
-
-## Testing Without an API Key (Mock Mode)
-
-The default LLM provider is `mock`, which uses simple keyword matching to generate operations. This lets you test the entire pipeline offline:
-
-```bash
-# Set in .env or environment (this is the default):
-export CAD_LLM_PROVIDER=mock
-
-# Run the smoke test:
-python scripts/smoke_test.py
-```
-
-The mock provider responds to keywords like "move", "delete", "text", "rename" in your prompt.
-
-## Bring Your Own LLM Provider
-
-### Plan edits with a local model
-
-Start a model server that supports the Chat Completions API with JSON Schema output.
-For example, with Ollama running locally, install the example model once and launch the desktop app
-from an activated environment with the GUI extra installed.
-
-```bash
-ollama pull qwen2.5:3b
-export CAD_LLM_PROVIDER=chat-completions
-export CAD_LLM_BASE_URL=http://127.0.0.1:11434/v1
-export CAD_LLM_MODEL=qwen2.5:3b
-export CAD_PLANNER_TIMEOUT=600
-cad-dxf-agent
-```
-
-Open a DXF with a text label, request a change such as “Rename the room label STORE to ARCHIVE,”
-then review the target handle and proposed text before applying it to a copy. For a label edit the model must supply the original text on that handle. A mismatch stops the proposal. The same settings
-work in the browser when you set them on the API server before starting it.
-The adapter sends the request, conversation history and a structured drawing summary including
-drawing units, entity handles, layers, positions and text to the configured endpoint. It connects directly to that endpoint and omits the local DXF path,
-raw file and rendered image. With the desktop app or API backend and model server on the same machine, the loopback URL keeps
-the exchange local. For a single named rename such as `Rename the room label STORE to ARCHIVE. Leave OFFICE as drawn.`, the workstation checks the proposed handle and replacement against the native text. If multiple labels read STORE, select one and repeat the request. A matching explicitly selected label can be renamed without calling the model. Use quotes around names with spaces.
-
-**Docker Compose workstation.** Put the following in `.env` beside `compose.yaml` to use an existing Ollama container with the model installed:
-
-```dotenv
-CAD_LLM_PROVIDER=chat-completions
-CAD_LLM_MODEL=qwen2.5:3b
-CAD_LLM_BASE_URL=http://cad-model:11434/v1
-CAD_PLANNER_TIMEOUT=600
-```
-
-Run `docker compose up -d --build --wait`. For a model container named `ollama`, run `docker network connect --alias cad-model cad-workstation_default ollama` once to give the API a private route to it. If you set a custom Compose project name, use its `<project>_default` network. The model must listen on its container network interface. To remove the workstation network later, first disconnect the model with `docker network disconnect cad-workstation_default ollama`. You can also supply the HTTPS URL of a reachable compatible endpoint and set `CAD_LLM_API_KEY` in the project `.env` when it requires authentication. Inside the API container, `127.0.0.1` refers to that container.
-
-Open `http://localhost:3000`, upload a labeled DXF, request a rename, review the original text and handle, then approve and download the edited drawing. Model settings go to the API service only. After changing them, run `docker compose up -d --wait` again and reopen the drawing to begin a new session. With the model settings unset, the workstation uses its built-in offline planner.
-
-For a different compatible server, set its API base including any path prefix (such as `/v1`).
-The adapter appends `/chat/completions`. Use `CAD_LLM_API_KEY` if the server requires bearer
-authentication. Use HTTPS for remote servers. `CAD_LLM_MAX_OUTPUT_TOKENS` limits each completion
-(default 4096). Set `CAD_LLM_JOB_OUTPUT_TOKENS` on the desktop or API process to cap the combined output of a chat edit, including retries and corrections. For example, a 6000-token job with a 4096-token per-completion limit can request up to 4096 tokens initially. If the endpoint reports 3000 completion tokens used, the next request can ask for up to 3000. When usage is missing or the connection fails, the planner counts the full requested allowance. An unset job limit keeps the per-completion limit alone. Zero disables model completions while explicit handle edits still work. The endpoint must honor the requested maximum. Input tokens and provider pricing are separate.
-
-The workstation shows provider-reported input and output tokens beneath each Chat Completions edit proposal. Counts include retries and validation corrections for that edit. If only some requests report a count, the display gives their subtotal and coverage. An unreported count stays unknown. The structured API returns these values in `audit.token_usage`, and the legacy plan endpoint returns `token_usage`. Local deterministic edits do not call the model. The output-token budget still uses its reservation when a provider omits usage.
-
-`CAD_PLANNER_TIMEOUT` gives the whole model planning job one time budget in seconds (default 60). Waiting for a provider slot, loading the configured provider, retry delays, and validation corrections all use that budget. An explicit handle-based command such as `move A1 by (10, 5)` uses the local planner when the drawing contains that handle, even if the configured model plugin is unavailable. If planning times out, your existing drawing stays available and you can submit another request. If the model plugin exits during an edit, the browser reports a provider error (HTTP 502). You can retry in the same session or move a known handle directly. On CPU-only machines,
-a cold model may need a longer timeout. The browser waits for the API to finish planning. If you run a reverse proxy in front of the API, allow enough time for planning in its upstream read timeout. The desktop reports why an endpoint call failed.
-[Ollama API compatibility](https://docs.ollama.com/api/openai-compatibility)
-
-### Optional Gemini HTTP proxy
-
-External clients that use `POST /v1/generate` can run the standalone service in
-`proxy/`. The desktop editor and browser workstation use the provider settings
-above. To run the proxy, install `proxy/requirements.txt` in a separate Python
-environment. Configure Application Default Credentials with access to Vertex AI,
-set `CAD_GCP_PROJECT`, `CAD_GEMINI_MODEL` to an available model in your region,
-and `CAD_ALLOWED_LICENSE_KEYS` to the comma-separated client keys.
-`CAD_GCP_LOCATION` defaults to `us-central1`.
-
-From the repository root, start the service and check its health:
-
-```bash
-python -m uvicorn main:app --app-dir proxy --host 127.0.0.1 --port 8080
-```
-
-In another terminal, set `CAD_LICENSE_KEY` to one of the allowed keys and run:
-
-```bash
-curl --fail http://127.0.0.1:8080/health
-curl --fail http://127.0.0.1:8080/v1/generate \
-  -H "Authorization: Bearer ${CAD_LICENSE_KEY}" -H 'Content-Type: application/json' \
-  -d '{"contents":[{"role":"user","parts":["Describe the purpose of a DXF layer."]}]}'
-```
-
-The server sends the supplied message contents to Vertex AI. Results appear in
-`candidates[].content.parts` as text or function calls for the client to handle.
-For a follow-up tool result, append the returned model content unchanged before
-the function response. This preserves call IDs and opaque model signatures.
-Each proxy process allows 30 requests per minute per key by default. Set
-`CAD_RATE_LIMIT_RPM` to change that limit.
-
-### Write a custom provider
-
-For a different protocol, supply a Python provider that returns a structured `ChangeSet`.
-Custom providers can use the same model, base URL and key settings.
-
-#### 1. Implement the provider interface
-
-Subclass `PlannerProvider` (`src/cad_dxf_agent/llm/providers.py`):
-
-```python
-# my_providers.py
-from cad_dxf_agent.llm.providers import PlannerProvider
-from cad_dxf_agent.models.ops_schema import ChangeSet
-
-
-class MyProvider(PlannerProvider):
-    @property
-    def name(self) -> str:
-        return "my-provider"
-
-    def plan(
-        self,
-        prompt: str,
-        drawing_context: dict,
-        conversation_history: list[dict] | None = None,
-    ) -> ChangeSet:
-        # Call your model and return a validated ChangeSet of structured
-        # operations. The engine validates and applies them — the model never
-        # touches DXF. Read your own keys / endpoint / model from the
-        # environment in __init__.
-        ...
-```
-
-The contract is small (`plan()` + a `name`) and the provider must be constructible with no arguments.
-
-#### 2. Point the app at it
-
-`CAD_LLM_PROVIDER` accepts a dotted import path — `package.module:ClassName`:
-
-```bash
-export CAD_LLM_PROVIDER=my_providers:MyProvider
-python -m cad_dxf_agent.app
-```
-
-The class is imported and validated as a `PlannerProvider` at startup. A bad path, or a class that isn't a `PlannerProvider`, **fails loudly** — it never silently degrades to mock and produces keyword-matched nonsense.
-
-> The `src/cad_dxf_agent/llm/` package contains existing provider implementations you can copy as a starting point.
-
-The built-in chat adapter produces text-based edit proposals. A custom provider can implement a tool loop using the drawing query and edit tools.
-
-## AI Revision Notes
-
-When enabled (default), the tool inserts a revision note on the `AI_REV_NOTES` layer after applying edits. Notes are generated deterministically from the operations — never from freeform LLM output.
-
-Examples:
-- `REV 8 - Column shift`
-- `REV 8 - Moved entity east 2'-0"`
-- `REV 5 - Updated text to 'New Label'; Deleted entity`
-
-Configure via environment variables:
-```bash
-CAD_REVISION_NOTES_ENABLED=true   # true/false
-CAD_REVISION_NOTES_LAYER=AI_REV_NOTES
-```
-
-Protected layers (TITLE, TITLEBLOCK, SEAL, REVISION) are **never** modified. The real title block revision table is out of scope for V1.
-
-## Revision Workflow
-
-Compare two DXF versions, review structural changes, and apply approved edits to produce a new drawing.
-
-### CLI
-
-```bash
-cad-revision <command> [options]
-```
-
-| Command | What it does |
-|---------|-------------|
-| `cad-revision diff` | Compare two DXFs and output a changelog |
-| `cad-revision align` | Check/preview alignment transform only |
-| `cad-revision dry-run` | Preview proposed edits and optionally export an overlay |
-| `cad-revision apply` | Apply approved changes to a new DXF |
-| `cad-revision bundle` | Write a directory containing the DXF, overlay, changelog and application results |
-| `cad-revision explain` | Human-readable explanation of changes |
-
-Quick example:
-
-```bash
-# Compare and generate changelog
-cad-revision diff master.dxf revision.dxf --output-dir ./out
-
-# Full bundle with all changes auto-approved
-cad-revision bundle master.dxf revision.dxf --output-dir ./bundle --approve-all
-```
-
-**Global flags:** `--json`, `--verbose`, `--version`
-
-Revision matches below the default 60% confidence threshold need closer review. In the browser, choose **Approve eligible changes**, then refine the alignment or reject each low-confidence match. In the CLI, `--approve-all` cannot override this threshold. If a bulk request includes such a match, `apply` preserves the existing output and `bundle` records the failed operation alongside any successful changes.
-
-**Exit codes** are 0 for no changes, 1 for changes found or successfully applied, and 2 for an error. If an approved edit fails, `apply` returns 2 and preserves the output path. A failed `bundle` also returns 2 and records each operation in `apply_result.json`. If either source DXF changes after comparison, run the comparison again and review its changes before applying. A stale export preserves the previous output, including the last downloadable revision ZIP. If an attribute or geometry update fails partway, its target keeps the state it had before that operation. Earlier successful operations on the same entity are retained. When only some edits succeeded, `run_metadata.json` identifies a `master.partial.<run_id>.dxf` for inspection.
-
-When you approve an added block, the drawing reuses an equivalent master definition or imports the revision’s definition and nested blocks. If the name already belongs to different geometry, the review identifies the conflict and the added instance gets a separate definition. When the underlying geometry of an existing same-name symbol changes, the review also lists each affected instance by handle. Approve the instances that should use the revised definition. The others keep their original geometry. The modified overlay shows both shapes. A changed native block array has a separate review operation showing the old and new row and column counts, spacing in master units, and resulting placements. If the array also moved, you can approve that move independently. Across drawing units, complex definitions whose physical equivalence cannot be established are offered for review. Placement, orientation, signed scale, arrays and attached labels travel with the instance. Bind external references in the revision before comparison. When an import is needed, save the master in the revision’s DXF version or newer. Multiline instance labels require an R2018 or newer master. Older saved operations that contain only a block name use the named master definition.
-
-Compare shows TEXT height and MTEXT base character height in the master drawing’
+The route starts at POINT 35. It travels 10 ft across room 33 to door 36,
+then goes around obstacle 38 in room 34 to exit 37. A one-foot obstacle
+margin gives two 3–4–5 triangles and a 12 ft middle leg. Both drawings
+measure **10 +

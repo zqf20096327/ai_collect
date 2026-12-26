@@ -118,7 +118,7 @@ Published builds are on the [Releases](https://github.com/GuqierMcl/MailX/releas
 | Linux (x64) | `.AppImage`, `.deb` or `.rpm` (`linux-x64`) |
 | Linux (ARM64) | `.AppImage`, `.deb` or `.rpm` (`linux-arm64`) |
 
-Check each release for available Windows ARM64 and Linux packages. Linux x64 and ARM64 packages require Ubuntu 22.04, Debian 12, Deepin 23, openKylin 2.0, or later (`glibc 2.35+`).
+Check each release for available Windows ARM64 and Linux packages. macOS builds require macOS 11 or later. Linux x64 and ARM64 packages require Ubuntu 22.04, Debian 12, Deepin 23, openKylin 2.0, or later (`glibc 2.35+`).
 
 The macOS build is signed with a Developer ID and notarized, so it opens normally after download. The Windows and Linux builds are not code-signed yet, so your system may block the first launch; the install notes in each release explain how to open them. The macOS, Windows and AppImage builds can update themselves from within the app. These builds have not been verified on every platform yet.
 
@@ -153,7 +153,7 @@ See [docs/development/README.md](docs/development/README.md) for the full list o
 
 ## Self-host MailX Server
 
-Build the server from this repository to use MailX in a browser. MailX Server supports multiple users, local sign-in or OIDC, and optional remote MCP. The [self-hosting guide](docs/guides/en/self-hosting.md) covers Compose, two HTTPS origins, backups and amd64 / arm64 builds.
+Build the server from this repository to run your personal MailX workspace in a browser (currently in pre-release testing), with local account sign-in (optional 2FA and 30-day trusted sessions), optional OIDC single sign-on, and optional remote MCP. The [self-hosting guide](docs/guides/en/self-hosting.md) covers Compose, optional dual-origin HTTPS, backups and amd64 / arm64 builds.
 
 ## Privacy & Data
 

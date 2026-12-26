@@ -47,7 +47,7 @@ Project bootstrap is now focused on:
 
 Current implemented bridge pieces:
 
-- Core session routing with WeChat-friendly slash commands, including `/helps`, `/status`, `/delivery`, `/cloud`, `/usage`, `/login`, `/stop`, `/review`, `/plan`, `/skills`, `/plugins`, `/automation`, `/weibo`, `/new`, `/uploads`, `/as`, `/log`, `/todo`, `/remind`, `/note`, `/provider`, `/models`, `/model`, `/personality`, `/instructions`, `/fast`, `/threads`, `/search`, `/next`, `/prev`, `/open`, `/peek`, `/rename`, `/permissions`, `/allow`, `/deny`, `/reconnect`, `/retry`, `/restart`, and `/lang`
+- Core session routing with WeChat-friendly slash commands, including `/helps`, `/status`, `/delivery`, `/cloud`, `/voice`, `/goal`, `/usage`, `/login`, `/stop`, `/steer`, `/answer`, `/review`, `/plan`, `/skills`, `/plugins`, `/automation`, `/weibo`, `/new`, `/uploads`, `/as`, `/log`, `/todo`, `/remind`, `/note`, `/provider`, `/models`, `/model`, `/personality`, `/instructions`, `/fast`, `/threads`, `/search`, `/next`, `/prev`, `/open`, `/peek`, `/rename`, `/permissions`, `/allow`, `/deny`, `/reconnect`, `/retry`, `/restart`, and `/lang`
 - `/open` now rebinds the current scope and immediately returns a short recent-turn preview, so users can resume an old thread with one command instead of calling `/peek` first
 - File-backed JSON repositories for persistent bridge state
 - WeChat platform skeleton for Hermes-compatible iLink config loading, QR account state reuse, inbound DM normalization, long-poll client/poller wiring, context-token persistence, text chunking, and outbound text/typing delivery
@@ -86,8 +86,25 @@ Runtime WebSocket is still disabled for the local OpenAI-compatible adapter unti
 
 ## WeChat Slash Commands
 
-The WeChat bridge now uses a text-first command surface designed for chat, not buttons.
-Recommended entrypoints:
+Use these commands in the WeChat DM that started a local Codex turn.
+
+| While a task is running | Send in WeChat |
+| --- | --- |
+| Add a text instruction to this turn | `/steer Keep the public API` or `/补充 保留现有接口` |
+| Review a question or answer it | `/answer`, `/回答 2` or `/answer <question-id> <text>` |
+| Check reported plan steps, changed file count, MCP progress and pending decisions | `/st` or `/st -d` |
+
+Answers and approvals are separate. Use `/allow` or `/deny` for operations. A new instruction cannot undo previous work. When Cloud is selected, use the Codex client or switch to local chat with `/o -l`.
+
+### Voice notes, goals and usage
+
+| In a local DM | How to use it |
+| --- | --- |
+| [Voice notes](docs/usage/weixin-slash-commands.md#voice-vc-and-语音) | WeChat transcripts are sent as text. For a recording without a transcript, check the target model and thread, then send `/vc -ok <code>` within two minutes. Use `/vc -x` to cancel. Requires an audio-capable model. |
+| [Goals](docs/usage/weixin-slash-commands.md#goal) | `/goal Review the tests` saves a paused goal. Use `/goal start -b 5000` to begin, `/goal pause` or `/goal resume` to control it, and `/goal stop` to clear it. A turn can exceed the budget. |
+| [Usage](docs/usage/weixin-slash-commands.md#usage-and-us) | `/us` separates account quota, thread estimates and goal budget. Only the authorized host DM can see local account information. |
+
+### Common commands
 
 ```text
 /helps
@@ -197,7 +214,14 @@ Anyone who can message the bot privately can sign in to their own Codex account.
 | `/th -c -nx` or `/th -c -pv` | Shows the next or previous page of the Cloud directory. |
 | `/o -c 2` | Opens the thread labelled **Cloud #2**. Send a message to continue that thread from WeChat. |
 | `/nc` or `/nc Summarize this repository` | Starts a new Cloud conversation with your next message or with the supplied task. |
+| `/nc -i` or `/cl -q -i` | Prepares a new or resumed task with screenshots. Send the images and a prompt, check the destination, then send `/cl -ok <code>` within five minutes. |
+| `/st -c` or `/cl -x` | Reviews or cancels the pending screenshot submission. |
+| `/ms -c` or `/m -c` | Lists available Cloud models or reads the selected thread's saved settings. |
+| `/nc -m <model> -r <effort> <task>` | Starts a new Cloud thread with the chosen model and reasoning effort. |
+| `/cl -q -r <effort> <task>` | Updates reasoning effort on a follow-up. Cloud retains the setting for that thread. |
 | `/st` or `/o -l` | Shows where your next message will go, or switches it back to the local conversation. |
+
+[Cloud screenshots](docs/usage/weixin-slash-commands.md#send-screenshots-to-cloud) support up to four static PNG or JPEG images. Remove sensitive details before sending them. For [Cloud model selection](docs/usage/weixin-slash-commands.md#choose-a-cloud-model-and-reasoning-effort), choose a model from your own account's catalog. Changing models requires a new Cloud thread.
 
 After changing Codex versions, run the check under the same account and environment as the service.
 
@@ -206,7 +230,9 @@ After changing Codex versions, run the check under the same account and environm
 | `npm run codex:check -- --local` | Local app-server, explicit approval reviewer selection, readback and switching |
 | `npm run codex:check` | All local checks plus device login and Cloud execution, resume and environment selection |
 
-The check reads version and help output and exports the installed CLI’s app-server schema to a temporary directory. It cleans up the export without starting a thread. The optional `protocol.goals` field reports RPC availability. Use `/experimental list` in WeChat to check whether goals are enabled.
+The check reads version and help output and exports the installed CLI’s app-server schema to a temporary directory. It cleans up the export without starting a thread. The optional `cloudImages`, `cloudResumeImages`, `cloudModel`, `cloudEffort` and `cloudResumeEffort` fields report the available CLI flags.
+
+The optional `protocol.audioInput`, `protocol.goals`, `protocol.goalBudget` and `protocol.threadUsage` fields describe the installed CLI’s request formats. The selected model must also accept audio. Check `/experimental list` in WeChat to see whether goals are enabled. Billing estimates depend on the current account and thread.
 
 A nonzero exit lists the capabilities that could not be verified. Check `CODEX_REAL_BIN` and restart the bridge if you changed the executable path. The service keeps the running local backend during an idle upgrade if the candidate fails reviewer, version or model checks. Account login, policy and repository access still need separate verification.
 

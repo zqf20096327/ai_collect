@@ -360,7 +360,7 @@ r = client.chat.completions.create(
 
 - `local_cli.prompt_mode` 默认 `minimal`：只把**本轮最新一条 user 消息**作为 `-p` 提示词交给 CLI，不再把客户端的 system prompt / 完整历史压平塞进去——这样豆包对话页面里看到的就是用户实际发的那句话（首条消息不会被 78KB 的 OpenCode 系统提示占满），多轮上下文由 CLI 自己的 `--resume` 会话维持；需要旧行为可设为 `full`。
 - 工作区获取顺序：请求体 `workspace` → `local_cli.workspace` → 从系统提示 `<env> Working directory: ...` 自动识别（OpenCode 会写）→ `work_mode.workspace` → 网关当前目录。
-- 流式响应期间后台线程同时读取 CLI 的 stdout/stderr（避免长任务 stderr 管道写满卡死），并每 3 秒（`local_cli.heartbeat_seconds`，默认 3）发送一次 SSE 注释心跳 `: keepalive`，长任务期间客户端不会因长时间无数据判定断流；客户端断开或超时时会先向 CLI 发送 `SIGINT` 触发其取消流程（CLI 会向豆包服务端发送 `im_task_cancelled`，约 1 秒退出），5 秒未退出才强制 kill——避免出现「opencode 已打断但豆包端还在跑」。`local_cli.timeout_seconds` 默认 1800 秒；如果任务超时被网关杀掉，豆包云端任务可能仍会继续跑完，客户端重试会再开一个豆包对话——所以不要在长任务未返回前手动重发，必要时把超时调大。
+- 流式响应期间后台线程同时读取 CLI 的 stdout/stderr（避免长任务 stderr 管道写满卡死），并每 3 秒（`local_cli.heartbeat_seconds`，默认 3）发送一次 SSE 注释心跳 `: keepalive`，长任务期间客户端不会因长时间无数据判定断流；客户端断开或超时时会先向 CLI 发送 `SIGINT` 触发其取消流程（CLI 会向豆包服务端发送 `im_task_cancelled`，约 1 秒退出），5 秒未退出才强制 kill——避免出现「opencode 已打断但豆包端还在跑」。`local_cli.timeout_seconds` 默认 **0（不超时）**，长任务可一直执行到完成或被客户端主动中断；如手动配置超时，超时只会返回错误并保留会话映射，不会自动另起新豆包对话。
 - 说明：豆包 CLI 的 `--output-format stream-json` 不输出隐藏思考正文（豆包工作模式服务端也仅下发 `cot_ui_style=summary` 的阶段标题，不提供完整 CoT），所以 `/v1/local` 拿不到完整思考内容；需要 `reasoning_content`（阶段标题）时请走 `/v1` 号池工作模式。
 
 **本地 CLI 服务保活（网关自动管理）**：
@@ -376,10 +376,10 @@ r = client.chat.completions.create(
 **会话续接（不重复新建豆包对话）**：
 
 - 之前每次调用都是新的 `doubao -p`，所以每轮都会在豆包里新建对话；现在网关会按对话 key 缓存 CLI 的 `session_id`，后续轮次自动加 `--resume <session_id>` 续接原会话：
-  - 对话 key 优先级：`metadata.conversation_id` / `session_id`（顶层同名也可）→ 请求 `user` 字段 → 首条 `user` 消息哈希（多轮客户端携带完整 `messages` 时首条不变，最常用）；
+  - 对话 key 优先级：客户端会话请求头（OpenCode Desktop 的 `x-opencode-session` / `x-session-id` → `cs:<sessionId>`，最稳定，不受历史压缩/首条消息变化影响）→ `metadata.conversation_id` / `session_id`（顶层同名也可）→ 请求 `user` 字段 → 首条 `user` 消息哈希；新 key 未命中时会回退查找旧的「首条消息哈希」映射并自动迁移，兼容升级前的对话；
   - 续接时只把**本轮最新一条 user 消息**作为 `-p` 提示词（历史已在 CLI 会话中），首次/无映射时仍发送完整压平历史；
   - 旧会话失效（上游返回错误 / 非零退出）时会自动清掉映射并整段重试一次新会话；客户端断开流式连接会杀掉本次 CLI 进程释放会话；
-  - 映射写入项目根 `local_cli_sessions.json`（可用 `DOUBAO2API_LOCAL_SESSIONS` 改路径），默认 TTL 72 小时；`local_cli.continue_session=false` 可关闭；
+  - 映射写入项目根 `local_cli_sessions.json`（可用 `DOUBAO2API_LOCAL_SESSIONS` 改路径），并在收到 CLI 首个 `system` 事件（拿到 session_id）时**立即双写**（主 key `cs:...` + 首条消息哈希 `h:...` 兜底），即使首轮执行中 bridge 被重启也不会丢失映射、不会在豆包里新开对话；默认 TTL 72 小时；`local_cli.continue_session=false` 可关闭；
   - 如需指定续接某个 CLI 会话，在请求体传 `local_session_id`（或 `resume_session_id`）；非流式响应里的 `local_cli.session_id` / `resumed` 可确认是否续接成功。
   - 注意：若客户端每轮只发一条全新的用户消息（例如把「继续」当新对话发）且不带 `metadata` / `user`，网关无法判断它属于旧会话，只能新建——这时请带上 `user` 或 `metadata.conversation_id`。
 
@@ -439,7 +439,7 @@ r = client.chat.completions.create(
 | `local_cli.enabled` / `local_cli.bin` | 是否开启本地 CLI 端点；CLI 可执行文件（默认 `doubao`，找不到自动搜索 nvm 目录） |
 | `local_cli.workspace` | 本地任务默认工作区（空则回退 `work_mode.workspace`，再回退进程当前目录） |
 | `local_cli.permission_mode` | CLI 权限模式：`ask_always` / `ask_risky` / `always_allow`（默认） |
-| `local_cli.timeout_seconds` / `local_cli.extra_args` | 单次本地任务超时（默认 1800 秒；Agent 长任务建议保持 ≥900）与附加 CLI 参数 |
+| `local_cli.timeout_seconds` / `local_cli.extra_args` | 单次本地任务超时（默认 0 = 不超时；超时不会自动新开会话，仅返回错误并保留映射）与附加 CLI 参数 |
 | `local_cli.continue_session` / `local_cli.session_ttl_hours` | 同一对话自动 `--resume` 续接 CLI 会话（默认开启，映射 TTL 默认 72 小时） |
 | `local_cli.prompt_mode` / `local_cli.heartbeat_seconds` | 提示词模式：`minimal`（默认，仅发本轮 user 消息）/ `full`；SSE 心跳间隔（默认 3 秒） |
 | `local_cli.service_keepalive` / `local_cli.service_check_seconds` | 网关自动保活本机 CLI 远程控制服务（默认开启，每 60 秒以 `--service-status` 判断并在缺失时执行 `doubao --service-start`） |

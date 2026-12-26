@@ -25,7 +25,8 @@ installs.
    up (e.g. 2 hydrogen + 1 oxygen).
 4. Say **“mix”** (or hold your fingertip on the **✨ Mix** button) and the
    cauldron resolves the recipe: the molecule is born and enters your **inventory**. No
-   reaction? Adjust and try again, or **🗑 Empty** to start over.
+   reaction? Adjust and try again, or keep your fingertip on **🗑 Empty** for about two
+   seconds to start over.
 5. Anything you already made can be **re-summoned** by voice (“water”) or by taking it from
    the inventory **shelf** with your hand — and you can drop it back into the cauldron as
    an ingredient.
@@ -87,12 +88,18 @@ which never touches `getUserMedia`.
   are handed off as transferable `ImageBitmap`s over a typed message protocol
   (`src/hands-worker-protocol.ts`); see `docs/perf/hand-tracking-frame-budget.md` for the
   frame-budget breakdown.
+- **The hand detector is downloaded by the page itself** (`src/model-files.ts`), about 11 MB
+  the first time, and the start screen shows how far it is. A slow download has no time
+  limit: it only fails after 20 seconds without receiving anything. The 9 seconds the worker
+  has to start begin when the files have arrived.
 - **Voice** via the Web Speech API (optional; the game works fully with gestures alone). The
   recognizer locale follows the selected UI language (`es-ES` / `en-US` / `it-IT` / `pt-BR`).
 - **i18n** (`src/i18n.ts`): UI chrome and element/molecule names in Spanish, English, Italian
   and Portuguese, resolved as a pure, unit-tested module (no DOM).
 - **Pure, tested domain** (`src/chemistry.ts`): elements, molecules, recipes and the
   cauldron resolver (`brew`) live without the DOM and are covered by unit tests.
+- **One layout for what is seen and what is touched** (`src/layout.ts`): every atom, button, text
+  and card has its own room at any screen size, and hands and clicks use those same rectangles.
 - A strict **Content-Security-Policy** injected at build time scopes network access to
   only the CDNs strictly required by the model.
 
@@ -101,7 +108,7 @@ which never touches `getUserMedia`.
 ```bash
 npm install
 npm run dev       # dev server at /web-ar-molecule-lab/
-npm test          # unit tests (chemistry, inventory, voice, hands, i18n)
+npm test          # unit tests (chemistry, inventory, voice, hands, i18n, screen layout)
 npm run build     # production build → dist/
 ```
 

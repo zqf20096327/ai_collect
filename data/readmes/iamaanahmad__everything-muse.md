@@ -65,7 +65,7 @@ Muse is Meta's personal AI agent. You give it a goal or task and it works on it,
 
 **I'm a creator or run social accounts.** [Image and video](docs/11-image-and-video.md), [social media and scheduling](docs/12-social-media-and-scheduling.md), [Chrome extension](docs/10-chrome-extension.md).
 
-**I want free tokens.** [Invite codes](docs/17-invite-codes.md).
+**I want free tokens.** [Community invite codes](INVITE_CODES.md) and [redemption guide](docs/17-invite-codes.md).
 
 **I need reports, PDFs or integrations.** [Documents and reports](docs/13-documents-pdf-and-reports.md), [Integrations](docs/14-integrations.md).
 
@@ -125,15 +125,13 @@ Yes, with risks. See [community tools and skills](docs/16-community-tools-and-sk
 
 ## Invite codes
 
-Codes shared by the repo owner for bonus Muse tokens (community offers mention up to 1 billion tokens). Details and redeem tips: [invite codes](docs/17-invite-codes.md).
+Looking for a Muse referral or promotional token bonus? Browse the [community invite code directory](INVITE_CODES.md) for publicly shared codes, reported availability and sources.
 
-```
-XPFWDQ
-SZ04U3
-IYW1X4
-V9I6NG
-EN8HD4
-```
+- [Browse invite codes](INVITE_CODES.md)
+- [Share a code or report an exhausted code](https://github.com/iamaanahmad/everything-muse/issues/new?template=invite-code.yml)
+- [Redemption instructions and safety tips](docs/17-invite-codes.md)
+
+Codes are community-reported and are not independently verified. Referrers may receive a bonus. Always check the current terms in Muse; never pay for a code.
 
 ## Repository layout
 
@@ -145,6 +143,7 @@ everything-muse/
 │   ├── muse-code/    AGENTS.md, settings.json, skills, CI workflow
 │   ├── model-api/    curl, Python (text, image, PDF), OpenCode, Codex, Claude Code
 │   └── connectors/   Checklist, tool-doc template, custom connector template
+├── INVITE_CODES.md   Community invite code directory
 └── CONTRIBUTING.md
 ```
 

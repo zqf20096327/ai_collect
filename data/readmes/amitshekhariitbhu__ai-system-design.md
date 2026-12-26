@@ -449,6 +449,8 @@ Rule of thumb:
 - Move to **TensorRT-LLM** only if we are NVIDIA-only and the extra speed is worth the lock-in.
 - Use **llama.cpp** when we want to run the model locally, on a single machine, or on the edge.
 
+If vLLM stops with an out-of-memory error, we have a detailed blog on [How Do You Fix CUDA Out of Memory in vLLM?](https://outcomeschool.com/blog/cuda-out-of-memory-in-vllm) that explains how to find the cause and fix it.
+
 Now, we know which inference engine to use based on our use case.
 
 ## AI Hardware: GPU, TPU, and LPU
@@ -1510,8 +1512,4 @@ Suppose we buy a washing machine and want to know about the warranty. We get a 2
 It works in two phases:
 
 - **Preparing the document:** We build a tree out of the document, which is the same thing as a table of contents. For every node, we store the title, a one or two line summary, and the location of the real text. We do not cut anything.
-- **Answering the question:** We show the LLM only the top level of the tree and ask which chapters can hold the answer. We open only those chapters and ask again. We keep going down, level by level (this is called **tree search**), until we reach the right sections. Then we send the full text of those sections to the LLM to write the final answer, along with the section number it used.
-
-Let me tabulate the differences between Vector RAG and Vectorless RAG for your better understanding so that you can decide which one to use based on your use case.
-
-| V
+- **Answering the question:** We show the LLM only the top level of the tree and ask which chapters can hold the answer. We open only those chapters and ask again. We keep going down, level by level (this is called **tree search**), until we reach the right sections. Then we send the full text of those sections to the LLM to write the

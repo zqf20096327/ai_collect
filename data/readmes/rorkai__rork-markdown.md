@@ -90,7 +90,7 @@ The [overview](ios/RorkMarkdown/RorkMarkdown.docc/RorkMarkdown.md) lists everyth
 You need iOS 26 and Xcode 26 or later. Add the package in `Package.swift`, or by its URL in Xcode, and depend on the `RorkMarkdown` product.
 
 ```swift
-.package(url: "https://github.com/rorkai/rork-markdown", exact: "0.1.0-beta.4"),
+.package(url: "https://github.com/rorkai/rork-markdown", exact: "0.1.0-beta.8"),
 ```
 
 The API can still change before 0.1.0, so pin the exact version.
@@ -104,6 +104,18 @@ Markdown(text, isComplete: isComplete)
 `Markdown` is a SwiftUI view. Pass it the whole text so far, and set `isComplete` once the text stops growing. For a document that is already whole, `Markdown(text)` is enough. In a `ScrollView`, a reader at the end follows the text as it grows.
 
 The usual source is the reply of a language model. [StreamingReply.swift](ios/Demo/Demo/StreamingReply.swift) in the demo app collects one from a stream.
+
+An app can add entries to the menu of selected text. An entry gets the selection as plain text and as Markdown.
+
+```swift
+Markdown(message.text)
+    .markdownEditMenu { selection, suggestedActions in
+        let quote = UIAction(title: "Quote") { _ in
+            draft.quote(selection.markdown)
+        }
+        return UIMenu(children: [quote] + suggestedActions)
+    }
+```
 
 ## How it works
 

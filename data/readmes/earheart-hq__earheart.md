@@ -28,7 +28,7 @@
 </p>
 
 <p align="center">
-  <sub>The overlay transcribes live as you speak, shows progress while it finishes up, then confirms where the text landed — without stealing focus. The bar can float, dock above the Windows taskbar, or wrap around the MacBook notch.</sub>
+  <sub>The overlay transcribes live as you speak, shows progress while it finishes up, then confirms where the text landed — without stealing focus. The bar can float, dock at any screen edge or above the Windows taskbar, or wrap around the MacBook notch.</sub>
 </p>
 
 ## Watch Earheart in action
@@ -147,7 +147,7 @@ transcript switch.
 
 | Feature | How to use it | Details |
 | --- | --- | --- |
-| **Docked dictation bar** | See your last three lines above the Windows taskbar or below the MacBook notch. Drag the bar away to float it. | [Docking the bar](#docking-the-bar) |
+| **Docked dictation bar** | See your last three lines above the Windows taskbar or below the MacBook notch. On Windows, macOS and Linux (X11), drag the bar to any screen edge to dock it there. Drag it away to float it. | [Docking the bar](#docking-the-bar) |
 | **Microphone in use** | In Settings → Microphone & sound, check which mic Earheart will use next. Choose automatically or pick a device yourself. | [Microphone selection](docs/microphone-selection.md) |
 | **Stream Deck** | Start, pause or discard a dictation from a key. The live Record, Models and Usage keys show recording status, loaded models and dictation totals. | [Stream Deck setup](docs/stream-deck.md) |
 | **Model memory** | Settings → Models → More options → App statistics shows where models are loaded. Select **Unload models** to free memory between dictations. | [Model memory](#model-memory) |
@@ -196,7 +196,7 @@ transcript switch.
   Dictation → Other hotkeys, and a discard hotkey that throws a take away without reaching for
   the mouse.
 - **Lower other audio while recording (optional)** — choose it on the setup
-  wizard's microphone step, or later in Settings → Microphone & sound → Background audio,
+  wizard under Input → More input options, or later in Settings → Microphone & sound → Background audio,
   and music or a video drops to 20% of its volume (your choice, 0–80%) while
   the microphone is capturing, and comes back when you stop, pause, or cancel. A volume you change during the take is kept, muted
   output stays muted, and a switch to another output device leaves the new one
@@ -254,11 +254,11 @@ transcript switch.
   from History. Off by default; 30 days and 1 GB unless you change them.
 - **Start on login (optional)** — have Earheart launch into the tray
   automatically when you sign in, so the hotkey is always ready. Off by
-  default; toggle it under Settings → System. Works on Windows, macOS and
+  default. Enable it in setup on Review or in Settings → System. Works on Windows, macOS and
   Linux.
 - **Light, dark or system appearance** — choose under Settings → System →
   Appearance. The floating bar and app windows follow your OS by default.
-  The Windows dock matches the taskbar and the Mac notch stays black.
+  A dock at the Windows taskbar matches it and the Mac notch stays black.
   On Linux, following the OS depends on your
   desktop reporting its colour scheme.
 
@@ -294,7 +294,7 @@ and choose an asset (`<version>` is the version number, such as `0.8.0`):
 > doesn't work.
 
 That's it — the built-in engines need nothing else installed. The first-run
-wizard downloads the speech and cleanup models for you.
+wizard offers the speech download and an optional cleanup model.
 
 ### Updates
 
@@ -365,39 +365,62 @@ npm run dist     # installers for the current platform land in dist/
   <img src="docs/screenshots/wizard.png" width="560" alt="Earheart setup wizard" />
 </p>
 
-On first launch a short setup wizard walks through hotkey, microphone (with
-an optional **Lower other audio while recording**), speech-to-text, cleanup
-and output. It sets up the **on-device engines** for
-both speech-to-text and cleanup, so first-run dictation is fully local and
-private with nothing to configure. Prefer a remote service? Switch any time in
-Settings → Models.
+Choose a coding prompt, an email or a note in **Preview**. **Replay** shows
+how Earheart turns speech into text in a silent, four-second demo. Select
+**Show result** to skip to the cleaned text. The examples work without
+microphone access or downloads. Switching examples leaves your settings alone.
 
-On the speech step, **Download speech** shows the remaining
-catalog size and starts the Parakeet int8 download (≈ 670 MB) while you finish the
-other choices. Cleanup quality and style are under **Customize**. The output
-step asks separately to download your selected cleanup model (Granite 4.0
-Micro by default, ≈ 2.1 GB); cleanup waits until speech is ready so the two
-transfers do not share its bandwidth (≈ 2.8 GB for both defaults). The final
-step shows real combined bytes.
+In **Input**, choose a shortcut and a microphone. **Test mic** checks the level
+without saving audio. Open **More input options** for automatic device selection,
+double-tap activation, live text, recording sounds and quieter background audio.
+**Download speech** starts the local speech model (Parakeet int8, about 670 MB)
+while you continue setup.
 
-**Finish setup** becomes available as soon as speech is ready. Optional cleanup
-continues after the wizard closes (if its download failed, Finish setup starts
-it again); Settings shows its live progress, or why it failed, and raw
-dictations say when cleanup is still downloading. Earheart announces when
-cleanup becomes ready and warms it while idle. Your setup is already saved:
-click any text field and press the hotkey shown in Settings to dictate.
+In **Words**, compare the same sentence with **Off**, **Verbatim**, **Clean**
+and **Polished**. Off keeps the raw transcript and skips the cleanup download.
+Verbatim uses a model for punctuation. You can add a preferred spelling,
+choose vocabulary packs and change the cleanup model. **Download cleanup**
+queues the selected model behind speech. The default Granite 4.0 Micro adds
+about 2.1 GB, or about 2.8 GB for both models.
 
-**Download later** stops the wizard's transfers. Dictation needs the speech
-model; cleanup is optional and raw transcripts work without it. **Skip setup**
-also stops wizard-started downloads and opens Speech-to-text with Download in
-view if speech is missing. Independently started Settings transfers keep running.
-On the next launch, Earheart downloads any selected built-in model that is
-still missing: the speech model first, then the cleanup model if cleanup is
-on, one at a time, resuming a saved partial file when possible. A notice says
-the speech model is downloading and another says when Earheart is ready (or
-why the download failed). Settings shows the progress and can cancel it.
-Until cleanup lands, dictations stay raw, with one notice per launch pointing
-to Settings → Models.
+**Output** can paste into the active app, paste and keep a copy, or put text
+on the clipboard for you to paste. **Deliver as one line** removes line breaks,
+including those in code and paragraphs. Earheart never adds a submit keystroke.
+
+**Review** shows download progress and lets you edit your choices. History
+and usage counts have separate switches. Both start on. Audio retention and
+start on login start off. If **Keep recordings** is on in Settings → Activity,
+enabling History also saves audio for future dictations. Review shows this
+before you save. Once speech is ready, **Save & finish** returns to
+the tray. Cleanup can finish in the background. Saving retries a failed
+cleanup download unless you deferred it. You can dictate raw text in the meantime.
+
+**Save & try it** opens **Practice**. Wait for **Ready** while Earheart
+loads the speech model. Press your shortcut to start (twice in double-tap
+mode). When the bar says **Listening**, read the example or say something
+of your own for up to 30 seconds. Press the shortcut once to finish.
+The bar shows transcription and any cleanup. If cleanup is still
+downloading, you can practice with the raw transcript.
+
+The transcript stays in this window. Practice leaves other apps, the clipboard,
+History, saved recordings and usage counts untouched. To test real delivery,
+finish setup, focus a text field and use your shortcut there.
+
+**Feature guide** opens the matching page in Settings for each topic. You
+can reopen setup from Settings → System. Existing providers and custom styles
+are preserved. Configurations that send speech or text to a service skip
+local practice and open the provider settings.
+
+If you enable remote cleanup in Settings while setup shows it as **Off**,
+or change the service or remote model while setup is open, the wizard asks
+you to review the service in **Words** before saving with cleanup on. Leave
+cleanup **Off** or choose a style to use that service for future dictations.
+
+**Set up later** lets you save your choices or keep the previous settings.
+**Download later** on Review defers the remaining transfers. Both stop only
+downloads started by this wizard. If speech is missing, finish its download
+in Settings → Models before dictating. On the next launch, Earheart retries
+missing selected local models, speech first, resuming partial files when possible.
 
 You can choose another built-in model later in Settings → Models — full-precision
 Parakeet (≈ 2.5 GB), Fluid Speech Pro (≈ 801 MB), or Gemma 3 1B (≈ 0.8 GB), for example.
@@ -495,18 +518,30 @@ noise, like a fan, fades from the display as Earheart adjusts to the room.
 
 ### Docking the bar
 
+Drag the bar to the top, bottom, left or right edge of any display and release
+when the docking cue appears. It docks where you drop it along the edge, and
+Earheart remembers the place. Drag it away to float it. This works on Windows,
+macOS and Linux with X11. On Wayland the bar always floats, because apps can't
+place their own windows there.
+
+A docked bar sits next to the taskbar, menu bar, Dock or panel at that edge. If
+a taskbar or panel is hidden, the bar stops just short of the edge so you can
+still open it with the pointer. It leaves no gap on a display where another app
+keeps its own bar at an edge, or on macOS, where the Dock opens without one.
+The bar always floats while it shows an update.
+
 **On Windows**, the bar docks above the center of the main display's bottom
 taskbar. The latest three lines appear above the controls. Drag the bar away
 to float it. If you've already moved it, Earheart keeps your saved position.
-During a live or paused recording, drag it back to the bottom center and
-release when the docking cue appears.
+
+Until you move the bar, it floats if the taskbar is auto-hidden, on another
+edge, or can't be detected. It always floats in Windows high contrast mode.
 
 Earheart checks the taskbar's position and reads up to seven pixels along its
 top edge to match the visible tint. This happens locally at startup and when
 display or color settings change. No screenshot is saved. If the taskbar is
-covered, the dock can use the Windows light or dark theme instead. The bar
-floats when the taskbar is auto-hidden, on another edge, or can't be
-detected, and in Windows high contrast mode.
+covered, the dock can use the Windows light or dark theme instead. At an edge
+without a taskbar, the bar follows Earheart's own appearance setting.
 
 <p align="center">
   <img src="docs/screenshots/overlay-taskbar-dark.png" width="426" alt="Earheart docked above a dark Windows taskbar with live text above the controls" />
@@ -519,8 +554,9 @@ sits beside **Listening…**, above the latest three lines of transcription.
 
 If you’ve moved the bar before, Earheart keeps it at that spot. Drag the bar
 up to the notch during dictation. When you see **Release to dock at the
-notch**, let go. Once you’ve done this, the tip stays hidden, even if you
-drag the bar away to float it again.
+notch**, let go. Once you’ve done this, the tip about dragging it there stays
+hidden, even if you drag the bar away to float it again. Drop the bar beside
+the notch instead and it docks below the menu bar.
 
 <p align="center">
   <img src="docs/screenshots/overlay-notch.png" width="388" alt="Earheart at the Mac notch with the recording light and timer beside the camera, the waveform next to Listening and the transcript below" />

@@ -4,7 +4,7 @@
     <img src="https://raw.githubusercontent.com/earthai-tech/watex/v2/docs/source/images/readme/banner-light.webp" alt="WATex: water exploration in Python" width="100%"/>
   </picture>
   <br/>
-  <a href="https://github.com/earthai-tech/watex/actions/workflows/tests.yml?query=branch%3Av2"><img alt="Tests" src="https://github.com/earthai-tech/watex/actions/workflows/tests.yml/badge.svg?branch=v2"/></a>
+  <a href="https://github.com/earthai-tech/watex/actions/workflows/checks.yml?query=branch%3Av2"><img alt="Tests" src="https://github.com/earthai-tech/watex/actions/workflows/checks.yml/badge.svg?branch=v2"/></a>
   <a href="https://codecov.io/gh/earthai-tech/watex/tree/v2"><img alt="Coverage" src="https://codecov.io/gh/earthai-tech/watex/branch/v2/graph/badge.svg"/></a>
   <a href="https://pypi.org/project/watex/"><img alt="Version on PyPI" src="https://img.shields.io/pypi/v/watex?color=blue"/></a>
   <a href="https://github.com/earthai-tech/watex/blob/v2/LICENSE"><img alt="License BSD-3-Clause" src="https://img.shields.io/badge/license-BSD--3--Clause-blue"/></a>
@@ -158,7 +158,7 @@ Each name links to its chapter. The last column says what the methods were teste
 | Planning and rock physics | [`make_survey`](https://watex.readthedocs.io/en/latest/user_guide/planning/survey_design.html), [`Surrogate`](https://watex.readthedocs.io/en/latest/user_guide/planning/surrogate.html), [`watex.petrophysics`](https://watex.readthedocs.io/en/latest/user_guide/planning/petrophysics.html) | Exact solutions and simulated data |
 | Boreholes and aquifers | [`PumpingTest`, `StepDrawdownTest`](https://watex.readthedocs.io/en/latest/user_guide/hydrogeology/pumping.html), [`HydraulicSection`](https://watex.readthedocs.io/en/latest/user_guide/hydrogeology/between_boreholes.html) | Simulated data |
 | Permeability | [`MXS`](https://watex.readthedocs.io/en/latest/user_guide/hydrogeology/permeability.html) | 11 boreholes: not reliable yet in a new one |
-| Water and villages | [`WaterQuality`](https://watex.readthedocs.io/en/latest/user_guide/hydrogeology/water_quality.html), [`SupplyForecast`, `PriorityIndex`](https://watex.readthedocs.io/en/latest/user_guide/hydrogeology/supply.html) | Simulated data |
+| Water and villages | [`WaterQuality`](https://watex.readthedocs.io/en/latest/user_guide/hydrogeology/water_quality.html), [`WaterPoints`, `SupplyForecast`, `PriorityIndex`](https://watex.readthedocs.io/en/latest/user_guide/hydrogeology/supply.html) | Simulated data |
 | Prediction and choice of sites | [`GroundwaterClassifier`, `GroundwaterRegressor`](https://watex.readthedocs.io/en/latest/user_guide/prediction/learning.html), [`GroundwaterExploration`](https://watex.readthedocs.io/en/latest/user_guide/prediction/exploration.html) | Boreholes of Bagoue |
 
 They share the same words: `fit` and `summary` everywhere, `plot` for the figures, and results that end with an underscore, such as `ves.resistivity_`. Learn one, and you can read the others.
@@ -196,7 +196,7 @@ If WATex helps your research, please cite [Kouadio et al. (2023), *SoftwareX*](h
 
 Bug reports, ideas and field data are welcome on the [issue tracker](https://github.com/earthai-tech/watex/issues). Before a pull request, read the [contributing page](https://watex.readthedocs.io/en/latest/development/contributing.html) and the [Code of Conduct](https://github.com/earthai-tech/watex/blob/v2/CODE_OF_CONDUCT.md).
 
-WATex is free software under the [BSD-3-Clause license](https://github.com/earthai-tech/watex/blob/v2/LICENSE). SBC, the [desktop application](https://watex.readthedocs.io/en/latest/app/index.html), has [its own license](https://github.com/earthai-tech/watex/blob/v2/sbc/LICENSE): 30 days free, then a key.
+WATex is free software under the [BSD-3-Clause license](https://github.com/earthai-tech/watex/blob/v2/LICENSE). SBC, the [desktop application](https://watex.readthedocs.io/en/latest/app/index.html), is a separate, paid program: [30 days free, then a key](https://watex.readthedocs.io/en/latest/app/files/license.html).
 
 ---
 

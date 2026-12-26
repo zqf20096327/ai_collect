@@ -4,11 +4,15 @@
 
 Steppe doubles image resolution in latent space. Run the generator once, upscale its final sample and decode. Two passes give 4× without another prompt or a high-resolution diffusion pass. For video, Steppe can also double the frame rate.
 
-[![Introducing Steppe 2.0. Matching crops compare fine lettering and glowing cactus petals at 4× with bicubic and Steppe upscaling.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero.png)
+[![Introducing Steppe 2.1. Matching crops compare fine lettering and glowing cactus petals at 4× with bicubic and Steppe upscaling.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero.png)
 
-**896 × 1152 → 3584 × 4608.** Steppe upscaled the entire poster, including the lettering. [Input PNG](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_poster.png) · [500M base workflow](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero_4x.json) · [Compact workflow used for the 2 GB test](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero_compact.json)
+**896 × 1152 → 3584 × 4608.** Steppe upscaled the entire poster, including the lettering. [Input PNG](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_poster.png) · [Recursive 500M workflow](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero_4x.json) · [Recursive 20M compact workflow](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/hero/steppe_hero_compact.json)
 
-**New in 2.0** · [AyVAE-2D](https://huggingface.co/TensorForger/AyVAE-2D) adds RGB and transparent image encoding, three decoders, four [2× upscalers](https://huggingface.co/TensorForger/Steppe-AyVAE-2D) and [11 translators](#supported-models) for existing generators. Start with an image file or a sampler output. The [1.x models](#steppe-1x) still work directly with FLUX.2, Wan 2.1 and MiniMax-H3 video latents.
+**New in 2.1** · **Load Steppe Upscaler** now defaults to [Recursive 500M](https://huggingface.co/TensorForger/Steppe-AyVAE-2D#recursive-upscalers). The three Recursive models learned to upscale translated latents and their own earlier results. Each takes one step per doubling. Use 100M or 20M for a smaller model. Existing workflows keep their selected weights.
+
+Set `repeats` (1–10) on **Steppe Upscale Latent** or **Steppe Upscale Latent (Advanced)**. With spatial upscaling enabled, 1 pass gives 2×, 2 give 4× and 3 give 8× in each dimension. Each pass reuses the model, settings and seed, including temporal upscaling when enabled and supported. Each spatial pass quadruples the pixel count, so memory use grows quickly. Existing workflows default to one pass per node.
+
+**Steppe 2.0** · [AyVAE-2D](https://huggingface.co/TensorForger/AyVAE-2D) introduced RGB and transparent image encoding, three decoders, the original four [2× upscalers](https://huggingface.co/TensorForger/Steppe-AyVAE-2D) and [11 translators](#supported-models) for existing generators. Start with an image file or a sampler output. The [1.x models](#steppe-1x) still work directly with FLUX.2, Wan 2.1 and MiniMax-H3 video latents.
 
 [Install](#installation) · [Example workflows](example_workflows/README.md) · [Route map](#route-map) · [Supported models](#supported-models) · [Settings](#settings) · [Benchmarks](#benchmarks) · [Python](#python)
 
@@ -41,18 +45,18 @@ The AyVAE upscalers and RGBA translators read the opacity calibration from the A
 
 ## Example workflows
 
-Open **Templates → Extensions → Steppe** in ComfyUI or drag a downloaded JSON onto the canvas. The [workflow index](example_workflows/README.md) has all examples, sample images and matched zooms. The 2.0 graphs use just ComfyUI and Steppe. Press `.` to fit a wide graph on your screen. Look in `ComfyUI/output/Steppe/` for the results. The seeds are fixed. Fine details can vary between runs.
+Open **Templates → Extensions → Steppe** in ComfyUI or drag a downloaded JSON onto the canvas. The [workflow index](example_workflows/README.md) has all examples, sample images and matched zooms. The AyVAE graphs use just ComfyUI and Steppe. Press `.` to fit a wide graph on your screen. Look in `ComfyUI/output/Steppe/` for the results. The seeds are fixed. Fine details can vary between runs.
 
 - **From a file** · [RGB 2×](example_workflows/ayvae_rgb_2x.json) · [RGB 4×](example_workflows/ayvae_rgb_4x.json) · [RGBA 2×](example_workflows/ayvae_rgba_2x.json) · [RGBA 4×](example_workflows/ayvae_rgba_4x.json). Select a local image in **Load Image** or try the [embroidered koi](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_koi.png) and [transparent fox](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_fox.png).
 - **From a photograph** · [Portrait 2×](example_workflows/ayvae_photo_lipstick_2x.json) · [Lion 4×](example_workflows/ayvae_photo_mane_4x.json) · [SD 1.5 VAE → AyVAE 4×](example_workflows/sd_1_5_vae_to_ayvae_photo_viper_4x.json). The comparison cards include matching crops of the original photograph.
 - **From a native VAE** · [Encode with the original Qwen-Image VAE](example_workflows/qwen_image_vae_to_ayvae_2x.json), then translate with the Wan 2.1 image model. Start with the [woodblock print](https://huggingface.co/TensorForger/Steppe-Wan2.1-to-AyVAE-2D/resolve/main/examples/steppe_block.png) or your own file.
 - **From a generator** · [FLUX.2 Klein](example_workflows/flux_2_klein_to_ayvae_4x.json) · [FLUX.3 Image Klein](example_workflows/flux_3_klein_to_ayvae_4x.json) · [MOSS-Image](example_workflows/moss_image_to_ayvae_4x.json) · [H3-Image](example_workflows/h3_image_to_ayvae_4x.json) · [Ming-Image](example_workflows/ming_image_0_2_to_ayvae_4x.json) · [Qwen-Image 2512](example_workflows/qwen_image_2512_to_ayvae_4x.json) · [Qwen-Image 2.1](example_workflows/qwen_image_2_1_to_ayvae_4x.json) · [Anima](example_workflows/anima_base_v1_to_ayvae_4x.json). The **Source files** note links to the required generator weights. The lower branch saves a native reference for comparison.
-- **Compare 1.x with 2.0** · [FLUX.2](example_workflows/flux_2_compare_steppe_1_and_2.json) · [Wan 2.1](example_workflows/wan_2_1_compare_steppe_1_and_2.json) · [H3-Image](example_workflows/h3_compare_steppe_1_and_2.json). Encode one photo, then upscale the resulting latent along both paths.
+- **Compare 1.x with 2.1** · [FLUX.2](example_workflows/flux_2_compare_steppe_1_and_2.json) · [Wan 2.1](example_workflows/wan_2_1_compare_steppe_1_and_2.json) · [H3-Image](example_workflows/h3_compare_steppe_1_and_2.json). Encode one photo, then upscale the resulting latent along both paths.
 - **At the original size** · [Compare both translators](example_workflows/flux_2_klein_compare_ayvae_1x.json) or [compare the three AyVAE decoders](example_workflows/ayvae_compare_decoders_rgba.json). The branches share one input latent.
 
-[![Ming-Image workflow in ComfyUI. The upper branch translates, upscales twice and decodes with alpha. The lower branch saves the original.](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/ming_workflow.jpg)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/ming_workflow.jpg)
+[![Ming-Image workflow in ComfyUI. The upper branch translates, upscales twice and decodes with alpha. The lower branch saves the original.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/ming_workflow.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/ming_workflow.jpg)
 
-[![Ming-Image 0.2 Design, 1024 × 1344 → 4096 × 5376 with transparency. Bicubic and Steppe crops show the eye, feathers and berries.](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/kingfisher.jpg)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/kingfisher.png)
+[![Ming-Image 0.2 Design, 1024 × 1344 → 4096 × 5376 with transparency. Bicubic and Steppe crops show the eye, feathers and berries.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/kingfisher.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/kingfisher.png)
 
 **Ming-Image 0.2 Design → AyVAE → 4× RGBA.** [Workflow JSON](example_workflows/ming_image_0_2_to_ayvae_4x.json) · [Full comparison PNG with workflow](https://huggingface.co/TensorForger/Steppe-Ming0.2-to-AyVAE-2D/resolve/main/assets/kingfisher.png) · [Try Steppe in your browser](https://huggingface.co/spaces/TensorForger/Steppe)
 
@@ -60,7 +64,7 @@ Open **Templates → Extensions → Steppe** in ComfyUI or drag a downloaded JSO
 
 Read from left to right. Select the input VAE, follow its line and decode with the VAE at the end of the line. Dashed paths keep the original image size. Click to enlarge.
 
-[![Steppe 2.0 routes RGB and RGBA files and eleven source VAEs to AyVAE. Steppe 1.x upscales FLUX.2, Wan 2.1 and H3 video directly and translates H3 images to FLUX.2.](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/latent_routes.png)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/latent_routes.png)
+[![Steppe 2.1 routes RGB and RGBA files and eleven source VAEs to AyVAE. Steppe 1.x upscales FLUX.2, Wan 2.1 and H3 video directly and translates H3 images to FLUX.2.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/latent_routes.png)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/latent_routes.png)
 
 ## Supported models
 
@@ -92,12 +96,12 @@ Stride is the number of pixels per latent cell along each axis. Supply one image
 Start with the final `LATENT` from the sampler. For example, with **FLUX.2 Klein** select `steppe_flux_2_to_ayvae_2d_100M_1step.safetensors` in **Load Steppe Translator**.
 
 1. Connect the sampler and translator to **Steppe Translate Latent**. This changes the latent format while preserving image size.
-2. For 2×, add **Steppe Upscale Latent** and **Load Steppe Upscaler** with `steppe_ayvae_2d_500M_1step.safetensors`. For 4×, connect a second upscale node and reuse the same loader. To keep the original size, skip this step.
+2. For 2×, add **Steppe Upscale Latent** and **Load Steppe Upscaler** with `steppe_ayvae_recursive_500M_1step.safetensors`. For 4×, set `repeats=2`. Use separate nodes to change settings or seeds between passes. To keep the original size, skip this step.
 3. Connect the last latent and **Load AyVAE** to **AyVAE Decode**, then **Save Image**. For Ming and Qwen-Image 2.1, enable `decode_alpha` to keep transparency.
 
 Each source has a **one-step** translator and a **base** translator. The base uses four corrected Euler steps. Both produce the same AyVAE format. Compare them on your own subjects, particularly faces, small type and translucent edges.
 
-[![A MOSS-Image snow leopard at 960 × 1280, enlarged to 3840 × 5120. Bicubic and Steppe crops show the eye, whiskers and fur.](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/snow_leopard.jpg)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/snow_leopard.png)
+[![A MOSS-Image snow leopard at 960 × 1280, enlarged to 3840 × 5120. Bicubic and Steppe crops show the eye, whiskers and fur.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/snow_leopard.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/snow_leopard.png)
 
 **MOSS-Image → FLUX.2 translator → AyVAE → 4× RGB.** [Workflow JSON](example_workflows/moss_image_to_ayvae_4x.json) · [Full comparison PNG with workflow](https://huggingface.co/TensorForger/Steppe-Flux.2-to-AyVAE-2D/resolve/main/assets/snow_leopard.png)
 
@@ -107,23 +111,23 @@ Connect **Load Image → AyVAE Encode → Steppe Upscale Latent → AyVAE Decode
 
 For **RGB** leave `encode_alpha` and `decode_alpha` off. For **RGBA** enable both and connect **MASK** from **Load Image** to the encoder’s **mask** input. The output image already contains straight alpha. Save it directly as PNG. The separate ComfyUI mask uses white for transparent pixels.
 
-[![Butterfly on a blade of grass. Each row compares a bicubic enlargement, the Steppe result and the original photograph.](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/skipper.jpg)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/skipper.png)
+[![Butterfly on a blade of grass. Each row compares a bicubic enlargement, the Steppe result and the original photograph.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/skipper.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/skipper.png)
 
 **RGB photograph → AyVAE → 2×.** The workflow takes a 656 × 880 downsample. The last column shows the original 1312 × 1760 crop for comparison. [Workflow JSON](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/skipper.json) · [Input PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_skipper.png) · [Axis-V1 source](https://huggingface.co/datasets/refine-axis/axis-v1_1k/blob/main/Cinematic_Photo/cinematic_049.jpg) by refine-axis · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 | Workflow JSON | Image | Scale | Model and decoder | Sample |
 |---|---|---|---|---|
-| [Fox cub in a wool scarf](example_workflows/ayvae_rgba_2x.json) | RGBA | 2× | 500M one-step · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_fox.png) |
-| [The record collector](example_workflows/ayvae_rgb_2x.json) | RGB | 2× | 500M one-step · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_baritone.png) |
-| [A koi embroidered on denim](example_workflows/ayvae_rgb_4x.json) | RGB | 4× | 500M one-step · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_koi.png) |
-| [A festival dragon in thread](example_workflows/ayvae_rgba_4x.json) | RGBA | 4× | 500M one-step · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_dragon.png) |
-| [Squash blossom tempura](example_workflows/ayvae_rgb_fast_4x.json) | RGB | 4× | 20M one-step · Medium | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_tempura.png) |
-| [A wind-up television crab](example_workflows/ayvae_rgba_compact_2x.json) | RGBA | 2× | 100M one-step · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_crab.png) |
-| [A raven with a brass key](example_workflows/ayvae_rgb_base_2x.json) | RGB | 2× | 500M base · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_rook.png) |
+| [Fox cub in a wool scarf](example_workflows/ayvae_rgba_2x.json) | RGBA | 2× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_fox.png) |
+| [The record collector](example_workflows/ayvae_rgb_2x.json) | RGB | 2× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_baritone.png) |
+| [A koi embroidered on denim](example_workflows/ayvae_rgb_4x.json) | RGB | 4× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_koi.png) |
+| [A festival dragon in thread](example_workflows/ayvae_rgba_4x.json) | RGBA | 4× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_dragon.png) |
+| [Squash blossom tempura](example_workflows/ayvae_rgb_fast_4x.json) | RGB | 4× | Recursive 500M · Medium | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_tempura.png) |
+| [A wind-up television crab](example_workflows/ayvae_rgba_compact_2x.json) | RGBA | 2× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_crab.png) |
+| [A raven with a brass key](example_workflows/ayvae_rgb_base_2x.json) | RGB | 2× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_rook.png) |
 | [The ship on the globe](example_workflows/ayvae_compare_hff_guidance_4x.json) | RGB | 4× | Compare HFF and guidance | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_control_atlas.png) |
-| [Sea slug on pink coral](example_workflows/ayvae_compare_upscalers_2x.json) | RGB | 2× | Compare all four upscalers | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_models_coral.png) |
-| [Portrait in red lipstick](example_workflows/ayvae_photo_lipstick_2x.json) | RGB | 2× | 500M one-step · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_lipstick.png) |
-| [A lion in the sun](example_workflows/ayvae_photo_mane_4x.json) | RGB | 4× | 500M one-step · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_mane.png) |
+| [Sea slug on pink coral](example_workflows/ayvae_compare_upscalers_2x.json) | RGB | 2× | Compare Recursive and base models | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_models_coral.png) |
+| [Portrait in red lipstick](example_workflows/ayvae_photo_lipstick_2x.json) | RGB | 2× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_lipstick.png) |
+| [A lion in the sun](example_workflows/ayvae_photo_mane_4x.json) | RGB | 4× | Recursive 500M · High | [PNG](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_mane.png) |
 | [Portrait in the mountains](example_workflows/ayvae_compare_decoders_rgb.json) | RGB | 1× | Low / Medium / High | [PNG](https://huggingface.co/TensorForger/AyVAE-2D/resolve/main/examples/steppe_cloth.png) |
 | [Bumblebee with stained-glass wings](example_workflows/ayvae_compare_decoders_rgba.json) | RGBA | 1× | Low / Medium / High | [PNG](https://huggingface.co/TensorForger/AyVAE-2D/resolve/main/examples/steppe_bee.png) |
 
@@ -133,24 +137,27 @@ AyVAE center-crops to multiples of eight. Each 8 × 8 region becomes a cell with
 
 | AyVAE upscaler | Size | Steps | When to use it |
 |---|---:|---:|---|
-| [`steppe_ayvae_2d_500M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_500M_1step.safetensors) | 1.01 GB | 1 | Start here for final images |
-| [`steppe_ayvae_2d_500M_base.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_500M_base.safetensors) | 1.00 GB | 6 | Lowest patch FID in the 2× benchmark |
-| [`steppe_ayvae_2d_100M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_100M_1step.safetensors) | 205 MB | 1 | Smaller model with similar detail |
-| [`steppe_ayvae_2d_20M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_20M_1step.safetensors) | 41 MB | 1 | Fast previews or a large second pass |
+| [`steppe_ayvae_recursive_500M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_recursive_500M_1step.safetensors) | 1.01 GB | 1 | Default for AyVAE, including repeated passes |
+| [`steppe_ayvae_recursive_100M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_recursive_100M_1step.safetensors) | 205 MB | 1 | Smaller Recursive model |
+| [`steppe_ayvae_recursive_20M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_recursive_20M_1step.safetensors) | 41 MB | 1 | Smallest Recursive model |
+| [`steppe_ayvae_2d_500M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_500M_1step.safetensors) | 1.01 GB | 1 | Original 2.0 one-step |
+| [`steppe_ayvae_2d_500M_base.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_500M_base.safetensors) | 1.00 GB | 6 | Original 2.0 base |
+| [`steppe_ayvae_2d_100M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_100M_1step.safetensors) | 205 MB | 1 | Original 2.0 compact model |
+| [`steppe_ayvae_2d_20M_1step.safetensors`](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/steppe_ayvae_2d_20M_1step.safetensors) | 41 MB | 1 | Original 2.0 preview model |
 
 - **Decoder** · Select **High** for detail, **Medium** for speed or **Low** for a preview. All three read the same latent. Keep `tiled` on and `tile_size=0` to adapt to free VRAM. With `preview` enabled, the node shows a quick preview, then fills in detail as it decodes.
 - **Steps and shift** · Leave both at 0 for the recommended schedule. The AyVAE base upscaler takes six steps and the base translators take four, both at shift 1.25. Distilled models use one call.
-- **Detail** · Start at `hff=-1` for no explicit sharpness target. **Steppe Measure HFF** measures high-frequency detail on a reference image at the target resolution. Try 0.8 for fur or stitching. For 4× try 0.8 on the first pass, 0.7 on the second and a different seed for each.
+- **Detail** · Start at `hff=-1` for no explicit sharpness target. **Steppe Measure HFF** measures high-frequency detail on a reference image at the target resolution. Try 0.8 for fur or stitching. Recursive 500M responds more subtly to HFF and guidance than the original 500M model.
 - **Guidance** · Start at 1. One-step AyVAE upscalers take guidance as an input. One-step AyVAE translators ignore it. Base models use classifier-free guidance with a second network evaluation when guidance exceeds 1. Use an explicit HFF target to see the effect.
 - **Advanced nodes** · Adjust `negative_hff`, `shift` and `noise_scale`. Keep the default noise for the release recipes. On the loaders, `dtype=auto` selects BF16 when supported. `compile` can speed up repeated runs at the same size after a warmup.
 
 Steppe generates the missing detail. Lettering, small faces and repeated patterns can change. Inspect a native decode before choosing your settings.
 
-[![Detail settings on a printed globe. Compare A and B for HFF, then B and C for guidance.](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/hff_globe.jpg)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/hff_globe.png)
+[![Detail settings on a printed globe. Compare A and B for HFF, then B and C for guidance.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/hff_globe.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/hff_globe.png)
 
-**Same seed, different detail.** After a shared 2× pass, all three branches upscale again. A and B raise HFF from 0.25 to 0.90 at guidance 1. B and C hold HFF at 0.90 and raise guidance to 1.6. Look at the rigging and paper grain.
+**Same seed, different detail.** Each branch runs Recursive 500M with `repeats=2` and applies its settings to both passes. A and B raise HFF from 0.25 to 0.90 at guidance 1. B and C hold HFF at 0.90 and raise guidance to 1.6. Look at the rigging and paper grain.
 
-[Compare HFF and guidance](example_workflows/ayvae_compare_hff_guidance_4x.json) · [Globe input](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_control_atlas.png) · [Compare all four upscalers](example_workflows/ayvae_compare_upscalers_2x.json) · [Coral input](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_models_coral.png)
+[Compare HFF and guidance](example_workflows/ayvae_compare_hff_guidance_4x.json) · [Globe input](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_control_atlas.png) · [Compare Recursive and base models](example_workflows/ayvae_compare_upscalers_2x.json) · [Coral input](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/examples/steppe_models_coral.png)
 
 ## Steppe 1.x
 
@@ -183,7 +190,9 @@ With H3 audio and video output, use the video branch of **Separate AV Latent**. 
 
 ## Benchmarks
 
-**2× from AyVAE.** Each method starts with the same latent from a 512 × 512 image. Patch FID compares native 256 × 256 regions of the 1024 × 1024 output with 1,000 [Axis-V1](https://huggingface.co/datasets/refine-axis/axis-v1_1k) reference photographs. Latency includes upscaling and decoding, batch one on an RTX 5090. Encoding and translation are separate.
+**Recursive 2× and 4×.** On 1,000 Axis-V1 photos, Recursive 500M reduced patch FID from 3.371 to 2.436 at 2× and from 13.621 to 6.968 at 4×. These are geometric means across the H3-Image, FLUX.2 and Wan 2.1 one-step translators with AyVAE High, automatic HFF and guidance 1. The test used independent noise per doubling and a 1024 × 1024 target. [All three sizes and test settings](https://huggingface.co/TensorForger/Steppe-AyVAE-2D#recursive-upscalers)
+
+**Original Steppe 2.0 · 2× from AyVAE.** Each method starts with the same latent from a 512 × 512 image. Patch FID compares native 256 × 256 regions of the 1024 × 1024 output with 1,000 [Axis-V1](https://huggingface.co/datasets/refine-axis/axis-v1_1k) reference photographs. Latency includes upscaling and decoding, batch one on an RTX 5090. Encoding and translation are separate.
 
 | Method | Decoder | Patch FID ↓ | Median latency ↓ |
 |---|---|---:|---:|
@@ -197,23 +206,25 @@ With H3 audio and video output, use the video branch of **Separate AV Latent**. 
 
 **Large images.** In a separate tiled test on an RTX 5090 limited to 3.5 GiB, an 8192 × 8192 image took 2.6 s to encode in RGB and 0.58 s to decode with Medium. High took 6.3 s for RGB or 12.7 s for RGBA. These times cover only the codec.
 
-### Steppe 1.x and 2.0
+<a id="steppe-1x-and-20"></a>
 
-For each source VAE, both versions start from the same encoding of each 512 × 512 photo. Timing includes translation where needed, a single 2× upscale and decoding to RGB. The 1.x H3 path goes through FLUX.2. All 2.0 paths go through AyVAE.
+### Steppe 1.x and 2.1
 
-[![Time to RGB and patch FID for 34 upscaler and decoder combinations. Each panel starts from one VAE space.](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/steppe_routes_benchmark.jpg)](https://raw.githubusercontent.com/tensorforger/tensorforger/main/assets/steppe2/steppe_routes_benchmark.png)
+Within each panel, both versions start from identical encodings of the 512 × 512 photos. Timings include translation where needed, one 2× upscale and decoding to RGB. Steppe 1.x uses FLUX.2 and Wan directly and translates H3 to FLUX.2. Steppe 2.1 translates all three sources to AyVAE before upscaling with Recursive.
+
+[![Patch FID and time to RGB for 34 Steppe 1.x and Recursive 2.1 configurations on FLUX.2, Wan 2.1 and MiniMax-H3-Image.](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/steppe_routes_benchmark_21.jpg)](https://huggingface.co/spaces/TensorForger/Steppe-2-Gallery/resolve/main/assets/steppe_routes_benchmark_21.png)
 
 **Patch FID / median latency** on 1,000 Axis-V1 photos, RTX 5090. Lower is better for both. Select a source for the paired workflow.
 
-| Source | 1.x · 200M + Full | 2.0 · 100M + Medium | 2.0 · 500M + High |
+| Source | 1.x · 200M + Full | 2.1 · 100M + Medium | 2.1 · 500M + High |
 |---|---:|---:|---:|
-| [FLUX.2](example_workflows/flux_2_compare_steppe_1_and_2.json) | 1.751 / 168.8 ms | 2.259 / 43.8 ms | 2.045 / 193.9 ms |
-| [Wan 2.1](example_workflows/wan_2_1_compare_steppe_1_and_2.json) | 4.179 / 174.1 ms | 3.195 / 43.9 ms | 2.990 / 193.8 ms |
-| [MiniMax-H3-Image](example_workflows/h3_compare_steppe_1_and_2.json) | 3.950 / 180.8 ms | 6.653 / 43.9 ms | 6.387 / 193.5 ms |
+| [FLUX.2](example_workflows/flux_2_compare_steppe_1_and_2.json) | 1.751 / 168.7 ms | 2.052 / 43.9 ms | 1.648 / 192.6 ms |
+| [Wan 2.1](example_workflows/wan_2_1_compare_steppe_1_and_2.json) | 4.179 / 174.0 ms | 2.514 / 44.0 ms | 2.080 / 193.2 ms |
+| [MiniMax-H3-Image](example_workflows/h3_compare_steppe_1_and_2.json) | 3.950 / 180.9 ms | 4.754 / 44.1 ms | 4.122 / 193.7 ms |
 
-**FLUX.2** gets its lowest patch FID with the 1.x 200M upscaler and the small FLUX.2 decoder (1.711 patch FID in 133.3 ms). With **Wan 2.1**, 2.0 100M and Medium improve both measures over 1.x 200M and Full. For **H3**, 1.x through FLUX.2 Small scores 3.863 patch FID in 144.3 ms. The 2.0 path with 100M and Medium is faster and has a higher patch FID.
+Recursive 500M with High has the lowest patch FID on **FLUX.2** and **Wan 2.1**. On FLUX.2 its lead over 1.x 200M with Small is narrow (1.648 vs 1.711), and Small is faster at 132.7 ms. On Wan, Recursive 100M with Medium beats 1.x 200M with Full on both measures. For **H3**, 1.x through FLUX.2 Small still leads at 3.863 in 145.6 ms.
 
-[All 34 configurations and methodology](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/BENCHMARK.md#steppe-1x-and-20) · [Measurements CSV](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/routes.csv)
+[All 34 configurations and methodology](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/BENCHMARK.md#steppe-1x-and-21) · [Measurements CSV](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/resolve/main/routes_2_1.csv) · [Original 2.0 results](https://huggingface.co/TensorForger/Steppe-AyVAE-2D/blob/main/BENCHMARK.md#steppe-1x-and-20)
 
 ## Python
 
@@ -231,7 +242,7 @@ from steppe import TranslateSettings, UpscaleSettings, load_ayvae, load_translat
 
 vae = load_ayvae(hf_hub_download("TensorForger/AyVAE-2D", "ayvae_2d.safetensors"), device="cuda")
 translator = load_translator("steppe_flux_2_to_ayvae_2d_100M_1step.safetensors")
-upscaler = load_upscaler("steppe_ayvae_2d_500M_1step.safetensors")
+upscaler = load_upscaler("steppe_ayvae_recursive_500M_1step.safetensors")
 translator.model.to("cuda")
 upscaler.model.to("cuda")
 

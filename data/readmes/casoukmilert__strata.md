@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://casoukmilert.github.io/strata/"><img src="docs/assets/banner.svg" alt="Strata" width="100%"></a>
+  <a href="https://casoukmilert.github.io/strata/"><img src="https://github.com/casoukmilert/strata/raw/main/docs/assets/banner.svg" alt="Strata" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://casoukmilert.github.io/strata/"><b>📘 Read the docs — Essential Tutorial</b></a></p>

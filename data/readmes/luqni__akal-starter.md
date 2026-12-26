@@ -15,6 +15,7 @@ Selamat datang di **Akal Starter**, panduan dan paket siap pakai untuk menjalank
 | **Akal-Embed-Indo** | ~119 MB | ~300 MB RAM | Pencarian & tanya-jawab dokumen lokal (`.txt`, `.pdf`) bersama Akal-1B |
 | **Akal-Islamic-1B** | ~768 MB | Min. 2 GB RAM kosong | Asisten tanya-jawab dasar keislaman & istilah fikih |
 | **Akal-MCU (IoT & C99)** | **9,3 KB – 481 KB** | **1,3 KB – 132 KB SRAM** | Mikrokontroler offline (**Wemos D1 Mini/ESP8266, ESP32, RP2040, STM32**) |
+| **Akal-Voice-ID (TTS)** | **~105 MB – 500 MB** | **~1 GB RAM (CPU)** | Text-to-Speech Bahasa Indonesia & Islami + *5-Second Voice Cloning* offline |
 
 ---
 
@@ -87,6 +88,24 @@ Ingin memasang AI Bahasa Indonesia 100% offline di papan mikrokontroler seperti 
   ```
 
 📖 **Panduan Lengkap Flash & Kode C99**: Baca [Panduan Implementasi Akal-MCU di IoT & Mikrokontroler](guides/PANDUAN_MCU_IOT.md).
+
+---
+
+### Cara 5: Jalankan Akal-Voice-ID (TTS Bahasa Indonesia & Voice Cloning Offline)
+Ingin mengubah teks Bahasa Indonesia/Islami menjadi suara jernih 24 kHz atau melakukan *5-Second Voice Cloning* langsung di CPU tanpa GPU?
+
+**Jalankan Web Studio Lokal (`http://localhost:8010`):**
+```bash
+cd akal-starter/voice
+bash run_voice.sh
+```
+
+**Atau langsung lewat CLI:**
+```bash
+bash run_voice.sh --cli "Assalamualaikum, suhu ruangan 28°C dengan kelembaban 65%." -o hasil.wav
+# Voice cloning 5 detik:
+bash run_voice.sh --cli "Halo, ini uji coba suara lokal." -v sampel_5detik.wav --save-voice suara_saya -o cloned.wav
+```
 
 ---
 

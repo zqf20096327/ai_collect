@@ -5,10 +5,9 @@
 <p align="center"><b>Too many MCP tools? Put them all behind 3, so they don't fill your AI's context window.</b><br/>A self-hosted <b>MCP gateway</b> and proxy for Claude Code, Cursor, VS Code, Claude Desktop and your own agents.</p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/mcp-orbit-gateway"><img src="https://img.shields.io/npm/v/mcp-orbit-gateway?color=7c3aed&label=npm" alt="npm version" /></a>
-  <a href="https://mcp-orbit-docs.vercel.app"><img src="https://img.shields.io/badge/docs-online-7c3aed" alt="Docs" /></a>
   <a href="https://mcpservers.org/servers/sujay2306/mcp-orbit"><img src="https://mcpservers.org/badge.svg" alt="Listed on mcpservers.org" /></a>
   <a href="https://m8ven.ai/mcp/sujay2306/mcp-orbit?s=readme"><img src="https://m8ven.ai/badge/mcp/sujay2306/mcp-orbit" alt="M8ven Score" /></a>
+  <a href="https://mcprush.com/to/sujay2306-orbit-mcp?ref=badge"><img src="https://mcprush.com/badge/sujay2306-orbit-mcp/score.svg" alt="Orbit MCP on mcprush" /></a>
 </p>
 
 <p align="center"><img src="https://raw.githubusercontent.com/sujay2306/mcp-orbit/main/docs/public/demo.gif" alt="Demo: 8 MCP servers with 132 tools behind mcp-orbit, which lists 3 tools. John gets a token that expires in 1 hour, John's Claude Code finds and calls a tool, and the activity log shows each call" width="900" /></p>
@@ -105,9 +104,9 @@ Prefer to let your client handle the tools? Use `/mcp` instead of `/mcp/discover
 
 ## License
 
-[MIT](https://github.com/sujay2306/mcp-orbit/blob/main/LICENSE) © 2026 Sujay KS. Free to use, change and redistribute, including commercially, as long as the
-copyright notice stays. No warranty. Contributions are accepted under the same license. All runtime dependencies
-are MIT licensed.
+[Apache-2.0](https://github.com/sujay2306/mcp-orbit/blob/main/LICENSE) © 2026 Sujay KS. Free to use, change and redistribute, including commercially, as long as the
+copyright and license notices stay. Includes a patent grant. No warranty. Contributions are accepted under the same
+license. All runtime dependencies are MIT licensed.
 
 mcp-orbit is independent and not affiliated with Anthropic, Cursor, Microsoft, Google or OpenAI.
 

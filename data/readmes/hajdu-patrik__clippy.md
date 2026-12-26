@@ -14,11 +14,12 @@
 [![Clippy in one minute: paste a link, get vertical clips with captions, edit them by asking in the chat](docs/assets/demo.gif)](https://clippyai.vercel.app/assets/demo.mp4)
 
 **[Watch the one-minute demo in 4K with sound](https://clippyai.vercel.app/assets/demo.mp4)**: a link goes in,
-three captioned clips come out, one is edited from the chat, then the Brand kit, the Calendar and the phone layout. The
+three captioned clips come out, one is edited from the chat, then the Brand kit, the Schedule and the phone layout. The
 clips are made from a public-domain NASA video; the long waits are sped up and marked.
 
-**Clippy** turns a video, podcast or stream (YouTube, TikTok, Instagram, Twitch, Kick, Facebook…) into vertical **9:16 clips**: on your own computer, for
-free. Paste a link into a ChatGPT-style chat and it:
+**Clippy** is a free, open-source AI video clipper that runs on your own computer. It turns long videos and streams
+(YouTube, TikTok, Instagram, Twitch, Kick, Facebook…) into captioned **9:16 clips** for TikTok, YouTube Shorts and
+Instagram Reels. Paste a link into its chat and it:
 
 * **picks the moments with the strongest hooks** with a local LLM (Qwen3-14B through Ollama), ranked against each other,
 * **cuts them tight**: dead air and filler words out, cuts on real word boundaries,
@@ -29,7 +30,7 @@ free. Paste a link into a ChatGPT-style chat and it:
   sound effects, speed, another format, B-roll, joined clips) you **ask for in the chat** (*"start clip 2 two
   seconds earlier and put the opening text on it"*).
 
-No subscription and no upload: fast on an NVIDIA RTX GPU, and it also runs on the CPU.
+No subscription, and no upload unless you post a clip: fast on an NVIDIA RTX GPU, and it also runs on the CPU.
 
 ## Quick start
 
@@ -69,7 +70,7 @@ Open a new terminal, then:
 | `clippy down` | stop it completely (running renders too) and free the GPU; `--all` stops Ollama as well |
 | `clippy status` | is it running, what is it doing, how much VRAM the model holds |
 | `clippy clip <link>` | make clips from the command line (`clippy clip -h` lists every option) |
-| `clippy llm [mode]` | show or change the AI (`ollama`, `openrouter`, `claude`, `codex`, `none`); `--model`, `--test` |
+| `clippy llm [mode]` | show or change the AI (`ollama`, `openrouter`, `claude`, `codex`, `antigravity`, `none`); `--model`, `--effort`, `--test` |
 | `clippy restart --lan` · `clippy pair` | use it from a phone or tablet on the same Wi-Fi (see below) |
 | `clippy restart` · `open` · `logs` · `install` | the rest; bare `clippy` shows the banner and the full list |
 
@@ -96,7 +97,7 @@ link ─► yt-dlp (≤4K SDR + Opus) ─► Demucs voice isolation ─► Whisp
 
 | Surface | What you get |
 | --- | --- |
-| **Web app** (`clippy start`, http://127.0.0.1:7860) | chats on the left, the conversation in the middle; finished clips appear as playable cards with download, copy text, live **Style** studio (caption position, font, size, custom colours and safe-zone guides), prompt edit and post metrics |
+| **Web app** (`clippy start`, http://127.0.0.1:7860) | chats on the left, the conversation in the middle; finished clips appear as playable cards with download, copy text, live **Style** studio (caption position, font, size, custom colours and safe-zone guides), **Sound** editor (voice, music and effects as tracks), prompt edit and post metrics |
 | **Chat agent** | understands requests in plain words and turns them into jobs: generate, more clips, edit clips (with attached images, music, video or LUTs), delete |
 | **Live progress** | queue position, a step bar (download, voice, transcript, timing, picking, render), percentage, detail (*Reading part 3 of 8*, *Clip 2 of 4*) and a self-calibrating time-left estimate |
 | **Command line** | `clippy clip` runs the same pipeline without the browser; `--only-select` + `--from-json` let you edit the plan by hand |
@@ -125,19 +126,21 @@ Just open a chat, paste a link or drop your files (videos, voice takes, music, i
 | 🤣 Funny montage | 5 × 5-10 s, then one montage | follows the speaker, captions of the speech, natural sound; the moments one by one and joined into one clip with quick cuts, the strongest first and the second strongest last | complete jokes: the set-up, the punchline and the laugh after it |
 | ✂️ Edit my video | 1 × 15-90 s | your own video attached with the paperclip (or a link), plus pictures, logo, intro, outro or music; the clip is cut first, then your edits go on it as a new version | the part that best fits your wishes |
 
-**Whole moments.** Every clip, whatever the prompt, is one complete thought: it starts where a sentence starts and ends only once the speaker has said what the moment is about. A pause inside a sentence (after "the", "and", or before words that go on in lower case) is never a cut, and after the last word the clip stays open while the laugh, the shout or the reaction still sounds, up to 2.5 s. Tightened clips shorten silence to about 0.3 s inside a sentence and 0.5 s after one instead of cutting it away.
+**Whole moments.** Every clip, whatever the prompt, is one complete thought: it starts where a sentence starts and ends only once the speaker has said what the moment is about. A pause inside a sentence (after "the", "and", or before words that go on in lower case) is never a cut, and after the last word the clip stays open while the laugh, the shout or the reaction still sounds, up to 2.5 s. The last word is heard to its end with a short breath after it; when the next word follows at once, the sound fades out between the two. Tightened clips shorten silence to about 0.3 s inside a sentence and 0.5 s after one instead of cutting it away.
 
-**Campaigns.** *Campaigns* in the sidebar runs clipping campaigns the way a clipping agency does: a client (a
-streamer, a podcast or a brand), a brief, a rate per 1,000 views with a cap per post, and the moments to clip.
-*Clip the sources* makes a chat for every source with the brief as its picking rules; add the clippers' post links,
-and *Read views* reads their public view counts and works out what each post and the whole campaign owe.
+**No moment twice.** A part of a video that went into a clip is never picked again, in any chat, also after the clip or
+its chat is deleted or the file is uploaded again; the rest of the video can still be clipped. A part you name yourself
+is always made.
+
+**Campaigns.** *Automate*, *Campaigns* runs clipping campaigns the way a clipping agency does: a client (a streamer, a
+podcast or a brand), a brief, the videos to clip, a rate per 1,000 views with a cap per post and, if you want, where and
+when the clips are posted. *Create and make clips* makes a chat for every video with the brief as its picking rules; add
+the clippers' post links, and *Read views* reads their public view counts and works out what each post and the whole
+campaign owe. A finished campaign can be closed and opened again.
 
 **Post text.** Every clip comes with a ready-to-paste post (*Copy text* on the card, and the `.txt` file next to
-the video): a one-line teaser ending with an emoji, the comment question, the link of the original video, your own
-profiles (YouTube as a follow line, Instagram, TikTok) and hashtags; the curiosity title for YouTube Shorts is listed
-under it. Set your profile links once under *Brand kit* (in the sidebar), one per line, e.g.
-`TikTok: https://www.tiktok.com/@you`; they stay on your computer in `data/web/settings.json`, and changing them
-rewrites every clip's post text.
+the video): a one-line teaser ending with an emoji, the comment question, the link of the original video and hashtags;
+the curiosity title for YouTube Shorts is listed under it.
 
 ## Editing in the chat
 
@@ -150,7 +153,7 @@ re-encoded, sizes are capped):
 > *"Amikor azt mondja, hogy pénz, legyen ráközelítés és egy dörrenés, a végét lassítsd le, és tegyél fel egy 🔥-t."*
 > *"Make it 16:9 for YouTube and put clip 3 after it with a slide."*
 
-You never edit by hand: you say what you want, Clippy does it. Every clip has a **timeline**: the cut, the virtual
+Say what you want and Clippy does it; only the sound also has an editor of its own (below). Every clip has a **timeline**: the cut, the virtual
 camera, the format, the speed, captions, opening and call-to-action texts, overlays, stickers, effects, sounds,
 colour, music, B-roll, joined clips and intro / outro. The local LLM turns a request into a short list of validated
 edit operations, Clippy applies them as a dry run first and asks back when something is unclear. The result is a new
@@ -166,14 +169,19 @@ version with a **change card** listing what changed and a one-click **undo**.
 | effects | punch-in zoom, shake, flash, dip to black, black and white, blur, vignette, at a word or a second |
 | hiding | blur or pixelate a face (it is followed) or a box of the frame, for a span (*"blur the face on the left from 0:10 to 0:20"*) |
 | stickers | any emoji in colour, with a pop, bounce, float or fade |
-| sound | music with ducking, sound effects (pop, ding, boom, click, whoosh, riser, bleep) or your own file at a moment, speech volume |
+| sound | music with ducking, sound effects (pop, ding, boom, click, whoosh, riser, bleep) or your own file at a moment, the voice louder, quieter or silent for the whole clip or a part |
 | pictures and video | logo or image overlay, B-roll from an attached video (full frame or small), colour, LUTs |
 | sequence | intro / outro with a transition, other clips of the chat joined after this one (a join can lead or lag its sound by up to 0.5 s: J-cut, L-cut) |
 | other | framing, dead-air cutting, sound processing, post title, undo |
 
-Rendering is split in two: the camera-framed **base** is rendered once per cut and cached, every later caption,
-colour, overlay or music edit only re-runs a fast finishing pass (about 7 s for a 1080p clip instead of a full
-re-render). Older versions stay playable.
+An edit makes only what it changes. The camera-framed **base** is rendered once per cut and cached, and a shorter cut is
+taken from the base that is already there. The finished picture is made in pieces of about 4 seconds that are kept, so
+a new caption, sticker or outro makes only the pieces it is seen in; the sound is made on its own, so a music or volume
+edit copies the picture untouched. Older versions stay playable.
+
+**Sound editor.** *Sound* on a clip's card opens its voice, music and effects as tracks under the video: split, trim,
+move, fade, level, mute or solo them, put your own music or a sound effect under the clip, and hear it at once in the
+browser. *Save sound* makes a new version without touching the picture, and it can be undone like any other edit.
 
 ## Posting
 
@@ -189,14 +197,25 @@ step, with what each platform allows: **[docs/publishing.md](docs/publishing.md)
 ## Voice input and notifications
 
 The microphone button next to Send turns your speech into the message (a small Whisper model on the CPU, so it never
-waits for a running job). *Settings* lets the browser tell you when a job is done, also when the
-window is in the background. Both need a secure page: they work on the computer that runs Clippy
+waits for a running job). The browser tells you when a job is done and its chat is not in front of you; it asks once,
+when you send the first job, and there is nothing to set. Both need a secure page: they work on the computer that runs Clippy
 (http://127.0.0.1); a phone over the local network cannot use the microphone or notifications without HTTPS.
+
+## Names to spell right
+
+Clippy takes names from the video's title. For the ones it still gets wrong, *Settings*, *Names* keeps pairs: how a name
+is written, and, if you like, how it is heard wrong. The names help the speech recognition, and a word it hears in a listed
+wrong way is written right in the transcript, the captions and the post texts. Names found in your own chats, watched
+channels and posts are offered with one press.
 
 ## Style kit, covers and A/B titles
 
-*Brand kit* saves your look once: caption font, highlight colour and capitals, and if you want a logo (with
-its corner), a short intro and an outro; none of them is required. Every new clip gets the caption look at once, and
+*Brand kit* saves your look once, on a preview that matches the finished video. Captions: any font of the computer, shown
+in its own letters, or a font file you add; size, letter spacing, capitals, small or first letters; any colour for the
+spoken word, the other words, the outline and a box behind them. The captions and the logo are dragged to their place on
+the preview, moved with the arrow keys or typed as X and Y; the logo also has six ready places, a size and an opacity,
+and a warning shows when something sits under the platforms' own buttons. A height you choose is kept; left alone, Clippy
+keeps the captions clear of faces. A short intro and an outro can be added; none of it is required. Every new clip gets the caption look at once, and
 the logo, intro and outro as its next version (with a change card and undo). Every clip also gets a cover with its
 title written on it (*Cover* on the card) and a second cover with a B title (*Cover B*); the Post dialog lets you
 post the A or the B title to YouTube. Hungarian titles,
@@ -206,6 +225,11 @@ Streams (Twitch and Kick VODs, YouTube streams that were live) use the stream la
 the game below, or the blurred full frame when there is no facecam.
 
 ## Watching channels and planned posts
+
+*Automate* (in the sidebar) holds three things that work without you: *Daily picks*, *Watched channels* and
+*Campaigns*. Each is set up in a few numbered steps (what to watch, what to make, where to post), and beside them
+*What will happen* says in plain words, in your own time, what the settings lead to. Posting is optional everywhere.
+What already runs is listed with its last and next run, and can be edited, paused, run at once or removed.
 
 Give Clippy a YouTube channel, a Twitch channel or a playlist under *Watched channels*, or say it in the
 chat (*"figyeld ezt a gaming csatornát: https://www.twitch.tv/…"*). It looks for new videos every 15 minutes to once
@@ -221,71 +245,97 @@ the reply says which stream it picked. A number works too (*"5 klipet"*), and a 
 as `twitch.tv/name`, `kick.com/name` or `@name`. Kick's stream list is read with yt-dlp, and from Kick's public JSON when
 yt-dlp cannot.
 
-**Daily picks.** Say *"minden nap 3 GTA VI klipet"* or *"every day 3 GTA VI clips"* (or start it under *Settings,
-Automation*): every morning at 09:00 Clippy takes the most watched clips of the last day in that game's Twitch and
-Kick category, which are the streamers' biggest live reactions, keeps one per streamer in the audience's language,
-and makes a vertical clip of each in its own chat, with the stream layout and a post text that credits the streamer.
-Each pick comes with a time to post it for a US audience (New York 19:00, 15:00 and 12:00 by default, the most
-watched moment first), shown in your own time too; *Daily picks* lists today's picks with their times and
-a *Copy text* button. Tick YouTube under *Post each clip at its time* and every pick also goes out by itself:
-YouTube gets it as soon as it is made and publishes it at its time. GTA VI, GTA V, Minecraft, Fortnite, Valorant, Counter-Strike, League of Legends and Warzone are
-known by name (`clippy/categories.py`).
+**Daily picks.** Say *"minden nap 3 GTA VI klipet"* or *"every day 3 GTA VI clips"* (or start them under *Automate*,
+*Daily picks*): every morning at 09:00, or at the time you set, Clippy takes the most watched clips of the last day in
+that game's Twitch and Kick category, which are the streamers' biggest live reactions, keeps one per streamer in the
+audience's language, and makes a vertical clip of each in its own chat, with the stream layout and a post text that
+credits the streamer. Each pick comes with a time to post it for a US audience (New York 19:00, 15:00 and 12:00 by
+default, the most watched moment first), shown in your own time too, with a *Copy text* button. Choose platforms under
+*Where to post* and every pick also goes out by itself: YouTube gets it as soon as it is made and publishes it at its
+time. GTA VI, GTA V, Minecraft, Fortnite, Valorant, Counter-Strike, League of Legends and Warzone are known by name
+(`clippy/categories.py`).
 
-Posts can wait for their time: choose *At a set time* in the Post dialog, and the card shows the planned post with a
-*cancel* link. The **Calendar** (in the sidebar) lists everything that waits, day by day, with each clip's cover, chat,
-platforms and time, and schedules a clip from one place: pick the chat and clip, the platforms, a date and time (or your
-posting times you keep at the top of the Calendar, and the next free one). YouTube keeps its time itself, so that video goes out
-even while this computer is off; the other platforms wait in Clippy's plan, which has to be running, and can be moved
-or removed in the Calendar. A YouTube video's time is changed or removed in YouTube Studio (Clippy's YouTube access can
-upload but not edit), and the Calendar links there. A watched channel can also post its new clips by itself: give it the platforms and the daily times
-(*10:00, 14:00, 18:00, 22:00*) and each new clip takes the next free time, one clip per time across all channels.
+**Planned posts.** The **Schedule** (in the sidebar) is a board of seven days: your posting times are its rows, every
+post sits in its day with its cover, platforms and time, and a free place is a *Post* button that starts one there. Click
+a post to move it, remove it or open its chat; what went out in the last days stays on the board too. *New post*
+starts from *A link*, *A file from this computer* or *A finished clip* of any chat, then asks where to and when. A link
+or a file gets a chat of its own: when its clips are ready, a card in that chat (*Choose what goes out*) lets you tick
+the ones to post, each with the next free time filled in, or Clippy plans them by itself if you chose that. A finished
+clip needs no chat to be picked. The *Post* dialog of a clip offers the same free times, *Now* or *Another time*, and
+the card shows the planned post with a *cancel* link. All seven platforms are listed everywhere; one that is not connected
+leads to its account, and Twitch and Kick say that they take no uploads from apps.
+
+YouTube keeps its time itself, so that video goes out even while this computer is off; the other platforms wait in
+Clippy's plan, which has to be running, and can be moved or removed on the Schedule. A YouTube video's time is changed
+or removed in YouTube Studio (Clippy's YouTube access can upload but not edit), and the Schedule links there. A watched
+channel or a campaign can also post its new clips by itself: give it the platforms and the daily times (*10:00, 14:00,
+18:00, 22:00*) and each new clip takes the next free time, one clip per time across all of them.
 Each platform posts it at its own random minute nearer that time than any other (never before the first or after
 the last time of the day, 30 minutes or more from the clips around it), so no platform sees posts at the same minute
 every day, and every platform gets the clips in the same order. That is off until
-you set both, and it uses your own connected accounts (YouTube public, TikTok drafts).
+you set both, and it uses your own connected accounts (YouTube public, TikTok to your drafts or visible only to you).
 
 **Learning from the results.** The numbers of every post (views, likes, comments, shares, how much people watch)
-come back onto its card, and *Results* shows which openings, lengths, kinds of moment and posting times
-do better than your usual. The clear patterns steer the picker for the next videos.
+come back onto its card, and *Analytics* (in the sidebar) shows what does better than your usual: the views of each
+video, the numbers by platform, the best and the worst ones, the best hours to post and what to make next. Choose there
+which platform or profile it shows, and with a slider how many of the newest videos count (from 10 up to all, per
+platform). *Where the numbers come from* has one tile per platform: first YouTube, TikTok, Twitch and Kick, read from a
+public `@name`, then Instagram, Facebook and X. Instagram and Facebook are read from a connected account (*Connect* leads
+to it in Settings), and YouTube, Instagram, Facebook, TikTok and X also
+from the CSV their own studio exports. A platform is shown only when you gave it something to read; what was read
+earlier is kept and comes back with the profile. The clear patterns of all your videos, whatever the page shows, steer
+the picker for the next ones.
 
 ## Choosing the AI
 
-The AI picks the moments and writes the titles and texts. You choose it the first time you start (the web app asks
-once, `clippy install` asks too) and can change it any time in *Settings* or with `clippy llm <mode>`; the next
-request uses it, no restart needed.
+The AI picks the moments and writes the titles and texts. `clippy install` asks which one once, and until you choose it is
+Ollama; you can change it any time in *Settings*, *AI* or with `clippy llm <mode>`. The next request uses it, no restart
+needed.
 
-| Mode | What it uses |
+| Engine | What it uses |
 | --- | --- |
 | `ollama` (default) | a model on your own computer, free and private ([docs/local-llm.md](docs/local-llm.md)) |
-| `openrouter` | [OpenRouter](https://openrouter.ai) with your own API key; model ids ending in `:free` cost nothing |
+| `openrouter` | [OpenRouter](https://openrouter.ai) with your own API key; the default `openrouter/free` and model ids ending in `:free` cost nothing, the others are billed |
 | `claude` | your Claude subscription, through the Claude Code app (`claude` signed in once; no API key) |
 | `codex` | your ChatGPT subscription, through the Codex app (`codex login` once; no API key) |
-| `none` | no AI: simple automatic picking, and the chat cannot answer |
+| `antigravity` | your Google account, through the Antigravity CLI (`agy` signed in once; no API key) |
+| `anthropic`, `openai_api`, `gemini`, `deepseek` | Anthropic, OpenAI, Google Gemini or DeepSeek with your own API key, billed per use; chosen in *Settings* only |
+| `none` | no AI: simple automatic picking, and the chat cannot answer; from the command line only |
 
-*Settings* shows whether the chosen tool is installed and signed in and has a *Test* button that asks the AI one
-tiny question. The choice, the model of each mode and an OpenRouter key are kept in `data/web/llm.json` (never in the
-repository); a key is never shown again, and the AI can only be changed on the computer that runs Clippy. The two
-subscription modes run the tools without tools or file access of their own and without an API key; their use counts
-against your subscription's limits.
+*Settings*, *AI* lists the engines in three groups, *Your subscriptions*, *API keys* and *On this computer*, each with
+whether it is ready (signed in, key saved). Beside them the chosen one shows its *Model*, *Thinking* (low, medium or high,
+where the model has it; for an Ollama model only when Ollama lists it as able to think) and a key field where one is
+needed. *Fallback* is the list of engines that carry on, in order, when the chosen one hits its limit or fails; any
+engine can be in it. *Order per task*, always open below, starts as that same order and can give reading the video,
+picking and post texts, and the chat engines of their own. *Refresh models* reads the lists again, *Test* asks every
+engine of every order one tiny question and *Save* keeps it all; an order holds up to five engines. The choice, the models and the keys are kept in `data/web/llm.json` (never in the
+repository); a key is never shown again, and the AI can only be changed on the computer that runs Clippy. The three
+subscription engines run the tools without tools or file access of their own and without an API key (Antigravity as an
+agent with no tools, whose conversation is deleted afterwards); their use counts against your subscription's limits.
+
+*Models.* Every engine reports its own current models: Claude, Codex and Antigravity through their command line tool,
+the others through their model list. The lists renew by themselves, so new models appear and models no longer offered
+drop out; `opus` as the Claude model always means the newest Opus. OpenRouter lists every model that answers in text,
+free ones first. A step of an order that names a model its engine no longer lists is skipped and the next one answers;
+*Settings* says which step was left out. Only a fresh list can do that: one that cannot be read, or an old one, never
+drops a step, and for the three subscription tools only a list already read while Clippy runs counts. A step without a
+model is never judged, and an order whose every step is gone is left as it is so the call reports the real problem.
 
 *The model catalogue.* `GET /api/llm/providers` tells for each provider whether it is configured and ready, its plan
-when it reports one, and whether it is cooling down after a failure; `GET /api/llm/catalog` (`?provider=`) lists the
-models each provider offers: the installed Ollama models with their size, OpenRouter's free ones, the model names
-Clippy offers for the Claude and Codex subscriptions (cost `subscription`), and always the default and the saved one,
-marked when not installed. The Claude plan is shown when `claude auth status` reports it; Codex's tool reports none, so
-its tier is never marked as verified. Only the report's plan name is read, never a token or an auth file. The models in your local Hugging Face cache
-(`HF_HUB_CACHE`, else `HF_HOME/hub`, else `~/.cache/huggingface/hub`) are listed too, also at `GET /api/llm/local/hf`, but
-only as information: nothing serves them, so Clippy cannot call them. A provider's list is kept for a while and shown as stale when a
-refresh fails; saving the AI settings drops it, and a refresh (`?refresh=true`, `POST /api/llm/catalog/refresh`) is
-possible only on the computer that runs Clippy. No key is ever part of an answer. A model that reads pictures carries the capability `vision` there, set only where the
-provider's own listing says so (Ollama's `capabilities`, OpenRouter's `architecture.input_modalities`, Anthropic's
-`capabilities.image_input`); the OpenAI and Gemini lists say nothing about it, so they never get one.
+when it reports one, and whether it is cooling down after a failure, with a `notices` list of skipped steps;
+`GET /api/llm/catalog` (`?provider=`) lists the models with their cost, efforts and capabilities. The Claude plan is
+shown when `claude auth status` reports it; only the plan name is read, never a token or an auth file. The models in
+your local Hugging Face cache (`HF_HUB_CACHE`, else `HF_HOME/hub`, else `~/.cache/huggingface/hub`) are listed too,
+also at `GET /api/llm/local/hf`, but only as information: nothing serves them, so Clippy cannot call them. A refresh
+(`?refresh=true`, `POST /api/llm/catalog/refresh`) is possible only on the computer that runs Clippy. No key is ever
+part of an answer. A model that reads pictures carries the capability `vision` there, set only where the provider's own
+listing says so (Ollama's `capabilities`, OpenRouter's `architecture.input_modalities`, Anthropic's
+`capabilities.image_input`); the other lists say nothing about it, so they never get one.
 
-A chain step that names a model the provider no longer lists (an Ollama model you removed, a free OpenRouter model that
-was withdrawn) is skipped when the chain is built and the next step answers; the provider's entry in
-`GET /api/llm/providers` carries a `notices` list that says which step was left out. Only a fresh listing can do that: a
-list that cannot be read, or an old one, never drops a step, a step without a model is never judged, and a chain whose
-every step is gone is left as it is so the call reports the real problem.
+*Local models.* *Settings*, *AI*, *Ollama* lists the installed models to pick from, suggests a few to download with
+their size and the graphics card they need, and takes any Ollama name or Hugging Face address, one download at a time,
+through the Ollama app (`GET`, `POST` and `DELETE`
+`/api/llm/local/pull`; starting and stopping only on the computer that runs Clippy).
 
 *Looking at the picture.* The edit planner can be shown a few frames of the clip (at most 6, long side at most 512
 pixels) when it plans an edit: the chat option `edit_vision`, off by default, or `"options": {"edit_vision": true}` in an
@@ -293,21 +343,22 @@ edit job's payload, and only for a chain step whose model has the capability `vi
 steps can be sent pictures; every other step is asked the same question without them). See
 [docs/quality.md](docs/quality.md#planning-an-edit-with-the-picture-off-by-default).
 
-A step of a chain can ask for an `effort` (`low`, `medium` or `high`) where its provider takes one; the catalogue lists
-the efforts of each model, and a step asking for one the provider cannot give is refused when the chain is saved. For
-Claude it is passed to the app's `--effort` option. For Ollama it steers the reasoning: `low` never reasons, `medium`
-reasons where the step asks for it within about 2000 tokens, `high` always reasons. For OpenRouter it is sent as
-`reasoning.effort`, only for a model whose own listing advertises it (`reasoning.supported_efforts`); Anthropic's models
-advertise theirs in their model list and it goes out as `output_config.effort`. Codex, OpenAI and Gemini take none, and a
-step without an effort behaves as it always did.
+A step of an order can ask for an `effort` (`low`, `medium` or `high`) where its engine takes one; the catalogue lists
+the efforts of each model, and a step asking for one the engine cannot give is refused when it is saved. For Claude it
+is passed to the app's `--effort` option, for Codex as `model_reasoning_effort`. For Ollama it steers the reasoning:
+`low` never reasons, `medium` reasons where the step asks for it within about 2000 tokens, `high` always reasons. For
+OpenRouter it is sent as `reasoning.effort`, only for a model whose own listing advertises it
+(`reasoning.supported_efforts`); Anthropic's models advertise theirs in their model list and it goes out as
+`output_config.effort`; DeepSeek takes `low` or `high` where the model lists them. OpenAI and Gemini take none, an
+Antigravity model's name carries its own, and a step without an effort leaves the model's default.
 
-*Providers that bill every call.* Anthropic (`anthropic`), OpenAI (`openai_api`) and Google Gemini (`gemini`) can be used
-with your own API key, but only on purpose: they are never part of a default chain or a preset, never the single AI of
-`clippy llm`, and Clippy makes no call to them (not even to list their models) until you have stored the key in
-*Settings* and put the provider into a chain yourself. The key is kept in `data/web/llm.json` like the OpenRouter key
-and is only ever shown masked (`GET /api/llm` lists them apart from the modes, under `metered`); a key in the environment never turns one of them on. Their models, listed from the
-provider's own model list, are marked `metered` in the catalogue and each has no default: you choose the model. They
-fail over like any other step, so a rate limit, a refused key or an outage moves the chain on to its next step.
+*Engines that bill every call.* Anthropic (`anthropic`), OpenAI (`openai_api`), Google Gemini (`gemini`) and DeepSeek
+(`deepseek`) work with your own API key, and only on purpose: they are never a default and `clippy llm` cannot choose
+them. A stored key lets Clippy read their model list; they answer questions only once you have chosen them in an order
+in *Settings*. The key is kept in `data/web/llm.json` like the OpenRouter key and is only ever shown masked; a key in
+the environment never turns one of them on. Their models are marked `metered` in the catalogue and each has no default:
+you choose the model. They fail over like any other step, so a rate limit, a refused key or an outage moves on to the
+next step.
 
 *Jobs through the API.* `POST /api/jobs` starts a generate job in a chat of its own from `{mode, source | sources[],
 prompt, options}` and `GET /api/jobs/<id>` returns its `state` (`queued`, `running`, `retrying`, `needs_source`, `done`,
@@ -322,15 +373,15 @@ work only on the computer that runs Clippy, need the `X-Clippy-Request` header, 
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
-| `CLIPPY_LLM_BACKEND` | `ollama` | `ollama` (local), `openrouter`, `claude`, `codex`, `openai` (any OpenAI-compatible API: Groq, Gemini) or `none` (heuristic) |
+| `CLIPPY_LLM_BACKEND` | `ollama` | `ollama` (local), `openrouter`, `claude`, `codex`, `antigravity`, `openai` (any OpenAI-compatible API: Groq, Gemini) or `none` (heuristic) |
 | `CLIPPY_LLM_MODEL` | `clippy-qwen3:14b-q6k` | the model name for that backend |
 | `CLIPPY_LLM_BASE_URL`, `CLIPPY_LLM_API_KEY` | - | for hosted backends |
 | `CLIPPY_LLM_THINK` | `rerank` | where the model reasons when picking clips: `all`, `windows` (reading the transcript), `rerank` (the final reading of the best candidates and their post texts; `all` also reasons in the many short group comparisons) or `off` (`1` and `0` still mean all and off) |
-| `CLIPPY_LLM_THINK_BUDGET` | `0` | about how many tokens one reasoning answer may think before it answers from what it has (0: no cap but the answer's own limit of 8192 tokens; past it, it answers from its notes) |
+| `CLIPPY_LLM_THINK_BUDGET` | `1024` | about how many tokens one reasoning answer may think before it answers from what it has (0: no cap but the answer's own limit of 8192 tokens; past it, it answers from its notes) |
 | `CLIPPY_LLM_PARALLEL` | `2` | transcript windows the local model reads at once (2 or more needs `OLLAMA_NUM_PARALLEL` of 2 or more on the server, which `clippy start` sets) |
 | `CLIPPY_PICK_SPLITS`, `CLIPPY_PICK_TOPICS`, `CLIPPY_PICK_COMPARE` | `1`, `off`, `off` | window splits the picker reads and merges (1 to 3), whether it finds topic borders and keeps clips inside one topic (`on`), and whether the candidates meet in the tournament of small groups (`on`) |
 | `CLIPPY_LLM_CTX`, `CLIPPY_LLM_KEEP_ALIVE` | `16384`, `30m` | context size and how long the model stays in VRAM |
-| `CLIPPY_LIBRARY` | `~/Videos/Clippy` | where finished clips are copied |
+| `CLIPPY_LIBRARY` | `Clippy` in your Videos folder | the video library: one folder per chat, and the command line's finished clips |
 | `CLIPPY_PORT` | `7860` | web app port |
 | `CLIPPY_LAN` | - | `1`: phones and tablets on the same Wi-Fi can use it after pairing (`clippy pair`) |
 | `CLIPPY_BROWSER` | Opera GX, else Edge / Chrome / default | browser to open the UI in |
@@ -343,11 +394,32 @@ work only on the computer that runs Clippy, need the `X-Clippy-Request` header, 
 | `CLIPPY_TWITCH_CLIENT_ID`, `CLIPPY_TWITCH_CLIENT_SECRET`, `CLIPPY_KICK_CLIENT_ID`, `CLIPPY_KICK_CLIENT_SECRET` | - | your Twitch / Kick developer apps, only to connect the account (neither platform lets apps upload videos) |
 | `CLIPPY_WORKERS`, `CLIPPY_RENDER_SLOTS` | `3`, `3` | jobs of different chats at once, clips rendered at once (the GPU always runs one heavy model at a time) |
 
-**Where files go.** Finished clips: `<CLIPPY_LIBRARY>\<video title>\` (mp4 + cover jpg + post text), never removed
-automatically. Everything else lives in `data/`: the shared download / audio / transcript cache, one folder per
-chat (removed with the chat, together with any cache no other chat uses), command-line plans and the chat database.
-When a chat is deleted, the database keeps only how its posts did: the platform's video id, the numbers, and the
-clip's hook type, length and kind of moment, so Clippy keeps learning from them. No titles, texts or links stay.
+**Where files go.** The video library is `Clippy` in your system's own Videos folder (on Windows wherever you moved
+it, `~/Movies` on macOS, `~/Videos` on Linux); an existing `~/Videos/Clippy` stays in use, and `CLIPPY_LIBRARY` picks
+another place. Nothing needs to be set up after cloning: Clippy makes its folders itself.
+
+Every chat of the web app has one folder there, named by its video's title (`Title (2)` when taken):
+
+| In the chat's folder | Holds |
+|---|---|
+| `clips/` | the finished clips: `clip_<nn>_<title>.mp4`, cover `.jpg` and `.b.jpg`, post text `.txt`; second names (hard links) of the version files, so they take no extra space |
+| `video/`, `audio/`, `transcripts/`, `uploads/` | the source video, its sound, its transcripts, the files you attached |
+| `project/` | every version of the clips, editor bases, previews, captures, picks, signals, analysis, work files |
+
+You may rename a chat's folder; Clippy follows it. Delete the folder (or move it out of the library) and the chat and
+its history leave the app within seconds. Delete the chat and the folder is deleted for good, not into the Recycle
+Bin. A drive that is not connected, or a library that was deleted or replaced as a whole, deletes no chat; the folder
+of a chat deleted meanwhile goes when the drive is back. A copy of a folder is never followed or deleted. The small
+`.clippy-chat` file in a folder says whose it is: leave it there. A video that
+another chat or the command line already fetched is taken over by hard link, not downloaded and transcribed again.
+Chats of older versions move into folders of their own at the first start.
+
+The command line writes finished clips to `<library>\<video title>\`, never into a chat's folder. `data/` holds the
+settings, the chat database, command-line plans and what the command line and `clippy eval` cache. When a chat is
+deleted, the database keeps only how its posts did: the platform's video id, the numbers, and the clip's hook type,
+length and kind of moment, so Clippy keeps learning from them; `data/used.json` keeps the start and end of the parts
+already used, by the video's id or a fingerprint of the file. No clean-up or deletion clears it. No titles, texts or
+links stay.
 
 ## Guides
 
@@ -414,13 +486,13 @@ file) into a chat and get vertical 9:16 clips for TikTok, YouTube Shorts and Ins
 animated captions and a call to action.
 
 **Is it really free and private?** Yes. MIT license, local models only (faster-whisper, Qwen3-14B through Ollama,
-FFmpeg), no subscription and no upload.
+FFmpeg), no subscription, and no upload unless you post a clip.
 
 **Which languages?** Every video is transcribed and captioned in its own language. The interface is in English, and
 captions can be translated between English and Hungarian.
 
 **Can I edit a clip after it is made?** Yes, by asking in the chat: music, logos, texts, colours, LUTs, intro / outro,
-cutting parts out, undo. Edits re-render in seconds from a cached base.
+cutting parts out, undo; the sound also has an editor with tracks. An edit makes only the part it changes, in seconds.
 
 **What hardware?** Windows 10/11, macOS or Linux with Python 3.12; an NVIDIA GPU with 12-16 GB VRAM is recommended, the
 CPU works too.

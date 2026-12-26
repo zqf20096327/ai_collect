@@ -27,6 +27,10 @@ throwaway repository: real heads, plan and workflow runs, a scripted stand-in fo
 the agent and a recorded remote-host observation.
 [What it shows and how to re-record it](assets/demos/README.md)
 
+**v5.1.0** fixes security, workflow and data-loss defects. Existing gate approvals must
+be run again, and templates that set `ai_tool:` now start that agent; see the
+[upgrade notes](CHANGELOG.md#510---2026-12-25).
+
 **v5.0.0** makes Hydra faster and harder to break: `hydra list` and `status`
 answer in milliseconds, the control centre stays light at dozens of heads, state
 and fleet records survive a full disk, and a lock left by a dead process no
@@ -148,7 +152,8 @@ In the native control centre `1`-`4` switch between Work, Inbox, Hosts and
 Stats, `Tab` moves between a screen's panes, `[` / `]` between a pane's pages,
 arrows select, `Enter` opens and `Esc` steps back. In Work `n` starts a task,
 Enter (or `a`) talks to the selected agent, `x` removes heads after an in-app
-confirmation; Inbox is where approvals, failed checks and results to review wait.
+confirmation; Inbox is where approvals, failed checks and results to review wait,
+and where you answer an agent's question without opening its terminal.
 `:` searches every action, `?` shows the keys for where you are and `q` exits.
 See [TUI](docs/USAGE.md#tui) for each screen.
 

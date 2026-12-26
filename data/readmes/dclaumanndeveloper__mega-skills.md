@@ -7,6 +7,7 @@
 - One skill per folder: `skills/<name>/SKILL.md`, usable alone or chained with related skills.
 - Every skill follows the same format and is checked in CI (`scripts/check-conventions.py`): frontmatter, bilingual description, links between skills, no orphans, and an index that matches the folders.
 - New skills must be compared with the existing ones first, so the catalog grows by gaps, not duplicates. See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
+- Retrieval coverage is enforced in CI: every canonical skill must have a nonempty test request in both English and Portuguese. Coverage is not ranking accuracy; the lexical top-3 gate is evaluated separately.
 - Skill descriptions are bilingual (English and Portuguese). Every skill ships in both languages: `SKILL.md` in English (the file installers read) and `SKILL.pt-BR.md` in Portuguese, and CI requires both. The catalog table below is still in Portuguese; an English catalog is on the roadmap.
 
 ## Install
@@ -194,14 +195,14 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | Segurança | 51 |
 | Arquitetura | 40 |
 | Dados | 51 |
-| Desenvolvimento | 116 |
+| Desenvolvimento | 122 |
 | Entrega e CI/CD | 14 |
 | Operação e desempenho | 31 |
-| IA e agentes | 31 |
+| IA e agentes | 32 |
 | Educação e treinamento | 14 |
 | Produção de conteúdo e mídia | 144 |
 | Produto e gestão de engenharia | 12 |
-| **Total do repositório** | **504** |
+| **Total do repositório** | **511** |
 
 ### Segurança
 
@@ -434,12 +435,18 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | [`shell-scripting-and-automation`](skills/shell-scripting-and-automation/SKILL.md) | Escreve e reforça scripts de shell: aspas, erros, portabilidade, idempotência e testes. |
 | [`technical-debt-assessment-and-prioritization`](skills/technical-debt-assessment-and-prioritization/SKILL.md) | Identifica, mede e prioriza dívida técnica e define um plano de pagamento justificado. |
 | [`custom-linter-and-static-analysis`](skills/custom-linter-and-static-analysis/SKILL.md) | Cria regras de análise estática com AST, diagnósticos de arquitetura, correções automáticas e testes de regressão. |
+| [`compiler-and-transpiler-development`](skills/compiler-and-transpiler-development/SKILL.md) | Cria compiladores e transpiladores com gramática, AST, diagnósticos, transformações, geração de código e validação diferencial. |
 | [`code-refactoring-and-safe-restructuring`](skills/code-refactoring-and-safe-restructuring/SKILL.md) | Reestrutura código sem mudar o comportamento: passos pequenos, testes de caracterização, codemods e separação da mudança de funcionalidade. |
 | [`dotnet-csharp-development`](skills/dotnet-csharp-development/SKILL.md) | Constrói e corrige aplicações .NET e C#: nulidade, async, injeção de dependência, EF Core, analisadores e testes. |
+| [`rust-development-and-cargo`](skills/rust-development-and-cargo/SKILL.md) | Desenvolve aplicações e bibliotecas Rust com ownership, erros, concorrência, workspaces Cargo e testes multiplataforma. |
+| [`native-language-bindings-and-ffi`](skills/native-language-bindings-and-ffi/SKILL.md) | Integra bibliotecas nativas entre linguagens com FFI, contratos ABI, ownership, erros e testes de consumidores reais. |
 | [`typescript-strict-typing`](skills/typescript-strict-typing/SKILL.md) | Adota TypeScript estrito: opções do tsconfig, remoção de any, estreitamento de tipos e validação nas fronteiras. |
+| [`nodejs-runtime-and-streams`](skills/nodejs-runtime-and-streams/SKILL.md) | Desenvolve runtime Node.js com event loop, streams, backpressure, cancelamento e liberação de recursos. |
 | [`javascript-framework-creation`](skills/javascript-framework-creation/SKILL.md) | Cria frameworks JavaScript e TypeScript com núcleo, API pública, aplicação de exemplo e primeira publicação automatizada no npm. |
 | [`framework-scaffolding-and-project-generators`](skills/framework-scaffolding-and-project-generators/SKILL.md) | Cria geradores de projetos para frameworks com npm create, templates configuráveis, instalação e testes multiplataforma. |
 | [`javascript-framework-evolution`](skills/javascript-framework-evolution/SKILL.md) | Atualiza frameworks próprios em JavaScript e TypeScript, testa compatibilidade e migrações e automatiza novas versões no npm. |
+| [`framework-plugin-development`](skills/framework-plugin-development/SKILL.md) | Desenvolve plugins instaláveis para frameworks existentes, com contratos públicos, hooks, isolamento, matriz de versões e testes em consumidor separado. |
+| [`python-development-and-typing`](skills/python-development-and-typing/SKILL.md) | Desenvolve código Python com tipagem estática, asyncio, validação, recursos e testes multiplataforma. |
 | [`python-packaging-and-pyproject`](skills/python-packaging-and-pyproject/SKILL.md) | Descreve, constrói e publica pacotes Python com pyproject.toml, dependências, wheels e publicação confiável. |
 | [`chat-bot-and-messaging-app-development`](skills/chat-bot-and-messaging-app-development/SKILL.md) | Cria bots e apps para Slack, Teams, Discord, Telegram e WhatsApp: eventos, assinatura, permissões, limites e entrega confiável. |
 | [`spreadsheet-modeling-and-automation`](skills/spreadsheet-modeling-and-automation/SKILL.md) | Projeta, audita e automatiza planilhas no Excel e no Google Sheets: estrutura, fórmulas, validação, proteção e scripts. |
@@ -565,6 +572,7 @@ Cada skill aparece uma vez, na área que melhor descreve seu uso principal.
 | [`ai-agent-memory-governance`](skills/ai-agent-memory-governance/SKILL.md) | Gerencia contexto e retomada de sessões, com governança da memória persistente. |
 | [`ai-provider-migration`](skills/ai-provider-migration/SKILL.md) | Migra integrações de IA entre provedores com testes de contrato, reindexação e reversão. |
 | [`llm-structured-outputs-and-tool-contracts`](skills/llm-structured-outputs-and-tool-contracts/SKILL.md) | Define e valida respostas JSON e contratos de entrada e saída de ferramentas de IA. |
+| [`mcp-client-and-tool-discovery`](skills/mcp-client-and-tool-discovery/SKILL.md) | Integra clientes MCP com negociação, descoberta paginada, autorização local, validação e encerramento de sessões. |
 | [`conversational-assistant-design`](skills/conversational-assistant-design/SKILL.md) | Desenha assistentes conversacionais: fluxos de diálogo, memória, limites de canal e repasse a atendente humano. |
 | [`realtime-voice-agents`](skills/realtime-voice-agents/SKILL.md) | Constrói voz em tempo real: fala para texto, texto para fala e agentes de voz com interrupção e orçamento de latência. |
 | [`llm-output-safety-guardrails`](skills/llm-output-safety-guardrails/SKILL.md) | Projeta e valida filtros de entrada e saída de aplicações com LLM para dados pessoais, conteúdo proibido, recusas e políticas por tenant. |
@@ -711,13 +719,4 @@ Para definir o estilo de escrita, use [brand-voice-and-editorial-style](skills/b
 | [`audiovisual-project-archiving-and-preservation`](skills/audiovisual-project-archiving-and-preservation/SKILL.md) | Consolida projetos audiovisuais editáveis e suas dependências, verifica hashes e testa a reabertura em ambiente isolado. |
 | [`media-asset-and-rights-management`](skills/media-asset-and-rights-management/SKILL.md) | Organiza e versiona ativos de mídia e verifica direitos, atribuições e restrições antes da publicação. |
 | [`brand-voice-and-editorial-style`](skills/brand-voice-and-editorial-style/SKILL.md) | Define a identidade verbal da marca, adapta o tom por público e canal e entrega manual editorial em Markdown e PDF. |
-| [`brand-identity-and-content-design`](skills/brand-identity-and-content-design/SKILL.md) | Cria ou revisa marcas, logotipos, manuais e templates com perfil visual reutilizável entre canais. |
-| [`image-alt-text-audit-and-generation`](skills/image-alt-text-audit-and-generation/SKILL.md) | Audita e gera textos alternativos em lote para sites, repositórios e CMS conforme a função e o idioma de cada ocorrência. |
-| [`image-production-and-editing`](skills/image-production-and-editing/SKILL.md) | Cria, edita e exporta imagens estáticas para web, redes e impressão, com retoque, remoção de fundo e registro de direitos. |
-| [`synthetic-media-provenance`](skills/synthetic-media-provenance/SKILL.md) | Registra e verifica a proveniência de mídia sintética e prepara a divulgação por canal. |
-| [`ai-lip-sync-and-facial-animation`](skills/ai-lip-sync-and-facial-animation/SKILL.md) | Sincroniza lábios e expressões de personagens 2D e 3D com a fala por meio de fonemas e visemas. |
-| [`3d-rendering-and-render-farm-optimization`](skills/3d-rendering-and-render-farm-optimization/SKILL.md) | Otimiza renderizações 3D, distribui quadros entre máquinas e recupera lotes interrompidos. |
-| [`volumetric-fire-smoke-and-atmospherics`](skills/volumetric-fire-smoke-and-atmospherics/SKILL.md) | Simula fogo, fumaça e atmosferas em 3D e valida iluminação volumétrica e caches OpenVDB. |
-| [`rigid-body-and-fracture-simulation`](skills/rigid-body-and-fracture-simulation/SKILL.md) | Simula colisões, empilhamento, articulações e fragmentação de corpos rígidos em cenas 3D. |
-| [`crowd-and-traffic-simulation`](skills/crowd-and-traffic-simulation/SKILL.md) | Simula multidões e tráfego urbano em 3D com rotas, grupos, semáforos e verificação de conflitos. |
-| [`pbr-mat
+| [`brand-identity-and-content-design`](skills/brand-identity-and-content-design/SKILL.md) | Cr

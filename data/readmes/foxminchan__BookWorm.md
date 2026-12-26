@@ -29,7 +29,7 @@ BookWorm is an open-source, cloud-native bookstore reference application built w
 - **Solution and software architects** exploring bounded contexts, sagas, event sourcing, and EventCatalog architecture governance.
 - **.NET and Aspire engineers** building Vertical Slice services with WolverineFx, Kafka, and gRPC.
 - **Frontend engineers** working with a Bun + Turborepo monorepo, Next.js multi-zones, and WCAG 2.1 AA accessibility.
-- **AI and platform engineers** integrating Microsoft Foundry, Model Context Protocol (MCP), Agent-to-Agent (A2A), and AG-UI / A2UI protocols.
+- **AI and platform engineers** integrating Microsoft Foundry, MCP, A2A and AG-UI / A2UI protocols.
 
 The screenshots below show the customer-facing Storefront and the staff Backoffice dashboard served through the API gateway.
 
@@ -43,13 +43,13 @@ The screenshots below show the customer-facing Storefront and the staff Backoffi
 
 ## Key Capabilities
 
-| Area                             | Implemented Capabilities                                                                                                                                      | Learn More                                                                                                                     |
-| :------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------- |
-| **Architecture & Microservices** | Aspire orchestration, DDD & VSA, CQRS, gRPC, WolverineFx + Kafka outbox/inbox, sagas, event sourcing, API versioning, FusionCache                             | [Architecture Overview](https://foxminchan.github.io/BookWorm/docs/custom/arc42/00-c4-overview)                                |
-| **AI & Agent Protocols**         | Microsoft Foundry LLMs and embeddings, Agent Framework orchestration, MCP tooling, A2A protocol, AG-UI & A2UI generative UI, policy-based AI governance       | [AI Agents Architecture](https://foxminchan.github.io/BookWorm/docs/custom/misc/002-ai-agents-architecture-and-maf-foundation) |
-| **Security & Platform**          | Microsoft Entra ID (Authorization Code + PKCE, OBO token exchange), Azure Container Apps, OpenTelemetry observability, feature flags                          | [Platform Reference](https://foxminchan.github.io/BookWorm/docs/custom/platform)                                               |
-| **Modern Frontend**              | Bun + Turborepo monorepo, Next.js 16 multi-zones (Storefront, Commerce, Backoffice), WCAG 2.1 AA target ([accessibility statement](.github/ACCESSIBILITY.md)) | [Frontend Reference](https://foxminchan.github.io/BookWorm/docs/custom/frontend)                                               |
-| **Quality & Documentation**      | TUnit, ArchUnit, Pact contract tests, Vitest, Playwright BDD, OpenAPI & AsyncAPI, EventCatalog with architecture fitness checks                               | [Testing Matrix](https://foxminchan.github.io/BookWorm/docs/custom/development/008-testing-matrix)                             |
+| Area                             | Implemented Capabilities                                                                                                                                                                        | Learn More                                                                                                                     |
+| :------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
+| **Architecture & Microservices** | Aspire orchestration, DDD & VSA, CQRS, gRPC, WolverineFx + Kafka outbox/inbox, sagas with stock reservation, abandoned-basket reminders, event sourcing, API versioning, FusionCache            | [Architecture Overview](https://foxminchan.github.io/BookWorm/docs/custom/arc42/00-c4-overview)                                |
+| **AI & Agent Protocols**         | Microsoft Foundry LLMs and embeddings, Agent Framework orchestration, MCP tooling, A2A protocol, AG-UI & A2UI generative UI, policy-based AI governance                                         | [AI Agents Architecture](https://foxminchan.github.io/BookWorm/docs/custom/misc/002-ai-agents-architecture-and-maf-foundation) |
+| **Security & Platform**          | Microsoft Entra ID (Authorization Code + PKCE, OBO token exchange), Azure Container Apps, OpenTelemetry observability, feature flags                                                            | [Platform Reference](https://foxminchan.github.io/BookWorm/docs/custom/platform)                                               |
+| **Modern Frontend**              | Bun + Turborepo monorepo, Next.js 16 multi-zones (Storefront with wishlist & price-drop alerts, Commerce, Backoffice), WCAG 2.1 AA target ([accessibility statement](.github/ACCESSIBILITY.md)) | [Frontend Reference](https://foxminchan.github.io/BookWorm/docs/custom/frontend)                                               |
+| **Quality & Documentation**      | TUnit, ArchUnit, Pact contract tests, Vitest, Playwright BDD, OpenAPI & AsyncAPI, EventCatalog with architecture fitness checks                                                                 | [Testing Matrix](https://foxminchan.github.io/BookWorm/docs/custom/development/008-testing-matrix)                             |
 
 ## Architecture
 

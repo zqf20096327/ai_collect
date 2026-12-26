@@ -89,7 +89,9 @@ Each area links to its section of the [manual](docs/manual.md).
   ([manual](docs/manual.md#frame-tools))
 - **Plates stack in the order you reach for them.**
   ([manual](docs/manual.md#which-plate-is-on-top))
-- **Drag the assistant plate's edges to size it**, kept across restarts.
+- **Drag a plate's edges to size it** (the assistant, the event log, the
+  launcher, the emoji picker), kept across restarts; a double click puts
+  an edge back.
   ([manual](docs/manual.md#sizing-a-plate))
 - **Live reactor core logo** that spins up with CPU load, and SCRAMs when
   the machine runs hot.
@@ -147,7 +149,11 @@ flicker of bad signal before they lock on.
   list or a grid. ([manual](docs/manual.md#apparatus-rack))
 - **Windows of the apps**: one of each, it follows you between workspaces
   and keeps the size you gave it; each goes down to a quarter of the
-  screen at large text, scrolling what does not fit.
+  screen at large text, scrolling what does not fit, and zooms like a
+  browser with a touchpad pinch or Ctrl+plus, minus and 0, kept by window.
+  The heavy ones (the editor, the assistant, the shift log, the grapher)
+  can hold their text while you resize them and fade into it re-wrapped
+  once you stop.
   ([manual](docs/manual.md#windows-of-the-apps))
 - **Launch control**, run up on the same rail: apps (most used, counting those started by
   keys too, last used or by name), sums, units and currencies, files, the web, and a `:`
@@ -163,8 +169,14 @@ flicker of bad signal before they lock on.
   to another, and the words you select in one answered on their own, as
   a quote. A session started in a terminal or on another machine can be
   taken up on a tab by its id. Replies are coloured by Markdown element (headings, lists,
-  links, code), each colour a setting. Model, effort, mode and commands
-  are menus rising from their keys. Pictures you send show over your
+  links, code), each colour a setting. Paths in a reply (absolute, `~/`,
+  or from the tab's folder, `src/foo.cpp:42` too) are links once found
+  there: the desktop's app for the file, or the shell's editor at the
+  line. Model, effort, mode and commands
+  are menus rising from their keys, and the agents a plate over the
+  conversation; the header keeps the lock, the history and a new
+  conversation in sight and the rest behind a small arrow. Under the last
+  reply, COPY and RETRY keys. Pictures you send show over your
   message, a click holding one up larger. A focus mode folds each
   stretch of tool calls into one summary row that opens to the calls.
   A lit END rule closes the conversation (LIVE while a reply comes), and
@@ -172,7 +184,9 @@ flicker of bad signal before they lock on.
   out, so a long conversation opens, scrolls and follows the plate's edge
   as you drag it at once, and a reply being written changes only its last
   paragraph. Past conversations come back from a list, kept in a file
-  of their own that a turn never rewrites. Its turns carry on through a
+  of their own that a turn never rewrites, beside the ones Claude Code
+  keeps itself: a terminal's, or the other laptop's through a synced
+  `~/.claude`, opened with what was said and carried on in their folder. Its turns carry on through a
   restart of the shell. The header reads how much of the plan's week
   (and five hours) is used, coloured by whether it will last at your pace.
   ([manual](docs/manual.md#assistant))
@@ -205,13 +219,21 @@ flicker of bad signal before they lock on.
   opens it in a trimmer, and a name cut short shown whole as the pointer
   rests on it.
   ([manual](docs/manual.md#fuel-handling))
+- **File picker**: opening and saving in a window made of the file
+  manager's own parts, for the shell's editor, darkroom, trimmers, readers,
+  settings and assistant: kinds of file to list, several at once, a new
+  folder, a question before anything is replaced, and the last folder kept
+  for each purpose. Other applications can have it as their dialog, through
+  xdg-desktop-portal (off by default).
+  ([manual](docs/manual.md#file-picker))
 - **Procedures**: a text editor with your language servers (started only in
   a folder you have trusted), Vim's keys or
   your own nvim, in a window, on a bench beside the assistant plate or
   beside the conversation in the assistant's window, a right-click menu
   on the text, a search across the folder's files and a split showing two
   files side by side, or one file twice with a cursor in each; it
-  can hold its text while you resize it and re-wrap once you stop.
+  can hold its text while you resize it and re-wrap once you stop, and run
+  in a process of its own, so it can't hold the bar up (off by default).
   ([manual](docs/manual.md#procedures-text-editor))
 - **Document control**: a Markdown file laid out as the assistant lays
   out replies, with an EDIT toggle to a plain text box, SAVE and REVERT;
@@ -231,12 +253,14 @@ flicker of bad signal before they lock on.
 - **Floating windows let go** when the pointer leaves them.
   ([manual](docs/manual.md#hyprland))
 - **Vim keys in text fields**: normal, insert and visual modes, motions,
-  `dd cw yy p u` and counts in the shell's own text boxes, off until you
-  turn it on. ([manual](docs/manual.md#vim-keys-in-text-fields))
+  `dd cw yy p u` and counts in every text box of the shell's own but the
+  passwords, off until you turn it on. ([manual](docs/manual.md#vim-keys-in-text-fields))
 - **Shaped windows**: a window in any shape, with its border on the
   outline; the shell's cut-corner windows (the archive, the tools) are
   their plate's shape, and the darkroom can have its border traced along
-  its plates and trays. ([manual](docs/manual.md#window-shapes))
+  its plates and trays. Drawn by the
+  [hyprshapes](https://github.com/taksyon/hyprshapes) Hyprland plugin.
+  ([manual](docs/manual.md#window-shapes))
 - **Fuel map**: four fingers up to see every workspace at once.
   ([manual](docs/manual.md#fuel-map))
 - **Units**, **processes** and **spent fuel pool** (disk usage).
@@ -251,6 +275,10 @@ flicker of bad signal before they lock on.
 - **Penetrations**: every port and adapter of the machine (USB, USB-C,
   displays, audio, PCI, power, firmware) and what it can do.
   ([manual](docs/manual.md#penetrations-the-hardware-window))
+- **Parameter display**: a system monitor with a tab each for CPU, memory,
+  GPU, disks, network, power and sensors: every figure the kernel gives, with
+  its history. A sleeping GPU is left asleep.
+  ([manual](docs/manual.md#parameter-display-the-system-monitor))
 - **Sequence of events**: the system journal live, filtered by unit,
   priority or text, with a hold.
   ([manual](docs/manual.md#sequence-of-events-the-journal))
@@ -319,10 +347,12 @@ flicker of bad signal before they lock on.
   Cherenkov blue. ([manual](docs/manual.md#wallpaper))
 - **Eighteen colour schemes**, or one drawn from your wallpaper.
   ([manual](docs/manual.md#colours))
+- **A second look**, plain and modern, by a setting. Unfinished: the control
+  panel only, so far. ([manual](docs/manual.md#the-plain-look))
 - **Transparency** with Hyprland blur.
 - **UI scale** from the text size up.
-- **Panel sound board**: switches, drawers, the horn and Geiger clicks,
-  recorded or synthesised, with a switch for them in the audio panel,
+- **Panel sound board**: switches, drawers, the frame's own strokes, the
+  horn and Geiger clicks, recorded or synthesised, with a switch for them in the audio panel,
   and any one of them swapped for a file of your own in the settings.
   ([manual](docs/manual.md#sounds), [your own](docs/manual.md#your-own-sounds-sound-by-sound))
 
@@ -333,6 +363,8 @@ flicker of bad signal before they lock on.
   ([manual](docs/manual.md#windows-for-your-scripts))
 - **Crash-proof logging** with a watchdog.
   ([manual](docs/manual.md#logs))
+- **Compiled ahead**: the QML is built to bytecode with the package, which
+  takes about 0.8 s off a start. ([manual](docs/manual.md#hacking-on-it))
 - **C++ plugin instruments**: gauges, readouts, strip charts and a real
   terminal. ([manual](docs/manual.md#the-plugin))
 

@@ -98,23 +98,30 @@ docker compose pull && docker compose up -d
 GregoryAI uses [Postmark](https://postmarkapp.com/) for transactional emails
 (newsletters, admin digests, clinical trial notifications).
 
-The preferred approach is to configure Postmark credentials **per-team** in
-the Django admin (Team → `postmark_api_token` / `postmark_api_url`). You can
-also set global fallback values via environment variables — see step 5.1.
+Set the Postmark server token in the Django admin, in one of these places:
+
+1. The site: **Sites**, then **Postmark Integration**. Used first.
+2. The organization's **Credentials** section, for its sites that have no token.
+
+With no token in either place, nothing is sent. Once a token is saved, the same
+page shows the webhook URL, username and password to enter in Postmark.
+
+To get a token:
 
 1. Create a Postmark account and server at <https://postmarkapp.com/>.
 2. Copy your Server API Token.
-3. Set the token either per-team in Django admin or in your `.env` file.
+3. Enter it in one of the places above. Leave the API URL blank for Postmark's standard address.
 
-#### 5. Get ORCID API Keys and Add to `.env`
+#### 5. Get ORCID API Keys (optional)
+
+Gregory uses ORCID to update author details. Credentials are set **per organization** in the Django admin, not in `.env`.
+
 1. Log in to your ORCID account.
 2. Navigate to `Developer Tools` and create an API client.
 3. Copy the client ID and client secret.
-4. Add the following to your `.env` file:
-	```env
-	ORCID_CLIENT_ID=your_orcid_client_id
-	ORCID_CLIENT_SECRET=your_orcid_client_secret
-	```
+4. Once Gregory is running and your organization exists, open it in the Django admin under **Organizations**. In the **Credentials** section, fill in `orcid_client_id` and `orcid_client_secret`, then save.
+
+Both fields are needed. The pipeline skips ORCID updates for an organization that lacks either one.
 
 ##### 5.1 Make sure your .env file is complete
 ```bash
@@ -133,23 +140,6 @@ POSTGRES_USER=
 SECRET_KEY=''
 # Generate with: python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 FERNET_SECRET_KEY=
-
-# --- Email / SMTP ---
-# These variables are only needed if you plan to send notification emails.
-EMAIL_DOMAIN=
-EMAIL_HOST=
-EMAIL_HOST_PASSWORD=
-EMAIL_HOST_USER=
-EMAIL_PORT=587
-EMAIL_USE_TLS=True
-
-# Postmark (fallback; per-team config in Django admin is preferred)
-EMAIL_POSTMARK_API_KEY=
-EMAIL_POSTMARK_API_URL=
-
-# --- ORCID API ---
-ORCID_CLIENT_ID=
-ORCID_CLIENT_SECRET=
 ```
 
 #### 6. Configure Server
@@ -290,21 +280,10 @@ Django also allows you to add new sources from where to fetch articles. Take a l
 
 Emails are sent from the `gregory` container using [Postmark](https://postmarkapp.com/).
 
-The preferred approach is to configure Postmark credentials **per-team** in the
-Django admin (Team → `postmark_api_token` / `postmark_api_url`). This allows
-different teams to use separate Postmark servers.
-
-Global fallback environment variables can be set in `.env`:
-
-```bash
-EMAIL_USE_TLS=true
-EMAIL_POSTMARK_API_KEY='YOUR SERVER API TOKEN'
-EMAIL_POSTMARK_API_URL='https://api.postmarkapp.com/email'
-EMAIL_DOMAIN='YOURDOMAIN'
-```
-
-As an alternative, you can configure Django to use any other SMTP email server
-via the `EMAIL_HOST*` variables.
+Set the Postmark token in the Django admin, either on the site (**Sites**,
+then **Postmark Integration**) or in the organization's **Credentials** section.
+The site's token is used first, so each site can have its own Postmark server.
+There is no setting for it in `.env`: with no token, nothing is sent.
 
 ### RSS feeds and API
 

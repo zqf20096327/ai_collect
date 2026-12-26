@@ -22,7 +22,7 @@ Not just an MCP proxy: portable JS code mode (`Node.js >= 20` & `Bun`, `0` core 
 
 | Sandbox mode | Isolation | `--allow-tools` | Available API | When to use |
 | :--- | :--- | :--- | :--- | :--- |
-| `--sandbox quickjs` *(optional; recommended for unreviewed model code)* | QuickJS-ng WASM (`-s FILESYSTEM=0`), **fail-closed** (`SANDBOX_UNAVAILABLE` if peers missing); escapes fail with `SANDBOX_ESCAPE_BLOCKED` | **Host-enforced** across a narrow JSON bridge | Only `tools`, `callTool`, `listTools`, `spill`, `state`, `mapBounded`, `args` — no `fs`, `child_process`, network (`fetch`), `process`, `require`, or `import()` | Untrusted / model-written snippets ([Sandbox Boundary](#sandbox-boundary)) |
+| `--sandbox quickjs` *(optional; recommended for unreviewed model code)* | QuickJS-ng WASM (`-s FILESYSTEM=0`), **fail-closed** (`SANDBOX_UNAVAILABLE` if peers missing); escapes fail with `SANDBOX_ESCAPE_BLOCKED` | **Host-enforced** across a narrow JSON bridge | Only `tools`, `callTool`, `listTools`, `spill`, `state`, `mapBounded`, `args` — no `fs`, `child_process`, network (`fetch`), `process`, `require`, or `import()`. `execTool`/`execJson` are omitted (blocked with `SANDBOX_ESCAPE_BLOCKED`) unless `--allow-exec` is configured; `mapBounded`'s callback `{ signal }` propagates per-call cancellation. | Untrusted / model-written snippets ([Sandbox Boundary](#sandbox-boundary)) |
 | `--sandbox none` *(default)* | Host Node.js / Bun (**NOT a sandbox**; same OS privileges as local `node`) | Tool-registry guardrail (does not block `node:fs` / `node:child_process`) | All helpers (`tools`, `callTool`, `listTools`, `spill`, `state`, `mapBounded`, `args`) + `execTool`, `execJson`, full Node APIs | Trusted local programs with full host access ([Sandbox Boundary](#sandbox-boundary)) |
 
 > **Doesn't Claude Code or `pi` already do this?**
@@ -71,10 +71,10 @@ Summary (1 pass): `mcp-code-mode` typed is **-86%** vs Plain untyped (**-86%** `
 | :--- | :---: | :---: | :--- |
 | **7a. Warm fan-out latency (10x 40 ms slow MCP ops)** | 10 turns · 492 ms · ~33 tok (0.1 KB) | **1 turn · 45 ms · ~8 tok (0.0 KB)** | **`mcp-code-mode`** (**10.9x** faster wall-clock, **10x** fewer turns) |
 | **7b. `--compact` on 5-PR `gh`/CLI batch** | 5 CLI calls · 199 ms · ~1,608 tok (6.3 KB) (vs `--full`: ~595 tok / 2.3 KB) | **1 turn · 208 ms · ~162 tok (0.6 KB)** | **`mcp-code-mode`** (**-89.9%** vs raw `gh` CLI; **-72.8%** `--compact` vs `--full`) |
-| **7c. `read_spill` search vs 10 MCP calls (~40 KB)** | 10 MCP calls · 61 ms · ~10,335 tok (40.4 KB) | **2 MCP calls (`run_code` + `read_spill`) · 86 ms · ~300 tok (1.2 KB)** | **`mcp-code-mode`** (**-97.1%** wire tok via lossless disk spill + grep) |
-| **7d. Noisy `node --test` triage (~60 KB -> compact + spill)** | raw stdout · 46 ms · ~14,740 tok (59.0 KB) | **1 turn · 187 ms · ~118 tok (0.5 KB)** | **`mcp-code-mode`** (**-99.2%** context tok/turn, lossless `spill.save()` artifact) |
+| **7c. `read_spill` search vs 10 MCP calls (~40 KB)** | 10 MCP calls · 61 ms · ~10,335 tok (40.4 KB) | **2 MCP calls (`run_code` + `read_spill`) · 86 ms · ~300 tok (1.2 KB)** | **`mcp-code-mode`** (**-97.1%** wire tok via searchable redacted disk spill + grep) |
+| **7d. Noisy `node --test` triage (~60 KB -> compact + spill)** | raw stdout · 46 ms · ~14,740 tok (59.0 KB) | **1 turn · 187 ms · ~118 tok (0.5 KB)** | **`mcp-code-mode`** (**-99.2%** context tok/turn, searchable redacted `spill.save()` artifact) |
 
-> **Context-bloat defense for expensive reasoning models (`O(N²)` turn cost):** Dumping a 60 KB test or build log (~15k tokens) directly into conversation history is not a one-time cost — every subsequent reasoning turn re-pays those tokens (`O(N²)` across a session). Keep local file edits and targeted single-file reads on native parallel tools, and route noisy test/build triage (`> 8 KB`) and broad cross-file sweeps through `mcp-code-mode --compact`: keep the raw log on disk with `const saved = spill.save(rawLog, 'test-output')` and `return { exitCode, pass, fail, failingTests, logPath: saved.path }`, so only a few hundred chars enter history while the full output stays lossless for `spill.grep({ path: saved.path, pattern })` on failure. (`--always-spill` alone only stores the returned summary, not the raw log.) Copy-paste recipes for test triage, cross-file sweeps and DOM/log filtering are in [`SKILL.md`](./SKILL.md#recipes-keep-the-raw-output-on-disk-return-a-summary).
+> **Context-bloat defense for expensive reasoning models (`O(N²)` turn cost):** Dumping a 60 KB test or build log (~15k tokens) directly into conversation history is not a one-time cost — every subsequent reasoning turn re-pays those tokens (`O(N²)` across a session). Keep local file edits and targeted single-file reads on native parallel tools, and route noisy test/build triage (`> 8 KB`) and broad cross-file sweeps through `mcp-code-mode --compact`: keep the redacted raw log on disk with `const saved = spill.save(rawLog, 'test-output')` and `return { exitCode, pass, fail, failingTests, logPath: saved.path }`, so only a few hundred chars enter history while the full redacted output stays searchable for `spill.grep({ path: saved.path, pattern })` on failure. (`--always-spill` alone only stores the returned summary, not the raw log.) Copy-paste recipes for test triage, cross-file sweeps and DOM/log filtering are in [`SKILL.md`](./SKILL.md#recipes-keep-the-raw-output-on-disk-return-a-summary).
 
 *Offline scripted wire benchmark reusing local pure-Node fixtures (no network, no LLM inference; full suite completes in ~4.8 s <= 30 s; tokens declared as `chars / 4` estimates alongside exact UTF-8 bytes/KB — see methodology and caveats in [`bench/results/benchmark-2026-12-20-v2.1.md`](./bench/results/benchmark-2026-12-20-v2.1.md)).*
 
@@ -158,7 +158,7 @@ mcp-code-mode -e 'return spill.grep({ path: args.path, pattern: "error", context
 
 ## Honest Comparison
 
-| Solution | Scope | Zero-dep Local CLI | Catalog Collapse (`--serve-mcp`) | Lossless Disk Spill (`spill.grep`) | Best Fit |
+| Solution | Scope | Zero-dep Local CLI | Catalog Collapse (`--serve-mcp`) | Searchable Disk Spill (`spill.grep`) | Best Fit |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **`mcp-code-mode`** | MCP + local CLIs + plugins | Yes (Node `>=20.10`, 0 core deps) | Yes (~1.9k tok, 2–5 static tools) | Yes (`0600` files outside repo) | Multi-harness CLI/MCP batching, catalog collapse, CI/cron |
 | **Native `codemode`** (`pi`, `cmdc`) | In-process MCP tools | No (harness-bound) | Built-in to host | Host-specific | Pure MCP fan-outs inside a harness that already enables it |
@@ -172,7 +172,7 @@ See [ADR 0001: Coexistence with Native `codemode`](./docs/adr/0001-coexistence-w
 Three deliberate architectural choices shape this repository:
 
 1. **Zero-dependency ESM on Node `>=20.10`:** Avoids transitive supply-chain churn and keeps the tarball small (~374.5 kB), at the cost of implementing compact helpers (bounded concurrency, redaction, NDJSON audit hashing, JSON-RPC framing) directly in `src/`.
-2. **Lossless `0600` disk spill + `readOnlyHint` cache over blind truncation:** Truncating stdout silently forces agents to re-run expensive tools and lose offsets. Spilling oversized outputs outside the repo lets agents grep exact lines without mutating the working tree or repeating upstream calls.
+2. **Searchable redacted `0600` disk spill + `readOnlyHint` cache over blind truncation:** Truncating stdout silently forces agents to re-run expensive tools and lose offsets. Spilling oversized outputs outside the repo lets agents grep exact lines without mutating the working tree or repeating upstream calls.
 3. **Defense in depth (opt-in isolation + host guardrails):** `--policy readonly`, default `destructiveHint` blocking, `[redacted]` secret scrubbing, HMAC-hashed NDJSON `--audit-log` receipts, and optional fail-closed QuickJS-ng WASM (`--sandbox quickjs`) protect host state even when the model writes unexpected code.
 
 ## 3-Step Quick Start
@@ -210,7 +210,7 @@ Expected `--doctor` output (trimmed):
 ```json
 {
   "ok": true,
-  "version": "2.13.0",
+  "version": "2.20.0",
   "entrypoint": {
     "directCommand": "node \"/path/to/global/node_modules/@sontoriyama/mcp-code-mode/src/run.mjs\""
   }
@@ -294,16 +294,21 @@ Only claims this repository can reproduce:
 
 #### Sandbox Boundary
 
-| Mode | Trust & access boundary | Recommended default |
+| Dimension | `--sandbox none` (default — host Node.js / Bun) | `--sandbox quickjs` (QuickJS-WASM) |
 | :--- | :--- | :--- |
-| `--sandbox quickjs` (QuickJS-WASM) | **Untrusted snippets:** no `fs`, `child_process`, network (`fetch`), `process`, `require`, `WebAssembly`, `execTool`, `execJson`, or `import()`. Runtime escapes fail with `SANDBOX_ESCAPE_BLOCKED` (verified in CI by `test/sandbox-quickjs.test.mjs`); missing optional peers fail closed with `SANDBOX_UNAVAILABLE`; `--allow-tools` is host-enforced. | **Recommended default for hosts that let the model write and run code without review.** |
-| `--sandbox none` (default — host Node.js / Bun) | **Trusted programs with full OS/user access (NOT a sandbox):** `execTool`, `execJson`, `node:fs`, `node:child_process`, and network are available. `--allow-tools` is a tool-registry guardrail only. | Local CLI orchestration and heavy text/JSON processing where code is trusted or reviewed. |
+| **Trust & isolation boundary** | **Trusted programs with full OS/user access (NOT a sandbox):** fresh killable `worker_threads` Worker (crash/timeout isolation only; `CODEMODE_INPROCESS=1` restores in-process under default policy, but is ignored under `--policy readonly`, where an unavailable worker fails closed with `READONLY_POLICY_BLOCKED`). | **Untrusted snippets:** isolated QuickJS-ng WASM (`-s FILESYSTEM=0`), fresh `Runtime` + `Context` per run, worker two-layer watchdog (`SharedArrayBuffer` interrupt + `worker.terminate()`). |
+| **Filesystem** | Full `node:fs` access. Under `--policy readonly`, worker guard blocks writes/mutations and `fs.watch*` (`READONLY_POLICY_BLOCKED`, defense-in-depth, NOT a cryptographic/OS sandbox; fails closed if worker unavailable; Bun has no ESM loader hooks). | No host FS syscalls in WASM. `spill.read`/`spill.grep`/`spill.list`/`spill.save` are host-confined to `<spillDir>` realpath. |
+| **Subprocesses (`execTool`/`execJson`)** | Enabled; gated by canonical anti-TOCTOU `--allow-exec`/`--deny-exec` (`realpath` + `PATH`/`PATHEXT` + regular file; precedence `deny-exec > allow-exec > --policy`, error `EXEC_POLICY_DENIED`). | **Blocked by default (`SANDBOX_ESCAPE_BLOCKED`).** Opt-in only via host-enforced `--allow-exec` (canonical anti-TOCTOU resolution; `--deny-exec` always wins; `--plugins` remain disabled without `--allow-cli-plugins`). |
+| **Network & host globals** | Full network (`fetch`, `http`, `net`, ...) unless guarded by `--policy readonly` worker guard. | No `fetch`, `process`, `require`, `WebAssembly`, or dynamic `import()` (`SANDBOX_ESCAPE_BLOCKED`). Static/file-mode ESM imports fail with `SANDBOX_IMPORT_ERROR`. |
+| **Resource limits & tools** | `--timeout-ms`, `--max-tool-calls`, `--max-upstream-bytes`, `--max-inflight`, `--subcall-timeout-ms`; `--allow-tools`/`--deny-tools` are registry guardrails only. | Adds `--sandbox-memory-mb` (`8..1024`), `--sandbox-stack-kb` (`64..8192`), `maxBridgeBytes`; `--allow-tools`/`--deny-tools` are host-enforced across the JSON bridge. |
+| **Packaging / fail-closed** | Zero dependencies, always available. | Optional `peerDependencies` (`quickjs-emscripten-core` + `@jitl/quickjs-ng-wasmfile-release-sync`, 0 core deps); fails closed with `SANDBOX_UNAVAILABLE` if absent. |
+| **Recommended default** | Local CLI orchestration and heavy text/JSON processing where code is trusted or reviewed. | **Recommended default for hosts that let the model write and run code without review.** |
 
-See also [`SECURITY.md#sandbox-boundary`](./SECURITY.md#sandbox-boundary) and [`docs/sandbox.md#sandbox-boundary`](./docs/sandbox.md#sandbox-boundary).
+See also [`SECURITY.md#sandbox-boundary`](./SECURITY.md#sandbox-boundary), [`docs/security-threat-model.md`](./docs/security-threat-model.md), and [`docs/sandbox.md#sandbox-boundary`](./docs/sandbox.md#sandbox-boundary).
 
 Where this project is weak, unverified, or deliberately out of scope — the same list we would want handed to us:
 
-- **Threat Model & Optional QuickJS-WASM sandbox (`--sandbox quickjs`):** By default (`--sandbox none`), scripts execute in host Node.js with the **same OS privileges as local `bash`/`node`** (`execTool` and `execJson` are enabled). Untrusted external payloads returned by upstream MCP servers or CLI tools (issues, PRs, logs, web pages) are a **prompt-injection vector** — treat `run_code` and `-e` as equivalent to local shell execution. In `--sandbox none`, `--allow-tools` is a tool-registry guardrail, not a security boundary against `node:fs`/`node:child_process`. Pass `--sandbox quickjs` (with optional peer packages `quickjs-emscripten-core` and `@jitl/quickjs-ng-wasmfile-release-sync`, keeping core at **0 dependencies**) to isolate user code inside a QuickJS-ng WebAssembly runtime with memory/stack/CPU/bridge limits and host-enforced capability checks (note: QuickJS-WASM adds ~70x CPU overhead on tight JS loops — negligible for I/O orchestration; use `spill.grep` inside the sandbox for large-payload search, or switch to host Node / `execTool` (`rg`/`jq`) outside `--sandbox quickjs` for heavy text/JSON processing, as `execTool` is not exposed in QuickJS). See [`docs/sandbox.md`](./docs/sandbox.md) and [`SECURITY.md`](./SECURITY.md).
+- **Threat Model & Optional QuickJS-WASM sandbox (`--sandbox quickjs`):** By default (`--sandbox none`), scripts execute in host Node.js with the **same OS privileges as local `bash`/`node`** (`execTool` and `execJson` are enabled). Untrusted external payloads returned by upstream MCP servers or CLI tools (issues, PRs, logs, web pages) are a **prompt-injection vector** — treat `run_code` and `-e` as equivalent to local shell execution. In `--sandbox none`, `--allow-tools` is a tool-registry guardrail, not a security boundary against `node:fs`/`node:child_process`. Pass `--sandbox quickjs` (with optional peer packages `quickjs-emscripten-core` and `@jitl/quickjs-ng-wasmfile-release-sync`, keeping core at **0 dependencies**) to isolate user code inside a QuickJS-ng WebAssembly runtime with memory/stack/CPU/bridge limits and host-enforced capability checks (`execTool`/`execJson` are blocked by default with `SANDBOX_ESCAPE_BLOCKED` and exposed only when `--allow-exec` is explicitly configured; note: QuickJS-WASM adds ~70x CPU overhead on tight JS loops — negligible for I/O orchestration; use `spill.grep` inside the sandbox for large-payload search, or switch to host Node / `execTool` (`rg`/`jq`) outside `--sandbox quickjs` for heavy text/JSON processing). See [`docs/sandbox.md`](./docs/sandbox.md) and [`SECURITY.md`](./SECURITY.md).
 - **MCP transports & scope:** Supports **local stdio** and **remote Streamable HTTP + legacy HTTP/SSE** MCP servers (`url`, `serverUrl` for Antigravity, or `httpUrl` for Gemini CLI; optional `headers`, `transport: "auto" | "http" | "sse"`, or `--mcp "alias=https://..."`) for `tools/list`, `tools/call`, `ping`, `notifications/cancelled`, and dynamic `notifications/tools/list_changed` (stdio upstreams). Entries missing both `command` and a URL are skipped with a stderr warning instead of aborting the rest of the config. No MCP `resources`/`prompts`, and no built-in interactive OAuth flow (pass static/bearer tokens via `headers`).
 - **Requires agent instructions in CLI mode:** An agent will not invoke the CLI automatically unless you install [`SKILL.md`](./SKILL.md) into its skills folder (run `mcp-code-mode --install-skill <all|commandcode|antigravity|pig>` — or `default`/`generic` with `--dir <dir>`/`--skill-path <file>` — or `mcp-code-mode --print-skill [target] [--slim]`) or add a short rule to `AGENTS.md` (e.g., use for `>= 4` homogeneous read queries). Skills are versioned via `skill_version` frontmatter: same-version content edits report `status: "drift"` with a `fix` hint in `--doctor` without failing `--skills error` (use `--skills strict` for byte-for-byte CI enforcement).
 - **Windows: a `bin` without an extension is a batch wrapper.** npm installs `mcp-code-mode` on Windows as
@@ -325,7 +330,7 @@ Where this project is weak, unverified, or deliberately out of scope — the sam
 - **Token counts are estimates.** The bench divides characters by 4 and reports `avoidedChars` as a lower bound on
   payload never sent. Real tokenizer counts differ; treat the ratios as like-for-like between two shapes, not as a
   promise about your model's bill.
-- **Host mode isolates each run in a worker thread.** Under the default `--sandbox none`, every inline, file-mode and library (`runProgram`) program executes in a fresh killable `worker_threads` Worker. The host enforces `--timeout-ms` (default `120000` ms) with `worker.terminate()`, so a synchronous loop (`while (true) {}`) ends with a `TIMEOUT` envelope, and uncaught exceptions or unhandled rejections inside the worker (for example a `throw` inside `setTimeout`) become normal error envelopes instead of killing the CLI or the `--serve-mcp` process. Tool calls still round-trip through the host, so quotas, audit receipts, policy and redaction behave as before. The worker starts with `execArgv: []` (host Node flags are not inherited), `CODEMODE_INPROCESS=1` restores the in-process runner, and `--sandbox quickjs` still runs user code in a reusable `worker_threads` pool with a watchdog (`--serve-mcp`) and a per-sub-call timeout (`--subcall-timeout-ms`).
+- **Host mode isolates each run in a worker thread.** Under the default `--sandbox none`, every inline, file-mode and library (`runProgram`) program executes in a fresh killable `worker_threads` Worker. The host enforces `--timeout-ms` (default `120000` ms) with `worker.terminate()`, so a synchronous loop (`while (true) {}`) ends with a `TIMEOUT` envelope, and uncaught exceptions or unhandled rejections inside the worker (for example a `throw` inside `setTimeout`) become normal error envelopes instead of killing the CLI or the `--serve-mcp` process. Tool calls still round-trip through the host, so quotas, audit receipts, policy and redaction behave as before. The worker starts with `execArgv: []` (host Node flags are not inherited), `CODEMODE_INPROCESS=1` restores the in-process runner (ignored under `--policy readonly`, which fails closed with `READONLY_POLICY_BLOCKED` if no worker is available or `args` are non-cloneable), and `--sandbox quickjs` still runs user code in a reusable `worker_threads` pool with a watchdog (`--serve-mcp`) and a per-sub-call timeout (`--subcall-timeout-ms`).
 - **The HTTP server has no authentication** (`--serve-mcp --http`): bind it to loopback, or put a reverse proxy with
   auth in front of it before it faces anything else.
 - **`--setup` proves nothing about the host.** It writes a file; whether that host boots the server is answered by
@@ -383,7 +388,7 @@ return await mapBounded([1, 2, 3, 4], 4, async (id) => ({ id, ok: true }));
 ```json
 {
   "ok": true,
-  "version": "2.13.0",
+  "version": "2.20.0",
   "program": "inline",
   "startedAt": "2026-12-09T21:00:00.000Z",
   "finishedAt": "2026-12-09T21:00:00.002Z",
@@ -457,7 +462,20 @@ Wire format: JSON-RPC 2.0 over NDJSON. Unsupported protocol versions fail with `
 
 > **Threat model:** under the default `--sandbox none`, this is not a sandbox — `--serve-mcp` *is* the opt-in, code runs with your OS user privileges, untrusted content read by a program (a file, an issue body, a web page) is a prompt-injection path into `run_code`, and stdout/console/`process.exit` interception covers JavaScript writes only (not `fs.writeSync(1)` nor child processes with inherited stdio). For capability-isolated orchestration with host-enforced `--allow-tools`, opt in to `--sandbox quickjs` ([`docs/sandbox.md`](./docs/sandbox.md), [`SECURITY.md`](./SECURITY.md)).
 
-### CLI Modes, Flags & Environment Variables
+### One-Line Recipes
+
+Six positional subcommands cover the daily jobs without writing a program. Each one redacts its output, writes the full text to the spill directory (when `wrap` exceeds `--threshold`) and appends an audit receipt when `--audit-log` is set, exactly like a normal program run.
+
+| Command | What it prints |
+|---|---|
+| `mcp-code-mode test [--rerun-failed] -- <cmd>` | Only failures, native runner counts (`node --test`, `go test -json`, `pytest --junitxml`, `cargo test`), `failingTests` (`file:line`), and spill path; keeps exit code |
+| `mcp-code-mode build -- <cmd>` | Only error and warning lines, plus counts and spill path |
+| `mcp-code-mode gh-prs [repo]` | Open PRs: number, title, checks, review decision, last activity |
+| `mcp-code-mode gh-ci [repo]` | Recent CI runs with status and the failed jobs of failing runs |
+| `mcp-code-mode mcp-batch <server> <tool> <args.jsonl>` | Batch MCP calls: ok/error counts, bounded preview and spill of every response |
+| `mcp-code-mode wrap [--diff] [--threshold <bytes>] [--grep <regex>] -- <cmd>` | Passthrough when output <= threshold (default 8 KB); otherwise summary (head, tail, counts, `--grep` matches) + spill path; `--diff` always returns a JSON summary (even below the threshold) and compares against the previous `--diff` run (`new`/`fixed`/`stillFailing`/`notRun`/`flaky`/`identical`); keeps exit code |
+
+Each recipe takes `--help` and `--max-items <n>`, honours `--no-spill` and an explicit `--timeout-ms` (with `--validate`/`--dry-run` rejected), and enforces the same allow/deny policy and quotas as a program; full examples live in [`docs/cli-recipes.md`](./docs/cli-recipes.md).
 
 - `<program.mjs> [jsonArgs]`: execute a local ESM module exporting `export default async function run({ tools, args, mapBounded, execTool, execJson, spill, listTools, callTool, signal })` (or `export async function run(...)`; helpers are passed in the argument object, not as globals; supports relative `./` imports).
 - `--body-file <file> [jsonArgs]`: read an async JS body from a local file with the same injected helpers and top-level `return` semantics as `-e` / `stdin` (avoids shell quoting/newline issues on Windows without requiring an ESM `export default async function run` wrapper).

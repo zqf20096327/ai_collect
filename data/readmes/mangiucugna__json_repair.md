@@ -1,3 +1,5 @@
+[![Star History Rank](https://api.star-history.com/badge?repo=mangiucugna/json_repair&type=rank)](https://www.star-history.com/mangiucugna/json_repair)
+
 [![PyPI](https://img.shields.io/pypi/v/json-repair)](https://pypi.org/project/json-repair/)
 ![Python version](https://img.shields.io/badge/python-3.10+-important)
 [![PyPI downloads](https://img.shields.io/pypi/dm/json-repair)](https://pypi.org/project/json-repair/)
@@ -58,6 +60,8 @@ Luckily, the mistakes LLMs make are simple enough to be fixed without destroying
 I searched for a lightweight python package that was able to reliably fix this problem but couldn't find any.
 
 *So I wrote one*
+
+JSON repair relies on heuristics to infer the most likely structure of malformed input. It aims to recover common errors, not every possible input at any cost: some JSON is too damaged or ambiguous to recover reliably. A repair can be valid JSON without matching the original intent, so check the result when its meaning matters.
 
 # Supported use cases
 

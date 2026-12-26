@@ -1,6 +1,6 @@
 # AI Motion Studio
 
-> Turn Codex, Claude Code, or Cursor into a studio-grade motion graphics, 3D, VFX, editing, and audio pipeline — curated and maintained by **[@GMIDave](https://x.com/GMIDave)**.
+> Turn Codex, Claude Code, or Cursor into a studio-grade motion graphics, 3D, VFX, editing, and audio pipeline; curated and maintained by **[@GMIDave](https://x.com/GMIDave)**.
 
 [![Built by @GMIDave](https://img.shields.io/badge/built%20by-%40GMIDave-000000?style=flat&logo=x)](https://x.com/GMIDave)
 [![Tools](https://img.shields.io/badge/open--source%20tools-38-blue)](#the-38-tool-stack)

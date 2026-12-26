@@ -8,7 +8,7 @@
 [![Glama](https://glama.ai/mcp/servers/@samliew/local-mcp/badge)](https://glama.ai/mcp/servers/@samliew/local-mcp)
 [![Local MCP](https://mcprush.com/badge/samliew-local-mcp/card.svg)](https://mcprush.com/to/samliew-local-mcp)
 
-Expose private local capabilities — **browser**, **files**, **terminal**, **desktop**, **downloads**, **authenticated API/webhook & external MCP connectors**, **local databases**, and **scheduled DAG automations** — to cloud and local AI clients (Claude Web, ChatGPT, Antigravity, Cursor) through one authenticated [MCP](https://modelcontextprotocol.io) gateway. Publish it over **Tailscale Funnel** or **Cloudflare Tunnel**, or keep it loopback-only, and watch everything from a live local dashboard.
+Expose private local capabilities — **browser**, **files**, **terminal**, **desktop**, **downloads**, **authenticated API/webhook & external MCP connectors**, **local databases**, **scheduled DAG automations**, and **managed SSH/SFTP** — to cloud and local AI clients (Claude Web, ChatGPT, Antigravity, Cursor) through one authenticated [MCP](https://modelcontextprotocol.io) gateway. Publish it over **Tailscale Funnel** or **Cloudflare Tunnel**, or keep it loopback-only, and watch everything from a live local dashboard.
 
 ## Contents
 
@@ -34,18 +34,19 @@ Expose private local capabilities — **browser**, **files**, **terminal**, **de
 | **Local Browser** | Pinned `@playwright/mcp`; Bridge extension auto-detect (`mmlmfjhmonkocbjadbfplnigmagldckm`) with managed Chrome fallback; Read-Only Mode; SSRF/domain guardrails; ApprovalQueue; `sharp` screenshot optimization; behavioral humanization; self-healing recipes; LLM-driven `browser_run_task`. |
 | **Local Folder** | Scoped multi-mount filesystem; ripgrep search; hybrid BM25 + optional vector semantic search (`Orama`); read-only `git` tools; code outline tools; safe `batch_edit`; web fetch to Markdown; preset shell commands; resources/prompts; snapshot rollback. |
 | **Local Terminal** | Interactive PTY sessions (`node-pty`, `spawn` fallback); batch session reads & command execution; Command Presets; Read-Only Mode; ApprovalQueue (on by default; toggle **Disable ApprovalQueue** in `/terminal`). |
-| **Local Desktop** | `clipboard_read`, `clipboard_write` (Read-Only gated), `screen_displays`, `screen_capture` (needs **Allow Screen Capture**), warm-pooled `screen_ocr`, `active_window`, `window_*`, `desktop_snapshot`, `window_batch_manage`, and integrated **MeshCentral** browser Remote Desktop (`remote_desktop_*`, one-click Launch & loopback-only MeshAgent install/uninstall). |
+| **Local Desktop** | `clipboard_read`, `clipboard_write` (Read-Only gated), `screen_displays`, token-efficient `screen_capture` (region/active-window crop, cursor/grid overlays, frame deduplication), warm-pooled `screen_ocr`, `active_window`, `window_*`, `desktop_snapshot`, `window_batch_manage`, opt-in native input (`image`/`normalized_1000` coords, `ESC` kill-switch, `(0, 0)` corner failsafe, rate limit, Win32 click-through live HUD overlay), and integrated **MeshCentral** browser Remote Desktop (`remote_desktop_*`, one-click Launch & loopback-only MeshAgent install/uninstall). |
 | **Local Download** | Headless **Mister Download Manager** sidecar (`npm run setup:mdm` or one-click loopback install); multi-connection HTTP(S)/FTP(S)/magnet downloads, SSRF + redirect pre-resolution, folder confinement, `yt-dlp`/`ffmpeg` media inspection & download, cross-platform safe `.zip`/`.tar.gz` inspection & extraction, `ApprovalQueue` gates, and `download_run_task`. |
 | **Local Connector** | *(Disabled by default)* Authenticated REST/GraphQL APIs, OAuth 2.0 (PKCE S256 & Client Credentials), outbound webhooks, external MCP server federation (Streamable HTTP & opt-in `stdio`), 12 built-in presets, Saved Actions, origin lock, SSRF guards, secret scrubbing, and `connector_run_task`. |
 | **Local DB** | *(Disabled by default)* Multi-engine local/remote database access for **SQLite** (`node:sqlite`), **PostgreSQL**, **MySQL**, **DuckDB** (Parquet/CSV/JSON analytics), and **Redis** (`db_redis_command`) with table/column redaction, read-only defaults, and `ApprovalQueue` write gates. |
 | **Local Automation** | *(Disabled by default)* Cross-service topological DAG workflows with `{{steps.<id>.output}}` templating, `croner` cron schedules, overlap prevention, per-step read-only/approval enforcement, kill-switch gating, and bounded run history. |
+| **Local SSH** | *(Disabled by default)* Managed SSH & SFTP (`ssh2`) with TOFU SHA-256 host-key pinning, `ProxyJump` chaining, `~/.ssh/config` import, multi-host fan-out (`ssh_exec_batch`), mount-confined SFTP transfers (10 MB cap, `~/.local-mcp` blocked), per-host remote-exposure opt-in, Read-Only Mode, and `ApprovalQueue` gates. |
 
 Cross-cutting:
 
-- **Gateway & tunnels**: one shared MCP gateway (`/mcp`) on `127.0.0.1:8932`; Tailscale Funnel (conflict-checked, surgical teardown) or Cloudflare Tunnel (`cloudflared` quick/named); Brotli/Gzip.
+- **Gateway & tunnels**: one shared MCP gateway (`/mcp`) on `127.0.0.1:8932` with Streamable HTTP, Legacy SSE, and opt-in OpenAPI 3.1 / REST Action endpoints; Tailscale Funnel (conflict-checked, surgical teardown) or Cloudflare Tunnel (`cloudflared` quick/named); Brotli/Gzip.
 - **Dual auth**: OAuth 2.1 + PKCE + Dynamic Client Registration, or URL + Token using scoped 256-bit keys (`lmcp_…`).
-- **Antigravity MCP App Panels**: 9 self-contained `ui://` panels (`aux_pane` + `global` entrypoints) — **Browser Inspector**, **Local-MCP Control Center**, **Local Terminal**, **Local Download Queue**, **Local Folder & Mounts**, **Local Desktop & Remote Access**, **Local Connector**, **Local DB**, and **Local Automation**. Mutating controls are restricted to same-machine `localhost` callers when Read-Only Mode is off and the key profile is not `readonly`.
-- **Dashboard** (`http://127.0.0.1:8933`, loopback only): Overview plus `/browser`, `/folder`, `/terminal`, `/desktop`, `/download`, `/connector`, `/db`, `/automation`; global **Command Palette** (`Ctrl+K` / `Cmd+K`), MCP Client Config Generator, Per-Tool Access toggles, telemetry, pending approvals, kill-switch pause, searchable audit log, system tray, desktop notifications.
+- **Antigravity MCP App Panels**: 10 self-contained `ui://` panels (`aux_pane` + `global` entrypoints) — **Local-MCP Control Center**, **Browser Inspector**, **Local Folder & Mounts**, **Local Terminal**, **Local Desktop & Remote Access**, **Local Download Queue**, **Local Connector**, **Local DB**, **Local Automation**, and **Local SSH**. Mutating controls are restricted to same-machine `localhost` callers when Read-Only Mode is off and the key profile is not `readonly`.
+- **Dashboard** (`http://127.0.0.1:8933`, loopback by default with opt-in LAN IP/CIDR allowlist): Overview plus `/browser`, `/folder`, `/terminal`, `/desktop`, `/download`, `/connector`, `/db`, `/automation`, `/ssh`, and Developer Hub (`/hub`: Docs, API Reference, Interactive Tool Playground); adaptive left section-navigation rail (collapsing to dots on medium screens and a mobile drawer), native `<dialog>` modals for secondary forms, global **Command Palette** (`Ctrl+K` / `Cmd+K`), MCP Client Config Generator, Per-Tool Access toggles, telemetry, pending approvals, kill-switch pause, searchable audit log, system tray, desktop notifications.
 
 ## Tools
 
@@ -94,10 +95,10 @@ Cross-cutting:
 | Group | Tools |
 | --- | --- |
 | System & batch | `clipboard_read`, `clipboard_write`, `screen_displays`, `screen_capture`, `screen_ocr`, `active_window`, `window_list`, `window_focus`, `window_resize`, `desktop_snapshot`, `window_batch_manage` |
-| Native input (opt-in) | `desktop_cursor_position`, `desktop_mouse`, `desktop_keyboard`, `desktop_input_batch` (gated by `allowDesktopInput` + optional Elevated Access) |
+| Native input (opt-in) | `desktop_cursor_position`, `desktop_mouse`, `desktop_keyboard`, `desktop_input_batch` (gated by `allowDesktopInput` + optional Elevated Access; supports `image` & `normalized_1000` coordinate spaces, pre-flight batch validation, `postScreenshot`, `ESC` kill-switch, `(0, 0)` corner failsafe, rolling rate limit, and opt-in Win32 live HUD overlay) |
 | Remote Desktop (MeshCentral) | `remote_desktop_status`, `remote_desktop_devices`, `remote_desktop_inspect_host`, `remote_desktop_events`, `remote_desktop_share_create` (ApprovalQueue gated, 60m `desktop,files`, shell disabled), `remote_desktop_share_list` (metadata only), `remote_desktop_share_revoke` & `remote_desktop_revoke_all` (allowed in Read-Only mode), `remote_desktop_handoff` (ApprovalQueue gated), `remote_desktop_toast`, `remote_desktop_message`, `remote_desktop_open_url` (SSRF + ApprovalQueue gated), `remote_desktop_power` (opt-in OFF by default, ApprovalQueue gated) |
 | MCP App Panel | `desktop_open_panel`, `desktop_app_get_state` |
-| 🤖 Task agent | `desktop_analyze_screen`, `desktop_watch_screen`, `clipboard_transform`, `remote_desktop_guided_handoff` (ApprovalQueue gated), `remote_desktop_diagnose` |
+| 🤖 Task agent | `desktop_analyze_screen`, `desktop_watch_screen`, `desktop_run_task` (opt-in vision-action loop, ApprovalQueue gated), `clipboard_transform`, `remote_desktop_guided_handoff` (ApprovalQueue gated), `remote_desktop_diagnose` |
 
 ### Local Download
 
@@ -133,6 +134,14 @@ Cross-cutting:
 | --- | --- |
 | Workflows & schedules | `automation_workflow_list`, `automation_workflow_dry_run`, `automation_workflow_run`, `automation_workflow_history`, `automation_schedule_list`, `automation_schedule_toggle`, plus dynamic `macro_<id>` tools |
 | MCP App Panel | `automation_open_panel`, `automation_app_get_state` |
+
+### Local SSH
+
+| Group | Tools |
+| --- | --- |
+| Hosts & execution | `ssh_list_hosts`, `ssh_exec`, `ssh_exec_batch` (multi-host fan-out, Read-Only & `ApprovalQueue` gated) |
+| SFTP & file transfer | `ssh_list_dir`, `ssh_read_file`, `ssh_upload_file`, `ssh_download_file` (confined to `Local Folder` mounts, 10 MB cap, `~/.local-mcp` blocked) |
+| MCP App Panel | `open_ssh_panel`, `ssh_panel_state` |
 
 ## Configuring LLMs for Task Agents
 
@@ -177,6 +186,7 @@ flowchart LR
     Proxy --> CN["Local Connector<br/>(APIs, Webhooks & MCP)"]
     Proxy --> DB["Local DB<br/>(SQLite, PG, MySQL, DuckDB, Redis)"]
     Proxy --> AU["Local Automation<br/>(DAG Workflows & Cron)"]
+    Proxy --> SSH["Local SSH<br/>(SSH & SFTP)"]
     Dash["Dashboard<br/>127.0.0.1:8933<br/>(never tunneled)"] -.manages.- Proxy
 ```
 
@@ -255,6 +265,8 @@ Run `node bin/local-mcp.js help` for the full list.
 | `token` / `rotate-token` | Print or rotate the secret token. |
 | `stop` | Stop gracefully and remove only our Funnel mount. |
 | `restart` | Stop, rebuild assets, and restart the background daemon. |
+| `update` | Check for and apply the latest Local MCP release, then restart. |
+| `backup <subcmd>` | Export, inspect, or restore AES-256-GCM encrypted backups (`export` / `inspect` / `restore`). |
 | `tunnel setup` | Interactive wizard to configure a Cloudflare Named Tunnel. |
 | `tui` | Attach the Terminal UI to a running `local-mcp` daemon. |
 | `install-startup` / `uninstall-startup` | Windows login autostart. |
@@ -276,6 +288,7 @@ Common `start` options:
 | `--pick-folder` | Open the interactive Folder Navigator before starting. |
 | `--enable-openapi` | Enable opt-in OpenAPI 3.1 / REST Action endpoints on all services. |
 | `--tunnel-health-interval <s>` / `--no-tunnel-health-check` | Configure or disable Quick Tunnel HTTP health probing (default `30s`). |
+| `--no-update-check` / `--update-check` | Disable or force-enable startup update checks. |
 
 ## Configuration & Data Locations
 
@@ -301,13 +314,15 @@ Precedence: CLI flags > `LOCAL_MCP_*` / `LBM_*` environment variables > `config.
 - **Fail closed**: unmatched paths, bad tokens, missing scopes, or foreign origins return `401`/`403`.
 - **Constant-time key checks**: SHA-256 with `crypto.timingSafeEqual`.
 - **Rate limiting**: per-IP lockout after repeated auth failures (default 20 / 60s, 5m lockout).
-- **Loopback-only dashboard**: never tunneled; strict `Host` and `Origin`/`Sec-Fetch-Site` checks.
-- **Service guardrails**: SSRF and domain controls (browser), mount allowlist, secret-file guard and symlink-escape protection (folder), shell allowlist (terminal), screen-capture opt-in (desktop).
+- **Loopback-only dashboard**: never tunneled; strict `Host` and `Origin`/`Sec-Fetch-Site` checks (optional LAN binding gated by an explicit IP/CIDR allowlist).
+- **Service guardrails**: SSRF and domain controls (browser); mount allowlist, secret-file guard and symlink-escape protection (folder); shell allowlist (terminal); screen-capture opt-in plus desktop input `ESC` kill-switch, `(0, 0)` corner failsafe, rolling rate limit, optional `Alt+F4` block, and click-through live HUD overlay (desktop); SSRF + redirect pinning and folder confinement (download); origin lock and secret scrubbing (connector); read-only defaults and table/column redaction (DB); TOFU SHA-256 host-key pinning, per-host remote-exposure opt-in, and mount-confined SFTP with `~/.local-mcp` blocklist (SSH).
 - **Read-Only Mode, ApprovalQueue & Scoped Grants**: global and per-service; block or hold mutating tools, with optional time-boxed scoped grants (auto-revoked on kill switch or Read-Only toggle) and opt-in Alert Webhooks (`ntfy`, Discord, Telegram, HMAC-SHA256 generic).
 - **Kill switch**: Pause returns `503` instantly.
 - **Tunnel safety**: Tailscale Funnel state is inspected first; only our own `(port, path)` is removed — never `funnel reset`.
 
 > Treat the Connector URL and tokens like passwords. Prefer read-only mode and approvals when exposing to cloud clients.
+
+> **v3.0.0 breaking default**: New `local-folder` mounts default `allowRemoteMcp` to `false` (fail-closed opt-in for remote/tunneled AI clients, matching other services). Official release tarballs are signed with Ed25519 and verified against the pinned public key in `src/shared/update-manager.js`.
 
 ## Troubleshooting
 
@@ -329,7 +344,7 @@ npm run build       # Bundle MCP App HTML and compile shared CSS
 npm run format      # Prettier
 npm run typecheck   # // @ts-check + JSDoc + tsc --noEmit
 npm test            # Native Node.js unit & security tests
-npm run ci          # build:check, lint, format:check, typecheck, test
+npm run ci          # build:check, check:invariants, lint, format:check, typecheck, test
 ```
 
 Specs live in [`spec/`](spec/) (`requirements.md`, `architecture.md`, `rules.md`, `task.md`). Contributor and agent conventions are in [`AGENTS.md`](AGENTS.md).

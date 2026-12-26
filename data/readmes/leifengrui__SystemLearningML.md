@@ -8,6 +8,12 @@
 
 | 入口 | 用途 |
 |---|---|
+| [从网格世界到异步 RL](systemLearning/04-强化学习基础/强化学习实践/从网格世界到异步RL.md) | 从手算价值和优势，到排查训练等待 |
+| [强化学习 CPU 实验](systemLearning/04-强化学习基础/强化学习实践/强化学习CPU实验.md) 和 [GRPO 组采样与梯度实验](systemLearning/17-RL训推一体框架/GRPO体系/GRPO组采样与梯度实验.md) | 本地练习 Q-Learning、PPO 和一题多答 |
+| [AsyncFlow 一题多答与训练排障](systemLearning/17-RL训推一体框架/数据流转与TQ/AsyncFlow一题多答与训练排障.md) | 追踪哪些回答已经可用、哪个消费者还在等 |
+| [训推加速工程师学习路径](systemLearning/10-性能分析与优化/bottleneck分析/训推加速工程师学习路径.md) | 按工程问题选框架和实验 |
+| [PD 与 RL 流水线性能排查](systemLearning/10-性能分析与优化/bottleneck分析/PD与RL流水线性能排查.md) | 回放训练等待，定位首 token 延迟 |
+| [verl V1 架构与训练流程](systemLearning/17-RL训推一体框架/trainer与rollout/verl%20V1架构与训练流程.md) | 从 v0.10.0 的入口追到权重发布 |
 | [整体目录](systemLearning/整体目录.md) | 按章节和小节浏览主题 |
 | [路径地图](systemLearning/路径地图.md) | 按主题词查找笔记的目录和文件名 |
 | [QA](systemLearning/QA.md) | 回看已回答的用户批注 |
@@ -18,8 +24,11 @@
 | 目标 | 从这里开始 |
 |---|---|
 | 机器学习与模型基础 | 第 1–5 章，张量与自动微分 → Transformer → PyTorch → 强化学习与对齐 |
-| 训推系统知识 | 第 6–12 章，训推分工 → 分布式 → 推理优化 → 调度、性能、显存与稳定性 |
-| 框架源码与工程机制 | 第 13–20 章，GPU 与内核 → 训练和推理框架 → RL 训推 → 集群、多模态与可靠性 |
+| 分布式训练 | 第 3 章 PyTorch 分布式 → 第 7 章通信与并行 → 第 11 章显存 → 第 15 章 Megatron |
+| 推理系统 | 第 2 章自回归解码与 KV cache → 第 8 章推理优化 → 第 16 章引擎源码 |
+| RL 训推 | 第 4 章 PPO → 第 5 章对齐 → 第 6 章角色与数据流 → 第 17 章 RL 训推 |
+
+[整体目录](systemLearning/整体目录.md)的阅读路径提供逐笔记双链。
 
 在 Obsidian 中，`Cmd/Ctrl + O` 快速打开笔记，`Cmd/Ctrl + Shift + F` 搜索全库。
 

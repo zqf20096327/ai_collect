@@ -50,11 +50,14 @@
 
 | Data | Cosa | Note |
 |------|------|------|
+| 26 dic 2026 | **Ritocchi a installer e app (v1.0.63)** | Nella scheda Processing le descrizioni dei plugin seguono la lingua dell'interfaccia. L'installer chiede almeno 20 GB liberi (25 con i tag automatici), come indicato nella documentazione. Su Linux le voci del menu applicazioni hanno la descrizione nella lingua scelta. Il file di istruzioni nella cartella `plugins/` è stato riscritto (italiano e inglese) con le indicazioni corrette. |
+| 26 dic 2026 | **Installer e Manager in inglese (v1.0.62)** | La prima schermata di `OffGallerySetup` (Windows e Linux) chiede la lingua: italiano o inglese. Installer e OffGallery Manager seguono la scelta, che si può cambiare dal pulsante 🌐; scegliendo l'inglese anche OffGallery parte in inglese (interfaccia, testi AI e ricerche). Su Mac lo script inglese fa lo stesso. |
+| 26 dic 2026 | **Plugin in inglese, tag automatici su Mac, documentazione (v1.0.61)** | Con l'interfaccia in inglese anche le finestre dei plugin (BioNomen, GeoNames, GeoSpecies, NaturArea, Meteo) e le loro descrizioni sono in inglese; nella Ricerca e nelle Statistiche le ultime etichette rimaste in inglese sono ora tradotte. Su Mac l'installer scarica lo stesso modello per i tag che l'app usa (`qwen3-vl:8b-instruct-q4_K_M`): prima i tag automatici non partivano finché non si cambiava modello a mano. La configurazione di NaturArea non chiede più file WDPA da scaricare (le aree protette arrivano dal servizio online). Su Mac i plugin sono già inclusi nel codice scaricato. Nuovo sito con guida video e blog in italiano e inglese. **Plugin**: su Windows e Linux reinstallali dalla sezione «Plugin» del Manager per avere le finestre tradotte. |
 | 25 dic 2026 | **Installer Linux per Ubuntu 22.04, Debian 12 e Mint 21 (v1.0.60)** | L'installer Linux della v1.0.59 richiedeva una versione recente di glibc e su questi sistemi non partiva: ora è compilato su Ubuntu 22.04 e funziona anche sulle distribuzioni successive. Prima di installare controlla le librerie grafiche Qt del sistema e, se ne mancano, indica il comando per installarle. |
 | 25 dic 2026 | **Foto con lo stesso nome, tag dai file XMP, interfaccia in inglese (v1.0.59)** | Due foto con lo stesso nome in cartelle diverse non si scambiano più tag, titolo e descrizione durante l'elaborazione AI (prima una riceveva i dati dell'altra e la seconda restava vuota). I tag scritti in file XMP separati accanto a JPG/TIFF/PNG (digiKam, ACDSee, Windows Foto) ora vengono importati e si trovano con la ricerca; le keyword IPTC e XMP vengono unite. "Rielabora tutto" non cancella più i tag aggiunti in OffGallery. Export XMP: nessuna keyword duplicata a ogni riesportazione, "Sovrascrivi tag AI" ora funziona davvero, e le foto omonime esportate in una cartella unica non si mescolano più (con "Mantieni struttura" finiscono in sottocartelle). Interfaccia in inglese: tradotte le Statistiche, molti dialoghi e le etichette dei plugin. |
 | 13 nov 2026 | **Elaborazione di archivi molto grandi, stabile e più veloce da avviare** | Risolta una perdita di memoria che durante l'elaborazione di decine di migliaia di foto faceva crescere senza fine la memoria usata dal programma, fino a bloccare il computer: ora l'uso di memoria resta costante per tutto il processo (verificato su 22.000 foto, circa 6 ore, zero errori). La fase iniziale di controllo delle immagini già catalogate (modalità «Solo nuove immagini»), che su 22.000 foto richiedeva circa 10 minuti, è ora drasticamente più rapida grazie a un nuovo indice nel database, creato automaticamente al primo avvio. Il messaggio di BioCLIP indica ora «CPU, come da configurazione» invece di segnalare una falsa mancanza di VRAM. |
 | 3 set 2026 | **Correzioni e stabilità (v1.0.43 → v1.0.50)** | Ricerca: risolto uno sfarfallio dell'interfaccia su archivi grandi e il caso in cui le foto ruotate tornavano dritte nei risultati. Gallery: selezione multipla con Shift+click, cancellazione più affidabile. Elaborazione: descrizioni corrette sui RAW scattati in bianco e nero. Installer/Manager: pulsanti non più tagliati a nessuna risoluzione, la cartella di installazione scelta manualmente viene ora ricordata tra un avvio e l'altro. |
-| 11 lug 2026 | **Plugin gratuiti per tutti** | Tutti i plugin (BioNomen, GeoNames, GeoSpecies, NaturArea, Meteo, Ollama, LM Studio, Contesto Prompt) sono ora liberamente scaricabili, senza più richiesta via email. **Windows e Linux**: installali dall'installer grafico, sezione «Plugin». **macOS**: scarica lo zip dalla [pagina plugin](https://offgallery.app/#beta) ed estrai in `plugins/`. Gli zip contengono solo il codice; i dati (mappe, database specie) vengono scaricati a runtime. Incluso un fix a BioNomen: i nomi comuni escono sempre nella lingua di output selezionata. |
+| 11 lug 2026 | **Plugin gratuiti per tutti** | Tutti i plugin (BioNomen, GeoNames, GeoSpecies, NaturArea, Meteo, Ollama, LM Studio, Contesto Prompt) sono ora liberamente scaricabili, senza più richiesta via email. **Windows e Linux**: installali dall'installer grafico, sezione «Plugin». **macOS**: scarica lo zip dalla [pagina plugin](https://offgallery.app/features.html#plugin) ed estrai in `plugins/`. Gli zip contengono solo il codice; i dati (mappe, database specie) vengono scaricati a runtime. Incluso un fix a BioNomen: i nomi comuni escono sempre nella lingua di output selezionata. |
 | 20 mag 2026 | **Ricerca semantica potenziata con SigLIP (Google)** | Sostituisce CLIP con `google/siglip-so400m-patch14-384`: multilingua nativo (cerca in italiano direttamente, senza traduzione), addestrato su 10B coppie immagine-testo, più accurato su query in linguaggio naturale. Embedding 1152 float. |
 | 8 mag 2026 | **Installer guidato Windows — [`OffGallerySetup.exe`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup.exe)** | Wizard in 5 schermate: rileva la GPU (NVIDIA/AMD/CPU), installa Miniconda, Python, librerie, modelli AI (~8 GB) e opzionalmente Ollama. Nessun terminale, nessuna configurazione manuale. Crea collegamento sul Desktop. |
 | 8 mag 2026 | **Installer guidato Linux — [`OffGallerySetup`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup)** | Wizard grafico nativo per Linux (Ubuntu, Fedora, Arch e compatibili). `chmod +x OffGallerySetup && ./OffGallerySetup` — installa tutto e crea la voce nel menu applicazioni. Nessun terminale necessario. |
@@ -71,11 +74,11 @@ Sei un fotografo che vuole catalogare migliaia di immagini RAW senza affidarle a
 
 | Funzionalità | Descrizione |
 |--------------|-------------|
-| **Installazione one-click (Windows e Linux)** | [`OffGallerySetup.exe`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup.exe) (Windows) e [`OffGallerySetup`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup) (Linux) installano tutto in automatico: Miniconda, Python, librerie, modelli AI (~8 GB) e Ollama. Nessun terminale. macOS: script guidato incluso nella cartella `installer/` |
-| **100% Offline** | Nessun dato lascia mai il tuo computer. Tutti i modelli AI girano localmente |
-| **Supporto multilingua** | GUI, output LLM e ricerca tag indipendenti: 6 lingue (IT, EN, FR, DE, ES, PT). Tag e descrizioni nella lingua che preferisci, anche diversa dalla lingua dell'interfaccia |
+| **Installazione one-click (Windows e Linux)** | [`OffGallerySetup.exe`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup.exe) (Windows) e [`OffGallerySetup`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup) (Linux) installano tutto in automatico: Miniconda, Python, librerie, modelli AI (~10 GB) e, se scelto, Ollama. Nessun terminale. macOS: un comando da incollare nel Terminale avvia lo script guidato |
+| **Foto sempre in locale** | Le foto non lasciano mai il computer: tutti i modelli AI girano in locale e, dopo l'installazione, la ricerca funziona senza internet. Solo alcuni plugin facoltativi (Meteo, NaturArea) inviano la posizione dello scatto |
+| **Supporto multilingua** | Interfaccia in italiano e inglese; titoli, descrizioni e tag dell'LLM in 6 lingue (IT, EN, FR, DE, ES, PT), anche diverse dalla lingua dell'interfaccia; ricerca tag indipendente |
 | **Potente ricerca Semantica /tags/Exif/+vari** | Cerca con linguaggio naturale e/o combo complesse; SigLIP multilingua nativo (nessuna traduzione); traduzione automatica query per tag (lingua contenuti); salva e richiama ricerche preferite in un click |
-| **Supporto RAW Nativo** | 25+ formati RAW supportati (Canon CR2/CR3, Nikon NEF, Sony ARW, Fuji RAF...) |
+| **Supporto RAW Nativo** | 19 formati RAW supportati (Canon CR2/CR3, Nikon NEF, Sony ARW, Fuji RAF...) |
 | **Ricerca similarità visiva** | Un semplice click per trovare immagini simili, doppioni, etc. |
 | **Import da catalogo Lightroom** | Elabora direttamente i file indicizzati in un catalogo `.lrcat` come sorgente di input, senza dover specificare cartelle manualmente |
 | **Integrazione con editor fotografici** | Sincronizzazione/export bidirezionale XMP con rating, tag e metadati. Compatibile con **Lightroom** (`.xmp`), **Darktable** (`.EXT.xmp`), **Capture One**, **digiKam**, **ACDSee**, **FastRawViewer** e qualsiasi software che rispetti lo standard XMP. Nessun dato proprietario viene modificato |
@@ -152,15 +155,15 @@ OffGallery offre ricerca semantica, analisi immagini con più modelli AI, workfl
 | Componente | Minimo | Consigliato |
 |------------|--------|-------------|
 | **RAM** | 8 GB | 16 GB |
-| **Disco** | 14 GB (CPU) / 18 GB (NVIDIA GPU) | 20 GB |
+| **Disco** | 20 GB liberi (25 con i tag automatici) | 25 GB |
 | **GPU** | - | NVIDIA con CUDA |
 | **OS** | Windows 10/11, Linux 64-bit o macOS 12+ | Windows 11 / Ubuntu 22.04+ / macOS 13+ |
 
 > **Note**:
 > - GPU NVIDIA raccomandata per prestazioni ottimali. Funziona anche su CPU (più lento)
-> - **Spazio disco**: l'ambiente Python occupa ~3.5 GB senza GPU, ~7 GB con NVIDIA (PyTorch CUDA + runtime libraries). I modelli AI pesano ~6.7 GB indipendentemente dalla GPU
-> - Connessione internet richiesta solo al primo avvio per download modelli AI (~6.7 GB)
-> - **Linux**: testato su Ubuntu, Fedora e Arch. Altre distribuzioni con supporto conda dovrebbero funzionare
+> - **Spazio disco**: l'ambiente Python occupa ~3.5 GB senza GPU, ~7 GB con NVIDIA (PyTorch CUDA + runtime libraries). I modelli AI pesano ~10 GB indipendentemente dalla GPU; Ollama con il modello per i tag automatici ~6 GB
+> - Connessione internet richiesta solo al primo avvio per download modelli AI (~10 GB)
+> - **Linux**: l'installer grafico funziona su Ubuntu 22.04 e successive, Debian 12, Mint 21, Fedora e Arch; prima di installare controlla le librerie grafiche Qt
 > - **macOS**: supportato su Apple Silicon (M1/M2/M3/M4) e Intel (x86_64). Su Apple Silicon PyTorch usa Metal/MPS senza CUDA
 
 ### WSL2 (Windows Subsystem for Linux)
@@ -178,6 +181,8 @@ Il wizard installa e configura tutto automaticamente.
 ## Installazione
 
 ### 1. Scarica OffGallery
+
+> **Serve solo per i metodi da terminale.** Con `OffGallerySetup` (Windows e Linux) e con il comando unico per macOS passa direttamente al punto 2.
 
 **Opzione A - Download ZIP (consigliato):**
 1. Clicca il pulsante verde **"<> Code"** in alto a destra
@@ -213,12 +218,11 @@ Nessun terminale necessario dopo l'avvio — il wizard installa tutto graficamen
 
 #### macOS
 
-1. Apri un terminale nella cartella OffGallery
-2. Esegui:
-   ```bash
-   bash installer/install_offgallery_mac_it.sh
-   ```
-3. Segui le istruzioni a schermo
+Apri il **Terminale**, incolla questo comando e premi Invio. Scarica il codice nella tua cartella Inizio (`~/OffGallery-main`) e avvia il wizard:
+```bash
+cd ~ && { [ -f OffGallery-main/installer/install_offgallery_mac_it.sh ] || { curl -fL https://github.com/HEGOM61ita/OffGallery/archive/refs/heads/main.tar.gz -o offgallery.tgz && tar xzf offgallery.tgz; }; } && bash OffGallery-main/installer/install_offgallery_mac_it.sh
+```
+Rispondi **s** per partire; a "Vuoi installare Ollama?" rispondi **s** solo se vuoi i tag automatici (servono 16 GB di memoria). Non spostare `~/OffGallery-main`: l'app vive lì. Se hai già estratto lo ZIP, dalla sua cartella basta `bash installer/install_offgallery_mac_it.sh`.
 
 > **Apple Silicon (M1/M2/M3/M4)**: PyTorch utilizza automaticamente Metal/MPS per l'accelerazione GPU — nessuna configurazione aggiuntiva necessaria.
 >
@@ -226,7 +230,7 @@ Nessun terminale necessario dopo l'avvio — il wizard installa tutto graficamen
 
 Il wizard installa automaticamente tutto il necessario: Miniconda, ambiente Python, librerie, ExifTool e opzionalmente Ollama per le descrizioni AI. Al termine crea un collegamento per avviare l'app (su Windows il wizard crea un collegamento sul Desktop, voce nel menu applicazioni su Linux, `OffGallery.app` in `~/Applications` cercabile via Spotlight e Launchpad su macOS).
 
-> **Tempo stimato**: 20-40 minuti. Al primo avvio, OffGallery scarica automaticamente i modelli AI (~6.7 GB). Gli avvii successivi saranno completamente offline.
+> **Tempo stimato**: circa 40 minuti, 70 con i tag automatici; dipende dalla connessione. I modelli AI (~10 GB) si scaricano una volta sola: gli avvii successivi sono completamente offline.
 
 ### Installazione manuale (alternativa)
 
@@ -294,7 +298,7 @@ Abilitano la generazione automatica di tag, descrizioni e titoli tramite modelli
 
 Il backend attivo si seleziona dal tab **Configurazione → Connessione LLM**. Il cambio non richiede riavvio; i dati già generati nel database restano invariati.
 
-> **Come installarli**: i plugin sono gratuiti. Su **Windows/Linux** usa l'installer grafico, sezione «Plugin». Su **macOS** scarica lo zip dalla [pagina plugin](https://offgallery.app/#beta) ed estrai la cartella in `plugins/`.
+> **Come installarli**: i plugin sono gratuiti. Su **Windows/Linux** usa l'installer grafico, sezione «Plugin». Su **macOS** sono già inclusi nella cartella scaricata con il comando di installazione; lo zip dalla [pagina plugin](https://offgallery.app/features.html#plugin) serve solo per aggiornarne uno a mano (estrai la cartella in `plugins/`).
 
 ### Plugin Dati — arricchimento contestuale
 
@@ -308,7 +312,7 @@ Arricchiscono le foto già nel database con informazioni aggiuntive derivate dai
 | **Meteo** | Condizioni meteo storiche al momento dello scatto | GPS + data/ora + connessione internet | Temperatura, umidità, vento, precipitazioni, condizione (sereno/nuvoloso/pioggia…) |
 | **BioNomen** | Nomi comuni biologici in 6 lingue (GBIF) | BioCLIP | Nomi comuni aggiunti accanto al nome scientifico nel tooltip e nei tag |
 
-> **Come installarli**: i plugin sono gratuiti. Su **Windows/Linux** usa l'installer grafico, sezione «Plugin». Su **macOS** scarica lo zip dalla [pagina plugin](https://offgallery.app/#beta) ed estrai la cartella in `plugins/`. Gli zip contengono solo il codice: i dati (mappe WDPA/ESA, database specie) vengono scaricati a runtime dal pannello di configurazione di ogni plugin.
+> **Come installarli**: i plugin sono gratuiti. Su **Windows/Linux** usa l'installer grafico, sezione «Plugin». Su **macOS** sono già inclusi nella cartella scaricata con il comando di installazione; lo zip dalla [pagina plugin](https://offgallery.app/features.html#plugin) serve solo per aggiornarne uno a mano (estrai la cartella in `plugins/`). Gli zip contengono solo il codice: i dati (mappe WDPA/ESA, database specie) vengono scaricati a runtime dal pannello di configurazione di ogni plugin.
 
 ## Architettura
 
@@ -519,11 +523,11 @@ A photographer's tool to catalog thousands of RAW images without sending them to
 
 | Feature | Description |
 |---------|-------------|
-| **One-click installer (Windows & Linux)** | [`OffGallerySetup.exe`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup.exe) (Windows) and [`OffGallerySetup`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup) (Linux) install everything automatically: Miniconda, Python, libraries, AI models (~8 GB) and Ollama. No terminal needed. macOS: guided script included in the `installer/` folder |
-| **100% Offline** | No data ever leaves your computer. All AI models run locally |
-| **Multilingual** | GUI, LLM output and tag search are independent: 6 languages (IT, EN, FR, DE, ES, PT). Tags and descriptions in any language, different from the UI language if you prefer |
+| **One-click installer (Windows & Linux)** | [`OffGallerySetup.exe`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup.exe) (Windows) and [`OffGallerySetup`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup) (Linux) install everything automatically: Miniconda, Python, libraries, AI models (~10 GB) and, if chosen, Ollama. No terminal needed. macOS: one command pasted in Terminal starts the guided script |
+| **Photos stay local** | Your photos never leave the computer: all AI models run locally and, after installation, search works without internet. Only some optional plugins (Weather, NaturArea) send the shot's position |
+| **Multilingual** | Interface in English and Italian; LLM titles, descriptions and tags in 6 languages (IT, EN, FR, DE, ES, PT), even different from the interface language; independent tag search |
 | **Powerful Search** | Natural language semantic search + tag/EXIF/score filters; SigLIP multilingual native (no translation needed); automatic query translation for tag matching (content language); save and recall favorite searches in one click |
-| **Native RAW Support** | 25+ RAW formats (Canon CR2/CR3, Nikon NEF, Sony ARW, Fuji RAF…) |
+| **Native RAW Support** | 19 RAW formats (Canon CR2/CR3, Nikon NEF, Sony ARW, Fuji RAF…) |
 | **Visual Similarity** | One click to find similar images or near-duplicates |
 | **Lightroom Catalog Import** | Process files directly from a `.lrcat` catalog — read-only, no catalog modification |
 | **Integration with photo editors** | Bidirectional XMP sync: ratings, tags, metadata. Compatible with **Lightroom** (`.xmp`), **Darktable** (`.EXT.xmp`), **Capture One**, **digiKam**, **ACDSee**, **FastRawViewer** and any XMP-standard compliant software. No proprietary data is modified |
@@ -596,14 +600,15 @@ OffGallery provides semantic search, multi-model AI image analysis, full Lightro
 | Component | Minimum | Recommended |
 |-----------|---------|-------------|
 | **RAM** | 8 GB | 16 GB |
-| **Disk** | 14 GB (CPU) / 18 GB (NVIDIA GPU) | 20 GB |
+| **Disk** | 20 GB free (25 with automatic tags) | 25 GB |
 | **GPU** | — | NVIDIA with CUDA |
 | **OS** | Windows 10/11, Linux 64-bit or macOS 12+ | Windows 11 / Ubuntu 22.04+ / macOS 13+ |
 
 > **Notes**:
 > - NVIDIA GPU recommended for best performance. CPU-only works but is slower
-> - **Disk space**: Python environment ~3.5 GB without GPU, ~7 GB with NVIDIA (PyTorch CUDA + runtime). AI models ~6.7 GB regardless of GPU
-> - Internet required only on first launch to download AI models (~6.7 GB); fully offline afterwards
+> - **Disk space**: Python environment ~3.5 GB without GPU, ~7 GB with NVIDIA (PyTorch CUDA + runtime). AI models ~10 GB regardless of GPU; Ollama with the automatic-tags model ~6 GB
+> - Internet required only on first launch to download AI models (~10 GB); fully offline afterwards
+> - **Linux**: the graphical installer works on Ubuntu 22.04 and later, Debian 12, Mint 21, Fedora and Arch; it checks the Qt graphics libraries before installing
 > - **macOS**: Apple Silicon (M1/M2/M3/M4) and Intel supported. PyTorch uses Metal/MPS on Apple Silicon — no CUDA needed
 
 ---
@@ -611,6 +616,8 @@ OffGallery provides semantic search, multi-model AI image analysis, full Lightro
 ## Installation
 
 ### 1. Download OffGallery
+
+> **Only needed for the terminal methods.** With `OffGallerySetup` (Windows and Linux) and with the one-line macOS command, go straight to step 2.
 
 **Option A — Download ZIP (recommended):**
 1. Click the green **"<> Code"** button at the top right
@@ -643,15 +650,18 @@ chmod +x OffGallerySetup && ./OffGallerySetup
 No terminal needed after launch — the wizard installs everything graphically.
 
 #### macOS
+
+Open **Terminal**, paste this command and press Return. It downloads the code into your home folder (`~/OffGallery-main`) and starts the wizard:
 ```bash
-bash installer/install_offgallery_mac_en.sh
+cd ~ && { [ -f OffGallery-main/installer/install_offgallery_mac_en.sh ] || { curl -fL https://github.com/HEGOM61ita/OffGallery/archive/refs/heads/main.tar.gz -o offgallery.tgz && tar xzf offgallery.tgz; }; } && bash OffGallery-main/installer/install_offgallery_mac_en.sh
 ```
+Answer **y** to start; to "Install Ollama?" answer **y** only if you want automatic tags (16 GB of memory needed). Don't move `~/OffGallery-main`: the app lives there. If you already extracted the ZIP, run `bash installer/install_offgallery_mac_en.sh` from its folder.
 
 > **Apple Silicon (M1/M2/M3/M4)**: PyTorch automatically uses Metal/MPS for GPU acceleration — no extra configuration needed.
 
 The wizard installs everything automatically: Miniconda, Python environment, libraries, ExifTool and optionally Ollama for AI descriptions. On completion it creates a launcher shortcut (Desktop shortcut on Windows, application menu entry on Linux, `OffGallery.app` in `~/Applications` on macOS).
 
-> **Estimated time**: 20–40 minutes. On first launch OffGallery downloads AI models (~6.7 GB). All subsequent launches are fully offline.
+> **Estimated time**: about 40 minutes, 70 with automatic tags, depending on your connection. The AI models (~10 GB) download once: all later launches are fully offline.
 
 ### Manual installation
 
@@ -678,10 +688,13 @@ The wizard installs everything automatically: Miniconda, Python environment, lib
 
 | Date | What | Notes |
 |------|------|-------|
+| 26 Dec 2026 | **Installer and app touch-ups (v1.0.63)** | In the Processing tab the plugin descriptions follow the interface language. The installer asks for at least 20 GB free (25 with automatic tags), as the documentation says. On Linux the application menu entries have their description in the chosen language. The instructions file in the `plugins/` folder has been rewritten (Italian and English) with the correct steps. |
+| 26 Dec 2026 | **Installer and Manager in English (v1.0.62)** | The first screen of `OffGallerySetup` (Windows and Linux) asks for the language: Italian or English. The installer and OffGallery Manager follow the choice, which you can change with the 🌐 button; choosing English also makes OffGallery start in English (interface, AI texts and searches). On Mac the English script does the same. |
+| 26 Dec 2026 | **Plugins in English, automatic tags on Mac, documentation (v1.0.61)** | With the English interface the plugin windows (BioNomen, GeoNames, GeoSpecies, NaturArea, Weather) and their descriptions are in English too; the last labels left in English in the Italian Search and Statistics tabs are now translated. On Mac the installer downloads the same tag model the app uses (`qwen3-vl:8b-instruct-q4_K_M`): before, automatic tags did not start until you changed the model by hand. NaturArea settings no longer ask for WDPA files (protected areas come from the online service). On Mac the plugins are already included in the downloaded code. New website with a video guide and a blog in Italian and English. **Plugins**: on Windows and Linux reinstall them from the Manager's «Plugins» section to get the translated windows. |
 | 25 Dec 2026 | **Linux installer for Ubuntu 22.04, Debian 12 and Mint 21 (v1.0.60)** | The v1.0.59 Linux installer required a recent glibc and did not start on these systems: it is now built on Ubuntu 22.04 and also works on later distributions. Before installing it checks the system Qt graphics libraries and, if some are missing, shows the command to install them. |
 | 25 Dec 2026 | **Same-name photos, tags from XMP files, English interface (v1.0.59)** | Two photos with the same file name in different folders no longer swap tags, title and description during AI processing (one used to get the other's data while the second stayed empty). Tags stored in separate XMP sidecars next to JPG/TIFF/PNG files (digiKam, ACDSee, Windows Photos) are now imported and found by search; IPTC and XMP keywords are merged. "Reprocess all" no longer deletes tags added in OffGallery. XMP export: no more duplicated keywords on every re-export, "Overwrite AI tags" now really works, and same-name photos exported to a single folder no longer get mixed up (with "Keep folder structure" they go into subfolders). English interface: Statistics, many dialogs and plugin labels are now translated. |
 | 3 Sep 2026 | **Fixes and stability (v1.0.43 → v1.0.50)** | Search: fixed an interface flicker on large libraries and a case where rotated photos showed upright again in results. Gallery: multi-select with Shift+click, more reliable deletion. Processing: fixed descriptions on RAW files shot in black & white. Installer/Manager: buttons no longer clipped at any resolution, custom install folder is now remembered between launches. |
-| 11 Jul 2026 | **Plugins free for everyone** | All plugins (BioNomen, GeoNames, GeoSpecies, NaturArea, Weather, Ollama, LM Studio, Prompt Context) are now freely downloadable, no email request needed anymore. **Windows and Linux**: install them from the graphical installer, «Plugins» section. **macOS**: download the zip from the [plugins page](https://offgallery.app/#beta) and extract into `plugins/`. Zips contain only code; data (maps, species databases) is downloaded at runtime. Includes a BioNomen fix: common names now always match the configured output language. |
+| 11 Jul 2026 | **Plugins free for everyone** | All plugins (BioNomen, GeoNames, GeoSpecies, NaturArea, Weather, Ollama, LM Studio, Prompt Context) are now freely downloadable, no email request needed anymore. **Windows and Linux**: install them from the graphical installer, «Plugins» section. **macOS**: download the zip from the [plugins page](https://offgallery.app/features.html#plugin) and extract into `plugins/`. Zips contain only code; data (maps, species databases) is downloaded at runtime. Includes a BioNomen fix: common names now always match the configured output language. |
 | 20 May 2026 | **Semantic search upgraded to SigLIP (Google)** | Replaces CLIP with `google/siglip-so400m-patch14-384`: natively multilingual (search in any language directly, no translation needed), trained on 10B image-text pairs, more accurate on natural language queries. 1152-float embeddings. |
 | 20 May 2026 | **Blazing-fast, interruptible semantic search** | Fully non-blocking: UI stays responsive during search across 22,000+ images. Working Stop button. Optimised two-pass fetch: embeddings loaded separately from metadata, metadata fetched only for results above threshold. |
 | 8 May 2026 | **Guided installer for Windows — [`OffGallerySetup.exe`](https://github.com/HEGOM61ita/OffGallery/releases/latest/download/OffGallerySetup.exe)** | 5-step wizard: detects your GPU (NVIDIA/AMD/CPU), installs Miniconda, Python, libraries, AI models (~8 GB) and optionally Ollama. No terminal, no manual configuration. Creates a Desktop shortcut. |
@@ -727,7 +740,7 @@ Enable automatic generation of tags, descriptions and titles via local LLM Visio
 
 The active backend is selected from **Configuration → LLM Connection**. Switching does not require a restart; existing database data is not affected.
 
-> **How to install them**: the plugins are free. On **Windows/Linux** use the graphical installer, «Plugins» section. On **macOS** download the zip from the [plugins page](https://offgallery.app/#beta) and extract the folder into `plugins/`.
+> **How to install them**: the plugins are free. On **Windows/Linux** use the graphical installer, «Plugins» section. On **macOS** they are already included in the folder downloaded by the install command; the zip from the [plugins page](https://offgallery.app/features.html#plugin) is only needed to update one by hand (extract the folder into `plugins/`).
 
 ### Data Plugins — contextual enrichment
 
@@ -741,7 +754,7 @@ Enrich photos already in the database with additional information derived from m
 | **Weather** | Historical weather conditions at time of capture | GPS + date/time + internet | Temperature, humidity, wind, precipitation, condition (clear/cloudy/rain…) |
 | **BioNomen** | Common biological names in 6 languages (GBIF) | BioCLIP | Common names added alongside scientific name in tooltip and tags |
 
-> **How to install them**: the plugins are free. On **Windows/Linux** use the graphical installer, «Plugins» section. On **macOS** download the zip from the [plugins page](https://offgallery.app/#beta) and extract the folder into `plugins/`. The zips contain only the code: data (WDPA/ESA maps, species databases) is downloaded at runtime from each plugin's configuration panel.
+> **How to install them**: the plugins are free. On **Windows/Linux** use the graphical installer, «Plugins» section. On **macOS** they are already included in the folder downloaded by the install command; the zip from the [plugins page](https://offgallery.app/features.html#plugin) is only needed to update one by hand (extract the folder into `plugins/`). The zips contain only the code: data (WDPA/ESA maps, species databases) is downloaded at runtime from each plugin's configuration panel.
 
 ## Supported Formats
 

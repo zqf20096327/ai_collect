@@ -201,6 +201,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 
 
 ### Agent Skills & Tools
+- [9RouterX](https://github.com/yanstd888/9routerx) — Single-binary Go self-hosted LLM gateway and token saver with an embedded dashboard and OpenAI/Anthropic-compatible routing across 416 provider entries. MIT.
 - [a7S Builder](https://github.com/A7s-AI/a7s-builder) — Wish-driven, agent-native SaaS starter and `START.md` playbook enabling coding agents to build and deploy full-stack AI products on Cloudflare Workers. MIT.
 - [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) — Addy Osmani's production-grade engineering skills for coding agents, mapped to the development lifecycle through 9 slash commands (`/spec`, `/plan`, `/build`, `/test`, `/review`, `/ship`). Skills also auto-activate by task; installs into 70+ agents via the open skills CLI. MIT.
 - [AlphaSift](https://github.com/ZhuLinsen/alphasift) — Multi-market quantitative stock screener CLI and 14-tool read-only MCP server with no-lookahead walk-forward / T+N pattern verification. Apache-2.0.
@@ -260,6 +261,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Mem0](https://github.com/mem0ai/mem0) — Universal memory layer for AI agents. Persistent, contextual.
 - [Memori](https://github.com/MemoriLabs/Memori) — Agent-native memory infrastructure. LLM-agnostic layer that turns agent execution and conversation into structured, persistent state for production systems.
 - [MemPalace](https://github.com/MemPalace/mempalace) — Local-first agent memory that stores conversation history verbatim (no summarizing or extraction) and retrieves it with scoped semantic search over a wings/rooms/drawers index. Pluggable backends (ChromaDB default; SQLite, Rust, Milvus, Qdrant, pgvector), MCP server, and mining of Claude Code sessions; reports 96.6% R@5 on LongMemEval with zero API calls. MIT.
+- [Mirabase](https://github.com/mirabase/mirabase) — Open-source context system where agents share versioned files, searchable knowledge, and cited long-term memory over MCP, with one token-budgeted context pack per task.
 - [OpenViking](https://github.com/volcengine/OpenViking) — Self-evolving context database for AI agents unifying agent memory, knowledge RAG, and skills; includes a portable Agent Plugins package format (agent-plugins.org). AGPL-3.0.
 - [ReMe](https://github.com/agentscope-ai/ReMe) — Alibaba's memory management kit for agents (formerly MemoryScope). File-based and vector-based memory with a dynamic procedural memory framework.
 - [SoL-Pi](https://github.com/NVlabs/SoL-Pi) — NVIDIA Research's token-efficiency extension for the pi coding agent, discovered through scaled auto-research loops ([paper](https://arxiv.org/abs/2609.20519)). Four opt-in mechanisms: edit-plus-validation fused into one tool call, paged handles for large repeated observations, compact log receipts whose every quotation is verified against the archived source, and plan-aware context compaction. No pi patches required. MIT.
@@ -331,6 +333,7 @@ AI Agents are autonomous systems that use LLMs to reason, plan, and take actions
 - [Anthropic Constitutional AI](https://www.anthropic.com/index/constitutional-ai-harmlessness-from-ai-feedback) — Self-improving AI safety through constitutions.
 - [Azure AI Content Safety](https://azure.microsoft.com/products/ai-services/ai-content-safety) — Content moderation for AI outputs.
 - [Deepsec](https://github.com/vercel-labs/deepsec) — Vercel Labs' security harness for finding vulnerabilities in your codebase powered by coding agents. Apache-2.0.
+- [DevLab MCP Scanner](https://github.com/devlab-group/mcp-scanner) — Security scanner for MCP servers that traces tool inputs to command, file and network sinks in source and npm/PyPI packages, and checks live-server authentication. Apache-2.0.
 - [Gram](https://github.com/speakeasy-api/gram) — MCP control plane with role-scoped access, policies, threat detection, and searchable audit events.
 - [Guardrails AI](https://github.com/guardrails-ai/guardrails) — Validation framework for LLM outputs.
 - [IronCurtain](https://github.com/provos/ironcurtain) — Open-source security layer for autonomous AI agents. Runs agents in isolated VMs to prevent prompt injection and rogue behavior.

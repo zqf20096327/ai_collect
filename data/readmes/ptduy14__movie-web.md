@@ -4,7 +4,7 @@
 
 ### A modern Next.js streaming platform with AI-powered translation, watch progress sync & personalized collections
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-000?style=for-the-badge&logo=vercel&logoColor=white)](https://movie-web-seven-beta.vercel.app/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit_Site-000?style=for-the-badge&logo=vercel&logoColor=white)](https://movieix.vercel.app/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-14-000?style=for-the-badge&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -16,12 +16,9 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/ptduy14/movie-web)](https://github.com/ptduy14/movie-web/commits/main)
 [![GitHub issues](https://img.shields.io/github/issues/ptduy14/movie-web)](https://github.com/ptduy14/movie-web/issues)
 
-[**🌐 Live Demo**](https://movie-web-seven-beta.vercel.app/) · [**🐛 Report Bug**](https://github.com/ptduy14/movie-web/issues) · [**✨ Request Feature**](https://github.com/ptduy14/movie-web/issues)
+[**🌐 Live Demo**](https://movieix.vercel.app/) · [**🐛 Report Bug**](https://github.com/ptduy14/movie-web/issues) · [**✨ Request Feature**](https://github.com/ptduy14/movie-web/issues)
 
 </div>
-
-> [!IMPORTANT]
-> **The live demo is offline until December 18.** It used up this month's free hosting allowance, mostly on crawler traffic, and keeping it up would mean paying for it. It comes back when the allowance resets on December 18, with changes that stop bots from burning through it again. Until then the demo link shows a hosting error page. The code still runs locally: see [Getting Started](#-getting-started).
 
 ---
 
@@ -183,7 +180,7 @@ npm install
 
 ### Environment Variables
 
-Create a `.env` file in the project root and fill in the following keys:
+Copy `.env.example` to `.env` in the project root and fill in the following keys:
 
 ```bash
 # ── Firebase (client) ─────────────────────────────────────────
@@ -199,7 +196,7 @@ NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
 FIREBASE_CREDENTIALS_BASE64=your_base64_service_account
 
 # ── TMDB ──────────────────────────────────────────────────────
-NEXT_PUBLIC_TMDB_ACCESS_TOKEN=your_tmdb_v4_access_token
+TMDB_ACCESS_TOKEN=your_tmdb_v4_access_token
 NEXT_PUBLIC_TMDB_IMG_DOMAIN=https://image.tmdb.org
 
 # ── Movie content source ──────────────────────────────────────
@@ -217,6 +214,24 @@ GROQ_MODEL=llama-3.3-70b-versatile
 
 # ── Cron security ─────────────────────────────────────────────
 CRON_SECRET=any_random_long_string
+
+# ── Redis (optional, Upstash) ─────────────────────────────────
+# Caches TMDB artwork and serves the data the cron jobs publish
+MOVIEIX_REDIS_KV_REST_API_URL=https://your-store.upstash.io
+MOVIEIX_REDIS_KV_REST_API_TOKEN=your_read_write_token
+
+# ── Analytics (optional, PostHog) ─────────────────────────────
+NEXT_PUBLIC_POSTHOG_KEY=phc_your_project_key
+NEXT_PUBLIC_POSTHOG_HOST=/api/__relay
+NEXT_PUBLIC_POSTHOG_UI_HOST=https://us.posthog.com
+# Local only: send events from `next dev`
+NEXT_PUBLIC_POSTHOG_ENABLE_DEV=false
+# Trending cron script only (GitHub Actions secrets, not needed on Vercel)
+POSTHOG_PROJECT_ID=your_project_id
+POSTHOG_PERSONAL_API_KEY=phx_your_personal_key
+
+# ── First-visit disclaimer ────────────────────────────────────
+NEXT_PUBLIC_DISCLAIMER_MODAL_ENABLED=true
 
 # ── Maintenance mode ──────────────────────────────────────────
 # "true" gates every user-facing route to the maintenance page and pauses
@@ -344,7 +359,7 @@ Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for more infor
 
 Project Link: [https://github.com/ptduy14/movie-web](https://github.com/ptduy14/movie-web)
 
-Live Demo: [https://movie-web-seven-beta.vercel.app/](https://movie-web-seven-beta.vercel.app/)
+Live Demo: [https://movieix.vercel.app/](https://movieix.vercel.app/)
 
 ---
 

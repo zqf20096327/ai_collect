@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  One Rust binary of 5 to 6 MB, and no background daemon. Ready to type in 8.2 ms, with 14 MB of memory at rest.<br>
+  One Rust binary of 5 to 7 MB, and no background daemon. Ready to type in 7.1 ms, with 14 MB of memory at rest.<br>
   It runs any model you pick, in your terminal, in Zed or VS Code over ACP, or in CI to review pull and merge requests.
 </p>
 
@@ -41,32 +41,32 @@ Six agents did three jobs on DeepSeek V4.1 Flash (the December 14 release), on D
 
 | Agent | 74 calls to an MCP server | Nine bugs to mend | Six modules to write | Price of the three |
 | :-- | --: | --: | --: | --: |
-| **llx 0.15.0** | **6.3 s** | **19 s** | **13 s** | 3.2¢ |
-| OpenCode 2.6.7 | 10 s · 1.6× | 33 s · 1.7× | 48 s · 3.7× | 2.8¢ · 0.9× |
-| Claude Code 2.1.358 | 23 s · 3.6× | 39 s · 2.0× | 45 s · 3.4× | 3.3¢ · 1.0× |
-| pi 1.11.0 | 30 s · 4.7× | 29 s · 1.5× | 51 s · 3.9× | **2.3¢** · 0.7× |
-| Copilot CLI 1.0.129 | 24 s · 3.8× | 64 s · 3.3× | 55 s · 4.2× | 3.9¢ · 1.2× |
-| Codex CLI 0.180.0 | 20 s · 3.2× | 48 s · 2.5× | 122 s · 9.2× | 4.7¢ · 1.5× |
+| **llx 0.16.0** | **8.0 s** | **18 s** | **14 s** | **2.2¢** |
+| OpenCode 2.6.7 | 10 s · 1.3× | 33 s · 1.8× | 48 s · 3.4× | 2.8¢ · 1.3× |
+| Claude Code 2.1.358 | 23 s · 2.8× | 39 s · 2.1× | 45 s · 3.1× | 3.3¢ · 1.5× |
+| pi 1.11.0 | 30 s · 3.7× | 29 s · 1.6× | 51 s · 3.6× | 2.3¢ · 1.0× |
+| Copilot CLI 1.0.129 | 24 s · 3.0× | 64 s · 3.5× | 55 s · 3.8× | 3.9¢ · 1.8× |
+| Codex CLI 0.180.0 | 20 s · 2.5× | 48 s · 2.6× | 122 s · 8.5× | 4.7¢ · 2.1× |
 
-Every run was solved. A model writes one word after another, so six modules written in one reply take as long as all six together. llx has the model name the parts that need nothing of each other and does them [at the same time](docs/tools.md#split). Each part reads its own files, which costs more: pi and OpenCode did the three jobs for less. `"split": false` in `settings.json` turns it off.
+Every run was solved. A model writes one word after another, so six modules written in one reply take as long as all six together. llx has the model name the parts that need nothing of each other and does them [at the same time](docs/tools.md#split). Each part reads its own files at the full price, but a session starts [from the cache](docs/usage.md#the-prompt-cache) of the one before it, so llx did the three jobs for about what pi did, the cheapest of the others. `"split": false` in `settings.json` turns the parts off.
 
-llx ran six hours after the others. An older build of it, which had run beside them, was run again beside 0.15.0 and took 73 s for the three jobs, where it had taken 78 s: the six modules went faster (38 s after 47 s), the other two jobs slower (9.7 s after 6.7 s, 26 s after 24 s).
+llx ran nine hours after the others. An older build of it, which had run beside them, was run again beside 0.16.0 and took 82 s for the three jobs, where it had taken 78 s: the six modules went faster (42 s after 47 s), the other two jobs slower (8.1 s after 6.7 s, 31 s after 24 s).
 
-<sub>Five runs of each job for llx, three for the others, but two of the MCP job for OpenCode and five for pi, which took 9 to 38 s. Every agent had a clean home with the settings it comes with. The MCP server took 200 ms a call, as one across the network does. The price is the host's. On its own GPT models Codex calls MCP servers from a program, as llx, OpenCode and pi do here; on this one it does not. Every run: [benchmark/compare](benchmark/compare/2026-12-25.json), and the older llx's [beside the others](benchmark/compare/2026-12-25-before-split-0530.json) and [beside 0.15.0](benchmark/compare/2026-12-25-before-split-1130.json); the script and how it is kept fair: [benchmark](benchmark/README.md#popular-agents-one-model).</sub>
+<sub>Ten runs of each job for llx, three for the others, but two of the MCP job for OpenCode and five for pi, which took 9 to 38 s. Every agent had a clean home with the settings it comes with. The MCP server took 200 ms a call, as one across the network does. The price is the host's. On its own GPT models Codex calls MCP servers from a program, as llx, OpenCode and pi do here; on this one it does not. Every run: [benchmark/compare](benchmark/compare/2026-12-25.json), and the older llx's [beside the others](benchmark/compare/2026-12-25-before-split-0530.json) and [beside 0.16.0](benchmark/compare/2026-12-25-before-split-1448.json); the script and how it is kept fair: [benchmark](benchmark/README.md#popular-agents-one-model).</sub>
 
 ## Measured
 
-Median of ten launches on Apple M5 (macOS 26), no model call: llx on 2026-12-25, the others on 2026-12-21. Linux isn't measured yet.
+Median of ten launches on Apple M5 (macOS 26), no model call: llx on 2026-12-26, the others on 2026-12-21. Linux isn't measured yet.
 
 | Agent | Ready to type | Memory at rest | On disk |
 | :-- | --: | --: | --: |
-| **llx 0.15.0** | **8.2 ms** | **14 MB** | **4.6 MB** |
-| Codex CLI 0.179.0 | 68 ms · 8.3× | 74 MB¹ · 5.4× | 385 MB · 84× |
-| jcode 1.11.7 | 154 ms³ · 19× | 98 MB³ · 7.1× | 182 MB · 40× |
-| Claude Code 2.1.353 | 180 ms · 22× | 187 MB · 14× | 337 MB · 73× |
-| pi 1.10.0 | 193 ms · 24× | 185 MB · 13× | 125 MB² · 27× |
-| GitHub Copilot CLI 1.0.129 | 461 ms⁴ · 56× | 325 MB · 24× | 192 MB · 42× |
-| OpenCode 1.19.5 | 2,159 ms · 263× | 873 MB · 63× | 361 MB · 79× |
+| **llx 0.16.0** | **7.1 ms** | **14 MB** | **4.7 MB** |
+| Codex CLI 0.179.0 | 68 ms · 9.6× | 74 MB¹ · 5.3× | 385 MB · 82× |
+| jcode 1.11.7 | 154 ms³ · 22× | 98 MB³ · 7.1× | 182 MB · 39× |
+| Claude Code 2.1.353 | 180 ms · 25× | 187 MB · 13× | 337 MB · 72× |
+| pi 1.10.0 | 193 ms · 27× | 185 MB · 13× | 125 MB² · 26× |
+| GitHub Copilot CLI 1.0.129 | 461 ms⁴ · 65× | 325 MB · 23× | 192 MB · 41× |
+| OpenCode 1.19.5 | 2,159 ms · 304× | 873 MB · 63× | 361 MB · 77× |
 
 <sub>¹ Plus its `app-server` daemon, which was already running and is not counted. ² Plus Node.js. ³ In four processes, its background server started again at each launch; 48 ms with the server already up. ⁴ Measured 2026-12-19. Raw runs and script (`uv run --with pyte benchmark/weight/footprint.py`): [benchmark/weight](benchmark/weight/README.md).</sub>
 
@@ -101,8 +101,9 @@ Run `/login` for a ChatGPT sign-in, OpenRouter, or a compatible provider from th
 llx is a model in a loop over five tools: `bash`, `apply_patch`, `ask`, `agents` and `jobs`, and a sixth, `mcp`, where it has MCP servers to call. It reads, searches and runs your checks through the shell, and changes files with patches.
 
 - **Independent pieces at the same time.** A model writes one word after another. When a job is several modules, failing test files or pages, llx has copies of the conversation do them all at once, each held to its own test, then checks the whole ([split](docs/tools.md#split)).
-- **Fast and small.** One Rust binary, about 3 MB compressed, with no runtime to install. Each agent it starts is a thread of the same process and adds about 1 MB ([measured](#what-each-more-agent-costs)).
+- **Fast and small.** One Rust binary, under 4 MB compressed, with no runtime to install. Each agent it starts is a thread of the same process and adds about 1 MB ([measured](#what-each-more-agent-costs)).
 - **Built from the ground up.** The core pieces run on Rust libraries built specifically for agents: [flowdown](https://github.com/localixai/flowdown) streams Markdown and terminal widgets with zero parser dependencies, [flowschema](https://github.com/localixai/flowschema) validates JSON Schema without allocating, and [flowapi](https://github.com/localixai/flowapi) generates typed ACP and MCP schemas. CI fails if the release binary for macOS or Linux grows past its limit.
+- **It sees what its tools give.** A screenshot an MCP server takes, a chart in the project, a PDF: the model sees the picture itself, in the size it reads best, a page's long screenshot in parts and many pictures on one sheet ([pictures](docs/tools.md#pictures-and-pdfs)).
 - **Sandboxed by default.** Commands run in the OS sandbox with no network. On macOS they write only inside the project (never `.git`); on Linux commands only read while file changes go through patches; on Windows, which has no sandbox for them, each command asks first. Anything outside asks first ([modes and trust](docs/modes.md)).
 - **Models from `models.dev` + local servers.** Use a ChatGPT sign-in, OpenRouter, your own key for compatible `models.dev` providers, or Ollama / LM Studio / `llama-server` ([models](MODELS.md)).
 - **Made for CI.** The same binary reviews pull and merge requests, answers `@llx` in a thread, returns JSON Schema output with CI exit codes, and strips your model key from every command it runs ([in CI](#in-ci-and-code-review)).
@@ -111,7 +112,7 @@ llx is a model in a loop over five tools: `bash`, `apply_patch`, `ask`, `agents`
 
 `llx exec` runs one task and prints the answer (or JSON matching `--schema`), returning exit codes your pipeline can branch on (0 done, 1 no data, 2 out of turns/time/budget, 3 error). It works through `bash` with `gh`, `git` and your project's tools, with no built-in prompt, so the same task runs anywhere there is a shell.
 
-- **Where it runs:** GitHub Action `localixai/localix-cli@v0`, image `ghcr.io/localixai/localix-cli` (Linux x86_64 and arm64), or the install script (about 3 MB compressed).
+- **Where it runs:** GitHub Action `localixai/localix-cli@v0`, image `ghcr.io/localixai/localix-cli` (Linux x86_64 and arm64), or the install script (under 4 MB compressed).
 - **What it does:** PR/MR review with inline comments, `@llx` replies, issue triage, failed-run explanations, release notes ([examples](examples/README.md)).
 - **Key isolation:** your key is stripped from every command's environment, and the posting job holds no model key ([two-job pattern](docs/ci.md#the-two-job-pattern)).
 
@@ -154,7 +155,7 @@ Apart from the Claude Code plugin below, llx itself loads [Agent Plugins](https:
 
 ## In other agents
 
-Other coding agents (Claude Code, Codex, Cursor, Gemini CLI, OpenCode) or scripts can also call `llx` as a helper to offload reading tasks to another model or run quick judgments (`llx decide`). First install the `llx` binary above and configure a provider (or local server); `llx decide` and default run advice (`--reasoning auto`, when an OpenRouter key is set) call `~typesafe/jev-latest` on OpenRouter (`--no-advice` skips advice).
+Other coding agents (Claude Code, Codex, Cursor, Gemini CLI, OpenCode) or scripts can also call `llx` as a helper to offload reading tasks to another model or run quick judgments (`llx decide`). First install the `llx` binary above and configure a provider (or local server); `llx decide` calls `~typesafe/jev-latest` on OpenRouter.
 
 In **Claude Code**:
 
@@ -166,22 +167,21 @@ On an older Claude Code: `/plugin marketplace add localixai/localix-cli`, then `
 
 ## What each more agent costs
 
-An agent llx starts is a thread of the same process. A stand-in model told `llx exec` to start agents, each running a command, and the memory of llx 0.15.0 while they all worked was (2026-12-25):
+An agent llx starts is a thread of the same process. A stand-in model told `llx exec` to start agents, each running a command, and the memory of llx 0.16.0 while they all worked was (2026-12-26):
 
 | Agents working | llx's memory | Each agent |
 | --: | --: | --: |
-| 0 | 9.9 MB | |
-| 1 | 10.8 MB | 0.9 MB |
-| 3 | 12.0 MB | 0.7 MB |
-| 6 | 13.8 MB | 0.7 MB |
+| 0 | 9.8 MB | |
+| 1 | 10.8 MB | 1.0 MB |
+| 3 | 12.2 MB | 0.8 MB |
+| 6 | 14.0 MB | 0.7 MB |
 
-<sub>Medians of three runs, in which one agent cost between 0.6 and 0.9 MB. The stand-in's conversations are a few lines long, and a real agent adds what its conversation holds. `python3 benchmark/weight/agents_memory.py` repeats it, with no key.</sub>
+<sub>Medians of three runs, in which one agent cost between 0.7 and 1.0 MB. The stand-in's conversations are a few lines long, and a real agent adds what its conversation holds. `python3 benchmark/weight/agents_memory.py` repeats it, with no key.</sub>
 
 ## When not to use llx
 
 - You want one polished desktop/IDE ecosystem with built-in browser/computer control: larger agents ship more tooling out of the box.
 - You want a sandbox on Windows: there is none llx can use there, so it asks about each command instead of confining it.
-- You want zero third-party routing when an OpenRouter key is set: `llx decide` and `--reasoning auto` call `~typesafe/jev-latest` on OpenRouter (pass `--no-advice` or set `LLX_NO_ADVICE=1` to skip advice).
 
 ## Documentation
 
@@ -202,6 +202,8 @@ All of it is also on [cli.localix.ai/docs](https://cli.localix.ai/docs).
 ## Support
 
 llx is free and made by a small lab without investors. If it saves you time, you can [buy us a coffee](https://buymeacoffee.com/localix).
+
+Questions, ideas and what you built are welcome on Reddit, in [r/LocalixLab](https://www.reddit.com/r/LocalixLab/).
 
 ## Contributing
 

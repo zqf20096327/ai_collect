@@ -3,16 +3,16 @@
 # SALT
 
 <p align="center">
-  <img src="salt/assets/flow.webp" width="100%">
+  <img src="salt/assets/flow.webp" width="100%" alt="A long document becoming a keyword trie, and a budget picking the sentences that go into the prompt">
 </p>
 
 ## Salience-Aware Lexical Trie for Long-Context Compression
 
-[![][emnlp-shield]][emnlp-link]
-[![][version-shield]][release-link]
-[![][docs-shield]][docs-link]
-[![][license-shield]][license-link]
-[![][arxiv-shield]][arxiv-link]
+[![EMNLP 2026 paper][emnlp-shield]][emnlp-link]
+[![Latest release][version-shield]][release-link]
+[![Documentation][docs-shield]][docs-link]
+[![License: MIT][license-shield]][license-link]
+[![arXiv preprint][arxiv-shield]][arxiv-link]
 
 </div>
 
@@ -91,7 +91,7 @@ so it is the fastest way to find where a change belongs:
 │ 1 INGEST         documents and turns become clean sentences              │
 │   documents      pypdf extract · furniture scrub · tables and            │
 │                  pseudocode under captions · references dropped          │
-│   turns          every exchange, near-duplicates gated out               │
+│   turns          every exchange, exact repeats dropped                   │
 │   background     ingest runs off the reply path                          │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ 2 INDEX          once per sentence, reused by every turn                 │
@@ -101,7 +101,8 @@ so it is the fastest way to find where a change belongs:
 │                  a §file branch per salt@ file + the conversation        │
 ├──────────────────────────────────────────────────────────────────────────┤
 │ 3 SELECT         once per turn, five questions in order                  │
-│   whether        a gate may skip memory                         opt-in   │
+│   whether        not while the tail holds everything said                │
+│                  a gate may skip memory                         opt-in   │
 │   where          branch scores pick the files, chat always in            │
 │   when           a date on the line puts its own days first              │
 │   how much       20% of that, under a 4k-token ceiling                   │
@@ -143,8 +144,8 @@ Where each stage lives, module by module, is mapped in
 
 Requires Python 3.10 and a CUDA GPU with an NVIDIA driver 570 or newer,
 since the pinned torch is built for CUDA 12.8. Everything but vLLM also
-runs without one, just slower: `saltChat` and the quick start switch to
-the CPU on their own, and `salt` and `eval.py --backend hf` take
+runs without one, just slower: `salt`, `saltChat` and the quick start
+switch to the CPU on their own, and `eval.py --backend hf` takes
 `--device cpu`.
 
 **1. Clone the repository**
@@ -244,8 +245,10 @@ the results. Every command, flag, and knob is documented on the
 
 `saltChat` is an interactive chat REPL where SALT is the conversation memory:
 one persistent trie per conversation grows with every exchange (and any
-attached documents), and each turn it compresses the accumulated history into
-a query-biased context block under the token budget.
+attached documents). The model reads the recent messages word for word. Once
+they no longer hold the whole conversation, or a document is attached, each
+turn compresses the rest into a query-biased context block under the token
+budget.
 
 ```bash
 saltChat --add Qwen/Qwen2.5-0.5B-Instruct --alias qwen05
@@ -255,15 +258,16 @@ saltChat --model qwen05 --conversation-id demo1 --doc report.txt
 The first command downloads a small model and names it `qwen05`, and is
 needed once. The second starts a chat with it over a file of yours.
 
-Each turn searches the attached files the question is about, any file of
-one or two sentences and, when the question names a day, a month or a
-span, the exchanges filed inside it, with the few closest from outside
-when its words are found better there, so the memory block comes from
-where the answer is. The block is a fifth of that, and a ceiling that is
-on by default stops it at 4096 tokens, so in a long session it keeps the
-same size and covers a smaller share of what is remembered. Two opt-in
-numbers size that block at its edges: `--memory-floor` reads at least
-400 words while a session is young, and `--memory-hold` reads at most
+For that block a turn searches the attached files the question is about,
+any file of one or two sentences and, when the question names a day, a
+month or a span, the exchanges filed inside it, with the few closest from
+outside when its words are found better there, so the block comes from
+where the answer is. The block is a fifth of the words in those files and
+the conversation, and a ceiling that is on by default stops it at 4096
+tokens, so in a long session it keeps the same size and covers a smaller
+share of what is remembered. Two opt-in
+numbers size that block at its edges: `--memory-floor` raises it to at
+least 400 words while a session is young, and `--memory-hold` stops it at
 400 on a turn the memory holds nothing for. A persistent server started
 with `saltServe` keeps the model loaded and its cache warm between
 chats, so a resumed conversation picks up without re-reading its
@@ -272,7 +276,7 @@ guide](https://oteomamo.github.io/SALT/latest/chatbot/) covers the
 concepts, the [Serving](https://oteomamo.github.io/SALT/latest/serving/)
 page covers the server, and the
 [Options](https://oteomamo.github.io/SALT/latest/options/) page lists
-every flag in one line each, including the off-by-default switches that
+the flags in one line each, including the off-by-default switches that
 make long sessions better.
 
 Helper models can take a turn apart and answer the pieces before the
@@ -297,6 +301,11 @@ ask when the dentist is. The
 [MCP server](https://oteomamo.github.io/SALT/latest/mcp/) page has the
 line for each of the other programs, and two hooks that save every
 message without waiting for the model to do it.
+
+It works the other way round too: `saltChat --mcp servers.json` lets the
+chat model use the tools of MCP servers, such as one for files or notes,
+and asks you before a tool runs. See
+[Tools](https://oteomamo.github.io/SALT/latest/tools/).
 
 ## 🔬 Results
 

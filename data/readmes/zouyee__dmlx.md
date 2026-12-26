@@ -325,24 +325,31 @@ src/
 │   └── prefix_cache.zig             system-prompt prefix cache & disk snapshots
 ├── server/                          HTTP & WebSocket endpoints (OpenAI / Responses / Anthropic / Realtime / Audio)
 ├── audio/                           native Mel spectrogram, Silero VAD v6, Whisper STT & Kokoro-82M TTS
+├── native_loader/                   unified TensorStore (Safetensors BF16/Q4/FP8/NVFP4/MXFP4 + pure-Zig GGUF v2/v3)
 ├── metal_infer/
-│   ├── metal_runtime.{m,zig}        Zero-MLX Metal device, buffer pool & command queue runtime
-│   ├── metal_kv_cache.h             unified dynamic KV cache, DmlxKvSnapshot & Hadamard+INT8 KV compression
-│   ├── metal_prefill_attn.{m,zig}   0-MB online Q8_GS32 FlashAttention MMA prefill kernels
-│   ├── metal_prefill_gemm.{m,zig}   shared prefill GEMM kernels (Metal + hybrid CPU SME)
-│   ├── metal_gqa_decode.{m,zig}     shared GQA decode & FlashAttention kernels
-│   ├── cpu_sme.h                    Apple Accelerate (SME/AMX) heterogeneous GEMM helper
-│   ├── ane_common.h + vit_ane.{h,m} AppleNeuralEngine runtime, IOSurface, MIL & fused ViT MLP
-│   ├── qwen4_verify.{m,zig}         Qwen4 40-layer single-CB Metal verify & prefill engine
-│   ├── muse_glimmer_verify.{m,zig}  Muse-Glimmer-1.5 single-CB Metal verify (`BN=16 BM=16`) & ANE prefill
-│   ├── inkling2_verify.{m,zig}      Inkling-2-Mini single-CB Metal verify & prefill engine
-│   ├── qwen38_verify.{m,zig}        Qwen3.8 single-CB Metal verify engine
-│   ├── gemma4_verify.{m,zig}        Gemma 4 31B-IT single-CB Metal verify (`WK=6`), Split-K SDPA & ANE GeGLU
-│   ├── qwen3_omni_verify.{m,zig}    Qwen3-Omni Thinker + Talker + CodePredictor + NLC Code2Wav
-│   ├── dflash2_native.{m,zig}       shared DFlash2 native Metal speculative drafter
-│   └── engine.c                     DeepSeek V4 native Metal engine
+│   ├── shaders/                     20 standalone pure-ASCII `.metal` shaders embedded via `shaders.zig` (+ `models/moe_kernel.metal`)
+│   ├── metal_shim.{h,m,zig}         thin ARC Metal C-ABI shim (batch dispatch, shared events, ICB, residency)
+│   ├── ane_shim.{h,m,zig}           thin ARC AppleNeuralEngine C-ABI shim (IOSurface, async event eval)
+│   ├── verify_common.zig            shared pure-Zig Metal orchestration helpers (`BufSlice`, `Q4Buf`, `ResidencyList`, `CachedBufSlice`)
+│   ├── metal_runtime.zig            pure-Zig Zero-MLX Metal device, buffer pool, residency heartbeat & command queue runtime
+│   ├── metal_kv_cache.zig           pure-Zig dynamic KV cache, `KvSnapshot` & Hadamard+INT8/Q4 KV compression
+│   ├── ane_split.zig                pure-Zig dynamic-MIL resident ANE SwiGLU/GeGLU FFN engine (`DmlxAneFfn`)
+│   ├── metal_prefill_attn.zig       pure-Zig 0-MB online Q8_GS32 FlashAttention MMA prefill orchestrator
+│   ├── metal_prefill_gemm.zig       pure-Zig shared prefill GEMM & Metal 4 MPP/MoE orchestrator
+│   ├── metal_gqa_decode.zig         pure-Zig shared GQA decode & FlashDecoding orchestrator
+│   ├── metal_lmhead.zig             pure-Zig fused Q4_G64 M=1..16 / Q8 bit-plane LM-head & GPU sampler
+│   ├── vit_ane.zig + qwen4_ane.zig  pure-Zig ANE ViT MLP & Qwen4 resident ANE projection engines
+│   ├── qwen4_verify.zig             pure-Zig Qwen4 40-layer single-CB Metal verify & prefill engine
+│   ├── muse_glimmer_verify.zig      pure-Zig Muse-Glimmer-1.5 single-CB Metal verify (`BN=16 BM=16`) & ANE prefill
+│   ├── inkling2_verify.zig          pure-Zig Inkling-2-Mini single-CB Metal verify & prefill engine
+│   ├── qwen38_verify.zig            pure-Zig Qwen3.8 single-CB Metal verify engine
+│   ├── gemma4_verify.zig            pure-Zig Gemma 4 31B-IT single-CB Metal verify (`WK=6`), Split-K SDPA & ANE GeGLU
+│   ├── qwen3_omni_verify.zig        pure-Zig Qwen3-Omni Thinker + Talker + CodePredictor + NLC Code2Wav
+│   └── dflash2_native.zig           pure-Zig shared DFlash2 native Metal speculative drafter
 ├── models/
-│   ├── common/                      shared Dual-SAM, native_speculative, native_calibration (OLS c0/c1), lrfu_expert_cache, expert_pread
+│   ├── common/                      DmlxGraphEngine, GenericNativeRunner, NativeModelAdapter, PrefixStore, StreamingMoeExecutor, Dual-SAM/Calibration
+│   ├── generic/                     zero-ObjC declarative adapter for Llama/Mistral/Qwen2/Qwen3/Gemma2/Gemma3/GGUF
+│   ├── deepseek_v4/                 pure-Zig DeepSeek-V4-Flash runner, MLA, Streaming MXFP4 MoE, atomic KV tx & DSpark drafter
 │   ├── qwen4/                       Qwen4-35B-A3B Zero-MLX runner, ANE, QSA, PLE & DFlash2
 │   ├── muse_glimmer/                Muse-Glimmer-1.5-30B Zero-MLX runner, vision & DFlash2
 │   ├── inkling2/                    Inkling-2-Mini Zero-MLX runner & ANE prefill
@@ -375,7 +382,7 @@ docs/                                adaptation guides, agent E2E playbook, KV m
 
 ## Acknowledgments
 
-Zero-MLX native Metal + CoreML/ANE + CPU SME runtime written in Zig & Objective-C, originally bootstrapped alongside [Apple MLX](https://github.com/ml-explore/mlx).
+Zero-MLX native Metal + CoreML/ANE + CPU SME runtime written in Zig (with 4 thin Objective-C Apple-framework shims: `metal_shim.m`, `ane_shim.m`, `imageio_decode.m`, `macos_tts.m`), originally bootstrapped alongside [Apple MLX](https://github.com/ml-explore/mlx).
 
 Custom kernels and techniques include work adapted from:
 

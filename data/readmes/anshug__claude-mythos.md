@@ -42,7 +42,7 @@ This framework makes LLMs do the same.
 ## 🧠 Architecture
 
 ```
-RECON → HUNTER → ADVERSARIAL → EXPLOIT → TRIAGE → AI SECURITY
+RECON → HUNTER → ADVERSARIAL → EXPLOIT → TRIAGE → AI SECURITY → SECRETS & SUPPLY CHAIN
 ```
 
 Each agent has a specialized role:
@@ -55,6 +55,7 @@ Each agent has a specialized role:
 | Exploit | Validates with PoCs |
 | Triage | Scores severity (CVSS) |
 | AI Security | Detects LLM-specific risks |
+| Secrets & Supply Chain | Finds exposed secrets, dependency risks, and CI/CD weaknesses |
 
 ---
 

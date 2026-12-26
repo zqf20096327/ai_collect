@@ -11,6 +11,8 @@
 <p align="center">
   <a href="README_CN.md">中文</a>
   ·
+  <a href="https://gary2005.github.io/cs-net/?lang=en">Website</a>
+  ·
   <a href="#quick-start">Quick start</a>
   ·
   <a href="#download-the-ai-models">Download models</a>
@@ -54,7 +56,10 @@ bash tools/demo_extract/build_sidechannel.sh      # PowerShell: bash is Git Bash
 # 2) unpack the map geometry (maps/*.obj.zip -> *.obj, ~1 GB on disk)
 python scripts/extract_maps.py
 
-# 3) run the app
+# 3) preprocess each map vertex's walkable-voxel id for vertex-tint map control
+python scripts/build_vertex_tile.py
+
+# 4) run the app
 python -m app --port 5000                         # pick a library, then serve
 ```
 
@@ -149,8 +154,9 @@ visualizer predictor both go through the single
    has the same button, backed by the same endpoint.
    **加入关注 / Watch** follows the **Steam account**, not the name, so the same
    person stays highlighted whichever platform (or in-game name) they play under.
-5. **Turn on AI** — bottom of the replay page: **AI 预测面板** (round win chance,
-   per-player five heads) and **AI 对枪** (who wins the next duel, as an arc).
+5. **Turn on AI** — in the right sidebar's **Analysis** switches on the replay page:
+   **AI 预测面板** (round win chance, per-player five heads) and **AI 对枪**
+   (who wins the next duel, as an arc).
    The library page's top bar has the same **一键分析 / Analyze all** button as
    the players page: one click fills the traditional and AI caches for every
    demo in the library (the badge counts what is still missing).
@@ -166,6 +172,7 @@ visualizer predictor both go through the single
 ```
 app/                              The web app: demo library, player pages, AI panels (Flask + SQLite)
 visualizer/                       3D replay studio (Flask + Three.js) — also the site logo
+site/                             Static GitHub Pages showcase (no build step)
 tools/demo_extract/               .dem -> .csz extractor: per-tick, zstd, smoke/fire decoders
 training/                         PyTorch models and trainers (what the AI panels load)
 scripts/training_data/            .csz -> task datasets for training

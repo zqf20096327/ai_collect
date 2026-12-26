@@ -4,7 +4,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/cxknotjj/chinese-novel-atlas?style=social)](https://github.com/cxknotjj/chinese-novel-atlas)
 [![contract](https://github.com/cxknotjj/chinese-novel-atlas/actions/workflows/contract.yml/badge.svg)](https://github.com/cxknotjj/chinese-novel-atlas/actions/workflows/contract.yml)
-[![version](https://img.shields.io/badge/version-4.26.0-A6314A)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-4.36.0-A6314A)](CHANGELOG.md)
 [![downloads](https://img.shields.io/github/downloads/cxknotjj/chinese-novel-atlas/total?color=8A7254)](https://github.com/cxknotjj/chinese-novel-atlas/releases)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3D6B7D)](https://www.python.org/)
 [![tests](https://img.shields.io/badge/tests-CI-5A7A5E)](https://github.com/cxknotjj/chinese-novel-atlas/actions)
@@ -159,11 +159,13 @@ npx skills add cxknotjj/chinese-novel-atlas -y -g
 ```bash
 # 样书/短篇每章不足 300 字时加 --min-chars 0（默认丢弃短章）
 python scripts/chunk.py --book "output/我的书" --src "path/我的书.txt"
+python scripts/realms.py --book "output/我的书" write   # 定境界体系，抽取之前跑
 # 标注只在第一次传，会写进 output/我的书/meta.json，之后重跑不用再带
 python scripts/merge.py --book "output/我的书" --genre 仙侠 --platform 起点
 python scripts/mentions.py --book "output/我的书" apply
+python scripts/places.py --book "output/我的书" write   # 地点 level/branch/type 不由 merge 生成
 python scripts/validate.py --book "output/我的书"
-python scripts/place_levels.py --book "output/我的书" check   # 地点 level/branch 不由 merge 生成
+python scripts/places.py --book "output/我的书" check   # 出图前的硬门槛
 python scripts/build.py --book "output/我的书"
 ```
 
@@ -180,7 +182,7 @@ python scripts/build.py --book "output/我的书"
 
 换模型或思考强度后耗时会明显变化。
 
-**单页默认名字是 `index.html`。** 一本书只产一份单页档案，`build.py` / `atlas_map.py build` 默认都写 `index.html`；发布入口只认 `index.html`，确需另存副本时才显式传 `--name`，不要用它当第二份入口。
+**单页默认名字是 `index.html`。** 一本书只产一份单页档案，`build.py` 默认写 `index.html`；发布入口只认 `index.html`，确需另存副本时才显式传 `--name`，不要用它当第二份入口。
 
 **没有样书**：安装包只带脚本与素材，不带示例小说；直接用自己的书跑上面的流程即可。行为变更见仓库根 [`CHANGELOG.md`](CHANGELOG.md)。
 
@@ -217,8 +219,8 @@ python scripts/build.py --book "output/我的书" --delivery link  # 站点：in
 ### 5. 地图
 
 ```bash
-python skills/novel-atlas/scripts/atlas_map.py --project-root . levels --book "output/我的书"
-python skills/novel-atlas/scripts/atlas_map.py --project-root . audit  --book "output/我的书"
+python skills/novel-atlas/scripts/atlas_map.py levels --book "output/我的书"
+python skills/novel-atlas/scripts/atlas_map.py audit  --book "output/我的书"
 ```
 
 地图是 `map` 流程的输出，不是产品入口：
@@ -286,8 +288,8 @@ output/我的书/
 ## 🔁 版本与重跑
 
 ```bash
-python scripts/snapshot.py --book "output/我的书" --label 500章
-python scripts/snapshot.py --diff output/我的书/versions/v1.json output/我的书/versions/v2.json
+python scripts/snapshot.py --book "output/我的书" save --label 500章
+python scripts/snapshot.py diff output/我的书/versions/v1.json output/我的书/versions/v2.json
 ```
 
 快照记录 fingerprint、counts、实体/地点/伏笔/概念 `name → id` 映射；`diff` 输出新增、删除、ID 漂移。重跑/换版后同名对象换 ID 会被标出来。

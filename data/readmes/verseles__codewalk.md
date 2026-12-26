@@ -147,6 +147,7 @@ Ask for a diagram and you see the diagram, not its source code:
 - **Mermaid.** 28 diagram types drawn natively on every platform, in your theme's colors. Open one full screen to pan and zoom, or save it as PNG.
 - **Math and drawings.** LaTeX formulas and SVG drawings appear in the conversation.
 - **Images.** Several images in a row become a gallery you can swipe in full screen.
+- **Audio and video.** A link to an audio or a video, in the project or on the web, becomes a player (audio links stay links in the browser version, and on Linux a video opens in your own player).
 - **Tables and code.** On narrow screens, wide tables turn into readable blocks. Code is highlighted and copies with a tap.
 
 Agents use these more when they know about them: [tell your agent what CodeWalk shows](#tell-your-agent-what-codewalk-shows).
@@ -195,14 +196,15 @@ In the browser, Codex and Claude Code quotas need the Codex CLI and Claude Code 
 
 - **Files.** Browse the project, find a file by name (`Ctrl/⌘+P`), and open the paths an answer mentions at the right line. View pictures and listen to audio, and open, save or share any file, from PDFs to APKs.
 - **Changes.** See every changed file, uncommitted or on the branch, with its diff (OpenCode).
-- **Manage the server.** On OpenCode, see scheduled automations, MCP servers and the approvals you saved, and pause, connect or revoke them.
+- **Manage the server.** On OpenCode, see scheduled automations, MCP servers and the approvals you saved, and pause, connect or revoke them. On Claude Code, see a project's MCP servers and turn them on or off.
 - **Editor.** Make small edits to text files up to 64 KB, with tabs and syntax highlighting.
 - **Terminal.** Open the project's terminal, with extra keys on phones, or type `!` to run one command.
 - **Several projects and servers.** Conversations are grouped by project, with tabs if you want them, and you can switch servers at any time.
 
 ### Made for your device
 
-- **Phone and desktop layouts.** Material 3 themes, and keyboard shortcuts you can change.
+- **Phone and desktop layouts.** Each follows its screen, with keyboard shortcuts you can change.
+- **Your look.** Nine color themes, including ones inspired by Claude and Codex, or your wallpaper's colors where the system offers them. Choose the fonts for text and code too.
 - **Notifications.** The system tells you when a conversation needs your approval, has a question, stops with an error or finishes, while CodeWalk runs. On Android, refuse, allow a short request once or answer a simple question right there.
 - **Notifications with the app closed (experimental, Android).** An OpenCode 2.4.5+ server can reach your phone while CodeWalk is closed. Messages are encrypted for your phone and travel through a UnifiedPush app you choose, such as [ntfy](https://ntfy.sh). Turn it on in Settings > Experimental.
 - **14 languages.** English, Português (Brasil), Español, Deutsch, Français, Italiano, Русский, 中文, 日本語, 한국어, हिन्दी, বাংলা, العربية, and اردو, with right-to-left layouts.

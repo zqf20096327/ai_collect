@@ -170,13 +170,49 @@ No telemetry, no analytics, no account and no ATOM server. Every line of code is
 
 ## What's new
 
-**4.0.41, the current release**
+**4.0.46, the current release**
+
+- **One tap to read Engram's pictures:** once Engram is connected, "Make ATOM do more" shows "Read text in Engram's pictures" under it. One Turn on gets everything ATOM needs to read the text in Engram's screenshots and photos on your phone, instead of two downloads in two places.
+
+<details>
+<summary><b>Earlier: 4.0.45</b></summary>
+
+- **ATOM reads pictures for Engram, on your phone:** with "Read text in pictures" on in ATOM, Engram can ask ATOM to read the text in a screenshot or photo it keeps. The picture is read on the phone, never online, and ATOM keeps no copy of it or its text. Only Engram, checked by its signing key, can ask, under the link you already allowed.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.44</b></summary>
+
+- **Choose an AI:** before any AI is set up, the button at the top of the chat reads "Choose an AI" and opens the list of AI services, instead of showing a default you never picked with "add key".
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.43</b></summary>
+
+- **A clear first step for online AI:** on a new phone, the "First, choose how ATOM thinks" card's "Online AI" button now opens the list of AI services, with one plain line on what to do: pick the AI you use, like ChatGPT or Gemini, then sign in or paste its key. "On this phone" still gets the free AI in one tap.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.42</b></summary>
+
+- **Teach your voice right away:** turning on "Hey ATOM" in Settings opens "Teach ATOM your voice" once, if ATOM does not know your voice yet, so it wakes for you from the start.
+- **Answers from a web page, not loops:** when ATOM's browser reads the same page a second time, it is told the page has nothing more and answers you from what it read, instead of reading it again and again on a slow phone.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.41</b></summary>
 
 - **Hey ATOM learns your voice:** in Settings > Speech, tap "Teach ATOM your voice" and say "Hey ATOM" 4 times. ATOM then wakes for you even if it rarely heard you before, in a quiet or a noisy room. It keeps only what it needs to recognise you, locked on your phone, and "Forget" removes it.
 - **Fewer wakes from videos:** while a video or music plays out loud, "Hey ATOM" needs to hear you much more clearly, and once it knows your voice, it listens only for you then.
 - **You can see what you type:** typing in the Hey ATOM panel moves it above the keyboard, so the field stays in sight.
 - **Reminders stay reminders:** "remind me at 9 to …" is always saved as a reminder at that time, even when the AI writes it another way.
 - **The number you give is the number texted:** if the AI makes up a contact, ATOM texts the one number you gave, with your message, and waits longer for Messages on a slow phone.
+
+</details>
 
 <details>
 <summary><b>Earlier: 4.0.40</b></summary>

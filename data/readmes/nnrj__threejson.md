@@ -37,6 +37,8 @@ npm install @threejson/assets
 
 ## Development environment
 
+**[SceneStudio (alpha)](apps/scene-studio/README.md)** is a standalone editor for interactive 2D lessons. Run `npm run dev --workspace @threejson-apps/scene-studio` after installing workspace dependencies. Try the editable Pythagorean theorem activity, then export a single offline HTML file. The editor UI and [authoring guide](docs/zh/scene-studio.md) are currently in Chinese.
+
 To run tests, examples, and external tools (agent bridges, MCP) in this repo, use **Node.js 24+**.
 
 ```bash

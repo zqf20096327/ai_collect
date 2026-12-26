@@ -23,7 +23,7 @@
 * [Finite Elements](#finite-elements)
 * [Fortran Books and Tutorials](#fortran-books-and-tutorials)
 * [Games and Puzzles](#games-and-puzzles)
-* [Graphics, Plotting and User Interfaces](#graphics-plotting-and-user-interfaces)
+* [Graphics, Plotting, and User Interfaces](#graphics-plotting-and-user-interfaces)
 * [General Purpose](#general-purpose)
 * [Interoperability](#interoperability)
 * [Interpolation](#interpolation)
@@ -47,10 +47,10 @@
 * [Reactor Physics](#reactor-physics)
 * [Regular Expressions](#regular-expressions)
 * [Root Finding](#root-finding)
-* [Quantum Chemistry and Electronic Structure](#Quantum-Chemistry-and-Electronic-Structure)
+* [Quantum Chemistry and Electronic Structure](#quantum-chemistry-and-electronic-structure)
 * [Sorting](#sorting)
 * [Special Functions](#special-functions)
-* [Statistics](#Statistics)
+* [Statistics](#statistics)
 * [Strings](#strings)
 * [Time Series](#time-series)
 * [Unclassified](#unclassified)
@@ -409,7 +409,7 @@ M. Fenucci and B. Novaković, <i>Serbian Astronomical Journal</i> (2022)
 
 [TRIPTYCH](https://github.com/pau-amaro-seoane/triptych): simulates the collision of two stars, including the orbital trajectories, merger, and evolution of the merger product, by Pau Amaro Seoane and James C. Lombardi Jr. The code therefore joins three branches of stellar astrophysics: dynamics, hydrodynamics and evolution.
 
-[Turbospectrum_NLTE](https://github.com/bertrandplez/Turbospectrum_NLTE): synthetic stellar spectra calculator in local/non-local thermodynamic equilibirum (LTE/NLTE), by Bertrand Plez et al.
+[Turbospectrum_NLTE](https://github.com/bertrandplez/Turbospectrum_NLTE): synthetic stellar spectra calculator in local/non-local thermodynamic equilibrium (LTE/NLTE), by Bertrand Plez et al.
 
 [tycho](https://github.com/aerhianna/tycho): hydrodynamics/evolution code and suite of analysis programs. An associated paper is [TYCHO: Stellar evolution code](2013), by D. Arnett
 
@@ -666,7 +666,7 @@ StormSurgeLive, provides software infrastructure for automating ADCIRC for real 
 
 [bin-microphysics-model](https://github.com/UoM-maul1609/bin-microphysics-model): bin-microphysics cloud model used in research and teaching, by Paul J. Connolly, who has other projects for cloud physics
 
-[CAPE](https://github.com/KlemensBarfus/CAPE): calculates Convectively Available Potential Energy (CAPE), which describes the instabilily of the atmosphere and provides an approximation of updraft strength within a thunderstorm, by Klemens Barfus
+[CAPE](https://github.com/KlemensBarfus/CAPE): calculates Convectively Available Potential Energy (CAPE), which describes the instability of the atmosphere and provides an approximation of updraft strength within a thunderstorm, by Klemens Barfus
 
 [C_ClWxSim](https://github.com/RosesHaveThorns/C_ClWxSim): very simplistic weather and climate simulator for worldbuilding, from RosesHaveThorns
 
@@ -784,4 +784,4 @@ StormSurgeLive, provides software infrastructure for automating ADCIRC for real 
 
 [pytdlpack](https://github.com/eengl/pytdlpack): Python interface for reading and writing TDLPACK data, by eengl
 
-[RegCM](https://github.com/ictp-esp/RegCM): Regional Cli
+[RegCM](https://github.com/ictp-esp/RegCM): Regional Cl

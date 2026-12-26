@@ -300,7 +300,7 @@ curl "https://open-aristotle.com/api/v1/search?q=aspirin+bleeding"
 curl https://open-aristotle.com/api/v1/query -H "Content-Type: application/json" -d '{"query": "fact(Drug, treats, hypertension)."}'
 ```
 
-**Tools.** Both offer five read-only tools: `get_formalism`, `search`, `get_concept`, `find_facts` and `query`. Inputs, outputs
+**Tools.** Both offer six read-only tools: `get_formalism`, `list_articles`, `search`, `get_concept`, `find_facts` and `query`. Inputs, outputs
 and examples: [docs/TOOLS.md](docs/TOOLS.md). Or try them on the [API/MCP page](https://open-aristotle.com/api.html#tools).
 
 **Tell your agent what it is using.** `get_formalism` (`GET /api/v1/formalism`) explains how facts are written, every predicate

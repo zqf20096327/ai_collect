@@ -39,10 +39,7 @@
 
 ## What it does
 
-Shortlist adds personal recommendations to Plex, so the people on your server spend less time scrolling
-and more time watching.
-
-It builds rows for each person from their watch history and what's in your library: Picked for You,
+Shortlist builds rows for each person from their watch history and what's in your library: Picked for You,
 Because you watched, Watch it again, seasonal rows for Halloween or Christmas, Popular on this server,
 and themed rows like "slow-burn heist films". The rows appear on each person's Plex Home screen, and
 nobody sees anyone else's.
@@ -55,7 +52,8 @@ nobody sees anyone else's.
 - **AI (optional):** Claude, GPT, Gemini, or a local model through Ollama or LM Studio.
 - **Web search for AI (optional):** your provider's own search, Exa, SearXNG or Keenable.
 - **Requests (optional):** Radarr, Sonarr, Overseerr and Jellyseerr.
-- **More sources (optional):** Trakt and MDBList for candidates, Tautulli for display names.
+- **More sources (optional):** Trakt for more candidates, MDBList for IMDb, Rotten Tomatoes, Metacritic and Trakt
+  ratings, Tautulli for display names.
 - **Works alongside:** Kometa and Agregarr.
 
 ## What it looks like
@@ -84,8 +82,8 @@ nobody sees anyone else's.
   schedule.
 - Works without AI. Add a key for [web search](https://shortlistapp.dev/guides/ai/) that finds new
   releases, and for themed rows you describe in a sentence.
-- Seasonal rows for Halloween, Christmas and twenty other holidays appear on their own and hide
-  between seasons.
+- [Seasonal rows](https://shortlistapp.dev/guides/rows/seasonal/) for Halloween, Christmas and other holidays
+  you pick appear on their own and hide between seasons.
 - Optional requests: picks you don't have go to Radarr, Sonarr or Overseerr, automatically or after
   your OK.
 - A dashboard shows what people watched from their rows.
@@ -96,14 +94,13 @@ nobody sees anyone else's.
 
 ## Privacy and safety
 
-- Each person's rows carry group labels. Most accounts' share filters need only a few group exclusions
-  to hide them, so filters stay short. A row reaches the Home screen only after those
-  filters are in place. See [Group labels](https://shortlistapp.dev/reference/concepts/#group-labels).
-  [How it works](https://shortlistapp.dev/plex-per-user-collections/)
+- Every other account is told to hide a person's row before that row reaches the Home screen.
+  [How it works](https://shortlistapp.dev/plex-per-user-collections/), and
+  [how the filters stay short](https://shortlistapp.dev/reference/concepts/#group-labels) on a big server.
 - Plex can't hide rows from the server owner. The owner sees every row in each library's Collections
   tab and Recommended shelf, though not on their own Home screen.
 - Shortlist adds to each account's existing share filter and leaves the rest alone. It saves the
-  original filters first, and uninstall restores them.
+  original filters first, and uninstall takes Shortlist's changes back out.
 - It only changes collections it created (labelled `shortlist_*`), so Kometa collections and your own
   stay as they are.
 
@@ -145,6 +142,8 @@ Other install options (`docker run`, Docker Hub, Unraid) are in
 
 - Something broken: open **Have an issue?** in Shortlist. It runs read-only checks and opens a
   pre-filled GitHub issue with no secrets in it.
+- Someone can see a row or watch history that isn't theirs: don't open a public issue.
+  [Report it privately](SECURITY.md).
 - Questions: [GitHub Discussions](https://github.com/stevezau/shortlist/discussions/categories/q-a).
 
 ## Support the project

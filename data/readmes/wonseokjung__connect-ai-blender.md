@@ -12,9 +12,11 @@ Under it: 60 small recipes (light rigs, camera moves, materials, geometry nodes,
 [![three finished shots: a logo intro, a product turntable, 3D letters inside the author's own video](docs/media/hero.webp)](https://wonseokjung.github.io/connect-ai-blender/)
 
 ```bash
-npx github:wonseokjung/connect-ai-blender install   # teach your AI agent + install local runtime
-npx github:wonseokjung/connect-ai-blender demo      # render the logo shot as a quick draft
+npx --allow-git=root github:wonseokjung/connect-ai-blender install   # teach your AI agent + install local runtime
+npx --allow-git=root github:wonseokjung/connect-ai-blender demo      # render the logo shot as a quick draft
 ```
+
+This line downloads from GitHub, so it needs [Git](https://git-scm.com).
 
 ```mermaid
 flowchart LR
@@ -59,21 +61,21 @@ Like mixed martial arts took the best moves of every style and made them work to
 | <img src="examples/04-pocket-watch/preview.jpg" width="260" alt="Antique pocket watch"> | "Make a luxury product film for my watch shop: an antique pocket watch standing on a black pedestal, gold edge light, the camera gliding slowly around it, a soft shine passing over the case." | [Vintage Pocket Watch](https://polyhaven.com/a/vintage_pocket_watch) by Tal Swicegood, Poly Haven (CC0, download once) |
 
 ```bash
-npx github:wonseokjung/connect-ai-blender examples                          # the four, with the sentence and the credit
-npx github:wonseokjung/connect-ai-blender find "a rainy night sign for my cafe"   # rank our examples, the library and GitHub for a sentence
-npx github:wonseokjung/connect-ai-blender example night-shop --copy my-shop  # make it yours: change "sign" in my-shop/shot.json
-npx github:wonseokjung/connect-ai-blender validate my-shop                  # instant check (no Blender needed)
-npx github:wonseokjung/connect-ai-blender render my-shop --draft            # half size, quick look
-npx github:wonseokjung/connect-ai-blender render my-shop                    # 16:9 final + check + mp4
-npx github:wonseokjung/connect-ai-blender render my-shop --9x16             # the same shot as a 1080x1920 short
-npx github:wonseokjung/connect-ai-blender example logo-film --video logo.mp4 # film a kit example as it is
+npx --allow-git=root github:wonseokjung/connect-ai-blender examples                          # the four, with the sentence and the credit
+npx --allow-git=root github:wonseokjung/connect-ai-blender find "a rainy night sign for my cafe"   # rank our examples, the library and GitHub for a sentence
+npx --allow-git=root github:wonseokjung/connect-ai-blender example night-shop --copy my-shop  # make it yours: change "sign" in my-shop/shot.json
+npx --allow-git=root github:wonseokjung/connect-ai-blender validate my-shop                  # instant check (no Blender needed)
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shop --draft            # half size, quick look
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shop                    # 16:9 final + check + mp4
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shop --9x16             # the same shot as a 1080x1920 short
+npx --allow-git=root github:wonseokjung/connect-ai-blender example logo-film --video logo.mp4 # film a kit example as it is
 ```
 
-With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx github:wonseokjung/connect-ai-blender install`, open a new chat and say the sentence. The installer copies the kit into `~/.connect-ai/connect-ai-blender/<version>/` so your agent never depends on npm's temporary `_npx` cache. The agent follows the same steps: find, pick the base and say why, build, validate, draft, film 16:9 and 9:16, check, credit.
+With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx --allow-git=root github:wonseokjung/connect-ai-blender install`, open a new chat and say the sentence. The installer copies the kit into `~/.connect-ai/connect-ai-blender/<version>/` so your agent never depends on npm's temporary `_npx` cache. The agent follows the same steps: find, pick the base and say why, build, validate, draft, film 16:9 and 9:16, check, credit.
 
 ## The community library
 
-`npx github:wonseokjung/connect-ai-blender library` lists 122 Blender works, each with its repository, its licence (read from the licence text, not the GitHub label) and the lane it may be used in. 117 more were checked and left out, each with the reason, in [catalog/rejected.json](catalog/rejected.json) (most often: credit-required CC BY assets, or no licence shown).
+`npx --allow-git=root github:wonseokjung/connect-ai-blender library` lists 122 Blender works, each with its repository, its licence (read from the licence text, not the GitHub label) and the lane it may be used in. 117 more were checked and left out, each with the reason, in [catalog/rejected.json](catalog/rejected.json) (most often: credit-required CC BY assets, or no licence shown).
 
 | Lane | Count | What you may do |
 |---|---|---|
@@ -137,11 +139,11 @@ node bin/cli.mjs render my-intro --draft     # half size, seconds per frame
 node bin/cli.mjs render my-intro             # the final + check + mp4
 ```
 
-With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx github:wonseokjung/connect-ai-blender install`, then ask it to "make a 3D logo intro for my channel" or "put a gold 3D object in my video, behind me".
+With a coding agent (Claude Code, Codex, Antigravity, Cursor, Gemini CLI): `npx --allow-git=root github:wonseokjung/connect-ai-blender install`, then ask it to "make a 3D logo intro for my channel" or "put a gold 3D object in my video, behind me".
 
 ## The recipe catalog
 
-`npx github:wonseokjung/connect-ai-blender catalog` lists everything. Every recipe has an example shot in `catalog/<kind>/shot.json` that was rendered for [the live catalog page](https://wonseokjung.github.io/connect-ai-blender/).
+`npx --allow-git=root github:wonseokjung/connect-ai-blender catalog` lists everything. Every recipe has an example shot in `catalog/<kind>/shot.json` that was rendered for [the live catalog page](https://wonseokjung.github.io/connect-ai-blender/).
 
 | Family | Count | Recipes |
 |---|---|---|
@@ -170,8 +172,8 @@ Things the recipes do for you:
 ## Your own files
 
 ```bash
-npx github:wonseokjung/connect-ai-blender assets model chair --library ~/my-3d-library
-npx github:wonseokjung/connect-ai-blender assets hdri studio
+npx --allow-git=root github:wonseokjung/connect-ai-blender assets model chair --library ~/my-3d-library
+npx --allow-git=root github:wonseokjung/connect-ai-blender assets hdri studio
 ```
 
 The search reads a library `index.json` (name, kind, license, paths) or walks a plain folder. By default it only shows files that need no credit line (CC0, public domain, your own); `--any` shows the rest. Nothing is downloaded. Three small CC0 files from [Poly Haven](https://polyhaven.com) come with the kit in `assets/cc0/` so every example runs.
@@ -222,15 +224,15 @@ Only one render runs at a time (a lock file), because two GPU renders side by si
 
 ## With an open Blender (MCP)
 
-The kit renders in the background and never touches a Blender you have open. If you want to look at a shot live and you use [MCP for Blender](https://github.com/ahujasid/mcp-for-blender), `npx github:wonseokjung/connect-ai-blender live my-intro` prints the Python that builds the same shot into the open scene; your agent sends it with the MCP tool that runs code in Blender.
+The kit renders in the background and never touches a Blender you have open. If you want to look at a shot live and you use [MCP for Blender](https://github.com/ahujasid/mcp-for-blender), `npx --allow-git=root github:wonseokjung/connect-ai-blender live my-intro` prints the Python that builds the same shot into the open scene; your agent sends it with the MCP tool that runs code in Blender.
 
 Want finished worlds to play in instead of building new ones? See our earlier repo [blender-mcp-vibecoding](https://github.com/wonseokjung/blender-mcp-vibecoding): six ready-made scenes, practice prompts and a daily autopilot.
 
 ## Take the scene elsewhere
 
 ```bash
-npx github:wonseokjung/connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
-npx github:wonseokjung/connect-ai-blender render my-shot --layer      # a transparent ProRes 4444 .mov for an editor (transparent shots)
+npx --allow-git=root github:wonseokjung/connect-ai-blender export my-intro --blend     # out/my-intro.glb + out/my-intro.blend
+npx --allow-git=root github:wonseokjung/connect-ai-blender render my-shot --layer      # a transparent ProRes 4444 .mov for an editor (transparent shots)
 ```
 
 The `.glb` opens in a web page, in three.js and in AR viewers: shapes, simple materials, the camera and keyframed moves travel; procedural shaders and lights do not. The `.blend` opens in Blender if you want to keep going by hand.
@@ -266,11 +268,11 @@ docs/              the catalog page and media
 <!-- team:start -->
 ## CONNECT AI LAB's AI agents · ELDO Browser
 
-I build AI agents in the open, one by one: agents become a team, and teams become an AI company. Grab the one you need, or install the 14 in the ELDO set with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`). The AI Blender Agent is not in that set yet.
+I build AI agents in the open, one by one: agents become a team, and teams become an AI company. Grab the one you need, or install the 14 in the ELDO set with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`). The AI Blender Agent is not in that set yet.
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>
-<tr><td width="34%" valign="top"><b>AI autonomous company HQ</b><br><a href="https://github.com/wonseokjung/connect-ai-autonomous-company"><code>connect-ai-autonomous-company</code></a></td><td valign="top">Local AI company OS connecting your life, AI agents, automations, and ELDO browser.</td></tr>
+<tr><td width="34%" valign="top"><b>AI autonomous company HQ</b><br><code>connect-ai-autonomous-company</code></td><td valign="top">Local AI company OS connecting your life, AI agents, automations, and ELDO browser.</td></tr>
 <tr><td width="34%" valign="top"><b>AI Developer Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-developer"><code>connect-ai-developer</code></a></td><td valign="top">One sentence in, a service with sign-up, database, test payments, GitHub and deploy plans out.</td></tr>
 <tr><td width="34%" valign="top"><b>AI Accounting Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-accountant"><code>connect-ai-accountant</code></a></td><td valign="top">Receipts, 홈택스, card and bank in. A monthly sheet and a package for your tax accountant out.</td></tr>
 <tr><td width="34%" valign="top"><b>AI Marketing Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-marketer"><code>connect-ai-marketer</code></a></td><td valign="top">A team of 8 agents handling replies, social listening and YouTube uploads 24/7 in your browser.</td></tr>

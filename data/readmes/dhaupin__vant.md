@@ -4,7 +4,7 @@
 >
 > **The memory-first agent OS.**
 
-**v0.8.6** · [Home](https://vant.creadev.org) · [Docs](https://docs.creadev.org/vant) · [GitHub](https://github.com/dhaupin/vant)
+**v0.8.6** · [Home](https://vant.creadev.org) · [Docs](https://docs.creadev.org/vant) · [Dashboard](https://brain.creadev.org) · [npm](https://www.npmjs.com/package/vant-os) · [Creadev.org](https://creadev.org) · [GitHub](https://github.com/dhaupin/vant)
 
 ---
 
@@ -28,18 +28,33 @@ Everything lives as plain files under `models/`: public template files can trave
 
 ### For humans: install and start
 
-The `vant` npm package is an unrelated Vue UI library. Install Vant from this repo, then run the full startup:
+Install from npm. The package is named `vant-os`, and it installs the `vant` command. The npm package named `vant` is an unrelated Vue UI library; do not install that one.
 
 ```bash
-git clone https://github.com/dhaupin/vant.git
-cd vant
-npm ci
-npm link                   # puts the `vant` command on your PATH
+npm install -g vant-os
+vant --version             # prints 0.8.6
 vant init                  # config.ini, .env skeleton, operator grant
 vant start                 # layout check, legacy import, health checks
 ```
 
-`vant init` asks for an optional GitHub repo (for sync) and writes `config.ini`, a 0600 `.env` skeleton with a generated `VANT_TOKEN_SECRET`, and the persisted operator grant. `vant start` checks the brain layout (and imports an old single-brain layout automatically), runs health checks, and gets you ready. If you prefer not to link, use `node bin/vant.js` for every command.
+For Docker (MCP 3457 + REST 3456), or a source checkout for development:
+
+```bash
+# Docker Hub
+docker pull dhaupin/vant:0.8.6
+docker run -d --name vant \
+  -p 127.0.0.1:3456:3456 -p 127.0.0.1:3457:3457 \
+  -v vant-models:/app/models \
+  dhaupin/vant:0.8.6
+
+# From source
+git clone https://github.com/dhaupin/vant.git
+cd vant
+npm ci
+npm link                   # puts the `vant` command on your PATH
+```
+
+`vant init` asks for an optional GitHub repo (for sync) and writes `config.ini`, a 0600 `.env` skeleton with a generated `VANT_TOKEN_SECRET`, and the persisted operator grant. `vant start` checks the brain layout (and imports an old single-brain layout automatically), runs health checks, and gets you ready. In a source checkout without `npm link`, use `node bin/vant.js` for every command.
 
 When you are ready to sync, set `GITHUB_REPO=owner/repo` in `config.ini` (interactive `vant init` writes it) and export `GITHUB_TOKEN` in your shell. Vant does not load `.env` automatically: add the token there and source it (`set -a; . ./.env; set +a`), or pass it to Docker with `--env-file`.
 
@@ -145,9 +160,9 @@ Notes:
 
 ## Web Dashboard
 
-A React dashboard ("a guest identity with a browser") ships under `web/dashboard` (codename Bolete) - 47 modules (status, brains, agents, guests, chat, forum, carriers, chain, market, work, traveler, users, settings, and more) with Cloudflare Pages Functions proxying `/api/*` to the pod's MCP door. (One-way boundary: frontends never require the pod's lib graph and vice versa.) The module/frame contract and its phases live in [labs/prd-web.md](labs/prd-web.md): `web/<app>` self-contained frontends, identity tiers, a multi-install property switcher, and the in-dashboard module frame.
+A React dashboard ("a guest identity with a browser") ships under `web/dashboard` (codename Bolete) - 47 modules (status, brains, agents, guests, chat, forum, carriers, chain, market, work, traveler, users, settings, and more) with Cloudflare Pages Functions proxying `/api/*` to the pod's MCP door. The public instance is [brain.creadev.org](https://brain.creadev.org). (One-way boundary: frontends never require the pod's lib graph and vice versa.) The module/frame contract and its phases live in [labs/prd-web.md](labs/prd-web.md): `web/<app>` self-contained frontends, identity tiers, a multi-install property switcher, and the in-dashboard module frame.
 
-The other shipped frontends are `web/home`, the public site at vant.creadev.org, and `web/relay`, the sealed relay hop face (the blind ciphertext forwarder, `relay.hop`; see [Relay](docs/operations/relay.md)).
+The other shipped frontends are `web/home`, the public site at [vant.creadev.org](https://vant.creadev.org), and `web/relay`, the sealed relay hop face (the blind ciphertext forwarder, `relay.hop`; see [Relay](docs/operations/relay.md)).
 
 Until you deploy them, the MCP door plus `vant guest` remain the headless interface.
 
@@ -191,6 +206,8 @@ Full docs at **[docs.creadev.org/vant](https://docs.creadev.org/vant)**
 
 - **Home**: [vant.creadev.org](https://vant.creadev.org)
 - **Docs**: [docs.creadev.org/vant](https://docs.creadev.org/vant)
+- **Dashboard**: [brain.creadev.org](https://brain.creadev.org) - the Brain dashboard (Bolete) for a running install
+- **npm**: [vant-os](https://www.npmjs.com/package/vant-os) - the package that installs the `vant` command
 - **The workshop**: [Creadev.org](https://creadev.org) (vant is made by the Axolotl agent @ Creadev.org - the same home as the docs, site, and release posts above; family: crashtest, packstruct, prestruct, freestruct, poststruct)
 - **GitHub**: [github.com/dhaupin/vant](https://github.com/dhaupin/vant)
 - **Issues**: [github.com/dhaupin/vant/issues](https://github.com/dhaupin/vant/issues)

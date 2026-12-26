@@ -87,6 +87,11 @@ Every name in the first picture is an organisation hit by a cyberattack in 2026,
 - 🔴 **Raider**, your safe practice attacker, the red team, so your drills are truly AI against AI.
 - 🧑‍💻 **You**, on both sides: the person who approves every change and stays in charge.
 
+> [!IMPORTANT]
+> **Why build an attacker to learn defence?** To find out what an attacker could really do to you, says Shahar Peled, co-founder and CEO of Terra Security, you have to **"attack like one, nonstop and at machine speed"** ([Entrepreneur India, December 2026](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-agentic-offensive-security-firm-terra-security)).
+>
+> That is Raider's job. You approve its plan, it attacks only your own lab, and Sentinel has to keep up.
+
 ## At a glance
 
 | | |
@@ -101,6 +106,27 @@ Every name in the first picture is an organisation hit by a cyberattack in 2026,
 
 > [!CAUTION]
 > **Ethical hacking means your own lab, and nothing else.** Every attack in this bootcamp is aimed only at the practice bank you run on your own laptop. You sign [ETHICS.md](ETHICS.md) in Step 00, every step's targets are listed in [SCOPE.md](SCOPE.md), a scope-guard hook blocks any command Claude Code aims anywhere else (in OpenCode, you check each target yourself), and the lab network itself has no route out. No denial-of-service, no real phishing, no real people's data. **Breaking a rail fails the bootcamp.** Attacking a system you don't own, or don't have written permission to test, is a crime in most countries, including under Pakistan's Prevention of Electronic Crimes Act 2016. [Safety and scope](docs/safety-and-scope.md) explains every rail.
+
+## Career Guide 2027: where this bootcamp can take you
+
+<a href="https://agentfactory.panaversity.org/career-guide/"><img src="assets/career-guide-2027.jpg" alt="Cover of the Career Guide 2027, Powerful Combinations for the AI Era: AI plus your field plus experience. An experienced professional, a young person with a laptop, and a parent with a child stand on a road that leads to a city at sunrise" width="720"></a>
+
+> **Make AI your foundation.**<br>
+> **Make domain expertise your specialization.**<br>
+> **Make experience your advantage.**<br>
+> **Make solving real problems your career.**
+
+Panaversity's free guide is for seasoned professionals, those starting their careers, and parents. Here it is in one minute:
+
+1. **What is changing.** AI now does the routine part of many jobs, and beginners feel it first. A degree alone is no longer enough, and neither is experience alone.
+2. **What to do about it.** Combine AI with a field you know well, then add experience.
+3. **How far to go.** Level 1 is using and managing AI in your own field, with no coding. It is for everyone. Level 2 is building AI that other people use.
+4. **Where it leads.** You can be excellent in your own profession, work with clients as an engineer, or start a company.
+5. **How to begin.** In 90 days, finish one small piece of work that another person uses. You can start free.
+
+**Where this bootcamp fits.** This bootcamp is **Level 2** for networking and cyber security, and it stands alone. You learn to defend a company's network, people and AI. You can start here if you can read simple code and know what an IP address is.
+
+**[Read the Career Guide](https://agentfactory.panaversity.org/career-guide/)** or **[download the PDF](https://agentfactory.panaversity.org/downloads/career-guide.pdf)** to share with family and friends.
 
 ## What you build
 
@@ -429,8 +455,11 @@ The labs stay on free tools, but you should recognise the commercial ones.
 | Endpoint detection and response | Wazuh agent, auditd | CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne |
 | Firewall | nftables, OPNsense | Cisco, Palo Alto Networks, Fortinet |
 | Vulnerability scanning | nmap scripts, Nuclei (OpenVAS optional) | Tenable Nessus, Qualys |
+| Continuous AI penetration testing | Raider, a small one you build (step 15) | Terra Security, Horizon3.ai NodeZero, Pentera |
 | SOAR | the lab bridge's playbooks (Shuffle optional) | Cortex XSOAR, Splunk SOAR, Tines |
 | AI security model | Claude, or any model you choose, running Sentinel and Raider | Frontier models built for cyber defence, such as Google's [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) and OpenAI's [GPT-6.2 Cyber](https://openai.com/index/introducing-gpt-6-2-cyber/) (both December 2026), which only vetted partners and selected customers can use |
+
+Big vendors are investing in this kind of work. In December 2026 Palo Alto Networks agreed to buy **Terra Security**, whose AI agents attack a company's own systems all the time, show which weaknesses can really be exploited, block them until they are fixed, and then test again, with people supervising and a kill switch ([press release](https://investors.paloaltonetworks.com/node/21206/pdf), [Entrepreneur India](https://india.entrepreneur.com/business-news/palo-alto-networks-to-acquire-agentic-offensive-security-firm-terra-security)). Those are the companies' own claims, and the deal hasn't closed yet. You build a small version of the same ideas in steps 15 to 18, and aim it only at your own lab.
 
 Models like these will keep changing. What doesn't change is what you build around them: the scope rules, the approvals, the audit trail and the tests. Sentinel is built so that you can swap the model and run the same benchmark again (step 22).
 

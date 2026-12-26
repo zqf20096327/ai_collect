@@ -1,10 +1,12 @@
 # MidcurveNN
 Midcurve by Neural Networks
 
+> **Parked (December 2026).** No new work for now. It restarts when a masters or research student takes it up: if that
+> is you, open an issue. Open actions are kept in [`TODO.md`](TODO.md).
+
 **A research project run with Claude Code as co-scientist.** It proposes approaches, the author evaluates them, and
-the ones worth pursuing are implemented and written up: a paper every six to twelve months, with new sections in the
-presentation deck. Geometry-based approaches come first; neural encoder-decoders where they help. The work is about
-midcurves only.
+the ones worth pursuing are implemented and written up. Geometry-based approaches come first; neural encoder-decoders
+where they help. The work is about midcurves only.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10](https://img.shields.io/badge/python-3.10-blue.svg)](https://www.python.org/downloads/release/python-310/)
@@ -19,7 +21,7 @@ A target, not a model prediction: the profile (thin solid) and its stored refere
 
 
 - *Goal*: Given a 2D closed shape (closed polygon), find its midcurve (polyline, closed or open).
-- *Input*: Set of points or set of connected lines, non-intersecting, simple, convex, closed polygon.
+- *Input*: Set of points or set of connected lines, non-intersecting, simple, closed polygon, convex or not.
 - *Output*: Another set of points or set of connected lines, open/branched polygons possible.
 
 If you are interested in working/contributing to this project voluntarily, do have a look at the [issues](https://github.com/yogeshhk/MidcurveNN/issues)
@@ -32,7 +34,7 @@ If you are interested in working/contributing to this project voluntarily, do ha
 > | Image | `src/image_based/` | New code, dataset and tests done; experiments partial | [RESULTS_image.md](src/proposal/RESULTS_image.md) |
 > | Text/LLM | `src/text_based/` | Code and tests done; NOT RUN, no results | none |
 >
-> Next is a benchmark and research programme ([`TODO.md`](TODO.md)); the track plan is
+> A benchmark and research programme is planned and parked ([`TODO.md`](TODO.md)); the track plan is
 > [`src/proposal/06_EXECUTION_PLAN.md`](src/proposal/06_EXECUTION_PLAN.md). Numbers are
 > kept in the RESULTS files and are not repeated here. The earlier UNet figure used a 3-channel input that
 > included the distance transform, whose ridge is the midcurve; it has been re-measured with the 1-channel
@@ -108,7 +110,7 @@ src/
 ├── data/golden/                # approved reference midcurves (not yet used by the tracks)
 ├── bench/                      # builds the golden data and its variants; review/ holds the pictures and verdicts
 ├── utils/                      # shared legacy data prep / plotting (do not run prepare_data.py: it deletes datasets)
-├── proposal/                   # plans, 06_EXECUTION_PLAN.md (live), 08_REORG_PLAN.md, RESULTS_*.md
+├── proposal/                   # plans, 06_EXECUTION_PLAN.md (live), RESULTS_*.md
 │
 ├── image_based/                # Phase I   | the same template in all three approaches
 ├── geometry_based/             # Phase III |
@@ -130,7 +132,7 @@ src/
 Each method folder has its own `README.md`. Each run folder `methods/<method>/[enhanced/]runs/<split>__<tag>/` holds
 `metrics.json`, `grid.png`, `log.csv`, `args.json` and a git-ignored `best.pt`. The older per-method code (Keras scripts,
 notebooks, `finetuning/`, `nemotron3/`) stays at the top of its method folder; its figures were measured under leakage.
-The reorganisation of 2026-11-03 is logged in `src/proposal/08_REORG_PLAN.md`.
+
 
 Each of `image_based/`, `geometry_based/`, and `text_based/` has an `analysis_report.md`
 documenting known bugs, design risks, and accuracy recommendations for that approach

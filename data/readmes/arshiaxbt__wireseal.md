@@ -173,12 +173,19 @@ Run automated Pull Request reviews with `:redact` secret scrubbing, optional fai
 
 ### 1-Click Self-Hosting (Docker · GHCR · Node · Bun · Cloudflare Free)
 
-Run the prebuilt multi-arch container image or build locally with Compose (`~1.3 MB` bundle, zero `node_modules` at runtime), or deploy directly to Cloudflare Workers Free (`$0/mo`):
+Run the non-root gateway on loopback. Generate a key once and keep it in your secret manager for subsequent starts.
 
 ```bash
-docker run -d -p 8787:8787 ghcr.io/arshiaxbt/wireseal:latest
-# or build locally: docker compose up -d
+export WIRESEAL_SELFHOST_API_KEY="$(openssl rand -hex 32)"
+docker run -d --name wireseal -p 127.0.0.1:8787:8787 \
+  -e WIRESEAL_SELFHOST_API_KEY ghcr.io/arshiaxbt/wireseal:latest
+# From a checkout, use docker compose up -d --build instead of docker run.
+
+curl -fsS http://127.0.0.1:8787/ready
+curl -fsS -H "Authorization: Bearer $WIRESEAL_SELFHOST_API_KEY" http://127.0.0.1:8787/v1/jwks
 ```
+
+With a key configured, send it as a Bearer token or `x-api-key` on `/v1/*`. A stateless upstream `X-Provider-Key` is separate. Use `/health` for liveness and `/ready` for signing readiness. On Railway, keep `HOST=::` for Private Networking and target the injected `PORT` (normally **8080**, local Docker **8787**).
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/arshiaxbt/wireseal/tree/main/apps/gateway) · [Full Docker, Bun & 3-Worker Cloudflare Guide](docs/SELF_HOSTING.md)
 
@@ -245,4 +252,6 @@ Wireseal uses a Day-1 **Hybrid Open-Core** split so teams can embed SDKs, provid
 | [`@wireseal/web`](apps/web) | `5.1.x` | [AGPL-3.0-only](apps/web/LICENSE) | Next.js 16 portal, `/observatory`, `/keys`, `/verify`, WebMCP (`EN/FA/ZH/ES`) |
 
 - **No-Core-Gutting Pledge:** Core gateway routing, Ed25519 signing, C2SP Merkle logging, `0%`-markup BYOK vault, all 8 modifiers, Anti-StealC firewall, and portal features remain open source forever ([CONTRIBUTING.md](CONTRIBUTING.md#no-core-gutting-pledge)).
+- **Commercial License & Enterprise SLA:** Need to embed Wireseal Gateway (`apps/*`) inside closed-source software without `AGPL-3.0-only` copyleft obligations, or want a commercial support SLA? Contact [`support@wireseal.dev`](mailto:support@wireseal.dev).
+- **Support Hosting (`0%` BYOK Markup):** Wireseal is free with `0%` BYOK markup. Optional crypto support for Cloudflare/Neon hosting (ETH / USDC on Ethereum, Base, or Arbitrum): **`0xarshia.eth`** (`0xcd0b67a61e5e8f4616c19e421e929813b6d947df`).
 - **Trademarks & Security:** Forks must rename per [TRADEMARK.md](TRADEMARK.md). Contributors retain copyright under Harmony-1.0 ([CLA.md](CLA.md)). Report vulnerabilities privately via [SECURITY.md](SECURITY.md) (48h SLA).

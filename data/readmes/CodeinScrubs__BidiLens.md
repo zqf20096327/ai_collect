@@ -68,6 +68,16 @@ For English-only content in an LTR host, the default intervention policy does
 not add direction/isolation markup. This is a scoped rendering tool, not a
 global stylesheet, a language model, or a replacement for your design system.
 
+On 4,756 mixed lines from public Persian, Arabic, Hebrew and Urdu README files,
+BidiLens disagreed with the language of the file 55 times, `dir="auto"` (estimated
+with `bidi-js`) 1,202 times, and the best other npm library tested 478 times. On
+167 lines from English files that library did better: 2 against 8. See the
+[direction benchmark](docs/DIRECTION_BENCHMARK.md).
+
+**Is Google Search the problem?** The [browser extension](apps/extension/README.md)
+fixes right-to-left answers and results on English Google pages in Chromium
+browsers and Firefox. It is not in a store yet, so you load it yourself.
+
 **Adding BidiLens to an existing app?** Follow the
 [integration guide](docs/GETTING_STARTED.md) for one-package setup, copyable
 recipes, compatibility checks, and rollback. You do not need every package
@@ -79,8 +89,9 @@ integrations with separate validation limits; they are not registry releases.
 
 The [npm verification record](docs/releases/npm-0.5.0.md) identifies the
 published web source and tarballs. The [audit repair ledger](docs/audit-repair-status.md)
-records earlier fixes and evidence, including remaining native paragraph,
-grapheme, and platform-validation gaps. Newer Android source fixes are not
+records earlier fixes and evidence, including remaining native paragraph
+and platform-validation gaps. The [conformance report](docs/CONFORMANCE.md)
+separates Unicode rules from heuristics. Newer Android source fixes are not
 automatically present in Maven `0.1.2`.
 
 **Reviewing mixed Persian/English AI messages?** The

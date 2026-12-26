@@ -30,10 +30,29 @@
 | How you want to use SandBase | Start with |
 |---|---|
 | **On the platform** | [Quick Start: website](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website): browse a model or API, enter inputs and view the result |
-| **Through an API** | [Quick Start: API](https://www.sandbase.ai/docs/getting-started/quickstart#call-api): create a key and choose [Python](sdk/python), [TypeScript](sdk/typescript) or [Go](sdk/go) |
+| **Through an API** | [Quick Start: API](https://www.sandbase.ai/docs/getting-started/quickstart#call-api): create a key and choose [Python SDK](sdk/python/README.md), [TypeScript SDK](sdk/typescript/README.md) or [Go SDK](sdk/go/README.md) |
 | **Through an agent** | [Quick Start: AI tools](https://www.sandbase.ai/docs/getting-started/quickstart#use-in-ai-tool) and the [CLI / MCP repository](https://github.com/sandbaseai/cli) |
 
 This repository contains SDKs, examples and the daily catalog snapshot. Use the CLI repository to install and connect AI clients, [Skills](https://www.sandbase.ai/skills) for reusable workflows, and [Tools](https://www.sandbase.ai/tools) for browser utilities. Check the current schema, price and free allowance before executing examples; calls may use your balance.
+
+### Try the catalog without an API key
+
+From the repository root, use Python 3.9+ to find three web search APIs and inspect one. Both commands read local files without making network requests or incurring charges.
+
+```sh
+python3 examples/python/import_catalog.py --search "web search" --limit 3
+python3 examples/python/import_catalog.py --show exa/search
+```
+
+Search by display name with `--search "Exa Search"`. Exact names appear first. For broader results, combine English keywords in any order. Use the returned ID with `--show`.
+
+[Read the full schema offline](docs/guides/offline-catalog.md) using the index’s `record` path. Keep the original `name`, including any `:free` suffix, for API calls.
+
+[Test a DeepSeek free chat request](docs/guides/free-chat.md) and distinguish HTTP 402, 429, 503 and incomplete streams. The preview works without a key.
+
+The second command prints the ID, modes, endpoints, price and parameters. An asterisk marks required inputs. Check [current prices with the CLI](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot) or [verify your key with Python](sdk/python/README.md).
+
+For an asynchronous job, [the curl example](examples/curl/run.sh) prints the run ID while waiting. Use `./examples/curl/run.sh --resume RUN_ID` to check the same job after a disconnect. This only reads its status and does not create a second billable run.
 
 ## Your personal agent in one call
 
@@ -92,7 +111,7 @@ Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the
 
 | You are | Start here |
 |---|---|
-| **Building a personal agent** | [The example above](#your-personal-agent-in-one-call) and the [Python](sdk/python) · [TypeScript](sdk/typescript) · [Go](sdk/go) clients |
+| **Building a personal agent** | [The example above](#your-personal-agent-in-one-call) and the [Python SDK](sdk/python/README.md) · [TypeScript SDK](sdk/typescript/README.md) · [Go SDK](sdk/go/README.md) clients |
 | **Using Claude Code, Codex or Cursor** | Paste into your agent: `npm install -g @sandbaseai/cli && sandbase connect` ([CLI / MCP](https://github.com/sandbaseai/cli)) |
 | **Calling a model or API from your app** | [Call the pieces directly](#call-the-pieces-directly) |
 | **Running a gateway or relay** (new-api, one-api, LiteLLM) | [Relay guide](docs/guides/relay-platforms.md) and [price files](exports/) |
@@ -196,9 +215,9 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 <!-- inside:en -->
 | | Count | Includes |
 |---|---|---|
-| **AI models** | 850+ | 100+ LLMs, 250+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, OpenAI, PixVerse, Meshy, ByteDance, MiniMax, … |
+| **AI models** | 850+ | 100+ LLMs, 300+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, MiniMax, OpenAI, … |
 | Social & content | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn, … |
-| Search, SEO & web data | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo, … |
+| Search, SEO & web data | 300+ | DataForSEO, Ahrefs, Google, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo, Similarweb, … |
 | E-commerce, apps & reviews | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao, … |
 | Finance, crypto & markets | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Eastmoney, SECForm4, X-Rates, … |
 | Companies, people & jobs | 100+ | SEC EDGAR, Tendata, Web3.career, Akta, Apollo, Levels.fyi, Glassdoor, Y Combinator, Wellfound, Crunchbase, … |
@@ -210,7 +229,7 @@ Every entry has a page with its schema, price and code in four languages. See [a
 
 ## Pricing
 
-Every model record in `catalog/models/<name>.json` has a structured `pricing` field. If the price depends on parameters, a precomputed price table shows the cost before you call:
+Every model record linked by the `record` field in [the index](catalog/index.json) has a structured `pricing` field. If the price depends on parameters, a precomputed price table shows the cost before you call:
 
 ```jsonc
 // catalog/models/openai/gpt-image-2.5-flare.json → pricing.price_examples
@@ -251,7 +270,7 @@ Every model record in `catalog/models/<name>.json` has a structured `pricing` fi
 | Path | Contents |
 |---|---|
 | `catalog/index.json` | Every model and API: name, type, modes, endpoint, price summary |
-| `catalog/models/<name>.json` | Full record: description, `input_schema`, output schema, modes, pricing, examples |
+| `record` path from the index | Full record: description, `input_schema`, output schema, modes, pricing, examples |
 | `catalog/skills.json`, `catalog/sandbox.json` | Public Skills; sandbox connection settings and templates |
 | `docs/` | One page per model and per platform, with code in four languages |
 | `openapi/sandbase.openapi.json` | OpenAPI 3.1. Import it into Postman, Apifox, gateways or SDK generators |
@@ -280,6 +299,8 @@ Every model record in `catalog/models/<name>.json` has a structured `pricing` fi
 API owners can propose an integration with a pull request under [`integrations/`](integrations/README.md). CI validates it, a maintainer reviews it, and merging starts an automated rollout to every SandBase key.
 
 ## Contributing
+
+Missing a model or API? [Request it here](https://github.com/sandbaseai/sandbase/issues/new?template=capability-request.yml). For help connecting an AI client, see the [CLI support guide](https://github.com/sandbaseai/cli/blob/main/SUPPORT.md).
 
 Found a wrong field or price? Open a [catalog issue](../../issues/new?template=catalog-issue.yml). SDK and example pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). If SandBase saves you an integration, a ⭐ helps others find it.
 

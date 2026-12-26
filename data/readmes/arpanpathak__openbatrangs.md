@@ -32,9 +32,15 @@ only for the hardware or the VM time.
 - **Engines:** TensorRT Edge-LLM, TensorRT-LLM, vLLM, SGLang, llama.cpp, Ollama,
   and any server with OpenAI's chat completions API.
 - **Hardware:** Linux on x86_64 and ARM64, and macOS on Apple silicon and Intel.
-- **Agent loop:** one tool call per step, with no step limit unless you set one. Tools for listing,
+- **Agent loop:** one or more tool calls per step, with no step limit unless you set one. Tools for listing,
   reading, searching, writing and editing files, running shell commands, and
   searching the web.
+- **LL(1) tool-call grammar & enum state machine:** deterministic `<calls>...</calls>`
+  tool blocks parsed in `O(n)` time with single-token lookahead and verbatim
+  `"""..."""` strings, paired with an incremental `CallsQuoteState` enum state
+  machine (`Plain`, `Quoted(char)`, `Triple`) that hides streamed call bodies,
+  reports live drafting progress, and never closes early on `</calls>` inside
+  string literals.
 - **Modes:** `agent` with every tool, `plan` with read-only tools, and `chat`
   with none.
 - **Safety:** a `y` or `n` prompt before each file write and shell command in
@@ -76,6 +82,84 @@ only for the hardware or the VM time.
 
 The logos belong to their owners. Their sources are listed in
 [`assets/engines/README.md`](assets/engines/README.md).
+
+## Agent state machine and LL(1) tool-call grammar
+
+### Agent loop enum state machine (`enum State`)
+
+Every agent run in `openbatrangs` (`Run::run` in `src/agent/native.rs`) is
+driven by an explicit 13-state Rust enum state machine—no hidden boolean flag
+spaghetti, every recovery path and completion gate is a typed state:
+
+```rust
+enum State {
+    Ask,                                      // Check step budget & compact context
+    Stream,                                   // Stream deltas via TurnPrinter + CallsQuoteState
+    Reply(Turn),                              // Parse LL(1) <calls> or classify text reply
+    RunTools(Turn),                           // Execute tools in sandbox & evaluate CallOutcome
+    EmptyTurn,                                // Empty reply → retry with feedback
+    Cut,                                      // Output token limit hit → retry with feedback
+    Runaway,                                  // Repeat/template loop stopped → retry with feedback
+    BrokenCall,                               // Malformed/unwrapped tool call → retry with feedback
+    Answer(String),                           // Text answer → promise/check gate → Done or Ask
+    Finish { summary: String, was_streamed: bool }, // finish() tool → check gate → Done or Ask
+    AskUser(Question),                        // ask_user() tool → await user reply → Done
+    GiveUp,                                   // Step budget exhausted → Done
+    Done,                                     // Terminal state
+}
+```
+
+<div align="center">
+<img src="assets/agent-state-machine.svg" alt="openbatrangs full 13-state Rust enum State agent loop diagram" width="960">
+</div>
+
+### LL(1) `<calls>` tool-call grammar
+
+openbatrangs supports a deterministic **LL(1) `<calls>` tool-call grammar**
+(`src/agent/calls_grammar.rs`) alongside native OpenAI tool calling:
+
+```text
+<calls>
+read_file(path="src/main.rs", offset=1, limit=50);
+write_file(path="hello.rs", content="""fn main() {
+    println!("hi");
+}""");
+</calls>
+```
+
+- **LL(1) single-token lookahead:** every production is decided with one token
+  of lookahead in `O(n)` time and zero backtracking over the closed 11-tool
+  `ToolName` terminal alphabet. Malformed blocks yield no calls, so nested
+  examples inside a broken block never execute.
+- **Verbatim triple-quoted strings (`"""..."""`):** source code containing
+  quotes, newlines, and backslashes is passed verbatim without JSON escaping.
+
+### Streaming quote enum sub-machine (`CallsQuoteState`)
+
+Inside `State::Stream`, `TurnPrinter` (`src/agent/native.rs`) scans `<calls>`
+blocks incrementally across arbitrary chunk boundaries using a 3-state Rust
+enum:
+
+```rust
+enum CallsQuoteState {
+    /// Outside any string literal.
+    Plain,
+    /// Inside a single- or double-quoted string with delimiter `quote`.
+    Quoted(char),
+    /// Inside a triple-quoted verbatim `"""..."""` string.
+    Triple,
+}
+```
+
+<div align="center">
+<img src="assets/calls-state-machine.svg" alt="LL(1) calls streaming enum state machine diagram showing Answer Text and CallsQuoteState variants Plain, Quoted(char), and Triple" width="880">
+</div>
+
+It hides raw call bodies from the transcript while reporting live tool drafting
+progress, resumes normal answer text immediately after `</calls>`, keeps partial
+delimiters across chunk boundaries on UTF-8 char boundaries, and guarantees
+that `</calls>` inside a single-, double-, or triple-quoted string never closes
+the block early.
 
 ## Install
 

@@ -3,7 +3,12 @@
 
 <p><strong>Enjoy the News itself. Leave others to Horizon</strong></p>
 
-<a href="https://trendoday.com/github/trending/daily/2026/12/25?entry=%2FThysrael%2FHorizon#entry-%2FThysrael%2FHorizon" title="Trendoday ranking badge for Thysrael/Horizon"><img src="https://trendoday.com/badge/github/repo/thysrael/horizon.svg?v=rank-history-4&amp;source=github-trending&amp;date=2026-12-25" alt="Trendoday ranking badge for Thysrael/Horizon" height="54"></a>
+<a href="https://trendshift.io/repositories/22864?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-22864" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/22864?theme=dark"/>
+    <img src="https://trendshift.io/api/badge/repositories/22864" alt="Thysrael/Horizon | Trendshift" width="250" height="55"/>
+  </picture>
+</a>
 <a href="https://hellogithub.com/repository/Thysrael/Horizon" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=7a4b606e28e4477998d35851cf4fdddf&claim_uid=rtjnLkYT7ziQJUG" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 <br>
 
@@ -27,7 +32,9 @@
 
 📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 构建你专属的 AI 新闻雷达
 
-[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Group](#community) · [简体中文](README_zh.md) · [日本語](README_ja.md)
+[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Group](#community)
+
+**English** · [简体中文](docs/i18n/README.zh.md) · [日本語](docs/i18n/README.ja.md) · [Français](docs/i18n/README.fr.md)
 
 </div>
 
@@ -122,8 +129,8 @@ Pin a profile to a source, pass a candidate list, or let AI choose automatically
 | **RSS / Atom** | Any RSS or Atom feed (with optional full-text extraction) | — |
 | **Reddit** | Subreddits + user posts | Yes (top N comments) |
 | **Telegram** | Public channel messages | — |
-| **Twitter / X** | User timelines + keyword searches (Apify) | Yes (top N replies) |
-| **GitHub** | User events & repo releases | — |
+| **Twitter / X** | User timelines (Apify or [Playwright](docs/twitter-cookies.md)); keyword searches (Apify only) | Top N replies (Apify only) |
+| **GitHub** | User events, repo releases & Trending | — |
 | **OpenBB** | Financial company news by watchlist/provider | — |
 | **GDELT** | News matching a search query | — |
 | **Google News** | News search via RSS | — |
@@ -299,6 +306,7 @@ For the full reference, see the [Configuration Guide](docs/configuration.md).
 | [Upgrading to 2.0](docs/upgrading.md) | Step-by-step migration guide from pre-profile (`1.x`) configurations |
 | [Scoring](docs/scoring.md) | How Horizon evaluates and ranks items on a 0–10 scale |
 | [Scrapers](docs/scrapers.md) | Source scraper details and extension notes |
+| [Twitter / X Cookie Guide](docs/twitter-cookies.md) | Fetch user timelines with Playwright and a logged-in X account, without Apify fees |
 | [Extractors](docs/extractors.md) | Full-text article extraction (`trafilatura`, Firecrawl, Outcrawl, SpecStream) |
 | [MCP Tools](src/mcp/README.md) | Tool reference for MCP-compatible clients |
 | [Agent Skill](docs/agent-skill.md) | Use an AI assistant to configure, run, customize, schedule, and extend Horizon |

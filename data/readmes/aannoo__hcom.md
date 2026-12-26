@@ -6,7 +6,7 @@ Connect independent coding agents across terminals and machines. They can messag
 
 Use it to coordinate multi-agent pipelines, run different AI CLIs as each other's subagents, or just to avoid copy-pasting.
 
-Works with `claude` `codex` `opencode` `grok` `hermes` `pi` `omp` `agy` `copilot` `qoder` `cursor` `kimi` `kilo` `gemini`
+Works with `claude` `codex` `opencode` `grok` `hermes` `pi` `omp` `agy` `copilot` `qoder` `cursor` `kimi` `kilo` `gemini` `vibe`
 
 https://github.com/user-attachments/assets/1ce23ed9-f529-4be0-8124-816aa4c2fd43
 
@@ -141,7 +141,7 @@ hcom events --idle luna --wait 600 && hcom send -b @nova -- "luna is done, revie
 
 ## Terminals
 
-Every agent runs in a real terminal you can see, scroll, and interrupt. Any emulator works for spawning (hcom auto-detects). **kitty**, **wezterm**, **tmux**, **zellij**, **waveterm**, **cmux**, **herdr** also support closing panes from `hcom kill`.
+Every agent runs in a real terminal you can see, scroll, and interrupt. Any emulator works for spawning (hcom auto-detects). **kitty**, **wezterm**, **tmux**, **zellij**, **waveterm**, **cmux**, **herdr**, **rex**, and **ghostty** also support closing panes from `hcom kill`.
 
 To configure a custom terminal open/close setup, tell an agent to run:
 
@@ -187,6 +187,7 @@ Full reference: `hcom run docs`
 | Kimi | automatic | `hcom kimi` |
 | Copilot CLI | automatic | `hcom copilot` |
 | Qoder CLI | automatic | `hcom qoder` |
+| Mistral Vibe | automatic | `hcom vibe` |
 | Grok Build | automatic | `hcom grok` |
 | Hermes Agent | automatic | `hcom hermes` |
 | Anything else | manual via `hcom listen` | `hcom start` (run inside tool) |
@@ -233,7 +234,7 @@ What you might type from a shell. Agents run their own commands that they learn 
 #### Spawn
 
 ```bash
-hcom [N] claude|gemini|codex|agy|opencode|kilo|pi|omp|cursor-agent|kimi|copilot|qoder|grok|hermes   # launch N agents
+hcom [N] claude|gemini|codex|agy|opencode|kilo|pi|omp|cursor-agent|kimi|copilot|qoder|vibe|grok|hermes   # launch N agents
 hcom r <name|session_id>     # resume agent
 hcom f <name|session_id>     # fork session
 hcom kill <name|tag:T|all>   # kill + close terminal pane
@@ -297,10 +298,24 @@ hcom config -i <name> <key> <value>   # per-agent override at runtime
 | `auto_subscribe` | Event subscription presets: `collision`, `created`, `stopped`, `blocked` |
 | `name_export` | Export instance name to a custom env var |
 | `title_mode` | Terminal/tab title behavior: `combined` (default), `label`, or `off` |
+| `theme` | TUI palette and background, either `dark` or `light`. With no theme or custom background, the dark palette uses your terminal's background. |
+| `tui_fg` / `tui_bg` | Override the TUI's main text and background colors with `#RRGGBB` values |
 | `terminal` | Where new agent windows open (`hcom config terminal --info`) |
 | `timeout` | Idle timeout for headless Claude (seconds) |
 | `subagent_timeout` | Keep-alive for Claude subagents (seconds) |
-| `claude_args` / `gemini_args` / `codex_args` / `opencode_args` / `kilo_args` / `pi_args` / `omp_args` / `cursor_args` / `kimi_args` / `copilot_args` / `qoder_args` / `grok_args` / `hermes_args` | Default args passed to the tool |
+| `claude_args` / `gemini_args` / `codex_args` / `opencode_args` / `kilo_args` / `pi_args` / `omp_args` / `cursor_args` / `kimi_args` / `copilot_args` / `qoder_args` / `vibe_args` / `grok_args` / `hermes_args` | Default args passed to the tool |
+
+#### TUI colors
+
+The dashboard reads colors at startup. If you set only `tui_bg`, it chooses the light or dark palette for better contrast. You can also choose a theme and override either color. Status colors, selections, and search highlights follow the palette.
+
+```bash
+hcom config theme light
+hcom config tui_fg "#000000"
+hcom config tui_bg "#ffffff"
+```
+
+Overrides persist when switching themes. Run `hcom config tui_fg --unset` and `hcom config tui_bg --unset` to use the theme's colors again. For a single launch, set `HCOM_THEME`, `HCOM_TUI_FG`, or `HCOM_TUI_BG`.
 
 #### Scope
 

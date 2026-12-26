@@ -157,9 +157,11 @@ ChalkLee 本身开源免费，不用注册账号，也不收会员费。只有�
 </details>
 
 <details>
-<summary><strong>支持哪些文件，能导出 Word 吗？</strong></summary>
+<summary><strong>支持哪些文件，可以导出哪些格式？</strong></summary>
 
-支持转换 PDF（包括扫描件）、Word（.docx 和 .doc）、LaTeX（.tex）和 Markdown。做好的文档能打印或导出 Word、PDF。导出的 Word 按常见 Word 试卷的写法排好：题号和选项用制表位对齐，不用表格，答案和解析写成【答案】【解析】，方便出版社等继续编辑，也能再转换回 ChalkLee；要原样保留版面请导出 PDF。
+支持转换 PDF（包括扫描件）、Word（.docx 和 .doc）、EE（.wsd）、LaTeX（.tex）和 Markdown。做好的文档能打印或导出 PDF、Word 和 Markdown。需要保留卷面外观时，请导出 PDF。
+
+导出的 Word 按常见 Word 试卷的写法排好。题号和选项用制表位对齐，不用表格，答案和解析写成【答案】【解析】，方便出版社等继续编辑，也能再转换回 ChalkLee。
 
 </details>
 

@@ -20,7 +20,7 @@ Self-hosted, free, Apache-2.0.
 
 ```
 pipx install 'vibatchium[all]'
-patchright install chrome
+vb install                   # install Google Chrome if it is missing, check the rest
 vb setup                     # register the MCP server + agent skill (Claude Code, Codex, Cursor)
 vb explore https://example.com
 ```
@@ -48,17 +48,16 @@ purpose.
 | | **vibatchium** | CloakBrowser | bladebro | agent-browser | playwright-mcp |
 |---|---|---|---|---|---|
 | N persistent logged-in sessions at once | **yes, free, one daemon** | 1 free (latest build) · more on Pro | one Chrome per agent session | yes, one daemon per session | one per profile dir |
-| Unattended ops: crash self-heal, leases, budgets, idle freeze, goals | **all of them** | — | partial (crash relaunch, idle timeout) | partial (idle timeout, restore) | idle timeout |
-| Agent can *use* a secret but not *read* it (origin-bound fill, read-back refused, TOTP) | **yes** | — | — | vault, origin check | `--secrets` redaction |
+| Unattended ops: crash self-heal, leases, session budgets, idle freeze | **all of them** | — | partial (crash relaunch, idle timeout) | partial (idle timeout, restore) | idle timeout |
 | Prompt-injection scanning of page content | **yes** | — | — | boundary markers (opt-in), no scanning | — |
 | Browserless HTTP on the session's own cookies, Chrome TLS fingerprint · keyless web search | **yes** | — | — | — | — |
 | Browser | stock Chrome | own Chromium build | stock Chromium | Chrome for Testing default | stock Chrome |
 | Stealth layer | CDP-level (Patchright) | **engine-level (87 C++ patches)** | CDP-level ("6-layer"), no `Runtime.enable` | none in core; via cloud providers | none |
 | Published stealth score | not yet | 30/30 on its own detector list | **68/80 Stealth Bench V1 (self-run)** | — | — |
-| MCP startup cost in Claude Code¹ | ~2.7k tokens (89 tools, 5 always loaded) | n/a | ~3.4k tokens (5 tools) | not measured | not measured |
+| MCP startup cost in Claude Code¹ | ~2.7k tokens (86 tools, 5 always loaded) | n/a | ~3.4k tokens (5 tools) | not measured | not measured |
 | Platforms | Linux (macOS: CI probe, unsupported) | Linux · macOS · Windows | Linux · macOS · Windows | all | all |
 
-<sub>¹ bytes/4 of `tools/list` plus server instructions, measured over stdio. Clients without tool search load every tool: `vb mcp --caps min` is 12 tools, ~3.8k tokens. bladebro's own README says ~1.9k.</sub>
+<sub>¹ bytes/4 of `tools/list` plus server instructions, measured over stdio. Clients without tool search load every tool: `vb mcp --caps min` is 12 tools, ~3.7k tokens. bladebro's own README says ~1.9k.</sub>
 
 **Where the others are genuinely better:** CloakBrowser's engine-level patches
 go deeper than any CDP-level layer can — and `vb start --browser-binary` will
@@ -75,8 +74,7 @@ headless session on one machine reports the same 800×600 screen. `vb
 fleet-check` measures how alike your sessions still look. They run in parallel
 on one daemon that keeps them alive: a crashed renderer is relaunched on the
 same profile, parked sessions have their renderers stopped and thawed on the
-next call, leases stop two agents clobbering one session, and goals give a task
-a step/spend/time budget that survives a daemon restart.
+next call, and leases stop two agents clobbering one session.
 
 ```
 vb --session alice start && vb --session alice go https://x.com      # log in once, stays logged in
@@ -85,30 +83,13 @@ vb --session alice act "open notifications" & vb --session bob extract & wait
 vb fleet-check --sessions alice,bob                                  # how twinned are they?
 ```
 
-**2. Credentials an agent can use but never see.** The vault fills a password
-or a live TOTP code into the page without the value reaching the model's
-context, a screenshot or a log — and only into the site it belongs to. Over
-MCP, a prompt-injected agent can't type your GitHub password into a lookalike
-page, can't read it back with `value` or `eval` while it sits in the field, and
-can't edit the vault or pull a code. An agent with a *shell* is the operator —
-the CLI has deliberate escape hatches — so give agents MCP, not Bash, if that
-boundary matters to you.
-
-```
-printf %s "$GH_PASSWORD" | vb secret set github.com password --stdin
-printf %s "$GH_TOTP_SEED" | vb secret set github.com totp-seed --stdin
-vb --session work fill @e7 --use-secret github.com:password
-vb --session work fill @e9 --use-secret github.com:totp
-vb wait-email-code github.com      # operator CLI: polls IMAP and prints the code; refused over MCP
-```
-
-**3. Page text is treated as untrusted.** Every session scans the page text it
+**2. Page text is treated as untrusted.** Every session scans the page text it
 returns for instructions aimed at the agent and flags them by default; `wrap`
 fences them off and `redact` removes them. Caller-supplied file paths are
 confined too, so an injected agent can't upload `~/.ssh` or write into
 `.git/hooks`.
 
-**4. A browserless lane on the same identity.** `vb fetch` reuses a session's
+**3. A browserless lane on the same identity.** `vb fetch` reuses a session's
 cookies and proxy with Chrome's TLS fingerprint and client hints — JSON
 endpoints behind your login at curl speed, and it tells you when it can't match
 the browser. `vb search` finds URLs with no API key and no per-session budget.
@@ -118,7 +99,7 @@ vb --session work fetch https://api.example.com/v1/me
 vb search "site reliability postmortem" -n 20 --urls
 ```
 
-**Status:** alpha, active development. **2,435 tests** green in CI (Linux,
+**Status:** alpha, active development. **2,688 tests** green in CI (Linux,
 Python 3.11–3.14). Coding agents: read [`AGENTS.md`](AGENTS.md) first — the
 one-call recipes and the traps worth skipping.
 
@@ -128,11 +109,10 @@ one-call recipes and the traps worth skipping.
 
 ```
 pipx install vibatchium             # core: browse / extract / screenshot / N parallel sessions
-pipx install 'vibatchium[all]'      # + fetch/search lanes, credential vault, VLM read, REST shim
-                                    #   (or pick extras: [fetch], [secrets], [llm], [rest])
-patchright install chrome
+pipx install 'vibatchium[all]'      # + fetch/search lanes, VLM read, live view, REST shim
+                                    #   (or pick extras: [fetch], [llm], [liveview], [rest])
+vb install                          # install Google Chrome if it is missing; report the optional lanes
 vb setup                            # register MCP + an auto-discoverable skill (idempotent)
-vb install                          # report which optional lanes are available
 ```
 
 On a **uv** venv (no pip), add an extra with
@@ -480,33 +460,12 @@ Patchright's CDP-layer stealth still applies over `connect_over_cdp` — attach 
 
 ## Security model
 
-vibatchium is built to drive *real* logins from an untrusted agent loop, so the
-threat model is "a credential must never reach the model, a screenshot, or a log":
+vibatchium is built to drive *real* logins from an untrusted agent loop, so it
+tries to keep credentials away from the model and the logs. The safest way is not to give the
+agent a password at all: sign in by hand with `vb login NAME`, and the agent uses the
+signed-in profile. It can still do anything on that site that your login allows. `vb login
+--check NAME` tells whether the login still holds.
 
-- **Encrypted vault.** Passwords and TOTP secrets live in an XSalsa20-Poly1305
-  vault keyed from the OS keyring or `VIBATCHIUM_SECRETS_KEY`. A resolved secret
-  never appears in logs, HAR captures, the observe cache, or any agent-visible
-  response field (grep-tested in CI).
-- **Secrets are never rendered in the clear.** `fill --use-secret` masks the field
-  *in the page* (`-webkit-text-security`), applied before the value is written, so
-  every path that turns the viewport into bytes — the `screenshot` verb, the 5 fps
-  live-view stream, and VLM `vision_*` calls that ship the frame to a model —
-  captures dots, not the value. The mask **fails closed** (no write if it can't be
-  confirmed), covers password fields so a show-password toggle can't unmask, and
-  the accessibility snapshot returned by `map` / `diff_map` strips masked values so
-  the secret can't leak into the model's context as text either.
-- **Secrets are origin-bound.** `fill --use-secret github.com:password` only writes
-  into a document on that site — https, `github.com` or a subdomain, judged by the
-  frame that owns the field (so an iframe can't borrow the top page's origin) —
-  or into the entry's explicit `origins` list. Anywhere else it refuses *before*
-  the secret is resolved, so a prompt-injected agent can't type your password
-  into a lookalike page. Framed login pages, about:blank frames and pages the
-  agent already ran `eval` in are refused too; while the secret sits in a field,
-  `value` / `eval` are refused so it can't be read back; and the write uses the
-  field's own value setter, never focus + keyboard, so page script can't
-  redirect it. If the field is swapped mid-fill, it's cleared and the call
-  fails. The escape hatches (`--allow-cross-origin`, two daemon env vars) are
-  shell-only; MCP refuses them, along with vault edits and `secret totp`.
 - **Live-view is authenticated.** The WebSocket requires a per-server token and
   rejects foreign-`Origin` connections (the CSWSH class), and *driving* the page is
   a separate token from watch-only — a read-only link can be shared without handing
@@ -514,10 +473,10 @@ threat model is "a credential must never reach the model, a screenshot, or a log
 - **Scraped content is marked untrusted.** MCP verbs that return page-derived text
   carry `openWorldHint`, so a host can taint the output against prompt injection
   instead of treating a scraped page as instructions; pure probes are `readOnlyHint`
-  and mutating verbs (`stop`, `secret_delete`, `storage_restore`) are
+  and mutating verbs (`stop`, `session_delete`, `storage_restore`) are
   `destructiveHint`.
 - **REST shim.** Without `--caps`, the bearer token grants every verb including
-  `eval`, `secret_*`, and file-writing verbs — local-code-equivalent, so always
+  `eval` and file-writing verbs — local-code-equivalent, so always
   pass `--caps=...` in hosted mode. All vibatchium-written files are `0600`;
   directories `0700`.
 
@@ -578,6 +537,17 @@ vb --version               # confirm
 > if you upgrade by hand, run `vb shutdown` (the next `vb` call auto-respawns the
 > new version). Optional features upgrade via `pipx install 'vibatchium[all]' --force`.
 
+### The update check
+
+Once a day the vb daemon asks pypi.org whether there is a newer vibatchium and whether yours
+is still safe. The request never goes through a session's proxy, only through one set for the
+daemon itself (`HTTPS_PROXY`). PyPI sees your address and the name vibatchium, but not your
+version or the sites you visit, and we don't see the request at all. To turn it off:
+
+```bash
+touch ~/.config/vibatchium/no-update-check
+```
+
 ### Running from a git checkout
 
 `git pull` updates the **source**; whether it updates what `vb` actually runs
@@ -614,10 +584,10 @@ Restart the agent session afterwards: the MCP tool list is read once, at start.
 
 | Mode | Surface | Auth |
 |---|---|---|
-| `vb mcp` | stdio JSON-RPC; defaults to the **lean** 89-verb profile (`--caps min` = 12 tools for clients without tool search; `--caps=full`/`all` = 165; `--caps=...` for a custom bucket set) | n/a (stdio) |
+| `vb mcp` | stdio JSON-RPC; defaults to the **lean** 86-verb profile (`--caps min` = 12 tools for clients without tool search; `--caps=full`/`all` = 144; `--caps=...` for a custom bucket set) | n/a (stdio) |
 | `vb serve` | FastAPI on `127.0.0.1:8000`; every verb at `POST /v1/<verb>`; WebSocket live-view at `/v1/stream/<session>` | bearer token (`~/.cache/vibatchium/rest-token`, mode 0600) |
 
-**REST capability gating**: `vb serve --caps=core,nav,input,vision` restricts the HTTP surface the same way `mcp --caps` does. Without it, REST grants local-code-equivalent access (eval + secret_* + file-writing verbs all exposed) — safe for localhost dev, **not** for hosted/multi-tenant.
+**REST capability gating**: `vb serve --caps=core,nav,input,vision` restricts the HTTP surface the same way `mcp --caps` does. Without it, REST grants local-code-equivalent access (eval + file-writing verbs all exposed) — safe for localhost dev, **not** for hosted/multi-tenant.
 
 ## Documentation
 

@@ -48,7 +48,7 @@
 1. **就地展开环境（仅首次）**
    将 `GameTranslator.exe` 放进一个预留空间充足的空白文件夹双击打开 → 点击 **「一键展开部署」**，等待自动匹配显卡、检测磁盘空间并完成组件与模型展开。
 2. **开始翻译（两种方式任选）**
-   - **一键全自动**：在第 3 栏选择目标作品文件夹 → 点击 **「一条龙汉化（提取→翻译→打补丁）」**，完成后直接启动即可游玩。
+   - **一键全自动**：在第 3 栏选择目标作品文件夹 → 点击 **「一键汉化（提取→翻译→打补丁）」**，完成后直接启动即可游玩。
    - **导入 JSON 翻译**：将已导出的 `ManualTransFile.json`（或其他 `{原文: 原文}` JSON）放入 `00_input\` 或直接浏览选中 → 点击 **「开始翻译」**，译文输出在 `50_output\*.zh.json`，可一键安装无损补丁或按原格式导回 MTool。
 3. **随时无损还原**
    补丁默认不破坏原文件并自动备份，随时可在软件内点击 **「卸载补丁」** 或运行目标目录下的 `uninstall_zh_patch.bat` 一键恢复原版。
@@ -92,7 +92,7 @@
 
 ## 支持的作品格式与兼容范围
 
-- **开箱即用一条龙（提取 + 本地翻译 + 无损补丁 · 全引擎黑体锚定）**：Ren'Py、RPG Maker MV / MZ、TyranoBuilder、Twine / SugarCube、Kirikiri / KAG（未加密剧本）、Wolf RPG（已解包数据）、**Unity（Mono / IL2CPP，兼容 Unity 6）**。
+- **开箱即用全流程（提取 + 本地翻译 + 无损补丁 · 全引擎黑体锚定）**：Ren'Py、RPG Maker MV / MZ、TyranoBuilder、Twine / SugarCube、Kirikiri / KAG（未加密剧本）、Wolf RPG（已解包数据）、**Unity（Mono / IL2CPP，兼容 Unity 6）**。
   - **Unity 原生全链路**：纯 Python 直接只读提取 `.bundle` / `data.unity3d` / `.assets` / `Assembly-CSharp.dll` / `global-metadata.dat`；打补丁时自动识别 Mono/IL2CPP、x64/x86 与 Unity 版本号，按需拉取经 SHA-256 强校验的官方 `BepInEx` + `XUnity.AutoTranslator 5.6.4` 缓存至 `20_env\unity_runtime\`，自动保留原有 Mod、写入纯离线黑体配置（`OverrideFont=SimHei` + `FallbackFontTextMeshPro=SimHei` 或 `20_env\fonts\` 中匹配版本的黑体 TMP SDF 资源包），并内置轻量可选的 **Unity 实时去码插件管理**（按需从上游 `UniversalUnityDemosaics` 校验拉取，支持图形化一键热切换与清单无损卸载，不内置 GPL 二进制）。
 - **提取与专用格式导出**：RPG Maker XP / VX / VX Ace（无损读取并导出外挂黑体挂钩脚本与词典）。
 - **通用文件兼容**：所有其他引擎或加密封包，只要通过 MTool 等工具导出为标准 `{原文: 原文}` JSON，均可导入本工具高速离线翻译。
@@ -101,6 +101,7 @@
 
 ## 安全与开源透明
 
+- **实验性 Win 版转 APK（仅第一梯队 HTML5 系）**：支持将 **独立 Twine / RPG Maker MV & MZ（NW.js）/ TyranoBuilder / 通用 HTML5** 打包为独立 APK（可选同步注入 `.zh.json` 译文，自动改写唯一包名、大小写索引、Web 模式存档垫片与 v1/v2 双签名）。暂不支持 Unity/Wolf/Kirikiri/RPGM XP-VX-Ace；**Ren'Py 游戏强烈建议上传官方安卓 APK 到电脑使用「注入到 APK...」**。
 - **下载文件强校验与 33Turbo 无感加速**：所有下载阶段（模型与 `llama.cpp` 展开、Unity 运行库及可选插件拉取）均优先通过按需引导的 **`33Turbo v1.5.2`** 纯 CLI 静默加速引擎执行多连接多镜像下载并实时联动界面进度条（严禁弹黑窗、不写注册表、不驻留后台服务；不可用时自动无缝回退内置多线程下载器）。所有下载组件均强制通过内置官方 SHA-256 校验白名单，任何校验失败立即删除拒绝运行，解压全程防路径穿越。
 - **本机操作安全**：所有读写均限制在目标目录范围内；卸载补丁与卸载工作区均严格按白名单执行，完整支持中文/日文等非英文路径。
 - **云端公开可重现构建**：每次发布均由 GitHub Actions 从公开源码直接编译生成 `GameTranslator.exe` 并附带 `SHA256SUMS.txt` 与构建流水线溯源链接（无 UPX 加壳，显著减少杀毒软件误报）。
@@ -125,7 +126,7 @@ python -m unittest discover -s tests -v
 
 :: 从源码重现单文件 EXE（Nuitka 原生编译，无 UPX）
 pip install nuitka zstandard ordered-set
-python build_exe.py --version 1.9.1
+python build_exe.py --version 1.11.2
 ```
 
 ## 许可协议

@@ -77,11 +77,11 @@ Every provider shares one orchestrator on one loopback port (default
 ## Quickstart
 
 1. **Install the pack** from ComfyUI Manager or with git, as described under
-   [Install](#install). Restart ComfyUI; an **Agent** tab (💬) appears in the sidebar.
+   [Install](#install). Restart ComfyUI; a **ComfyUI-MCP** tab (💬) appears in the sidebar.
 2. **Sign in to your provider once** so the agent can run on your subscription (Node ≥ 22):
    - Claude (via the Claude CLI): `claude` (or `claude setup-token`)
    - ChatGPT (via the Codex CLI): `codex login`
-3. **Open the Agent tab**, pick **Claude** or **ChatGPT** in the backend picker,
+3. **Open the ComfyUI-MCP tab**, pick **Claude** or **ChatGPT** in the backend picker,
    and click **Connect**. The panel starts that provider's background orchestrator
    on your subscription — no API keys — and the status pill turns green.
 4. **Type a request** — "build a Flux txt2img graph and run it" — and watch the
@@ -92,16 +92,34 @@ Every provider shares one orchestrator on one loopback port (default
 
 **Via ComfyUI Manager:**
 
+The Comfy Registry is still reviewing version 1.3.0, and it has flagged the 1.x versions
+before it. The newest version it has approved is 0.15.188, which is out of date. While the
+review is open, install with git as shown below. Git gives you the current code from this
+repository; the registry hasn't reviewed it.
+
+Don't go by the marks in Manager's version list: they differ between ComfyUI versions. If
+Manager already shows 1.3.0 as installed, keep it. While 1.3.0 is in review, Manager can
+show a warning on the panel's card and a notice about conflicting extensions; the panel
+still runs. If you have an older copy that Manager installed, see
+[two copies of the panel](https://comfyui-mcp.artokun.io/docs/installation#two-copies-of-the-panel)
+before you add the git copy.
+
+After the registry has approved 1.3.0 or a newer version (the
+[setup page](https://comfyui-mcp.artokun.io/docs/panel#setup) will say so):
+
 1. Search for `comfyui-agent-panel` and click the card **ComfyUI MCP | Agent Panel**.
-2. Click the version number and choose the entry with the highest version number (1.2.2 or
-   newer). Go by the number, not by the word **Latest**: depending on your ComfyUI version,
-   the right entry is called **Latest (1.2.2)** or just **1.2.2**. The entry that is already
-   selected can be an old version.
+2. Click the version number and choose that version. It can be called **Latest (1.3.0)**,
+   **Latest stable (1.3.0)** or just **1.3.0**. Go by the number, not the label: the entry
+   that is already selected can be an old version.
 3. Press **Install**, then **Apply Changes**.
 4. When ComfyUI is back, reload the page with Ctrl+Shift+R (Cmd+Shift+R on a Mac).
 
-Manager shows a warning triangle, because the Comfy Registry hasn't finished reviewing
-this version. If Manager doesn't allow the install, use git.
+To update through Manager after that, follow the same steps, and go by the number, not the
+label. Don't use Manager's **Update** or **Update All** buttons for the panel: they can
+install an older version. If that happened, follow the steps again. Your chats, settings,
+apps and keys are kept.
+
+Manager 3.x has a different window: press **Switch Ver** there and pick the number.
 
 **Via git:**
 
@@ -110,7 +128,7 @@ cd ComfyUI/custom_nodes
 git clone https://github.com/artokun/comfyui-mcp-panel
 ```
 
-Restart ComfyUI and reload the page. A new **Agent** tab (💬) appears in the sidebar.
+Restart ComfyUI and reload the page. A new **ComfyUI-MCP** tab (💬) appears in the sidebar.
 
 ## Connect
 
@@ -123,7 +141,7 @@ claude        # Claude — or: claude setup-token
 codex login   # ChatGPT (Codex)
 ```
 
-Open the **Agent** tab, **pick a provider** in the backend picker (Claude /
+Open the **ComfyUI-MCP** tab, **pick a provider** in the backend picker (Claude /
 ChatGPT chips), and click **Connect**. The panel starts that provider's
 autonomous background agent — `npx -y comfyui-mcp@latest connect`, running
 on your **subscription** (no API keys) — and the status pill turns green. Type a

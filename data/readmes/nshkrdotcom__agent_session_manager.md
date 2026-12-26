@@ -1,14 +1,10 @@
 <p align="center">
-  <img src="assets/agent_session_manager.svg" alt="Agent Session Manager" width="200" />
+  <img src="assets/agent_session_manager.svg" alt="ASM (Agent Session Manager)" width="200" height="200">
 </p>
 
 <p align="center">
-  <a href="https://github.com/nshkrdotcom/agent_session_manager">
-    <img src="https://img.shields.io/badge/github-nshkrdotcom%2Fagent__session__manager-24292e.svg" alt="GitHub" />
-  </a>
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" />
-  </a>
+  <a href="https://github.com/nshkrdotcom/agent_session_manager"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Fagent__session__manager-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/agent_session_manager/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 # ASM (Agent Session Manager)
@@ -21,7 +17,7 @@ Supported providers:
 - Claude CLI
 - Codex CLI (`exec` mode plus SDK app-server host tools when requested)
 - Amp CLI
-- Cursor Agent CLI
+- Grok CLI (`grok`) on the `:grok` provider slot
 - Antigravity CLI
 
 Antigravity is the current Google coding-agent SDK route. Gemini CLI and
@@ -38,7 +34,6 @@ Gemini model endpoints; it is not an ASM CLI provider.
 - `guides/inference-endpoints.md` - `ASM.InferenceEndpoint` publication and endpoint contracts
 - `guides/common-and-partial-provider-features.md` - normalized permission terms and partial common features such as Ollama
 - `guides/event-model-and-result-projection.md` - stream projection and reducers
-- `guides/migrating-to-0.12.md` - Core 0.4 and SDK-lane migration notes
 - `examples/README.md` - live and offline proof entrypoints
 
 ## Why ASM
@@ -55,12 +50,12 @@ Gemini model endpoints; it is not an ASM CLI provider.
 
 ## Install
 
-ASM 0.17.11 requires Elixir 1.19 or later.
+ASM 0.19.0 requires Elixir 1.19 or later.
 
 ```elixir
 def deps do
   [
-    {:agent_session_manager, "~> 0.17.11"}
+    {:agent_session_manager, "~> 0.19.0"}
   ]
 end
 ```
@@ -68,7 +63,7 @@ end
 For local workspace development, use the sibling repo as a `path:` dependency.
 
 Install Make and a C++17 compiler before building. Execution Plane Process
-0.3.5 uses erlexec 2.7.0 with its matching native helper.
+0.4.0 uses erlexec 2.7.0 with its matching native helper.
 When upgrading an existing lockfile, update the CLI dependencies together.
 
 ```sh
@@ -82,29 +77,23 @@ always present in ASM, but they activate only when the matching optional
 provider SDK dependency is installed.
 
 Add the matching optional provider SDK when you need its SDK lane or native
-extension. These releases resolve alongside ASM 0.17.11 on Core 0.11:
+extension. These releases resolve alongside ASM 0.19.0 on Core 0.13:
 
-- `{:codex_sdk, "~> 0.23.0", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
-- `{:claude_agent_sdk, "~> 0.21.3", optional: true}` for Claude control-protocol
+- `{:codex_sdk, "~> 0.24.0", optional: true}` for GPT-6.3 Astra and `:persistent` reasoning
+- `{:claude_agent_sdk, "~> 0.22.0", optional: true}` for Claude control-protocol
   helpers and `ASM.Extensions.ProviderSDK.Claude`
-- `{:antigravity_cli_sdk, "~> 0.6.0", optional: true}` for Antigravity SDK
+- `{:antigravity_cli_sdk, "~> 0.7.0", optional: true}` for Antigravity SDK
   lane/runtime-kit availability. Antigravity currently composes through the
   common ASM provider surface and SDK runtime kit; it does not register a
   separate `ASM.Extensions.ProviderSDK.Antigravity` namespace.
-
-Amp SDK 0.9.2, and Cursor CLI SDK 0.4.1
-require Core 0.9. Use ASM's core lane for those providers with this release.
+- `{:amp_sdk, "~> 0.10.0", optional: true}` for Amp threads and native controls
+- `{:grok_cli_sdk, "~> 0.6.0", optional: true}` for Grok headless streaming
 
 Declaring the optional dependency is the only client-side activation step. No
 extra ASM wiring is required. ASM always keeps the common surface available
 through `cli_subprocess_core`, auto-detects optional provider runtime
 availability, and activates only the provider-native extension namespaces
 backed by the installed optional SDKs.
-
-The package publication order for this stack remains `cli_subprocess_core`
-first, then compatible provider SDK packages, then `agent_session_manager`.
-Provider SDKs remain optional runtime additions, not package dependencies or
-publication prerequisites of ASM itself.
 
 ## CLI Setup
 
@@ -114,7 +103,7 @@ Install provider CLIs you plan to use:
 npm install -g @anthropic-ai/claude-code
 npm install -g @openai/codex
 npm install -g @sourcegraph/amp
-# Install Cursor Agent CLI using Cursor's current CLI documentation.
+# Install the Grok CLI from https://x.ai/cli and ensure `grok` is on PATH.
 # Install the Antigravity CLI agent binary (`agy`) using its current CLI documentation.
 ```
 
@@ -149,7 +138,7 @@ Optional explicit CLI paths:
 - `CLAUDE_CLI_PATH`
 - `CODEX_PATH`
 - `AMP_CLI_PATH`
-- `CURSOR_CLI_PATH`
+- `GROK_CLI_PATH`
 - `ANTIGRAVITY_CLI_PATH`
 
 ## Quick Start
@@ -197,7 +186,7 @@ contract:
 - Claude
 - Amp
 
-Cursor and Antigravity are first-party ASM runtime providers, but the current
+Grok and Antigravity are first-party ASM runtime providers, but the current
 endpoint publication contract does not publish them through
 `ASM.InferenceEndpoint`.
 
@@ -207,14 +196,14 @@ exposes completion and streaming. Tool-bearing or agent-loop-shaped requests
 are rejected on that endpoint seam.
 
 Amp remains common-surface-only for inference endpoint publication.
-Cursor and Antigravity remain runtime providers outside this endpoint contract
+Grok and Antigravity remain runtime providers outside this endpoint contract
 until the endpoint seam is deliberately expanded and tested for those providers.
-Cursor's SDK lane and Antigravity's SDK lane remain provider-native runtime
+Grok's SDK lane and Antigravity's SDK lane remain provider-native runtime
 lanes, not endpoint contract expansions.
-Cursor's provider SDK extension namespace is an explicit home for
+Grok's provider SDK extension namespace is an explicit home for
 provider-native settings. Antigravity currently has SDK runtime availability
 without a separate provider SDK extension namespace. Neither widens the endpoint
-contract. Amp, Cursor, and Antigravity explicitly report Codex-style
+contract. Amp, Grok, and Antigravity explicitly report Codex-style
 host dynamic tools and app-server control as unsupported, even when their SDK
 runtime kits are installed.
 
@@ -370,7 +359,7 @@ ASM-side rules:
 
 Provider-side alignment in the current stack is:
 
-- Claude, Codex, Cursor, and Antigravity SDK repos consume the shared
+- Claude, Codex, Grok, and Antigravity SDK repos consume the shared
   mixed-input normalizer before backend execution
 - Amp exposes a payload-only model contract rather than a second raw model
   surface
@@ -399,7 +388,7 @@ Relevant Claude provider opts:
   instead of erroring. Use it to run a Claude model newer than the registry.
   Defaults to `false` (registered models only). This is a common provider
   option, not Claude-specific - every ASM-supported provider (`:codex`,
-  `:amp`, `:antigravity`, `:cursor`) accepts the same flag with the
+  `:amp`, `:antigravity`, `:grok`) accepts the same flag with the
   same behavior, since model resolution flows through one shared
   ASM model-normalization path regardless of provider.
 
@@ -410,7 +399,7 @@ Relevant Claude provider opts:
   require an explicit opt-in here. Do not "align" the two.
 
 Core supplies ASM's default `sonnet` selection at medium effort. Current
-Claude Code versions resolve `sonnet` to Sonnet 5.5 on Anthropic's first-party
+Claude Code versions resolve `sonnet` to Sonnet 5.6 on Anthropic's first-party
 service. Use a full model ID to pin the version or set `:reasoning_effort`
 to choose a different effort level. See the [provider backend guide](guides/provider-backends.md#claude-backend-specific-model-inputs).
 
@@ -518,7 +507,7 @@ command overrides, cwd overrides, session refs, target refs, or raw env maps as
 governed authority. Those values remain standalone/example compatibility knobs
 only.
 
-Phase 14 governed handoff uses `ASM.RuntimeAuth.handoff_packet/2` and
+Governed handoff uses `ASM.RuntimeAuth.handoff_packet/2` and
 `ASM.RuntimeAuth.accept_handoff/2`. The packet is ref-only and preserves
 tenant, installation, authority, connector, provider account, credential
 handle, credential lease, native-auth assertion, target, operation, trace, and
@@ -534,7 +523,7 @@ See [Provider Backends](guides/provider-backends.md) for the backend contract an
 
 ## Provider SDK Extensions
 
-Phase 4 keeps an explicit provider-native extension foundation above the
+ASM supports provider-specific extensions above the
 normalized kernel.
 
 Use `ASM.Extensions.ProviderSDK` when you need to discover optional richer
@@ -556,10 +545,10 @@ claude_extension.namespace
 # ASM.Extensions.ProviderSDK.Claude
 
 Enum.map(catalog, & &1.provider)
-# [:amp, :claude, :codex, :cursor]
+# [:amp, :claude, :codex, :grok]
 
 Enum.map(active_extensions, & &1.provider)
-# subset of [:amp, :claude, :codex, :cursor]
+# subset of [:amp, :claude, :codex, :grok]
 
 Enum.map(active_claude_extensions, & &1.namespace)
 # [] or [ASM.Extensions.ProviderSDK.Claude]
@@ -582,7 +571,7 @@ Current built-in namespaces:
 - `ASM.Extensions.ProviderSDK.Amp`
 - `ASM.Extensions.ProviderSDK.Claude`
 - `ASM.Extensions.ProviderSDK.Codex`
-- `ASM.Extensions.ProviderSDK.Cursor`
+- `ASM.Extensions.ProviderSDK.Grok`
 
 Antigravity is intentionally absent from that native-extension namespace list.
 It is still present in `ProviderSDK.capability_report/0` because ASM supports
@@ -607,9 +596,9 @@ Optional-loading rules:
 - rich provider-native APIs still live in the owning provider SDKs
 - ASM does not normalize those richer APIs into `ASM`, `ASM.Stream`, or
   `ASM.ProviderRegistry`
-- Amp and Cursor extension helpers start deliberately narrow. They
+- Amp and Grok extension helpers start deliberately narrow. They
   derive only common placement/session data and require explicit
-  `native_overrides` for Amp permissions/MCP/skills/thread behavior or Cursor mode/sandbox/MCP/plugin
+  `native_overrides` for Amp permissions/MCP/skills/thread behavior or Grok mode/sandbox/MCP/plugin
   settings.
   Antigravity does not yet have an extension helper; direct SDK-lane execution
   uses `AntigravityCliSdk.Runtime.CLI`.
@@ -975,7 +964,7 @@ accepted by every provider schema, but gated on a per-provider capability, so
 an unsupported provider fails with a typed capability error instead of quietly
 ignoring the request.
 
-- `output_schema` is gated on `:structured_output` (Claude, Codex and Antigravity today)
+- `output_schema` is gated on `:structured_output` (Claude, Codex, Grok and Antigravity today)
 - the `ollama*` options are gated on `:ollama` (Claude, Codex and Antigravity today)
 - `completion_only` is gated on `:completion_only` (Claude, Codex and Antigravity today).
   Every provider schema accepts the option shape so unsupported providers fail
@@ -1001,23 +990,23 @@ mix run --no-start examples/live_query.exs -- --provider claude
 mix run --no-start examples/live_stream.exs -- --provider antigravity
 mix run --no-start examples/live_session_lifecycle.exs -- --provider codex
 ./examples/run_all.sh --provider amp
-./examples/run_all.sh --provider cursor
+./examples/run_all.sh --provider grok
 ```
 
 Environment knobs used by examples:
 
 - `CLAUDE_CLI_PATH`, `CODEX_PATH`, `AMP_CLI_PATH`,
-  `CURSOR_CLI_PATH`
+  `GROK_CLI_PATH`
 - `ASM_PERMISSION_MODE` (`default`, `auto`, `bypass`, `plan`)
 - `ASM_CLAUDE_MODEL`, `ASM_CODEX_MODEL`, `ASM_AMP_MODEL`,
-  `ASM_CURSOR_MODEL`
+  `ASM_GROK_MODEL`
 
 These knobs are read by examples and standalone compatibility helpers. They do
 not satisfy governed runtime-auth, provider-account, target, session, handoff,
 host-tool, or credential materialization authority.
 
 If you omit `--provider`, the example prints a usage note and exits without running a live provider. See [examples/README.md](examples/README.md) for the full example set.
-The promotion-path hub is [examples/promotion_path/README.md](examples/promotion_path/README.md).
+See the [Core and SDK examples](https://github.com/nshkrdotcom/agent_session_manager/tree/v0.19.0/examples/promotion_path).
 
 ## Guides
 
@@ -1039,18 +1028,6 @@ Per-session subtree strategy uses `:rest_for_one`:
 - `ASM.Session.Server`
 
 Run workers are `restart: :temporary` to avoid restart loops after normal completion.
-
-## Quality Gates
-
-```bash
-mix format --check-formatted
-mix compile --warnings-as-errors
-mix test
-mix credo --strict
-mix dialyzer
-mix docs
-mix hex.build
-```
 
 ## Model Selection Contract
 
@@ -1074,8 +1051,10 @@ specific escape hatches.
 This is the orchestration boundary that lets `prompt_runner_sdk` resume the same provider
 conversation with `Continue` after a recoverable runtime failure.
 
+## Observing cleanup
+
+Use `ASM.stream_attempt/4` to obtain a single-use local CLI stream and an independent cleanup handle. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
+
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
-
-Release preparation and Hex lock handoff: [2026-09-29 release train](guides/release-train-2026-09-29.md).
+Licensed under the [MIT License](LICENSE).

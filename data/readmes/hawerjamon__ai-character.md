@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://hawerjamon.github.io/ai-character/">
-    <img src="docs/assets/banner.svg" alt="AI Character" width="840">
+    <img src="https://github.com/hawerjamon/ai-character/raw/main/docs/assets/banner.svg" alt="AI Character" width="840">
   </a>
 </p>
 

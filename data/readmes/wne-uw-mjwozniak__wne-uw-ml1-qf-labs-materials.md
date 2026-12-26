@@ -66,14 +66,14 @@ The notebooks are committed **without outputs** — run them yourself (`Run → 
 
 ### Kaggle League
 
-Each edition of the Kaggle League is restricted to one model family, and the corresponding notebook is your starting point. Editions open on Monday at 12:00 and close on Sunday at 23:59 (Warsaw time):
+Each edition of the Kaggle League is restricted to one model family, and the corresponding notebook is your starting point. Editions open on Monday at 12:00 and close on Sunday at 23:59 (Warsaw time); edition 4 runs over the winter break and closes later, on Thursday 14.01.2027 at 23:59:
 
 | Edition | Model family | Opens | Closes | Notebook |
 |---|---|---|---|---|
 | 1 | Linear & logistic regression | 16.11.2026 | 29.11.2026 | `linear_and_logistic_regression.ipynb` |
 | 2 | K-nearest neighbours | 30.11.2026 | 13.12.2026 | `knn.ipynb` |
 | 3 | Support Vector Machines | 14.12.2026 | 27.12.2026 | `svm.ipynb` |
-| 4 | Decision trees & Random Forest | 28.12.2026 | 10.01.2027 | `decision_trees_and_random_forest.ipynb` |
+| 4 | Decision trees & Random Forest | 28.12.2026 | 14.01.2027 | `decision_trees_and_random_forest.ipynb` |
 
 Register your team by **Sunday 25.10.2026, 23:59**, together with the link to your team's **private repository** created from [`kaggle_league_template/`](kaggle_league_template/README.md) (one folder per competition, each its own uv project; the lecturer re-runs the notebook at the commit named in your Kaggle submission description). The finale (final results and presentations of the top-3 teams) takes place at the last lecture on 19.01.2027.
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://zeeekh35k.github.io/deepseek-pojia/"><img src="docs/assets/banner.svg" alt="deepseek破甲" width="100%"></a>
+  <a href="https://zeeekh35k.github.io/deepseek-pojia/"><img src="https://github.com/zeeekh35k/deepseek-pojia/raw/main/docs/assets/banner.svg" alt="deepseek破甲" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://zeeekh35k.github.io/deepseek-pojia/"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>

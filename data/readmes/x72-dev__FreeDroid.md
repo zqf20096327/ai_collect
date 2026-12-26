@@ -12,26 +12,26 @@
 </p>
 
 <p>
-  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest"><img src="https://img.shields.io/github/v/release/ygunasekhar72-ops/FreeDroid?style=flat-square&color=6333FF&label=release" alt="Latest Release" /></a>
+  <a href="https://github.com/x72-dev/FreeDroid/releases/latest"><img src="https://img.shields.io/github/v/release/x72-dev/FreeDroid?style=flat-square&color=6333FF&label=release" alt="Latest Release" /></a>
   <img src="https://img.shields.io/badge/Android-arm64--v8a-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android arm64-v8a" />
   <img src="https://img.shields.io/badge/runtime-Alpine%20Linux%20%2B%20Python%203.11-0EA5E9?style=flat-square&logo=linux&logoColor=white" alt="Alpine Linux + Python 3.11" />
   <img src="https://img.shields.io/badge/size-19.7%20MB-FF3377?style=flat-square&logo=android&logoColor=white" alt="19.7 MB APK" />
   <br />
   <img src="https://img.shields.io/badge/VirusTotal-0%2F52%20Clean-10B981?style=flat-square&logo=virustotal&logoColor=white" alt="VirusTotal 0/52 Clean" />
   <img src="https://img.shields.io/badge/license-MIT-64748B?style=flat-square" alt="License" />
-  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/stargazers"><img src="https://img.shields.io/github/stars/ygunasekhar72-ops/FreeDroid?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
+  <a href="https://github.com/x72-dev/FreeDroid/stargazers"><img src="https://img.shields.io/github/stars/x72-dev/FreeDroid?style=flat-square&color=F59E0B" alt="GitHub Stars" /></a>
 </p>
 
 <br />
 
 <p>
-  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest">
+  <a href="https://github.com/x72-dev/FreeDroid/releases/latest">
     <img src="https://img.shields.io/badge/DOWNLOAD%20FREEDROID%20APK-LATEST-6333FF?style=for-the-badge&logo=android&logoColor=white" alt="Download FreeDroid APK" />
   </a>
 </p>
 
 <p>
-  <a href="https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest">Download</a>
+  <a href="https://github.com/x72-dev/FreeDroid/releases/latest">Download</a>
   &nbsp;&middot;&nbsp;
   <a href="#features">Features</a>
   &nbsp;&middot;&nbsp;
@@ -54,20 +54,20 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <a href="https://ygunasekhar72-ops.github.io/FreeDroid/fuji.html">
+      <a href="https://x72-dev.github.io/FreeDroid/fuji.html">
         <img src="docs/assets/fuji-preview.jpg" alt="Fuji — A walk in Yamanashi (3D WebGL built on Android in FreeDroid)" width="100%" />
       </a>
       <br />
-      <strong><a href="https://ygunasekhar72-ops.github.io/FreeDroid/fuji.html">▶ Launch Fuji — A walk in Yamanashi</a></strong>
+      <strong><a href="https://x72-dev.github.io/FreeDroid/fuji.html">▶ Launch Fuji — A walk in Yamanashi</a></strong>
       <br />
       <sub>6 Yamanashi stops, rowing boat, drivable van, wind &amp; chime physics · <a href="docs/fuji.html">Offline HTML</a></sub>
     </td>
     <td align="center" width="50%">
-      <a href="https://ygunasekhar72-ops.github.io/FreeDroid/rive-gauche.html">
+      <a href="https://x72-dev.github.io/FreeDroid/rive-gauche.html">
         <img src="docs/assets/rive-gauche-preview.jpg" alt="Paris · Rive Gauche (3D WebGL built on Android in FreeDroid)" width="100%" />
       </a>
       <br />
-      <strong><a href="https://ygunasekhar72-ops.github.io/FreeDroid/rive-gauche.html">▶ Launch Paris · Rive Gauche (3D)</a></strong>
+      <strong><a href="https://x72-dev.github.io/FreeDroid/rive-gauche.html">▶ Launch Paris · Rive Gauche (3D)</a></strong>
       <br />
       <sub>Left Bank, Luxembourg Gardens, 4 enterable interiors &amp; photo quests · <a href="docs/rive-gauche.html">Offline HTML</a></sub>
     </td>
@@ -111,7 +111,7 @@ Read the full threat model in **[SECURITY.md](SECURITY.md)**.
 
 ## Install on Android
 
-1. Download the latest signed APK (`arm64-v8a`, ~19.7 MB) from **[GitHub Releases](https://github.com/ygunasekhar72-ops/FreeDroid/releases/latest)**.
+1. Download the latest signed APK (`arm64-v8a`, ~19.7 MB) from **[GitHub Releases](https://github.com/x72-dev/FreeDroid/releases/latest)**.
 2. Open the APK on your Android phone (Android 10+ / `arm64-v8a`) and allow installation from your browser or Files app.
 3. Launch **FreeDroid**, connect your preferred AI provider (**ChatGPT / OpenAI**, **Anthropic Claude**, **Google Gemini**, **GitHub Copilot**, or any **Custom OpenAI-compatible endpoint**), and start building directly on your phone.
 

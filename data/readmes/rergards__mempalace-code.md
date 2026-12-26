@@ -257,8 +257,12 @@ on `kind`; explicitly including one applies the
 same protection and cannot disable it.
 Structured KG entity properties receive the same Kubernetes protection. Refused sources
 retain their previous architecture facts while unrelated source facts refresh normally.
-Shared partial-class support also survives temporary source unavailability; the next
-complete scan reconciles it even when the restored bytes have not changed.
+When a file disappears, the miner can use a verified copy of another file to keep a
+shared relationship active. If that copy cannot be verified, the relationship may
+expire. Other files continue to update. Once the original source is readable again,
+run `mempalace-code mine <dir>` with the knowledge graph enabled. A complete scan can
+restore the relationship even if the file contents are unchanged. It preserves later
+edits to the relationship history.
 
 This is credential filtering, not PII anonymization or a guarantee that arbitrary text
 is secret-free. Unlabelled, unknown, obfuscated or encoded credentials can escape the
@@ -1537,7 +1541,7 @@ the same way, and `version-check --status` says the value is unrecognized. Run `
 
 This is a code-first fork of the upstream `mempalace` project. The canonical upstream repository is [MemPalace/mempalace](https://github.com/MemPalace/mempalace); the older `milla-jovovich/mempalace` URL redirects there.
 
-Snapshot reviewed on 2026-12-20 UTC against upstream `develop` at commit `cf4cbcad042e71bc20333d6afe71ee164ae92ef6`. The upstream changelog now groups the search options, mining changes and MCP initialization guidance under 3.13.0. This comparison uses public source and documentation only. No upstream build or benchmark was run.
+Snapshot reviewed on 2026-12-25 UTC against upstream `develop` at commit `8815db887bd3c6a078cc9bcdffacecf5f898b408`. Recent changes include keyword fallback for refused Chroma indexes and exchange dates for conversation chunks. This comparison uses public source and documentation only. No upstream build or benchmark was run.
 
 | Area | Upstream, as advertised at that commit | This fork |
 |---|---|---|
@@ -1612,10 +1616,4 @@ BOOTSTRAP_FILE="$(mktemp -t mempalace-bootstrap.XXXXXX)" || exit 1
 ```bash
 # mempalace-code[custom-models]            # CPU-only Linux: docs/OFFLINE_USAGE.md
 pip install "mempalace-code[treesitter]"  # AST parsing
-pip install "mempalace-code[spellcheck]"  # autocorrect helper API; never applied to mined text
-pip install "mempalace-code[watch]"       # optional watcher (auto-mine on file changes)
-pip install "mempalace-code[dev]"         # pytest + ruff + pyright
-```
-
-CPU-only Linux custom models require the ordered CPU PyTorch contour and bounded recovery
-in [Using 
+pip install "mempalace-code[spellcheck]"  # autocorrect helper API

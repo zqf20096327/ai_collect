@@ -24,7 +24,7 @@
 </p>
 <!-- brand:header:end -->
 
-Agent skills for real firewall work: parsing, auditing, converting, running Juniper SRX, and deploying Security Director On-Prem and ClearPass. They pin the agent to device-checked vendor syntax (Check Point and SonicWall are still untested), one shared schema across seven vendors, and compliance mappings that don't overpromise. Copy the two you need or all 36.
+Agent skills for real firewall work: parsing, auditing, converting, running Juniper SRX, and deploying Security Director On-Prem and ClearPass. They pin the agent to device-checked vendor syntax (the Check Point, SonicWall and OPNsense parsers are untested drafts), one shared schema across seven vendors, and compliance mappings that don't overpromise. Copy the two you need or all 36.
 
 <!-- brand:disclaimer:start -->
 > **Unofficial / community project.** Not affiliated with, endorsed by, or supported by Cisco, Fortinet, Palo Alto Networks, Juniper Networks, Check Point, SonicWall, OPNsense, or HPE. See [License and Provenance](#license-and-provenance) for the full notice and the trademark disclaimer.
@@ -36,7 +36,7 @@ Agent skills for real firewall work: parsing, auditing, converting, running Juni
 
 ## Migrating firewall configs between vendors after Palo Alto Expedition
 
-Palo Alto stopped supporting Expedition in January 2025. It moved other vendors' configs onto PAN-OS. If you are moving **to PAN-OS, FortiGate, Cisco ASA/FTD or Juniper SRX**, the `firewall-config-conversion` skill here drafts the target config with a fidelity report. The source can be any of those four, or Check Point, SonicWall or OPNsense (draft parsers; the Check Point and SonicWall ones are untested on real exports). It needs an AI agent such as Claude Code or Codex. If you are moving **to Juniper SRX only**, from a wider set of sources (also Huawei USG, AWS, Azure, GCP), see [firewallintentconverter](https://github.com/mechubsec/firewallintentconverter), a browser tool that outputs SRX and nothing else. Both produce drafts for review, not production configs.
+Palo Alto stopped supporting Expedition in January 2025. It moved other vendors' configs onto PAN-OS. If you are moving **to PAN-OS, FortiGate, Cisco ASA/FTD or Juniper SRX**, the `firewall-config-conversion` skill here drafts the target config with a fidelity report. The source can be any of those four, or Check Point, SonicWall or OPNsense (untested draft parsers; only the OPNsense one was checked, on one lab firewall). It needs an AI agent such as Claude Code or Codex. If you are moving **to Juniper SRX only**, from a wider set of sources (also Huawei USG, AWS, Azure, GCP), see [firewallintentconverter](https://github.com/mechubsec/firewallintentconverter), a browser tool that outputs SRX and nothing else. Both produce drafts for review, not production configs.
 
 **Steps**
 
@@ -55,7 +55,7 @@ Palo Alto stopped supporting Expedition in January 2025. It moved other vendors'
 Read [Before you install](./guides/before-you-install.md) first: skills are instructions your agent follows, and pasted configs are untrusted input.
 
 ```bash
-git clone --branch v1.16.2 --depth 1 https://github.com/mechubsec/fwskillsshare.git
+git clone --branch v1.18.1 --depth 1 https://github.com/mechubsec/fwskillsshare.git
 cd fwskillsshare
 ./install.sh --family srx --target claude   # a family: parsers | srx | tooling | compliance | deployment
 ```
@@ -84,13 +84,13 @@ Normalize a vendor config into the shared schema that everything else builds on.
 
 | Skill | Version | What it does |
 |---|---|---|
-| [parsing-checkpoint-configs](./skills/parsing-checkpoint-configs/SKILL.md) | 0.1.1 draft | Check Point R80+ `show` exports, ShowPolicyPackage and Gaia clish. **Untested on real exports** |
+| [parsing-checkpoint-configs](./skills/parsing-checkpoint-configs/SKILL.md) | 0.1.2 draft | Check Point R80+ `show` exports, ShowPolicyPackage and Gaia clish. **Untested on real exports** |
 | [parsing-cisco-configs](./skills/parsing-cisco-configs/SKILL.md) | 1.1.9 | Cisco ASA and FTD `show running-config` |
 | [parsing-firepower-configs](./skills/parsing-firepower-configs/SKILL.md) | 0.2.7 draft | Cisco Secure Firewall FMC/FDM JSON exports |
 | [parsing-fortinet-configs](./skills/parsing-fortinet-configs/SKILL.md) | 1.1.8 | FortiGate / FortiOS `show full-configuration` |
-| [parsing-opnsense-configs](./skills/parsing-opnsense-configs/SKILL.md) | 0.1.1 draft | OPNsense `config.xml` and firewall REST API JSON |
+| [parsing-opnsense-configs](./skills/parsing-opnsense-configs/SKILL.md) | 0.1.2 draft | OPNsense `config.xml` and firewall REST API JSON. **Untested apart from one lab firewall** |
 | [parsing-palo-configs](./skills/parsing-palo-configs/SKILL.md) | 1.1.8 | PAN-OS and Panorama, XML or set format |
-| [parsing-sonicwall-configs](./skills/parsing-sonicwall-configs/SKILL.md) | 0.1.1 draft | SonicWall SonicOS 7 API JSON and CLI exports. **Untested on real exports** |
+| [parsing-sonicwall-configs](./skills/parsing-sonicwall-configs/SKILL.md) | 0.1.2 draft | SonicWall SonicOS 7 API JSON and CLI exports. **Untested on real exports** |
 | [parsing-srx-configs](./skills/parsing-srx-configs/SKILL.md) | 1.4.4 | Juniper SRX / Junos, `display set` or hierarchical |
 
 ### SRX operational playbooks
@@ -99,13 +99,13 @@ Junos commands, design guidance, verification and troubleshooting.
 
 | Skill | Version | What it does |
 |---|---|---|
-| [srx-initial-setup](./skills/srx-initial-setup/SKILL.md) | 1.4.6 | First-time bring-up of a new or factory-reset SRX |
-| [srx-policy](./skills/srx-policy/SKILL.md) | 1.4.2 | Security policy, AppID/AppFW, web filtering, SecIntel, hit counts |
+| [srx-initial-setup](./skills/srx-initial-setup/SKILL.md) | 1.4.8 | First-time bring-up of a new or factory-reset SRX |
+| [srx-policy](./skills/srx-policy/SKILL.md) | 1.4.3 | Security policy, AppID/AppFW, web filtering, SecIntel, hit counts |
 | [srx-nat](./skills/srx-nat/SKILL.md) | 1.1.8 | Source, destination, static NAT, NAT64, CGN, hairpin, proxy ARP |
 | [srx-ips](./skills/srx-ips/SKILL.md) | 0.1.10 draft | IDP detection triage and custom signatures via a Junos MCP server |
 | [srx-mnha](./skills/srx-mnha/SKILL.md) | 1.4.2 | Multi-Node High Availability design and troubleshooting |
 | [srx-mnha-builder](./skills/srx-mnha-builder/SKILL.md) | 0.2.11 draft | Build a new MNHA pair end to end via a Junos MCP server |
-| [srx-cluster-to-mnha](./skills/srx-cluster-to-mnha/SKILL.md) | 1.0.6 | Convert a chassis-cluster config to MNHA (offline) |
+| [srx-cluster-to-mnha](./skills/srx-cluster-to-mnha/SKILL.md) | 1.0.7 | Convert a chassis-cluster config to MNHA (offline) |
 | [srx-mnha-ipsec-builder](./skills/srx-mnha-ipsec-builder/SKILL.md) | 0.1.8 draft | Route-based IPsec from an MNHA hub to a spoke |
 | [srx-inline-ipsec](./skills/srx-inline-ipsec/SKILL.md) | 0.1.1 draft | SRX4700 inline IPsec, IPsec-in-IPsec, IPsec over MACsec |
 | [srx-remote-access-ikev2](./skills/srx-remote-access-ikev2/SKILL.md) | 0.1.1 draft | Native IKEv2 (Android) and Juniper Secure Connect remote access |
@@ -116,7 +116,7 @@ Junos commands, design guidance, verification and troubleshooting.
 | [srx-mpls-in-flow](./skills/srx-mpls-in-flow/SKILL.md) | 1.0.9 | MPLS L3VPN in flow mode (secure PE/CPE) |
 | [srx-dynamic-ip-feed](./skills/srx-dynamic-ip-feed/SKILL.md) | 1.1.3 | Dynamic IP objects from HTTPS feeds |
 | [srx-license-signature-maintenance](./skills/srx-license-signature-maintenance/SKILL.md) | 1.0.3 | AppID and IDP licensing and offline signature updates |
-| [srx-syslog-logging](./skills/srx-syslog-logging/SKILL.md) | 1.1.4 | External syslog and SIEM delivery |
+| [srx-syslog-logging](./skills/srx-syslog-logging/SKILL.md) | 1.1.5 | External syslog and SIEM delivery |
 
 ### Cross-vendor tooling
 
@@ -141,19 +141,19 @@ Map firewall config to controls, evidence and gaps. Review aids only — see the
 
 ### Deployment on hypervisors
 
-Install with `--family deployment`.
+Install with `--family deployment`. Names follow `deploy-<what>-<where>`; the next installer run removes copies installed under the old names (such as `sd-onprem-proxmox-deploy`) and names the replacement.
 
 | Skill | Version | What it does |
 |---|---|---|
-| [sd-onprem-proxmox-deploy](./skills/sd-onprem-proxmox-deploy/SKILL.md) | 1.2.4 | Juniper Security Director On-Prem on Proxmox VE |
-| [clearpass-proxmox-deploy](./skills/clearpass-proxmox-deploy/SKILL.md) | 0.2.7 draft | HPE Aruba ClearPass Policy Manager 6.14 on Proxmox VE |
-| [csrx-proxmox-deploy](./skills/csrx-proxmox-deploy/SKILL.md) | 0.1.5 draft | Juniper cSRX as a Docker workload on a Proxmox VE guest |
-| [vsrx-kvm-deploy](./skills/vsrx-kvm-deploy/SKILL.md) | 0.1.1 draft | Juniper vSRX on generic Linux KVM and HPE hypervisor hosts |
-| [srx-chassis-cluster-proxmox](./skills/srx-chassis-cluster-proxmox/SKILL.md) | 1.2.3 | Chassis cluster with nodes as Proxmox VE guests |
+| [deploy-sd-onprem-proxmox](./skills/deploy-sd-onprem-proxmox/SKILL.md) | 1.2.5 | Juniper Security Director On-Prem on Proxmox VE |
+| [deploy-clearpass-proxmox](./skills/deploy-clearpass-proxmox/SKILL.md) | 0.2.8 draft | HPE Aruba ClearPass Policy Manager 6.14 on Proxmox VE |
+| [deploy-csrx-proxmox](./skills/deploy-csrx-proxmox/SKILL.md) | 0.1.6 draft | Juniper cSRX as a Docker workload on a Proxmox VE guest |
+| [deploy-vsrx-kvm](./skills/deploy-vsrx-kvm/SKILL.md) | 0.1.2 draft | Juniper vSRX on generic Linux KVM and HPE hypervisor hosts |
+| [deploy-srx-chassis-cluster-proxmox](./skills/deploy-srx-chassis-cluster-proxmox/SKILL.md) | 1.2.4 | Chassis cluster with nodes as Proxmox VE guests |
 
 ## Quality and Review
 
-21 of the 36 packages have passed independent technical review. The exceptions are `parsing-opnsense-configs`, `parsing-sonicwall-configs`, `parsing-checkpoint-configs`, `parsing-firepower-configs`, `srx-syslog-logging`, `srx-cluster-to-mnha`, `srx-ips`, `srx-mnha-builder`, `srx-mnha-ipsec-builder`, `srx-inline-ipsec`, `srx-remote-access-ikev2`, `srx-sse-ipsec-link`, `clearpass-proxmox-deploy`, `csrx-proxmox-deploy`, and `vsrx-kvm-deploy`. Review rounds and live-device runs are in [QUALITY.md](./QUALITY.md).
+21 of the 36 packages have passed independent technical review. The exceptions are `parsing-opnsense-configs`, `parsing-sonicwall-configs`, `parsing-checkpoint-configs`, `parsing-firepower-configs`, `srx-syslog-logging`, `srx-cluster-to-mnha`, `srx-ips`, `srx-mnha-builder`, `srx-mnha-ipsec-builder`, `srx-inline-ipsec`, `srx-remote-access-ikev2`, `srx-sse-ipsec-link`, `deploy-clearpass-proxmox`, `deploy-csrx-proxmox`, and `deploy-vsrx-kvm`. Review rounds and live-device runs are in [QUALITY.md](./QUALITY.md).
 
 These are research, operational and assessment-support skills, not certified products. Check their output against current vendor documentation, live device behavior and, for compliance work, a qualified assessor.
 

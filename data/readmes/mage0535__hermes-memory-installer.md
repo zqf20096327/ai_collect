@@ -6,7 +6,7 @@ v4.0.0 introduces a **Dual-Mode Architecture** (`hermes_memory/` Python package)
 - **Lite Mode (Zero-Infra, 30-second setup):** Single-file SQLite + **CJK 2-gram FTS5** + **bi-temporal knowledge updates (`valid_from` / `valid_to` / `superseded_by`)** + **Procedural/Skill Memory (`memory_procedure`)** + **Sleep-Time Consolidation** + **stdio & Streamable HTTP MCP Server** — zero PostgreSQL or Docker required.
 - **Pro Mode (Production Cluster):** Seamless scale-out to **PostgreSQL 16–18 + Hindsight 1.4+ + GBrain 0.60+ + KMM**, powering multi-agent **Hermes + OpenMausBot + OpenClaw + Claude Code + Cursor** deployments.
 
-**A publishable, agent-agnostic memory sidecar for Hermes, OpenMausBot, OpenClaw, Claude Code, Codex, and Cursor.**
+**A publishable memory sidecar for Hermes and OpenMausBot (one-command shared deployment), exposed as a standard MCP server that other MCP clients such as Claude Code, Codex and Cursor can register manually.**
 
 [![Version](https://img.shields.io/badge/version-4.0.0-blue?style=flat-square)](https://github.com/mage0535/hermes-memory-installer/releases/tag/v4.0.0)
 [![Stars](https://img.shields.io/github/stars/mage0535/hermes-memory-installer?style=flat-square&logo=github&label=stars)](https://github.com/mage0535/hermes-memory-installer/stargazers)
@@ -117,6 +117,19 @@ Add to any MCP-compatible client (`config.json` / Claude Code / Cursor / OpenMau
 - O(1) `(mtime_ns, size)` stat fast-path and automatic orphan chunk garbage collection
 - 3-layer safety gate: sensitive filename denylist, paragraph-level secret scanner, and `<!-- memory-sidecar-recall -->` echo-loop stripping
 - Warm/cold tiering (`<= 3 days` & topic notes → shared Hindsight bank + CJK FTS5; `> 3 days` logs → cold FTS5 archive)
+
+## Hermes + OpenMausBot Combined Deploy
+
+One command installs a single shared memory sidecar for both agents: **one launcher, one Lite DB** (and in Pro mode **one Hindsight bank**), so facts remembered in a Hermes session are recalled by OpenMausBot bots and vice versa.
+
+```bash
+sudo python3 -m hermes_memory.deploy --dry-run                       # detect + preview, changes nothing
+sudo python3 -m hermes_memory.deploy                                 # apply after confirmation (Lite mode)
+sudo python3 -m hermes_memory.deploy --hindsight-url http://127.0.0.1:8890 --bank hermes   # Pro: shared Hindsight bank
+sudo python3 -m hermes_memory.deploy --rollback latest               # restore configs, remove units (data kept)
+```
+
+What it does: detects Hermes (`config.yaml`) and OpenMausBot (data dir, service user and group parsed from its systemd unit); installs to `/opt/hermes-memory-sidecar`; creates a setgid, group-writable shared data dir so both service users can write; registers the same launcher in OpenMausBot `config.json` (`mcpServers`) and Hermes `config.yaml` (`mcp_servers`, as a managed block that keeps your comments); installs sync and nightly consolidation timers; then verifies MCP `tools/list` both as root and as the OpenMausBot service user. An existing unmanaged `memory-sidecar` entry is reported as a conflict and nothing is applied. Restart OpenMausBot afterwards so it loads the new server.
 
 ## Quick Start
 
@@ -369,13 +382,18 @@ Run locally anytime with `python3 -m hermes_memory.eval_bench`:
 
 ## Changelog
 
-### v4.0.0 (2026-12-22)
+### v4.0.0 (in development / 开发中, started 2026-12-22)
 
 - **Dual-Mode `hermes_memory/` Package:** **Lite Mode** (zero-infra single-file SQLite + CJK FTS5 + bi-temporal `fact_key` supersession + procedural memory) + **Pro Mode** (PG18 + Hindsight 1.4+ + GBrain 0.60+ + KMM)
 - **6-Tool Dual-Transport MCP Server (`hermes_memory.mcp_server`):** stdio + Streamable HTTP (`--http --port --token`), adding `memory_procedure` for verified operational playbooks with outcome reinforcement
 - **Sleep-Time Compute (`hermes_memory.sleep_consolidator`):** offline nightly deduplication, supersession, and stale-entry auditing
 - **Unified Workspace Connectors (`hermes_memory.connectors`):** auto-discovers OpenMausBot, OpenClaw, Claude Code, and Hermes Markdown workspaces with 3-layer secret/echo guardrails
 - **LongMemEval-Lite Bilingual Benchmark (`hermes_memory.eval_bench`):** reproducible CI benchmark covering episodic recall, knowledge updates, procedural recall, and abstention
+- **LLM Sleep-Time Distillation (`--llm-extract`):** nightly consolidator distills recent workspace logs into bi-temporal facts & procedural playbooks via any OpenAI-compatible LLM endpoint with secret-guardrail filtering
+- **Optional `sqlite-vec` Hybrid Search:** `LiteMemoryStore` auto-detects `sqlite-vec` + `MEMORY_LITE_EMBEDDING_URL` to fuse vector cosine similarity with CJK 2-gram FTS5 via RRF (falls back cleanly when absent)
+- **Cross-Host Streamable HTTP MCP & Stdio Bridge:** hardened `POST /mcp` constant-time Bearer token auth + `hermes_memory.mcp_http_proxy` (`hermes-memory-mcp-proxy`) so remote agents (e.g. OLD Hermes, laptop Claude Code/Cursor) connect seamlessly over private networks
+- **Takeover audit fixes (2026-12-23):** honest health (`ok` follows Hindsight), tool errors return `isError` instead of crashing the session, Hindsight 1.4 reranker scores read correctly, same chunk fused across layers, `memory_forget` and sync pruning also delete the Hindsight copy, failed sync pushes retry, `KMM_NOTES_ROOT` alias, sleep distillation can no longer supersede human facts
+- **Combined Hermes + OpenMausBot deploy (`hermes-memory-deploy`):** one shared launcher and memory store for both agents, dry-run, conflict refusal, rollback
 
 ### v3.7.0 (2026-12-22)
 

@@ -19,6 +19,9 @@
 
 Wippy is an open-source, actor-model runtime for building complex applications and agent systems - without the stack of infrastructure they normally require.
 
+> [!NOTE]
+> This Go implementation of Wippy is functional and partially optimized. It serves as the interim runtime while we develop the next version.
+
 Durable workflows, queues, scheduling, caching, vector search, and clustering are part of the runtime, so the accidental complexity of wiring a dozen services together - and keeping them consistent, secured, and observable - goes away. Your code runs as isolated, supervised processes, written in typed, linted Lua, that communicate by message passing with no shared state to corrupt; a failure is contained and recovered instead of cascading.
 
 Each process is sandboxed to the capabilities you grant it, your data stays on infrastructure you own, and every change is versioned and reversible. Applications can also evolve at runtime - updated by your team or an AI agent over MCP - without redeploys.
@@ -193,6 +196,10 @@ profiler:
   address: localhost:6060
 
 lua:
+  eval:
+    cache_size: 256 # LRU entries per host, 0 disables eval caching
+    cache_ttl: 0s # time since compilation, 0s disables expiry
+    cache_max_bytes: 0 # optional estimated byte budget, e.g. 33554432 for 32 MiB
   type_system:
     enabled: true
     strict: false
@@ -287,6 +294,11 @@ disable:
 shutdown:
   timeout: 30s
 ```
+
+The eval cache evicts the least recently used programs when either limit is reached.
+A program larger than the byte budget still runs and skips caching. The estimate
+covers compiled code and metadata. Active runs and Lua VM state use additional
+memory. Keep frequently used programs within both limits to avoid recompilation.
 
 Native applications may ship a `cmd/app.LuaCacheSeed`. Startup checks its
 SHA-256 archive digest, cache schema and linked Lua toolchain identity, then

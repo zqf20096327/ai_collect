@@ -10,7 +10,52 @@ texts per request.
     curl "https://classifier.dev/?labels=spam,not+spam&text=Win+a+free+iPhone"   # same call, query form
     spam
 
-Single Cloudflare Worker. No database, no framework, no build step beyond esbuild.
+## Classifier Long
+
+Ask up to 10 questions about one trace or document in a single
+[System One request](https://classifier.dev/docs#classifier-long). Use a
+[funded workspace key](https://classifier.dev/app/keys). The entire JSON
+request can be up to 16 MiB and costs $0.001 on success.
+
+```js
+import { readFile } from "node:fs/promises";
+import { TypeSafeClient, noul, choice, score } from "@typesafe-ai/sdk";
+
+const client = new TypeSafeClient({
+  apiKey: process.env.CLASSIFIER_API_KEY,
+  baseURL: "https://classifier.dev",
+});
+const { answers } = await client.systemOne({
+  model: "classifier-long",
+  state: await readFile("trace.jsonl", "utf8"),
+  questions: {
+    reran: noul("Were tests rerun?"),
+    outcome: choice("What was the final result?", { passed: null, failed: null }),
+    checks: score("How complete was testing?", ["no tests", "partial run", "all tests passed"]),
+  },
+});
+console.log(answers.outcome.choice, answers.outcome.evidence);
+```
+
+The selector scans the state and sends selected passages and questions to
+TypeSafe. Each answer can cite up to three excerpts. Check the passages
+before relying on the answer. An empty evidence array means no passage was
+selected. Classifier Long requests are excluded from training.
+
+To host the backend, install `inference/long/requirements.txt` and run
+`python -m uvicorn server:app` from `inference/long` with `TYPESAFE_API_KEY`
+and a private `CLASSIFIER_LONG_KEY`. Configure the Worker with the same
+service key and `CLASSIFIER_LONG_URL` pointing to the backend's HTTPS
+`/v1/systemone` endpoint. Both workspace accounts and spending must be enabled.
+
+The Cloudflare container deploys separately. From `inference/long`, run
+`bash prepare.sh` with uv and npm installed, then run
+`../../../node_modules/.bin/wrangler deploy --secrets-file "$SECRETS_FILE"`
+from `edge/` with Docker running. Supply those two backend secrets in a
+private JSON file outside the checkout. Set the repository secrets
+`CLASSIFIER_LONG_URL` and `CLASSIFIER_LONG_KEY` before deploying the main Worker.
+Run `bun e2e/classifier-long.ts` with the same URL and key to verify the live
+backend through a local ledger.
 
 ## CLI
 
@@ -164,15 +209,16 @@ weeks at F1 0.546 without anything saying so.
 
 ## Updates list
 
-The form and `POST /subscribe` send a confirmation email through Resend.
-The API returns `202 {"ok":true,"status":"pending_confirmation"}`. Nothing is
-written to the newsletter database until the emailed token is submitted to
+The form and `POST /subscribe` save new addresses as pending and send a
+confirmation email through Resend. Repeat submissions leave existing rows intact.
+The API returns `202 {"ok":true,"status":"pending_confirmation"}` on success.
+To confirm, submit the emailed token to
 `POST /subscribe/confirm` as `{"token":"..."}` (or with the confirmation form).
 GET only renders the form, so mail scanners cannot confirm subscriptions.
 
 Tokens are signed with `NEWSLETTER_CONFIRMATION_SECRET`, expire within 24 hours,
-and are never returned from signup. Resend's idempotency key deduplicates repeat
-requests for the same inbox within each clock hour. Existing per-IP limits also
+and are never returned from signup. Resend deduplicates confirmation emails for the
+same inbox and preferences within each clock hour. Existing per-IP limits also
 apply. Signing-key rotation invalidates outstanding links.
 
 Apply `migrations/postgres/` with `npm run db:migrate` before deploying. The
@@ -183,14 +229,15 @@ unsubscribe is never cleared by confirmation or by replaying an old token.
 Required Worker secrets: `DATABASE_URL`, `NEWSLETTER_RESEND_API_KEY`, and a
 random `NEWSLETTER_CONFIRMATION_SECRET` of at least 32 bytes. `NEWSLETTER_FROM`
 in `wrangler.example.toml` must use a verified Resend sending domain. `REPORT_TO`
-is the reply address and receives notifications only for newly confirmed rows.
+is the reply address and receives a separate alert for every accepted submission,
+including repeats and requests where confirmation delivery fails. The Worker
+retries transient alert failures twice with the same Resend idempotency key.
 
 The subscriber table holds email, source, signup/confirmation/unsubscribe dates, which
 roadmap items were ticked (`wants text[]`, holding `ROADMAP` keys; the ticks
 ride in the confirmation token and are written on confirmation), the requested
 latency when faster inference is selected, and an internal id. It holds no IP,
-request id, or classification traffic. Pending
-signups are not stored. Tokens and mail-provider error bodies must not be logged.
+request id, or classification traffic. Tokens and mail-provider error bodies must not be logged.
 `migrations/postgres/0007_newsletter.sql` defines the table; a repeat confirmation
 replaces the ticks only when it ticked something, and never clears an
 unsubscribe or moves the first confirmation date.

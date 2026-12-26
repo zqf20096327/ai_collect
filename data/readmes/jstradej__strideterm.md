@@ -7,6 +7,7 @@
 ## Features
 
 - **Workspaces** - organize projects into separate workspaces, each with its own terminal tabs, working directory, and settings. In **Working directory**, `~` refers to the home folder on the computer running strIDEterm, even when you create the workspace from a phone. Use `~/works/project` on macOS, Linux or Windows. Windows also accepts `~\works\project`.
+- **Dashboard** - open **Dashboard** in the sidebar for the current profile’s requests, results, running tasks, active agent terminals and workspaces, plus provider usage when available. Choose **Customize** to show or hide sections and optionally open the dashboard on startup on this device. Selecting an alert opens its details for review.
 - **Tab Templates** - quickly add Shell, Claude Code, Codex, Gemini CLI, GitHub Copilot, OpenCode, Dev Server, Files, and other preset tabs
 - **File Manager** - browse and edit files in a tree, or use [Commander](#files-commander) to work with two folders side by side
 - **Embedded Browser** - open web pages directly in a tab with URL bar and navigation controls
@@ -20,7 +21,9 @@
 - **GitHub PR Review** - browse pull requests, review changes with AI agents, and publish updates — see the [GitHub review guide](docs/github-pr-review.md)
 - **GitLab** - search, follow and review merge requests on GitLab.com or self-managed GitLab, track changes since your last review, work with issues, inspect project pipelines, and give agents or automations GitLab tools. [GitLab guide](docs/gitlab-mr-review.md)
 - **Gitea PR Review** - browse pull requests, issues, repository projects and Actions on a Gitea instance, and review changes with AI agents. See the [Gitea review guide](docs/gitea-pr-review.md).
+- **[Start development](docs/issue-development.md)** from a Jira, GitHub, GitLab or Gitea issue on desktop or a paired phone. Prepare a branch, ask an agent to analyze or implement the change, or queue multiple Jira or GitHub issues.
 - **Jira** - search issues and boards in Jira Cloud or Data Center, comment and change status, and start development on an issue in a new branch workspace with an AI agent — see the [Jira guide](docs/jira.md)
+- **Dashboard** - see on one page what needs you, what is running and which worktrees are not merged yet — see the [dashboard guide](docs/dashboard.md)
 - **Working in isolation** - run a workspace's AI agents in a sandbox that cannot read your home folder or reach the network except through strIDEterm — see the [isolation guide](docs/agent-isolation.md)
 - **Agent Task Runner** - supervise coding tasks with Worker and Judge agents from supported AI coding tools — see the [Agent Task Runner guide](docs/agent-task-runner.md)
 - **Automations** - run agents or tasks on a schedule or integration event — see the [automations guide](docs/automations.md)
@@ -182,6 +185,8 @@ All state is stored in `~/.strideterm/`:
 
 Open **Settings** with the gear in the sidebar. Select **Terminal**, **Isolation**, **Jira** or **SSH** to reveal its pages. In a narrow window, the section picker lists each page by its full name, such as **SSH hosts**.
 
+Under **Appearance → Sidebar**, choose which sections and shortcuts to show. Hiding **In split** keeps the split open. Hiding **Running agents** leaves the agents running. The workspace tree and search stay available. These choices apply on this device, except **Recently worked**, which uses the clock button’s setting for the current profile. On a paired phone, that setting also stays on the phone.
+
 | Sidebar group     | Where to go                                                                                                                                                                                                                                    |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Preferences       | **Appearance**, **Terminal** (Font size, File links, Image paste), **Git**, **Tab templates**, **Notifications**                                                                                                                               |
@@ -305,13 +310,11 @@ The four hook-based providers share a single notification script (`~/.strideterm
 
 **Without hooks** the Task Runner falls back to a silence-based heuristic (8 s default) for all five providers. OSC 133 shell integration only fires when a _shell_ returns to its prompt, so for interactive agent sessions (which never return to a prompt between turns) it doesn't help — hooks carry the primary signal. Hooks are optional but strongly recommended for long Judge reasoning passes where silence timers add up. Use a current CLI for the full event list. Codex handles its own approvals. strIDEterm moves answered requests to Activity when it receives a matching tool result. If you decline a request and the CLI sends no matching outcome, the question can remain visible until the turn ends.
 
-## Search sessions
+## Search files, sessions and issues
 
-Select the magnifying glass in the sidebar to search the current profile by workspace, folder, branch, agent or tab title. Enter opens the selected session. Choose **Review task result** to [check completed work and integrate local worktree branches](docs/agent-task-runner.md#find-a-session-and-check-its-result).
+Press **Ctrl twice** or use the search button in the project header. In a project, search starts in **Files**. Choose **Sessions** or a connected service to search issues in Jira, GitHub, GitLab or Gitea. Press **Shift+Tab** in the search box to cycle through the available sources. Switching away from Files stops the scan. The file query stays private to the project and is never copied into an issue search. Workspaces without a folder have no **Files** source and start in **Sessions**.
 
-## Search files and issues
-
-Press **Ctrl twice** or click **Search files and issues** in the project header. In a project, search starts in **Files**. Choose a connected service to search issues in Jira, GitHub, GitLab or Gitea. Press **Shift+Tab** in the search box to cycle through available sources and back to Files. Switching away from Files stops the scan. The file query stays private to the project and is never copied into an issue search. Workspaces without a folder open their available issue search directly.
+**Sessions** searches the current profile by workspace, folder, branch, agent or tab title. Enter opens the selected session. Choose **Review task result** to [check completed work and integrate local worktree branches](docs/agent-task-runner.md#find-a-session-and-check-its-result).
 
 ### Find and open files
 

@@ -50,7 +50,7 @@ Needs an Apple Silicon Mac with macOS 14.2 or later.
 
 The app lives in your menu bar. Choose **Start Watching** and the next Teams, Zoom or Webex call is recorded automatically. macOS asks for the microphone then, and for recording the audio of other apps when the first call starts; both are needed. It also asks for Screen Recording (for the real meeting title) and Accessibility (for participant names in Teams). Calls are recorded without those two.
 
-The Homebrew build and the DMG write summaries with the Claude CLI by default. If you do not have it, choose *OpenAI-Compatible API* (for a local model in Ollama or LM Studio) or *None (Transcript Only)* in Settings → Output.
+The Homebrew build and the DMG write summaries with the Claude CLI by default. If you do not have it, choose *OpenAI-Compatible API* (for a local model in Ollama or LM Studio) or *None (Transcript Only)* in Settings → Meeting Notes (Settings → Output up to version 0.11).
 
 If it replaces a subscription for you, a star helps others find it.
 
@@ -111,7 +111,7 @@ flowchart TD
 - **VAD preprocessing** — Optional silence trimming via FluidAudio Silero v6 before transcription, with automatic timestamp remapping
 - **AI meeting notes generation** — Structured Markdown via [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code), OpenAI-compatible APIs (Ollama, LM Studio, etc.), or disabled (save transcript only)
 - **Meeting notes from a transcript** — *Generate Meeting Notes from Transcript…* in the menu makes notes for one or more saved `.txt` transcripts, without transcribing again (not in the App Store build); transcripts that already have notes are skipped
-- **Meeting notes templates** — Named prompts as Markdown files in `~/Library/Application Support/MeetingTranscriber/Protocol Templates/`, created from the built-in template, opened in the app you choose, deleted and picked as the default in Settings → Output, next to the read-only built-in "Standard (built-in)"; a custom prompt from an earlier version (`protocol_prompt.md`) becomes the template "Custom Prompt" and the default; after that the app reads `protocol_prompt.md` only to set up another build that has no default yet, so edit the template instead. Every template can use `{LANGUAGE}`, `{MEETING_DATE}` (`YYYY-MM-DD`), and `{MEETING_TIME}` (`HH:mm`) variables; recordings include authoritative metadata, while imports and recovery jobs resolve time placeholders to `Unknown`
+- **Meeting notes templates** — Named prompts as Markdown files in `~/Library/Application Support/MeetingTranscriber/Protocol Templates/`, created from the built-in template, opened in the app you choose, deleted and picked as the default in Settings → Meeting Notes, next to the read-only built-in "Standard (built-in)"; a custom prompt from an earlier version (`protocol_prompt.md`) becomes the template "Custom Prompt" and the default; after that the app reads `protocol_prompt.md` only to set up another build that has no default yet, so edit the template instead. Every template can use `{LANGUAGE}`, `{MEETING_DATE}` (`YYYY-MM-DD`), and `{MEETING_TIME}` (`HH:mm`) variables; recordings include authoritative metadata, while imports and recovery jobs resolve time placeholders to `Unknown`
 - **Manual recording** — Record any app via app picker, not just detected meetings
 - **Multi-format input** — Supports WAV, MP3, M4A, MP4, FLAC, plus the phone and messenger voice formats AMR, 3GP/3G2 and OPUS/OGG; MKV and WebM additionally need ffmpeg
 - **Update checker** — Notifies when a new version is available
@@ -123,6 +123,7 @@ flowchart TD
 - **Live transcript file**: optionally writes the live captions of a recording to a JSON Lines file as they appear, so a local agent such as Claude Code can follow the meeting and act on spoken requests. Off by default. See [`docs/live-transcript.md`](docs/live-transcript.md)
 - **Mic mute in the recording**: mute and unmute your microphone track from the menu bar or an optional global shortcut, or have recordings start muted. Only the recording is silenced; people on the call still hear you
 - **Notion export**: optionally exports generated meeting notes to a Notion database in the background; re-export after speaker renaming replaces the page's content in place, and a failed export can be retried without re-running transcription or meeting notes generation
+- **Hooks** (Homebrew build): have the app start a program or script of yours when a recording is finished or meeting notes are saved. It gets the job, the title and the file locations as one line of JSON on standard input, and copies of the files in the folder it starts in. Off until you add one in Settings → Integrations → Hooks; the app itself sends nothing, what your program does is up to it. See [`docs/hooks.md`](docs/hooks.md)
 - **Distribution** — Install via Homebrew Cask or build from source
 
 ---
@@ -144,7 +145,7 @@ Install ffmpeg to enable MKV and WebM support:
 brew install ffmpeg
 ```
 
-The app detects ffmpeg automatically. Status is shown in Settings → About.
+The app detects ffmpeg automatically. Status is shown in Settings → Diagnostics.
 
 ### Using Ollama as provider
 
@@ -247,7 +248,7 @@ When one capture channel goes silent while the other is still carrying audio for
 - **Top half red** — mic channel is dead (the meeting is audible but your voice isn't being captured — wrong input device, mic muted at system level)
 - **Both halves red** — both channels are silent while in recording state
 
-The tint follows the levels, and **Settings → Audio → Per-Channel Indicator** is what turns it on or off (default: on). Dual dBFS thresholds with hysteresis keep transient dips between syllables from resetting the debounce timer.
+The tint follows the levels, and **Settings → Audio → Silent Tracks → Turn the menu bar icon red when a track goes silent** is what turns it on or off (default: on). Dual dBFS thresholds with hysteresis keep transient dips between syllables from resetting the debounce timer.
 
 Notifications do not follow the tint. A single channel is reported only once it stops delivering, either no buffers at all or buffers carrying nothing but digital zeroes, measured from what the capture layer records per buffer rather than from a level: a microphone whose owner is listening rather than talking is quiet, not broken, and is not reported. The separate "Recording Appears Silent" warning, for the case where *both* channels are quiet, is still decided from levels and can therefore still fire on a call in which nobody is speaking. How long the condition must last first is the **Warn after** slider (30–300 s, default 90 s), which applies whether or not the tint is switched on.
 
@@ -265,20 +266,25 @@ You can also batch-process existing audio and video files via the menu (⌘P) �
 
 ## Configuration
 
-Open Settings via the menu bar item or ⌘,.
+Open Settings via the menu bar item or ⌘,. The search field above the sidebar (⌘F) finds a setting by its name or by what it is about, also one in a closed group.
 
 <img src="docs/settings-overview.png" width="600" alt="Settings window">
 
+The panes are grouped: Capture (Meetings, Audio), Transcript (Transcription, Captions, Speakers), Results (Recordings, Meeting Notes, Integrations) and App (Diagnostics, About), with General above them.
+
 | Tab | What's in it |
 |---|---|
-| **General** | Startup (launch at login, start watching on open), record-only mode, apps to watch (Teams/Zoom/Webex/Browser/WeChat/Tencent Meeting/FaceTime and Phone/WhatsApp/Slack/Discord; Discord's app audio not yet verified in a live recording), detection timing |
-| **Audio** | Microphone device, voice activity detection (VAD), per-channel silence indicator, echo cancellation (off by default), start recordings muted, mute mic shortcut |
-| **Transcription** | ASR engine (WhisperKit / Parakeet / Cohere) and per-engine options (model incl. a custom WhisperKit model, language, custom vocabulary), terminology normalization rules |
+| **General** | Startup (launch at login, start watching on open), record-only mode, output folder, permissions status |
+| **Meetings** | Apps to watch (Teams/Zoom/Webex/WeChat/Tencent Meeting/FaceTime and Phone/WhatsApp/Slack/Discord; Discord's app audio not yet verified in a live recording), meetings in browsers, apps never to record, detection timing |
+| **Audio** | Microphone device, per-channel silence indicator, echo removal from the transcript or the microphone audio (off by default), start recordings muted, microphone mute shortcut |
+| **Transcription** | ASR engine (WhisperKit / Parakeet / Cohere) and per-engine options (model incl. a custom WhisperKit model, language, custom vocabulary), terminology normalization rules, voice activity detection (VAD), when models leave memory |
 | **Captions** | When live captions show (off, during recordings, or always, which also captions a chosen app while nothing records), what "Always" listens to, the caption overlay and its size, saving captions to a file |
-| **Speakers** | Diarization, whether the naming window opens by itself, how long unnamed meetings wait before they get the automatic names, mic speaker name, known voices, recognition stats |
-| **Output** | LLM provider (Claude CLI / OpenAI-compatible / none), saved OpenAI-compatible connections (each with its own endpoint, model and API key), transcript-retention options, notes language, a notification when meeting notes fail (on by default; the menu then offers Retry Meeting Notes), output folder, meeting notes templates (default, create, edit in the app you choose, delete, open the folder), Notion export |
-| **Advanced** | Permissions status, diagnostics, Local Automation API |
-| **About** | Version and build info, ffmpeg status, update checks |
+| **Speakers** | Diarization, whether the naming window opens by itself, how long unnamed meetings wait before they get the automatic names, your name, known voices |
+| **Recordings** | How recordings are stored (FLAC, combined recording) and how long, a disk space limit, compressing older recordings |
+| **Meeting Notes** | AI provider (Claude CLI / OpenAI-compatible / none), saved OpenAI-compatible connections (each with its own endpoint, model and API key), transcript-retention options, notes language, a notification when meeting notes fail (on by default; the menu then offers Retry Meeting Notes), meeting notes templates (default, create, edit in the app you choose, delete, open the folder) |
+| **Integrations** | Notion export, Local Automation API |
+| **Diagnostics** | Verbose logging and the diagnostics export, recognition and processing stats, ffmpeg status |
+| **About** | Version and build info, update checks |
 
 ### Start at login
 
@@ -297,14 +303,14 @@ Settings → Transcription → Model → **Custom model…** loads a fine-tuned 
 
 ## Output
 
-Files are saved to `~/Downloads/MeetingTranscriber/`, or to the folder chosen under Settings → Output → Output Folder:
+Files are saved to `~/Downloads/MeetingTranscriber/`, or to the folder chosen under Settings → General → Output Folder:
 
 | File | Content |
 |------|---------|
 | `20260225_1400_meeting.txt` | Raw transcript (when enabled) |
-| `20260225_1400_meeting.md` | Structured meeting notes (when an LLM provider is configured) |
+| `20260225_1400_meeting.md` | Structured meeting notes (when an AI provider is configured) |
 
-In **Settings → Output**, both transcript options default to enabled for backward compatibility:
+In **Settings → Meeting Notes**, both transcript options default to enabled for backward compatibility:
 
 - **Include full transcript** appends the verbatim transcript to generated Markdown.
 - **Save raw transcript separately** retains the standalone `.txt` file.
@@ -322,7 +328,7 @@ Disable both to retain only the generated meeting notes. The recording follows i
 | Problem | Solution |
 |---------|----------|
 | `claude not found` | Install Claude Code CLI, run `claude --version` — or switch to OpenAI-compatible provider in Settings |
-| No meeting detected | Check the app is enabled under Settings → General → Apps to Watch. Screen Recording is not required for detection; it only sharpens the meeting title |
+| No meeting detected | Check the app is enabled under Settings → Meetings → Apps to Watch (Settings → General up to version 0.11). Screen Recording is not required for detection; it only sharpens the meeting title |
 | No app audio | Requires macOS 14.2+ for CATapDescription audio capture |
 | Empty transcription | Check that the file contains an audio track — the app converts to 16 kHz mono automatically |
 | Models not loading | Models download on first run (WhisperKit ~1 GB, Parakeet ~480 MB, Parakeet Ultra ~630 MB); check internet connectivity |
@@ -332,7 +338,7 @@ Disable both to retain only the generated meeting notes. The recording follows i
 
 If a recording's `_app.wav` is silent or unexpectedly quiet, enable verbose audio logging to capture forensic detail during the next attempt:
 
-1. Open **Settings → Advanced → Diagnostics** and turn on **Verbose Diagnostic Logging**.
+1. Open **Settings → Diagnostics** (**Settings → Advanced** up to version 0.11) and turn on **Verbose diagnostic logging**.
 2. Reproduce the failing recording.
 3. Open **Console.app**, filter by subsystem `com.meetingtranscriber.audiotap`, and look for `[debug]` lines:
    - `[debug] Tap target: pid=… exe=… bundle=… audioObjectID=…` — which process the tap targeted

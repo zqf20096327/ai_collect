@@ -16,7 +16,7 @@
 
 <p align="center">
 
-[![Cursor Directory](https://img.shields.io/badge/Cursor-Directory-1f9cf0?style=flat&logo=cursor&logoColor=white)](https://cursor.directory/plugins/libgen-mcp)
+[![Grok Build Directory](https://img.shields.io/badge/Grok_Build-Directory-1f9cf0?style=flat&logo=cursor&logoColor=white)](https://grok-build.directory/plugins/libgen-mcp)
 [![libgen-mcp MCP server](https://glama.ai/mcp/servers/jmrplens/libgen-mcp/badges/score.svg)](https://glama.ai/mcp/servers/jmrplens/libgen-mcp)
 [![MCP Badge](https://lobehub.com/badge/mcp/jmrplens-libgen-mcp)](https://lobehub.com/mcp/jmrplens-libgen-mcp)
 [![MCP Toplist](https://mcptoplist.com/badge/io.github.jmrplens%2Flibgen-mcp.svg)](https://mcptoplist.com/server/io.github.jmrplens%2Flibgen-mcp)
@@ -314,12 +314,12 @@ by registering the tools and prompts for real and walking the tree, and
 | Download sources         |    21 |
 | Discovery providers      |    10 |
 | `LIBGEN_MCP_*` variables |    58 |
-| Go packages              |    55 |
-| Test files               |   291 |
+| Go packages              |    56 |
+| Test files               |   296 |
 
 | Test surface         | Files |
 | -------------------- | ----: |
-| unit (internal)      |   128 |
+| unit (internal)      |   133 |
 | unit (cmd)           |   105 |
 | HTTP end-to-end      |    34 |
 | stdio end-to-end     |    11 |

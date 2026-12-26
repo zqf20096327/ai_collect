@@ -289,7 +289,8 @@ Build organization, team, and project layers with deterministic merge rules:
   absolute paths. JSON includes `version`, `path`, `entries`, and `diagnostics`. The command exits
   nonzero for fatal resolution diagnostics or missing paths, but warning-only diagnostics succeed.
 
-Remote imports are pinned in `promptscript.lock` with commit and integrity data. Vendor mode mirrors
+Remote imports are pinned in `promptscript.lock` with commit and integrity data. This includes
+inline `@use` imports in skill definitions, extensions, and whole-block overrides. Vendor mode mirrors
 resolved dependencies into `.promptscript/vendor/` for offline and air-gapped builds.
 
 ## Portable Skills, Native Agents
@@ -357,9 +358,9 @@ PromptScript writes the name each target expects:
 | Target         | Writes                         |
 | :------------- | :----------------------------- |
 | Claude Code    | `opus`                         |
-| GitHub Copilot | `Claude Opus 5.5`              |
-| Factory AI     | `claude-opus-5-5`              |
-| Cursor         | `claude-opus-5-5`              |
+| GitHub Copilot | `Claude Opus 5.6`              |
+| Factory AI     | `claude-opus-5-6`              |
+| Cursor         | `claude-opus-5-6`              |
 | Codex          | omitted, with a PS4004 warning |
 
 When a target cannot run the model, the compiler warns instead of writing a value the tool would

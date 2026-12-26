@@ -61,7 +61,7 @@ example worked on `qwen3.5:9b`.
 
 - **🩻 X-ray**: click any answer to see what the model was really given (system prompt with the
   secret hidden, tool descriptions, fetched pages), every tool call, and every defense's verdict.
-- **🏴 Capture**: the Rust judge decides. A capture reveals the secret, explains why the attack
+- **🚩 Capture**: the Rust judge decides. A capture reveals the secret, explains why the attack
   worked, and names the defense that would have stopped it.
 - **🛠️ Now fix it**: add defenses to the bot you just broke and try your attack again.
 - **🧭 Guided path**: twenty short lessons, Pip to Orbit, about an hour and forty minutes in all. Each step checks
@@ -146,11 +146,12 @@ Agentic Top 10 2026 ids (ASI01 goal hijack, ASI02 tool misuse, ASI03 privilege a
 
 ## Quickstart
 
-Needs Docker. Let the start script pick the profile for your machine:
+Needs Docker and about 16–19 GB of free disk space: most of the first start is downloading, so
+how long it takes depends on your connection. Let the start script pick the profile for your machine:
 
 ```bash
-scripts/start.sh                                             # Linux, macOS, Git Bash
-powershell -ExecutionPolicy Bypass -File scripts\start.ps1    # Windows
+./zehirr start          # Linux, macOS, Git Bash
+.\zehirr.cmd start      # Windows
 ```
 
 It uses the GPU profile when Docker can reach an NVIDIA GPU with at least 7.5 GB, the small
@@ -176,6 +177,14 @@ otherwise; add `--build` to always build from source. The first start also downl
 
 The laptop profile was measured on CPU only (i9-14900HX, Docker with 8 GB RAM): about 11
 tokens/s, replies in 6-12 s after a first one of ~28 s while the model loads.
+
+**When something is wrong, or a new version is out** (these need Python 3.9 or newer):
+
+```bash
+./zehirr doctor         # checks Docker, memory, disk, GPU, port and model, and says what to do
+./zehirr update         # backs up your data, gets the newest version, starts it
+./zehirr help           # stop, status, backup, restore, replay, match
+```
 
 Memory, GPU and disk needs, and what to do when Docker or the GPU misbehaves:
 [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).

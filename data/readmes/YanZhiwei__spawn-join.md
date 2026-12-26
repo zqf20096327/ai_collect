@@ -7,7 +7,7 @@
 SpawnJoin 将公共输入读取与校验、类型化模型配置、LangChain 模型构造、模型元数据同步和
 受控 Agent 装配放在同一个 monorepo 中。按需选择包，每个包独立管理依赖、锁文件、测试和构建边界。
 
-**状态：**早期开发（`0.1.0`） · **Python：**3.11+ · **许可证：**专有软件
+**状态：**早期开发，各包独立版本化 · **Python：**3.11+ · **许可证：**专有软件
 （[条款](LICENSE)）。这些包面向获授权的私有项目，尚未发布到 PyPI；Core 当前为骨架。
 
 [快速开始](#快速开始) · [选择包](#选择包) · [文档导航](#文档导航) ·
@@ -39,8 +39,7 @@ SpawnJoin 将公共输入读取与校验、类型化模型配置、LangChain 模
 | [spawn-join-core](packages/core/spawn-join-core/README.md) | 共享基础；当前为骨架，无可调用的公共 API | `__version__` |
 
 应用组合 channel、适配包和 Agent 包；框架类型留在适配层，Core、LLM 协议包和 channel 包不依赖 LangChain。
-依赖归属见[包边界](docs/architecture/package-boundaries.md)，完整目录见
-[仓库地图](docs/architecture/repository-map.md)。
+依赖归属见各包 `pyproject.toml`，完整包列表见 `packages/` 目录。
 
 ## 快速开始
 
@@ -108,33 +107,18 @@ uv run --locked --directory packages/infra/agent-deepagents python examples/basi
 | 配置模型思考参数 | [思考与思考强度](packages/infra/llm-provider-langchain/README.md#思考与思考强度) |
 | 同步价格与能力元数据 | [模型元数据同步](packages/infra/llm-model-sync/README.md) |
 | 组合 supervisor 与 worker | [DeepAgents 产品装配](packages/infra/agent-deepagents/README.md) |
-| 配置多个 MCP 与工具集 | [Agent MCP 用法](packages/infra/agent-deepagents/README.md#安装) · [MCP 资源边界 ADR](docs/decisions/agent/0017-mcp-product-integration.md) |
-| 理解架构 | [包边界](docs/architecture/package-boundaries.md) · [ADR 入口](docs/decisions/README.md#决策索引) |
-| 复用长任务生命周期 | [Agent Work 包边界 ADR](docs/decisions/engineering/0018-agent-work-package-boundary.md) |
-| 执行本地与 CI 检查 | [质量门](docs/development/quality-gates.md) |
-| 理解交付流程 | [协作规则](AGENTS.md) · [Delivery 安装](docs/development/spec-kit-delivery.md) · [Harness](harness/README.md) |
-| 导航源码或绘制技术图 | [仓库地图](docs/architecture/repository-map.md) · [技术图说明](docs/development/technical-diagrams.md) |
+| 配置多个 MCP 与工具集 | [Agent MCP 用法](packages/infra/agent-deepagents/README.md#安装) |
+| 项目治理、架构与交付约束 | [文档索引](docs/README.md)、[Agent 治理入口](AGENTS.md) |
 
 ## 本地开发
 
-包开发需要 uv 0.7.13+、Python 3.11+、PowerShell 7、Git，以及用于 Pyright 的 Node.js 22+。
-完整静态检查还需要[前置工具](docs/development/quality-gates.md#prerequisites)中列出的依赖。
+包开发需要 uv 0.7.13+ 和 Python 3.11+。每个包独立管理依赖、测试和构建；完整命令见各包
+README。例如：
 
-```powershell
-# 验证单个包，包含测试与隔离构建/安装。
-pwsh -NoProfile -File scripts/quality.ps1 -Package spawn-join-llm-provider-langchain
-
-# 检查文档与治理记录。
-pwsh -NoProfile -File scripts/quality.ps1 -Check docs
-pwsh -NoProfile -File scripts/quality.ps1 -Check governance
-
-# 运行完整仓库门禁。
-pwsh -NoProfile -File scripts/quality.ps1
+```bash
+uv sync --locked --directory packages/infra/llm-provider-langchain
+uv run --locked --directory packages/infra/llm-provider-langchain pytest -q
 ```
-
-Black/isort 负责格式，Ruff 负责 lint，Pyright 使用 strict 模式，pytest 按包独立测试。
-[GitHub Actions](.github/workflows/quality.yml) 配置了 Linux 与 Windows 检查；当前结果
-以实际 CI 运行和[验证记录](harness/evidence/README.md)为准。
 
 ## 限制与发布状态
 
@@ -142,8 +126,8 @@ Black/isort 负责格式，Ruff 负责 lint，Pyright 使用 strict 模式，pyt
 - 模型工厂不推断 Provider 能力，也不自动切换协议。
 - 受控委派仅支持异步执行；持久化、业务权限和外部资源生命周期由宿主管理。
 - Core 为骨架，当前没有 database Distribution。
-- 各包独立版本化，`0.x` 阶段公共 API 仍可能变化；本地开发使用仓库锁文件。
-  当前未配置包 Registry 和自动发布流水线。
+- 各包独立版本化，`0.x` 阶段公共 API 仍可能变化。本地开发使用仓库锁文件。
+  维护者可手动触发 GitHub Actions，将分发物上传到 GitHub Releases 并更新 GitHub Pages 上的 PEP 503 索引。见 [发布验收](docs/development/quality-gates.md#4-ci-与已知限制)。
 
 ## 参与贡献
 
@@ -151,10 +135,8 @@ SpawnJoin 由仓库维护者维护，包作者为 Yan Zhiwei。获授权的贡�
 [Issues](https://github.com/YanZhiwei/spawn-join/issues)报告可复现问题，附上包名、revision、
 运行时版本和不含凭据的最小示例。
 
-遵循 [AGENTS.md](AGENTS.md) 和 [Constitution](.specify/memory/constitution.md)：文档或机械改动
-走 Lightweight，可复现缺陷走 Bugfix，新能力先完成 Spec/Plan/Tasks。同一次变更同步维护
-`README.md`（默认中文）与 `README.en.md`，提供与实际 diff 匹配的验证。长期决策放入
-[ADR](docs/decisions/README.md)，交付记录放入 [Harness](harness/README.md)。
+遵循各包 README 中的开发与验证说明；同一次变更同步维护
+`README.md`（默认中文）与 `README.en.md`。
 
 ## 许可证
 

@@ -16,7 +16,7 @@ If HashCortx is useful to you, a [star on GitHub](https://github.com/Hash-7777/H
 <a href="https://github.com/Hash-7777/HashCortX"><img alt="Star on GitHub" src="https://img.shields.io/github/stars/Hash-7777/HashCortX?style=flat-square&label=Star&logo=github&color=8b6d2c&labelColor=373e47&logoColor=e8eaed"></a>
 <a href="https://github.com/Hash-7777/HashCortX/releases/latest"><img alt="Download" src="https://img.shields.io/badge/Download-238636?style=flat-square&logo=apple&logoColor=ffffff"></a>
 <a href="https://hashcortx.com"><img alt="Website" src="https://img.shields.io/badge/Website-373e47?style=flat-square&logo=googlechrome&logoColor=e8eaed"></a>
-<a href="https://youtu.be/p-D_RkB2_3Y"><img alt="Watch the 4.5 film" src="https://img.shields.io/badge/4.5%20film-373e47?style=flat-square&logo=youtube&logoColor=e8eaed"></a>
+<a href="https://youtu.be/tBiU9rXBn6I"><img alt="Watch the 5.0 film" src="https://img.shields.io/badge/5.0%20film-373e47?style=flat-square&logo=youtube&logoColor=e8eaed"></a>
 <a href="https://youtu.be/SikkYufPbD4"><img alt="Watch the HashNotch film" src="https://img.shields.io/badge/HashNotch%20film-373e47?style=flat-square&logo=youtube&logoColor=e8eaed"></a>
 <a href="https://github.com/Hash-7777/HashCortX/wiki"><img alt="Wiki" src="https://img.shields.io/badge/Wiki-373e47?style=flat-square&logo=github&logoColor=e8eaed"></a>
 <a href="https://news.ycombinator.com/item?id=50536100"><img alt="Discuss on Hacker News" src="https://img.shields.io/badge/Hacker%20News-ff6600?style=flat-square&logo=ycombinator&logoColor=ffffff"></a>
@@ -24,10 +24,10 @@ If HashCortx is useful to you, a [star on GitHub](https://github.com/Hash-7777/H
 
 <a href="https://github.com/Hash-7777/HashCortX/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Hash-7777/HashCortX/actions/workflows/ci.yml/badge.svg"></a>
 <img alt="MIT" src="https://img.shields.io/badge/MIT-2d333b?style=flat-square">
-<img alt="macOS Apple Silicon" src="https://img.shields.io/badge/macOS%20Apple%20Silicon-2d333b?style=flat-square&logo=apple&logoColor=c9d1d9">
+<img alt="macOS, on Apple chips and Intel" src="https://img.shields.io/badge/macOS-2d333b?style=flat-square&logo=apple&logoColor=c9d1d9">
 <img alt="Windows 10" src="https://img.shields.io/badge/Windows%2010-2d333b?style=flat-square&logo=windows&logoColor=c9d1d9">
 <img alt="Built with Tauri v2" src="https://img.shields.io/badge/Tauri%20v2-2d333b?style=flat-square&logo=tauri&logoColor=c9d1d9">
-<img alt="Version 5.0.0" src="https://img.shields.io/badge/v5.0.0-2d333b?style=flat-square">
+<img alt="Version 5.0.1" src="https://img.shields.io/badge/v5.0.1-2d333b?style=flat-square">
 <a href="https://github.com/Hash-7777/HashCortX/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/Hash-7777/HashCortX/total?style=flat-square&label=downloads&color=2d333b&labelColor=2d333b&logo=github&logoColor=c9d1d9"></a>
 
 <a href="https://repo.tinix.ai/en/project/hash-7777-hashcortx-b056258c-4a54-4c98-8544-3a9e996777b8#:~:text=Featured%20achievements"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Hash-7777/HashCortX/main/docs/assets/awards/desktop-apps-dark.svg"><img src="docs/assets/awards/desktop-apps-light.svg" width="138" height="172" alt="Number 1, Desktop apps: repository of the month, TiniX, Aug 2026"></picture></a>
@@ -71,11 +71,22 @@ If HashCortx is useful to you, a [star on GitHub](https://github.com/Hash-7777/H
 <tr><td width="28%" valign="top"><b>Readable to the last line</b></td><td valign="top">MIT. Vanilla JavaScript and Rust, no bundler, no minified app code.</td></tr>
 </table>
 
-> **Version 5.0.0, put to work.** It runs a shop's till, changes your Word and Excel files, makes short films, works in your own Chrome, and follows skills you write. The agent's commands now run **in a sandbox on Windows and Linux** too, and there is a download for Intel Macs. [Every change](https://github.com/Hash-7777/HashCortX/releases/tag/v5.0.0).
+> **Version 5.0.1, faster where it counts.** Long conversations open and send without the wait, agents search the web with no key, and Google's search has a replacement before it closes on 1 January 2027. [What changed](https://github.com/Hash-7777/HashCortX/releases/tag/v5.0.1).
+>
+> **New in version 5.** It runs a shop's till, changes your Word and Excel files, makes short films, works in your own Chrome, and follows skills you write. The agent's commands now run **in a sandbox on Windows and Linux** too, and there is a download for Intel Macs. [Every change](https://github.com/Hash-7777/HashCortX/releases/tag/v5.0.0).
 
 ## See it run
 
 <table>
+<tr>
+<td colspan="2" valign="top">
+<a href="https://youtu.be/tBiU9rXBn6I"><img src="docs/assets/videos/hashcortx-5.jpg" alt="Play the HashCortx 5 film on YouTube: a robot hand holds a gold coin, half of the picture still a wire drawing, beside the words Looks real?" width="100%"></a>
+<br>
+<b><a href="https://youtu.be/tBiU9rXBn6I">HashCortx 5, keep your eyes on the coin</a></b> &middot; 2:34 &middot; made and rendered with <a href="https://github.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill">the motion graphics skill</a>, now open source
+<br>
+<sub>Earth maps by <a href="https://www.solarsystemscope.com/textures/">Solar System Scope</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, changed for the film.</sub>
+</td>
+</tr>
 <tr>
 <td width="50%" valign="top">
 <a href="https://youtu.be/p-D_RkB2_3Y"><img src="docs/assets/videos/hashcortx-4.5.jpg" alt="Play the HashCortx 4.5 film on YouTube: the words AI that proves its work" width="100%"></a>
@@ -234,8 +245,8 @@ cargo test --manifest-path src-tauri/Cargo.toml --no-default-features     # and 
 Before a pull request, run what CI runs:
 
 ```bash
-npm run check                                     # 14,332 source checks, several at a time
-cargo test --manifest-path src-tauri/Cargo.toml   # 417 Rust tests
+npm run check                                     # 14,549 source checks, several at a time
+cargo test --manifest-path src-tauri/Cargo.toml   # 419 Rust tests
 ```
 
 [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
@@ -249,6 +260,10 @@ cargo test --manifest-path src-tauri/Cargo.toml   # 417 Rust tests
 **Does it work offline?** Yes, with Ollama or another local model app. Web search, cloud models and the Python sandbox's first start need the internet.
 
 **Which systems?** Built and used daily on a Mac with an Apple chip. The automatic checks open the app and use every mode on macOS, Windows and Linux.
+
+**Does web search need a key?** No. An agent searches through DuckDuckGo, and asks you first. A free Tavily key, in Settings, is used before it. Google closes its search service on 1 January 2027, so a Google key works until then.
+
+**How do I update?** Install the new version over the old one: your keys, chats and settings stay. The app never looks for updates, so watch the [releases](https://github.com/Hash-7777/HashCortX/releases).
 
 **Does my code leave my machine?** Only inside a request to the model you chose. There is no HashCortx server.
 
@@ -268,6 +283,7 @@ More in the [Wiki](https://github.com/Hash-7777/HashCortX/wiki/FAQ).
 |---|---|---|
 | **HashCortx** *(you are here)* | The local-first AI workspace | MIT |
 | [**HashGentic for the terminal**](https://github.com/Hash-7777/HashGentic-CLI) | The coding agent for your terminal, proven by your own tests | MIT |
+| [**Motion Graphics Skill**](https://github.com/Hash-7777/Opus-5.6_blender_motion_graphics_skill) | One sentence in, a 3D film out: your agent makes it in Blender, in your own cloned voice | MIT |
 | [**HashCerebrum**](https://github.com/Hash-7777/HashCerebrum) | Medical research workbench with a 3D brain interface | AGPL-3.0 |
 | [**HashMeterAi**](https://github.com/Hash-7777/HashMeterAi) | An honest local meter for your AI usage | Apache-2.0 |
 | [**HashNotch**](https://github.com/Hash-7777/HashNotch) | Turns the MacBook notch into a live activity island | GPL-3.0 |

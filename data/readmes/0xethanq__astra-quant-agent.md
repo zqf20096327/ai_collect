@@ -2,19 +2,17 @@
 
 # AstraQuant
 
-**Self-hosted OKX USDT-M perpetuals AI quant decision & execution terminal**
+**Follow a trade from the first signal to the final fill.**
 
-[![Version](https://img.shields.io/badge/Version-v1.0.10_GA-FF5E2B?style=flat-square)](https://okx.astraquant.top)
+A self-hosted terminal for OKX perpetuals. Define the setup and risk limits, let AI review candidates, and inspect what reached the exchange.
+
+[Open the live dashboard](https://okx.astraquant.top/) · [Read AI decisions](https://okx.astraquant.top/decisions) · [Deployment guide](https://okx.astraquant.top/docs) · [简体中文](README.zh-CN.md)
+
+[![Version-v1.5.0](https://img.shields.io/badge/Version-v1.5.0_GA-FF5E2B?style=flat-square)](https://okx.astraquant.top)
 [![Python](https://img.shields.io/badge/Python-3.14-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![Vue 3](https://img.shields.io/badge/Vue-3.5_+_Vite_8-4FC08D?style=flat-square&logo=vuedotjs&logoColor=white)](https://vuejs.org)
 [![Exchange](https://img.shields.io/badge/Exchange-OKX_V5_API-000000?style=flat-square)](https://www.okx.com)
 [![License](https://img.shields.io/badge/License-Source--Available_(AGPL--3.0_%2B_Commons)-blue.svg?style=flat-square)](LICENSE)
-
-**English** · [简体中文](README.zh-CN.md) · [3-Site Portal (astraquant.top)](https://astraquant.top/en/) · [OKX Live Terminal (okx.astraquant.top)](https://okx.astraquant.top) · [Sister Skills Hub (tradeskill.si)](https://tradeskill.si/en/)
-
-> **Release Epoch**: Versions `v7.x–v9.5.0-beta` are archived as Pre-GA test releases. **`v1.0.1`** starts the General Availability (GA) architecture track.
-
-<br/>
 
 ![AstraQuant Live Workstation](backend/docs/images/v920_dashboard_en.png)
 
@@ -22,14 +20,15 @@
 
 ---
 
-## Overview
+## Inspect a trade without an API key
 
-**AstraQuant** is a self-hosted algorithmic trading and operations system built natively for **OKX USDT-Margined Perpetuals (OKX V5 API)**. It pairs deterministic Python microstructure analysis and 62 fail-closed risk guardrails with V3 multi-playbook routing and optional LLM reasoning—backed by a read-only public workstation and a governed admin control plane.
+Pick a contract in [AI decisions](https://okx.astraquant.top/decisions). Note the time and direction, then check the [trade ledger](https://okx.astraquant.top/ledger) for fills and fees. The public views are read-only. [Explore Gate and Binance](https://astraquant.top/en/) for other venues.
 
-- **Public Workstation (`/`)**: Real-time equity & margin telemetry, interactive candlestick chart with Entry / SL / two-leg TP1 & TP2 overlays, AI decision timeline with Chain-of-Thought inspection, closed-loop strategy review, macro news stream, and full net-PnL trade ledger.
-- **Admin Control Plane (`/admin/*`)**: Unified **AI Assistant** (`/admin/agent`) with read-only diagnostics, end-to-end trace attribution, structured Key-Value Diff proposals, pre-apply policy snapshots, and 1-click rollback, paired with a 6-tab **Strategy Config** (`/admin/strategy`) managing the Strategy Workbench, 62 risk guardrails, order routing, model council, modular prompts, experience rules, and trading windows.
+## Why did an approved signal never become an order?
 
----
+Take **VWAP reclaim**. The 4h trend sets the direction. A 15m close back across the volume-weighted average on elevated volume creates a candidate. AI can approve it, reduce risk or veto it. Even after approval, a stale candle or a quote that moved too far cancels the entry.
+
+On your own instance, open **Strategy Config → Strategy Plaza** to inspect the preset. Imports stay inactive. Review the optional risk settings and check decisions in a demo environment before going live. [Read the signal rules and rejection criteria](backend/docs/STRATEGY_STARTERS.md)
 
 ## Architecture
 
@@ -40,7 +39,7 @@ OKX V5 (Candles · Orderbook · Funding · OI · Positions)
 7-Tier Quantitative Factor Matrix (backend/scripts/factors/okx_quant_factors.py · backend/scripts/brain/packages.py::QUANT_FACTOR_TIERS)
    │  4H/1H/15M trend structure · VWAP value area · CVD divergence · orderbook imbalance
    ▼
-Decision & Portfolio Core (backend/scripts/ai_brain_trader.py · backend/scripts/brain/portfolio_allocator.py)
+Decision & Portfolio Core (backend/scripts/ai_brain_trader.py · backend/astra_backend/brain/portfolio_allocator.py)
    │  V3 Multi-Playbook quant-first (Zero-Token Idle + AI risk veto) · quant_pure · V2 dual-track · optional Council
    ▼
 62-Param Fail-Closed Risk Engine (backend/scripts/risk_constants.py)
@@ -57,7 +56,7 @@ Closed-Loop Control Plane (/admin/agent · /admin/strategy · /review)
 ### Core Capabilities
 
 1. **Conversational AI Assistant (`/admin/agent`)**: Inspects live positions, 48-cycle order-funnel drop-offs, risk conflicts, end-to-end decision traces, and runtime logs via read-only tools. Every configuration change is staged as a **Key-Value Diff Proposal** with an automatic **Pre-Apply Policy Snapshot** and **1-Click Rollback**.
-2. **6-Tab Strategy Config (`/admin/strategy`)**:
+2. **8-Tab Strategy Config (`/admin/strategy`)**:
    - **Strategy Workbench**: New drafts default to `candidate_portfolio_v3`. Upgraded instances retain the `llm_portfolio_v2` dual-track strategy after reconciliation. Deterministic `quant_pure` is optional. The repository ships no seeded `strategy_versions.json`. Includes Playbook lifecycle scorecards and promotion gates, Opportunity Funnel analytics, versioned drafts/releases with Unified Diff, point-in-time portfolio replays (local historical candles/mark/funding/OI with 1m intrabar SL/TP disambiguation and trace-calibrated costs), anti-overfitting evaluation (Deflated Sharpe, CSCV PBO, weekly block bootstrap 95% CI, regime × symbol × session attribution), deterministic golden stress tests, real-time **Shadow Runner**, and daily live-vs-replay parity audits.
    - **Risk & Orders**: Risk presets (`conservative`, `balanced`, `aggressive`), `limit` / `market` / `smart` hybrid routing, **Scale-Out (TP1/TP2 + breakeven SL)** toggle, correlation-adjusted open risk caps, and 62 validated physical risk gates.
    - **Model Council**: Optional multi-seat deliberation (`Macro`, `Tech`, `Risk`, `CIO`) with per-seat model binding, reasoning effort controls, cycle budget guardrails, and automatic fallback to the primary model.
@@ -93,8 +92,8 @@ Closed-Loop Control Plane (/admin/agent · /admin/strategy · /review)
   </tr>
   <tr>
     <td width="50%" align="center">
-      <b>Chain-of-Thought Audit Drawer</b><br/>
-      <img src="backend/docs/images/v920_cot_drawer.png" alt="CoT Audit Drawer" />
+      <b>Decision details</b><br/>
+      <img src="backend/docs/images/v920_cot_drawer.png" alt="Decision details" />
     </td>
     <td width="50%" align="center">
       <b>Closed-Loop Strategy Review</b><br/>
@@ -121,7 +120,7 @@ Closed-Loop Control Plane (/admin/agent · /admin/strategy · /review)
 
 If you want to inspect the interface, risk guardrails, and replay/review output before deploying anything, open the read-only public terminal at [okx.astraquant.top](https://okx.astraquant.top) (or the [3-Site Portal](https://astraquant.top/en/))—no Docker setup, login, or exchange credentials required:
 
-- **Risk controls & live telemetry (`/`)**: Inspect equity/margin telemetry, Entry / SL / TP1 / TP2 chart brackets, and the AI Decisions timeline + Chain-of-Thought (CoT) audit drawer showing per-cycle risk checks and rejections.
+- **Risk controls & live telemetry (`/`)**: Inspect equity/margin telemetry, Entry / SL / TP1 / TP2 chart brackets, and the AI Decisions timeline + decision rationale (CoT) audit drawer showing per-cycle risk checks and rejections.
 - **Decisions, factors & signal basis (`/decisions`)**: Inspect the 7-tier microstructure factor outputs and Trace 2.0 causal attribution behind candidate setups.
 - **Strategy replay & closed-loop review (`/review`)**: Inspect post-trade review, replay/backtest metrics, What-If exit lab, and experience rules.
 - **Trade ledger, news & manual (`/ledger`, `/news`, `/docs`)**: Inspect net-PnL closed trades, funding records, macro news, and in-app documentation.
@@ -138,7 +137,7 @@ To deploy and run AstraQuant on your own machine or server:
 
 | Requirement | Details (aligned with current codebase & `setup_wizard.py`) |
 |---|---|
-| Release version | GA track `v1.0.10`; fetch the pinned `tag` and `commit` from the [OKX stable manifest](https://astraquant.top/updates/v1/okx/stable.json) |
+| Release version | [1.5.0 · Features and upgrade notes](backend/docs/INSIGHTS.md). For stable installs, fetch the pinned `tag` and `commit` from the [OKX stable manifest](https://astraquant.top/updates/v1/okx/stable.json) |
 | Runtime | **Docker + Docker Compose** (image bundles Node 26 + Python 3.14), plus host **Python 3** to run the setup wizard |
 | Admin password | `ASTRA_ADMIN_TOKEN` (12–128 chars containing letters and digits; leave blank in the wizard to auto-generate a 24-char password) |
 | LLM credentials | OpenAI-compatible `LLM_API_KEY` (wizard presets: DeepSeek / OpenRouter / OpenAI / SiliconFlow / Custom Base URL; optional during wizard, can be configured later at `/admin/llm`) |
@@ -147,8 +146,8 @@ To deploy and run AstraQuant on your own machine or server:
 #### Setup & Startup
 
 ```bash
-TAG=v1.0.10
-COMMIT=<full_commit_from_manifest>
+TAG='tag_from_manifest'
+COMMIT='full_commit_from_manifest'
 git clone --branch "$TAG" --single-branch https://github.com/0xethanq/astra-quant-agent.git &&
   cd astra-quant-agent && test "$(git rev-parse HEAD)" = "$COMMIT" || exit 1
 
@@ -191,6 +190,9 @@ See [Stable release and host upgrade guide](backend/docs/STABLE_RELEASES.md) for
 | **AstraQuant · Binance USDⓈ-M** | [bn.astraquant.top](https://bn.astraquant.top) | [0xethanq/astra-quant-binance](https://github.com/0xethanq/astra-quant-binance) | [Binance Skills](https://tradeskill.si/en/exchanges/binance.html) · [Fee Rebate Info](https://tradeskill.si/en/rebates.html?venue=binance) |
 | **AstraQuant · 3-Site Portal** | [astraquant.top](https://astraquant.top/en/) | [0xethanq/astra-quant-agent](https://github.com/0xethanq/astra-quant-agent) | [Portal](https://astraquant.top/en/) · [TradeSkill](https://tradeskill.si/en/) |
 | **TradeSkill Registry** | [tradeskill.si](https://tradeskill.si/en/) | [0xethanq/crypto-trading-skills](https://github.com/0xethanq/crypto-trading-skills) | [164 Skills & Fee Calculator](https://tradeskill.si/en/rebates.html) |
+
+Some registration links are referrals. The project owner may receive a share of trading fees. Participation is optional. Check current terms with your exchange.
+
 
 For interactive exchange queries or order execution inside **Claude Code**, **Cursor**, **Codex**, or **Windsurf**, pair AstraQuant with [TradeSkill](https://tradeskill.si/en/) (`npx skills add 0xethanq/crypto-trading-skills`).
 

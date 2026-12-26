@@ -26,7 +26,7 @@ The first release provides a verifiable ecosystem map; it does not claim to cove
 
 ## Current coverage
 
-**127 projects, of which 22 are user-reference projects and 105 were added in this round.** Feature verification: 2026-12-03; metrics snapshot: `2026-12-25T09:18:59+00:00` (UTC).
+**127 projects, of which 22 are user-reference projects and 105 were added in this round.** Feature verification: 2026-12-03; metrics snapshot: `2026-12-26T08:53:36+00:00` (UTC).
 
 Within each category, projects are first tiered by maintenance status, then ranked by a blend of stars (40%), 90-day default-branch commits (35%) and recency of the last commit (25%). The maintenance score does not represent final-video quality, model capability, copyright safety or production readiness.
 
@@ -36,18 +36,18 @@ Shows only core candidates with a verified open license and commits in the last 
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score |
 | --- | --- | --- | --- | --- | --- |
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML/CSS/JS-based code video and agent skill ecosystem, migratable from Remotion with frame-by-frame verification. | 113,581 | 4,894 | 2026-12-25 | 100.0 |
-| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | Multi-pipeline video production system for coding agents covering research, scripts, assets, voiceover, subtitles and rendering. | 90,955 | 276 | 2026-12-24 | 96.2 |
-| [Concat](https://github.com/jub0t/Concat) | Local-first cross-platform multitrack editor with subtitles, TTS, background removal, keyframes, effects and 4K export. | 29,647 | 1,256 | 2026-12-25 | 95.8 |
-| [OpenMotion](https://github.com/nexu-io/openmotion) | Reference-video cloning and branded motion workbench for local coding agents, with Motion.md, a visual timeline and MP4 export. | 20,893 | 950 | 2026-12-24 | 94.3 |
-| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | CLI and MCP giving coding agents local FFmpeg cutting, subtitles, format export and output checks. | 18,693 | 868 | 2026-12-24 | 94.0 |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Feature-rich command-line audio/video downloader supporting a large number of sites. | 218,208 | 165 | 2026-12-22 | 93.1 |
-| [EffectCraft](https://github.com/storytold/effectcraft) | An open-source motion-design and compositing studio written entirely in Rust, with keyframes, 308 effects, layer styles, expressions, 3D cameras and lighting, and a render queue; it runs natively on macOS, Windows and Linux, as well as in a browser. | 10,174 | 8,067 | 2026-12-25 | 92.1 |
-| [OpenFilm](https://github.com/openfilm/openfilm) | Lets coding agents create, inspect, edit and render videos in code, with an editable interface. | 11,287 | 449 | 2026-12-24 | 91.7 |
-| [cinetic](https://github.com/Leonxlnx/cinetic) | A skill that lets a coding agent direct short films, with a Remotion component kit, kinetic typography, real brand icons and sound effects aligned to transients for release videos, update videos and motion-design segments. | 12,555 | 1,209 | 2026-12-19 | 91.3 |
-| [Jellyfish](https://github.com/Forget-C/Jellyfish) | AI short-drama production workbench covering script breakdown, storyboards, character and scene asset management, shot generation and export. | 7,780 | 2,362 | 2026-12-15 | 88.5 |
-| [Clypra](https://github.com/AIEraDev/Clypra) | Rust/Tauri/React hardware-accelerated cross-platform video editor. | 3,419 | 1,059 | 2026-12-25 | 88.2 |
-| [Agent Video Toolkit](https://github.com/digitalsamba/agent-video-toolkit) | Skills, templates, commands and tools for Claude Code covering scripts, voiceover, music, image and video generation, QA, rendering and publishing, portable to Codex and Kiro CLI. | 3,152 | 1,036 | 2026-12-23 | 87.6 |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML/CSS/JS-based code video and agent skill ecosystem, migratable from Remotion with frame-by-frame verification. | 114,046 | 4,925 | 2026-12-26 | 100.0 |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | Multi-pipeline video production system for coding agents covering research, scripts, assets, voiceover, subtitles and rendering. | 91,125 | 276 | 2026-12-24 | 95.9 |
+| [Concat](https://github.com/jub0t/Concat) | Local-first cross-platform multitrack editor with subtitles, TTS, background removal, keyframes, effects and 4K export. | 29,776 | 1,216 | 2026-12-26 | 95.8 |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | CLI and MCP giving coding agents local FFmpeg cutting, subtitles, format export and output checks. | 18,765 | 884 | 2026-12-26 | 94.2 |
+| [OpenMotion](https://github.com/nexu-io/openmotion) | Reference-video cloning and branded motion workbench for local coding agents, with Motion.md, a visual timeline and MP4 export. | 20,963 | 950 | 2026-12-24 | 94.0 |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Feature-rich command-line audio/video downloader supporting a large number of sites. | 218,462 | 165 | 2026-12-22 | 92.8 |
+| [EffectCraft](https://github.com/storytold/effectcraft) | An open-source motion-design and compositing studio written entirely in Rust, with keyframes, 308 effects, layer styles, expressions, 3D cameras and lighting, and a render queue; it runs natively on macOS, Windows and Linux, as well as in a browser. | 10,195 | 8,386 | 2026-12-26 | 92.0 |
+| [OpenFilm](https://github.com/openfilm/openfilm) | Lets coding agents create, inspect, edit and render videos in code, with an editable interface. | 11,343 | 461 | 2026-12-26 | 91.9 |
+| [cinetic](https://github.com/Leonxlnx/cinetic) | A skill that lets a coding agent direct short films, with a Remotion component kit, kinetic typography, real brand icons and sound effects aligned to transients for release videos, update videos and motion-design segments. | 13,234 | 1,209 | 2026-12-19 | 91.2 |
+| [Jellyfish](https://github.com/Forget-C/Jellyfish) | AI short-drama production workbench covering script breakdown, storyboards, character and scene asset management, shot generation and export. | 7,789 | 2,362 | 2026-12-15 | 88.2 |
+| [Clypra](https://github.com/AIEraDev/Clypra) | Rust/Tauri/React hardware-accelerated cross-platform video editor. | 3,420 | 1,044 | 2026-12-25 | 87.9 |
+| [Agent Video Toolkit](https://github.com/digitalsamba/agent-video-toolkit) | Skills, templates, commands and tools for Claude Code covering scripts, voiceover, music, image and video generation, QA, rendering and publishing, portable to Codex and Kiro CLI. | 3,163 | 1,039 | 2026-12-25 | 87.7 |
 
 ## Category index
 
@@ -71,81 +71,81 @@ Shows only core candidates with a verified open license and commits in the last 
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Concat](https://github.com/jub0t/Concat) · ★User reference | Local-first cross-platform multitrack editor with subtitles, TTS, background removal, keyframes, effects and 4K export. | 29,647 | 1,256 | 2026-12-25 | 95.8 | AGPL-3.0 |
-| [EffectCraft](https://github.com/storytold/effectcraft) | An open-source motion-design and compositing studio written entirely in Rust, with keyframes, 308 effects, layer styles, expressions, 3D cameras and lighting, and a render queue; it runs natively on macOS, Windows and Linux, as well as in a browser. | 10,174 | 8,067 | 2026-12-25 | 92.1 | MIT OR Apache-2.0 |
-| [Jellyfish](https://github.com/Forget-C/Jellyfish) | AI short-drama production workbench covering script breakdown, storyboards, character and scene asset management, shot generation and export. | 7,780 | 2,362 | 2026-12-15 | 88.5 | Apache-2.0 |
-| [Clypra](https://github.com/AIEraDev/Clypra) · ★User reference | Rust/Tauri/React hardware-accelerated cross-platform video editor. | 3,419 | 1,059 | 2026-12-25 | 88.2 | MIT |
-| [Editroom](https://github.com/robbietilton/Editroom) · License caution | Native Swift video editor for macOS: realtime 4K without proxies, built-in grading, speed ramps, transitions, audio mixing and loudness-target exports, plus natural-language cuts through Claude, ChatGPT or an on-device model. | 3,457 | 675 | 2026-12-24 | 88.0 | MIT (app) + bundled FFmpeg LGPL-2.1+, Sparkle MIT |
-| [CozyClay](https://github.com/HaD0Yun/CozyClay) · ★User reference | In-browser scene blocking, character staging, shot cutting and AI video previs tool. | 1,768 | 1,929 | 2026-12-23 | 85.4 | AGPL-3.0 |
-| [OpenChatCut](https://github.com/0xsline/OpenChatCut) · ★User reference | Local-first conversational AI video editor with a multitrack timeline, Agent Skills, MCP and Remotion rendering. | 3,792 | 324 | 2026-12-21 | 85.1 | AGPL-3.0 |
-| [OpenDirector](https://github.com/ThinkFlowLab/OpenDirector) | Agent video creation workflow from conversation, canvas and asset organization through timeline export. | 1,223 | 772 | 2026-12-25 | 84.7 | Apache-2.0 |
-| [OpenReel Video](https://github.com/Augani/openreel-video) · ★User reference | Open-source timeline editor for browser and desktop with cutting, subtitles, mixing and watermark-free export. | 6,864 | 115 | 2026-12-24 | 82.3 | MIT |
-| [Huobao Drama](https://github.com/chatfire-AI/huobao-drama) · License caution | Web/desktop platform that turns a one-line idea or a pasted novel into rewritten script, images, storyboard videos, voiceover, subtitles and a finished short drama, orchestrated by a Mastra agent backend with UI-editable skills. | 18,649 | 56 | 2026-12-17 | 79.8 | CC BY-NC-SA-4.0 (no commercial use) |
-| [MakeMyClip Editor](https://github.com/MakeMyClip/editor) | Wraps FFmpeg editing in a local browser timeline, CLI, MCP and Skill. | 139 | 466 | 2026-12-24 | 76.5 | MIT |
-| [ComfyReel](https://github.com/jtydhr88/ComfyReel) | An open-source infinite-canvas film and video workbench that runs inside your own ComfyUI: scripts, characters, shots, clips, music and voices are nodes, with a 3D Director, a multi-track Smart Edit timeline and an Agent or MCP that can drive every feature. | 282 | 272 | 2026-12-21 | 75.0 | MIT |
-| [CutVoke](https://github.com/frankShan001/CutVoke) | Local-first cross-platform open-source video editor with a built-in MCP server, letting agents such as Claude Code, Codex and Cursor edit alongside humans on one non-destructive multitrack timeline. | 76 | 645 | 2026-12-21 | 74.1 | MIT |
-| [AID Studio](https://github.com/shijue-aid/aid-studio) | Self-hostable AI workbench for comic dramas, short dramas and film/TV: a script-to-cut pipeline, infinite canvas, director's desk and 3D previs stage, plus an admin console for models, billing, Agents/Skills and compute nodes. | 2,140 | 66 | 2026-12-16 | 73.0 | MIT |
-| [AI Video Production Editor](https://github.com/LudwigKienle/ai-video-production-editor) · ★User reference | Local workbench covering script, directing, storyboarding and shot generation through editing, grading and export. | 229 | 179 | 2026-12-23 | 72.7 | GPL-3.0 |
-| [OpenKatana](https://github.com/rk0neki/OpenKatana) | Agent-driven studio, CLI, MCP and ComfyUI video editing engine. | 111 | 136 | 2026-12-17 | 66.9 | Apache-2.0 |
-| [OpenScene](https://github.com/Theorvane/OpenScene) | Local desktop video editor that lets AI agents operate the timeline, generate media and export. | 11 | 89 | 2026-12-23 | 58.5 | MIT |
-| [Moyin Creator](https://github.com/MemeCalculate/moyin-creator) · License caution | Electron desktop tool for AI film/TV production that chains a five-stage pipeline — script → characters → scenes → directing → Seedance 2.0 — to batch-produce short dramas and anime series. | 4,945 | 1 | 2026-11-30 | 52.4 | AGPL-3.0 + commercial dual license |
-| [SeeCut](https://github.com/YeJe-cpu/SeeCut) · ★User reference · License caution | Skill workspace where a coding agent understands, cuts, renders and visually QA-checks talking-head shorts. | 627 | 10 | 2026-10-30 | 49.3 | PolyForm Noncommercial-1.0.0 |
-| [ScriptCut](https://github.com/FernandoAbishai/ScriptCut) | Edit the transcript to cut locally, package shorts and export for social media. | 23 | 20 | 2026-11-27 | 46.5 | AGPL-3.0 |
-| [Cutline](https://github.com/Aepzie/cutline) | Browser timeline editor with a first-class MCP interface for live agent operation. | 3 | 109 | 2026-10-16 | 42.8 | MIT |
-| [Waoowaoo](https://github.com/waooAI/waoowaoo) · License caution | AI image and video creation workbench that manages reference media, generates content and merges clips via a canvas and an Assistant. | 15,137 | 0 | 2026-09-21 | 42.1 | Elastic License 2.0 |
+| [Concat](https://github.com/jub0t/Concat) · ★User reference | Local-first cross-platform multitrack editor with subtitles, TTS, background removal, keyframes, effects and 4K export. | 29,776 | 1,216 | 2026-12-26 | 95.8 | AGPL-3.0 |
+| [EffectCraft](https://github.com/storytold/effectcraft) | An open-source motion-design and compositing studio written entirely in Rust, with keyframes, 308 effects, layer styles, expressions, 3D cameras and lighting, and a render queue; it runs natively on macOS, Windows and Linux, as well as in a browser. | 10,195 | 8,386 | 2026-12-26 | 92.0 | MIT OR Apache-2.0 |
+| [Jellyfish](https://github.com/Forget-C/Jellyfish) | AI short-drama production workbench covering script breakdown, storyboards, character and scene asset management, shot generation and export. | 7,789 | 2,362 | 2026-12-15 | 88.2 | Apache-2.0 |
+| [Clypra](https://github.com/AIEraDev/Clypra) · ★User reference | Rust/Tauri/React hardware-accelerated cross-platform video editor. | 3,420 | 1,044 | 2026-12-25 | 87.9 | MIT |
+| [Editroom](https://github.com/robbietilton/Editroom) · License caution | Native Swift video editor for macOS: realtime 4K without proxies, built-in grading, speed ramps, transitions, audio mixing and loudness-target exports, plus natural-language cuts through Claude, ChatGPT or an on-device model. | 3,482 | 675 | 2026-12-24 | 87.7 | MIT (app) + bundled FFmpeg LGPL-2.1+, Sparkle MIT |
+| [OpenChatCut](https://github.com/0xsline/OpenChatCut) · ★User reference | Local-first conversational AI video editor with a multitrack timeline, Agent Skills, MCP and Remotion rendering. | 3,812 | 283 | 2026-12-25 | 85.2 | AGPL-3.0 |
+| [CozyClay](https://github.com/HaD0Yun/CozyClay) · ★User reference | In-browser scene blocking, character staging, shot cutting and AI video previs tool. | 1,781 | 1,825 | 2026-12-23 | 85.2 | AGPL-3.0 |
+| [OpenReel Video](https://github.com/Augani/openreel-video) · ★User reference | Open-source timeline editor for browser and desktop with cutting, subtitles, mixing and watermark-free export. | 6,869 | 181 | 2026-12-26 | 85.0 | MIT |
+| [OpenDirector](https://github.com/ThinkFlowLab/OpenDirector) | Agent video creation workflow from conversation, canvas and asset organization through timeline export. | 1,258 | 793 | 2026-12-26 | 84.8 | Apache-2.0 |
+| [Huobao Drama](https://github.com/chatfire-AI/huobao-drama) · License caution | Web/desktop platform that turns a one-line idea or a pasted novel into rewritten script, images, storyboard videos, voiceover, subtitles and a finished short drama, orchestrated by a Mastra agent backend with UI-editable skills. | 18,665 | 56 | 2026-12-17 | 79.6 | CC BY-NC-SA-4.0 (no commercial use) |
+| [MakeMyClip Editor](https://github.com/MakeMyClip/editor) | Wraps FFmpeg editing in a local browser timeline, CLI, MCP and Skill. | 140 | 466 | 2026-12-24 | 76.2 | MIT |
+| [CutVoke](https://github.com/frankShan001/CutVoke) | Local-first cross-platform open-source video editor with a built-in MCP server, letting agents such as Claude Code, Codex and Cursor edit alongside humans on one non-destructive multitrack timeline. | 76 | 661 | 2026-12-26 | 75.1 | MIT |
+| [ComfyReel](https://github.com/jtydhr88/ComfyReel) | An open-source infinite-canvas film and video workbench that runs inside your own ComfyUI: scripts, characters, shots, clips, music and voices are nodes, with a 3D Director, a multi-track Smart Edit timeline and an Agent or MCP that can drive every feature. | 285 | 272 | 2026-12-21 | 74.8 | MIT |
+| [AID Studio](https://github.com/shijue-aid/aid-studio) | Self-hostable AI workbench for comic dramas, short dramas and film/TV: a script-to-cut pipeline, infinite canvas, director's desk and 3D previs stage, plus an admin console for models, billing, Agents/Skills and compute nodes. | 2,145 | 66 | 2026-12-16 | 72.8 | MIT |
+| [AI Video Production Editor](https://github.com/LudwigKienle/ai-video-production-editor) · ★User reference | Local workbench covering script, directing, storyboarding and shot generation through editing, grading and export. | 230 | 179 | 2026-12-23 | 72.4 | GPL-3.0 |
+| [OpenKatana](https://github.com/rk0neki/OpenKatana) | Agent-driven studio, CLI, MCP and ComfyUI video editing engine. | 111 | 136 | 2026-12-17 | 66.7 | Apache-2.0 |
+| [OpenScene](https://github.com/Theorvane/OpenScene) | Local desktop video editor that lets AI agents operate the timeline, generate media and export. | 11 | 77 | 2026-12-23 | 57.4 | MIT |
+| [Moyin Creator](https://github.com/MemeCalculate/moyin-creator) · License caution | Electron desktop tool for AI film/TV production that chains a five-stage pipeline — script → characters → scenes → directing → Seedance 2.0 — to batch-produce short dramas and anime series. | 4,945 | 1 | 2026-11-30 | 52.2 | AGPL-3.0 + commercial dual license |
+| [SeeCut](https://github.com/YeJe-cpu/SeeCut) · ★User reference · License caution | Skill workspace where a coding agent understands, cuts, renders and visually QA-checks talking-head shorts. | 628 | 9 | 2026-10-30 | 48.6 | PolyForm Noncommercial-1.0.0 |
+| [ScriptCut](https://github.com/FernandoAbishai/ScriptCut) | Edit the transcript to cut locally, package shorts and export for social media. | 23 | 20 | 2026-11-27 | 46.3 | AGPL-3.0 |
+| [Cutline](https://github.com/Aepzie/cutline) | Browser timeline editor with a first-class MCP interface for live agent operation. | 3 | 109 | 2026-10-16 | 42.6 | MIT |
+| [Waoowaoo](https://github.com/waooAI/waoowaoo) · License caution | AI image and video creation workbench that manages reference media, generates content and merges clips via a canvas and an Assistant. | 15,136 | 0 | 2026-09-21 | 42.0 | Elastic License 2.0 |
 
 ### Agent video production and automation
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | Multi-pipeline video production system for coding agents covering research, scripts, assets, voiceover, subtitles and rendering. | 90,955 | 276 | 2026-12-24 | 96.2 | AGPL-3.0 |
-| [OpenMotion](https://github.com/nexu-io/openmotion) | Reference-video cloning and branded motion workbench for local coding agents, with Motion.md, a visual timeline and MP4 export. | 20,893 | 950 | 2026-12-24 | 94.3 | Apache-2.0 |
-| [Rea Video](https://github.com/JuneYaooo/rea-video) · ★User reference | Reverse-analyzes a video's live, AI and code components and outputs a shot-level replication plan and VIDEO.md. | 21,732 | 316 | 2026-12-24 | 91.8 | Apache-2.0 |
-| [OpenFilm](https://github.com/openfilm/openfilm) | Lets coding agents create, inspect, edit and render videos in code, with an editable interface. | 11,287 | 449 | 2026-12-24 | 91.7 | MIT |
-| [Hypit](https://github.com/hypit-ai/hypit) · License caution | Lets coding agents clone reference videos into editable, repeatable full workflows and batch-generate content variants. | 33,497 | 106 | 2026-12-09 | 83.4 | Hypit Open Source License (modified Apache-2.0) |
-| [Video Autopilot Kit](https://github.com/Hao0321/video-autopilot-kit) · ★User reference | Automation framework for video planning, auditing, review and learning from results. | 2,440 | 36 | 2026-12-02 | 66.8 | MIT |
-| [Video Director](https://github.com/win4r/video-director) · ★User reference | Guides Claude Code to plan, render and check short films with HTML/Canvas/SVG/Three.js/GSAP/Remotion. | 626 | 21 | 2026-12-01 | 58.9 | MIT |
-| [Video Use](https://github.com/browser-use/video-use) | Editing, subtitles, grading, motion overlays and output checks on raw footage via a coding agent plus FFmpeg. | 32,741 | 1 | 2026-10-08 | 50.6 | MIT |
-| [WeVisCut](https://github.com/Tencent/WeVisCut) | Turns knowledge articles or narration scripts into multi-minute videos through planning, media retrieval, editing, checking and repair. | 128 | 10 | 2026-10-30 | 43.8 | Apache-2.0 |
+| [OpenMontage](https://github.com/OpenMontageInc/OpenMontage) | Multi-pipeline video production system for coding agents covering research, scripts, assets, voiceover, subtitles and rendering. | 91,125 | 276 | 2026-12-24 | 95.9 | AGPL-3.0 |
+| [OpenMotion](https://github.com/nexu-io/openmotion) | Reference-video cloning and branded motion workbench for local coding agents, with Motion.md, a visual timeline and MP4 export. | 20,963 | 950 | 2026-12-24 | 94.0 | Apache-2.0 |
+| [Rea Video](https://github.com/JuneYaooo/rea-video) · ★User reference | Reverse-analyzes a video's live, AI and code components and outputs a shot-level replication plan and VIDEO.md. | 21,929 | 317 | 2026-12-25 | 91.9 | Apache-2.0 |
+| [OpenFilm](https://github.com/openfilm/openfilm) | Lets coding agents create, inspect, edit and render videos in code, with an editable interface. | 11,343 | 461 | 2026-12-26 | 91.9 | MIT |
+| [Hypit](https://github.com/hypit-ai/hypit) · License caution | Lets coding agents clone reference videos into editable, repeatable full workflows and batch-generate content variants. | 33,554 | 104 | 2026-12-09 | 83.1 | Hypit Open Source License (modified Apache-2.0) |
+| [Video Autopilot Kit](https://github.com/Hao0321/video-autopilot-kit) · ★User reference | Automation framework for video planning, auditing, review and learning from results. | 2,440 | 35 | 2026-12-02 | 66.4 | MIT |
+| [Video Director](https://github.com/win4r/video-director) · ★User reference | Guides Claude Code to plan, render and check short films with HTML/Canvas/SVG/Three.js/GSAP/Remotion. | 626 | 21 | 2026-12-01 | 58.7 | MIT |
+| [Video Use](https://github.com/browser-use/video-use) | Editing, subtitles, grading, motion overlays and output checks on raw footage via a coding agent plus FFmpeg. | 32,770 | 1 | 2026-10-08 | 50.5 | MIT |
+| [WeVisCut](https://github.com/Tencent/WeVisCut) | Turns knowledge articles or narration scripts into multi-minute videos through planning, media retrieval, editing, checking and repair. | 128 | 10 | 2026-10-30 | 43.6 | Apache-2.0 |
 
 ### Knowledge shorts, clipping and explainers
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Clipmint](https://github.com/kleZ799/clipmint) | Turns podcasts, interviews, tutorials and VODs into subtitled vertical Shorts/Reels/TikToks. | 102 | 494 | 2026-12-25 | 76.0 | MIT |
-| [NeonClipping](https://github.com/iamajmeena/neonclipping) | Paste a link to cut long YouTube/Twitch/Kick videos or your own MP4s locally into 9:16 clips with burned-in subtitles, titles and hooks. | 3,791 | 91 | 2026-12-06 | 74.3 | MIT |
-| [Lanshu AI Presenter Video](https://github.com/cclank/lanshu-create-ai-presenter-video) · ★User reference | Agent Skill turning a topic or script into a verified digital-human/stylized explainer video. | 3,167 | 19 | 2026-12-23 | 69.3 | MIT |
-| [ChrisHKAI Video](https://github.com/ChrisHKAI/ChrisHKAI-Video) · ★User reference | Coding-agent Skill organizing a creator's public materials into 3D toy-style short films. | 178 | 214 | 2026-12-02 | 67.6 | MIT |
-| [Claude Animated Shorts](https://github.com/mromidev/claude-animated-shorts) · ★User reference | Skill for vertical animated story shorts made with Three.js, Remotion, score and sound effects. | 7,680 | 2 | 2026-11-01 | 51.0 | MIT |
-| [Vibe Knowledge](https://github.com/andyhuo520/vibe-knowledge) · ★User reference | Knowledge-short Skill from fact-checking and script writing, voiceover and code-to-video to QA and release packages. | 1,265 | 3 | 2026-10-28 | 45.8 | MIT |
-| [Vox Director](https://github.com/alisa0808/vox-director) | End-to-end agent Skill from topic to Vox-style paper-collage explainer/ad videos. | 3,749 | 1 | 2026-10-05 | 42.7 | MIT |
-| [Video to Shorts Skill](https://github.com/social-media-skills/video-to-shorts-skill) | Lets an agent turn long videos or podcasts into vertical shorts with word-level captions and optional publishing. | 7 | 3 | 2026-11-11 | 30.4 | MIT |
-| [Pixelle-Video](https://github.com/ATH-MaaS/Pixelle-Video) | Generates copy, images or video, voiceover and composited shorts from a topic, with ComfyUI workflows and media APIs. | 31,100 | 0 | 2026-06-14 | 38.8 | Apache-2.0 |
-| [Atlas Explainer](https://github.com/AtlasCloudAI/atlas-explainer) | Skill/CLI generating a voiceover papercraft-style explainer video from one topic. | 3 | 0 | 2026-07-10 | 8.7 | MIT |
+| [Clipmint](https://github.com/kleZ799/clipmint) | Turns podcasts, interviews, tutorials and VODs into subtitled vertical Shorts/Reels/TikToks. | 104 | 499 | 2026-12-26 | 76.1 | MIT |
+| [NeonClipping](https://github.com/iamajmeena/neonclipping) | Paste a link to cut long YouTube/Twitch/Kick videos or your own MP4s locally into 9:16 clips with burned-in subtitles, titles and hooks. | 3,811 | 91 | 2026-12-06 | 74.1 | MIT |
+| [Lanshu AI Presenter Video](https://github.com/cclank/lanshu-create-ai-presenter-video) · ★User reference | Agent Skill turning a topic or script into a verified digital-human/stylized explainer video. | 3,166 | 19 | 2026-12-23 | 69.1 | MIT |
+| [ChrisHKAI Video](https://github.com/ChrisHKAI/ChrisHKAI-Video) · ★User reference | Coding-agent Skill organizing a creator's public materials into 3D toy-style short films. | 178 | 214 | 2026-12-02 | 67.4 | MIT |
+| [Claude Animated Shorts](https://github.com/mromidev/claude-animated-shorts) · ★User reference | Skill for vertical animated story shorts made with Three.js, Remotion, score and sound effects. | 7,751 | 2 | 2026-11-01 | 50.9 | MIT |
+| [Vibe Knowledge](https://github.com/andyhuo520/vibe-knowledge) · ★User reference | Knowledge-short Skill from fact-checking and script writing, voiceover and code-to-video to QA and release packages. | 1,280 | 3 | 2026-10-28 | 45.7 | MIT |
+| [Vox Director](https://github.com/alisa0808/vox-director) | End-to-end agent Skill from topic to Vox-style paper-collage explainer/ad videos. | 3,769 | 1 | 2026-10-05 | 42.6 | MIT |
+| [Video to Shorts Skill](https://github.com/social-media-skills/video-to-shorts-skill) | Lets an agent turn long videos or podcasts into vertical shorts with word-level captions and optional publishing. | 7 | 3 | 2026-11-11 | 30.2 | MIT |
+| [Pixelle-Video](https://github.com/ATH-MaaS/Pixelle-Video) | Generates copy, images or video, voiceover and composited shorts from a topic, with ComfyUI workflows and media APIs. | 31,113 | 0 | 2026-06-14 | 38.8 | Apache-2.0 |
+| [Atlas Explainer](https://github.com/AtlasCloudAI/atlas-explainer) | Skill/CLI generating a voiceover papercraft-style explainer video from one topic. | 3 | 0 | 2026-07-10 | 8.6 | MIT |
 
 ### Agent Skills, MCP and editing tools
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | CLI and MCP giving coding agents local FFmpeg cutting, subtitles, format export and output checks. | 18,693 | 868 | 2026-12-24 | 94.0 | MIT |
-| [Agent Video Toolkit](https://github.com/digitalsamba/agent-video-toolkit) | Skills, templates, commands and tools for Claude Code covering scripts, voiceover, music, image and video generation, QA, rendering and publishing, portable to Codex and Kiro CLI. | 3,152 | 1,036 | 2026-12-23 | 87.6 | MIT |
-| [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft) · ★User reference | Shot recipes, storyboards, Remotion animation, beat editing and frame-by-frame checks for agents. | 28,925 | 92 | 2026-12-24 | 86.0 | Apache-2.0 |
-| [Kinocut](https://github.com/KyaniteLabs/kinocut) | Local video editing MCP/Python/CLI with guardrails, preflight checks, receipts and quality gates. | 330 | 555 | 2026-12-24 | 80.0 | Apache-2.0 |
-| [Remocn](https://github.com/Remocn/remocn) | Claude Code plugin, agent skill and MCP server for making Remotion videos from 935 MIT-licensed components: the agent plans a storyboard first, then writes the video. | 2,333 | 219 | 2026-12-14 | 79.4 | MIT |
-| [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) | 28 tested Blender skills let a coding agent handle the full 3D workflow, including modeling, UVs, texturing, baking, rigging, animation, cloth, hair, environments, toon shading and optimization. | 7,464 | 53 | 2026-12-22 | 77.8 | MIT |
-| [Manju Laoli Skill](https://github.com/lixiaoxiao9888-create/manju-laoli-skill) | OpenClaw skill suite for AI comic dramas and short dramas covering scripts, asset locking, storyboards, fight scenes, Seedance prompting and machine checks. | 4,173 | 45 | 2026-12-22 | 74.7 | MIT |
-| [Remotion Agent Skills](https://github.com/remotion-dev/skills) · License caution | Official Skills for coding agents to create, preview and render Remotion videos. | 10,216 | 23 | 2026-12-21 | 74.0 | License unverified |
-| [Awesome Motion Design Agent Skills](https://github.com/frankxai/awesome-motion-design-agent-skills) | Five installable SKILL.md motion workflows (including remotion-video-agent and web-motion-auditor) plus a curated index of GSAP, Motion, Remotion, Rive, Lottie and 3D tools. | 369 | 41 | 2026-12-25 | 66.5 | CC0-1.0 |
-| [Wallstreet Explainer](https://github.com/HeyChengC/wallstreet-explainer) · License caution | Coding-agent Skill for Wall-Street-style finance/tech explainer shorts with style language, graphic component templates, and footage-finding, screenshot, voiceover, keying, rendering and mixing scripts. | 1,615 | 21 | 2026-12-12 | 64.8 | MIT (code and docs) + third-party sample assets excluded |
-| [Video Agent Skills](https://github.com/Melvynx/video-agent-skills) | Organizes scripts, research, editing, translation and publishing for shorts/YouTube via Markdown skills. | 354 | 39 | 2026-12-13 | 63.0 | MIT |
-| [pixelfx](https://github.com/patch-gg/pixelfx) · License caution | Library of 244 code-drawn pixel effects and animations with a Claude Code effect-generation skill plus sprite-sheet and GIF/MP4 export tools. | 14,051 | 10 | 2026-11-12 | 62.2 | MIT (code and effects) + Patch Pixel font excluded |
-| [AI Filmmaking Camera Control (Seedance 2.5)](https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5) · License caution | 137 cinematic camera-move templates with a previs pipeline: three.js plus Remotion render striped-pill reference clips, ready-made prompts hand them to Seedance 2.5, and Tein MCP or API setup plus a cinematic-previs skill drive the work. | 852 | 5 | 2026-11-07 | 48.3 | MIT (code, prompts, notes, pill clips) + Remotion's own licence, Quaternius CC0, third-party material excluded |
-| [ReelBench Skills](https://github.com/eternityspring/reelbench-skills) · ★User reference | Video analysis, cloning and production skill set for Claude Code/Codex. | 1,299 | 3 | 2026-11-09 | 47.8 | Apache-2.0 |
-| [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | An agent skill for polishing 'AI slop' animation to motion-designer quality, with 12 tested easing curves, G0–G5 gates and a lint script that judge composition, rhythm and transitions numerically rather than subjectively. | 2,409 | 2 | 2026-10-06 | 43.6 | Apache-2.0 |
-| [HyperFrames Motion Library](https://github.com/nutllwhy/hyperframes-motion-library) · ★User reference | Local motion template and parameterized asset library built on HyperFrames. | 372 | 2 | 2026-10-28 | 39.9 | MIT |
-| [Video Editing Skill](https://github.com/social-media-skills/video-editing-skill) | Runs the first editing pass and caption handling for talking heads, courses, interviews and vlogs. | 73 | 3 | 2026-11-11 | 38.1 | MIT |
-| [GSAP Skills](https://github.com/greensock/gsap-skills) | Official Agent Skills teaching coding agents the GSAP timeline, motion and plugins. | 20,428 | 0 | 2026-04-21 | 36.1 | MIT |
-| [Narrator AI CLI Skill](https://github.com/NarratorAI-Studio/narrator-ai-cli-skill) · ★User reference | Guides an agent to drive narrator-ai-cli for automated film-commentary videos. | 3,532 | 0 | 2026-07-05 | 32.0 | MIT |
+| [FFmpeg Skill](https://github.com/kajisho5/ffmpeg-skill) | CLI and MCP giving coding agents local FFmpeg cutting, subtitles, format export and output checks. | 18,765 | 884 | 2026-12-26 | 94.2 | MIT |
+| [Agent Video Toolkit](https://github.com/digitalsamba/agent-video-toolkit) | Skills, templates, commands and tools for Claude Code covering scripts, voiceover, music, image and video generation, QA, rendering and publishing, portable to Codex and Kiro CLI. | 3,163 | 1,039 | 2026-12-25 | 87.7 | MIT |
+| [Video Shotcraft](https://github.com/Vincentwei1021/video-shotcraft) · ★User reference | Shot recipes, storyboards, Remotion animation, beat editing and frame-by-frame checks for agents. | 29,094 | 90 | 2026-12-24 | 85.6 | Apache-2.0 |
+| [Kinocut](https://github.com/KyaniteLabs/kinocut) | Local video editing MCP/Python/CLI with guardrails, preflight checks, receipts and quality gates. | 331 | 555 | 2026-12-24 | 79.7 | Apache-2.0 |
+| [Remocn](https://github.com/Remocn/remocn) | Claude Code plugin, agent skill and MCP server for making Remotion videos from 935 MIT-licensed components: the agent plans a storyboard first, then writes the video. | 2,337 | 219 | 2026-12-14 | 79.2 | MIT |
+| [Blender Agent Skills](https://github.com/EL4CTEO/blender-skills) | 28 tested Blender skills let a coding agent handle the full 3D workflow, including modeling, UVs, texturing, baking, rigging, animation, cloth, hair, environments, toon shading and optimization. | 7,601 | 53 | 2026-12-22 | 77.6 | MIT |
+| [Manju Laoli Skill](https://github.com/lixiaoxiao9888-create/manju-laoli-skill) | OpenClaw skill suite for AI comic dramas and short dramas covering scripts, asset locking, storyboards, fight scenes, Seedance prompting and machine checks. | 4,195 | 45 | 2026-12-22 | 74.5 | MIT |
+| [Remotion Agent Skills](https://github.com/remotion-dev/skills) · License caution | Official Skills for coding agents to create, preview and render Remotion videos. | 10,267 | 23 | 2026-12-21 | 73.7 | License unverified |
+| [Awesome Motion Design Agent Skills](https://github.com/frankxai/awesome-motion-design-agent-skills) | Five installable SKILL.md motion workflows (including remotion-video-agent and web-motion-auditor) plus a curated index of GSAP, Motion, Remotion, Rive, Lottie and 3D tools. | 371 | 41 | 2026-12-25 | 66.3 | CC0-1.0 |
+| [Wallstreet Explainer](https://github.com/HeyChengC/wallstreet-explainer) · License caution | Coding-agent Skill for Wall-Street-style finance/tech explainer shorts with style language, graphic component templates, and footage-finding, screenshot, voiceover, keying, rendering and mixing scripts. | 1,616 | 21 | 2026-12-12 | 64.5 | MIT (code and docs) + third-party sample assets excluded |
+| [Video Agent Skills](https://github.com/Melvynx/video-agent-skills) | Organizes scripts, research, editing, translation and publishing for shorts/YouTube via Markdown skills. | 357 | 39 | 2026-12-13 | 62.8 | MIT |
+| [pixelfx](https://github.com/patch-gg/pixelfx) · License caution | Library of 244 code-drawn pixel effects and animations with a Claude Code effect-generation skill plus sprite-sheet and GIF/MP4 export tools. | 14,159 | 10 | 2026-11-12 | 62.0 | MIT (code and effects) + Patch Pixel font excluded |
+| [AI Filmmaking Camera Control (Seedance 2.5)](https://github.com/sirioberati/ai-filmmaking-camera-control-seedance-2-5) · License caution | 137 cinematic camera-move templates with a previs pipeline: three.js plus Remotion render striped-pill reference clips, ready-made prompts hand them to Seedance 2.5, and Tein MCP or API setup plus a cinematic-previs skill drive the work. | 855 | 5 | 2026-11-07 | 48.1 | MIT (code, prompts, notes, pill clips) + Remotion's own licence, Quaternius CC0, third-party material excluded |
+| [ReelBench Skills](https://github.com/eternityspring/reelbench-skills) · ★User reference | Video analysis, cloning and production skill set for Claude Code/Codex. | 1,301 | 3 | 2026-11-09 | 47.6 | Apache-2.0 |
+| [motionmaxxing](https://github.com/Tejashmakwana/motionmaxxing) | An agent skill for polishing 'AI slop' animation to motion-designer quality, with 12 tested easing curves, G0–G5 gates and a lint script that judge composition, rhythm and transitions numerically rather than subjectively. | 2,421 | 2 | 2026-10-06 | 43.5 | Apache-2.0 |
+| [HyperFrames Motion Library](https://github.com/nutllwhy/hyperframes-motion-library) · ★User reference | Local motion template and parameterized asset library built on HyperFrames. | 372 | 2 | 2026-10-28 | 39.8 | MIT |
+| [Video Editing Skill](https://github.com/social-media-skills/video-editing-skill) | Runs the first editing pass and caption handling for talking heads, courses, interviews and vlogs. | 73 | 3 | 2026-11-11 | 38.0 | MIT |
+| [GSAP Skills](https://github.com/greensock/gsap-skills) | Official Agent Skills teaching coding agents the GSAP timeline, motion and plugins. | 20,483 | 0 | 2026-04-21 | 36.1 | MIT |
+| [Narrator AI CLI Skill](https://github.com/NarratorAI-Studio/narrator-ai-cli-skill) · ★User reference | Guides an agent to drive narrator-ai-cli for automated film-commentary videos. | 3,531 | 0 | 2026-07-05 | 32.0 | MIT |
 | [OpenClip Agent Skills](https://github.com/OpenClip-App/agent-skills) | Agent skills for long-video clipping, transcription, conversion, thumbnails, cutouts and UGC creative. | 6 | 0 | 2026-08-07 | 12.0 | MIT |
 | [MCP Video Editing](https://github.com/mfortne/mcp-video-editing) | Wraps FFmpeg, HyperFrames and local reusable pipelines in an MCP, Python library and CLI. | 2 | 0 | 2026-06-04 | 6.4 | Apache-2.0 |
 
@@ -153,93 +153,93 @@ Shows only core candidates with a verified open license and commits in the last 
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML/CSS/JS-based code video and agent skill ecosystem, migratable from Remotion with frame-by-frame verification. | 113,581 | 4,894 | 2026-12-25 | 100.0 | Apache-2.0 |
-| [Remotion](https://github.com/remotion-dev/remotion) · License caution | Base framework for creating and rendering video in code with React/TypeScript. | 81,428 | 8,585 | 2026-12-25 | 99.3 | Remotion License |
-| [cinetic](https://github.com/Leonxlnx/cinetic) | A skill that lets a coding agent direct short films, with a Remotion component kit, kinetic typography, real brand icons and sound effects aligned to transients for release videos, update videos and motion-design segments. | 12,555 | 1,209 | 2026-12-19 | 91.3 | MIT |
-| [raea](https://github.com/shinyobjectz/raea) · License caution | Engine and desktop agent workbench for writing video, motion, 3D and games in React/TypeScript, rendered on the local GPU. | 6,550 | 2,276 | 2026-12-25 | 90.5 | FSL-1.1-ALv2 |
-| [Manim Community](https://github.com/ManimCommunity/manim) | Video engine for programmatic math and explainer animations in Python. | 44,868 | 77 | 2026-12-25 | 86.7 | MIT |
-| [Lemo Opuscar](https://github.com/lemomo-ai/lemo-opuscar) · License caution | Cinematic style, examples and STYLE.md guidance for coding agents making video in code. | 33,154 | 151 | 2026-11-26 | 82.6 | MIT code + CC BY-NC docs (additional license) |
-| [anidoodle](https://github.com/alexgreensh/anidoodle) | Draws hand-drawn illustrations and animation with code across 32 brush styles, including illustration, drawing time-lapses, explainers, interactive web art and scored finished pieces; the same source redraws the same image on any machine and at any size. | 3,390 | 297 | 2026-12-07 | 80.9 | Apache-2.0 |
-| [GiveMotion](https://github.com/givemotion/givemotion) | Code video engine where agents write HTML/CSS, preview, check and render MP4s. | 612 | 276 | 2026-12-17 | 76.9 | MIT |
-| [15 Motion Design Styles](https://github.com/Vincentwei1021/mg-styles-15) | Fifteen motion-design styles, each presented as a 10-second finished piece, all coded by Claude Opus 5.5, with a public style brief, full prompt and complete source for each. | 5,085 | 55 | 2026-12-23 | 76.8 | MIT |
-| [huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | An art-animation skill with 36 style recipe cards, 9 narration grammars, 8 parametric snippets and complete reference code for a narrated piece, helping a coding agent design a frame before animating it. | 9,078 | 36 | 2026-12-22 | 76.2 | MIT |
-| [SenseNova Code2Video](https://github.com/OpenSenseNova/SenseNova-6.8-Code2Video) · ★User reference · License caution | Small open model that generates executable code rendered into short videos. | 880 | 3 | 2026-11-26 | 49.5 | Unverified |
-| [Manim](https://github.com/3b1b/manim) | Python animation engine for math explainers. | 98,147 | 0 | 2026-09-09 | 47.6 | MIT |
-| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | Creates animations, explainers and motion graphics with TypeScript and generator functions. | 21,642 | 0 | 2026-07-02 | 38.2 | MIT |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | HTML/CSS/JS-based code video and agent skill ecosystem, migratable from Remotion with frame-by-frame verification. | 114,046 | 4,925 | 2026-12-26 | 100.0 | Apache-2.0 |
+| [Remotion](https://github.com/remotion-dev/remotion) · License caution | Base framework for creating and rendering video in code with React/TypeScript. | 81,593 | 8,482 | 2026-12-25 | 99.1 | Remotion License |
+| [cinetic](https://github.com/Leonxlnx/cinetic) | A skill that lets a coding agent direct short films, with a Remotion component kit, kinetic typography, real brand icons and sound effects aligned to transients for release videos, update videos and motion-design segments. | 13,234 | 1,209 | 2026-12-19 | 91.2 | MIT |
+| [raea](https://github.com/shinyobjectz/raea) · License caution | Engine and desktop agent workbench for writing video, motion, 3D and games in React/TypeScript, rendered on the local GPU. | 6,562 | 2,283 | 2026-12-25 | 90.4 | FSL-1.1-ALv2 |
+| [Manim Community](https://github.com/ManimCommunity/manim) | Video engine for programmatic math and explainer animations in Python. | 44,924 | 79 | 2026-12-26 | 86.8 | MIT |
+| [Lemo Opuscar](https://github.com/lemomo-ai/lemo-opuscar) · License caution | Cinematic style, examples and STYLE.md guidance for coding agents making video in code. | 33,406 | 139 | 2026-11-26 | 81.9 | MIT code + CC BY-NC docs (additional license) |
+| [anidoodle](https://github.com/alexgreensh/anidoodle) | Draws hand-drawn illustrations and animation with code across 32 brush styles, including illustration, drawing time-lapses, explainers, interactive web art and scored finished pieces; the same source redraws the same image on any machine and at any size. | 3,403 | 297 | 2026-12-07 | 80.7 | Apache-2.0 |
+| [GiveMotion](https://github.com/givemotion/givemotion) | Code video engine where agents write HTML/CSS, preview, check and render MP4s. | 618 | 276 | 2026-12-17 | 76.7 | MIT |
+| [15 Motion Design Styles](https://github.com/Vincentwei1021/mg-styles-15) | Fifteen motion-design styles, each presented as a 10-second finished piece, all coded by Claude Opus 5.5, with a public style brief, full prompt and complete source for each. | 5,100 | 55 | 2026-12-23 | 76.5 | MIT |
+| [huashu-art-motion](https://github.com/alchaincyf/huashu-art-motion) | An art-animation skill with 36 style recipe cards, 9 narration grammars, 8 parametric snippets and complete reference code for a narrated piece, helping a coding agent design a frame before animating it. | 9,123 | 36 | 2026-12-22 | 75.9 | MIT |
+| [SenseNova Code2Video](https://github.com/OpenSenseNova/SenseNova-6.8-Code2Video) · ★User reference · License caution | Small open model that generates executable code rendered into short videos. | 882 | 3 | 2026-11-26 | 49.3 | Unverified |
+| [Manim](https://github.com/3b1b/manim) | Python animation engine for math explainers. | 98,177 | 0 | 2026-09-09 | 47.5 | MIT |
+| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | Creates animations, explainers and motion graphics with TypeScript and generator functions. | 21,670 | 0 | 2026-07-02 | 38.2 | MIT |
 
 ### Animation, 3D and coding building blocks
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [three.js](https://github.com/mrdoob/three.js) | JavaScript 3D scene and rendering library that supplies 3D content for code motion. | 122,599 | 977 | 2026-12-24 | 99.7 | MIT |
-| [Godot](https://github.com/godotengine/godot) | Open-source game engine for building 2D/3D scenes, interaction and animation. | 122,771 | 1,992 | 2026-12-22 | 99.3 | MIT |
-| [Babylon.js](https://github.com/BabylonJS/Babylon.js) | JavaScript 3D scene, game and rendering engine usable as code-motion infrastructure. | 26,792 | 473 | 2026-12-24 | 95.0 | Apache-2.0 |
-| [Blender](https://github.com/blender/blender) | 3D creation suite covering modeling, rigging, animation, rendering, compositing and video editing. | 24,288 | 3,590 | 2026-12-24 | 95.0 | GPL-2.0-or-later |
-| [Motion](https://github.com/motiondivision/motion) | UI and layout animation library for JavaScript, React and Vue. | 37,371 | 1,389 | 2026-12-15 | 94.0 | MIT |
-| [Konva](https://github.com/konvajs/konva) | 2D Canvas scene graph with object interaction, transforms, animation and export. | 15,516 | 111 | 2026-12-25 | 85.0 | MIT |
-| [librosa](https://github.com/librosa/librosa) | A Python audio and music signal-processing library with basic algorithms for beats, onsets and spectra, which can turn timestamps in audio into beat cuts and editing cues. | 10,435 | 137 | 2026-12-14 | 82.1 | ISC |
-| [Two.js](https://github.com/jonobr1/two.js) | 2D shapes and animated scenes via WebGL, Canvas or SVG. | 9,179 | 64 | 2026-12-24 | 80.0 | MIT |
-| [WhisperX](https://github.com/m-bain/whisperX) | Automatic speech recognition with word-level timestamps and speaker diarization: batched faster-whisper inference is claimed to run at 70× real time, while wav2vec2 forced alignment supplies precise word times for spoken-word subtitles, keyword highlighting and audio-video synchronization. | 27,146 | 15 | 2026-12-24 | 75.9 | BSD-2-Clause |
-| [Anime.js](https://github.com/juliangarnier/anime) | Timeline animation of CSS, SVG, DOM and JavaScript properties. | 76,477 | 7 | 2026-12-16 | 73.4 | MIT |
-| [Shifty](https://github.com/jeremyckahn/shifty) | TypeScript tweening engine with easings and playback control. | 1,959 | 13 | 2026-12-07 | 61.6 | MIT |
-| [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | Wraps postprocessing as react-three-fiber components, linking depth of field, bloom, noise, vignetting and other post-processing effects into a chain with little code. | 2,011 | 41 | 2026-10-21 | 59.7 | MIT |
-| [three.quarks](https://github.com/Alchemist0823/three.quarks) | A high-performance TypeScript particle and visual-effects library for three.js, using emitter, velocity and lifetime parameters for real-time VFX and providing a visual editor. | 1,540 | 8 | 2026-11-17 | 54.2 | MIT |
-| [Ola](https://github.com/franciscop/ola) | Lightweight animation library for real-time numeric smoothing. | 2,285 | 3 | 2026-10-24 | 47.3 | MIT |
-| [Tweakpane](https://github.com/cocopon/tweakpane) | A compact parameter-panel library that turns values, colors and positions in code into interactive controls and monitors changes in real time; it has no dependencies, is extensible and was inspired by dat.GUI. | 4,894 | 0 | 2026-03-15 | 30.6 | MIT |
-| [Proton](https://github.com/drawcall/Proton) | JavaScript particle animation library for fire, fireworks, explosions and similar effects. | 2,610 | 0 | 2026-03-06 | 28.3 | MIT |
-| [Lottie Web](https://github.com/airbnb/lottie-web) | Parses and renders exported Lottie vector animations in the web. | 33,391 | 0 | 2024-11-19 | 36.2 | MIT |
-| [TweenJS](https://github.com/CreateJS/TweenJS) | Tweens and chained playback for JavaScript numbers and CSS properties. | 3,902 | 0 | 2021-03-27 | 28.7 | MIT |
-| [LUME](https://github.com/lume/lume) | Builds interactive 2D and 3D graphic scenes using HTML elements. | 1,966 | 0 | 2025-10-14 | 26.5 | MIT |
-| [gifenc](https://github.com/mattdesl/gifenc) | Encodes GIFs with animation and transparency in the browser or Node.js. | 736 | 0 | 2024-09-19 | 22.9 | MIT |
+| [three.js](https://github.com/mrdoob/three.js) | JavaScript 3D scene and rendering library that supplies 3D content for code motion. | 122,729 | 972 | 2026-12-24 | 99.5 | MIT |
+| [Godot](https://github.com/godotengine/godot) | Open-source game engine for building 2D/3D scenes, interaction and animation. | 122,841 | 1,970 | 2026-12-22 | 99.0 | MIT |
+| [Babylon.js](https://github.com/BabylonJS/Babylon.js) | JavaScript 3D scene, game and rendering engine usable as code-motion infrastructure. | 26,812 | 490 | 2026-12-26 | 95.2 | Apache-2.0 |
+| [Blender](https://github.com/blender/blender) | 3D creation suite covering modeling, rigging, animation, rendering, compositing and video editing. | 24,357 | 3,585 | 2026-12-25 | 95.0 | GPL-2.0-or-later |
+| [Motion](https://github.com/motiondivision/motion) | UI and layout animation library for JavaScript, React and Vue. | 37,404 | 1,389 | 2026-12-15 | 93.7 | MIT |
+| [Konva](https://github.com/konvajs/konva) | 2D Canvas scene graph with object interaction, transforms, animation and export. | 15,531 | 111 | 2026-12-25 | 84.8 | MIT |
+| [librosa](https://github.com/librosa/librosa) | A Python audio and music signal-processing library with basic algorithms for beats, onsets and spectra, which can turn timestamps in audio into beat cuts and editing cues. | 10,474 | 134 | 2026-12-14 | 81.7 | ISC |
+| [Two.js](https://github.com/jonobr1/two.js) | 2D shapes and animated scenes via WebGL, Canvas or SVG. | 9,188 | 76 | 2026-12-25 | 81.0 | MIT |
+| [WhisperX](https://github.com/m-bain/whisperX) | Automatic speech recognition with word-level timestamps and speaker diarization: batched faster-whisper inference is claimed to run at 70× real time, while wav2vec2 forced alignment supplies precise word times for spoken-word subtitles, keyword highlighting and audio-video synchronization. | 27,176 | 14 | 2026-12-24 | 75.3 | BSD-2-Clause |
+| [Anime.js](https://github.com/juliangarnier/anime) | Timeline animation of CSS, SVG, DOM and JavaScript properties. | 76,515 | 7 | 2026-12-16 | 73.2 | MIT |
+| [Shifty](https://github.com/jeremyckahn/shifty) | TypeScript tweening engine with easings and playback control. | 1,968 | 13 | 2026-12-07 | 61.4 | MIT |
+| [react-postprocessing](https://github.com/pmndrs/react-postprocessing) | Wraps postprocessing as react-three-fiber components, linking depth of field, bloom, noise, vignetting and other post-processing effects into a chain with little code. | 2,017 | 41 | 2026-10-21 | 59.5 | MIT |
+| [three.quarks](https://github.com/Alchemist0823/three.quarks) | A high-performance TypeScript particle and visual-effects library for three.js, using emitter, velocity and lifetime parameters for real-time VFX and providing a visual editor. | 1,552 | 8 | 2026-11-17 | 54.0 | MIT |
+| [Ola](https://github.com/franciscop/ola) | Lightweight animation library for real-time numeric smoothing. | 2,297 | 3 | 2026-10-24 | 47.2 | MIT |
+| [Tweakpane](https://github.com/cocopon/tweakpane) | A compact parameter-panel library that turns values, colors and positions in code into interactive controls and monitors changes in real time; it has no dependencies, is extensible and was inspired by dat.GUI. | 4,896 | 0 | 2026-03-15 | 30.6 | MIT |
+| [Proton](https://github.com/drawcall/Proton) | JavaScript particle animation library for fire, fireworks, explosions and similar effects. | 2,611 | 0 | 2026-03-06 | 28.3 | MIT |
+| [Lottie Web](https://github.com/airbnb/lottie-web) | Parses and renders exported Lottie vector animations in the web. | 33,410 | 0 | 2024-11-19 | 36.2 | MIT |
+| [TweenJS](https://github.com/CreateJS/TweenJS) | Tweens and chained playback for JavaScript numbers and CSS properties. | 3,909 | 0 | 2021-03-27 | 28.7 | MIT |
+| [LUME](https://github.com/lume/lume) | Builds interactive 2D and 3D graphic scenes using HTML elements. | 1,975 | 0 | 2025-10-14 | 26.6 | MIT |
+| [gifenc](https://github.com/mattdesl/gifenc) | Encodes GIFs with animation and transparency in the browser or Node.js. | 745 | 0 | 2024-09-19 | 23.0 | MIT |
 
 ### ComfyUI and open-source video generation
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [VRGameDevGirl AI Video Builder](https://github.com/vrgamegirl19/comfyui-vrgamedevgirl) · ★User reference · License caution | ComfyUI workflow suite managing planning, prompts, generation, pacing, review and final assembly per scenario. | 989 | 526 | 2026-12-20 | 82.8 | VRGameDevGirl Community and Commercial License |
-| [LTX-Video](https://github.com/Lightricks/LTX-Video) | Open video models and inference tools for text/image-to-video and audio-visual generation. | 11,831 | 2 | 2026-11-02 | 52.7 | Apache-2.0 |
-| [HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) · License caution | Tencent's open large video-generation foundation model and inference framework. | 12,978 | 3 | 2026-10-08 | 51.2 | Tencent Hunyuan Community License |
-| [Mochi](https://github.com/genmoai/mochi) | Genmo's open video generation model and inference code. | 3,774 | 2 | 2026-10-22 | 47.2 | Apache-2.0 |
-| [Wan2.2](https://github.com/Wan-Video/Wan2.2) | Alibaba's Wan family of open video generation models covering text/image-to-video and related tasks. | 20,766 | 0 | 2026-09-21 | 43.2 | Apache-2.0 |
-| [Open-Sora](https://github.com/hpcaitech/Open-Sora) | Open-source efficient video generation training and inference framework. | 30,015 | 0 | 2026-04-09 | 37.2 | Apache-2.0 |
-| [Bernini](https://github.com/bytedance/Bernini) | Video generation and editing research framework combining a semantic planner and a DiT renderer. | 1,394 | 0 | 2026-08-13 | 30.8 | Apache-2.0 |
+| [VRGameDevGirl AI Video Builder](https://github.com/vrgamegirl19/comfyui-vrgamedevgirl) · ★User reference · License caution | ComfyUI workflow suite managing planning, prompts, generation, pacing, review and final assembly per scenario. | 992 | 506 | 2026-12-20 | 82.5 | VRGameDevGirl Community and Commercial License |
+| [LTX-Video](https://github.com/Lightricks/LTX-Video) | Open video models and inference tools for text/image-to-video and audio-visual generation. | 11,842 | 2 | 2026-11-02 | 52.6 | Apache-2.0 |
+| [HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) · License caution | Tencent's open large video-generation foundation model and inference framework. | 12,988 | 3 | 2026-10-08 | 51.1 | Tencent Hunyuan Community License |
+| [Mochi](https://github.com/genmoai/mochi) | Genmo's open video generation model and inference code. | 3,774 | 2 | 2026-10-22 | 47.0 | Apache-2.0 |
+| [Wan2.2](https://github.com/Wan-Video/Wan2.2) | Alibaba's Wan family of open video generation models covering text/image-to-video and related tasks. | 20,855 | 0 | 2026-09-21 | 43.1 | Apache-2.0 |
+| [Open-Sora](https://github.com/hpcaitech/Open-Sora) | Open-source efficient video generation training and inference framework. | 30,016 | 0 | 2026-04-09 | 37.2 | Apache-2.0 |
+| [Bernini](https://github.com/bytedance/Bernini) | Video generation and editing research framework combining a semantic planner and a DiT renderer. | 1,395 | 0 | 2026-08-13 | 30.8 | Apache-2.0 |
 | [HunyuanVideo-I2V](https://github.com/Tencent-Hunyuan/HunyuanVideo-I2V) · License caution | Customizable image-to-video framework built on HunyuanVideo. | 1,865 | 0 | 2026-04-07 | 27.5 | Tencent Hunyuan Community License |
-| [CogVideo / CogVideoX](https://github.com/zai-org/CogVideo) | Open text/image-to-video models and inference code. | 13,426 | 0 | 2025-11-04 | 33.3 | Apache-2.0 |
+| [CogVideo / CogVideoX](https://github.com/zai-org/CogVideo) | Open text/image-to-video models and inference code. | 13,435 | 0 | 2025-11-04 | 33.3 | Apache-2.0 |
 
 ### Digital humans, portrait animation and lip sync
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [SadTalker](https://github.com/OpenTalker/SadTalker) | Generates talking-head video from a single portrait and audio. | 14,268 | 37 | 2026-12-24 | 78.5 | Apache-2.0 |
-| [LiveTalking](https://github.com/lipku/LiveTalking) | Real-time interactive streaming system combining multiple digital-human backends. | 12,192 | 18 | 2026-12-17 | 72.2 | Apache-2.0 |
-| [MuseTalk](https://github.com/TMElyralab/MuseTalk) | Audio-driven virtual human model for real-time high-quality lip sync. | 7,348 | 4 | 2026-12-17 | 62.8 | MIT |
-| [LivePortrait](https://github.com/KlingAIResearch/LivePortrait) | Efficient portrait animation, retargeting and control framework. | 19,911 | 0 | 2026-06-01 | 36.9 | MIT |
-| [Wav2Lip](https://github.com/Rudrabha/Wav2Lip) · License caution | Classic audio-video lip-sync research implementation. | 13,313 | 0 | 2025-06-22 | 33.0 | Personal/research/non-commercial license |
+| [SadTalker](https://github.com/OpenTalker/SadTalker) | Generates talking-head video from a single portrait and audio. | 14,270 | 37 | 2026-12-24 | 78.2 | Apache-2.0 |
+| [LiveTalking](https://github.com/lipku/LiveTalking) | Real-time interactive streaming system combining multiple digital-human backends. | 12,209 | 18 | 2026-12-17 | 71.9 | Apache-2.0 |
+| [MuseTalk](https://github.com/TMElyralab/MuseTalk) | Audio-driven virtual human model for real-time high-quality lip sync. | 7,360 | 4 | 2026-12-17 | 62.6 | MIT |
+| [LivePortrait](https://github.com/KlingAIResearch/LivePortrait) | Efficient portrait animation, retargeting and control framework. | 19,920 | 0 | 2026-06-01 | 36.9 | MIT |
+| [Wav2Lip](https://github.com/Rudrabha/Wav2Lip) · License caution | Classic audio-video lip-sync research implementation. | 13,315 | 0 | 2025-06-22 | 33.0 | Personal/research/non-commercial license |
 
 ### Download, capture, transcoding and media CLIs
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [FFmpeg](https://github.com/FFmpeg/FFmpeg) · License caution | Low-level toolchain for transcoding, filtering, muxing, compositing and stream processing. | 70,399 | 3,886 | 2026-12-25 | 98.8 | LGPL-2.1+; GPL-2.0+ once GPL components are enabled |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Feature-rich command-line audio/video downloader supporting a large number of sites. | 218,208 | 165 | 2026-12-22 | 93.1 | Unlicense |
-| [Downvid](https://github.com/Downvid/downvid) · ★User reference | Cross-platform video download GUI/WebUI built on yt-dlp and FFmpeg. | 2,133 | 419 | 2026-12-22 | 84.8 | MIT |
-| [Streamlink](https://github.com/streamlink/streamlink) | CLI that resolves online livestreams and pipes them to a local player. | 12,065 | 102 | 2026-12-24 | 83.6 | BSD-2-Clause |
-| [Openverse](https://github.com/WordPress/openverse) | An open-licensed media search-engine monorepo with Airflow-driven harvesting and cataloging, a Django REST API and a frontend for finding GPL-compatible images, audio and other media. | 1,378 | 261 | 2026-12-17 | 79.4 | MIT |
-| [VidBee](https://github.com/nexmoe/VidBee) | Downloads media, then runs local transcription, speaker labeling, summarization, translation and media chat. | 11,364 | 50 | 2026-12-14 | 76.6 | MIT |
-| [cobalt](https://github.com/imputnet/cobalt) · License caution | Ad- and tracker-free media download web app and self-hostable API covering YouTube, TikTok, Instagram and more. | 48,210 | 0 | 2026-04-06 | 38.8 | AGPL-3.0 (api and the rest) + CC-BY-NC-SA-4.0 (web) |
-| [Lux](https://github.com/iawia002/lux) | Multi-site video download CLI written in Go. | 31,917 | 0 | 2025-12-29 | 36.5 | MIT |
-| [you-get](https://github.com/soimort/you-get) | Python command-line tool downloading media from web pages. | 56,831 | 0 | 2025-04-27 | 38.1 | MIT |
+| [FFmpeg](https://github.com/FFmpeg/FFmpeg) · License caution | Low-level toolchain for transcoding, filtering, muxing, compositing and stream processing. | 70,532 | 4,035 | 2026-12-26 | 98.8 | LGPL-2.1+; GPL-2.0+ once GPL components are enabled |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Feature-rich command-line audio/video downloader supporting a large number of sites. | 218,462 | 165 | 2026-12-22 | 92.8 | Unlicense |
+| [Downvid](https://github.com/Downvid/downvid) · ★User reference | Cross-platform video download GUI/WebUI built on yt-dlp and FFmpeg. | 2,134 | 397 | 2026-12-22 | 84.2 | MIT |
+| [Streamlink](https://github.com/streamlink/streamlink) | CLI that resolves online livestreams and pipes them to a local player. | 12,071 | 100 | 2026-12-24 | 83.2 | BSD-2-Clause |
+| [Openverse](https://github.com/WordPress/openverse) | An open-licensed media search-engine monorepo with Airflow-driven harvesting and cataloging, a Django REST API and a frontend for finding GPL-compatible images, audio and other media. | 1,400 | 261 | 2026-12-17 | 79.2 | MIT |
+| [VidBee](https://github.com/nexmoe/VidBee) | Downloads media, then runs local transcription, speaker labeling, summarization, translation and media chat. | 11,369 | 50 | 2026-12-14 | 76.4 | MIT |
+| [cobalt](https://github.com/imputnet/cobalt) · License caution | Ad- and tracker-free media download web app and self-hostable API covering YouTube, TikTok, Instagram and more. | 48,265 | 0 | 2026-04-06 | 38.8 | AGPL-3.0 (api and the rest) + CC-BY-NC-SA-4.0 (web) |
+| [Lux](https://github.com/iawia002/lux) | Multi-site video download CLI written in Go. | 31,918 | 0 | 2025-12-29 | 36.5 | MIT |
+| [you-get](https://github.com/soimort/you-get) | Python command-line tool downloading media from web pages. | 56,828 | 0 | 2025-04-27 | 38.1 | MIT |
 
 ### Benchmarks, research and external indexes
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Awesome AI Video for Creators](https://github.com/sasateguh/awesome-ai-video-for-creators) | Organizes open-source editing, captioning, clipping, voiceover and code-video tools by creator workflow. | 30 | 21 | 2026-12-21 | 53.2 | CC0-1.0 |
-| [Aurora / AgentEdit-Bench](https://github.com/yeates/Aurora) | Unifies video editing through a tool-using agent and ships AgentEdit-Bench. | 474 | 4 | 2026-11-13 | 46.3 | MIT |
-| [Awesome Video Editing](https://github.com/devanasolver/awesome-video-editing) | Curates open-source video editing tools, agent skills and usable media. | 8 | 2 | 2026-10-17 | 25.5 | CC0-1.0 |
-| [Awesome AI Video](https://github.com/thoxakihiko/awesome-ai-video) | Curates text/image-to-video models, tools and resources. | 3 | 3 | 2026-09-27 | 22.0 | CC0-1.0 |
+| [Awesome AI Video for Creators](https://github.com/sasateguh/awesome-ai-video-for-creators) | Organizes open-source editing, captioning, clipping, voiceover and code-video tools by creator workflow. | 30 | 21 | 2026-12-21 | 53.0 | CC0-1.0 |
+| [Aurora / AgentEdit-Bench](https://github.com/yeates/Aurora) | Unifies video editing through a tool-using agent and ships AgentEdit-Bench. | 474 | 4 | 2026-11-13 | 46.1 | MIT |
+| [Awesome Video Editing](https://github.com/devanasolver/awesome-video-editing) | Curates open-source video editing tools, agent skills and usable media. | 8 | 2 | 2026-10-17 | 25.4 | CC0-1.0 |
+| [Awesome AI Video](https://github.com/thoxakihiko/awesome-ai-video) | Curates text/image-to-video models, tools and resources. | 3 | 3 | 2026-09-27 | 21.9 | CC0-1.0 |
 | [CutCraft Bench](https://github.com/AlibabaResearch/cut-craft-bench) · License caution | Benchmarks professional editing-technique execution in multi-shot audio-video generation, with agent baselines. | 45 | 0 | 2026-09-14 | 21.3 | Unverified |
-| [VEFX-Bench](https://github.com/Visko-Platform/VEFX-Bench) | Benchmarks instruction following and quality for general video editing and visual effects. | 170 | 0 | 2026-05-16 | 20.0 | Apache-2.0 |
+| [VEFX-Bench](https://github.com/Visko-Platform/VEFX-Bench) | Benchmarks instruction following and quality for general video editing and visual effects. | 170 | 0 | 2026-05-16 | 19.9 | Apache-2.0 |
 | [EditVerse](https://github.com/adobe-research/EditVerse) · License caution | Image/video generation and editing research code plus EditVerseBench. | 141 | 0 | 2025-10-09 | 17.4 | Adobe Research License (some files) |
 | [Video-Bench](https://github.com/Video-Bench/Video-Bench) | Organizes and runs multi-dimensional evaluations of video generation models. | 83 | 0 | 2025-06-09 | 15.4 | Apache-2.0 |
 
@@ -247,7 +247,7 @@ Shows only core candidates with a verified open license and commits in the last 
 
 | Project | Positioning | Stars | 90-day commits | Last commit (UTC) | Maintenance score | License |
 | --- | --- | --- | --- | --- | --- | --- |
-| [Palmier Pro](https://github.com/palmier-io/palmier-pro) · ★User reference · Archived/historical · License caution | AI-oriented video editor whose older sources were released under GPLv3. | 14,889 | 20 | 2026-12-22 | 74.7 | GPL-3.0 (source up to v0.7.6) / later binaries proprietary |
+| [Palmier Pro](https://github.com/palmier-io/palmier-pro) · ★User reference · Archived/historical · License caution | AI-oriented video editor whose older sources were released under GPLv3. | 14,892 | 20 | 2026-12-22 | 74.4 | GPL-3.0 (source up to v0.7.6) / later binaries proprietary |
 
 ## How to choose
 

@@ -8,7 +8,7 @@
 
 Send a plate → pick a workflow (depth, realism pass, your own…) → tweak its parameters in Nuke → the result comes out of the node. No exporting, no browser, no 8-bit PNGs in your comp.
 
-> Status: **v0.11.2 — early, but working.** **Tested on Windows** (Nuke 17.1 Non-commercial, ComfyUI 0.38 portable, 8 GB GPU). **Linux not tested yet** (see [Linux](#linux)). The Comfy Cloud backend is new and has had little real-world use yet.
+> Status: **v0.11.3 — early, but working.** **Tested on Windows** (NukeX 17.1 and Nuke 17.1 Non-commercial, ComfyUI 0.38 portable, 8 GB GPU). **Linux not tested yet** (see [Linux](#linux)). The Comfy Cloud backend is new and has had little real-world use yet.
 
 ## Features
 
@@ -77,7 +77,7 @@ Set `COMFY_BRIDGE_URL` to point at a ComfyUI on another machine, and `COMFY_BRID
 1. Select your plate and create a **ComfyBridge**.
 2. **test connection**. If your local ComfyUI is not running, **start ComfyUI** starts it (it asks once for its launcher, e.g. `run_nvidia_gpu.bat`, or set `COMFY_BRIDGE_LAUNCHER`) and waits until it answers.
 3. Pick a **type** (*image*, *video* or *all*), then a workflow in **library** → **load / reload**. Adjust it in the **Parameters** tab.
-4. Set the frame range (fixed numbers, set from the input when the node is created; **use input range** sets them again) → **Send to ComfyUI**. Runs of more than 50 frames ask first. *mode* (frames / sequence) is set by the workflow when you load it; you can change it.
+4. Set the frame range (fixed numbers, set from the input when the node is created; **use input range** sets them again) → **Send to ComfyUI**. It asks first for runs of more than 50 frames, when the script is not saved and *output folder* is empty (the results would go to the temp folder), and when the workflow returns a colour space the script does not have (ACEScg needs an ACES OCIO config; Nuke's own colour management and *nuke-default* do not have it). *mode* (frames / sequence) is set by the workflow when you load it; you can change it.
 5. A Read with the result (labelled v001, v002…) appears next to the node. With *create Read after each run* off, the node outputs the result itself (*show result in this node*).
 
 Hover any knob for its help, or press **help** next to *test connection* for a quick guide.

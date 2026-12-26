@@ -22,6 +22,65 @@
   <a href="./LICENSE"><img src="https://img.shields.io/github/license/eshanized/M31A?style=flat-square" alt="MIT license" /></a>
 </p>
 
+<h3 align="center">Contributors</h3>
+
+<p align="center">
+  <sub>Made by the people behind M31A</sub>
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center" valign="top" width="124">
+      <a href="https://github.com/eshanized">
+        <img src="https://avatars.githubusercontent.com/u/148610067?s=128&v=4" width="64" height="64" alt="Eshan Roy" /><br />
+        <sub><b>Eshan Roy</b></sub><br />
+        <sub>@eshanized</sub>
+      </a>
+    </td>
+    <td align="center" valign="top" width="124">
+      <a href="https://github.com/d3v1l0n">
+        <img src="https://avatars.githubusercontent.com/u/167227445?s=128&v=4" width="64" height="64" alt="RiO" /><br />
+        <sub><b>RiO</b></sub><br />
+        <sub>@d3v1l0n</sub>
+      </a>
+    </td>
+    <td align="center" valign="top" width="124">
+      <a href="https://github.com/myself-meghna">
+        <img src="https://avatars.githubusercontent.com/u/144775849?s=128&v=4" width="64" height="64" alt="MEGHNA" /><br />
+        <sub><b>MEGHNA</b></sub><br />
+        <sub>@myself-meghna</sub>
+      </a>
+    </td>
+    <td align="center" valign="top" width="124">
+      <a href="https://github.com/iconized">
+        <img src="https://avatars.githubusercontent.com/u/157954129?s=128&v=4" width="64" height="64" alt="iconized" /><br />
+        <sub><b>iconized</b></sub><br />
+        <sub>@iconized</sub>
+      </a>
+    </td>
+    <td align="center" valign="top" width="124">
+      <img src="./assets/contributor-upoma-light.svg#gh-light-mode-only" width="64" height="64" alt="Upoma" />
+      <img src="./assets/contributor-upoma.svg#gh-dark-mode-only" width="64" height="64" alt="Upoma" /><br />
+      <sub><b>Upoma</b></sub><br />
+      <sub>&nbsp;</sub>
+    </td>
+    <td align="center" valign="top" width="124">
+      <a href="https://github.com/vedanthq">
+        <img src="https://avatars.githubusercontent.com/u/109745529?s=128&v=4" width="64" height="64" alt="Vedant Singh" /><br />
+        <sub><b>Vedant Singh</b></sub><br />
+        <sub>@vedanthq</sub>
+      </a>
+    </td>
+    <td align="center" valign="top" width="124">
+      <a href="https://github.com/Lazarus-coder">
+        <img src="https://avatars.githubusercontent.com/u/102198500?s=128&v=4" width="64" height="64" alt="ilya_J" /><br />
+        <sub><b>ilya_J</b></sub><br />
+        <sub>@Lazarus-coder</sub>
+      </a>
+    </td>
+  </tr>
+</table>
+
 <p align="center">
   <a href="https://m31a.tonmoyinfrastructure.org/">Website</a> ·
   <a href="https://eshanized.is-a.dev/M31A/">Documentation</a> ·
@@ -73,7 +132,7 @@ can run interactively, from scripts, or through the Agent Client Protocol (ACP).
 
 ### Requirements
 
-- **npm, npx, or source installation:** Node.js `20.0.0` or newer.
+- **npm, npx, or source installation:** Node.js `22.0.0` or newer.
 - **Native release binaries:** Node.js is bundled. Linux binaries require
   `glibc >= 2.28`; Alpine/musl is not supported.
 - **A model provider account:** M31A uses NVIDIA NIM by default. You can use
@@ -399,15 +458,15 @@ Guides:
 M31A uses several controls together. No single setting should be treated as a
 substitute for reviewing what a task is allowed to do.
 
-| Control                   | What it means                                                                                        |
-| ------------------------- | ---------------------------------------------------------------------------------------------------- |
-| Workspace trust           | Decide whether a project folder is trusted for file and shell operations.                            |
-| `default` approval mode   | Ask before tool execution. This is the default.                                                      |
-| `auto_edit` approval mode | Allow edit tools automatically while retaining approval for other actions, such as shell commands.   |
-| `plan` approval mode      | Keep the agent in read-only planning mode.                                                           |
-| `yolo` approval mode      | Automatically approve all actions. Use only when you understand the risk.                            |
-| Policy rules              | Allow or deny tool calls based on configured rules and arguments.                                    |
-| Sandboxing                | Optionally constrain processes with Docker, Podman, macOS Seatbelt, or supported OS-level isolation. |
+| Control                   | What it means                                                                                                              |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Workspace trust           | Decide whether a project folder is trusted for file and shell operations.                                                  |
+| `default` approval mode   | Ask before tool execution. This is the default.                                                                            |
+| `auto_edit` approval mode | Allow edit tools automatically while retaining approval for other actions, such as shell commands.                         |
+| `plan` approval mode      | Keep the agent in read-only planning mode.                                                                                 |
+| `yolo` approval mode      | Automatically approve all actions. Use only when you understand the risk.                                                  |
+| Policy rules              | Allow or deny tool calls based on configured rules and arguments.                                                          |
+| Sandboxing                | Optionally constrain processes with Docker, Podman, macOS Seatbelt, Windows-native, or other supported OS-level isolation. |
 
 Secrets are stored using the OS keychain where supported, with a local fallback.
 Provider credentials and remote-assistant credentials have separate roles.
@@ -498,7 +557,6 @@ container runtime; read the relevant guide before running them. See
 | [Environment variables](./docs/content/en/6.reference/environment-variables.md) | Provider, sandbox, workspace, and telemetry variables.     |
 | [Architecture](./docs/content/en/6.reference/architecture.md)                   | Packages, runtime, and build pipeline.                     |
 | [Changelog](./CHANGELOG.md)                                                     | Changes by release.                                        |
-| [Roadmap](./ROADMAP.md)                                                         | Current direction and planned work.                        |
 | [Security policy](./SECURITY.md)                                                | How to report a vulnerability.                             |
 | [Releases](https://github.com/eshanized/M31A/releases)                          | Binaries, checksums, and release notes.                    |
 | [npm package](https://www.npmjs.com/package/m31a)                               | Published CLI package.                                     |
@@ -552,7 +610,6 @@ documentation alongside user-facing changes.
 - [Report a bug or request a feature](https://github.com/eshanized/M31A/issues)
 - [Contributing guide](./CONTRIBUTING.md)
 - [Security advisories](https://github.com/eshanized/M31A/security/advisories)
-- [Project roadmap](./ROADMAP.md)
 
 ## Third-Party Dependencies and SBOM
 

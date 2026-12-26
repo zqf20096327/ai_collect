@@ -267,6 +267,8 @@ Computational Universe for Building Intelligent Learning Machines
 🌐 [Web Access](#-web-access-independent-chat)
 🧠 [Chat Context Memory](#-chat-context-memory-follow-ups-dont-get-lost)
 ☁️ [Cloud Providers](#️-cloud-ai-providers)
+🧰 [TextProcessing Toolkit](#-textprocessing-toolkit)
+🧭 [CubicRepository Graph](#-cubicrepository-graph)
 
 ---
 
@@ -700,6 +702,7 @@ Controlled by `AppConstants.keyAutoLoadLastModel`:
 | **Opper** | European AI gateway, 700+ models behind one key, bare pool IDs like `claude-sonnet-4-6` |
 | **Hopscotch** | OpenAI-compatible LLM router, 500+ models behind one key, pinned `provider/model` IDs like `z-ai/glm-5.3` |
 | **TrustedRouter** | OpenAI-compatible LLM router on attested, encrypted gateways, `vendor/model` IDs like `deepseek/deepseek-v4-flash` |
+| **MartLLM** | OpenAI-compatible API for text, image, video, music and speech models behind one key, `maker/model` IDs like `deepseek/deepseek-v4-flash` |
 
 </td>
 <td width="50%" valign="top">
@@ -921,7 +924,7 @@ curl http://<device-ip>:8080/v1/chat/completions \
 | Destination | Contents |
 | :--- | :--- |
 | 🔍 **Explore** | **Model Hub** (Local / Online / Skills / MCP scopes) |
-| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Best Artificial Output · CubicSlide Maker · CubicWeb Builder · CubicApp Builder · CubicTranslator · CubicAI Text Detector & Humanizer · CubicDataSheet |
+| 🧰 **Toolkit** | Agent Workspace · CubicFiles Manager · Termux-grade Terminal · Runtime & Toolchains · CubicDocuments Converter · Battle Arena · Best Artificial Output · CubicSlide Maker · CubicWeb Builder · CubicApp Builder · CubicTranslator · CubicAI Text Detector & Humanizer · CubicDataSheet · CubicRepository Graph · TextProcessing Toolkit |
 | ⚙️ **App Settings** | Six tabs — **General** (theme, orbs, language, startup), **Nodes** (local API server), **Config** (diagnostics, hardware, inference mode, system prompt, Skills, Custom MCP Server), **Parameters** (local model & imaging parameters), **Dev Tools** (Strict RAM guard, Developer tools, Linux runtime), **Data** (backups, export/import, usage stats, System logs, **auto cache clearing** — enable/disable with an every-1/3/7/15/30-days schedule and Clear now) |
 
 ### 💬 Chat & Sessions
@@ -1183,6 +1186,47 @@ Every result can be **saved, shared, opened or printed**, and each tool reports 
 - **Two-pass Humanize loop** — rewrites through the configured model aiming to preserve facts, numbers, citations and markdown, then re-detects automatically after each pass; a timed-out second pass keeps the first result
 - **Global model switcher strip** on the detector screen (`showModelSwitcherSheet`, same as chat) to change the judge model in place
 - **Honest limitation** — the info sheet says it plainly: no detector can guarantee ZeroGPT/Turnitin-identical percentages, and humanize quality depends on the loaded model. Bangla text is handled (danda sentence split, Bangla-aware readability label)
+
+---
+
+## 🧰 TextProcessing Toolkit
+
+> **All 165 tools from the TextProcessing Toolkit web app, reimplemented natively in Dart** — logic rewritten, no reference code copied, nothing leaves the device. Open it from **Explore → Toolkit**.
+
+| Category | Tools | Highlights |
+| :--- | :--- | --- |
+| Core Tools (5) · Text Utilities (29) · Extractors (5) | 39 | case/line/text transforms, casing styles, find-replace, word frequency, URL/email/phone/hashtag extraction |
+| Crypto & Security (11) | 11 | bcrypt (hash + verify), CryptoJS-compatible OpenSSL AES/TripleDES/RC4/**Rabbit** encrypt-decrypt, HMAC, RSA keygen (PEM), BIP39 mnemonics (10 bundled wordlists), ULID, TOTP, password strength |
+| Dev Tools (32) · Converters (11) | 43 | JSON/XML/YAML/TOML/CSV converters, formatters, JWT decoder, hash generator, SQL formatter, Docker run → Compose, doc converter (md/html/pdf/docx) |
+| Web (11) · Development (7) | 18 | device info, meta/OG generators, UA parser, SafeLink decoder, git/tailwind cheatsheets, crontab/chmod calculators |
+| Images & Videos (27) | 27 | QR (text + Wi-Fi) & barcode (PNG + SVG), placeholders, palettes/harmony/Tailwind shades, background removal, matte/scroll/social crop, colour-vision simulation, favicons, image convert/split/trace, SVG optimiser — plus PDF preflight, sheet imposition & zine imposition |
+| Network (6) · Math (5) · Measurement (4) · Data (2) · Advanced (10) | 27 | subnet/range/IPv6/MAC-OUI lookup, IBAN + phone formatting, expression evaluator, symbolic algebra (simplify/expand/factor/solve/differentiate/integrate), graph calculator, classical ciphers, emoji/Unicode inspector |
+
+- **One file per tool** — `lib/services/text_processing_toolkit/tools/<slug>.dart` holds that tool's declarative fields **and** runner; the domain `tpt_*_engine.dart` files keep only dispatch + shared helpers (`lib/services/text_processing_toolkit_service.dart` is the single entry point, `run()` never throws).
+- **Workbench UI** — searchable catalog with category chips; generic form workbench (text/number/choice/toggle/colour/file inputs) with image/swatches/gradient/graph previews and Save/Share for generated artifacts.
+- **Dedicated screens** — chronometer (laps), camera capture, text editor & scratchpad, HTML editor, pixel picker, emoji picker (140 searchable), palette collection (41 curated palettes), scientific calculator.
+- **Runtime data** — `assets/tpt/bip39.json` + `assets/tpt/oui.json.gz` (IEEE OUI registry) loaded lazily with graceful fallback.
+- **Hardened from audit** — friendly one-line parse errors, empty-input notes, runaway-output caps, Unicode word handling (incl. Bengali combining marks), 30 MP image guard. Covered by `test/text_processing_toolkit_test.dart`.
+
+---
+
+## 🧭 CubicRepository Graph
+
+> **Native codebase mapping engine** (ported from the RepoGraph web app at [git2hub.vercel.app](https://git2hub.vercel.app)) — paste a public GitHub URL or import local files/folders and explore the project as an interactive dependency graph. Reimplemented in Dart; no reference code copied. Open it from **Explore → Toolkit → CubicRepository Graph**.
+
+| Area | Capabilities |
+| :--- | :--- |
+| **Ingestion** | GitHub repo URL / `owner/repo` / `/tree/<branch>` links (Gists, blob, PR/issue links rejected with guidance), main→master fallback, 60 req/h rate-limit countdown, private/404/empty errors, 200-text-file cap; on-device **folder** and **multi-file** import (no upload); bundled **demo project**; recent sessions |
+| **Parsing** | ES imports, `require`/`import()`, `export … from`, HTML `src`/`href`, CSS `@import`/`url()`, Python imports (stdlib skipped, relative modules resolved), PHP include/require, Go local imports, Rust `mod`/`use`, Dart relative + `package:` imports; entry points, BFS reading order, `.gitignore`, tech stack from `package.json` |
+| **Graph** | Custom-painted canvas with zoom/pan, node badges (language, entry, orphan, test, config, complexity letter, security count, order), import/used-by counts, 5 layouts (force, hierarchy, circular, grid, radial), 13 shape arrangements, 5 edge styles (bezier, straight, step, animated pulse flow, chain), 6 background patterns, 17 themes, colour-by type/folder/depth/connections/complexity/size, filters (code/CSS/HTML/config/tests/orphans/entry), tap-to-select dimming, mini-map with viewport + tap-to-centre, presentation mode |
+| **Intelligence** | Architecture assessment, entry points, circular dependency warning, folder file tree, high-concentration clusters, complexity vectors (Low→Critical), code notes (TODO/FIXME/HACK/NOTE), CI pipeline triggers, env keys (values hidden), duplicate files; **Security scan** for API keys/tokens/webhooks/DB URLs/hardcoded credentials/private keys/sensitive files with placeholder + `node_modules`/`vendor`/`.git` filtering, severity grouping, masked matches, manual fix guides and copyable AI fix prompts |
+| **Code inspector** | Line-numbered viewer, red security lines with prev/next issue navigation, note/issue tags, history back/forward, copy code, node context sheet (open code, select, copy path, copy GitHub URL, imports + used-by) |
+| **Exports** | PNG (canvas capture), SVG, PDF report, JSON graph data, Markdown report — secrets always masked; full security report exports too |
+| **Developer profile** | Any GitHub owner from a loaded repo: avatar, bio, stats, language mix, recent repositories and activity (generalised from the reference profile page) |
+
+- **Service:** `lib/services/cubic_repo_graph_service.dart` + `lib/services/repo_graph/` (models, file types, parser, analysis, security, GitHub client, project loader/demo, layouts, exports).
+- **UI:** `lib/views/cubic_repo_graph_view.dart` + `lib/views/cubic_repo_graph/` (home, theme/painters + mini-map, canvas, intelligence panel, code viewer, sheets incl. guide).
+- **Tests:** `test/repo_graph_service_test.dart` (22 tests) + `test/repo_graph_view_test.dart` (7 widget tests) with a mocked GitHub client.
 
 ---
 
@@ -1766,6 +1810,7 @@ lib/
 │   │   │   ├── hopscotch_provider.dart
 │   │   │   ├── huggingface_provider.dart
 │   │   │   ├── kimi_provider.dart
+│   │   │   ├── martllm_provider.dart
 │   │   │   ├── mistral_provider.dart
 │   │   │   ├── nvidia_provider.dart
 │   │   │   ├── openai_compatible_provider.dart
@@ -1868,6 +1913,16 @@ lib/
 │   │   ├── mcp_config.dart
 │   │   ├── mcp_connection.dart
 │   │   └── mcp_registry_service.dart
+│   ├── repo_graph/
+│   │   ├── rg_analysis.dart                  # complexity, orphans, cycles, CI, env keys, duplicates
+│   │   ├── rg_export.dart                    # JSON, Markdown & SVG exports
+│   │   ├── rg_file_types.dart                # extension → badge/language/colour + binary set
+│   │   ├── rg_github.dart                    # GitHub REST/raw client, errors, developer profile
+│   │   ├── rg_layouts.dart                   # force/hierarchy/circular/grid/radial + shape layouts
+│   │   ├── rg_models.dart                    # project/file/dependency/security models
+│   │   ├── rg_parser.dart                    # dependency regex resolver + entry points + gitignore
+│   │   ├── rg_project.dart                   # project assembly, local ingestion, demo project
+│   │   └── rg_security.dart                  # secret scanner, placeholders, masking, fix guides
 │   ├── runtime/
 │   │   ├── frameworks/
 │   │   │   ├── angular.dart
@@ -1937,6 +1992,26 @@ lib/
 │   │   ├── text_detector_models.dart
 │   │   ├── text_detector_sentences.dart
 │   │   └── text_detector_stats.dart
+│   ├── text_processing_toolkit/        # TextProcessing Toolkit — 165 tools, one file per tool
+│   │   ├── tools/                        # <slug>.dart ×165 — fields + runner per tool
+│   │   ├── support/                      # dispatch + shared helpers (17 files)
+│   │   │   ├── tpt_advanced_engine.dart     # dispatch + shared helpers (advanced/ciphers)
+│   │   │   ├── tpt_catalog.dart              # 165-tool / 14-category catalog
+│   │   │   ├── tpt_common.dart               # shared readers, colour + byte helpers
+│   │   │   ├── tpt_converters.dart           # dispatch + shared helpers (converters)
+│   │   │   ├── tpt_dev_engine.dart           # dev dispatcher
+│   │   │   ├── tpt_dev_tools.dart            # dispatch + shared helpers (dev tools)
+│   │   │   ├── tpt_development.dart          # dispatch + shared helpers (development)
+│   │   │   ├── tpt_fields.dart               # field builders + dispatch to per-tool fields
+│   │   │   ├── tpt_math_engine.dart          # dispatch + expression parser / algebra core
+│   │   │   ├── tpt_media_engine.dart         # dispatch + shared image helpers
+│   │   │   ├── tpt_models.dart               # models + runtime asset loading (BIP39/OUI)
+│   │   │   ├── tpt_network_engine.dart       # dispatch + shared helpers (network/data)
+│   │   │   ├── tpt_pdf_engine.dart           # dispatch + shared helpers (PDF)
+│   │   │   ├── tpt_security_engine.dart      # dispatch + shared crypto helpers (EVP/Rabbit)
+│   │   │   ├── tpt_special_engine.dart       # dispatch (chronometer/camera/editors/...)
+│   │   │   ├── tpt_text_engine.dart          # dispatch + shared helpers (text/extractors)
+│   │   │   └── tpt_web_engine.dart           # dispatch + shared helpers (web)
 │   ├── tools/
 │   │   ├── file_tools/
 │   │   │   ├── file_tools_batch.dart
@@ -1968,6 +2043,7 @@ lib/
 │   ├── cloud_service.dart
 │   ├── code_interpreter_service.dart
 │   ├── crash_reporting_service.dart
+│   ├── cubic_repo_graph_service.dart
 │   ├── deploy_service.dart
 │   ├── device_diagnostics.dart
 │   ├── device_extra_service.dart
@@ -2012,6 +2088,7 @@ lib/
 │   ├── stock_image_service.dart
 │   ├── storage_info_service.dart
 │   ├── text_detector_service.dart
+│   ├── text_processing_toolkit_service.dart
 │   ├── tool_service.dart
 │   ├── traffic_service.dart
 │   ├── tts_service.dart
@@ -2060,270 +2137,4 @@ lib/
 │   ├── greetings.dart
 │   ├── history_budget.dart
 │   ├── lucide_catalog_ab.dart
-│   ├── lucide_catalog_cd.dart
-│   ├── lucide_catalog_eg.dart
-│   ├── lucide_catalog_hk.dart
-│   ├── lucide_catalog_lo.dart
-│   ├── lucide_catalog_pr.dart
-│   ├── lucide_catalog_st.dart
-│   ├── lucide_catalog_uz.dart
-│   ├── lucide_catalog.dart
-│   ├── memory_extract.dart
-│   ├── paste_convert.dart
-│   ├── preview_guard.dart
-│   ├── prompt_export.dart
-│   ├── semantic_vectors.dart
-│   ├── sentence_splitter.dart
-│   ├── slide_deck.dart
-│   ├── slide_design.dart
-│   ├── slide_palette.dart
-│   ├── slide_pdf.dart
-│   ├── slide_pptx_export.dart
-│   ├── slide_pptx_notes.dart
-│   ├── slide_pptx_xml.dart
-│   ├── slide_pptx.dart
-│   ├── syntax_highlight.dart
-│   ├── text_sanitize.dart
-│   ├── thought_parser.dart
-│   ├── web_download_stub.dart
-│   ├── web_download_web.dart
-│   ├── web_download.dart
-│   ├── web_notify_stub.dart
-│   ├── web_notify_web.dart
-│   ├── web_notify.dart
-│   ├── web_project.dart
-│   ├── web_scaffold_angular.dart
-│   ├── web_scaffold_astro.dart
-│   ├── web_scaffold_next.dart
-│   ├── web_scaffold_nuxt.dart
-│   ├── web_scaffold_react.dart
-│   ├── web_scaffold_server.dart
-│   ├── web_scaffold_static.dart
-│   ├── web_scaffold_svelte.dart
-│   ├── web_scaffold_vue.dart
-│   ├── web_scaffold.dart
-│   └── web_templates.dart
-├── views/
-│   ├── agent/
-│   │   ├── agent_terminal_pane.dart
-│   │   ├── agent_terminal_session.dart
-│   │   ├── agent_terminal_widgets.dart
-│   │   ├── agent_workspace_bubbles.dart
-│   │   ├── agent_workspace_cards.dart
-│   │   ├── agent_workspace_chat.dart
-│   │   ├── agent_workspace_chrome.dart
-│   │   ├── agent_workspace_composer.dart
-│   │   ├── agent_workspace_dialogs2.dart
-│   │   ├── agent_workspace_diffs.dart
-│   │   ├── agent_workspace_preview.dart
-│   │   ├── agent_workspace_sidebar.dart
-│   │   ├── agent_workspace_switcher.dart
-│   │   ├── agent_workspace_terminal.dart
-│   │   ├── agent_workspace_tree.dart
-│   │   ├── agent_workspace_view.dart
-│   │   ├── agent_workspace_viewer.dart
-│   │   ├── diff_viewer.dart
-│   │   └── live_preview.dart
-│   ├── ai_text_detector/
-│   │   ├── ai_text_detector_actions.dart
-│   │   ├── ai_text_detector_humanized.dart
-│   │   ├── ai_text_detector_info.dart
-│   │   ├── ai_text_detector_input.dart
-│   │   ├── ai_text_detector_results.dart
-│   │   └── ai_text_meter.dart
-│   ├── best_output/
-│   │   ├── best_output_answers.dart
-│   │   ├── best_output_chrome.dart
-│   │   ├── best_output_council.dart
-│   │   ├── best_output_feed.dart
-│   │   ├── best_output_final_card.dart
-│   │   ├── best_output_info.dart
-│   │   ├── best_output_picker.dart
-│   │   ├── best_output_pipeline.dart
-│   │   ├── best_output_ratings_card.dart
-│   │   ├── best_output_shared.dart
-│   │   ├── best_output_view.dart
-│   │   └── best_output_votes_card.dart
-│   ├── chat/
-│   │   ├── artifact_layouts.dart
-│   │   ├── artifact_previews.dart
-│   │   ├── artifact_renderer.dart
-│   │   ├── chat_app_bar.dart
-│   │   ├── chat_bars.dart
-│   │   ├── chat_branch_timeline.dart
-│   │   ├── chat_bubble_actions.dart
-│   │   ├── chat_bubble_bars.dart
-│   │   ├── chat_bubble_helpers.dart
-│   │   ├── chat_bubble.dart
-│   │   ├── chat_dialogs.dart
-│   │   ├── chat_format.dart
-│   │   ├── chat_markdown_styles.dart
-│   │   ├── chat_sidebar_dialogs.dart
-│   │   ├── chat_sidebar_identity.dart
-│   │   ├── chat_sidebar_tiles.dart
-│   │   ├── chat_sidebar.dart
-│   │   ├── chat_widgets.dart
-│   │   ├── demo_prompts.dart
-│   │   ├── empty_state.dart
-│   │   ├── input_bar.dart
-│   │   ├── memory_management_view.dart
-│   │   ├── message_list.dart
-│   │   ├── project_context_view.dart
-│   │   ├── selection_bar.dart
-│   │   ├── streaming_bubble.dart
-│   │   ├── streaming_markdown.dart
-│   │   ├── template_sheets.dart
-│   │   └── thought_disclosure.dart
-│   ├── cubicapp/
-│   │   ├── cubicapp_adb_manager.dart
-│   │   ├── cubicapp_ai_refactor.dart
-│   │   ├── cubicapp_api_generator.dart
-│   │   ├── cubicapp_asset_builder.dart
-│   │   ├── cubicapp_build_part.dart
-│   │   ├── cubicapp_chat_engine.dart
-│   │   ├── cubicapp_chat_input.dart
-│   │   ├── cubicapp_chat_widgets.dart
-│   │   ├── cubicapp_ci_dashboard.dart
-│   │   ├── cubicapp_crashlytics_view.dart
-│   │   ├── cubicapp_dependency_updates_view.dart
-│   │   ├── cubicapp_file_tree.dart
-│   │   ├── cubicapp_files_part.dart
-│   │   ├── cubicapp_firebase_setup.dart
-│   │   ├── cubicapp_git_manager.dart
-│   │   ├── cubicapp_home_part.dart
-│   │   ├── cubicapp_i18n_translator.dart
-│   │   ├── cubicapp_logcat_view.dart
-│   │   ├── cubicapp_manifest_editor.dart
-│   │   ├── cubicapp_module_generator.dart
-│   │   ├── cubicapp_preview_part.dart
-│   │   ├── cubicapp_privacy_generator.dart
-│   │   ├── cubicapp_property_inspector.dart
-│   │   ├── cubicapp_room_designer.dart
-│   │   ├── cubicapp_runtime_stream.dart
-│   │   ├── cubicapp_sensor_simulator.dart
-│   │   ├── cubicapp_test_generator.dart
-│   │   ├── cubicapp_vector_studio.dart
-│   │   └── cubicapp_widget_studio.dart
-│   ├── cubicdata/
-│   │   ├── dashboard_view.dart
-│   │   ├── datasheet_create.dart
-│   │   ├── datasheet_file_actions.dart
-│   │   ├── datasheet_folder_menu.dart
-│   │   ├── datasheet_home_view.dart
-│   │   ├── datasheet_import.dart
-│   │   ├── datasheet_trash.dart
-│   │   ├── datasheet_tree.dart
-│   │   ├── doc_view.dart
-│   │   ├── hybrid_view.dart
-│   │   ├── palette_view.dart
-│   │   ├── sheet_editing.dart
-│   │   ├── sheet_grid.dart
-│   │   ├── sheet_locking.dart
-│   │   ├── sheet_menu.dart
-│   │   ├── sheet_style.dart
-│   │   └── sheet_view.dart
-│   ├── cubicweb/
-│   │   ├── agent_preview.dart
-│   │   ├── browser_actions.dart
-│   │   ├── browser_ai_tools.dart
-│   │   ├── browser_bottombar.dart
-│   │   ├── browser_files_view.dart
-│   │   ├── browser_home.dart
-│   │   ├── browser_navigation.dart
-│   │   ├── browser_overlays.dart
-│   │   ├── browser_page_tools.dart
-│   │   ├── browser_reader.dart
-│   │   ├── browser_sheets_ai.dart
-│   │   ├── browser_sheets_engine.dart
-│   │   ├── browser_sheets_library.dart
-│   │   ├── browser_sheets_menu.dart
-│   │   ├── browser_tabs.dart
-│   │   ├── browser_topbar.dart
-│   │   ├── browser_view.dart
-│   │   ├── browser_webview.dart
-│   │   ├── chat_activity_card.dart
-│   │   ├── chat_export.dart
-│   │   ├── chat_plan_diff.dart
-│   │   ├── component_card.dart
-│   │   ├── cubic_ai_helper_view.dart
-│   │   ├── dependency_updates_view.dart
-│   │   ├── diff_view.dart
-│   │   ├── file_card_models.dart
-│   │   ├── file_editor_card.dart
-│   │   ├── framework_icons.dart
-│   │   ├── knowledge_graph_view.dart
-│   │   ├── project_deploy_sheets.dart
-│   │   ├── project_setup_sheets.dart
-│   │   ├── project_sheets.dart
-│   │   ├── project_tools_sheets.dart
-│   │   ├── qr_scanner_view.dart
-│   │   ├── responsive_grid_view.dart
-│   │   ├── streaming_file_card.dart
-│   │   ├── templates_gallery_view.dart
-│   │   └── version_timeline.dart
-│   ├── documents/
-│   │   ├── automata_solver_screen.dart
-│   │   ├── doc_catalog.dart
-│   │   ├── doc_tool_actions.dart
-│   │   ├── doc_tool_runner.dart
-│   │   ├── doc_tool_screen.dart
-│   │   ├── doc_tool_widgets.dart
-│   │   ├── documents_home_view.dart
-│   │   ├── pdf_editor_screen.dart
-│   │   ├── pdf_page_grid_screen.dart
-│   │   └── pdf_signer_screen.dart
-│   ├── explore/
-│   │   ├── add_model_sheet.dart
-│   │   ├── explore_active.dart
-│   │   ├── explore_dashboard.dart
-│   │   ├── explore_downloaded.dart
-│   │   ├── explore_features.dart
-│   │   ├── explore_rings.dart
-│   │   ├── explore_tile.dart
-│   │   ├── local_model_card_load.dart
-│   │   ├── local_model_card_progress.dart
-│   │   ├── local_model_card.dart
-│   │   ├── provider_cards_chips.dart
-│   │   ├── provider_cards_main.dart
-│   │   ├── provider_cards_tile.dart
-│   │   ├── provider_cards.dart
-│   │   ├── provider_dialogs.dart
-│   │   ├── provider_theme.dart
-│   │   └── toolkit_tab.dart
-│   ├── file_manager/
-│   │   ├── ai_file_result_view.dart
-│   │   ├── apk_manager_view.dart
-│   │   ├── batch_rename_dialog.dart
-│   │   ├── file_manager_actions.dart
-│   │   ├── file_manager_browser_section.dart
-│   │   ├── file_manager_browser.dart
-│   │   ├── file_manager_dialogs.dart
-│   │   ├── file_manager_open.dart
-│   │   ├── file_manager_tabs.dart
-│   │   ├── file_manager_view.dart
-│   │   ├── fm_dual_pane_view.dart
-│   │   ├── fm_operation_bar.dart
-│   │   ├── fm_tab_bar_widget.dart
-│   │   ├── fm_thumb.dart
-│   │   ├── image_gallery_viewer.dart
-│   │   ├── junk_cleaner_view.dart
-│   │   ├── music_player_view.dart
-│   │   ├── pdf_file_viewer.dart
-│   │   ├── quick_look_sheet.dart
-│   │   ├── storage_analyzer_painter.dart
-│   │   ├── storage_analyzer_view.dart
-│   │   ├── text_file_viewer.dart
-│   │   ├── trash_view.dart
-│   │   ├── vault_view.dart
-│   │   ├── video_player_view.dart
-│   │   └── wifi_transfer_view.dart
-│   ├── hub/
-│   │   └── hub_widgets.dart
-│   ├── runtime/
-│   │   ├── runtime_setup_view.dart
-│   │   └── toolchain_detail_view.dart
-│   ├── settings/
-│   │   ├── boot_anims/
-│   │   │   ├── boot_cube_animation.dart
-│   │   │   ├── boot_liquid_animation.dart
-│   │   │   └── boot_shimmer_
+│   ├── lucide_

@@ -44,6 +44,11 @@ work.
   Telegram, by email, or by voice through a small box with a microphone and a
   speaker ([connectors](connectors/README.md),
   [voice satellite](satellite/README.md)).
+- **Shows its files.** The **Files** page (Configuration → Files) browses the server's
+  disk read-only, with a preview and a download for every file, and the same
+  folders mount on your PC as a read-only WebDAV volume, over sshfs or as a
+  Samba share
+  ([files](docs/CONFIGURATION.md#files-page-and-mounting-a-folder)).
 - **Draws.** With an image model on the same machine it creates and edits
   pictures in the chat
   ([image generation](docs/CONFIGURATION.md#image-generation-optional)).
@@ -86,7 +91,8 @@ The band at the top names the model and how much each stretch is sped up.
 
 The [browser extension](browser-extension/README.md) puts the chat in the
 browser's side panel and lends it the open tab: the agent searches, reads,
-types and clicks there.
+types and clicks there. The panel keeps a chat of its own, so opening it leaves
+a conversation open in a MyAgent tab alone.
 
 https://github.com/user-attachments/assets/f30b1892-9642-491e-b674-3ac41051afc7
 
@@ -122,7 +128,7 @@ You need **Python 3.10+** and **one AI model server**. If you have neither,
 [Ollama](https://ollama.com) is the shortest path:
 
 ```bash
-ollama pull qwen3:4b       # 2.5 GB; any model that can use tools will do
+ollama pull qwen3.5:4b     # 3.3 GB; any model that can use tools will do
 
 curl -fsSL https://raw.githubusercontent.com/speleoalex/myagent/main/install.sh | bash
 ```
@@ -203,14 +209,18 @@ ready-made skills, a community. What MyAgent puts together is a tested minimum
 (a 4B model, on an 8 GB board or a 4 GB GPU), an offline path that includes the
 library and the pictures, and very little to install. Naming a size is no
 longer unusual: OpenClaw states a Qwen3.5 4B on 8 GiB, and Hermes Agent refuses
-a context below 64,000 tokens. What is unusual is measuring it.
+a context below 64,000 tokens. What is still rare is putting the harnesses side
+by side on the same small model, with the runs published.
 
 **Measured on a 4B.** In 24 simple file tasks, repeated five times with the same
-model and sampling settings, a minimal MyAgent agent passed 120 of 120 turns,
-OpenClaw 109 and OpenJarvis 106. The agents MyAgent installs have longer prompts
-and have not been measured yet. The model was an abliterated Qwen3.5-4B, and the
-repeat penalty was MyAgent's own default. This shows that a 4B can do this work;
-it is not a ranking. [Method and limits](docs/BENCHMARK.md).
+model and the same sampling for all three, a minimal MyAgent agent passed 120 of
+120 turns, OpenClaw 111 and OpenJarvis 110. On the same tasks it spends about a
+fifth of OpenClaw's prompt in total. At MyAgent's own default penalty the agents
+an installation ships do worse: `Coder` passes 102 of 120 and `Master` 107, with
+prompts of about 2,400 and 8,500 tokens against 680, because these are file
+chores written for four tools and those two are built for other work. The model
+was an abliterated Qwen3.5-4B. This shows that a 4B can do this work; it is not
+a ranking. [Method and limits](docs/BENCHMARK.md).
 
 The comparison, project by project, with what MyAgent lacks:
 [docs/DESIGN.md](docs/DESIGN.md#next-to-similar-projects).

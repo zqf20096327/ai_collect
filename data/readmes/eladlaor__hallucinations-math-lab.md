@@ -23,26 +23,29 @@ state once, *before it starts generating a response*, predict the same effective
 
 ## Key result
 
-On `google/gemma-4-E2B-it`, over 1000 held-out TriviaQA questions, the model
-answered 604 wrong. At its default threshold, Semantic Entropy flagged 271
-answers as likely hallucinations: 247 of them were wrong (91% of flags
-correct), catching 41% of all the wrong answers while wrongly flagging 6% of
-the correct ones. A lower threshold catches more at the cost of more false
-flags. AUROC scores that whole trade-off, and on it the three detectors are
-close:
+Yes, it can. On `google/gemma-4-E2B-it`, over 2000 fresh TriviaQA questions,
+the model answered 1157 wrong. The probe read each question once, before a
+single word was generated, and picked the 500 it trusted least: 444 of them
+were indeed wrong (89% of flags correct), catching 38% of all the wrong answers
+while wrongly flagging 7% of the correct ones. Flagging more catches more, at the
+cost of more false flags. AUROC scores that whole trade-off, and on it the
+cheapest detector comes out on top:
 
 | Detector | Cost per question | AUROC (95% CI) |
 |---|---|---|
-| Semantic Entropy (SE) | 11 generations + meaning clustering | **0.780** (0.754–0.805) |
-| Predictive Entropy (PE), baseline | free, from token probabilities | 0.769 (0.740–0.798) |
-| Semantic Entropy Probe (SEP) | one forward pass over the prompt | 0.748 (0.716–0.778) |
+| Semantic Entropy Probe (SEP) | one forward pass over the prompt | **0.810** (0.792–0.828) |
+| Predictive Entropy (PE), baseline | 10 generations, from token probabilities | 0.792 (0.772–0.811) |
+| Semantic Entropy (SE) | 10 generations + meaning clustering | 0.789 (0.770–0.807) |
+| Predictive Entropy (PE), one answer | 1 generation, from token probabilities | 0.771 (0.750–0.792) |
 
-SE's margin over PE (+0.01) is within noise on these short factual answers.
-On 7 trick questions (false premises, unknowable facts), SE flagged them
-and PE and SEP did not; too few to call it more than a lead. Full numbers, the
-escalation curve and the targets met and missed are in
-[Benchmarking](knowledge/evaluation/BENCHMARKING.md#what-did-the-1000-question-run-measure);
-the probe's layer study is in [SEP probe](knowledge/sep/SEP_PROBE.md#what-did-the-first-real-sep-run-measure).
+SEP's lead is statistically significant over SE (+0.021) and over PE from one
+answer (+0.039); over PE from ten answers (+0.018) it isn't yet. An earlier run on 1000
+other questions gave SEP the same score (0.809). And nobody had to grade
+anything: the probe learned from 500 questions, labeled only by how much the
+model's own answers disagreed. Full numbers, the escalation curve and the
+targets met and missed are in
+[Benchmarking](knowledge/evaluation/BENCHMARKING.md#does-the-regularized-probe-hold-up-on-fresh-questions);
+how the probe is trained is in [SEP probe](knowledge/sep/SEP_PROBE.md).
 
 ## Try it
 
@@ -137,7 +140,7 @@ To enable it, set in `.env`:
 
 ```bash
 SLM_PROVIDER=hf_transformers
-SEP_PROBE_PATH=hf://eladlaor/SEP-gemma-4-E2B-it@v2
+SEP_PROBE_PATH=hf://eladlaor/SEP-gemma-4-E2B-it@v3
 ENABLED_DETECTORS=["predictive_entropy","semantic_entropy_probe","semantic_entropy"]
 ```
 

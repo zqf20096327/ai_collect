@@ -24,7 +24,9 @@
   <a href="#quickstart">Quickstart</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#compare">Compare</a> ·
-  <a href="#clients">Clients</a>
+  <a href="#clients">Clients</a> ·
+  <a href="#import-existing-notes-multi-source-exports--contacts">Import</a> ·
+  <a href="#personal-hub-mode-people-store--global-digest">Hub &amp; People</a>
 </p>
 
 <p>
@@ -75,13 +77,13 @@ memdock doctor --json
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/littleshell112/MemDock/main/docs/assets/architecture-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/littleshell112/MemDock/main/docs/assets/architecture-light.png">
-    <img alt="MemDock architecture: AI clients connect via stdio MCP (3 tools) to MemDock Server, passing through an 11-rule fail-closed pre-write secret scanner and FileLock commit gate into external or in_repo Markdown storage, with runtime state always externalized and repo-local ignores isolated in .git/info/exclude." src="https://raw.githubusercontent.com/littleshell112/MemDock/main/docs/assets/architecture-light.png" width="900">
+    <img alt="MemDock V1.7 architecture: AI clients and global chat (mode=hub) connect via stdio MCP (3 tools) to MemDock Server with SessionCapabilities, passing through an 11-rule fail-closed pre-write secret scanner and FileLock atomic commit gate into external or in_repo Markdown storage, with people/, user/{profile,digest,catalog}, and private/{locks,backups,trash} always externalized and repo-local ignores isolated in .git/info/exclude." src="https://raw.githubusercontent.com/littleshell112/MemDock/main/docs/assets/architecture-light.png" width="900">
   </picture>
 </p>
 
 - **Exactly 3 MCP tools** (`mem_index`, `mem_read`, `mem_write`) with standard MCP `ToolAnnotations` and handshake `instructions`.
 - **Single runtime dependency**: `mcp>=2.4.0,<3` (everything else is pure Python standard library).
-- **Operational commands stay offline**: `doctor`, `verify`, `trash`, `backups`, `unlock`, and `unfreeze` are human CLI commands, never exposed as MCP tools.
+- **Operational commands stay offline**: `overview`, `dream-audit`, `doctor`, `verify`, `trash`, `backups`, `unlock`, and `unfreeze` are human CLI commands, never exposed as MCP tools.
 
 ---
 
@@ -112,14 +114,14 @@ memdock doctor --json
 | **Best for** | Team Git repos and shared workspaces | Personal private repos and solo projects |
 | **Card location** | `~/.memdock/spaces/<space_id>/` | `<workspace>/.memdock/` (or custom `--memory-subdir`) |
 | **Git impact** | Zero pollution: client config auto-excluded via `.git/info/exclude` | Cards sync with your repo; client config auto-excluded via `.git/info/exclude` |
-| **Runtime state** | `private/{locks,backups,trash}` & `user/profile.md` in `~/.memdock/` | **Still external** in `~/.memdock/` — never pollutes repo Git history |
+| **Runtime state** | `private/{locks,backups,trash}`, `people/`, & `user/{profile.md,digest/,catalog.md}` in `~/.memdock/` | **Still external** in `~/.memdock/` — never pollutes repo Git history |
 | **Privacy guardrail** | `visibility: private` default + `<private>...</private>` notices & redaction | Same boundaries enforced |
 
 ---
 
 ## Clients
 
-> Generated rule files default to English (`--lang en`). Pass `--lang zh` to `memdock init`, `memdock bind`, or `memdock curate` to generate Chinese rule files.
+> Generated rule files default to English (`--lang en`). Pass `--lang zh` to `memdock init`, `memdock bind`, `memdock hub`, or `memdock curate` to generate Chinese rule files.
 >
 > **Memory Home precedence**: `--memory-home` > `MEMDOCK_HOME` > `MEMORY_HOME` > `~/.memdock`.
 >
@@ -195,26 +197,52 @@ Presets expand into explicit `allowed_extra_fields` in `config.toml` at `init`/`
 
 ---
 
-## Import Existing Markdown or Obsidian Notes
+## Import Existing Notes, Multi-Source Exports & Contacts
 
-Imports are strictly read-only on source files, skip `.obsidian/` and `.git/`, deduplicate colliding filenames, preserve conflicting frontmatter under `imported_*`, skip credential matches by default (`--allow-secrets` to override with warnings), and roll back cleanly on error:
+Imports are strictly read-only on source files, skip hidden dirs (`.obsidian/`, `.git/`) and symlinks, avoid secret leaks (`SECRET_DETECTED` skips matching entries by default; `--allow-secrets` overrides with warnings), and roll back cleanly on error:
 
 ```bash
-# Preview first (writes nothing)
-memdock import --from obsidian \
-  --source /path/to/obsidian-vault \
+# Business spaces: markdown | obsidian | notion | json | memory-file (plus one-shot legacy)
+memdock import --from notion \
+  --source /path/to/notion-export \
   --space-id my-project \
   --target-layer L1 \
-  --dry-run
+  --link-people \
+  --dry-run --json
 
-# Apply import
-memdock import --from obsidian \
-  --source /path/to/obsidian-vault \
+# Single MEMORY.md / CLAUDE.md split by headings (--split-level 1|2)
+memdock import --from memory-file \
+  --source /path/to/MEMORY.md \
   --space-id my-project \
-  --target-layer L1
+  --split-level 2 \
+  --update-existing
+
+# People contacts directly into ~/.memdock/people/ (people-markdown | people-csv; no --space-id)
+memdock import --from people-csv \
+  --source /path/to/contacts.csv \
+  --dry-run --json
 ```
 
-`--from markdown` and `--from legacy` are also supported.
+- **Formats**: `markdown`, `obsidian`, `notion` (strips 32-hex ID suffixes from filenames, titles, and internal `.md` links), `json` (`.json`/`.jsonl` files or directories), `memory-file`, `people-markdown`, `people-csv` (auto-detects `UTF-8-SIG` / `UTF-8` / `GB18030` and preserves unknown columns losslessly), and `legacy` (one-shot empty-target staging).
+- **`--link-people`**: Auto-attaches unambiguous `[[Name]]`/`[[Alias]]` mentions to `people` frontmatter IDs; homonyms are logged to `ambiguous_people_links` without guessing.
+- **Incremental sync**: Tracks relative `imported_from` + `imported_source_hash` (protected from agent tampering). Re-runs skip unchanged items (`skipped_unchanged`), report modified sources in `changed_sources`, and update in place with `--update-existing` (preserving original `id` + pre-update backup in `private/backups/`).
+- **Unstructured exports** (chat logs, raw transcripts): see the Agent-assisted distillation workflow in the [Operator Manual](https://github.com/littleshell112/MemDock/blob/main/docs/MANUAL.md) and [Agent Install Runbook](https://github.com/littleshell112/MemDock/blob/main/docs/INSTALL_FOR_AGENTS.md).
+
+---
+
+## Personal Hub Mode, People Store & Global Digest
+
+MemDock supports cross-space personal memory (`mode="hub"`), an external relationship store (`people/`), and a global digest layer (`user/digest/`) while preserving strict 1:1 isolation in normal project workspaces:
+
+- **Personal Hub Mode (`memdock hub`)**:
+  - **Standalone Hub workspace**: `memdock hub --workspace /path/to/personal-hub --client antigravity --allowed-spaces "*"` creates a dedicated cross-space workspace (bootstraps a minimal `config.toml` if missing) with composite IDs (`<space_id>/<card_id>`), `space:<id>` filters, `profile_entry` + `digest_entry` on empty `mem_index`, and the 4-step Dream workflow. Business spaces stay strictly read-only in `hub` mode.
+  - **Attached read-only Hub**: `memdock hub --attach --workspace /path/to/project` adds a strictly read-only Hub server (`--hub-read-only`) alongside an existing bound project client.
+  - **Global chat snippet**: `memdock hub --global-snippet --client claude-desktop` prints a copy-paste config snippet for non-project chat without touching global client files (defaults to `--hub-read-only`; opt in with `--allow-hub-write`). For confidential team repos, prefer a standalone Hub workspace or exclude sensitive spaces with `--exclude-spaces`.
+- **External People Store (`people/p_*.md`)**:
+  - Stores people cards (`name`, `aliases`, `disambiguation`, `org`, `role`, `status`, `identity_verified_as_of`) with alias-weighted search and isolation-aware `related_cards` backlinks (never leaks unauthorized spaces in `normal` mode).
+  - Opt in per workspace via `memdock init --people-access read_only|read_write` (default `none`).
+- **Global Digest (`user/digest/d_*.md`) & Dream Audits**:
+  - Maintain `active` and `periodic` summaries in `user/digest/`, assisted by offline `memdock overview --write-catalog` and `memdock dream-audit`.
 
 ---
 
@@ -222,8 +250,10 @@ memdock import --from obsidian \
 
 ```bash
 memdock --version         # Print CLI version
-memdock doctor            # Check config, read-only gates, locks, FROZEN sentinel, and client alignment
-memdock verify            # Verify all bound workspaces and client configs
+memdock doctor            # Check config, read-only gates, locks, FROZEN sentinel, people/digest health, and client alignment
+memdock verify            # Verify all bound workspaces and client configs (including attached hubs)
+memdock overview --write-catalog   # Summarize spaces, people, and digests; write sanitized user/catalog.md
+memdock dream-audit --since 2026-12-01  # Offline read-only audit for recent changes, stale L0s, and broken links
 ```
 
 <details>
@@ -231,10 +261,11 @@ memdock verify            # Verify all bound workspaces and client configs
 
 ```bash
 memdock trash list        # Inspect soft-deleted cards in private/trash/
-memdock trash restore --file <TRASH_FILENAME>.md
+memdock trash restore --file <TRASH_FILENAME>.md   # Auto-dispatches space / people / digest via .meta.json
 
 memdock backups list      # Inspect pre-write snapshots in private/backups/
-memdock backups restore --file <BACKUP_FILENAME>.md --space-id <SPACE_ID> --rel-path L1/note.md --force
+memdock backups restore --file <BACKUP_FILENAME>.md --target-kind space --space-id <SPACE_ID> --rel-path L1/note.md --force
+memdock backups restore --file <PEOPLE_BACKUP>.md --target-kind people --rel-path <PERSON_ID>.md --force
 
 memdock unlock            # Clear stale dead-PID lockfiles
 memdock unfreeze          # Lift FROZEN sentinel after manual inspection

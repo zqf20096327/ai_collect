@@ -34,7 +34,7 @@ kdeps turns one `workflow.yaml` into a self-hosted AI agent. A schedule, a chat 
 
 ## Why kdeps
 
-- **Runs while you sleep.** Schedules and listeners (Telegram, Slack, Discord, WhatsApp, webhooks, websockets, files, a Chrome tab) start a run for each event, every day, with no one at the keyboard.
+- **Runs while you sleep.** Schedules and listeners (Telegram, Slack, Discord, WhatsApp, webhooks, websockets, files, folders, news feeds, a Chrome tab) start a run for each event, every day, with no one at the keyboard.
 - **Your hardware, your data.** Local models through llamafile and Ollama. Nothing leaves your network unless a step sends it.
 - **No per-call bill.** Open source under Apache 2.0. A local model costs the electricity it uses.
 - **Reviewable behavior.** The logic is YAML in git: a change is a pull request, and `kdeps test` runs its evals. Checks run before the model, and the agent loop has a round limit.
@@ -66,10 +66,14 @@ See the [installation guide](https://kdeps.com/start/installation) and the [quic
 | | Example |
 |---|---|
 | A chat bot on Telegram, Slack, Discord or WhatsApp | [Chat bots](https://kdeps.com/workflow/chat-bots) |
+| An agent that watches a price, a page, a news feed, a folder or a service and tells you when it changes | [Watch for changes](https://kdeps.com/workflow/watch) |
 | Answers over your own documents (RAG), offline | [`examples/embedding-rag`](examples/embedding-rag), [`examples/search-local-files`](examples/search-local-files) |
 | Tools for Claude, Cursor or any MCP client | [`examples/mcp-tools`](examples/mcp-tools) |
 | An API that keeps orders, notes or to-dos in its own database | [Store data](https://kdeps.com/workflow/databases) |
 | A look at the tokens and the cost of your agents, and a limit on them | [Usage and cost](https://kdeps.com/workflow/usage) |
+| An agent that answers from PDF files, with their tables and filled-in forms | [PDF files](https://kdeps.com/workflow/pdf) |
+| An agent that answers from Excel, Word or PowerPoint files, keeps an Excel file up to date, or writes Word files | [Excel, Word and PowerPoint files](https://kdeps.com/workflow/office-files) |
+| An agent that knows your calendar, offers free times and makes appointments | [Calendars and appointments](https://kdeps.com/workflow/calendar) |
 | A report from an API or a CSV file, as a table, a download or an email | [Make a report](https://kdeps.com/workflow/reports) |
 | A nightly job that reads, sorts and reports | [Showcase](https://kdeps.com/examples/showcase) |
 | A team of agents that hand work to each other | [`examples/agency`](examples/agency) |

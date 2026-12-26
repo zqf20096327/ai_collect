@@ -25,7 +25,7 @@ A curated, bloat-free reference for selecting, installing, and using AI agent sk
 
 1. **Agents MUST ask the user first** how they want to proceed:
    - **Check & Update first:** Ask if the user has any new skill/plugin link(s) to add to `[TO BE ADDED]` in `sources.txt` right now. If yes, add them first, then process `[TO BE ADDED]`, verify `[ADDED]` source links for command/doc changes, and check locally installed skills for updates before starting work.
-   - **Work / Install directly:** Skip update checks and go straight to the task or installing skills.
+   - **Work / Install directly:** Skip update checks and ask **what kind of work the user is doing** (e.g., Web Dev, Design/UI, Video/Media, Research, Writing/Docs, Planning/Architecture, Business Validation, Security, Cloud/Testing, or Agent Meta/Efficiency). Then jump **only** to that category in the [Categorized Skill Selection Matrix](skills.md#skill-selection-matrix) and recommend the exact 1–3 skills — **never dump the whole catalog.**
 2. **Start with [sources.txt](sources.txt):**
    - Check `[TO BE ADDED]`. If any links exist, research and document them in `skills.md`, `agents.md`, `quick-install.md`, `README.md`, and `best-practices.md` (following each file's existing format), then move those links to `[ADDED]`.
    - Only after `[TO BE ADDED]` is clear should you read the specific guides needed for your task.
@@ -93,12 +93,29 @@ Agent-Arsenal/
    - **LM Studio:** Attach via `@skill-name` in chat.
 4. **Update periodically:** Run `npx skills update` inside projects where skills are installed, and sync `sources.txt` when new links are added.
 
+## 🗂️ Browse by Category (Jump to What You Need)
+
+> Don't install or read everything — pick **your work category** and jump straight to the matching section of the [Skill Selection Matrix](skills.md#skill-selection-matrix):
+
+| Category | What It Covers | Top Picks |
+|:---|:---|:---|
+| **Web Development & Frontend** | React/Next.js, modern web APIs, perf, dark UI, in-browser ML | `react-best-practices`, Modern Web Guidance, `premium-frontend-ui`, `transformers-js` |
+| **Design, UI/UX & Creative** | Anti-slop UI, themes, generative art, posters, GIFs | Impeccable, Stitch, `theme-factory`, `canvas-design`, `algorithmic-art` |
+| **Video, Media & Launch Demos** | Launch videos, video analytics/alerts, GIF animations | brag (`/brag-slim`), `vss-manage-alerts`, `slack-gif-creator` |
+| **Research & Verification** | Deep research, papers, fact-checking, autonomous loops | `aiq-research`, `huggingface-papers`, `doublecheck`, `eyeball`, `autoresearch`, MiroFish |
+| **Writing, Docs & Wikis** | `.docx`/`.pptx`/`.xlsx`/`.pdf`, repo Q&A, deep wiki docs | Anthropic Docs, `wiki-qa`, `wiki-page-writer`, `notion-research-documentation` |
+| **Planning & Architecture** | Specs, design interviews, full-stack lifecycle | EGM, gstack, `grill-me`, `grilling` |
+| **Business & Founder Strategy** | Idea validation, pricing, CFO modeling, launch plans | Founder Skill (11-skill pipeline) |
+| **Security & Detection** | Audits, containers, AI guardrails, SecOps YARA-L | Trail of Bits, Red Hat ProdSec, `detection_engineering_coverage_evaluation` |
+| **Cloud, Infra & Testing** | Cloudflare Workers/R2/KV, E2E browser automation | `cloudflare`, Playwright MCP |
+| **Agent Meta & Efficiency** | Token compression, persistent memory, custom skills, CLI | `caveman`, `continual-learning`, `skill-creator`, FreeHand |
+
 ## 🗂️ Skill Collections at a Glance
 
 | Collection | Author | Category | Skills |
 |:---|:---|:---|:---:|
 | Vercel Agent Skills | Vercel Labs | Frontend / React / Next.js / Design | 6 |
-| Anthropic Skills | Anthropic | Document creation + Skill Creator meta-tool | 5+ |
+| Anthropic Skills | Anthropic | Docs + Creative + Skill Creator | 9+ |
 | Elephant-Goldfish Model | Google | Spec-Driven Development / Architecture | 7 |
 | Modern Web Guidance | Google Chrome | Web Platform / Standards / A11y | 100+ guides |
 | Lighthouse | Google Chrome | Performance / SEO / Accessibility Audits | Tooling |
@@ -108,6 +125,19 @@ Agent-Arsenal/
 | Playwright MCP | Microsoft | Browser Testing / Automation / Self-Healing Tests | MCP Server |
 | Impeccable | Paul Bakaus | Anti-Slop Design / UI Critique / Accessibility | 10+ commands |
 | gstack | Garry Tan (YC) | Full-Stack Lifecycle / Product / QA | 20+ commands |
+| FreeHand | Microsoft Research | Minimalist Agent Harness / CLI | CLI Tool |
+| MiroFish | 666ghj | Swarm Intelligence / Multi-Agent Simulation | Self-Hosted Engine |
+| Founder Skill | Jake Schincariol | Business Validation / Founder Strategy | 11 skills |
+| brag | latent-spaces | Launch Video Generation / Product Marketing | 2 modes (`/brag`, `/brag-slim`) |
+| Microsoft Skills | Microsoft | Memory / Deep Wiki / Dark TS UI | 5 curated |
+| GitHub Awesome Copilot | GitHub Community | Frontend UI / Fact-Checking / Autoresearch | 4 curated |
+| Hugging Face Skills | Hugging Face | In-Browser ML / Research Papers | 2 curated |
+| NVIDIA Skills | NVIDIA | Video Alert Lifecycle / Deep Research | 2 curated |
+| Cloudflare Skills | Cloudflare | Workers / Storage / AI / Networking | 1+ |
+| Google Cloud SecOps Skills | Google | Threat Detection Coverage / YARA-L | 1 curated |
+| Agentic Awesome Skills | sickn33 (community) | Design Interviews (`grill-me`, `grilling`) | 2 curated |
+| OpenAI Skills | OpenAI | Notion Research & Documentation | 1 curated |
+| Claude Skills (`caveman`) | Alireza Rezvani | Token-Saving Output Compression | 1 curated |
 
 ## ⚠️ Don't Carry the Whole Armory
 

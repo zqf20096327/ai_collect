@@ -152,7 +152,7 @@ flowchart LR
 
 ### 7. 定时任务与桌面基础设施
 - **Cron 定时任务（Schedules）**：项目级周期任务，支持 ACP 与直连 API 双通道、全局并发限流、完整权限策略校验与预算计费，按需检索跨源记忆最新增量素材。
-- **离线/云端语音输入与脱敏备份**：所有输入框常驻麦克风入口，未装依赖时轻量引导至「设置 → 语音输入」或插件市场一键安装开源 SenseVoice 本地离线运行时（强制 HTTPS、哈希校验与防软链接逃逸解压，零音频上传）；提供极简明暗双主题、全局代理配置与自动剥离密钥/账密的本地备份恢复。
+- **离线/云端语音输入与脱敏备份**：所有输入框常驻麦克风入口，未装依赖时轻量引导至「设置 → 语音输入」或插件市场一键安装开源 SenseVoice 本地离线运行时（强制 HTTPS、哈希校验与防软链接逃逸解压，零音频上传）；提供极简明暗双主题、自动继承系统网络代理与自动剥离密钥/账密的本地备份恢复。
 
 ---
 
@@ -275,7 +275,7 @@ npm run check:bundle       # 主进程/前端产物包体积预算检查
 
 ## 项目状态
 
-Veloom 现已以 **`AGPL-3.0-only`** 协议公开开源，当前版本为 **`0.1.0-alpha.1`**。
+Veloom 现已以 **`AGPL-3.0-only`** 协议公开开源，当前版本为 **`0.2.0-alpha.2`**。
 
 核心多源整理与脉络闭环、Loomi 与常规对话能力全互通、**Veloom Surface（LoomSurface）交互面板与离线沙箱应用**、**桌面体验一阶段升级（FTS5 历史检索定位 / 划词追问与转存 / 零 LLM 离线多格式导出 / 提示词模板）**、独立 Computer Use 插件与实时画中画监控、全套安全审计加固及自动化工程门禁均已落地。正式封包发布前的重点里程碑包括：
 - 面向正式签名封包版本的 **15 fps 原生窗口实时视频流**（ScreenCaptureKit / WGC，仅安装 Computer Use 插件时引导录屏授权）
@@ -293,6 +293,7 @@ Veloom 现已以 **`AGPL-3.0-only`** 协议公开开源，当前版本为 **`0.1
 - [llms.txt](llms.txt) — 面向 AI Agent 与检索爬虫的项目结构化摘要
 - [docs/architecture.md](docs/architecture.md) — 系统架构、模块边界与安全纵深防御总纲
 - [docs/LoomProactiveArchitecture.md](docs/LoomProactiveArchitecture.md) — 主动式轻量脉络（Loom Lite v2）架构与存储设计
+- [docs/LoomMemoryPlan.md](docs/LoomMemoryPlan.md) — Loomi 记忆可靠性、工作衔接、轻量检索与个人技能升级方案（已落地）
 - [docs/LoomiAgentArchitecture.md](docs/LoomiAgentArchitecture.md) — Loomi 与常规对话共享执行与无截断材料读取方案
 - [docs/LoomiParityAndComputerUse.md](docs/LoomiParityAndComputerUse.md) — Loomi 能力全互通、独立 Computer Use 插件与实时可视化监控架构方案
 - [docs/DesktopExperienceRoadmap.md](docs/DesktopExperienceRoadmap.md) — 桌面体验升级路线图（历史检索定位、划词追问、零 LLM 离线导出与模板等阶段规划）

@@ -10,45 +10,42 @@
 [![License](https://img.shields.io/github/license/iTroy0/Keyhole?style=flat-square)](LICENSE)
 <br>
 ![Windows 11](https://img.shields.io/badge/Windows_11-0078D4?style=flat-square&logo=windows11&logoColor=white)
-![Linux, a preview](https://img.shields.io/badge/Linux-preview-FCC624?style=flat-square&logo=linux&logoColor=black)
+![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
 ![Vulkan](https://img.shields.io/badge/Vulkan-AC162C?style=flat-square&logo=vulkan&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white)
 [![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=flat-square&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/itroy0)
 
-[**Download**](https://github.com/iTroy0/Keyhole/releases/latest) · [Quick start](#quick-start) · [Linux](#linux-a-preview) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Docs](docs/README.md)
+[**Download**](https://github.com/iTroy0/Keyhole/releases/latest) · [Quick start](#quick-start) · [Linux](#linux) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Docs](docs/README.md)
 
 </div>
 
-Keyhole is an inference engine, written from scratch in Rust, for mixture-of-experts models bigger than the GPU. On a
-16 GB Radeon with 32 GB of RAM it writes **309 tok/s** on Qwen4-35B-A3B and runs the 125-billion-weight
-Qwen3.8-Flash-Next, a 102 GB file, at **52 tok/s**: 5.6 and 9.7 times llama.cpp's writing speed on the same PC. Its
-app downloads the model, starts the engine and lets the model work in your folder.
+**Keyhole runs AI models bigger than your graphics card, fast and exact.** It is an engine for mixture-of-experts models,
+written from scratch in Rust, with an app of its own: the app downloads the model, starts it and lets it work in your
+folder.
 
-- **Exact.** In the gates every expert pick matches a 32-bit reference of the model, at a KL of about 1e-9; drafting
-  never changes the most likely token, and a drawn reply keeps the model's own distribution
-  ([the gates](CONTRIBUTING.md#the-gates)).
+- **Fast.** On a 16 GB Radeon with 32 GB of RAM, Qwen4-35B-A3B writes **309 tok/s**.
+- **Big.** On that PC NemoChonk-Nano, 95 billion weights, writes **147 tok/s**, and Qwen3.8-Flash-Next, 125 billion weights in
+  a 102 GB file, **52 tok/s**.
+- **Exact.** In the gates every expert the model picks is the one a 32-bit reference of it picks, and drafting ahead does
+  not change what the model is likely to write ([the gates](CONTRIBUTING.md#the-gates)).
 - **Open.** Claude Code, OpenCode and any OpenAI or Anthropic client can use the engine too ([Use it from](#use-it-from)).
 
 ## Benchmarks
 
-One PC (RX 7900 GRE 16 GB, Ryzen 7 7800X3D, 32 GB DDR5, Windows 11) and the same files: Keyhole 0.1.26 answering a
-1,354-token code prompt (Flash-Next: 0.1.15), against llama.cpp b13358 on Vulkan at its best placement. Tokens a second:
+On an RX 7900 GRE 16 GB with a Ryzen 7 7800X3D, 32 GB of RAM and Windows 11, but for the row that names another card, in
+tokens a second (tok/s):
 
-| | Keyhole | llama.cpp | |
-|---|---:|---:|---:|
-| **Qwen4-35B-A3B**, writing: UD-IQ4_XS (32 GB) | **308.9** | 55.0 | **5.6x** |
-| UD-Q4_K_XL (36 GB) | **318.0** | 43.9 | **7.2x** |
-| UD-Q5_K_M (42 GB) | **272.2** | 36.8 | **7.4x** |
-| UD-Q6_K_XL (52 GB) | **224.9** | 34.3 | **6.5x** |
-| Reading a 100,000-token prompt, UD-IQ4_XS | **2,276** | 196.8 | **11.6x** |
-| Reading a tool's result, 150 to 300 tokens at a time, the four files | **953 to 1,511** | 139 to 442 | **2.9 to 7.0x** |
-| **Qwen3.8-Flash-Next** (IQ4_NL, 102 GB): writing | **52.3** | 5.4 | **9.7x** |
-| Writing, exact mode | **29.6** | 5.4 | **5.5x** |
-| Reading the prompt | **196 to 198** | 17.6 | **11x** |
+| Model | Writes | Reads a prompt |
+|---|---:|---:|
+| **Qwen4-35B-A3B**<br>UD-IQ4_XS, 32 GB | **309 tok/s** | **2,276 tok/s** |
+| **Qwen4-35B-A3B** on an RX 7900 XTX 24 GB<br>UD-IQ4_XS, 32 GB, by [aejii](https://github.com/iTroy0/Keyhole/issues/29#issuecomment-8074948712) | **419 tok/s** | **2,989 tok/s** |
+| **NemoChonk-Nano-95B-A7B**<br>GSQ-RCO-IQ3_XXS, 37 GB | **147 tok/s** | **1,352 tok/s** |
+| **Qwen3.8-Flash-Next**<br>IQ4_NL, 102 GB | **52 tok/s** | **196 tok/s** |
 
-Every Keyhole number is exact output except Flash-Next's default mode ([Models](#models)). Commands, and other PCs such
-as an RX 7900 XTX with a Ryzen 9 7950X at 389.7 tok/s: [docs/benchmarks.md](docs/benchmarks.md). llama.cpp's runs:
-[results/vs-llamacpp.md](results/vs-llamacpp.md#keyhole-and-llamacpp-on-the-same-pc-the-same-files-and-the-same-prompt-2026-12-05-and-2026-12-16-keyhole-also-2026-12-08-to-2026-12-23).
+The prompts have 100,000, 16,384, 6,500 and 1,354 tokens, row by row. aejii's PC has a Ryzen 9 7950X and 64 GB of RAM. Every
+number is exact output but Flash-Next's, in its default mode; its exact mode writes 30 tok/s.
+
+**Every other file, other PCs and the commands: [docs/benchmarks.md](docs/benchmarks.md).**
 
 ## The app
 
@@ -79,7 +76,7 @@ at 210.8 tok/s and read at 1,096), shown over a [scripted conversation](assets/s
 Best with a 16 GB card, 32 GB of RAM and an NVMe SSD. It has run on the RX 7900 GRE, RX 7900 XTX, RX 9070 XT, RTX 3090,
 RTX 4070, and on the integrated Radeon 890M and 880M. From source: [docs/setup.md](docs/setup.md).
 
-### Linux, a preview
+### Linux
 
 Unpack `Keyhole-X.Y.Z-linux-x64.tar.gz` (about 59 MB, in the same release) in your home folder, run `./Keyhole` and go
 on from step 3, or serve a model without the window: `./keyhole-cli serve qwen4-35b-iq4xs`. It needs Vulkan and
@@ -93,7 +90,8 @@ WebKitGTK 4.1 (Ubuntu 24.04, Fedora 40, Debian 13 or newer) and updates itself f
 | **Qwen4-35B-A3B** | unsloth's UD-IQ4_XS, UD-Q4_K_M, UD-Q4_K_XL, UD-Q5_K_M, UD-Q5_K_XL and UD-Q6_K_XL (32 to 52 GB); the 8-bit Q8_0 (60 GB), and a file with 4-bit experts made from it |
 | **Qwen4-35B-A3B under 4 bits** | for a PC that holds no 4-bit file: unsloth's UD-Q3_K_XL, UD-Q2_K_XL and UD-IQ2_XXS (23 to 31 GB), and ISTA-DASLab's eight GSQ-RCO builds of 2.75 to 4.5 bits a weight (35 to 43 GB with their 8-bit n-gram table) |
 | **Swift-Qwen4-35B-A3B** | ukisai's fine-tune: the same six 4- to 6-bit files and an 8-bit one (32 to 60 GB) |
-| **Qwen4-35B-A3B-Uncensored** | an 8-bit download, and a file with 4-bit experts made from it |
+| **Qwen4-35B-A3B-Uncensored** | OpenUncensored's 8-bit download and a file with 4-bit experts made from it, and AtomicChat's AD files of 2 to 5 bits: IQ2_XXS, IQ2_XS, IQ3_S, IQ4_XS, Q4_K_M and Q5_K_M (23 to 44 GB) |
+| **NemoChonk-Nano-95B-A7B** | a preview by Mistral AI and NVIDIA with 95 billion weights: unsloth's UD-Q4_K_XL (53 GB) and ISTA-DASLab's five GSQ-RCO files of 2.25 to 3.25 bits a weight (28 to 40 GB), with its drafting head and vision file. IQ3_XXS (37 GB), the one for a 16 GB card and 32 GB of RAM, writes **147 tok/s** on the PC above. Read [its licence](docs/nemochonk.md#1-the-model-and-its-licence) first |
 | **Qwen3.8-Flash-Next** | IQ4_NL (102 GB), with its drafting head and vision file |
 
 **Exact** mode gives each file's own output. Flash-Next's default, **Never waiting**, keeps the same most likely token
@@ -115,11 +113,11 @@ Qwen4-35B-A3B uses 8 of 256 in each of its 40 layers. Keyhole keeps the ones use
   0.1.8's engine wrote at 251 tok/s with the head and 112 without.
 - **Long reads in bulk.** In a long prompt, each expert is computed once for all the positions that picked it.
 - **Kernels for these models**: hand-written Vulkan kernels for every step of a layer, and CPU kernels for IQ4_NL,
-  IQ4_XS, the K-quants and Q8_0 with the same bits on AVX-512 and AVX2.
+  IQ4_XS, MXFP4, the K-quants and Q8_0 with the same bits on AVX-512 and AVX2.
 
-Qwen3.8-Flash-Next (48 layers of 512 experts) adds a third place, the NVMe drive, for the experts neither VRAM nor RAM
-holds; its default mode stands in for those rather than wait. [docs/architecture.md](docs/architecture.md) follows a
-token through the code.
+Qwen3.8-Flash-Next (48 layers of 512 experts) and NemoChonk-Nano (28 of 512) add a third place, the NVMe drive, for the
+experts neither VRAM nor RAM holds. NemoChonk-Nano waits for each of them; Flash-Next's default mode stands in for some rather
+than wait. [docs/architecture.md](docs/architecture.md) follows a token through the code.
 
 ## Use it from
 
@@ -132,12 +130,11 @@ token through the code.
 
 ## Limits
 
-- **Linux is a preview**, run so far on AMD: an RX 9070 XT, the Radeon 890M and the 880M.
 - **One request at a time.**
 - **A long context costs speed**; with a context set past 131,072 tokens Qwen4-35B-A3B keeps its keys in 16 bits, which
   moves its output a little.
 - **A near tie can fall differently** from one load to the next, with the experts VRAM holds.
-- **Flash-Next is as fast as the SSD**, and slower on a file that has aged there.
+- **Flash-Next and NemoChonk-Nano's 53 GB file are as fast as the SSD**, and slower on a file that has aged there.
 
 All of them: [docs/limits.md](docs/limits.md). What did not pay, with numbers:
 [docs/negative-results.md](docs/negative-results.md).
@@ -150,7 +147,7 @@ All of them: [docs/limits.md](docs/limits.md). What did not pay, with numbers:
 
 ## Contributors
 
-<a href="https://github.com/Sharkjpg" title="Sharkjpg: RDNA4 cards, a token's host time, contexts past 262,144, parked conversations, other people's GGUF files, the first NVIDIA card, the Linux port (#1 to #10, #16, #23)"><img src="https://github.com/Sharkjpg.png?size=96" width="48" height="48" alt="Sharkjpg"></a>
+<a href="https://github.com/Sharkjpg" title="Sharkjpg: RDNA4 cards, a token's host time, contexts past 262,144, parked conversations, other people's GGUF files, the first NVIDIA card, the Linux port, NemoChonk-Nano's tokenizer and the first work on that model (#1 to #10, #16, #23, #32)"><img src="https://github.com/Sharkjpg.png?size=96" width="48" height="48" alt="Sharkjpg"></a>
 <a href="https://github.com/edfriedman1996" title="edfriedman1996: the Linux port (#16)"><img src="https://github.com/edfriedman1996.png?size=96" width="48" height="48" alt="edfriedman1996"></a>
 <a href="https://github.com/Kyszi" title="Kyszi: a checkpoint where prompts part (#16), skills read again only when they change, files written whole (#26)"><img src="https://github.com/Kyszi.png?size=96" width="48" height="48" alt="Kyszi"></a>
 <a href="https://github.com/julianxhokaxhiu" title="julianxhokaxhiu: the RX 9070 XT's and the Radeon 890M's measurements, the reports behind the VS Code fixes, the Linux port's tests (#11 to #15, #17)"><img src="https://github.com/julianxhokaxhiu.png?size=96" width="48" height="48" alt="julianxhokaxhiu"></a>

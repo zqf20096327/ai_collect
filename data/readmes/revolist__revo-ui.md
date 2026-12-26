@@ -47,6 +47,17 @@ mount.render(uiComponents.Button, {
 // Call mount.destroy() when removing the view.
 ```
 
+## Coding agents
+
+Follow the [AI Skills guide](https://ui.rv-grid.com/frameworks/ai-skills/) to install the skills, verify activation and try a review. Run this in your application directory.
+
+```sh
+npx skills add revolist/revo-ui --skill revo-ui --skill revo-ui-review
+```
+
+Ask `revo-ui` to build a controlled component in your framework or
+`revo-ui-review` to check keyboard access, theming and state changes.
+
 ## Customize components
 
 Use JSON presets and CSS to set colors, radii, component options and motion.

@@ -99,7 +99,7 @@ cd automem
 make dev
 ```
 
-Service runs at `http://localhost:8001` - perfect for single-machine use.
+Service runs at `http://localhost:8001` - perfect for single-machine use. Your API key is the `AUTOMEM_API_TOKEN` in the server's `.env` file, or `test-token` if you haven't set one.
 
 **Option B: Railway Cloud** (recommended for production)
 
@@ -121,7 +121,7 @@ Download the extension, then open **Settings → Extensions → Advanced setting
 
 After installing:
 1. Claude Desktop will prompt you for your **AutoMem API URL** (`http://127.0.0.1:8001` for local)
-2. Optionally enter your **API Key** (required for Railway, skip for local)
+2. Enter your **API Key**: the `AUTOMEM_API_TOKEN` set on your server, local or hosted (Docker Compose falls back to `test-token`; leave blank only if an AutoMem v0.16.3 or older server has no token)
 3. Click Enable
 
 The bundle includes a fixed version of the MCP server. **To update, download and install the latest `.mcpb` again**; restarting Claude or updating the npm package does not upgrade an installed bundle. See [updating Claude Desktop](INSTALLATION.md#updating-the-desktop-extension) for version checks and migration from JSON configuration. The AutoMem backend runs separately.
@@ -161,6 +161,8 @@ learns how you work and shows you the memory operations as they happen. Choose
 
 Claude Code prompts for your AutoMem URL and API key at enable time, bundles the MCP server and silent recall/store-tracking hooks, and auto-updates. Prefer hooks and permissions written directly into `~/.claude/` instead? Run `npx @verygoodplugins/mcp-automem@latest claude-code`.
 
+Have an MCP bridge (a URL ending in `/mcp`)? Install `automem-remote@verygoodplugins-mcp-automem` instead and [sign in with OAuth](INSTALLATION.md#remote-plugin-automem-remote). Enable only one of the two plugins.
+
 On Windows, the hook payload assumes a POSIX shell environment such as Git Bash, MSYS2, or WSL — only `bash` is required (the hooks are pure bash+sed).
 
 **For Cursor IDE:**
@@ -173,7 +175,7 @@ npx @verygoodplugins/mcp-automem@latest install
 
 By default this installs the AutoMem Cursor plugin into `~/.cursor/plugins/local/automem` (MCP server, session-start recall hook, and always-on rule) and configures it with the connection you chose. `--cursor-mode files` instead writes `~/.cursor/mcp.json` plus project memory rules and a session-start hook. Already have an endpoint? Use `npx @verygoodplugins/mcp-automem@latest cursor --endpoint https://your-automem.example`.
 
-The one-click button configures only the MCP server for a local AutoMem instance. Update its endpoint/key in Cursor if needed, then run the CLI above to add project rules and the hook:
+The one-click button configures only the MCP server for a local AutoMem instance. It ships with a blank key, so set `AUTOMEM_API_KEY` to your server's token in Cursor (and change the endpoint for a hosted service), then run the CLI above to add project rules and the hook:
 
 [![Install MCP Server](https://cursor.com/deeplink/mcp-install-light.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=memory&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsIkB2ZXJ5Z29vZHBsdWdpbnMvbWNwLWF1dG9tZW0iXSwiZW52Ijp7IkFVVE9NRU1fQVBJX1VSTCI6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMSIsIkFVVE9NRU1fQVBJX0tFWSI6IiIsIkFVVE9NRU1fQVBJX1RPS0VOIjoiIn19)
 
@@ -188,6 +190,8 @@ The one-click button configures only the MCP server for a local AutoMem instance
 An optional sidecar service (deployable to Railway or any Docker host) puts AutoMem behind an HTTPS MCP endpoint for clients that can't run a local process: Claude on the web, Desktop and mobile, ElevenLabs Agents, and anything else that can send an `Authorization` header. It speaks **Streamable HTTP**, with SSE for older clients. ChatGPT and Grok sign in with OAuth instead, which the sidecar has from AutoMem v0.17.0.
 
 👉 **[Remote MCP setup](INSTALLATION.md#remote-mcp-via-http-sidecar)** for deployment, header auth, OAuth sign-in, and per-client steps.
+
+Claude Code, Cursor, OpenAI Codex, Grok Build, Hermes Agent and GitHub Copilot CLI can use the bridge too, instead of the local MCP server. **[Choose your connection](INSTALLATION.md#choose-your-connection)** compares the options and has the commands.
 
 ## Architecture
 

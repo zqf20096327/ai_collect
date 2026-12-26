@@ -34,79 +34,19 @@
 **One GPU is enough.** Run one model, switch models on your server and open both records together. If you have several servers, you can run them in parallel and watch each model progress independently.
 
 
-## 1.5.13
+## 1.5.17
 
-Truth Challenge 150 adds five accuracy leader tabs in World and Personal rankings. Coding opens by default. Overall uses 150 questions, Coding uses 30 and each other section uses 40.
+Final answer sharing is now preselected for new Truth 200 and Truth Challenge 150 ranking submissions. You can opt out before publishing. Existing preferences and submissions are unchanged. Reasoning traces and GPQA answers remain excluded.
 
-## 1.5.12
+## 1.5.16
 
-Ranking comparison videos now show model names and reasoning settings separately. Long names are shortened in the middle to keep the text readable. The scorecard identifies each run by submission number and reasoning setting.
+Fixed a LiveCodeBench grader error that rejected valid three-argument calls to Python’s built-in pow(). Thanks to @DFveloper for reporting [#5](https://github.com/yunjingyu/TruthBenchmark/issues/5).
 
-## 1.5.11
+## 1.5.15
 
-Show the reported context window in Benchmark and Performance settings. Prefer the active server window over the model maximum.
+Publish official Truth Performance tasks measured with custom settings. Filter and compare by requested reasoning effort, thinking mode, temperature, Top-P, Top-K, Min-P, token limit and seed.
 
-## 1.5.10
-
-Remote prefill uses server token counts and retries out-of-range inputs up to twice. Windows coding runner diagnostics are saved locally in %LOCALAPPDATA%\io.bairedon.truthbench.public\Truth200-v1\grader\wasi-diagnostic.log. The log contains timestamps, Python version, phase, exit status and error categories only.
-
-## 1.5.9 · Record the environment at run time
-
-- New benchmark runs save the detected inference environment locally. Later publication uses that snapshot. Resuming with different details marks the run as changed. Prior submissions remain unchanged.
-- Ranking settings distinguish requested values, server defaults and explicitly reported effective values. Missing hardware fields are independent.
-- **Settings → Hide system information in ranking submissions** excludes system details from new Benchmark and Performance submissions. When publishing, sharing these details is on by default. This does not enable auto-submit or answer sharing.
-
-## 1.5.8 · Reasoning settings in ranking comparisons
-
-- Match each run by submission number and contributor. The dashboard keeps the model variant and quantization visible alongside its reasoning setting and request count.
-- The score sheet and question details identify each submission. Missing reasoning settings are marked as unrecorded. Existing scores stay unchanged.
-
-## 1.5.7 · Rankings within each model
-
-- Each model card now shows the first run under the current sort, including derivatives. Highest-bit accuracy averages remain in the details.
-- Open a model to see ranked runs, then choose an edition to rank just those runs. Ties share a place. Submission numbers distinguish similar entries.
-- Benchmark and Performance lists now distinguish world rank from rank within the model.
-
-## 1.5.6 · Model families and comparison controls
-
-- Both world rankings group runs by main model name. Open Qwen4 to see individual sizes, editions, formats and hardware. The card shows the leading original configuration for the current sort, or a derivative if no original qualifies. Accuracy averages runs at the highest primary weight bit width within each configuration.
-- Filter by contributor and switch between single and paired metrics. Performance includes separate concurrency rankings by total or per-request throughput.
-- The comparison tray stays in reach while the suite switch scrolls away. Each suite remembers its own selections during the session.
-
-## 1.5.5 · Publish from Truth Performance
-
-Select **Publish** in the measurement list or on a single result. With GitHub connected, choose **Confirm** to share that run’s metrics, hardware, engine and settings. Answers, reasoning text, keys and file paths stay private.
-
-Existing public results show their mean decode rank. **World #** ranks the best result per model. **Run #** ranks individual runs. Select the rank and confirm to withdraw only that result. The local copy stays on your PC.
-
-New submissions show **Updating** while rankings refresh. Hover over a disabled button to see why a measurement is ineligible.
-
-## 1.5.4 · Windows first-run certificate fix
-
-On some Windows PCs, setup stopped with `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` while downloading Truth 200. We reproduced this in 1.5.3 by isolating the embedded Python process from Windows certificate stores. With the usual system roots available, setup succeeded on the same PC.
-
-Windows setup now ships a pinned [Mozilla CA bundle from curl](https://curl.se/docs/caextract.html) and checks its SHA-256 before use. It supplements Windows certificates only in the setup process. Explicit `SSL_CERT_FILE` or `SSL_CERT_DIR` settings take precedence. Certificate and hostname checks stay enabled. First-time setup still needs internet access.
-
-Thanks to [@jeffscrum](https://github.com/yunjingyu/TruthBenchmark/issues/1) for reporting the error and [@yanir99](https://github.com/yunjingyu/TruthBenchmark/issues/1#issuecomment-7971916816) for finding and testing the workaround.
-
-## 1.5.3 · Publish or withdraw in one confirmation
-
-Select **Publish** or the world rank beside a saved Truth 200 or Truth Challenge 150 run. With GitHub connected, choose **Confirm** or **Cancel**. Saved settings and scores are read automatically, including the original `max` reasoning effort. No model form is required. Answer text stays private by default. Withdrawing a result leaves the Gist and your local run intact.
-
-## 1.5.2 · Manage published benchmark runs
-
-Select **Publish** beside a completed run to submit it later. The project list shows the world accuracy rank for that pack, using the same highest-bit model average as the leaderboard.
-
-In a project's **··· → Manage world rankings** menu, connect GitHub to publish or withdraw individual full Truth 200 and Truth Challenge 150 runs. Deleting a project defaults to removing only the local project. To withdraw results too, select the individual submissions. Runs shared with other projects are marked.
-
-Withdrawal closes the selected submission issue. The next rankings refresh reflects the change. Saved answers and the public GitHub Gist remain available. To delete the public original separately, copy its URL and manage it on GitHub. Deleting that Gist prevents restoration of the original submission.
-
-## 1.5.1 · Truth Challenge 150
-
-Choose a pack and section in Projects or Rankings. Challenge includes 40 tool calls, 40 situational reasoning tasks, 40 instruction-following tasks and 30 coding questions. The prompt targets twice the recommended token budget. The enforced cap is four times the recommendation, with no per-question deadline.
-
-World rankings show section scores from full runs. Section-only runs stay local. Enable automatic Challenge publishing separately in ranking settings. Expand a Truth Performance model to compare quantizations, GPUs and engines. See [dataset credits](NOTICE.txt).
-
+[Older release notes](https://github.com/yunjingyu/TruthBenchmark/releases)
 
 ## [World Benchmark Rankings](https://yunjingyu.github.io/TruthBenchmark-Results/)
 
@@ -115,6 +55,14 @@ Search community results by model or quantization and rank them by accuracy, spe
 <p align="center">
   <a href="https://yunjingyu.github.io/TruthBenchmark-Results/"><img src="assets/world-benchmark-rankings-4f899667.gif" width="100%" alt="Mistral 5 Nano at 4.88 and 4.38 bpw trading places on accuracy and decode speed"></a>
 </p>
+
+## Truth Challenge 150
+
+We chose tasks with relatively small recommended token budgets to explore **the balance between problem-solving ability and the time users spend waiting for an answer**. We want to see when extra reasoning helps a model solve a difficult problem and when a short line of reasoning is enough.
+
+Each prompt states the recommended token budget and asks the model to finish within **twice that amount**, counting both reasoning and the final answer. The **hard limit is four times the recommendation** to allow room for further reasoning. For example, a question with a 512-token recommendation has a target of 1,024 tokens and a limit of 2,048.
+
+Repeatedly reconsidering a correct solution can keep users waiting. Overthinking can even leave too few tokens to finish the answer. To make this behavior visible, Truth Challenge 150 leaves the split between reasoning and the final answer to the model and its inference engine. When comparing results, look at generated token counts and generation speed alongside accuracy.
 
 ## Install
 

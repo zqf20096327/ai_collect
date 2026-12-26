@@ -108,9 +108,18 @@ Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish
 
 ## Installation
 
+### One-click start (recommended)
+
+Clone, then double-click / run one script. It first shows a **preflight report** in the terminal — Python version, GPU model/VRAM (warns if no NVIDIA GPU: CPU will be very slow), free disk space, and a checklist of the 3 models (name, purpose, ~4.3 GB each, already downloaded or missing) with the total download size. Nothing is downloaded until you type `yes`; then it installs dependencies and downloads missing models with progress bars (resumable — re-run to continue), skipping anything already present, and finally starts the server and opens your browser:
+
+- **Windows**: double-click `start.bat`
+- **macOS / Linux**: `./start.sh`
+
+You still need a CUDA GPU with 8GB+ VRAM (or Apple Silicon). Manual setup below if you prefer.
+
 ### Requirements
 
-- Python 3.8+
+- Python 3.10+
 - CUDA-compatible GPU (recommended 8GB+ VRAM), or macOS Apple Silicon (M1/M2/M3)
 - PyTorch with CUDA or MPS support
 
@@ -119,7 +128,7 @@ Chinese, English, Japanese, Korean, German, French, Russian, Portuguese, Spanish
 ### Install Dependencies
 
 ```bash
-pip install -U qwen-tts fastapi uvicorn python-multipart soundfile numpy torch
+pip install "qwen-tts>=0.1.1,<0.2" fastapi uvicorn python-multipart soundfile numpy torch
 ```
 
 **Optional (recommended):**
@@ -136,13 +145,17 @@ pip install pyloudnorm    # Loudness normalization (-16 LUFS) for consistent vol
 pip install -U modelscope
 
 # CustomVoice model (preset speakers)
-modelscope download --model Qwen/Qwen3-TTS-1.7B-CustomVoice --local_dir ./models/Qwen3-TTS-1.7B-CustomVoice
+modelscope download --model Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice --local_dir ./models/Qwen3-TTS-12Hz-1.7B-CustomVoice
 
 # VoiceDesign model (voice design)
-modelscope download --model Qwen/Qwen3-TTS-1.7B-VoiceDesign --local_dir ./models/Qwen3-TTS-1.7B-VoiceDesign
+modelscope download --model Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign --local_dir ./models/Qwen3-TTS-12Hz-1.7B-VoiceDesign
 
-# Base model (voice cloning)
-modelscope download --model Qwen/Qwen3-TTS-0.6B --local_dir ./models/Qwen3-TTS-0.6B
+# Base model (voice cloning; 1.7B by default for quality and cross-sentence consistency)
+modelscope download --model Qwen/Qwen3-TTS-12Hz-1.7B-Base --local_dir ./models/Qwen3-TTS-12Hz-1.7B-Base
+
+# Low-VRAM (<8GB) alternative: 0.6B clone model, selected via environment variable:
+# modelscope download --model Qwen/Qwen3-TTS-12Hz-0.6B-Base --local_dir ./models/Qwen3-TTS-12Hz-0.6B-Base
+# VIBEVOICE_CLONE_MODEL=./models/Qwen3-TTS-12Hz-0.6B-Base python api_server.py
 ```
 
 ---
@@ -301,7 +314,7 @@ curl http://localhost:8001/languages
 
 ## Changelog
 
-### v0.5.0 (2025-02-20)
+### v0.5.0 (2026-02-20)
 
 **Performance Optimization**
 - Batch inference: multiple sentences per model call (BATCH_SIZE=16), ~2x speedup for preset mode
@@ -320,7 +333,7 @@ curl http://localhost:8001/languages
 - Edit/Result view toggle: switch between text editing and sentence editor without losing any state
 - Progress simulation: smooth per-sentence highlighting during batch generation (asymptotic ease-out curve)
 
-### v0.4.0 (2025-02-19)
+### v0.4.0 (2026-02-19)
 
 **Sentence Preview Mode**
 - Preview sentence splits before generation, edit text, adjust emotion instructions, insert/delete sentences
@@ -350,7 +363,7 @@ curl http://localhost:8001/languages
 - Generation stats displayed in top-right status bar
 - Keyboard shortcuts: Space=play, arrows=navigate, Enter=regenerate, P=preview, Delete=delete, Ctrl+Z=undo
 
-### v0.3.0 (2025-02-18)
+### v0.3.0 (2026-02-18)
 
 **Waveform Visualizer**
 - Integrated WaveSurfer.js replacing the simple progress bar, displaying audio waveform
@@ -416,4 +429,4 @@ curl http://localhost:8001/languages
 
 ## License
 
-VibeVoice uses Qwen3-TTS models. Please refer to [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) for model license terms.
+VibeVoice is licensed under [Apache-2.0](LICENSE), the same license as the Qwen3-TTS models it uses. Please refer to [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) for model license terms.

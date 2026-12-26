@@ -1,12 +1,12 @@
 # 👋 Hi there! I'm [Rozhak](https://www.rozhak.xyz/)!
 
-I'm the **Chief Executive Officer of [PT Langit Kode Nusantara](https://www.langitkode.co.id/)**, driven by a passion for engineering intelligent software systems since **2020**. **Python** is my *core language* and foundation, powering everything I build—from **machine learning systems** and intelligent automation to scalable production-grade software.
+I'm an **AI Engineer** with a background in machine learning and software engineering. I've been programming since **2020**, primarily in **Python**. I also serve as the **Chief Executive Officer of [PT Langit Kode Nusantara](https://www.langitkode.co.id/)**, an AI research and development company.
 
-My world revolves around **machine learning engineering**, **full-stack software engineering**, and **mobile application development**. I enjoy designing end-to-end software ecosystems where intelligent models, backend services, web platforms, and mobile applications work together seamlessly to solve real-world challenges.
+My work focuses on **machine learning and AI systems**. I develop models and work on the engineering behind their deployment. I'm particularly interested in applied AI research, model behavior, and computational efficiency.
 
-As both an executive and engineer, I remain deeply involved in shaping technology strategy while leading the development of **production-ready AI**, scalable software architecture, and modern digital products. I believe impactful innovation begins with strong engineering principles, long-term maintainability, and solutions that deliver measurable value beyond the code itself.
+I started out in software development before moving into AI. My experience in software engineering extends to building applications, backend services, and the infrastructure required to run machine learning systems.
 
-*Always exploring better ways to engineer intelligent systems. If you're interested in AI, software engineering, or building technology with real-world impact, I'd be glad to connect.*
+*Open to collaborations in AI research, machine learning, and open-source development.*
 
 ## Languages & Tools
 

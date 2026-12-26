@@ -217,10 +217,11 @@ Every integration ships enabled by default — pick your assistant when you star
 <details>
 <summary><strong>Grok Build notes</strong></summary>
 
-- **Install:** install Grok Build through [xAI's official CLI](https://x.ai/cli).
-  Sesori requires version `1.0.5` or newer and uses `grok` from your PATH by
-  default. Point `--grok-bin <path>` at a specific binary to make it
-  authoritative. Sesori does not install or update Grok.
+- **Install:** run `curl -fsSL https://x.ai/cli/install.sh | bash`. Sesori works
+  with Grok Build 1.x, version `1.0.5` or newer, not with 2.0. If
+  `grok --version` starts with `2.`, go back with `grok update --legacy-stable`.
+  Sesori uses `grok` from your PATH by default. Point `--grok-bin <path>`
+  at a specific binary to make it authoritative. Sesori does not install or update Grok.
 - **Authentication:** sign in locally with `grok login` or configure a supported
   API key, enterprise account, or custom model. Credentials stay on the bridge
   machine and are never sent to phone clients.
@@ -230,9 +231,7 @@ Every integration ships enabled by default — pick your assistant when you star
   permission requests remain available on connected clients.
 - **Models and reasoning:** selectable model IDs and reasoning effort values come
   directly from Grok and are sent back unchanged before a turn.
-- **Content:** initial support accepts text and embedded context. Grok does not
-  currently advertise image prompt support through ACP, so image attachments
-  are unavailable for this harness.
+- **Content:** accepts text, embedded context and images.
 - **Sessions and deletion:** persisted Grok sessions can be imported and
   continued. Deleting one from Sesori closes the live session and removes
   Sesori's catalog/transcript, but the upstream row remains in Grok storage

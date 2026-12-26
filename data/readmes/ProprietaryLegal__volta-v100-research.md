@@ -6,16 +6,19 @@ kernel for this chip, and the parts list.
 
 Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal.ai/labs.html) · [proprietarylegal.ai](https://proprietarylegal.ai)
 
+[Notes from the V100 builds](posts/index.md) — the choices we made, what worked and what each choice cost.
+
 ## What works today
 
-As of 2026-12-25. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
+As of 2026-12-26. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
 build's own page.
 
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
-| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-21) | DeepSeek-V4.1-Flash-1214, every expert at 2.8 bits (EXL3) | after 1K: 150 tok/s; after 128K: 140 | 131K: 4,546 tok/s, first token after 28.8 s (observed; its own rule left this one unproven) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 318 GB of weights, conversion, start |
-| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, every expert at NVFP4 | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start |
+| **4** (one board) | [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form: all of them in host memory (260 GiB), two fifths on the cards as well | short prompts: 133 tok/s code, 114 prose; after 128K: 108 code, 107 prose | 128K: 6,804 tok/s, first token after 19.3 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start. It needs 308 GiB of memory |
+| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | **Upload in progress on December 26.** The installer stops at a missing file and can continue later. |
+| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, experts in MXFP4 with the NVFP4 pack’s exact values | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 415 GB of converted weights, start |
 
 Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
 [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017), [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) and [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100). Their figures are in [builds.md](builds.md).
@@ -23,16 +26,17 @@ Earlier builds, superseded in December 2026 and kept as a record; their reposito
 Each row has its own model, date, text and power settings ([builds.md](builds.md)), so the rows are not a ranking.
 *tok/s* is tokens per second; a token is about three quarters of a word. *Experts* are the parts of the model that take
 most of its memory. Code comes out faster than prose because a small helper model guesses the next five tokens, and it
-guesses code better. No benchmark of answer quality has been run on either 1214 build; the 1017 builds' scores are in
+guesses code better. No benchmark of answer quality has been run on any 1214 build; the 1017 builds' scores are in
 [builds.md](builds.md).
 
 ### Which one to clone
 
 - **One board of four cards:** [swift-1.5-v100](https://github.com/ProprietaryLegal/swift-1.5-v100). It runs on an
   unmodified 1Cat-vLLM release, so it also proves your hardware before you build anything.
+- **One board, a big model and much memory:** [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4): 308 GiB of memory, and how fast it is decides the speed.
 - **Two boards:** [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4).
 - **Three boards:** [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4).
-- **A kernel of your own:** read the `kernels/` folders of the two, with [the kernel guide](method/kernel-building.md).
+- **A kernel of your own:** read the `kernels/` folders of the three, with [the kernel guide](method/kernel-building.md).
 - **No cards yet:** [the hardware list](hardware.md).
 
 **Four things to know first**
@@ -91,7 +95,12 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
 ## The builder skill
 
 The method behind these builds is packaged as a skill for coding agents, **PLI Volta Builder**:
-<https://github.com/ProprietaryLegal/pli-volta-builder>.
+<https://github.com/ProprietaryLegal/pli-volta-builder>. It leads from what fits on your cards over the first launch to
+a staged campaign with many builders at once, one bench and the pages.
+
+If the model and the chats will not fit, use [PLI Custom Quant](https://github.com/ProprietaryLegal/pli-custom-quant).
+It measures what each smaller form costs, chooses a mix for the available memory and checks the result
+against the original. It sends work on missing or slow kernels back to Volta Builder.
 
 ## Work with PLI Labs
 

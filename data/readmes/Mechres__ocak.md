@@ -30,8 +30,8 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
   GPU submit per generated token.
 - **Wide model support.** 43 architectures: dense, mixture-of-experts, hybrid (Gated DeltaNet, Mamba2, short convolutions) and
   looped models, with image, audio and speech input ([list](#supported-models)). 24 weight formats on the GPU, from `F32`
-  down to 1.58-bit `PTQ1_0` and `MXFP4`.
-- **Speculative decoding.** Native NextN MTP draft heads, DFlash / DFlash-2 block-diffusion drafters (Muse Glimmer, LFM3 1.7B), and lossless prompt-lookup (including adaptive `3–7`-token drafting on pure-attention models and lossless Mamba-2 state rollback on Nemotron-H / Cascade-3 / Bolt), all verified to be lossless (greedy output is identical with speculation on and off, and sampled DFlash-2 uses exact rejection sampling).
+  down to `Q2_0`, 1.58-bit `PTQ1_0` and `MXFP4`.
+- **Speculative decoding.** Native NextN MTP draft heads (Qwen, GigaChat 4), DFlash / DFlash-2 block-diffusion drafters (Muse Glimmer, LFM3 1.7B), and lossless prompt-lookup (including adaptive `3–7`-token drafting on pure-attention models and lossless Mamba-2 state rollback on Nemotron-H / Cascade-3 / Bolt), all verified to be lossless (greedy output is identical with speculation on and off, and sampled DFlash-2 uses exact rejection sampling).
 - **Long contexts on a 12 GB card.** Paged 8-bit, Hadamard-rotated 4-bit (`OCAK_KV_QUANT=hq4` / `hk8v4`, `-44%` / `-22%` KV VRAM with `2.5–3.0×` lower KL than plain `q4`), and ultra-compact Hadamard 4-bit K / 2-bit V (`OCAK_KV_QUANT=hk4v2`, `-56%` KV VRAM / `2.25×` smaller than `q8`, `4×` smaller than FP16) KV cache on both Vulkan and HIP, radix-tree prefix reuse, mid-generation context shifting (`OCAK_CONTEXT_SHIFT`), optional KV
   in system RAM, and MoE experts spilled to host memory with automatic VRAM budgeting. Gemma 3/4
   sliding-window layers use a small per-sequence ring instead of a full-context pool (Gemma 4 12B
@@ -156,6 +156,8 @@ tested models that suit your graphics card, RAM and free disk space, and downloa
 # Get a model from Hugging Face into ~/models (owner/repo[:QUANT], default Q4_K_M;
 # a split GGUF, -00001-of-0000N, comes with all its parts)
 ocak pull unsloth/Qwen3-4B-GGUF
+# With the model's drafter, a small helper for faster answers, where the repository has one
+ocak pull meta-models/Muse-Glimmer-1.5-30B-GGUF --drafter
 
 # Chat in the terminal (starts a private ocakd if none is running;
 # /help lists commands, Ctrl+C stops a reply, a line ending in \ continues)

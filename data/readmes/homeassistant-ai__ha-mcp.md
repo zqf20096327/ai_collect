@@ -222,8 +222,8 @@ Strict best-practices mode, on by default, blocks `ha_call_service`,
 settings page lists these tools under **Strict best-practices mode**; untick one
 to use it without the key.
 
-Use `ha_get_system_health(include="zha_network")` for signal readings or
-`include="zha_network_full"` for complete device records. With `ha_mcp_tools`,
+Use `ha_get_system_health(include=["zha_network"])` for signal readings or
+`include=["zha_network_full"]` for complete device records. With `ha_mcp_tools`,
 the ZHA, Z-Wave (`zwave_network`) and Matter (`matter_network`) sections show
 the first enabled, non-ignored config entry as Home Assistant lists it, and read
 the radio only while that entry is loaded. An entry that is not loaded comes
@@ -317,7 +317,7 @@ Skills can still be installed manually for clients that prefer local skill files
 
 ## 🔍 Tool Discovery for AI Agents
 
-By default, the full tool catalog (~84 tools) is listed to the client through the standard MCP `tools/list` response. Clients with deferred / on-demand tool loading (claude.ai, Claude Desktop, Claude Code) handle that fine — tools are pulled into context only when needed, so idle context cost is near-zero.
+By default, the full tool catalog (~85 tools) is listed to the client through the standard MCP `tools/list` response. Clients with deferred / on-demand tool loading (claude.ai, Claude Desktop, Claude Code) handle that fine — tools are pulled into context only when needed, so idle context cost is near-zero.
 
 For setups *without* deferred tool support — models like Claude Haiku, Gemini, OpenAI-compatible local models and smaller open-weights models, or clients that inline all tool schemas regardless of model (e.g. GitHub Copilot CLI) — listing the full tool catalog up front adds a lot of idle context and can overwhelm smaller models. To address that, the server ships with a **search-based discovery mode** built on top of FastMCP's BM25 search transform.
 
@@ -352,7 +352,7 @@ A `ha_manage_*` tool combines several operations, so it is reachable from more t
 ### When to enable
 
 - **Claude Haiku, OpenAI-compatible local models, Gemini, or any model without native deferred tool support** — large idle-context savings. The same applies to clients that inline all tool schemas regardless of model (e.g. GitHub Copilot CLI, even when running Claude Sonnet/Opus).
-- MCP clients that cap total tool count (some cap at 100) — surfaces a minimal set (~10 tools) instead of 84.
+- MCP clients that cap total tool count (some cap at 100) — surfaces a minimal set (~10 tools) instead of 85.
 - **Cost-sensitive deployments** — fewer idle tokens per turn.
 
 Leave it off in clients with deferred tool loading (claude.ai, Claude Desktop, Claude Code); the full catalog has no idle cost there, direct calls skip the search step, and the client's built-in tool search is the better choice — there is no benefit to running ha-mcp's on top of it. Whether tools are deferred depends on the client and model combination: the same model can behave differently per client — GitHub Copilot CLI running Claude Sonnet/Opus inlines the full catalog and still benefits from tool search here. Some Codex models and ChatGPT include deferred tools too — check your client/model directly to confirm its features so you don't leave this enabled unnecessarily.
@@ -573,6 +573,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **[@lumpen-mya](https://github.com/lumpen-mya)** — Excluded templated targets from automation reference lookups.
 - **[@moamen-ui](https://github.com/moamen-ui)** — Added Arabic translations.
 - **[@mariomaz87](https://github.com/mariomaz87)** — Financial support via [GitHub Sponsors](https://github.com/sponsors/julienld). Thank you! ☕
+- **[@shloksangwan](https://github.com/shloksangwan)** — Fixed blocking-call warnings when Home Assistant shuts down.
+- **[@ukanuk](https://github.com/ukanuk)** — Added an optional instance digit in tool names to tell multiple Home Assistant servers apart.
+- **[@Goldloli](https://github.com/Goldloli)** — Fitted the settings page to phone screens and showed full tool summaries.
+- **[@balloob](https://github.com/balloob)** — Stopped the Renovate workflow from running on forks (#2991).
+- **[@JoAdo07](https://github.com/JoAdo07)** — Original work on folding `ha_bulk_control` into `ha_call_service` (#3430).
+- **[@Space-Venom](https://github.com/Space-Venom)** — Fixed OAuth sign-in behind reverse proxies that block unencoded callback URLs (#2318).
+- **[@Tipo-4ek](https://github.com/Tipo-4ek)** — Original work on consolidating the HACS tools (#1045).
+- **[@bharat](https://github.com/bharat)** — Responsible disclosures: `python_transform` sandbox hardening (#1462), unauthenticated access to app settings routes and to YAML backups under `www/`.
+- **[@lavkumarv](https://github.com/lavkumarv)** — Responsible disclosure: `python_transform` sandbox hardening (#1462).
 ---
 
 ## 💬 Community

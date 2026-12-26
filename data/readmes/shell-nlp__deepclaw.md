@@ -36,7 +36,7 @@
 
 DeepClaw 把「智能体运行时」和「周边工程」收敛成一个可直接部署的服务：浏览器与 IM 渠道走同一套
 AG-UI 运行协议，通用智能体与 RAG 智能体通过同一个 `agentId` 切换，会话状态由 LangGraph
-checkpoint 统一持久化，前端构建产物由同一个进程静态托管。
+checkpoint 统一持久化，前后端分离部署（前端通过 pnpm 独立启动）。
 
 适合这些场景：
 
@@ -60,9 +60,11 @@ checkpoint 统一持久化，前端构建产物由同一个进程静态托管。
 | 渠道接入 | 内置飞书、钉钉、微信 ClawBot 接入，统一以「绑定（binding）」为多用户边界 |
 | 图表工具 | 内置 9 种 matplotlib 图表渲染，可配置公网前缀，生成结果由服务直接对外提供 |
 | 定时任务（可选） | `CronMiddleware` 提供 Agent 可调用的定时任务增删查能力，默认 Agent 未启用，需要时显式接入 |
-| 认证与游客模式 | 不透明访问令牌（`sha256` 入库、可即时撤销）与管理员/普通用户角色；未登录自动降级为游客身份 |
-| 多执行后端 | 支持 `local_shell`、`store`、`sandbox` 三种执行模式 |
-| 多用户沙箱隔离 | `sandbox` 模式下每个用户拥有独立的 OpenSandbox 容器，工作区与会话历史隔离，公共技能/记忆可按配置共享 |
+| 认证与账号 | 不透明访问令牌（`sha256` 入库、可即时撤销）与管理员/普通用户角色；支持本地账号与 OIDC 单点登录；所有接口都要求账号密码登录 |
+| 使用概览与日志管理 | 管理员可查看在线人数、今日/本月/累计问答量与账号使用明细，并检索结构化日志或原始进程日志 |
+| 单点登录（SSO） | OIDC 授权码 + PKCE，Issuer 自动发现端点；提供方在管理界面维护，支持 claim 映射与角色映射，保存即生效 |
+| 多执行后端 | 支持 `local_shell`、`store`、`opensandbox`、`cube_sandbox` 四种执行模式 |
+| 多用户沙箱隔离 | `opensandbox` 模式下每个用户拥有独立的 OpenSandbox 容器，工作区与会话历史隔离，公共技能/记忆可按配置共享 |
 | 前端界面 | Next.js + React 聊天 UI，构建后由 FastAPI 的 `/` 统一托管 |
 | 可观测性 | 可选接入 Phoenix tracing、Postgres 长期记忆和 Tavily 搜索 |
 
@@ -70,7 +72,7 @@ checkpoint 统一持久化，前端构建产物由同一个进程静态托管。
 
 ### 客户端设备
 
-网页「我的设备」可配对多台电脑并查看授权和执行记录。安装 [本机助手](desktop/README.md) 后，在电脑上选择目录并打开开关，聊天中选择设备即可使用本机文件和命令工具。本机可选择「请求批准」或「完全访问权限」：前者对修改与命令逐次询问，后者自动执行已开启能力；退出或断线后自动关闭访问。桌面端使用 Electron + TypeScript，服务端沿用现有 Python。部署和权限边界见 [客户端设备执行](docs/local-devices.md)，实现链路见下文[客户端设备执行架构](#客户端设备执行架构)。
+网页「我的设备」可配对多台电脑并查看授权和执行记录。安装 [本机助手](desktop/README.md) 后，在电脑上选择目录并打开开关，聊天中选择设备即可使用本机文件和命令工具。客户端默认启用全量 7 个工具，也可切换为轻量 4 个；本机还可选择「请求批准」或「完全访问权限」：前者对修改与命令逐次询问，后者自动执行已开启能力；退出或断线后自动关闭访问。桌面端使用 Tauri v2 + Rust，支持 Windows 与 Linux，服务端沿用现有 Python。部署和权限边界见 [客户端设备执行](docs/local-devices.md)，实现链路见下文[客户端设备执行架构](#客户端设备执行架构)。
 
 **网页设备管理**：查看在线设备、授权范围与执行记录。
 
@@ -87,7 +89,7 @@ checkpoint 统一持久化，前端构建产物由同一个进程静态托管。
 
 ![登录页](assets/img/login.png)
 
-用户名唯一登录；显示名可选，未配置时界面回退显示用户名。邮箱仅作资料展示、不参与登录。公开注册默认关闭，账号由管理员创建；配置 `ALLOW_GUEST_ACCESS=false` 后未登录访问会跳转到该页面。
+用户名唯一登录；显示名可选，未配置时界面回退显示用户名。邮箱仅作资料展示、不参与登录。公开注册默认关闭，账号由管理员创建；未登录访问会跳转到该页面。
 
 ### 聊天主界面
 
@@ -140,9 +142,21 @@ checkpoint 统一持久化，前端构建产物由同一个进程静态托管。
 
 - 内置角色 `admin` / `user` 只读，自定义角色可新建、改名、删除
 - 权限项由后端目录统一定义，界面勾选的每一项都对应真实的服务端鉴权规则
-- 知识库、技能、渠道、设备接口都按角色校验；游客仍按原行为直接可用
+- 知识库、技能、渠道、设备接口都按登录账号的角色校验，未登录请求统一返回 `401`
 - 还有账号在用的角色不能删除
 - 多实例部署时策略变更通过版本号在数秒内同步到所有进程
+
+### 使用概览
+
+管理员可查看当前在线账号、今日 / 本月 / 累计问答量，并按账号查看使用量明细。在线人数按浏览器标签页心跳去重，页面可见时每 45 秒续期，超过 2 分钟未续期自动离线；问答使用量在每次发起新 Run 时记录。
+
+### 日志管理
+
+结构化日志支持按时间范围、级别、业务模块、来源、Trace ID 和关键词检索，展开后可查看请求参数、响应结果与异常堆栈；日志中密码、令牌等字段统一脱敏。切换到「原始进程日志」可直接查看进程 stdout / stderr，支持实时跟随和向前分页。
+
+### 单点登录
+
+在「系统管理 → 单点登录」维护 OIDC 身份提供方：填入 Issuer、Client ID、Client Secret 即可自动发现授权与令牌端点，保存后立即生效，无需重启。支持按提供方配置用户标识 / 邮箱 / 显示名 / 用户名 / 角色 claim 以及角色映射表；登录页会自动展示已启用的企业登录按钮。
 
 ### 模型配置
 
@@ -166,9 +180,9 @@ checkpoint 统一持久化，前端构建产物由同一个进程静态托管。
 | RAG | PostgreSQL + pgvector + pg_search，或 Elasticsearch（Dense Vector + BM25），检索统一走 BM25 + 向量 + RRF 混合检索 |
 | 状态存储 | LangGraph checkpoint（PostgreSQL / 内存）、Run/Thread 事件表（PostgreSQL / SQLite / 内存）、AsyncPostgresStore / InMemoryStore |
 | 前端 | Next.js 15, React 19, TypeScript, CSS Modules |
-| 执行后端 | Local Shell, Store Backend, OpenSandbox（Docker 容器沙箱） |
-| 认证 | 不透明访问令牌（`hashlib.scrypt` 密码哈希 + SHA-256 令牌哈希） |
-| 可选组件 | Phoenix, Tavily, OpenSandbox Server |
+| 执行后端 | Local Shell, Store Backend, OpenSandbox（Docker 容器沙箱）, CubeSandbox（E2B 兼容 MicroVM） |
+| 认证 | 不透明访问令牌（`hashlib.scrypt` 密码哈希 + SHA-256 令牌哈希）；OIDC 单点登录基于 authlib |
+| 可选组件 | Phoenix, Tavily, OpenSandbox Server, CubeSandbox Server |
 | 包管理 | uv, pnpm |
 
 ## 项目结构
@@ -184,24 +198,25 @@ deepclaw/
 │   ├── sandbox/             # OpenSandbox 执行后端
 │   ├── tools/               # 天气、网页抓取、检索、ask_user 等工具
 │   ├── utils/               # 模型工厂、时间工具、token 计数
-│   ├── web_backend/         # FastAPI 应用层：agui / agent / auth / channels / common / skills / knowledge_bases
+│   ├── web_backend/         # FastAPI 应用层：agui / agent / auth（含 sso）/ channels / common / skills / knowledge_bases / system_logs / system_analytics
 │   ├── constant.py          # 路径等模块级常量
 │   ├── main.py              # 主启动入口
 │   └── settings.py          # 环境变量配置
-├── frontend/                # Next.js 前端（app/ 源码，out/ 为构建产物，由后端静态托管）
+├── frontend/                # Next.js 前端（独立启动，通过 pnpm dev 运行）
 ├── mcp2tool/                # FastMCP 转 LangChain 工具适配
 ├── docker/                  # 旧版手工中间件编排保留目录
 ├── assets/                  # README 图标与界面截图
 ├── docs/                    # 设计文档与历史归档
 ├── tests/                   # pytest 测试
 ├── .deepclaw/               # 运行时工作区：技能、图表、上传文件、SQLite 回退库
-├── user_workspace/          # 用户工作区目录（sandbox 模式每用户独立子目录）
+├── user_workspace/          # 用户工作区目录（opensandbox 模式每用户独立子目录）
 ├── .env.example             # 环境变量示例（不要提交 .env）
-├── .sandbox.toml            # OpenSandbox Server 配置（sandbox 模式必需）
+├── .sandbox.toml            # OpenSandbox Server 配置（opensandbox 模式必需）
 ├── deploy/                        # 标准 Compose、环境配置、PostgreSQL 与 OpenResty
+│   ├── deploy.sh                  # 部署脚本入口（bash deploy/deploy.sh ...）
 │   ├── docker-compose.app.yml     # 后端应用
 │   ├── docker-compose.middleware.yml # RustFS、PostgreSQL、OpenResty
-│   ├── environments/              # dev、test、pro 配置和证书
+│   ├── environments/              # local、dev、test、pro 配置和证书
 │   ├── openresty/                 # 网关配置
 │   └── postgresql/                # PostgreSQL 镜像与初始化脚本
 ├── Dockerfile                     # 主服务镜像
@@ -230,8 +245,8 @@ deepclaw/
 │ FastAPI 应用层（deepclaw/web_backend）                             │
 │                                                                   │
 │   /api/auth/*       认证：登录、退出、用户与角色管理（注册默认关闭）    │
-│   /api/auth/config  游客与注册开关（公开）                          │
-│   /health           存活探针（网关与负载均衡使用）                   │
+│   /api/auth/config  注册与 SSO 开关（公开）                        │
+│   /health           容器内部存活探针；网关公开 /healthz               │
 │   /api/agui/*       AG-UI：Run、Thread、SSE 事件流与重放            │
 │   /api/agent/*      技能管理                                       │
 │   /api/rag/*        知识库与文档管理                                │
@@ -257,7 +272,7 @@ deepclaw/
 │   PostgreSQL      状态、事件、元数据、pgvector 向量（可选统一存储）    │
 │   Elasticsearch   向量 + 关键词检索（VECTOR_STORE_BACKEND 切换）     │
 │   SQLite          未配置 PostgreSQL 时的回退存储                     │
-│   Docker          OpenSandbox 沙箱容器（BACKEND_TYPE=sandbox）       │
+│   Docker          OpenSandbox 沙箱容器（BACKEND_TYPE=opensandbox）       │
 │   LLM 网关         任意 OpenAI 兼容接口                             │
 │   Phoenix         分布式追踪（可选）                                 │
 └───────────────────────────────────────────────────────────────────┘
@@ -265,7 +280,7 @@ deepclaw/
 
 ### 客户端设备执行架构
 
-设备能力横跨网页/IM、FastAPI 服务端与 Electron 本机助手三层：网页不直接连接本机，所有指令经服务端任务队列中转；服务端只负责配对、任务排队和状态流转，设备原始凭据、文件读写、命令执行与审批都留在本机。实线表示一次 `device_*` 工具调用的主链路，虚线表示心跳和安装包/更新检查等辅助路径。
+设备能力横跨网页/IM、FastAPI 服务端与 Tauri/Rust 本机助手三层：网页不直接连接本机，所有指令经服务端任务队列中转；服务端只负责配对、任务排队和状态流转，设备原始凭据、文件读写、命令执行与审批都留在本机。实线表示一次 `device_*` 工具调用的主链路，虚线表示心跳和安装包/更新检查等辅助路径。
 
 ```mermaid
 flowchart TB
@@ -285,14 +300,14 @@ flowchart TB
 
   DB[("共享数据库<br/>PostgreSQL 或 .deepclaw/devices.db")]
 
-  subgraph LOCAL["Electron 本机助手（主进程）"]
-    PAIR["配对<br/>一次性码 → dd_ 令牌 → safeStorage"]
+  subgraph LOCAL["Tauri / Rust 本机助手"]
+    PAIR["配对<br/>一次性码 → dd_ 令牌 → DPAPI / Secret Service"]
     RUNNER["Runner<br/>WSS · 心跳 · 重连 · revision"]
     JOURNAL["Journal（SQLite）<br/>任务去重 · 事件序号 · 待确认事件"]
-    PERM["本机权限<br/>总开关 · 目录 · 能力 · 审批模式"]
-    EXEC["Executor<br/>读文件 / 写文件 / 命令"]
-    PANEL["渲染进程<br/>授权 · 审批 · 任务列表"]
-    UPD["electron-updater<br/>每小时检查，点击才安装"]
+    PERM["本机权限<br/>7 个工具开关 · 总开关 · 目录 · 审批模式"]
+    EXEC["Executor<br/>read / write / edit / shell / grep / find / ls"]
+    PANEL["React WebView 界面<br/>授权 · 审批 · 任务列表"]
+    UPD["Rust 更新模块<br/>每小时检查，点击才安装"]
   end
 
   WEB -->|"登录令牌：生成配对码 / 轮询 / 取消 / 解绑"| API
@@ -321,12 +336,12 @@ flowchart TB
   UPD -.->|"检查 latest.yml"| PKG
 ```
 
-1. **配对与凭据**：网页生成 5 分钟有效的一次性配对码（服务端只存哈希），桌面端调用 `POST /api/devices/pairings/claim` 换取 `dd_` 设备令牌，再用系统 `safeStorage` 加密保存在本机。
+1. **配对与凭据**：网页生成 5 分钟有效的一次性配对码（服务端只存哈希），桌面端调用 `POST /api/devices/pairings/claim` 换取 `dd_` 设备令牌；Windows 使用 DPAPI 加密保存，Linux 使用系统 Secret Service 保存。
 2. **连接与在线**：桌面端主动建立 `WSS /api/devices/connect`，数据库原子租约保证同一设备只有一个活动连接；每 10 秒心跳，30 秒无续租视为离线；连接断开后本机自动关闭访问。登录后网页每 10 秒刷新设备状态。
-3. **本机授权**：总开关默认关闭、重启后仍关闭；授权目录、能力（`files.read` / `files.write` / `command.run`）和审批模式只由本机设置，并以单调递增的 `revision` 上报。目录、能力或开关变化会取消旧版本未完成任务。
-4. **工具注入**：`DeviceToolsMiddleware` 在每次模型调用前按可信用户、在线开启状态和本轮 `device_id` 动态注入工具；游客、设备关闭或本轮显式传空 `device_id` 时不注入，模型不能回退到服务端执行同名路径。
+3. **本机授权**：总开关默认关闭、重启后仍关闭；授权目录、7 个具体工具开关（`read` / `write` / `edit` / `shell` / `grep` / `find` / `ls`）和审批模式只由本机设置，并以单调递增的 `revision` 上报。客户端提供轻量 4 个（`read` / `write` / `edit` / `shell`）和全量 7 个预设，默认全量；旧版 `files.read` / `files.write` / `command.run` 仅做兼容。目录、工具或开关变化会取消旧版本未完成任务。
+4. **工具注入**：`DeviceToolsMiddleware` 在每次模型调用前按可信用户、在线开启状态和本轮 `device_id` 动态注入工具；未登录、设备关闭或本轮显式传空 `device_id` 时不注入，模型不能回退到服务端执行同名路径。
 5. **任务与事件**：工具调用按「用户 + 设备 + 会话 + 工具调用 ID」生成稳定任务 ID；桌面端先写本机 SQLite 再审批或执行，输出和终态带单调序号确认重传；服务端拒绝状态回退，断线重连不重放已执行命令。取消先持久化意图，运行中的进程等实际退出后才报告取消；客户端重启时把未结束任务标为 `cancelled` 或 `uncertain`，禁止自动重跑。
-6. **存储与分发**：`devices`、`device_pairings`、`device_tasks` 三张独立表随元数据库走 PostgreSQL 或 `.deepclaw/devices.db`；Windows 安装包与 `latest.yml` 由只读路由分发，桌面端每小时检查、用户点击后才下载安装。
+6. **存储与分发**：`devices`、`device_pairings`、`device_tasks` 三张独立表随元数据库走 PostgreSQL 或 `.deepclaw/devices.db`；Windows 安装包、Linux AppImage 与 `latest.yml` 由只读路由分发；Windows 桌面端每小时检查、用户点击后才下载安装，Linux 版本通过重新下载安装包或包管理器更新。
 
 更细的权限边界、审批模式和部署方式见 [客户端设备执行](docs/local-devices.md)。
 
@@ -336,10 +351,8 @@ flowchart TB
 
 | 场景 | 依赖 |
 |------|------|
-| 仅运行后端和已构建前端 | Python `>= 3.12`、`uv`、Docker / Docker Compose |
-| 开发或重新构建前端 | 额外需要 Node.js `>= 18`、`pnpm` |
-
-如果仓库里的 `frontend/out` 已经存在，且你不修改前端代码，可以直接跳过前端安装和构建步骤。
+| 运行后端 | Python `>= 3.12`、`uv`、Docker / Docker Compose |
+| 运行前端 | Node.js `>= 18`、`pnpm` |
 
 ### 2. 安装依赖
 
@@ -360,7 +373,8 @@ uv sync --dev --extra elasticsearch # Elasticsearch 向量库
 uv sync --dev --extra web-fetch     # Crawl4AI 网页抓取
 uv sync --dev --extra mem0          # Mem0 长期记忆
 uv sync --dev --extra oracle        # Oracle DDL fetcher
-uv sync --dev --extra opensandbox   # sandbox 执行后端
+uv sync --dev --extra opensandbox   # sandbox 执行后端（OpenSandbox）
+uv sync --dev --extra cubesandbox   # sandbox 执行后端（CubeSandbox）
 uv sync --dev --extra feishu        # 飞书长连接
 uv sync --dev --extra phoenix       # Phoenix 可观测性
 uv sync --dev --extra object-storage # MinIO / S3 对象存储
@@ -370,8 +384,8 @@ uv sync --dev --extra object-storage # MinIO / S3 对象存储
 
 #### 方式 B：pip 安装（推荐部署，不需要仓库源码）
 
-项目已经配置为标准 Python 包，wheel 内同时打包了 `frontend/out` 静态资源，
-因此安装后不需要 Node.js / pnpm，也不需要单独构建前端。
+项目已经配置为标准 Python 包，后端只提供 API 服务，不再托管前端静态页面；
+前端需要单独使用 pnpm 启动（见下文「启动前端」）。
 
 ```bash
 python -m venv .venv            # 建议使用独立虚拟环境
@@ -396,7 +410,7 @@ deepclaw
 | pip 安装（包位于 `site-packages`） | `~/.deepclaw` |
 | 设置了 `DEEPCLAW_HOME` | `$DEEPCLAW_HOME` |
 
-> `sandbox` 执行模式额外需要 `.sandbox.toml`（仓库自带的会随安装包分发）；
+> `opensandbox` 执行模式额外需要 `.sandbox.toml`（仓库自带的会随安装包分发）；
 > 找不到时会回退到数据目录下的同名文件。
 
 ### 3. 配置 `.env`
@@ -449,70 +463,76 @@ uv run python -m deepclaw.main
 
 服务启动后：
 
-- 前端页面：`http://localhost:7869/`
+- 后端 API：`http://localhost:7869/`
 - AG-UI Runs：`POST /api/agui/runs`
 - AG-UI Agents：`GET /api/agui/agents`
 - Channels API：`/api/channels/*`
 
+前端页面需要另行启动，见下方「启动前端」。
+
 首次启动时，如果配置了 `AUTH_ADMIN_USERNAME` / `AUTH_ADMIN_PASSWORD` 且系统中还没有管理员，
-会自动创建这个管理员账号。未登录访问默认降级为游客身份，技能管理与知识库管理对游客开放；
-把 `ALLOW_GUEST_ACCESS` 设为 `false` 后（公网部署建议），匿名请求一律返回 `401`，前端跳转 `/login`。
-公开注册默认关闭（`AUTH_ALLOW_REGISTRATION=false`），账号由管理员在「用户管理」中创建。
+会自动创建这个管理员账号。系统不提供游客访问，所有业务接口都要求携带有效登录令牌，
+匿名请求一律返回 `401`，前端跳转 `/login` 使用账号密码登录。
+公开注册默认关闭（`AUTH_ALLOW_REGISTRATION=false`），账号由管理员在「用户管理」中创建。代码中的 `AUTH_ADMIN_PASSWORD` 默认为空；部署配置必须设置强口令。创建账号、注册和重置密码统一要求至少 12 位、至少三类字符，并拒绝常见弱口令、连续字符、字符重复度过高和包含账号名的口令。
+
+网关默认带 `X-Content-Type-Options`、`X-Frame-Options`、`Referrer-Policy`、`Permissions-Policy` 和 `Content-Security-Policy-Report-Only`，隐藏 OpenResty/Next.js 具体版本。CSP 先观察报告，确认聊天 SSE、文件预览、WebSocket 和 RustFS 无违规后再改为强制策略。录音功能使用 `microphone=(self)`。
 
 ### 5. 使用标准 Compose 部署
 
-标准部署由 `deploy.sh` 管理，前端静态资源随后端镜像发布，RustFS 保存文件，PostgreSQL 保存业务数据与向量，OpenResty 提供统一入口。部署配置位于 `deploy/environments/{dev,test,pro}`，不需要复制 `.env`。
+标准部署由 `deploy/deploy.sh` 管理，前端静态资源随后端镜像发布，RustFS 保存文件，PostgreSQL 保存业务数据与向量，OpenResty 提供统一入口。部署配置位于 `deploy/environments/{local,dev,test,pro}`，不需要复制 `.env`。
 
 ```bash
 cd frontend
 pnpm build
 cd ..
-bash deploy.sh dev deploy
+bash deploy/deploy.sh dev deploy
 ```
 
 常用命令：
 
 ```bash
-bash deploy.sh dev deploy backend       # 只重建并部署应用
-bash deploy.sh dev deploy rustfs        # 只启动 RustFS
-bash deploy.sh dev deploy postgres      # 只启动 PostgreSQL
-bash deploy.sh dev deploy gateway       # 只重启 OpenResty
-bash deploy.sh dev deploy middleware    # 部署全部基础服务
-bash deploy.sh dev restart backend
-bash deploy.sh dev ps
-bash deploy.sh dev logs
-bash deploy.sh dev down
+bash deploy/deploy.sh dev deploy app         # 只重建并部署应用
+bash deploy/deploy.sh dev deploy rustfs      # 只启动 RustFS
+bash deploy/deploy.sh dev deploy postgres    # 只启动 PostgreSQL
+bash deploy/deploy.sh dev deploy gateway     # 只重启 OpenResty
+bash deploy/deploy.sh dev deploy middleware  # 部署全部基础服务
+bash deploy/deploy.sh dev restart backend
+bash deploy/deploy.sh dev ps
+bash deploy/deploy.sh dev logs
+bash deploy/deploy.sh dev down
 ```
 
-开发环境默认入口为 `http://127.0.0.1:8081/`，HTTPS 为 `https://127.0.0.1:8444/`。HTTP 和 HTTPS 同时生效，不会强制跳转。RustFS 控制台位于 `/rustfs/`，对象存储 API 经同一网关按 AWS SigV4 请求分流。应用、数据库和 RustFS 都不映射宿主机端口，只通过 `deepclaw` Docker 网络通信。
+持久化数据落在 `config.env` 的 `DATA_BASE_DIR` 下：后端数据与应用日志分别在 `data/backend`、`logs/backend`，PostgreSQL、RustFS、网关配置与网关日志各自独立成目录。Compose 用具名卷绑定这些目录，卷名带路径后缀，改了 `DATA_BASE_DIR` 不会复用指向旧目录的卷；脚本会创建缺失目录、修正属主，并在检测到旧数据挂载且新目录为空时询问迁移、使用空目录或取消。
+
+开发环境默认入口为 `http://127.0.0.1:8081/`。`GATEWAY_HTTPS_ENABLED=false`（默认）时网关只监听 HTTP；改成 `true` 后脚本生成 HTTPS 监听片段并要求 `GATEWAY_CERT_DIR` 下存在 `deepclaw.crt` 与 `deepclaw.key`。RustFS 控制台位于 `/rustfs/`，对象存储 API 经同一网关按 AWS SigV4 请求分流。应用、数据库和 RustFS 都不映射宿主机端口，只通过 `deepclaw` Docker 网络通信。
 
 离线部署包：
 
 ```bash
-bash deploy.sh save rustfs-20261130
-bash deploy.sh save app 1.0.0
-bash deploy.sh save middleware 1.0.0
+bash deploy/deploy.sh save app 1.0.0
+bash deploy/deploy.sh save middleware 1.0.0
+bash deploy/deploy.sh pro save all 1.0.0
 ```
 
 详细说明见 [生产发布与数据库迁移](docs/生产发布与数据库迁移.md)。
 
-### 6. 启动 OpenSandbox 服务（可选，仅 sandbox 模式需要）
+### 6. 启动 OpenSandbox 服务（可选，仅 opensandbox 模式需要）
 
-如果使用 `BACKEND_TYPE=sandbox`，需要额外启动 OpenSandbox Server 并拉取镜像：
+如果使用 `BACKEND_TYPE=opensandbox`，需要额外启动 OpenSandbox Server 并拉取镜像：
 
 ```bash
 # 拉取所需镜像
-docker pull sandbox-registry.cn-zhangjiakou.cr.aliyuncs.com/opensandbox/code-interpreter:v1.0.2
-docker pull opensandbox/execd:v1.0.16
-docker pull opensandbox/egress:v1.0.12
+docker pull sandbox-registry.cn-zhangjiakou.cr.aliyuncs.com/opensandbox/code-interpreter:v1.1.0
+docker pull sandbox-registry.cn-zhangjiakou.cr.aliyuncs.com/opensandbox/execd:release-1.3.1
+docker pull sandbox-registry.cn-zhangjiakou.cr.aliyuncs.com/opensandbox/egress:release-1.3.1
 
 # 启动 OpenSandbox Server（需先配置 .sandbox.toml）
-opensandbox-server --config .sandbox.toml
+uvx opensandbox-server@1.3.1 --config .sandbox.toml
 ```
 
-### 7. 前端开发
+### 7. 启动前端
 
-仅在你需要开发或重新构建前端时执行：
+后端启动后，另开终端启动前端：
 
 ```bash
 cd frontend
@@ -520,30 +540,32 @@ pnpm install
 pnpm dev
 ```
 
-开发模式地址：`http://localhost:3000`
-
-构建静态前端并交给后端托管：
-
-```bash
-cd frontend
-pnpm build
-```
+前端地址：`http://localhost:3000`。开发服务器会把 `/api` 和 `/charts` 请求代理到后端 `http://127.0.0.1:7869`，
+后端地址可通过环境变量 `DEEPCLAW_DEV_BACKEND_ORIGIN` 覆盖。后端不再托管 `frontend/out`，无需执行 `pnpm build`。
 
 ## API 接口
 
-业务接口支持游客访问；未携带 `Authorization: Bearer <token>` 时按游客身份处理。配置
-`ALLOW_GUEST_ACCESS=false` 后匿名请求统一返回 `401`，前端会跳转到登录页。
-用户管理接口以及渠道全量范围等管理能力需要管理员角色，不能以游客身份调用。
+所有业务接口都要求登录；未携带 `Authorization: Bearer <token>` 或令牌失效时统一返回 `401`，
+前端会跳转到登录页。
+用户管理接口以及渠道全量范围等管理能力需要管理员角色。
 
 ### 认证
 
 | 方法 | 路径 | 用途 |
 |------|------|------|
-| `GET` | `/api/auth/config` | 返回游客与注册开关（公开） |
+| `GET` | `/api/auth/config` | 返回注册与 SSO 开关（公开） |
 | `POST` | `/api/auth/register` | 注册普通用户并返回访问令牌（`AUTH_ALLOW_REGISTRATION=false` 时关闭，默认关闭） |
 | `POST` | `/api/auth/login` | 用户名密码登录，连续失败会临时锁定 |
 | `POST` | `/api/auth/logout` | 撤销当前访问令牌 |
 | `GET` | `/api/auth/me` | 返回当前鉴权主体 |
+| `GET` | `/api/auth/sso/providers` | 登录页可用的 SSO 登录方式（公开） |
+| `GET` | `/api/auth/sso/{code}/start` | 跳转 IdP 授权页（授权码 + PKCE） |
+| `GET` | `/api/auth/sso/{code}/callback` | IdP 回调，校验后签发本地令牌 |
+| `GET` | `/api/auth/sso/config` | 管理员读取 SSO 配置（密钥仅返回掩码） |
+| `POST` | `/api/auth/sso/config` | 管理员新增或修改提供方 |
+| `POST` | `/api/auth/sso/config/delete` | 管理员删除提供方 |
+| `POST` | `/api/auth/sso/config/test` | 管理员测试 OIDC 发现文档连通性 |
+| `GET` | `/api/auth/sso/config/callback-url` | 生成需要登记到 IdP 的回调地址 |
 | `POST` | `/api/auth/users/create` | 管理员创建用户（可指定角色） |
 | `POST` | `/api/auth/users/list` | 管理员查询用户列表 |
 | `POST` | `/api/auth/users/update-role` | 管理员调整用户角色 |
@@ -561,17 +583,21 @@ pnpm build
 访问令牌是服务端不透明令牌（`la_` 前缀 + 随机串，数据库只存 SHA-256 哈希），默认 1 天有效。
 停用用户或重置密码会即时撤销该用户全部令牌。
 
+SSO 使用 OIDC 授权码 + PKCE，state、nonce 与 id_token 验签由 authlib 处理。提供方配置保存在数据库，
+可在「系统管理 → 单点登录」维护，保存即生效；首次登录按 `SSO_AUTO_CREATE` 自动建号，
+角色通过 claim 映射到本地角色。`SSO_ENABLED=false` 时仅保留本地账号登录。
+
 ### 运行时配置
 
 | 方法 | 路径 | 用途 |
 |------|------|------|
-| `GET` | `/api/runtime-config` | 返回前端使用的 AG-UI Runs 与 Agents 路径 |
+| `GET` | `/api/runtime-config` | 返回前端使用的 AG-UI Runs 与 Agents 路径；需要登录 |
 
 ### AG-UI（统一 Agent/RAG）
 
 | 方法 | 路径 | 协议 | 用途 |
 |------|------|------|------|
-| `GET` | `/api/agui/agents` | REST | 查询可用智能体 |
+| `GET` | `/api/agui/agents` | REST | 查询可用智能体；需要登录 |
 | `POST` | `/api/agui/runs` | AG-UI | 创建 Run，顶层 `agentId` 选择智能体 |
 | `GET` | `/api/agui/runs/{run_id}/events` | AG-UI SSE | 续流或重放 Run 事件 |
 | `GET` | `/api/agui/runs/{run_id}` | REST | Run Snapshot |
@@ -632,8 +658,8 @@ pnpm build
 
 ## 使用示例
 
-以下示例假设服务运行在 `http://localhost:7869`。除需要管理员权限的接口外，业务请求都可以省略
-`Authorization` 头（此时按游客身份处理）。
+以下示例假设服务运行在 `http://localhost:7869`。所有业务请求都必须携带
+`Authorization: Bearer <token>` 头，未登录会返回 `401`。
 
 ### 获取访问令牌
 
@@ -736,7 +762,7 @@ curl -X POST http://localhost:7869/api/agui/runs \
 ### 创建知识库并上传文档
 
 ```bash
-# 创建知识库（归属用户由服务端从令牌推导，游客固定为 guest）
+# 创建知识库（归属用户由服务端从令牌推导）
 curl -X POST http://localhost:7869/api/rag/knowledge-bases/create \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $TOKEN" \
@@ -811,7 +837,7 @@ BACKEND_TYPE=local_shell
 | 渠道绑定、设备配对、定时任务 | 可用（各自 SQLite） |
 | 会话历史与 Thread | 仅进程内内存，重启即丢失；要持久化才需要 `PG_DATABASE_URL` |
 | 知识库 / RAG | 可用，向量与切片都存在 `.deepclaw/vector.db` |
-| 沙箱隔离执行 | 不可用，需 OpenSandbox（`BACKEND_TYPE=sandbox`） |
+| 沙箱隔离执行 | 不可用，需 OpenSandbox（`BACKEND_TYPE=opensandbox`） |
 
 > 想保留会话历史但不装 PostgreSQL 时，可以把 `PG_DATABASE_URL` 指向任意一个 PostgreSQL 实例；
 > 只要它是 PG，检查点、Run/Thread 与元数据都会自动落库，不需要额外服务。
@@ -824,8 +850,8 @@ BACKEND_TYPE=local_shell
 | 变量 | 说明 |
 |------|------|
 | `HOST` / `PORT` | 监听地址与端口，默认 `0.0.0.0:7869` |
-| `BACKEND_TYPE` | 执行后端：`local_shell`（默认）/ `store` / `sandbox` |
-| `OPEN_SANDBOX_CODE_INTERPRETER_IMAGE` | Sandbox 代码解释器镜像地址（默认：`sandbox-registry.cn-zhangjiakou.cr.aliyuncs.com/opensandbox/code-interpreter:v1.0.2`） |
+| `BACKEND_TYPE` | 执行后端：`local_shell`（默认）/ `store` / `opensandbox` / `cube_sandbox` |
+| `OPEN_SANDBOX_CODE_INTERPRETER_IMAGE` | Sandbox 代码解释器镜像地址（默认：`sandbox-registry.cn-zhangjiakou.cr.aliyuncs.com/opensandbox/code-interpreter:v1.1.0`） |
 | `TAVILY_API_KEY` | 启用联网搜索工具 |
 | `USE_TOOL_SEARCH` | 启用延迟工具搜索 |
 | `USE_COPILOTKIT` | 启用 CopilotKit 中间件 |
@@ -836,12 +862,20 @@ BACKEND_TYPE=local_shell
 | `PG_STORE_POOL_MAX_SIZE` | 长期记忆连接池最大连接数，默认 `20` |
 | `PG_AGENT_POOL_TIMEOUT_SECONDS` | LangGraph 连接池获取连接的等待上限，默认 `30` 秒 |
 | `TIKTOKEN_CACHE_DIR` | tokenizer 缓存目录；Docker 镜像内置 `/opt/tiktoken-cache`，离线运行无需下载 |
-| `AUTH_ADMIN_USERNAME` / `AUTH_ADMIN_PASSWORD` | 首次启动时自举的管理员账号 |
+| `AUTH_ADMIN_USERNAME` / `AUTH_ADMIN_PASSWORD` | 首次启动时自举的管理员账号；代码默认密码为空，部署配置应设置强口令 |
+| `CORS_ALLOW_ORIGINS` | 跨域允许来源，逗号分隔；默认 `*`，通配模式关闭浏览器凭据 |
 | `AUTH_TOKEN_EXPIRE_DAYS` | 访问令牌有效期天数，默认 `1` |
 | `AUTH_ALLOW_REGISTRATION` | 是否开放公开注册，默认 `false`，账号由管理员创建 |
-| `ALLOW_GUEST_ACCESS` | 是否允许未登录游客访问，默认 `true`；公网部署建议 `false`，此时匿名请求返回 `401` 并跳转登录页 |
 | `AUTH_LOGIN_MAX_ATTEMPTS` | 连续登录失败触发账号锁定的次数，默认 `5` |
 | `AUTH_LOGIN_LOCK_MINUTES` | 登录失败后的锁定时长（分钟），默认 `15` |
+| `SSO_ENABLED` | 是否启用 OIDC 单点登录，默认 `false` |
+| `SSO_STATE_SECRET` | 会话与 state 签名密钥；`SSO_ENABLED=true` 时必填且至少 32 字符 |
+| `SSO_AUTO_CREATE` | SSO 首次登录是否自动建号，默认 `true` |
+| `SSO_DEFAULT_ROLE` | SSO 未命中角色映射时的默认角色，默认 `user` |
+| `SSO_REDIRECT_BASE` | 对外访问根地址，用于生成回调地址与登录跳转；留空使用当前请求地址 |
+| `SSO_PROVIDERS_SEED` | 可选：首次启动导入的提供方 JSON；导入后以数据库配置为准，避免双源漂移 |
+| `SYSTEM_LOG_DIR` | 结构化日志与原始控制台日志目录，默认 `<DEEPHOME>/logs/backend` |
+| `SYSTEM_LOG_RETENTION_DAYS` | 结构化日志保留天数，默认 `15` |
 | `AGUI_RUN_RETENTION_SECONDS` | Run 与事件的保留时长，默认 `3600` |
 | `AGUI_THREAD_RETENTION_SECONDS` | Thread 索引保留时长；默认 `0` 表示不自动过期 |
 | `AGUI_RUN_MAX_EVENTS` | 单个 Run 的事件数量上限，默认 `2000` |
@@ -857,7 +891,7 @@ BACKEND_TYPE=local_shell
 
 ## 沙箱模式（多用户工作隔离）
 
-当 `BACKEND_TYPE=sandbox` 时，系统使用 [OpenSandbox](https://github.com/opensandbox/opensandbox) 为每个用户创建独立的 Docker 容器作为执行环境，实现多用户工作隔离。
+当 `BACKEND_TYPE=opensandbox` 时，系统使用 [OpenSandbox](https://github.com/opensandbox/opensandbox) 为每个用户创建独立的 Docker 容器作为执行环境，实现多用户工作隔离。
 
 ### 隔离机制
 
@@ -871,7 +905,7 @@ BACKEND_TYPE=local_shell
 
 ### 执行流程
 
-1. Agent 启动时检查 `BACKEND_TYPE`，若为 `sandbox` 则加载 `OpenSandbox` 后端
+1. Agent 启动时检查 `BACKEND_TYPE`，若为 `opensandbox` 则加载 `OpenSandbox` 后端
 2. 首次执行时，`get_sandbox()` 为当前 `user_id` 创建新沙箱，在 runtime store 中持久化 `sandbox_id`
 3. 后续执行复用已有沙箱（通过 `sandbox_id` 重连）
 4. 沙箱内支持：命令执行（`execute`）、文件读写（`write`/`read`）、文件编辑（`edit`）、文件上传下载（`upload_files`/`download_files`）
@@ -895,7 +929,7 @@ port = 8089
 
 [runtime]
 type = "docker"
-execd_image = "docker.1ms.run/opensandbox/execd:v1.0.16"
+execd_image = "sandbox-registry.cn-zhangjiakou.cr.aliyuncs.com/opensandbox/execd:release-1.3.1"
 
 [storage]
 allowed_host_paths = ["/path/to/deepclaw"]
@@ -903,17 +937,48 @@ allowed_host_paths = ["/path/to/deepclaw"]
 
 `allowed_host_paths` 必须填写项目根目录的绝对路径，否则 bind mount 会被拒绝。
 
+### CubeSandbox 模式（可选）
+
+`BACKEND_TYPE=cube_sandbox` 时，系统通过 CubeSandbox 的 E2B 兼容 API 为每个用户创建独立 MicroVM。相比 OpenSandbox 的 Docker 容器方案，隔离更强（独立内核），资源开销更低。
+
+前提条件：
+
+- CubeSandbox Server 已部署并可访问（Linux x86_64 + KVM/PVM，默认 API 端口 `3000`）
+- 已创建模板并取得 `template_id`
+- 安装依赖：`uv sync --dev --extra cubesandbox`
+
+推荐环境变量：
+
+```bash
+BACKEND_TYPE=cube_sandbox
+CUBE_SANDBOX_API_URL=http://127.0.0.1:3000
+CUBE_SANDBOX_API_KEY=e2b_000000
+CUBE_SANDBOX_TEMPLATE=<your-template-id>
+
+# 可选
+CUBE_SANDBOX_TIMEOUT_SECONDS=1800
+CUBE_SANDBOX_COMMAND_TIMEOUT_SECONDS=600
+CUBE_SANDBOX_USE_VOLUMES=true
+```
+
+隔离方式：
+
+- 每个用户一个独立沙箱，并挂载 `/.deepclaw`、`/conversation_history` 两个独立 volume
+- 公共技能按用户复制进各自沙箱的 `/shared_workspace`，不做跨用户共享挂载
+- Agent 结束后 `CubeSandboxKillMiddleware` 回收沙箱，volume 保留用户文件
+- 如果 CubeSandbox 版本不支持 volume，可设 `CUBE_SANDBOX_USE_VOLUMES=false`；此时沙箱仍相互隔离，但回收后文件不保留
+
+如果 CubeSandbox 使用自签名 HTTPS 证书，按官方文档设置 `SSL_CERT_FILE` 指向 mkcert CA。
+
 ## 常见说明
 
-- 后端会直接挂载 `frontend/out`。如果该目录已经存在，纯运行场景不需要安装 Node.js 和 pnpm。
-- 前端修改后，必须重新执行 `pnpm build`，后端 `/` 才会提供最新页面。
+- 前后端分离：后端只提供 API，不再挂载 `frontend/out`；前端通过 `cd frontend && pnpm dev` 独立启动。
 - 默认工作区位于 `.deepclaw/workspace`，技能包、图表与上传的原始文件都在这里。
 - 未配置 `PG_DATABASE_URL` 时，认证、渠道、知识库元数据各自回退到 `.deepclaw/` 下的 SQLite，
   检查点使用内存实现，**重启后会话丢失，也无法多实例共享**。
-- 未携带令牌访问会按游客身份处理，游客同样可以管理技能与知识库；只有用户管理需要管理员角色。
+- 未携带令牌访问统一返回 `401`，所有业务接口都要求登录；只有用户管理等管理能力进一步要求管理员角色。
 - 所有数据库操作都基于 SQLModel 异步会话，不要在 Web 层引入同步数据库调用。
-- 如果 `frontend/out` 不存在，后端仍可提供 API，但 `/` 不会挂载前端页面。
-- 沙箱模式（`BACKEND_TYPE=sandbox`）需要先启动 OpenSandbox Server 并正确配置 `.sandbox.toml`，详见上方的「沙箱模式」章节。
+- 沙箱模式（`BACKEND_TYPE=opensandbox`）需要先启动 OpenSandbox Server 并正确配置 `.sandbox.toml`，详见上方的「沙箱模式」章节。
 - 新增智能体不需要改动 Web 路由：在 `deepclaw/agents/<name>/agent.py` 定义 `Agent` 子类即可被自动发现，
   前端通过 `GET /api/agui/agents` 拿到列表，用顶层 `agentId` 调用。
 - `CronMiddleware` 已提供 cron 工具，但默认 Agent 未启用；需要时在 Agent 的 middleware 列表中显式加入。
@@ -923,4 +988,4 @@ allowed_host_paths = ["/path/to/deepclaw"]
 
 Apache-2.0
 
-生产发布使用 `bash deploy.sh`。脚本在启动新版前执行数据库迁移，说明见 [生产发布与数据库迁移](docs/生产发布与数据库迁移.md)。开发环境仍可直接启动，不强制走托管迁移。
+生产发布使用 `bash deploy/deploy.sh`。脚本在启动新版前执行数据库迁移，说明见 [生产发布与数据库迁移](docs/生产发布与数据库迁移.md)。开发环境仍可直接启动，不强制走托管迁移。

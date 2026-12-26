@@ -110,7 +110,7 @@ Blocks below 50 tokens or 8 lines are not reported, unless you lower `--min-toke
 **GitHub Actions**, with the results in code scanning:
 
 ```yaml
-- uses: crimeacs/fastscan@v0.5.0
+- uses: crimeacs/fastscan@v0.6.0
   id: fastscan
   with:
     path: ./src
@@ -163,6 +163,9 @@ curl -LO https://raw.githubusercontent.com/stanford-futuredata/FAST/master/data/
 fastscan fingerprint Deci5.Pick.19991015130000.CI.CDY.EHZ.sac cdy.fp 20 0 10 6 0.2 32 5 200 32 8
 fastscan pairs cdy.fp cdy-pairs 115 5
 ```
+
+Fingerprints start at uneven gaps, 5 frames on average here, so that two copies of a signal line up whatever the time
+between them. `cdy.fp.starts` has the start of each one, in seconds. Add `--even` for exactly every 5 frames.
 
 `pairs` is for fingerprints in time order, and writes the format of [FAST](https://github.com/stanford-futuredata/FAST).
 For fingerprints in any order, such as those of molecules in a [chemfp FPS file](https://chemfp.com/fps_format/), use

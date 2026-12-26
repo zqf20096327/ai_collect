@@ -19,7 +19,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-[Quick Start](#quick-start) · [Paper](paper/main.pdf) · [Architecture](#architecture) · [Training & Evaluation](#training--evaluation) · [Project Layout](#project-layout) · [Contributing](#contributing)
+[Live Studio](https://stepcov.net) · [Quick Start](#quick-start) · [Paper](paper/main.pdf) · [Architecture](#architecture) · [Training & Evaluation](#training--evaluation) · [Project Layout](#project-layout) · [Contributing](#contributing)
 
 </div>
 
@@ -59,11 +59,11 @@ python scripts/generate.py \
   --output_dir "output/StepMania_Songs"
 ```
 
-Pass `--output_file song.sm` (or `.txt` for [`SMDataTools`](https://github.com/jhaco/SMDataTools)) for a single file instead of a folder, or `--preset fast` for low-VRAM solo inference (`--list_presets` to inspect active bundles under `configs/generation/`). Leaving `--preset` omitted falls back to auto-downloaded default single models.
+Pass `--output_file song.sm` (or `.txt` for [`SMDataTools`](https://github.com/jhaco/SMDataTools)) for a single file instead of a folder, or `--preset fast` for low-VRAM solo inference (`--list_presets` to inspect active bundles under `configs/generation/`). Leaving `--preset` omitted falls back to auto-downloaded default single models. After `pip install .`, you can also invoke `stepcovnet-generate` (and `stepcovnet-desktop`) directly from `PATH`.
 
 **Desktop App (Native Installer or From Source):**
 
-Download the native desktop app (`Windows Microsoft Store .msix / .exe`, `macOS Apple Silicon .dmg`, `Linux .AppImage`, or portable `.zip`) from [stepcov.net/download](https://stepcov.net/download) or [GitHub Releases](https://github.com/cpuguy96/StepCOVNet/releases) — first launch automatically installs an isolated local Python + PyTorch environment (CPU by default, optional NVIDIA CUDA GPU acceleration, Apple MPS on macOS) and runs 100% offline afterwards. See [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md) for Microsoft Store MSIX publishing and web installer setup.
+Download the native desktop app (`Windows Microsoft Store .msix / .exe`, `macOS Apple Silicon .dmg`, self-contained `Linux .AppImage`, or portable `.zip`) from [stepcov.net/download](https://stepcov.net/download) or [GitHub Releases](https://github.com/cpuguy96/StepCOVNet/releases) — the Linux AppImage runs offline out-of-the-box (CPU bundled, optional `--gpu` NVIDIA CUDA overlay), while Windows/macOS set up an isolated local Python + PyTorch environment on first launch and run 100% offline afterwards. See [docs/MICROSOFT_STORE.md](docs/MICROSOFT_STORE.md) for Microsoft Store MSIX publishing and web installer setup.
 
 To run the Desktop Studio from source:
 
@@ -190,11 +190,12 @@ StepCOVNet/
 ├── LICENSE                     # Apache 2.0 license
 ├── README.md
 ├── pre_submit.py               # Local CI checks (ruff, pyright, pytest, notebooks)
-├── configs/                    # JSON experiment & generation presets (`champion`, `fast`)
+├── configs/                    # JSON experiment, eval, CI & generation presets (`champion`, `fast`)
 ├── deploy/modal/               # Serverless Modal GPU backend for web chart generation
-├── docs/                       # Architecture docs & research notes
+├── docs/                       # Architecture docs, distribution guides & research notes
+├── notebooks/                  # Google Colab chart generator & pipeline demo notebooks
 ├── paper/                      # Camera-ready LaTeX manuscript, figures & compiled `main.pdf`
-├── resources/                  # Demo assets, icons & architecture diagram
+├── resources/                  # Brand marks, icons, demo GIF & architecture diagram
 ├── scripts/                    # Thin CLI launchers (generate, preprocess, train, eval, colab)
 ├── tools/                      # Dev & release utilities (`ci/`, `agent/`, `campaign/`, `research/`, installers)
 ├── web/                        # Public Astro site (`web/src/`), chart player (`web/src/components/chart/`), Cloudflare Worker (`web/worker/`), Desktop Studio UI (`web/desktop/`)
@@ -203,8 +204,10 @@ StepCOVNet/
 │   ├── beat_tracking/          # BeatGrid, Beat This! & librosa backends, lattice & snapping
 │   ├── core/                   # Zero-internal-dep primitives, metrics, OOD firewall & audio cache
 │   ├── dataset_prep/           # Raw pack preprocessing, timing conversion & manifests
+│   ├── desktop/                # Desktop Studio pywebview backend & bundled `ui_dist/`
 │   ├── e2e_eval/               # End-to-end evaluation, `audits/`, `forensics/` & `sweeps/`
-│   ├── generator/              # End-to-end .sm / folder / .txt export, `pack_art/`, CLI, Desktop Studio & presets
+│   ├── generator/              # End-to-end .sm / folder / .txt export, `pack_art/`, CLI & presets
+│   ├── musicality/             # Reference-free choreography & audio-coupled musicality metrics
 │   ├── nn/                     # Shared PyTorch building blocks (RMSNorm, Transformer, GLA, DeltaNet)
 │   ├── onset_events/           # Onset timing matching & F1 metrics
 │   ├── runtime/                # Shared CUDA / TPU / MPS / CPU & compile helpers
@@ -215,6 +218,8 @@ StepCOVNet/
 │   └── stage2/                 # Stage-2 arrow selection models, `kind_planner/`, `rloo/`, decoding & playability
 └── tests/                      # Unit & integration tests mirroring `src/`, `tools/`, `deploy/` & `scripts/`
 ```
+
+**Area READMEs:** [Package Architecture](src/stepcovnet/README.md) · [Web & Desktop UI](web/README.md) · [Paper](paper/README.md) · [Scripts](scripts/README.md) · [Configs](configs/README.md) · [Tools](tools/README.md) · [Tests](tests/README.md) · [Docs](docs/README.md) · [Research Log](docs/research/README.md) · [Notebooks](notebooks/README.md) · [Modal Backend](deploy/modal/README.md) · [Resources](resources/README.md)
 
 *Gitignored local workspace directories created during training/data prep: `data/`, `models/`, `callbacks/`, `experiments/`.*
 

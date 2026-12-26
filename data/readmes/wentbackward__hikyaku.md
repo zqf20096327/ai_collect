@@ -111,7 +111,7 @@ Both formats produce identical results. An explicit `id` / `virtual_model` insid
 
 Secrets use `${ENV_VAR}` syntax — resolved at startup, never stored in config. Hot-reload with `SIGHUP` — config, log level, and backend probes update without restart (a change to a [restart-only field](docs/configuration.md#reloading-the-config) such as the listen port is refused and the running config kept).
 
-See the [full configuration reference](docs/configuration.md) for details on auth types, TLS, auto-routing, and parameter profiles.
+See [Configuration](docs/configuration.md) for details on auth types, TLS, auto-routing, and parameter profiles, and the [configuration reference](docs/configuration-reference.md) for every setting.
 
 ## Routing in depth
 
@@ -186,7 +186,7 @@ Instead of pinning a route to a single backend, use `backend_group:` to spread t
 
 **Innocent until proven guilty.** Backends with active requests are immune to probe-based demotion. Long generations won't trigger false positives.
 
-**Graduated recovery.** Backends recover gently: ramp-up phase honors existing pins but declines new ones, giving time to warm the KV cache.
+**Graduated recovery.** Backends recover gently: a ramp-up phase honors existing pins but declines new ones, giving time to warm the KV cache.
 
 See [Configuration → Load Balancing](docs/configuration.md#load-balancing) for the full reference and [LOAD-BALANCING.md](LOAD-BALANCING.md) for the design specification.
 
@@ -253,7 +253,7 @@ routes:
       rename: { X-Client-Trace: X-Upstream-Trace }
 ```
 
-Backend headers apply first; route headers apply on top, route wins on conflict. Caller credential headers are never forwarded, and a rename out of or into one has no effect. Full reference in [docs/configuration.md](docs/configuration.md#outbound-header-manipulation).
+Backend headers apply first; route headers apply on top, route wins on conflict. Caller credential headers are not forwarded (one opt-in exception: [the caller's own login](docs/configuration.md#forwarding-the-callers-own-login)), and a rename out of or into one has no effect. Full reference in [docs/configuration.md](docs/configuration.md#outbound-header-manipulation).
 
 ### Recipes
 
@@ -324,6 +324,8 @@ claude
 
 Use `/model` inside Claude Code to pick a virtual model whose route points to your anthropic backend. The proxy forwards `/v1/messages` unchanged, so thinking, tool use, and streaming all work.
 
+To keep Claude Code signed in with your claude.ai subscription, set only `ANTHROPIC_BASE_URL` and route to a backend with [`forward_caller_authorization`](docs/configuration.md#forwarding-the-callers-own-login).
+
 #### Any OpenAI-compatible client
 
 - Base URL: `http://hikyaku:4000/v1`
@@ -384,9 +386,11 @@ The hardened tag **compiles out** (not just disables) SIGUSR1 capture, log level
 ## Documentation
 
 - **[Configuration](docs/configuration.md)** — backends, routes, virtual models, parameter profiles, TLS
+- **[Configuration reference](docs/configuration-reference.md)** — every setting with its default and limits
 - **[Logging and diagnostics](docs/logging.md)** — log levels, interaction IDs, request journal, hot reload
 - **[Metrics](docs/metrics.md)** — OTel/Prometheus metrics reference
 - **[Security](docs/security.md)** — threat model, transport, prompt-exposing features, hardened build
+- **[Upgrading](docs/upgrading.md)** — what changes for an existing configuration
 - **[Development](docs/development.md)** — building, testing, project structure
 
 ## License

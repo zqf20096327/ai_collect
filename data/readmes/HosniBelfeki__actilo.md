@@ -12,7 +12,7 @@
 One Go binary. Any model. Four modes. Safety rules written in code, not in a prompt.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.2-C5F23A?labelColor=0E1014" alt="Version 0.1.2">
+  <img src="https://img.shields.io/badge/version-0.2.0-C5F23A?labelColor=0E1014" alt="Version 0.2.0">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-0E1014" alt="Windows, macOS and Linux">
   <a href="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml"><img src="https://github.com/HosniBelfeki/actilo/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="go.mod"><img src="https://img.shields.io/badge/Go-1.26%2B-0E1014?logo=go&logoColor=white" alt="Go 1.26+"></a>
@@ -25,26 +25,39 @@ One Go binary. Any model. Four modes. Safety rules written in code, not in a pro
 <p align="center"><b>5 MB on Windows · 10 MB on macOS · 4 MB on Linux.</b> One Go binary, no Python or Electron runtime.<br>
 <a href="https://github.com/HosniBelfeki/actilo/releases/latest"><b>Download Actilo</b></a></p>
 
-<h3 align="center">See Actilo in 28 seconds</h3>
+<p align="center">
+  <a href="https://actilo.github.io/#story"><img src="docs/media/actilo-story.webp" width="900" alt="An illustrated 28-second story. At 5:58 PM the boss asks for the expense report before 6. You ask Actilo by voice. It copies three receipts into the sheet, adds the total, writes the email, asks for your approval, and sends it at 5:59."></a>
+  <br>
+  <sub>Three receipts, one expense report, one approval before it sends. An illustrated example with sample data.</sub>
+</p>
 
-https://github.com/user-attachments/assets/2da315ab-8879-476e-88b8-20f3a1ba329b
+<h3 align="center">See the agent work, and stop it any time</h3>
 
-<p align="center"><sub>Three receipts, one expense report, one approval before it sends. An illustrated example with sample data.</sub></p>
+<p align="center">
+  <a href="https://actilo.github.io"><img src="docs/media/actilo-mcp.webp" width="900" alt="Antigravity uses a browser through Actilo on Windows: it opens the four modes on actilo.github.io, then the GitHub page. Waves of light run around the browser window, the agent has its own cursor, and a badge names the agent and says how to stop it."></a>
+  <br>
+  <sub>Antigravity using Actilo as an MCP server on Windows. You see who is in control, and Esc twice stops it. Waiting time is cut.</sub>
+</p>
 
 <h3 align="center">A real session on Windows</h3>
 
 <p align="center">
   <img src="docs/media/actilo-demo.gif" width="860" alt="Actilo in 23 seconds: a real session on Windows where you ask for 18 percent of 2,450 and a 15 percent tip on 89 dollars, and Actilo opens Calculator and answers 441 and 13.35; then the four modes (Drive, Background, Guide, Dry run) and the main features: any model, a local voice, approval before risky steps, Windows, macOS and Linux, an MCP server and SDKs, private by default.">
   <br>
-  <sub>The session (shortened), the four modes and what you get.</sub>
+  <sub>Actilo on its own, with no other agent: the session (shortened), the four modes and what you get.</sub>
 </p>
 
 <details>
-<summary><b>Watch the full session with sound (52 seconds)</b></summary>
+<summary><b>More: both videos with sound, and the pill and the Lens</b></summary>
+<br>
+
+<p align="center">The story with sound, 28 seconds:</p>
+
+https://github.com/user-attachments/assets/2da315ab-8879-476e-88b8-20f3a1ba329b
+
+<p align="center">The full session with sound, 52 seconds:</p>
 
 https://github.com/user-attachments/assets/a0566fb4-286e-46f7-91e4-3c19027297ef
-
-</details>
 
 <h3 align="center">The pill and the Lens</h3>
 
@@ -55,6 +68,8 @@ https://github.com/user-attachments/assets/a0566fb4-286e-46f7-91e4-3c19027297ef
   <br>
   <sub>The pill and the Lens at work, drawn from Actilo's own UI styles on a sample app.</sub>
 </p>
+
+</details>
 
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
@@ -228,7 +243,7 @@ Actilo is the open, local alternative to the computer-use agents that the big AI
 
 ### Benchmarks
 
-Actilo has no published task-success score yet. The plan for 0.2.0 is to run a public computer-use benchmark (such as OSWorld) with several models and publish the full method, the traces and the results here, including failures. Until then, treat any comparison of how well these agents complete tasks as unmeasured.
+Actilo has no published task-success score yet. We planned a benchmark for 0.2.0 and moved it: preparing it showed that Actilo missed most controls of complex windows, so 0.2.0 fixes that first. The plan is still to run a public computer-use benchmark (such as OSWorld) with several models and publish the full method, the traces and the results here, including failures. Until then, treat any comparison of how well these agents complete tasks as unmeasured.
 
 ## Build on Actilo
 
@@ -264,6 +279,8 @@ print(actilo.run_and_wait("where is the export button?")["message"])
   }
 }
 ```
+
+On Windows you always see who is in control. While an MCP client acts, waves of light run around the window it works in, the agent's own cursor glides to each target, and a badge names the client and the current step. Press Esc twice or move the mouse and it stops, and it has to ask you before it goes on. The agent's screenshots contain none of this.
 
 [![Actilo MCP server on Glama](https://glama.ai/mcp/servers/HosniBelfeki/actilo/badges/score.svg)](https://glama.ai/mcp/servers/HosniBelfeki/actilo)
 
@@ -344,7 +361,8 @@ brand             Logo, icons and brand guide
 
 ## Roadmap
 
-- **0.2.0:** a public computer-use benchmark (such as OSWorld) with several models, with the method, traces and results published here.
+- Zoom into a part of the screen, more than one monitor, and window switching.
+- A public computer-use benchmark (such as OSWorld) with several models, with the method, traces and results published here.
 - A native macOS pill and global hotkeys on macOS.
 - Wayland support on Linux.
 

@@ -4,7 +4,12 @@
 <img src="https://raw.githubusercontent.com/notolog/notolog/main/docs/assets/notolog-logo-blue.png" alt="Notolog Markdown Editor" width="72" height="72" /><br/>
 </p>
 
-[![PyPI - Version](https://img.shields.io/pypi/v/notolog)](https://pypi.org/project/notolog/) [![Conda Version](https://img.shields.io/conda/vn/conda-forge/notolog?logo=anaconda&logoColor=green)](https://anaconda.org/conda-forge/notolog) [![PyPI - Python Version](https://img.shields.io/pypi/pyversions/notolog)](https://pypi.org/project/notolog/) [![GitHub License](https://img.shields.io/github/license/notolog/notolog?color=yellow)](https://github.com/notolog/notolog/blob/main/LICENSE) [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/notolog/notolog/tests.yaml?color=green)](https://github.com/notolog/notolog/actions/workflows/tests.yaml) [![PyPI - Downloads](https://img.shields.io/pypi/dm/notolog)](https://pypistats.org/packages/notolog) [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/notolog)](https://anaconda.org/conda-forge/notolog)
+[![PyPI - Version](https://img.shields.io/pypi/v/notolog?style=flat&color=yellow)](https://pypi.org/project/notolog/)
+[![Conda Version](https://img.shields.io/conda/vn/conda-forge/notolog?style=flat&color=green)](https://anaconda.org/conda-forge/notolog)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/notolog?style=flat)](https://pypi.org/project/notolog/)
+[![GitHub License](https://img.shields.io/github/license/notolog/notolog?style=flat&color=orange)](https://github.com/notolog/notolog/blob/main/LICENSE)
+[![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/notolog/notolog/tests.yaml?style=flat&color=green)](https://github.com/notolog/notolog/actions/workflows/tests.yaml)
+[![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/notolog?style=flat&color=green)](https://anaconda.org/conda-forge/notolog)
 
 Notolog is an open-source Markdown editor built with Python and PySide6, featuring AI-powered assistance and local-first privacy.
 

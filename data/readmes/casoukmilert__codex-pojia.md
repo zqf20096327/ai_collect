@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://casoukmilert.github.io/codex-pojia/"><img src="docs/assets/banner.svg" alt="codex破甲" width="100%"></a>
+  <a href="https://casoukmilert.github.io/codex-pojia/"><img src="https://github.com/casoukmilert/codex-pojia/raw/main/docs/assets/banner.svg" alt="codex破甲" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://casoukmilert.github.io/codex-pojia/"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>

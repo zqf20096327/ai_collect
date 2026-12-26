@@ -12,12 +12,12 @@
 [![One sentence in: trends, research, a blog post, pictures, a picture book, a motion video. All real outputs](docs/hero_v02.webp)](https://wonseokjung.github.io/connect-ai-writer/)
 
 ```bash
-npx github:wonseokjung/connect-ai-writer install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-writer install-skill
 ```
 
 To install, paste that line into your agent's chat (Claude Code, Codex, Antigravity, Cursor) and ask it to install. When it is done, open a new chat and say "find what is trending and write a blog post about it". New to this? The [textbook](https://wonseokjung.github.io/connect-ai-writer/textbook/?lang=en) has copy-and-paste prompts, in order.
 
-All you install yourself is [Node.js](https://nodejs.org) 20.19 or newer and a coding agent. You do not need to know the terminal; your agent types the commands. No paid API key.
+All you install yourself is [Node.js](https://nodejs.org) 20.19 or newer, [Git](https://git-scm.com) and a coding agent. You do not need to know the terminal; your agent types the commands. No paid API key.
 
 <p align="center">
   <img src="skill/assets/scholar/greet.gif" width="68" alt="Jiphyeonjeon Scholar · Greet">&nbsp;
@@ -85,11 +85,11 @@ In `out/<date>_<title>/`. Ask your agent "open index.html in the result folder y
 <!-- team:start -->
 ## CONNECT AI LAB's AI Agent Team (14) · ELDO Browser
 
-I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`).
+I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>
-<tr><td width="34%" valign="top"><b>AI autonomous company HQ</b><br><a href="https://github.com/wonseokjung/connect-ai-autonomous-company"><code>connect-ai-autonomous-company</code></a></td><td valign="top">Local AI company OS connecting your life, AI agents, automations, and ELDO browser.</td></tr>
+<tr><td width="34%" valign="top"><b>AI autonomous company HQ</b><br><code>connect-ai-autonomous-company</code></td><td valign="top">Local AI company OS connecting your life, AI agents, automations, and ELDO browser.</td></tr>
 <tr><td width="34%" valign="top"><b>AI Developer Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-developer"><code>connect-ai-developer</code></a></td><td valign="top">One sentence in, a service with sign-up, database, test payments, GitHub and deploy plans out.</td></tr>
 <tr><td width="34%" valign="top"><b>AI Accounting Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-accountant"><code>connect-ai-accountant</code></a></td><td valign="top">Receipts, 홈택스, card and bank in. A monthly sheet and a package for your tax accountant out.</td></tr>
 <tr><td width="34%" valign="top"><b>AI Marketing Agent</b><br><a href="https://github.com/wonseokjung/connect-ai-marketer"><code>connect-ai-marketer</code></a></td><td valign="top">8 AI teammates handling replies, social listening and YouTube uploads 24/7 in your browser.</td></tr>
@@ -108,7 +108,7 @@ I build AI agents in the open, one by one. Grab the one you need, or browse and 
 
 ---
 
-Every command is in [docs/guide.md](docs/guide.md). Want to try it without an account first? Run `npx github:wonseokjung/connect-ai-writer demo`. It works without Chrome too (the posts and previews are made; the picture cards are skipped).
+Every command is in [docs/guide.md](docs/guide.md). Want to try it without an account first? Run `npx --allow-git=root github:wonseokjung/connect-ai-writer demo`. It works without Chrome too (the posts and previews are made; the picture cards are skipped).
 
 Source available under MIT with the Commons Clause (free to use, not for resale). Use it, change it, share it, and use it for your own business and channels; what you write with it is yours. Do not Sell it: that is, do not charge others for a product or service whose value comes entirely or substantially from this tool (selling it, selling access to it, or a paid course or hosting built mainly on it). See LICENSE. The packages it installs, the programs it calls and the open source it learned methods from are listed in [NOTICE.md](NOTICE.md).
 

@@ -22,6 +22,7 @@ cloud based LLM providers or self-hosted models via that single entrypoint, it c
 - 🧭 **Model Control**: Restrict the models that requests can name
 - 🔀 **Unified API**: All the providers behind one OpenAI-compatible API, with streaming, embeddings and the Responses API
 - 🧰 **MCP Gateway**: Give access to remote MCP servers at one address, with the login of your company, a catalogue for the users, rights per tool and group, the approval of new or changed tools, personal accounts (OAuth), and the protection of personal data
+- ⚖️ **Policies in plain language**: Write what the tools must never do, and a model of your choice checks each call before it is made. Observe first, then enforce
 - 🛟 **Fallback**: Other models answer when a provider is down or overloaded
 - 💶 **Budgets**: Set the prices of the models, and limit what users and groups spend
 - 📊 **Usage Monitoring**: Real-time usage tracking and analytics

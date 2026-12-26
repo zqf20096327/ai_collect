@@ -1,269 +1,238 @@
 <div align="center">
 
-<img src="assets/logo.svg" alt="Qwen4-8G-Turbo Logo" width="128" height="128" />
+<img src="assets/icon.svg" alt="MoE-Turbo Icon" width="108" height="108" />
 
-<h1>Qwen4-8G-Turbo</h1>
+<h1>MoE-Turbo</h1>
 
-<p><strong>8G 显存电脑即可使用的 35B 无审查满血本地旗舰 AI 推理引擎</strong></p>
+<p><strong>Run a 35B sparse MoE model on an 8 GB VRAM laptop — and still fly.</strong></p>
 
 <p>
-  无需 4090、无需云端订阅、无需算力集群。在一台普通 <strong>8GB 显存游戏本</strong> 上，<br />
-  以高达 <strong>186.67 tok/s</strong> 的极速流畅运行 <strong>Qwen4-35B-A3B（无审查版）</strong>，支持完整 <strong>1,048,576 百万上下文</strong>、<strong>99.80% Agent 前缀缓存</strong> 与原生多模态。
+  High-performance local MoE inference engine for Windows · Full 1M context · OpenAI / Anthropic / Gemini native APIs · Clean vertical-slice codebase
 </p>
 
 <p>
-  <strong>8G 显存电脑即可使用 · 186.67 tok/s 峰值吐字 · 1M 上下文 &amp; 99.80% Agent 智能缓存</strong>
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0F0F0F?style=flat-square&logo=windows&logoColor=E6E6E2&labelColor=404040" alt="Windows 10/11 x64" />
+  <img src="https://img.shields.io/badge/VRAM-8GB%20Ready-E6E6E2?style=flat-square&logo=nvidia&logoColor=E6E6E2&labelColor=0F0F0F" alt="8GB VRAM Ready" />
+  <img src="https://img.shields.io/badge/Peak%20Decode-186.67%20tok%2Fs-E6E6E2?style=flat-square&labelColor=0F0F0F" alt="Peak Decode 186.67 tok/s" />
+  <img src="https://img.shields.io/badge/Prefill-3%2C000%2B%20tok%2Fs-8C8C8A?style=flat-square&labelColor=0F0F0F" alt="Prefill 3,000+ tok/s" />
+  <img src="https://img.shields.io/badge/Context-1M%20(1%2C048%2C576)-404040?style=flat-square&labelColor=0F0F0F" alt="1M Context" />
+  <img src="https://img.shields.io/badge/API-OpenAI%20%C2%B7%20Anthropic%20%C2%B7%20Gemini-8C8C8A?style=flat-square&labelColor=404040" alt="OpenAI Anthropic Gemini API" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-E6E6E2?style=flat-square&logo=python&logoColor=E6E6E2&labelColor=404040" alt="Python 3.11+" />
 </p>
 
 <p>
-  <a href="https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64"><strong>Hugging Face 便携包</strong></a>
+  <strong>English</strong>
   &nbsp;·&nbsp;
-  <a href="#-实机压测数据一览"><strong>实机压测</strong></a>
+  <a href="README.zh-CN.md">简体中文</a>
   &nbsp;·&nbsp;
-  <a href="#-核心架构亮点"><strong>核心亮点</strong></a>
+  <a href="README.ja.md">日本語</a>
   &nbsp;·&nbsp;
-  <a href="#-开箱即用快速上手"><strong>快速上手</strong></a>
-  &nbsp;·&nbsp;
-  <a href="#-开源路线图"><strong>开源路线图</strong></a>
-  &nbsp;·&nbsp;
-  <strong>简体中文</strong> / <a href="README_EN.md">English</a>
+  <a href="README.ko.md">한국어</a>
 </p>
 
 <p>
-  <a href="https://github.com/appergb/MoE-Turbo/stargazers"><img src="https://img.shields.io/github/stars/appergb/MoE-Turbo?style=flat-square&logo=github&color=8957e5&label=stars" alt="GitHub Stars" /></a>
-  <a href="https://github.com/appergb/MoE-Turbo/releases"><img src="https://img.shields.io/badge/release-v1.1.1--turbo-2563eb?style=flat-square" alt="Release v1.1.1" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-16a34a?style=flat-square" alt="License" /></a>
-  <img src="https://img.shields.io/badge/source%20code-Open%20Sourced-16a34a?style=flat-square" alt="Source Code Open Sourced" />
+  <a href="#why-moe-turbo"><strong>Highlights</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#clean-code-change-only-what-you-touch"><strong>Structure &amp; Customization</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#up-and-running-in-minutes"><strong>Quick Start</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#one-line-python-api"><strong>Python API</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#native-apis-and-read-only-monitor"><strong>APIs &amp; Monitor</strong></a>
+  &nbsp;·&nbsp;
+  <a href="#further-reading"><strong>Docs</strong></a>
 </p>
-
-<p>
-  <img src="https://img.shields.io/badge/VRAM-8GB%20Ready-0f172a?style=flat-square&logo=nvidia&logoColor=76b900" alt="8GB VRAM Ready" />
-  <img src="https://img.shields.io/badge/Decode-186.67%20tok%2Fs-06b6d4?style=flat-square" alt="Decode 186.67 tok/s" />
-  <img src="https://img.shields.io/badge/Prefill-2%2C989%20tok%2Fs-3b82f6?style=flat-square" alt="Prefill 2989 tok/s" />
-  <img src="https://img.shields.io/badge/Context-1%2C048%2C576-6366f1?style=flat-square" alt="1M Context" />
-  <img src="https://img.shields.io/badge/Prefix%20Cache-99.80%25%20Hit-10b981?style=flat-square" alt="99.80% Prefix Cache" />
-  <img src="https://img.shields.io/badge/API-OpenAI%20Compatible-111827?style=flat-square" alt="OpenAI Compatible" />
-  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078d4?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11" />
-</p>
-
-<br />
-
-<img src="assets/cover_1920x1080.png" alt="Qwen4-8G-Turbo Flagship Banner" width="100%" />
 
 </div>
 
 ---
 
-> [!IMPORTANT]
-> **🚀 `v1.1.1-turbo`（2026-12-17）完整源代码、混合 DDR5 百万上下文无损 `q8_0` KV 引擎与硬件带宽极限优化版已正式发布！**
->
-> - **完整源码现已合入本仓库**：包含 OpenAI 兼容服务端（`serve.py` / `qwen_local/`）、本地运维脚手架（`local.py` / `desktop.py`）、完整 C++/CUDA 引擎补丁（`native/qwen4-sm89.patch` + `native/build-info.json`）、打包流水线（`setup_tools/`）与 39 项单元测试（`tests/`）。
-> - **已下载旧版 33.6 GiB 便携包的老用户**：无需重下大包！直接前往 **[GitHub Releases (`v1.1.1-turbo`)](https://github.com/appergb/MoE-Turbo/releases/tag/v1.1.1-turbo)** 或 **[Hugging Face 仓库](https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64)**（国内免代理可用 [`hf-mirror.com`](https://hf-mirror.com/TRIPqing/Qwen4-8G-Turbo-Win64)），仅下载 **`Qwen4-Update-20261217-Win64.zip`（约 28.9 MB）+ `Apply-Update.ps1`**，一行命令即可原地升级！
-> - **本次 v1.1.1 核心升级**：
->   - **混合 DDR5 镜像（`STRATA_POLY_MIRROR_PIN_GIB`）— 32 GB Windows 跑满 1M 无损 `q8_0` KV 零 503/502 零掉速**：100% 全部 7,477 个冷专家（`12.5 GiB`）仍常驻连续 DDR5 内存以保证满血 CPU MoE 速度（首跑即 `119.2–120.1 tok/s`），仅对最热 `~3.0 GiB` 做 GPU 锁页注册，将 32 GB Windows WDDM 下 GPU 可写 `HOST_NUMA` KV 上限从 `3.25 GiB`（~350K）跃升至 **`11.00 GiB`**（完全覆盖 1M 无损 `q8_0` KV 所需的 `10.29 GiB`，实测 `198K` 大海捞针 100% 召回、`270K` 预填充 `934 tok/s`；建议 32 GB Windows 确保虚拟内存页面文件 ≥ 32 GB）；
->   - **超 128K 上下文提速 `1.96×`**：新增单遍 `window=6/8` QSA 评分核 + 原生 **BF16 QSA `idx_pool`**（1M 全程 100% 常驻显存零 PCIe 溢出）+ `64 MiB` CUDA Q8 Prefill Staging + `STRATA_POLY_READ_MIB=256` 消除 2 GiB 锁页 OOM；`143.6K` 冷 Prefill 从 `260.0s`（`552 tok/s`）加速至 **`133.0s`（`1,080 tok/s`）**，热 TTFT 从 `378.2ms` 降至 **`155.5ms`**，Decode **`+17.5%`**；
->   - **Decode 带宽再提 `+20.3%`**：开启 `STRATA_POLY_WIDE_MMA=1` + `DF2_GEMM_TC=1`，Code Decode `111.4 → 134.0 tok/s`，短上下文热 TTFT **`76.0 ms`**；
->   - **多模态历史重放提速 `405×` + 方案 B 自适应历史图降采样**：新增 L1/L2 SHA-256 视觉缓存与常驻 `strata-vision.exe`（`--threads 16`），3 图重复轮次 TTFT 从 `79.41s` 降至 **`196 ms`**；新增**方案 B**，多轮超 `8,388,608` 像素时保留最新图片原分辨率并按从旧到新等比降采样历史旧图（下限 `224px`），实测 `5 × 1080p` 多轮对话 HTTP 200（彻底告别 HTTP 400），复放仅 **`392 ms`**（`99.71%` 缓存命中）！
+## Why MoE-Turbo?
+
+Running a 35B model on an everyday Windows laptop used to leave you with two bad options: blow past VRAM and crash, or wait through output so slow you close the window.
+
+**MoE-Turbo** breaks that wall. Hot experts stay pinned in GPU VRAM, cold experts and tiered KV flow across host RAM and NVMe, while prefetching, DFlash2 block speculation, and Windows-native scheduling pull the whole stack together. **No 4090, no rented cloud GPU, no truncated context.**
+
+Early releases start with sparse MoE architectures like Qwen4-35B-A3B and community builds, while the codebase itself is built to stay clean, modular, and easy to extend.
+
+| | Highlight | What you actually feel |
+| :-: | :--- | :--- |
+| ⚡ | **Up to 186.67 tok/s Decode** | Streaming speed that feels effortless on an 8 GB VRAM laptop (previously ~180 tok/s peak; reaches **186+** when thermals and environment cooperate) |
+| 💨 | **3,000+ tok/s Cold Prefill** | Drop in 16K codebases, long docs, and deep sessions and start generating without watching a spinner |
+| ♾️ | **Full 1,048,576 Context** | Every position kept intact — **no truncation, no summaries, no silent drops**, backed by 3-tier VRAM / pinned RAM / NVMe KV |
+| 🎯 | **99%+ Agent Prefix Cache Hits** | Multi-turn coding, tool loops, and repo edits pick up almost instantaneously |
+| 👁️ | **Multimodal &amp; Full Capabilities** | Text, images, video, reasoning effort levels, and tool calls — all enabled out of the box |
+| 🛡️ | **Real Routing, Zero Cheating** | Prefetch only moves data early and drafts only look ahead; final routing and every committed token stay strictly in the target model's hands |
+| ⇄ | **OpenAI / Anthropic / Gemini APIs** | Three native local streaming protocols ready for whatever client or SDK you already use |
+| 📂 | **Clean Code, Change Only What You Touch** | Vertical slices, sharp boundaries, swappable backends — tweak a policy in one folder without spelunking through the repo |
+
+> Real-world speed fluctuates with driver state, thermals, power mode, and background load — the same laptop can feel different on a cool desk versus under heavy load.
 
 ---
 
-## ✨ 为什么选择 Qwen4-8G-Turbo？
+## Clean Code, Change Only What You Touch
 
-过去，想要在本地流畅运行 **35B 参数级别** 的旗舰大模型，往往意味着动辄数万元的多卡工作站或昂贵的云端 API 账单。**Qwen4-8G-Turbo** 打破硬件枷锁，将端侧显存调度、超长上下文管理与多轮 Agent 前缀缓存压榨至硬件物理极限：
+This project cares just as much about **clean structure** as raw speed. You should be able to open the repository and immediately know where to make a change.
 
-| 极限维度 | 实机实测成绩 | 对比常规本地部署 |
-| :--- | :---: | :--- |
-| ⚡ **单流峰值吐字（Decode）** | **`186.67 tok/s`** | 12 题综合均值 **`154.24 tok/s`**，较常规部署提速 **`2.16×`** |
-| 🚀 **极速首字吞吐（Prefill）** | **`2,989 tok/s`** | 16K 上下文冷启动逼近 3,000 tok/s，32K/48K 稳持 ~2,000 tok/s |
-| 🧠 **百万级上下文窗口** | **`1,048,576`** | 完整 1M 上下文，49K / 64K 大海捞针测试 **`100%`** 精准召回 |
-| 🎯 **Agent 智能前缀缓存** | **`99.80%` 命中率** | 15.7K 多轮历史热恢复仅 **`192.4 ms`**，首字响应提速 **`17.7×`** |
-| 🏆 **满血智商 & 实战 Agent** | **`100%` 全过** | HumanEval **`12/12`** · 自主工程 **`32/32`** · 高频工具调用 **`30/30`** |
-| 💻 **极致亲民硬件门槛** | **`8GB VRAM`** | **8G 显存电脑即可使用**（实机 RTX 4070 Laptop 8GB 满载仅 `48°C`） |
-| 🔓 **无审查 + 深度思考 + 多模态** | **全特性开箱即享** | 无审查版本 · 默认 **`xhigh`** 深度推理 · 原生图文 / PDF / 视频理解 |
+Everything is organized into vertical slices by feature and inference stage. Protocol layers never touch engine internals, policy layers never know about HTTP or monitoring, and concrete implementations are wired in one single composition root (`windows/launch/composition.py`):
 
----
+```text
+MoE-Turbo/
+├── MoE-Turbo.cmd                 # One-click Windows entry point
+├── moe_turbo/                    # Lightweight Python API (load / chat / image)
+├── models/
+│   └── qwen4_35b_a3b/            # Model manifest, asset checks, codec & decode helpers
+├── inference/                    # Core inference engine (sliced by stage)
+│   ├── execute/                  #   Executor ports & backends (PolyStrata / llama.cpp)
+│   ├── placement/                #   Joint VRAM, RAM & hardware placement
+│   ├── prefill/                  #   Chunking, gather, GDN, PLE & streaming prefill
+│   ├── experts/                  #   Routing, residency, prefetch, balance & cold scheduling
+│   ├── kv/                       #   Tiered KV, cold spill & anticipation
+│   ├── speculation/              #   DFlash2 draft, commit & verification policies
+│   ├── decoding/                 #   Sampling & output head
+│   ├── vision/                   #   Image & video input handling
+│   └── verification/             #   Inference-side verification entry points
+├── serving/                      # Standard API layer (isolated, no cross-imports)
+│   ├── openai/                   #   Chat Completions / Responses / Conversations
+│   ├── anthropic/                #   Messages / count_tokens / thinking
+│   ├── gemini/                   #   GenerateContent / Interactions / Files / Cache
+│   ├── generation/               #   Protocol-agnostic generation use cases & ports
+│   ├── resources/                #   Session & stream resource store
+│   └── transport/                #   HTTP / SSE / WebSocket transport
+├── monitoring/
+│   ├── console/                  #   Dark monochrome read-only terminal dashboard
+│   └── health/                   #   Metrics collection & tracing
+├── windows/                      # Platform layer & single composition root
+│   ├── launch/                   #   composition.py, build & server launcher
+│   ├── machine/                  #   Hardware probe, topology & bandwidth calibration
+│   ├── maintenance/              #   Local named-pipe maintenance actions
+│   └── setup/                    #   Bootstrap, doctor, engine selection & incremental rebuild
+├── upstream/                     # Pinned upstream manifests, original licenses & minimal patches
+├── verification/                 # Regression suites, probes, ability checks & recorded evidence
+└── docs/                         # Setup, usage, architecture & benchmark documentation
+```
 
-## 📊 实机压测数据一览
+### Want to customize something? Go straight here
 
-> 以下全部图表均采集自普通消费级 **8GB 显存笔记本电脑（NVIDIA GeForce RTX 4070 Laptop GPU 8GB）** 的真实 HTTP 生产服务流式压测，绝无水分。
+| What you want to change | Open this folder |
+| :--- | :--- |
+| Model assets, tokenizer, or encoding logic | `models/qwen4_35b_a3b/` |
+| Expert residency, prefetching, cold balance, or Doorbell | `inference/experts/` |
+| Tiered KV, NVMe spill, or block anticipation | `inference/kv/` |
+| DFlash2 draft window, branching, or commit logic | `inference/speculation/` |
+| Prefill scheduling, GDN, or PLE loading | `inference/prefill/` |
+| Executor backend or default hardware placement | `inference/execute/`, `inference/placement/` |
+| OpenAI / Anthropic / Gemini endpoints | `serving/openai/`, `serving/anthropic/`, `serving/gemini/` |
+| Dashboard styling or read-only metrics | `monitoring/console/`, `monitoring/health/` |
+| Startup wiring, ports, defaults, or calibration | `windows/launch/`, `windows/machine/` |
+| Pinned upstream engine patches | `upstream/patches/`, `upstream/prepare.py` |
 
-### 1. 极限吐字速度：峰值 186.67 tok/s · 2.16× 加速
-<p align="center">
-  <img src="assets/benchmarks/01_decode_speed_benchmark.png" alt="Decode Speed Benchmark - 186.67 tok/s" width="100%" />
-</p>
-
-### 2. 极速吞吐与百万上下文：16K 峰值 2,989 tok/s · 1,048,576 窗口
-<p align="center">
-  <img src="assets/benchmarks/02_prefill_and_1m_context.png" alt="Prefill & 1M Context Benchmark" width="100%" />
-</p>
-
-### 3. 多轮 Agent 前缀缓存：99.80% 命中率 · 192.4 ms 瞬时热恢复
-<p align="center">
-  <img src="assets/benchmarks/03_agent_prefix_cache.png" alt="Agent Prefix Cache - 99.80% Hit Rate" width="100%" />
-</p>
-
-### 4. 满血智商与实战 Agent 验收：代码 / 工具调用 / 无审查零失误
-<p align="center">
-  <img src="assets/benchmarks/04_intelligence_and_agent_combat.png" alt="Intelligence & Agent Verification" width="100%" />
-</p>
-
-### 5. 8G 显存实机遥测：7,799 / 8,188 MiB · 48°C 冷静稳跑
-<p align="center">
-  <img src="assets/benchmarks/05_8gb_vram_live_telemetry.png" alt="8GB VRAM Live Telemetry" width="100%" />
-</p>
-
----
-
-## 🏗️ 核心架构亮点
+### Data flow at a glance
 
 ```mermaid
 flowchart LR
-    A["客户端 / AI Agent<br/>Cline · Roo Code · OpenCode<br/>Continue · Cherry Studio"] -->|"OpenAI 兼容 API<br/>/v1/chat/completions"| B["Qwen4-8G-Turbo 网关<br/>默认 xhigh 深度思考<br/>无审查 · 多模态解析"]
-    B --> C{"前缀缓存命中?<br/>99.80% Hit"}
-    C -->|"热命中 · 192.4 ms"| D["零重算瞬时续跑<br/>17.7× 首字加速"]
-    C -->|"冷启动 · 2,989 tok/s"| E["超高速 Prefill 引擎"]
-    D --> F["8GB 显存极限调度核心<br/>双层上下文虚拟内存池<br/>1,048,576 上下文窗口"]
-    E --> F
-    F -->|"186.67 tok/s 峰值流式输出"| A
+    C[OpenAI / Anthropic / Gemini Clients] --> S[Local API Server]
+    S --> R[Request & Session Slice]
+    R --> P[Prefill / Decode Scheduler]
+    P --> X[Expert Routing & Prefetch]
+    P --> K[3-Tier KV & Prefix Reuse]
+    P --> V[DFlash2 Draft & Token Verify]
+    X --> E[Hot GPU Experts + Cold CPU Experts]
+    K --> M[VRAM / Pinned RAM / NVMe]
+    V --> P
+    E --> O[Streaming Output + Read-Only Monitor]
+    M --> O
 ```
 
-- **🔥 8G 显存极限压榨**：专为消费级 8GB 显卡深度调优，无需高端工作站即可稳跑 35B 旗舰级模型，显存占用精准锁控、高负载运行依然冷静静音。
-- **⚡ 毫秒级 Agent 多轮缓存**：针对长 System Prompt、密集 Tool Definitions 与多轮代码上下文，自动复用前缀计算状态，实跑已稳定复用 **760 万+ Tokens**，写代码、跑 Agent 告别重复等待。
-- **🧩 原生多模态 + 默认 `xhigh` 思考**：默认开启 `xhigh` 旗舰级深度推理模式，同时支持高分辨率图片、PDF 文档与视频内容原生理解，全场景主力无缝切换。
-- **🔒 100% 本地隐私与无审查自由**：所有推理与数据完全留存在你的个人电脑本地，断网可用、零云端上传、无内容审查限制、无按量计费焦虑。
-- **📦 零依赖绿色便携设计**：免装 Python、免配 CUDA 环境、免折腾依赖冲突，一键校验解压，桌面双击快捷方式即可一键启停。
+Open [docs/architecture/current-runtime.html](docs/architecture/current-runtime.html) for the full interactive diagram.
 
 ---
 
-## 🚀 开箱即用快速上手
+## Up and Running in Minutes
 
-### 1. 获取完整离线便携包（Hugging Face Hub + 国内镜像）
+You'll want **Windows 10 / 11 x64**, ideally with an **8 GB+ NVIDIA RTX 40 series GPU** (RTX 20 / 30 / 50 are supported too, with Vulkan / CPU fallback when CUDA isn't available), **32 GB RAM**, and an **NVMe SSD**. Place the repo in a **path without spaces** (e.g. `D:\MoE-Turbo`).
 
-> [!TIP]
-> **Hugging Face Hub + `hf-mirror.com`（支持国内免代理高速下载 & 后续单文件增量升级）**
->
-> - 👉 **Hugging Face 官方仓库**：[`https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64`](https://huggingface.co/TRIPqing/Qwen4-8G-Turbo-Win64)
-> - 👉 **国内镜像直达（免代理）**：[`https://hf-mirror.com/TRIPqing/Qwen4-8G-Turbo-Win64`](https://hf-mirror.com/TRIPqing/Qwen4-8G-Turbo-Win64)
->
-> 下载本仓库或 HF 仓库中的 **`Install-From-HuggingFace.ps1`**，在 PowerShell 中一行命令自动优先走国内镜像、断点续传、SHA-256 校验并解压内置 Python 运行时（以后出新版只需重跑同一条命令，只下载改动的小文件）：
-> ```powershell
-> powershell -ExecutionPolicy Bypass -File .\Install-From-HuggingFace.ps1 -Target "D:\Qwen4\Qwen4-35B-A3B-Heretic-v3-Q4_K_Pure-Win64"
-> ```
+Easiest option: double-click **`MoE-Turbo.cmd`**. The first run sets up the environment, engine, and model assets automatically and launches the server; every run after that starts right up.
 
-### 2. 三步极速启动（Windows 10 / 11 + NVIDIA GPU）
+Or from PowerShell:
 
 ```powershell
-# Hugging Face 一键脚本：运行 Install-From-HuggingFace.ps1 后进入目标目录执行 .\Qwen4.cmd start
-# 如使用分卷包：将所有分卷下载至同一文件夹后运行一键校验与解压脚本
-.\Extract-Portable.ps1
-
-# 完成后双击桌面生成的「启动 Qwen4 推理服务」快捷方式，或在目录内运行 .\Qwen4.cmd start 即可投入使用！
+cd D:\MoE-Turbo
+.\MoE-Turbo.cmd setup      # Prepare isolated .venv, engine & model assets
+.\MoE-Turbo.cmd doctor     # Check driver, disk, toolchain & model health
+.\MoE-Turbo.cmd start      # Start the background service and wait until ready
+.\MoE-Turbo.cmd status     # Inspect status, ports & log paths
 ```
 
-### 3. 标准 OpenAI API 无缝接入
+Everyday commands:
 
-服务启动后默认提供标准 OpenAI 兼容接口（`http://127.0.0.1:8051/v1`），模型名称填写 **`Qwen4-35B-A3B`**：
+```powershell
+.\MoE-Turbo.cmd stop                       # Stop service and free VRAM
+.\MoE-Turbo.cmd rebuild                    # Incrementally rebuild after kernel/patch edits (stop first)
+.\MoE-Turbo.cmd fill --context 1048576     # Push full 1M context boundary check (stop first)
+```
+
+- Already have weights on disk? Pass `--reuse D:\your-models --no-download` to hardlink them without re-downloading.
+- No MSVC / CUDA build tools? Pass `--stock` to fetch the pinned CUDA engine directly.
+- All caches, temp files, Python environment, and model weights stay inside the project directory — zero system clutter, no admin rights required. See [docs/SETUP.md](docs/SETUP.md) for troubleshooting.
+
+---
+
+## One-Line Python API
+
+Skip the HTTP server and load the model straight inside your Python code (stop the background service first on 8 GB cards with `.\MoE-Turbo.cmd stop`):
 
 ```python
-from openai import OpenAI
+from moe_turbo import load
 
-client = OpenAI(
-    base_url="http://127.0.0.1:8051/v1",
-    api_key="local-no-key-required",
-)
-
-stream = client.chat.completions.create(
-    model="Qwen4-35B-A3B",
-    messages=[{"role": "user", "content": "用 Python 写一个高性能异步任务调度器"}],
-    stream=True,
-)
-
-for chunk in stream:
-    if chunk.choices[0].delta.content:
-        print(chunk.choices[0].delta.content, end="", flush=True)
+with load(context=65_536) as model:
+    result = model.generate(
+        "Explain why sparse expert routing is fast and memory-efficient in two sentences.",
+        effort="off",
+        max_tokens=128,
+    )
+    print(result.text)
 ```
 
-### 4. 主流 AI 编程与效率工具全兼容
-
-| 客户端 / Agent 框架 | 接入方式 | 支持状态 |
-| :--- | :--- | :---: |
-| **Cline / Roo Code** | OpenAI Compatible · `http://127.0.0.1:8051/v1` | ✅ 完美支持（高频 Tool Calling + 缓存提速） |
-| **OpenCode / Continue** | OpenAI Compatible · `Qwen4-35B-A3B` | ✅ 完美支持（1M 上下文代码库级理解） |
-| **Cherry Studio / Chatbox** | 自定义 OpenAI 服务 | ✅ 完美支持（深度思考 + 原生图文多模态） |
-| **Cursor / LangChain / AutoGen** | 标准 `/v1/chat/completions` | ✅ 完美支持（流式输出 + 结构化 JSON） |
+The loader automatically plans placement from your VRAM, RAM, CPU topology, and context window. Pass a dict or a full `Plan` whenever you want complete control. Streaming, multi-turn `Chat`, tool calls, image inputs, and cancellation live in [docs/USAGE.md](docs/USAGE.md).
 
 ---
 
-## 🗺️ 开源路线图
+## Native APIs and Read-Only Monitor
 
-本仓库目前处于 **第一阶段（旗舰文档 + 实机压测 + 零依赖便携包首发）**，后续完整源码与跨平台工具链将按以下节奏陆续合入：
+MoE-Turbo speaks OpenAI, Anthropic, and Gemini natively right on your machine — no cloud proxy, no vendor accounts, no client lock-in.
 
-- [x] **Phase 1 — 旗舰便携包与实测基准首发**
-  - [x] 8GB 显存端侧 35B 无审查模型 186.67 tok/s 极限调优落地
-  - [x] 1,048,576 上下文窗口与 99.80% Agent 前缀缓存生产验证
-  - [x] Windows 一键离线便携包与中文部署配置指南公开发布
-- [x] **Phase 2 — 完整工程源代码正式开源（✅ v1.1.0 已合入）**
-  - [x] 开源高性能推理调度层、前缀缓存管理器、方案 B 多模态降采样与 OpenAI 网关源码（`serve.py`, `qwen_local/`）
-  - [x] 开源完整 C++/CUDA 原生引擎优化补丁（`native/qwen4-sm89.patch`）与 39 项单元测试（`tests/`）
-  - [x] 开源便携包构建、校验与老用户 28 MB 原地热更新流水线脚本（`setup_tools/`, `Extract-Portable.ps1`, `Apply-Update.ps1`）
-- [ ] **Phase 3 — 跨平台生态扩展（📋 规划中）**
-  - [ ] Linux / Docker 一键生产部署支持
-  - [ ] 多卡并行与 12GB / 16GB / 24GB 显存自适应档位预设
-  - [ ] Web 实时遥测仪表盘（显存、吞吐、缓存命中率可视化）
+| Service | Default Address | What's Included |
+| :--- | :--- | :--- |
+| Monitor | `http://127.0.0.1:8090` | Monochrome dark terminal dashboard: throughput, GPU / CPU, VRAM, KV & cache hits |
+| OpenAI | `http://127.0.0.1:8091/v1` | Chat Completions, Responses, Conversations, WebSocket streaming, tools & cancel |
+| Anthropic | `http://127.0.0.1:8092/v1/messages` | Messages, `count_tokens`, thinking, tools & full streaming events |
+| Gemini | `http://127.0.0.1:8093/v1beta` | GenerateContent, `streamGenerateContent`, CachedContent, Files & Interactions |
+
+Servers bind to loopback by default, and LAN monitoring stays strictly read-only. Start, stop, drain, reload, and cache clearing are restricted to local Windows commands. Local keys are generated on first launch at `.runtime/accounts.json` — keep `.runtime/` and `.work/` out of git.
 
 ---
 
-## ❓ 常见问题（FAQ）
+## What's Pushing the Hardware
 
-<details>
-<summary><strong>1. 真的只需要 8G 显存电脑就能跑吗？</strong></summary>
+- **Heterogeneous Expert Scheduling**: Hot experts stay in VRAM while cold experts run in parallel across contiguous DDR5 on the CPU, with Doorbell signaling and prefetching hiding latency behind compute.
+- **MFlashKV-Inspired 3-Tier KV**: VRAM hot tier, pinned-RAM warm tier, and NVMe cold tier (Windows Overlapped I/O / IOCP), turning 1M context into practical laptop capacity.
+- **DFlash2 Block Speculation**: Draft ahead in multi-token blocks and verify in parallel with the target model — when predictions hit, accept the whole chunk at once.
+- **Multi-Generation GPU Adaptation**: Probes RTX 20 / 30 / 40 / 50 Tensor Core features, precision paths, and WDDM pinning behavior dynamically behind a clean swappable executor port.
 
-是的！本文档展示的全部实测数据均跑在普通消费级 **8GB 显存游戏本（RTX 4070 Laptop 8GB）** 上，系统内存建议 `32GB` 及以上即可流畅获得完整的 35B 无审查满血能力与超长上下文体验。
-
-</details>
-
-<details>
-<summary><strong>2. 源代码什么时候提交到本仓库？</strong></summary>
-
-当前我们正在进行代码脱敏、模块解耦与文档规范化，完成后将第一时间推送至本仓库。欢迎点击右上角 **⭐ Star** 与 **👀 Watch**，代码开源瞬间即可收到 GitHub 通知。
-
-</details>
-
-<details>
-<summary><strong>3. 需要自己安装 Python、CUDA 或 PyTorch 吗？</strong></summary>
-
-完全不需要！官方提供的便携包已将所有运行环境与组件绿色封装，下载并运行 `Extract-Portable.ps1` 后即可双击桌面图标一键启停，真正做到开箱即用。
-
-</details>
-
-<details>
-<summary><strong>4. 我的代码和对话数据会上传到任何服务器吗？</strong></summary>
-
-绝不会。所有模型权重加载、上下文缓存与推理计算均 100% 运行在你的本地机器上，拔掉网线也能照常高速运行，彻底保护代码与个人隐私安全。
-
-</details>
+Deep dives and paper notes live in [NEXT_GEN_OPTIMIZATION_RESEARCH.md](NEXT_GEN_OPTIMIZATION_RESEARCH.md) and [docs/ITERATION_PLAN.md](docs/ITERATION_PLAN.md).
 
 ---
 
-## 📈 Star History
+## Further Reading
 
-<div align="center">
-
-如果你觉得「**8G 显存游戏本 186 tok/s 跑满血 35B**」足够硬核，请顺手点亮一颗 **⭐ Star**，这是推动完整源码加速开源的最大动力！
-
-<a href="https://star-history.com/#appergb/MoE-Turbo&Date">
-  <img src="https://api.star-history.com/svg?repos=appergb/MoE-Turbo&type=Date" alt="Star History Chart" width="100%" />
-</a>
-
-</div>
+- **Setup & Usage**: [Setup & Ops](docs/SETUP.md) · [Python API](docs/USAGE.md)
+- **Architecture & Roadmap**: [Architecture & Contracts](docs/architecture/README.md) · [Runtime Diagram](docs/architecture/current-runtime.html) · [Iteration Plan](docs/ITERATION_PLAN.md) · [Research Handbook](NEXT_GEN_OPTIMIZATION_RESEARCH.md)
+- **Verification & Records**: [Results](docs/RESULTS.md) · [Measurements](docs/MEASUREMENTS.md) · [Precision & Mixed Precision](docs/PRECISION_AND_MIXED_PRECISION.md) · [Ability Tests](docs/ABILITY.md) · [Protocol & Research Audit](docs/ARCHITECTURE_AND_RESEARCH_AUDIT.md) · [Team](docs/TEAM.md)
 
 ---
 
-## 📄 License
+## Upstream & Licenses
 
-本项目文档及后续开源代码将采用 [Apache License 2.0](LICENSE) 协议发布。
-
-<div align="center">
-  <br />
-  <sub>Built with obsession for local AI performance · <strong>Qwen4-8G-Turbo</strong></sub>
-</div>
+This project reuses and integrates open-source components such as PolyStrata, llama.cpp, and Chart.js, each under its original license. See [upstream/LICENSE.PolyStrata](upstream/LICENSE.PolyStrata), [upstream/chartjs/LICENSE.md](upstream/chartjs/LICENSE.md), and the pinned manifests and patch list under [upstream/](upstream/).

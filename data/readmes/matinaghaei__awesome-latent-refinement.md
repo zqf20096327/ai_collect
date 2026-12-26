@@ -71,6 +71,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 - **Looped mdlARC**: "Autoregressive transformer trained from scratch w/o LLMs". [![Paper](https://img.shields.io/badge/Paper-ARC%20Prize-blue.svg)](https://www.kaggle.com/competitions/arc-prize-2026-paper-track/writeups/looped-mdlarc-autoregressive-transformer-trained) [![Website](https://img.shields.io/badge/Website-Blog-blue.svg)](https://mvakde.github.io/blog/looped-mdlarc/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mvakde/mdlARC) [![Website](https://img.shields.io/badge/Website-Weights%20%26%20Data-blue.svg)](https://github.com/mvakde/mdlARC/releases/tag/v3.1-nov2026) [![Website](https://img.shields.io/badge/Website-Kaggle%20Notebook-blue.svg)](https://www.kaggle.com/code/mithilavakde/440e-1024d) [![Website](https://img.shields.io/badge/Website-ARC%20Data%20Squeeze-blue.svg)](https://github.com/mvakde/arc-data-squeeze)
 
+- **Circular Predictive Coding Unlocks Effective Depth**. [![arXiv](https://img.shields.io/badge/arXiv-2611.27610-b31b1b.svg)](https://arxiv.org/abs/2611.27610) [![Website](https://img.shields.io/badge/Website-Demo-blue.svg)](https://rel-int.github.io/CircularEP/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/rel-int/CircularEP)
+
 - **EBR**: "Energy-Based Reasoners: Your Recurrent Reasoner Should Be an Energy-Based Model". [![arXiv](https://img.shields.io/badge/arXiv-2611.08977-b31b1b.svg)](https://arxiv.org/abs/2611.08977) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://energy-based-reasoners.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/wwillchen/ebr) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/wxingxu/ebr)
 
 - **BoD**: "Best-of-Depth: Learning Exploratory Dynamics in Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2611.04663-b31b1b.svg)](https://arxiv.org/abs/2611.04663)
@@ -196,6 +198,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **Some Tokens Think, Others Remember: Separating Compute and Capacity in LLMs**. [![arXiv](https://img.shields.io/badge/arXiv-2605.30202-b31b1b.svg)](https://arxiv.org/abs/2605.30202v2)
 
+- **STARS**: "Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2605.26733-b31b1b.svg)](https://arxiv.org/abs/2605.26733) [![Paper](https://img.shields.io/badge/Paper-ICML-blue.svg)](https://proceedings.mlr.press/v306/yang26t.html) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/njuyxw/STARS)
+
 - **LT2: Linear-Time Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2605.20670-b31b1b.svg)](https://arxiv.org/abs/2605.20670) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/chili-lab/LT2)
 
 - **Sparse Layers are Critical to Scaling Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2605.09165-b31b1b.svg)](https://arxiv.org/abs/2605.09165) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/ml-ryanlee/looped-moe-scaling) [![Paper](https://img.shields.io/badge/Paper-NeurIPS-blue.svg)](https://neurips.cc/virtual/2026/poster/148156)
@@ -217,11 +221,13 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **Inner Loop Inference for Pretrained Transformers: Unlocking Latent Capabilities Without Training**. [![arXiv](https://img.shields.io/badge/arXiv-2602.14759-b31b1b.svg)](https://arxiv.org/abs/2602.14759)
 - **GTS**: "Inference-Time Scaling of Latent Reasoning with a Learnable Gaussian Thought Sampler". [![arXiv](https://img.shields.io/badge/arXiv-2602.14077-b31b1b.svg)](https://arxiv.org/abs/2602.14077)
 - **LoopFormer**: "Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation". [![arXiv](https://img.shields.io/badge/arXiv-2602.11451-b31b1b.svg)](https://arxiv.org/abs/2602.11451) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=RzYXb5YWBs) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://loopformer.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/ArmenAgha/loopformer) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/ArmenAgha/loopformer)
+- **ANIRA**: "Understanding Dynamic Compute Allocation in Recurrent Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2602.08864-b31b1b.svg)](https://arxiv.org/abs/2602.08864) [![Paper](https://img.shields.io/badge/Paper-ICML-blue.svg)](https://proceedings.mlr.press/v306/moosa26a.html) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/merlresearch/ANIRA)
+
 - **Depth-Recurrent Attention Mixtures: Giving Latent Reasoning the Attention it Deserves**. [![arXiv](https://img.shields.io/badge/arXiv-2601.21582-b31b1b.svg)](https://arxiv.org/abs/2601.21582)
 
 #### 2025
 
-- **Think-at-Hard**: "Selective Latent Iterations to Improve Reasoning Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2511.08577-b31b1b.svg)](https://arxiv.org/abs/2511.08577) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/thu-nics/TaH)
+- **Think-at-Hard**: "Selective Latent Iterations to Improve Reasoning Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2511.08577-b31b1b.svg)](https://arxiv.org/abs/2511.08577) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/thu-nics/TaH) [![Paper](https://img.shields.io/badge/Paper-ICML-blue.svg)](https://proceedings.mlr.press/v306/fu26t.html)
 
 - **Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence**. [![arXiv](https://img.shields.io/badge/arXiv-2511.07384-b31b1b.svg)](https://arxiv.org/abs/2511.07384) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mcleish7/retrofitting-recurrence) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/tomg-group-umd/retrofitting-recurrence)
 

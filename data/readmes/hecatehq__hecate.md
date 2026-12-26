@@ -76,7 +76,7 @@ The short version:
 - **Gateway:** one local API for OpenAI-compatible Chat Completions,
   Anthropic-shaped Messages, model discovery, failover, rate limits, provider
   health, and usage visibility.
-- **Console:** a React operator UI for Chats, Connections, Tasks, Projects,
+- **Console:** a React operator UI for Teammates, Connections, Tasks, Projects,
   Usage, Observability, and Settings.
 - **Native runtime:** queued task runs, tool-calling `agent_loop`, approvals,
   per-call sandbox policy, artifacts, retries, resumes, and event streams.
@@ -181,20 +181,20 @@ matters.
 
 ## Current Capabilities
 
-| Surface              | What works today                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Model gateway**    | OpenAI-compatible Chat Completions, Anthropic-shaped Messages, streaming, vision, model discovery, provider health, failover, retry, usage events, and custom OpenAI-compatible endpoints.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| **Connections**      | Cloud presets plus Ollama, LM Studio, LocalAI, llama.cpp-compatible servers, local discovery, health checks, credentials, dictation-route readiness, passive External Agent executable measurement and approval, optional diagnostics, and durable action grants.                                                                                                                                                                                                                                                                                                                                                                                                    |
-| **Chats**            | Provider-routed dictation, client-side read aloud through browser-reported local voices, Hecate turns with image and text/code attachments, External Agent turns with arbitrary file inputs, Hecate Chat selection of a frozen named runtime preset including additive tool-approval posture, tools-on task-backed turns with managed-workspace or current-folder execution, queued prompts, task/run/trace links, inline approvals, inline MCP Apps views, context packet snapshots, project-aware history, and workspace changes with rich per-file diffs.                                                                                                         |
-| **Projects**         | Cairnline-backed project identity, roots, context and skill metadata, roles, work items, assignments, handoffs, project memory, review artifacts, and memory candidates, presented through Hecate's native operator cockpit and execution links. Native assignment Tasks freeze and enforce their selected Work policy's tools, writes, network, approval, and browser posture.                                                                                                                                                                                                                                                                                      |
-| **Tasks**            | Native `agent_loop` Runs, globally reusable Work policies, one-time and cron Schedules with durable occurrence history, queue/lease execution, blocking approvals, streamed activity, artifacts, retry/resume, stale-Run recovery, MCP tool/App integration, MCP probe, MCP registry discovery, and a built-in report-only `qa` workflow that records its read-only contract and clearly labels agent-reported findings separately from Hecate-observed posture/evidence.                                                                                                                                                                                            |
-| **Browser tools**    | Optional local tools for Work-policy-backed native Tasks and tools-on Hecate Chats with explicit frozen grants. `browser_inspect` captures script-disabled static text; independent `browser_flow` runs one approved exact-origin sequence of 1–6 accessibility actions. Click/wait is the baseline; non-secret text entry needs a separate grant and exact-value approval. Every call uses a fresh process/profile and bounded text evidence. No uploads, downloads, screenshots, reusable saved browser state, External Agents, QA, or remote runtime. Private-IP controls apply per call. [See the contract.](docs/runtime/agent-runtime.md#browser-capabilities) |
-| **External Agent**   | Supervised local ACP sessions for Codex, Claude Code, Cursor Agent, and Grok Build, including file inputs, passive executable identity measurement, explicit runtime-host approval and start-time revalidation, fresh session handshakes, prompt-time vendor readiness, optional version/auth diagnostics, prompt-first action approvals, cancellation, and Git diff inspect/revert. External agents keep their own accounts/billing.                                                                                                                                                                                                                                |
-| **ACP agent**        | `hecate acp serve` exposes Hecate's native `agent_loop` to local ACP-capable editors and clients. Text prompts map to durable tasks and runs; Hecate retains provider routing, policy, approvals, artifacts, and observability. [See the ACP agent contract.](docs/runtime/acp.md)                                                                                                                                                                                                                                                                                                                                                                                   |
-| **Observability**    | OpenTelemetry traces/metrics/logs, response trace headers, local trace view, route reports, runtime stats, timing, token usage, and provider-reported cost where available.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| **Desktop app**      | Native bundles run the Hecate runtime as a sidecar. macOS Apple Silicon is launch-tested; Linux and Windows bundles are CI-built but still experimental.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| **Mobile companion** | Source-buildable iOS and Android apps sign in through Hecate Cloud, list hosted/desktop connections, and open the selected remote-safe Hecate UI in-app. They do not run agents or a local Hecate sidecar on the phone. [See current limits and build steps.](docs/operator/mobile-app.md)                                                                                                                                                                                                                                                                                                                                                                           |
-| **Sandbox policy**   | WorkspaceFS boundaries, ProcessRunner/GitRunner seams, env sanitisation, output caps, timeouts, and `bwrap` / `sandbox-exec` wrappers where available. This is not container-level isolation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Surface              | What works today                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Model gateway**    | OpenAI-compatible Chat Completions, Anthropic-shaped Messages, streaming, vision, model discovery, provider health, failover, retry, usage events, and custom OpenAI-compatible endpoints.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| **Connections**      | Cloud presets plus Ollama, LM Studio, LocalAI, llama.cpp-compatible servers, local discovery, health checks, credentials, dictation-route readiness, passive External Agent executable measurement and approval, optional diagnostics, and durable action grants.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| **Teammates**        | Conversations and [profiles](docs/runtime/chat-sessions.md#teammate-profiles) for personal and project work. Provider-routed dictation, client-side read aloud through browser-reported local voices, Hecate turns with image and text/code attachments, External Agent turns with arbitrary file inputs, Hecate Chat selection of a frozen named runtime preset including additive tool-approval posture, tools-on task-backed turns with managed-workspace or current-folder execution, queued prompts, task/run/trace links, inline approvals, inline MCP Apps views, context packet snapshots, project-aware history, and workspace changes with rich per-file diffs. |
+| **Projects**         | Cairnline-backed project identity, roots, context and skill metadata, roles, work items, assignments, handoffs, project memory, review artifacts, and memory candidates, presented through Hecate's native operator cockpit and execution links. Native assignment Tasks freeze and enforce their selected Work policy's tools, writes, network, approval, and browser posture.                                                                                                                                                                                                                                                                                           |
+| **Tasks**            | Native `agent_loop` Runs, globally reusable Work policies, one-time and cron Schedules with durable occurrence history, queue/lease execution, blocking approvals, streamed activity, artifacts, retry/resume, stale-Run recovery, MCP tool/App integration, MCP probe, MCP registry discovery, and a built-in report-only `qa` workflow that records its read-only contract and clearly labels agent-reported findings separately from Hecate-observed posture/evidence.                                                                                                                                                                                                 |
+| **Browser tools**    | Optional local tools for Work-policy-backed native Tasks and tools-on Hecate Chats with explicit frozen grants. `browser_inspect` captures script-disabled static text; independent `browser_flow` runs one approved exact-origin sequence of 1–6 accessibility actions. Click/wait is the baseline; non-secret text entry needs a separate grant and exact-value approval. Every call uses a fresh process/profile and bounded text evidence. No uploads, downloads, screenshots, reusable saved browser state, External Agents, QA, or remote runtime. Private-IP controls apply per call. [See the contract.](docs/runtime/agent-runtime.md#browser-capabilities)      |
+| **External Agent**   | Supervised local ACP sessions for Codex, Claude Code, Grok Build, and legacy Cursor Agent installations, including file inputs, passive executable identity measurement, explicit runtime-host approval and start-time revalidation, fresh session handshakes, prompt-time vendor readiness, optional version/auth diagnostics, prompt-first action approvals, cancellation, and Git diff inspect/revert. External agents keep their own accounts/billing.                                                                                                                                                                                                                |
+| **ACP agent**        | `hecate acp serve` exposes Hecate's native `agent_loop` to local ACP-capable editors and clients. Text prompts map to durable tasks and runs; Hecate retains provider routing, policy, approvals, artifacts, and observability. [See the ACP agent contract.](docs/runtime/acp.md)                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Observability**    | OpenTelemetry traces/metrics/logs, response trace headers, local trace view, route reports, runtime stats, timing, token usage, and provider-reported cost where available.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| **Desktop app**      | Native bundles run the Hecate runtime as a sidecar. macOS Apple Silicon is launch-tested; Linux and Windows bundles are CI-built but still experimental.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Mobile companion** | Source-buildable iOS and Android apps sign in through Hecate Cloud, list hosted/desktop connections, and open the selected remote-safe Hecate UI in-app. They do not run agents or a local Hecate sidecar on the phone. [See current limits and build steps.](docs/operator/mobile-app.md)                                                                                                                                                                                                                                                                                                                                                                                |
+| **Sandbox policy**   | WorkspaceFS boundaries, ProcessRunner/GitRunner seams, env sanitisation, output caps, timeouts, and `bwrap` / `sandbox-exec` wrappers where available. This is not container-level isolation.                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 
 Design direction that is not yet a runtime contract:
 
@@ -286,48 +286,110 @@ in [`.env.example`](.env.example).
 
 ### Add a provider
 
-On first boot, Chats is available immediately. If Hecate detects a local runtime
+On first boot, the Teammates workspace opens immediately. If Hecate detects a local runtime
 such as Ollama or LM Studio, the first-run card can add it in one click. For
 manual setup, open **Connections -> Add provider**.
 
-![Chats first-run state with detected local providers and one-click setup](docs/screenshots/chat-empty.png)
+![Teammates first-run state with detected local providers and one-click setup](docs/screenshots/chat-empty.png)
 
 Cloud providers need an API key. Local providers need a running local server
 URL, usually the preset default. Custom OpenAI-compatible endpoints can be added
 from the same modal when the preset catalog is not enough.
 
-After a provider is saved, Hecate discovers models and the Chats picker becomes
+After a provider is saved, Hecate discovers models and the model picker becomes
 routable. The full provider catalog, env bootstrapping, custom-endpoint
 walk-through, and credential rotation live in
 [Providers](docs/operator/providers.md).
 
 ### Message a teammate
 
-Open **Chats → No project → Teammates → New** and pick **Personal teammate**
-or someone in the [teammate directory](docs/operator/projects.md#teammates-and-project-rosters).
-Choose a tool-capable model and send a message. Hecate starts an empty
+Open **Teammates → No project** and choose a tool-capable model. With no
+conversation selected, send a message to start with your **Personal teammate**.
+You can also start a new personal thread or pick someone from the
+[teammate directory](docs/operator/projects.md#teammates-and-project-rosters).
+If your selected Personal policy changes, use **Refresh work policies**,
+review the permissions and choose a policy again before sending.
+Hecate starts an empty
 workspace for this conversation. Reopen the same thread to keep working
 with its files, approvals and run history. [How teammate conversations work](docs/runtime/chat-sessions.md#personal-teammate-conversations).
 
-To give a teammate instructions and permissions for Chat, choose a Work policy
-under **Project roster → Edit → Chat profile**. A personal thread keeps the
+Use [**Profiles**](docs/runtime/chat-sessions.md#teammate-profiles) to find or
+create a teammate, check their live status and background goals, review lessons
+and work history, or resume a conversation.
+To give a named teammate instructions and permissions for Chat, choose a Work
+policy under **No project → Profiles → Edit teammate → Chat profile**.
+A personal thread keeps the
 profile it starts with. A project thread uses the selected teammate's profile
 for each turn. Project responsibilities and assignments are separate.
 
 Open **Work history** in personal Chat settings or beside a project roster
 member to see how recent native tasks went on the first attempt. Retries
-and resumes are counted separately. [What counts as an outcome](docs/runtime/chat-sessions.md#teammate-work-history).
+and resumes are counted separately. Hecate flags rising first-run failures
+among [comparable runs](docs/runtime/chat-sessions.md#teammate-work-history).
+Use [Benchmark lessons](docs/runtime/chat-sessions.md#benchmark-lessons) to
+try the same questions with and without reviewed lessons on a local provider.
 
-For a shared thread, select a project in **Chats**, then **Project teammates → New**.
+Use **Private memory** alongside it to save, correct, pause or forget a
+lesson. In a teammate conversation, try `Remember that we use Bun.` When
+**Review memory** replaces Send, check the teammate and scope, preview the
+wording and confirm. Use `/correct` or `/forget` to choose an existing lesson.
+[Private lessons](docs/runtime/chat-sessions.md#private-teammate-memory)
+stay out of model requests by default. Choose a provider and model, then
+**Preview private lessons** to review the wording and destination before
+using them on a native teammate task.
+
+On a project roster, **Private memory** can also [suggest a package
+manager](docs/runtime/chat-sessions.md#learning-from-project-work) after two
+tasks find matching evidence. Review, edit or dismiss the suggestion.
+Nothing is adopted or shared automatically. To [share a saved project
+lesson](docs/runtime/chat-sessions.md#sharing-a-project-lesson), choose
+**Share** and review the exact version and teammate. You can stop sharing
+without deleting your lesson.
+
+Want to keep yesterday's files without the transcript? Open a teammate in
+**Profiles**, choose **Reuse files from…** under **Workspace**, then select
+**New conversation**. Both conversations [use the same live files](docs/runtime/chat-sessions.md#reuse-files-in-a-new-conversation).
+
+For a shared thread, select a project in **Teammates**, then **Project teammates → New**.
+If it's empty, choose **Open project roster** and add a teammate first.
 Choose someone on the roster. Use the **@** picker to hand the next turn to a
-different teammate. They get the same managed files and recent conversation,
+different teammate. They get the same managed files and recent non-private exchanges,
 with a separate task you can inspect. [Project conversations](docs/runtime/chat-sessions.md#project-teammate-conversations).
 
-### Chat with or without tools
+Want the lead to coordinate the work? Choose a provider and model, open
+**Delegate this turn**, then select up to two colleagues. Ask Athena to
+have Hermes implement a change, Apollo review it, and report back.
+[Delegation](docs/runtime/chat-sessions.md#delegating-a-project-turn)
+stays within that message and uses each teammate's own permissions.
 
-Hecate Chat keeps direct model turns and tools-on task-backed turns in one
-transcript. Tools off sends through the gateway. Tools on uses the task runtime
-with approvals, artifacts, sandbox policy, and traces.
+Want work to continue while you leave the thread? Choose
+[**Background goal**](docs/runtime/chat-sessions.md#background-goals).
+Optionally open **Goal helpers** and choose up to two project teammates.
+The owner can ask one of them for help, then returns to verify and report.
+Each launch, including help, runs up to three Tasks while Hecate is open. Return to
+review the result, answer a blocker or continue from the last report.
+When the goal is **Ready for review**, choose **Accept & close** to record
+your decision, or **Request changes** to send the teammate feedback.
+
+For a repeating check, open **Recurring work** beside a teammate on the
+project roster. [Create a Task and review its permissions](docs/operator/projects.md#recurring-work)
+before scheduling it. For example, ask Athena to check the release checklist
+every weekday at 09:00, or choose **When a Task fails** to run her review
+only after a specific project Task fails.
+
+Open **Inbox** in the status bar. **Waiting for you** counts approvals, goals
+that need attention and failed recurring work. **Reports** shows completed
+recurring work separately. Open a [teammate report](docs/operator/projects.md#teammate-inbox)
+to read the final answer in the original Task run. Choose **Ask Athena**
+to start a new conversation with a quote from the report. You can edit the
+question and quote before sending.
+
+### Tools and approvals in Chat
+
+New native conversations always use teammates. Tools stay on, but a
+teammate can answer without calling a tool. Each turn uses the task runtime
+with approvals, artifacts, sandbox policy, and traces. Existing non-teammate
+chats retain their direct-model and task-backed modes.
 
 When a Chat uses a Work policy, its tools-on backing Tasks also keep the
 policy's frozen approval posture. `require` asks before every otherwise allowed
@@ -345,7 +407,8 @@ and see the linked tool outcome, including partial interactions. Reloading a
 report does not rerun the browser.
 See [browser tools in Chat](docs/runtime/chat-sessions.md#browser-tools-in-hecate-chat).
 
-Before task-backed work starts, chat settings choose **Managed workspace** or
+Teammates use a managed workspace. In existing non-teammate chats, before
+task-backed work starts, chat settings choose **Managed workspace** or
 **Current folder**. Managed execution works in a separate Hecate-owned
 workspace and leaves the selected source folder untouched; Current folder lets
 tools edit the selected working tree directly. Hecate snapshots that posture
@@ -354,8 +417,8 @@ chat cannot silently switch execution boundaries.
 
 ![Hecate Chat transcript with direct turns, task-backed turns, run links, trace links, and activity details](docs/screenshots/chat.png)
 
-If the selected model cannot call tools, Hecate keeps the chat usable as direct
-model chat and makes the tools-unavailable state visible.
+If tool support isn't confirmed, choose a tool-capable model for your
+teammate. Only non-teammate chats support direct-model fallback.
 
 Native Hecate Chat accepts UTF-8 text and code files (including Markdown, JSON,
 CSV, and source code) with Tools on or off, without requiring image support.
@@ -457,13 +520,16 @@ Check off each preview as you read it. **Next unreviewed** follows your search
 and opens the next unchecked preview. If a reviewed diff changes, Hecate clears
 its checkmark on refresh and labels it **Changed since review**.
 
-![Chats workspace with the Workspace changes panel open, file tree filtering, and a rich per-file diff](docs/screenshots/chat-workspace-diff.png)
+![Teammates workspace with the Workspace changes panel open, file tree filtering, and a rich per-file diff](docs/screenshots/chat-workspace-diff.png)
 
 ### Supervise External Agents
 
-External Agent sessions use Hecate's built-in ACP adapters for owned
-integrations and direct local ACP CLIs for Cursor and Grok. Hecate supervises
-the session but does not proxy or pool those vendors' credentials.
+Hecate embeds ACP adapters for Codex and Claude Code. For **Grok Build**
+(formerly Cursor), install the [unified CLI](https://docs.grok.com/build/overview)
+on the runtime host. Hecate uses its built-in ACP mode. Existing **Cursor Agent
+(legacy)** chats keep their original adapter; start a new Grok Build chat to
+switch. See [Grok Build and legacy Cursor Agent](docs/runtime/external-agents.md#grok-build-and-legacy-cursor-agent)
+for discovery and upgrade details.
 Before first use, open **Connections**, review the measured canonical path and
 SHA-256, and approve that exact app identity. Discovery and opening Connections
 remain passive; **Check**, **New chat**, auth/logout, and deferred embedded
@@ -475,7 +541,7 @@ connection does not stop the agent; reopen the chat to follow it, or use
 **Stop** when it should not continue. Quitting the desktop app is different:
 the app shuts down the Hecate runtime and cancels and drains active agents.
 
-![Chats workspace with an external-agent file-write approval waiting for operator review](docs/screenshots/chat-agent-approval.png)
+![Teammates workspace with an external-agent file-write approval waiting for operator review](docs/screenshots/chat-agent-approval.png)
 
 Approvals surface as blocking operator prompts before gated actions can proceed.
 

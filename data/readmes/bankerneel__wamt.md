@@ -1,22 +1,19 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.png">
-    <img src="docs/assets/banner.png" alt="Who Ate My Tokens? Token observation layer for T3 Code, Claude Code and Codex" width="100%">
-  </picture>
+  <img src="docs/assets/banner.png" alt="Who ate my tokens? Know when it gets dark. For T3 Code, Claude Code and Codex" width="100%">
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3a2f3d"></a>
-  <img alt="Rust" src="https://img.shields.io/badge/built%20with-Rust-c49012">
-  <img alt="macOS, Linux and Windows" src="https://img.shields.io/badge/macOS%20Linux%20Windows-supported-8d5fc0">
-  <img alt="Local only" src="https://img.shields.io/badge/data-stays%20local-3f7fc2">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-17304a"></a>
+  <img alt="Rust" src="https://img.shields.io/badge/built%20with-Rust-c45d61">
+  <img alt="macOS, Linux and Windows" src="https://img.shields.io/badge/macOS%20Linux%20Windows-supported-235066">
+  <img alt="Local only" src="https://img.shields.io/badge/data-stays%20local-3f7284">
 </p>
 
 # Who Ate My Tokens
 
 *Your agents, caught snacking live.*
 
-A local, read-only companion for T3 Code. See what your agents are doing, what needs you, and what it cost. WAMT also reads Claude Code and Codex usage for limits, history and API-equivalent costs. One Rust binary serves five dashboard views and the data stays on your machine.
+A local companion for T3 Code, read-only unless you turn on [control mode](docs/control-mode.md). See what your agents are doing, what needs you, and what it cost. WAMT also reads Claude Code and Codex usage for limits, history and API-equivalent costs. One Rust binary serves five dashboard views and the data stays on your machine.
 
 Open it at <http://127.0.0.1:7317> once it is running.
 New to WAMT? Read the [user guide](docs/guide.md).
@@ -31,7 +28,7 @@ The dashboard is one control room with five views: Now, Agents, Spend, PRs and B
 | ![Agents showing the agent that waits for you](docs/screenshots/agents-light.webp)<br>**Agents** answers who is in a family, what each agent is doing, and what it used. | ![Agents in the dark theme](docs/screenshots/agents-dark.webp)<br>**Agents** after dark shows the same family and selected agent. |
 | ![Board grouped by project](docs/screenshots/board-light.webp)<br>**Board** answers where work sits by project: working, waiting, in review, done or error. | ![Board in the dark theme](docs/screenshots/board-dark.webp)<br>**Board** after dark shows the same project lanes. |
 | ![Pull requests grouped by project](docs/screenshots/prs-light.webp)<br>**PRs** answers which pull requests were recorded, by project and state. | ![Pull requests in the dark theme](docs/screenshots/prs-dark.webp)<br>**PRs** after dark shows the same recorded pull requests. |
-| ![Spend Overview with the 5-hour plate](docs/screenshots/spend-light.webp)<br>**Spend** answers what tokens were used, what the plate and forecast say, and what it cost. | ![Spend Overview in the dark theme](docs/screenshots/spend-dark.webp)<br>**Spend** after dark shows the same plate and forecast. |
+| ![Spend Overview with the week as seven skies and the weekly limit](docs/screenshots/spend-light.webp)<br>**Spend** answers what tokens were used, what the plate and forecast say, and what it cost. | ![Spend Overview in the dark theme](docs/screenshots/spend-dark.webp)<br>**Spend** after dark shows the same week and weekly limit. |
 | ![Now on a phone in the light theme](docs/screenshots/now-mobile-light.webp)<br>**Now** at companion width stacks the same panels and moves the tabs to the bottom. | ![Now on a phone in the dark theme](docs/screenshots/now-mobile-dark.webp)<br>**Now** at companion width after dark keeps the same stack. |
 
 ## Features
@@ -132,9 +129,9 @@ The launcher also reads `WAMT_STATE`, `WAMT_URL` (probe URL, default `http://127
 ## Privacy and security
 
 - Read-only on `~/.t3`, `~/.claude` and `~/.codex`. The T3 database is opened in SQLite `mode=ro` with short read transactions; transcripts are read from the last byte seen, without filling the page cache. No source is written to, locked or copied. Nothing under `~/.t3/userdata/secrets` is read.
-- Metadata only: titles, models, statuses, tool names, times and token counts. Message text, tool inputs and outputs, commands and file paths never leave the parser.
+- Metadata only: titles, models, statuses, tool names, times and token counts. Message text, tool inputs and outputs, commands and file paths never leave the parser. In control mode, the text of a request you press Review on is shown to you and not kept.
 - The server listens on 127.0.0.1 only and refuses requests whose `Host` is not localhost. It sends a strict Content Security Policy and `nosniff`, and makes no requests to any outside host. Fonts, the logo and the favicon are compiled into the binary.
-- The only files written are in `.state/`: `transcripts.json` (offsets and numbers, about 150 KB), `t3.json` (which thread launched which, about 10 KB), `history.json` (daily totals older than the week, about 5 KB), `cc-limits.json` (Claude's two percentages and reset times) and `wamt.log`. Enabling the status line also writes `settings.json.bak` and `statusline-orig.json` there. Deleting `.state/` is always safe.
+- The only files written are in `.state/`: `transcripts.json` (offsets and numbers, about 150 KB), `t3.json` (which thread launched which, about 10 KB), `history.json` (daily totals older than the week, about 5 KB), `cc-limits.json` (Claude's two percentages and reset times) and `wamt.log`. Control mode adds `control.json` and `control-log.jsonl`. Enabling the status line also writes `settings.json.bak` and `statusline-orig.json` there. Deleting `.state/` is always safe.
 
 ## How the numbers are made
 
@@ -167,7 +164,9 @@ Use `/?demo#/agents` to try the family picker, or `/?demo#/spend` to explore the
 
 ## FAQ
 
-**Does this send anything anywhere?** No. There are no outgoing requests of any kind, and the server binds only to loopback.
+**Does this send anything anywhere?** No. Nothing leaves your machine, and the server binds only to loopback. With control mode on, WAMT also talks to T3 Code on the same machine.
+
+**Can I act on agents from here?** Yes, if you turn it on. Run `wamt control on`, pair with T3 once, and the dashboard can stop an agent, answer one request and start a task. Each action asks first. See [Control mode](docs/control-mode.md).
 
 **Can it change my agent settings?** No. It never writes to `~/.t3`, `~/.claude` or `~/.codex`. The status line installer is the one exception and it only edits `statusLine.command`, with a backup and an exact restore.
 

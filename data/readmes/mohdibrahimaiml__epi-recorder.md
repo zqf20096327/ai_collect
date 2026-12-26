@@ -22,7 +22,7 @@ epi demo --no-browser    # record → seal → verify, no API key
 
 **Here for the MCP server?** Claude Desktop: open `epi-recorder-mcp-<version>.mcpb` from the [latest release](https://github.com/mohdibrahimaiml/epi-recorder/releases/latest) (from v4.12.7). Any MCP client: paste `{"mcpServers":{"epi":{"command":"uvx","args":["epi-recorder-mcp"]}}}` into its settings (Claude Desktop, Cursor, VS Code) and it fetches EPI from PyPI itself ([details](#use-it-from-an-mcp-client)).
 
-Release **v4.13.1** — [what changed](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/CHANGELOG.md)
+Release **v4.13.2** — [what changed](https://github.com/mohdibrahimaiml/epi-recorder/blob/main/CHANGELOG.md)
 
 **[See a real decision record](https://epilabs.org/insurance/sample-claim-record/)** ·
 **[Interactive demo: Forge a log in 3s vs `.epi`](https://epilabs.org/forge-a-log/)** ·
@@ -95,10 +95,10 @@ there. Re-running never overwrites evidence: it writes `demo-2.epi`, `demo-3.epi
 <div align="center">
   <img
     src="https://raw.githubusercontent.com/mohdibrahimaiml/epi-recorder/main/docs/assets/epi-file-viewer-full.png"
-    alt="EPI offline viewer showing a sealed .epi file: timeline, integrity checks and decision context"
+    alt="The EPI viewer on a sealed file, offline: Refund approval investigation. Integrity verified, signature valid, the signer still has to be confirmed, and what was checked."
     width="900"
   />
-  <p><em>Forensic view of a sealed run. Sample artifact: <a href="https://github.com/mohdibrahimaiml/epi-recorder/blob/main/docs/assets/readme-demo.epi"><code>docs/assets/readme-demo.epi</code></a></em></p>
+  <p><em>A sealed run, opened with <code>epi view</code>. Sample file: <a href="https://github.com/mohdibrahimaiml/epi-recorder/blob/main/docs/assets/readme-demo.epi"><code>docs/assets/readme-demo.epi</code></a></em></p>
 </div>
 
 ## What a `.epi` file is
@@ -253,7 +253,7 @@ epi cloud login     # device code; nothing secret to copy
 epi demo            # record, seal, upload for that customer
 ```
 
-Free workspace: 1 customer relationship, 1 share link (7 days), 10 files a year and 30-day storage. **[EPI Approvals](https://epilabs.org/approvals) is $500 a month** for your whole company, with help to connect the first workflow; 3 customer relationships, 1,000 files a year and an independent witness for every decision are included. It is self-serve by card. Enterprise, from $20,000 a year, adds the gateway, the framework adapters and the guardrails and is arranged directly. [Compare plans](https://epilabs.org/plans). Witnessing on paid plans has no limit; Free records, seals and shares but does not witness.
+Free workspace: 1 customer relationship, 1 share link (7 days), 10 files a year and 30-day storage. **[EPI Approvals](https://epilabs.org/approvals) is $500 a month** for your whole company, with help to connect the first workflow; 3 customer relationships, 1,000 files a year and an outside witness for every decision are included. It is self-serve by card. Enterprise, from $20,000 a year, adds the gateway, the framework adapters and the guardrails and is arranged directly. [Compare plans](https://epilabs.org/plans). Witnessing on paid plans has no limit; Free records, seals and shares but does not witness.
 Recording and verification never depend on Cloud. Keys and trust pins live in `~/.epi/` (override `EPI_KEYS_DIR`/`EPI_HOME`); recordings are in `./epi-recordings/`.
 `epi keys remove-data` deletes only rebuildable caches (the view cache); add `--include-recordings` to delete sealed `.epi` recordings too. Without `--yes` it only lists the files and exits 0; with `--yes` it deletes them. It never deletes keys, trust pins, the seal ledger, witness state or configuration.
 

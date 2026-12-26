@@ -1,6 +1,6 @@
 # Korean DART MCP
 
-**OpenDART 83개 API를 15개 도구로.** 공시·재무·지분·XBRL + **버핏급 애널리스트 프레임(내부자 시그널·회계 리스크·퀄리티 체크리스트)** + **HWP/PDF 첨부 마크다운화**를 AI 어시스턴트에서 바로 사용.
+**OpenDART를 조회하고 분석하는 MCP 도구 18개** 공시·재무·지분·XBRL + **버핏급 애널리스트 프레임(내부자 시그널·회계 리스크·퀄리티 체크리스트)** + **HWP/PDF 첨부 마크다운화**를 AI 어시스턴트에서 바로 사용.
 
 [![npm version](https://img.shields.io/npm/v/korean-dart-mcp.svg)](https://www.npmjs.com/package/korean-dart-mcp)
 [![MCP 1.27](https://img.shields.io/badge/MCP-1.27-blue)](https://modelcontextprotocol.io)
@@ -157,9 +157,10 @@ HTS 에선 공시 하나하나 뒤져야 알 수 있는 것을 한 줄 프롬프
 → `disclosure_anomaly(corp="카카오")`
 
 ```
-카카오 (2023-04~2026-04): ⚠️ 경고, 점수 40/100
-- 정정공시 167/509건 (32.8%)  ← 임계(20%) 초과로 +30점
-- 자본 스트레스 공시 5건       ← +10점
+카카오 (2023-12~2026-12): ⚠️ 경고, 점수 50/100
+- 정정공시 174/580건 (30.0%)        ← 임계(20%) 초과로 +30점
+- 감사인 1회 교체 (삼일 → 삼정)     ← +10점, 주기적 지정에 따른 교체일 수 있음
+- 자본 스트레스 공시 18건            ← +10점
 - verdict: warning
 ```
 
@@ -173,9 +174,9 @@ HTS 에선 공시 하나하나 뒤져야 알 수 있는 것을 한 줄 프롬프
 
 ```
 기간: 당기 2023-12-31 / 전기 2022-12-31 / 전전기 2021-12-31
-계정 수: BS 52행 · IS 18행 · CF 12행 (whitelist 모드의 17/13/7행 대비 3배)
-마크다운 크기: 8,905자 (원본 XBRL 6MB → 99.85% 절감)
-계산 검증: ✅ 모두 일치 (0 건 위반)
+계정 수: BS 52행 · IS 18행 · CF 39행 (whitelist 모드의 17/13/7행 대비 3배 이상)
+마크다운 크기: 11,628자 (원본 XBRL 6MB → 99.8% 절감)
+계산 검증: ✅ 합계 72건 대조, 0.1%·5원을 넘는 차이 없음
 taxonomy roles: presentation 10개 · calculation 8개
 소요: 615ms
 ```
@@ -190,8 +191,8 @@ taxonomy roles: presentation 10개 · calculation 8개
 
 ```
 신한지주 2025 사업보고서 (rcept_no=20260318000826)
-BS 44행 · IS 49행
-계산 검증 위반: 3건 (금융업 특유 항목)
+BS 44행 · IS 49행 · CF 91행
+계산 검증: 합계 48건 대조, 불일치 0건
 → DX prefix (금융지주 전용) taxonomy 를 코드 변경 없이 자동 처리
 ```
 
@@ -312,7 +313,9 @@ DART 전용 XML(`dart4.xsd`)을 자체 파서로 heading·테이블 보존 마�
 
 ## 기존 DART 도구와의 차별점
 
-한국 DART 생태계 조사 결과 (2026-04-18 기준):
+한국 DART 생태계 조사 결과 (2026-04-18 기준)
+
+> 아래 비교는 조사 당시의 15개 도구 기준입니다. 현재는 증권신고서, 재무지표와 개별 API 조회를 포함해 18개입니다.
 
 | 기능 | OpenDartReader (438⭐, Python) | dart-fss (364⭐, Python) | hypn4/opendart-fss-mcp (85 도구) | RealYoungk/opendart-mcp (83 도구) | **korean-dart-mcp (15 도구)** |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -336,7 +339,7 @@ DART 전용 XML(`dart4.xsd`)을 자체 파서로 heading·테이블 보존 마�
 
 ### 정직한 약점
 
-- **엔드포인트 1:1 커버리지는 hypn4 (85 도구) / RealYoungk (83 도구) 가 더 넓음** — 희귀 엔드포인트 직접 호출이 필요하면 그쪽이 낫다. 이 프로젝트는 **83→15 압축**이라 자주 쓰는 조합을 제외한 엣지 엔드포인트는 제공하지 않음.
+- 전용 도구가 없는 API는 `dart_raw`로 조회할 수 있습니다. 호출할 때 OpenDART 작업 이름과 각 매개변수를 직접 지정해야 합니다.
 - 한국 DART MCP 시장 전체가 작아서 (최대 9⭐ · 2026-04 기준) 생태계 자체가 아직 초기.
 
 ---
@@ -462,7 +465,7 @@ npx -y korean-dart-mcp setup
 /plugin install korean-dart
 ```
 
-설치 시 OpenDART 인증키 입력 프롬프트가 뜸 (한 번만). 이후 15개 DART 도구 자동 활성화.
+설치 시 OpenDART 인증키 입력 프롬프트가 뜸 (한 번만). 이후 18개 DART 도구 자동 활성화.
 
 ---
 
@@ -499,7 +502,7 @@ npx -y korean-dart-mcp setup
 }
 ```
 
-저장 후 앱을 **재시작**하면 15개 DART 도구가 활성화됩니다.
+저장 후 앱을 **재시작**하면 18개 DART 도구가 활성화됩니다.
 
 > 이미 다른 MCP 서버를 쓰고 있다면, `"mcpServers": { ... }` 안에 `"korean-dart": { ... }` 부분만 추가하세요.
 
@@ -587,7 +590,7 @@ npm install -g korean-dart-mcp
 
 ---
 
-## 도구 구조 (15개)
+## 도구 구조 (18개)
 
 ### 기본 조회 (7)
 | 도구 | 용도 |
@@ -620,11 +623,18 @@ npm install -g korean-dart-mcp
 |---|---|
 | `get_attachments` | 공시 첨부 HWP/HWPX/PDF/DOCX/XLSX → 마크다운 ([kordoc](https://github.com/chrisryugj/kordoc)) + ZIP 재귀 파싱 |
 
+### 증권신고서·재무지표·개별 API (3)
+| 도구 | 용도 |
+|---|---|
+| `get_securities_filing` | 증권신고서 6종을 조회합니다. `filing_type`으로 유형을 고르고 `begin`과 `end`로 접수 기간을 지정합니다. |
+| `get_financial_indicators` | `corps`에 한 곳 이상을 지정해 재무지표를 비교합니다. `category="all"`은 수익성·안정성·성장성·활동성을 함께 조회합니다. |
+| `dart_raw` | 확장자를 뺀 `operation`과 문자열 값으로 된 `params`를 지정합니다. `binary=true`이면 파일 크기와 ZIP 여부를 반환합니다. |
+
 ---
 
 ## 주요 특징
 
-- **83 API → 15 도구** — OpenDART 전체(공시·재무·지분·주요사항·정기보고서·XBRL) 를 enum 압축. LLM 컨텍스트 8-10k → 6-8k 토큰
+- **MCP 도구 18개**로 공시·재무·지분·정기보고서·XBRL을 조회하고 분석합니다. 등록 목록은 [도구 레지스트리](src/tools/index.ts)에서 확인할 수 있습니다.
 - **회사명 자동 해결** — "삼성전자" / "005930" / "00126380" 어느 형식이든 자동 변환 (SQLite FTS 선적재, 24h TTL)
 - **버핏급 애널리스트 프레임** — raw 테이블 위에 **시그널/스코어/체크리스트** 레이어를 얹어 AI 에이전트가 바로 쓰도록 가공
 - **HWP/PDF 첨부 마크다운화** — [kordoc](https://github.com/chrisryugj/kordoc) 엔진으로 공시 원문 본문을 LLM 이 직접 읽음 (2.2MB PDF → 3.7초)

@@ -1,10 +1,14 @@
 # HUF
 
+[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](./LICENSE) [![REUSE status](https://github.com/tridz-dev/huf/actions/workflows/reuse.yml/badge.svg)](https://github.com/tridz-dev/huf/actions/workflows/reuse.yml)
+
 **Open-source AI infrastructure for any app. Build multi-agent solutions, automate AI-driven deterministic workflows, and keep your data under your control.**
 
 HUF is a complete, self-hosted AI layer built on open standards. It gives teams everything needed to create intelligent multi-agent solutions, ground them in real data, execute secure code sandboxes, manage multi-channel communication gateways, and orchestrate complex workflows — without sending data to third-party platforms or rebuilding infrastructure from scratch.
 
-[**Documentation**](https://docs.huf.ai/) | [**Report Issue**](https://github.com/tridz-dev/huf/issues) | [**Discussions**](https://github.com/tridz-dev/huf/discussions)
+[**Documentation**](https://docs.huf.ai/) | [**Report Issue**](https://github.com/tridz-dev/huf/issues) | [**Discussions**](https://github.com/tridz-dev/huf/discussions) | [**Trust Center**](./docs/trust/README.md)
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/tridz-dev/huf/badge)](https://scorecard.dev/viewer/?uri=github.com/tridz-dev/huf)
 
 <br/>
 
@@ -17,15 +21,14 @@ HUF is a complete, self-hosted AI layer built on open standards. It gives teams 
 
 > **Note:** HUF is under active development.
 
-## What's new in beta.12
+## What's new in beta.13
 
-- **LLM cost you can trust:** per-run cost with a visible source and breakdown, price sources (genai-prices, models.dev, LiteLLM, custom), global, provider and model overrides, negotiated discounts, daily price checks and unpriced runs.
-- **Knowledge and RAG:** redesigned knowledge library and test page, citations, metadata filters, reranking, and Couchbase and other external vector backends.
-- **Decision Runtime, DeskAI and apps:** policies and evaluation, DeskAI merged into Huf, app builder, and Skills over MCP.
-- **Playground, evaluations and flows:** evaluation datasets and gates, parallel flow execution with a debugger, and flow building from Hub chat.
-- **Runtime and MCP:** distributed runtime foundation, trace spans and OTLP export, public API v1, and a capability gateway for MCP.
+- **DeskAI:** chat history and New chat, live build status with guidance while it works, plan-first approval, richer answers and result cards, floating, docked and full screen layouts with an element picker.
+- **DeskAI authoring:** Studio page authoring, approval modes (Ask every time, Auto-apply drafts, Auto-apply drafts and publishing) with Undo, and an ERPNext setup playbook.
+- **Apps and WhatsApp:** apps can choose the assistant, approve actions and grant template and broadcast authoring; WhatsApp broadcast and failover guards, FLOW buttons and template performance.
+- **Embed and MCP:** the flow builder embed works behind a TLS proxy, and MCP gets optional OAuth passwords and a per-server SSE event limit.
 
-Upgrade with `bench migrate`. Full notes: [v1.0.0-beta.12](./docs/releases/v1.0.0-beta.12.md).
+Upgrade with `bench migrate` and `bench build --app huf`. Full notes: [v1.0.0-beta.13](./docs/releases/v1.0.0-beta.13.md).
 
 ---
 
@@ -383,6 +386,10 @@ bench restart
 
 ---
 
+## Security and Trust
+
+The [Huf Trust Center](./docs/trust/README.md) collects our security evidence: OpenSSF Scorecard, release SBOMs with verifiable build provenance, OWASP ASVS, LLM and Agentic Top 10 self-assessments, a threat model, and SOC 2 and ISO 27001 *readiness* mappings. Huf is self-hosted open-source software, so it is not itself SOC 2 or ISO certified. Report vulnerabilities privately as described in [SECURITY.md](./SECURITY.md).
+
 ## Security Notice
 
 **HUF uses LiteLLM as a dependency for AI provider routing.** On March 24, 2026, the LiteLLM team disclosed that PyPI releases `1.82.7` and `1.82.8` were compromised — both contained a malicious `.pth` startup payload injected into the package.
@@ -402,7 +409,8 @@ Upstream incident thread: https://github.com/BerriAI/litellm/issues/24518
 
 - [**Full Documentation**](https://docs.huf.ai/) — Guides, tutorials, and API reference
 - [**Feature guides**](./docs/features/README.md) — Knowledge, Agents, Tables, Flows, WhatsApp, with screenshots
-- [**Release notes: v1.0.0-beta.12**](./docs/releases/v1.0.0-beta.12.md)
+- [**Release notes: v1.0.0-beta.13**](./docs/releases/v1.0.0-beta.13.md)
+- [Release notes: v1.0.0-beta.12](./docs/releases/v1.0.0-beta.12.md)
 - [Release notes: v1.0.0-beta.11](./docs/releases/v1.0.0-beta.11.md)
 - [Release notes: v1.0.0-beta.10](./docs/releases/v1.0.0-beta.10.md)
 - [Release notes: v1.0.0-beta.9](./docs/releases/v1.0.0-beta.9.md)
@@ -425,7 +433,9 @@ Upstream incident thread: https://github.com/BerriAI/litellm/issues/24518
 
 ## License
 
-MIT License — see [LICENSE](./LICENSE) for details.
+Huf is licensed under the [GNU Affero General Public License v3.0 only](./LICENSE) (SPDX: `AGPL-3.0-only`). Licensing metadata for every file is recorded in [REUSE.toml](./REUSE.toml), and the license texts live in [LICENSES/](./LICENSES/).
+
+The citation paper listed above is a separate work licensed under CC-BY-4.0.
 
 ---
 

@@ -4,7 +4,7 @@
 
 Bridge **Google Antigravity CLI (`agy`)**, **Antigravity IDE**, and **Antigravity Desktop App** with **NEAR AI Cloud** (including TEE-classified models, DeepSeek, Qwen, GPT-6.3 Astra, and Anthropic Claude), **local/LAN OpenAI-compatible servers** (`ollama`, `mlx`, `lmstudio`, `llama-server`, `vLLM`), **cloud presets** (`openrouter`, `openai`, `anthropic`), **Google Colab GPUs**, **Grok (xAI)**, **OpenAI Codex**, and **Claude Code**.
 
-Pure Python 3.10+ standard library core (`dependencies = []`; optional `[verifiers]` and `[e2ee]` extras available). Primary CLI: `agy-bridge` (with backwards-compatible `nearai-agy` and `./nearai_agy.py` shims).
+Pure Python 3.10+ standard library core (`dependencies = []`; optional `[verifiers]`, `[e2ee]`, `[sdk]`, and `[adk]` extras available). Primary CLI: `agy-bridge` (with backwards-compatible `nearai-agy` and `./nearai_agy.py` shims).
 
 > [!IMPORTANT]
 > **Trust Boundary:** This tool routes requests and collects attestation evidence, but does **not** independently prove remote TEE execution end-to-end (`overall: unverified` until upstream verification contracts are published — see [`SECURITY.md`](SECURITY.md)). The `private` profile is **fail-closed** by default. Google Colab and Grok (xAI) are **non-TEE** external services; never send secrets or confidential code there.
@@ -43,6 +43,9 @@ Antigravity Bridge lets you use cloud, local, and specialist AI models together 
 - **Evaluating a new model or separating client projects?** Run side-by-side `--isolated` IDE/CLI sessions with live tool-calling probes (`probe --validate-tools`).
 - **Using Codex CLI, Claude Code, Cursor, or Zed?** Expose `tee_attestation_preflight`, `privacy_filter`, and `council_review` over standard stdio MCP (`agy-bridge mcp-serve`), plus opt-in `quota_status` and root-jailed `semantic_search` (`--enable-swarm-tools`).
 - **Running native Antigravity `/swarm` sessions?** Add pre-flight checks (`doctor --swarm`), snapshot-diffing `quota`, tiny-ack `--out --ack-json` outputs, advisory `colab lease`, or launch a multi-upstream Virtual Router (`swarm-tee`, `swarm-budget`, `swarm-hybrid`) with reservation-based `--max-spend-usd` protection.
+- **Graduating shrunk open models safely?** Manage Hosted Colab sessions (`colab hosted`), bundle sanitized Kaggle weekly-quota kernels (`kaggle status|fit|bundle`, non-TEE, `pricing_source="unknown"`), and run held-out local acceptance suites (`graduate init-suite|run`) before registering locally.
+- **Evidence-backed reviews & full-page Command Center (`v2.6`):** Attach sanitized runtime logs to `council`/`diff-review` (`--evidence [KIND:]PATH`, or inline `evidence_text` over MCP) with explicit `static_review_only` vs. `runtime_evidence_attached` labeling, open the `global` Bridge Command Center (`open_agy_bridge_command_center`), and inspect `.agy-profile.json`, `.attest.json`, and `.council.json` read-only (`open_agy_bridge_file_viewer`).
+- **Snapshots, async batch, Cloud Run GPU & interoperability (`v2.7`):** Check sanitized SHA-256-verified compatibility snapshots (`compat`), run DLP-gated async non-TEE batch offload (`batch`) and sanitized `eval decisions`, plan/probe scale-to-zero IAM-authenticated Cloud Run GPU vLLM peers (`cloudrun`), export A2A v0.3.0 Agent Cards (`a2a`), inspect optional `[sdk]`/`[adk]` adapters (`adapter`), and scope MCP servers with `--allow-tools` / `--caller-role` (plus `Watch`-status opt-in Streamable HTTP MCP).
 
 ---
 
@@ -78,12 +81,17 @@ export NEAR_AI_KEY="sk-..."
 | **Launch Antigravity Desktop App** side-by-side | `./bin/nearai-app-qwen --isolated` |
 | **Use TEE-only (`private`) models** *(checks attestation first; fails closed by default)* | `./bin/nearai-private-check` then `./bin/nearai-private --allow-unverified` |
 | **Keep Gemini as main agent + add NEAR AI specialist subagents** *(Method 2)* | `agy-bridge pro setup` then open a new `agy` / IDE chat |
-| **Connect any local/cloud provider preset** (`ollama`, `mlx`, `openrouter`, `openai`, `anthropic`) | `agy-bridge connect ollama` |
-| **Run multi-model adversarial review** (`frontier`, `tee-security`, `fast`) | `agy-bridge diff-review --staged` |
+| **Connect any local/cloud provider preset** (`ollama`, `mlx`, `litert`, `openrouter`, `openai`, `anthropic`, `grok`, `gemini`) | `agy-bridge connect ollama` *(or `connect litert` / `connect gemini --dlp redact`)* |
+| **Live CLI `statusLine` widget** *(zero-network context %, quota, trust, spend, Colab leases)* | `agy-bridge statusline --snippet` |
+| **Run multi-model adversarial review** (`frontier`, `tee-security`, `fast`, `--template debug-hypotheses`) | `agy-bridge diff-review --staged` |
+| **Package & validate `Bridge Council` Marketplace plugin** | `agy-bridge marketplace build-council --out ./dist/bridge-council` |
 | **Refresh floating `latest:*` frontier selectors** | `agy-bridge refresh-frontiers` |
 | **Private TEE vision / semantic search / voice transcription** | `agy-bridge vision`, `agy-bridge search`, `agy-bridge transcribe` |
 | **Unified cross-peer spend & local-savings ledger** | `agy-bridge ledger --by-peer --since 30d` |
-| **Expose TEE preflight, `privacy_filter`, and `council_review` via stdio MCP** | `agy-bridge mcp-serve` *(or `--print-config`)* |
+| **Async non-TEE batch offload with mandatory Layer-A DLP** | `agy-bridge batch submit --input jobs.jsonl --dry-run` |
+| **Plan a scale-to-zero IAM-authenticated Cloud Run GPU vLLM peer** *(dry-run, non-TEE)* | `agy-bridge cloudrun plan --project <proj> --model <hf-model>` |
+| **Expose TEE preflight, `privacy_filter`, and `council_review` via stdio MCP** | `agy-bridge mcp-serve` *(add `--enable-ui` for inline cards, `--untrusted-workspace` to block git diff, `--allow-tools`/`--caller-role external` for server-side scoping; `--transport http --allow-http-mcp` is Watch-status opt-in only)* |
+| **Export read-only A2A Agent Card or inspect optional SDK/ADK adapters** | `agy-bridge a2a export` / `agy-bridge adapter status --json` *(optional extras: `[sdk]`, `[adk]`)* |
 
 ---
 
@@ -111,13 +119,14 @@ NEAR AI currently lists ~65 models and updates its catalog frequently, while Ant
 | [`UserGuide.md`](UserGuide.md) | step-by-step onboarding, CLI/IDE/App workflows, Method 2 subagents, and troubleshooting |
 | [📺 27-Episode YouTube Series](https://www.youtube.com/playlist?list=PLJzVZZT1DsoQ) | 2–3 minute prompt-first walkthroughs for all 14 Use Cases (`Ep 00`–`Ep 26`) |
 | [`docs/USE_CASE_MATRIX.md`](docs/USE_CASE_MATRIX.md) | living Use-Case & Command Coverage Matrix (`UC01`–`UC14`, full CLI/profile/plugin/MCP reconciliation, 27-episode series tracker) |
-| [`docs/use-cases/`](docs/use-cases/) | 14 prompt-first Use Case playbooks (`01`–`14`) with concrete developer prompts, commands, and trust/cost boundaries |
+| [`docs/use-cases/`](docs/use-cases/) | 17 prompt-first Use Case playbooks (`01`–`14`, `16`–`18`) with concrete developer prompts, commands, and trust/cost boundaries |
 | [`ExecutiveBrief.md`](ExecutiveBrief.md) | a one-page overview of private TEE coding, guarantees, and deployment modes |
 | [`SECURITY.md`](SECURITY.md) | security boundary, vulnerability reporting, incident response, and attestation policy |
 | [`ArchitectureGuide.md`](ArchitectureGuide.md) | internals, engineering invariants, proxy hardening, and testing strategy |
 | [`docs/gateway-capability-matrix.md`](docs/gateway-capability-matrix.md) | confirmed Gateway endpoints, evidence semantics, and verification limits |
 | [`docs/verification-contract-answers.md`](docs/verification-contract-answers.md) | researched cryptographic verification specifications (TDX, NRAS, OHTTP, signatures) |
 | [`docs/verification-contract-questions.md`](docs/verification-contract-questions.md) | remaining upstream verification contract questions for NEAR AI |
+| [NEAR AI Stats](https://near.ai/stats) | live NEAR AI model uptime, latency, and throughput dashboard |
 | [`docs/LLM_SHRINKING_GUIDE.md`](docs/LLM_SHRINKING_GUIDE.md) | beginner-friendly guide to LLM sizing, quantization, `imatrix`, KV cache, LoRA, and edge shrinking |
 | [`docs/plans/COLAB_HF_MULTI_PEER_PLAN.md`](docs/plans/COLAB_HF_MULTI_PEER_PLAN.md) | multi-peer architecture & roadmap across NEAR AI, Colab/HF, local edge, and Grok |
 | [`docs/plans/V2_ANTIGRAVITY_BRIDGE_PLAN.md`](docs/plans/V2_ANTIGRAVITY_BRIDGE_PLAN.md) | v2.0 (`antigravity-bridge` / `agy-bridge`) clean-sheet architecture, fallback, DLP, council & peer roadmap |
@@ -135,15 +144,18 @@ Each playbook pairs plain-English Antigravity prompts with what `agy-bridge` aut
 | [`03-multi-model-council.md`](docs/use-cases/03-multi-model-council.md) | Multi-model adversarial code & diff review (`council`, `diff-review`) |
 | [`04-breaking-debugging-loops.md`](docs/use-cases/04-breaking-debugging-loops.md) | Pulling in independent specialist models to break debugging loops |
 | [`05-quotas-and-outages.md`](docs/use-cases/05-quotas-and-outages.md) | Automatic trust-preserving proxy failover, retries, and alternate routes |
-| [`06-local-and-lan-models.md`](docs/use-cases/06-local-and-lan-models.md) | Local & LAN OpenAI-compatible servers (`ollama`, `mlx`, `lmstudio`, `llama-server`, `local-model run`) |
+| [`06-local-and-lan-models.md`](docs/use-cases/06-local-and-lan-models.md) | Local & LAN OpenAI-compatible servers (`ollama`, `mlx`, `lmstudio`, `llama-server`, `litert`, `local-model run\|silicon`) |
 | [`07-private-routing-attestation-e2ee.md`](docs/use-cases/07-private-routing-attestation-e2ee.md) | Private TEE routing, abliterated open weights, attestation preflight, and opt-in E2EE |
-| [`08-private-non-chat-utilities.md`](docs/use-cases/08-private-non-chat-utilities.md) | Private TEE `vision`, local-SQLite semantic `search`, and Whisper `transcribe` |
+| [`08-private-non-chat-utilities.md`](docs/use-cases/08-private-non-chat-utilities.md) | Private TEE `vision`, semantic `search` (`--backend tee\|local`, `status`, `purge`), and Whisper `transcribe` (plus 30s Gemma 4 WAV budget helper) |
 | [`09-external-subscriptions-and-dlp.md`](docs/use-cases/09-external-subscriptions-and-dlp.md) | Reusing Codex, Claude Code, Grok, and external APIs with Two-Layer DLP |
 | [`10-budget-and-ledger.md`](docs/use-cases/10-budget-and-ledger.md) | Cost-tiered delegation (`--budget`) and the unified cross-peer usage ledger |
 | [`11-onboarding-and-diagnostics.md`](docs/use-cases/11-onboarding-and-diagnostics.md) | First setup (`init`, `doctor`, `sync-settings`), `--isolated` sessions, `probe`, `smoke-test`, `systems-test` |
 | [`12-outbound-mcp-server.md`](docs/use-cases/12-outbound-mcp-server.md) | Exposing `tee_attestation_preflight`, `privacy_filter`, and `council_review` via `mcp-serve` |
 | [`13-swarm-and-virtual-router.md`](docs/use-cases/13-swarm-and-virtual-router.md) | Native `/swarm` integration (`doctor --swarm`, `quota`, `--ack-json`, `colab lease`) & multi-upstream Virtual Router (`swarm-tee`, `swarm-budget`, `swarm-hybrid`) |
 | [`14-lightweight-side-pane-ui.md`](docs/use-cases/14-lightweight-side-pane-ui.md) | Choose a team, review usage and checks, then attach preferences. |
+| [`16-privacy-preserving-delegation.md`](docs/use-cases/16-privacy-preserving-delegation.md) | Offline data-flow inspection (`privacy explain\|simulate\|validate`), fresh-context dispatch & minimal `UC16` receipts |
+| [`17-scheduled-watchdogs-and-model-drift.md`](docs/use-cases/17-scheduled-watchdogs-and-model-drift.md) | Model drift baselines (`drift`), zero-LLM watchdogs & draft-only audits (`watchdog`), Desktop-App sidecars & advisory fail-open hooks (`sidecar`) |
+| [`18-empirical-cross-provider-benchmarking.md`](docs/use-cases/18-empirical-cross-provider-benchmarking.md) | Two-tier model/team benchmarking (`eval qualify\|run\|rank\|export-harbor\|ingest-otel\|history`), local eval history & NVIDIA NIM prototyping tier (`connect nim`) |
 
 ---
 
@@ -165,10 +177,15 @@ Profiles may set `"attestation_required": true` (enabled in [`profiles/private.j
 ### Run (CLI, IDE, and Desktop App)
 
 ```bash
-# Antigravity CLI (default)
-./nearai_agy.py run qwen                  # launch agy directly using profiles/qwen.json
-./nearai_agy.py run frontier models       # pass subcommands through to agy
-./nearai_agy.py run anthropic --model ... # override default model
+# Antigravity CLI (default — place Bridge flags BEFORE `--`, agy flags AFTER `--`)
+./nearai_agy.py run qwen                                      # launch agy using profiles/qwen.json
+./nearai_agy.py run frontier --max-spend-usd 2.0 -- --print hi # enforce SpendFuse on standard or router profiles
+./nearai_agy.py run frontier --isolated --dlp block -- --target custom # flags after `--` pass untouched to agy
+./nearai_agy.py run anthropic --model ...                     # override default model
+
+# Antigravity Web Hub (Method 1 — requires `--` before `--hub` / `--hub-port`)
+./nearai_agy.py run frontier -- --hub --hub-port 8090
+./nearai_agy.py run --offline frontier -- --hub --hub-port 8090
 
 # Antigravity IDE (Antigravity IDE.app)
 ./nearai_agy.py run qwen --target ide               # launch Antigravity IDE with NEAR AI models
@@ -191,6 +208,7 @@ Profiles may set `"attestation_required": true` (enabled in [`profiles/private.j
 >   so you can run a NEAR AI session side-by-side with a standard Google session).
 > - Custom install paths can be configured with `AGY_IDE_APP` / `AGY_IDE_BIN` and
 >   `AGY_DESKTOP_APP` / `AGY_DESKTOP_BIN`.
+> - **Flag grammar & `--max-spend-usd`:** Put Bridge flags (`--isolated`, `--dlp`, `--target`, `--direct`, `--max-spend-usd`, etc.) **before** `--`; everything **after** `--` is forwarded untouched to `agy`. `--max-spend-usd` is enforced on standard `run <profile>` and virtual router profiles (failing closed with HTTP `503` on missing pricing and HTTP `429` on budget exhaustion). `connect` and `local-model run` exit with code `2` if `--max-spend-usd` is passed without a pricing table.
 
 ### Inspect
 
@@ -310,11 +328,13 @@ Beyond NEAR AI Cloud (Peer 1), `nearai_agy.py` ships two optional stdlib-only pe
 ./nearai_agy.py colab status      # inspect uv/uvx, colab-mcp, google-colab-cli, and plugin state
 ./nearai_agy.py colab fit Qwen/Qwen2.5-1.5B-Instruct --explain  # size across Colab, Apple Silicon & m90n-edge
 ./nearai_agy.py colab script-hf Qwen/Qwen2.5-1.5B-Instruct --compare-tool-call --output /tmp/run_hf.py
-./nearai_agy.py colab shrink-hf Qwen/Qwen2.5-1.5B-Instruct --quants Q8_0,Q4_K_M,Q3_K_S --output /tmp/shrink.py
-./nearai_agy.py colab finetune-hf Qwen/Qwen2.5-1.5B-Instruct --validate-dataset ./data.jsonl --output /tmp/ft.py
+./nearai_agy.py colab shrink-hf Qwen/Qwen2.5-1.5B-Instruct --quants Q8_0,Q4_K_M,Q3_K_S --litertlm --output /tmp/shrink.py
+./nearai_agy.py colab finetune-hf Qwen/Qwen2.5-1.5B-Instruct --validate-dataset ./data.jsonl --litertlm --output /tmp/ft.py
 ./nearai_agy.py colab serve Qwen/Qwen2.5-1.5B-Instruct --backend llama-server --output /tmp/serve.py
 
-# Mode B Live Serving Bridge (Apple Silicon, LAN Lenovo M90n-1, Colab tunnel, or any HTTPS OpenAI endpoint)
+# Mode B Live Serving Bridge & Local Silicon Inventory (Apple Silicon/ANE, RTX, Intel NPU, LAN M90n-1, Colab tunnel)
+./nearai_agy.py local-model silicon --json
+./nearai_agy.py connect litert --model gemma-4
 ./nearai_agy.py local-model run --url http://127.0.0.1:8080/v1 --model qwen2.5-1.5b-q4 --target cli
 ./nearai_agy.py local-model run --url http://m90n.local:8080/v1 --allow-lan --target ide --isolated
 
@@ -540,6 +560,15 @@ never written into a generated launcher.
   `probe` instead — it is the only reliable health check.
 - Model ids are **case-sensitive** (`Qwen/Qwen3.8-27B` ≠ `qwen/qwen3.8-27b`) and
   the catalog contains both, so ids are passed through verbatim.
+- **Platform & Security Boundaries (Dec 2026):**
+  - **Lifecycle hooks (`hooks.json`):** User and workspace hooks **fail open** on errors since Antigravity CLI `1.5.25` (Dec 5, 2026); only org-required `PreToolUse` hooks fail closed. Mandatory DLP enforcement remains inside `GatewayProxy`.
+  - **Mobile & Remote Control:** **Method 2** works end-to-end over encrypted WebRTC Remote Control (Android hardware-verified; iOS/iPadOS unverified), and `aux_pane` UIs fall back to plain text on mobile. **Method 1** custom-gateway sessions are excluded from the shared CLI server (`agy remote-control serve`). **Remote Agents** cloud VMs are non-TEE and isolated from `127.0.0.1` loopback proxies, private LAN servers, and local `stdio` MCP servers.
+  - **ACP (`agy acp`) & `agy --hub`:** ACP supports the **`genai` wire protocol only** (OpenAI-gateway configs fail to connect, with separate config precedence). `agy --hub` works with Method 1 via `nearai_agy.py run [--offline] <profile> -- --hub [--hub-port <port>]` (requiring `--` before `--hub` / `--hub-port`), but does not start scheduled/background sidecars, treats opened workspaces as trusted, and excludes `--print` and shared-server flags.
+  - **Direct Gemini Peer (`connect gemini`, `profiles/gemini.json`):** Connects Google AI / Gemini's OpenAI-compatible API (`GEMINI_API_KEY`, `https://generativelanguage.googleapis.com/v1beta/openai`) as an **external, non-TEE** route with `pricing_source: "unknown"` (never coerced to `$0.00` and never eligible as fallback from `tee_required` routes). Use `agy-bridge connect gemini --dlp redact` to apply Layer A secret redaction before outbound requests.
+  - **Live CLI `statusLine` (`agy-bridge statusline`):** Zero-network, crash-proof TUI status renderer combining Antigravity's `statusLine` stdin JSON (context %, quota %, reset countdown) with local ledger spend, trust tag (`[TEE]`/`[LOCAL]`/`[EXT]`), active Colab leases, and wait/local/failover guidance. Run `agy-bridge statusline --snippet` (or `--stack-with-default`) to emit the `settings.json` snippet.
+  - **Gateway Fragments (`admin_settings.json` vs `settings_sync.py`):** `agy 1.6.4` `--settings` rejects `models` and `customModels`; local Method 1 launches continue to use `settings_sync.py` (`customModels` + `jetski_state.pbtxt`). `agy-bridge gateway inspect|generate|validate|capabilities` emits Enterprise Gateway `admin_settings.json` (`models.list` / `models.listSource`) fragments to stdout or an explicit `--out` path (`0600`) only — never writing MDM paths or user `settings.json` — and `GatewayProxy` serves `GET /v1/models?format=antigravity` opt-in while keeping default `GET /v1/models` OpenAI-compatible.
+  - **Compatibility Snapshots & Sunset Migration Guides (`v2.7.0`):** Check sanitized, SHA-256-hashed model-hardware compatibility snapshots with `agy-bridge compat {export,check,diff}` (flags stale versions and local regressions; zero paths, prompts, or secrets). Migration guides: [Jules sunset (Dec 31, 2026)](docs/migrations/jules-sunset.md) and [Firebase Studio sunset (Mar 22, 2027)](docs/migrations/firebase-studio.md).
+  - **Hardware-Attested Verification Contracts (`v2.7.1`, `[verifiers]` extra):** Standalone `agy-bridge attest gcp-cs` verifies GCP Confidential Space (H100) `RS256` OIDC/EAT tokens against allowlisted Google JWKS, `eat_nonce`, `aud`, `exp`/`nbf`, `hwmodel`, `dbgstat == "disabled-since-boot"`, pinned `submods.container.image_digest`, `submods.nvidia_gpu.cc_mode == "ON"`, and GPU `hwmodel == "GCP_NVIDIA_H100"` (proves workload identity + CPU/GPU TEE state only, not per-invocation inference receipts). `agy-bridge attest ita` and `--pin-{,model-}{mr-td,mr-config-id,rt-mr3}` / `--ita-policy-id` verify caller-pinned `PS384`/`RS256` ITA JWTs from `portal[.eu].trustauthority.intel.com/certs` and TDX measurement registers while preserving NEAR AI `overall: unverified` pending upstream chained model-to-Gateway proof.
 - Only Python's standard library is used, and the core package targets Python 3.10+.
 - The generated bash avoids `"${arr[@]}"` on empty arrays because bash 3.2 (the
   macOS default) treats that as an unbound-variable error under `set -u`.

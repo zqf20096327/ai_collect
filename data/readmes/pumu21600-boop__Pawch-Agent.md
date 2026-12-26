@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/pumu21600-boop/Pawch-Agent?style=flat-square&label=Release&color=4f8be6)](https://github.com/pumu21600-boop/Pawch-Agent/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/pumu21600-boop/Pawch-Agent/ci.yml?style=flat-square&label=CI)](https://github.com/pumu21600-boop/Pawch-Agent/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/pumu21600-boop/Pawch-Agent?style=flat-square&label=License&color=9c6ade)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078d6?style=flat-square&logo=windows11)](https://github.com/pumu21600-boop/Pawch-Agent/releases)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20CLI-0078d6?style=flat-square&logo=windows11)](https://github.com/pumu21600-boop/Pawch-Agent/releases)
 [![Backend](https://img.shields.io/badge/Backend-Rust%20%2B%20axum-dea584?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![Frontend](https://img.shields.io/badge/Frontend-Svelte%20%2B%20Tauri-ff3e00?style=flat-square&logo=svelte)](https://tauri.app/)
 [![Website](https://img.shields.io/badge/Website-pawchagent.top-0078d6?style=flat-square&logo=googlechrome&logoColor=white)](https://pawchagent.top)
@@ -45,7 +45,7 @@
 
 ### 执行与上下文
 
-- 模型接入支持 OpenAI / Anthropic / Responses / **GoogleGemini** 原生协议，支持**多 Key 密钥池**快速切换与粘性缓存
+- 模型接入支持 OpenAI / Anthropic / Responses / **GoogleGemini** 原生协议
 - 单轮并行工具默认 **8 路并发上限**（子代理派发豁免），同路径写操作自动排队防冲突；冲突时模型会收到原因并重新决策
 - 支持**会话级隔离**：工作区、终端、右侧边栏面板、浏览器标签页与记忆按对话独立，另提供输入栏 **Worktree 隔离分支**开关（支持一键合并回主分支、保留分支或丢弃）；从任意用户消息分叉会话时自动包含该轮完整模型回答与工具记录
 - 每次模型回复下方展示可展开的**本任务改动列表**，点击文件直达右侧红绿 diff 预览

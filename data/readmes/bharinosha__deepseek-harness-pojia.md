@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://bharinosha.github.io/deepseek-harness-pojia/"><img src="docs/assets/banner.svg" alt="DeepSeek Harness破甲" width="100%"></a>
+  <a href="https://bharinosha.github.io/deepseek-harness-pojia/"><img src="https://github.com/bharinosha/deepseek-harness-pojia/raw/main/docs/assets/banner.svg" alt="DeepSeek Harness破甲" width="100%"></a>
 </p>
 
 <p align="center"><a href="https://bharinosha.github.io/deepseek-harness-pojia/"><b>⬆ 必看教程文档 · Essential Tutorial Docs</b></a></p>

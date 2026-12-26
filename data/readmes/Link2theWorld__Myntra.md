@@ -12,7 +12,7 @@ Myntra is a free, open-source app for Windows and macOS that helps keep AI codin
 
 **Using AI apps on an Android phone is not recommended: your account may be banned.** See the [Android notes](android/README.md).
 
-[![Latest release](https://img.shields.io/github/v/release/Link2theWorld/Myntra?style=flat-square&color=555)](https://github.com/Link2theWorld/Myntra/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/Link2theWorld/Myntra?filter=concord-v*&style=flat-square&color=555)](https://github.com/Link2theWorld/Myntra/releases/latest)
 [![License](https://img.shields.io/github/license/Link2theWorld/Myntra?style=flat-square&color=555)](LICENSE)
 
 [普通话](README_zh_CN.md) · [粵語](README_yue.md) · **English** · [Русский](README_ru.md)
@@ -172,6 +172,16 @@ three levels whose numbers you can change. A page behind it lists the other prog
 coding apps, quota monitors, relays and scripts, with about how often. It only counts and warns, and reads the programs'
 own records on this computer; no vendor publishes a number that is safe.
 
+### Traffic usage and requests
+
+Two pages in the desktop app's sidebar, since 4.4.3.
+
+- **Traffic usage.** Charts a day, week, month or year, and lists what each app, server and site used. Pick an app to see
+  only the servers and sites it went to. Nothing is recorded until you choose **Start counting**. The record stays on this
+  computer, is left out of backups and can be cleared at any time. Hourly detail is kept for 35 days, then merged into days.
+- **Requests.** Shows which app sent each request, the site it went to and the server it used. Filter by app, server or
+  state, or search for a domain. Only the latest 2000 since Myntra was opened are kept, and none are written to disk.
+
 ### Your server, opened like a desktop
 
 - **Your own servers, managed in Myntra.** Servers deployed and paired with [Mintyx](https://github.com/Link2theWorld/mintyx)
@@ -265,34 +275,77 @@ outlives the core and holds from boot until Myntra takes over.
 
 ### My computer is offline after removing Myntra
 
-Removing Myntra with strict mode on, or without its uninstaller/package manager (such as deleting the Windows portable
-zip or manually deleting files on Linux), leaves its block in place, so nothing but the LAN gets through. Download the
-repair tool on another device and run it on this one, or run the Linux emergency repair command:
+If Myntra is still installed, turn strict mode off in its settings. If it is gone, follow these steps, which need no
+network:
 
-- **Windows**: download [MyntraRepair-windows-amd64.exe](https://github.com/Link2theWorld/Myntra/releases/download/v2.4.0/MyntraRepair-windows-amd64.exe)
-  ([arm64](https://github.com/Link2theWorld/Myntra/releases/download/v2.4.0/MyntraRepair-windows-arm64.exe) on an ARM
-  PC), run it and choose Yes at the administrator prompt. If "Windows protected your PC" appears, choose More info,
+1. Close any AI agent that is running. Afterwards Myntra no longer protects this computer, which connects directly from
+   your real IP address.
+2. If Myntra is still running, right-click its tray icon (menu bar icon on macOS) and choose Exit. Closing the window is
+   not enough.
+3. Open this page on another computer, save the command below in a text file, bring it over on a USB drive, then copy
+   and paste it. If you only have a phone, type it by hand.
+
+- **Windows portable version, 4.4.0 and later**: before you delete the folder, double-click
+  `Uninstall Myntra.exe` in it, choose Yes and press Enter. If "Windows protected your PC" appears, choose More info,
+  then Run anyway. Once it says Done, delete the folder. If the folder is already gone, unpack the same zip again
+  anywhere and run the program from there. For 4.3.0 and earlier, use the next entry.
+- **Windows**: right-click Start, choose the entry marked Admin, then Yes. Paste this line and press Enter:
+
+  ```powershell
+  powershell -NoProfile -Command "Set-Variable ErrorActionPreference Stop; cd -LiteralPath (Split-Path ((Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Services\MyntraConcordHelper').ImagePath -replace '^\W|\W? --owner-sid.*')); .\MyntraConcordHelper uninstall; .\MyntraConcordHelper --release-kill-switch"
+  ```
+
+  By hand, these three lines are enough. Press Enter after each:
+
+  ```powershell
+  cd "C:\Program Files\Myntra Concord"
+  .\MyntraConcordHelper uninstall
+  .\MyntraConcordHelper --release-kill-switch
+  ```
+
+  If the first line cannot find the path, Myntra was probably in another folder: run `sc.exe qc MyntraConcordHelper`, see
+  which folder `BINARY_PATH_NAME` gives, and replace the first line with it, as in
+  `pushd "C:\Users\Me\Downloads\Myntra"`.
+
+  Nothing is printed when it is done. If it prints `os error 5`, the window is not an administrator one: open the entry
+  marked Admin and start again. If it prints any other error, check your typing first. If the computer is still offline,
+  download the repair tool, [MyntraRepair-windows-amd64.exe](https://github.com/Link2theWorld/Myntra/releases/download/concord-v4.4.0/MyntraRepair-windows-amd64.exe)
+  ([arm64](https://github.com/Link2theWorld/Myntra/releases/download/concord-v4.4.0/MyntraRepair-windows-arm64.exe) on an ARM
+  PC) on another device, copy it over, run it and choose Yes. If "Windows protected your PC" appears, choose More info,
   then Run anyway.
-- **macOS**: download [MyntraRepair-macos.zip](https://github.com/Link2theWorld/Myntra/releases/download/v2.4.0/MyntraRepair-macos.zip),
-  unzip it, double-click `MyntraRepair.command` and enter your login password. If macOS will not open it, open
-  Terminal, type `sudo sh ` with a trailing space, drag `MyntraRepair.command` into the window, press Return and enter
-  your password.
+- **macOS**: on an administrator account, open Terminal, paste this line, press Return and enter your login password,
+  which does not show as you type:
+
+  ```bash
+  h='/Library/Application Support/Myntra Concord/MyntraConcordHelper'; sudo "$h" --release-kill-switch && sudo "$h" uninstall
+  ```
+
+  Nothing is printed after the password when it is done. If it prints `command not found` and the computer is still
+  offline, download the repair tool, [MyntraRepair-macos.zip](https://github.com/Link2theWorld/Myntra/releases/download/v2.4.0/MyntraRepair-macos.zip)
+  on another device, copy it over, unzip it, double-click `MyntraRepair.command` and enter your login password. If macOS
+  will not open it, type `sudo sh ` with a trailing space in Terminal, drag `MyntraRepair.command` into the window,
+  press Return and enter your password.
 - **Linux (Myntra Concord)**: if the package is still installed, run:
 
   ```bash
   sudo /usr/libexec/myntra-concord/MyntraConcordHelper --repair
   ```
 
-  If the files were manually deleted, run this emergency repair one-liner to disable the systemd units, remove the
-  `inet myntra_killswitch` nftables table, revert `systemd-resolved` DNS, and clear leftover state:
+  If the files were deleted by hand, run:
 
   ```bash
   sudo sh -c 'systemctl disable --now myntra-concord-helper.service myntra-concord-bootguard.service 2>/dev/null; rm -f /etc/systemd/system/myntra-concord-helper.service /etc/systemd/system/myntra-concord-bootguard.service; systemctl daemon-reload 2>/dev/null; nft delete table inet myntra_killswitch 2>/dev/null; resolvectl revert myntra0 2>/dev/null; rm -rf /etc/myntra-concord /var/lib/myntra-concord /run/myntra-concord; true'
   ```
 
-It lifts the block and turns strict mode off. On Windows it also removes a Helper service whose program is gone and
-gives WSL back its network settings; on macOS, once the app is gone, it deletes the copy of the core that runs as root.
-While Myntra is still installed, turning strict mode off in its settings is all it takes. The source is in
+If the computer is still offline, restart it.
+
+If web pages still do not open in a browser, the system proxy is probably still on, pointing at the app that was
+deleted. Turn it off: on Windows, Settings → Network & internet → Proxy → Use a proxy server; on macOS, System Settings →
+Network → the network in use → Details → Proxies.
+
+Why it happens: removing Myntra with strict mode on, or deleting its files without its uninstaller or package manager,
+leaves its block in place. That blocks the LAN too, except for devices on the allowlist. The steps above lift the block
+and turn strict mode off, and on Windows give WSL back its network settings. The source of the repair tool is in
 [`core/cmd/repair`](core/cmd/repair).
 
 ### Is Myntra a VPN? Do I need my own server?
@@ -355,13 +408,14 @@ does not limit any right GPL-3.0 grants you.
 | --- | --- | --- | --- |
 | Windows | Windows 10 and later, x64 and ARM64 | Installer or portable zip | x64 keeps updating; ARM64 stays on 3.5.0 |
 | macOS | macOS 12 and later, Apple silicon and Intel | DMG | Apple silicon keeps updating; Intel stays on 3.5.0 |
-| Linux (deb-based) | Debian 13, Ubuntu 26.04, x86_64 | `.deb` with its own apt repository | Stays on 3.5.0 |
-| Linux (rpm-based) | Fedora, x86_64 | `.rpm` with its own dnf repository | Stays on 3.5.0 |
+| Linux (deb-based) | Debian 13, Ubuntu 26.04, x86_64 | `.deb` with its own apt repository | Keeps updating |
+| Linux (rpm-based) | Fedora, x86_64 | `.rpm` with its own dnf repository | Keeps updating |
 | iOS | iOS 15 and later, iPhone and iPad | No download: build and sign it on a Mac with your own Apple developer account, as [ios/README.md](ios/README.md) explains | Rebuild from source yourself |
 | Android | Android 7.0 and later | `.apk` (arm64) from the [Android releases](https://github.com/Link2theWorld/Myntra/releases?q=android); see [android/README.md](android/README.md). **AI apps are not recommended on Android phones: your account may be banned** | Updated, with version numbers of its own |
 
-iOS and Android let no app set up a firewall of its own, so the phone apps have no strict mode. There is no kill switch
-on iOS, and on Android you turn it on in the system settings; see [Limitations](#limitations).
+iOS and Android let no app set up a firewall of its own, so the phone apps have no strict mode. The kill switch comes from
+the system: on iOS it is on from the start, and on Android you turn it on in the system settings; see
+[Limitations](#limitations).
 
 ### Get a release
 
@@ -371,16 +425,16 @@ Get the latest build from [GitHub Releases](https://github.com/Link2theWorld/Myn
 | --- | --- |
 | Windows 10 and later, x64 | `Myntra-Concord-<version>-windows-amd64-setup.exe`, or the `-portable.zip` |
 | macOS 12 and later, Apple silicon | `Myntra-Concord-<version>-macos-arm64.dmg` |
+| Linux (Fedora, x86_64) | `Myntra-Concord-<version>-linux-amd64.rpm` |
+| Linux (Debian 13 or Ubuntu 26.04, x86_64) | `Myntra-Concord-<version>-linux-amd64.deb` |
 
 The platforms below stay on Myntra Concord 3.5.0 and get no later releases; download them from the
-[3.5.0 release page](https://github.com/Link2theWorld/Myntra/releases/tag/concord-v3.5.0). Their in-app updates and the Linux package repositories stay on 3.5.0 too.
+[3.5.0 release page](https://github.com/Link2theWorld/Myntra/releases/tag/concord-v3.5.0). Their in-app updates stay on 3.5.0 too.
 
 | Platform | File |
 | --- | --- |
 | Windows 10 and later, ARM64 | `Myntra-Concord-3.5.0-windows-arm64-setup.exe`, or the `-portable.zip` |
 | macOS 12 and later, Intel | `Myntra-Concord-3.5.0-macos-amd64.dmg` |
-| Linux (Fedora, x86_64) | `Myntra-Concord-3.5.0-linux-amd64.rpm` |
-| Linux (Debian 13 or Ubuntu 26.04, x86_64) | `Myntra-Concord-3.5.0-linux-amd64.deb` |
 
 Prefer the Windows installer: [Limitations](#limitations) explains what the portable zip gives up. Every release
 carries a `SHA256SUMS` file and its signature.
@@ -433,7 +487,7 @@ carries a `SHA256SUMS` file and its signature.
 
 - **iOS:** there is no download, because the App Store lists VPN apps only from organizations. To use Myntra on an
   iPhone or iPad, build and sign it yourself with a Mac and a paid Apple developer account, as
-  [ios/README.md](ios/README.md) explains. The iOS app has no kill switch; see [Limitations](#limitations).
+  [ios/README.md](ios/README.md) explains. Disconnect Myntra before you install a newer build.
 - **Android:** download the `.apk` from the [Android releases](https://github.com/Link2theWorld/Myntra/releases?q=android),
   open it on the phone, then turn on the kill switch in the system settings, as
   [android/README.md](android/README.md) explains. Using AI apps such as Claude or ChatGPT on an Android phone is not
@@ -479,8 +533,9 @@ building the Android app.
   Program Files, the check sees which program is asking, not what code runs inside it, so a program running as you can
   still run its own code inside Myntra and command the core, which has administrator rights, from there. On macOS no
   install location makes the check hold against a program running as you.
-- iOS gives apps no firewall, so the iOS app has no kill switch and no strict mode: traffic goes through the tunnel
-  while connected and straight out while disconnected. [The iOS notes](ios/README.md#how-ios-differs) list the other
+- iOS gives apps no firewall, so the iOS app has no strict mode, and its kill switch relies on iOS itself: a lost tunnel
+  comes back by itself, and traffic is held back until then. The local network, calls and push notifications go around
+  it, and once you disconnect, traffic goes straight out. [The iOS notes](ios/README.md#how-ios-differs) list the other
   differences.
 - On Android the kill switch comes from the system, and you turn it on in Android's VPN settings. While it is off,
   traffic goes out directly after a disconnect or a failure. There is no strict mode either. Android apps can read the
@@ -494,7 +549,7 @@ building the Android app.
   the core's own connections either, so subscriptions, updates and speed tests wait for a connection. Letting traffic
   out directly asks for an administrator and lasts until Myntra connects or starts again, or the computer restarts.
   Turning strict mode on asks for nobody, so a program can turn it on and leave the machine offline. The Windows
-  prompt names only MyntraCore: decline an administrator prompt you did not start yourself.
+  prompt names only MyntraConcordHelper: decline an administrator prompt you did not start yourself.
 - Servers, profiles and the LAN allowlist are yours to edit, so an agent running as you can edit them too: it can add
   a server it controls, which then sees your real IP, or allow your router, which tells any program your public IP
   over UPnP or NAT-PMP. Strict mode keeps the LAN allowlist to the networks it was turned on with.
@@ -503,7 +558,7 @@ building the Android app.
   LAN allowlist.
 - Health checks of a group's `DIRECT` members, and geodata downloads the core makes before the tunnel is up, go out
   directly.
-- **Linux packaging scope:** Linux stays on **Myntra Concord** 3.5.0 and gets no later releases. It ships for `x86_64` only: a GPG-signed `.rpm`
+- **Linux packaging scope:** **Myntra Concord** ships for `x86_64` only: a GPG-signed `.rpm`
   for Fedora (`Myntra-Concord-<version>-linux-amd64.rpm`, signing fingerprint `E229C704ABB90E2264DB55830AA57416EDF040CF`)
   and a `.deb` for Debian 13 and Ubuntu 26.04 only (`Myntra-Concord-<version>-linux-amd64.deb`); AppImage and `arm64`
   packages are not provided. AppImage is excluded because its FUSE mount sets
@@ -524,8 +579,7 @@ building the Android app.
   `rpm/pre/`). For `.deb` installs, the Helper verifies `SHA256SUMS`/`.sig` and the package's name, architecture and
   version, then installs the local `.deb` with `apt-get` (also while the kill switch is active, waiting while Ubuntu's
   unattended upgrades hold the package lock); `apt upgrade` updates from `deb/stable/` and `deb/pre/` as well. Without an
-  active Helper, the updater falls back to opening the release download page. With Linux kept on 3.5.0, none of these
-  paths has a newer version to install until Linux releases resume.
+  active Helper, the updater falls back to opening the release download page.
 - **Linux uninstall and manual deletion:** removing the package with `sudo dnf remove myntra-concord` or `sudo apt purge myntra-concord` lifts the kill
   switch, removes the `myntra-concord-helper.service` and `myntra-concord-bootguard.service` units, deletes the
   `inet myntra_killswitch` table, and reverts `resolvectl` DNS on `myntra0`. If files are deleted manually while strict
@@ -534,16 +588,14 @@ building the Android app.
 - Windows Sandbox, Hyper-V VMs on the Default Switch and bridged VMware or VirtualBox guests are not covered.
 - The Windows uninstaller removes the helper service, lifts the block, turns strict mode off, and, where it can, gives
   WSL back the policies and Hyper-V firewall settings it had before Myntra, except those an administrator has changed
-  since. Removing Myntra without it, the only way to remove the portable zip, leaves all of these in place; to undo
-  them, run as an administrator `MyntraHelperService.exe uninstall`, then `MyntraCore.exe --release-kill-switch`,
-  which turns strict mode off too, and then `MyntraCore.exe --remove-wsl-guard`. Downgrading to a version without the
-  WSL guard leaves the WSL policies and firewall settings, which the older version cannot undo: run, as an
-  administrator, `MyntraCore.exe --remove-wsl-guard` from a version that has the guard, its portable zip for example.
-  On macOS, turn strict mode off before deleting the app, or run its `MyntraCore --release-kill-switch` with `sudo`.
-  Deleting the app leaves the copy of the core that runs as root in `/Library/Application Support/Myntra/Core`, and a
-  program an administrator account puts where the app was can command that copy, so delete it with the app:
-  `sudo rm -rf "/Library/Application Support/Myntra/Core"`. If the app is already gone and the machine is offline,
-  the repair tool in the FAQ does all of this on either system.
+  since. `Uninstall Myntra.exe` in the portable zip does the same from 4.4.0 on. Removing
+  Myntra without either leaves all of these in place. On macOS,
+  deleting the app leaves the block, the helper that runs as root and its copy of the core, and a program an
+  administrator account puts where the app was can command that helper. To remove Myntra this way, quit it, run the
+  command in the [FAQ](#my-computer-is-offline-after-removing-myntra), then delete the files; if they are already
+  gone, the same command cleans up. Downgrading to a version without the WSL guard leaves the WSL policies and firewall
+  settings, which the older version cannot undo: uninstall the newer version before installing the older one, or, if it
+  is already installed, use the repair tool in the FAQ.
 
 ## Acknowledgements
 
@@ -553,6 +605,11 @@ Thanks to the [FlClash](https://github.com/chen08209/FlClash) contributors for t
 versions.
 NaiveProxy support comes from [NaiveProxy](https://github.com/klzgrad/naiveproxy) and
 [cronet-go](https://github.com/SagerNet/cronet-go).
+
+### Contributors
+
+- [@coldjelly](https://github.com/coldjelly) suggested the uninstaller for the Windows portable version ([discussion 205](https://github.com/Link2theWorld/Myntra/discussions/205)),
+  included since 4.4.0.
 
 ## License
 

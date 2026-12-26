@@ -330,8 +330,10 @@ javascript: (function () {
 
 <br/>
 
-I use bash scripts to generate [new learning repos](https://github.com/hchiam/learning-bash-scripts/blob/main/gh-cli-create-learning-repo-from-template.sh) and sometimes [new project repos](https://github.com/hchiam/learning-bash-scripts/blob/main/gh-cli-create-project-repo-from-template.sh).
+I might use bash scripts to generate [new learning repos](https://github.com/hchiam/learning-bash-scripts/blob/main/gh-cli-create-learning-repo-from-template.sh) and sometimes [new project repos](https://github.com/hchiam/learning-bash-scripts/blob/main/gh-cli-create-project-repo-from-template.sh).
 
 I'm also on [CodePen.io](https://codepen.io/hchiam) and [itch.io](https://hchiam.itch.io) and [Glitch.com](https://glitch.com/@hchiam) and [CodeSandbox.io](https://codesandbox.io/u/hchiam/sandboxes) and [LeetCode.com](https://leetcode.com/hchiam/) and [Bitbucket.org](https://bitbucket.org/hchiam) and [Repl.it](https://repl.it/@hchiam) and [HuggingFace.co](https://huggingface.co/hchiam)
+
+Gists (not sure why GitHub doesn't link gists to profiles directly): https://gist.github.com/hchiam
 
 Auto-generated GitHub résumé: <https://resume.github.io/?hchiam>

@@ -948,7 +948,8 @@ If listed it is assumed they are generally data, if just pictures like WMS it wi
 * [Field Geology](https://services.ga.gov.au/gis/field-geology/wfs)
 * [Deep Lithosphere](http://deep-lithospheric-structure.gs.cloud.ga.gov.au/ows) -> Deep Lithospheric Mineral Potential
 * [Geochronology](http://geochronology-isotopes.gs.cloud.ga.gov.au/ows) -> Geochronology
-* [Geological Provinces](https://services.ga.gov.au/gis/services/australian_geological_provinces/mapserver/wfsserver?version=2.0.0)
+* [Strontium Isoscape of Australia](https://researchdata.edu.au/a-bioavailable-strontium-initial-contribution/3479472)
+* [Geological Provinces](https://services.ga.gov.au/gis/services/australian_geological_provinces/mapserver/wfsserver?version=2.0.0) -> Strontium isotope coverage
 * [WMS](https://services.ga.gov.au/gis/rest/services/Australian_Geological_Provinces/MapServer) -> WMS picture
 * [EGGS](http://services.ga.gov.au/gis/eggs/wms) -> Estimates of Geological and Geophysical Surfaces
 * [Chronostratigraphic Surfaces](https://services.ga.gov.au/gis/eggs/aus_chronostrat_v1/wms) -> 3D Chronostratigraphic Model of Australia 
@@ -1121,7 +1122,7 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
  * [github](https://github.com/IPISResearch)
 * [Uganda](https://gmis.beak.de/geoserver/uganda/wms?VERSION=1.3.0) -> GMIS WMS
 
-### General
+### Generals
 * [Mineral Exploration Web Services](https://github.com/jack-tuna/Mineral_Exploration_Web_Services) -> QGIS plugin with access to many relevant web services
 
 ## Other
@@ -1167,5 +1168,4 @@ https://pubs.usgs.gov/of/2005/1294/e/OF05-1294-E.pdf
 * [FABDEM (Forest And Buildings removed Copernicus 30m DEM)](https://data.bris.ac.uk/data/dataset/s5hqmjcdj8yo2ibzi9b4ew3sn) -> topography (COG)
 * [GEBCO Global Bathymetry & Topography Grid (15 arc-sec)](https://www.gebco.net/data_and_products/gridded_bathymetry_data/) -> topography (NC)
 * [GEOROC 2.0 / DIGIS Global Geochemistry of Rocks of the Oceans and Continents](https://georoc.eu/) -> geochemistry (DATAVERSE_CSV)
-* [Geochron.org (EarthChem / IEDA Global U-Pb & Ar-Ar Geochronology)](https://www.geochron.org/) -> geochronology (REST_API)
-* [IAEA UThDEPO (World Uranium & Thorium Deposits), NFCFDB & Radiometrics Publications](https://infcis.iaea.org/UTHDEPO/Deposits) -> geophy
+* [Geochron.org (EarthChem / IEDA Global U-Pb & Ar-Ar Geochronology)](https://www.geochron.org/) -> geochronology 

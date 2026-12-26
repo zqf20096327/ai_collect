@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://zaserbinomk.github.io/image-generation/">
-    <img src="docs/assets/banner.svg" alt="Image Generation" width="840">
+    <img src="https://github.com/zaserbinomk/image-generation/raw/main/docs/assets/banner.svg" alt="Image Generation" width="840">
   </a>
 </p>
 

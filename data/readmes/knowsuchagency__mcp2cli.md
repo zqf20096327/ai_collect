@@ -328,12 +328,17 @@ echo '{"name": "Fido", "tag": "dog"}' | mcp2cli --spec ./spec.json create-pet --
 # Flags given with --req-json/--stdin are merged into the JSON (a conflicting value is an error)
 echo '{"name": "Fido"}' | mcp2cli --spec ./spec.json create-pet --tag dog --stdin
 
+# A body that is not JSON or a form, such as a file, is sent from stdin as it is
+mcp2cli --spec ./spec.json upload-image --pet-id 1 --stdin < fido.png
+
 # Local YAML spec
 mcp2cli --spec ./api.yaml --base-url http://localhost:8000 --list
 
 # Swagger 2.0 specs work the same way
 mcp2cli --spec https://petstore.swagger.io/v2/swagger.json get-pet-by-id --pet-id 1
 ```
+
+When the schema of a JSON body field allows `null`, `--help` marks its flag `(or null)` and `--name null` sends JSON `null`, for example to clear the field with a PATCH. To send the text `"null"` instead, use `--req-json '{"name": "null"}'`.
 
 A parameter that the spec declares with JSON `content` in place of a `schema` is sent as one JSON document, so `--filter '{"age":3}'` arrives as `filter={"age":3}`.
 
@@ -360,9 +365,11 @@ mcp2cli --graphql https://api.example.com/graphql --auth-header "Authorization:B
 
 mcp2cli introspects the endpoint, discovers queries and mutations, auto-generates selection sets, and constructs parameterized queries with proper variable declarations. No SDL parsing, no code generation — just point and run.
 
+For an argument that can be `null`, `--help` marks its flag `(or null)` and `--name null` sends `null`, for example to clear a field in a mutation. Without the flag the argument is left out. To send the text `"null"` instead, use `--req-json '{"name": "null"}'`.
+
 ### Bake mode — save connection settings
 
-Tired of repeating `--spec`/`--mcp`/`--mcp-stdio` plus auth flags on every invocation? Bake them into a named configuration:
+Tired of repeating `--spec`/`--mcp`/`--mcp-stdio`/`--graphql` plus auth flags on every invocation? Bake them into a named configuration:
 
 ```bash
 # Create a baked tool from an OpenAPI spec
@@ -372,6 +379,10 @@ mcp2cli bake create petstore --spec https://api.example.com/spec.json \
 # Create a baked tool from an MCP stdio server
 mcp2cli bake create myfs --mcp-stdio "npx -y @modelcontextprotocol/server-filesystem /tmp" \
   --include "search-*,list-*" --exclude "list-allowed-*"
+
+# Create a baked tool from a GraphQL endpoint
+mcp2cli bake create shop --graphql https://api.example.com/graphql \
+  --auth-header "Authorization:env:SHOP_TOKEN" --exclude "delete-*"
 
 # Use a baked tool with @ prefix — no connection flags needed
 mcp2cli @petstore --list

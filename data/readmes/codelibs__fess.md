@@ -17,7 +17,7 @@ Fess is an open-source search server you run yourself. It crawls web sites, file
 With [Docker](https://docs.docker.com/get-docker/) and Docker Compose 2.24.4 or later:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/codelibs/docker-fess/main/install.sh | bash -s -- --sample
+curl -fsSL https://github.com/codelibs/docker-fess/releases/latest/download/install.sh | bash -s -- --sample
 ```
 
 This starts Fess and OpenSearch from `./fess-docker`, crawls up to 50 pages of the Fess documentation so that there is something to search, and prints the URL and the administrator password. To read the script before running it, and for its options, see [Quick Install](https://github.com/codelibs/docker-fess#quick-install). On Linux, OpenSearch needs a larger `vm.max_map_count`; the script stops and prints the command to set it.
@@ -55,14 +55,14 @@ Besides the [Quick Start](#quick-start) script, you can run the Compose files yo
 
 ```bash
 mkdir fess-docker && cd fess-docker
-curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose.yaml
-curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/main/compose/compose-opensearch3.yaml
+curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose.yaml
+curl -OL https://raw.githubusercontent.com/codelibs/docker-fess/v15.10.0-2/compose/compose-opensearch3.yaml
 docker compose -f compose.yaml -f compose-opensearch3.yaml up -d
 ```
 
 The first run downloads the images. Then wait a couple of minutes for the services to start. To stop them, run `docker compose -f compose.yaml -f compose-opensearch3.yaml down`.
 
-On Linux, OpenSearch needs a larger `vm.max_map_count`; see [Installation with Docker](https://fess.codelibs.org/stable/install/install-docker.html). For other setups, including AI search mode with an LLM, see the [compose files in docker-fess](https://github.com/codelibs/docker-fess/tree/main/compose).
+On Linux, OpenSearch needs a larger `vm.max_map_count`; see [Installation with Docker](https://fess.codelibs.org/stable/install/install-docker.html). For other setups, including AI search mode with an LLM, see the [compose files in docker-fess](https://github.com/codelibs/docker-fess/tree/v15.10.0-2/compose).
 
 ### ZIP Package
 

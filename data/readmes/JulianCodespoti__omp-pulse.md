@@ -73,15 +73,103 @@ The same app either way. There is no Pulse account and no Pulse server in the mi
 
 ### On your computer
 
-You need [omp](https://github.com/can1357/oh-my-pi) working first. The [Getting started guide](docs/user/getting-started.md) has every step in detail.
+Pulse uses [omp](https://github.com/can1357/oh-my-pi) on your computer. You'll need a model you can use through a provider account, API key or local server. Your provider may charge for prompts. If omp already answers you, skip to **Install Pulse**.
 
-1. **Install Pulse.** Linux or Mac:
+**Get omp working first.** Use a terminal on Linux or Mac (x86_64 or Arm64), or 64-bit PowerShell on x64 Windows. Run both lines for your system. If a download stops with a server error such as `503`, wait a moment and repeat the block that failed. Stop if a signature or checksum doesn't match.
+
+On a minimal Linux install, you may need `curl` to download omp and the `openssl` command to verify it. Run the line for your distribution as root if needed, then return to your usual account to install omp and Pulse.
+
+- Debian or Ubuntu: `apt-get update && apt-get install ca-certificates curl openssl`
+- Alpine: `apk add --no-cache ca-certificates curl openssl libstdc++ libgcc`
+
+Linux or Mac:
+
+```sh
+sh -c 'installer=$(curl -fsSL --retry 2 https://omp.sh/install) && sh -c "$installer"' &&
+export PATH="$HOME/.local/bin:$PATH"
+```
+
+Windows (PowerShell):
+
+```powershell
+irm https://omp.sh/install.ps1 | iex
+$env:Path = "$env:LOCALAPPDATA\omp;$env:Path"
+```
+
+Run `omp setup` in the terminal. Sign in to your provider or enter its API key there. Press **Esc** on the provider list to continue. Pick a default model you have access to and press **Enter**. Finish setup, then type `/exit` in omp to get back to your terminal.
+
+<details>
+<summary>No provider account? Try a small local model instead of signing in</summary>
+
+**Alpine 3.24:** Skip the server download in step 1. As root, install the Alpine packages with `apk add --no-cache -X https://dl-cdn.alpinelinux.org/alpine/v3.24/community llama-server llama.cpp-cpu`. As your usual user, save the linked model as `model.gguf` in an empty folder. In step 2 run `llama-server` without `./` from that folder.
+
+On a fresh machine you can skip `omp setup` and use these files instead. Don't overwrite an existing omp configuration. This small model is for trying a first message, not for coding.
+
+On Ubuntu 24.04 or Debian 13, use the Ubuntu build. It needs `libgomp.so.1`. If it's missing, run `apt-get update && apt-get install libgomp1` as root, then switch back to your usual account.
+
+1. Download and extract **one** llama.cpp CPU build. On a Mac, **About This Mac** tells you which chip you have. The Intel build comes from an earlier release because the newer one only includes Apple silicon.
+
+   - Mac: [Apple silicon](https://github.com/ggml-org/llama.cpp/releases/download/b13718/llama-b13718-bin-macos-arm64.tar.gz) or [Intel](https://github.com/ggml-org/llama.cpp/releases/download/b13171/llama-b13171-bin-macos-x64.tar.gz)
+   - Ubuntu Linux: [x86_64](https://github.com/ggml-org/llama.cpp/releases/download/b13718/llama-b13718-bin-ubuntu-x64.tar.gz) or [Arm64](https://github.com/ggml-org/llama.cpp/releases/download/b13718/llama-b13718-bin-ubuntu-arm64.tar.gz). Check with `uname -m` (`aarch64` means Arm64). These builds aren't for Alpine.
+   - Windows: [x64](https://github.com/ggml-org/llama.cpp/releases/download/b13718/llama-b13718-bin-win-cpu-x64.zip)
+
+   Save [this Qwen model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/9217f5db79a29953eb74d5343926648285ec7e67/qwen2.5-0.5b-instruct-q4_k_m.gguf) as `model.gguf` next to `llama-server`.
+2. Open a second terminal in that folder. Run this and leave it open. On Windows use `.\llama-server.exe` in place of `./llama-server`.
 
    ```sh
-   curl -fsSL https://raw.githubusercontent.com/JulianCodespoti/omp-pulse/main/install.sh | sh
+   ./llama-server -m model.gguf -a qwen2.5-0.5b-instruct -ngl 0 -c 32768 -np 1 --host 127.0.0.1 --port 8099 --temp 0 --jinja
    ```
 
-   Homebrew (Mac or Linux):
+3. In your home folder, create `.omp/agent` if needed. Save these two plain text files there:
+
+`models.yml`
+
+```yaml
+providers:
+  localtest:
+    baseUrl: http://127.0.0.1:8099/v1
+    auth: none
+    api: openai-completions
+    models:
+      - id: qwen2.5-0.5b-instruct
+        name: Qwen 2.5 0.5B Instruct
+        contextWindow: 32768
+        maxTokens: 512
+        reasoning: false
+```
+
+`config.yml`
+
+```yaml
+modelRoles:
+  default: localtest/qwen2.5-0.5b-instruct
+```
+
+</details>
+
+Back in the first terminal, check you can get an answer before installing Pulse:
+
+```sh
+omp --no-session -p "Reply with exactly: ready"
+```
+
+Look for `ready`. If the model answers in its own words, you can continue. If there's an error or no answer, fix that before installing Pulse:
+
+- **Local model:** leave `llama-server` running. Open `http://127.0.0.1:8099/health` on this computer and wait for `ok`. Check that `models.yml` and `config.yml` are in `.omp/agent` under your home folder, without a `.txt` extension. You don't need to sign in.
+- **Provider account:** run `omp` and use `/login` or `/model` to check your sign-in and model. Never paste a key into a chat. Type `/exit` to return to the terminal.
+
+Repeat the check after making changes.
+
+1. **Install Pulse.** The `curl` and `irm` commands below download and run a script. Read [install.sh](install.sh) or [install.ps1](install.ps1) before you paste. If your computer blocks Pulse, stop and check [desktop security warnings](#desktop-security-warnings).
+
+   Linux or Mac:
+
+   ```sh
+   sh -c 'installer=$(curl -fsSL --retry 2 https://raw.githubusercontent.com/JulianCodespoti/omp-pulse/main/install.sh) && sh -c "$installer"' &&
+   export PATH="$HOME/.local/bin:$PATH"
+   ```
+
+   Homebrew (Mac or Linux) can be a release behind. For the latest version use `curl` above instead. To use the tap:
 
    ```sh
    brew install juliancodespoti/tap/omp-pulse
@@ -91,17 +179,43 @@ You need [omp](https://github.com/can1357/oh-my-pi) working first. The [Getting 
 
    ```powershell
    irm https://raw.githubusercontent.com/JulianCodespoti/omp-pulse/main/install.ps1 | iex
+   $env:Path = "$env:LOCALAPPDATA\Programs\omp-pulse;$env:Path"
    ```
 
-2. **Set it up.** Sign in to [Tailscale](https://tailscale.com) on your computer and phone first, so Pulse gets a private HTTPS address and notifications work. Then:
+   Keep this terminal open. The PATH line lasts for this session. In a new terminal, repeat just that line if `omp-pulse` is not found.
+
+2. **Start Pulse.** You can try it in a browser on this computer without a phone or Tailscale.
 
    ```sh
    omp-pulse setup
    ```
 
-   Setup starts Pulse in the background, gives it the address and prints a QR code. It asks before it does the first two.
+   If setup offers to start Pulse in the background, accept. **If you see `omp-pulse is configured` (v0.4.1 and earlier) or setup says Pulse isn't running**, run this in the same terminal and leave it open:
 
-3. **Scan the QR code.** On Android, install the [app](https://github.com/JulianCodespoti/omp-pulse/releases/latest/download/omp-pulse.apk), tap **Connect a computer** and scan. On iPhone, open the code in Safari, add Pulse to your Home Screen, then scan again from there. Tap **Turn on notifications** when Pulse offers.
+   ```sh
+   omp-pulse serve
+   ```
+
+   Open the full link from setup (including `#pair=...`) in your browser and select **Connect**. A link starting with `http://127.0.0.1` works only on this computer. Keep the link and QR code private: each grants admin access, works once and expires in five minutes. For a new one, run `omp-pulse pair` in a second terminal with Pulse on PATH.
+
+3. **Get your first reply.** If asked about notifications, choose **Not now**. On the new chat screen, tap the folder near the message box. If you see recent projects, tap **Other folder**. Choose an empty folder under your home directory (create one on the computer first), then tap **Use this folder**.
+
+   In **Describe a task**, type `Reply with exactly: pineapple` and tap the up arrow beside it. A local model on a CPU can take a few minutes. Look for `pineapple` **below** your message. A different answer from the model also means Pulse is working. Your own message or an error doesn't count.
+
+   If nothing comes back, run `omp-pulse doctor` in another terminal. Check that it found omp and repeat the `ready` test there. Keep the computer awake and Pulse running while you use it.
+
+   To reply to a chat that was already open in a terminal during setup, wait for omp to finish its work, then reopen that session to load the [Pulse extension](docs/user/configuration.md#the-desktop-extension).
+
+4. **Pair a phone (optional).** Install [Tailscale](https://tailscale.com/download) on both devices and sign in to the same network. If setup already gave you an unused `https://` link, scan that code. Otherwise, open a second terminal with Pulse on PATH.
+
+   Check `tailscale serve status`. On a Mac without `tailscale` on PATH, use `/Applications/Tailscale.app/Contents/MacOS/Tailscale` in its place. If nothing uses `/`, run both commands below and follow any prompt to enable HTTPS. If Pulse already uses it, run only the second. Don't replace another service.
+
+   ```sh
+   tailscale serve --bg --set-path / http://127.0.0.1:7681
+   omp-pulse pair
+   ```
+
+   Check the new link starts with `https://` before scanning. On Android, install the [app](https://github.com/JulianCodespoti/omp-pulse/releases/latest/download/omp-pulse.apk), tap **Connect a computer** and scan. On iPhone, scan with the camera, open in Safari and **don't connect yet**. Tap **Share**, then **Add to Home Screen**. Open Pulse from there and scan again. Turn on notifications if you want them.
 
 This pairs your phone as an admin; to pair another device with less access, see [pairing roles](docs/user/configuration.md#pairing-roles).
 
@@ -114,6 +228,12 @@ Android only, no computer needed: a 64-bit phone with Android 7 or newer and abo
 3. Sign in to your model provider and start a chat.
 
 The [phone mode guide](docs/user/phone-mode.md) covers the rest, including letting the agent use your phone.
+
+### Updating Pulse
+
+If you used the script and started `omp-pulse serve`, wait for your agents to finish. Press **Ctrl+C** in that terminal, repeat both **Install Pulse** lines for your system and run `omp-pulse serve` again. For a background service, follow the [service update steps](docs/user/getting-started.md#updating-pulse).
+
+Your browser can still show the old app. At the same address, open the menu at the top left of a new chat. Choose **Settings**, then **Version** under **About**. If it says **Update available**, tap **Update**. After the page reloads, check **Version** says **Up to date**. You don't need a new pairing code.
 
 ---
 
@@ -131,19 +251,32 @@ In desktop mode, the daemon starts omp processes for phone-created conversations
 - **Phone mode is not sandboxed.** In Android phone mode, **`proot` is not a security sandbox**: commands the agent runs have the same Android user ID and permissions as the Pulse app. Read [SECURITY.md](SECURITY.md) before you turn on Android phone tools.
 - **Platform limits.** There is no native iOS app and no on-device runtime for iPhone; iPhone uses the web app connected to a computer. The Android app is for arm64 phones only (`arm64-v8a`, with both 4 KB and Android 15+ 16 KB page sizes). The desktop link works on all platforms where omp runs; the strongest session ownership detection (inspecting open file descriptors) and "Open on laptop" (`herdr`, `tern`) are Unix-only ([Windows guide](docs/user/windows.md)).
 
+### Desktop security warnings
+
+The Pulse installers check the archive against `SHA256SUMS` on the same release. A match confirms the download is intact. It doesn't identify the publisher. The Mac builds have no Apple Developer ID signature. The Windows executable has no Authenticode signature.
+
+If a checksum fails, or Gatekeeper or SmartScreen blocks Pulse, stop. Don't run the file or turn off protection. On a managed computer, ask your IT team whether you can use Pulse. If you suspect someone changed the download, [report it privately](SECURITY.md#reporting-a-vulnerability).
+
 ---
 
 ## Build from Source
 
-Requires **Rust 1.95+** and **Node.js** matching `engines` in [`web/package.json`](web/package.json) (`22.22+`, `24.15+`, or `26+`). Build the embedded web client before compiling the Rust binary:
+You need Git, **Rust 1.95+** with Cargo and a C compiler, and **Node.js** with npm (22.22.2 or later in the 22 series, 24.15+ in the 24 series, or 26+). On Windows use the MSVC toolchain and install the Visual Studio Build Tools with Desktop development with C++.
+
+Run these lines in order in a terminal or PowerShell. Stop if any command fails. If PowerShell blocks npm scripts, use `npm.cmd` and `npx.cmd` instead. Build the web client in the checkout first: Cargo embeds it in the binary.
 
 ```sh
 git clone https://github.com/JulianCodespoti/omp-pulse.git omp-pulse
 cd omp-pulse
-(cd web && npm ci && npx vite build --base=./ --outDir ../public/app --emptyOutDir --sourcemap false)
-cargo build --release
-# binary: target/release/omp-pulse
+cd web
+npm ci
+npx vite build --base=./ --outDir ../public/app --emptyOutDir --sourcemap false
+cd ..
+cargo install --path . --locked
+omp-pulse --version
 ```
+
+Cargo installs into its bin folder, normally `.cargo/bin` under your home folder. If the last command isn't found, add that folder to PATH. Follow [On your computer](#on-your-computer) to set up omp, skip the Pulse download and continue with `omp-pulse setup`.
 
 To build the static product & documentation website locally into `website/dist/`:
 

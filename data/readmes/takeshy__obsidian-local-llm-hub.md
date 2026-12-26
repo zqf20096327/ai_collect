@@ -60,12 +60,12 @@ Load any workflow, click **AI Modify**, describe the change. The same plan → g
 
 ### Visual Node Editor
 
-23 node types across 12 categories:
+25 node types across 12 categories:
 
 | Category | Nodes |
 |----------|-------|
 | Variables | `variable`, `set` |
-| Control | `if`, `while` |
+| Control | `if`, `ontology`, `while` |
 | LLM | `command` |
 | Data | `http`, `json` |
 | Notes | `note`, `note-read`, `note-search`, `note-list`, `folder-list`, `open` |
@@ -74,8 +74,10 @@ Load any workflow, click **AI Modify**, describe the change. The same plan → g
 | Composition | `workflow` (sub-workflows) |
 | RAG | `rag-sync` |
 | Script | `script` (sandboxed JavaScript) |
-| External | `obsidian-command` |
+| External | `mcp`, `obsidian-command` |
 | Utility | `sleep` |
+
+The `ontology` node evaluates a vault ontology locally with onto-ts. It can branch on entailed, refuted or unknown and choose a single matching action from a list.
 
 ![Workflow Panel](docs/images/workflow.png)
 
@@ -273,7 +275,8 @@ Use a local model that supports tool calls. Chat tools are unavailable with Anyt
 - **Standalone note** — Under **Knowledge → + → Create an ontology**, choose **Draft with AI**. This enables the `ontology` skill. Describe your rules, send the message, then choose **Review and save** on the validation card and **Save and use in chat**.
 - **OKF bundle** — Select the bundle under **Knowledge → + → OKF**, enable `okf-ontology`, and ask it to build rules from the bundle’s documents and cite the sources. Save the validated document as `ontology.md` beside the bundle’s `index.md`.
 - **Update rules** — Select the ontology under **Knowledge** and ask for a revision. Click **Review and save** on the validation card, select the file under **Save to**, then click **Review changes**. Check the rules and tests before clicking **Overwrite file**.
-- **Right-click shortcuts** — Right-click a note in the File explorer on the left to use, validate, test or generate an ontology. **Generate an ontology from this note** fills the chat input for you to review and send. In the Markdown editor, these four actions appear only in notes with `type: Ontology` or a valid ontology definition in a code block.
+- **Overview** — Choose **Show ontology overview** to see how concepts connect. **Export to Canvas** saves a new `.canvas` beside the source file. Choosing a result for color coding also includes its individuals and values in the export.
+- **Right-click shortcuts** — Right-click a note in the File explorer to use, validate, test, view or generate an ontology. **Generate an ontology from this note** fills the chat input for you to review and send. In the Markdown editor, these actions appear only in notes with `type: Ontology` or a valid ontology definition in a code block.
 
 Both skills ask the model to include boundary tests and expected results. Tests are optional, so check that the draft includes both blocks before saving. Here’s a prompt for a new standalone note.
 

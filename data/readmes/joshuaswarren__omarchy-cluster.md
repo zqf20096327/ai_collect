@@ -41,6 +41,50 @@ On the Vulkan backend, runs on these nodes cover 2-bit and 4-bit models; 5-bit a
 6-bit MoE checkpoints have failed. Engine details:
 [docs/cli.md](docs/cli.md), placement: [docs/placement.md](docs/placement.md).
 
+### Opt-in sliced prefill and fast join
+
+For an unsharded hybrid Qwen rank (`--stages 1`), set
+`--rank-env OMARCHY_MLX_PREFILL_LAYERS=8` or `=16`. Non-speculative generation
+processes prompt blocks of up to 2048 tokens in slices of that many layers.
+One queued request with at most 512 **templated** prompt tokens can join the
+running request; each slot advances one slice or one decode step per turn.
+A longer queue head stays in FIFO order. This bounds the amount of model work
+between turns, not the wall-clock latency of a GPU kernel. Leave memory
+headroom for two live request caches. Requests using MTP or detailed timing
+stay on the serial path; to use the sliced path on an
+MTP-capable model, set `--rank-env OMARCHY_MTP_DRAFT_TOKENS=0`.
+
+For a trusted, single-tenant rank, also set
+`--rank-env OMARCHY_MLX_PREFILL_CLONE=1` to retain a small LRU pool of completed
+prefixes (up to 512 tokens each, published as soon as the prefix completes and
+including forward-discovered shared system prefixes without trimming GDN state).
+A later request forks the longest matching strict prefix, including attention KV
+and Gated DeltaNet state, only when it still has at least one token left to
+process; a single remaining prompt token executes in one decode-equivalent turn.
+Clone reuse changes where prefill is split and can change floating-point
+rounding. Both features are off by default.
+
+For continuous batching instead, set `--rank-env OMARCHY_MLX_CONTINUOUS_SLOTS=4`
+(2–8) on an unsharded Qwen3-Next or Qwen3.5 replica with mlx-lm 0.31.3's batch
+APIs. Leave layer-sliced prefill off. Ready requests share one decode forward;
+the worker refills released slots in FIFO order and uses measured slack to
+choose the next prompt chunk (up to 128 tokens). Set `OMARCHY_MLX_ITL_TARGET_MS`
+(default 60) to budget the time between decode tokens. Responses report
+`itl_p99_ms` and `itl_budget_misses`, measured at token readiness, not client
+arrival. This is not a hard GPU latency guarantee: an individual operation
+cannot be preempted. Keep memory headroom for the configured number of live
+caches. The matched synthetic comparison is
+`python -m omarchy_cluster.bench_continuous`; it does not estimate fleet tok/s.
+
+### Opt-in Q6 activation wire format
+
+Set `--rank-env MLX_OMARCHY_WIRE_DTYPE=q6` on **every** rank of an MLX
+pipeline. It packs each 32-value activation block into 26 bytes, including
+its scale, while preserving integer control traffic. This is lossy activation
+compression, not a 6-bit checkpoint or KV file format. Use
+`omarchy_cluster.wire.rdma_budget(shape, "q6", max_bytes)` to calculate payload
+bytes, chunk count and registered memory for a RoCE tensor slot capacity.
+
 ## What it does
 
 `discover` finds nodes over mDNS; `probe` measures every node pair, pins the

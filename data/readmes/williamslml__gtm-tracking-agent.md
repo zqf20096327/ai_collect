@@ -1,88 +1,100 @@
-<div align="center">
-
 # GTM Tracking Agent
 
-**Una aplicación de escritorio que crea, prueba y publica el tracking de tu sitio en Google Tag Manager y GA4.**
+Plugin de Claude Code para trabajar con Google Tag Manager y GA4. Audita contenedores, crea tags, triggers y variables, los prueba en el sitio con un navegador, prepara la versión y compara lo publicado con lo que llega a GA4.
 
-<p>
-  <img src="https://img.shields.io/badge/licencia-MIT-22c55e?style=for-the-badge" alt="Licencia MIT">
-  <img src="https://img.shields.io/badge/plataforma-Windows-0ea5e9?style=for-the-badge" alt="Para Windows">
-  <img src="https://img.shields.io/badge/compatibilidad-GTM_y_GA4-246FDB?style=for-the-badge" alt="Compatible con GTM y GA4">
-</p>
+**No publica ni revierte.** Eso lo hace una persona en [Google Tag Manager](https://tagmanager.google.com).
 
-[Instalación](#instalación) · [Funcionamiento](#funcionamiento) · [Seguridad](#seguridad) · [Desarrollo](#desarrollo)
+## Requisitos
 
-</div>
+- Windows.
+- Claude Code 2.1.323 o posterior.
+- Node 22 o posterior.
+- Microsoft Edge o Google Chrome. El plugin no descarga navegadores.
+- Una cuenta de Google con permiso **Aprobar** en el contenedor: crear versiones, que el QA necesita, no alcanza con **Editar**. Para usar GA4, también acceso de lectura a su propiedad.
+- Opcional: Google Drive para computadoras, para tener las notas en Drive.
 
----
+La conexión con Google pasa por los servidores MCP de [Stape](https://stape.io), un tercero. Lee [qué implica](docs/SECURITY.md#la-conexión-con-stape) antes de conectar una cuenta.
 
-## Instalación
+## Instalar
 
-Necesitas Windows, Node.js 22 o superior, una cuenta de Google con acceso a GTM y GA4, y una clave de IA (Claude, Gemini, OpenAI, DeepSeek u OpenRouter) o una suscripción de ChatGPT. Quien crea el espacio del equipo necesita además una cuenta de Cloudflare.
+En Claude Code:
 
-```powershell
-git clone https://github.com/williamslml/gtm-tracking-agent.git
-cd gtm-tracking-agent
-npm install
-npx playwright install --with-deps chromium
-npm run dev:desktop
+```
+/plugin marketplace add williamslml/gtm-tracking-agent
+/plugin install gtm-tracking@gtm-tracking-agent
+/reload-plugins
 ```
 
-No hace falta configurar nada más: la app crea lo que necesita al abrirse. En la app, crea tu cuenta, crea o únete a un espacio, conecta GTM, GA4 y tu IA en Ajustes y pulsa «Sincronizar».
+## Primer uso
 
-Para actualizar, ejecuta `git pull`, `npm install` y vuelve a abrir la app. Si el espacio tiene una versión nueva, el Propietario la aplica con «Actualizar».
+1. Ejecuta `/gtm-tracking:setup`. Revisa el equipo, abre tu navegador para autorizar Tag Manager y Analytics con la misma cuenta de Google, propone una carpeta para las notas y registra tu primera propiedad.
+2. Ejecuta `/gtm-tracking:audit` para saber cómo está el contenedor.
+3. Pide un cambio con tus palabras o usa `/gtm-tracking:create`.
 
-## Funcionamiento
+Antes del primer cambio en cada contenedor, confirmas en un diálogo la cuenta y el contenedor.
 
-Pide en el chat lo que quieres medir, por ejemplo "mide los clics del botón Comprar en la portada". La app prepara los tags, triggers y variables en un workspace de GTM, los prueba en un navegador real y los deja listos para que una persona los publique.
+## Comandos
 
-| Sección | Contenido |
+| Comando | Para qué sirve |
 |---|---|
-| Chat | Peticiones de medición y preguntas sobre tus datos |
-| Pendientes | Cambios preparados y el resultado de su QA |
-| Aprobación | Qué se agrega, cambia o elimina, con su evidencia, y el botón para publicar |
-| Historial | Versiones publicadas y la opción de volver a una anterior |
-| Catálogo | Eventos publicados, revisados de nuevo cada 1, 6, 12 o 24 horas |
-| Monitoreo | Datos de GA4 y alertas cuando algo cambia de forma inusual |
-| Knowledge | Nombres de eventos y parámetros que usa el equipo |
-| Ajustes | Conexiones, propiedades, permisos e integrantes |
+| `/gtm-tracking:setup` | Conectar, registrar propiedades y revisar que todo funcione. |
+| `/gtm-tracking:audit` | Auditar un contenedor sin modificarlo. |
+| `/gtm-tracking:create` | Crear, cambiar o corregir la medición de un evento. |
+| `/gtm-tracking:qa` | Probar en el sitio lo que está pendiente o ya publicado. |
+| `/gtm-tracking:release` | Revisar los cambios y preparar la versión que publica una persona. También explica cómo revertir. |
+| `/gtm-tracking:catalog` | Consultar, documentar y exportar los eventos publicados. |
+| `/gtm-tracking:monitor` | Ver si los eventos que elegiste vigilar llegan a GA4. |
 
-Los eventos llegan a GA4, Google Ads, Floodlight, Meta, TikTok, Microsoft Ads, Clarity, LinkedIn y X con las plantillas oficiales de cada plataforma.
+También puedes pedir lo mismo sin comandos.
 
-## Seguridad
+## Dónde quedan los datos
 
-La IA prepara y prueba, pero solo una persona publica, y cada publicación necesita una aprobación que vence y se usa una sola vez. La única excepción es la instalación del SDK de tracking, que siempre tiene el mismo contenido.
+- **Notas** (propiedades, roles, Knowledge, catálogo de eventos, eventos que vigilas e informes): solo archivos `.md`, en la carpeta que elijas, normalmente en Google Drive.
+- **Datos locales** (acceso cifrado, pendientes, resultados de QA, consentimientos y evidencias): `%USERPROFILE%\.claude\plugins\data\gtm-tracking-gtm-tracking-agent`.
+- **Lo publicado y las métricas** no se guardan: se leen de GTM y de GA4 cada vez.
 
-| Dato | Dónde se guarda |
-|---|---|
-| Propiedades, cambios, resultados de QA y métricas | En tu computadora |
-| Cuentas, permisos y aprobaciones del equipo | En el espacio del equipo, en la cuenta de Cloudflare del Propietario |
-| Conversaciones del chat | Cifradas; solo tú las lees |
-| Conexiones con Google y con la IA | Cifradas en tu computadora |
+Mientras no elijas una carpeta, las notas están en los datos locales y se borran con ellos. Detalle en [docs/DATA.md](docs/DATA.md).
 
-Tu contraseña no sale de tu computadora. La app no recibe datos de quienes visitan tu sitio, no gestiona usuarios ni containers en GTM y solo lee GA4. Los detalles están en [SECURITY.md](docs/SECURITY.md).
+## Actualizar
 
-## Desarrollo
-
-| Carpeta | Contenido |
-|---|---|
-| `apps/backend/` | Backend local (Fastify): chat, herramientas de GTM, QA, catálogo y GA4 |
-| `apps/frontend/` | Frontend (Next.js) |
-| `apps/desktop/` | App de Electron: sesión, credenciales y espacios |
-| `apps/cloudflare/` | Worker y D1 del espacio de cada equipo |
-| `apps/directory/` | Worker del directorio que indica en qué espacios está cada cuenta |
-| `sdk/` | SDK de tracking que se instala en los sitios |
-| `docs/` | Arquitectura, API, base de datos, convenciones y pruebas |
-
-Pruebas:
-
-```powershell
-npm test                  # servidor local
-npm run test:ui           # pantallas
-npm run test:cloudflare   # espacio del equipo
-npm run test:directory    # directorio de cuentas
+```
+claude plugin update gtm-tracking@gtm-tracking-agent
 ```
 
-Para entender cómo está construida, empieza por [ARCHITECTURE.md](docs/ARCHITECTURE.md); lo pendiente está en [ROADMAP.md](ROADMAP.md).
+Después ejecuta `/reload-plugins` en Claude Code. La actualización automática viene apagada en los marketplaces de terceros; se activa en `/plugin`, pestaña **Marketplaces**.
 
-**Licencia:** [MIT](LICENSE).
+## Programar una revisión diaria
+
+El plugin no programa nada por su cuenta. Para que Claude revise los datos cada día:
+
+1. En la app de Claude para escritorio, abre **Code** y luego **Scheduled** (o **Routines**).
+2. Crea una tarea **solo en este equipo** (**Only on this computer** o **Local**). Las tareas en la nube no llegan a tu conexión, que está guardada aquí.
+3. En las instrucciones escribe, por ejemplo: `Ejecuta /gtm-tracking:monitor para todas las propiedades y resume solo lo que necesita atención. No cambies nada.`
+4. Elige una carpeta, el horario diario y el modo de permisos. Ejecútala una vez a mano para ver si pide algún permiso.
+
+Solo corre con la app abierta y el equipo encendido; si está suspendido a esa hora, se omite. GA4 puede tardar hasta 48 horas en procesar un día, así que la revisión compara hasta el último día completo.
+
+## Desinstalar
+
+| Orden | Qué pasa |
+|---|---|
+| `claude plugin uninstall gtm-tracking@gtm-tracking-agent` | Quita el plugin y **borra los datos locales**: acceso, pendientes, resultados de QA, consentimientos, evidencias y las notas que no estén en otra carpeta. |
+| `claude plugin uninstall gtm-tracking@gtm-tracking-agent --keep-data` | Quita el plugin y conserva los datos locales. |
+
+La carpeta de notas que elegiste y los contenedores de GTM no cambian. Para retirar también el permiso de Google, entra a [tus conexiones](https://myaccount.google.com/connections).
+
+## Si vienes de la app de escritorio
+
+- Sus datos no se importan ni se borran. Siguen en `%LOCALAPPDATA%\GTM Tracking Agent` y `%APPDATA%\GTM Tracking Agent`, o en carpetas llamadas `Relay` si nunca se actualizó el nombre.
+- Conecta tu cuenta y registra las propiedades otra vez con `/gtm-tracking:setup`.
+- **No apagues los Workers de Cloudflare anteriores.** Los sitios que cargan el SDK desde ellos dejarían de medir. Migra cada propiedad, publica la versión y comprueba el sitio. Apágalos solo cuando todos estén revisados. Pasos en [docs/SDK_RELEASE.md](docs/SDK_RELEASE.md#migrar-los-sitios-de-la-app-anterior).
+
+## Documentación
+
+- [Arquitectura](docs/ARCHITECTURE.md) y [herramientas MCP](docs/API.md)
+- [Seguridad](docs/SECURITY.md) y [datos](docs/DATA.md)
+- [Desarrollo](docs/DEVELOPMENT.md), [pruebas](docs/TESTING.md) y [convenciones](docs/CONVENTIONS.md)
+- [SDK de tracking](sdk/README.md) y [su publicación](docs/SDK_RELEASE.md)
+- [Pendientes](ROADMAP.md)
+
+Licencia [MIT](LICENSE).

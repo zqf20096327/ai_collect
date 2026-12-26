@@ -443,11 +443,12 @@ Three first-party Docker images on GHCR. Pick the shape:
 
 ```bash
 # AIO: lab-host + an embedded worker in one container
-docker run -d -p 8001:8001 -v kt:/home/kt/.kohakuterrarium \
+# (-p 8001:8001 opens the page to other computers; set a login first)
+docker run -d -p 127.0.0.1:8001:8001 -v kt:/home/kt/.kohakuterrarium \
   ghcr.io/kohaku-lab/kohakuterrarium:2.0.0
 
 # Host + workers (different boxes): two images, same shared token
-docker run -d -p 8001:8001 -p 8100:8100 \
+docker run -d -p 127.0.0.1:8001:8001 -p 8100:8100 \
   -e KT_HOST_TOKEN=$TOKEN ghcr.io/kohaku-lab/kohakuterrarium-host:2.0.0
 docker run -d -e KT_HOST_URL=ws://host:8100 -e KT_HOST_TOKEN=$TOKEN \
   -e KT_CLIENT_NAME=worker-a ghcr.io/kohaku-lab/kohakuterrarium-client:2.0.0
@@ -597,6 +598,11 @@ Near-term directions include more reliable terrarium flow, richer UI output / in
 
 - Derivative works must include `Kohaku` or `Terrarium` in their name.
 - Derivative works must provide visible attribution with a link to this project.
+
+This license does not cover the pictures of the figures: they are © Kohaku-Lab under
+[CC BY 4.0](src/kohakuterrarium-frontend/src/features/looks/pictures/LICENSE.md), those of Kohaku under
+[CC BY-NC-SA 4.0](src/kohakuterrarium-frontend/src/features/looks/pictures/LICENSE.md) as
+soon as they are taken out of KohakuTerrarium. As a part of it everybody may use them, companies included.
 
 Copyright 2024-2026 Shih-Ying Yeh (KohakuBlueLeaf) and contributors.
 

@@ -14,11 +14,11 @@
   <b>English</b> · <a href="README.ko.md">한국어</a>
   &nbsp;|&nbsp;
   <a href="#quick-start">Quick Start</a> ·
-  <a href="#status-0415">Benchmarks</a> ·
+  <a href="#status-0417">Benchmarks</a> ·
   <a href="#models">Models</a> ·
   <a href="#install">Install</a> ·
   <a href="#docs">Docs</a> ·
-  <a href="https://github.com/midagedev/bloomery/releases/tag/v0.4.15">v0.4.15</a>
+  <a href="https://github.com/midagedev/bloomery/releases/tag/v0.4.17">v0.4.17</a>
 </p>
 
 ---
@@ -73,16 +73,16 @@ bloomery-serve --recommend --json
 
 ---
 
-## Status (0.4.15)
+## Status (0.4.17)
 
-**What's new in [v0.4.15](https://github.com/midagedev/bloomery/releases/tag/v0.4.15)** (RTX 5090, 600 W; every pair from one lease):
-- **New models:** Hy4.1-flash (`--model hy4`) and NemoChonk-Flash 422B (`--model mistral5`), each on one RTX 5090 and system memory. NemoChonk-Flash writes 54 % faster than `llama.cpp` in conversation.
-- **DeepSeek-V4.1-Flash** writes **36 % faster** after a long prompt. An expert that is already on the card wins a near tie; [the exact choice is one setting away](docs/serving.md).
-- **Muse Glimmer 1.5** reads prompts **29 % faster**.
-- **Mistral 5 Nano** writes **4 to 13 % faster** with its draft.
-- **Qwen4-35B-A3B** writes **3 to 8 % faster** with DFlash 2.
+**What's new in [v0.4.17](https://github.com/midagedev/bloomery/releases/tag/v0.4.17)** (one RTX 5090, 600 W, and system memory unless a line says otherwise):
+- **Ling 3.3 Flash (560B, 25B active, MIT) runs on one RTX 5090 and system memory:** `bloomery-serve --model ling-3.3-flash` (it downloads our file and its draft; `--model ling33 -m <first shard>` serves files you already have), with 262,144 positions of context by default. It writes 58.9 tok/s with its draft (43.0 without) and reads a 3,700-token prompt in 5.5 s. [Our file](https://huggingface.co/midagedev/Ling-3.3-flash-GGUF) is 183.2 GB.
+- **Beside a `llama.cpp` fork that opens the model** (main does not), on the same file and card: it writes 1.9 times as fast with the draft, which the fork does not open, and 1.4 times as fast without it. It reads 1,350 tokens in 3.2 s against 6.3 and 3,700 in 5.5 s against 7.9. Four conversations at once write 59.4 tok/s in all against 19.2.
+- **Its DSpark draft** turns on by itself when the file lies beside the model. `--parallel 4` serves four conversations in one pass; it works without that draft.
+- **Shorter waits between requests:** on a computer whose memory is nearly full, saving a conversation for reuse held the next request up for 1.6 to 2.8 s with Ling. It now takes 0.18 to 0.34 s. Other models use the same code.
+- **Not yet for Ling:** images and the Spark node.
 
-Every number, with its conditions: [release notes](https://github.com/midagedev/bloomery/releases/tag/v0.4.15) · [`docs/numbers.md`](docs/numbers.md).
+Every number, with its conditions: [release notes](https://github.com/midagedev/bloomery/releases/tag/v0.4.17) · [`docs/numbers.md`](docs/numbers.md).
 
 ### Headline Benchmarks
 
@@ -91,7 +91,7 @@ Tokens per second. **Writes** is generation, **Reads** is a prompt of about 4,00
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/bench-rtx5090-dark.svg">
-    <img src="docs/assets/bench-rtx5090.svg" width="560" alt="RTX 5090: tokens per second for eight models. The same numbers are in the table below.">
+    <img src="docs/assets/bench-rtx5090.svg" width="560" alt="RTX 5090: tokens per second for ten models. The same numbers are in the table below.">
   </picture>
 </p>
 
@@ -116,6 +116,8 @@ Tokens per second. **Writes** is generation, **Reads** is a prompt of about 4,00
 | **RTX 5090 32 GB** | **Qwen3.8-Flash-Next** `UD-Q4_K_XL` *(MTP)* | Card + CPU | 1,821 | **114.9** *(@ 512)* / **127.6** *(@ 4,096)* |
 | **RTX 5090 32 GB** | **DeepSeek-V4.1-Flash** `1214` Q3_K_M *(0.4.15)* | Card + CPU | 519 / **1,457** *(16k)* | **90.9** *(@ 512)* / **64.8** *(@ 4k)* / **77.2** *(@ 16k)* |
 | **RTX 5090 32 GB** | **Hy4.1-flash** [our file](https://huggingface.co/midagedev/Hy4.1-flash-GGUF) *(0.4.15)* | Card + CPU | 627 | 58.8 plain / **69.0** *(DFly2.1, the default; the mean of ten texts)* / 64.4 *(conversation)* |
+| **RTX 5090 32 GB** | **GLM-5.4** [our file](https://huggingface.co/midagedev/GLM-5.4-GGUF) *(0.4.16)* | Card + CPU | 269 | 13.0 plain *(262,144 positions offered; `llama.cpp` 12.1 at 32,768, its cache sized by hand)* |
+| **RTX 5090 32 GB** | **Ling 3.3 Flash** [our file](https://huggingface.co/midagedev/Ling-3.3-flash-GGUF) *(0.4.17)* | Card + CPU | 675 | 43.0 plain / **58.9** *(DSpark, the default; geometric mean of a proof, code, an English chat and a Korean text, 256 tokens each)* |
 | **DGX Spark GB10** | **Hy4.1-flash** [our file](https://huggingface.co/midagedev/Hy4.1-flash-GGUF) *(0.4.15)* | Whole card | **1,266** *(3k; `llama.cpp` 811)* | 24.4 plain *(19.3)* / **28.1** *(DFly2.1, the default, conversation; 22.2)* / **44.1** *(writing code, thinking off; 32.7)*, against Tencent's `llama.cpp` and its `SPARK-4Bit` file |
 | **DGX Spark GB10** | **Nemotron Cascade 3** `Q4_K_M` dense8 *(0.4.11)* | Whole card | **4,456** | **64.1** *(@ 128; +2.4 % vs 0.4.10, 1.96× pp vs `llama.cpp`)* |
 | **DGX Spark GB10** | **Muse Glimmer 1.5** `NVFP4` *(0.4.11)* | Whole card | 550 | 14.3 plain / **43.6** *(DFlash-2 mean; **53.8** code, 3.06×)* |
@@ -138,7 +140,7 @@ Run `bloomery-serve --support` (or `bloomery-serve-metal --support`) to see ever
 | Category | Model families | Formats |
 |---|---|---|
 | **30B–95B Daily Drivers** | **Muse Glimmer 1.5 30B**, **Nemotron-Labs-Cascade-3-30B-A3B**, **Qwen4-35B-A3B**, **Qwen3.6-35B-A3B / Qwen3-30B-A3B**, **Mistral 5 Nano**, **Nemotron 3.5 Bolt 74B-A9B**, **Inkling 2 Mini** | GGUF, NVFP4, MXFP4, MLX 4-bit *(Mac)* |
-| **100B–816B Frontier MoE** | **DeepSeek-V4.1-Flash**, **Hy4.1-flash / Hy4-flash**, **NemoChonk-Flash 422B**, **Qwen3.8-Flash-Next**, **GLM-5.4**, **GLM-5.3-Flash**, **MiMo-V2.6-Flash**, **MiniMax-M3.1-Flash**, **Inkling 2 Small**, **Muse Spark Open 816B-A42B**, **Mistral Large 4**, **Solar-Open2-250B**, **Amazon Ergo** | GGUF, NVFP4, FP4-Local |
+| **100B–816B Frontier MoE** | **DeepSeek-V4.1-Flash**, **Hy4.1-flash / Hy4-flash**, **NemoChonk-Flash 422B**, **Qwen3.8-Flash-Next**, **GLM-5.4**, **Ling 3.3 Flash**, **GLM-5.3-Flash**, **MiMo-V2.6-Flash**, **MiniMax-M3.1-Flash**, **Inkling 2 Small**, **Muse Spark Open 816B-A42B**, **Mistral Large 4**, **Solar-Open2-250B**, **Amazon Ergo** | GGUF, NVFP4, FP4-Local |
 | **Vision & Multimodal** | **Qwen4-35B-A3B / Qwen3.8-Flash-Next**, **Mistral 5 Nano**, **MiniCPM-V 4.7 35B-A3B**, **Sage-A1.5**, **Inkling 2 Mini** | Auto-discovered `mmproj` or `--mmproj` |
 | **Decision & Standard GGUF** | **Nemotron 3.5 Decision 8B**, **Clef-Flash**, **lev**, plus standard GGUF dialects *(Mistral, Mixtral, Yi, OLMo, SmolLM, StarCoder2, …)* | GGUF, NVFP4 *(capability-matched loader)* |
 
@@ -166,7 +168,7 @@ bloomery-quantize --help   # see docs/quantize.md
 
 ## Install
 
-Prebuilt archives are on the [releases page](https://github.com/midagedev/bloomery/releases) ([v0.4.15](https://github.com/midagedev/bloomery/releases/tag/v0.4.15)). Build from source: [`docs/BUILD.md`](docs/BUILD.md) (Linux/Windows) · [`docs/mac.md`](docs/mac.md#build-from-source) (macOS).
+Prebuilt archives are on the [releases page](https://github.com/midagedev/bloomery/releases) ([v0.4.17](https://github.com/midagedev/bloomery/releases/tag/v0.4.17)). Build from source: [`docs/BUILD.md`](docs/BUILD.md) (Linux/Windows) · [`docs/mac.md`](docs/mac.md#build-from-source) (macOS).
 
 | Platform | Requirements | Recommended | Guide |
 |---|---|---|---|
@@ -184,7 +186,7 @@ docker run --gpus all -p 8080:8080 -v bloomery-cache:/root/.cache/bloomery \
   ghcr.io/midagedev/bloomery --hf unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q4_K_M
 
 # Plain tarball (RTX 50 / Blackwell users should pick the sm120a archive)
-tar -xzf bloomery-0.4.15-linux-x86_64-cuda-sm86.tar.gz && cd bloomery-0.4.15-linux-x86_64-cuda-sm86
+tar -xzf bloomery-0.4.17-linux-x86_64-cuda-sm86.tar.gz && cd bloomery-0.4.17-linux-x86_64-cuda-sm86
 bin/bloomery-serve --hf unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q4_K_M
 ```
 
@@ -202,7 +204,7 @@ bin\bloomery-serve.exe --recommend --json
 ## Good to Know
 
 - **GPUs supported:** NVIDIA (`sm_86+`, driver R580+ / CUDA 13) and Apple Silicon Metal (macOS 26.2+). AMD GPUs are not supported yet.
-- **Multi-slot concurrency:** All 19 CUDA seats support resident multi-slot serving (`--parallel N|auto`, `--slot-ctx S`); see `bloomery-serve --support` or [`docs/serving.md` §12](docs/serving.md#12-limits) for per-seat batching and prompt-cache details.
+- **Multi-slot concurrency:** the CUDA seats support resident multi-slot serving (`--parallel N|auto`, `--slot-ctx S`), except GLM-5.4, which holds one conversation; see `bloomery-serve --support` or [`docs/serving.md` §12](docs/serving.md#12-limits) for per-seat batching and prompt-cache details.
 - **NVMe paging:** Models exceeding host RAM are bounded by NVMe read throughput; dual-NVMe mirrored shards recover +32–49 % decode ([`docs/numbers.md`](docs/numbers.md#dual-nvme-mirrored-shards-0313-rtx-a6000--rtx-3090)).
 
 ---

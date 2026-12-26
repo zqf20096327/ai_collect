@@ -195,6 +195,19 @@ connects to. [More about the page](docs/cli.md#the-memory-viewer).
 closest to that rule and says of each whether your agent was shown it in its
 latest session, or why not: replaced, expired, or others matched better.
 
+**Make your rules stick.** Tell your agent "go through my rules with hippo". It
+suggests which notes are rules, and you confirm them with `hippo rules` in your
+own terminal. If you agree, hippo keeps them in rule files Claude Code reads by
+itself. In a blind test a stored rule was then broken in 4 of 72 sessions, down
+from 27 of 36. Sessions cost more, about as much as with the same rules in
+`CLAUDE.md` ([docs/cli.md](docs/cli.md#your-rules)).
+
+**Finished with a customer or a tool?** `hippo forget --about Thistlewood`, or
+Forget in `hippo ui`, lists what may be about it, including memories that never
+name it. You pick and confirm. There can be more than it finds, and it does not
+reach backups, exports, git history or your agent's transcripts
+([docs/cli.md](docs/cli.md#forgetting-a-subject)).
+
 **Tidy up.** `hippo tidy` proposes merging near-duplicates ("We deploy to
 Fly.io" / "The shop deploys to Fly.io from main") and older values ("editor is
 Helix" / "editor is Neovim"). It is a dry run unless you pass `--apply`,
@@ -274,7 +287,10 @@ hippo -n global list                    # your personal memories
 hippo recall "package manager" --scores # what the agent would get, with scores
 hippo last "use pnpm"                   # was the agent shown this, and if not, why
 hippo remember "The atlas API listens on port 8080"
+hippo rules                             # confirm which notes are your rules
 hippo forget 42
+hippo forget --about Thistlewood        # list what may be about it, choose what goes
+hippo pause                             # store nothing in this project until `hippo resume`
 hippo ui --open                         # see, ask, edit in a local page
 hippo tidy                              # propose merges (dry run)
 hippo export > memories.jsonl           # backup; hippo import to restore
@@ -439,10 +455,22 @@ as CPU mode would. Settings, privacy and cost:
 
 ## Known limits
 
-- **English first.** hippo's models are English. In other languages `recall`
-  misses more, nothing is captured automatically, and the prompt hook adds
-  memories to nearly every prompt in Korean, Russian, German, Spanish, Italian,
-  Portuguese and French, and to few in Chinese and Japanese.
+- **With hundreds of memories, rules you have not confirmed often never reach
+  the agent.** A session start has room for 8 to 12 lines. In our test with
+  about 300 memories and tasks chosen to tempt, a stored rule was broken in 27
+  of 36 sessions. Confirm your rules with `hippo rules` (then 4 of 72), or keep
+  them in `CLAUDE.md` or `AGENTS.md` (3 of 72). Either makes sessions cost more
+  ([eval/rules](eval/rules/README.md)).
+- **English works best.** hippo's models are English. In Chinese, Japanese,
+  Korean, Russian, German, Spanish, Italian, Portuguese and French `recall`
+  finds more than before 0.18 in most of them, though less than in English
+  (Korean least), and about half of lasting statements are captured. The prompt
+  hook is quiet on most unrelated prompts in seven of them, but in German,
+  Spanish, Italian, Portuguese and French it also shows the right memory less
+  often than before. In Russian it still speaks on every prompt, in Japanese
+  hardly ever. Asking in one language about notes in another is still weak. Our
+  tests were written by a model; no native speaker checked them
+  ([eval/lang](eval/lang/README.md)).
 - **Near misses still often get an answer.** "Who is Miso's vet?" gets `no
   memory` when the vet was never stored: hippo checks that a question asking
   for an attribute (a vet, a version, a hostname, a birthday, a font) gets a
@@ -480,8 +508,18 @@ as CPU mode would. Settings, privacy and cost:
   usually gets nothing. The agent can still call `recall` itself.
 - **"Don't save this" does not always work.** If you tell the agent not to save
   something, hippo may still keep what you said in the same message or
-  session. Look with `hippo list` (this project) and `hippo -n global list`
-  (about you), and delete it with `hippo forget <id>`.
+  session. To be certain about what comes next, use
+  [`hippo pause`](docs/agents.md#pausing), and `hippo resume` when you are done:
+  - **As a message** of its own, for that session. This works only in agents
+    that run hippo's hooks: Claude Code, Codex, Gemini CLI, Factory, Cline (not
+    on Windows), Cursor and Copilot CLI.
+  - **In a shell**, for the project, whatever the agent. VS Code, Zed and
+    Claude Desktop have no hooks: a message does nothing there, even if the
+    model answers "paused".
+
+  **`hippo doctor` says whether saving is paused.** What you said before stays:
+  look with `hippo list` (this project) and `hippo -n global list` (about you),
+  and delete with `hippo forget <id>`.
 - **Outdated memories are caught only through the code or the version they name.** A memory
   that names a file, script, tool or identifier is marked when that changes
   (100% precision, 78–94% recall on our [staleness benchmark](docs/how-it-works.md#memories-that-name-code)).
@@ -548,7 +586,7 @@ All settings and flags: [docs/configuration.md](docs/configuration.md).
 ## Uninstall
 
 ```sh
-hippo setup claude-code --remove   # repeat for each agent you set up
+hippo setup claude-code --remove   # repeat for each agent you set up; also removes the rule files
 rm ~/.local/bin/hippo
 rm -rf ~/.hippo                    # deletes your memories and the models; hippo export first to keep them
 ```

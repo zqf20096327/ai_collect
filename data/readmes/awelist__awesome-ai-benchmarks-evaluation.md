@@ -61,6 +61,7 @@ _Support ongoing maintenance and curation via [GitHub Sponsors](https://github.c
 - [FiQA / TREC Variants](https://trec.nist.gov/) – Evaluation datasets for information retrieval tasks.
 - [Natural Questions (NQ)](https://ai.google.com/research/NaturalQuestions) – Large dataset for retrieval + QA evaluation.
 - [HotpotQA](https://hotpotqa.github.io/) – Multi-hop question answering benchmark.
+- [Workgrade Customer Note Reranking](https://workgrade.org/datasets/note-reranking/) — Tests search over four notes per customer. For each of 90 fictional accounts, two questions ask for the current instruction and the one it replaced.
 
 ## Safety & Robustness
 

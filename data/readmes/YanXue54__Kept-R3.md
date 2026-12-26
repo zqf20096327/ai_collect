@@ -33,7 +33,7 @@ User / Assistant Turns & Atomic Facts
         ├──► 1. Storage & Demand-Paging (`src/core/block_store.js`, `shard_postings.js`, `atomic_fs.js`)
         │       • Monthly `.pack` byte-offset SSD paging + bounded read-only FD pool (zero small-file storms)
         │       • 256B–4KB adaptive Bloom filters + 1-bit Multi-Centroid Zone Maps
-        │       • Streaming O(K)-RAM K-way merge BM25 compaction + physical tombstone reclamation
+        │       • Streaming O(K)-RAM K-way merge BM25 compaction + tombstoned posting reclamation
         │       • Bounded LRU RAM Governor + crash-safe atomic writes (Atomics.wait backoff, zero CPU spin)
         │
         ├──► 2. Bilingual 11-Dim Ranking & Quantized Session Vectors (`src/core/memory.js`, `tokenize.js`, `vector.js`)
@@ -54,17 +54,47 @@ User / Assistant Turns & Atomic Facts
 
 ---
 
-## 30-Second Quickstart & Local Scale Benchmark (Zero API Keys)
+## Quick start
 
-```bash
+This checkout contains the 3.2.1 fixes. Use Node.js 18 or later. The engine has no runtime dependencies.
+
+```sh
 git clone https://github.com/YanXue54/Kept-R3.git
 cd Kept-R3
-node examples/quickstart.js   # 30-second end-to-end demo
-npm test                      # Full offline regression suite
-npm run bench                 # Reproducible 20,000-turn local scale benchmark
-npm run bench:100k            # Full 100,000-turn local scale benchmark
-npm run audit                 # Zero-leakage / zero-dependency release audit
+node examples/quickstart.js
+npm test
+npm run audit
 ```
+
+The tests use synthetic data and local callbacks. The audit checks the project's file and dependency rules. To repeat the larger workloads, use `npm run bench` or `npm run bench:100k`. The benchmark figures below predate the 3.2.1 fixes.
+
+To use the code in a separate npm project, run `npm pack --ignore-scripts` in the repository root. Copy the generated archive to your project directory and run the following command there.
+
+```sh
+npm install --offline --ignore-scripts --no-audit --no-fund ./kept-r3-3.2.1.tgz
+```
+
+Save this example as `demo.cjs` and run `node demo.cjs`. The longer examples below use `require('./src')` in the source directory. In an installed project use `require('kept-r3')`.
+
+```js
+const { KeptR3 } = require('kept-r3');
+const db = new KeptR3({ dataDir: './demo-memory' });
+try {
+  db.addTurn({ sessionId: 'camera', text: 'I left my camera in Cedar Hall.' });
+  console.log(db.retrieve('camera', { limit: 1 }).hits[0].text);
+} finally {
+  db.close();
+}
+```
+
+### Storage and verification changes
+
+- Use one writer per data directory. Turn IDs must be unique across sessions, and fact IDs must be unique across facts. Duplicate or revoked IDs fail before a batch is written. Both types share a tombstone namespace, so use different IDs for unrelated records. A first write after reopening scans old packs and caches four bytes per turn for duplicate checks, plus block overhead. Hash matches are checked against full IDs.
+- `ingestSession` validates callbacks before storage. Extracted facts must cite at least one turn in the supplied input. The built-in extractor requires a reference in the current chunk and counts all user-message characters in UTF-16 code units, including session and turn labels. A long turn is split with its ID on every fragment. Direct `addFact` calls can still refer to external material. Callers are responsible for those links.
+- Revoking any source hides the linked fact or preference in retrieval, including after restart. Unlinked copies cannot be inferred. Compaction works on postings. Raw turns, the original ledger, session embeddings and backups can retain data.
+- Reindexing a session replaces its vector. Older stores with duplicate vectors use the last slot for each session. `close()` flushes pending writes. Await worker shutdown and handle errors. Back up before updating an old store. Multiple files cannot be committed as a single transaction across power loss or disk failures.
+- Token budgets apply to the engine's estimated length, including separators. Oversized blocks may be omitted. `days_between` is the absolute calendar-day difference between two valid dates. A one-day error now triggers correction. A numeric sum preserves signs on refunds. Mixed currency labels still yield a numeric sum for compatibility, with no exchange-rate conversion. Normalize amounts before supplying evidence.
+- The fixes cannot recover lost values or repair ambiguous IDs and incorrect historical citations. Existing `.pack` files remain in place.
 
 ### Minimal SDK Usage (Local Offline + Optional Embedder / Extractor)
 
@@ -102,7 +132,14 @@ const out = mem.retrieve('What is my history with Sony A7IV?', { budgetTokens: 3
 console.log(out.context);
 
 // 4. Deterministic JS reconciliation for counting / summation / date-interval answers
+const rawStructuredModelOutput = JSON.stringify({
+  op: 'sum',
+  evidence_rows: [{ date: '2026-01-14', item: 'Camera', value: 2499 }],
+  computed_value: 2400,
+  final_answer: '$2400'
+});
 const checked = mem.verifyAnswer(rawStructuredModelOutput);
+console.log(checked);
 
 // 5. Logical tombstone + streaming K-way compaction + clean FD shutdown
 // mem.tombstone('old_turn_id');
@@ -117,10 +154,17 @@ mem.close();
 ```js
 const { KeptR3WorkerClient } = require('./src');
 
-const mem = new KeptR3WorkerClient({ dataDir: './server-memory' });
-await mem.addTurns([{ sessionId: 's1', date: '2026-04-01', role: 'user', text: 'Hello from worker thread.' }], { flush: true });
-const res = await mem.retrieve('Hello', { budgetTokens: 1200 });
-await mem.close();
+async function demo() {
+  const mem = new KeptR3WorkerClient({ dataDir: './server-memory' });
+  try {
+    await mem.addTurns([{ sessionId: 's1', date: '2026-04-01', role: 'user', text: 'Hello from worker thread.' }], { flush: true });
+    const res = await mem.retrieve('Hello', { budgetTokens: 1200 });
+    console.log(res.context);
+  } finally {
+    await mem.close();
+  }
+}
+demo().catch(err => { console.error(err); process.exitCode = 1; });
 ```
 
 ---

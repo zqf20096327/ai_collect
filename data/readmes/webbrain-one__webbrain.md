@@ -146,7 +146,7 @@ python -m sglang.launch_server --model-path your-model --port 30000
 LM Studio (`:1234/v1`), Osaurus (`:1337/v1`), Jan (`:1337/v1`), LocalAI (`:8080/v1`), and GPT4All
 (`:4891/v1`) work the same way. **WebBrain Companion** is our separate desktop
 app for local models and supported account subscriptions. [Download it for
-Windows, macOS, or Linux](https://github.com/webbrain-one/webbrain/releases/tag/systray-v0.4.0),
+Windows, macOS, or Linux](https://webbrain.one/companion/#download),
 then choose the **WebBrain Companion** provider card, click **Load Models**,
 select a model, and test the connection. The local endpoint defaults to
 `http://127.0.0.1:8327/v1` and needs no API key on this computer. See the
@@ -184,7 +184,7 @@ preview `ollama launch webbrain --model <model>` handoff. Details:
 **Cloud APIs** — OpenAI, Anthropic Claude, Google Gemini, Azure OpenAI, AWS
 Bedrock, Mistral, DeepSeek, xAI Grok, MiniMax, Kimi, Qwen, z.ai GLM, Groq,
 Together, Cloudflare, Nvidia NIM, Hugging Face, Fireworks, OpenRouter, and more.
-Settings → Models → LLM ships **165 built-in provider cards on Chromium** (164 on Firefox),
+Settings → Models → LLM ships **166 built-in provider cards on Chromium** (165 on Firefox),
 including an endpoint-free local WebGPU option with the tested LFM2.5 2.6B
 preset and an experimental custom Hugging Face ONNX repository option —
 see the [full catalog](docs/providers-and-models.md#extended-provider-catalog).

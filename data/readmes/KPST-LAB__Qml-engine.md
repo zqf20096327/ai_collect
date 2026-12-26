@@ -9,6 +9,21 @@ multi-tenant workloads** — LLM, VLM, VLA and generation models behind an OpenA
 - Tenant and user isolation, encrypted sessions, governance and auditable access.
 - https://qml.kpst.co.kr
 
+## Recent updates
+
+| Date | Update |
+|---|---|
+| 2026-12-27 | **Release 0.1.4:** `pip install qml-engine` and the set-up command `qml_setup`; nothing is compiled ([release notes](CHANGELOG.md)) |
+| 2026-12-27 | **Release 0.1.3:** the updates below in one version ([release notes](CHANGELOG.md)) |
+| 2026-12-26 | **Qwen4-35B-A3B on the B200:** a new expert kernel; 64 users 5,758 -> 5,891 tok/s, one user 279 -> 291 tok/s, the same answers |
+| 2026-12-26 | **Muse Glimmer 1.5 30B:** the DFlash-2 drafter for up to 4 requests at once (H200, one user 60 -> 235 tok/s; RTX 4090 164 -> 187 tok/s); tool calls |
+| 2026-12-26 | **Qwen4-35B-A3B UD-IQ4_XS on the RTX 4090:** the whole model in 24 GB; one user 185 tok/s, 272 tok/s with multi-token prediction |
+| 2026-12-25 | **Database interface** (`--interface db`): questions from SQL, beside the HTTP API ([db-interface.md](docs/manual/db-interface.md)) |
+| 2026-12-23 | **Long answers:** an answer that reaches the end of the context goes on instead of being cut ([memory.md](docs/manual/memory.md) section 4.2) |
+| 2026-12-22 | **New models:** Nemotron-Labs Cascade-3 30B-A3B; multi-token prediction for Mistral 5 Flash Preview 422B (2 x B200, one user 7.85 -> 5.39 ms a token) |
+
+All changes: [CHANGELOG.md](CHANGELOG.md)
+
 ## Measured highlights: conversations that outgrow the context window
 
 A stock serving engine keeps a conversation only while it fits in the context window; the client resends the whole
@@ -16,11 +31,6 @@ history every turn, and the oldest turns are cut or the request is refused. QML 
 server: **TAWT** (turn-aligned window trim) moves the oldest whole turns to a per-session archive when the window is
 full, and **RIG** (recall of archived turns) puts back, in front of the question, only the archived turns that question
 needs, as they were spoken. Both are on by default and need no client change.
-
-![Correct answers about facts that left the context window: llama.cpp, vLLM and SGLang alone 0 of 78; with archive and recall 78 of 80, 78 of 78 and 72 of 78](media/qml-recall-chart.png)
-
-*Questions about facts that had already left the window. The archive and recall ran as a layer in front of each engine, with
-the same logic as in QML Engine.*
 
 ![When the window is full, the oldest turns move to the session archive; a question brings the turns it needs back](docs/images/memory-flow.png)
 
@@ -114,39 +124,38 @@ One build per GPU generation (`QML_SM`). Hardware details and options per device
 
 In progress: A100, V100, TITAN Xp. Inputs: text, images and video into the same session.
 
-![Experts of a mixture-of-experts model in GPU memory, host RAM and SSD, with four measured devices](media/qml-expert-tiers.png)
-
-*Models larger than the GPU: the GPU keeps the recently used experts, the others wait in host RAM or on the SSD.*
+Models larger than the GPU: the GPU keeps the recently used experts, the others wait in host RAM or on the SSD.
 
 Speed (one user = time per generated token; concurrent = tokens per second of all requests; conditions in
 [`docs/manual/devices.md`](docs/manual/devices.md) section 5):
 
-| Device | Model | 1 user | Concurrent | vLLM, same device |
-|---|---|---|---|---|
-| 2 x B200 | Amazon Ergo 1.1T (experts mostly in host memory) | 23.7-23.9 ms (42 tok/s) | 4, different prompts: 42-45 tok/s | |
-| 2 x B200 | Amazon Ergo 1.1T, dense matrices as Q8_0 at load (`--image-dtype q8_0`; answers differ from BF16, off by default) | 19.6-20.0 ms (50 tok/s) | 4, different prompts: 47-50 tok/s | |
-| B200 | Qwen4-35B-A3B BF16 | 3.54 ms (282 tok/s) | 64: 5,727-5,737 tok/s | 6,013-6,245 tok/s |
-| 2 x B200 | Mistral 5 Flash Preview 422B, dense matrices as Q8_0 at load (`--image-dtype q8_0`), multi-token prediction (`--mtp-tokens 1`), `--batch-invariant off` | 5.37 ms (186 tok/s) | 8: 12.30 ms a token (650 tok/s) | |
-| 2 x B200 | DeepSeek-V4.1-Flash | 5.63 ms; 3.29-3.53 ms with speculative decoding | | 5.50 ms |
-| B200 | Llama 3.1 70B Q4_K_M | 19.43 ms (51.5 tok/s) | | |
-| 2 x H200 | Mistral 5 Flash Preview 422B, `--image-dtype q8_0`, `--batch-invariant off` | 8.49 ms (118 tok/s); 5.75 ms (174 tok/s) with `--mtp-tokens 1` | 8: 15.0 ms a step (533 tok/s); 11.9 ms a token (672 tok/s) with `--mtp-tokens 1` | |
-| 2 x H200 | Amazon Ergo 1.1T | 53.4 ms (18.7 tok/s) | 4, one prompt: 25.9 tok/s | |
-| H200 | Qwen4-35B-A3B BF16, multi-token prediction | 2.64 ms (379 tok/s) | 32: 3,630 tok/s | 3,784 tok/s |
-| H200 | DeepSeek-V4.1-Flash (GPU, host memory, SSD) | 12.74 ms; 11.1 ms with CPU expert threads | | |
-| H200 | Gemma 4 31B BF16 | 16.91 ms (59.1 tok/s) | | |
-| RTX A6000 | Qwen4-35B-A3B Q8_0 | 8.41 ms (119 tok/s) | 8: 313-316 tok/s | |
-| RTX 4090 | Qwen4-35B-A3B Q8_0 (38 GB on 24 GB) | 9.00 ms (111 tok/s) | 8: 140.6 tok/s | |
-| RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF (the same text as llama.cpp, 18.24 ms) | 17.84 ms (56 tok/s) | | |
-| RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF, DFlash-2 drafter (`--draft-model`, `--mtp-tokens 15`) | 6.12 ms (163 tok/s), mean of 4 prompts, the same tokens as without the drafter | | |
-| RTX 4090 | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); llama.cpp on the same file: 4.07 ms) | 3.77 ms (265 tok/s), 4 prompts | | |
-| RTX 4070 Laptop | Qwen4-35B-A3B UD-Q4_K_XL | 31 tok/s English, 38 tok/s Korean | | |
-| RTX 4070 Laptop | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); most experts in host memory) | 38.4-39.4 ms English, 33.3-34.0 ms Korean (25-30 tok/s) | | |
-| Jetson AGX Orin 32 GB | Qwen4-35B-A3B UD-Q4_K_XL | 27.0 ms (37 tok/s) | | |
-| Jetson AGX Thor | Qwen4-35B-A3B Q8_0 | 17.7-18.1 ms (55-57 tok/s) | 8: 124.5 tok/s | |
-| Jetson AGX Thor | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md)) | 14.4-14.6 ms (69 tok/s) | 8: 122-129 tok/s | |
-| RTX 3080 (16 GB host, SATA SSD) | Qwen4-35B-A3B UD-Q4_K_XL (experts read from the model file) | 65.5 ms English, 40.3 ms Korean (15-25 tok/s) | | |
-| RTX 3080 (16 GB host, SATA SSD) | Qwen3-30B-A3B Q4_K_M (experts read from the model file) | 48.4 ms English, 25.7 ms Korean (21-39 tok/s) | | |
-| RTX 3080 (16 GB host, SATA SSD) | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); experts read from the model file) | 24.8-24.9 ms English, 25.6 ms Korean (39-40 tok/s) | | |
+| Device | Model | 1 user | Concurrent | vLLM, same device | Measured |
+|---|---|---|---|---|---|
+| 2 x B200 | Amazon Ergo 1.1T (experts mostly in host memory) | 23.7-23.9 ms (42 tok/s) | 4, different prompts: 42-45 tok/s | | 2026-12-18 |
+| 2 x B200 | Amazon Ergo 1.1T, dense matrices as Q8_0 at load (`--image-dtype q8_0`; answers differ from BF16, off by default) | 19.6-20.0 ms (50 tok/s) | 4, different prompts: 47-50 tok/s | | 2026-12-18 |
+| B200 | Qwen4-35B-A3B BF16 | 291 tok/s, the time to the first token included | 32: 4,056 tok/s; 64: 5,891 tok/s | 1: 275-286 tok/s; 32: 4,013-4,340 tok/s; 64: 6,013-6,245 tok/s | 2026-12-26; vLLM 2026-12-09 |
+| 2 x B200 | Mistral 5 Flash Preview 422B, dense matrices as Q8_0 at load (`--image-dtype q8_0`), multi-token prediction (`--mtp-tokens 1`), `--batch-invariant off` | 5.37 ms (186 tok/s) | 8: 12.30 ms a token (650 tok/s) | | 2026-12-22 |
+| 2 x B200 | DeepSeek-V4.1-Flash | 5.63 ms; 3.29-3.53 ms with speculative decoding | | 5.50 ms | 2026-12-16; vLLM 2026-12-11 |
+| B200 | Llama 3.1 70B Q4_K_M | 19.43 ms (51.5 tok/s) | | | 2026-12-16 |
+| 2 x H200 | Mistral 5 Flash Preview 422B, `--image-dtype q8_0`, `--batch-invariant off` | 8.49 ms (118 tok/s); 5.75 ms (174 tok/s) with `--mtp-tokens 1` | 8: 15.0 ms a step (533 tok/s); 11.9 ms a token (672 tok/s) with `--mtp-tokens 1` | | 2026-12-22 |
+| 2 x H200 | Amazon Ergo 1.1T | 53.4 ms (18.7 tok/s) | 4, one prompt: 25.9 tok/s | | 2026-12-17 |
+| H200 | Qwen4-35B-A3B BF16, multi-token prediction | 2.64 ms (379 tok/s) | 32: 3,630 tok/s | 3,784 tok/s | 1 user 2026-12-16; 32 users 2026-12-09 |
+| H200 | DeepSeek-V4.1-Flash (GPU, host memory, SSD) | 12.74 ms; 11.1 ms with CPU expert threads | | | 2026-12-14 |
+| H200 | Gemma 4 31B BF16 | 16.91 ms (59.1 tok/s) | | | 2026-12-15 |
+| H200 | Muse Glimmer 1.5 30B, Meta INT4 GGUF, DFlash-2 drafter (`--draft-model`, `--mtp-tokens 15`) | 4.26 ms (235 tok/s), mean of 4 prompts, the same tokens as without the drafter (9.72 ms) | 2: 424 tok/s; 4: 418 tok/s; 8: 508 tok/s | | 2026-12-26 |
+| RTX A6000 | Qwen4-35B-A3B Q8_0 | 8.41 ms (119 tok/s) | 8: 313-316 tok/s | | 2026-12-16 |
+| RTX 4090 | Qwen4-35B-A3B Q8_0 (38 GB on 24 GB) | 9.00 ms (111 tok/s) | 8: 140.6 tok/s | | 2026-12-16 |
+| RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF (the same text as llama.cpp, 18.24 ms) | 17.84 ms (56 tok/s) | | | 2026-12-21 |
+| RTX 4090 | Muse Glimmer 1.5 30B, Meta INT4 GGUF, DFlash-2 drafter (`--draft-model`, `--mtp-tokens 15`) | 5.34 ms (187 tok/s), mean of 4 prompts; chat questions 6.1-10.2 ms (98-164 tok/s); the same tokens as without the drafter | 2: 305 tok/s; 4: 323 tok/s; 8: 316 tok/s | | 2026-12-26 |
+| RTX 4090 | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); llama.cpp on the same file: 4.07 ms) | 3.77 ms (265 tok/s), 4 prompts | | | 2026-12-22 |
+| RTX 4070 Laptop | Qwen4-35B-A3B UD-Q4_K_XL | 31 tok/s English, 38 tok/s Korean | | | 2026-12-16 |
+| RTX 4070 Laptop | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); most experts in host memory) | 38.4-39.4 ms English, 33.3-34.0 ms Korean (25-30 tok/s) | | | 2026-12-23 |
+| Jetson AGX Orin 32 GB | Qwen4-35B-A3B UD-Q4_K_XL | 27.0 ms (37 tok/s) | | | 2026-12-16 |
+| Jetson AGX Thor | Qwen4-35B-A3B Q8_0 | 17.7-18.1 ms (55-57 tok/s) | 8: 124.5 tok/s | | 2026-12-17 |
+| Jetson AGX Thor | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md)) | 14.4-14.6 ms (69 tok/s) | 8: 122-129 tok/s | | 2026-12-22 |
+| RTX 3080 (16 GB host, SATA SSD) | Qwen4-35B-A3B UD-Q4_K_XL (experts read from the model file) | 65.5 ms English, 40.3 ms Korean (15-25 tok/s) | | | 2026-12-18 |
+| RTX 3080 (16 GB host, SATA SSD) | Qwen3-30B-A3B Q4_K_M (experts read from the model file) | 48.4 ms English, 25.7 ms Korean (21-39 tok/s) | | | 2026-12-18 |
+| RTX 3080 (16 GB host, SATA SSD) | Nemotron-Labs Cascade-3 30B-A3B, GGUF Q4_0 ([26 tensors converted](docs/manual/convert.md); experts read from the model file) | 24.8-24.9 ms English, 25.6 ms Korean (39-40 tok/s) | | | 2026-12-23 |
 
 ## 4. Web UI, QMLV-STUDIO and generation
 
@@ -184,9 +193,9 @@ with the measurements against the official implementations and samples: [`docs/m
 
 ## 5. Security
 
-![A request passes identity, policy and ownership checks before it reaches the model; the session store, tool calls and audit log below](media/qml-security-governance.png)
+![What the engine does when a session is opened by another user, a disk is stolen, stored KV is changed, the store is rolled back, a session is deleted, or the model calls a tool](media/qml-security-governance.png)
 
-*What a request passes before it reaches a stored conversation, and how the conversation is kept.*
+*Stored KV is user data, not a cache: each risk of keeping conversations, and what the engine does about it.*
 
 A user reads and continues only their own sessions (others get 403). Encrypted sessions have a data key each
 (AES-256-GCM) wrapped by a key in a file or a PKCS#11 HSM; every chunk has a keyed MAC, a rolled-back store is
@@ -202,12 +211,26 @@ detected, deleting a session deletes its key, and access, keys and tool calls go
 
 ## 7. Build and run
 
+With pip (Linux x86-64, glibc 2.35 or newer; RTX 30 / RTX 40 series, RTX A6000, H100, H200, B200; NVIDIA driver 580 or
+newer). Nothing is compiled, and the CUDA and cuDNN libraries come with it from NVIDIA's own packages:
+
 ```
-cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DQML_SM=90   # 86, 87, 89, 90, 100 or 110 (section 3)
+python3 -m venv qml              # Ubuntu: apt install python3-venv
+qml/bin/pip install qml-engine
+qml/bin/qml_setup                # asks for language, screen, model, memory and tools, then starts
+```
+
+Details: [install.md](docs/manual/install.md). From source (every device, also Jetson):
+
+```
+cmake -S src -B build -G Ninja -DCMAKE_BUILD_TYPE=Release   # finds the GPU generation of this machine
 cmake --build build
 hf download CompendiumLabs/bge-m3-gguf bge-m3-f16.gguf --local-dir models   # embedding model for RIG
 mkdir -p store
 ```
+
+CMake asks `nvidia-smi` for the GPU and builds its kernels. To build for another GPU, or on a machine without one, add
+`-DQML_SM=` with `86`, `87`, `89`, `90`, `100` or `110` (section 3).
 
 **Plain run** (conversation memory off):
 
