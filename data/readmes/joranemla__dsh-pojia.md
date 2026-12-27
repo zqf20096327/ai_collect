@@ -28,11 +28,8 @@
 
 ## 它是什么
 
-DSH破甲
 
-- DSH 破甲提示词管理
-- 多模式适配 / 状态诊断
-- 一键回滚
+To centralize unrestricted instruction libraries and policy-override modules across DeepSeek Harness deployments, operators integrate dsh-pojia into their local agent toolchains. Versioned template registries organize domain-specific system directives by task profile, while pluggable middleware hooks inject boundary-relaxation presets prior to model invocation. Hot-swappable configuration profiles further allow dsh-pojia users to switch behavioral rules across multi-agent pipelines without restarting active worker processes.
 
 ## 功能一览
 

@@ -22,77 +22,78 @@ pip install qikly
 qikly --score your_module.py
 ```
 
+If your tests already run in a uv project, you can skip the install step.
+Run `uv run --no-sync --with qikly qikly --score your_module.py`.
+[More ways to run qikly with uv](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#installing-with-uv).
+
 qikly is built on **Independent Spec-Driven Development (ISDD)**, a term introduced in
 [this article](https://towardsdatascience.com/a-google-team-measured-half-of-my-argument-and-left-the-other-half-open/): the tests are
 written from the spec, and the coding agent never sees the acceptance checks.
 
-Install into a virtual environment when you can: qikly pulls in a provider SDK,
-so a bare install can upgrade a package your project pinned. The
-[quick start on your own data](https://github.com/gal-a/qikly/blob/main/docs/QUICK_START_ON_YOUR_OWN_DATA.md)
-has the two-line setup, and the second reason it matters here.
+## What --score does: your code is a house, your tests are its smoke detectors
 
-[![qikly --score on the bundled pricing example: 10 of 13 planted faults missed, and three of the questions they leave open](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/qikly_score.gif)](#start-here)
+Think of your code as a house and your tests as its smoke detectors. The **house** is the code
+you point `--score` at (a file or a folder), a **room** is a function in it (or a changed line),
+a **detector** is one of your tests, and the **smoke** is a fault qikly plants on purpose. qikly is
+the inspector: it puffs fake smoke into one room at a time and notes which rooms stayed quiet.
 
-It plants faults in a copy of your code, one at a time, and turns each one your tests
-miss into a question about behaviour nothing checks. Nothing of yours is changed. Step 3
-below writes tests for those gaps from acceptance criteria the coding agent never sees.
-[Watch a 10-minute walkthrough](https://www.youtube.com/watch?v=paNIbTQPkmk), with English subtitles.
+This is not smoke testing, the quick check that a build works at all: here the smoke is a planted fault.
 
-## What --score does, in plain terms
+[![The smoke alarm house from qikly.com after an inspection. Each of six rooms is a function in your code, with a smoke detector standing for a test. Your tests say 6 of 6 passed, but qikly found 4 of 6 caught: bedroom_lights_on, laundry_dryer_on, bathroom_heater_on and kitchen_oven_on are caught, while patio_stove_on and garage_charger_on are missed, each a question about behaviour nothing checks. The alarm panel keeps the score.](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/score_flow.png)](https://qikly.com)
 
-Think of your code as a building and your tests as its smoke detectors. qikly is the
-inspector: it puffs fake smoke into one room at a time and notes which rooms stayed quiet.
+*The house from the [qikly.com](https://qikly.com) page, after an inspection: your tests passed 6 of 6, and qikly found 4 of 6 caught. Play it there.*
 
-| Block | In the building | In your code | Flag |
+Every row in this table is what `qikly --score` does. The flags that change it are in the table after it.
+
+| Block | In the house | In your code |
+|---|---|---|
+| **Setup** | 🏠 The inspector walks in with a floor plan | You name the code; qikly finds the tests that import it |
+| **The test** | 💨 Smoke goes into a practice copy of the house, one room at a time | **Mutation testing**: each **mutant** (a small planted fault) goes into a copy; your files are never changed |
+| | ▶️ Detectors sound or stay quiet | Your tests run against each mutant; a failing or timed-out test **kills** it |
+| | 🚨 A detector already sounding before any smoke | The **baseline**: one of your existing tests fails on untouched code, so qikly scores nothing and exits 1. Fix that test first |
+| **The result** | 🔔 A detector sounded | A **caught** fault, a **killed** mutant: a test failed or timed out with the fault planted |
+| | 🔇 Smoke no detector noticed | A **missed** fault, a **surviving mutant**, turned into a question such as "what should happen at exactly 100?". [`--scaffold`](https://github.com/gal-a/qikly#start-here) (step 2 of Start here) starts from these questions. A question, not a bug |
+| | 🚪 A room where the smoke changes nothing | Some misses are **equivalent mutants**, changes no test could notice. qikly cannot tell which, so you decide: skip a question only when you judge the change could not be noticed. `# qikly: skip` on a line stops faults being planted there |
+| | 🔌 Rooms with no detector wired in | Scored files your tests never ran, named in `never_ran`; every room in them counts as missed |
+| **In CI** | 🔁 An inspection on every change to the house | No model and no key, so it can run on every pull request; see [Score the tests on a pull request](https://github.com/gal-a/qikly/blob/main/docs/SCORE_PULL_REQUESTS.md) and "Using --score in CI" below |
+
+Other flags: what `--score` plants and runs, its report, and what comes next.
+
+| Block | In the house | In your code | Flag |
 |---|---|---|---|
-| **Setup** | The inspector walks in with a floor plan | You name the code; qikly finds the tests that import it unless you name them | `--score`, `--with-tests` |
-| | Only the rooms rebuilt this week | Only the lines a change touched | `--changed-since REF` |
-| | Which kinds of smoke to use | Extra kinds of planted fault (**mutants**): arguments, None, strings, loops | `--score-kinds` |
-| | Smoke in every room, not a sample | Plant every **mutant** qikly can find | `--score-exhaustive` |
-| | Your own list of smoke for the inspector | Your own faults, one JSON line each, scored apart and not counted by `--max-missed` | `--extra-faults FILE` |
-| **The test** | Smoke goes into a practice copy of the house. A room is a function, or a changed line, of your code | **Mutation testing**: each **mutant** (a small planted fault) goes into a copy; your files are never changed | |
-| | Detectors sound or stay quiet | Your tests run against each mutant; a failing or timed-out test **kills** it | |
-| | A detector already sounding before any smoke | The **baseline**: a test that fails on untouched code. qikly scores nothing and exits 1 | |
-| **The result** | A detector sounded: caught | The mutant was caught (**killed**): a failing test noticed the fault | |
-| | Smoke that no detector sensed: survivor faults | A **surviving mutant**: a fault your tests did not notice, asked as a question | |
-| | A "room" where nothing could change | Some misses are **equivalent mutants**, changes no test could notice; qikly cannot tell which, so skip those questions | |
-| | The tally on the inspector's notes | The **mutation score**: faults caught out of faults planted, for example 13 of 14 | |
-| **The report** | The inspector's notes | The report on screen, or `--json` for a machine-readable one | `--json` |
-| | A note pinned on the door | The `comment` field of `--score --json`, posted by the example workflow `docs/examples/qikly-score-pr.yml` | |
-| | Fail the inspection above a limit | Exit 3 when more built-in faults survive than you allow | `--max-missed N` |
-| **Next** | Add tests where it stayed quiet | `--scaffold` writes a task file of questions, `--tasks` writes tests (needs a key), `--take-tests` copies them in | `--scaffold`, `--tasks`, `--take-tests` |
-| | A real fire, possibly | A test written from the documentation that fails on unmodified code: the report advises that it may be a bug, to check by hand | `--take-tests` |
-| **A second check** | A frayed cable plugged into a socket: does the breaker trip? | `--bad-inputs` edits valid inputs in small ways and lists the broken ones your code still accepts. It runs on its own, and accepting a broken input is not a bug by itself | `--bad-inputs` |
+| **Setup** | 📌 Telling the inspector which detectors to check | You name the tests to run, instead of letting qikly find the ones that import your code | `--with-tests PATH` |
+| | 🔨 Only the rooms rebuilt this week | Only the lines changed since `REF`; every fault there is planted, up to 150 | `--changed-since REF` |
+| | ➕ More kinds of smoke | Extra kinds of fault: arguments, None, strings, loops, or all. Off by default so scores compare | `--score-kinds KINDS` |
+| | 🧪 Smoke of your own | Your own faults, one JSON line each, scored apart and not counted by `--max-missed` ([how](https://github.com/gal-a/qikly/blob/main/docs/EXISTING_CODE_AND_HELPERS.md#faults-of-your-own---extra-faults)) | `--extra-faults FILE` |
+| **Sample and speed** | 🔢 Fewer or more rooms checked | How many faults are planted | `--score-mutants N` |
+| | 🌫️ Smoke in every room, not a sample | Plant every fault qikly can find; it says how long first. Not with `--score-mutants` | `--score-exhaustive` |
+| | 🎲 The same rooms on every visit | The same seed plants the same faults, so two scores compare | `--score-seed N` |
+| | 👷 Several inspectors at once | How many faults run at once, each in its own copy; 1 runs one at a time | `--score-workers N` |
+| **The result** | 🔍 A detector that sounded by chance? | Each caught fault runs again; a catch that does not repeat is listed as unstable, left out of the caught count, and counted as missed in the upper limit on the margin row above. `--max-missed` does not count it. About twice the time when every fault is caught | `--score-recheck` |
+| **The report** | 🤖 The inspector's notes, in a form a machine can read | One JSON document instead of the report, with a `comment` ready to post on a pull request | `--json` |
+| | 🛑 Failing the house when too many rooms stayed quiet | Exit 3 when more of the faults qikly planted (not `--extra-faults`) are missed than `N` | `--max-missed N` |
+| **Next** | 🛠️ Add detectors where it stayed quiet | `--scaffold` writes a task file from the questions, `--tasks` writes tests (needs a key), `--take-tests` copies them in and runs them | `--scaffold`, `--tasks`, `--take-tests` |
+| | 🔥 A real fire, possibly | A new test written from the documentation (not one of your existing tests) that fails on your untouched code may be a bug: check it by hand | `--take-tests`; the `--score` report says when to check by hand |
+
+Commands outside the house picture:
+
+| Flag | What it does |
+|---|---|
+| `--explain TASK` | Shows the withheld criteria side by side, so you see what the coding agent is not shown. Free |
+| `--validate FILE` | Checks the task files for problems before any model is called. Free |
+| `--propose-unit-tests --tasks FILE` | Pytest drafts for one module, saved as `.py.txt` files from one paid call on your own key; it prints its provider, model and limits first |
+| `--bad-inputs` | A separate check: it edits valid inputs in small ways and lists broken ones your code still accepts. Runs on its own; accepting one is not a bug by itself |
 
 ### How passing tests can still miss a change
 
-All your tests can pass and still miss a change. Here are four common ways. qikly shows the first
-three as misses, each asked as a question; the fourth needs a test written from your spec.
+All your tests can pass and still miss a change. Four common ways (qikly shows the first three as questions; the fourth needs a test written from your spec):
 
-| Case | In the building | What qikly shows | What it means |
+| Case | In the house | What qikly shows | What it means |
 |---|---|---|---|
 | Blind | A test runs this code, but its checks are too weak to notice a change | The faults are missed, each asked as a question | A pass is not the same as noticing a change |
 | Missing | No test runs these rooms | Those faults count as missed, and any scored file no test imports is named in `never_ran`; if no scored file is reached, qikly gives no score | Code nothing runs cannot fail |
-| Switched off | Skipped or left-out tests never run | Those faults count as missed unless another test notices them; `--score --json` gives the number of skipped tests and their reasons under `baseline_tests` (in the next release) | A skipped test passes and notices nothing |
+| Switched off | Skipped or left-out tests never run | Those faults count as missed unless another test notices them; `--score --json` gives the number of skipped tests and their reasons under `baseline_tests` | A skipped test passes and notices nothing |
 | Wrong expectation | A test and the code agree on a wrong answer | Usually scored as caught: a planted fault still changes the output the test checks | Scoring cannot see this. A test written from your spec can: one that fails on your untouched code is listed for you to check by hand, and it may be a real bug |
-
-Muting or deleting a test that would sound keeps your tests green. The smoke is still there, so
-qikly counts that room as missed unless another test notices it. Some misses are changes no test
-could notice, so even good tests rarely score a perfect 100%; qikly cannot tell those from real misses, which is why each
-miss is a question.
-
-<details>
-<summary>Five more rows: repeatability and sampling</summary>
-
-| Block | In the building | In your code | Flag |
-|---|---|---|---|
-| **Setup** | The same dice every visit | The same seed plants the same faults, so two scores compare | `--score-seed N` |
-| | A smaller or larger sample | How many faults are planted (not with `--score-exhaustive`) | `--score-mutants N` |
-| | Several inspectors at once, each with a copy | How many faults run at once, each in its own copy; 1 plants one at a time | `--score-workers N` |
-| **The result** | Rooms no detector was ever wired to | Scored files your tests never ran are named in `never_ran`; faults there still count as missed | |
-| | A reading with a margin | When only a sample is planted, the report may add the most your tests could miss, at 95% confidence | |
-
-</details>
 
 <details>
 <summary>Using --score in CI: the flags, exit codes and statuses</summary>
@@ -105,8 +106,8 @@ miss is a question.
 | `--changed-since REF` | Plants faults only on the lines this branch changed since `REF` (for example `origin/main`), including work not yet committed |
 | `--json` | Prints one JSON document instead of the report: `status`, `planted`, `caught`, `missed`, `files`, and a `comment` ready to post |
 | `--max-missed N` | Exits 3 when more built-in faults are missed than `N`; `0` fails on any miss. Run it as advice first, because some misses are equivalent mutants |
-| `--score-seed N` | The same seed plants the same faults, so two runs compare |
-| `--score-kinds all` | Also plants argument, `None`, string and loop faults. Off by default so scores stay comparable; the report says when they are on |
+
+`--score-seed`, `--score-kinds` and `--score-recheck` work the same in CI; see the flags table above.
 
 | Exit code | Meaning |
 |---|---|
@@ -128,6 +129,18 @@ A failed check does not block a merge by itself. To block one, require the `scor
 
 The inspector checks only the kinds of change qikly plants, and a good score does not show
 the code is correct.
+
+Install into a virtual environment when you can: qikly pulls in a provider SDK,
+so a bare install can upgrade a package your project pinned. The
+[quick start on your own data](https://github.com/gal-a/qikly/blob/main/docs/QUICK_START_ON_YOUR_OWN_DATA.md)
+has the two-line setup, and the second reason it matters here.
+
+[![qikly --score on the bundled pricing example: 10 of 13 planted faults missed, and three of the questions they leave open](https://raw.githubusercontent.com/gal-a/qikly/main/docs/images/qikly_score.gif)](#start-here)
+
+It plants faults in a copy of your code, one at a time, and turns each one your tests
+miss into a question about behaviour nothing checks. Nothing of yours is changed. Step 3
+below writes tests for those gaps from acceptance criteria the coding agent never sees.
+[Watch a 10-minute walkthrough](https://www.youtube.com/watch?v=paNIbTQPkmk), with English subtitles.
 
 ## Why use qikly?
 
@@ -153,7 +166,8 @@ It also surfaced 4 real problems; 2 are fixed so far.
 
 **Before you start**, three things:
 
-1. **Install qikly**: `pip install --upgrade qikly`.
+1. **Install qikly** in your test environment with `pip install --upgrade qikly`
+   or [run it with uv](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#installing-with-uv).
    [What it installs](https://github.com/gal-a/qikly/blob/main/docs/DEPENDENCIES.md): four packages.
 2. **Set one API key**, for steps 2 and 3: Google Gemini (free tier, no card),
    Anthropic or OpenAI. In the terminal you will run qikly from:
@@ -236,21 +250,7 @@ validation. That is where a wrong answer looks like a right answer.
 [use cases, most valuable first](https://github.com/gal-a/qikly/blob/main/docs/design_3_mechanism.md#what-you-already-have-decides-how-you-use-it).
 It does not fit an existing large repository yet: see [Where it fits today](#where-it-fits-today).
 
-## The commands at a glance
-
-| You want to | Run | Needs a model key? | What you get |
-|---|---|---|---|
-| Know which of your tests would not notice a change | `qikly --score my_module.py` | No | A list of changes no test caught, each as a question about behaviour nothing checks |
-| Check just a pull request | `qikly --score src --with-tests tests --changed-since origin/main` | No | The same, on the changed lines only, and as a pull request comment through the [workflow](https://github.com/gal-a/qikly/blob/main/docs/SCORE_PULL_REQUESTS.md) |
-| Try mistakes your coding agent thinks of | [`qikly --score my_module.py --extra-faults faults.jsonl`](https://github.com/gal-a/qikly/blob/main/docs/EXISTING_CODE_AND_HELPERS.md#faults-of-your-own---extra-faults) | No | Whether your tests notice faults written in that file, counted apart from the score |
-| See which broken inputs your parser still accepts | `qikly --bad-inputs catalog.yaml` | No | Inputs your code accepted that it may be wrong to accept |
-| See what the coding agent is not shown | `qikly --explain CALC_TAX` | No | The withheld criteria, side by side |
-| Check your task files | `qikly --validate my_module.py` | No | Problems in the spec, before any model is called |
-| Turn a missed change into a test | `qikly --scaffold my_module.py`, answer the questions, then `qikly --tasks my_module.py` | Yes | Tests written from your answers by an agent that does not see your code, and a repair loop for the code |
-| Get pytest drafts for one module, to read and keep | `qikly --scaffold my_module.py`, answer the questions, then `qikly --propose-unit-tests --tasks my_module.py` | Yes | Drafts saved as `.py.txt` files for you to review, from one paid call on your own key that prints its provider, model and limits first |
-
-The evidence so far is small and uneven: see [what it has caught](#examples-of-what-qikly-has-actually-caught)
-and [where it fits today](#where-it-fits-today).
+The steps to run, in order, are under [Start here](https://github.com/gal-a/qikly#start-here).
 
 ## Use it from your coding agent
 
@@ -266,7 +266,8 @@ In VS Code: [Install qikly MCP](https://vscode.dev/redirect/mcp/install?name=qik
 **No qikly tool returns your acceptance criteria**, on success or on failure.
 [`docs/mcp.md`](https://github.com/gal-a/qikly/blob/main/docs/mcp.md) has the tools, other hosts and troubleshooting.
 
-The qikly Skill tells your agent when and how to use qikly.
+The qikly Skill tells your agent when and how to use qikly. The marketplace
+installs the Skill. To run commands, the agent needs the CLI or uv.
 [Install it from the marketplace in Codex or Claude Code](https://github.com/gal-a/qikly/blob/main/docs/skill.md#from-the-marketplace),
 or use [`qikly --install-skill` for a project-local copy](https://github.com/gal-a/qikly/blob/main/docs/skill.md#from-the-qikly-package).
 [Where the Skill has been seen to load](https://github.com/gal-a/qikly/blob/main/docs/GUIDE.md#the-skill-where-it-has-been-seen-to-load).
@@ -369,6 +370,8 @@ still miss a criterion you wrote, so check with `--explain` and the generated su
 
 ## Examples of what qikly has actually caught
 
+The evidence so far is small and uneven; [where it fits today](https://github.com/gal-a/qikly#where-it-fits-today) says where it applies.
+
 Specific findings, each with what was run, what it found, and what the result
 does not show: money rounded half to even where the criteria said half up, a
 boundary decision nobody had made, a seven-test suite that passed everything and
@@ -430,6 +433,14 @@ Thank you to everyone who has had work merged:
 - [@jaden2dev](https://github.com/jaden2dev): types for the changed-lines helpers.
 - [@mir-ashiq](https://github.com/mir-ashiq): moved packaging, CI and the release to uv.
 - [@haseemajaz](https://github.com/haseemajaz): the `--validate` message for UTF-32 task files.
+- [@Dev-iL](https://github.com/Dev-iL): the plugin marketplace install, `--propose-unit-tests`, the Skill guides, `--extra-faults` with `--json`, `baseline_tests`, the `PYTEST_ADDOPTS` notice, the usage-report Skill and the uv guidance.
+- [@ziv-shapira](https://github.com/ziv-shapira): the `# qikly: skip` fix.
+- [@jay23606](https://github.com/jay23606): `min_python` in the try-it list and `--score-kinds loops`.
+- [@DevByPurva](https://github.com/DevByPurva): the line in the plain-text report on what the score does not show.
+- [@hunkyukang](https://github.com/hunkyukang), [@Vinianonymous](https://github.com/Vinianonymous) and [@Sang0424](https://github.com/Sang0424): tests for the bound maths, for `enrich` and for the two-sided interval.
+- [@Beehtrix](https://github.com/Beehtrix): six more typed modules, the standard error message, the duplicate-change wording and the first-run docs.
+- [@Souravpandere](https://github.com/Souravpandere): the pull request comment no longer says "Scored commit" when nothing was scored.
+- [@chithambarammaha8](https://github.com/chithambarammaha8): the `skipped` count for a whole module.
 
 Want to be on this list? See [`CONTRIBUTING.md`](https://github.com/gal-a/qikly/blob/main/CONTRIBUTING.md); the issues labelled [good first issue](https://github.com/gal-a/qikly/labels/good%20first%20issue) are small and self-contained.
 

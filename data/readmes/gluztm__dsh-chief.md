@@ -2,7 +2,7 @@
 
 # DSH 参谋长 (`dsh-chief`)
 
-**DeepSeek Harness 的任务协作与交付插件** · <!-- auto:metrics:readme-zh-ver -->`v4.0.2`<!-- /auto:metrics:readme-zh-ver -->
+**DeepSeek Harness 的任务协作与交付插件** · <!-- auto:metrics:readme-zh-ver -->`v4.0.3`<!-- /auto:metrics:readme-zh-ver -->
 
 [![dsh.so Verified](https://cdn.dsh.so/badge/dsh-chief.svg)](https://www.dsh.so/zh/artifact/dsh-chief/) [![npm version](https://img.shields.io/npm/v/dsh-chief?color=cb3837&style=flat-square)](https://www.npmjs.com/package/dsh-chief) [![GitHub Release](https://img.shields.io/github/v/release/gluztm/dsh-chief?color=2563eb&style=flat-square)](https://github.com/gluztm/dsh-chief/releases) [![CI](https://github.com/gluztm/dsh-chief/actions/workflows/ci.yml/badge.svg)](https://github.com/gluztm/dsh-chief/actions/workflows/ci.yml) [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-f87171?style=flat-square)](LICENSE)
 
@@ -21,11 +21,11 @@
 <table>
 <tr>
 <td width="50%" align="center">
-<a href="assets/screenshots/02-v4-simple-stage-deliverables.png"><img src="assets/readme/v4-simple-stage.webp?v=4.0.2-gallery" width="100%" alt="v4.0 精简模式工作舞台与成品交付卡（晨雾琉璃）" /></a><br />
+<a href="assets/screenshots/02-v4-simple-stage-deliverables.png"><img src="assets/readme/v4-simple-stage.webp?v=4.0.3" width="100%" alt="v4.0 精简模式工作舞台与成品交付卡（晨雾琉璃）" /></a><br />
 <b>精简模式 · 查看交付的网页和文档</b>
 </td>
 <td width="50%" align="center">
-<a href="assets/screenshots/05-expert-tasks-and-collab.png"><img src="assets/screenshots/05-expert-tasks-and-collab.png?v=4.0.2-gallery" width="100%" alt="v4.0 专家模式任务流与看板" /></a><br />
+<a href="assets/screenshots/05-expert-tasks-and-collab.png"><img src="assets/screenshots/05-expert-tasks-and-collab.png?v=4.0.3" width="100%" alt="v4.0 专家模式任务流与看板" /></a><br />
 <b>专家模式 · 追踪任务和代理分工</b>
 </td>
 </tr>
@@ -39,7 +39,7 @@
 <table>
 <tr>
 <td width="50%" align="center">
-<a href="assets/readme/v4-simple-welcome.webp"><img src="assets/readme/v4-simple-welcome.webp?v=4.0.2-gallery" width="100%" alt="v4.0 精简模式大屏欢迎页（暗色星夜幻想 + 可拖动罗盘 + 双模式卡片 + 双直达语音键）" /></a><br />
+<a href="assets/readme/v4-simple-welcome.webp"><img src="assets/readme/v4-simple-welcome.webp?v=4.0.3" width="100%" alt="v4.0 精简模式大屏欢迎页（暗色星夜幻想 + 可拖动罗盘 + 双模式卡片 + 双直达语音键）" /></a><br />
 <b>精简大屏欢迎页（星夜幻想 · 暗色）</b><br />
 <sub>可拖动指南针 · 人机协作/离桌托管 · 双直达语音键 · 三角色模型</sub>
 </td>
@@ -51,24 +51,24 @@
 </tr>
 <tr>
 <td width="50%" align="center">
-<a href="assets/readme/v4-five-themes-daylight.webp"><img src="assets/readme/v4-five-themes-daylight.webp?v=4.0.2-gallery" width="100%" alt="v4.0 五套主题日间模式光学波纹对照" /></a><br />
+<a href="assets/readme/v4-five-themes-daylight.webp"><img src="assets/readme/v4-five-themes-daylight.webp?v=4.0.3" width="100%" alt="v4.0 五套主题日间模式光学波纹对照" /></a><br />
 <b>五套主题日间模式光学波纹对照</b><br />
 <sub>星夜幻想 / 精密蓝图 / 晨雾琉璃 / 温润纸感 / 经典纯粹</sub>
 </td>
 <td width="50%" align="center">
-<a href="assets/screenshots/06-expert-archives-and-desktop.png"><img src="assets/screenshots/06-expert-archives-and-desktop.png?v=4.0.2-gallery" width="100%" alt="v4.0 专家模式工程档案柜与认知桌面" /></a><br />
+<a href="assets/screenshots/06-expert-archives-and-desktop.png"><img src="assets/screenshots/06-expert-archives-and-desktop.png?v=4.0.3" width="100%" alt="v4.0 专家模式工程档案柜与认知桌面" /></a><br />
 <b>工程档案柜与 2,400T 认知桌面</b><br />
 <sub>桌面常驻核心 · 抽屉零字节按需拉取</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" align="center">
-<a href="assets/screenshots/07-expert-memory-and-profile.png"><img src="assets/screenshots/07-expert-memory-and-profile.png?v=4.0.2-gallery" width="100%" alt="v4.0 专家模式记忆库与用户画像" /></a><br />
+<a href="assets/screenshots/07-expert-memory-and-profile.png"><img src="assets/screenshots/07-expert-memory-and-profile.png?v=4.0.3" width="100%" alt="v4.0 专家模式记忆库与用户画像" /></a><br />
 <b>记忆库与画像（专家模式）</b><br />
 <sub>全局与项目记忆 · 历史快照与星图整理</sub>
 </td>
 <td width="50%" align="center">
-<a href="assets/screenshots/08-expert-safety-walls-and-tiers.png"><img src="assets/screenshots/08-expert-safety-walls-and-tiers.png?v=4.0.2-gallery" width="100%" alt="v4.0 专家模式安全拦截墙与权限分级" /></a><br />
+<a href="assets/screenshots/08-expert-safety-walls-and-tiers.png"><img src="assets/screenshots/08-expert-safety-walls-and-tiers.png?v=4.0.3" width="100%" alt="v4.0 专家模式安全拦截墙与权限分级" /></a><br />
 <b>安全拦截墙与权限分级</b><br />
 <sub>工具执行前硬拦截 · 规则锁定与分级授权</sub>
 </td>
@@ -86,7 +86,7 @@
 从侧边栏到双模式 · [五代架构演进](docs/EVOLUTION.md)
 
 <div align="center">
-  <!-- auto:metrics:readme-zh-evo-gif --><img src="assets/evolution-roadmap.gif?v=4.0.2" alt="dsh-chief v1.0 到 v4.0 五大时代架构演进动图" width="92%" /><!-- /auto:metrics:readme-zh-evo-gif -->
+  <!-- auto:metrics:readme-zh-evo-gif --><img src="assets/evolution-roadmap.gif?v=4.0.3" alt="dsh-chief v1.0 到 v4.0 五大时代架构演进动图" width="92%" /><!-- /auto:metrics:readme-zh-evo-gif -->
 </div>
 
 ## 为什么用 Chief
@@ -102,7 +102,7 @@
 
 <!-- auto:metrics:readme-zh-release-top -->
 
-[v4.0.2 发布说明](https://github.com/gluztm/dsh-chief/releases/tag/v4.0.2) · [更新日志](CHANGELOG.md) · [安全边界 (SECURITY.md)](SECURITY.md)
+[v4.0.3 发布说明](https://github.com/gluztm/dsh-chief/releases/tag/v4.0.3) · [更新日志](CHANGELOG.md) · [安全边界 (SECURITY.md)](SECURITY.md)
 
 <!-- /auto:metrics:readme-zh-release-top -->
 
@@ -120,7 +120,7 @@
 
 | DeepSeek Harness (DSH) 版本 | 面板 / 看板 / 档案 / 拦截 | 命名子代理树 (`task.dispatch` / `team.*`) | 说明 |
 | :--- | :---: | :---: | :--- |
-| **`>= 0.2.2-rc.5`（含 `0.2.3+` / `0.3.x`，已实测 `0.3.0-rc.4`）** | 完整可用 | 完整可用 | 已适配 Cordis 4.2、三代 fail-closed HTTP 鉴权、侧栏热重载防重挂载、原生确认弹窗 |
+| **`>= 0.2.2-rc.5`（含 `0.2.3+` / `0.3.x` / `0.4.0-rc.1`）** | 完整可用 | 完整可用 | 已适配 Cordis 4.2/4.3（`:` 关联服务键）、Workspace v3 环境目录、会话标题同步、`job/detached` 与前台任务过滤、三代 fail-closed HTTP 鉴权、侧栏热重载防重挂载、原生确认弹窗 |
 | `0.2.2-rc.2 ~ 0.2.2-rc.4` | 完整可用 | 完整可用 | 原生支持子代理名称解析与 `tools/pre-execute` 拦截 |
 | `0.2.0 ~ 0.2.2-rc.1` | 正常挂载 | 提示升级 | 自动限缩高风险子代理派发并提示升级宿主 |
 
@@ -133,8 +133,8 @@
 # 从 GitHub main 最新代码安装
 dsh plugin --profile desktop add github:gluztm/dsh-chief
 
-# 安装 v4.0.2 预构建离线包
-dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/download/v4.0.2/dsh-chief-4.0.2.tgz
+# 安装 v4.0.3 预构建离线包
+dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/download/v4.0.3/dsh-chief-4.0.3.tgz
 ```
 
 <!-- /auto:metrics:readme-zh-tarball -->
@@ -246,7 +246,7 @@ dsh plugin --profile desktop add https://github.com/gluztm/dsh-chief/releases/do
 
 <!-- auto:metrics:readme-zh-arch-summary -->
 
-`v4.0.2` 采用 **0 外部 npm 依赖、无环依赖、无 `export let`** 的模块化架构（`src/server/` 121 模块 + `index.js` 与 `src/client/` 154 模块、38 条同源环回路由、6 个模型工具），完整结构与演进取舍见 **[架构设计 (`ARCHITECTURE.md`)](docs/ARCHITECTURE.md)**、**[演进之路 (`EVOLUTION.md`)](docs/EVOLUTION.md)** 与 **[公共扩展契约 (`docs/contracts/`)](docs/contracts/README.md)**。
+`v4.0.3` 采用 **0 外部 npm 依赖、无环依赖、无 `export let`** 的模块化架构（`src/server/` 122 模块 + `index.js` 与 `src/client/` 154 模块、38 条同源环回路由、6 个模型工具），完整结构与演进取舍见 **[架构设计 (`ARCHITECTURE.md`)](docs/ARCHITECTURE.md)**、**[演进之路 (`EVOLUTION.md`)](docs/EVOLUTION.md)** 与 **[公共扩展契约 (`docs/contracts/`)](docs/contracts/README.md)**。
 
 <!-- /auto:metrics:readme-zh-arch-summary -->
 
@@ -277,7 +277,7 @@ Chief 和 Router 可以直接请 Advisor 复核，再把综合结论交给主对
 
 <!-- auto:metrics:readme-zh-release-bottom -->
 
-[v4.0.2 发布说明](https://github.com/gluztm/dsh-chief/releases/tag/v4.0.2) · [更新日志 (`CHANGELOG.md`)](CHANGELOG.md) · [安全边界 (`SECURITY.md`)](SECURITY.md)
+[v4.0.3 发布说明](https://github.com/gluztm/dsh-chief/releases/tag/v4.0.3) · [更新日志 (`CHANGELOG.md`)](CHANGELOG.md) · [安全边界 (`SECURITY.md`)](SECURITY.md)
 
 <!-- /auto:metrics:readme-zh-release-bottom -->
 

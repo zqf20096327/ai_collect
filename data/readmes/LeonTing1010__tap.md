@@ -36,12 +36,12 @@ As APIs get walled off and metered, the work that survives lives behind logins, 
 
 Every other browser agent re-runs a live LLM — and re-burns tokens — on every execution. Taprun's AI agent inspects the page **once** and emits a deterministic `.flow.json` program; every replay after that is pure data dispatch — same result every call, **$0 in tokens, no agent in the loop**. It runs in your real Chrome, so cookies and login sessions stay on your machine by architecture. `tap verify` catches breakage before your data goes stale.
 
-Works with Claude Code, CodeBuddy, Cursor, Cline, Windsurf, and any MCP host — install straight from the chat window. Forge a tap from any URL on demand — no catalog needed.
+Works with Codex, Claude Code, CodeBuddy, Cursor, Cline, Windsurf and other MCP hosts. Inspect a URL, review the recording, then check that your saved flow returns the intended result.
 
 ```
 Capture: AI inspects the site → compiles a .flow.json program     (one-time cost)
 Run:     The program executes instantly, same result every time   ($0, zero AI)
-Verify:  tap verify checks the snapshot equivalence predicate     (catches drift)
+Verify:  tap verify checks the read steps and expectations     (live / drifted / unreachable)
 Repair:  re-run capture against the same site/name; the next      (only when needed)
          verify rebaselines after human review
 ```
@@ -52,7 +52,7 @@ Repair:  re-run capture against the same site/name; the next      (only when nee
 |--|-----|-------------------|---------------------|
 | **AI cost per run** | $0 (compile once) | Tokens every run | Free |
 | **Accuracy** | Deterministic | Varies per run | Deterministic |
-| **Silent failure detection** | Per-tap CEL `snapshot_equivalent` predicate + 4-arm verdict | None | None |
+| **Silent failure detection** | Step expectations and required result checks | None | None |
 | **Breakage diagnostics** | `tap verify` — exact diff of what changed | None | Manual spot checks |
 | **Detection risk** | Low (real browser sessions) | High | High |
 | **Runtimes** | 2 (Chrome extension + Playwright) | 1 | 1 |
@@ -63,6 +63,16 @@ Repair:  re-run capture against the same site/name; the next      (only when nee
 
 ### 1. Attach to your agent — from the chat window
 
+**Codex** · Run in a terminal with Codex CLI, Node.js and `npx`.
+
+```sh
+codex plugin marketplace add LeonTing1010/taprun
+codex plugin add tap@taprun
+codex plugin list --marketplace taprun
+```
+
+Start a new Codex session. The plugin provides `tap:setup`, `tap:capture-replay`, `tap:triggers` and one MCP server. Run `tap embed codex` for the setup options or read the [Codex guide](https://taprun.dev/add?utm_source=github&utm_medium=readme&utm_campaign=codex#codex).
+
 **Claude Code / CodeBuddy** — paste two lines into the chat, nothing else:
 
 ```
@@ -72,21 +82,23 @@ Repair:  re-run capture against the same site/name; the next      (only when nee
 
 That installs the Taprun MCP server **plus** the skills that teach your agent when to use it and the hook that routes walled fetches to Taprun — no terminal, no config file. (CodeBuddy wires plugin MCP servers at startup only, so **fully restart it once** after installing; Claude Code picks them up with `/reload-plugins`.)
 
-**Any other MCP host** (Cursor · VS Code · Claude Desktop) — one command writes the config for you:
+**Any other MCP host** (Cursor · VS Code · Claude Desktop) · Follow the setup instructions for your host.
 
 ```bash
 npx -y @taprun/cli embed cursor   # or: vscode | claude-desktop | claude-code | codebuddy | qwen
 ```
 
-The binary self-copies to `~/.tap/bin` and your agent's MCP config is written. Re-check anytime with `tap embed --verify`.
+Choose one connection per host. Check the Chrome bridge with `tap embed --verify`.
 
-> **Using a coding agent that isn't in that list?** `tap embed` targets are *data, not code*: drop a row into `~/.tap/embed-targets.json` and the new agent works immediately — no engine release. Each row names one of four install *kinds* (`cc-plugin` for Claude-Code-plugin hosts, `cli-mcp-add` for CLIs with a `<cli> mcp add`, `ide-deeplink`, `desktop-bundle`), e.g. `[{"id":"kode","kind":"cc-plugin","display":"Kode CLI","tier":1,"cli":"kode"}]`. Same doctrine as the rest of Taprun — the engine stays closed and mechanical; you extend it in local data.
+> **Using a coding agent that isn't in that list?** `tap embed` targets are *data, not code*: drop a row into `~/.tap/embed-targets.json` and the new agent works immediately — no engine release. Each row names one of five install *kinds* (`cc-plugin` for Claude-Code-plugin hosts, `codex-plugin` for Codex, `cli-mcp-add` for CLIs with a `<cli> mcp add`, `ide-deeplink`, `desktop-bundle`), e.g. `[{"id":"kode","kind":"cc-plugin","display":"Kode CLI","tier":1,"cli":"kode"}]`. Same doctrine as the rest of Taprun — the engine stays closed and mechanical; you extend it in local data.
 
 Now pick your runtime — **the extension is only needed to reuse your *live* logged-in Chrome:**
 
 - **Public pages / open APIs / CI — nothing more to install.** The MCP server runs over `npx`; you're done. Append `--no-extension` for a fully in-chat Playwright runtime with its own isolated profile (no browser gesture, no click).
 - **Logged-in sites** (your bank / internal dashboard / Xiaohongshu / Zhihu) — just tell your agent **"set up tap for logged-in sites"** right in the chat. The **tap-setup** skill drives the whole bridge from the chat: it materializes the stable binary (from the engine `npx` already downloaded — no second download) and registers the native-messaging manifest, then opens the extension page. The single **[Add to Chrome](https://chromewebstore.google.com/detail/tap/llcidejeoobdegbkolbjhfoeckphldce)** click is the only step that isn't a chat action — it *is* the trust gate that lets Taprun reuse your existing login, and the in-flight call resumes automatically once it lands.
 - **Claude Desktop**: download [`tap.mcpb`](https://github.com/LeonTing1010/tap/releases/latest) and double-click.
+
+**Windows x64 and Chrome** require Tap 0.30.4 or later. In PowerShell, run `npx -y @taprun/cli@latest bridge setup`. Open the Taprun extension in your Chrome profile, then run `npx -y @taprun/cli@latest embed --verify`. All four checks should pass. Setup registers the host for your Windows account. Chrome also works on macOS and Linux. Native Linux Chromium and Brave are supported, with Snap and Flatpak excluded.
 
 <details>
 <summary><b>Other install paths</b> (brew · curl · manual MCP JSON · raw binaries)</summary>
@@ -108,7 +120,7 @@ Manual MCP config, if you'd rather write it yourself:
 | macOS (Apple Silicon) | [tap-macos-arm64](https://github.com/LeonTing1010/tap/releases/latest) |
 | macOS (Intel) | [tap-macos-x64](https://github.com/LeonTing1010/tap/releases/latest) |
 | Linux | [tap-linux-x64](https://github.com/LeonTing1010/tap/releases/latest) |
-| Windows | [tap-windows-x64.exe](https://github.com/LeonTing1010/tap/releases/latest) |
+| Windows x64 | [tap-windows-x64.exe](https://github.com/LeonTing1010/tap/releases/latest) |
 
 </details>
 
@@ -125,34 +137,21 @@ tap github/trending-no-api
 
 `"state": "committed"` plus today's trending repos at zero tokens = your install works **and** the claim holds.
 
-### 3. Forge your own
+### 3. Inspect a URL, save a flow and replay it
 
-```bash
-tap capture https://news.ycombinator.com hn/front --intent "front-page stories with points"
-tap hn/front        # replay forever, $0
+```sh
+tap capture https://hacker-news.firebaseio.com/v0/topstories.json
 ```
 
-Or just ask your AI agent:
+A URL survey can return `saved: false` even with a name. Follow the [tutorial](https://taprun.dev/capture/) to review and save the [read-only example](docs/examples/top-ids.flow.json) before you run these commands.
 
-```
-You:   What's trending on GitHub today?
-Agent: Here are today's top repos — React compiler hit 734 stars...
-
-You:   Capture a tap for Douban top 250 movies
-Agent: Done. Run `tap douban/top250` anytime — $0 per run.
+```sh
+tap show hn/top-ids
+tap verify hn/top-ids
+tap run hn/top-ids
 ```
 
-### Optional: Drive the binary from your own code (TypeScript / Python)
-
-Skip MCP — call the `tap` binary from your own loop:
-
-```bash
-tap capture <url> hackernews/top --intent "front-page top stories"
-tap hackernews/top --args '{}'    # JSON-on-stdout, exit 0 on success
-tap verify hackernews/top         # 3-arm verdict (live / drifted / unreachable)
-```
-
-The CLI emits `ToolResult<T>` envelopes as JSON — same shape the MCP surface returns — so any language with a subprocess library can drive it. See `tap --help` for the full verb list.
+Check that `return.outcome` is `ok` and `return.data` contains a nonempty list of positive IDs.
 
 ### Have an existing Playwright / Puppeteer / Stagehand script?
 
@@ -193,35 +192,7 @@ tap xiaohongshu/publish --title "My Note" --images photo.jpg
 tap zhihu/publish --title "My Article" --content "..."
 ```
 
-**Watch** — Monitor changes
-
-```bash
-tap verify github/trending        # spot drift; schedule via cron / launchd
-```
-
-**Compose** — Chain like Unix pipes
-
-```bash
-tap github/trending | tap filter --field stars --gt 500 | tap table
-```
-
-**Forge** — Create new automations with AI
-
-```bash
-tap capture https://news.ycombinator.com hackernews/hot --intent "top stories"   # API detected — compiled without AI
-tap capture https://example.com mysite/home --intent "..."                       # BYOK Claude / GPT for the long tail
-```
-
-Bring your own model — works with Claude, OpenAI, DeepSeek, or any
-OpenAI-compatible endpoint including **local Ollama / LM Studio** for
-fully offline forge:
-
-```bash
-tap config set ai.baseUrl http://localhost:11434/v1
-tap config set ai.key ollama
-tap config set ai.model llama3.1
-tap capture https://arxiv.org/list/cs.AI/recent arxiv/recent --intent "recent papers"  # 0 bytes leave your machine
-```
+**Verify and maintain** — Use `tap verify <site>/<name>` to check read steps. Test the final result separately and rerun known good and bad examples after repairs. See [the verification guide](https://taprun.dev/verify/).
 
 ## How It Works
 
@@ -253,7 +224,7 @@ npx -y @taprun/cli github/trending-no-api
 You get the exact verification the nightly CI gets — deterministic replay, same result. The 140-skill v1 catalog is preserved untouched on the [`v1-archive`](https://github.com/LeonTing1010/tap-skills/tree/v1-archive) branch; pre-built catalogs only rot, so plans are forged on demand with `capture` instead.
 
 ```bash
-tap verify <site>/<name>   # Snapshot equivalence — catches silent failures before your data goes stale
+tap verify <site>/<name>   # Read-only check of the observe steps
 tap list                   # See everything available
 tap show <site>/<name>     # Print the saved tap's plan as JSON
 ```
@@ -290,7 +261,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for details.
 - [x] 2 runtimes — Chrome extension + Playwright (headless / CI)
 - [x] Unix pipes — `tap A | tap B`
 - [x] Watch mode — monitor changes over time
-- [x] Verify — `tap verify` snapshot-equivalence check with a 4-arm drift verdict (equivalent / drifted / first_snapshot / unreachable)
+- [x] [Check a flow](https://taprun.dev/verify/) with `tap verify` (live / drifted / unreachable). Validate the returned data separately.
 - [x] Single-command MCP server — `tap mcp stdio` (or `tap mcp http`) for any MCP host
 - [ ] Android runtime
 - [ ] iOS runtime

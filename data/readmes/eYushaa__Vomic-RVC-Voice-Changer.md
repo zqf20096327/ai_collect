@@ -44,7 +44,7 @@ Use it in Discord, in games and on stream. 35 effects, a noise filter and record
 
 For a more comfortable experience, visit [our page](https://vomic-rvc.github.io/#benchmark).
 
-Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the same 20 recordings on the same RTX 3060: ten languages, a man and a woman in each, 15 seconds long, fed at the speed of speech.
+Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the same 22 recordings on the same RTX 3060: eleven languages, a man and a woman in each, 15 seconds long, fed at the speed of speech.
 
 **Fastest conversion: 5.8 ms** with Vomic, 13.1 ms with w-okada v3 (both with 10 ms chunks).
 
@@ -52,12 +52,12 @@ Vomic and [w-okada v3](https://github.com/w-okada/voice-changer) changed the sam
 
 | Chunk | Vomic | w-okada v3 | Vomic<br>sound (0–10) | w-okada v3<br>sound (0–10) |
 | :-- | :-: | :-: | :-: | :-: |
-| 10 ms | **5.8 ms**<br>🟢 **better sound** | 13.1 ms<br>🔴 **can’t keep up** | **8.6** | 2.0 |
-| 20 ms | **8.5 ms**<br>🟢 **better sound** | 13.8 ms | **8.6** | 3.2 |
-| 40 ms | **8.2 ms**<br>🟢 **better sound** | 16.6 ms | **8.3** | 3.5 |
-| 80 ms | **8.5 ms**<br>🟢 **better sound** | 27.9 ms | **8.3** | 3.9 |
+| 10 ms | **5.8 ms**<br>🟢 **better sound** | 13.1 ms<br>🔴 **can’t keep up** | **8.5** | 2.0 |
+| 20 ms | **8.5 ms**<br>🟢 **better sound** | 13.8 ms | **8.6** | 3.1 |
+| 40 ms | **8.2 ms**<br>🟢 **better sound** | 16.5 ms | **8.3** | 3.6 |
+| 80 ms | **8.5 ms**<br>🟢 **better sound** | 27.9 ms | **8.2** | 3.9 |
 
-**An AI listener (Gemini) that was not told which program it was hearing preferred Vomic in all 80 comparisons.** Vomic is faster at every chunk length. A chunk has to be converted faster than it lasts, or the voice breaks up.
+**An AI listener (Gemini) that was not told which program it was hearing preferred Vomic in all 88 comparisons.** Vomic is faster at every chunk length. A chunk has to be converted faster than it lasts, or the voice breaks up.
 
 <details>
 <summary><h3>🔊 Listen</h3></summary>
@@ -125,6 +125,16 @@ Each number is a chunk length in ms and opens the sound.
 </details>
 
 <details>
+<summary><b>日本語</b></summary>
+
+| Direction | Original | Vomic | w-okada v3<br><sub>🔴 10 ms: can’t keep up</sub> |
+| :-- | :-: | :-: | :-: |
+| man → woman | [▶](https://vomic-rvc.github.io/bench/ja_m.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_m_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_m_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_m_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_m_o80.mp3) |
+| woman → man | [▶](https://vomic-rvc.github.io/bench/ja_f.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_v10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_v20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_v40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_v80.mp3) | [10](https://vomic-rvc.github.io/bench/ja_f_o10.mp3) · [20](https://vomic-rvc.github.io/bench/ja_f_o20.mp3) · [40](https://vomic-rvc.github.io/bench/ja_f_o40.mp3) · [80](https://vomic-rvc.github.io/bench/ja_f_o80.mp3) |
+
+</details>
+
+<details>
 <summary><b>Español</b></summary>
 
 | Direction | Original | Vomic | w-okada v3<br><sub>🔴 10 ms: can’t keep up</sub> |
@@ -168,7 +178,7 @@ Each number is a chunk length in ms and opens the sound.
 
 Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fish Audio S3.
 
-[All numbers, the method and the sound files](docs/benchmark/README.md)
+[All numbers, the method and the sound files](https://vomic-rvc.github.io/#benchmark)
 
 **What Gemini heard:** Vomic sounds natural, clean and smooth (8.4 out of 10 on average). w-okada v3 often sounds metallic, with loud, raspy breaths (3.1 out of 10).
 
@@ -178,7 +188,7 @@ Vomic ran FP16. w-okada runs only FP32 on this card. The voices were read by Fis
 
 **AI listener:** Gemini 4 Neon, thinking level: high
 
-**Test date:** 26 December 2026
+**Test date:** 26–27 December 2026
 
 </details>
 

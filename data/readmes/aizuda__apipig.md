@@ -115,12 +115,59 @@ goreleaser release --snapshot --clean
 
 `go build -ldflags "-s -w -H=windowsgui"`
 
+## Docker 编译部署
+
+> 详细说明见 [docs/docker-deployment.md](./docs/docker-deployment.md)
+
+镜像采用三阶段构建：`node:22-bookworm` 编译前端 → `golang:1.26.6-alpine` 静态编译后端 → `alpine:3.20` 运行时（约 48MB，无 Node/Go 运行时依赖）。
+
+```shell
+# 一键构建并启动（推荐，需 Docker >= 24 与 Docker Compose v2）
+docker compose up -d --build
+
+# 或纯 Docker 命令
+docker build -t apipig:latest .
+docker run -d --name apipig -p 9527:9527 \
+  -e APIPIG_AI_ENCRYPTION_KEY=<至少32字符的独立主密钥> \
+  -v $PWD/data:/app/data -v $PWD/logs:/app/logs \
+  --restart unless-stopped apipig:latest
+```
+
+数据持久化约定：
+
+| 宿主机路径 | 容器路径 | 说明 |
+|------------|----------|------|
+| `./data`   | `/app/data` | `config.yaml` 与 SQLite 数据库 |
+| `./logs`   | `/app/logs` | 运行日志 |
+
+注意事项：
+
+- 容器内配置文件路径为 `/app/data/config.yaml`（通过 `CONFIG` 环境变量指向），首次启动可直接预置该文件，避免初始化页暴露到公网。
+- 使用 SQLite 时必须在配置中设置 `database.sqlite-path` 为卷内绝对路径（如 `/app/data/apipig.db`），否则数据库文件写到容器层，重建容器后丢失。
+- 生产环境必须设置 `APIPIG_AI_ENCRYPTION_KEY`（≥32 字符、独立于 JWT 密钥），否则无法加密新增的渠道 API Key。
+
 ## 首次运行初始化
 
 - 当配置文件不存在或为空时，启动 `apipig.exe` 会在 `9527` 端口开启初始化服务，并自动打开 `web/init.html` 对应的初始化页面。
 - 页面支持 SQLite、MySQL 和 PostgreSQL，可配置服务端口、数据库连接、管理员账号密码及 Swagger 等开关。
 - 提交后程序会校验数据库连接、执行建表和基础数据初始化，自动生成缺失或为空的 `logger.json`，原子写入配置文件，然后自动切换到正式服务；已有非空日志配置不会被覆盖。
 - 配置文件路径遵循 `-c` 参数、`CONFIG` 环境变量、默认 `config.yaml` 的优先级；已有非空配置不会被初始化流程覆盖。
+
+## 默认账号与访问地址
+
+| 项 | 值 |
+|------|------|
+| 管理控制台 | `http://localhost:9527/`（服务器部署替换为对应 IP，默认端口见 `system.port`） |
+| 默认账号 | `admin` |
+| 默认密码 | 初始化时配置的 |
+| Swagger 文档 | `http://localhost:9527/swagger/index.html` |
+| 健康检查 | `http://localhost:9527/healthz` |
+| AI 网关入口 | `http://localhost:9527/v1/chat/completions` 等协议端点，使用 `sk-apipig-` 开头的访问 Token 鉴权 |
+
+默认账号说明：
+
+- 通过**初始化页面**部署时，管理员账号密码由页面自行设置（用户名默认 `admin`，密码至少 6 位），此时不存在固定默认密码。
+- 直接预置配置文件启动（未走初始化页面）时，系统使用内置种子账号 `admin / 123456`，**首次登录后请立即修改密码**。
 
 ## AI 协议网关
 

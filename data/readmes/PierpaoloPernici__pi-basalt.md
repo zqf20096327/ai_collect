@@ -1,0 +1,140 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/PierpaoloPernici/pi-basalt/main/assets/pi-basalt-banner.png" alt="pi-basalt — Pi. Powered by Basalt." width="100%">
+</p>
+
+# pi-basalt
+
+[![npm version](https://img.shields.io/npm/v/pi-basalt)](https://www.npmjs.com/package/pi-basalt)
+[![CI](https://github.com/PierpaoloPernici/pi-basalt/actions/workflows/ci.yml/badge.svg)](https://github.com/PierpaoloPernici/pi-basalt/actions/workflows/ci.yml)
+[![Node.js >= 22.18](https://img.shields.io/badge/node-%3E%3D22.18-brightgreen)](https://nodejs.org/)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue)](https://github.com/PierpaoloPernici/pi-basalt/blob/main/LICENSE)
+
+Connect [Pi](https://pi.dev) to local or remote Basalt servers. Pi discovers their models and makes them available in `/model` without manual edits to `models.json`.
+
+## Features
+
+- Browse models across servers and see which ones are loaded, sleeping or available to load.
+- Switch models, load them in the background and track progress in Pi.
+- Check GPU memory, temperature and utilization alongside model status.
+- Inspect context limits, image and video support, and reasoning options.
+- Reference credentials through environment variables or local commands.
+
+## Installation
+
+You need [Pi](https://pi.dev), Node.js **22.18 or later**, and a running Basalt server. The extension has no external runtime dependencies.
+
+Install the [npm package](https://www.npmjs.com/package/pi-basalt) from your terminal. You can also find it in the [Pi package directory](https://pi.dev/packages/pi-basalt).
+
+```bash
+pi install npm:pi-basalt
+```
+
+You can also install from [GitHub](https://github.com/PierpaoloPernici/pi-basalt) with `pi install git:github.com/PierpaoloPernici/pi-basalt`. Add `-l` to install the extension only for the current project.
+
+## Quick start
+
+1. Start Pi and run `/basalt add`. Enter the server name and URL, for example `basalt` and `http://127.0.0.1:8080`. The wizard checks for authentication, validates the model list and saves the server.
+2. Run `/basalt list` to check discovery.
+3. Run `/basalt use` or Pi’s `/model` to select a model. If the model is unloaded, Pi offers to load it now or on your first message.
+
+To try a local server without saving a configuration, start Pi from your terminal with this command.
+
+```bash
+BASALT_URL=http://127.0.0.1:8080 pi
+```
+
+This fallback applies when neither configuration file defines servers. Set `BASALT_API_KEY` in your environment if the server requires authentication.
+
+## Everyday use
+
+Run `/basalt` to open the interactive menu. For a quick look at the current model catalog, `/basalt list` uses the last discovery results without contacting the server.
+
+```text
+[basalt] · 2 models
+▸ ● qwen3-32b      256K/32K  text,img
+  ○ llama-3.3-70b  128K/32K  text
+```
+
+`▸` marks the active model. Here, `●` means loaded and `○` means unloaded. To switch directly, run `/basalt use basalt/qwen3-32b`.
+
+To check available GPU memory before loading another model, run `/basalt status basalt`. A server with GPU metrics can show the following readings.
+
+```text
+[basalt] http://127.0.0.1:8080 — ok (4ms, api=openai-completions)
+  VRAM [████████░░] 76% · 18.2/24.0 GiB · reserve 512 MiB · 43°C · 12% util
+```
+
+## Commands
+
+Type `/basalt` followed by a space and press Tab for completions. Use `server/model` to distinguish models with the same ID on different servers.
+
+| Command | Purpose |
+| --- | --- |
+| `/basalt` | Open the interactive menu |
+| `/basalt list` | List discovered models |
+| `/basalt status [server]` | Show server status and GPU metrics |
+| `/basalt info <model>` | Inspect capabilities or a load failure |
+| `/basalt use [model]` | Switch to a model |
+| `/basalt load [model]` | Load or wake a model |
+| `/basalt unload [model]` | Unload a model |
+| `/basalt refresh [server]` | Discover models again |
+| `/basalt ping` | Check server connectivity |
+| `/basalt doctor` | Diagnose configuration and discovery problems |
+| `/basalt add` | Add a server |
+| `/basalt edit [server]` | Edit a server |
+| `/basalt remove [server]` | Remove a server |
+
+## Configuration
+
+The wizard saves servers in `~/.pi/agent/basalt.json` with file permissions `0600`. You can also create the file yourself using this minimal example.
+
+```json
+{
+  "servers": [
+    {
+      "name": "basalt",
+      "baseUrl": "http://127.0.0.1:8080"
+    }
+  ]
+}
+```
+
+After editing the file, run `/basalt refresh`. The server name becomes the provider ID in Pi.
+
+**Keep credentials in the global configuration.** For remote servers, use HTTPS and reference an environment variable such as `"apiKey": "$BASALT_API_KEY"`. Project overrides in `.pi/basalt.json` cannot set API keys or headers.
+
+## Documentation and support
+
+- [Configuration guide](https://github.com/PierpaoloPernici/pi-basalt/blob/main/docs/configuration.md) — multiple servers, credentials, startup timeouts, model overrides and capability mapping.
+- [Command reference](https://github.com/PierpaoloPernici/pi-basalt/blob/main/docs/commands.md) — examples, model selection, loading and diagnostics.
+- [Troubleshooting](https://github.com/PierpaoloPernici/pi-basalt/blob/main/docs/troubleshooting.md) — unreachable servers, missing models and authentication failures.
+- [JSON Schema](https://github.com/PierpaoloPernici/pi-basalt/blob/main/schema/basalt.schema.json) — editor validation and autocompletion.
+
+For help, run `/basalt doctor` and [open an issue](https://github.com/PierpaoloPernici/pi-basalt/issues) with sensitive details removed. [Report vulnerabilities privately](https://github.com/PierpaoloPernici/pi-basalt/blob/main/SECURITY.md).
+
+## Updates and removal
+
+| What to update | Command |
+| --- | --- |
+| Pi and all installed packages | `pi update --all` |
+| All installed packages, including pi-basalt | `pi update --extensions` |
+| Only pi-basalt installed from npm | `pi update npm:pi-basalt` |
+| Pi itself | `pi update` |
+
+See the [changelog](https://github.com/PierpaoloPernici/pi-basalt/blob/main/CHANGELOG.md) for release notes. Pi records the installed version on first launch and shows new entries under **Extension Updates** after an update.
+
+To remove the extension, use the source you installed.
+
+```bash
+pi remove npm:pi-basalt
+# or, if installed from GitHub:
+pi remove git:github.com/PierpaoloPernici/pi-basalt
+```
+
+## Contributing
+
+See the [contributing guide](https://github.com/PierpaoloPernici/pi-basalt/blob/main/CONTRIBUTING.md) for local development, tests and pull request checks.
+
+## License
+
+Licensed under the [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/PierpaoloPernici/pi-basalt/blob/main/LICENSE) (`LicenseRef-MITNC-1.0`). See [the-shop/mitnc](https://github.com/the-shop/mitnc) for details.

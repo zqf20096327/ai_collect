@@ -16,12 +16,8 @@
 
 ## What it is
 
-High-performance in-process analytical database
 
-- Columnar-vectorised execution engine
-- Runs inside your process — no server to manage
-- Full SQL with Parquet / CSV / JSON readers
-- Single-file database, zero configuration
+Running directly within host application memory rather than an external server daemon, columnar OLAP workloads achieve rapid execution through duckdb. Vectorized query processing crunches complex SQL aggregations across large tabular datasets, zero-copy readers scan Parquet, CSV, and Arrow files straight from local or cloud storage, and lightweight bindings integrate into Python, R, and Rust runtimes.
 
 ## Quick start
 

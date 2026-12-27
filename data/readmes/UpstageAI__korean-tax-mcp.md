@@ -35,9 +35,9 @@ claude mcp add korean-tax -- uvx korean-tax-mcp
 키 없이 대부분 동작합니다. 조문 조회와 조세심판원 재결례만 `LAW_OC`([open.law.go.kr](https://open.law.go.kr) 무료)가 필요합니다. 아래 두 줄(계산·공문서 짝 서버)은 선택입니다.
 
 - 기본 연결 방식은 stdio입니다. HTTP로 띄우려면 `korean-tax-mcp --http`를 실행합니다(기본 `127.0.0.1:8000`, 경로 `/mcp`, `--host`·`--port`로 변경).
-- 내 PC 밖 주소로 열 때는 `KTM_HTTP_TOKEN`과 `KTM_HTTP_HOSTS`를 반드시 설정합니다. HTTP 모드에서는 Word 파일 저장(`build_tax_memo`)을 쓸 수 없습니다.
+- 내 PC 밖 주소로 열 때는 `KOREAN_TAX_MCP_HTTP_TOKEN`과 `KOREAN_TAX_MCP_HTTP_HOSTS`를 반드시 설정합니다. HTTP 모드에서는 Word 파일 저장(`build_tax_memo`)을 쓸 수 없습니다.
 - 처음 연결하면 조문(`find_article`·`law_article`)과 해석·판례(`search_tax_rulings`·`get_tax_ruling`) 도구, 그리고 도구 찾기(`find_tool`)만 보입니다. 다른 분야는 `find_tool(query="부칙")`으로 찾고 `find_tool(group="history")`로 연 뒤 도구 목록을 새로 고치면 추가됩니다. 조문은 `as_of`에 기준일(YYYYMMDD)을 넣어 조회하세요.
-- 처음부터 전체 목록이 필요하면 실행 인자에 `--tool-profile full`을 넣거나 `env`에 `"KTCM_TOOL_PROFILE": "full"`을 넣고 다시 연결하세요.
+- 처음부터 전체 목록이 필요하면 실행 인자에 `--tool-profile full`을 넣거나 `env`에 `"KOREAN_TAX_MCP_TOOL_PROFILE": "full"`을 넣고 다시 연결하세요.
 - 묶음 이름은 `find_tool()` 결과에, 묶음을 연 뒤 보이는 도구는 `find_tool(group=...)` 결과에 나옵니다. 묶음을 열 수 없으면 그 이유가 오류 문구에 나옵니다.
 
 ## 작동 방식
@@ -96,7 +96,7 @@ flowchart LR
 | "해외 모회사 차입금 이자, 신청서를 3년 전에 받았는데 제한세율 그대로 써도 되나? 미지급 이자도 지금 떼나?" | `interest_withholding_guide` → `treaty_withholding_rates` |
 | "미국 판매법인에 제품을 공급하는데 정상가격 산출방법은 뭘 먼저 봐야 해? 결정례도" | `transfer_pricing_guide` → `transfer_pricing_cases` |
 
-여러 진술의 근거를 원문으로 직접 대조하려면 `judge_options`에 `mode="evidence"`, `as_of`(기준일), `statements`(ID와 진술), `references`(ID별 `law_name`·`article` 참조 목록)를 넣으세요. 반환된 원문과 시행일을 읽고, 답하기 직전에 `final_checklist`를 따르세요. ‘원문 미확인’이 표시된 근거는 다시 조회하세요.
+조문을 읽은 뒤에는 `law_article(with_delegation=True)`로 위임 하위법령을 확인하세요. `article_addenda`에 사건일(`event_date`)을 넣어 적용례·경과조치를 살핀 뒤, `rulings_by_article`로 그 조문의 해석·판례를 찾으세요.
 
 **링크** — [English README](https://github.com/UpstageAI/korean-tax-mcp/blob/main/README-EN.md) · [사이트](https://upstageai.github.io/korean-tax-mcp/) · [영문 사례(외국 기업·주재원)](https://upstageai.github.io/korean-tax-mcp/use-cases/) · [llms.txt](https://github.com/UpstageAI/korean-tax-mcp/blob/main/llms.txt) · [CHANGELOG](https://github.com/UpstageAI/korean-tax-mcp/blob/main/CHANGELOG.md) · 짝 서버 [korean-tax-calc-mcp](https://github.com/UpstageAI/korean-tax-calc-mcp)(계산) · [korean-report-hwpx](https://github.com/UpstageAI/korean-report-hwpx)(공문서 HWPX)
 
@@ -117,8 +117,9 @@ flowchart LR
 5. **이전가격** — 국외특수관계인 거래에 어느 규정이 적용되는지와 정상가격 산출방법(`transfer_pricing_guide`), 기능·자산·위험 분석(`transfer_pricing_far`), 개별기업보고서 목차 24개 항목(`transfer_pricing_report`), 쟁점 10개의 결정례(`transfer_pricing_cases` — 비교대상 기능 유사성·독립성 포함), 비교대상 후보별 기능 유사성 AI 권고(`tp_comparability_review` — 품목·거래단계·마케팅 등 판례 신호마다 판정·근거 문장과 근거 층(법령·통칙·OECD 지침·국세청 실무 안내서·판례)을 붙여 포함·사람 확인·제외 후보로 권고, 사람은 승인·수정), OECD 이전가격지침 문단(`oecd_tp_guidelines`)을 조회합니다. 비교대상 선정 기준값은 성격(법정·통칙·관행)·출처·기준일과 함께 계산 MCP 입력 형식으로 넘겨 줍니다. 정상가격을 산출하거나 거래가격이 정상가격인지 판정하지는 않습니다.
 6. **조약·거주자·국내사업장** — 조세조약 96개국의 조문(국·영문)과 배당·이자·사용료 제한세율을 주고, 거주자·비거주자를 3단계 규칙으로 판정합니다(`residency_check`). 국내사업장(고정사업장)은 `permanent_establishment_guide`로 법인세법 제94조·소득세법 제120조 요소별 판정(2016–2026)을 돌려줍니다.
 7. **대조·검증** — 진술을 원문과 글자 단위로 비교해 다른 숫자·단서를 표시하고(`verify_statement`·`judge_options`), 초안 속 문서번호·조문이 실제로 있는지 확인합니다(`verify_citations`).
-   - `judge_options`: 진술 여러 개를 조문과 한 번에 대조합니다. 기본 모드에서 `check_options=True`나 `selected_answer`를 주면 보기마다 원문과 대조한 판정이 붙고, 원문 근거가 서로 엇갈리면 두 근거를 `상반 근거`로 함께 보이고 ‘판단 불가’로 둡니다. `mode="evidence"`는 판정 없이 보기마다 원문 근거를 모아 줍니다.
-   - `verify_citations`: 초안 속 문서번호·조문을 찾아 인용마다 `결과`를 적고, 확인하지 못한 까닭은 결과의 상태·사유 칸에 나옵니다. 답에 쓸 조문은 `law_article`로 본문을 직접 확인하세요.
+   - `judge_options`: 진술 여러 개를 조문과 한 번에 대조합니다. 기본 모드에서 `check_options=True`나 평가용 인자 `selected_answer`를 주면 보기마다 원문과 대조한 판정이 붙고, 원문 근거가 서로 엇갈리면 두 근거를 `상반 근거`로 함께 보이고 ‘판단 불가’로 둡니다. `mode="evidence"`는 판정 없이 보기마다 원문 근거를 모아 줍니다.
+   - `verify_citations`는 같은 번호의 후보를 인용 날짜로 구별합니다. 조문에는 `as_of`를, 불복·기한·송달 등 절차 조문에는 `procedure_as_of`를 따로 지정할 수 있습니다.
+     후보가 하나이고 등록일만 있으면 인용일이 등록일보다 뒤일 때 ‘날짜 불일치’, 앞선 해면 ‘후보 확인 불가’, 같은 해 등록일까지는 번호만 ‘확인’합니다.
    - 경정청구의 사유 구분과 마감일은 `correction_claim_deadline`으로 판정합니다.
 
 질문 예를 더 들면:
@@ -214,7 +215,7 @@ flowchart LR
 | | `get_tax_ruling` | 문서 본문 전문 |
 | | `search_tribunal_decisions` | 조세심판원 재결례(특별행정심판재결례) 검색 — 국세·지방세, 사건번호('2023서9158')로도 |
 | | `get_tribunal_decision` | 조세심판원 재결례 1건 본문 |
-| | `tax_appeal_path` | 국세 불복 경로(고지 후 심판청구, 이의신청 후 심판청구, 경정청구 거부, 과세전적부심사)와 행정소송 전치, 지방세 최초 이의신청의 접수처와 90일 기한 — 통지 수령일과 기준일을 넣으면 경로별 근거 조문·마지막 날·상태, 주말과 2026·2027년 공휴일 자동 반영. 마감일을 확정하지 못하면 그 판단과 이유는 결과의 상태·사유 칸에 |
+| | `tax_appeal_path` | 국세 불복 경로(고지 후 심판청구, 이의신청 후 심판청구, 경정청구 거부, 과세전적부심사)와 행정소송 전치, 지방세 최초 이의신청의 접수처와 90일 기한 — 통지 수령일과 기준일을 넣으면 경로별 근거 조문·마지막 날·상태, 주말과 2026·2027년 공휴일 자동 반영. 마감일을 확정하지 못하면 그 판단과 이유는 결과의 상태·사유 칸에 표시. `issues`에 쟁점 이름(`issue`)과 사실 기준일(`fact_date`, 선택)을 입력. 세목은 `local_tax_item`, 쟁점의 `tax` 또는 쟁점 이름에 표시. 세목과 쟁점이 함께 맞으면 두 이름과 사실별 증빙을, 고를 수 없으면 사유와 다음 조회를 안내. 원문 대조는 발췌가 수록되어 있고 사실 기준일이 그 시행본의 시행일과 조회 기준일 사이에 있는지 표시. 부칙 적용례·경과조치는 결과의 `article_addenda` 호출로 별도 확인 |
 | | `rulings_by_article` | 특정 조문을 인용한 해석·판례 |
 | | `basic_rules` | 국세 기본통칙 전문 |
 | | `execution_standards` | 세법집행기준 항목·쪽·링크 |
@@ -249,12 +250,12 @@ flowchart LR
 | | `oecd_tp_guidelines` | OECD 이전가격지침 2022 문단 조회·검색·국조법령 대응표(본문 1,391개 문단, 영문 원문) |
 | 대조·판정 (6) | `verify_citations` | 초안 속 문서번호·조문이 실제로 있는지 — 인용마다 결과, 확인하지 못한 까닭은 결과의 상태·사유 칸에 |
 | | `verify_statement` | 한 문장을 원문과 글자 대조 |
-| | `judge_options` | 진술 여러 개를 조문 1–5개와 한 번에 대조 — `check_options=True`로 진술별 원문·정오 대조, `selected_answer`로 최종 답 검증, `mode="evidence"`로 원문만 모아 보기, 근거가 서로 엇갈리면 `상반 근거`와 ‘판단 불가’ |
+| | `judge_options` | 진술 여러 개를 조문 1–5개와 한 번에 대조 — `check_options=True`로 진술별 원문·정오 대조, 평가용 인자 `selected_answer`로 최종 답 검증, `mode="evidence"`로 원문만 모아 보기, 근거가 서로 엇갈리면 `상반 근거`와 ‘판단 불가’ |
 | | `compare_outcomes` | 같은 쟁점의 납세자 승·패 결정 나란히 |
 | | `compare_with_case` | 우리 사실관계와 해석·판례 비교(지지·반대·구별) |
 | | `correction_claim_deadline` | 국세의 통상·후발적 경정청구 사유와 청구기한 판정 |
 | 세무 메모 (2) | `tax_memo_guide` | 세무 메모·의견서의 따지는 순서(요약 3개 → 쟁점 → 결론 → 사실관계와 전제 → 검토: 구분·과세 여부·세율·조약·절차·관련 세목 → 계산 → 위험 → 다음 단계 → 각주), 구조 스키마, 모양을 보이는 예시(국·영문, 지어낸 사례) |
-| | `build_tax_memo` | 구조를 그 순서에 대어 점검하고 실제 각주가 달린 Word(.docx)로 저장(국문은 `audience='both'`로 세무사용과 대표용 한 장을 함께) — 점검: 요약 3개, 쟁점별 근거 규정·적용·결론·인용, 금액과 계산 표 대조, 합계 검산, 각주 일치, 선택 블록(결론 아래 숫자 표·기존 처리 검토·조치 목록·한계), 엑셀을 함께 내면(`head.workings`) 계산 도구 대조 결과(`workings_check`) 기재 여부, 목표 쪽수(`target_pages`, 기본 5쪽). 공제 조건이 미확인이거나 계산 미지원으로 표시한 금액과 그 합계는 확정을 보류. 오류면 파일 없음, 경고는 고쳐 다시 만듦. 저장 위치는 `KTM_WORK_DIR`(기본 `~/korean-tax-mcp`) 안 |
+| | `build_tax_memo` | 구조를 그 순서에 대어 점검하고 실제 각주가 달린 Word(.docx)로 저장(국문은 `audience='both'`로 세무사용과 대표용 한 장을 함께) — 점검: 요약 3개, 쟁점별 근거 규정·적용·결론·인용, 금액과 계산 표 대조, 합계 검산, 각주 일치, 선택 블록(결론 아래 숫자 표·기존 처리 검토·조치 목록·한계), 엑셀을 함께 내면(`head.workings`) 계산 도구 대조 결과(`workings_check`) 기재 여부, 목표 쪽수(`target_pages`, 기본 5쪽). 공제 조건이 미확인이거나 계산 미지원으로 표시한 금액과 그 합계는 확정을 보류. 오류면 파일 없음, 경고는 고쳐 다시 만듦. 저장 위치는 `KOREAN_TAX_MCP_WORK_DIR`(기본 `~/korean-tax-mcp`) 안 |
 | 조약·거주자·국내사업장 (20) | `tax_treaty` | 조세조약 96개국 조문(국·영문) |
 | | `treaty_withholding_rates` | 배당·이자·사용료 제한세율 |
 | | `residency_check` | 거주자·비거주자 3단계 판정(규칙) |
@@ -321,8 +322,15 @@ flowchart LR
 | `UPSTAGE_API_KEY` (선택) | 사실관계 대조·승패 요약·영문 번역·거주자 판정 보고서를 Solar가 수행. 없으면 사용자 AI가 수행 |
 | `KOREAN_TAX_MCP_SOLAR_BASE_URL` (선택) | 망분리 환경에서 기관 내부 Solar 사용. 필요하면 `KOREAN_TAX_MCP_SOLAR_KEY`(내부 키)·`KOREAN_TAX_MCP_MODEL`(모델 이름)도 지정 |
 | `KOREAN_TAX_MCP_DOCS` (선택) | `search_local_documents`가 검색할 PDF 폴더 |
-| `KTM_WORK_DIR` (선택) | `build_tax_memo`가 Word 파일을 저장하는 폴더(기본 `~/korean-tax-mcp`, `output_dir`은 이 폴더 안에서만) |
-| `KTM_HTTP_TOKEN`·`KTM_HTTP_HOSTS` (HTTP 모드) | 내 PC 밖 주소로 열 때 필수 — 접속 토큰과 허용 호스트 목록. 브라우저 접속을 허용하려면 `KTM_HTTP_ORIGINS` |
+| `KOREAN_TAX_MCP_WORK_DIR` (선택) | `build_tax_memo`가 Word 파일을 저장하는 폴더(기본 `~/korean-tax-mcp`, `output_dir`은 이 폴더 안에서만) |
+| `KOREAN_TAX_MCP_HTTP_TOKEN`·`KOREAN_TAX_MCP_HTTP_HOSTS` (HTTP 모드) | 내 PC 밖 주소로 열 때 필수 — 접속 토큰과 허용 호스트 목록. 브라우저 접속을 허용하려면 `KOREAN_TAX_MCP_HTTP_ORIGINS` |
+| `KOREAN_TAX_MCP_CACHE_TTL` (선택) | 법령·국세청 캐시 수명(초, 기본 86400). 옛 이름 `KTM_CACHE_TTL`만 두면 법령 캐시에만 적용 |
+| `KOREAN_TAX_MCP_TODAY` (선택) | 기준일을 생략한 조회가 쓰는 '오늘'을 고정(`YYYYMMDD` 또는 `YYYY-MM-DD`, 비워 두면 한국 표준시 오늘). 같은 기준일로 결과를 재현·대조할 때 |
+| `LAWCORE_CALL_LOG` (기본 꺼짐) | 파일 경로를 지정하면 법제처·국세청의 전송 시도와 상한 차단을 한 줄씩 기록 |
+| `LAWCORE_CALL_BUDGET` (기본 꺼짐) | 0 이상의 정수를 지정하면 프로세스 전체에서 두 사이트의 전송을 합해 그 횟수까지 허용. 재시도 포함 |
+| `KOREAN_TAX_MCP_TOOL_GROUPS`·`KOREAN_TAX_MCP_TOOL_PROFILE` (선택) | 처음 표시할 도구 목록. 실행 인자 `--tool-profile`, 묶음 이름, 프로필 순으로 적용 |
+
+옛 이름(`KTM_…`, `KTCM_TOOL_GROUPS`, `KTCM_TOOL_PROFILE`)도 1.x 동안 계속 받습니다. 두 이름을 함께 설정하면 새 이름을 씁니다.
 
 > **데이터 전송 안내** — 기본 동작은 법제처·국세청 공개 API만 호출하며, AI 판단·요약·번역(사실관계 대조, 승패 요약, 영문 번역, 거주자 판정 보고서)은 사용자 AI가 수행합니다. Upstage로 전송되는 내용은 없습니다. 선택: `UPSTAGE_API_KEY`를 설정하면 Solar가 대조·요약·번역·보고서를 수행하며, 이때 입력 내용이 Upstage API(api.upstage.ai)로 전송되니 **개인정보 등 민감정보는 넣지 마세요**. 망분리 환경에서는 `KOREAN_TAX_MCP_SOLAR_BASE_URL`로 기관 내부 Solar에 연결하면 외부 전송 없이 사용할 수 있습니다.
 
@@ -345,9 +353,15 @@ AI가 도구를 언제 부르고, 도구의 답을 언제 믿을지 정해 주�
 </details>
 
 <details>
-<summary><b>작성 주체(Solar Pro 4·Claude)와 평가 방법</b></summary>
+<summary><b>작성 주체(Solar Pro 4·Claude·Codex)와 검토(Antigravity·Claude)·평가 방법</b></summary>
 
-**작성 주체(정확한 고지):** 0.7.0부터 0.11.1까지(2026-10-13부터 10-19까지)는 **Solar Pro 4**(Solar Work CLI)가 코드를 쓰고 CodeSolar가 리뷰, Claude가 테스트로 교차 검증했습니다(0.10.0은 목차만 Solar, 나머지는 Claude 작성). **0.12.0(2026-10-28)부터는 기존 세법 MCP 뼈대는 Solar Pro 4 그대로이고, 점검·버그 수정·보완은 Claude(Anthropic)가 작성**하며 CodeSolar가 리뷰합니다. **0.12.15(2026-11-10)부터 보강은 Claude가 명세·정답 테스트를 먼저 쓰고 Solar Pro 4가 뼈대를 구현한 뒤 Claude가 검수·보완합니다**(커밋별 작성자 표기). 버전별 작성 주체는 [CHANGELOG](https://github.com/UpstageAI/korean-tax-mcp/blob/main/CHANGELOG.md) 각 절 머리에 적혀 있습니다.
+**작성 주체(정확한 고지)**
+
+- 코드 작성: Upstage Solar Pro 4가 처음 짠 뼈대 위에 Anthropic Claude와 OpenAI Codex가 도구 추가·고침·정리를 씁니다.
+- 코드 검토: 만든 AI와 다른 모델이 검토합니다. Google Antigravity가 맡고, Antigravity를 쓸 수 없을 때는 만든 쪽과 다른 Claude 모델이 새 창에서 맡습니다. 예전 판은 CodeSolar(서비스 종료)가 검토했습니다.
+- 합치는 조건: 검토 통과와 전체 시험 통과. 동작을 바꾸지 않는 정리는 이전 판과 도구 출력을 견줘 다른 곳이 없어야 합칩니다.
+- 정답·근거: 시험 정답과 결과의 근거는 법제처 법령 원문(시행본·부칙)과 국세청 해석·조세심판원 재결례 원문에서 가져옵니다.
+- 버전별 변경 내용은 [CHANGELOG](https://github.com/UpstageAI/korean-tax-mcp/blob/main/CHANGELOG.md)에 있습니다.
 
 **평가 방법:** Solar Pro 4가 이 MCP 서버들을 도구로 써서 세법 질문에 답하는 종합 평가는 `eval/` 폴더를 참고합니다. 도구 하나하나의 정확도는 `bench/`에서 측정합니다.
 
@@ -387,3 +401,5 @@ AI가 도구를 언제 부르고, 도구의 답을 언제 믿을지 정해 주�
 출처: 국세청 국세법령정보시스템 · 법제처 국가법령정보 공동활용 · 국세청 「2025 세법해석 사례집」 · OECD 「Transfer Pricing Guidelines for Multinational Enterprises and Tax Administrations 2022」
 
 MIT © 2026 Upstage · Created by Mia(윤승미)
+
+만든 사람·문의: 윤승미(업스테이지) · seungmi.yoon@upstage.ai — 버그·기능 요청은 GitHub 이슈, 업무 협의는 메일

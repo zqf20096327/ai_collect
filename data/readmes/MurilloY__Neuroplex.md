@@ -42,7 +42,7 @@
 </p>
 
 > [!NOTE]
-> **0.9.0 is out**: `ask` now keeps the code in view with AI-enriched brains, which tie the structural scan on our harder ERPNext questions with about 10% fewer tool turns. Neuroplex is still young, so expect a few rough edges. [Changelog](https://docs.neuroplex.dev/project/changelog/) · [Documentation](https://docs.neuroplex.dev)
+> **0.10.0 is out**: share a brain with your team on [Neuroplex Cloud](https://docs.neuroplex.dev/team/cloud/), free to start. Neuroplex is still young, so expect a few rough edges. [Changelog](https://docs.neuroplex.dev/project/changelog/) · [Documentation](https://docs.neuroplex.dev)
 
 ## Why Neuroplex
 
@@ -274,7 +274,7 @@ claude mcp add --transport http your-project https://brain.your-company.com/mcp 
 
 It's read-only by default, requires a token, and can follow `main` with auto-sync. See [Shared brain for a team](https://docs.neuroplex.dev/team/shared-brain/) for Docker, docker-compose, HTTPS and security.
 
-Rather not run the server yourself? **Neuroplex Cloud**, a hosted shared brain for teams, is in the works. [Join the waitlist](https://neuroplex.dev/#cloud).
+Rather not run the server yourself? **Neuroplex Cloud**, a hosted shared brain for teams, is in beta and free to start: `neuroplex push` uploads the graph and notes, never your code unless you ask. [Start free](https://neuroplex.dev/app/) or read the [guide](https://docs.neuroplex.dev/team/cloud/).
 
 ## Principles
 

@@ -9,7 +9,7 @@
 
 A curated list of actively maintained open-source projects and open-weight models for building an **AI Waifu** — defined here as an **embodied, persona-driven Personal Agent** that you own and self-host.
 
-> 📅 **Last Updated**: 2026-12-20 · ⚠️ GitHub star counts are auto-synced via GitHub Actions. Unmaintained projects are pruned regularly.
+> 📅 **Last Updated**: 2026-12-27 · ⚠️ GitHub star counts are auto-synced via GitHub Actions. Unmaintained projects are pruned regularly.
 
 ## Contents
 
@@ -61,11 +61,11 @@ The agentic backbone: local-first orchestration, cross-channel messaging, skill 
 
 > 💡 **Note on the `*claw` ecosystem**: This list intentionally keeps only **OpenClaw**. A large wave of lightweight or sandboxed clones and imitators appeared after OpenClaw; if you want a minimal or alternative `*claw` runtime, search GitHub directly.
 
-- [OpenClaw](https://github.com/openclaw/openclaw) ⭐ ~396k - Local-first personal AI assistant connecting 50+ messaging platforms, voice, canvas, and a rich skill ecosystem.
-- [Hermes Agent](https://github.com/NousResearch/hermes-agent) ⭐ ~275k - Self-improving personal agent by Nous Research with a built-in learning loop, cross-platform messaging, and reusable skill creation.
+- [OpenClaw](https://github.com/openclaw/openclaw) ⭐ ~397k - Local-first personal AI assistant connecting 50+ messaging platforms, voice, canvas, and a rich skill ecosystem.
+- [Hermes Agent](https://github.com/NousResearch/hermes-agent) ⭐ ~277k - Self-improving personal agent by Nous Research with a built-in learning loop, cross-platform messaging, and reusable skill creation.
 - [LangChain](https://github.com/langchain-ai/langchain) ⭐ ~151k - General agent engineering framework for composing LLM reasoning, retrieval, memory, and tool calls.
-- [Pi](https://github.com/earendil-works/pi) ⭐ ~128k - Minimal, extensible open-source agent harness (unified LLM API, durable loop, MCP, RPC, and TypeScript SDK) underlying ecosystems like OpenClaw.
-- [AstrBot](https://github.com/AstrBotDevs/AstrBot) ⭐ ~48.6k - Multi-platform IM personal agent assistant and plugin framework supporting diverse LLMs and agent extensions.
+- [Pi](https://github.com/earendil-works/pi) ⭐ ~130k - Minimal, extensible open-source agent harness (unified LLM API, durable loop, MCP, RPC, and TypeScript SDK) underlying ecosystems like OpenClaw.
+- [AstrBot](https://github.com/AstrBotDevs/AstrBot) ⭐ ~48.9k - Multi-platform IM personal agent assistant and plugin framework supporting diverse LLMs and agent extensions.
 
 ---
 
@@ -73,9 +73,9 @@ The agentic backbone: local-first orchestration, cross-channel messaging, skill 
 
 Full-stack applications combining persona, voice, avatar embodiment, memory, and interactive agency.
 
-- [AIRI](https://github.com/moeru-ai/airi) ⭐ ~52.5k - Self-hosted, user-owned digital companion with real-time voice, VRM/Live2D avatars, and autonomous gameplay (Minecraft, Factorio).
-- [SillyTavern](https://github.com/SillyTavern/SillyTavern) ⭐ ~36.9k - Power-user character frontend supporting character cards, lorebooks, extensions, and local or cloud model backends.
-- [Open-LLM-VTuber](https://github.com/Open-LLM-VTuber/Open-LLM-VTuber) ⭐ ~15.4k - Offline-capable Live2D companion with hands-free voice interruption, screen/camera vision, MCP tools, and Letta memory integration.
+- [AIRI](https://github.com/moeru-ai/airi) ⭐ ~52.6k - Self-hosted, user-owned digital companion with real-time voice, VRM/Live2D avatars, and autonomous gameplay (Minecraft, Factorio).
+- [SillyTavern](https://github.com/SillyTavern/SillyTavern) ⭐ ~37.2k - Power-user character frontend supporting character cards, lorebooks, extensions, and local or cloud model backends.
+- [Open-LLM-VTuber](https://github.com/Open-LLM-VTuber/Open-LLM-VTuber) ⭐ ~15.5k - Offline-capable Live2D companion with hands-free voice interruption, screen/camera vision, MCP tools, and Letta memory integration.
 - [Fay](https://github.com/xszyou/Fay) ⭐ ~13.7k - Digital human agent framework connecting 2.5D/3D avatars across web, desktop, and mobile to LLMs and external workflows.
 - [MaiBot](https://github.com/Mai-with-u/MaiBot) ⭐ ~7.3k - Open-source digital lifeform agent focused on warm, human-like interaction and persistent companionship across chat communities.
 - [OpenHanako](https://github.com/liliMozi/openhanako) ⭐ ~6.9k - Open-source personal AI agent built around long-term memory, consistent personality, and autonomous action.
@@ -86,8 +86,8 @@ Full-stack applications combining persona, voice, avatar embodiment, memory, and
 - [CyberVerse](https://github.com/Lynpoint/CyberVerse) ⭐ ~2.2k - Self-hosted real-time digital human agent platform with WebRTC voice-first chat, persona memory, tools, RAG, and video avatars.
 - [Soul of Waifu](https://github.com/jofizcd/Soul-of-Waifu) ⭐ ~1.5k - Desktop companion app with voice chat, 2.5D/VRM/Live2D avatars, character cards v2, group rooms, and built-in local GGUF inference.
 - [AITuberKit](https://github.com/tegnike/aituber-kit) ⭐ ~1.2k - Web-based AI character kit supporting VRM and Live2D avatars, multimodal interaction, streaming hooks, and multiple TTS engines.
-- [z-waif](https://github.com/SugarcaneDefender/z-waif) ⭐ ~617 - Fully local AI waifu system focused on personal companionship with VTuber models and voice interaction.
-- [AIwaifu](https://github.com/HRNPH/AIwaifu) ⭐ ~518 - Customizable, fine-tunable open-source AI waifu framework inspired by Neuro-sama.
+- [z-waif](https://github.com/SugarcaneDefender/z-waif) ⭐ ~621 - Fully local AI waifu system focused on personal companionship with VTuber models and voice interaction.
+- [AIwaifu](https://github.com/HRNPH/AIwaifu) ⭐ ~520 - Customizable, fine-tunable open-source AI waifu framework inspired by Neuro-sama.
 
 ---
 
@@ -95,10 +95,10 @@ Full-stack applications combining persona, voice, avatar embodiment, memory, and
 
 Persistent context, episodic recall, temporal knowledge graphs, and self-editing agent state.
 
-- [Mem0](https://github.com/mem0ai/mem0) ⭐ ~70.7k - Drop-in memory layer for AI agents that extracts, updates, and retrieves user preferences across sessions.
-- [OpenViking](https://github.com/volcengine/OpenViking) ⭐ ~43.9k - Self-evolving agent context database using a virtual filesystem abstraction to unify memory, knowledge RAG, and skills.
-- [Cognee](https://github.com/topoteretes/cognee) ⭐ ~34.1k - Open-source agent memory SDK transforming documents and conversations into searchable knowledge graphs.
-- [Graphiti](https://github.com/getzep/graphiti) ⭐ ~33.7k - Real-time temporal knowledge graph engine tracking how facts, entities, and relationships evolve over time.
+- [Mem0](https://github.com/mem0ai/mem0) ⭐ ~71k - Drop-in memory layer for AI agents that extracts, updates, and retrieves user preferences across sessions.
+- [OpenViking](https://github.com/volcengine/OpenViking) ⭐ ~44.1k - Self-evolving agent context database using a virtual filesystem abstraction to unify memory, knowledge RAG, and skills.
+- [Cognee](https://github.com/topoteretes/cognee) ⭐ ~34.2k - Open-source agent memory SDK transforming documents and conversations into searchable knowledge graphs.
+- [Graphiti](https://github.com/getzep/graphiti) ⭐ ~34k - Real-time temporal knowledge graph engine tracking how facts, entities, and relationships evolve over time.
 - [Supermemory](https://github.com/supermemoryai/supermemory) ⭐ ~32.3k - Fast, locally runnable multimodal memory and context engine with MCP integration for personal agents.
 - [Letta](https://github.com/letta-ai/letta) ⭐ ~25.8k - Stateful agent platform (formerly MemGPT) enabling agents to manage and self-edit long-term memory blocks.
 - [MemOS](https://github.com/MemTensor/MemOS) ⭐ ~12.7k - Self-evolving memory operating system for LLMs and agents supporting persistent recall, hybrid retrieval, and cross-task skill reuse.
@@ -110,13 +110,13 @@ Persistent context, episodic recall, temporal knowledge graphs, and self-editing
 
 Low-latency voice agent pipelines, full-duplex audio models, and expressive open-source speech synthesis.
 
-- [Fish Speech](https://github.com/fishaudio/fish-speech) ⭐ ~34.2k - High-quality multilingual open-source TTS with zero-shot and few-shot voice cloning.
-- [Chatterbox](https://github.com/resemble-ai/chatterbox) ⭐ ~29k - Open-source TTS model by Resemble AI supporting expressive emotion control and natural voice synthesis.
-- [IndexTTS](https://github.com/index-tts/index-tts) ⭐ ~25.6k - Industrial-grade zero-shot controllable TTS with fine-grained emotion control and short-clip voice cloning.
-- [CosyVoice](https://github.com/QwenAudio/CosyVoice) ⭐ ~24.8k - Multilingual streaming speech generation stack supporting zero-shot cloning and instruction-controlled prosody.
-- [Pipecat](https://github.com/pipecat-ai/pipecat) ⭐ ~17.9k - Open-source Python framework for building real-time voice and multimodal conversational agent pipelines.
-- [LiveKit Agents](https://github.com/livekit/agents) ⭐ ~15.8k - Framework for running low-latency voice and video AI agents inside real-time communication rooms.
-- [Moshi](https://github.com/kyutai-labs/moshi) ⭐ ~11.7k - Open-source end-to-end full-duplex spoken dialogue foundation model powered by the Mimi streaming neural audio codec.
+- [Fish Speech](https://github.com/fishaudio/fish-speech) ⭐ ~34.4k - High-quality multilingual open-source TTS with zero-shot and few-shot voice cloning.
+- [Chatterbox](https://github.com/resemble-ai/chatterbox) ⭐ ~29.3k - Open-source TTS model by Resemble AI supporting expressive emotion control and natural voice synthesis.
+- [IndexTTS](https://github.com/index-tts/index-tts) ⭐ ~25.7k - Industrial-grade zero-shot controllable TTS with fine-grained emotion control and short-clip voice cloning.
+- [CosyVoice](https://github.com/QwenAudio/CosyVoice) ⭐ ~25k - Multilingual streaming speech generation stack supporting zero-shot cloning and instruction-controlled prosody.
+- [Pipecat](https://github.com/pipecat-ai/pipecat) ⭐ ~18.2k - Open-source Python framework for building real-time voice and multimodal conversational agent pipelines.
+- [LiveKit Agents](https://github.com/livekit/agents) ⭐ ~16.1k - Framework for running low-latency voice and video AI agents inside real-time communication rooms.
+- [Moshi](https://github.com/kyutai-labs/moshi) ⭐ ~11.8k - Open-source end-to-end full-duplex spoken dialogue foundation model powered by the Mimi streaming neural audio codec.
 - [TEN Framework](https://github.com/TEN-framework/ten-framework) ⭐ ~11.3k - Low-latency real-time conversational voice and multimodal agent framework with turn detection and avatar extensions.
 
 ---
@@ -132,7 +132,7 @@ Open-weight foundation, omni-modal, and speech recognition models suited for loc
 - [DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) - Long-horizon multimodal MoE (1M context) engineered for visual understanding and computer-use agent workflows.
 - [Gemma 4](https://huggingface.co/google/gemma-4-26B-A4B-it) - Apache-2.0 open-weight multimodal family (dense and 26B-A4B MoE variants) with thinking mode and tool-use capabilities.
 - [GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash) - Native multimodal MoE (320B total / 18B active) with tunable reasoning budgets and agentic tool execution.
-- [MiniCPM-V / MiniCPM-o](https://github.com/OpenBMB/MiniCPM-V) ⭐ ~27.3k - Edge-optimized open-weight multimodal family designed to see, hear, and interact directly on local devices.
+- [MiniCPM-V / MiniCPM-o](https://github.com/OpenBMB/MiniCPM-V) ⭐ ~27.4k - Edge-optimized open-weight multimodal family designed to see, hear, and interact directly on local devices.
 
 ---
 
@@ -140,19 +140,19 @@ Open-weight foundation, omni-modal, and speech recognition models suited for loc
 
 Live2D/VRM rendering, real-time video digital humans, lip sync, facial expressions, and avatar-to-LLM bridges.
 
-- [LiveTalking](https://github.com/lipku/LiveTalking) ⭐ ~12k - Real-time interactive streaming digital human engine with low-latency audio-driven video output.
-- [MuseTalk](https://github.com/TMElyralab/MuseTalk) ⭐ ~7.3k - Real-time high-FPS audio-driven lip synchronization model widely integrated into open digital human pipelines.
+- [LiveTalking](https://github.com/lipku/LiveTalking) ⭐ ~12.2k - Real-time interactive streaming digital human engine with low-latency audio-driven video output.
+- [MuseTalk](https://github.com/TMElyralab/MuseTalk) ⭐ ~7.4k - Real-time high-FPS audio-driven lip synchronization model widely integrated into open digital human pipelines.
 - [three-vrm](https://github.com/pixiv/three-vrm) ⭐ ~2.4k - Library for loading, animating, and controlling VRM 3D avatars in Three.js web apps.
 - [ChatdollKit](https://github.com/uezo/ChatdollKit) ⭐ ~1.3k - Unity SDK for turning 3D models into conversational agents with synchronized voice, facial expressions, and motion.
-- [AIAvatarKit](https://github.com/uezo/aiavatarkit) ⭐ ~716 - Fast conversational avatar framework bridging STT, LLM dialogue, TTS, and multimodal avatar control.
+- [AIAvatarKit](https://github.com/uezo/aiavatarkit) ⭐ ~718 - Fast conversational avatar framework bridging STT, LLM dialogue, TTS, and multimodal avatar control.
 
 ---
 
 ## Community & Curated Lists
 
-- [awesome-ai-companion](https://github.com/DasterProkio/awesome-ai-companion) ⭐ ~1.4k - Active curated directory of open-source AI companions, desktop pets, long-term memory tools, and proactive chat projects.
-- [Awesome AI VTubers](https://github.com/proj-airi/awesome-ai-vtubers) ⭐ ~545 - Curated list of AI VTuber projects, voice models, toolchains, and community resources.
-- [awesome-agentic-ai-waifus](https://github.com/yuri-os/awesome-agentic-ai-waifus) ⭐ ~11 - Open-source-first directory focused on agentic AI companion frameworks and tooling.
+- [awesome-ai-companion](https://github.com/DasterProkio/awesome-ai-companion) ⭐ ~1.5k - Active curated directory of open-source AI companions, desktop pets, long-term memory tools, and proactive chat projects.
+- [Awesome AI VTubers](https://github.com/proj-airi/awesome-ai-vtubers) ⭐ ~544 - Curated list of AI VTuber projects, voice models, toolchains, and community resources.
+- [awesome-agentic-ai-waifus](https://github.com/yuri-os/awesome-agentic-ai-waifus) ⭐ ~12 - Open-source-first directory focused on agentic AI companion frameworks and tooling.
 
 ---
 

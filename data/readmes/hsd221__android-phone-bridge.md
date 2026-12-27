@@ -9,6 +9,7 @@
 **English** | [简体中文](README.zh-CN.md)
 
 [![Release](https://img.shields.io/github/v/release/hsd221/android-phone-bridge?style=flat-square&label=Release)](https://github.com/hsd221/android-phone-bridge/releases/latest)
+[![npm](https://img.shields.io/npm/v/android-phone-bridge?style=flat-square&label=npm)](https://www.npmjs.com/package/android-phone-bridge)
 [![CI](https://img.shields.io/github/actions/workflow/status/hsd221/android-phone-bridge/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/hsd221/android-phone-bridge/actions)
 [![Android](https://img.shields.io/badge/Android-11%2B%20(API%2030%2B)-3DDC84?style=flat-square&logo=android&logoColor=white)](https://github.com/hsd221/android-phone-bridge/releases/latest)
 [![License](https://img.shields.io/github/license/hsd221/android-phone-bridge?style=flat-square)](LICENSE)
@@ -65,6 +66,15 @@ Across **75 fully paired tasks** (AndroidWorld `seed=30`: 45 + AndroidLab: 30; 3
 
 ### 1. Start the Bridge and generate a pairing code
 
+**Fastest trial via `npx` (Node.js 22+ — no clone, download, or Docker needed)**:
+
+```sh
+npx -y android-phone-bridge init --config bridge.config.json --public-url http://<LAN_IP>:8787 --host 0.0.0.0 --allow-insecure-lan
+npx -y android-phone-bridge serve --config bridge.config.json
+# In a second terminal
+npx -y android-phone-bridge pair --config bridge.config.json
+```
+
 **Docker Compose (prebuilt GHCR image, always-on HTTPS deployment)**:
 
 ```sh
@@ -76,20 +86,16 @@ docker compose pull && docker compose up -d --no-build
 docker compose exec bridge node /app/dist/cli.js pair
 ```
 
-**Standalone executable (fastest local Wi-Fi trial — no Docker, Node.js, or domain needed)**:
-
-Download `phone-bridge-<version>-linux-x64`, `linux-arm64`, or `windows-x64.exe` from [GitHub Releases](https://github.com/hsd221/android-phone-bridge/releases/latest) and verify it against the SHA-256 digest shown on the release page. On Linux, run `chmod +x` on the downloaded file first:
-
-```sh
-./phone-bridge init --config bridge.config.json --public-url http://<LAN_IP>:8787 --host 0.0.0.0 --allow-insecure-lan
-./phone-bridge serve --config bridge.config.json
-# In a second terminal
-./phone-bridge pair --config bridge.config.json
-```
-
 <details>
-<summary>Other options: local Docker build / Node.js 22+ source</summary>
+<summary>Other options: standalone executable (no Node.js/Docker) / local Docker build / source</summary>
 
+- **Standalone executable** (no Docker, Node.js, or domain needed): Download `phone-bridge-<version>-linux-x64`, `linux-arm64`, or `windows-x64.exe` from [GitHub Releases](https://github.com/hsd221/android-phone-bridge/releases/latest) and verify it against the SHA-256 digest shown on the release page. On Linux, run `chmod +x` on the downloaded file first:
+  ```sh
+  ./phone-bridge init --config bridge.config.json --public-url http://<LAN_IP>:8787 --host 0.0.0.0 --allow-insecure-lan
+  ./phone-bridge serve --config bridge.config.json
+  # In a second terminal
+  ./phone-bridge pair --config bridge.config.json
+  ```
 - **Local Docker source build**: After editing `BRIDGE_PUBLIC_URL` in `.env`, run `docker compose up -d --build`.
 - **Node.js 22+ source** (`npm ci && npm run build`):
   ```sh
@@ -106,7 +112,7 @@ Download `phone-bridge-<version>-linux-x64`, `linux-arm64`, or `windows-x64.exe`
 
 1. Download `phone-bridge-<version>.apk` from [GitHub Releases](https://github.com/hsd221/android-phone-bridge/releases/latest), verify the SHA-256 digest shown on the release page, and install on Android 11+.
    > **Upgrading from pre-v0.4.0?** Uninstall the old APK first due to the signing-key change (`v0.4.0` → `v0.4.1` updates in place).
-2. Open the **Connection** tab and tap **Scan to pair**, or enter the Bridge URL and one-time code manually. If connecting over plain local Wi-Fi HTTP, turn on **Allow local HTTP connection** first.
+2. On first launch or when the disclaimer is updated, read the notice and wait three seconds before tapping **Agree and continue**. Then open the **Connection** tab to tap **Scan to pair**, or enter the Bridge URL and one-time code manually. If connecting over plain local Wi-Fi HTTP, turn on **Allow local HTTP connection** first.
 3. Open **Settings** and **Access** to enable Accessibility, background exemptions, desired tool toggles, and target app permissions. Start with a single app like Calculator when testing.
 
 > [!NOTE]
@@ -129,7 +135,7 @@ Read `harnessToken` from `bridge.config.json`. With Docker Compose, print it via
 }
 ```
 
-> Streamable HTTP works directly in clients such as Cursor, Claude Code, and VS Code; replace the URL with `http://<LAN_IP>:8787/mcp` for local Wi-Fi testing. Local `stdio`-only clients such as Claude Desktop can use `phone-bridge mcp --config ...`, `node /path/to/dist/cli.js mcp --config ...`, or `docker compose exec -T bridge node /app/dist/cli.js mcp`. See the [Deployment Guide](docs/DEPLOYMENT-EN.md).
+> Streamable HTTP works directly in clients such as Cursor, Claude Code, and VS Code; replace the URL with `http://<LAN_IP>:8787/mcp` for local Wi-Fi testing. Local `stdio`-only clients such as Claude Desktop can use `npx -y android-phone-bridge mcp --config ...`, `phone-bridge mcp --config ...`, `node /path/to/dist/cli.js mcp --config ...`, or `docker compose exec -T bridge node /app/dist/cli.js mcp`. See the [Deployment Guide](docs/DEPLOYMENT-EN.md).
 
 ---
 
@@ -276,6 +282,18 @@ Set `maxBytes` per call. Add `"onOversize": "thumbnail"` to have the phone send 
 | [Changelog (CHANGELOG.md)](CHANGELOG.md) | [CHANGELOG.zh-CN.md](CHANGELOG.zh-CN.md) | Release history and user-visible changes |
 | [Contributing (CONTRIBUTING.md)](CONTRIBUTING.md) | [CONTRIBUTING.zh-CN.md](CONTRIBUTING.zh-CN.md) | Development setup, local checks, design boundaries & PR checklist |
 | [Security Policy (SECURITY.md)](SECURITY.md) | [SECURITY.zh-CN.md](SECURITY.zh-CN.md) | Security invariants and private vulnerability reporting |
+
+---
+
+## Disclaimer
+
+This project (including the Bridge, Android client, documentation, and release artifacts) is provided “as is” solely as a connection tool. The developers do not host or control the Bridge or AI services you connect. After pairing, their requests can only read information and control your phone within the permissions you grant. AI may misunderstand instructions, send the wrong message, delete files by mistake, or take unintended actions, which can expose private information or cause data or financial loss.
+
+Pair only with a Bridge you trust and grant only the minimum permissions you need. Use this project lawfully only on your own devices or devices you are authorized to access. Comply with applicable laws and the terms of service of the apps you control, and do not use it for unauthorized access, harassment, fraud, or other unlawful purposes. If anything looks wrong, you can pause all access at any time from the notification or the **Access** tab.
+
+The developers do not guarantee uninterrupted, error-free operation or compatibility with all devices and apps. You are solely responsible for all direct and indirect consequences and losses resulting from downloading, installing, deploying, or using this project and any actions you authorize, including privacy leaks, data or financial loss, device issues, third-party restrictions, or account suspensions. To the maximum extent permitted by applicable law, the developers disclaim all warranties, express or implied, and accept no liability.
+
+By using this project, you confirm that you have read, understood, and agree to these terms and responsibilities. If you do not agree, stop using it and remove or uninstall all related components.
 
 ---
 

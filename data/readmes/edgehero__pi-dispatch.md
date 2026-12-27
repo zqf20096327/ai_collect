@@ -295,8 +295,9 @@ on a folder on your own machine edits that folder directly, with no undo, so it 
 changes unless you force it.
 
 **Can it reach my passwords or my other files?** A job sees only its own project, inside its box, and can reach only the
-internet addresses you allow. Two secrets do go in, and the agent can read them: your AI provider key and your GitHub or
-GitLab token. That is why the provider limit above matters, and why a narrow token beats your whole login
+internet addresses you allow. Your GitHub or GitLab token does go in, and the agent can read it, so a narrow token beats your whole
+login. For Anthropic, OpenAI and OpenRouter it gets a token that ends with the job instead of your key, once
+[the model relay](docs/model-relay.md) runs. Without it, or with another provider, the key goes in too
 ([`SECURITY.md`](SECURITY.md) says plainly what is and is not defended).
 
 <picture>
@@ -415,7 +416,7 @@ updates by itself ([updates](docs/console.md#updates)).
 **Projects:** group your repositories into a project, with its own limits, share of the budget and history, and see
 [what its runs loaded](#what-a-job-gets) on each machine ([projects](docs/projects.md), [budget split](docs/allocation.md)). Its page says what
 it works toward and by which day, what it merged and what that cost, whether its main branch is green, and what waits for you
-([goals](docs/roadmaps.md#a-goal-and-its-day), [health targets](docs/watch.md#health-targets), [what a project knows](docs/knowledge.md), [views](docs/project-views.md)).
+([goals](docs/roadmaps.md#a-goal-and-its-day), [health targets](docs/watch.md#health-targets), [what a project knows](docs/knowledge.md), [views](docs/project-views.md), [progress week by week](docs/progress.md)).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/console/console-project-dark.png?v=2026-12-25">
@@ -853,7 +854,8 @@ Every trigger takes this path: spend is checked before the container starts, and
   budget is enforced against that same total ([`docs/costs.md`](docs/costs.md#pi-child-processes)).
 - **The container runtime is a named backend** that declares what it guarantees. `pi-dispatch doctor` prints the declaration, and
   `pi-dispatch doctor --live` reads eight of those properties back from real containers ([`docs/backends.md`](docs/backends.md)).
-- **Credentials.** On Docker and Podman the provider key and the forge token go in as environment values, and **the agent can read both**. The
+- **Credentials.** On Docker and Podman the forge token goes in as an environment value, and so does the provider key where no
+  [model relay](docs/model-relay.md) holds it back, and **the agent can read both**. The
   guardrails tell it never to print or send them, but that is prompt text, not enforcement. Bound the key with a **spend limit at
   your provider**. On GitHub the token is one hour for one repo with the App, or **your whole login, full scope and never
   expiring**, with the default `gh` source. Anything in `PI_FORWARD_ENV` has the same exposure. The limit is on the damage, not
@@ -1018,9 +1020,9 @@ These forges have one auth source each, a token you create, so setting theirs to
 
 **Money and machines:** [costs](docs/costs.md), [insights](docs/insights.md), [graph](docs/graph.md),
 [scoped limits](docs/scoped-limits.md), [projects](docs/projects.md), [allocation](docs/allocation.md),
-[portfolio manager](docs/portfolio-manager.md), [roadmaps](docs/roadmaps.md), [project views](docs/project-views.md), [sizing](docs/sizing.md).
+[portfolio manager](docs/portfolio-manager.md), [roadmaps](docs/roadmaps.md), [project views](docs/project-views.md), [progress](docs/progress.md), [sizing](docs/sizing.md).
 
-**Models and keys:** [provider keys](docs/provider-keys.md), [subscription auth](docs/subscription-auth.md),
+**Models and keys:** [provider keys](docs/provider-keys.md), [model relay](docs/model-relay.md), [subscription auth](docs/subscription-auth.md),
 [model roles](docs/model-roles.md), [model failover](docs/model-failover.md), [model proposals](docs/model-proposals.md),
 [secrets](docs/secrets.md).
 

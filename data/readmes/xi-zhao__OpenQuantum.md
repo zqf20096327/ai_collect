@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/xi-zhao/OpenQuantum/stargazers"><img src="https://img.shields.io/github/stars/xi-zhao/OpenQuantum?style=flat-square&logo=github&color=187a91" alt="GitHub Stars" /></a>
-  <a href="https://github.com/xi-zhao/OpenQuantum/releases/tag/v0.8.11"><img src="https://img.shields.io/badge/release-v0.8.11-187a91?style=flat-square" alt="Release v0.8.11" /></a>
+  <a href="https://github.com/xi-zhao/OpenQuantum/releases/tag/v0.9.0"><img src="https://img.shields.io/badge/release-v0.9.0-187a91?style=flat-square" alt="Release v0.9.0" /></a>
   <a href="https://github.com/xi-zhao/OpenQuantum/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/xi-zhao/OpenQuantum/ci.yml?style=flat-square&label=CI" alt="CI status" /></a>
   <a href="./THIRD_PARTY_NOTICES.md"><img src="https://img.shields.io/badge/license-MIT%20%2B%20component%20licenses-18232e?style=flat-square" alt="MIT 与组件许可证" /></a>
   <img src="https://img.shields.io/badge/Node.js-24%2B-3c873a?style=flat-square&logo=node.js&logoColor=white" alt="Node.js 24+" />
@@ -82,7 +82,7 @@
 | **OpenQuantum Desktop（桌面客户端）** | 想要开箱即用的独立可视化科研工作台与 11 项 L3 可回放验收 | macOS Apple Silicon DMG（其他系统或最新 `main` 可源码启动） | [安装桌面客户端 ↓](#桌面安装包) |
 
 > [!NOTE]
-> **源码主线（`main`）与 `v0.8.11` 桌面安装包说明**：源码主线已领先 `v0.8.11` DMG 210+ 个提交。2026-12 新增的 **9 颗开关 OQ 插件版、`oq.mjs` CLI、10 个 TLA+ 模型、11 项 L3 可回放验收**及 **MWPF / PPVM / erasure-recovery / tropidist / ST-GRAPE** 原生 SDK 可直接通过方式一安装，或在方式二下方展开源码启动最新桌面工作台；下一版桌面 DMG 将同步合并主线更新。
+> **[OpenQuantum 0.9.0](docs/releases/v0.9.0.md)** 新增 `scooped` 查新、`oldschool` 改稿与重绘、`reviewer2` 多轮审稿。可从 [Release](https://github.com/xi-zhao/OpenQuantum/releases/tag/v0.9.0) 下载独立 Skill 套件和 CLI，按[安装说明](docs/integrations/SKILL_SUITE_AND_CLI.md)升级，也可直接使用下方源码安装命令。
 
 <a id="独立-skill-套件与-cli"></a>
 
@@ -112,7 +112,7 @@ node "$OQ" inspect --search "量子纠错"
 
 ### 方式二：OpenQuantum Desktop（桌面客户端）
 
-1. 下载 **[OpenQuantum 0.8.11 DMG](https://github.com/xi-zhao/OpenQuantum/releases/download/v0.8.11/OpenQuantum-0.8.11-macOS-arm64.dmg)**（macOS Apple Silicon，内置 Node / uv），按 [Release 页 SHA256SUMS](https://github.com/xi-zhao/OpenQuantum/releases/tag/v0.8.11) 核对校验和。
+1. 下载 **[OpenQuantum 0.9.0 DMG](https://github.com/xi-zhao/OpenQuantum/releases/download/v0.9.0/OpenQuantum-0.9.0-macOS-arm64.dmg)**（macOS Apple Silicon，内置 Node / uv），按 [Release 页 SHA256SUMS](https://github.com/xi-zhao/OpenQuantum/releases/tag/v0.9.0) 核对校验和。
 2. 打开镜像，将 `OpenQuantum.app` 拖入「应用程序」。
 3. <a id="配置模型"></a>启动后在「设置 → 模型」中添加 OpenAI 兼容服务地址、模型名称与 API Key（支持主流云 API 与免密本机 Ollama；Agent 调用科学工具需模型支持 **Tool Calling**，模型凭据与量子云凭据分别隔离存储）。
 
@@ -458,7 +458,7 @@ flowchart TB
 
 - **2026-12** · 源码主线发布新一代 **OQ 插件版（独立纯 Skill 套件与零依赖本地 CLI `oq.mjs`）**：将 202 项双语能力目录、110 套内置环境锁与 4 项高频只读复核器收拢在 **6 颗显式开关**之后（默认上下文归零，原生兼容 Codex / Claude Code / OpenCode / DSH），并以 **10 个 TLA+ 有界状态机模型** 检验并发文件锁、安装事务、凭据边界与关停路径；详见[独立 Skill 套件与 CLI 指南](docs/integrations/SKILL_SUITE_AND_CLI.md)。
 - **2026-11-26** · 科学验收扩展至 **11 项可回放 L3 能力**（覆盖基态 VQE、量子信息审计、QCEC 等价性、QEC 存储、哈密顿量演化、QPanda QUBO、LDPC 译码、PyZX、Symmer、PauLie 与 Graphix），所有宿主侧科学参考子进程统一纳入完整沙箱隔离。
-- **2026-11** · 源码主线新增 **MWPF**（超图译码与权重界）、**PPVM**（近 Clifford 丢失/泄漏）、**tropidist**（纠错故障距离见证）、**erasure-recovery**（已知擦除后的稳定子逻辑态恢复）与 **ST-GRAPE**（多误差源鲁棒脉冲控制）固定原生 SDK 环境，并完成 PyZX 0.10.8 升级回归。
+- **2026-11** · 源码主线新增 **MWPF**（超图译码与权重界）、**PPVM**（近 Clifford 丢失/泄漏）、**tropidist**（纠错故障距离见证）、**erasure-recovery**（已知擦除后的稳定子逻辑态恢复）与 **ST-GRAPE**（多误差源鲁棒脉冲控制）固定原生 SDK 环境，并完成 PyZX 0.10.9 升级回归。
 - **2026-11-09** · 发布 **[OpenQuantum Desktop v0.8.11](docs/releases/v0.8.11.md)**（[Desktop DMG](https://github.com/xi-zhao/OpenQuantum/releases/tag/v0.8.11)）：升级有界 Tool 执行后端，新增 **SlowQuant**、**TNQS** 与 **RcmpsCore** 工作流。
 - **2026-10** · 发布两项完整调用实测优化案例：**QuTiP Wigner 函数 5.69× 提速**（最大绝对差 `6.52 × 10⁻¹⁶`）与 **PennyLane Pauli 对易子 5.09× 提速**，全部原始计时与核对脚本公开可复跑。
 
@@ -473,7 +473,7 @@ OpenQuantum 的目标是让每一次量子研究不仅产出可核对的结果�
 
 | 阶段 | 核心主题 | 当前状态与说明 |
 | --- | --- | --- |
-| **已交付基线** | 共享科研核心与双形态交付 | 202 项能力目录（194 Skill、91 MCP 连接、122 锁定 SDK 环境）；OQ 插件版（9 开关纯 Skill 套件与 `oq.mjs` CLI）；OpenQuantum Desktop `v0.8.11`；11 项可回放 L3 科学验收与全沙箱参考隔离 |
+| **已交付基线** | 共享科研核心与双形态交付 | 202 项能力目录（194 Skill、91 MCP 连接、122 锁定 SDK 环境）；OQ 插件版（9 开关纯 Skill 套件与 `oq.mjs` CLI）；OpenQuantum Desktop `v0.9.0`；11 项可回放 L3 科学验收与全沙箱参考隔离 |
 | **持续演进** | 专业软件生态与量子-经典协同 | 持续扩大高质量 L2/L3 科学验收覆盖，完善本地 CPU / GPU / HPC / QPU 协同调度、仪器接口探索与新版桌面端同步发布 |
 | **长期愿景（RSI）** | 经验证的研究能力递归自改进 | 探索“真实任务 → 候选改进 → 独立评估与新任务对照 → 授权升级”闭环；**完整 RSI 闭环尚未实现**，权限边界与评估条件见[长期发展规划](docs/roadmap/VISION.md) |
 
@@ -526,7 +526,7 @@ npm run check
   author  = {Zhao, Xi and {OpenQuantum contributors}},
   title   = {OpenQuantum: Building Trustworthy AI for Quantum Research},
   year    = {2026},
-  version = {0.8.11},
+  version = {0.9.0},
   url     = {https://github.com/xi-zhao/OpenQuantum}
 }
 ```

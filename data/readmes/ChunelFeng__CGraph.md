@@ -10,6 +10,7 @@
 
 [![awesome-cpp](https://badgen.net/badge/icon/awesome-cpp/purple?icon=awesome&label&color)](https://github.com/fffaraz/awesome-cpp)
 [![HelloGithub](https://badgen.net/badge/icon/HelloGithub/purple?icon=awesome&label&color)](https://github.com/521xueweihan/HelloGitHub/blob/master/content/HelloGitHub70.md)
+[![purecpp](https://badgen.net/badge/icon/purecpp/purple?icon=awesome&label&color)](https://purecpp.cn/article.html?slug=KID4jpVc)
 
 中文 | [English Readme](README_en.md) | [deepwiki](https://deepwiki.com/ChunelFeng/CGraph)
 

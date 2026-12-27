@@ -447,6 +447,17 @@ The prompt box has a small mode picker and a row of your saved modes.
   and pins modes. One mode can be pinned so it appears first. Selecting a mode under the prompt box shows
   its name inside the box, activates its custom agent, and injects the instructions once when the mode
   becomes active. Clearing the mode releases the agent only if it still belongs to that mode.
+- **A mode can set its own model.** The mode editor has a **Model** picker that lists only connected
+  providers — built-in or custom — grouped with their models, with one search field for provider names and
+  model ids, and a **Task mode** picker (Default, Plan first, Ask, Swarm). Selecting the mode applies both:
+  the chat switches to that model and task mode, so a "Deep review" mode can run on a reasoning model in
+  Plan first while the rest of the app stays where you left it. A model whose metadata is incomplete, or a
+  provider without its API key, is refused with a message telling you what to fix.
+- **A mode can set its own model settings.** The mode editor has a **Temperature** field (0–2) and a
+  **Reasoning effort** picker (Default, low, medium, high, max, plus your own custom efforts). Both apply
+  to the model calls of a chat running that mode, so a "Code reviewer" mode can run cold with high effort
+  while the rest of the app stays on your global values. Leave either empty to follow
+  Settings → Preferences; the provider's own reasoning support still decides whether an effort is sent.
 - **It survives a refresh.** The task mode and mode are stored on the session (`task_mode`, `mode_id`),
   and the mode block is part of the replayed user turn, so a reload, retry or compaction sees the same
   instructions. A deleted mode drops its instructions; the chat keeps its current agent.
@@ -455,6 +466,53 @@ The prompt box has a small mode picker and a row of your saved modes.
   for the active mode. The base `system-prompt.md` keeps the short overview.
 - **API.** `GET/POST /api/modes`, `PATCH/DELETE /api/modes/:id`; session create and update accept
   `taskMode` and `modeId`.
+
+### Custom agents
+
+A custom agent is a full main agent with its own system prompt and tool allow-list — not a sub-agent.
+Sixteen are built in and ready on first start: **coding-agent**, **game-dev**, **mobile-dev**, **designer**,
+**slides**, **writer**, **sheets**, **docs**, **research-agent**, **lead-generator**, **marketing-agent**,
+**seo-agent**, **social-media-agent**, **mail-agent**, **data-analysis-agent** and **media-agent** — including
+an iOS/Android developer that scaffolds a real app, runs the analyzer, tests and build, and hands back a
+runbook. Each one is a persona
+with the **full tool set** — files, shell, search, vision, connectors, MCP, schedules, boards, artifacts and
+the rest (66 tools). The prompt is what makes it a specialist; the tools never hold it back.
+
+Pick one in the Home agent picker or on `/custom-agents`, then chat normally — streaming, refresh replay,
+queue, abort and context management are the same as any chat. Built-ins are ordinary records: edit the
+prompt, change the tools, rename or delete them. Nothing is overwritten on upgrade, and if you delete one the
+**Restore built-ins** action on `/custom-agents` brings back only the missing ones (a name you already own is
+never replaced).
+
+### Sub-agents
+
+Thirteen built-in sub-agents are seeded on first start, and the main agent calls them with
+`call_sub_agents` — one per unit of work, many in parallel, each in its own isolated context that returns only
+its final answer:
+
+| Sub-agent | For |
+| --- | --- |
+| `coder` | implementing a change, fixing a bug, refactoring, adding the missing test |
+| `writer` | docs, articles, marketing copy, email, summaries, translations |
+| `web-researcher` | a cited answer from public sources with confidence levels |
+| `file-explorer` | mapping a repo and finding where something lives, read-only |
+| `debugger` | isolating a failure from a stack trace, a log or a command |
+| `ui-designer` | a self-contained HTML interface with real states |
+| `slide-builder` | a registered deck from supplied content |
+| `task-planner` | an ordered plan with dependencies, risks and a first action |
+| `general-purpose` | anything that does not fit a specialist, with the full tool set |
+| `seo-auditor` | an on-page audit with a prioritised fix list |
+| `lead-finder` | a scored, sourced list of prospective customers |
+| `spreadsheet-builder` | a CSV/XLSX with real formulas and checked totals |
+| `data-analyst` | a number, its caveat and the script that produced it |
+
+Each one is a fast unit: it receives a task, works with **every tool a sub-agent may use** (files, shell,
+search, scraping, vision, OCR, artifacts, slides, boards, schedules, memory — ~30 tools; only the agent-management
+and UI-presentation tools stay out of reach), and answers with the deliverable — a patch, a table, a file path,
+a cited brief — not with its reasoning. They are ordinary records
+on `/sub-agents`: edit the prompt, change the tools, rename or delete them. Seeding is versioned, so an
+upgrade swaps the catalogue without touching your own agents; a deleted built-in stays deleted, and
+**Restore built-ins** brings back only the missing ones.
 
 ### Voice (Piper TTS)
 
@@ -541,6 +599,12 @@ streams the external agent's reasoning, tool calls and answer live — the same 
 Sub-agents cannot start or connect external agents; only the main agent can.
 
 ### Multi-agent teams
+
+Two teams and one CEO agent ship built-in — **coding-team** (tech-lead, backend-engineer,
+frontend-engineer, test-engineer, code-reviewer) and **research-team** (research-lead, web-researcher,
+data-analyst, editor), plus **product-build**, a CEO that controls both. They are ordinary teams: edit them, rename them, add
+or remove members, or delete them and restore them later with **Restore built-ins** in the topbar. A
+restored or upgraded catalogue never touches a team you created yourself.
 
 - Open **Multi-agent** from the left rail, choose **New team**, then describe the leader (name,
   description, system prompt) and use **Add team member** for as many teammates as you want. Every

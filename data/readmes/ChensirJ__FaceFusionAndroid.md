@@ -57,7 +57,7 @@ gradle assembleDebug   # 或 gradle assembleRelease
 
 ## ⚠️ 合规声明与开源协议
 
-- 本项目源码采用 [MIT License](LICENSE) 开源，不包含第三方模型权重。
+- 本项目源码采用 [MITNC-1.1](LICENSE) 授权，不包含第三方模型权重。
 - **请严格遵守法律法规，仅限本人自拍娱乐、技术学习与合法授权用途，严禁用于未经授权的肖像处理或违法用途。**
 
 ## ☕ 赞赏支持
@@ -65,3 +65,7 @@ gradle assembleDebug   # 或 gradle assembleRelease
 <p align="center">
   <img src="docs/sponsor.jpg" width="240" alt="赞赏码" />
 </p>
+
+## License scope
+
+MITNC-1.1 applies only to original project material that the project copyright holder has authority to relicense. Third-party material, dependencies, and assets remain subject to their respective licenses. See [LICENSE](LICENSE).

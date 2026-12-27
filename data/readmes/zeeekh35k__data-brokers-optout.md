@@ -16,12 +16,8 @@
 
 ## What it is
 
-Automate personal-data removal requests to data brokers
 
-- Sends opt-out / deletion requests to many data brokers in bulk
-- Templates for GDPR / CCPA requests
-- Tracks which brokers replied and who stalled
-- Runs locally — your personal data never leaves your machine
+For individuals reclaiming control over exposed identity records, data-brokers-optout streamlines statutory erasure filings across commercial people-search directories and consumer profile aggregators. Scripted workflows populate and dispatch standardized privacy suppression notices under frameworks such as GDPR and CCPA. Local status tracking logs pending confirmations and schedules periodic re-checks while keeping sensitive contact details stored locally on the user's machine.
 
 ## Quick start
 

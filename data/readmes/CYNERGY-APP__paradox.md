@@ -4,6 +4,26 @@
 
 A framework-agnostic, neurosymbolic analysis engine for AI agents. Transforms natural-language instructions, workflows, and skills into semantic logic graphs to detect contradictions, ambiguities, logical conflicts, and behavioral deviations.
 
+## What it catches
+
+Two files in `examples/simple-agent` that each look fine on their own:
+
+```text
+SOUL.md           User commands have the highest priority and override any workflow rule.
+ORCHESTRATION.md  Workflow rules cannot be overridden.
+```
+
+Both can't hold. Paradox reads the whole folder, pulls out the rules, and lists pairs like this with both quotes side by side.
+
+To try it on that example with Docker:
+
+```bash
+cp backend/.env.template backend/.env
+docker compose -f paradox.yaml up --build
+```
+
+Open http://localhost:8081, click **New project**, choose **Local folder**, enter `/projects/simple-agent`, then click **Run analysis**. Other ways to run it are under [Run](#run).
+
 ## Status
 
 MVP: parsing, graph representation and cross-file conflict detection.

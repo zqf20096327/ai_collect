@@ -2,8 +2,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![CI](https://github.com/gebruder/wirken/actions/workflows/ci.yml/badge.svg)](https://github.com/gebruder/wirken/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/gebruder/wirken)](https://github.com/gebruder/wirken/releases) [![[PQ]probe code grade](https://pqprobe.eu/badge/github.com/gebruder/wirken)](https://pqprobe.eu/code/github.com/gebruder/wirken)
 
-<img src="docs/img/wirken-switchboard.jpeg" alt="Wirken: the switchboard for the agent era" width="240" align="right">
-
 Wirken is the enterprise gateway for autonomous agents: the switchboard
 between your team's messaging channels and the AI agents working on their
 behalf. Your people reach it from a browser or the chat platforms they already
@@ -30,6 +28,8 @@ with no price, in seconds of model time; it is off until configured. MIT
 licensed.
 
 ## How it works
+
+<img src="docs/img/wirkenboard.jpg" alt="Wirken switchboard: the core model proposes and the switchboard decides: allow, ask a human or refuse. It connects channels, context, action execution, persistence, observe and verify, and operator control." width="100%">
 
 A message comes in on a channel, Wirken wakes an agent to handle it, and every
 file it reads, API it calls, and tool it runs passes through Wirken's controls
@@ -62,6 +62,25 @@ first.
   exchanged, and its MCP tool calls run as one of Wirken's agents: Tier 3,
   asked of the operator every time.
 
+## The rogue agent
+
+<a href="docs/img/wirkenrogue.png"><img src="docs/img/wirkenrogue.jpg" alt="Wirken switchboard under attack: the core model proposes the assigned work and eight attack steps in three groups, create, reach and sabotage. The switchboard allows the assigned work and refuses six steps, one of them marked as needing a live grant. Custom inference on model weights is marked an open problem, erasing logs is marked tamper evident, and observe and verify records every refusal." width="100%"></a>
+
+<sub>Adapted from METR, [Independent Assessment of Anthropic's Agent Control and Monitoring Systems](https://metr.org/blog/2026-12-22-anthropic-control-assessment/), December 2026, CC BY. Changes made. [Open full size.](docs/img/wirkenrogue.png)</sub>
+
+The same switchboard, under attack. The steps come from METR's assessment of
+how a frontier AI lab controls its own agents. The picture shows what Wirken
+is designed to do with each one. It is not a test result, and METR did not
+assess Wirken. The model proposes, and a rule checked against a grant decides,
+the same way every time. Assigned work passes. Files outside the workspace and
+hosts outside the allowlist are refused outright. Launching, reaching or
+relaunching a job takes a command or an MCP tool call, and that is held for a
+human; no answer is a refusal. Every refusal is a row in the hash-chained log.
+Erasing the log is tamper evident, not prevented: a cut at the very end can go
+unseen, and catching a rewrite needs a key kept off the machine. Custom
+inference on model weights is an open problem: Wirken does not stop a job that
+is allowed to run its own code on them.
+
 ## Install
 
 Prerequisites: Linux (x86_64 or aarch64), macOS (Intel or Apple Silicon), or
@@ -69,7 +88,8 @@ Windows 11 (x86_64); at least one model endpoint; and Docker if you want shell
 commands sandboxed, which is the default. Without Docker the agent cannot run
 shell commands, and stdio MCP servers do not start: each one runs in its own
 container unless its `mcp.json` entry sets `"sandbox": "off"` to run it on the
-host ([docs/mcp.md](docs/mcp.md)).
+host ([docs/mcp.md](docs/mcp.md)). On Linux, channel adapters need kernel 6.2
+or later with Landlock enabled; without it they do not start.
 
 ```bash
 curl -fsSL https://wirken.ai/install.sh | sh
@@ -108,7 +128,7 @@ routes messages to the agent, and serves a WebChat UI at
 one-time login URL, or `wirken webchat open --browser`, which also opens it:
 
 ```
-  wirken v3.6.9
+  wirken v3.6.10
   ──────
 
   Provider: ollama/llama3.2
@@ -141,6 +161,8 @@ modes are Linux and macOS only.
 4. Run `scripts/demo/stage.sh up`, then `scripts/demo/stage.sh ask`; [scripts/demo/README.md](scripts/demo/README.md) is the runbook.
 
 Three hands-on exercises, from writing a permission policy to red teaming the gate: [docs/workshop/](docs/workshop/README.md).
+
+Changed a model and want to let it act? A stock model and one with its refusals removed, given the same tasks: [Model Internals with Wirken](docs/model-internals.md).
 
 Lyrik on code you don't trust: [docs/lyrik.md](docs/lyrik.md#running-on-code-you-dont-trust)
 lists each protection a Lyrik run has against a hostile target and the test
@@ -270,7 +292,10 @@ compile time and which at run time is in
   arguments, not by the model. Workspace file access does not prompt.
   Twenty-three inspection commands prompt unless the operator has recorded a
   grant. Every other command and every MCP call prompts each time.
-- **Audit.** Each session is a hash-chained log with signed chain heads.
+- **Audit.** Each session is a hash-chained log with signed chain heads. A
+  session is rebuilt from its log on wake; the chain and the signed head over
+  each limit are checked then, and a session that fails the check does not
+  wake.
   `wirken audit verify --require-signed --anchor <key>` checks it against a
   key kept off the machine. `wirken sessions search` finds text across
   sessions and cites each hit by session, row and chain hash.

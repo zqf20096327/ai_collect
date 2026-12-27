@@ -1,0 +1,210 @@
+<div align="center">
+
+# LaTeX Studio for Google Antigravity
+
+**A local, Overleaf-inspired AI LaTeX editor & live XeTeX previewer built for Google Antigravity.**
+
+Write academic papers, IEEE/ACM manuscripts, theses, and reports with instant **Tectonic XeTeX** compilation, **Overleaf-style PDF-to-code double-click sync**, **disk-sync conflict protection**, and **one-click Overleaf ZIP export** — right inside Antigravity's side panel or your browser.
+
+[![GitHub Repository](https://img.shields.io/badge/GitHub-antigravity--latex--studio-181717?style=for-the-badge&logo=github)](https://github.com/Mahbub0001/antigravity-latex-studio)
+[![Engine: Tectonic XeTeX](https://img.shields.io/badge/Engine-Tectonic%20XeTeX-008080?style=for-the-badge)](https://tectonic-typesetting.github.io/)
+[![Viewer: PDF.js](https://img.shields.io/badge/Preview-PDF.js%20Vector%20%2B%20SyncTeX-2563EB?style=for-the-badge)](https://mozilla.github.io/pdf.js/)
+[![Platform: Windows | macOS | Linux](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-4B5563?style=for-the-badge)](#requirements)
+
+[Quick Install](#-one-paste-setup-for-antigravity) · [Features](#-features) · [Usage Prompts](#-ready-to-use-prompts) · [Shortcuts](#-keyboard-shortcuts) · [Troubleshooting](#-troubleshooting)
+
+<br />
+
+<img src="assets/preview.png" alt="LaTeX Studio for Google Antigravity - Split-screen LaTeX editor, Tectonic XeTeX compilation, and selectable vector PDF preview" width="100%" />
+
+</div>
+
+---
+
+## Why LaTeX Studio?
+
+Most local LaTeX workflows require installing gigabytes of TeX Live/MiKTeX, juggling terminal commands, and switching between an editor and a PDF viewer. **LaTeX Studio** brings an **Overleaf- and Prism-style** experience directly into Google Antigravity with zero cloud lock-in and zero silent overwrites.
+
+| Feature | Overleaf (Web) | Plain Local TeX | **LaTeX Studio (Antigravity)** |
+| :--- | :---: | :---: | :---: |
+| Fast local XeTeX compilation (no 4 GB install) | Cloud | Heavy install | **Tectonic XeTeX (~0.3–2.5s)** |
+| Side-by-side inside Antigravity AI chat | No | No | **Native Side Panel + Full Browser** |
+| PDF double-click → jump & highlight source | Yes | Manual setup | **Built-in SyncTeX + Offline Fallback** |
+| Protects AI edits from stale open tabs | N/A | No | **SHA-256 Disk-Sync + HTTP 409 Guard** |
+| Clean Overleaf-ready ZIP export | Yes | Manual | **One-click to your Downloads folder** |
+| Works offline & in sandboxed iframes | No | Yes | **Inlined PDF.js Worker (no `blob:` errors)** |
+
+---
+
+## Features
+
+- **Dual Dark / Light Theme & Accessible Studio UI** — Switch instantly between **Slate Graphite Dark** and **Paper Warmth Light** themes (zero-flash, persisted safely with `prefers-color-scheme` fallback). Redesigned with Academic TeX Teal visual hierarchy, WCAG AA+ contrast, drafting dot-grid PDF desk, full keyboard focus rings, ARIA labels, modal focus trapping, and `prefers-reduced-motion` support.
+- **Automatic Bengali (Bangla) Unicode Rendering** — Write plain Bengali text (`বাংলা`, conjuncts/যুক্তবর্ণ, `।`, `॥`) directly inside any `IEEEtran`, `article`, or `report` project with zero manual preamble setup. Auto-detects installed Unicode Bengali fonts (`Noto Serif Bengali`, `Kalpurush`, `SolaimanLipi`, `Nirmala UI`, `Kohinoor Bangla`, etc.) using a zero-package pure-XeTeX HarfBuzz hook on a temporary build copy—works 100% offline while keeping `main.tex` untouched and SyncTeX line numbers exact.
+- **Overleaf-Style Inverse Search (PDF → Code)** — Double-click any word or line in the PDF preview to jump straight to the matching file tab and line with a pulsing highlight. Uses **Tectonic `--synctex`** plus a context-weighted offline text matcher (handles `\input{...}` multi-file projects, `\allowbreak`, ligatures, comments, and duplicate words).
+- **Disk-Sync & Conflict Protection** — Automatically polls file SHA-256 hashes every 3 seconds and on tab focus (race-guarded across project switches). Clean tabs auto-reload external AI edits instantly; dirty tabs with unsaved edits pause auto-compile and show a **Conflict Banner** (`Load Disk Version` / `Overwrite Disk`) backed by `HTTP 409`.
+- **Sandbox-Safe Inlined PDF.js Viewer** — Inlines `pdf.worker.min.js` directly into `globalThis.pdfjsWorker` with **zero `blob:` URLs**, so previews render reliably inside Antigravity's sandboxed iframe, `file://`, and offline browsers with full text selection and copying.
+- **Silent Windows Compilation** — Runs Tectonic with `CREATE_NO_WINDOW` on Windows so clicking **Recompile** never flashes a black console window.
+- **Dynamic Multi-File Tabs** — Automatically discovers and opens `main.tex`, `references.bib`, and nested files like `sections/*.tex` (skipping files > 1 MB) with dirty-edit dots and fixed line-height metrics.
+- **Workspace-Scoped Projects Dashboard** — Create, search, open, rename (including Windows case-only renames), duplicate (excluding HTML/`.trash`/SyncTeX files), delete, and export projects cleanly inside each workspace (`workspace_dir`).
+- **Clean Overleaf-Ready ZIP & PDF Export** — Exports directly to your PC's default **Downloads** folder (no hardcoded paths, no duplicate browser downloads) and excludes `latex_studio.html`, `*.html`, `metadata.json`, `*.synctex*`, `.trash`, `.git`, and build temp files.
+- **Dual Display Modes** — Opens natively in Antigravity's auxiliary side panel **and** saves a standalone `latex_studio.html` inside your workspace for full-screen browser editing.
+- **Smart Port Management** — Dynamically picks a free, non-excluded localhost port (avoids Windows Hyper-V `WinError 10013` port ranges) with automatic backend reconnection.
+
+---
+
+## One-Paste Setup for Antigravity
+
+Copy and paste the prompt below directly into **any Google Antigravity chat**. Antigravity will automatically install the plugin, check dependencies, start the backend, and configure your side panel using **your PC's own default Downloads folder**.
+
+```markdown
+Install and set up the LaTeX Studio plugin for Google Antigravity from GitHub:
+Repository: https://github.com/Mahbub0001/antigravity-latex-studio
+
+Please do the following automatically:
+1. Clone (or update with git pull if it already exists) the repo to:
+   ~/.gemini/config/plugins/latex-studio
+2. Install required Python packages if missing:
+   pip install fastapi uvicorn pydantic pypdfium2 requests mcp
+3. Verify that `tectonic` is installed and accessible on PATH (if missing, install it using the appropriate method for my OS or place it in ~/.gemini/antigravity/tools/tectonic/).
+4. Start the local LaTeX Studio backend daemon using:
+   python ~/.gemini/config/plugins/latex-studio/skills/latex-studio/scripts/ensure_server.py
+5. Follow the plugin's `rules/AGENTS.md` and `skills/latex-studio/SKILL.md`:
+   - Automatically use my system's default Downloads folder for PDF/ZIP exports (never hardcode another user's drive or path).
+   - Always pass `--workspace <my_active_workspace>` to `build_ui.py` and `compile.py`, and `workspace_dir` to MCP tools.
+   - Generate `latex_studio.html` in the conversation artifact directory (with `userFacing: true`) AND in my active workspace folder so I can open it either in the side panel or in a full browser window.
+   - Do not set `UserFacing: true` on any `.md` artifact file so the side panel always stays on LaTeX Studio.
+6. Confirm when setup is complete and give me the clickable `[LaTeX Studio](sidecar://latex-studio/studio/)` link.
+```
+
+> **Already installed?** Just ask Antigravity to run `git -C ~/.gemini/config/plugins/latex-studio pull` and restart the server to get the latest updates.
+
+---
+
+## Requirements
+
+- **Google Antigravity** (App / IDE)
+- **Python 3.10+**
+- **Tectonic XeTeX** (`winget install Tectonic.Tectonic` · `brew install tectonic` · or binary on `PATH`)
+- Python packages: `fastapi`, `uvicorn`, `pydantic`, `pypdfium2`, `requests`, `mcp`
+
+---
+
+## Ready-to-Use Prompts
+
+Once installed, paste any of these prompts into Antigravity:
+
+<details>
+<summary><b>Create a new IEEE conference paper</b></summary>
+
+```markdown
+Using LaTeX Studio, create a new IEEE conference paper titled "My Research Paper" in this workspace, compile it with Tectonic, save the PDF and Overleaf ZIP to my Downloads folder, and open LaTeX Studio in the side panel.
+```
+</details>
+
+<details>
+<summary><b>Open & edit an existing LaTeX project</b></summary>
+
+```markdown
+Open my existing LaTeX project in this workspace with LaTeX Studio, inspect main.tex for any Overfull/Underfull hbox warnings, fix them cleanly, recompile with SyncTeX enabled, and show the live preview in the side panel.
+```
+</details>
+
+<details>
+<summary><b>Convert a PDF / document / notes into a clean LaTeX paper</b></summary>
+
+```markdown
+Convert this content into a clean, publication-ready LaTeX project using LaTeX Studio (with proper sections, equations, tables, and references.bib). Compile to PDF, export an Overleaf-ready ZIP to my Downloads folder, and show it in the side panel.
+```
+</details>
+
+<details>
+<summary><b>Export clean PDF & Overleaf ZIP</b></summary>
+
+```markdown
+Recompile my current LaTeX Studio project and export both the compiled PDF and clean Overleaf-ready ZIP bundle to my default Downloads folder.
+```
+</details>
+
+---
+
+## Keyboard Shortcuts
+
+| Action | Shortcut |
+| :--- | :--- |
+| **Jump from PDF to source line (Inverse Search)** | `Double-Click` any word in PDF |
+| **Recompile document** | `Ctrl + Enter` or `Ctrl + S` (Mac: `Cmd + Enter` / `Cmd + S`) |
+| **Zoom PDF smoothly** | `Ctrl + Scroll` or `−` / `+` / `Fit` |
+| **Toggle live auto-compile** | `Live: ON / OFF` button in top bar |
+| **Close modals / error drawer** | `Esc` |
+
+---
+
+## Architecture
+
+```text
+antigravity-latex-studio/
+├── plugin.json                              # Antigravity plugin manifest
+├── mcp_config.json                          # MCP tool server registration
+├── rules/AGENTS.md                          # Side-panel, disk-sync & export rules
+├── sidecars/studio/
+│   ├── sidecar.json                         # Auxiliary side-panel webview config
+│   └── run_server.py                        # Sidecar entrypoint
+└── skills/latex-studio/
+    ├── SKILL.md                             # Skill definition & instructions
+    └── scripts/
+        ├── server.py                        # FastAPI backend (compile, SyncTeX, ZIP, 409 guard)
+        ├── runtime_utils.py                 # Tectonic runner, SyncTeX parser, port & EOL utils
+        ├── build_ui.py                      # Self-contained HTML builder (inlined PDF.js)
+        ├── compile.py                       # CLI XeTeX + SyncTeX compiler
+        ├── ensure_server.py                 # Standalone daemon launcher
+        ├── mcp_server.py                    # MCP tools (create/list/compile/rename/delete/export)
+        ├── launch_app.py                    # Standalone app-mode browser launcher
+        └── static/                          # Inlined PDF.js core, worker & viewer CSS
+```
+
+---
+
+## Troubleshooting
+
+<details>
+<summary><b>PDF preview shows "Backend Offline"</b></summary>
+
+Run the standalone launcher or ask Antigravity to restart it:
+```bash
+python ~/.gemini/config/plugins/latex-studio/skills/latex-studio/scripts/ensure_server.py
+```
+Then refresh the studio tab — it automatically reconnects across dynamic localhost ports.
+</details>
+
+<details>
+<summary><b>Double-clicking a word in PDF doesn't jump to the exact line</b></summary>
+
+Click **Recompile** once so Tectonic generates an up-to-date `main.synctex.gz`. Even without SyncTeX (or in offline standalone HTML), the built-in context-weighted text matcher still jumps to and highlights the best match across your project files.
+</details>
+
+<details>
+<summary><b>Amber "Conflict: Disk Changed" banner appears</b></summary>
+
+That protects your edits! It means the file changed on disk (for example, edited by Antigravity) while you had unsaved changes in the editor. Click **Load Disk Version** to pull the latest file, or **Overwrite Disk** to keep your editor text.
+</details>
+
+<details>
+<summary><b>Tectonic reports a missing LaTeX package offline</b></summary>
+
+LaTeX Studio tries cached offline mode (`-C`) first for speed and automatically retries online if a package is missing from the cache. Ensure you have an internet connection the first time a new package is used.
+</details>
+
+<details>
+<summary><b>Port conflict / WinError 10013 on Windows</b></summary>
+
+No manual fix needed. The server automatically checks bindability and selects a free port outside Windows Hyper-V reserved ranges, saving the active port in `runtime_state.json`.
+</details>
+
+---
+
+## License & Author
+
+Built by **Mahbub Ul Alam Bhuiyan** ([@Mahbub0001](https://github.com/Mahbub0001)).  
+If this plugin helps your research workflow, consider giving the repo a **star** on GitHub!
+
+<!-- SEO Keywords: Google Antigravity plugin, Antigravity LaTeX Studio, local Overleaf alternative, OpenAI Prism alternative, Tectonic XeTeX live preview, SyncTeX inverse search, PDF.js selectable vector PDF, AI academic paper writer, IEEE conference template, Overleaf ZIP export -->

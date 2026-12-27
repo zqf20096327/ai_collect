@@ -46,7 +46,7 @@ You can also pass the [AI setup guide](docs/ai-setup.en.md) to your local AI ass
 
 ### 2. Scan to pair
 
-In the DSH sidebar on your computer, open **Remote Control → Connection & Devices** and click **Enable**. Once **Same Wi-Fi** appears, scan the code:
+In the DSH sidebar on your computer, open **Remote Control → Connection & Devices** and click **Enable**. When **Same Wi-Fi only** appears, scan the code from a phone on that network.
 
 - **Mobile browser** (iPhone / iPad / Android): scan with your camera and open the link—no app required.
 - **[Android app](#android-app)**: open the app and tap **Scan** to add the computer.
@@ -63,7 +63,7 @@ Verify the device name and click **Allow** on your computer. Your phone immediat
 
 - **Follow tasks live:** Read streaming replies and tool output, answer questions, and approve next steps.
 - **Remote workspaces:** Browse computer folders, switch drives, create folders, and add workspaces directly on your phone without desktop chooser dialogs.
-- **Preview outputs:** Download workspace files or render generated HTML directly on your phone.
+- **File previews** open interactive HTML and documents such as XML in a sandbox. Pages can load companion files and public HTTPS resources. If a page requests other local files, return to the chat to review them. Grant access for that preview only if you trust the page.
 - **Stay notified:** Receive alerts for approvals, questions, and finished runs. [Requirements](#common-questions)
 - **Dual-device controls:** Measure latency, pick route preferences, and toggle computer keep-awake and phone screen awake independently.
 
@@ -85,7 +85,9 @@ Built for regular use and switching between multiple computers: saved hosts, aut
 <summary>Gestures & navigation</summary>
 
 - The launch wave and counter show live plugin initialization progress.
-- Swipe from either edge to open or close sidebars; Back dismisses keyboards, menus, and dialogs one layer at a time while preserving drafts.
+- Swipe to open or close sidebars. Wide code and tables keep horizontal swipes even at the edge. Long press text to select it. Tap **More actions** when the controls do not fit.
+- If your computer has multiple routes, set your preference from the session or computer details. Temporary fallback keeps your selection. If switching could interrupt an upload or lose a draft, save your work before tapping **Switch to public**.
+- With multiple computers paired, **Background alerts** shows which computer you receive alerts from.
 - Press Back twice within two seconds on a loaded chat, or tap **App settings** / **Switch** in the control center, to adjust appearance, routes, cache, or switch computers.
 
 </details>
@@ -101,7 +103,11 @@ Test over cellular data before leaving your desk. In **Remote Access**, click **
 | Your own domain | [Custom domain](docs/public-access-caddy.en.md), compatible with [SakuraFrp](docs/public-access-sakura.en.md) and [Cloudflare Tunnel](docs/public-access-cloudflare.en.md). |
 | Self-managed relay | [Self-hosted server](docs/self-host.en.md) with `/hosts` multi-host switching (requires `1.1.0+` on both sides). |
 
-With multiple routes configured, click **Test latency** in the panel to compare speeds.
+When remote access is on, there is only one unified QR code: its anchor silently carries a LAN candidate, so phones on the same Wi-Fi pick the faster route automatically and switch back to the public address when away—no QR switching needed. If the computer cannot verify a public address, try mobile data or select **Use LAN QR** to pair on the same Wi-Fi. A failed certificate or fingerprint check disables the public QR until verification succeeds.
+
+With multiple routes configured, click **Test latency** in the panel to compare speeds. The **Fastest** badge appears only when at least two routes have real measurements, and latency is tiered at <300 ms, 300–999 ms, and ≥1000 ms. Mobile browsers silently cache the authenticated app shell and race uncached versioned scripts against the WebRTC direct link for automatic LAN acceleration. Removing the active or last public configuration returns to LAN mode and keeps the connection switch in its previous state. If an old configuration leaves you at **Set domain**, select **Use LAN only**.
+
+Android checks the computer's identity and access before switching addresses. It keeps public credentials off HTTP and supports independently paired LAN addresses. Retry a temporary failure or press Back to return to your computers. An explicit revocation pauses automatic connection to that address and keeps the computer's details.
 
 ## Security & privacy
 
@@ -112,18 +118,18 @@ With multiple routes configured, click **Test latency** in the panel to compare 
 
 ## Compatibility
 
-DSH Carry 1.3.x supports:
+Supported versions for this build
 
 | DeepSeek Harness | Node.js |
 | --- | --- |
 | 0.2.2-rc.1 and later (0.2.x) | `>=24.9.0` |
 | 0.3.x (including 0.3.0 RCs) | `^24.22.3` or `>=26.13.1` |
-| 0.4.0-alpha.1 | `^24.22.3` or `>=26.13.1` |
+| 0.4.0-alpha.1, 0.4.0-rc.1 | `^24.22.3` or `>=26.13.1` |
 
 ## Common questions
 
 **Pairing link won’t open?**  
-Confirm remote control is enabled and both devices are on the same LAN. On multi-NIC machines, click **Same Wi-Fi** above the QR code to switch to a reachable adapter and rescan.
+Confirm remote control is enabled and both devices are on the same LAN. On multi-NIC machines, click **Same Wi-Fi only** above the QR code to switch to a reachable adapter and rescan.
 
 **Does it work while the computer is locked?**  
 Yes. Enable **Keep computer awake** to prevent idle sleep (closing a laptop lid may still sleep). Shutting down or quitting DSH disconnects access.
@@ -132,13 +138,13 @@ Yes. Enable **Keep computer awake** to prevent idle sleep (closing a laptop lid 
 Allow notifications and turn on **Background alerts** in the Android app. On iPhone/iPad, add the HTTPS URL to the Home Screen in Safari and enable alerts there. Other browsers depend on OS push support and fall back to foreground alerts.
 
 **How do I update?**  
-Click the version badge beside **Remote Control** on the computer to update the plugin and restart DSH. Update the Android app separately from its computer list.
+Click the version beside **Remote Control** to check for plugin updates. Restart DSH only if the panel says **Restart DSH to apply**. Update Android separately in App Settings. For LAN downloads, your computer prepares the APK first. The percentage shows the transfer to your phone.
 
 ## Documentation & feedback
 
 - [Architecture](docs/architecture.en.md) · [Capabilities (ZH)](docs/features.md) · [Node protocol (ZH)](docs/public-node.md)
 - [AI setup](docs/ai-setup.en.md) · [Remote Linux / SSH server](docs/remote-linux.en.md) · [Self-hosting & upgrades](docs/self-host.en.md)
-- [Release notes](docs/release-notes.md) · [Changelog (ZH)](CHANGELOG.md) · [Issues](https://github.com/winlin926/dsh-carry/issues)
+- [Changelog (ZH)](CHANGELOG.md) · [Releases](https://github.com/winlin926/dsh-carry/releases) · [Issues](https://github.com/winlin926/dsh-carry/issues)
 
 When reporting issues, include DSH and plugin versions, mobile OS, connection method, and steps to reproduce. Redact QR codes, pairing links, and tokens.
 

@@ -1,22 +1,21 @@
 # AutoZyme
 
-**AutoZyme** is an autonomous multi-agent framework that makes scientific software run faster on ordinary CPUs while keeping its results. It has sped up 45 functions across Seurat, Scanpy and 30+ other packages, by up to 2,411×. Install **AutoZyme-Library** for drop-in accelerators, or run the framework to optimize a function it doesn't ship yet.
+**AutoZyme** is an autonomous multi-agent framework that makes scientific software run faster on ordinary CPUs while keeping its results. **AutoZyme-Library** now ships **54 drop-in accelerators** (32 R + 22 Python) across single-cell genomics, phylogenetics, spatial transcriptomics, structural biology, and more, by up to **2,411×**. Install pre-built patches, or run the framework to optimize a function it doesn't ship yet.
 
-<!-- TODO: point docs badge -> docs site once a stable docs URL is chosen (currently placeholder #) -->
 [![Preprint](https://img.shields.io/badge/preprint-bioRxiv-brightgreen)](https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1)
-[![Docs](https://img.shields.io/badge/docs-available-brightgreen)](#)
+[![Docs](https://img.shields.io/badge/docs-autozyme.com-brightgreen)](https://autozyme.com/docs/)
 [![Website](https://img.shields.io/badge/website-autozyme.com-1f6feb)](https://www.autozyme.com)
 [![Datasets](https://img.shields.io/badge/datasets-HuggingFace-ffce1c?logo=huggingface&logoColor=white)](https://huggingface.co/datasets/elliotxie/autozyme-datasets)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speedups_dark.svg">
-  <img alt="AutoZyme speedups per function, log scale, from 5x to 580x" src="docs/img/speedups_light.svg">
+  <img alt="AutoZyme speedups across 20 new v0.3.3 phylogenetics and single-cell packages (1 CPU thread Linux) and core preprint library" src="docs/img/speedups_light.svg">
 </picture>
 
-Benchmarks from the [preprint](https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1) (Figure 2): Windows 11, AMD Ryzen 9 7950X, 4 threads, median of 3 runs; Seurat and Scanpy on 208k PBMCs, other tools on their own benchmark data. Each row names the upstream version we measured; "now" is the current release. Every speedup keeps the output within the task's concordance check.
+**Left (new in v0.3.3):** Linux (Intel Xeon Gold 6448Y), **1 CPU thread**, median paired runs from each patch's `speedups_finalized.tsv` — every new patch is verified across **5 independent real datasets** (including 2 blind out-of-distribution cohorts) and independently audited in an isolated sandbox. **Right (core library, [preprint](https://www.biorxiv.org/content/10.64898/2026.06.12.731250v1) Figure 2):** Windows 11, AMD Ryzen 9 7950X, 4 threads, median of 3 runs; Seurat and Scanpy on 208k PBMCs, other tools on their representative benchmark data. Every speedup keeps outputs within the task's concordance check.
 
-† The current release added its own speedup for this function. Measured against it: Seurat 6.0 FindAllMarkers 1.3× (1 thread) to 4× (8 threads), RunPCA 5.6–5.9×, ScaleData 2–4×, FindVariableFeatures 5.3–6.7×; Scanpy 1.13 rank_genes_groups 6–17× over its new illico backend, pca 1.8–6.8× over `covariance_eigh`, highly_variable_genes (seurat_v3, batch) 4.3–7.9× and scale 3.3–3.8× on one thread.
+† The current release added its own speedup for this function. Measured against it: Seurat 6.0 `FindAllMarkers` 1.3× (1 thread) to 4× (8 threads), `RunPCA` 5.6–5.9×, `ScaleData` 2–4×, `FindVariableFeatures` 5.3–6.7×; Scanpy 1.13 `rank_genes_groups` 6–17× over its new illico backend, `pca` 1.8–6.8× over `covariance_eigh`, `highly_variable_genes` (`seurat_v3`, batch) 4.3–7.9× and `scale` 3.3–3.8× on one thread (merged upstream in `scverse/scanpy#4602`).
 
 ## Drop-in fast packages
 
@@ -33,7 +32,7 @@ Linux (Intel Xeon Gold 6448Y), one thread. Each package README has the full timi
 
 ## Using pre-built patches
 
-Three steps in either language: **install**, **activate** a package, then call its functions exactly as before.
+Three steps in either language: **install**, **activate** a package or domain bundle, then call its functions exactly as before.
 
 ### R
 
@@ -41,9 +40,10 @@ Three steps in either language: **install**, **activate** a package, then call i
 # install
 remotes::install_github("ElliotXie/autozyme", subdir = "autozyme_r")
 
-# activate  (Seurat, InferCNV, CellChat, SoupX, and more)
+# activate one package, or a curated bundle (e.g. "scrna_core", "phylogenetics")
 library(autozyme)
-autozyme::activate("seurat")
+autozyme::activate("seurat")          # or "aucell", "batchelor", "bayesprism", "zinbwave", ...
+autozyme::activate("phylogenetics")   # ape_ace, biogeobears, caper_pgls, corhmm, geiger, phytools_simmap, picante_sespd, rpanda
 
 # run your existing code, now faster
 markers <- FindAllMarkers(obj)
@@ -57,24 +57,51 @@ markers <- FindAllMarkers(obj)
 # install
 pip install autozyme
 
-# activate  (Scanpy, Squidpy, CellPhoneDB, and more)
+# activate one package, or a curated bundle (e.g. "scrna_core", "phylogenetics")
 import autozyme
-autozyme.activate("scanpy")
+autozyme.activate("scanpy")           # or "liana", "pertpy", "harmonypy", "palantir", ...
+autozyme.activate("phylogenetics")    # ete4, treetime, orthofinder
 
 # run your existing code, now faster
 sc.tl.rank_genes_groups(adata, "leiden")
 ```
 
-Activate as many packages as you need. Run `autozyme::dashboard()` (R) or `python -m autozyme` (Python) to list every available patch.
+Activate as many packages or domain bundles (`scrna_core`, `scrna_signaling`, `scrna_trajectory`, `scrna_spatial`, `phylogenetics`, `molecular_dynamics`, `climate`) as you need — only packages installed in your environment are activated. Run `autozyme::dashboard()` (R) or `python -m autozyme` (Python) to list all 54 available patches (32 R + 22 Python), or browse the [full documentation and patch catalog](https://autozyme.com/docs/users/patch-catalog) at [autozyme.com/docs](https://autozyme.com/docs/).
 
-### New patches
+### New in v0.3.3
 
-| Patch | Speeds up | Speedup | Measured against | Activate |
-|---|---|---|---|---|
-| `milor` | miloR `calcNhoodDistance()` | **221–372×** on 1 thread, up to 902× on 8 | miloR 2.9.1 | `autozyme::activate("milor")` |
-| `soupx` | SoupX `autoEstCont()` + `adjustCounts()` | **11–19×** on 1 thread | SoupX 1.6.2 | `autozyme::activate("soupx")` |
+All 20 new patches below were verified on Linux (Intel Xeon Gold 6448Y, 1 CPU thread, plus 4T/8T where applicable) across **5 independent real datasets** (3 dev + 2 blind out-of-distribution cohorts) and audited in an isolated sandbox.
 
-Linux (Intel Xeon Gold 6448Y), five single-cell datasets each. miloR distances match upstream within 1.4e-14; SoupX gives the same rho and sparse structure, with corrected counts within 4.6e-13. The same SoupX speedups also ship as the drop-in [fastSoupX](standalone/r/fastSoupX/).
+**Phylogenetics (`activate("phylogenetics")`):**
+
+| Patch | Upstream | 1T Linux speedup (5 real datasets) | Activate |
+|---|---|---|---|
+| `picante_sespd` | picante 1.8.4 `ses.pd()` | **342–1,616×** (exact `.Random.seed`) | `autozyme::activate("picante_sespd")` |
+| `phytools_simmap` | phytools 2.5.2 `make.simmap()` | **27–358×** (0-ULP + exact `.Random.seed`) | `autozyme::activate("phytools_simmap")` |
+| `caper_pgls` | caper 1.0.4 `pgls()` | **6.0–353×** | `autozyme::activate("caper_pgls")` |
+| `geiger` | geiger 2.0.12 `fitContinuous()` | **5.0–116×** | `autozyme::activate("geiger")` |
+| `ape_ace` | ape 5.8.1 `ace()` | **33–89×** | `autozyme::activate("ape_ace")` |
+| `biogeobears` | BioGeoBEARS 1.1.4 `bears_optim_run()` | **18–47×** (0-ULP `lnL`) | `autozyme::activate("biogeobears")` |
+| `rpanda` | RPANDA 2.5 `fit_bd()` / `fit_env()` | **5.2–33×** (0-ULP MLE) | `autozyme::activate("rpanda")` |
+| `corhmm` | corHMM 2.10.5 `corHMM()` | **10.5–29×** (0-ULP + exact `.Random.seed`) | `autozyme::activate("corhmm")` |
+| `treetime` | treetime 0.12.1 `run()` | **13.3–20×** (pure Python/NumPy) | `autozyme.activate("treetime")` |
+| `ete4` | ete4 4.4.0 tree comparisons | **9.0–16×** (0-ULP) | `autozyme.activate("ete4")` |
+| `orthofinder` | OrthoFinder 3.2 `orthologs_from_gene_trees()` | **9.3–10.4×** (byte-identical) | `autozyme.activate("orthofinder")` |
+
+**Single-cell (`activate("scrna_core")` / `scrna_trajectory` / `scrna_spatial`):**
+
+| Patch | Upstream | 1T Linux speedup (5 real datasets) | Activate |
+|---|---|---|---|
+| `aucell` | AUCell 1.28+ `AUCell_run()` | **127–198×** (208k cells: 513s → 3.2s) | `autozyme::activate("aucell")` |
+| `destiny` | destiny 3.27.0 `DiffusionMap()` | **12.3–58×** (up to 189× on 8T) | `autozyme::activate("destiny")` |
+| `liana` | liana 2.1.2 `rank_aggregate()` | **7.2–22×** 1T (up to **42×** on 4T/8T, 0-ULP) | `autozyme.activate("liana")` |
+| `bayesprism` | BayesPrism 2.2.3 `run.prism()` | **4.3–20×** (26× tumor, exact `.Random.seed`) | `autozyme::activate("bayesprism")` |
+| `soupx` | SoupX 1.6.2 `autoEstCont()` + `adjustCounts()` | **11–19×** (also ships as [fastSoupX](standalone/r/fastSoupX/)) | `autozyme::activate("soupx")` |
+| `batchelor` | batchelor 1.26.0 `fastMNN()` | **4.0–9.8×** 1T (up to 28× on 8T) | `autozyme::activate("batchelor")` |
+| `zinbwave` | zinbwave 1.28+ `zinbFit()` | **3.1–9.3×** 1T (up to **24×** on 8T, 0-ULP) | `autozyme::activate("zinbwave")` |
+| `pertpy` | pertpy 1.4.0 `Distance("edistance")` | **3.3–7.3×** f64 (**8.4–13.7×** f32) | `autozyme.activate("pertpy")` |
+| `palantir` | palantir 1.4.6 `run_palantir()` | **2.7–4.1×** | `autozyme.activate("palantir")` |
+| `harmonypy` | harmonypy 2.1.0 `run_harmony()` | **2.7–3.3×** | `autozyme.activate("harmonypy")` |
 
 ## Optimizing a new function
 

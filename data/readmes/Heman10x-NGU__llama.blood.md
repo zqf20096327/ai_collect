@@ -20,7 +20,8 @@ Reads GGUF files · A CLI with no network code · An OpenAI and Anthropic API se
   <a href="https://heman10x-ngu.github.io/llama.blood/"><b>Website &amp; Benchmarks</b></a> ·
   <a href="https://heman10x-ngu.github.io/llama.blood/download.html"><b>Install</b></a> ·
   <a href="https://heman10x-ngu.github.io/llama.blood/vs-llama-cpp.html"><b>vs llama.cpp</b></a> ·
-  <a href="https://heman10x-ngu.github.io/llama.blood/docs.html"><b>Docs</b></a>
+  <a href="https://heman10x-ngu.github.io/llama.blood/docs.html"><b>Docs</b></a> ·
+  <a href="https://github.com/sponsors/Heman10x-NGU"><b>Sponsor</b></a>
 </p>
 
 <p>
@@ -421,6 +422,10 @@ The code base is small, so it is easy to fork and extend. We welcome PRs for:
 - Windows, Vulkan, and CPU backends.
 - Faster prompt reading, and an 8-bit KV cache.
 - Benchmark reports from bigger Macs (`bench/run_bench.py`).
+
+## Support
+
+If `llama.blood` is useful to you, you can [sponsor development on GitHub](https://github.com/sponsors/Heman10x-NGU). Sponsorships go toward rented H100 and L4 GPU hours for benchmarks, new Metal and CUDA kernels, and ongoing maintenance.
 
 ## License
 

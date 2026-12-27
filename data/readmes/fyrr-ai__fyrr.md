@@ -6,13 +6,12 @@
   <a href="https://fyrr.dev">Website</a> ·
   <a href="#quick-start">Quick start</a> ·
   <a href="https://fyrr.dev/docs">Docs</a> ·
-  <a href="https://fyrr.dev/compare">Compare</a> ·
   <a href="CHANGELOG.md">Changelog</a>
 </p>
 
 fyrr is open source full-text and vector search for teams and their agents: blazing fast, scalable
-and cheap. Connect your apps, index them in your own S3 bucket and get the right context in
-[~15&nbsp;ms](https://fyrr.dev/compare).
+and cheap. Connect your apps, index them in your own S3 bucket and get the right context from a
+million documents in [~13&nbsp;ms](https://fyrr.dev/#numbers).
 
 ![A terminal. fyrr search finds the right files among 20,000 while the words are typed. Then Claude Code asks fyrr why GPUs ran out in us-east and answers with the ticket IDs INC-2025-0112 and INT-517.](docs/assets/demo.gif)
 
@@ -74,7 +73,7 @@ Readers answer from the last published version, even while the writer is down.
 
 No server until everyone joins.
 
-![Just you: a folder on your laptop, no server. Your team: one shared S3 bucket, no server, everyone who can open it can read all of it. The company: one fyrr server in front of the bucket checks the company login, and everyone finds only what they may read.](docs/assets/teams.png)
+![Just you: a folder on your laptop, no server. Your team: one shared S3 bucket, no server. Everyone who can open it can read all of it, permissions per person need a server. The company: one fyrr server in front of the bucket checks the company login, and everyone finds only what they may read.](docs/assets/teams.png)
 
 Start with [your own notes](docs/local-cache.md), [a shared bucket](docs/deployment.md#topology),
 [a team server](docs/team-server.md) or [company login](docs/http-users.md).

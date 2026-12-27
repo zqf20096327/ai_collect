@@ -66,7 +66,7 @@ Each square on the shelf marks a week. The darker it is, the longer you read. Ch
 
 ## When the idea outlasts the title.
 
-Try “the one that cuts images into patches for a Transformer.” AI Search looks through titles, full texts, translations and summaries, then highlights matches in context. Use your own API key or PaperDuet Pro.
+Try “the one that cuts images into patches for a Transformer.” AI Search looks through titles, full texts, translations and summaries, then highlights matches in context. Use your own API key.
 
 <p align="center">
   <img src="assets/en/ask.gif" width="880" alt="A search for image patches brings up the original Vision Transformer paper.">
@@ -115,22 +115,10 @@ Choose a model on first launch. Once you’ve downloaded it, you can translate o
 | [Index-Translate-2B](https://huggingface.co/IndexTeam/Index-Translate-2B) | bilibili Index team | 2.1 GB | Tuned for PaperDuet’s glossary and translation checks |
 | [Hy-MT2-1.8B](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF) | Tencent Hunyuan | 1.9 GB | Fast translation with a small download |
 | [LMT-60-4B](https://huggingface.co/NiuTrans/LMT-60-4B) | NiuTrans | 4.7 GB | Stays close to the wording of the original |
-| [LMT-60-0.6B](https://huggingface.co/NiuTrans/LMT-60-0.6B) | NiuTrans | 0.8 GB | The smallest download for computers with limited memory |
+| [LMT-60-0.6B](https://huggingface.co/NiuTrans/LMT-60-0.6B) | NiuTrans | 0.8 GB | For computers with limited memory |
 | [Hy-MT2-7B](https://huggingface.co/tencent/Hy-MT2-7B-GGUF) | Tencent Hunyuan | 8.0 GB | Natural Chinese translations on computers with at least 16 GB of memory |
+| [Rikai 0.5B](https://huggingface.co/rikai-translate/Rikai-Chinese-English-Translation-0.5B) | rikai | 0.3 GB | The smallest download, into Chinese only |
 | [TranslateGemma-4B](https://huggingface.co/mradermacher/translategemma-4b-it-GGUF) (experimental) | Google | 4.1 GB | An experimental option for comparing translations |
-
-## PaperDuet Pro is coming soon.
-
-- **Fast cloud AI translation**<br>
-  Translate entire papers without downloading a model.
-- **AI topic clustering**<br>
-  See papers on the same topic clustered together in Space.
-- **AI Search**<br>
-  Find a paper by describing what you remember.
-- **Cloud sync across devices**<br>
-  Pick up on another device with your papers, translations, annotations, and notes in place.
-
-*Some features are already available in the Pro beta.*
 
 ## Installation
 
@@ -159,7 +147,7 @@ Mac requires Apple silicon (M1 or later) and macOS 13.3 or later. Windows 10 and
 
 1. On your phone, download the file ending in `_arm64.apk` from [Releases](https://github.com/KalenHwei/PaperDuet/releases/latest).
 2. Open the file. If Android asks for permission to install apps from this source, check the source before allowing it.
-3. Sign in to PaperDuet Pro or use your own API key. Android requires an online service and doesn’t run local models.
+3. Download the on-device model to translate offline (into Chinese only), or use your own API key.
 
 For Android updates, download the latest APK from the website or GitHub Releases.
 
@@ -223,17 +211,18 @@ Personal study and research are free. Schools, universities, research institutes
 
 ## Privacy and data
 
-- Local translation runs on your computer. With an online service, the provider receives the text you ask it to translate. If you use your API or PaperDuet Pro to organize your library, the service also receives the paper’s text for summaries and classification. You can turn off automatic organization in Settings.
+- Local translation runs on your computer. With an online service, the provider receives the text you ask it to translate. If you use your API to organize your library, the service also receives the paper’s text for summaries and classification. You can turn off automatic organization in Settings.
 - If you opt in, PaperDuet sends anonymous usage and diagnostic data, including the app version, operating system, interface language, model, and error types. This excludes paper content. You can opt out in Settings.
 - Error reports go to the developer. They include the error, app version, operating system, recent action names, and details such as the page range. They exclude file paths and paper content. Turn off reporting in Settings › Data.
 - When you send feedback, the developer receives your message, the app version, your operating system, and your email address if you include it.
-- Model downloads, update checks, reports, and feedback use the network. You can turn off author, venue, and year lookups through Crossref and arXiv in Settings › Data. If you enable sync in the Pro beta, PaperDuet encrypts papers, translations, annotations, and notes on your computer before syncing them across signed-in computers.
+- Model downloads, update checks, reports, and feedback use the network. You can turn off author, venue, and year lookups through Crossref and arXiv in Settings › Data.
 
 ## Changelog
 
 <details>
 <summary>Show release history</summary>
 
+- **0.8.33** (2026-12-27): PaperDuet 0.8.33 is here, the biggest update of the 0.8 series! 🎉 PaperDuet is coming to every platform soon: iOS, iPadOS and Android, alongside macOS, Windows and Linux today. Every platform gets a natively compiled build. Introducing PaperDuet Layout (PDL) 0.2.0, the AI layout analysis model we trained ourselves. Pages are set far more accurately and reliably, including complex parts such as formulas and tables. It comes in three sizes, L, M and H, which you can switch in Settings › Translation › Layout analysis. Computers use M by default, phones and tablets L. New: an immersive reading mode with adjustable text size, typeface, line spacing and paper color. Simpler buttons: the link button🔗 in the two-page view is now part of the two-page button. Click it again to link or unlink the scrolling of the two sides. New on-device translation model: Rikai 0.5B, added to bring on-device translation to Android, iOS and iPadOS. It also runs on computers; choose it in Settings › Model. New: downloaded models can be deleted, translation models in Settings › Model and layout models in Settings › Translation › Layout analysis. Fixed: PaperDuet was slow to start with many papers in the library. Fixed: in scanned two-column papers the left and right columns were mixed together, and superscripts broke paragraphs apart. Fixed: some formula symbols were missing from exported PDFs. The reporting (telemetry) built into Microsoft’s ONNX Runtime library is now turned off. To update on Android, visit the website or the GitHub page. Google Play comes first among the stores ahead.
 - **0.8.32** (2026-12-19): PaperDuet 0.8.32 is here🎉! Fixed: in two-column papers, the translation of a paragraph with many formulas came out jumbled and overlapping. Fixed: swiping sideways on a trackpad moved the two panes out of step and stuttered. To update on Android, visit the website or the GitHub page.
 - **0.8.31** (2026-12-18): PaperDuet 0.8.31 is here🎉! Saving a translation now shows each file’s progress. Fixed: captions under side-by-side figures were merged into one, with overlapping translations. Fixed: the body text of some PDFs was not translated. Better translation of section headings. To update on Android, visit the website or the GitHub page.
 - **0.8.30** (2026-12-17): PaperDuet 0.8.30 is here🎉! Glossary rebuilt: terms are more accurate and more complete, for better translations of specialist papers. The glossary now works with more local models. New translation fonts: Source Han Serif, LXGW WenKai, and the Latin font Lora. Fixed: the local model could fail to start during the first trial translation. To update on Android, visit the website or the GitHub page.
@@ -328,6 +317,6 @@ Copyright © 2026 Kalen Yongda Wei.
 
 ## Acknowledgments
 
-PaperDuet is built on [Tauri](https://tauri.app), [pdf.js](https://mozilla.github.io/pdf.js/), [pdf-lib](https://pdf-lib.js.org), [llama.cpp](https://github.com/ggml-org/llama.cpp), [React](https://react.dev), [Zustand](https://github.com/pmndrs/zustand) and [Lucide](https://lucide.dev). The translation models come from the bilibili Index team (Index-Translate-2B), Tencent Hunyuan (Hy-MT2), NiuTrans (LMT) and Google (TranslateGemma); they are released under Apache-2.0, except TranslateGemma, which is under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms). Full license texts are in the app (Settings › About › Third-Party Licenses).
+PaperDuet is built on [Tauri](https://tauri.app), [pdf.js](https://mozilla.github.io/pdf.js/), [pdf-lib](https://pdf-lib.js.org), [llama.cpp](https://github.com/ggml-org/llama.cpp), [React](https://react.dev), [Zustand](https://github.com/pmndrs/zustand) and [Lucide](https://lucide.dev). The translation models come from the bilibili Index team (Index-Translate-2B), Tencent Hunyuan (Hy-MT2), NiuTrans (LMT) and Google (TranslateGemma); they are released under Apache-2.0, except TranslateGemma, which is under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms), and Rikai (rikai), which is under the rikAI Community License (free for individuals, schools, and companies with up to US$300,000 in annual revenue). Full license texts are in the app (Settings › About › Third-Party Licenses).
 
 The paper in the animations is [_Attention Is All You Need_](https://arxiv.org/abs/1706.03762) by Vaswani et al.

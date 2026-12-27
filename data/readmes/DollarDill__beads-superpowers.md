@@ -1,5 +1,3 @@
-<p align="center"><strong>English</strong> · <a href="README.zh-CN.md">中文</a></p>
-
 <p align="center">
   <img src="assets/banner.svg" alt="beads-superpowers - Process discipline and persistent memory for AI coding agents" width="100%" />
 </p>
@@ -12,288 +10,158 @@
   <a href="https://algocents.com/beads-superpowers/"><img alt="Docs" src="https://img.shields.io/badge/docs-algocents.com-0ea5e9.svg"></a>
 </p>
 
----
 
-A plugin for Claude Code, Codex, OpenCode, and 7 more AI coding agents that makes your agent write tests before code, debug systematically instead of guessing, and remember what it worked on yesterday. Composable skills enforce the practices; a Dolt-backed issue tracker keeps context across sessions.
+**beads-superpowers makes your coding agent work like a careful engineer: it agrees the design with you, tests first, proves its work, and remembers yesterday.** It works with Claude Code, Codex, OpenCode, and 9 more AI coding agents.
 
-## Quickstart
+![You ask and approve through your coding agent. The agent loads skills from beads-superpowers, changes your project and tracks work in Beads](docs/assets/architecture/context.svg)
 
-The fastest path - Claude Code with native plugin install:
+## Install
 
-```bash
-brew install beads                    # 1. Install bd (requires beads v1.1.0+)
-# From your shell:
-claude plugin marketplace add DollarDill/beads-superpowers
-claude plugin install beads-superpowers@beads-superpowers-marketplace
-# Or, inside a Claude Code session:
-# /plugin marketplace add DollarDill/beads-superpowers
-# /plugin install beads-superpowers@beads-superpowers-marketplace
-# Then in your project directory:
-bd init                               # 2. Bootstrap the Dolt database for this project
-```
+1. Install [bd](https://github.com/gastownhall/beads) 1.4.0 or newer, the task tracker behind the memory:
 
-Start a new Claude Code session and type "where are we" - the agent will load your `bd` context and pick up where you left off.
+   ```bash
+   brew install beads
+   ```
 
-Using a different agent? Jump to install for [Codex CLI](#codex-cli), [OpenCode](#opencode), [Cursor](#cursor), [Gemini CLI](#gemini-cli), [GitHub Copilot CLI](#github-copilot-cli), [Kimi Code](#kimi-code), [Antigravity](#antigravity), [Factory Droid](#factory-droid), or [Pi](#pi).
+2. Add the plugin to your agent:
 
-## The Basic Workflow
+   | Agent | Run this |
+   |---|---|
+   | Claude Code | `claude plugin marketplace add DollarDill/beads-superpowers`<br>`claude plugin install beads-superpowers@beads-superpowers-marketplace` |
+   | Codex | `codex plugin marketplace add DollarDill/beads-superpowers`<br>`codex plugin install beads-superpowers@beads-superpowers-marketplace` |
+   | OpenCode | Add `"beads-superpowers@git+https://github.com/DollarDill/beads-superpowers.git"` to `plugin` in `opencode.json` |
 
-1. **research-driven-development** - When the task needs understanding first: parallel research agents investigate and write a verified knowledge-base document before any design happens.
+3. Set up each project:
 
-2. **brainstorming** - Refines the idea through one-question-at-a-time design dialogue, checks prior decisions in the knowledge store, and ends with a spec you approved - tracked in `bd` so it survives the session.
+   ```bash
+   cd your-project
+   bd init --skip-agents
+   ```
 
-3. **stress-test** - Adversarially interrogates the approved spec branch by branch (offered at every spec review), so flaws surface before planning.
+### Supported agents
 
-4. **writing-plans** - Turns the spec into bite-sized tasks with exact files, code, and verification steps. Every task becomes a `bd` bead.
+Every agent gets all the skills. They differ in how your tasks and lessons reach a new session.
 
-5. **stress-test** (again) - The same adversarial pass against the plan itself: task boundaries, parallel-safety, failure modes.
+| Agent | Your memories in a new session | We run full tests on it |
+|---|---|---|
+| Claude Code | Loaded for you | Yes |
+| OpenCode | Loaded for you, except on Windows | Yes |
+| Codex | The agent loads them with `bd prime` | Yes |
+| Cursor | Loaded for you | No |
+| GitHub Copilot CLI | Loaded for you, from version 1.0.11 | No |
+| Hermes Agent | Loaded for you, except on Windows | No |
+| Factory Droid | Uses the Claude Code setup. Not confirmed | No |
+| Devin CLI | The agent loads them with `bd prime` | No |
+| Gemini CLI | The agent loads them with `bd prime` | No |
+| Kimi Code | The agent loads them with `bd prime` | No |
+| Pi | The agent loads them with `bd prime` | No |
+| Antigravity | The agent loads them with `bd prime` | No |
 
-6. **subagent-driven-development** or **executing-plans** - Dispatches a fresh subagent per task, each in its own isolated worktree (implementers follow **test-driven-development**), or executes in batches with human checkpoints.
+[Install commands for every agent, updates, removal and quick fixes](INSTALL.md)
 
-7. **requesting-code-review** - Task-level and whole-branch reviews against the plan. Critical findings block progress.
+## Try it
 
-8. **verification-before-completion** - Nothing is called done without a command that proves it - evidence gates every close.
-
-9. **document-release** - Audits the project docs against what actually shipped, before the branch merges.
-
-10. **finishing-a-development-branch** - Presents merge/PR options and lands the plane: close the beads, sync, push.
-
-The agent checks for relevant skills before any task - these are mandatory workflows, not suggestions. And because every task, decision, and lesson lives in `bd`'s Dolt database, the next session starts where this one ended: type "where are we" and the agent picks the thread back up.
-
-## What's Inside
-
-<!-- Curation rule: every distributed skill appears here except using-superpowers - the session bootstrap, which upstream's README also leaves out. The full reference lives on the docs site. -->
-
-### Testing
-
-| Skill | What it does |
-|-------|-------------|
-| `test-driven-development` | RED-GREEN-REFACTOR loop - Iron Law: no implementation without a failing test |
-
-### Debugging
-
-| Skill | What it does |
-|-------|-------------|
-| `systematic-debugging` | 4-phase root-cause analysis before proposing any fix |
-| `verification-before-completion` | Evidence before claims - nothing is "done" until a command proved it |
-
-### Design & planning
-
-| Skill | What it does |
-|-------|-------------|
-| `brainstorming` | Socratic design session before any code - produces an approved spec |
-| `stress-test` | Adversarial interrogation of designs and plans, with recommended answers |
-| `writing-plans` | Bite-sized task plans - every task tracked as a `bd` bead |
-
-### Execution
-
-| Skill | What it does |
-|-------|-------------|
-| `subagent-driven-development` | Fresh agent per task with spec + quality review; parallel batch mode |
-| `executing-plans` | Batch plan execution in a single session with checkpoints |
-| `dispatching-parallel-agents` | Fans out 2+ independent tasks to parallel agents with no shared state |
-| `using-git-worktrees` | Isolated development branches per feature |
-| `requesting-code-review` | Dispatches a code-reviewer subagent with structured criteria |
-| `receiving-code-review` | Verifies review feedback against the code before implementing it - no reflexive agreement |
-| `finishing-a-development-branch` | Merge/PR flow + land the plane (close beads, sync, push) |
-
-### Documentation
-
-| Skill | What it does |
-|-------|-------------|
-| `write-documentation` | 14-rule writing system for human-facing prose - READMEs, guides, release notes |
-| `document-release` | Post-ship documentation audit - keeps the docs matching what actually shipped |
-
-### Memory & orientation
-
-| Skill | What it does |
-|-------|-------------|
-| `getting-up-to-speed` | Session orientation - loads `bd` context and produces a current-state summary |
-| `memory-curator` | Consolidates, deduplicates, and prunes the persistent memory store |
-| `session-handoff` | Writes a grounded handoff doc so the next session resumes mid-flight work |
-| `research-driven-development` | Parallel research agents → verified, persistent knowledge base |
-| `project-init` | Sets up, bootstraps, and recovers the beads/Dolt database behind persistent memory |
-
-**[Full skills reference →](https://algocents.com/beads-superpowers/skills/)**
-
-## How it works
-
-When you start a task, the agent runs **brainstorming** to nail down requirements before touching code, then **writing-plans** to break the work into `bd`-tracked steps that survive session restarts. During implementation it follows **test-driven-development** (failing test first, always) and can fan out to parallel subagents via **subagent-driven-development** - each agent working in its own git worktree. `bd` stores every task, decision, and note in a local Dolt database, so the agent picks up exactly where it left off next session without relying on chat history.
-
-Underneath all of it is a production-grade standard: the agent treats every task as if real users depend on it, so it won't quietly cut a corner, drop a requirement, or weaken a security control to move faster.
-
-## Philosophy
-
-- **Design before code** - every feature starts as a spec a human approved, not a guess
-- **TDD is an Iron Law** - no implementation without a failing test
-- **Systematic over ad-hoc** - debugging follows a root-cause process, never guess-and-check
-- **Evidence before claims** - "done" requires a command that proves it
-- **Memory over chat history** - tasks, decisions, and lessons persist in `bd`, not in a scroll buffer
-
-The long form lives in [Methodology](https://algocents.com/beads-superpowers/methodology/).
-
-## Docs
-
-**[algocents.com/beads-superpowers](https://algocents.com/beads-superpowers/)** - getting started, methodology, skills reference, example workflow, and tips.
-
-- [Example Workflow docs](https://algocents.com/beads-superpowers/workflow/) - Full walkthrough with diagrams
-- [Skills Reference](https://algocents.com/beads-superpowers/skills/) - All skills explained
-- [Methodology](https://algocents.com/beads-superpowers/methodology/) - Why this workflow exists
-
-## Installation
-
-> **⚠️ Coexistence warning:** Do not install alongside [obra/superpowers](https://github.com/obra/superpowers). Skill names collide - pick one or the other.
-
-### Prerequisites
-
-**Install `bd` before the plugin.** Its hooks call `bd` on every session start; without it they fail silently and you lose persistent memory. Use Homebrew (`brew install beads`) or `npm install -g @beads/bd` on any platform. Verify with `bd version`.
-
-**Note:** Native plugin install installs skills and hooks, but not `bd init` - run that yourself per project.
-
-### Claude Code
-
-```bash
-claude plugin marketplace add DollarDill/beads-superpowers
-claude plugin install beads-superpowers@beads-superpowers-marketplace
-```
-
-Or as slash commands inside a Claude Code session: `/plugin marketplace add DollarDill/beads-superpowers` then `/plugin install beads-superpowers@beads-superpowers-marketplace`.
-
-### Codex CLI
-
-```bash
-codex plugin marketplace add DollarDill/beads-superpowers
-codex plugin install beads-superpowers@beads-superpowers-marketplace
-```
-
-After installing, enable hooks in `~/.codex/config.toml`:
-
-```toml
-[features]
-codex_hooks = true
-```
-
-To get the SessionStart hook under Codex, use the scripted installer (`install.sh`) rather than the plugin channel - the plugin channel installs the skills but does not wire the hook.
-
-### OpenCode
-
-Add to the `plugin` array in your `opencode.json` (global or project-level):
-
-```json
-{
-  "plugin": ["beads-superpowers@git+https://github.com/DollarDill/beads-superpowers.git"]
-}
-```
-
-Skills auto-register and the session bootstrap + beads context inject automatically - no other steps. Details, version pinning, migration from pre-0.12 installer copies, and troubleshooting: [.opencode/INSTALL.md](.opencode/INSTALL.md).
-
-### Cursor
+Start each session with `getting-up-to-speed`. On Claude Code, that is:
 
 ```text
-/add-plugin beads-superpowers
+/beads-superpowers:getting-up-to-speed
 ```
 
-Run this command inside Cursor Agent. Update via the Marketplace UI.
+The agent reports where the project stands, then waits. Ask for a change:
 
-### Gemini CLI
+> Add a `--json` flag to the export command
 
-```bash
-gemini extensions install https://github.com/DollarDill/beads-superpowers
-```
+It shows you a short design and waits for your yes. Then it writes a failing test, makes it pass, and shows you the proof. [The steps, one by one](docs/guides/make-a-small-change.md)
 
-### GitHub Copilot CLI
+## What you get
 
-```bash
-copilot plugin marketplace add DollarDill/beads-superpowers
-copilot plugin install beads-superpowers@beads-superpowers-marketplace
-```
+| Without it | With it |
+|---|---|
+| Code before anyone agrees what to build | A design that you approve first |
+| Tests at the end, or never | A failing test before the code |
+| Guesses at a bug | The root cause, then the fix |
+| "Done", with no proof | The command that proves it |
+| A blank start in each session | Your tasks, decisions and lessons |
 
-Update:
+## How a piece of work flows
 
-```bash
-copilot plugin update beads-superpowers
-```
+You start with `getting-up-to-speed`, then ask for a change. From there, the agent moves from skill to skill, and stops where it needs you.
 
-Note: rides the Claude-plugin fallback (skills + session-start via the shared `hooks/hooks.json`), the same mechanism upstream ships; requires Copilot CLI v1.0.11+ for session-start context injection.
+![You start a session and run getting-up-to-speed, then ask for a change. The agent agrees the design with you, stress-tests it if you want, and plans the work. It builds, reviews, proves the result, updates the docs and finishes. A small change goes from the agreed design straight to a tested build, then to the proof](docs/assets/skill-flow.svg)
 
-### Kimi Code
+For larger work, the agent stops for you at five points. [Build a feature](docs/guides/build-a-feature.md) walks through them.
 
-```text
-/plugins install https://github.com/DollarDill/beads-superpowers
-```
+### When something goes wrong
 
-Run `/new` after install to start a fresh session with the plugin active.
+![A failing test or a bug starts systematic-debugging, which finds the cause and then the fix. A bad session leads to diagnosing-superpowers and a report with proof. A review comment starts receiving-code-review, which gives a fix or a reason not to. A failing task database starts project-init, which repairs it](docs/assets/skills-trouble.svg)
 
-### Antigravity
+### When the work grows
 
-```bash
-agy plugin install https://github.com/DollarDill/beads-superpowers
-```
+![A question starts research-driven-development and leaves findings that are kept. Separate problems start dispatching-parallel-agents. Work that needs its own space starts using-git-worktrees. You run bd-worktree for a second session on the same task list](docs/assets/skills-scale.svg)
 
-Note: reuses the Claude plugin manifest - the same mechanism upstream verified.
+### When a session ends
 
-### Factory Droid
+![You run session-handoff, and the next session picks up from it. When lessons pile up, memory-curator offers to merge and remove old ones](docs/assets/skills-memory.svg)
 
-```bash
-droid plugin marketplace add https://github.com/DollarDill/beads-superpowers
-droid plugin install beads-superpowers@beads-superpowers-marketplace
-```
+## The skills
 
-Note: reuses the Claude plugin manifest - the same mechanism upstream verified.
+<!-- Every distributed skill appears here except using-superpowers, which opens each session. -->
 
-### Pi
+| When you | Skill | What the agent does |
+|---|---|---|
+| **Design** | `brainstorming` | Agrees the design with you before any code |
+| | `stress-test` | Challenges the design or plan, point by point |
+| | `research-driven-development` | Researches a question, and saves what it finds |
+| **Plan and build** | `writing-plans` | Splits the work into small tasks, each with a check |
+| | `subagent-driven-development` | Gives each task to a fresh agent, then reviews it |
+| | `executing-plans` | Runs the whole plan in one session |
+| | `test-driven-development` | Writes a failing test, then the code |
+| | `dispatching-parallel-agents` | Runs separate tasks at the same time |
+| | `using-git-worktrees` | Keeps the work on its own branch and folder |
+| **Fix** | `systematic-debugging` | Finds the root cause before the fix |
+| | `diagnosing-superpowers` | Explains why a session went wrong |
+| **Check and finish** | `requesting-code-review` | Has a fresh agent review the change |
+| | `receiving-code-review` | Checks review comments before acting on them |
+| | `verification-before-completion` | Proves that it works before it says "done" |
+| | `document-release` | Brings the docs in line with the change |
+| | `finishing-a-development-branch` | Merges or opens a pull request, then cleans up |
+| **Remember** | `memory-curator` | Tidies the stored lessons |
+| | `project-init` | Sets up or repairs the task database |
+| **Start yourself** | `getting-up-to-speed` | Reports where the project stands. Run it first in each session |
+| | `session-handoff` | Writes a handoff for the next session |
+| | `bd-worktree` | Opens a second workspace for another session |
 
-```bash
-pi install git:github.com/DollarDill/beads-superpowers
-```
+[What starts each skill, in detail](docs/reference/skills.md)
 
-### npx (any harness)
+## Find your way
 
-Installs the skills only - no hooks. Skill activation relies on your harness's native skill discovery.
+| I want to | Read |
+|---|---|
+| Change something small | [Make a small change](docs/guides/make-a-small-change.md) |
+| Build something new | [Build a feature](docs/guides/build-a-feature.md) |
+| Know why a session went badly | [Find what went wrong](docs/guides/find-what-went-wrong.md) |
+| Move to a newer bd | [Upgrade the task database](docs/guides/upgrade.md) |
+| See my tasks on every machine | [Share one database](docs/guides/share-one-database.md) |
+| Remove the old `curl` install | [Leave the old installer](docs/guides/leave-the-old-installer.md) |
+| Know what it remembers | [How the memory works](docs/understand/memory.md) |
+| Know why it has these rules | [Why it works](docs/understand/why-it-works.md) |
+| See how it is built | [Architecture](docs/architecture/context.md) |
+| Change how it behaves | [Settings](docs/reference/settings.md) |
+| Fix a problem | [Problems and fixes](docs/reference/problems-and-fixes.md) |
+| Ask a question or share an idea | [Discussions](https://github.com/DollarDill/beads-superpowers/discussions) |
+| Report a bug | [Issues](https://github.com/DollarDill/beads-superpowers/issues), or <dillon@algocents.com> |
 
-```bash
-npx skills add DollarDill/beads-superpowers -g --copy -y
-```
+[algocents.com](https://algocents.com/beads-superpowers/) has the docs too, and can be a release behind.
 
-### Alternative: scripted install (`curl | bash`)
+## Contribute
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/DollarDill/beads-superpowers/main/install.sh | bash
-```
+Pull requests go to the `dev` branch. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
-The script's role is broader than just copying files. Use it when you need any of:
+## Thanks
 
-- **Beads/Dolt bootstrap** - auto-detects whether `bd` is installed and guides setup
-- **Hook registration** - writes the SessionStart entry to settings.json (required when using the install-script path)
-- **`yegge.md` orchestrator** - optional add-on: installed only when you pass `--with-yegge`. The flag forces the scripted tarball/git install tier (the plugin and npx tiers are skipped for that run), so it can't be combined with a plugin-managed install in one command
-- **Version pinning** - `--version X.Y.Z` for reproducible CI installs
-- **CI environments** - use `--yes --skip-checksum` for unattended runs
+- [Superpowers](https://github.com/obra/superpowers) by Jesse Vincent: the skills and the method
+- [Beads](https://github.com/gastownhall/beads) by Steve Yegge: the task tracker and memory
+- [gstack](https://github.com/garrytan/gstack/tree/main/document-release) by Garry Tan: `document-release`
+- [skills](https://github.com/mattpocock/skills) by Matt Pocock: `stress-test` and `session-handoff`
 
-Supports: `--yes` (skip prompts), `--version X.Y.Z`, `--with-yegge`, `--dry-run`, `--skip-checksum`, `--uninstall`.
-
-Updates: rerun your install command - plugin channels update via their marketplace, npx and the script by rerunning.
-
-## Contributing
-
-Contributions are welcome - see [`CONTRIBUTING.md`](CONTRIBUTING.md). PRs target the **`dev`** branch (`main` is the released branch). Ideas and questions live in [Discussions](https://github.com/DollarDill/beads-superpowers/discussions).
-
-## Built on
-
-- **[Superpowers](https://github.com/obra/superpowers)** by Jesse Vincent - the skill system and development practices
-- **[Beads](https://github.com/gastownhall/beads)** by Steve Yegge - persistent issue tracking with cross-session memory
-
-Individual skills adapted from:
-
-- **Garry Tan** - `document-release`, adapted from [garrytan/gstack](https://github.com/garrytan/gstack/tree/main/document-release)
-- **Matt Pocock** - `stress-test`, from [skills/grilling](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md); `session-handoff`, from [skills/handoff](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md)
-- **Ivan Neustroev ("Anbeeld")** - the writing system behind `write-documentation`, adapted from [WRITING.md](https://github.com/Anbeeld/WRITING.md) (MIT)
-
-## License
-
-[MIT](LICENSE)
-
-## Community
-
-- **Ideas & questions:** [GitHub Discussions](https://github.com/DollarDill/beads-superpowers/discussions) - the pinned post is the front door
-- **Bugs:** [Issues](https://github.com/DollarDill/beads-superpowers/issues)
-- **Contact:** <dillon@algocents.com>
+[MIT license](LICENSE)

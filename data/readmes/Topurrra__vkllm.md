@@ -4,7 +4,7 @@
 
 See the [engineering priorities](docs/ENGINEERING_PLAN.md) for active work, validation criteria and the path from laptops to multi-user servers. See the [validation matrix](docs/PHASE_1_VALIDATION.md) for actual device evidence. Put [`--memory-report`](docs/MEMORY_REPORT.md) first to log process memory without enabling Auto. The [text service](docs/SERVICE_RECOVERY.md) now caps default connection handlers at 16.
 
-vkllm is a native C11 inference engine for local text generation, image understanding on selected models, and JEV decisions. It also includes experimental [speech recognition and synthesis](docs/NATIVE_SERVICES.md) and [talking portrait video](#portrait-animation-experimental) from a still image and speech.
+vkllm is a native C23 inference engine for local text generation, image understanding on selected models, and JEV decisions. It also includes experimental [speech recognition and synthesis](docs/NATIVE_SERVICES.md) and [talking portrait video](#portrait-animation-experimental) from a still image and speech.
 
 The engine runs on CPU with optional Vulkan acceleration. Supported operations depend on the model and device. On compatible mixture-of-experts models, the GPU can hold dense layers and frequently used experts while the CPU handles other experts. The native runtime needs no CUDA, Python, PyTorch or ONNX Runtime. Conversion and the optional video HTTP wrapper use Python.
 
@@ -16,27 +16,36 @@ Moving to another machine? [Start from a clean checkout and regenerate the profi
 
 On a build from this checkout, run `vkllm --identify FILE` to see the package version and intended mode. This reads at most 16 bytes, skips profiles and device discovery, and leaves the file untouched. A recognized header still needs its normal loader checks. See [package routes](docs/UNIVERSAL_ARCHITECTURE.md#package-identification) for the offline tools and limits.
 
-This checkout also includes experimental [LoopRes raw CPU inference](docs/LOOPRES.md) for a freshly converted v6 LR01 package. Use the [native Lightning SoloSpec checker](docs/SOLOSPEC_RECOVERY.md#ss3-native-lightning-cpu-reference) to validate a matched adapter directory offline. Lightning generation still uses the base model alone. These changes are newer than v1.9.0-rc.1.
+This checkout also includes experimental [LoopRes raw CPU inference](docs/LOOPRES.md) for a freshly converted v6 LR01 package and end-to-end [native Lightning SoloSpec + LiteTree inference](docs/SOLOSPEC_RECOVERY.md#ss3-native-lightning-cpu-reference) (`--solospec DIR` and `--solospec-check`). See the [M0–M7 inference roadmap](docs/INFERENCE_ROADMAP_M0_M6.md) for the verified milestones shipped through v1.11.0.
 
 Keep models anywhere. Set `models_dir = D:\Models` in `vkllm.ini` or use `vkllm --list-models --models-dir D:\Models` for a one-time listing. A configured [model library](docs/SETTINGS.md#local-model-library) includes subfolders. Use `vkllm --setup` to choose a supported model and create a device profile, then `vkllm -m model.vklm` to chat. Portrait animation uses the separate command below.
 
-## What's new in v1.9.0-rc.1
+## What's new in v1.11.0
 
-This is a **release candidate**. [Read the release notes](docs/releases/v1.9.0-rc.1.md) before upgrading. Keep your existing configuration and a working binary available for rollback.
+[Read the full v1.11.0 release notes](docs/releases/v1.11.0.md) and the [M0–M7 inference roadmap](docs/INFERENCE_ROADMAP_M0_M6.md).
 
-- Use model-specific profiles, inspect Auto's memory estimates and forecast traffic before loading a model.
-- Run selected Llama 3 and Qwen3 GGUF files directly on CPU, and [dense LFM2 and LFM3-1.7B GGUF](docs/LFM2.md) on CPU or Vulkan. See the [support matrix](SUPPORTED_MODELS.md) for the exact limitations.
-- Serve portrait animation, transcription or Georgian speech synthesis from the same executable with independent listeners. [Native service setup and validation](docs/NATIVE_SERVICES.md) covers the experimental paths. Models and optional external tools are distributed separately.
+- **Native Nemotron Lightning `SoloSpec` + 19-tensor `LiteTree` (`M7.2`):** Live `--solospec DIR` greedy speculative decoding with `< 0.5 s` fast attach, 8-token register-tiled `nl_gemv32`/`nl_gemv`, 40-layer BF16 LoRA Vulkan masked draft + single-unpack multi-token AVX2 cold experts (`row_dot2_nvfp4_multi`), parallel 19-tensor `litetree-v2` `TreeHead` (`4..8`-node confidence-pruned tree), depth-grouped 52-layer Vulkan tree verification, and non-aliasing KV compaction — reaching **`45.8 tok/s`** warm decode (**`5.80 tok/round`**, `68.5%` acceptance, `561/561` warm NVFP4 slots preserved, `MEMORY_NATIVE match=1`, `GPU_MEMORY valid=1`).
+- **Zero-thrash pipelined Vulkan Lightning & Smart Auto 40-layer MoE fix (`M7.1`):** Zipf warm-cache hysteresis (`12.0×` less promotion churn), ping-pong `aux_cmd`/`aux_fence` CPU/GPU cold-expert pipelining (`-52.6%` waits), on-GPU 131K greedy argmax (`4 B` D2H, `-59.6%` D2H), fused parallel CPU cold experts (`28.2–28.3 tok/s` DNS, `45.3 tok/s` AutoCopy coding), and Smart Auto `< 0` sentinel + opportunistic `repack_experts` shedding restoring `40/40` GPU layers + `1,637` hot slots on `Qwen3.6-35B-A3B`.
 
-For Windows, Linux and macOS select the matching asset from [v1.9.0-rc.1](https://github.com/Topurrra/vkllm/releases/tag/v1.9.0-rc.1). Verify it against `SHA256SUMS.txt`. To stay on a stable release see [latest stable](https://github.com/Topurrra/vkllm/releases/latest).
+For Windows, Linux and macOS select the matching asset from [v1.11.0](https://github.com/Topurrra/vkllm/releases/tag/v1.11.0) and verify against `SHA256SUMS.txt`.
 
-## Previous changes in v1.8.0
+## Previous changes in v1.10.0
 
-- **CPU & kernel speedups:** 4-row AVX2 register-blocked matmuls (`dot_rows4` / `dot_asym4`), contiguous 4-row `repack` (`Q4`/`KF4`/`Q8`), single-pass AVX2-fused DeltaNet state update, 4-row `q2_dot4` for two-step word scoring (`head2` now active for `Q3`/`KF4`/`IQ4_NL`), and huge-page allocations (`alloc_huge`) with silent fallback.
-- **Speculation, guardrails & observability:** `dflash_adapt`, `mtp_adapt`, `loop_guard` (thinking-cycle breaker), `solospec` (CPU two-pass LoRA drafting + `convert.py --solospec-adapter`), and per-request `timings` in `--serve`.
-- **Quantization, memory & long context:** `WT_KF4` (converter + CPU), `--dense q3`, host `ram_budget` tiered preload, PocketKV (`kv_sparse_pages` Quest selection + `kv_ssd` paged KV cache), and `gpu_prefill_only` for shared-RAM iGPUs.
-- **Concurrent `--serve` & Vulkan:** `max_slots` dynamic conversation slots, `prefix_cache` with `cached_tokens` reporting, Inkling-2-Mini GPU grouped-expert prefill + `ink_passes` (4 = Inkblot-2-mini), async transfer-queue MoE prefill (`VKLLM_XP_ASYNC`), and subgroup/vendor reporting.
-- **Pure-Python tools:** `tools/ceiling.py` (bandwidth/compute ceilings), `tools/xray.py` (zero-GPU `.vklm`/`.gguf` inspection & quant-drift diff), and 16-format GGUF decoders in `tools/gguf_read.py`.
+[Read the full v1.10.0 release notes](docs/releases/v1.10.0.md).
+
+- **Default Vulkan INT8 `dp4a` & adaptive MoE prefill (`M5.3a`, `M5.4`):** 4-lane quarter-block coalesced signed INT8 `dp4a` + 4-slot sub-slice `qx_tab` promoted to default (`Qwen3-Coder-30B` `34.8 → 46.8 tok/s` `+34.5%`, `Qwen3.6-35B` `65.2 → 70.4 tok/s`, prefill up to `202.7 tok/s`), paired with lazy top-down warm-cache slot lending.
+- **Zero-weight syntax drafting & Nemotron Lightning batched prefill / `T<=4` verify (`M5.3b`, `M6.1`, `M6.3`):** Code 2-gram, BPE identifier stem, and block-delta indentation drafting (`Qwen3-Coder-30B` `48.4 tok/s`, `Qwen3.6-35B` `78.2 tok/s` warm decode); Nemotron 3.5 Lightning batched Vulkan prefill (`31.8 → 63.7 tok/s` `2.00×`) + single-tile `T <= 4` speculative verify & on-device Mamba rollback (`42.8 tok/s` coding decode, `9.1×` over CPU), plus native 19-tensor `--solospec-check` and LoopRes `LR01` validation.
+- **Multi-branch `SrvRadix` prefix tree & LPM serving (`M6.2`):** 16-node multi-branch KV/DeltaNet prefix tree cache active even with `--max-slots 1` (automatic interior branch-split materialization), condvar LPM request scheduling, and zero-malloc stack SSE (`Qwen3.6-35B` `--serve`: `557/579` prefix hit, **13.2× faster TTFT** `1.45 s → 0.11 s`, `69.6 tok/s` HTTP decode).
+- **Cross-device memory reconciliation, UMA protection & Metal `V18` parity (`M6.4`):** Exact 0-byte `MEMORY_NATIVE` & 3D MoE `repack_experts` planned-vs-loaded matching, full 52-layer Vulkan Lightning `GPU_EVIDENCE` / `gpu_snapshot`, UMA 4 GiB shared-RAM reserve + zero-staging host-coherent uploads, and Apple Silicon Metal `V18` split-head Q8 score parity fix.
+
+## Previous changes in v1.9.0
+
+[Read the full v1.9.0 release notes](docs/releases/v1.9.0.md).
+
+- **C23 + Clang ThinLTO primary toolchain:** Upgraded to `-std=c23` with LLVM Clang 19+ ThinLTO + LLD (4.4× faster builds, standalone static CRT on Windows, full 256-bit AVX2/AVX-VNNI codegen, +4% to +8% faster prefill/decode over GCC 16).
+- **Hybrid Vulkan & MoE acceleration (`M0–M5.2`):** Native pre-transposed `WT_RP_*` on-disk layout (`+0 GB` RAM), Vulkan O(1) Virtual KV + workspace lending, 32-lane warp subgroup shaders, direct GGUF `Q4_K`/`Q6_K` Tensor Core prefill, persistent warm hot-expert cache sidecars (`M5.1`), universal zero-VRAM `AutoCopy` drafting, and GPU external neural draft + Hybrid `AutoCopy` (`M5.2`).
+- **Expanded models & zero-Python converter:** Full 52-layer Vulkan engine for **Nemotron 3.5 Lightning 30B NVFP4**, **Qwen3-MoE** (`Qwen3-Coder-30B-A3B`), **Superintelligence-1 (73M)** GGUF/HF Value-Residual support, streaming native C23 `--convert` for `.gguf` and `.safetensors`, and real-black **Web Studio** (`--serve`) with 1-click HuggingFace browse/download progress, hot-swappable target/draft models, base64 Vision, and local Speech routes.
+- **Setup, Smart Auto & native services:** Per-model `--setup` profiles, `--auto --dry-run` memory-aware planning, direct dense Llama-3/Qwen3/LFM2/LFM3 GGUF loading, and experimental FlashHead, FastConformer, GigaAM, and OmniVoice listeners ([Native services](docs/NATIVE_SERVICES.md)).
 
 ## Supported models
 
@@ -49,6 +58,7 @@ For Windows, Linux and macOS select the matching asset from [v1.9.0-rc.1](https:
 | Gemma 4 (text) | E2B, E4B, 12B, 31B |
 | Inkling-2-Mini | 26B looped MoE (GGUF) |
 | JEV-9B | decision model, see [Decision Mode](#decision-mode---decide-jev) |
+| Superintelligence 1 | 73M dense Value-Residual reasoning model (GGUF & HF `.safetensors`) |
 | [SoulX-FlashHead Lite and Pro](docs/FLASHHEAD.md) | Portrait and speech to video with sound, experimental |
 | [Georgian FastConformer](docs/ASR.md) | Experimental native AS01 and AS02 utterance recognition with CPU and optional Vulkan projections |
 | [GigaAM Multilingual v2](docs/GIGAAM.md) | Experimental full-utterance transcription for explicit Georgian, English or Russian |

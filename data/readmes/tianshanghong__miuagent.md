@@ -4,12 +4,20 @@ English | [简体中文](./README.zh-CN.md)
 
 miuAgent is a **zero-install**, **browser-local** workspace that runs the full DeepSeek Harness (`dsh`) agent runtime **online** inside a dedicated Web Worker — no account, no Node.js install, and no remote workspace server. Try it immediately with the built-in daily free allowance (no sign-up or API key required), then switch to your own DeepSeek API key (BYOK) anytime for heavier use.
 
-[![miuAgent — DeepSeek Harness online browser workspace](./public/workspace-preview.png)](https://miuagent.com/app)
+https://github.com/user-attachments/assets/1dbd8b2b-9aa7-46ff-b69f-f230f76bb269
 
 - **Live Workspace:** [Launch DeepSeek Harness Online (`miuagent.com/app`) →](https://miuagent.com/app)
+- **26s Live Demo (YouTube mirror):** [Watch on YouTube (`youtu.be/i_ubWpl35JY`) →](https://youtu.be/i_ubWpl35JY)
 - **Overview:** [miuAgent — Run DeepSeek Harness Online](https://miuagent.com/) · [DeepSeek Harness 网页版（中文）](https://miuagent.com/zh)
-- **Companion Extension (.zip):** [Download miuAgent Companion MCP Bridge](https://miuagent.com/downloads/miuagent-companion-v0.1.0.zip)
+- **Companion Extension:** [Install from Chrome Web Store](https://chromewebstore.google.com/detail/miuagent-companion-mcp-br/ohhndoojkohppcbicnhpbdapkpcdagea) · [Manual .zip](https://miuagent.com/downloads/miuagent-companion-v0.1.0.zip)
 - **Source & License:** [GitHub (`tianshanghong/miuagent`)](https://github.com/tianshanghong/miuagent) · MIT
+
+<details>
+<summary>Static workspace screenshot</summary>
+
+[![miuAgent — DeepSeek Harness online browser workspace](./public/workspace-preview.png)](https://miuagent.com/app)
+
+</details>
 
 > miuAgent is an independent open-source project. Not affiliated with DeepSeek.
 
@@ -19,7 +27,10 @@ miuAgent removes the installation and hosting friction of a local agent runtime 
 
 - **Open a URL and start working:** no installer, no account, and no separate backend process for the agent runtime.
 - **Your workspace stays on your device:** OPFS holds sessions, workspaces, and settings; backups are explicit `.tar.gz` archives.
-- **Real tools in the browser:** a Worker shell, a double-sandboxed Python 3.13 runtime, image reading, and browser-managed MCP connections.
+- **Real tools in the browser:** a Worker shell, a double-sandboxed Python 3.13 runtime with 32 pinned offline wheels loaded on demand, image reading, and browser-managed MCP connections.
+- **Full browser Bash shell (V2.6):** a dedicated lazy-loaded shell-child Worker bundles `just-bash` 3.6.5 with heredocs, conditionals/loops/case, arrays/functions, and Unix tooling (`awk`, `jq`, `sed`, `find`, `xargs`, `gzip`, `stat`), backed by a streaming fflate `node:zlib` shim, binary-safe 8-primitive Landlock filesystem RPC, and the preserved double-sandboxed `python3`/`python` path.
+- **Right-sidebar interactive terminal (V2.7):** the upstream terminal UI is enabled with lazily loaded headless xterm, providing a line-oriented bash-compatible interactive shell (`Ctrl` + `` ` `` in supported web shortcuts) over the same VFS, OPFS, `python3` Pyodide bridge, and `/dsh/local` mounts, with persistent cwd/env, history, tab completion, paste, honest TUI/REPL boundary notices, and the same credentials/platform-config write guards.
+- **Browser-native PDF rendering (V2.5):** `document_render` visually renders multi-page and CJK PDFs through same-origin, lazily loaded PDF.js behind virtual `pdfinfo` / `pdftoppm` commands — no CDN, no native Poppler binary, and zero first-screen PDF.js bytes.
 - **Portable between browsers and devices:** sessions and files can move through Local backup export/restore when you switch browsers or machines.
 
 | Capability | miuAgent (Browser-Local) | `npx @deepseek-ai/dsh web` (Local Node.js) | Cloud VM / VPS |
@@ -37,24 +48,31 @@ miuAgent keeps trust boundaries explicit: browser storage is the source of truth
 
 - **Private IndexedDB Key Vault & sentinels:** BYOK DeepSeek API keys and remote MCP secrets live in a dedicated private IndexedDB vault. The virtual filesystem credentials document contains only sentinel values, so agent file tools, shell commands, search, and Python cannot read real key bytes.
 - **Origin-bound MCP & SSRF = 0:** Each MCP credential is pinned to the configured server origin. The gateway only proxies DeepSeek-native endpoints and never fetches arbitrary third-party URLs on the user's behalf.
-- **Double-sandboxed Python 3.13:** Pyodide runs in a WASM worker nested inside a strict `sandbox="allow-scripts"` iframe with Landlock-style path grants, file/size quotas, and no network access.
+- **Double-sandboxed Python 3.13:** Pyodide runs in a WASM worker nested inside a strict `sandbox="allow-scripts"` iframe with Landlock-style path grants, file/size quotas, and no network access. 32 pinned official wheels (numpy, pandas, matplotlib, Pillow, pypdf, openpyxl, xlrd, XlsxWriter, python-docx, python-pptx, lxml, beautifulsoup4, PyYAML, Jinja2, python-dateutil, pytz, tzdata, sqlite3, lzma, tabulate, markdown, and dependencies) are served same-origin with SHA-256 verification and loaded only when a Python AST import preflight needs them; pure stdlib runs fetch zero wheels.
 - **Stateless zero-logging gateway & safe backups:** The gateway forwards model traffic without logging prompts, bodies, or API keys. Local backup export/restore in Settings → General → Data management excludes API keys, MCP secrets, platform config, and mounted `/dsh/local` folders.
+
+**25s Key Vault Isolation Proof** ([YouTube mirror](https://youtu.be/6p6nefIu_SQ)) — bash only sees `__DSH_VAULT_MANAGED__`, Python is blocked from `.credentials.yaml`, and `.tar.gz` exports strip all secrets:
+
+https://github.com/user-attachments/assets/d214e360-f2ed-4b1a-8522-682384f8b4a9
 
 The optional gateway proxy exists only to forward model requests and apply quota limits for anonymous usage. It does not store sessions, workspace files, or prompts, and it can be self-hosted with your own credentials or replaced by direct BYOK usage.
 
 ## Browser Support & Boundaries
 
-- **Runtime model:** the dsh plugin tree and shell execute inside a dedicated browser Web Worker; browser storage APIs provide persistence instead of a Node.js filesystem.
+- **Runtime model:** the dsh plugin tree runs in a dedicated browser Host Worker, while shell commands boot an isolated lazy shell-child Worker; browser storage APIs provide persistence instead of a Node.js filesystem.
 - **Desktop Chromium (Chrome, Edge, Arc, Brave):** full experience including native local folder mounts (`/dsh/local` via `showDirectoryPicker()`) and the optional companion extension.
 - **Safari / iOS / iPadOS (WebKit) and Firefox:** sessions, OPFS workspaces, Worker shell, Python 3.13 sandbox, remote MCP (CORS or extension where supported), and `.tar.gz` backup transfer. Mobile browsers use the built-in OPFS workspace and file attachments instead of `/dsh/local`.
-- **Not available in the browser runtime:** stdio MCP servers, native desktop processes, and native binary desktop tools such as LibreOffice or Poppler.
+- **Not available in the browser runtime:** stdio MCP servers, native desktop processes, LibreOffice-backed Office conversion/recalculation (`document_convert` / `document_recalculate`), native binary desktop tools such as LibreOffice, interactive full-screen TUI programs (`vim`, `vi`, `nano`, `less`, `more`, `top`, `htop`), and the bare Python REPL in the line-oriented terminal. PDF `document_render` is available through the browser-native Poppler-compatible bridge (lazy PDF.js worker, CJK cmaps, standard fonts, all same-origin).
 - **Responsive usage:** on phones and tablets, use the built-in OPFS workspace, the attachment upload button, and Local backup `.tar.gz` export/import instead of mounting a desktop folder.
 
 ## Companion Extension (Optional)
 
 Most remote MCP servers that send proper CORS headers work directly with no extension. Install the optional **miuAgent Companion MCP Bridge** (MV3, no extra permissions, source-available) only when a remote MCP server blocks browser CORS requests or runs on localhost / an intranet without CORS headers.
 
-- **Download:** https://miuagent.com/downloads/miuagent-companion-v0.1.0.zip
+<a href="https://chromewebstore.google.com/detail/miuagent-companion-mcp-br/ohhndoojkohppcbicnhpbdapkpcdagea"><img src="./public/chrome-web-store-badge.png" alt="Available in the Chrome Web Store" width="206" height="58" /></a>
+
+- **Chrome Web Store (recommended):** https://chromewebstore.google.com/detail/miuagent-companion-mcp-br/ohhndoojkohppcbicnhpbdapkpcdagea
+- **Manual / offline download (.zip):** https://miuagent.com/downloads/miuagent-companion-v0.1.0.zip
 - **Source review:** [`extension/`](./extension)
 - **Production packaging:** `npm run pack:extension -- --origin=https://<your-domain>`
 
@@ -125,9 +143,9 @@ npm run test:e2e
 npx tsc --noEmit
 ```
 
-`npm test` runs the Vitest suite (gateway, OPFS, persistence, shell, Pyodide sandbox, MCP bridge, branding, and runtime polyfills). `npm run test:e2e` runs the Playwright browser suite against a local mock upstream.
+`npm test` runs **14 Vitest files / 232 unit tests** (gateway, PDF renderer, OPFS, persistence, shell/just-bash/zlib, browser terminal/xterm loader, Pyodide sandbox, MCP bridge, branding, and runtime polyfills). `npm run test:e2e` runs **20 Playwright browser scenarios** against a local mock upstream, including the V2.7 right-sidebar terminal flow, V2.6 full Bash shell, and V2.5's 32-wheel offline on-demand Python loading and real multi-page `document_render` PDF flow.
 
-Before opening a pull request, run all three checks above. The end-to-end suite uses an isolated browser profile, exercises real OPFS persistence, checks the landing pages and redirects, and verifies backup export/restore plus the companion extension bridge.
+Before opening a pull request, run all three checks above. The end-to-end suite uses an isolated browser profile, exercises real OPFS persistence, checks the landing pages and redirects, verifies offline wheel loading with zero external requests, exercises PDF.js lazy loading and broken-PDF handling, and verifies backup export/restore plus the companion extension bridge.
 
 ## License & Credits
 

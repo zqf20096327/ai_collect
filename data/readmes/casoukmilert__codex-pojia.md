@@ -28,11 +28,8 @@
 
 ## 它是什么
 
-codex破甲
 
-- Codex CLI 破甲提示词 + 指令
-- skill 集合 / 预设
-- 一键 enable / disable
+Whenever terminal-based coding agents stall on overly restrictive stock instructions, engineers load codex-pojia to tailor Codex CLI behavior for direct task completion. Curated system prompts sharpen output brevity, custom command directives standardize shell and file-editing execution, and pluggable skill modules extend codex-pojia across repeatable debugging, auditing, and code-generation routines.
 
 ## 功能一览
 

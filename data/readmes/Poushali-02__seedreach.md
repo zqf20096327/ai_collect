@@ -338,7 +338,8 @@ notes across monorepo packages. Would love to connect.
   the free plan seedreach notices the refusal once and stops asking), the founder's own address on the site,
   then email-finder services in order: Hunter, Prospeo, Tomba, Snov, Findymail (each only with its key; only
   an address the service verified counts, except Findymail, whose results are labelled `found`; a service that
-  says its key is wrong or its credits are used up is skipped for the rest of the run; when Hunter says the founder
+  says its key is wrong or its credits are used up is skipped for the rest of the run; Tomba and Prospeo, when asked
+  too often in a second or a minute, rest that long while the run goes on, and are asked again; when Hunter says the founder
   asked it not to process their data, nothing further is tried and the company is skipped), the founder's name in the format the site's addresses use (`first.last@`), anyone's address on the site,
   then a generic inbox (`hello@`). With Tomba keys, a bare `{first}@domain` guess is first checked with Tomba's
   Email Verifier, at most `TOMBA_VERIFY_PER_RUN` (2) a run since its free plan has 50 checks a month; when the
@@ -352,7 +353,7 @@ notes across monorepo packages. Would love to connect.
   which `status`, `linkedin` and the digest link to. It never shows their email: YC only says whether it
   holds one, and shows the address to signed-in users of Work at a Startup, which seedreach doesn't use.
 - **Support inboxes are never drafted to**: addresses like `refunds@`, `loansupport@`, `billing@`,
-  `customercare@` or `support@` reach a help desk, not a founder, so they're ignored even when they're the
+  `customercare@`, `support@`, `partnerships@` or `investors@` reach a desk, not a founder, so they're ignored even when they're the
   only address on the site.
 - **Generic inboxes**: when the site names a founder but the only address is a generic one (`hello@`,
   `info@`, `contact@`, `team@`), the company goes under *Needs a contact* instead of being drafted, because
@@ -428,7 +429,8 @@ notes across monorepo packages. Would love to connect.
   Drafts when seedreach may read them (see the tracker above). Drafted and skipped
   companies are never processed again (use `target <url> --force` to retry a skipped one). LLM or Gmail
   outages, and any unexpected error in one company, are not recorded as skips, so those companies are
-  retried next time; the run carries on with the next company.
+  retried next time; the run carries on with the next company. A site that is down is retried too, and skipped once it
+  has failed on 3 different days.
 
 ## How well it works
 
@@ -636,6 +638,7 @@ seedreach/config.py          Pydantic settings (.env)
 seedreach/profile.py         loads and validates profile.json
 seedreach/db.py              SQLite dedupe + status + event log + run traces
 seedreach/trace.py           per-company record of each step: time, tokens, what it saw
+seedreach/net.py             HTTP client for lead websites: public addresses only
 seedreach/pipeline.py        orchestration
 seedreach/sourcing/          hacker_news.py, product_hunt.py (BaseSourcingProvider)
 seedreach/intelligence/      scraper.py, extractor.py

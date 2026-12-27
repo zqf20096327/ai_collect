@@ -136,7 +136,7 @@ IP：
 
 **其他折腾的小项目**
 
-- [VPS搭子 · VPSDAZI](https://github.com/johnnyliat/vpsdazi)
+- [VPS搭子](https://github.com/johnnyliat/vpsdazi)
 - [v2rayN 增强规则](https://github.com/johnnyliat/v2ray-rules-dat-enhanced)
 - [Shadowrocket 懒人配置 · DNS 分流](https://github.com/johnnyliat/shadowrocket-lazy-dns-split)
 - [v2rayN-DNS-Fix](https://github.com/johnnyliat/v2rayN-DNS-Fix)

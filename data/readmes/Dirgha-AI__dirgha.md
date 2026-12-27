@@ -15,7 +15,7 @@ npm install -g @dirgha/code
 dirgha demo     # offline proof: seven checks pass and a tampered receipt is refused, no API key
 ```
 
-30,000+ organic npm downloads between 1 April and 21 December 2026, $0 ad spend. Apache-2.0, no telemetry, no mandatory cloud proxy.
+30,000+ organic npm downloads between 1 April and 21 December 2026, $0 ad spend. Apache-2.0, telemetry off by default, no mandatory cloud proxy.
 
 **Contents** · [Why this exists](#why-this-exists) · [Install](#install) · [Quick start](#quick-start) · [Progressive governance](#progressive-governance) · [What it governs](#what-it-governs) · [Modules](#modules) · [Status and roadmap](#status-and-roadmap) · [Community](#community)
 
@@ -30,6 +30,23 @@ Teams adopting coding and automation agents run into the same problems.
 Dirgha makes the boundary a piece of code outside the model, keeps it on hardware you own, and writes a record that verifies without us.
 
 ## Install
+
+### Windows: one file
+
+Download `dirgha-<version>-win32-x64.exe` from the [latest release](https://github.com/Dirgha-AI/dirgha/releases/latest), save it as `dirgha.exe` in a folder on your `PATH`, and run `dirgha doctor`. The executable carries its own Node.js runtime and the built CLI, so nothing else needs to be installed.
+
+```powershell
+$version = "2.2.8"   # the release you are installing
+$dir = "$env:LOCALAPPDATA\Programs\dirgha"
+New-Item -ItemType Directory -Force $dir | Out-Null
+Invoke-WebRequest "https://github.com/Dirgha-AI/dirgha/releases/download/v$version/dirgha-$version-win32-x64.exe" -OutFile "$dir\dirgha.exe"
+$userPath = [Environment]::GetEnvironmentVariable("Path", "User")
+if ($userPath -notlike "*$dir*") { [Environment]::SetEnvironmentVariable("Path", "$userPath;$dir", "User") }
+```
+
+Open a new terminal and run `dirgha doctor`. macOS (`dirgha-<version>-darwin-arm64`) and Linux (`dirgha-<version>-linux-x64`) builds are attached to the same release; `chmod +x` the file and put it on your `PATH`. The desktop app uses `dirgha.exe` on `PATH` when it is present. Details, including what the executable embeds and how to build it, are in [docs/standalone-cli.md](docs/standalone-cli.md).
+
+### npm
 
 Node.js 22 or newer.
 
@@ -47,6 +64,7 @@ From source:
 ```bash
 git clone https://github.com/Dirgha-AI/dirgha.git
 cd dirgha && npm ci && npm run build
+node scripts/build-standalone.mjs   # optional: build the single-file executable
 ```
 
 The desktop client builds from `desktop/` with Tauri. Preview installers for Windows, macOS and Linux are on the releases page and are unsigned.
@@ -130,7 +148,7 @@ Module sources:
 
 **Current scope and scheduled milestones:**
 
-- **RPC coverage.** 87 of 128 declared RPC methods are wired to clients; the remaining 41 are on the client roadmap. The counted list is in `docs/`.
+- **RPC coverage.** 106 app-server methods are implemented locally, with 0 delegated to the upstream dispatcher; all 94 methods the desktop calls are covered (0 gaps). The counted list is in [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
 - **Desktop memory.** Hosted-gate idle measurement is 193.9–207.3 MB on the dock device (WebKitGTK 2.54.5, stub sidecar excluded; 235.1 MB before the 25 Dec GL-probe change); the full tree with the Python sidecar is 286.6 MB, and the 21 Dec full-session baseline was ~471 MB idle (520 to 576 MB active). Reducing full-session idle memory toward 250 MB is scheduled.
 - **Installers are preview builds.** Windows, macOS and Linux preview builds are unsigned; signed installers are scheduled.
 - **Single host today.** The control plane uses SQLite on one machine; multi-node high availability is planned.

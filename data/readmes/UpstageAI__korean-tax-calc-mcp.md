@@ -264,7 +264,7 @@ flowchart LR
 |---|---|
 | `corporate_tax` | 산출세액 |
 | `entertainment_limit` | 기업업무추진비 한도 |
-| `deemed_interest` | 가지급금 인정이자 |
+| `deemed_interest` | 가지급금 인정이자와 귀속자별 소득처분 |
 | `unfair_transaction` | 부당행위 기준 |
 | `loss_carryforward_limit` | 이월결손금 한도 |
 | `nonbusiness_interest_disallowance` | 업무무관 지급이자(가지급금 제외 판정·적수·순위) |
@@ -368,7 +368,7 @@ flowchart LR
 | `deemed_bonus_resettlement` | 소득처분 상여 재정산 |
 | `special_tax_credit` | 특별세액공제 |
 | `capital_gains_income` | 양도소득 (주택 분양권 포함, 과세표준·산출세액은 `apply_basic_deduction=True`) |
-| `inheritance_tax` | 상속세 |
+| `inheritance_tax` | 상속세와 가업상속 사후관리 추징세액·이자상당액 |
 | `gift_tax` | 증여세 |
 | `estimated_business_income` | 추계 사업소득 |
 | `personal_deduction` | 인적공제 |
@@ -475,7 +475,7 @@ flowchart LR
 | `vehicle_ownership_tax` | 비영업용 승용 자동차세(2026·2027년) — 배기량·차령 경감·전기차 정액·지방교육세, 2026년 연납 공제 |
 | `vehicle_acquisition_tax` | 자동차 일반 매매 취득세(2026년) — 신고가액·시가표준액 비교, 표준세율·면세점, 지방교육세·농어촌특별세 판정. 확인된 다자녀 감면 전후 세액 |
 | `residential_property_tax` | 주택 재산세(과세표준·세부담 상한, 도시지역분, 지방교육세) |
-| `acquisition_tax` | 부동산 취득세(일반) — 매매·상속·증여·원시취득·합병·공유물 분할·개수의 세율과 세율 특례, 지방교육세·농어촌특별세, 신고·납부기한 |
+| `acquisition_tax` | 부동산 취득세(일반) — 매매·상속·증여·원시취득·합병·공유물 분할·개수의 세율과 세율 특례, 대도시 법인 중과, 지방교육세·농어촌특별세, 신고·납부기한 |
 | `corporate_local_income_tax` | 법인지방소득세 — 사업연도 개시일별 세율표, 산출세액, 사업장(시·군·구)별 안분, 신고·납부기한 |
 | `deemed_acquisition_majority_shareholder` | 과점주주 간주취득세 — 취득으로 보는 지분(최초·증가·재취득), 과세표준, 취득세 2%·농어촌특별세, 신고기한 |
 | `fire_facility_resource_tax` | 소방분 지역자원시설세(2016~2027년) — 건축물·주택 건축물 부분의 시가표준액, 공정시장가액비율, 누진세율, 화재위험 200%·대형 300%, 구분 사용 X+Y+Z |
@@ -607,9 +607,15 @@ Anthropic의 BM25 도구 검색(`tool_search_tool_bm25_20251119`)으로 에이�
 </details>
 
 <details>
-<summary><b>작성 주체(Solar Pro 4·Claude)</b></summary>
+<summary><b>작성 주체(Solar Pro 4·Claude·Codex)와 검토(Antigravity·Claude)</b></summary>
 
-**작성 주체(정확한 고지):** 0.3.0부터 0.12.2까지(2026-10-10부터 10-26까지)는 **Solar Pro 4**(Solar Work CLI)가 코드를 쓰고 CodeSolar가 리뷰, Claude가 테스트로 교차 검증했습니다(0.8.0 일부 문법 오류와 0.9.2는 Claude가 수정·작성). **0.13.0(2026-10-28)부터는 기존 계산기 뼈대는 Solar Pro 4 그대로이고, 새 도구·연도별 조문 대조·버그 수정은 Claude(Anthropic)가 작성**하며 CodeSolar가 리뷰합니다. **0.26.0(2026-11-10)부터 새 도구는 Claude가 명세·정답 테스트를 먼저 쓰고 Solar Pro 4가 뼈대를 구현한 뒤 Claude가 검수·보완합니다**(커밋별 작성자 표기). 버전별 작성 주체는 [CHANGELOG](CHANGELOG.md) 각 절 머리에 적혀 있습니다.
+**작성 주체(정확한 고지)**
+
+- 코드 작성: Upstage Solar Pro 4가 처음 짠 계산기 뼈대 위에 Anthropic Claude와 OpenAI Codex가 새 도구·고침·정리를 씁니다.
+- 코드 검토: 만든 AI와 다른 모델이 검토합니다. Google Antigravity가 맡고, Antigravity를 쓸 수 없을 때는 만든 쪽과 다른 Claude 모델이 새 창에서 맡습니다. 예전 판은 CodeSolar(서비스 종료)가 검토했습니다.
+- 합치는 조건: 검토 통과와 전체 시험 통과. 동작을 바꾸지 않는 정리는 이전 판과 도구 응답을 견줘 다른 곳이 없어야 합칩니다.
+- 정답·근거: 시험 정답과 세율·한도 연도표는 법제처 법령 원문(시행본·부칙)으로 정하고, 조문만으로 갈리는 곳은 국세청 해석 원문을 따릅니다.
+- 버전별 변경 내용은 [CHANGELOG](CHANGELOG.md)에 있습니다.
 
 </details>
 
@@ -648,3 +654,8 @@ Anthropic의 BM25 도구 검색(`tool_search_tool_bm25_20251119`)으로 에이�
 ## 라이선스
 
 MIT © 2026 Upstage · Created by Mia(윤승미)
+
+## 만든 사람·문의
+
+만든 사람·문의: 윤승미(업스테이지) · seungmi.yoon@upstage.ai  
+버그·기능 요청은 GitHub 이슈, 업무 협의는 메일

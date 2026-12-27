@@ -14,9 +14,8 @@
 
 ## What it does
 
-- Model stack picker (bundled CSV)
-- Steps/CFG/seed preset generator
-- Reproducible params JSON
+
+For creative-tooling engineers surveying community-built synthesis stacks, this curated reference archive organizes notable public repositories across the image-generation space into one navigable collection. Bundled snapshots pair diffusion and flow-matching inference engines with node-graph workflow canvases, lightweight LoRA fine-tuning scripts, and quantized GPU runners, helping practitioners evaluate local image-generation architectures side by side without chasing fragmented upstream forks.
 
 ## Quick start
 

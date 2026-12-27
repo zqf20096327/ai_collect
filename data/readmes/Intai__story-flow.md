@@ -50,15 +50,19 @@ This workflow leverages Claude Code to automate and streamline software developm
    ```
 
 2. 🤖🧠 **Review the story markdown** \
-   Prompt starting from **plan mode**: \
+   Prompt in **auto mode**: \
    `/review-story @path/to/story.md PROJ-123` to review a story, or \
    `/review-story @path/to/feature-1-slice-story.md PROJ-123 PROJ-124` to review every slice of a split story together.
 
-   This checks the story markdown, optionally against the stories in your story tracker. Exit **plan mode** to discuss the findings one at a time, incorporating or skipping each one, to refine the story markdown into a well-defined and detailed technical design.
+   This checks the story markdown, optionally against the stories in your story tracker. Discuss the findings one at a time, incorporating or skipping each one, to refine the story markdown into a well-defined and detailed technical design.
+
+   > 💡 **Prefer reviewing in the browser?** Click **Review story** on the page `/open-story` opens, then accept, skip or reply to each finding.
 
 3. 🤖 **Analyze task dependencies** \
-   Prompt: `/analyze-tasks @path/to/story.md` starting from **plan mode**. \
+   Prompt: `/analyze-tasks @path/to/story.md` starting from **auto mode**. \
    This identifies tasks that can be executed in parallel and updates the story markdown accordingly.
+
+   > 💡 **Prefer staying in the browser?** Once every finding is resolved, the button on the page `/open-story` opens suggests **Analyze tasks**. It analyzes every slice of a split story in a new conversation.
 
 4. 🧠 **Create the technical design pull request** — the review that matters most \
    Open a PR with the story markdown and discuss requirements, planned tasks, and the execution plan with the team **before any code is written**.

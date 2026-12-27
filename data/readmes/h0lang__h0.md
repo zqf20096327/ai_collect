@@ -1,15 +1,88 @@
 # Project H0 (Human Zero)
 
-**The zero-dependency native programming language built for AI agents — not humans.**
+**H0 is a native programming language for AI agents.** Write a small function, expose it to a tool client and run the resulting binary without an interpreter.
 
 [![H0 Self-Hosted CI](https://github.com/h0lang/h0/actions/workflows/ci.yml/badge.svg)](https://github.com/h0lang/h0/actions/workflows/ci.yml)
 [![Website](https://img.shields.io/badge/website-h0lang.com-ff4e7f)](https://h0lang.com)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 
+## Try the x64 preview
+
+[Windows ZIP](https://raw.githubusercontent.com/h0lang/h0/147d1d27f8847eaeb4b0d5696829f4f4e8c4284e/packages/scale/h0-agent-scale-x64.zip) · [Linux tar.gz](https://raw.githubusercontent.com/h0lang/h0/147d1d27f8847eaeb4b0d5696829f4f4e8c4284e/packages/scale/h0-agent-scale-x64.tar.gz) · [SHA256SUMS](https://raw.githubusercontent.com/h0lang/h0/147d1d27f8847eaeb4b0d5696829f4f4e8c4284e/packages/scale/SHA256SUMS) · [한국어 시작 가이드](https://github.com/h0lang/h0/blob/147d1d27f8847eaeb4b0d5696829f4f4e8c4284e/packages/scale/START.ko.md)
+
+Both archives contain the [pinned source](https://github.com/h0lang/h0/tree/1b6c73c789be37f606a5c377ae0741b1301a9915), two matching compilers and 14 ready-to-run programs per host. Verify the [archive digest](https://github.com/h0lang/h0/tree/147d1d27f8847eaeb4b0d5696829f4f4e8c4284e/packages/scale) before unpacking. This is a preview. The versioned releases below are unchanged.
+
+From the extracted `h0` folder, give a local MCP client the absolute path to `bin/windows/batch-tools.exe` or `bin/linux/batch-tools`. Call `rounds` with `{"items":[{"tasks":17,"workers":4},{"tasks":81,"workers":9}]}` for `{"value":[5,9]}`.
+
+Each of the six servers has a [sample message stream](https://github.com/h0lang/h0/tree/147d1d27f8847eaeb4b0d5696829f4f4e8c4284e/packages/scale/demo) in the archive. Pipe `demo/NAME.jsonl` to the matching executable to try every tool on that server. The six streams cover all 34 tools.
+
+With Python 3.11+ you can also [edit and build the queue example](PROJECT.md#work-an-example) in three MCP calls. Use `python3` if needed. Omit `--run` to skip executing the example programs.
+
+```sh
+python -S -B examples/agent-plan/demo.py --out build/queue-demo --run
+```
+
+## Start with the current compiler
+
+From this checkout, rebuild once from the included seed. The older v0.1.1 downloads below predate project editing and tool export. The native examples need no Python packages.
+
+```sh
+./h0 self-host
+./h0 tools examples/tools/generated.h0 --schema
+./h0 tools examples/tools/generated.h0 -o my-tools
+```
+
+```powershell
+.\h0.cmd self-host
+.\h0.cmd tools examples\tools\generated.h0 --schema
+.\h0.cmd tools examples\tools\generated.h0 -o my-tools.exe
+```
+
+Use a new output path. Give a local MCP client the absolute path to the resulting program and no arguments. Call `batches` with `{"tasks":17,"workers":4}` to obtain `{"value":5}`. See [the protocol and limits](MCP-STDIO.md).
+
+For an existing codebase, start with [checked project edits](PROJECT.md). Editing two files in H0's own 181-file baseline took **3 tool calls instead of 38**. In seven runs per host the [standard-library MCP server](PROJECT.md#start-without-a-server-sdk) with [selected columns](PROJECT.md#select-columns) was **12.29–12.99× faster including startup** on Windows x64 and Linux x64 (WSL2). Requests and structured replies dropped from 11,461–11,465 tokens to 912–915. Counting tool definitions once, the reduction was about 85%. The benchmark excludes model inference. [Method and results](bench/README.md#project-refactor-over-mcp-and-json-lines) · [한국어 분석](AGENT-SCALE.md)
+
+## Write a local tool server
+
+Use [named formula inputs](NAMED-FORMULAS.md) to share one signature across the compiler, model grammar and MCP client. For example, this whole library defines a tool for counting batches.
+
+```h0
+>+S
+#tool | Round the task count up to whole batches.
+2batches {|tasks,workers| ceil_div(tasks,workers)}
+```
+
+Add `#tool` above a library function and [build an MCP server with `h0 tools`](TOOL-EXPORT.md). The compiler generates the catalog, argument decoding and response handling. Try the [five-tool library](examples/tools/agent.h0).
+
+For many independent inputs, put [`#tool[]`](TOOL-BATCH.md) above the same function. Send `{"items":[{"tasks":17,"workers":4},{"tasks":81,"workers":9}]}` to `batches` and receive `{"value":[5,9]}`. Try the [batch library](examples/tools/batch.h0) with `rounds`, `context`, `byte_at`, `select` and `label`.
+
+Accept JSON objects and arrays with `name:json`. Return a string or a nested value using `-> text` or `-> json`. The [data library](examples/tools/data.h0) reads and updates JSON fields and joins UTF-8 strings. See [using JSON in tools](TOOL-EXPORT.md#json-arguments-and-text-or-json-results).
+
+Import `>+M` and [serve MCP tools directly in H0](MCP-STDIO.md). Start with [a text echo](examples/agent-echo.h0) or [a four-tool server](examples/agent-mcp.h0) for JSON operations and context budgeting. Build from this revision.
+
+## Process agent events
+
+Build a [JSON Lines reader](SCANS.md) in native H0. It uses the standard JSON parser, UTF-8 validation and vectorized x64 byte scans.
 
 ## Edit a function and its callers
 
+Open a [manifest of H0 files](PROJECT.md) to search, trace callers, edit several sections and append helpers together. Use MCP or local JSON Lines. Export a checked packet to a new directory.
+
+[Build multiple targets and verify offline](PROJECT-BUILD.md) with one host command. Try `python -B h0_project.py --project examples/projects/markdown.txt --build --out build/md`.
+
+Run [`h0 graph`](GRAPH.md) to check a program and get its direct calls in one pass. Join them with `h0 index` to plan changes across a large source bundle.
+
+Use [`h0 resolve` and `h0 replay`](RESOLVE.md) to carry the exact target source, including standard modules, to an offline build.
+
 The [optional group tools](MCP-COMPILER.md#edit-a-group-atomically) let an agent change a signature and its callers in one checked draft. Use `--batch-edits` with a local document to enable them.
+
+[Wire data](WIRE.md) shows bounds-aware byte reads in formulas, big-endian writes and a framed JSON event filter. Generate byte-aware GBNF with `--formula --shared a`.
+
+[JSON Pointer and JSONL](JSON-POINTER.md) covers a live line reader, nested lookups, grouped field projection and checked replacement. See [the standalone agent process](examples/agent-query.h0).
+
+[Delimited branches](BRANCHES.md) let an editor change either arm without recalculating statement counts. The [usage aggregator](examples/agent-usage.h0) reads JSONL, skips incomplete rows and checks both totals for overflow.
+
+[Tail transfers](TAIL.md) explains which recursive and mutually recursive calls reuse stack space. [Call capacity](CAPACITY.md) covers the 98,304-site linker and graph.
 
 [Checked drafts and formulas](AGENT-EDITS.md) covers the local source build, `h0 focus`, `h0 propose --out`, and the optional document MCP tools. The original v0.1.1 seed can rebuild this compiler. Use the rebuilt binaries for the new syntax and protocols.
 

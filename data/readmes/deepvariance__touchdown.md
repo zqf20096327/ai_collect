@@ -33,11 +33,11 @@ cd my-app
 touchdown
 ```
 
-The first time, pick a model provider and paste a key. Then type what you need, for example "sessions expire too early, find out why and fix it".
+The first time, choose a model provider: paste a key, sign in with your ChatGPT plan, or use a free model on your own computer with Ollama. Then type what you need, for example "sessions expire too early, find out why and fix it".
 
 ## What it can do
 
-- **Finish the job.** After each change it runs your project's tests. If something fails, it goes back and fixes it.
+- **Finish the job.** When it thinks it is done, it runs your project's tests. If something fails, it goes back, fixes it and tests again.
 - **Work on several things at once.** Ask for a job with separate parts and it starts an agent for each one. Every agent has its own tab, where you can watch it, correct it or stop it. The results are combined and tested together.
 - **Use any model.** TensorFactory, your ChatGPT plan, OpenAI, Anthropic, Google, OpenRouter, Ollama and [more](docs/models.md). You can switch in the middle of a conversation.
 - **Learn new skills.** Paste a GitHub link or an `npx skills add` line. The skill works right away, without a restart.
@@ -59,7 +59,18 @@ The program is about 7 MB and is ready to type in a few milliseconds. On seven s
 | Claude Code | 18.8 s | $0.0020 |
 | Goose | 19.7 s | $0.0012 |
 
-These tasks are small and we wrote them ourselves. Claude Code is also made for Claude models, which were not used here. The [benchmark page](docs/benchmark.md) has every agent we tested, including one that is about as fast and a little cheaper. It also has our tests on real projects, and shows how to run it all yourself.
+These tasks are small and we wrote them ourselves. So we also ran 60 real fixes from well-known open source projects, judged by those projects' own tests:
+
+| | Solved | Broke working code | Said "done" too early | Cost per task |
+|---|---|---|---|---|
+| **Touchdown** | **44 of 60** | **3** | **1** | **$0.024** |
+| Claude Code | 38 of 60 | 10 | 5 | $0.044 |
+| OpenCode | 35 of 60 | 8 | 7 | $0.028 |
+| Pi | 32 of 60 | 16 | 5 | $0.032 |
+
+All of them needed about eight to nine minutes per task. Some of these differences can be chance, and we had used 45 of the 60 tasks to improve Touchdown. On the 15 others, Touchdown and OpenCode solved 10 each, Pi 9 and Claude Code 8. Claude Code is made for Claude models, which were not used here.
+
+The [benchmark page](docs/benchmark.md) says how sure each number is. It also has every other agent we tested, and shows how to run it all yourself. Pi, for example, is about as fast as Touchdown on the small tasks and a little cheaper there.
 
 ## Documentation
 
@@ -76,7 +87,7 @@ Touchdown collects nothing and has no server of its own. We make [five promises]
 
 ## Contributing
 
-Found a bug or have an idea? [Open an issue](https://github.com/deepvariance/touchdown/issues). To change the code, start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](SECURITY.md).
+Found a bug or have an idea? [Open an issue](https://github.com/deepvariance/touchdown/issues). To change the code, pick a [good first issue](https://github.com/deepvariance/touchdown/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and read [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](SECURITY.md).
 
 ## License
 

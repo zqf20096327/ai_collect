@@ -19,6 +19,9 @@ learning (RL) environments and train or evaluate models and agents on them. Deep
 an environment a gym: a task, a grader that scores each answer from 0 to 1, and a reference
 solution that shows the task can be solved.
 
+**New here?** [Start here][start] names the first command for what you have, and the way from a
+repository to a gym that you can trust.
+
 ## What it does
 
 - Builds gyms from your own tasks and workflows, graded on a single answer, a multi-turn
@@ -47,10 +50,15 @@ eight broken versions of the fix fail.
 
 ## Quickstart
 
+On Windows, use [WSL][wsl] with Ubuntu, and follow the steps for Linux there. Type the commands
+below in its terminal, not in PowerShell, and `cd ~` before them: opened from PowerShell, that
+terminal starts in a Windows folder.
+
 You need Python 3.10 or later: check with `python3 --version`. A Mac's own is 3.9, and `pip`
 then says only `No matching distribution found`. [python.org](https://www.python.org/downloads/)
-has a newer one. On Linux you also need `bubblewrap` ([how to set it up][local-on-linux]). You
-need no account and no API key.
+has a newer one. On Linux you also need `bubblewrap` ([how to set it up][local-on-linux]), and on
+Debian and Ubuntu `python3-venv`:
+`sudo apt update && sudo apt install bubblewrap python3-venv`. You need no account and no API key.
 
 ```bash
 python3 -m venv .venv
@@ -85,11 +93,13 @@ write it, or write it yourself.
 deepgym build ./repo --agent claude
 ```
 
-Put the path of your own repository in place of `./repo`. Claude Code picks a fix from its
+Put the path of your own repository in place of `./repo`. If its code imports packages, put
+[those packages where the gym runs][packages] first. Claude Code picks a fix from its
 history and writes a gym from it: the task, the grader, the reference solution and wrong
-answers that must fail. Then DeepGym runs the QA gate on the gym. In place of a repository you
-can give a dataset with its resolutions, an app's recorded workflows or a URL
-([build with an agent][build-with-an-agent]).
+answers that must fail. Then DeepGym runs the QA gate on the gym. With `--request issue.md`,
+a file with the words of an issue that is fixed there, Claude Code looks for that fix, and the
+task keeps the issue's words. In place of a repository you can give a dataset with its
+resolutions, an app's recorded workflows or a URL ([build with an agent][build-with-an-agent]).
 
 - **Claude Code** 2.1.352 or later must be installed and signed in, or have an API key. On
   Linux its sandbox needs `bubblewrap` and `socat`. For Codex, use `--agent codex --headless`.
@@ -98,8 +108,9 @@ can give a dataset with its resolutions, an app's recorded workflows or a URL
   ([sandboxes][sandboxes]). The build tries it first, and stops if it does not work.
   `--mode local --unsafe-local-qa` works without either, but it runs the agent's grader as
   your own user.
-- **Time:** we timed five builds with Claude Code and `--mode local`, from two small Python
-  repositories and DeepGym's own. The gate passed after 10 to 16 minutes.
+- **Time:** we timed twenty-one builds with Claude Code and `--mode local`. The gate passed after
+  8 to 16 minutes in ten from two small Python repositories, and after 13 to 41 in eleven from
+  DeepGym's own.
 - **`--headless`** leaves the build alone: the agent asks nothing, and the gate starts by
   itself. Without it, Claude Code works in your terminal. First it asks for a color theme,
   whether to use your API key if you have set one, and whether you trust the folder. Choose
@@ -122,22 +133,51 @@ can give a dataset with its resolutions, an app's recorded workflows or a URL
 
 ### After the gate passes
 
-Read the gym's `verifier.py` yourself. `deepgym build` prints the folder on its `Gym:` line.
+Before you train on a gym, see that no wrong answer of your own earns full marks. `deepgym build`
+prints the gym's folder on its `Gym:` line. Write a few wrong answers from its `task.md`, and from
+the code in `repo/` if it has any, before you open `verifier.py` or `controls/`. Then read
+`verifier.py` yourself, since scoring an answer runs it:
+
+```bash
+deepgym run ./my_gym --solution wrong.py --mode docker
+```
+
+- Take the `--mode` of the build, which is Docker unless you gave another. If you built with an
+  image of your own, the gym names it. Without `--mode` the grader runs in Daytona if
+  `DAYTONA_API_KEY` is set, otherwise on your own machine as your user.
+- Score the gym's own `reference_solution.py` or `reference_solution.diff` first. If that does not
+  get full marks, something is missing there, such as a package, and a 0 says nothing about an
+  answer.
+- The answer to a `repo-patch` gym is a diff, and one that does not apply gets 0 too. A
+  `multi-turn` gym takes no single answer.
+- With several answers, put them into a folder. `deepgym qa ./my_gym --answers FOLDER --mode docker`
+  scores the reference first, names those that get full marks, and tries them all again in each
+  later `deepgym qa` of the gym ([answers from outside][answers]). For a gym that takes patches,
+  `--second-ai claude` lets Claude Code write them, without seeing the grader ([how][second-ai]).
+
+Then put the gym to use:
 
 1. `deepgym register FOLDER` lists the gym in the DeepGym UI and in `deepgym list`, as
    `local/<folder name>`. The folder is linked, not copied.
-2. `deepgym console` shows its files, its QA report and each of its runs, step by step.
-3. `deepgym screen FOLDER` measures how hard it is, by the attempts of a model.
+2. `deepgym console` shows its files, its QA report, each graded attempt of `deepgym screen` step
+   by step, and the runs that you start there. What you try with `deepgym run` is not among them.
+3. `deepgym screen FOLDER` measures how hard it is, by the attempts of a model. Until then the
+   `difficulty` in its `metadata.json` is `unmeasured`, or a guess of whoever built it.
 
-The third needs Docker, an API key in `ANTHROPIC_API_KEY` and the SDK for it, and the model's
-provider bills the attempts:
+The third needs an API key in `ANTHROPIC_API_KEY`, the SDK for it, and Docker or a cloud sandbox
+such as `--mode e2b` ([sandboxes][sandboxes]). A Claude Code login is not enough for a gym that
+grades a single answer. The model's provider bills the attempts:
 
 ```bash
 pip install "deepgym[anthropic]"
 deepgym screen ./my_gym --agent anthropic-completion --model claude-opus-5-6 --mode docker
 ```
 
-This makes 8 graded attempts and records each as a trace. `screen.jsonl` holds the gym's pass
+With `--mode local --allow-local-exec`, `screen` needs no Docker and no cloud, but on Linux it needs
+`bubblewrap` ([how to set it up][local-on-linux]). The model's code then runs on your own machine,
+and on a Mac it can read that key.
+
+The command makes 8 graded attempts and records each as a trace. `screen.jsonl` holds the gym's pass
 rate, the spread of its rewards and the trace ID of every attempt. The agent must fit the gym:
 one reply from a model API for a gym that grades a single answer, or a tool-calling,
 computer-use or coding-agent CLI loop for a session ([harnesses][harnesses] lists them and
@@ -231,7 +271,10 @@ verdict.
 
 `deepgym screen` measures how often a model earns full credit on each gym and how much its
 rewards vary, and `--keep` writes out the gyms where the model's results are mixed, the
-ones it can learn from ([screen][screen]). For open-ended answers with no code to run, a
+ones it can learn from ([screen][screen]). `deepgym compare` takes the reports of two models
+and says which one solved more, and whether that may be chance ([compare][compare]).
+
+For open-ended answers with no code to run, a
 [rubric judge][rubric] has a model mark each check of a rubric as met or unmet, and you can
 measure its agreement with expert labels before you train on it.
 
@@ -256,7 +299,7 @@ The same pages, with search, are at [deepgym.io/docs](https://deepgym.io/docs).
 
 | Topic | Pages |
 |---|---|
-| Start here | [Core concepts][concepts] (how a run moves through gym, sandbox, grader and trainer), [examples][examples] (every integration and workflow as code), [CLI reference][cli] (every `deepgym` command and its main flags) |
+| Start here | [What do you have?][start] (the first command for it), [core concepts][concepts] (how a run moves through gym, sandbox, grader and trainer), [examples][examples] (every integration and workflow as code), [CLI reference][cli] (every `deepgym` command and its main flags) |
 | Building gyms | [New, check, qa][authoring], [build with an agent][build-with-an-agent], [verifiers][verifiers], [sessions][sessions], [computer use][computer-use], [importers][importers], [run in Harbor][run-in-harbor] |
 | Checking gyms | [The QA gate][qa-gate], [approvals][approvals], [verifier isolation][isolation], [screen][screen] |
 | Running | [Sandboxes][sandboxes], [agents][agents], [DeepGym UI][ui], [API server][api-server] |
@@ -284,14 +327,18 @@ for setup, tests and releases.
 [PolyForm Noncommercial License 1.0.0](https://github.com/DeepGym/deepgym/blob/main/LICENSE).
 Commercial use needs a license: [contact@deepgym.io](mailto:contact@deepgym.io).
 
+[start]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/start.md
 [examples]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/examples.md
 [concepts]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/concepts.md
 [cli]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/cli.md
 [authoring]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/new-check-qa.md
 [build-with-an-agent]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/build-with-an-agent.md
+[packages]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/build-with-an-agent.md#packages-that-your-code-needs
 [verifiers]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/verifiers.md
 [isolation]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/verifier-isolation.md
 [qa-gate]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/qa-gate.md
+[answers]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/qa-gate.md#answers-of-somebody-who-has-not-seen-the-verifier
+[second-ai]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/second-ai.md
 [approvals]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/authoring/approvals.md
 [sessions]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/sessions.md
 [computer-use]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/computer-use.md
@@ -300,6 +347,7 @@ Commercial use needs a license: [contact@deepgym.io](mailto:contact@deepgym.io).
 [run-in-harbor]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/environments/run-in-harbor.md
 [sandboxes]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/sandboxes.md
 [local-on-linux]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/sandboxes.md#local-runs-on-linux
+[wsl]: https://learn.microsoft.com/en-us/windows/wsl/install
 [harnesses]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/screen.md#select-tasks-and-a-harness
 [screen]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/screen.md
 [agents]: https://github.com/DeepGym/deepgym/blob/main/deepgym/docs/agent-harnesses.md

@@ -106,6 +106,7 @@ Long-lived virtual machines that stick around between sessions:
 - [exe.dev](https://exe.dev): Cloud Hypervisor VMs that take about two seconds to create. Driven over SSH or HTTPS.
 - [machine0](https://machine0.io): Persistent CPU and GPU VMs driven from a CLI, MCP or OpenAPI.
 - [PC Place](https://pc.place): Always-on Linux VMs with a desktop, from 1 GB to 256 GB RAM, billed by the minute up to a monthly cap. Pause keeps memory. Driven by REST API, CLI or MCP, and E2B's, Daytona's, Vercel Sandbox's and Modal's SDKs work by changing environment variables.
+- [Cubicle](https://cubicle.sh): KVM virtual machines with a desktop, billed per second. Pause keeps memory. Driven by HTTP API, CLI, SSH or a TypeScript SDK.
 
 ## Desktop and computer-use sandboxes
 
@@ -116,6 +117,7 @@ Full GUI virtual desktops that an agent drives with screenshots and clicks, rath
 - [Simular](https://www.simular.ai): A cloud computer shared by existing coding agents (Claude Code, Codex, Cursor, ChatGPT) over one remote MCP server.
 - [Cyberdesk](https://cyberdesk.io): Open-source virtual desktops on KubeVirt, self-hostable on any Kubernetes cluster.
 - [Computer Use Cloud](https://computeruse.run): A managed Linux desktop and browser in one sandbox, with a Python SDK and model-agnostic agent support.
+- [Panes](https://usepanes.com/?ref=list): Windows Server desktops for agents, driven over one remote MCP server, Python and TypeScript SDKs or a REST API, with live takeover in the browser. Desktop Excel, Word and PowerPoint activate with your own eligible Microsoft 365 plan. Billed by the second, with nothing charged while stopped.
 
 ## Mobile OS sandboxes
 
@@ -173,13 +175,14 @@ Open-source sandbox platforms you run and operate yourself:
 - [Qbox](https://qbox.sh): A self-hosted Firecracker platform whose Python SDK mirrors E2B's shape.
 - [PillDrops](https://pilldrops.com): Self-hostable KVM microVM code-execution API.
 - [nono](https://github.com/lukehinds/nono): Kernel-enforced capability sandboxing with Landlock on Linux and Seatbelt on macOS, no containers or VMs required.
+- [HighClaws](https://highclaws.com/): Open-source cloud sandboxes for Hermes agents on Proxmox, with web console, shared browser, automatic backups and multi-tenant billing.
 
 ## Local-first
 
 Lightweight sandbox runtimes that run directly on your own machine:
 
 - [microsandbox](https://microsandbox.dev): Apache-2.0 local microVM runtime with SDKs. Documents Linux, macOS and Windows hosts and needs no long-running server.
-- [BoxLite](https://boxlite-ai.github.io/website): An embeddable micro-VM runtime with no daemon and no root, running on macOS and Linux.
+- [BoxLite](https://boxlite.ai/oss): An embeddable micro-VM runtime with no daemon and no root, running on macOS and Linux.
 - [Docker Sandboxes](https://docs.docker.com/ai/sandboxes-api/install/): Experimental JavaScript and TypeScript SDK. Cloud Sandboxes run the same microVM on Docker-managed compute.
 - [Celesto](https://celesto.ai): KVM-backed microVMs, using Firecracker on Linux and QEMU on macOS. Formerly called SmolVM, unrelated to the smol machines entry in this list.
 - [SmolVM (smol machines)](https://smolmachines.com): Open-source microVM engine, plus a hosted smol cloud. Unrelated to Celesto despite the shared former name.
@@ -192,3 +195,4 @@ Lightweight sandbox runtimes that run directly on your own machine:
 - [kosa8](https://kosa8.com): Local microVMs on macOS, Linux and Windows, or kosa8 Cloud.
 - [VibeBox](https://vibebox.robcholz.com/): Per-project Linux microVM for coding agents on Apple Silicon Macs, with allowlisted mounts.
 - [VibeKit](https://vibekit.sh): Runs Claude Code, Codex or Gemini in isolated Docker containers, with sensitive data redaction and observability built in. Works fully offline.
+- [LibreSBX](https://github.com/lirazsiri/libresbx): Local microVMs on Apple silicon Macs and Linux. Coding agents work on a copy of your Git project and return commits for review.

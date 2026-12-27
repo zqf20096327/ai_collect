@@ -194,6 +194,15 @@ Long-running one-shot work (model verification today; transcription, image and s
 
 Workspaces group chats, artifacts and the future Notebook/Writing/TTS/Image surfaces under one project. They are stored in `<data-dir>/workspaces/`, with presets in `<data-dir>/workspace-presets.json`. The desktop app exposes both under **Workspaces**; the CLI uses `modelsift jobs` and `modelsift workspaces`.
 
+### Hugging Face Explorer & Personal Catalog
+
+The **Catalog** tab lets you search Hugging Face repositories directly inside ModelSift and add new GGUF (`llama.cpp`), Whisper (`whisper.cpp`), Diffusion (`.safetensors`), and Piper TTS (`.onnx` + `.onnx.json`) models without downloading full weights first:
+
+* **Zero-download header probing:** ModelSift fetches LFS checksums via `/api/models/{repo}?blobs=true` and reads only the binary header prefix over HTTP `Range` requests to extract layer count, KV heads, head dimension, context length, and quantization.
+* **Layered personal catalog (`user.*`):** Personal entries live in `<data-dir>/catalog/personal/entries/user.<slug>.json` and participate in hardware-fit scoring, downloads, and serving alongside the official catalog.
+* **Upstream sync & adoption:** Pulling the latest official catalog writes a diff report (`<data-dir>/catalog/sync-report.json`). If a personal model later becomes official, ModelSift flags it as **Now Official** and can migrate your installed weights in place (**Adopt Official**) without re-downloading.
+* **One-click upstream contribution:** Click **Contribute** on any personal model to generate a validated `crates/catalog/entries/<id>.json` file, git patch, and pre-filled GitHub issue link.
+
 | Exit code | Meaning |
 |-----------|---------|
 | `0` | Success |

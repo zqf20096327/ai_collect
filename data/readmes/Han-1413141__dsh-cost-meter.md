@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Han-1413141/dsh-cost-meter/releases/latest"><img src="https://img.shields.io/badge/version-1.9.130-4176E6?style=flat-square" alt="version"></a>
+  <a href="https://github.com/Han-1413141/dsh-cost-meter/releases/latest"><img src="https://img.shields.io/badge/version-1.9.133-4176E6?style=flat-square" alt="version"></a>
   <a href="https://www.npmjs.com/package/dsh-cost-meter"><img src="https://img.shields.io/npm/dm/dsh-cost-meter?label=downloads&style=flat-square&color=4176E6" alt="npm monthly downloads"></a>
   <a href="https://github.com/Han-1413141/dsh-cost-meter/stargazers"><img src="https://img.shields.io/github/stars/Han-1413141/dsh-cost-meter?label=stars&style=flat-square&color=D9A400" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="MIT license"></a>
@@ -91,7 +91,7 @@ DeepSeek 图标显示余额和当前计价时段，点击可展开明细。
 
 插件需要 **Node.js ≥ 20** 和 DSH 可用的 pnpm。插件不限制 DSH 版本。已验证的 0.3 版本包括 0.3.0-alpha.1、0.3.0-rc.1、0.3.0-rc.2、0.3.0-rc.3、0.3.0-rc.4 和 0.3.0-rc.5，均要求 Node.js `^24.22.3 || >=26.13.1`。DSH 0.4.0-alpha.2 也要求该 Node.js 版本。见 [Alpha 2 兼容说明](docs/host-compatibility.md)。
 
-在「价格 → 参考价格表」中搜索 `Kimi K3.2Flash` 可查看人民币和美元报价。查看[本月新增模型、报价来源与计费范围](docs/provider-pricing-2026-12.md)。
+在「价格 → 参考价格表」中搜索 `Kimi K3.2Flash` 可查看人民币和美元报价。搜索「词元之河」可查看 TokenRiver 零售价，并按账号协议切换折扣。查看[本月新增模型、报价来源与计费范围](docs/provider-pricing-2026-12.md)。
 
 ```sh
 dsh plugin --profile web add dsh-cost-meter
@@ -105,20 +105,22 @@ dsh plugin --profile web add dsh-cost-meter
 按包名安装选到旧版时，可运行以下脚本。脚本查询 npm 当前稳定版，默认安装到 `web` Profile。
 
 ```powershell
-irm https://raw.githubusercontent.com/Han-1413141/dsh-cost-meter/v1.9.130/install.ps1 | iex
+irm https://raw.githubusercontent.com/Han-1413141/dsh-cost-meter/v1.9.133/install.ps1 | iex
 ```
 
 固定 Git tag 安装：
 
 ```sh
-dsh plugin --profile web add github:Han-1413141/dsh-cost-meter#v1.9.130
+dsh plugin --profile web add github:Han-1413141/dsh-cost-meter#v1.9.133
 ```
 
 更新、卸载及无 Git 的安装方法见[安装说明](docs/install.md)。
 
 </details>
 
-当前版本 **v1.9.130**：[更新说明](docs/release-notes/v1.9.130.md) · [安装排障](docs/install-troubleshooting.md)
+当前版本 **v1.9.133**：[更新说明](docs/release-notes/v1.9.133.md) · [安装排障](docs/install-troubleshooting.md)
+
+展开「累计费用」可查看失败与重试成功的金额，两项均已计入总额。没有用量回执的失败只记笔数。[查看统计口径与核对旧账的方法](docs/billing-statistics.md#失败请求与重试)
 
 在「设置 → 费用 → 显示 → 侧栏 / 输入区 → Codex 额度」开启额度查询后，全局重置和发券提醒默认开启。可在同一处或弹窗的「详细设置」中关闭。悬停查看用券建议。[提醒与第三方查询说明](docs/features.md#codex-重置提醒与用券建议)
 
@@ -136,6 +138,8 @@ dsh plugin --profile web add github:Han-1413141/dsh-cost-meter#v1.9.130
 
 ## 功能总览
 
+- **[添加额度服务商](docs/custom-balance-sources.md)**　在「额度」页，卡片左侧开关控制额度查询。未收录的服务商可从右上角添加，填写余额查询接口和查询密钥，常用余额字段自动识别。
+- **[快捷接入模型](docs/quota-models.md)**　点卡片右侧或页面右上角的「接入模型」，粘贴 API Key 后自动获取模型列表，按回车即可将密钥保存到 DSH 凭据库并接入所选模型。也可手填模型 ID，或单独使用 [dsh-model-connect](https://www.npmjs.com/package/dsh-model-connect)。
 - **费用明细**：输入区、标题栏和每轮回复显示费用；展开查看单价、Token、输入内容及工具结果。支持父子代理费用归属。
 - **费用统计**：按日期、渠道和模型筛选，查看趋势、模型排行、缓存命中率与 Token 热图；导出单个或全部会话记录；单独查看本地模型的 API 等值费用。
 - **套餐额度**：支持 Codex / ChatGPT、OpenCode Go、MiniMax、Claude、GLM、Kimi、千问、MiMo、OpenDesign 等；提供 CLIProxyAPI 多账号额度及自定义 HTTP 余额查询。

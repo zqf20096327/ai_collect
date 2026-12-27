@@ -55,6 +55,12 @@ For screenshots, scans, and DICOM, the optional `image` and `dicom` extras add
 OCR-backed pixel redaction and PS3.15-style header scrubbing. See
 [Image redaction](docs/api/image.md) and [DICOM redaction](docs/api/dicom.md).
 
+For domain-specific detectors, `risk_assessment.recognizers` provides a
+custom recognizer SDK with regex, dictionary, checksum and NER adapters,
+context rules, allow/deny lists, confidence calibration, declarative
+JSON/YAML definitions, and Python entry-point discovery. See
+[Recognizers](docs/api/recognizers.md).
+
 For large corpora, `risk_assessment.masking.partition` provides a
 substrate-agnostic contract with ordering, per-partition error handling,
 report aggregation, and pickle-safe worker jobs. See
@@ -116,6 +122,7 @@ Or with [uv](https://docs.astral.sh/uv/) (10–100x faster): `uv pip install rea
 | Optional extra | What it adds |
 |-------|-------------|
 | `rest` | FastAPI server for the REST API below |
+| `llm` | LangChain and LlamaIndex ingestion adapters that redact before embedding |
 | `presidio` | Microsoft Presidio analyzer integration |
 | `image` | OCR-backed image redaction (RapidOCR, ONNX Runtime, Pillow) |
 | `dicom` | DICOM header and burned-in pixel redaction (pydicom); combine with `image` for OCR |
@@ -123,6 +130,10 @@ Or with [uv](https://docs.astral.sh/uv/) (10–100x faster): `uv pip install rea
 | `dev` | Development tools (pytest, ruff, ty, …) |
 
 Combine freely: `pip install "readi-privacy[presidio,rest]"`.
+
+The `llm` extra provides a LangChain `DocumentTransformer` and a LlamaIndex
+`NodeParser` that redact documents before they are embedded or written to a
+vector store. See [LLM ingestion](docs/api/llm.md).
 
 ---
 
@@ -140,6 +151,20 @@ curl -H 'Content-Type: application/json' \
      http://localhost:8000/detect_phi \
      --data-raw '{"text":"My text with email: john@gmail.com"}'
 ```
+
+Streaming redaction (Server-Sent Events) accepts the text body incrementally
+and emits redacted segments as soon as they are safe, followed by a final
+authoritative report:
+
+```bash
+curl -N -X POST --data-binary @document.txt \
+     'http://localhost:8000/redact_stream?action=redact&trailing_window=256'
+```
+
+`chunk` events carry redacted segments; the final `done` event carries the
+full masked text and detection report. Chunk boundaries never split a
+whitespace-delimited token or an entity that fits within `trailing_window`;
+the `done` event is always authoritative.
 
 Interactive documentation is served at `http://localhost:8000/docs`.
 

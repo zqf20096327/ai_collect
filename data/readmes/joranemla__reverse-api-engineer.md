@@ -23,12 +23,8 @@
 
 ## What it is
 
-Browse once → typed API client for the site's real endpoints
 
-- Loads a page and watches the network traffic
-- Infers endpoints, params and auth from real requests
-- Emits a typed client (Python / TS) — no brittle DOM scraping
-- Handles pagination, tokens and error shapes
+When undocumented web services lack public OpenAPI specifications, software teams deploy reverse-api-engineer to reconstruct private network protocols into maintainable client libraries. Automated browser instrumentation captures live XHR, Fetch, and WebSocket exchanges while isolating session cookies, signature headers, and token refresh flows. Inferred payload structures then compile through reverse-api-engineer into typed SDK wrappers ready for automated testing or backend integration.
 
 ## Quick start
 

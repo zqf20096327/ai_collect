@@ -150,7 +150,7 @@ For a smaller keyword-only install, use `npm install -g codemem --omit=optional`
 
 An npm-capable manager, such as pnpm or mise's `npm:codemem` backend, can also provide the durable CLI. Ensure `codemem` is on your `PATH`, then run `codemem setup --opencode-only`. For a pnpm-global CLI, `codemem update check` reports the exact paired `pnpm add -g codemem@<version> @codemem/embeddings@<version>` command. Canonical pnpm virtual-store detection provides guidance but does not prove ownership. An explicit `codemem update install` re-checks the active package and global-root ownership with bounded, neutral-directory `pnpm root -g`, `pnpm bin -g`, and `pnpm list -g --depth 0 --json` calls before it mutates anything; it accepts pnpm 9–11's `<list-root>/node_modules` root and pnpm 12's `<list-root>` root only. It then installs exact matching packages with default and `@codemem` registry pins and verifies registered package state plus the specific pnpm-bin launcher. The updater never runs a build-approval command: pnpm 9 still runs install scripts by default, while newer pnpm releases apply their configured build-script policy. For a mise-managed CLI, `codemem update check` reports the exact global update command. An explicit `codemem update install` confirms from bounded `mise ls --json` output that the active tool source matches a global source under the user's home directory and that its install path owns the running entry. It writes the exact release into mise's primary global config, confirms the global configured version, and runs the configured tool through `mise exec` outside the invoking project rather than through a possibly stale or locally overridden `PATH` entry.
 
-Before upgrading to 0.52, [stop the local service, close MCP hosts and back up the device database](docs/user-guide.md#upgrading-a-device-to-052). The first upgrade needs exclusive access. If codemem asks for a new file, [recover into a separate copy](docs/user-guide.md#if-codemem-asks-for-a-new-database-file). Older versions can't safely use the upgraded database.
+Before upgrading to 0.53, [stop the local service, close MCP hosts and back up the device database](docs/user-guide.md#upgrading-a-device-to-053). The first upgrade needs exclusive access. If codemem asks for a new file, [recover into a separate copy](docs/user-guide.md#if-codemem-asks-for-a-new-database-file). Versions before 0.53 can't open the upgraded database.
 
 Upgrade a durable CLI with the package manager that installed it, then rerun the corresponding setup command for an existing setup-managed integration. Setup replaces its old managed `npx -y codemem mcp` launcher and codemem MCP entries detected as UV/UVX-based so both packages share one runtime; other custom MCP commands remain unchanged. The host plugin is managed independently. Claude marketplace installs use the plugin's bundled MCP configuration and do not require a separate `setup --claude-only` step.
 
@@ -223,6 +223,10 @@ missing host identity, or sibling IDs. Explicit `pack` and MCP requests keep
 their existing behavior. See
 [the requester-session contract](docs/opencode-retained-recall.md#requester-session-continuity).
 
+OpenCode and Pi check the memories in a running conversation before each model request. Memories that
+were changed, deleted or are no longer readable on this device leave the conversation. See
+[what is checked and what isn't](docs/plugin-reference.md#memories-in-a-running-conversation-are-checked-again).
+
 </details>
 
 ### Claude Code (marketplace install)
@@ -250,7 +254,8 @@ Claude and Codex plugins normalize native hooks at the plugin edge and send the 
 
 Claude and Codex `UserPromptSubmit` hooks are dependency-free direct Viewer clients. They perform a
 payload-free compatible-profile check, retrieve an identity-gated `POST /api/pack` response, return
-host-compatible `additionalContext`, and record delivery best-effort (capped at 500 ms). Healthy retrieval
+host-compatible `additionalContext`, and record delivery best-effort (capped at 500 ms). Codemem also records
+[which memories each conversation used](docs/plugin-reference.md#which-memories-a-conversation-used). Healthy retrieval
 starts no `codemem` or `npx` child. Retryable Viewer/version/profile failures—including structured
 request errors before a compatible handshake—use one local compatibility chain. Validated request errors
 after compatibility is established, plus policy, authorization, and compatible-profile contract failures,

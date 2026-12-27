@@ -63,6 +63,7 @@ Every node name starts with `OpenAI API - `, and they are all in the `OpenAI API
 | `Base URL` | `https://api.openai.com/v1` | The server API, **including its path prefix** (usually `/v1`) |
 | `Max Retries` (advanced) | 2 | Retries of a failed request (connection error, timeout, HTTP 408/409/429/5xx), with an exponential backoff. 0 to 10 |
 | `Timeout` (advanced) | 600 | Maximum duration of a request attempt, in seconds. Raise it for slow local models writing long answers |
+| `Use API Key` (advanced) | on | Sends the key of `OPENAI_API_KEY` to this server. Turn it off for a server that needs no key while the variable holds the key of another one (see [Several servers](#several-servers)) |
 
 - **The Base URL is the part before `/chat/completions`**: requests go to `<Base URL>/chat/completions`, nothing is added automatically. Surrounding spaces and a trailing slash make no difference.
 - **Common Base URLs**: `http://localhost:8000/v1` (vLLM, SGLang, tabbyAPI...), `http://localhost:11434/v1` (Ollama), `http://localhost:1234/v1` (LM Studio), `https://api.openai.com/v1`. Some providers use another prefix; llama.cpp also answers without `/v1` (e.g. `http://localhost:8080`).
@@ -197,7 +198,7 @@ Asks a local inference server to unload its model, e.g. to free VRAM before an i
 | [Strata](https://github.com/Niko1221/Strata) | `POST /v1/unload` | yes, automatic | its API key in `OPENAI_API_KEY`, if it has one |
 
 1. `llama-server` started without `-m` (with `--models-dir`, `--models-preset` or the cache).
-2. Both under *Settings > API* in Unsloth Studio (*Model auto-switch* is off by default). The key (`sk-unsloth-...`) goes in `OPENAI_API_KEY`; with keyless access, leave `OPENAI_API_KEY` unset.
+2. Both under *Settings > API* in Unsloth Studio (*Model auto-switch* is off by default). The key (`sk-unsloth-...`) goes in `OPENAI_API_KEY`. Keyless access is not enough: over the network, it refuses to unload a model, and it only answers with a model that is already loaded.
 3. `inline_model_loading: true` in its `config.yml`, and the Chat Completion model name must match a folder of its `model_dir`. Unload and inline loading both require an admin key.
 4. [Basalt](https://github.com/jesdga95/basalt) can free the VRAM in two ways. *Sleep* keeps the model and its conversations in RAM: the fastest to resume, but this RAM is not available for the image models. *Unload* frees both, for a slower next request. Both use its API key, if it has one. If a sleep or an unload takes longer than 10 seconds, raise `Timeout`.
 
@@ -265,16 +266,26 @@ The Client node reads the API key from the `OPENAI_API_KEY` environment variable
 - **Authenticated servers** (official OpenAI API, cloud providers...): set the variable before starting ComfyUI, e.g. `export OPENAI_API_KEY=sk-...` (Linux/macOS). On Windows, `setx OPENAI_API_KEY sk-...`, then start ComfyUI from a new terminal (or relaunch it). In Docker, pass it with `-e OPENAI_API_KEY=sk-...`.
 - **ComfyUI Desktop**: an installation can define its own environment variables, which override the system ones: make sure `OPENAI_API_KEY` there holds the key only. A key with non ASCII or control characters (e.g. pasted text) is refused with an explicit error, without showing it. Surrounding spaces are removed.
 - **Keyless servers** (vLLM, llama.cpp, some Ollama setups, Unsloth Studio with keyless access...): nothing to configure. These servers require an `Authorization` header but do not check its value: if the variable is not set (or empty), the client sends the `not-needed` placeholder (Unsloth Studio only accepts a few such dummy values).
+- **Unsloth Studio with keyless access**: use `localhost` or the IP address of the server in the `Base URL`, as it refuses any other host name, and load the model first. To load models on demand or to unload them, use a Studio API key.
 - **Imported workflows**: the key is sent to whatever `Base URL` the Client node of the workflow uses, so check it before running a workflow you did not write.
 - **Defense in depth**: if you share generated images, launch ComfyUI with `--disable-metadata` (or enable *Settings > Server-Config > Disable saving prompt metadata in files* in ComfyUI Desktop) to strip the workflow metadata from output files.
 
 If you used a version older than 3.0.0 with a real key and shared generated images or workflow files, **rotate that key** and clean up your saved workflows: these versions stored the key inside every image and workflow export.
 
+### Several servers
+
+There is a single `OPENAI_API_KEY`, sent by default to the server of every Client node.
+
+- **One server with a key, the others without**: turn off `Use API Key` (advanced) on the Client nodes of the keyless servers. They ignore `OPENAI_API_KEY` and send the `not-needed` placeholder instead, so the key never reaches these servers.
+- **Several servers with different keys**: put an AI gateway in front of them, such as [Bifrost](https://github.com/maximhq/bifrost) or [LiteLLM](https://github.com/BerriAI/litellm), which can run locally. It holds the key of each server, and ComfyUI only needs one `Base URL` and one key: the gateway ones. The Unload Model node calls the inference server itself, not a gateway: give it its own Client node, which works if that server needs no key (turn `Use API Key` off) or the same one as the gateway.
+
+The pack does not read one variable per server, on purpose: the Comfy registry flags the versions that read environment variables themselves ([upstream issue](https://github.com/Comfy-Org/registry-backend/issues/344)). `OPENAI_API_KEY` is read by the OpenAI library.
+
 ## Troubleshooting
 
 - **Connection error or timeout**: check that the server is running and that the `Base URL` reaches it from the machine running ComfyUI (`localhost` is that machine, see [Client](#client)).
 - **HTTP 404**: a model name the server does not know, or a `Base URL` without its API prefix (usually `/v1`; a Base URL without any path triggers a warning in the console).
-- **HTTP 401**: the server needs an API key, see [API key](#api-key). Free cloud models (e.g. OpenRouter `:free` ones) need one too.
+- **HTTP 401**: the server needs an API key, see [API key](#api-key), or refuses the one of another server, see [Several servers](#several-servers). Free cloud models (e.g. OpenRouter `:free` ones) need one too.
 - **HTTP 400 or 422 on the second turn, mentioning `reasoning`**: the server rejects the reasoning sent back. Turn `Send Back Reasoning` off.
 - **HTTP 429**: rate limited. With free cloud models, the shared quota of the upstream provider is often exhausted for a while: retry later or pick another model.
 - **Empty response**: the model probably spent its token budget reasoning (the console warning says so). Raise Max Tokens (512 by default on the option node), or lower the Reasoning Effort.

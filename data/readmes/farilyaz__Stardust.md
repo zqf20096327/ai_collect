@@ -99,7 +99,7 @@ Stardust speaks [UCI](https://backscattering.de/chess/uci/), so any chess GUI or
 
   ```bash
   cutechess-cli -engine cmd=stardust name=Stardust -engine cmd=stockfish \
-    -each proto=uci tc=60+0.6 option.Hash=256 -rounds 10 -games 2 -repeat -pgnout games.pgn
+    -each proto=uci tc=40/60 option.Hash=256 -rounds 10 -games 2 -repeat -pgnout games.pgn
   ```
 
 - **By hand**: run `stardust`, type `uci`, `position startpos moves e2e4`, `go movetime 1000`.
@@ -119,8 +119,11 @@ Open <http://localhost:8080> to play it in your browser. `cargo build --release`
 - [AGENTS.md](AGENTS.md): a map of the code
 - [TRAINING.md](TRAINING.md): train networks on Kaggle for free
 - [BRANCHES.md](BRANCHES.md): every branch, its result, and what they taught us together
+- [records/](records/README.md): match results, games against Stockfish and measurements
+- [COMPETITIVE-ANALYSIS.md](COMPETITIVE-ANALYSIS.md): what 35 top engines do, what we can learn from them, and playing for CCRL's conditions
 - [ROADMAP.md](ROADMAP.md): the checklist toward 3600+ and full-strength Stockfish
 - [PAPER.md](PAPER.md): the research and results
+- [EXPERIMENTS.md](EXPERIMENTS.md): every network we tried for version 4, failures included
 - [CHANGELOG.md](CHANGELOG.md): what changed, and how much stronger it got
 - [SPENDING.md](SPENDING.md): where the community's money goes
 

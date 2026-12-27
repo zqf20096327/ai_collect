@@ -2345,6 +2345,7 @@ single call. Image downloads require HTTPS on port 443 without embedded credenti
 is allowed, and its destination must meet the same requirements. Private or reserved network
 destinations, unsupported URLs and longer redirect chains are rejected. The image is virus-scanned
 and validated by content, then stored on the CDN. Set is_thumbnail to make it the product's primary image.
+Set variant_ids to make it the image of those variants instead of adding it to the product's gallery.
 
 - **Method**: `POST`
 - **Path**: `/api/ecommerce/v1/stores/{store_id}/products/{product_id}/images`
@@ -2387,6 +2388,4 @@ creating or updating a shipping rate. Connecting a carrier account is done in th
 Change a rate of a shipping zone. Omitted fields keep their value. The subtotal and weight
 conditions are replaced as a whole when any of them is sent: send every condition the rate should
 keep, because an omitted one is removed and the rate is then offered to more carts. Amounts are in
-the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailable,
-shipping_rate_name_required (moving a carrier rate to `manual` without a name). 404:
-shipping_zone
+the smallest currency unit, weights in grams. 400 codes: shipping_rate_provider_unavailab

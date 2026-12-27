@@ -27,10 +27,10 @@ a paired phone and web interface while the host is online. Powered by Praxis.
 
 ## Reading the source
 
-This branch combines Hélène 3.7.0 with the Praxis cloud snapshot from
-20 December 2026 UTC. For the exact sources of the published packages, use
-[the v3.7.0 tag](https://github.com/josephsteuerjr/praxis/tree/v3.7.0) or
-[the release source ZIP](https://github.com/josephsteuerjr/praxis/releases/download/v3.7.0/Helene-3.7.0-source.zip).
+This branch combines Hélène 3.7.2 with the Praxis cloud snapshot from
+26 December 2026 UTC. For the exact sources of the published packages, use
+[the v3.7.2 tag](https://github.com/josephsteuerjr/praxis/tree/v3.7.2) or
+[the release source ZIP](https://github.com/josephsteuerjr/praxis/releases/download/v3.7.2/Helene-3.7.2-source.zip).
 
 | Path | Source |
 | --- | --- |
@@ -45,6 +45,22 @@ This branch combines Hélène 3.7.0 with the Praxis cloud snapshot from
 The desktop build starts with `praxis/` and applies `helene/core/` on top.
 The shared files in `main` include later cloud changes. See the
 [source bindings](SOURCE-SNAPSHOTS.md) for the exact versions.
+
+## Included in 3.7.2
+
+In a private chat, owners can ask the agent to check memory journals and
+preview repairs for simple formatting errors. The agent backs up the original
+before applying a repair. Missing messages need separate recovery.
+Closing a wake card now frees its rendered steps. Reopen it to see them again.
+[Release notes, update cautions and downloads](https://github.com/josephsteuerjr/praxis/releases/tag/v3.7.2).
+
+## Included in 3.7.1
+
+Chat shows what the agent is doing, starting at launch. Settings lets you
+resume an interrupted download. After a confirmed update, the main chat and
+the agent receive a summary of the 3.7 series. The old updater still chooses
+the portable folder name on the way to 3.7.1.
+[Release notes, update cautions and downloads](https://github.com/josephsteuerjr/praxis/releases/tag/v3.7.1).
 
 ## Included in 3.7.0
 
@@ -65,6 +81,12 @@ delivery of long replies. The desktop keeps the message box visible in
 narrow windows. The bundled Relay supports video reading, including optional
 follow-up requests for details within a clip.
 [Release notes and downloads](https://github.com/josephsteuerjr/praxis/releases/tag/v3.6.0).
+
+## Cloud snapshot, 26 December 2026
+
+The cloud agent can coordinate teams in Forge, revisit work outside Forge and
+write its own group summaries. The cloud snapshot and Hélène release do not
+share a deployment or a profile. See [source bindings](SOURCE-SNAPSHOTS.md).
 
 ## Earlier cloud and window updates
 

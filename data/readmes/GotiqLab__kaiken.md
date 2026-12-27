@@ -10,6 +10,8 @@
 
 For pentesters, bug bounty hunters and AppSec engineers who drive an AI agent and want findings they can trust. It covers web apps, APIs, and LLM, AI agent and MCP-server targets.
 
+**It runs inside the coding agent you already use.** Add it to Claude Code, Cursor, Codex, OpenCode or Gemini CLI, and it works on your existing subscription. No separate API key, no extra bill. Your agent does the thinking. Kaiken gives it the tools and holds the proof gates. This is the setup to start with. Kaiken can also run its own agent loop with a provider API key, for CI and headless scans, but the coding-agent setup comes first.
+
 [Website](https://gotiq.co/kaiken/) · [Docs](https://gotiq.co/kaiken/docs/) · [Reference](docs/REFERENCE.md) · [Benchmark](docs/BENCHMARK.md) · [Discussions](https://github.com/GotiqLab/kaiken/discussions)
 
 <img src="docs/assets/demo.gif" alt="A recorded case. Without proof the gate refuses the bug. Patch 1 blocks the reported attack but two variations still work, so the case cannot close as fixed. Patch 2 stops all of them and the case closes." width="100%">
@@ -50,10 +52,10 @@ Every test is one **case** in your project. It moves through eight stages, and e
 | **Retest** | The old attack, at least two variations and a normal request run again. Only a retest Kaiken ran itself can be reported as fixed |
 | **Retro** | One lesson is written, then the case closes |
 
-- **54 MCP tools** for your agent: scoped requests, crawling, API maps, code-decided checks, retests and reports.
-- **56 skill packs** the agent loads when it needs them, from access control and injection to LLM and AI apps, MCP servers and cloud. `kaiken skills list` shows them.
+- **58 MCP tools** for your agent: scoped requests, crawling, API maps, code-decided checks, retests and reports.
+- **62 skill packs** the agent loads when it needs them, from access control and injection to LLM and AI apps, MCP servers, cloud, Active Directory, mobile apps and firmware reversing. `kaiken skills list` shows them.
 - **33 gate checks** you can read in [`gates.py`](src/kaiken/gates.py).
-- **Reports** in Markdown, HTML, JSON, CSV and SARIF.
+- **Reports** in Markdown, HTML, JSON, CSV, SARIF and PDF (PDF needs the `pdf` extra), each with an executive summary.
 
 It works in Claude Code, OpenCode, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf and any agent that reads SKILL.md files or speaks MCP. [All hosts and config files](docs/REFERENCE.md#use-it-from-any-agent).
 
@@ -62,7 +64,9 @@ It works in Claude Code, OpenCode, Codex, Cursor, Gemini CLI, GitHub Copilot, Wi
 - **Versus raw scanners** (nuclei, ZAP, Burp, sqlmap): those print alerts you still have to confirm by hand. Kaiken makes the agent reproduce the bug with recorded evidence and refuses findings that have no proof, which cuts false positives. Kaiken is the workflow layer, not another scanner engine. The optional sandbox can still run those tools.
 - **Versus a bare AI agent:** a plain agent can invent a finding or call a patch "fixed" with no check. Kaiken's gates are plain code the agent cannot argue past. Every high or critical finding needs a recorded attack, a control request and a retest the tool ran itself. The [benchmark](docs/BENCHMARK.md) shows more known bugs found with proof, at a higher token cost.
 
-## Quick start
+## Quick start (standalone, with an API key)
+
+This is the optional own-loop mode: Kaiken runs its own agent with a provider API key, good for a fast demo, CI and headless scans. To use Kaiken inside your coding agent on your subscription, see [Give Kaiken to your agent](#give-kaiken-to-your-agent) above.
 
 Try it on the practice API. You need Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) and a copy of this repo.
 

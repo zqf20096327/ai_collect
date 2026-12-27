@@ -413,6 +413,8 @@ Start with a `good first issue`, include the exact phrase that failed, and attac
   </tr>
 </table>
 
+Built with assistance from Claude (Anthropic) and other AI tools, alongside the SkyDost team.
+
 ---
 
 ## License

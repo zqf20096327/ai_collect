@@ -109,6 +109,18 @@ bash run_voice.sh --cli "Halo, ini uji coba suara lokal." -v sampel_5detik.wav -
 
 ---
 
+### Cara 5: Customer Service (CS) WhatsApp Otomatis (GOWA + Akal-1B RAG)
+Ingin mengintegrasikan **Akal-1B** menjadi admin CS WhatsApp untuk toko/bisnis Anda menggunakan data katalog & FAQ lokal?
+Kami menyediakan template standar di folder `whatsapp-cs/` yang sudah menerapkan **3 Standar Wajib CS untuk Model 1B** (Prompt Positif anti *false-refusal*, Ekspansi Sinonim Query CS, dan *Post-Processing* gaya bahasa natural).
+
+Ikuti panduan lengkapnya di [Panduan Standar CS WhatsApp (RAG + GOWA)](guides/PANDUAN_CS_WHATSAPP.md):
+```bash
+cd whatsapp-cs
+bash start.sh
+```
+
+---
+
 ## Tautan Repositori Model (Hugging Face)
 - Organisasi Utama: [huggingface.co/akal-lm](https://huggingface.co/akal-lm)
 - Akal-1B GGUF: [akal-lm/Akal-1B-GGUF](https://huggingface.co/akal-lm/Akal-1B-GGUF)

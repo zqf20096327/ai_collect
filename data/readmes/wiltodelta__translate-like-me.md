@@ -49,14 +49,15 @@ Or [download the latest release](https://github.com/wiltodelta/translate-like-me
 unzip it, and move **Translate Like Me.app** to `/Applications`. Releases are
 signed and notarized. Updates arrive in the app and install when you choose.
 
-First launch recommends languages from macOS and enabled keyboards, then prepares
-two local models for your Mac. Download and verification must finish before
-continuing. Next, grant **Microphone** and **Accessibility** access; the final
-screen explains dictation and translation with your actual shortcuts, or offers
-shortcut setup when none is assigned. Downloads
-can be paused and resumed. Models and other options stay editable in Settings.
-A new profile also gets a neutral Improve Text preset. Cloud engines remain
-optional alternatives that need their official CLI installed and signed in.
+First launch recommends languages from macOS and enabled keyboards, then
+prepares two local models for your Mac, or only translation if you turn
+dictation off. Download and verification must finish before continuing. Next,
+grant **Microphone** (or continue without dictation) and **Accessibility**
+access; the final screen explains dictation and translation with your actual
+shortcuts, or offers shortcut setup when none is assigned. Downloads can be
+paused and resumed. Models and other options stay editable in Settings. A new
+profile also gets a neutral Improve Text preset. Cloud engines remain optional
+alternatives that need their official CLI installed and signed in.
 
 ## Speak first, polish afterwards
 
@@ -72,7 +73,7 @@ draft needs editing, select the transcript and use **Rewrite**.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="screenshots/dictation-dark.png">
-    <img src="screenshots/dictation.png" alt="Local dictation enabled with the Right Option hold key, Whisper speech model, and custom vocabulary" width="540" height="740">
+    <img src="screenshots/dictation.png" alt="Local dictation enabled with the Right Option hold key, Whisper speech model, and custom vocabulary" width="540" height="820">
   </picture>
 </p>
 
@@ -195,7 +196,7 @@ The development app has its own settings and permissions. Without the
 maintainer's Developer ID in your keychain, it is signed ad hoc and macOS may
 ask for Accessibility again after rebuilding.
 
-Run `bash maintain.sh` for lint, tests, and bundle assembly.
+Run `bash maintain.sh` for lint and tests (plus Rust checks when `crates/` or `Cargo.*` changed); pass `--release` (or `GATE_RELEASE=1`) to also build the `.app` bundle and run the lockfile audit.
 `./capture-screenshots.sh` regenerates both sets of screenshots; it requires
 Accessibility and Screen Recording in a separate macOS VM. It refuses a physical
 Mac by default. Use `./capture-screenshots.sh --host` only for explicitly agreed

@@ -42,6 +42,7 @@ Experiments demonstrate that explicit layer modeling substantially improves both
 **🤗We will publicly release the code, dataset, and pretrained models soon ([issue #1](https://github.com/KyujinHan/DBL-Diffusion/issues/1)).🤗**  
 
 ## 📢 News
+- **2026.12.27** 🔥 **DBL-Insert** is now available! Download it on [DBL-Insert](https://huggingface.co/kyujinpy/DBL-Insert).
 - **2026.12.24** 🔥 **TriLayer Dataset** is now available! Download it on [TriLayer-RGBA](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA).
 - **2026.12.23** 🔥 **Video Layer Decomposition Benchmark** is now available! Check out [VLD-Benchmark](https://huggingface.co/datasets/kyujinpy/VLD-Benchmark).
 - **2026.12.18** 🎉 **DBL-Diffusion** has been accepted to [ICLR 2027](https://openreview.net/forum?id=fDWkoNKQ9E&noteId=zwwPfhSXmg)!
@@ -53,7 +54,7 @@ Experiments demonstrate that explicit layer modeling substantially improves both
 2. [Conda🤖](https://github.com/KyujinHan/DBL-Diffusion#conda)
 3. [Inference🌊](https://github.com/KyujinHan/DBL-Diffusion#inference)
 4. [Training🤗](https://github.com/KyujinHan/DBL-Diffusion#training)
-5. [ComfyUI🌠](https://github.com/KyujinHan/DBL-Diffusion#comfyui)
+5. [VFX ComfyUI🌠](https://github.com/KyujinHan/DBL-Diffusion#comfyui)
 6. [BibTex](https://github.com/KyujinHan/DBL-Diffusion#comfyui)
 
   
@@ -127,27 +128,58 @@ pip install -e .
 ```
   
 # Inference🌊
-```
+```bash
 # Model weights location (recommendation)
-(TODO)
+├── finetune
+│   ├── dbl-decompose-checkpoint # [User Configuration]
+│   |   └── unicon_transformer/
+│   |   |   ├── config.json
+│   |   |   └── diffusion_pytorch_model.safetensors
+│   └── dbl-insert-checkpoint # [User Configuration]
+│   |   ├── unicon_transformer/
+│   |   |   ├── config.json
+│   |   |   └── diffusion_pytorch_model.safetensors
+│   ├── dataset/
+│   |   ├── insert/ # insertion examples
+│   |   ├── LVOI_subset_examples.xlsx
+│   |   ├── decompose/ # decomposition examples
+│   |   └── LD_subset_examples.xlsx
 ```
 
 | Model | **Link🤗** | Frames | Resolution | CFG | Public |
 | --- | --- | --- | --- | --- | --- |
 | **RGBA VAE(WAN-Alpha)** | **[kyujinpy/WAN-Alpha-v1.0🤗](https://huggingface.co/kyujinpy/WAN-Alpha-v1.0)** | - | - | - | ✅ (unofficial) |
-| **DBL-Insert** | **[kyujinpy/DBL-Insert🤗](https://huggingface.co/kyujinpy/DBL-Insert)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
+| **DBL-Insert** | **[kyujinpy/DBL-Insert🤗](https://huggingface.co/kyujinpy/DBL-Insert)** | 81 | 480 x 832 | 5.0 | ✅ |
 | **DBL-Decompose** | **[kyujinpy/DBL-Decompose🤗](https://huggingface.co/kyujinpy/DBL-Decompose)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
 > ⚠️Inference time (`one A100 80GB`): about 60 min per video.
 
 ## DBL-Insert⭐
-```python
-(To be continue...)
+```bash
+sh ./scripts/unicon_vace_LVOI_inference.sh
 ```
+> Inference script: [unicon_vace_LVOI_inference.sh](https://github.com/KyujinHan/DBL-Diffusion/blob/master/finetune/scripts/unicon_vace_LVOI_inference.sh)
+
+> [!IMPORTANT]
+> Before training, please update the following paths in
+> `./scripts/unicon_vace_LVOI_inference.sh`.
+> ```bash
+> --checkpoint_path ./dbl-insert-checkpoint \
+> --rgba_vae_checkpoint ./VAE-checkpoints \
+> ```
 
 ## DBL-Decompose⭐
 ```python
-(To be continue...)
+sh ./scripts/unicon_vace_LD_inference.sh
 ```
+> Inference script: [unicon_vace_LD_inference.sh](https://github.com/KyujinHan/DBL-Diffusion/blob/master/finetune/scripts/unicon_vace_LD_inference.sh)
+
+> [!IMPORTANT]
+> Before training, please update the following paths in
+> `./scripts/unicon_vace_LD_inference.sh`.
+> ```bash
+> --checkpoint_path ./dbl-decompose-checkpoint \
+> --rgba_vae_checkpoint ./VAE-checkpoints \
+> ```
 
 # Training🤗
 First, you need to prepare [TriLayer](https://huggingface.co/datasets/kyujinpy/TriLayer-RGBA) dataset and ensure that its directory structure matches the format above.  
@@ -158,36 +190,86 @@ Our training scripts are configured for `four NVIDIA A100 80GB GPUs`.
 > and our training code has not yet been tested.
 > Please verify the dataset structure before training.
 
-## DBL-Insert⭐
-```python
-(To be continue...)
+Below are example paths for the dataset and checkpoints used in training.  
+```bash
+# Example path
+
+DBL-Diffusion/
+├── finetune/
+│   ├── VAE-checkpoints/
+│   |   └── rgba/ # RGBA VAE checkpoint [User Configuration]
+│   ├── scripts/
+│   ├── utils/
+│   ├── data/
+│   ├── dataset/
+│   |   ├── TriLayer-RGBA/ # TriLayer Dataset [User Configuration]
+│   |   └── transparency_pexels_final_alpha_quality_final.xlsx # training file [User Configuration]
+│   ├── dbl-decompose-checkpoint/
+│   └── dbl-insert-checkpoint/
 ```
+
+## DBL-Insert⭐
+```bash
+sh ./scripts/train_unicon_compact_vace_LVOI.sh
+```
+> Training script: [train_unicon_compact_vace_LVOI.sh](https://github.com/KyujinHan/DBL-Diffusion/blob/master/finetune/scripts/train_unicon_compact_vace_LVOI.sh)
+
+> [!IMPORTANT]
+> Before training, please update the following paths in
+> `./scripts/train_unicon_compact_vace_LVOI.sh`.
+> ```bash
+> --dataset_folder ./dataset/TriLayer-RGBA \
+> --output_dir ./dbl-insert-checkpoint \
+> --rgba_vae_checkpoint ./VAE-checkpoints \
+> ```
 
 ## DBL-Decompose⭐
-```python
-(To be continue...)
+```bash
+sh ./scripts/train_unicon_compact_vace_LD.sh
 ```
+> Training script: [train_unicon_compact_vace_LD.sh](https://github.com/KyujinHan/DBL-Diffusion/blob/master/finetune/scripts/train_unicon_compact_vace_LD.sh)
 
-# ComfyUI Guideline🌠
+> [!IMPORTANT]
+> Before training, please update the following paths in
+> `./scripts/train_unicon_compact_vace_LD.sh`.
+> ```bash
+> --dataset_folder ./dataset/TriLayer-RGBA \
+> --output_dir ./dbl-decompose-checkpoint \
+> --rgba_vae_checkpoint ./VAE-checkpoints \
+> ```
+
+# VFX🔥 ComfyUI Guideline🌠
 ![](./images/comfyui.PNG)  
 
+| Model | **Link🤗** | Frames | Resolution | CFG | Public |
+| --- | --- | --- | --- | --- | --- |
+| **RGBA VAE(WAN-Alpha)** | **[kyujinpy/WAN-Alpha-v1.0🤗](https://huggingface.co/kyujinpy/WAN-Alpha-v1.0)** | - | - | - | ✅ (unofficial) |
+| **DBL-Insert-VFX** | **[kyujinpy/DBL-Insert-VFX🤗](https://huggingface.co/kyujinpy/DBL-Insert-VFX)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
+| **DBL-Decompose-VFX** | **[kyujinpy/DBL-Decompose-VFX🤗](https://huggingface.co/kyujinpy/DBL-Decompose-VFX)** | 81 | 480 x 832 | 5.0 | ❌(TODO) |
+> Our VFX models support four types of effects: `fire`, `smoke`, `water`, and `explosion`.
+
 ```python
 (To be continue...)
 ```
+
 
 # TO-DO list
 - [x] Release demo video
-- [ ] Release inference code and weights
 - [x] Release dataset and benchmark
-- [ ] Release training code
-- [ ] Release ComfyUI
+- [x] Release training code
+- [ ] Release inference code and weights
+- [ ] Release `diffusers🤗` library.
+- [ ] Release VFX ComfyUI (with `ETRI`)
 
 # BibTex
 ```
-@article{han2027explicitlayer,
+@inproceedings{han2027explicitlayer,
   author    = {Han, kyujin and Shin, seungjoo and Cho, sunghyun},
   title     = {Explicit Layer Modeling for Video Object Insertion and Video Layer Decomposition},
-  journal   = {International Conference on Learning Representations},
+  booktitle = {International Conference on Learning Representations},
   year      = {2027},
 }
 ```
+
+# Acknowledgement
+(TO BE CONTINUE...)

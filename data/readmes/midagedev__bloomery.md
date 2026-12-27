@@ -18,7 +18,7 @@
   <a href="#models">Models</a> ·
   <a href="#install">Install</a> ·
   <a href="#docs">Docs</a> ·
-  <a href="https://github.com/midagedev/bloomery/releases/tag/v0.4.17">v0.4.17</a>
+  <a href="https://github.com/midagedev/bloomery/releases/tag/v0.4.19">v0.4.19</a>
 </p>
 
 ---
@@ -73,16 +73,19 @@ bloomery-serve --recommend --json
 
 ---
 
-## Status (0.4.17)
+## Status (0.4.19)
 
-**What's new in [v0.4.17](https://github.com/midagedev/bloomery/releases/tag/v0.4.17)** (one RTX 5090, 600 W, and system memory unless a line says otherwise):
-- **Ling 3.3 Flash (560B, 25B active, MIT) runs on one RTX 5090 and system memory:** `bloomery-serve --model ling-3.3-flash` (it downloads our file and its draft; `--model ling33 -m <first shard>` serves files you already have), with 262,144 positions of context by default. It writes 58.9 tok/s with its draft (43.0 without) and reads a 3,700-token prompt in 5.5 s. [Our file](https://huggingface.co/midagedev/Ling-3.3-flash-GGUF) is 183.2 GB.
-- **Beside a `llama.cpp` fork that opens the model** (main does not), on the same file and card: it writes 1.9 times as fast with the draft, which the fork does not open, and 1.4 times as fast without it. It reads 1,350 tokens in 3.2 s against 6.3 and 3,700 in 5.5 s against 7.9. Four conversations at once write 59.4 tok/s in all against 19.2.
-- **Its DSpark draft** turns on by itself when the file lies beside the model. `--parallel 4` serves four conversations in one pass; it works without that draft.
-- **Shorter waits between requests:** on a computer whose memory is nearly full, saving a conversation for reuse held the next request up for 1.6 to 2.8 s with Ling. It now takes 0.18 to 0.34 s. Other models use the same code.
-- **Not yet for Ling:** images and the Spark node.
+**[v0.4.19](https://github.com/midagedev/bloomery/releases/tag/v0.4.19) is 0.4.18 with one fix for DeepSeek's tool calls.** Please update if you use DeepSeek with tools.
 
-Every number, with its conditions: [release notes](https://github.com/midagedev/bloomery/releases/tag/v0.4.17) · [`docs/numbers.md`](docs/numbers.md).
+**What's new in [v0.4.18](https://github.com/midagedev/bloomery/releases/tag/v0.4.18)** (one RTX 5090, 600 W, and system memory unless a line says otherwise):
+- **Security fixes: please update** if other people or programs can reach your server. The [release notes](https://github.com/midagedev/bloomery/releases/tag/v0.4.18) list them.
+- **Hy4.1 reads long prompts about twice as fast:** 1,104 tokens a second at 4,096 tokens (634 in 0.4.17), and 2,799 at 16,384, 3.8 times the old path's 737.
+- **Hy4.1 and GLM-5.4 keep conversations.** One you come back to after another chat reads only what is new: GLM-5.4 answers in 2.7 s where a 12,800-token conversation took 48 s. Both also save a conversation to a file.
+- **Qwen4 reads very long prompts 4.9 times as fast:** 245,000 tokens at 8,327 tokens a second, 1,704 in 0.4.17.
+- **Restarts are faster** where the computer has memory to spare: Hy4.1 is ready in 14 s instead of 45.
+- **A long prompt holds the other conversations up for less time** with `--parallel 2` or more: beside a 32,768-token prompt the longest pause was 5.6 s on DeepSeek-V4.1 (9.6 before) and 12.7 s on Ling 3.3 (25.1).
+
+Every number, with its conditions: [release notes](https://github.com/midagedev/bloomery/releases/tag/v0.4.18) · [`docs/numbers.md`](docs/numbers.md).
 
 ### Headline Benchmarks
 
@@ -115,7 +118,7 @@ Tokens per second. **Writes** is generation, **Reads** is a prompt of about 4,00
 | **RTX 5090 32 GB** | **NemoChonk-Flash 422B** `MXFP4` folder *(0.4.15)* | Card + CPU | 772 *(4.9k; 1,170 with the draft off)* | 31–37 plain / **33.5** *(MTP, the default, conversation)* / **48.8** *(structured text)*; side by side on short texts 32.0 against `llama.cpp`'s 20.8 |
 | **RTX 5090 32 GB** | **Qwen3.8-Flash-Next** `UD-Q4_K_XL` *(MTP)* | Card + CPU | 1,821 | **114.9** *(@ 512)* / **127.6** *(@ 4,096)* |
 | **RTX 5090 32 GB** | **DeepSeek-V4.1-Flash** `1214` Q3_K_M *(0.4.15)* | Card + CPU | 519 / **1,457** *(16k)* | **90.9** *(@ 512)* / **64.8** *(@ 4k)* / **77.2** *(@ 16k)* |
-| **RTX 5090 32 GB** | **Hy4.1-flash** [our file](https://huggingface.co/midagedev/Hy4.1-flash-GGUF) *(0.4.15)* | Card + CPU | 627 | 58.8 plain / **69.0** *(DFly2.1, the default; the mean of ten texts)* / 64.4 *(conversation)* |
+| **RTX 5090 32 GB** | **Hy4.1-flash** [our file](https://huggingface.co/midagedev/Hy4.1-flash-GGUF) *(0.4.15)* | Card + CPU | **1,104** / **2,799** *(16k)* *(0.4.18)* | 58.8 plain / **69.0** *(DFly2.1, the default; the mean of ten texts)* / 64.4 *(conversation)* |
 | **RTX 5090 32 GB** | **GLM-5.4** [our file](https://huggingface.co/midagedev/GLM-5.4-GGUF) *(0.4.16)* | Card + CPU | 269 | 13.0 plain *(262,144 positions offered; `llama.cpp` 12.1 at 32,768, its cache sized by hand)* |
 | **RTX 5090 32 GB** | **Ling 3.3 Flash** [our file](https://huggingface.co/midagedev/Ling-3.3-flash-GGUF) *(0.4.17)* | Card + CPU | 675 | 43.0 plain / **58.9** *(DSpark, the default; geometric mean of a proof, code, an English chat and a Korean text, 256 tokens each)* |
 | **DGX Spark GB10** | **Hy4.1-flash** [our file](https://huggingface.co/midagedev/Hy4.1-flash-GGUF) *(0.4.15)* | Whole card | **1,266** *(3k; `llama.cpp` 811)* | 24.4 plain *(19.3)* / **28.1** *(DFly2.1, the default, conversation; 22.2)* / **44.1** *(writing code, thinking off; 32.7)*, against Tencent's `llama.cpp` and its `SPARK-4Bit` file |
@@ -168,7 +171,7 @@ bloomery-quantize --help   # see docs/quantize.md
 
 ## Install
 
-Prebuilt archives are on the [releases page](https://github.com/midagedev/bloomery/releases) ([v0.4.17](https://github.com/midagedev/bloomery/releases/tag/v0.4.17)). Build from source: [`docs/BUILD.md`](docs/BUILD.md) (Linux/Windows) · [`docs/mac.md`](docs/mac.md#build-from-source) (macOS).
+Prebuilt archives are on the [releases page](https://github.com/midagedev/bloomery/releases) ([v0.4.19](https://github.com/midagedev/bloomery/releases/tag/v0.4.19)). Build from source: [`docs/BUILD.md`](docs/BUILD.md) (Linux/Windows) · [`docs/mac.md`](docs/mac.md#build-from-source) (macOS).
 
 | Platform | Requirements | Recommended | Guide |
 |---|---|---|---|
@@ -186,7 +189,7 @@ docker run --gpus all -p 8080:8080 -v bloomery-cache:/root/.cache/bloomery \
   ghcr.io/midagedev/bloomery --hf unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q4_K_M
 
 # Plain tarball (RTX 50 / Blackwell users should pick the sm120a archive)
-tar -xzf bloomery-0.4.17-linux-x86_64-cuda-sm86.tar.gz && cd bloomery-0.4.17-linux-x86_64-cuda-sm86
+tar -xzf bloomery-0.4.19-linux-x86_64-cuda-sm86.tar.gz && cd bloomery-0.4.19-linux-x86_64-cuda-sm86
 bin/bloomery-serve --hf unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q4_K_M
 ```
 

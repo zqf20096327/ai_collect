@@ -5,13 +5,12 @@
 <h1 align="center">Antigravity Companion</h1>
 
 <p align="center">
-  <strong>A tiny, Rust-implemented Google Antigravity (<code>agy</code>) plugin for third-party AI subscriptions and BYOM/BYOK models.</strong><br />
-  Connect your existing <strong>ChatGPT</strong> (OpenAI Codex) plan, <strong>Ollama Cloud</strong> account, <strong>OpenRouter</strong> key, <strong>OpenCode Go</strong> subscription, <strong>Google AI Studio / Gemini API</strong> key, and <strong>Local Ollama</strong> models in <strong>Google Antigravity</strong>'s native model picker — alongside your built-in Antigravity models — with live context, prompt-cache, and cost tracking.
+  <strong>A lightweight, local Rust plugin that makes Google Antigravity (<code>agy</code>) go further — more models, longer quota runway, and live visibility from day one.</strong><br />
+  Use your existing <strong>ChatGPT</strong> (OpenAI Codex) plan, <strong>Ollama Cloud</strong>, <strong>Local Ollama</strong>, <strong>OpenRouter</strong>, <strong>OpenCode Go</strong>, and <strong>Gemini API</strong> right inside Antigravity's native model picker alongside built-in models, stretch frontier quota with <code>/lead-worker</code> and live MCP quota checks (<code>provider_status</code>), and track context fill, prompt-cache hits, limits, and cost in real time.
 </p>
 
 <p align="center">
   <a href="https://github.com/Jacksunwei/agy-companion/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue.svg" alt="License: Apache-2.0" /></a>
-  <a href="https://github.com/Jacksunwei/agy-companion/stargazers"><img src="https://img.shields.io/github/stars/Jacksunwei/agy-companion.svg" alt="GitHub stars" /></a>
   <a href="https://www.npmjs.com/package/agy-companion"><img src="https://img.shields.io/npm/v/agy-companion.svg" alt="npm version" /></a>
   <a href="https://pypi.org/project/agy-companion/"><img src="https://img.shields.io/pypi/v/agy-companion.svg" alt="PyPI version" /></a>
   <a href="https://github.com/Jacksunwei/agy-companion/blob/main/Cargo.toml"><img src="https://img.shields.io/badge/Rust-2024%20%7C%20forbid%28unsafe__code%29-orange.svg" alt="Rust 2024 forbid(unsafe_code)" /></a>
@@ -27,55 +26,98 @@
 </p>
 
 <p align="center">
-  <a href="#why-antigravity-companion">Why</a> ·
-  <a href="#what-works-today">Providers</a> ·
+  <a href="#built-for-antigravity-safe-to-use">Safe to Use</a> ·
   <a href="#install">Install</a> ·
   <a href="#usage">Usage</a> ·
+  <a href="#what-works-today">Features</a> ·
   <a href="#privacy--security">Security</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="#contributing">Contributing</a>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/demo.webp" width="840" alt="Animated walkthrough of Antigravity Companion: 10-second install, connecting Gemini API, ChatGPT Codex, Ollama Cloud, OpenCode Go, and OpenRouter with ZDR, switching models in Antigravity's native picker, and watching live context, prompt-cache, and cost tracking" />
+  <img src="https://gist.githubusercontent.com/Jacksunwei/5e0ef92a5aebfdec922aaa49573536eb/raw/cbd78c3233375ed4df5ef4547b96543a86e3a0dc/demo.webp" width="840" alt="Animated walkthrough of Antigravity Companion v1.0.0: 10-second install, connecting Gemini API, ChatGPT Codex, Ollama Cloud, Local Ollama, OpenCode Go, and OpenRouter with ZDR, switching models in Antigravity's native picker, and watching live context, limits, prompt-cache, and cost tracking" />
 </p>
 
 <table>
   <tbody>
-    <tr valign="top">
-      <td align="center" width="50%">
-        <strong>Model Picker</strong><br />
-        <sub>Built-in, AI Studio, Codex, Ollama &amp; OpenRouter</sub>
-      </td>
-      <td align="center" width="50%">
-        <strong>Settings</strong><br />
-        <sub>Connect ChatGPT, Ollama, OpenRouter, OpenCode Go &amp; Gemini</sub>
-      </td>
-    </tr>
     <tr valign="middle">
-      <td align="center" width="50%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/model-picker.png" width="370" alt="Antigravity's native model picker showing built-in Gemini and Claude models alongside AI Studio, OpenAI Codex, and Ollama Cloud models with provider icons and a checkmark on the selected Ollama Cloud model" />
+      <td width="66%">
+        <img src="https://gist.githubusercontent.com/Jacksunwei/5e0ef92a5aebfdec922aaa49573536eb/raw/c00aa482e9cf5ab7ce9bcdf1034ecc6f3fd95637/demo-1-chatgpt.webp" width="580" alt="Animated demo: signing in with ChatGPT (OpenAI Codex) via browser OAuth, reloading Antigravity with Command+R, and unlocking Codex models in the native model picker" />
       </td>
-      <td align="center" width="50%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/settings.png" width="420" alt="Settings tab — connect ChatGPT, Ollama Cloud, Local Ollama, OpenRouter, OpenCode Go, and Gemini API, check your usage allowance and spend limits, and choose enabled models" />
-      </td>
-    </tr>
-    <tr valign="top">
-      <td align="center" width="50%">
-        <strong>Monitor</strong><br />
-        <sub>Live context, cache hits &amp; cost</sub>
-      </td>
-      <td align="center" width="50%">
-        <strong>Usage</strong><br />
-        <sub>Multi-day spend &amp; cache savings</sub>
+      <td width="34%">
+        <h3>Sign in with ChatGPT</h3>
+        <p>One-click OAuth, live limits, and Codex models in your picker.</p>
       </td>
     </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
     <tr valign="middle">
-      <td align="center" width="50%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/monitor.png" width="420" alt="Monitor tab — live context fill, prompt cache hit rate, call health, provider usage limits, and per-model breakdown" />
+      <td width="34%">
+        <h3>Connect OpenCode Go</h3>
+        <p>Paste your API key for the live catalog and rolling limits.</p>
       </td>
-      <td align="center" width="50%">
-        <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/usage.png" width="420" alt="Usage tab — 7-day token and cost chart with model and provider breakdown" />
+      <td width="66%">
+        <img src="https://gist.githubusercontent.com/Jacksunwei/5e0ef92a5aebfdec922aaa49573536eb/raw/c00aa482e9cf5ab7ce9bcdf1034ecc6f3fd95637/demo-2-opencode-go.webp" width="580" alt="Animated demo: connecting an OpenCode Go API key in Settings, verifying 5h/weekly/monthly usage limits, reloading Antigravity with Command+R, and unlocking OpenCode Go models in the native model picker" />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr valign="middle">
+      <td width="66%">
+        <img src="https://gist.githubusercontent.com/Jacksunwei/5e0ef92a5aebfdec922aaa49573536eb/raw/c00aa482e9cf5ab7ce9bcdf1034ecc6f3fd95637/demo-3-ollama.webp" width="580" alt="Animated demo: connecting an Ollama Cloud API key in Settings, viewing balance and 4 default enabled models, reloading Antigravity with Command+R, and unlocking all 4 Ollama Cloud models in the native model picker" />
+      </td>
+      <td width="34%">
+        <h3>Connect Ollama Cloud</h3>
+        <p>Paste your API key to unlock 4 curated models and live balance.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr valign="middle">
+      <td width="34%">
+        <h3>Delegate with <code>/lead-worker</code></h3>
+        <p>Check live quotas and spawn parallel UI &amp; backend Worker sessions.</p>
+      </td>
+      <td width="66%">
+        <img src="https://gist.githubusercontent.com/Jacksunwei/5e0ef92a5aebfdec922aaa49573536eb/raw/d71d7f5dab18822b23a11baeec9f7a94dc22ffea/demo-4-lead-worker.webp" width="580" alt="Animated demo: running the /lead-worker skill to check live provider quotas, assign UI and backend tasks to cost-effective models, and spawn two persistent Worker sessions in the sidebar" />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr valign="middle">
+      <td width="66%">
+        <img src="https://gist.githubusercontent.com/Jacksunwei/5e0ef92a5aebfdec922aaa49573536eb/raw/e199c82e952dc4a1a3bfa036d663d05992373d2b/demo-5-usage.webp" width="580" alt="Animated demo: opening the Usage tab to inspect 7-day and 30-day nominal cost, cache savings, and Provider, Project, and Model breakdowns with highlighted cards" />
+      </td>
+      <td width="34%">
+        <h3>Track nominal cost in Usage</h3>
+        <p>7d / 30d nominal cost, cache savings, and Provider / Project / Model breakdowns.</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table>
+  <tbody>
+    <tr valign="middle">
+      <td width="34%">
+        <h3>Inspect token usage &amp; cache hits</h3>
+        <p>7d / 30d token volume, prompt-cache hit rate, and per-model breakdown.</p>
+      </td>
+      <td width="66%">
+        <img src="https://gist.githubusercontent.com/Jacksunwei/5e0ef92a5aebfdec922aaa49573536eb/raw/e199c82e952dc4a1a3bfa036d663d05992373d2b/demo-6-tokens.webp" width="580" alt="Animated demo: switching to Token usage inside the Usage tab to inspect 7-day and 30-day token volume, 89% cache hits, and per-model token breakdown" />
       </td>
     </tr>
   </tbody>
@@ -83,42 +125,11 @@
 
 ---
 
-## Why Antigravity Companion?
+## Built for Antigravity, Safe to Use
 
-- **One model picker for every subscription** — Your **ChatGPT** plan, **Ollama Cloud** account, local **Ollama** models, **OpenRouter** key, **OpenCode Go** subscription, and **Gemini API** key appear in Antigravity's native model picker, right beside the built-in Antigravity models. Switch between them mid-project instead of leaving your editor. *(Microsoft Copilot and other OpenAI-compatible endpoints are next.)*
-- **Tiny and fast by construction** — One static Rust executable, with the entire side-panel UI compiled into the binary. Nothing else to install — no Node, Python, or Electron at runtime. It starts with Antigravity and answers on loopback.
-- **Cache-preserving Gemini & direct adapters** — Gemini API requests use deterministic canonical normalization and isolated thought signatures (with a zero-copy streaming fast-path when no signature is attached), so implicit prompt caching keeps working across turns and cache discounts still apply. Connected third-party models are translated in one hop and metered for input, cached, and output tokens.
-- **Live context, cache, and spend** — A native **Monitor | Usage | Settings** panel shows context-window fill, prompt-cache savings, per-model breakdowns, and daily/monthly cost. It records traffic for built-in Antigravity models even before you connect an account.
-- **No middleman** — Requests go straight from your machine to the provider you configured, through a local plugin sidecar that binds `127.0.0.1` only. Credentials stay in local owner-only files.
-- **Save frontier quota with `/lead-worker` & live MCP quota status** — Use the bundled [`lead-worker`](https://github.com/Jacksunwei/agy-companion/blob/main/plugin/skills/lead-worker/SKILL.md) skill (paired with [`worker`](https://github.com/Jacksunwei/agy-companion/blob/main/plugin/skills/worker/SKILL.md)) and read-only MCP server (`agy-companion_mcp` exposing `provider_status`) so Lead sessions check live readiness, quota windows, credit balances, reset times, and cooldowns before delegating coding and test loops to fast, low-cost Workers.
-
----
-
-## How it works
-
-Antigravity speaks the Gemini API. Antigravity Companion runs as a local Antigravity plugin sidecar on loopback: Gemini API traffic runs through a deterministic canonical Gemini dialect with isolated thought signatures and a zero-copy streaming fast-path (preserving implicit prompt caching), while OpenAI Codex, Ollama Cloud, Local Ollama, OpenRouter, and OpenCode Go turns are translated in one hop. The same stream feeds the side panel, which is how model picker entries, token usage, prompt-cache hits, and cost stay in sync. One Rust process, one loopback port, no cloud service in the middle.
-
----
-
-## What Works Today
-
-| Provider | How You Connect | Models You Unlock | Status |
-| --- | --- | --- | --- |
-| **Built-in Antigravity Models** | Automatic (zero setup) | All your existing Antigravity models + live **Monitor** & **Usage** tracking | **Ready** |
-| **ChatGPT (OpenAI Codex)** | One-click ChatGPT sign-in | `GPT-6.3 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna` (`Low`–`XHigh` reasoning) | **Ready** |
-| **Ollama Cloud** | Paste your Ollama API key | 12 curated models with context windows and list prices; most expose thinking-effort levels | **Ready** |
-| **OpenRouter** | Paste your OpenRouter API key | 8 curated frontier models + live coding-ready search (`Vision`, `ZDR`, `:free`) with live pricing and optional **Zero Data Retention (ZDR)** enforcement | **Ready** |
-| **OpenCode Go** | Paste your OpenCode Go API key | Every chat model your subscription serves (live catalog: DeepSeek, GLM, Kimi, Qwen, Grok, and more) over Chat Completions, Responses, and the Anthropic Messages API (with prompt caching and cache-write tracking), thinking-effort levels where offered, plus 5-hour / weekly / monthly usage limits | **Ready** |
-| **Gemini API** | Paste your API key | `Gemini 4 Carbon`, `Gemini 4 Neon`, `Gemini Helium`, `Gemini 4 Hydrogen`, `Gemini 4 Argon`, `Gemini 3.8 Flash` | **Ready** |
-| **Local Ollama** | Local daemon (`http://127.0.0.1:11434`, no API key) | Any chat model pulled in your local Ollama daemon (live discovery, thinking controls, optional `num_ctx`, `$0.00` cost) | **Ready** |
-| **Microsoft Copilot** | Subscription | Copilot models directly inside Antigravity | **Coming Soon** — Contributors Welcome |
-| **OpenAI-Compatible Endpoints** | Base URL + API key | vLLM, LM Studio, OpenAI API | **Coming Soon** — Contributors Welcome |
-
-The curated Ollama Cloud catalog is **DeepSeek V4 Pro**, **DeepSeek V4.1 Flash**, **Gemma 4 31B**, **GLM-5.3**, **GLM-5.3 Flash**, **GPT-OSS 120B**, **Hy4**, **Kimi K3.1 Pro**, **MiMo V2.6 Pro**, **MiniMax M3.1 Flash**, **Mistral Large 4**, and **Muse Spark Open** — four enabled by default. In the picker each appears with an `(Ollama)` suffix. Each entry carries its publisher, context window, the thinking-effort levels that model actually supports (for example `low`/`medium`/`high`/`max`, or an on/off thinking toggle), and a list-price rate card in its tooltip so you can see cost per 1M tokens before you pick it.
-
-OpenCode Go models are listed straight from OpenCode's public model catalog and refreshed every few hours, so new models show up without a companion update. They appear with an `(OpenCode Go)` suffix; **Kimi K3.1 Pro** and **DeepSeek V4.1 Flash** are enabled by default, and you can switch on any other model in **Settings**. OpenCode Go models are served over OpenAI Chat Completions, OpenAI Responses, and the Anthropic Messages API alike — including Messages-only models such as **Claude Haiku 5.5**, **Qwen4 Max**, and **MiniMax-M3** — with prompt caching on supported models and cache-write tokens tracked in Monitor and Usage & Costs, so cached turns are priced accurately instead of being folded into the plain input rate.
-
-Local Ollama models are discovered live from your local Ollama daemon at `http://127.0.0.1:11434` (no API key required) or a remote `https://` Ollama host. They appear with an `(Ollama Local)` suffix in the picker — including thinking controls, structured JSON output support, and an optional `num_ctx` context override — and track tokens in Monitor and Usage & Costs at `$0.00`, independently alongside Ollama Cloud.
+- **Strictly validated Antigravity plugin** — Passes `agy plugin validate --strict` and integrates cleanly through Antigravity's plugin contract.
+- **Brings subscriptions *in*, never extracts Antigravity *out*** — Routes your own accounts (ChatGPT, Ollama, OpenRouter, OpenCode Go, Gemini API) into Antigravity's native picker. It **never** exposes, relays, or uses Google Antigravity's backend as an external model or API for other tools.
+- **ToS-safe by direction** — Built-in Antigravity models stay strictly inside Antigravity, avoiding the reverse-proxy / backend-extraction pattern that triggers Google Antigravity ToS account bans.
 
 ---
 
@@ -162,61 +173,67 @@ See [`docs/design/dock-launcher-and-install.md`](https://github.com/Jacksunwei/a
 
 ## Usage
 
-1. **Open Antigravity** from your Dock, Spotlight, or launcher *(if it's already running, quit completely first — `Cmd+Q` on macOS — and reopen it; on Windows, launch **Antigravity (Companion)** from the Start Menu)*.
-2. **Open the panel** — click the **page button** to open the page menu, then **Plugins → Antigravity Companion** (or open **Plugins** in the left sidebar for the full-page view). You can also just ask Antigravity: *"Open the Antigravity Companion settings panel"*.
+1. **Restart Antigravity** — Quit completely (`Cmd+Q` on macOS) and reopen it so the local plugin sidecar loads (on Windows, launch **Antigravity (Companion)** from the Start Menu).
+2. **Open the panel** — Click **Page menu → Plugins → Antigravity Companion** (or open **Plugins** in the left sidebar).
+3. **Connect a provider** — Sign in with **ChatGPT** or paste an API key for **OpenCode Go**, **Ollama Cloud**, **OpenRouter**, or **Gemini API** (or toggle **Ollama Local** with no key). Built-in Antigravity models are tracked automatically in **Monitor** & **Usage**.
+4. **Reload & pick a model** — Press `⌘R` (`Ctrl+R` on Linux/Windows) to refresh the model picker, choose any enabled model, or run `/lead-worker` to delegate coding/test loops to parallel Worker sessions.
 
-   <p align="center">
-     <img src="https://raw.githubusercontent.com/Jacksunwei/agy-companion/main/docs/assets/open-panel.png" width="420" alt="Antigravity page menu → Plugins → Antigravity Companion" />
-     <br />
-     <sub><strong>Open it from the page menu → Plugins → Antigravity Companion</strong></sub>
-   </p>
+---
 
-3. **Connect your subscriptions** (or watch live **Monitor** & **Usage** stats for your built-in models right away):
-   - **ChatGPT (OpenAI Codex):** Click **Sign in with ChatGPT** and pick the `GPT-6.x` models you want in your model picker. **Settings → OpenAI Codex** shows your remaining 5-hour and weekly usage and when each limit resets, when reported by Codex.
-   - **Ollama Cloud:** Paste your [Ollama API key](https://ollama.com/settings/keys), click **Save**, then **Test** to confirm the connection. Toggle the curated models you want in your picker. The same card shows how much of your included usage allowance is left and when it resets, plus a purchased-credit balance only when your account has one.
-   - **OpenRouter:** Paste your [OpenRouter API key](https://openrouter.ai/keys), click **Save**, then **Test**. Toggle curated frontier models or search OpenRouter's live catalog (`Coding-ready`, `Vision`, `ZDR`, `:free`) with live `$/1M` pricing, and optionally turn on **Zero Data Retention (ZDR)** to enforce zero-retention routing.
-   - **OpenCode Go:** Paste your [OpenCode Go API key](https://opencode.ai/console/go), click **Save**, then **Test**. Toggle any model from the live OpenCode Go catalog (`Kimi K3.1 Pro` and `DeepSeek V4.1 Flash` are on by default) and monitor your 5-hour, weekly, and monthly usage limits in the card.
-   - **Gemini API:** Paste your [Gemini API key](https://aistudio.google.com/api-keys) and click **Save** — your enabled Gemini models appear right alongside Antigravity's built-in models.
-   - **Ollama Local:** Start Ollama locally (`ollama serve`), toggle **Settings → Ollama Local** on (no API key needed; defaults to `http://127.0.0.1:11434`, or point to a remote `https://` Ollama server), optionally set a context-window override (`num_ctx`), and enable any discovered local model to appear with an `(Ollama Local)` suffix.
-4. **Pick a model and work** — open the model picker and choose any enabled plugin model, or switch back to a built-in Antigravity model mid-conversation. For large multi-step tasks, run `/lead-worker` to delegate implementation and test loops from a frontier Lead session to a fast Worker session while keeping independent audit control.
+## What Works Today
+
+| Feature / Provider | Setup | What You Get |
+| --- | --- | --- |
+| **Built-in Antigravity Models** | Automatic (zero setup) | Existing Antigravity models + live **Monitor** & **Usage** tracking |
+| **ChatGPT (OpenAI Codex)** | One-click ChatGPT sign-in | `GPT-6.3 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna` (`Low`–`XHigh`) + 5h / weekly limits |
+| **OpenCode Go** | Paste API key | Live subscription catalog (DeepSeek, GLM, Kimi, Qwen, Claude Haiku, and more), prompt caching, 5h / weekly / monthly limits |
+| **Ollama Cloud** | Paste API key | 12 curated models (4 enabled by default), thinking controls, list prices, included & top-up balance |
+| **OpenRouter** | Paste API key | 8 curated frontier models + live coding search (`Vision`, `ZDR`, `:free`), live pricing, optional **ZDR** enforcement |
+| **Gemini API** | Paste API key | `Gemini 4 Carbon`, `4 Neon`, `Helium`, `4 Hydrogen`, `4 Argon`, `3.8 Flash` with cache-preserving normalization |
+| **Local Ollama** | Local daemon (no key) | Live discovery of local models, thinking controls, optional `num_ctx`, `$0.00` cost |
+| **`/lead-worker` & `provider_status` MCP** | Bundled skill + MCP | Live quota / balance checks before dispatching parallel Worker sessions |
+
+<details>
+<summary>Model catalog &amp; protocol details</summary>
+
+The curated Ollama Cloud catalog is **DeepSeek V4 Pro**, **DeepSeek V4.1 Flash**, **Gemma 4 31B**, **GLM-5.3**, **GLM-5.3 Flash**, **GPT-OSS 120B**, **Hy4**, **Kimi K3.1 Pro**, **MiMo V2.6 Pro**, **MiniMax M3.1 Flash**, **Mistral Large 4**, and **Muse Spark Open** — four enabled by default. In the picker each appears with an `(Ollama)` suffix. Each entry carries its publisher, context window, the thinking-effort levels that model actually supports (for example `low`/`medium`/`high`/`max`, or an on/off thinking toggle), and a list-price rate card in its tooltip so you can see cost per 1M tokens before you pick it.
+
+OpenCode Go models are listed straight from OpenCode's public model catalog and refreshed every few hours, so new models show up without a companion update. They appear with an `(OpenCode Go)` suffix; **Kimi K3.1 Pro** and **DeepSeek V4.1 Flash** are enabled by default, and you can switch on any other model in **Settings**. OpenCode Go models are served over OpenAI Chat Completions, OpenAI Responses, and the Anthropic Messages API alike — including Messages-only models such as **Claude Haiku 5.5**, **Qwen4 Max**, and **MiniMax-M3** — with prompt caching on supported models and cache-write tokens tracked in Monitor and Usage & Costs, so cached turns are priced accurately instead of being folded into the plain input rate.
+
+Local Ollama models are discovered live from your local Ollama daemon at `http://127.0.0.1:11434` (no API key required) or a remote `https://` Ollama host. They appear with an `(Ollama Local)` suffix in the picker — including thinking controls, structured JSON output support, and an optional `num_ctx` context override — and track tokens in Monitor and Usage & Costs at `$0.00`, independently alongside Ollama Cloud.
+
+</details>
 
 ---
 
 ## Privacy & Security
 
-Antigravity Companion runs strictly locally — the plugin sidecar binds `127.0.0.1` only and re-checks its bound address before serving. Provider API keys are stored outside your main config in owner-only files, local usage tracking records token counts, model and provider attribution, latency, and identifiers for correlating requests — never prompt or response text — and there is no companion cloud service between you and the provider. See [`SECURITY.md`](https://github.com/Jacksunwei/agy-companion/blob/main/SECURITY.md) for vulnerability reporting and security details.
+- **Local-only sidecar** — Binds `127.0.0.1` only with no cloud middleman; requests go straight to your configured providers.
+- **Owner-only credentials** — API keys and tokens live in separate `0600` local files outside your main config.
+- **Zero prompt/response retention** — Local usage logs record only token counts, model/provider attribution, and latency — never prompt or completion text. See [`SECURITY.md`](https://github.com/Jacksunwei/agy-companion/blob/main/SECURITY.md).
 
-> **Local Ollama privacy boundary:** When you chat with an `(Ollama Local)` model, every prompt, code snippet, tool call/output, and model completion stays strictly on `127.0.0.1` (`Antigravity → agy-companion → Local Ollama`) with zero content retention in Companion. Note that in Antigravity Desktop, Companion injects model-picker entries by merging into Google's model-catalog response (`/v1internal:fetchAvailableModels`, metadata only) and passes other host-initiated `/v1internal` calls through; Antigravity itself may also make direct non-proxied network calls (authentication, telemetry, or built-in helper calls). If you need strict air-gapped isolation, pair `agy` CLI (`agy-companion models --json` + `GOOGLE_GEMINI_BASE_URL`) with OS-level network isolation.
+<details>
+<summary>Local Ollama privacy boundary</summary>
+
+When chatting with an `(Ollama Local)` model, every prompt, tool call, and completion stays on `127.0.0.1` (`Antigravity → agy-companion → Local Ollama`) with zero content retention in Companion. In Antigravity Desktop, Companion merges model-picker metadata into `/v1internal:fetchAvailableModels` and passes other host calls through; Antigravity itself may still make direct network calls (auth, telemetry, built-in helpers). For strict air-gapped isolation, pair `agy` CLI (`agy-companion models --json` + `GOOGLE_GEMINI_BASE_URL`) with OS-level network isolation.
+
+</details>
 
 ---
 
 ## FAQ
 
-### How do I bring my own model or third-party AI subscription into Google Antigravity?
+### Does it replace my built-in Google Antigravity plan?
 
-Antigravity Companion connects external **third-party AI subscriptions and API keys** directly inside Google Antigravity's native model picker, right next to your built-in Antigravity models. It is separate from Google's built-in Google AI Pro / Ultra plans and does not replace them — you choose per turn whether to run a built-in model or an external provider. Install it in about 10 seconds with `npx -y agy-companion@latest install` (or `uvx --refresh agy-companion install`), then reopen Antigravity.
+No. Your built-in Antigravity models stay untouched — you choose per turn whether to use a built-in model or one of your connected external subscriptions.
 
-### Can I use my ChatGPT Plus or Pro (OpenAI Codex) subscription in Google Antigravity?
+### Does usage tracking work for built-in models before I connect any external account?
 
-Yes. Open **Plugins → Antigravity Companion → Settings**, click **Sign in with ChatGPT** to complete the local OAuth PKCE flow (`127.0.0.1`), and toggle the `GPT-6.x` Codex models (`GPT-6.3 Astra`, `GPT-6.2 Sol`, `GPT-6.1 Terra`, `GPT-6 Luna`) with `Low`–`XHigh` reasoning effort. The OpenAI Codex card also displays your remaining 5-hour and weekly quotas and reset times when reported.
+Yes. **Monitor** tracks live context fill, prompt-cache hits, and sub-agent trees automatically from day one, and **Usage** stores local SQLite history across `Today`, `7 days`, and `30 days` with cache savings and per-model / project breakdowns.
 
-### How do I use OpenRouter (including Zero Data Retention / ZDR) in Google Antigravity?
+### Why don't newly enabled models appear in the picker immediately?
 
-Create a key at [`openrouter.ai/keys`](https://openrouter.ai/keys), paste it into **Settings → OpenRouter**, and click **Save** then **Test**. You can enable curated frontier models or search OpenRouter's live catalog (`Coding-ready`, `All`, `Vision`, `ZDR`, `:free`) with live `$/1M` pricing and key spend/limit status. Turning on **Zero Data Retention (ZDR)** sends strict ZDR routing (`provider: { zdr: true, data_collection: "deny" }`) and fails closed (`404`) if no eligible ZDR endpoint is available.
-
-### How do I connect Ollama Cloud or OpenCode Go in Google Antigravity?
-
-- **Ollama Cloud:** Paste an API key from [`ollama.com/settings/keys`](https://ollama.com/settings/keys), click **Save** and **Test**, and enable any of the 12 curated `(Ollama)` models (including `DeepSeek V4.1 Flash`, `Gemma 4 31B`, `GLM-5.3`, and `Kimi K3.1 Pro`) with thinking-effort controls, rate tooltips, and included allowance / credit balance tracking.
-- **Ollama Local:** Toggle **Settings → Ollama Local** on with your local Ollama daemon running at `http://127.0.0.1:11434` (or a remote `https://` Ollama endpoint) — no API key required. Companion discovers installed chat models live via `/api/tags` + `/api/show`, filters out embedding-only models, surfaces thinking controls and optional `num_ctx` overrides, and tracks local usage at `$0.00` independently alongside Ollama Cloud.
-- **OpenCode Go:** Paste your API key from [`opencode.ai/console/go`](https://opencode.ai/console/go), click **Save** and **Test**, and pick models from the live catalog (refreshed every 6 hours). OpenCode Go routes across OpenAI Chat Completions, OpenAI Responses, and Anthropic Messages APIs with prompt caching, `cache_write_tokens` accounting, and 5-hour / weekly / monthly usage limits.
-
-### How does Antigravity Companion track token usage, prompt-cache hits, and costs?
-
-Tracking works automatically from day one — including for **built-in Antigravity models** before you connect any external account. The **Monitor** tab shows live context-window fill, prompt-cache hit rates, call health dots, `Main session` list-price estimates, and `Overall usage` across sub-agent trees. The **Usage** tab aggregates local SQLite (`usage.db`) history over `Today`, `7 days`, and `30 days` with `$` / `Tokens` toggles, estimated cache savings, and `Provider` / `Project` / `Model` breakdowns.
-
-### Does Antigravity Companion read or store my prompts or send traffic through a third-party cloud?
-
-No. The Rust sidecar binds `127.0.0.1` loopback only and routes requests directly from your machine to the provider you configured — there is no companion cloud relay. Credentials live in owner-only (`0700`/`0600`) files under `auth/` outside Antigravity's `config.json`, and under Project Charter rule `C1`, Antigravity Companion never logs, caches, or persists prompts, responses, thinking text, or tool payloads.
+Press `⌘R` (`Ctrl+R` on Linux/Windows) to reload Antigravity so it refreshes its cached model picker list.
 
 ---
 
@@ -226,11 +243,9 @@ Contributions are welcome — especially new provider adapters (generic OpenAI-c
 
 ---
 
-<p align="center">
-  <strong>Finding Antigravity Companion useful?</strong><br />
-  <a href="https://github.com/Jacksunwei/agy-companion"><strong>★ Star the repo</strong></a> to follow future changes and releases.<br /><br />
-  <a href="https://github.com/Jacksunwei/agy-companion/stargazers"><img src="https://img.shields.io/github/stars/Jacksunwei/agy-companion.svg?style=social" alt="Star Jacksunwei/agy-companion on GitHub" /></a>
-</p>
+## Finding Antigravity Companion useful?
+
+[**★ Star the repo**](https://github.com/Jacksunwei/agy-companion) to follow future changes and releases.
 
 ---
 

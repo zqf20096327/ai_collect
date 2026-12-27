@@ -28,7 +28,7 @@ subscriptions, API keys, or local models.**
 [![Maintainability](https://qlty.sh/gh/marcusquinn/projects/aidevops/maintainability.svg)](https://qlty.sh/gh/marcusquinn/projects/aidevops)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/2b1adbd66c454dae92234341e801b984)](https://app.codacy.com/gh/marcusquinn/aidevops/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-3.39.482-blue.svg)](https://github.com/marcusquinn/aidevops/releases)
+[![Version](https://img.shields.io/badge/Version-3.39.484-blue.svg)](https://github.com/marcusquinn/aidevops/releases)
 [![npm version](https://img.shields.io/npm/v/aidevops)](https://www.npmjs.com/package/aidevops)
 [![Homebrew](https://img.shields.io/badge/homebrew-marcusquinn%2Ftap-orange)](https://github.com/marcusquinn/homebrew-tap)
 
@@ -190,7 +190,6 @@ opencode auth login                          # choose "OpenCode Go" or "NanoGPT"
 # OAuth account pool for subscription plans (browser sign-in; add one or more each)
 aidevops model-accounts-pool add anthropic   # Claude Pro/Max
 aidevops model-accounts-pool add openai      # ChatGPT Plus/Pro
-aidevops model-accounts-pool add google      # Google AI Pro/Ultra/Workspace
 aidevops model-accounts-pool add cursor      # Grok Build (formerly Cursor) Pro
 
 aidevops model-accounts-pool status          # pool health
@@ -199,6 +198,14 @@ aidevops model-accounts-pool check           # live token test
 
 Restart OpenCode after changing pool accounts. Never paste keys or tokens into an
 AI chat; store other service credentials with `aidevops secret set NAME`.
+
+For Gemini, use official Antigravity (`agy`) or a billing-backed Gemini API key
+with OpenCode V2's native Google provider. The V1 pool proxy ignores the key.
+Eligible personal Ultra subscribers can use OpenCode `/connect` → **Google AI Ultra plan**
+→ **Sign in with Google (AI Ultra)** instead of the pool. **Privacy:** Google may
+review submitted prompts, code, tool calls and responses and use them for model
+training. [Check the data terms](.agents/tools/credentials/auth-troubleshooting.md#google-gemini)
+before connecting. Do not send confidential code through this plan.
 
 #### B. Organize local repositories and terminal workspaces
 

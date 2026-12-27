@@ -58,6 +58,11 @@ Antigravity Bridge lets you use cloud, local, and specialist AI models together 
 git clone https://github.com/seamusclawbot/antigravity-bridge.git && cd antigravity-bridge
 
 # Mode B: Optional pip install (puts `agy-bridge` and `nearai-agy` CLIs on PATH)
+pip install agy-bridge
+# pip install "agy-bridge[verifiers]"
+# pip install "agy-bridge[e2ee]"
+
+# Editable installs from the cloned repository
 # pip install -e .                 # stdlib-only core (run `agy-bridge run frontier`, `agy-bridge connect ollama`, etc.)
 # pip install -e ".[verifiers]"    # include optional TDX/NRAS/OHTTP/signature verifiers
 # pip install -e ".[e2ee]"         # include optional E2EE v4 transport (Python 3.12+)
@@ -84,7 +89,7 @@ export NEAR_AI_KEY="sk-..."
 | **Connect any local/cloud provider preset** (`ollama`, `mlx`, `litert`, `openrouter`, `openai`, `anthropic`, `grok`, `gemini`) | `agy-bridge connect ollama` *(or `connect litert` / `connect gemini --dlp redact`)* |
 | **Live CLI `statusLine` widget** *(zero-network context %, quota, trust, spend, Colab leases)* | `agy-bridge statusline --snippet` |
 | **Run multi-model adversarial review** (`frontier`, `tee-security`, `fast`, `--template debug-hypotheses`) | `agy-bridge diff-review --staged` |
-| **Package & validate `Bridge Council` Marketplace plugin** | `agy-bridge marketplace build-council --out ./dist/bridge-council` |
+| **Package & validate `Bridge Council` Marketplace plugin** | `agy-bridge marketplace build-council --out ./dist/bridge-council` or download `bridge-council-vX.Y.Z.zip` attached to [GitHub Releases](https://github.com/seamusclawbot/antigravity-bridge/releases). |
 | **Refresh floating `latest:*` frontier selectors** | `agy-bridge refresh-frontiers` |
 | **Private TEE vision / semantic search / voice transcription** | `agy-bridge vision`, `agy-bridge search`, `agy-bridge transcribe` |
 | **Unified cross-peer spend & local-savings ledger** | `agy-bridge ledger --by-peer --since 30d` |
@@ -117,8 +122,8 @@ NEAR AI currently lists ~65 models and updates its catalog frequently, while Ant
 | Document | Read it when you want… |
 |---|---|
 | [`UserGuide.md`](UserGuide.md) | step-by-step onboarding, CLI/IDE/App workflows, Method 2 subagents, and troubleshooting |
-| [📺 27-Episode YouTube Series](https://www.youtube.com/playlist?list=PLJzVZZT1DsoQ) | 2–3 minute prompt-first walkthroughs for all 14 Use Cases (`Ep 00`–`Ep 26`) |
-| [`docs/USE_CASE_MATRIX.md`](docs/USE_CASE_MATRIX.md) | living Use-Case & Command Coverage Matrix (`UC01`–`UC14`, full CLI/profile/plugin/MCP reconciliation, 27-episode series tracker) |
+| [📺 33-Episode YouTube Series](https://www.youtube.com/playlist?list=PLJzVZZT1DsoQ) | 2–3 minute prompt-first walkthroughs for all 17 Use Cases (`Ep 00`–`Ep 32`) |
+| [`docs/USE_CASE_MATRIX.md`](docs/USE_CASE_MATRIX.md) | living Use-Case & Command Coverage Matrix (`UC01`–`UC14`, `UC16`–`UC18`, full CLI/profile/plugin/MCP reconciliation, 32-episode series tracker) |
 | [`docs/use-cases/`](docs/use-cases/) | 17 prompt-first Use Case playbooks (`01`–`14`, `16`–`18`) with concrete developer prompts, commands, and trust/cost boundaries |
 | [`ExecutiveBrief.md`](ExecutiveBrief.md) | a one-page overview of private TEE coding, guarantees, and deployment modes |
 | [`SECURITY.md`](SECURITY.md) | security boundary, vulnerability reporting, incident response, and attestation policy |
@@ -569,6 +574,12 @@ never written into a generated launcher.
   - **Gateway Fragments (`admin_settings.json` vs `settings_sync.py`):** `agy 1.6.4` `--settings` rejects `models` and `customModels`; local Method 1 launches continue to use `settings_sync.py` (`customModels` + `jetski_state.pbtxt`). `agy-bridge gateway inspect|generate|validate|capabilities` emits Enterprise Gateway `admin_settings.json` (`models.list` / `models.listSource`) fragments to stdout or an explicit `--out` path (`0600`) only — never writing MDM paths or user `settings.json` — and `GatewayProxy` serves `GET /v1/models?format=antigravity` opt-in while keeping default `GET /v1/models` OpenAI-compatible.
   - **Compatibility Snapshots & Sunset Migration Guides (`v2.7.0`):** Check sanitized, SHA-256-hashed model-hardware compatibility snapshots with `agy-bridge compat {export,check,diff}` (flags stale versions and local regressions; zero paths, prompts, or secrets). Migration guides: [Jules sunset (Dec 31, 2026)](docs/migrations/jules-sunset.md) and [Firebase Studio sunset (Mar 22, 2027)](docs/migrations/firebase-studio.md).
   - **Hardware-Attested Verification Contracts (`v2.7.1`, `[verifiers]` extra):** Standalone `agy-bridge attest gcp-cs` verifies GCP Confidential Space (H100) `RS256` OIDC/EAT tokens against allowlisted Google JWKS, `eat_nonce`, `aud`, `exp`/`nbf`, `hwmodel`, `dbgstat == "disabled-since-boot"`, pinned `submods.container.image_digest`, `submods.nvidia_gpu.cc_mode == "ON"`, and GPU `hwmodel == "GCP_NVIDIA_H100"` (proves workload identity + CPU/GPU TEE state only, not per-invocation inference receipts). `agy-bridge attest ita` and `--pin-{,model-}{mr-td,mr-config-id,rt-mr3}` / `--ita-policy-id` verify caller-pinned `PS384`/`RS256` ITA JWTs from `portal[.eu].trustauthority.intel.com/certs` and TDX measurement registers while preserving NEAR AI `overall: unverified` pending upstream chained model-to-Gateway proof.
+  - **Live Dogfooding Polish (`v2.8.0`):** Fixes `agy-bridge --help` formatting, adds `ledger --window` alias and `build_parser()`, settles `$0` on non-router pre-response `SpendFuse` rejections while retaining conservative reservations when usage is missing, emits actionable HTTP `429` diagnostics and `0600` live session spend files for `statusline` (`AGY_BRIDGE_SPEND_FILE`, symlink-guarded), adds bounded single-retry `400` normalization (`max_tokens` ↔ `max_completion_tokens`, `parallel_tool_calls`) plus `shim_recoverable` probe hints, and supports piped `agy usage --json` groups and opt-in `--show-model` in `statusline`.
+  - **Effort-Aware `pro-exec` Hints & CI Parity (`v2.8.1`):** Makes `cmd_pro_exec` empty-content reasoning-budget and timeout hints effort-aware (no silent double-billing), adds uninstalled source-checkout fallback to `test_all_help_and_alias`, and verifies installed `agy-bridge --help` in CI.
+  - **Dogfooding Polish (`v2.8.2`):** Fixes false-positive `intel-npu` silicon detection on non-Linux hosts, adds nearest-rank `ttft_ms` telemetry and ANSI-aligned tables to `ledger`, adds fail-closed AMD SEV-SNP evidence detection (hint-only claims rejected, `overall: unverified`), ships byte-identical `profiles/nim.json` (`11` shipped profiles), and refreshes Method 2 docs for Gemini 4 and `/voice`.
+  - **NVIDIA NIM Router Refresh (`v2.8.3`):** Routes `nim/nemotron-super` and `nim/nemotron-lightning` to live-verified Nemotron 3.5 models, preserves non-TEE prototyping settings, and adds explicit model, fallback, and tier assertions.
+  - **PyPI and Marketplace Releases (`v2.8.4`):** Publishes `agy-bridge` to PyPI via OIDC Trusted Publishing and attaches `bridge-council-vX.Y.Z.zip` and `SHA256SUMS.txt` to each GitHub Release.
+  - **Release Supply Chain Security (`v2.8.5`):** Pins GitHub Actions by commit SHA and build tools by version, verifies `SHA256SUMS.txt` across jobs, attests provenance for `bridge-council-vX.Y.Z.zip`, and restricts PyPI Trusted Publishing to `environment: pypi`.
 - Only Python's standard library is used, and the core package targets Python 3.10+.
 - The generated bash avoids `"${arr[@]}"` on empty arrays because bash 3.2 (the
   macOS default) treats that as an unbound-variable error under `set -u`.

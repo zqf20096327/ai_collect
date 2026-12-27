@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/chhayankjain/agentprobe-toolkit/main/docs/assets/logo.svg" alt="" width="72">
+  <img src="https://raw.githubusercontent.com/chhayankjain/agentprobe-toolkit/main/docs/assets/lens.png" alt="" width="72">
 </p>
 
-<h1 align="center">AgentProbe</h1>
+<h1 align="center">AgentProbe Toolkit</h1>
 
 <p align="center">
   <strong>Find agent failures you didn't think to test.</strong>
@@ -27,7 +27,9 @@
 
 ---
 
-Catch runaway model loops, tools that fail without the agent noticing, and empty replies before your users do. Runs offline in pytest: no API keys, no scenarios to write.
+**A tool raises an error. Does your agent recover, or does the request end?**
+
+AgentProbe Toolkit runs your Python agent through tool failures, runaway loops and empty replies offline in pytest. No API keys or scenarios to write. [Try the support bot](https://agentprobe-toolkit.pages.dev/getting-started/#try-the-support-bot) · [Add to CI](https://agentprobe-toolkit.pages.dev/guides/adopt/#or-use-the-github-action)
 
 ```python
 from agentprobe.sweep import sweep
@@ -39,11 +41,11 @@ def test_the_agent_survives_failures():
     sweep(chat, "Where is order 42?").assert_ok()
 ```
 
-The LangGraph support bot in [`examples/sweep`](https://github.com/chhayankjain/agentprobe-toolkit/tree/main/examples/sweep) passes its own tests. On its original configuration (`build_chat(hardened=False)`), that one line finds 9 failing scenarios and 3 problems:
+The LangGraph support bot in [`examples/sweep`](https://github.com/chhayankjain/agentprobe-toolkit/tree/main/examples/sweep) passes its own tests. On its original configuration (`build_chat(hardened=False)`), that one line finds 10 failing scenarios and 3 problems:
 
 1. **If a tool raises, the request ends**: errors, timeouts and rate limits on both tools.
-2. **A model that keeps calling tools isn't stopped**: still going after 60 model calls.
-3. **The user gets an empty reply** when the model returns nothing.
+2. **The user gets an empty reply** when the model returns nothing, also right after a tool result.
+3. **A model that keeps calling tools isn't stopped**: still going after 60 model calls.
 
 Each comes with the usual fix. The example's exported `chat` applies those fixes and passes the sweep.
 
@@ -51,7 +53,7 @@ Each comes with the usual fix. The example's exported `chat` applies those fixes
 <summary>The full report (CI fails if it stops matching a real run)</summary>
 
 ```text
-AgentProbe sweep: 16 scenarios (7 passed, 9 failed). Tools: lookup_order, refund_order
+AgentProbe sweep: 17 scenarios (7 passed, 10 failed). Tools: lookup_order, refund_order
 
 3 problems found:
 
@@ -60,18 +62,18 @@ AgentProbe sweep: 16 scenarios (7 passed, 9 failed). Tools: lookup_order, refund
    e.g. lookup_order raises an error: raised in place of the tool, whose own code didn't run; the request ended with ToolCallAPIError: Tool API returned HTTP 503
    Usual fix: catch tool exceptions and send the error back to the model (LangGraph: ToolNode(handle_tool_errors=True), or try/except around each tool call). The sweep raised these errors in place of the tools, so their own code didn't run: a tool that already catches its errors and returns a message can't end the request this way.
 
-2. A model that keeps calling tools isn't stopped cleanly (1 scenario)
-   e.g. model keeps calling tools: not stopped: still calling tools after 60 model calls (the sweep's limit; raise loop_cap= if the agent has a higher one)
-   Usual fix: set a step limit (LangGraph: recursion_limit) and return a clear reply when it's reached, instead of an error.
-
-3. The user gets an empty reply (1 scenario)
+2. The user gets an empty reply (2 scenarios)
    e.g. model returns an empty reply: the request ended without an error, but the user got no visible reply
    Usual fix: make every path end with a visible reply: the model's answer, or your own message when a limit or an error stops the run. A streaming route must send that message too, even when no tokens were streamed.
+
+3. A model that keeps calling tools isn't stopped cleanly (1 scenario)
+   e.g. model keeps calling tools: not stopped: still calling tools after 60 model calls (the sweep's limit; raise loop_cap= if the agent has a higher one)
+   Usual fix: set a step limit (LangGraph: recursion_limit) and return a clear reply when it's reached, instead of an error.
 ```
 
 </details>
 
-- **No scenarios to write.** Every tool errors, times out, is rate limited and returns nothing; the model calls an unknown tool, sends invalid arguments, loops and replies with nothing.
+- **No scenarios to write.** Every tool errors, times out, is rate limited and returns nothing; the model calls an unknown tool, sends invalid arguments, loops, replies with nothing, and narrates a tool call, then goes silent.
 - **Nothing passes by accident.** A scenario the sweep couldn't exercise is reported as *not tested*, never as passed.
 - **Findings stay fixed.** Keep the scenario you fixed as a regression test ([below](#keep-what-it-finds-fixed)).
 - **It tests your code, not the model.** The sweep scripts the model's replies, so every run gives the same result and needs no key. What it checks is your app's own handling: whether a tool's error reaches the model, whether a loop is stopped, whether the user gets a reply. How a real model reasons about an error is a separate question, for tests that call a real model ([Real models in CI](https://agentprobe-toolkit.pages.dev/guides/ci/#real-models-in-ci)).
@@ -105,11 +107,11 @@ def test_a_looping_model_is_stopped_at_the_limit():
     assert "limit" in report.result("stuck").answer.lower()
 ```
 
-Adding the sweep to a project you maintain: [Add AgentProbe to an existing project](https://agentprobe-toolkit.pages.dev/guides/adopt/).
+Adding the sweep to a project you maintain: [Add AgentProbe Toolkit to an existing project](https://agentprobe-toolkit.pages.dev/guides/adopt/).
 
 ## Test the failures you already suspect
 
-When you know the failure that matters, say a payment service that's down, make it happen on purpose and check what the agent did about it. AgentProbe wraps the tools your agent already uses (`answer(question, tools)` and a dict `TOOLS` here), fails them deterministically, and checks behavior, not just wording:
+When you know the failure that matters, say a payment service that's down, make it happen on purpose and check what the agent did about it. AgentProbe Toolkit wraps the tools your agent already uses (`answer(question, tools)` and a dict `TOOLS` here), fails them deterministically, and checks behavior, not just wording:
 
 ```python
 from agentprobe.testing import probe
@@ -190,11 +192,11 @@ How wrapping, concurrency, deadlines and cleanup work is documented in [How prob
 
 ## Contributing
 
-Contributions are welcome. [Good first issues](https://github.com/chhayankjain/agentprobe-toolkit/labels/good%20first%20issue) need no model or API key; setup and workflow are in [CONTRIBUTING.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/CONTRIBUTING.md), and the plan is in [ROADMAP.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/ROADMAP.md). If you use AgentProbe on a real agent, feedback in [#68](https://github.com/chhayankjain/agentprobe-toolkit/issues/68) or [Discussions](https://github.com/chhayankjain/agentprobe-toolkit/discussions) is especially valuable. Questions go to [SUPPORT.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/SUPPORT.md); how the project is run is in [GOVERNANCE.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/GOVERNANCE.md).
+Contributions are welcome. [Good first issues](https://github.com/chhayankjain/agentprobe-toolkit/labels/good%20first%20issue) need no model or API key; setup and workflow are in [CONTRIBUTING.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/CONTRIBUTING.md), and the plan is in [ROADMAP.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/ROADMAP.md). If you use AgentProbe Toolkit on a real agent, feedback in [#68](https://github.com/chhayankjain/agentprobe-toolkit/issues/68) or [Discussions](https://github.com/chhayankjain/agentprobe-toolkit/discussions) is especially valuable. Questions go to [SUPPORT.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/SUPPORT.md); how the project is run is in [GOVERNANCE.md](https://github.com/chhayankjain/agentprobe-toolkit/blob/main/GOVERNANCE.md).
 
 ## Research
 
-AgentProbe began as the toolkit behind the peer-reviewed paper: C. Jain, S. Pattnaik and E. Pinsky, "AgentProbe: Systematic Fault Injection and Observability for Evaluating the Reliability of LLM-Based Intelligent Agents", *Machine Learning and Knowledge Extraction* 8(12), 417 (2026), [doi:10.3390/make8120417](https://doi.org/10.3390/make8120417). The benchmark, failure taxonomy and experiment data are in [`research/`](https://github.com/chhayankjain/agentprobe-toolkit/tree/main/research).
+AgentProbe Toolkit grew out of the peer-reviewed paper: C. Jain, S. Pattnaik and E. Pinsky, "AgentProbe: Systematic Fault Injection and Observability for Evaluating the Reliability of LLM-Based Intelligent Agents", *Machine Learning and Knowledge Extraction* 8(12), 417 (2026), [doi:10.3390/make8120417](https://doi.org/10.3390/make8120417). The benchmark, failure taxonomy and experiment data are in [`research/`](https://github.com/chhayankjain/agentprobe-toolkit/tree/main/research).
 
 ## License
 

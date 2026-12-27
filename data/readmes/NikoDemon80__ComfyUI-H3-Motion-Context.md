@@ -118,6 +118,16 @@ Ctrl K searches settings and help together.
   yourself, for models made for an exact list. It replaces Steps and
   Scheduler, and **Fill from scheduler** gives you their numbers to start
   from. The refine and the upscale keep their own steps.
+- **Samplers and schedulers** (Clip, More settings): everything your ComfyUI
+  has, including what other packs add, such as RES4LYF's `beta57`,
+  `bong_tangent` and `res_2m`. One a workflow asks for that you don't have
+  is marked missing, never swapped for another.
+- **Low-res quality (CRF)** (Video) sets how the low-res clips' own video
+  files are saved: 16 unless you change it, 10 to 14 if they go to an
+  editor. It applies to new takes, and never changes the chain or the
+  upscale, which work from the saved latent.
+- **Live preview:** the switch above the low-res player. See
+  [Live preview](#live-preview).
 - **Refine, upscale, 48 fps and sharpen** are built in, with the same code
   as the separate nodes.
 - **Story:** switch the Prompt tab from Single clip to Story and an LLM writes
@@ -145,6 +155,28 @@ Some options need another pack:
 | RefMods | ComfyUI-MiniMaxH3Mod |
 | Spark in Sparse Attention | ComfyUI 0.48.0 or newer |
 | Geiru protection | Roycho's Geiru Context Suite |
+
+### Live preview
+
+Switch on **Live preview** above the low-res player, and the clip being made
+shows there while it samples. After every step you see the whole new part so
+far, looping at its real speed, through the main pass and the low-res refine.
+The finished clip then takes its place. The x hides it for that run.
+
+- **Rough** is what you get by default: small and blurry, but enough to see
+  the motion and stop a bad clip early. It is worked out on the CPU and
+  costs next to nothing.
+- **Sharp** needs `taeh3.safetensors` (about 23 MB), madebyollin's tiny H3
+  decoder, in `ComfyUI/models/vae_approx`. Get it from
+  [madebyollin/taehv](https://github.com/madebyollin/taehv/tree/main/safetensors).
+  Kijai's older 2D file has the same name and does not work here. Sharp
+  shows up to 12 frames, and fewer when making them takes more than a tenth
+  of a step. On an 8 GB card it added about half a second a step to a 192
+  frame, 0.41 MP clip (about 4%). If the graphics card runs out of memory for it, the rest of
+  that clip's preview is rough.
+- The first steps are mostly noise. That is what the clip looks like then.
+- It never changes the clip: the same seed gives the same result with it on
+  or off, and an error in the preview never stops a run.
 
 ### Plugins
 
@@ -1200,6 +1232,32 @@ billion parameters work on each word, so most of the model can sit in
 system RAM and it still writes at a usable speed. Qwen3.6 35B A3B works the
 same way and handles the job too.
 
+Running **Basalt** instead of llama.cpp? In Nexus's Enhancer section pick My
+own server and type its address, such as `http://127.0.0.1:8080`. Start it
+with `--vision dynamic` and a context of 24576 or more. Nexus tells it to
+unload its model before every render, and it loads again when it's next
+needed. Switch that off under the address if Basalt runs on another card or
+computer. Any other server of your own works too, but keeps its memory
+during renders.
+
+The address has to be plain: `http://` or `https://`, a name or number, a
+port and a path if your server has one. Nexus doesn't follow a server that
+sends it on to another address, so type the final one.
+
+Three boxes under the address are for any server of your own:
+
+- **API key**, if the server asks for one. It is saved on this computer,
+  only ever sent to that address, never shown again and never put in a
+  workflow. Changing the address means typing the new server's key.
+- **Model name**, for online services and servers with several models. Type
+  it the way the server names it. It writes, and describes pictures if it
+  can see them. Left empty, the server uses the model it has loaded.
+- **Longest answer**, in tokens, the LLM's thinking included. Left on Auto
+  it is 3072 for Enhance, 400 for Describe and 4096 for Story, with 12288
+  more when thinking is on. Raise it if answers get cut off, for example
+  with a model that always thinks, and keep it below the server's context
+  size.
+
 An empty Temperature uses 0.7. Any other sampling box left empty sends
 nothing, so llama-server uses its general value, not one tuned for your
 model. Qwen's own settings for Qwen4 35B A3B, which the panel's LLM section
@@ -1215,7 +1273,10 @@ shows too:
 | Repeat penalty | 1.0 | 1.0 |
 
 Thinking off is the one to start with: it is faster, and Story already
-works in small steps.
+works in small steps. Enhance follows the same setting, and Nexus has a
+Thinking switch for it in its Enhancer section. With it on, Nexus starts
+the LLM with a context size of at least 24576 so the thinking fits, and asks
+once more without thinking if it still runs out of room.
 
 **Extra flags** (in the LLM section here and under Nexus's enhancer
 settings; shared, kept on this computer, never in a workflow) adds your
@@ -1223,8 +1284,10 @@ own llama-server flags to the end of its start line, typed as on a command
 line: for example flash attention, KV cache types, thread counts, batch
 size, or keeping some MoE expert layers in system RAM. A flag of yours that
 sets the context size, GPU layers or thinking replaces the panel's setting.
-The model, vision file, host, port and API key are set for you, so those
-flags are refused and the LLM won't start until they're removed. The
+Only flags for speed, memory and sampling are allowed, because anyone who
+can open your ComfyUI page can change this box. Any other flag is refused,
+the panel names it, and the LLM won't start until it's removed. If you need
+one of those, start llama-server yourself and pick My own server. The
 console's "Starting the LLM" line shows the full command. Story always
 starts the LLM with a context size of at least 24576, whatever the panel
 says, because prompts come out broken or cut short with less. A higher
@@ -1522,11 +1585,15 @@ python tests/_frame_smooth_test.py   # 48 fps: frames stitched around ComfyUI's 
 python tests/_frame_rate_node_test.py # chain upscale at 48 fps end to end with fakes
 python tests/_separate_test.py       # 1x, clips made on their own, copies saved to output/video
 python tests/_csrf_test.py           # the panel's requests pass over https and proxies, other sites refused
+python tests/_safety_test.py         # what a browser or a shared workflow must not be able to do
+python tests/_work_dirs_test.py      # working folders get normal permissions and are cleaned up
+python tests/_thumbs_test.py         # the small copies the panels show, and the route that sends them
 python tests/_clip_record_test.py    # conditioning round trip, LoRAs read from a workflow, LoRAs swapped on a copy
 python tests/_clip_record_node_test.py # chain upscale with clips that carry their conditioning and LoRAs
 python tests/_sharpen_test.py        # sharpening, and that off changes nothing
 python tests/_nexus_models_test.py   # Nexus: loading, LoRAs, speed patches
 python tests/_nexus_pipeline_test.py # Nexus: a clip from prompt to saved take, plugins, upscale
+python tests/_live_preview_test.py   # Nexus: which frames the live preview shows and when, and that it never stops a clip
 python tests/_nexus_song_test.py     # Nexus: which part of the audio track each clip gets
 python tests/_nexus_store_test.py    # Nexus: presets and settings files
 python tests/_nexus_view_test.py     # Nexus: takes, players, movies
@@ -1645,6 +1712,10 @@ node, from
 [ComfyUI-PlagueKind-Nodes](https://github.com/PlagueKind/ComfyUI-PlagueKind-Nodes)
 1.6.0 (MIT), which added auto tiling and joint steps.
 
+The sharp live preview uses **madebyollin**'s
+[TAEH3](https://github.com/madebyollin/taehv) (MIT), through ComfyUI's own
+copy of its code.
+
 If you build something long with this, numbers are more useful than praise.
 Open an issue.
 
@@ -1666,6 +1737,9 @@ Open an issue.
 | `chain_upscale.py` | The refine: tiles sized from a token budget, stepped together, with the head held. |
 | `chain_noise.py` | Noise laid on the chain timeline, so clips share it across the overlap. |
 | `video_out.py` | Writes clip and movie videos (H.264, H.265, ProRes) at 24 or 48 fps, on the GPU when it can with a CPU fallback, joins clips into the movie by copying their video, and makes the player's browser copies and dragged frames. No torch. |
+| `safe_paths.py` | Keeps paths and media from a browser or workflow in bounds, and this computer's folders out of messages. |
+| `work_dirs.py` | Working folders with the output folder's normal permissions, so finished clips aren't locked to one user. |
+| `thumbs.py` | Small copies of the reference pictures and videos, for the panels to show. |
 | `clip_record.py` | What each clip carries for Chain Upscale: its conditioning, stored as tensors plus JSON, and its LoRAs, read from the workflow. Also swaps the wired model's LoRAs for the clip's, on a copy. |
 | `frame_smooth.py` | 48 fps: hands frames to ComfyUI's own frame interpolation nodes a few at a time and stitches what comes back. Checks the nodes still work the way it expects. |
 | `upscale_join_blend.py` | The fade from the previous clip's upscale into this clip's head, with refine off. |
@@ -1676,6 +1750,7 @@ Open an issue.
 | `vram.py` | Clears the graphics card between steps, by how much memory the card has. No torch. |
 | `nexus_node.py`, `nexus_pipeline.py` | H3 Motion Context Nexus, and what one run does, step by step. |
 | `nexus_registry.py`, `nexus_models.py`, `nexus_refs.py` | What Nexus knows about H3, its model loading and speed patches, and its references. |
+| `nexus_preview.py` | The live preview: each step's frames, rough or with taeh3, for the panel to loop. |
 | `nexus_song.py` | The audio track: each clip's part, and the original sound put back. |
 | `nexus_enhance.py`, `nexus_llm.py`, `prompts/` | The enhancer, the llama.cpp server it runs, and its built in system prompts. |
 | `nexus_story.py` | Story inside Nexus: what Story reads from Nexus's panel instead of a workflow, and following takes. |

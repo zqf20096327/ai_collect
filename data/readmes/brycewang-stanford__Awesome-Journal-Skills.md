@@ -1,7 +1,7 @@
 # Awesome Journal Skills (AJS)
 
 <p align="center">
-  <img src="assets/banner-zh.png" alt="Awesome Journal Skills (AJS)：4166 个 Agent Skill、300 个 Pack、744 个期刊与会议 venue" width="100%">
+  <img src="assets/banner-zh.png" alt="Awesome Journal Skills (AJS)：4202 个 Agent Skill、303 个 Pack、758 个期刊与会议 venue" width="100%">
 </p>
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
@@ -92,7 +92,7 @@
     <a href="#-skill-pack-一览">📚 Skill Pack 一览</a> ·
     <a href="#-如何使用">⚡ 如何使用</a> ·
     <a href="showcase/README.md">🧪 自动实证 Showcase（真实运行证据）</a> ·
-    <a href="shared-resources/journal-selection/venue-index.tsv">🔎 Venue 索引（744 个 venue，机读表）</a> ·
+    <a href="shared-resources/journal-selection/venue-index.tsv">🔎 Venue 索引（758 个 venue，机读表）</a> ·
     <a href="#-路线图">🗺 路线图</a> ·
     <a href="README.en.md">🌐 English</a>
   </sub>
@@ -379,7 +379,7 @@
 用 rt-journal-match：这是我的摘要，该投哪几本、按什么顺序投？
 ```
 
-它会先给稿子画像，再从 **744 本刊/会**的索引里排出 reach / match / safe 三档，并提前写好改投阶梯。
+它会先给稿子画像，再从 **758 本刊/会**的索引里排出 reach / match / safe 三档，并提前写好改投阶梯。
 
 选刊的检索环节不是自说自话，而是**一条可以自己跑的命令**：
 
@@ -388,11 +388,11 @@ python3 tools/match_venues.py --title "..." --abstract "..." \
         --discipline economics/labor --lane empirical --top 15
 ```
 
-评测打的就是这条命令走的同一段代码——1738 篇论文的 gold set 切成调参一半、报数一半，**只给标题**这种最苛刻的问法，留出集 recall@10 = 65.7%；贴上摘要（作者真正会做的事）是 71.9%，给对学科是 77.7%（[`eval/RESULTS.md`](shared-resources/journal-selection/eval/RESULTS.md)）。每本刊/会有**两套词表**：一套来自这个仓库自己写的流程散文，一套来自它实际发表过的文章标题——后者是 2026-08 新增的，只它一项就把标题检索从 46.3% 抬到 65.7%，并把「真实 venue 在任何深度都检索不到」的比例从 15% 压到 3.8%。检索只负责**给出该读哪几本**，投不投仍要打开每本刊自己的 pack 和 source-map 来判断。
+评测打的就是这条命令走的同一段代码——1739 篇论文的 gold set 切成调参一半、报数一半，**只给标题**这种最苛刻的问法，留出集 recall@10 = 65.3%；贴上摘要（作者真正会做的事）是 72.8%，给对学科是 77.8%（[`eval/RESULTS.md`](shared-resources/journal-selection/eval/RESULTS.md)）。每本刊/会有**两套词表**：一套来自这个仓库自己写的流程散文，一套来自它实际发表过的文章标题——后者是 2026-08 新增的，只它一项就把标题检索从 45.9% 抬到 65.3%，并把「真实 venue 在任何深度都检索不到」的比例从 15% 压到 3.8%。检索只负责**给出该读哪几本**，投不投仍要打开每本刊自己的 pack 和 source-map 来判断。
 
 定了阶梯还可以算账：`rt-ladder-ev` 把「先冲顶刊再降级」和「直接从第二档起投」换算成月数与最终发出去的概率——真正吃掉一年的是**顺序**，不是某一本刊。
 
-> **只想找某一本刊？**[**CATALOG.md**](CATALOG.md) 按学科列出全部 744 本刊/会，每本都标注了要安装的插件名（机器可读版：[`catalog.json`](catalog.json)）。
+> **只想找某一本刊？**[**CATALOG.md**](CATALOG.md) 按学科列出全部 758 本刊/会，每本都标注了要安装的插件名（机器可读版：[`catalog.json`](catalog.json)）。
 
 ### 🧭 目录
 
@@ -419,7 +419,7 @@ python3 tools/match_venues.py --title "..." --abstract "..." \
 | <a id="discipline-agri-env-earth"></a>🌱 **农业·环境·地球科学** | 农业系统 · 作物 · 环境科学 · 气候 · 生态保护 · 地球系统 | Field Crops Research · Agricultural Systems · ES&T · Global Environmental Change · Conservation Biology · Global Change Biology | 深度包 + 农业环境广度合集 |
 | <a id="discipline-sport-science"></a>🏅 **体育科学** | 运动训练 · 体育教育 · 运动人体科学 · 体育社会科学 | 《体育科学》·《北京体育大学学报》·《上海体育学院学报》 | 中文体育学广度合集 |
 
-<sub>共 <b>300 个 pack / 4166 个 skill</b>。"深度包"= 单刊单会全流程（约 12 个 skill）；"广度合集"= 每个 venue 一个轻量"选刊定位 + 写作风格"skill 加一个 router。</sub>
+<sub>共 <b>303 个 pack / 4202 个 skill</b>。"深度包"= 单刊单会全流程（约 12 个 skill）；"广度合集"= 每个 venue 一个轻量"选刊定位 + 写作风格"skill 加一个 router。</sub>
 
 ---
 
@@ -450,7 +450,7 @@ python3 tools/match_venues.py --title "..." --abstract "..." \
 |  |  |  |  |
 |---|---|---|---|
 | [Kuaiji-Yu-Jingji-Yanjiu/](Kuaiji-Yu-Jingji-Yanjiu/)<br><sub>《会计与经济研究》</sub> | [Kuaiji-Yanjiu/](Kuaiji-Yanjiu/)<br><sub>《会计研究》</sub> | [Yatai-Jingji/](Yatai-Jingji/)<br><sub>《亚太经济》</sub> | [Shenji-Yu-Jingji-Yanjiu/](Shenji-Yu-Jingji-Yanjiu/)<br><sub>《审计与经济研究》</sub> |
-| [Shenji-Yanjiu/](Shenji-Yanjiu/)<br><sub>《审计研究》</sub> | [Zhongguo-Kexueyuan-Yuankan/](Zhongguo-Kexueyuan-Yuankan/)<br><sub>《中国科学院院刊》</sub> | [Jingji-Guanli/](Jingji-Guanli/)<br><sub>《经济管理》</sub> | [Kuaiji-Pinglun/](Kuaiji-Pinglun/)<br><sub>《会计评论》</sub> |
+| [Shenji-Yanjiu/](Shenji-Yanjiu/)<br><sub>《审计研究》</sub> | [Zhongguo-Kexueyuan-Yuankan/](Zhongguo-Kexueyuan-Yuankan/)<br><sub>《中国科学院院刊》</sub> | [Jingji-Guanli/](Jingji-Guanli/)<br><sub>《经济管理》</sub> | [Kuaiji-Pinglun/](Kuaiji-Pinglun/)<br><sub>《中国会计评论》</sub> |
 | [Jingjixue-Jikan/](Jingjixue-Jikan/)<br><sub>《经济学（季刊）》</sub> | [Zhongguo-Jingji-Wenti/](Zhongguo-Jingji-Wenti/)<br><sub>《中国经济问题》</sub> | [Zhongguo-Gongye-Jingji/](Zhongguo-Gongye-Jingji/)<br><sub>《中国工业经济》</sub> | [Gonggong-Guanli-Pinglun/](Gonggong-Guanli-Pinglun/)<br><sub>《公共管理评论》</sub> |
 | [Zhongguo-Nongcun-Jingji/](Zhongguo-Nongcun-Jingji/)<br><sub>《中国农村经济》</sub> | [Zhongguo-Nongcun-Guancha/](Zhongguo-Nongcun-Guancha/)<br><sub>《中国农村观察》</sub> | [Zhongguo-Ruan-Kexue/](Zhongguo-Ruan-Kexue/)<br><sub>《中国软科学》</sub> | [Guanli-Xuebao/](Guanli-Xuebao/)<br><sub>《管理学报》</sub> |
 | [Zhongguo-Guanli-Kexue/](Zhongguo-Guanli-Kexue/)<br><sub>《中国管理科学》</sub> | [Zhongguo-Xingzheng-Guanli/](Zhongguo-Xingzheng-Guanli/)<br><sub>《中国行政管理》</sub> | [Jinrong-Pinglun/](Jinrong-Pinglun/)<br><sub>《金融评论》</sub> | [Jingji-Shehui-Tizhi-Bijiao/](Jingji-Shehui-Tizhi-Bijiao/)<br><sub>《经济社会体制比较》</sub> |
@@ -674,6 +674,9 @@ python3 tools/match_venues.py --title "..." --abstract "..." \
 | 封面 | 期刊 | Pack | 学科 | 技能数 |
 |:----:|------|------|------|-------:|
 | — | **《系统工程学报》** Journal of Systems Engineering | [Journal-of-Systems-Engineering-Skills/](Journal-of-Systems-Engineering-Skills/) | 系统工程 | 12 |
+| — | **《计量经济学报》** China Journal of Econometrics | [China-Journal-of-Econometrics-Skills/](China-Journal-of-Econometrics-Skills/) | 计量经济学 | 12 |
+| — | **《统计研究》** Statistical Research | [Statistical-Research-Skills/](Statistical-Research-Skills/) | 统计学 | 12 |
+| — | **《情报学报》** Journal of the China Society for Scientific and Technical Information | [Journal-of-the-China-Society-for-Scientific-and-Technical-Information-Skills/](Journal-of-the-China-Society-for-Scientific-and-Technical-Information-Skills/) | 情报学 | 12 |
 
 ### 社会科学 · 中文顶刊 —— 深度独立包
 
@@ -754,7 +757,4 @@ python3 tools/match_venues.py --title "..." --abstract "..." \
   <a href="Chinese-SocialScience-Journal-Skills/skills/nankai-economic-studies/"><img src="assets/covers/nankai-economic-studies.png" alt="《南开经济研究》" width="100"></a>
   <a href="Chinese-SocialScience-Journal-Skills/skills/public-finance-research/"><img src="assets/covers/public-finance-research.png" alt="《财政研究》" width="100"></a>
   <a href="Chinese-SocialScience-Journal-Skills/skills/reform/"><img src="assets/covers/reform.png" alt="《改革》" width="100"></a>
-  <a href="Chinese-SocialScience-Journal-Skills/skills/reform-of-economic-system/"><img src="assets/covers/reform-of-economic-system.png" alt="《经济体制改革》" width="100"></a>
-  <a href="Chinese-SocialScience-Journal-Skills/skills/research-on-economics-and-management/"><img src="assets/covers/research-on-economics-and-management.png" alt="《经济与管理研究》" width="100"></a>
-  <a href="Chinese-SocialScience-Journal-Skills/skills/research-on-financial-and-economic-issues/"><img src="assets/covers/research-on-financial-and-economic-issues.png" alt="《财经问题研究》" width="100"></a>
-  <a href="Chinese-SocialScience-Journal-Skills/skills/review-of-political-economy/"><img src="assets/covers/rev
+  <a href="Chinese-SocialScience-Journal-Skills/skills/reform-of-economic-system/"><img src="assets/covers/reform-of-economic-system.png" alt="《经济体制改革》" wi

@@ -1,17 +1,48 @@
-# Scientific Learning Skills
+# Scientific Learning Skills · CodeLab
 
-> **AI tutors explain too early. We diagnose first.**
->
-> 先诊断，再讲解：识别学习者*为什么*卡住，给最小的针对性干预，用变式题验证真正理解。
+**读一段源码，只写最值得想的几行。** Agent 先追踪一个输入，再根据你卡住的地方设计练习。代码写在独立小窗里，写错了能看到第一个反例和变量怎样变化。做对之后，换个条件讲讲为什么。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-![Platforms](https://img.shields.io/badge/Platform-Claude%20Code%20|%20ZCode%20|%20Codex%20|%20OpenClaw%20|%20GPTs%20|%20Generic-lightgrey)
+[代码学习指南](./docs/code-learning-agent.md) · [通用分步练习](./docs/tutor.md) · [安装其他 Skill](#快速开始) · [验证范围](#证据边界与本地验证) · [English](./README.en.md) · [MIT](./LICENSE)
 
-[Quick Start](#快速开始) · [Demo](./demo/) · [证据](#证据边界与本地验证) · [设计对比](#设计对比示例) · [测试指南](./docs/testing-guide.md) · [English](./README.en.md)
+## 先试一次
 
----
+需要 Python 3.10 或更新版本。基础功能仅用标准库，无需模型密钥。
 
-## 一套教学法，不是一个 Prompt 堆
+```bash
+git clone https://github.com/hwl668/Scientific-learning-skills-.git
+cd Scientific-learning-skills-
+python -m learning_agent code --demo micrograd
+```
+
+**Windows** 下载并解压仓库后，双击 [CodeLab.cmd](./CodeLab.cmd) 可直接打开一道独立小练习。macOS / Linux 可以运行 `python -m learning_agent code --demo micrograd --popup`。保留终端，结束时按 Ctrl+C。
+
+| 学习目标 | 入口 |
+|---|---|
+| 先把循环、分支和状态更新写熟 | `python -m learning_agent code --demo python` |
+| 理解反向传播为什么要累加 | `python -m learning_agent code --demo micrograd` |
+| 读懂 token 移位、注意力遮罩和训练 | `python -m learning_agent code --demo nanogpt` |
+| 拿自己的函数做练习 | `python -m learning_agent code --repo /path/to/project --symbol my_function` |
+| 练习条件概率，答错后换题 | `python -m learning_agent practice conditional` |
+
+![CodeLab 从有行号的源码打开短练习](./docs/images/workshop.png)
+
+## 让 Agent 现场出题
+
+在本项目的 Codex 或支持工具的宿主里说：
+
+> 带我读这个仓库的训练循环。我会 Python，但总弄混梯度清零和累积。追踪一个 batch，讲到关键处就给我开个小窗，让我补两三行。写完再根据我的答案决定下一步。
+
+Agent 核对文件和行号，选择最能区分两种理解的输入，设计脚手架、边界测试和追问。你可以只写 TODO 的部分。小窗提供 Tab 缩进、Ctrl / ⌘ + Enter 运行、自动保存、逐行追踪和复述。用「复制续学指令」可回到 Agent 对话。
+
+**举个例子**，两条路径都经过 x。只考虑两条新路径时，作答在旧梯度为 0 的样例上通过。一旦旧梯度为 7，结果给出 5，预期是 12。此时最值得问的是「那 7 在哪一步丢了？」。看过反馈后通过会单独记录，后续可以改成 x 在同一项中出现两次的变式。
+
+[查看小窗和反例截图](./docs/images/agent-practice.png) · [看出题字段与参考实现（含答案）](./skills/code-learning/references/branch-drill.json)
+
+- **宿主带练**由 Codex 等 Agent 现场出题、解释和评阅，无需再配第二个模型。可运行 `python scripts/build_code_skill.py` 生成能带到其他项目的 `dist/code-learning.zip`。
+- **独立离线使用**提供 3 条路线共 15 道内置练习，并能从自己的 Python 源码提取短语句进行结构对照。若有兼容的模型端点，可显式启用 [页面出题](./docs/code-learning-agent.md)。
+- **验证范围**覆盖本地练习的有限样例、语句对照和模型评阅，三者各自标记。程序不会导入仓库或直接执行任意 Python。截图使用模拟作答，不代表真人学习收益。
+
+## 其他学习能力
 
 同一个问题，「讲得多」和「教得好」是两回事。本项目把**诊断 → 干预 → 验证 → 迁移**做成可组合的 Agent Skills，让模型先判断学习者卡在哪，再决定说什么：
 
@@ -32,27 +63,7 @@
   变式迁移（换条件还会做，才算真懂）──► 写入记忆，间隔复习
 ```
 
-9 个子 Skill 按**学习阶段**分工（而不是按学科堆数量）：零基础 / 模糊理解 / 深化 / 解题 / 错题 / 单词 / 背诵 / 计划，加 1 个路由总入口。配套确定性复习引擎（SM-2 风格间隔调度）和路由一致性 CI 门禁。
-
----
-
-## 它能做什么
-
-### 新增：用 Codex 带你学真实代码
-
-对 Codex 说：“带我学 micrograd，先讲框架，再带我写关键代码，最后检查我是否真的理解。”
-
-代码学习 Agent 已提供源码地图与行号定位、入口/依赖驱动的阅读路线、静态调用线索、Python notebook 代码单元、关键代码练习、反馈记录和跨会话续学。v0.5 新增五种可验证的标量反向传播练习、失败反例与补练建议；32 条材料回归 + 16 条带练回归可本地复跑。
-Codex 负责推理、讲解与工具调用，本地 Python 工具保存可追溯的进度和考核证据，无需额外 API key。
-带有 micrograd / nanoGPT 两套固定版本的 MIT 源码教学快照；也可读取自己的 Python 仓库。
-
-```bash
-python -m learning_agent.code_learning start --demo micrograd
-# 或 start --repo /path/to/your/repo --goal "理解一次训练的数据流"
-```
-
-使用返回的 session ID 继续：`python -m learning_agent.code_learning resume SESSION_ID`。
-完整用法、Codex 工具桥与边界见 [代码学习 Agent](./docs/code-learning-agent.md)。它是有状态的 agent 原型；客观练习测试与模型评阅分别记录，尚无真人学习效果证据。
+9 个子 Skill 和 1 个总入口覆盖代码学习、零基础、模糊理解、深化、解题、错题、单词、背诵和计划。通用带练支持矩阵、极限、条件概率、二分查找和恒力做功。可用 `python -m learning_agent topics` 查看主题，用 `report` 查看卡点与到期计划，用 `review` 回访。详见 [分步练习和自编课程](./docs/tutor.md)。
 
 > 下列内容是仓库中编写的行为示例，用于展示 Skill 期望的交互形式；不是受控对照实验、实时模型生成记录或真实用户学习证据。
 
@@ -63,10 +74,10 @@ python -m learning_agent.code_learning start --demo micrograd
 
 📌 已存入记忆（新词，明天复习）
 
-含义：1. 逐渐削弱（六级中频） 2. 挖墙脚
+含义：1. 逐渐削弱 2. 挖墙脚
 词根：under（在下面）+ mine（挖）→ 在底下挖 → 掏空根基
 形近词陷阱：undermine vs underline vs underestimate
-考试怎么考：六级选词填空经典辨析，阅读同义替换（= weaken）
+考试怎么考：可练习选词填空辨析，阅读同义替换（= weaken）
 常见误区：和 underestimate 混用——前者是破坏，后者是低估
 备考建议：被动识别即可。行动：① 抄下形近词对比表 ② 做 3 道选词填空真题
 ```
@@ -177,7 +188,9 @@ Q3: 关键词"直接现实性"→ 请复述相关要点。
 
 ## 快速开始
 
-**方式一：`npx skills add`（推荐，任何支持 Agent Skills 的宿主）**
+**方式一，按需安装 Markdown Skill**
+
+只复制 Skill 目录可能缺少本地 Python 运行时。要使用练习小窗，请优先用完整仓库或 [独立 Skill 包](./docs/code-learning-agent.md)。
 
 ```bash
 npx skills add hwl668/Scientific-learning-skills-
@@ -220,9 +233,9 @@ python -B -m learning_agent.eval.runner --suite evals/cases/smoke.jsonl --report
 
 两条命令都对仓库内的静态文本做启发式规则检查，不会调用模型生成新回复。
 
-## v0.2 / v0.3：实验性 Learning Agent 模块
+## 可组合的学习模块
 
-项目目前是 **Skill Pack + 可独立运行的实验性 CLI 模块**。Skill 定义教学行为；路由、诊断、记忆调度、评测、提示编译和案例库可以分别通过命令行运行。这些模块尚未串成一个持久化、端到端的学习产品。v0.3 还包含一个 learned-router baseline，用合成训练数据学习 skill routing，并设置 `non-learning` 类与低置信度 fallback。
+代码学习和分步练习都支持跨会话续学。以下旧接口继续保留，可单独使用。learned router 用合成训练数据学习路由，并设置 non-learning 类与低置信度回退。
 
 | 模块 | 作用 | 命令 |
 |------|------|------|

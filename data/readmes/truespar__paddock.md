@@ -31,7 +31,7 @@ and the Studio in one window and our Metal backend running the models. It lives 
 
 ## macOS support (pre-release)
 
-macOS support is available in [v0.1.26](https://github.com/truespar/paddock/releases/tag/v0.1.26)
+macOS support is available in [v0.1.27](https://github.com/truespar/paddock/releases/tag/v0.1.27)
 for Apple Silicon running **macOS 26 or later**. The native app is pre-release;
 expect visual glitches and incomplete features. The native Swift app is under
 active development and is not yet feature-complete.
@@ -183,6 +183,10 @@ Every model below runs on the engine today. Sizes are the checkpoint's own, and
 **Speech**
 
 - **Qwen3-ASR** 1.7B, and **Qwen3 Forced Aligner** 0.6B
+- **Cohere Transcribe 2** (Cohere) - 2B and Nano (450M); recordings up to 4
+  hours in 14 languages, verbatim or clean, with word timestamps from the
+  model's own heads and automatic language detection, and it times a
+  transcript you already have. NVIDIA GPUs for now
 - **Granite Speech 4.1** - 2B and 2B Plus
 - **Nemotron 3 Diarization** (NVIDIA) - who spoke when, overlapping speakers
   included, in recordings up to 4 hours; the Studio draws it as a speaker

@@ -23,7 +23,7 @@
   <a href="https://github.com/yeufonic/yeufonic/releases"><img src="https://img.shields.io/github/downloads/yeufonic/yeufonic/total?style=flat-square&label=downloads&labelColor=17121f&color=b04dff" alt="downloads"></a>
   <a href="https://github.com/yeufonic/yeufonic/stargazers"><img src="https://img.shields.io/github/stars/yeufonic/yeufonic?style=flat-square&label=stars&labelColor=17121f&color=d94dc4" alt="stars"></a>
   <a href="https://github.com/yeufonic/yeufonic/commits/main"><img src="https://img.shields.io/github/last-commit/yeufonic/yeufonic?style=flat-square&label=last%20commit&labelColor=17121f&color=ff4d94" alt="last commit"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-personal%2C%20non--commercial-fb923c?style=flat-square&labelColor=17121f" alt="licence: personal, non-commercial"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/badge/licence-personal%2C%20non--commercial-fb923c?style=flat-square&labelColor=17121f" alt="licence: personal, non-commercial"></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.fr.md">Français</a> · <a href="README.it.md">Italiano</a> · <a href="README.nl.md">Nederlands</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ar.md">العربية</a></p>
@@ -307,8 +307,10 @@ every scene before anything is filmed, and make any single shot again without re
 
 It needs the ComfyUI engine and an NVIDIA graphics card, on Windows, Linux or Docker, and about 60 GB of free disk
 space. It has been tested on an RTX 4070 Ti SUPER with 16 GB of video memory, in a PC with 64 GB of RAM. The video
-model is larger than that card's memory, so ComfyUI keeps part of it in the PC's own RAM. Smaller cards should be able
-to run it, but expect much slower rendering.
+model is larger than that card's memory, so ComfyUI keeps part of it in the PC's own RAM. Smaller cards can run it
+too, but much more slowly: a user has made full-length videos on an RTX 4060 with 8 GB, in a PC with 32 GB of RAM. As
+a rough guide, a video for a 3-minute song takes about 30 to 40 minutes on the 16 GB card, while the 8 GB one took
+about 30 minutes for each minute of song.
 
 The video model, LTX-2.5 by Lightricks, is an optional 40 GB download that the installer adds: tick
 **Music videos (LTX-2.5)** on Windows, choose it in `yeufonic setup` on Linux, or run

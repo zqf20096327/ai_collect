@@ -49,25 +49,26 @@ All `run` commands share one interface:
 | `--out` | `-` | report path; `-` = stdout |
 | `--engines` | `keenable,exa` | comma-separated engine list |
 | `--num-results` | `5` | top-K fetched and scored per engine |
-| `--snippet-chars` | `2000` | uniform cap on per-result evidence text (`0` = no cap), so engines that return more text get no free evidence; also sent as the snippet-length request budget to engines that accept one (keenable, exa, ceramic), clamped to each API's range; jina has no such parameter, so the client clips the fetched page text to this budget before it reaches the report; brave-llmcontext clips its joined snippets the same way; sofya clips its snippet text the same way |
+| `--snippet-chars` | `2000` | uniform cap on per-result evidence text (`0` = no cap), so engines that return more text get no free evidence; also sent as the snippet-length request budget to engines that accept one (keenable, exa, ceramic, firecrawl), clamped to each API's range; jina has no such parameter, so the client clips the fetched page text to this budget before it reaches the report; brave-llmcontext clips its joined snippets the same way; sofya clips its snippet text the same way |
 | `--limit` / `--sample` / `--seed` | `0` / `stratified` / `0` | deterministic sample of N queries |
 | `--judge-model` / `--judge-concurrency` | env / `8` | LLM judge knobs |
 
-Each engine has one request in flight at a time (scholar runs with
-`--search-concurrency 2`), so latency samples are comparable across engines.
-They time successful requests excluding connection warm-up: the requests that
-open an engine's first connections in a run are not timed, since they pay
-one-time connection setup and, where a bench queries all engines in parallel,
-every engine starting at once. Latency therefore shows performance on repeated
-requests. A later request that has to open a new connection is
-timed and counted in `latency.reconnects`. Per-engine tuning uses env vars: `TAVILY_DEPTH`, `LINKUP_DEPTH`, `NEEDLE_CLAUDE_SEARCH_MODEL`
+Every bench queries all engines in parallel, and each engine has one request in
+flight at a time (scholar runs with `--search-concurrency 2`), so latency samples
+are comparable across engines. They time successful requests excluding connection
+warm-up: the requests that open an engine's first connections in a run are not
+timed, since they pay one-time connection setup and every engine starts at once.
+Latency therefore shows performance on repeated requests. A later request that
+has to open a new connection is timed and counted in `latency.reconnects`.
+Per-engine tuning uses env vars: `TAVILY_DEPTH`, `LINKUP_DEPTH`, `NEEDLE_CLAUDE_SEARCH_MODEL`
 (default `claude-sonnet-5`), `NEEDLE_CHATGPT_SEARCH_MODEL` (default `gpt-5.5`); the engine
 entry fixes Keenable's, Exa's, Parallel's and Perplexity's modes and Brave's
-endpoint (`keenable-realtime` = realtime, `exa` = auto,
+and Octen's endpoints (`keenable-realtime` = realtime, `exa` = auto,
 `exa-instant` = instant, `exa-lite` = lite,
 `parallel` = advanced, `parallel-fast` = fast, `parallel-turbo` = turbo,
 `perplexity` = the default `web` search type, `perplexity-fast` = `fast`,
-`brave` = `/web/search`, `brave-llmcontext` = `/llm/context`). Yep uses the
+`brave` = `/web/search`, `brave-llmcontext` = `/llm/context`,
+`octen` = `/search`, `octen-premier` = `/search-premier`). Yep uses the
 Balanced Search API with English results, highlights and publication dates. A failed
 search scores zero when the engine's side caused it (timeout, server error,
 content filter, a rejected query). The mean skips it only when our own
@@ -162,7 +163,9 @@ the 10-Q for one quarter, the 424B2 and the 8-K for one note offering).
 
 Registry gold skips deprecated and ended Wikidata statements and prefers
 preferred rank; a CEO without preferred rank needs a start date, and every
-listed founding year counts.
+listed founding year counts. If the company's English Wikipedia infobox names
+a different CEO, the bench drops `ceo`, `ceo_since`, and `ceo_company`; if it
+names no CEO, the Wikidata value stays.
 
 A deterministic matcher scores each field: nickname-tolerant person names,
 a 0.1% band for money, or the source's own rounding when it gives at least

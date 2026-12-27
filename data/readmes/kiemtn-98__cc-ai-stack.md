@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.vi.md) · English
 
-> **Status: pre-alpha.** Available now: the CLI (`init`, `adopt`, `detect`, `remove`, `scaffold`, `update`, `add`, `backlog sync`, `doctor`) and the `cc` plugin (`/cc:kickoff`, `/cc:onboard`,
+> **Status: pre-alpha.** Available now: the CLI (`init`, `adopt`, `detect`, `remove`, `scaffold`, `update`, `add`, `backlog sync`, `worktree`, `statusline`, `doctor`) and the `cc` plugin (`/cc:kickoff`, `/cc:onboard`,
 > `/cc:discovery`, `/cc:architecture`, `/cc:scaffold`, `/cc:backlog`, `/cc:next`, `/cc:dev-*`) plus the safety hooks. Everything marked _(planned)_ describes the
 > target design and does not exist yet (see [`docs/plan-claude-stack-ai.md`](docs/plan-claude-stack-ai.md)).
 
@@ -78,9 +78,36 @@ where they overlap) and commit nothing. A file that cannot be merged is left as 
 `add mobile expo` need a project built by `scaffold`, and only change what the module needs. From 0.10.0.
 The AWS target (0.11.0) has not run on a real AWS account yet: try it in a sandbox first (`docs/aws-sandbox-checklist.md`). `add deploy aws-ecs` (from 0.11.0) only works while `infra.target` is `none` or `auto`; a project that deploys to a VPS is not switched. After `update`, run `terraform plan` in each environment before `apply`: a change of the Terraform module can replace resources such as the database. `infra/terraform/envs/**` is yours and is never overwritten.
 
+### Files you have made your own
+
+If you rewrote a managed file (a `deploy.yml` for another kind of runner, say), every change of the tool to the same lines is a conflict. List the file in `.claude-stack/project.yaml` and `update` and `add` stop writing to it:
+
+```yaml
+update:
+  keep: [.github/workflows/deploy.yml]     # exact paths, no patterns
+```
+
+When the tool has a new version of such a file, `update` says so once and puts it in `.claude-stack/pending/`, then stays silent until the next change (git has a copy too, in `.claude-stack/base/`). **Read it: it may hold a security fix that you now have to bring over yourself.** The versions handed over this way are not offered again when you take the file off the list; `update` merges from the last one on. When `add` needs a change in a kept file, merge it by hand or the module only works in part. In an adopted project, a kept `CLAUDE.md`, `AGENTS.md` or `.claude/settings.json` is reported on every run while it differs. A CLI of 0.14.x or older refuses a manifest with this field.
+
+### Environments GitHub does not deploy
+
+`infra.envs` in `.claude-stack/project.yaml` lists the environments the project has. If a person deploys one of them, usually `prod`, list the ones GitHub may deploy in `infra.pipelineEnvs`:
+
+```yaml
+infra:
+  envs: [dev, prod]
+  pipelineEnvs: [dev]     # left out: every environment of envs
+```
+
+`scaffold` and `update` then write a `deploy.yml` without the `v*` tag, the `prod` choice and the `PROD_DEPLOY` switch, and a runbook that only describes `prod` by hand. `CLAUDE.md` and Terraform still follow `envs`. If `prod` was deployed from GitHub before, also delete the variable `PROD_DEPLOY` and the secrets and variables of `prod` there: a run on an older commit or tag uses the workflow of that commit. A project whose `envs` has no `prod` gets the same files without declaring anything. A CLI of 0.14.x or older refuses a manifest with this field.
+
 ### Sign-in
 
 With `auth: self-jwt` (the default of every preset) `scaffold` builds sign-in, and `add auth self-jwt` adds it to a scaffolded project that does not have it yet: register, sign in, refresh and sign out on NestJS, FastAPI, Spring Boot and Gin; screens for Next.js, React, Vue, Nuxt and Expo; Argon2id password hashes, HttpOnly cookies (an app sends a Bearer token), a limit on sign-in attempts and browser tests that sign in. The API does not start without `JWT_SECRET`: on a VPS add it to `.env` before the first deploy; on AWS Terraform makes it, so `apply` before the first release. `add` refuses a project that has its own authentication or was scaffolded by 0.14.2 or earlier. Not covered: password reset, email verification, OAuth, roles, two factors. The limit on attempts is kept in the memory of one API process.
+
+### Screens of the Expo app
+
+The app has a few components of its own (`src/components/ui`, plain `StyleSheet`), light and dark colors in `src/theme.ts`, an error screen, a 404 screen and `api()` with a 15 second limit. With `frontend.forms` other than `none` (also when the web app is Vue or Nuxt) its forms use React Hook Form with zod and the same schema as the web app; this adds about 0.9 MB (uncompressed) to the Android bundle. The `ui` skill covers these screens. Not run on a device or an emulator.
 
 ### App languages
 
@@ -112,8 +139,9 @@ With `auth: self-jwt` (the default of every preset) `scaffold` builds sign-in, a
 | `scaffold [--dry-run]` | Generate the base code for a recommended stack with pinned generators and tested overlays |
 | `backlog sync [--apply] [--repo owner/name]` | Create labels, milestones and issues on GitHub from the approved `docs/backlog.md`. Dry run by default; writes the issue numbers back, so a second run creates nothing |
 | `doctor` | Check required tools and logins |
-| `add [module] [id]` | Add Sentry, an Expo app, another agent or a dependency bot to an existing project; without a module, list them. Flags: `--dir`, `--dry-run`, `--yes`, `--no-branch` |
+| `add [module] [id]` | Add sign-in, Sentry, an Expo app, another agent, a dependency bot, the AWS target or port slots to an existing project; without a module, list them. Flags: `--dir`, `--dry-run`, `--yes`, `--no-branch` |
 | `update [dir]` | Bring the files this tool manages up to this version, keeping your edits. Flags: `--dry-run`, `--yes`, `--no-branch` |
+| `worktree <new\|adopt\|list\|remove> [name]` | Run several sessions at once, each in a git worktree with its own ports and databases (see [Parallel sessions](#parallel-sessions)). Flags: `--from`, `--branch`, `--force`, `--yes` |
 | `statusline <install\|uninstall\|status>` | Show the current step and suggested model in the Claude Code status bar (see [Status line](#status-line)). Flags: `--project`, `--force`, `--dry-run`, `--yes` |
 | `remove` | Remove everything cc-ai-stack added (asks about files you changed) |
 
@@ -134,7 +162,7 @@ Presets: `nest-next-pg` (NestJS + Next.js + PostgreSQL/Prisma), `nest-react-pg` 
 | `/cc:dev-workflow` | Per-task flow: size the task, route to the steps below | opus |
 | `/cc:dev-test-matrix` | Test-case matrix + ambiguities, for your approval | opus |
 | `/cc:dev-implement` | Tests first, implement until green, exploratory browser test | sonnet |
-| `/cc:ui` | Web screens with the project's components and colors, every state covered | sonnet |
+| `/cc:ui` | Web and Expo screens with the project's components and colors, every state covered | sonnet |
 | `/cc:dev-review` | Independent read-only review (sub-agent) | sonnet (sub-agent uses opus) |
 | `/cc:dev-bugfix` | Reproduce with a failing test → fix → record the missed case | sonnet |
 | `/cc:dev-deploy` | Safe deploy dev → (staging) → prod with confirmation gates | sonnet |
@@ -226,13 +254,32 @@ cc · plan-phase-6-auth (Approved) → implement · sonnet ⚠ now opus · feat/
 
 It shows the newest document in `docs/` with its status, the next step, the model that suits it, a warning when you use another model, and the branch. It is a quick hint read from document headers; `/cc:next` stays the full answer. Outside a cc-ai-stack project it shows `model · branch`. `install` refuses to replace a status line you already have (`--force` does, after a backup), `--project` limits it to one project (`.claude/settings.local.json`), and `statusline status` checks that it runs. It is a personal setting, so `update` leaves it alone: run `install` again after upgrading to refresh the scripts. On Windows it needs `node` on the PATH of Claude Code.
 
+## Parallel sessions
+
+For a project made by `scaffold`, several sessions (or you and an agent) can work on different tasks at once.
+
+```bash
+npx cc-ai-stack@latest add slots                 # once per project, then commit
+npx cc-ai-stack@latest worktree new 12-login     # ../my-app.wt/12-login, branch feat/12-login, slot 1
+cd ../my-app.wt/12-login && pnpm install && pnpm db:up && claude
+npx cc-ai-stack@latest worktree list             # slots, ports, branches, containers
+npx cc-ai-stack@latest worktree remove 12-login  # asks, then deletes its containers, database volumes and directory
+```
+
+The main directory is slot 0 and keeps its ports. Slot `n` (1 to 9) adds `n × 10` to each: web 3000, API 3001, database 5432 and 5433, browser tests 3100 and 3101, Metro 8081. The slot is written to the `.env` of the worktree, with its own compose project and local signing key. `worktree adopt` gives a slot to a worktree another tool made, such as those of Claude Code.
+
+- Work in parallel only on independent tasks, and let one of them at a time create a migration.
+- Browsers share the cookies of `localhost` between ports: signing in on one slot signs you out of another. Use a second browser profile if that matters.
+- Two or three slots are enough for one machine.
+- Not tested on Windows.
+
 ## Supported stacks
 
 Only T1 has a tested overlay today. The T2 reference docs are _(planned)_; T2 and T3 are scaffolded AI-guided.
 
 | Tier | Meaning | Examples |
 |---|---|---|
-| **T1** ★ | Tested overlay + preset, scaffolded nightly in CI | Python: FastAPI, PostgreSQL/SQLAlchemy + Alembic, pytest. Java 25: Spring Boot, PostgreSQL/JPA + Flyway, JUnit, Maven. Go 1.27: Gin, PostgreSQL/GORM + goose, go test, staticcheck. TypeScript: NestJS, Next.js, React + Vite, Nuxt, Vue + Vite, PostgreSQL/Prisma, pnpm + Turborepo, Docker Compose on VPS (Caddy, GHCR, deploy and rollback scripts, GitHub Actions deploy workflow), AWS ECS Fargate + RDS with Terraform (OIDC deploy workflow, snapshot before each migration, rollback script; verified without an AWS account, not yet on a real one), GitHub Actions, Expo (React Native) next to the web app with a manual EAS build workflow, Sentry (API, web and mobile) |
+| **T1** ★ | Tested overlay + preset, scaffolded nightly in CI | Every T1 stack can have sign-in (`self-jwt`) and Vietnamese and English. Python: FastAPI, PostgreSQL/SQLAlchemy + Alembic, pytest. Java 25: Spring Boot, PostgreSQL/JPA + Flyway, JUnit, Maven. Go 1.27: Gin, PostgreSQL/GORM + goose, go test, staticcheck. TypeScript: NestJS, Next.js, React + Vite, Nuxt, Vue + Vite, PostgreSQL/Prisma, pnpm + Turborepo, Docker Compose on VPS (Caddy, GHCR, deploy and rollback scripts, a database account of its own for the API, backups that can run daily and leave the server encrypted, GitHub Actions deploy workflow), AWS ECS Fargate + RDS with Terraform (OIDC deploy workflow, snapshot before each migration, rollback script; verified without an AWS account, not yet on a real one), GitHub Actions, Expo (React Native) next to the web app with a manual EAS build workflow, Sentry (API, web and mobile) |
 | **T2** (beta) | Reference docs for skills; overlay planned | Echo/chi, Fastify/Hono, Drizzle, AWS Lambda, Pulumi |
 | **T3** (AI-guided) | Selectable; scaffolded with the official generator | Django, ASP.NET Core, Laravel, Rails, Rust/Axum, Angular, SvelteKit, Flutter, Kubernetes, Cloud Run, Vercel, … |
 
@@ -242,14 +289,15 @@ Every T1 backend starts with the same conventions: errors answer `{ statusCode, 
 
 ```
 cli/                 # npm package cc-ai-stack
-  src/               # init, adopt, detect, remove, scaffold, doctor
+  src/               # init, adopt, detect, remove, scaffold, update, add, worktree, backlog, statusline, doctor
   assets/            # stack packs, presets, project templates (en/vi)
 plugins/cc/          # Claude Code plugin: skills and agents
   evals/             # behaviour evals for skills
 plugins/cc-quality/  # optional plugin: security-audit, web-quality
-ci/                  # deploy end-to-end test against a fake VPS (A5b)
-scripts/             # validate.sh, validate.py, stacks-check.mjs
-docs/                # plans and design docs of this repo
+ci/                  # end-to-end tests of generated projects: run, upgrade, deploy to a fake VPS, Terraform, AWS
+packages/            # create-cc-ai-stack, the alias behind `npm create`
+scripts/             # validate.sh, validate.py, stacks-check.mjs, release scripts
+docs/                # open plans, remaining work, guides of this repo
 ```
 
 ## Development
@@ -272,14 +320,15 @@ Testing strategy (unit → integration → nightly scaffold E2E → skill evals)
 - [x] Phase 1b — CLI `adopt` / `detect` / `remove`, `/cc:onboard`
 - [x] Phase 2 — backlog → GitHub Issues, GitHub templates, safety hooks
 - [x] Phase 3 — `/cc:infra`, real VPS deploy pipeline, `cc-quality` plugin, guard rules for data loss, evals for every skill (Sentry wiring and more stacks move to phase 3b)
-- [ ] Phase 3b — FastAPI as a tested stack, Sentry wiring (done), first deploy to a real VPS (still open)
+- [x] Phase 3b — FastAPI as a tested stack, Sentry wiring (a real server has run only the `dev` environment of one project)
 - [x] Phase 3c — Expo as a tested stack (released in 0.8.0; no build has run on EAS yet)
 - [x] Phase 3d — Vue + Vite and Nuxt as tested stacks (from 0.9.0)
 - [ ] Phase 5a — AWS ECS Fargate + Terraform as a tested target (code done; first run on a real AWS account still open)
 - [x] Phase 5b — Spring Boot as a tested stack (from 0.12.0)
 - [x] Phase 5c — Go with Gin, GORM and goose as a tested stack (from 0.13.0)
 - [x] Phase 4a/4b — releases from GitHub Actions, `add`/`update`
-- [ ] Phase 6 — npm release `v1.0`, parallel agents
+- [x] Phase 6 — status line, `incident` / `postmortem`, other coding agents, sign-in, parallel sessions, web and mobile UI, backend conventions, two languages (0.14.0 and 0.15.0)
+- [ ] Still open: usage metrics, npm release `v1.0`
 
 ## License
 

@@ -5,7 +5,7 @@
 <h1 align="center">Say it. She does it on your phone.</h1>
 
 <p align="center">
-  Tara is a free, open-source voice assistant for Android that uses your apps for you.<br>
+  Tara is a free, open-source AI voice assistant for Android that uses your apps for you.<br>
   She opens, taps, types, scrolls, plays and books. She never types a password, and she stops at Pay.<br>
   Inspired by ChatGPT's Skydive, built for Android phones, made in India.
 </p>
@@ -87,10 +87,11 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | **What's on the screen** | “what does this mean”, “summarise this chat”, “tell me when the download is done” |
 | **Show me how** | “show me how to make the text bigger”, “how do I block a number”. She points, you press |
 | **Whole apps** | “get to know Settings”: she walks through an app by herself and draws a map. Then “open battery usage in Settings” takes her straight there |
+| **Websites** | “go to openlibrary.org and search for the alchemist”, “open Chrome and play chess” |
 | **Prices** | “compare headphones on Amazon and Flipkart”: all of them searched at once, side by side. “Tell me when headphones cost less than 1500 on Amazon”: she looks once a day |
 | **Bills and timetables** | Share a picture or a PDF with her: what it costs, when it's due, and “put these exams in my calendar” |
 | **Old screenshots** | “show me the screenshot with the Wi-Fi password” |
-| **Routines** | “every morning, if it rains, remind me to take an umbrella”, “when I plug in my headphones, play music”. You can share them with friends |
+| **Routines** | “every morning, if it rains, remind me to take an umbrella”, “when I plug in my headphones, play music”. And when you've had enough of one: “stop reminding me about the umbrella”, “move my college routine to nine”, “delete all my reminders”. You can share them with friends |
 | **Your usual** | “my usual breakfast is masala dosa from Udupi Garden on Swiggy”, and then just “order my usual breakfast” |
 | **Tricks** | She warns you the moment you open a message that looks like one. Or ask: “is this message a scam” |
 | **What you show her** | “learn how I check my attendance”: do it once, and she does it the next time |
@@ -109,6 +110,7 @@ Anything. There are no commands to learn. “Scroll scroll”, “okay stop play
 | “no, the evening one” | She takes that on board and goes on from there |
 | “no, I said Kiran” | She puts the name right, goes on, and remembers how you say it |
 | “no, I meant the torch” | She takes the wrong thing back, does the right one, and knows it the next time |
+| “chess”, right after she got “open Chrome and play chess” wrong | She notices that it was her mistake, stops, takes back what she did and tries what else you could have meant. When she can't tell, she asks |
 | “go back to where we chose the theatre” | She goes back to that page, and on from there with what you say instead |
 | “open Maps now” | It happens at once, whatever else is waiting |
 | “wait, first call Mom” | She does that, then goes on by herself |
@@ -194,16 +196,18 @@ What makes this work in other apps, too:
 
 Not from OpenAI so far. [Skydive](https://openai.com/index/meet-skydive/) is the part of ChatGPT that uses your computer while you talk to it. It came out on 14 December 2026 for the Mac and four days later for Windows, and OpenAI's announcement doesn't mention phones.
 
-**Tara is inspired by it and made for Android from the start.** She isn't connected to OpenAI, and she needs no ChatGPT account. Others have built something for Android, too. This is what everybody's own pages say, read on 26 December 2026:
+**Tara is inspired by it and made for Android from the start.** She isn't connected to OpenAI, and she needs no ChatGPT account. Others have built something for Android, too. This is what everybody's own pages say, read on 27 December 2026:
 
 | | Where it runs | What you need | What leaves the device while it works |
 |---|---|---|---|
 | **Tara** | Android 9 and newer, until you pause her | Nothing. A free FreeAI key adds questions, drawing and long errands | Nothing for everyday things. For the rest, the words of a request and of the screen, without codes and numbers |
 | [Skydive](https://openai.com/index/meet-skydive/) | macOS 26 and newer, Windows | ChatGPT Pro, or a Premium seat in ChatGPT Business | A live picture of the screen and your voice, to OpenAI, which says it keeps neither |
-| [Joyride](https://github.com/fundotinc/joyride) | Android 13 and newer, 10 minutes at a time | ChatGPT Pro | The screen and the microphone's sound, to OpenAI |
+| [Joyride](https://github.com/fundotinc/joyride) | Android 13 and newer, an hour at a time | ChatGPT Pro | The screen and the microphone's sound, to OpenAI |
 | [Freedive](https://github.com/LarryWg/freedive) beta | Android 12 and newer | A model of your choice, whose provider may charge | The words and controls on the screen, to your model |
 
-Each of them can do things that Tara can't. Skydive and Joyride have one of the strongest models there is and watch the screen as moving pictures, and Freedive can work on a second screen in the background. [Seven apps for Android, side by side](https://akhileshchandaluri.github.io/Tara/skydive-for-android)
+Each of them can do things that Tara can't. Skydive and Joyride have one of the strongest models there is and watch the screen as moving pictures, and Freedive can work on a second screen in the background. [Skydive for Android: nine open-source apps side by side](https://akhileshchandaluri.github.io/Tara/skydive-for-android)
+
+And if you only want to use your phone without touching it: [Control your Android phone by voice: three ways that work](https://akhileshchandaluri.github.io/Tara/control-android-phone-by-voice)
 
 ## What she never does
 
@@ -355,3 +359,5 @@ If you give your own version to people, please give it its own name, and change 
 **Is Tara useful to you?** Then give her a ⭐ at the top of this page and tell one friend about her. That's the best thank-you there is.
 
 <sub>The letters are a subset of [Roboto Flex](https://github.com/TypeNetwork/Roboto-Flex) (SIL Open Font License). Weather comes from [Open-Meteo](https://open-meteo.com) (CC BY 4.0), exchange rates from [Frankfurter](https://frankfurter.dev). Her ear is the community model of [Kroko ASR](https://huggingface.co/Banafo/Kroko-ASR) by Banafo (CC BY-SA 4.0). Names of apps belong to their owners, and Tara isn't connected to any of them.</sub>
+
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)

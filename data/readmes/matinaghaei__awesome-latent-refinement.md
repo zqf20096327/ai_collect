@@ -91,6 +91,8 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 - **CoRe**: "Think Shallow, Solve Deep: Controlling Recurrent Dynamics for Reliable Test-Time Depth". [![arXiv](https://img.shields.io/badge/arXiv-2608.18222-b31b1b.svg)](https://arxiv.org/abs/2608.18222)
 
+- **BDH-CQ**: "In-Context Learning with Recurrent Latent Reasoning". [![arXiv](https://img.shields.io/badge/arXiv-2608.09888-b31b1b.svg)](https://arxiv.org/abs/2608.09888) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://pathway.com/research/bdh-explainer/conclusion)
+
 - **When Does Recurrence Become an Algorithm? Convergence Selection in Weight-Tied Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2607.20594-b31b1b.svg)](https://arxiv.org/abs/2607.20594)
 
 - **FPRM**: "Fixed-Point Reasoners: Stable and Adaptive Deep Looped Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2606.18206-b31b1b.svg)](https://arxiv.org/abs/2606.18206) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=s66nL9PEw1) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/nilskiKonjIzDunava/fprm)
@@ -113,7 +115,7 @@ Architectures explicitly designed to perform reasoning through iterative latent-
 
 - **TRM**: "Less is More: Recursive Reasoning with Tiny Networks". [![arXiv](https://img.shields.io/badge/arXiv-2510.04871-b31b1b.svg)](https://arxiv.org/abs/2510.04871) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/SamsungSAILMontreal/TinyRecursiveModels)
 
-- **HRM**: "Hierarchical Reasoning Model". [![arXiv](https://img.shields.io/badge/arXiv-2506.21734-b31b1b.svg)](https://arxiv.org/abs/2506.21734) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/sapientinc/HRM)
+- **HRM**: "Hierarchical Reasoning Model". [![arXiv](https://img.shields.io/badge/arXiv-2506.21734-b31b1b.svg)](https://arxiv.org/abs/2506.21734) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/sapientinc/HRM) [![HuggingFace](https://img.shields.io/badge/HuggingFace-ARC--2-yellow.svg)](https://huggingface.co/sapientinc/HRM-checkpoint-ARC-2) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Sudoku-yellow.svg)](https://huggingface.co/sapientinc/HRM-checkpoint-sudoku-extreme) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Maze-yellow.svg)](https://huggingface.co/sapientinc/HRM-checkpoint-maze-30x30-hard)
 
 #### Earlier
 
@@ -184,6 +186,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 
 - **ELR**: "One Model to Loop Them All: Elastic Latent Recurrence for Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.12582-b31b1b.svg)](https://arxiv.org/abs/2610.12582)
 
+- **LoopOPD / D-LoopOPD**: "Recurrent Self-Improvement: Dynamic Cross-Loop On-Policy Distillation for Looped Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.10623-b31b1b.svg)](https://arxiv.org/abs/2610.10623) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://wanglne.github.io/LoopOPD-page/)
+
 - **ALoDLM**: "Adaptively Looped Diffusion Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2610.04198-b31b1b.svg)](https://arxiv.org/abs/2610.04198) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://alo-dlm.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/amazon-science/ALoDLM) [![HuggingFace](https://img.shields.io/badge/HuggingFace-1.7B-yellow.svg)](https://huggingface.co/amazon/ALoDLM-1.7B) [![HuggingFace](https://img.shields.io/badge/HuggingFace-8B-yellow.svg)](https://huggingface.co/amazon/ALoDLM-8B)
 
 - **What Makes Recurrence Effective in Looped Language Models?**. [![arXiv](https://img.shields.io/badge/arXiv-2609.36636-b31b1b.svg)](https://arxiv.org/abs/2609.36636) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://spherelab.ai/looplm/) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/Mihara-bot/looplm)
@@ -201,6 +205,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **STARS**: "Stabilizing Recurrent Dynamics for Test-Time Scalable Latent Reasoning in Looped Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2605.26733-b31b1b.svg)](https://arxiv.org/abs/2605.26733) [![Paper](https://img.shields.io/badge/Paper-ICML-blue.svg)](https://proceedings.mlr.press/v306/yang26t.html) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/njuyxw/STARS)
 
 - **LT2: Linear-Time Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2605.20670-b31b1b.svg)](https://arxiv.org/abs/2605.20670) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/chili-lab/LT2)
+
+- **HRM-Text**: "Efficient Pretraining Beyond Scaling". [![arXiv](https://img.shields.io/badge/arXiv-2605.20613-b31b1b.svg)](https://arxiv.org/abs/2605.20613) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://www.sapient.inc/en/hrm-text) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/sapientinc/HRM-Text) [![Code](https://img.shields.io/badge/Code-Data%20Pipeline-green.svg)](https://github.com/sapientinc/data_io) [![HuggingFace](https://img.shields.io/badge/HuggingFace-1B-yellow.svg)](https://huggingface.co/sapientinc/HRM-Text-1B)
 
 - **Sparse Layers are Critical to Scaling Looped Language Models**. [![arXiv](https://img.shields.io/badge/arXiv-2605.09165-b31b1b.svg)](https://arxiv.org/abs/2605.09165) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/ml-ryanlee/looped-moe-scaling) [![Paper](https://img.shields.io/badge/Paper-NeurIPS-blue.svg)](https://neurips.cc/virtual/2026/poster/148156)
 
@@ -221,6 +227,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **Inner Loop Inference for Pretrained Transformers: Unlocking Latent Capabilities Without Training**. [![arXiv](https://img.shields.io/badge/arXiv-2602.14759-b31b1b.svg)](https://arxiv.org/abs/2602.14759)
 - **GTS**: "Inference-Time Scaling of Latent Reasoning with a Learnable Gaussian Thought Sampler". [![arXiv](https://img.shields.io/badge/arXiv-2602.14077-b31b1b.svg)](https://arxiv.org/abs/2602.14077)
 - **LoopFormer**: "Elastic-Depth Looped Transformers for Latent Reasoning via Shortcut Modulation". [![arXiv](https://img.shields.io/badge/arXiv-2602.11451-b31b1b.svg)](https://arxiv.org/abs/2602.11451) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=RzYXb5YWBs) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://loopformer.github.io/) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/ArmenAgha/loopformer) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/ArmenAgha/loopformer)
+- **RLTT**: "Prioritize the Process, Not Just the Outcome: Rewarding Latent Thought Trajectories Improves Reasoning in Looped Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2602.10520-b31b1b.svg)](https://arxiv.org/abs/2602.10520) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=cPAgJwcn3h) [![Paper](https://img.shields.io/badge/Paper-ICML-blue.svg)](https://proceedings.mlr.press/v306/williams26b.html) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/jonwill8/RLTT)
+
 - **ANIRA**: "Understanding Dynamic Compute Allocation in Recurrent Transformers". [![arXiv](https://img.shields.io/badge/arXiv-2602.08864-b31b1b.svg)](https://arxiv.org/abs/2602.08864) [![Paper](https://img.shields.io/badge/Paper-ICML-blue.svg)](https://proceedings.mlr.press/v306/moosa26a.html) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/merlresearch/ANIRA)
 
 - **Depth-Recurrent Attention Mixtures: Giving Latent Reasoning the Attention it Deserves**. [![arXiv](https://img.shields.io/badge/arXiv-2601.21582-b31b1b.svg)](https://arxiv.org/abs/2601.21582)
@@ -230,6 +238,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **Think-at-Hard**: "Selective Latent Iterations to Improve Reasoning Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2511.08577-b31b1b.svg)](https://arxiv.org/abs/2511.08577) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/thu-nics/TaH) [![Paper](https://img.shields.io/badge/Paper-ICML-blue.svg)](https://proceedings.mlr.press/v306/fu26t.html)
 
 - **Teaching Pretrained Language Models to Think Deeper with Retrofitted Recurrence**. [![arXiv](https://img.shields.io/badge/arXiv-2511.07384-b31b1b.svg)](https://arxiv.org/abs/2511.07384) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/mcleish7/retrofitting-recurrence) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/tomg-group-umd/retrofitting-recurrence)
+
+- **LSRL**: "Process-Supervised GRPO on Latent Recurrent States Improves Mathematical Reasoning". [![Paper](https://img.shields.io/badge/Paper-ACL-blue.svg)](https://aclanthology.org/2025.findings-emnlp.669/)
 
 - **Ouro**: "Scaling Latent Reasoning via Looped Language Models". [![arXiv](https://img.shields.io/badge/arXiv-2510.25741-b31b1b.svg)](https://arxiv.org/abs/2510.25741) [![Website](https://img.shields.io/badge/Website-Link-blue.svg)](https://ouro-llm.github.io/) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Models-yellow.svg)](https://huggingface.co/collections/ByteDance/ouro)
 
@@ -246,6 +256,8 @@ Language models that reason by repeatedly updating or extending latent states, s
 - **Reasoning with Latent Thoughts: On the Power of Looped Transformers**. [![arXiv](https://img.shields.io/badge/arXiv-2502.17416-b31b1b.svg)](https://arxiv.org/abs/2502.17416) [![OpenReview](https://img.shields.io/badge/OpenReview-Paper-8E44AD.svg)](https://openreview.net/forum?id=din0lGfZFd)
 
 - **Inner Thinking Transformer: Leveraging Dynamic Depth Scaling to Foster Adaptive Internal Thinking**. [![arXiv](https://img.shields.io/badge/arXiv-2502.13842-b31b1b.svg)](https://arxiv.org/abs/2502.13842)
+
+- **RINS**: "Recursive Inference Scaling: A Winning Path to Scalable Inference in Language and Multimodal Systems". [![arXiv](https://img.shields.io/badge/arXiv-2502.07503-b31b1b.svg)](https://arxiv.org/abs/2502.07503) [![Paper](https://img.shields.io/badge/Paper-NeurIPS-blue.svg)](https://proceedings.neurips.cc/paper_files/paper/2025/hash/9cf64a372841aee60c059923e3289048-Abstract-Conference.html)
 
 - **Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach**. [![arXiv](https://img.shields.io/badge/arXiv-2502.05171-b31b1b.svg)](https://arxiv.org/abs/2502.05171) [![Code](https://img.shields.io/badge/Code-GitHub-green.svg)](https://github.com/seal-rg/recurrent-pretraining) [![Paper](https://img.shields.io/badge/Paper-NeurIPS-blue.svg)](https://proceedings.neurips.cc/paper_files/paper/2025/hash/3b01972cf31e6fa0fe29e4b8b5c2a0a1-Abstract-Conference.html) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Huginn--0125-yellow.svg)](https://huggingface.co/tomg-group-umd/huginn-0125) [![HuggingFace](https://img.shields.io/badge/HuggingFace-Data-yellow.svg)](https://huggingface.co/datasets/tomg-group-umd/huginn-dataset)
 

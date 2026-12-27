@@ -59,6 +59,8 @@ The example programs below is an attempt to demonstrate the capabilities availab
   - [VoiceRecognition](./VoiceRecognition)
     - Convert speech to text in real-time straight from your microphone, feed it to OpenAI's GPT and have the response read back to you.
     ![image](./VoiceRecognition/screenshot-hal9000.png)
+  - [VoiceChatDemo](./VoiceChatDemo)
+    - Hold a spoken conversation with OpenAI, Azure, Grok or Gemini using their real-time voice models, and interrupt them while they talk.
   - [Talk](./Talk)
     - Try the various Text to Speech API's and the different voices available (FMX).
   - [SpeechToTextDemo](./SpeechToTextDemo)
@@ -98,23 +100,25 @@ The [Intelligence components](./Libs/Intelligence) let you add AI features to an
 | Component | What it does | Main methods | Main events |
 |-----------|--------------|--------------|-------------|
 | **TIntelligenceConnection** | Selects the provider and its settings. The other components link to it. | `Open`, `GetModels` | `OnBeforeConnect`, `OnAfterConnect` |
-| **TIntelligenceChat** | Chat with history, streaming, function calling, images and structured output. | `Send`, `Ask`, `SendStructured` | `OnResponse`, `OnChunk`, `OnStructuredResponse` |
+| **TIntelligenceChat** | Chat with history, streaming, function calling, images, documents and structured output. | `Send`, `Ask`, `SendStructured`, `AddUserDocument` | `OnResponse`, `OnChunk`, `OnStructuredResponse` |
 | **TIntelligenceEmbeddings** | Turns text into embeddings. | `Embed`, `EmbedSync` | `OnEmbeddings` |
 | **TIntelligenceImageGen** | Generates images from a prompt. | `Generate`, `GenerateSync` | `OnImages` |
 | **TIntelligenceTextToSpeech** | Speaks text or saves the speech to a file. | `Speak`, `SpeakSync`, `GetVoices` | `OnSpeech`, `OnFinishedPlaying` |
 | **TIntelligenceSpeechToText** | Transcribes an audio file. | `Transcribe`, `TranscribeSync` | `OnTranscription` |
+| **TIntelligenceVoiceChat** | Holds a spoken conversation, using the microphone and speakers. Can call Delphi functions. | `Start`, `Stop`, `SendText`, `Interrupt` | `OnStarted`, `OnStopped`, `OnTranscript` |
 
-The components are non-visual and work in VCL, FMX and console applications. Requests run in the background by default, with events on the main thread. `Ask` and the methods ending in `Sync` wait for the result instead.
+The components are non-visual and work in VCL, FMX and console applications, except that TIntelligenceVoiceChat is for VCL and console applications on Windows. Requests run in the background by default, with events on the main thread. `Ask` and the methods ending in `Sync` wait for the result instead.
 
 #### Providers for each component
 
 | Component | `Provider` values |
 |-----------|-------------------|
-| **TIntelligenceChat** | `OpenAI`, `OpenAIResponses`, `Azure`, `Anthropic`, `Gemini`, `Groq`, `XAI`, `Mistral`, `DeepSeek`, `OpenRouter`, `HuggingFace`, `Ollama` |
+| **TIntelligenceChat** | `OpenAI`, `OpenAIResponses`, `Azure`, `AzureResponses`, `Anthropic`, `Gemini`, `Groq`, `XAI`, `XAIResponses`, `Mistral`, `DeepSeek`, `OpenRouter`, `HuggingFace`, `Ollama` |
 | **TIntelligenceEmbeddings** | `OpenAI`, `Azure`, `Ollama` |
 | **TIntelligenceImageGen** | `OpenAI`, `XAI`, `Replicate`, `Recraft` |
 | **TIntelligenceTextToSpeech** | `OpenAI`, `ElevenLabs`, `MicrosoftSpeech` |
 | **TIntelligenceSpeechToText** | `OpenAI`, `MicrosoftSpeech` |
+| **TIntelligenceVoiceChat** | `OpenAI`, `Azure`, `XAI`, `Gemini` |
 
 #### Using the components
 
@@ -139,35 +143,124 @@ begin
 end.
 ```
 
+To ask about a document, attach it before sending the message:
+
+```delphi
+Chat.AddUserDocument('C:\Invoices\invoice.pdf'); // a file, or a web address
+Writeln(Chat.Ask('What is the total, and when is it due?'));
+```
+
+Plain text files, such as `.txt`, `.csv` and source code, work with every provider. The others depend on the provider, and sending one it cannot read raises an error:
+
+| Provider | PDF | Office files | Web address |
+|----------|:---:|:------------:|:-----------:|
+| `OpenAIResponses`, `Mistral` | ✔ | ✔ | ✔ |
+| `Gemini` | ✔ | Depends on the model | ✔ |
+| `Anthropic`, `AzureResponses`, `XAIResponses` | ✔ | | PDF only |
+| `DeepSeek` | ✔ | ✔ | |
+| `OpenAI`, `OpenRouter` | ✔ | | |
+
+The providers whose names end in `Responses` use the newer Responses API. The provider can store the conversation, so with `ServerSideHistory` only new messages are sent. OpenAI, Azure and xAI keep these conversations for 30 days. Without `ServerSideHistory` or `Settings.Store`, the provider is told not to keep anything.
+
+DeepSeek charges for each page it reads, and so does OpenRouter when the model cannot read PDF files itself.
+
 API keys are read from the encrypted key store, and are never saved in the form. Enter them with the TestAPIs project, as described in [Getting the projects working](#getting-the-projects-working).
 
 To use the components in the form designer, open the packages in [Libs/Intelligence/Packages](./Libs/Intelligence/Packages), build `IntelligenceComponents`, then install `dclIntelligenceComponents`. They appear on the **Intelligence** page of the palette. The packages support Delphi 11, 12 and 13. They need the [PasDantic](https://github.com/geoffsmith82/PasDantic) library on the search path.
 
-[IntelligenceDemo](./IntelligenceDemo) shows the components in VCL and FMX applications.
+TIntelligenceVoiceChat has packages of its own, because it also needs the [ICS](https://wiki.overbyte.eu/wiki/index.php/ICS_Download) packages. After the two above, build `IntelligenceVoiceChat`, then install `dclIntelligenceVoiceChat`.
+
+For voice chat with Azure, `Model` is the name of your deployment, and the address comes from the `AzureOpenAIEndpoint` setting in the key store. `TranscriptionDeployment` in the `Params` of the connection names the deployment that writes down what the user says. **Testing needed:** this has not been tried with a real Azure resource yet.
+
+[IntelligenceDemo](./IntelligenceDemo) shows the components in VCL and FMX applications. [VoiceChatDemo](./VoiceChatDemo) shows TIntelligenceVoiceChat.
+
+#### Chat settings
+`TIntelligenceChat.Settings` works the same way with every provider, but not every provider and model takes every setting. A setting that is known not to be accepted is left out, and the connection's `OnLog` event says which one and why. Any other setting is sent, so a model that refuses it reports an error.
+
+| Provider | Temperature | TopP | TopK | Seed | N | Stop | Penalties | User |
+|----------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| `OpenAI`, `Azure` | ✔ 1 | ✔ 1 | | ✔ | ✔ | ✔ 1 | ✔ 1 | ✔ |
+| `OpenAIResponses`, `AzureResponses` | ✔ 1 | ✔ 1 | | | | | | ✔ |
+| `Anthropic` | ✔ 2 | ✔ 2 | ✔ 2 | | | ✔ | | ✔ |
+| `Gemini` | ✔ 3 | ✔ 3 | ✔ 3 | ✔ | | ✔ | ✔ 3 | |
+| `Groq` | ✔ | ✔ | | ✔ | | ✔ | | ✔ |
+| `XAI` | ✔ | ✔ | | ✔ | ✔ 4 | ✔ 4 | | ✔ |
+| `XAIResponses` | ✔ | ✔ | ✔ | | | | | ✔ |
+| `DeepSeek` | ✔ 5 | ✔ 5 | | | | ✔ | | ✔ |
+| `Mistral` | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | ✔ | |
+| `OpenRouter` | ✔ | ✔ | ✔ | ✔ | | ✔ | ✔ | ✔ |
+| `HuggingFace`, `Ollama` | ✔ | ✔ | | ✔ | | ✔ | ✔ | |
+
+1. `Stop` only before GPT-5. The others only before GPT-5.5. The same applies to OpenAI models used through `OpenRouter`.
+2. Only Claude 4.5 and 4.6, and not `Temperature` and `TopP` together.
+3. Only before Gemini 3.6, and the penalties only before Gemini 3.
+4. `N` not with Grok 4.6 or 4.7. `Stop` only with models that do not reason.
+5. Depends on whether the model is thinking, which it does unless functions are registered.
+
+`N` asks for several answers, but only the first is returned, and the provider charges for all of them.
+
+A model that thinks before it answers may also stop at the `Stop` text in its thoughts, and then answer nothing. Groq's `gpt-oss` models do this.
+
+A `Temperature` of -1, the default, leaves the choice to the provider. 0 asks for the most predictable answer. With `TBaseLLM`, call `SettingProblem` to find out beforehand whether a setting will be sent.
+
+#### When a provider is busy
+A chat request that fails because the provider is busy or has a brief fault is sent again, up to 3 times. This works the same way with every chat provider, streamed or not. The wait is what the provider asks for, or else about 1, 2 and then 4 seconds. The connection's `OnLog` event reports each new try. Set `TIntelligenceConnection.MaxRetries` (or `TBaseLLM.MaxRetries`) to change the number, or to 0 to turn it off.
+
+These fail straight away:
+
+- Limits that waiting does not lift, such as having no credit or having used up a daily quota.
+- A provider that asks for a wait of more than a minute (`TBaseLLM.MaxRetryWait`).
+- A lost connection or a timeout, because the provider may already have done the work, and would charge for it twice.
+- An answer that fails after it has started to stream.
+
+#### Token use and cost
+`TIntelligenceChat` counts tokens the same way with every provider. `LastResponse.Usage` has the latest reply, including every request it took when functions were called, and `TotalUsage` has everything since the component was created or `ResetUsage` was called.
+
+| Field | Counts |
+|-------|--------|
+| `InputTokens` | Everything sent |
+| `CachedTokens`, `CacheWriteTokens` | The part of the input that was read from, or stored in, the provider's cache |
+| `OutputTokens` | Everything the model wrote, its reasoning included |
+| `ReasoningTokens` | The part of the output that was reasoning |
+
+For the cost, put the prices in the connection's `Prices`, in US dollars for a million tokens: `model=input,output,cached input,cache write`. The last two may be left out. The prices here are made up:
+
+```
+some-model=2.50,15,0.25
+other-model=3,15,0.30,3.75
+```
+
+`TryGetCost` then gives the cost of the latest reply and `TryGetTotalCost` that of everything. They return False when the cost is not known, instead of a figure that is too low. OpenRouter and xAI say what they charged, and that is used when they do. Anything else is an estimate: it leaves out charges for tools such as web search, and prices that depend on the length of the prompt or the service level.
 
 #### Other components
 
 - **[TBubbleText](./Libs/Bubble)** - a VCL chat bubble, used by VoiceRecognition to display the conversation.
 
+#### Voice chat classes
+
+TIntelligenceVoiceChat is built on these classes, which can also be used without it. [TBaseVoiceChat](./Libs/VoiceChat/uVoiceChat.pas) holds a spoken conversation with a real-time voice model. A program uses it the same way whichever provider is behind it: `TOpenAIVoiceChat`, `TAzureVoiceChat`, `TXAIVoiceChat` or `TGeminiVoiceChat`. It reports what both sides say, stops talking when it is interrupted, and can call Delphi functions. [TEchoFreeRecorder](./Libs/Audio/uEchoFreeRecorder.pas) keeps the sound of the speakers out of the microphone, so that the model does not hear itself.
+
 ### Project Supports LLM Features
 
-| Provider | Streaming | Vision Support | Function Calling | Structured Outputs | Image Generation | Audio Output |
-|----------|:---------:|:--------------:|:----------------:|:------------------:|:----------------:|:------------:|
-| **OpenAI**               | ✔ | ✔   | ✔   | ✔   | ✔ % | ✔ % |
-| **Azure OpenAI Service** | ✔ | ✔   | ✔   | ✔   |     |     |
-| **Anthropic's Claude**   | ✔ | ✔   | ✔   | ✔   |     |     |
-| **Google's Gemini**      | ✔ | ✔   | ✔   | ✔   | ✔ % |     |
-| **xAI's Grok**           | ✔ | ✔   | ✔   | ✔   | ✔ % |     |
-| **Mistral**              | ✔ | ✔   | ✔   | ✔   |     |     |
-| **Groq**                 | ✔ | ✔ # | ✔   | ✔ + |     |     |
-| **DeepSeek**             | ✔ | ✔ # | ✔   | *   |     |     |
-| **OpenRouter**           | ✔ | ✔ # | ✔ # | ✔ # |     |     |
-| **Hugging Face**         | ✔ | ✔ # | ✔ # |     |     |     |
-| **Ollama** (local)       | ✔ | ✔ # | ✔ # |     |     |     |
+| Provider | Streaming | Vision Support | PDF Documents | Function Calling | Structured Outputs | Image Generation | Audio Output |
+|----------|:---------:|:--------------:|:-------------:|:----------------:|:------------------:|:----------------:|:------------:|
+| **OpenAI**               | ✔ | ✔   | ✔ ^ | ✔   | ✔   | ✔ % | ✔ % |
+| **Azure OpenAI Service** | ✔ | ✔   | ✔ ^ | ✔   | ✔   |     |     |
+| **Anthropic's Claude**   | ✔ | ✔   | ✔   | ✔   | ✔   |     |     |
+| **Google's Gemini**      | ✔ | ✔   | ✔   | ✔   | ✔   | ✔ % |     |
+| **xAI's Grok**           | ✔ | ✔   | ✔ ^ | ✔   | ✔   | ✔ % |     |
+| **Mistral**              | ✔ | ✔   | ✔   | ✔   | ✔   |     |     |
+| **Groq**                 | ✔ | ✔ # |     | ✔   | ✔ + |     |     |
+| **DeepSeek**             | ✔ | ✔ # | ✔   | ✔   | *   |     |     |
+| **OpenRouter**           | ✔ | ✔ # | ✔   | ✔ # | ✔ # |     |     |
+| **Hugging Face**         | ✔ | ✔ # |     | ✔ # |     |     |     |
+| **Ollama** (local)       | ✔ | ✔ # |     | ✔ # |     |     |     |
 
 A blank means the feature is not implemented in this project. The provider itself may still offer it.
 
  \# Depends on the model you choose. For example, Groq's default model in this project does not accept images, and only DeepSeek's `deepseek-flash` does.
+
+ ^ Through the Responses API: the `OpenAIResponses`, `AzureResponses` and `XAIResponses` providers. The `OpenAI` provider also accepts PDF files, but not Office files or web addresses. `AzureResponses` has not been tried with a real Azure resource yet.
 
  % Supported via a separate class: [image generation](./Libs/ImageGeneration) or [text to speech](./Libs/TextToSpeech).
 
@@ -183,11 +276,11 @@ A blank means the feature is not implemented in this project. The provider itsel
 ### Providers Used/Available
 
 #### Several services
-  - [OpenAI](https://platform.openai.com) - LLM, Embeddings, Image Generation, Text to Speech, Speech to Text
-  - Google - [Gemini](https://ai.google.dev) LLM and Image Generation, [Text to Speech](https://cloud.google.com/text-to-speech), [Speech to Text](https://cloud.google.com/speech-to-text), [Translate](https://cloud.google.com/translate), [Face Detection](https://cloud.google.com/vision), Custom Search (Google closes this service on 1 January 2027)
-  - Microsoft Azure - [OpenAI models](https://azure.microsoft.com/en-us/products/ai-foundry/models/openai) and Embeddings, [Text to Speech, Speech to Text](https://azure.microsoft.com/en-us/products/ai-foundry/tools/speech), [Translate](https://azure.microsoft.com/en-us/products/ai-foundry/tools/translator), Face Detection
+  - [OpenAI](https://platform.openai.com) - LLM, Embeddings, Image Generation, Text to Speech, Speech to Text, Voice Chat
+  - Google - [Gemini](https://ai.google.dev) LLM, Image Generation and Voice Chat, [Text to Speech](https://cloud.google.com/text-to-speech), [Speech to Text](https://cloud.google.com/speech-to-text), [Translate](https://cloud.google.com/translate), [Face Detection](https://cloud.google.com/vision), Custom Search (Google closes this service on 1 January 2027)
+  - Microsoft Azure - [OpenAI models](https://azure.microsoft.com/en-us/products/ai-foundry/models/openai) and Embeddings, Voice Chat, [Text to Speech, Speech to Text](https://azure.microsoft.com/en-us/products/ai-foundry/tools/speech), [Translate](https://azure.microsoft.com/en-us/products/ai-foundry/tools/translator), Face Detection
   - Amazon - [Text to Speech](https://aws.amazon.com/polly/), [Translate](https://aws.amazon.com/translate/)
-  - [xAI](https://x.ai) - Grok LLM, Image Generation
+  - [xAI](https://x.ai) - Grok LLM, Image Generation, Voice Chat
 
 #### LLM
   - [Anthropic](https://www.anthropic.com) - Claude models
@@ -224,39 +317,88 @@ A blank means the feature is not implemented in this project. The provider itsel
   - Please feel free to raise issues about any questions you have about the code.  I know there is a lot to this project and lots to setup, so I would like to improve the documentation to make it easy for everyone to use all the parts of this project.
 
 ### Potential future areas of research/study
-  - Using Embeddings to search large datasets
-  - Using [Python4Delphi](https://github.com/pyscripter/python4delphi) to be able to call various Python AI libraries from Delphi.
-
+  - Speech
+    - Make TIntelligenceVoiceChat work in FMX applications
+    - Add live voice recognition from the microphone to the [Delphi components](#delphi-components), which currently transcribe audio files
+  - Embeddings
+    - Search large collections of documents, building on [EmbeddingsDemo](./Embeddings)
+  - Agents and tools
+    - Use MCP servers from a Delphi application, as well as creating them
+    - Run MCP servers over HTTP, so they can be used from another computer
+    - Have agents work together, by letting the [Agent](./Agent) example hand tasks to other agents
+  - Language models
+    - Keep track of tokens used and what they cost
+    - Add more providers, such as AWS Bedrock, Cohere and Together AI
+  - Python
+    - Use [Python4Delphi](https://github.com/pyscripter/python4delphi) to call Python AI libraries from Delphi
 
 ### Artificial Intelligence Related links
-- [TensorFlow.Delphi](https://github.com/Pigrecos/TensorFlow.Delphi)
-- [whisper.cpp](https://github.com/ggerganov/whisper.cpp) Voice Recognition
-- [llama.cpp](https://github.com/ggerganov/llama.cpp)
-- [llama-pas](https://github.com/Kagamma/llama-pas)
+
+#### Delphi and Lazarus
+- [DelphiOpenAI](https://github.com/HemulGM/DelphiOpenAI) - a Delphi library for OpenAI and compatible services such as DeepSeek, Azure OpenAI and Ollama
+- [DelphiGenAI](https://github.com/MaxiDonkey/DelphiGenAI) - a Delphi wrapper for the OpenAI API
+- [DelphiAnthropic](https://github.com/MaxiDonkey/DelphiAnthropic) - a Delphi wrapper for Anthropic's Claude API
+- [ChatGPT](https://github.com/HemulGM/ChatGPT) - a FireMonkey ChatGPT application for Windows, Mac, Linux, Android and iOS
+- [FusionAI](https://github.com/AliDehbansiahkarbon/ChatGPTWizard) - a ChatGPT, Gemini, Claude and Ollama plug-in for the Delphi IDE
+- [ChatGPTPluginForLazarus](https://github.com/AliDehbansiahkarbon/ChatGPTPluginForLazarus) - a ChatGPT plug-in for the Lazarus IDE
+- [RDOpenAI](https://github.com/baumwollschaf/RDOpenAI) - an event based ChatGPT component for Delphi
+
+#### Running AI yourself
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) - run LLMs on your own computer
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) - run OpenAI's Whisper voice recognition on your own computer
+- [pgvector](https://github.com/pgvector/pgvector) - store and search vectors/embeddings in a PostgreSQL database
+
+#### Models, data and standards
+- [Hugging Face](https://huggingface.co/) - models and datasets
+- [Common Voice](https://commonvoice.mozilla.org/en/datasets) - public dataset of recordings for voice recognition
+- [Model Context Protocol](https://modelcontextprotocol.io) - the standard for connecting AI applications to tools and data
+
+#### AI websites
+- [ChatGPT](https://chatgpt.com)
+- [Claude](https://claude.ai)
+- [Gemini](https://gemini.google.com)
 - [Bing Image Creator](https://www.bing.com/images/create/)
-- [Bing](https://www.bing.com/)
-- [RDOpenAI](https://github.com/baumwollschaf/RDOpenAI) Delphi implementation of ChatGPT - an event based component 
-- [ChatGPT](https://chat.openai.com/chat) OpenAI ChatGPT
-- [DelphiOpenAI](https://github.com/HemulGM/DelphiOpenAI) a Delphi Library for OpenAI 
-- [ChatGPTPluginForLazarus](https://github.com/AliDehbansiahkarbon/ChatGPTPluginForLazarus)  An OpenAI (ChatGPT) plug-in for Lazarus IDE. 
-- [ChatGPT](https://github.com/HemulGM/ChatGPT) a Firemonkey ChatGPT interface written in Delphi.
-- [AI-Playground-DesktopClient](https://github.com/FMXExpress/AI-Playground-DesktopClient) A Firemonkey Language model playground to access languages models like StableLM, ChatGPT, and more.
-- [AI-Code-Translator](https://github.com/FMXExpress/AI-Code-Translator) Use GPT to translate between programming languages		
-- [TOpenALPR](https://github.com/r1me/TOpenALPR) Open Source Number Plate recognition
-- [PgVector](https://github.com/pgvector/pgvector) PgVector allows storing and querying of Vectors/Embeddings in an SQL database
 
-
-
-- [CommonVoice](https://commonvoice.mozilla.org/en/languages) Public dataset of recordings for Voice Recognition
-- [Huggingface](https://huggingface.co/)
-- [Open-Assistant](https://open-assistant.io/)
+#### Older projects
+These have had no updates since 2024 or earlier, but may still be useful.
+- [TensorFlow.Delphi](https://github.com/Pigrecos/TensorFlow.Delphi) - TensorFlow for Delphi
+- [llama-pas](https://github.com/Kagamma/llama-pas) - Free Pascal bindings for llama.cpp
+- [AI-Playground-DesktopClient](https://github.com/FMXExpress/AI-Playground-DesktopClient) - a FireMonkey playground for language models such as StableLM and ChatGPT
+- [AI-Code-Translator](https://github.com/FMXExpress/AI-Code-Translator) - use GPT to translate other programming languages to Delphi
+- [TOpenALPR](https://github.com/r1me/TOpenALPR) - number plate recognition for Delphi
+- [Open-Assistant](https://github.com/LAION-AI/Open-Assistant) - an open source chat assistant
 
 ### External Libraries required to build projects
- - [ICS 9.0](http://wiki.overbyte.eu/wiki/index.php/ICS_Download) or from the GetIt package manager built into Delphi. - For Web Sockets to support Voice recognition
- - [landgraf-dev/aws-sdk-delphi](https://github.com/landgraf-dev/aws-sdk-delphi) AWS SDK
- - [DelphiMVCFramework](https://github.com/danieleteti/delphimvcframework) for ChatGPTAction 
+
+You only need the libraries for the projects you want to build.
+
+| Library | Needed by | Where to get it |
+|---------|-----------|-----------------|
+| [PasDantic](https://github.com/geoffsmith82/PasDantic) | Every project that uses an LLM, and the [Delphi components](#delphi-components) | GitHub, or the `geoffsmith82.PasDantic` package in [DPM](https://github.com/DelphiPackageManager/DPM) |
+| [ICS](https://wiki.overbyte.eu/wiki/index.php/ICS_Download) 9.6 or later | TIntelligenceVoiceChat, VoiceRecognition and the tests, for WebSockets | GetIt, or the ICS website |
+| [aws-sdk-delphi](https://github.com/landgraf-dev/aws-sdk-delphi) | DelphiChatGPT, Talk, TestAPIs, Translate, VoiceRecognition, Weather and the tests, for Amazon services | Git submodule |
+| [DelphiMVCFramework](https://github.com/danieleteti/delphimvcframework) | ChatGPTAction and DelphiIdeProxy | Git submodule |
+| [DOSCommand](https://github.com/TurboPack/DOSCommand) | ChatGPTAction | GetIt, or GitHub |
+| [JVCL](https://github.com/project-jedi/jvcl) and [JCL](https://github.com/project-jedi/jcl) | FaceDetection | GetIt, or GitHub |
+| [Kastri](https://github.com/DelphiWorlds/Kastri) | Talk, only when building for macOS | Git submodule |
+
+GetIt is the package manager built into Delphi. To download the Git submodules into the `Libs` folder, run this in the project's folder:
+
+```
+git submodule update --init
+```
+
+Some projects look for a library in a folder on my computer, such as `C:\Programming\Components\PasDantic\Source`. If Delphi can't find a unit, add the folder where you put that library to the project's search path.
+
+#### Needed to run some of the projects
+ - [sqlite-vec](https://github.com/asg017/sqlite-vec) for EmbeddingsDemo. The Win64 `vec0.dll` is included in `Bin/Win64/Debug`.
+ - [Picovoice Porcupine](https://github.com/Picovoice/porcupine) for VoiceDetection. Copy its DLL, `porcupine_params.pv` and a keyword file (`.ppn`) next to the program.
 
 ### Tools used to create example projects
- - https://github.com/PKGeorgiev/Delphi-JsonToDelphiClass
- - [Fiddler](https://www.fiddler.com)
- - XML Data Binder in Delphi
+ - [Delphi](https://www.embarcadero.com/products/delphi), including these built-in tools:
+   - XML Data Binding Wizard, for the Bureau of Meteorology weather forecast in the Weather project
+   - Type Library importer, for the Windows speech engine
+   - [DUnitX](https://github.com/VSoftTechnologies/DUnitX), for the [tests](./Tests)
+ - [JsonToDelphiClass](https://github.com/PKGeorgiev/Delphi-JsonToDelphiClass) - creates Delphi classes from sample JSON
+ - [Fiddler](https://www.telerik.com/fiddler) - shows the requests sent to each API and the replies
+ - [Claude Code](https://claude.com/product/claude-code) - AI coding assistant, used for some of the code, tests and documentation

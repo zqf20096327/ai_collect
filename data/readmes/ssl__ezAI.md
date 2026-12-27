@@ -28,10 +28,12 @@
 * **Shared memory.** Notes every session gets, such as how you write commits.
 * **Skills.** Write your own, import a folder, or browse and install from skills.sh, switched off until you have looked.
 * **Local models that fit.** A library of Ollama models marked for how well each runs on your computer, with the best picks for chat, code and small, one click to download.
+* **Hugging Face built in.** Search all of its GGUF models, pick a build that fits your computer, and use it like any other local model.
+* **Pictures on your own machine.** Describe one or change one with FLUX or Z-Image, free and offline; Claude can make them too, from any code session.
 * **MCP servers.** Add a server once and give it to the accounts you pick.
 * **Sessions talk to each other.** A code session can read another, send it a message or ask it and wait for the answer, with your approval.
 * **Saved prompts.** Call your own text with `/name` in any session.
-* **Master.** One screen with every session as a lane on a timeline, its subagents and background tasks under it, and what waits for you in front. Or see them as a metro map, an office, a building site or a mountain. A microphone that stays on and a dispatcher that does what you say: "tell zaax to run the tests", "stop the scan", "approve that".
+* **Master.** One screen with every session as a lane on a timeline, its subagents and background tasks under it, and what waits for you in front. Or see them as a metro map, an office, a building site, a mountain, planets, a greenhouse or a radar. A microphone that stays on and a dispatcher that does what you say: "tell zaax to run the tests", "stop the scan", "approve that".
 * **Dictation.** Speak into the message field: live dictation on a host with macOS 26, macOS dictation in the desktop app, the browser's own speech recognition, or Whisper on your computer or an API account in Firefox.
 * **Background work.** Agents, scheduled routines and one-off tasks that notify you when they are done.
 * **Files, browser, usage.** Edit files in the folders you allow, watch the agent's browser next to the chat, see tokens per account, model and day.

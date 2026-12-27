@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src=".github/readme/quick-start.svg" alt="Quick start" width="164" height="40"></a>
-  <a href="#documentation"><img src=".github/readme/guides.svg" alt="Documentation" width="164" height="40"></a>
+  <a href="https://cemos.site/pastaay"><img src=".github/readme/guides.svg" alt="Documentation" width="164" height="40"></a>
   <a href="#running-the-demos"><img src=".github/readme/demos.svg" alt="Run demos" width="164" height="40"></a>
   <a href="docs/releases/v2.4.0.md"><img src=".github/readme/release.svg" alt="Release notes" width="164" height="40"></a>
 </p>

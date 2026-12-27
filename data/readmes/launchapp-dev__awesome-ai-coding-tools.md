@@ -141,6 +141,7 @@ Frameworks for running multiple agents, coordinating workflows, or building your
 - [Oyakata](https://github.com/harady/oyakata) 🟢 🆓 — MIT-licensed desktop app for Windows, macOS and Linux that runs Claude Code, Codex and other agent CLIs side by side, with a saved layout for each job that can mix projects and vendors, and one list of the agents waiting for your approval.
 - [Partwise](https://github.com/nimbarkparam/partwise) 🟢 🏠 - Local orchestrator (AGPL-3.0, Windows for now) that splits a task into parallel Claude Code sessions, each in its own git worktree, and by default lets a part merge only after a separate session has reviewed that exact commit.
 - [Piⁿ](https://github.com/zhexusun10/Pi-n) 🟢 — Local-first coding workbench that compiles a goal into a dependency graph and runs independent Pi tasks in parallel.
+- [Plex AI](https://github.com/pnetcloud/plex-ai) 🟢 — Coding agent harness that lets Codex users switch specialist models and limit concurrent assignments from chat.
 - [Podium](https://podium.do/) 🟢 🏠 — Open-source workspace for taking ideas from conversation to coordinated work with coding agents. A shared task system lets them organize the effort while developers follow progress and change direction.
 - [ProPR](https://propr.dev/) 🟢 🆓 🏠 — Self-hosted software factory that runs coding agents in parallel with a Docker container and Git worktree per task, then turns labeled GitHub issues into pull requests for review.
 - [PzzaCode](https://github.com/pzzaworks/pzza-code) 🟢 🆓 🏠 - MIT-licensed macOS app that runs Claude Code, Codex, Gemini CLI and other coding agents side by side in tmux-backed terminals that keep running when the app closes, with a git worktree per task, diff review and remote devices over SSH.
@@ -164,6 +165,7 @@ Tools that review pull requests, suggest improvements, or gate merges.
 - [CodeOtter](https://codeotter.io/) 🟢 🆓 🏠 — Self-hosted AI pull request reviewer for GitHub, Forgejo and Gitea that scores PRs, enforces merge gates and posts inline fixes using local GGUF models or your own API key.
 - [code-review-gate-skill](https://github.com/kyy-logs/code-review-gate-skill) 🟢 🆓 🏠 — Static-first code review skill for Claude Code and Codex with four evidence probes and a JSON-derived merge gate.
 - [CodeRabbit](https://www.coderabbit.ai/) 💰 🆓 — Line-by-line PR review. Most popular in this category.
+- [Depot Review Agents](https://depot.dev/docs/review-agents/overview) 💰 — Pull request reviewers you define with your own prompt and choice of model, which can run commands, builds, and tests in a sandbox to confirm an issue before reporting it.
 - [Qodo (Codium)](https://www.qodo.ai/) 💰 🆓 — PR-Agent + test generation. Open-source PR-Agent available.
 - [Greptile](https://www.greptile.com/) 💰 — Codebase-aware PR review.
 - [HeyDeer](https://heydeer.ai/) 💰 🆓 — AI code review for GitHub pull requests that verifies findings before posting them and creates separate fix PRs from selected findings.
@@ -280,6 +282,7 @@ Frontier and open-weight models with strong code performance.
 
 - **Closed:** [Claude Sonnet/Opus 4.x](https://www.anthropic.com/), [GPT-5 / o-series](https://openai.com/), [Gemini 2.5/3 Pro](https://ai.google.dev/)
 - **Open weights:** [Qwen3-Coder](https://github.com/QwenLM/Qwen3-Coder), [DeepSeek-Coder](https://github.com/deepseek-ai/DeepSeek-Coder), [Codestral](https://mistral.ai/news/codestral/), [StarCoder2](https://github.com/bigcode-project/starcoder2)
+- **Gateways:** [Outrun](https://outrun.to) 💰 — Prepaid AI API for coding agents such as Claude Code, Cline, OpenCode and Roo Code, with one key for OpenAI, Anthropic Messages and Gemini format endpoints across 100+ models, from $5.
 - **Gateways:** [QCode](https://qcode.cc) 💰 — Independent API service for coding agents such as Claude Code, Codex CLI and Gemini CLI, with one key for Anthropic Messages, OpenAI and Gemini protocol endpoints and regional routing (api.qcode.cc, asia.qcode.cc, us.qcode.cc); personal plans from $9 / 30 days, pay-as-you-go packs from $4 (7 days).
 - **Gateways:** [Vectoree](https://vectoree.ai) 💰 — Pay-as-you-go OpenAI-compatible gateway for coding agents with one project key for models from xAI, OpenAI, Google, Anthropic and DeepSeek, plus auth, Postgres and object storage, a CLI and agent skill, and a $5 welcome credit after CLI login and project link
 

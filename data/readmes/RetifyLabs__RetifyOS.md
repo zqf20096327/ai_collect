@@ -46,9 +46,27 @@ We build tools that let developers trace an agent's decisions, limit what it can
 | Network | What you can do | Execution |
 | --- | --- | --- |
 | [Solana](docs/TRADING.md) | Review quotes, simulations, policy checks and approvals | Live submission requires explicit configuration and a separate signer |
+| [Stellar Testnet](stellar/README.md) | Review native XLM payments proposed by an agent | Standalone CLI with a single-use approval and disposable test accounts |
 | [Robinhood Chain](docs/ROBINHOOD.md) | Read ETH balances, blocks, gas prices, token indicators and transaction receipts | Read-only on mainnet and testnet |
 
 Try **Networks → Testnet → Check network** without a wallet. To enable the agent tool on a local server, set `ROBINHOOD_NETWORK=testnet` before starting it. The default is `off`. The Solana setting `NETWORK` is independent.
+
+### Stellar payment review · Full Orbit
+
+The [Stellar extension](stellar/README.md) uses the existing RetifyOS tool registry. A scripted proposal requests 1.25 test XLM. The demo blocks a substituted recipient and rejects a change to 1.50 XLM even though both amounts are below the 2 XLM cap. Only the reviewed transaction can be signed by the local operator.
+
+**Testnet evidence** · [Payment of 1.25 test XLM](https://horizon-testnet.stellar.org/transactions/12947b5b79cda6259495166b0eea6e577fc80825fe85432a47ed476382ba523c) · [Payment operation](https://horizon-testnet.stellar.org/transactions/12947b5b79cda6259495166b0eea6e577fc80825fe85432a47ed476382ba523c/operations) · Ledger 6462103, 27 December 2026, 01:16:15 UTC. The recorded run reused a disposable recipient funded in the earlier setup. The default demo funds two fresh accounts.
+
+From the repository root, use Node.js 24 and npm. The last command reads the recorded transaction without signing or sending anything.
+
+```sh
+npm ci && npm run build && npm --prefix stellar ci
+node stellar/offline.mjs
+npm --prefix stellar test
+npm --prefix stellar run verify -- 12947b5b79cda6259495166b0eea6e577fc80825fe85432a47ed476382ba523c
+```
+
+To make a new testnet payment, run `npm --prefix stellar run demo` and review the prompt. Testnet history can disappear after a network reset. No production wallet is used.
 
 ## Choose a deployment
 

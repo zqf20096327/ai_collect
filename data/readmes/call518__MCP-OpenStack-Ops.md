@@ -4,7 +4,6 @@
 
 > **MCP OpenStack Operations Server**: A comprehensive MCP (Model Context Protocol) server providing OpenStack project management and monitoring capabilities with built-in safety controls and single-project scope.
 
-[![MCPVault: claimed](https://mcpvault.io/badge/mcp-openstack-ops.svg?theme=dark)](https://mcpvault.io/servers/mcp-openstack-ops/health?utm_source=external_badge&utm_medium=referral&utm_campaign=mcp_health_report)
 [![Canopii Trust Score](https://index.canopii.dev/api/badge/call518/MCP-OpenStack-Ops)](https://index.canopii.dev/server/call518/MCP-OpenStack-Ops)
 [![call518/MCP-OpenStack-Ops MCP server](https://glama.ai/mcp/servers/call518/MCP-OpenStack-Ops/badges/score.svg)](https://glama.ai/mcp/servers/call518/MCP-OpenStack-Ops)
 
@@ -626,4 +625,6 @@ live on a Kolla-Ansible cloud with Octavia, as their Notes state.
 | **L7 Policy Management** | | | |
 | `openstack loadbalancer l7policy list` | `get_load_balancer_l7_policies` | ✅ | L7 policy listing. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): listed |
 | `openstack loadbalancer l7policy create` | `set_load_balancer_l7_policy` (action="create") | ✅ | This management tool supports create/delete only. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): a `REDIRECT_TO_URL` policy with a `PATH STARTS_WITH` rule answered a matching request with 302 to the URL, and other requests with 200 |
-| `openstack loadbalancer l7policy delete` | `set_load_balancer_l7_policy` (action="delete") | ✅ | L7 policy deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone fr
+| `openstack loadbalancer l7policy delete` | `set_load_balancer_l7_policy` (action="delete") | ✅ | L7 policy deletion. 2026-11-23 UTC targeted check (Octavia 16.1.1, amphora provider, SINGLE topology): deleted and gone from the listing |
+| `openstack loadbalancer l7policy set` | N/A | ❌ Not implemented | No registered tool/action for this CLI operation |
+| `openstack loadbalancer l7policy show` | `get_load_balancer_l7_policies` | ✅

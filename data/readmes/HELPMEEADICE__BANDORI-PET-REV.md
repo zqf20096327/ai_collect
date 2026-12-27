@@ -42,11 +42,12 @@ QQ群：1033517952
 - 📌 **始终置顶 + 无边框** — 趴在你的窗口上方，赶都赶不走（误）。
 - 🔔 **系统托盘** — 右键一键切角色 / 开设置 / 优雅退场。
 - 🔊 **TTS 语音合成** — 接入 Qwen3TTS 后端，角色说话时自动语音播放 + Live2D 口型同步，支持中日英多语言。
-- 🎙️ **ASR 语音输入** — 支持一键安装本地 faster-whisper 后端，也可接入 OpenAI-compatible 语音识别服务，把麦克风录音转成聊天输入文本，详见 [ASR_VOICE_INPUT_GUIDE.md](ASR_VOICE_INPUT_GUIDE.md)。
+- 🎙️ **ASR 语音输入** — 普通聊天和悬浮聊天内嵌 [SenseVKoice](https://github.com/HELPMEEADICE/SenseVKoice)，支持流式预览、插入模式和自动发送。安装包不含模型。可在设置中下载模型，选择系统默认或指定麦克风，设置推理设备（自动、CPU 或指定显卡），试录并查看实际推理设备。详见 [ASR_VOICE_INPUT_GUIDE.md](ASR_VOICE_INPUT_GUIDE.md)。
 - 🔗 **聊天软件接入** — 本地 Webhook 端口可接收 QQ/微信/Telegram/Discord 等机器人转发消息，设置页支持复制地址、生成 Token 和一键测试。
 - 👥 **多角色同时显示** — 不止一个！你想放几个就放几个（只要你 GPU 撑得住）。
 - 🤖 **MCP + Computer Use 支持** — 通过 MCP 协议集成文件系统操作、浏览器控制等 AI Agent 扩展能力，让角色拥有"手"和"眼睛"。
 - 🌐 **多 LLM 后端 & 搜索增强** — 支持多组 API 配置切换，多后端同时在线，内置 Bing/Google 等多搜索引擎增强检索。
+- 🧩 **插件扩展** — 在「设置 → 插件管理」中安装 Python、Lua 或 WebAssembly 插件。WASM 插件由独立的 Rust 进程运行，支持聊天事件、命令、工具与私有存储。参见[插件开发文档](docs/PLUGIN_SYSTEM.md#webassembly-plugins)和 [Rust 示例](examples/plugins/wasm_managed)。
 
 ---
 
@@ -70,7 +71,7 @@ Linux 源码构建聊天程序需要 `pkg-config` 和 Fontconfig 开发文件；
 ```bash
 git clone --single-branch --branch main --recurse-submodules https://github.com/HELPMEEADICE/BANDORI-PET-REV.git
 cd BANDORI-PET-REV
-cargo build --release --manifest-path native/pet_backend/Cargo.toml -p bandori-pet-native -p pet-assets --locked
+cargo build --release --manifest-path native/pet_backend/Cargo.toml -p bandori-pet-native -p pet-assets -p bandori-wasm-worker --locked
 cargo build --release --manifest-path native/chat/Cargo.toml -p bandori-chat --locked
 cargo build --release --manifest-path native/chat/Cargo.toml -p bandori-radial --locked
 ```
@@ -148,17 +149,20 @@ python tools/build_config.py
 python tools/build_scheduler.py
 python tools/build_process.py
 python tools/build_update.py
+python tools/build_screen.py
 ```
 
 `tools/build_ipc.py` 为当前 Python 和 CPU 架构显式构建 Rust IPC 扩展。更新 IPC 源码后需重新运行；模块导入不会触发编译，缺少扩展会明确报错。协议、生命周期、测试与基准见 [Rust IPC 说明](docs/rust-ipc.md)。
 
 `tools/build_db.py` 显式构建必需的 Rust SQLite 扩展，复用同一套 PyO3 abi3 和架构选择逻辑。源码修改后需重新构建；程序启动不会自动运行 Cargo。数据库结构、兼容接口、备份恢复及性能结果见 [Rust 数据库说明](docs/rust-database-migration.md)。
 
-`tools/build_audio.py` 为当前 Python 构建 ASR 录音、TTS 设备输出、WAV／OGG 解码和口型同步扩展。更新 Rust 音频代码后需重新运行。性能对比见 [ASR 录音基准](docs/benchmarks/asr-recording.md)和 [TTS 播放基准](docs/benchmarks/tts-playback.md)。
+`tools/build_audio.py` 为当前 Python 构建录音、TTS 设备输出、WAV／OGG 解码和口型同步扩展。聊天语音输入直接使用 Rust 音频库，更新音频代码后也需重新构建聊天程序。性能对比见 [旧版录音基准](docs/benchmarks/asr-recording.md)和 [TTS 播放基准](docs/benchmarks/tts-playback.md)。
 
 `tools/build_scheduler.py`、`tools/build_process.py`、`tools/build_update.py` 分别构建提醒调度、进程管理、更新和数据包处理扩展。更新相关 Rust 代码后，请用运行桌宠的 Python 重新构建对应扩展。
 
 `tools/build_config.py` 为当前 Python 构建配置保存扩展。它使用现有的 `config.json` 和 `config.json.lock`，在锁内重新读取、合并并原子替换配置文件。
+
+`tools/build_screen.py` 为屏幕感知与 Computer Use 构建 `bandori_core._pet_screen`。更新共享的 [pet-screen](docs/rust-screen.md) 后，请重新构建 Python 扩展和原生聊天程序。构建时的导入检查不会截取桌面。
 
 > 在 Plasma 6 或 GNOME 的 Wayland 会话下，桌宠使用 winit 和 Vulkan，设置使用 Qt Wayland，聊天使用 Slint 的 winit 后端。在“设置 → 角色行为 → Wayland 原生集成”安装桌面伴侣即可使用窗口外鼠标追踪、窗口定位和透明区域点击穿透。详见 [Wayland 运行指南](docs/WAYLAND_NATIVE.md)。
 
@@ -357,6 +361,7 @@ Linux 桌面伴侣需按 [Wayland 指南](docs/WAYLAND_NATIVE.md)
 - Python 3.10–3.14：编译检查所有 Git 跟踪的 `.py` 文件，包含测试和安装脚本。
 - Ruff：检查语法、非法控制流和未定义名称等基础问题，规则见 `ruff.toml`。
 - LuaJIT：检查 Lua 插件示例语法。
+- WebAssembly：编译 Rust 示例，在 Windows 和 Linux 上测试安装、权限、回调、升级和回滚。
 - 校验所有 Git 跟踪的 JSON 资源、插件清单及 Bash、PowerShell、JavaScript
   脚本语法，并用
   [actionlint](https://github.com/rhysd/actionlint) 校验工作流。
@@ -425,6 +430,7 @@ Release 标签必须高于旧版 `APP_VERSION`；不要只替换同一版本 Rel
 | **Slint** | Rust 聊天窗口、迷你气泡和右键环形菜单的 UI 框架 |
 | **Neocari / wgpu / winit** | Live2D 模型运行时与原生宠物窗口渲染 |
 | **lupa** | LuaJIT 插件运行时 |
+| **wasmi** | Rust 工作进程中的 WebAssembly 解释器 |
 | **PyQt-Fluent-Widgets** | Win11 风格 Fluent Design 组件库 |
 | **PyOpenGL** | Python OpenGL 绑定 |
 | **cx_Freeze** | 打包独立应用 |

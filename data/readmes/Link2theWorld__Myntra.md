@@ -24,7 +24,7 @@ Myntra is a free, open-source app for Windows and macOS that helps keep AI codin
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="snapshots/myntra-home-dark.png">
-    <img alt="Myntra's home screen with demo data: a world map shows the route traffic takes from this computer through Tokyo and Singapore to London. Below it are the connect button, exit IP, speed, routing and strict mode switches, and a row of server flags" src="snapshots/myntra-home.png" width="80%">
+    <img alt="Myntra's home screen with demo data: a world map shows the route traffic takes from this computer through Tokyo and Singapore to London. Below it are the connect button, exit IP, traffic card, routing and strict mode switches, and a row of server flags" src="snapshots/myntra-home.png" width="80%">
   </picture>
 </p>
 
@@ -104,13 +104,13 @@ From then on, just open Myntra and click that button.
   with earlier versions do by default. In that server's **Manage › Panel settings**, turn it off under **Traffic rules**;
   if traffic passes through a relay, turn it off on every Mintyx server along the way. **China direct** opens them too,
   but those sites then see your real IP, including when an AI agent on this computer visits them.
-- **A server reads Needs pairing again.** In **Profiles › Servers**, click **Re-pair server** on it and enter the server's
+- **A server reads Needs pairing again.** On the **Servers** page, under **Managed by me**, click **Re-pair server** on it and enter the server's
   password once more. Its accounts, lines and visitors stay as they are.
 
 <details>
 <summary><b>More: family devices, NaiveProxy, servers you already have, the standalone deployer</b></summary>
 
-- **Managing the server.** **Profiles › Servers** shows whether it is healthy and lets you add a visitor for a family
+- **Managing the server.** **Managed by me** on the **Servers** page shows whether it is healthy and lets you add a visitor for a family
   member's device.
 - **Other systems.** Any other 64-bit Linux with systemd works too.
 - **NaiveProxy.** By default you get one VLESS + REALITY line. It needs no domain or certificate and carries UDP itself,
@@ -118,7 +118,7 @@ From then on, just open Myntra and click that button.
   Cloudflare's) and enter it under **Domain pointing to this VPS** when you deploy. That adds a NaiveProxy line and a
   Hysteria2 line on the same domain to carry UDP, and the panel gets and renews their certificate from Let's Encrypt. If
   your provider has a security group, also allow TCP 80 and the ports of these two lines.
-- **Servers you deployed before.** With a panel on Mintyx v0.8.0 or later, open **Profiles › Servers › Lines**, click
+- **Servers you deployed before.** With a panel on Mintyx v0.8.0 or later, open the server from the **Servers** page, go to **Lines**, click
   **Add line**, and add a NaiveProxy line and a Hysteria2 line on the same domain, each with **Certificate** set to **Get
   automatically**. Tap the banner that appears once a line is made to use it on this computer.
 - **Deploying outside Myntra.** There is also a standalone deployer; see
@@ -165,27 +165,33 @@ computer, says whose they are and whether a computer in the exit's country would
 you when the certificate of China's academic access channel is there, since that channel can decrypt what goes through
 it. The browser check opens a page served by this computer; it only reads and does not alter the browser.
 
+From 4.5.0 on, a Network & proxy group checks the hosts file, the ports this computer listens on and proxy environment
+variables. On Windows it also checks DNS, time sync and remote access, and a System & security group checks Windows'
+security settings, activation, developer mode, the administrator account and signs of a virtual machine.
+
 ### Conversations at work
 
 On Windows and macOS, the home page shows how many conversations Claude, Codex and Antigravity are running at once, in
 three levels whose numbers you can change. A page behind it lists the other programs that connect to them, such as
 coding apps, quota monitors, relays and scripts, with about how often. It only counts and warns, and reads the programs'
-own records on this computer; no vendor publishes a number that is safe.
+own records on this computer; no vendor publishes a number that is safe. On Windows, 4.5.0 and later also tell you when
+a conversation keeps running behind a locked screen or in a remote session.
 
-### Traffic usage and requests
+### Traffic and the network log
 
-Two pages in the desktop app's sidebar, since 4.4.3.
+In the desktop app, click the **Traffic** card on the home page or open **Settings › Traffic**. Since 4.4.3, and on one
+page since 4.4.4.
 
-- **Traffic usage.** Charts a day, week, month or year, and lists what each app, server and site used. Pick an app to see
+- **Usage.** Charts a day, week, month or year, and lists what each app, server and site used. Pick an app to see
   only the servers and sites it went to. Nothing is recorded until you choose **Start counting**. The record stays on this
   computer, is left out of backups and can be cleared at any time. Hourly detail is kept for 35 days, then merged into days.
-- **Requests.** Shows which app sent each request, the site it went to and the server it used. Filter by app, server or
+- **Network log.** Shows which app sent each request, the site it went to and the server it used. Filter by app, server or
   state, or search for a domain. Only the latest 2000 since Myntra was opened are kept, and none are written to disk.
 
 ### Your server, opened like a desktop
 
 - **Your own servers, managed in Myntra.** Servers deployed and paired with [Mintyx](https://github.com/Link2theWorld/mintyx)
-  appear in Profiles › Servers. The overview says whether a server is fine and what needs fixing, and its lines,
+  appear on the Servers page, under Managed by me. The overview says whether a server is fine and what needs fixing, and its lines,
   visitors, exits and routing, apps, attack records and logs are managed there too, with no browser.
 - **A desktop for each server.** On a wide window each server is a desktop like macOS, where each function and each of
   the server's apps opens in its own window and Activity Monitor charts CPU, memory, disk and network use. On Mintyx
@@ -209,9 +215,9 @@ Two pages in the desktop app's sidebar, since 4.4.3.
   [Troubleshooting](#troubleshooting) shows. Use Global on a computer that runs AI agents.
 - **A home page you read at a glance.** A world map draws the route from this computer to the exit. A chained proxy
   (`dialer-proxy`) shows every hop, and the route flows while connected. Below it, one big button connects and
-  disconnects, beside the exit IP, the speed, and the switches for routing and strict mode. Each server is a flag: press
-  one to move there or to change its protocol. Press the exit on the map to see which protocol its server uses to reach
-  it, once that server is paired. Add a server by pasting a share link.
+  disconnects, beside the exit IP, the **Traffic** card with its speeds, and the switches for routing and strict mode.
+  Each server is a flag: press one to move there or to change its protocol. Press the exit on the map to see which
+  protocol its server uses to reach it, once that server is paired. Add a server by pasting a share link.
 
 ## How the leak protection works
 
@@ -242,7 +248,8 @@ The [knowledge base](docs/README.md) goes into more detail.
 
 ## Supported links
 
-Add servers by pasting share links in the add sheet, or import a subscription from the Profiles page.
+Click **+** on the home page and paste a subscription or share link. QR codes, files and the other ways are on the Servers
+page.
 
 ```text
 naive+https://user:password@example.com:443#Tokyo
@@ -285,7 +292,7 @@ network:
 3. Open this page on another computer, save the command below in a text file, bring it over on a USB drive, then copy
    and paste it. If you only have a phone, type it by hand.
 
-- **Windows portable version, 4.4.0 and later**: before you delete the folder, double-click
+- **Windows portable version, 4.4.0 to 4.4.5**: before you delete the folder, double-click
   `Uninstall Myntra.exe` in it, choose Yes and press Enter. If "Windows protected your PC" appears, choose More info,
   then Run anyway. Once it says Done, delete the folder. If the folder is already gone, unpack the same zip again
   anywhere and run the program from there. For 4.3.0 and earlier, use the next entry.
@@ -406,7 +413,7 @@ does not limit any right GPL-3.0 grants you.
 
 | System | Supported versions | How to install | Updates |
 | --- | --- | --- | --- |
-| Windows | Windows 10 and later, x64 and ARM64 | Installer or portable zip | x64 keeps updating; ARM64 stays on 3.5.0 |
+| Windows | Windows 10 and later, x64 and ARM64 | Installer | x64 keeps updating; ARM64 stays on 3.5.0 |
 | macOS | macOS 12 and later, Apple silicon and Intel | DMG | Apple silicon keeps updating; Intel stays on 3.5.0 |
 | Linux (deb-based) | Debian 13, Ubuntu 26.04, x86_64 | `.deb` with its own apt repository | Keeps updating |
 | Linux (rpm-based) | Fedora, x86_64 | `.rpm` with its own dnf repository | Keeps updating |
@@ -423,7 +430,7 @@ Get the latest build from [GitHub Releases](https://github.com/Link2theWorld/Myn
 
 | Platform | File |
 | --- | --- |
-| Windows 10 and later, x64 | `Myntra-Concord-<version>-windows-amd64-setup.exe`, or the `-portable.zip` |
+| Windows 10 and later, x64 | `Myntra-Concord-<version>-windows-amd64-setup.exe` |
 | macOS 12 and later, Apple silicon | `Myntra-Concord-<version>-macos-arm64.dmg` |
 | Linux (Fedora, x86_64) | `Myntra-Concord-<version>-linux-amd64.rpm` |
 | Linux (Debian 13 or Ubuntu 26.04, x86_64) | `Myntra-Concord-<version>-linux-amd64.deb` |
@@ -436,8 +443,9 @@ The platforms below stay on Myntra Concord 3.5.0 and get no later releases; down
 | Windows 10 and later, ARM64 | `Myntra-Concord-3.5.0-windows-arm64-setup.exe`, or the `-portable.zip` |
 | macOS 12 and later, Intel | `Myntra-Concord-3.5.0-macos-amd64.dmg` |
 
-Prefer the Windows installer: [Limitations](#limitations) explains what the portable zip gives up. Every release
-carries a `SHA256SUMS` file and its signature.
+The Windows portable zip ended with 4.4.5; [Limitations](#limitations) explains why. To move to the installer, quit
+Myntra, run `Uninstall Myntra.exe` in the portable folder, then install. Your servers and settings stay; strict mode is
+turned off on the way, so turn it back on afterwards. Every release carries a `SHA256SUMS` file and its signature.
 
 - **macOS:** open the dmg, drag Myntra into Applications and open it from there. Opened straight from the dmg, it
   cannot turn on the kill switch.
@@ -523,16 +531,13 @@ building the Android app.
 - On macOS the kill switch needs an administrator account and the app in Applications, not run from its disk image.
 - The core takes commands only from the Myntra app installed beside it, or on macOS the app its administrator copy
   was installed from, which it recognises by its file, so that check is only as strong as the permissions on the app's
-  files. The Windows portable zip, a folder you can write to, and
-  the macOS app, which updates itself in place, leave those files to you. On Windows those files include the helper,
-  a service Windows starts as SYSTEM at every boot, so any program running as you, even as a standard user, can gain
-  SYSTEM rights through them. The helper refuses to become that service from a folder other accounts can change too,
-  such as a folder made at the root of a drive, so TUN cannot be authorized from there. Install to Program Files when
-  that matters, and do not run the portable zip on the same
-  computer: approving its administrator prompt switches the helper service to the copy in the zip's folder. Even in
-  Program Files, the check sees which program is asking, not what code runs inside it, so a program running as you can
-  still run its own code inside Myntra and command the core, which has administrator rights, from there. On macOS no
-  install location makes the check hold against a program running as you.
+  files. The macOS app, which updates itself in place, leaves those files to you. On Windows those files include the
+  helper, a service Windows starts as SYSTEM at every boot, so from 4.5.0 on the helper runs only from Program Files or
+  another folder that only administrators can change. Installed anywhere else, Myntra has no TUN and no kill switch,
+  which is also why there is no portable zip any more. Even in Program Files, the check sees which program is asking,
+  not what code runs inside it, so a program running as you can still run its own code inside Myntra and command the
+  core, which has administrator rights, from there. On macOS no install location makes the check hold against a program
+  running as you.
 - iOS gives apps no firewall, so the iOS app has no strict mode, and its kill switch relies on iOS itself: a lost tunnel
   comes back by itself, and traffic is held back until then. The local network, calls and push notifications go around
   it, and once you disconnect, traffic goes straight out. [The iOS notes](ios/README.md#how-ios-differs) list the other
@@ -588,7 +593,7 @@ building the Android app.
 - Windows Sandbox, Hyper-V VMs on the Default Switch and bridged VMware or VirtualBox guests are not covered.
 - The Windows uninstaller removes the helper service, lifts the block, turns strict mode off, and, where it can, gives
   WSL back the policies and Hyper-V firewall settings it had before Myntra, except those an administrator has changed
-  since. `Uninstall Myntra.exe` in the portable zip does the same from 4.4.0 on. Removing
+  since. `Uninstall Myntra.exe` in the portable zips of 4.4.0 to 4.4.5 does the same. Removing
   Myntra without either leaves all of these in place. On macOS,
   deleting the app leaves the block, the helper that runs as root and its copy of the core, and a program an
   administrator account puts where the app was can command that helper. To remove Myntra this way, quit it, run the
@@ -605,11 +610,6 @@ Thanks to the [FlClash](https://github.com/chen08209/FlClash) contributors for t
 versions.
 NaiveProxy support comes from [NaiveProxy](https://github.com/klzgrad/naiveproxy) and
 [cronet-go](https://github.com/SagerNet/cronet-go).
-
-### Contributors
-
-- [@coldjelly](https://github.com/coldjelly) suggested the uninstaller for the Windows portable version ([discussion 205](https://github.com/Link2theWorld/Myntra/discussions/205)),
-  included since 4.4.0.
 
 ## License
 

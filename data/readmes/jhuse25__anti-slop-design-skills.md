@@ -98,6 +98,12 @@ anti-slop-design-skills/
 - Not for a "deck" that is really a document (or vice versa). The agents route you to the right
   medium.
 
+## Related
+
+- [AI Video Quality Skills](https://github.com/jhuse25/ai-video-quality-skills): the same idea for video.
+  Checks for on-screen text nobody has time to read, banding in dark gradients, clipped words, judder and
+  black previews.
+
 ## License
 
 MIT -- see [LICENSE](LICENSE). Lineage and attribution in [NOTICE](NOTICE).

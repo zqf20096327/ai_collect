@@ -188,6 +188,7 @@ Scheduled tasks let you prepare prompts in advance and run them automatically la
 - Each task is created from the currently selected OpenCode project, model, and agent
 - The agent is fixed when the task is created and every run uses it; it is shown in the creation confirmation and in the task details in `/tasklist`
 - Tasks run outside your active chat session, so they do not interrupt or affect the current session flow
+- A task that needs an answer or permission stops instead of waiting. The Telegram error and bot log show the questions and their options, or the permission name and requested patterns. Long errors are shortened to fit in one Telegram message.
 - The minimum recurring interval is 5 minutes
 - If a recurring task is still running when its next interval arrives, the bot does not start a parallel copy of the same task and does not replay missed intervals later
 - By default, the bot waits up to 120 minutes for one scheduled task run; change this with `SCHEDULED_TASK_EXECUTION_TIMEOUT_MINUTES` if needed
@@ -433,7 +434,7 @@ If `STT_API_URL` and `STT_API_KEY` are set, the bot will:
 
 If `STT_NOTE_PROMPT` is set to a non-empty value other than `false` or `0`, the bot prepends `[Note: ...]` to the transcription before sending it to the LLM. The recognized text shown in Telegram stays unchanged.
 
-If TTS credentials are configured, you can choose spoken reply behavior in `/settings`: `off` disables audio replies, `all` sends audio for every assistant reply, and `auto` sends audio only after voice/audio prompts. The preference is stored in `settings.json` and persists across restarts.
+If TTS is configured, you can choose spoken reply behavior in `/settings`: `off` disables spoken replies, `all` adds a Telegram voice message to each assistant reply, and `auto` adds one only after voice/audio prompts. The preference is stored in `settings.json` and persists across restarts.
 
 OpenAI-compatible TTS configuration example:
 

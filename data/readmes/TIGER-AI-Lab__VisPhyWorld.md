@@ -3,10 +3,10 @@
 [🌐 Project Page](https://tiger-ai-lab.github.io/VisPhyWorld/) · [📄 Preprint](https://arxiv.org/abs/2602.13294) · [🤗 HF Datasets](https://huggingface.co/collections/TIGER-Lab/visphyworld)
 
 ## 📰 News
-
-- **2026-04-21:** 💥 New [Visualizer Space](https://huggingface.co/spaces/TIGER-Lab/VisPhyWorld-Comparator) in the huggingface page, everyone can easily check GT vs generated videos across engines and models!
-- **2026-02-25:** Updated the visuals in project page, it’s easier to see how different LLMs compare in reconstruction.
-- **2026-02-08:** VisPhyWorld and VisPhyBench are now publicly released!
+- **2026-12:**  🎉 VisPhyWorld is accepted to TMLR 2026.
+- **2026-04:** 💥 New [Visualizer Space](https://huggingface.co/spaces/TIGER-Lab/VisPhyWorld-Comparator) in the huggingface page, everyone can easily check GT vs generated videos across engines and models!
+- **2026-02:** Updated the visuals in project page, it’s easier to see how different LLMs compare in reconstruction.
+- **2026-02:** VisPhyWorld and VisPhyBench are now publicly released!
 
 VisPhyWorld evaluates physical reasoning by turning a model's prediction into an **executable hypothesis**: given video observations, an LLM generates simulation code that is re-simulated under a fixed physics engine to predict future motion.
 

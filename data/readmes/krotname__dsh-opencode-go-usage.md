@@ -60,7 +60,7 @@ The panel follows DSH: English, Russian, German, Spanish, French, Portuguese, Ja
 
 ## What you get
 
-- **All providers in one popover** — OpenCode Go, NanoGPT, Codex, RouterAI, OpenRouter, Antigravity / Cloud Code, OpenAI API and local LLMs.
+- **All providers in one popover** — OpenCode Go, NanoGPT, Codex, RouterAI, OpenRouter, Antigravity / Cloud Code, OpenAI API, LiteLLM and local LLMs.
 - **Limits without surprises** — 5-hour, weekly and monthly windows, resets, plan labels, balances and spend limits. Exhausted providers collapse but keep remaining credits visible.
 - **Local GPU health** — RAM, load average, VRAM, GPU utilization, temperature and power; grouped by server, active model only.
 - **Quiet reliability** — stale-while-error, per-provider timeouts, Host-only secrets, no telemetry, live RU/EN interface, keyboard access.
@@ -102,9 +102,38 @@ The panel follows DSH: English, Russian, German, Spanish, French, Portuguese, Ja
 | **RouterAI** (`routerai.ru`) | RUB balance, monthly spend and optional monthly limit |
 | **OpenRouter** (`openrouter.ai`) | Remaining credits (`total_credits` minus `total_usage` from `/credits`), credits purchased and used; optional per-key limit |
 | **OpenAI API** (`api.openai.com`) | Month-to-date and 30-day cost, monthly spend limit, amount left or over limit, enforcement warning |
+| **LiteLLM** | Key spend, budget, remaining amount or overage in USD, reset time, blocked status and rate caps; one card per virtual key and one server card per host |
 | **Local / private LLM** (`localhost`, RFC1918, `.lan`, `.local`) | RAM, load average, node name, per-GPU VRAM, utilization, temperature, power and cap; one card per server, active model only |
 
 Local metrics support NVIDIA DCGM, `nvidia_smi_*` (`nvidia_gpu_exporter`) and `node_exporter` memory/load/uname. Loopback and HTTPS metrics endpoints need an explicit `localMetricsUrls` entry.
+
+**Subscription monitoring behind LiteLLM (2.12.0).** Put an optional JSON array in `~/.config/dsh-provider-usage/accounts.json` on the host and restart DSH. This per-user file applies to matching routes in all profiles. Use the upstream credential **reference**, never its value or a proxy key. Only statistics go directly to Go or NanoGPT; inference is unchanged. Supported kinds: `opencode-go`, `nanogpt`, `local` (exporter only). A route filter returns all accounts in its pool. Use an ID-only row with `nextPaymentAt` for a confirmed payment date on an existing subscription. Expired dates disappear. A renewal estimate or end of access is not proof of a charge. The UI shows remaining quota; API `percent` remains usage. The model catalog is not shown.
+
+```json
+[
+  {"id":"go-a","kind":"opencode-go","displayName":"Go A","apiKeyEnv":"GO_A","proxy":"https://proxy.example/v1","routes":["litellm","litellm-high"]},
+  {"id":"go-b","kind":"opencode-go","displayName":"Go B","apiKeyEnv":"GO_B","proxy":"https://proxy.example/v1","routes":["litellm","litellm-high"]},
+  {"id":"openai-codex","nextPaymentAt":"2030-01-15"}
+]
+```
+
+**Separate gateway paths.** Map each exact `proxy` prefix and its `routes`. For one NanoGPT subscription behind two paths, repeat its `id`, `kind` and `apiKeyEnv` for each path. Unknown paths do not inherit a credential. Catalog-only proxy cards are omitted. Exhausted accounts collapse to limiting windows, reset times, known billing dates and balances. Model settings retain the full meters.
+
+For an independent balance, add this entry to the array. `monitorOnly` supports `openrouter`, `routerai` and `openai-api`, adds no models and uses fixed provider endpoints. Optional references: `managementKeyEnv` for OpenRouter, `usageKeyEnv` for OpenAI API. When using a `providers` allowlist, include both the gateway route and the monitor ID.
+
+```json
+{"id":"credits","kind":"openrouter","monitorOnly":true,"proxy":"https://proxy.example/v1","apiKeyEnv":"CREDITS_REF"}
+```
+
+**LiteLLM (since 2.11.0).** Provider IDs `litellm` and `litellm-*` are recognized automatically. For another ID, such as `team-proxy`, set `providerKinds` as shown below. The figures cover only the configured virtual key, not the organization. The proxy sets the budget period. “No key budget cap” does not rule out other limits; “Key blocked” means the proxy reports the key as blocked.
+
+The host uses the existing key from the provider’s `apiKeyEnv` as a Bearer token. Do not supply a master key. It sends `GET /key/info` without query parameters to the same proxy, removing a trailing `/v1` but keeping any path prefix. For example, `https://proxy.example/team/v1` becomes `https://proxy.example/team/key/info`. Only HTTPS or local HTTP is allowed; redirects are not followed.
+
+An HTTP 404 on `/key/info` means the proxy does not expose key usage. The catalog is not a subscription quota.
+
+Several `llm-pi-ai` routes with the same proxy endpoint (a trailing `/v1` is ignored), the same `apiKeyEnv` and the same metrics target represent one virtual key: `/key/info` is read once and the panel shows one card. Every original ID is kept in `providerIds`, so the active card, settings and `provider_usage(provider=...)` filter work with any of them. LiteLLM is optional: without such providers, other provider cards and server metrics render as before.
+
+To add server metrics, use `localMetricsUrls` with the same provider ID. If the key is missing or the proxy denies access, the panel shows the error alongside any available metrics. A metrics failure does not erase key usage. GPU and RAM are shown once per server instead of being repeated in every key card; provider settings keep the inline server readings.
 
 </details>
 
@@ -126,6 +155,7 @@ Plugin row id: `opencode-go-usage`. All fields are optional; defaults are safe f
     # providers: [my-opencode, my-nanogpt]
     # providerKinds:
     #   my-custom-gateway: antigravity
+    #   team-proxy: litellm
     #   my-local-box: local
     # cpaAuthDir: C:\Users\<user>\AppData\Local\ClaudeSubscriptionGateway\auth
     # antigravityUserAgent: antigravity/hub/2.42.0 (aidev_client; os_type=windows; arch=amd64; cl=1021296516)
@@ -136,6 +166,7 @@ Plugin row id: `opencode-go-usage`. All fields are optional; defaults are safe f
     # openrouterManagementKeyEnvs:
     #   my-openrouter: MY_OPENROUTER_MANAGEMENT_KEY
     # localMetricsUrls:
+    #   team-proxy: https://monitoring.example/metrics
     #   my-local-box: http://monitoring-host:9100/metrics
 ```
 

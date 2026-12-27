@@ -7,7 +7,7 @@ Edge / Chromium 扩展（Manifest V3）。在网页上选中或框选一道题�
 
 ![悬浮窗](store/screenshots/panel-light.png)
 
-**当前版本 v1.7.0** · [English](README.en.md) · 权限 5 项（`storage` `contextMenus` `activeTab` `scripting` `unlimitedStorage`）· 包体约 435 KB
+**当前版本 v1.8.0** · [English](README.en.md) · 权限 5 项（`storage` `contextMenus` `activeTab` `scripting` `unlimitedStorage`）· 包体约 872 KB
 
 ---
 
@@ -17,20 +17,31 @@ Edge / Chromium 扩展（Manifest V3）。在网页上选中或框选一道题�
 |---|---|
 | 四种取题 | 选区 / 整页 / 框选截屏 / 粘贴图片 |
 | 多模态 | 截图直接交给视觉模型，图片题、Canvas、PDF、公式混排都能答 |
-| 公式排版 | KaTeX 本地内置，`$x^2$`、`\[...\]`、矩阵、分段函数都渲染成真符号 |
-| 化学式 | mhchem，`\ce{2H2 + O2 -> 2H2O}` 渲染成标准方程式 |
-| 代码高亮 | highlight.js（30+ 语言），深浅主题跟随系统 |
-| 专家模式 | 考点解析 → 知识点呈现 → 详细解答 → 易错点与验证 → 延伸，**五个分区标签切换** |
-| 自定义背景 | 支持静态图、GIF/WebP/APNG 动图与静音循环视频；自动找焦点裁切铺满答案区，四周同素材虚化做氛围光 |
-| 结果缓存 | 同题命中缓存秒回，带「重新生成」 |
+| 按需渲染 | 页面初始只注入 `glass.js` + `content.js`；公式、化学式、代码高亮库在用到时才加载 |
+| 公式 / 化学 / 代码 | KaTeX 0.16.11 + mhchem + highlight.js 11.9.0，全部本地打包 |
+| 专家模式 | 考点解析 → 知识点呈现 → 详细解答 → 易错点与验证 → 延伸，五个分区标签 + 知识点/小问下拉 |
+| 主题与素材库 | 经典 / 玻璃主题、Studio 预设与导入导出；素材原件存本机 IndexedDB，去重与引用回收 |
+| 自定义背景 | 支持静态图、GIF/WebP/APNG 动图、MP4/WebM 等视频；静音循环播放，自动焦点裁切 + 边缘虚化 |
+| 壁纸联动 | 读取本机 Wallpaper Engine 配置，按显示器匹配场景/网页/视频壁纸并支持轮播与回退 |
+| 结果缓存 | v5 缓存：默认 25 MiB（10/25/50 MiB 可选），最多 200 条，带「重新生成」 |
+| 续答与重试 | 首帧立即绘制、后续约 50 ms 合并刷新；首包/空闲超时、自动重试、「继续回答」（部分答案不入缓存） |
 | 更新自检 | 从镜像源比对版本，面板提示「升级 / 忽略」，只提示不自动安装 |
+
+### v1.8.0 重点变化
+
+- **按需渲染**：普通网页初始注入量从约 534 KB 降到约 103 KB，公式/代码渲染器由后台按固定清单注入。
+- **统一素材库**：背景/字体等二进制素材从 Data URL 迁移到 IndexedDB（`answerfloat-media` v1），`af_bg` 使用 schema 2；旧背景首次读取自动迁移校验。视频不再受旧版 12/15 MB 上限约束。
+- **主题与 Studio**：经典/玻璃主题、预设、字体、圆角、边框与背景统一管理；主题 JSON 只导出外观参数。
+- **Wallpaper Engine 壁纸联动**：本机目录授权后按显示器匹配项目；场景用包内 WebWallGL，网页壁纸运行在独立沙箱且默认关闭脚本。
+- **输出体验**：首帧立即绘制，后续约 50 ms 合并刷新；首包默认 60 秒、空闲 45 秒超时，可设 0–2 次重试；支持「继续回答」。
+- **缓存与隐私**：v5 答案缓存默认 25 MiB；来源默认只带域名，可关闭或选「标题+域名」；19 项修复 + 5 项优化详见 [REVIEW.md](REVIEW.md)。
 
 ---
 
 ## 安装
 
 1. 从 [Releases](https://github.com/Awa-sake/AI-at-webpage-searching/releases/latest) 下载 `answerfloat-x.y.z.zip` 并解压
-   （或直接用仓库里的 `dist/unpacked/`，两者内容一致）
+   （或直接用仓库里的 `dist/unpacked/`；`dist/AnswerFloat-1.8.0/` 是上游提供的 1.8.0 原始包）
 2. `edge://extensions` → 打开右上角「开发人员模式」
 3. 「加载解压缩的扩展」→ 选**解压出来的那一层**（里面有 `manifest.json`）
 4. 打开任意网页，`Ctrl+Shift+Y` 或点工具栏图标
@@ -159,26 +170,28 @@ python relay/relay.py          # http://127.0.0.1:8787
 ![专家模式 · 知识点下拉](store/screenshots/panel-expert.png)
 ![专家模式 · 小问下拉](store/screenshots/panel-expert-solution.png)
 
-## 自定义背景
+## 主题、素材库与壁纸联动
 
-配置页 →「外观 · 自定义背景」可上传**图片、动图或视频**：
+1.8.0 把外观相关能力统一成一套主题与素材体系（维护说明见 [REVIEW.md](REVIEW.md)）。
 
-| 素材 | 处理方式 |
-|---|---|
-| 静态图（JPG/PNG/…） | 长边压到 ≤1600px、JPEG 0.82；超 2.5 MB 自动降质量 |
-| 动图（GIF / WebP / APNG） | **原样保存**（不转码，保留动画），CSS `background-image` 自动循环播放 |
-| 视频（MP4 / WebM，Chromium 支持的编码） | **原样保存**；面板用两个 `<video>`（清晰层 + 虚化氛围层）播放，`autoplay` + `loop` + `muted` + `playsinline`，无控件、**强制静音（muted + volume=0），不会出声** |
+### 自定义背景与素材库
 
-其他处理：
+- 支持静态图、GIF/WebP/APNG 动图、MP4/WebM 等 Chromium 可解码的视频；视频静音循环播放、无控件，不会出声。
+- 素材原件保存在本机 IndexedDB 数据库 `answerfloat-media`（v1，`assets` 表）；`chrome.storage.local` 的 `af_bg` 只保存 schema 2 引用与参数，旧版 Data URL 背景首次读取时自动迁移并校验。
+- 不再受旧版 Data URL 的体积限制（12/15 MB 上限已取消）；大文件导入前会提示，实际容量取决于磁盘和浏览器。相同内容会去重，清理时按全部引用回收。
+- 自动焦点裁切、边缘虚化氛围光、文字遮罩仍可调；关闭面板、切走或导入失败时保留原有效素材。
 
-| 项 | 做法 |
-|---|---|
-| 智能裁切 | 静态图 / 动图 / 视频首帧缩到 48×48，用亮度梯度算显著区重心作为焦点；`cover` 铺满 |
-| 边缘虚化 | 同素材放大 8% + `blur()` + 提饱和铺底，`.wrap` 的 `overflow:hidden` 形成氛围光 |
-| 可读性 | 素材上盖遮罩（默认 0.85，可调）+ 正文轻微 `text-shadow` |
-| 存储 | 只存本机 `chrome.storage.local`；动图 ≤12 MB、视频 ≤15 MB、静态图 ≤25 MB；为此申请了 `unlimitedStorage` |
+### 主题与 Studio
 
-可调：边缘虚化（0–80px）、氛围强度（0–1）、文字遮罩（0–1）。保存后已打开的面板即时生效；停用或移除时视频会暂停并释放。
+- 经典 / 玻璃主题、预设、背景、字体、圆角、边框等可在设置页 Studio 中调整；预览滚出视口会暂停，回到视口恢复。
+- 主题 JSON 导出只包含外观参数，不含图片、字体、目录授权或凭据；本机保存主题会保留素材引用。
+
+### Wallpaper Engine 壁纸联动
+
+- 授权本机 Wallpaper Engine 目录后读取已保存的 `config.json`，按显示器匹配项目；支持固定预览项与仅收藏轮播。
+- 场景壁纸使用包内 WebWallGL（MIT，含 AMD FidelityFX 衍生部分）；无法实时渲染时回退到内嵌视频/图片/预览图。
+- 网页壁纸默认关闭脚本，启用后在独立沙箱（`src/wall-stage.html`）中运行并做来源校验、资源边界与沙箱策略；撤销授权会立即销毁旧页面。应用程序类项目跳过。
+- 素材与目录只在本机读取，不会上传。
 
 ![自定义背景](store/screenshots/panel-bg.png)
 
@@ -232,25 +245,34 @@ python relay/relay.py          # http://127.0.0.1:8787
 
 ```
 answer-float-ext/
-├─ manifest.json              # MV3 声明（v1.5.0）
+├─ manifest.json              # MV3 声明（v1.8.0）
+├─ REVIEW.md                  # 1.8.0 开发复盘 / 维护指南（上游提供）
 ├─ src/
-│  ├─ background.js           # 唯一网络出口：SSE 解析、直连/中继、缓存、更新自检、保活
-│  ├─ content.js              # 采集 + Shadow DOM 面板 + 渲染（公式/化学/代码/分区标签/背景）
-│  ├─ options.html / .js      # 配置页：连接方式、模型、专家、外观、更新、缓存
-│  └─ vendor/                 # KaTeX + mhchem + highlight.js（27 个文件 / 703 KB）
+│  ├─ background.js           # 网络出口：SSE、直连/中继、按需注入渲染器、v5 缓存、更新自检
+│  ├─ connection.js           # 接口地址规范化与凭据存取
+│  ├─ content.js              # 采集 + Shadow DOM 面板 + 渲染（公式/化学/代码/分区标签）
+│  ├─ glass.js                # 玻璃主题默认参数、清洗、预设与样式
+│  ├─ options.html / .js      # 配置页：连接、模型、专家、行为、更新、缓存
+│  ├─ media-db.js / media-store.js / media-options.js / player.js
+│  │                          # 统一素材库（IndexedDB）、引用回收、类型校验、播放器
+│  ├─ studio.js / studio.css  # 主题与外观 Studio
+│  ├─ wall-options.js / wall-library.js / wall-view.js / wall-stage.js / wall.css
+│  │                          # Wallpaper Engine 目录授权、索引、切换、沙箱场景
+│  └─ vendor/                 # KaTeX + mhchem + highlight.js + WebWallGL
 ├─ icons/                     # 16 / 32 / 48 / 128
-├─ relay/relay.py             # 可选本地中继（纯标准库 + requests）
+├─ relay/relay.py             # 可选本地中继
 ├─ tools/                     # 构建、版本、审计、截图、mock 上游
-├─ test/                      # CDP 端到端测试
+├─ test/                      # CDP 端到端测试（1.7.0 时期编写）
 ├─ store/                     # 商店物料：文案、隐私政策、截图、300×300 图标
-└─ dist/                      # 构建产物（zip + unpacked）
+└─ dist/                      # 构建产物（zip + unpacked；AnswerFloat-1.8.0 为上游原始包）
 ```
 
 数据流：
 
 ```
-选区/正文/截图 → content.js 打分截断 → Port 消息 → background.js fetch
-→ 中继或直连上游 → SSE 逐行 → background 解 delta/reasoning → Port 回推 → 面板增量渲染
+选区/正文/截图 → content.js → Port AF_ASK → background.js（按需注入渲染器）
+→ 中继或直连上游 → SSE → background 解 delta/reasoning/结束标记
+→ 首帧立即绘制，后续约 50 ms 合并刷新到面板
 ```
 
 ---
@@ -269,6 +291,8 @@ python tools/mock-openai.py                    # 本地假上游（无 Key 也�
 ```
 
 `build.py` 会先校验：manifest 必填字段、`description ≤ 132`、`name ≤ 45`、所有被引用的图标/脚本是否存在。
+
+> **1.8.0 对齐说明**：上游 1.8.0 的完整开发验证环境（同级 `AnswerFloat-dev` / `AnswerFloat-checks`，Node 24 + pnpm + Playwright + Terser）没有随 `dist/AnswerFloat-1.8.0` 提供。本仓库 `test/`、`tools/screenshot.py` 等仍是 1.7.0 时期针对旧面板写的脚本，1.8.0 的界面、主题与素材库改动后不能保证全部通过；1.8.0 的复测清单与维护约定见 [REVIEW.md](REVIEW.md)。本次对齐已通过：构建、发布审计、Edge 无头加载配置页/悬浮窗、mock 上游流式答题冒烟。
 
 ### 测试
 

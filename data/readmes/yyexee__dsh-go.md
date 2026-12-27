@@ -23,12 +23,8 @@
 
 ## What it is
 
-DeepSeek​ Harness in your pocket — runs on your phone, and remote-controls your PC
 
-- Run DeepSeek​ Harness natively on your phone (Flutter)
-- Remote-control a DSH session on your computer
-- DSH plugin + TUI adapted
-- Android first, iOS available
+On handheld terminals and portable shell environments, dsh-go delivers a lightweight, Go-compiled distribution tailored for running DeepSeek harness workflows away from desktop hardware. Static binary packaging keeps memory consumption low inside smartphone CLI containers, resilient session management tolerates intermittent cellular connectivity, and streamlined command shortcuts simplify prompt dispatch and output inspection on compact touchscreens.
 
 ## Quick start
 

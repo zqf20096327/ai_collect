@@ -69,28 +69,28 @@ Renders text, tables, code and math as they arrive. Runs on iOS today. Android, 
     <td valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/2a1da38c-dbae-4213-a688-9e11d750a264">
-        <img src="https://github.com/user-attachments/assets/595c011f-5409-4d06-b360-90f7f25f5023" alt="A reply with indigo headings, teal bullets and an orange line beside a quote.">
+        <img src="https://github.com/user-attachments/assets/595c011f-5409-4d06-b360-90f7f25f5023" alt="A document with indigo headings, teal bullets and an orange line beside a quote.">
       </picture>
       <p>Your own fonts, colors and bullets</p>
     </td>
     <td valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/53e9d98b-09e3-4127-96e0-73b85e914b17">
-        <img src="https://github.com/user-attachments/assets/727b7b02-9d0e-4f2b-a4b4-251650b67414" alt="An Arabic reply whose heading, list and quote start on the right.">
+        <img src="https://github.com/user-attachments/assets/727b7b02-9d0e-4f2b-a4b4-251650b67414" alt="An Arabic document whose heading, list and quote start on the right.">
       </picture>
       <p>Arabic text, with its bullets on the right</p>
     </td>
   </tr>
 </table>
 
-The [overview](ios/RorkMarkdown/RorkMarkdown.docc/RorkMarkdown.md) lists everything that the view shows and what it leaves out, and [Showing Math](ios/RorkMarkdown/RorkMarkdown.docc/ShowingMath.md) lists the TeX commands. `make demo` opens the demo app on a simulator.
+`make demo` opens the demo app on a simulator, and [Documentation](#documentation) links the guides.
 
 ## Installation
 
 You need iOS 26 and Xcode 26 or later. Add the package in `Package.swift`, or by its URL in Xcode, and depend on the `RorkMarkdown` product.
 
 ```swift
-.package(url: "https://github.com/rorkai/rork-markdown", exact: "0.1.0-beta.8"),
+.package(url: "https://github.com/rorkai/rork-markdown", exact: "0.1.0-beta.10"),
 ```
 
 The API can still change before 0.1.0, so pin the exact version.
@@ -103,7 +103,7 @@ Markdown(text, isComplete: isComplete)
 
 `Markdown` is a SwiftUI view. Pass it the whole text so far, and set `isComplete` once the text stops growing. For a document that is already whole, `Markdown(text)` is enough. In a `ScrollView`, a reader at the end follows the text as it grows.
 
-The usual source is the reply of a language model. [StreamingReply.swift](ios/Demo/Demo/StreamingReply.swift) in the demo app collects one from a stream.
+The text can come from a stream, such as the reply of a language model. [StreamingDocument.swift](ios/Demo/Demo/StreamingDocument.swift) in the demo app collects one.
 
 An app can add entries to the menu of selected text. An entry gets the selection as plain text and as Markdown.
 
@@ -116,6 +116,24 @@ Markdown(message.text)
         return UIMenu(children: [quote] + suggestedActions)
     }
 ```
+
+A tap on the box of a task runs an action if the app sets one. The view shows what its text says, so the action changes the text.
+
+```swift
+Markdown(note.text)
+    .markdownTaskAction { task in
+        task.toggle(in: &note.text)
+    }
+```
+
+## Documentation
+
+- [Overview](ios/RorkMarkdown/RorkMarkdown.docc/RorkMarkdown.md) says what the view shows, what it leaves out and how to change its look. Its Topics are the list of the public API.
+- [Showing a Conversation](ios/RorkMarkdown/RorkMarkdown.docc/ShowingAConversation.md) shows how a chat in SwiftUI opens at its latest message and stays at its end.
+- [Showing a Conversation in a Collection View](ios/RorkMarkdown/RorkMarkdown.docc/ShowingAConversationInACollectionView.md) does the same for a chat in UIKit, and for a table view.
+- [Showing Math](ios/RorkMarkdown/RorkMarkdown.docc/ShowingMath.md) lists the delimiters and the TeX commands that the view reads.
+- [Showing Images](ios/RorkMarkdown/RorkMarkdown.docc/ShowingImages.md) explains how your app loads the pictures and gives them their size.
+- [Drawing Code Blocks with Your Own Views](ios/RorkMarkdown/RorkMarkdown.docc/DrawingCodeBlocksWithYourOwnViews.md) explains how to show a chart or a diagram in place of a code block.
 
 ## How it works
 

@@ -5,7 +5,7 @@
 [![Downloads](https://img.shields.io/crates/d/nab.svg)](https://crates.io/crates/nab)
 [![docs.rs](https://img.shields.io/docsrs/nab)](https://docs.rs/nab)
 [![Rust](https://img.shields.io/badge/Rust-1.95+-orange.svg?logo=rust)](https://www.rust-lang.org)
-[![License: MIT + PolyForm NC](https://img.shields.io/badge/License-MIT%20%2B%20PolyForm%20NC-yellow.svg)](LICENSE.md)
+[![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE)
 [![MCP Protocol](https://img.shields.io/badge/MCP-2025--11--25-blueviolet.svg)](https://modelcontextprotocol.io) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-blue.svg)](https://modelcontextprotocol.io)
 [![nab MCP server](https://glama.ai/mcp/servers/MikkoParkkola/nab/badges/score.svg)](https://glama.ai/mcp/servers/MikkoParkkola/nab)
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_MCP-0078d4?logo=visualstudiocode)](https://insiders.vscode.dev/redirect/mcp/install?name=nab&config=%7B%22command%22%3A%22nab-mcp%22%7D)
@@ -17,17 +17,17 @@ MCP 2025-11-25 and 2026-07-28 (partial: a call that does not wait). Rust. macOS 
 
 ![demo](demo.gif)
 
-nab is a single Rust binary that does three things very well: it **fetches** any URL as clean markdown (with your real browser cookies and anti-bot evasion), it **analyzes** any audio or video file with on-device multilingual ASR and speaker diarization, and it **watches** any URL for changes and pushes notifications when content moves. Everything runs locally. There are no API keys to set up by default. The output is shaped for LLM context windows.
+nab is a single Rust binary that does three things very well: it **fetches** any URL as clean markdown (with your real browser cookies and anti-bot evasion), it **analyzes** any audio or video file with on-device multilingual ASR and speaker diarization, and it **watches** any URL for changes and pushes notifications when content moves. Everything runs locally. There are no API keys to set up, and nab itself never calls an online model. The output is shaped for LLM context windows.
 
 ## Why nab
 
 - **Token-lean by design.** nab returns only what an LLM actually needs — clean markdown, BM25-lite query-focused extraction, and structure-aware token budgets — cutting the token cost of web research instead of dumping raw HTML into your context window.
-- **Multimodal, fully on-device.** Transcribe and diarize any audio or video (FluidAudio / Parakeet TDT v3 on the Apple Neural Engine — 131× realtime on a 2-hour clip, 25 EU languages, word-level timestamps, optional Qwen3-ASR for zh/ja/ko/vi) and OCR images via Apple Vision (6 languages, macOS only). No cloud, no API keys.
+- **Multimodal, fully on-device.** Transcribe and diarize any audio or video (FluidAudio / Parakeet Ultra on the Apple Neural Engine — a 72-minute recording in 75 seconds, 25 EU languages, word-level timestamps, and Chinese, Japanese, Korean, Vietnamese and Arabic with Cohere Transcribe) and read the text in pictures via Apple Vision (6 languages, macOS only). On Apple silicon with macOS 27 and Apple Intelligence on, nab also says what a picture shows, with the model built into macOS. A link to a picture is read by itself, the pictures of a web page with `--pictures`; where a computer cannot do it, nab says why. No cloud, no API keys.
 - **Authenticated reach.** Real browser cookies, 1Password auto-login with TOTP/MFA, fingerprint spoofing and WAF evasion — reach internal dashboards, SaaS apps, and paywalled research with the same command as a public URL.
 - **Watch the web.** Subscribe to any URL via MCP resources — conditional GETs, change detection, adaptive backoff. RSS for the entire web.
 - **Prompt-injection defense, on by default.** Hidden instructions addressed to your AI are surfaced to you, not silently executed by your model — see [Security](#security-prompt-injection-defense).
 
-Everything is a single local Rust binary. No cloud backend, no API keys by default, output shaped for LLM context windows.
+Everything is a single local Rust binary. No cloud backend, no online model, no API keys, output shaped for LLM context windows.
 
 ## Quick start
 
@@ -54,10 +54,10 @@ nab watch add https://status.openai.com --interval 5m         # subscribe to cha
 |---------|--------------|
 | `nab fetch <url>` | Fetch any URL as clean markdown. Browser cookie injection (Brave / Chrome / Firefox / Safari), 1Password auto-login, fingerprint spoofing, fetch-time YARA-X redaction for prompt-injection/exfil signatures, site providers. MCP fetch also supports query-focused extraction, readability, and token budgets. |
 | `nab browser <url>` | Explicit opt-in browser rendering for JS-heavy pages, driving a Chrome you run on this machine through its local DevTools Protocol WebSocket (`ws://127.0.0.1`, `[::1]` or `localhost`; remote endpoints are refused). Every TCP connection the page makes goes through a per-render nab proxy that applies the SSRF policy: to each plain-HTTP request, and to the host and port of each HTTPS tunnel (the traffic inside a tunnel is not inspected). No Chromium is bundled and default `nab fetch` never auto-launches a browser or remote provider. |
-| `nab analyze <video\|audio>` | Transcribe and diarize. FluidAudio (Parakeet TDT v3) on Apple Neural Engine, 131x realtime on a 2-hour clip, word-level timestamps, 25 EU languages, optional Qwen3-ASR for zh/ja/ko/vi, optional active reading via MCP sampling. |
+| `nab analyze <video\|audio>` | Transcribe and diarize. FluidAudio (Parakeet Ultra) on Apple Neural Engine, a 72-minute recording in 75 seconds, word-level timestamps, 25 EU languages, plus Chinese, Japanese, Korean, Vietnamese and Arabic with `--language`, optional active reading via MCP sampling. |
 | `nab watch add <url>` | Monitor a URL and push notifications via subscribable MCP resources. RSS for the entire web. Conditional GETs, change detection, adaptive backoff. |
 | `nab models fetch <name>` | Persistent install of inference model binaries. Supports `fluidaudio` (default on macOS Apple Silicon), `sherpa-onnx` (cross-platform Parakeet TDT, ~30× realtime CPU), and `whisper` (universal fallback, whisper-large-v3-turbo, 99 langs). |
-| `nab-mcp` | MCP 2025-11-25 and 2026-07-28 server. stdio + Streamable HTTP. 12 tools, 4 prompts, 2+N resources, structured logging, sampling, roots, elicitation. |
+| `nab-mcp` | MCP 2025-11-25 and 2026-07-28 server. stdio + Streamable HTTP. 12 tools, 3 prompts, 2+N resources, structured logging, sampling, roots, elicitation. |
 | `nab::content::ocr` | Apple Vision OCR engine. 6 languages (English, French, Italian, German, Spanish, Portuguese). macOS only. |
 
 ## Security: prompt-injection defense
@@ -70,8 +70,6 @@ nab treats every fetched page as hostile input and runs two local, non-networked
 - **YARA-X signature guard** — scans every returned body for prompt-injection, exfiltration, secret-leak, and obfuscation signatures, redacting matched sections by default. Set `NAB_YARA_ACTION=refuse` to block the fetch outright (or `NAB_YARA_BYPASS=1` as an audited emergency opt-out).
 
 The net effect: hidden instructions become **visible to you, not executed by your model** — a strong reason to point your agent at `nab fetch` instead of a built-in web-fetch tool.
-
-> **Licensing:** both guards are Enterprise Edition modules — **free for nonprofit and other permitted noncommercial use** under [PolyForm Noncommercial 1.0.0](LICENSE-EE.md) and the additional nonprofit permission in [COMMERCIAL.md](COMMERCIAL.md). Commercial use outside those permissions requires a commercial license (see the [License](#license) section).
 
 ## Installation
 
@@ -240,6 +238,12 @@ nab fetch https://example.com --format json
 # Read a list that is spread over pages, up to 10 of them, as one list
 nab fetch https://books.toscrape.com --pages 10
 
+# Read the pictures of a page too (macOS)
+nab fetch https://en.wikipedia.org/wiki/Green_heron --pictures
+
+# A video's transcript with the text it shows, such as slides (macOS)
+nab fetch https://www.youtube.com/watch?v=VIDEO_ID --pictures
+
 # Batch fetch with parallelism
 nab fetch --batch urls.txt --parallel 8
 
@@ -271,7 +275,7 @@ MCP `fetch` additionally supports `focus`, `readability`, `max_tokens`, `pages`,
 
 ### Analyze
 
-`nab analyze` transcribes audio and video files locally. The default backend on macOS arm64 is FluidAudio, which runs Parakeet TDT v3 on the Apple Neural Engine.
+`nab analyze` transcribes audio and video files locally. The default backend on macOS arm64 is FluidAudio, which runs [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra) on the Apple Neural Engine: Moondream's further training of NVIDIA's Parakeet TDT 0.6B v3, licensed CC-BY-4.0. With a FluidAudio too old for it, nab uses v3 and tells you how to update. Chinese, Japanese, Korean, Vietnamese and Arabic use [Cohere Transcribe 2.0 Nano](https://huggingface.co/FluidInference/cohere-transcribe-2.0-nano-coreml), licensed Apache-2.0.
 
 ```bash
 # Install the ASR backend (one-time; clones FluidAudio and builds it, needs git and Swift)
@@ -283,27 +287,31 @@ nab analyze interview.mp4
 # Add speaker diarization (PyAnnote community-1)
 nab analyze interview.mp4 --diarize
 
-# Give a language hint (BCP-47) when transcribing a media URL
+# Give a language hint (BCP-47), for your own file or a media URL
+nab analyze interview.mp4 --language fi
 nab fetch https://example.com/podcast.mp3 --language fi
+
+# Chinese, Japanese, Korean, Vietnamese and Arabic need the hint: they use a model
+# of their own (macOS arm64), which nab downloads the first time (510 MB)
+nab fetch https://example.com/podcast.mp3 --language ja
 
 # Output JSON (the default), with word-level timestamps
 nab analyze podcast.mp3 --format json
 ```
 
-The MCP `analyze` tool also takes `language`, `active_reading` (uses MCP sampling to look up references mentioned in the audio) and `include_embeddings` (speaker embeddings for matching against hebb's voiceprint database).
+The MCP `analyze` tool also takes `language`, `active_reading` (uses MCP sampling to look up references mentioned in the audio) and `include_embeddings` (a numeric voice print for each speaker turn, for matching voices with a tool of your own).
 
-Real numbers from a 2 h 09 m English audio file (Karen Hao interview, MacBook Pro M-series):
+Measured with a 72-minute English audiobook on a MacBook Pro M-series that was busy with other work:
 
 | Metric | Value |
 |--------|-------|
-| Wall time | 59.6 s |
-| Realtime factor | 131x |
-| FluidAudio mean confidence | 97.18 % |
-| Audio extraction (ffmpeg) | ~650x realtime |
+| Wall time, from file to transcript | 75.5 s |
+| Realtime factor | 57x |
+| FluidAudio mean confidence | 98.96 % |
 
 | Backend | Platform | Languages | Diarization |
 |---------|----------|-----------|-------------|
-| `fluidaudio` (default on macOS arm64) | macOS arm64 | 25 EU languages, +zh/ja/ko/vi via Qwen3-ASR (opt-in) | PyAnnote community-1 |
+| `fluidaudio` (default on macOS arm64) | macOS arm64 | 25 EU languages, + zh, ja, ko, vi and ar with `--language` | PyAnnote community-1 |
 | `sherpa-onnx` (build with `--features analyze-sherpa`) | Linux/x86, macOS, Windows | Parakeet ONNX, 25+ langs | sherpa-onnx pyannote-seg-3.0 |
 | `whisper-rs` (build with `--features analyze-whisper`) | Universal fallback | whisper-large-v3-turbo, 99 langs | none |
 
@@ -389,7 +397,7 @@ Bind to localhost by default. Origin checks and `MCP-Protocol-Version` header va
 | Capability | Status |
 |-----------|--------|
 | Tools | 12 tools with structured output schemas, annotations, validation errors |
-| Prompts | 4 prompts (`fetch-and-extract`, `multi-page-research`, `authenticated-fetch`, `match-speakers-with-hebb`) |
+| Prompts | 3 prompts (`fetch-and-extract`, `multi-page-research`, `authenticated-fetch`) |
 | Resources | 2 static + N dynamic watch resources, all subscribable |
 | Logging | `notifications/message` with RFC 5424 levels |
 | Sampling | nab calls back to the host LLM for active reading, focus extraction, form auto-fill |
@@ -445,32 +453,22 @@ If no provider matches, nab falls back to standard HTML fetch + markdown convers
 
 ## Architecture
 
-nab is built around a small set of orthogonal subsystems: `cmd/` (CLI), `bin/mcp_server/` (MCP server), `content/` (HTML / PDF / OCR pipeline), `analyze/` (ASR + diarization + vision), `watch/` (URL monitoring + subscriptions), `auth/` (cookies + 1Password + WebAuthn), `site/` (per-site providers), and the shared `AcceleratedClient` (HTTP/3 + connection pool + fingerprint store).
+nab is built around a small set of orthogonal subsystems: `cmd/` (CLI), `bin/mcp_server/` (MCP server), `content/` (HTML / PDF / OCR pipeline), `analyze/` (ASR + diarization), `watch/` (URL monitoring + subscriptions), `auth/` (cookies + 1Password + WebAuthn), `site/` (per-site providers), and the shared `AcceleratedClient` (HTTP/3 + connection pool + fingerprint store).
 
 See:
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — full module map and data flow
-- [docs/sovereign-stack.md](docs/sovereign-stack.md) — how nab composes with hebb to form a local-first multimodal stack
+- [docs/sovereign-stack.md](docs/sovereign-stack.md) — what runs on your machine, and the exceptions
 - [docs/getting-started.md](docs/getting-started.md) — new user onboarding
 
 ### Design notes
 
 The `docs/design/` directory tracks recent design proposals:
 
-- [analyze-v2.md](docs/design/analyze-v2.md) — multilingual ASR + diarization + vision pipeline
+- [analyze-v2.md](docs/design/analyze-v2.md) — multilingual ASR and diarization
 - [url-watch-resources.md](docs/design/url-watch-resources.md) — URL watch as MCP subscribable resources
 - [active-reading.md](docs/design/active-reading.md) — active reading via MCP sampling
 - [mcp-spec-closure.md](docs/design/mcp-spec-closure.md) — closing the last MCP 2025-11-25 spec gaps
-
-## Companion tools
-
-nab is half of a sovereign multimodal stack. The other half is [hebb](https://github.com/MikkoParkkola/hebb), a neuroscience-inspired memory MCP server. Composition examples:
-
-- MCP `analyze` with `diarize` and `include_embeddings` → `hebb voice_match` → speakers labeled with names
-- `nab fetch URL` → `hebb kv_set` → personal sovereign web memory
-- `nab watch add URL` → `hebb kv_set` (on update) → time-series of changes to any web page
-
-See [docs/sovereign-stack.md](docs/sovereign-stack.md) for the full composition story.
 
 ## Configuration
 
@@ -567,27 +565,4 @@ nab is part of a suite of MCP tools:
 
 ## License
 
-nab is **dual-licensed** as of v0.9.0:
-
-| Scope | License | File |
-|-------|---------|------|
-| Core fetch / analyze / watch / MCP server / public web fetching | MIT | [LICENSE](LICENSE) |
-| Designated Enterprise Edition modules (authenticated reach + anti-bot) | PolyForm Noncommercial 1.0.0 | [LICENSE-EE.md](LICENSE-EE.md) |
-
-EE-designated paths (every file carries `// SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0`):
-
-- `src/auth/` — 1Password, WebAuthn, and browser-cookie injection (premium authenticated reach)
-- `src/fingerprint/` — browser fingerprint spoofing (anti-bot evasion)
-- `src/waf/` — WAF challenge handling
-- `src/site/` — per-site provider integrations (proprietary domain knowledge)
-- `src/security/` — Secure Ingestion guard for stripping machine-targeted HTML directives and hidden metadata
-- `crates/nab-yara-engine/` — fetch-time YARA-X signature guard for prompt injection, exfiltration, secrets, and obfuscation
-
-**What this means in practice**:
-- The MIT core is free for commercial and noncommercial use under MIT. EE modules remain free for nonprofit and other permitted noncommercial/public-benefit uses; sponsorship is optional.
-- Commercial use of EE modules outside those free-use permissions requires a separate commercial license for **one organization and one named Mikko Parkkola product** (`nab`), not each customer application or repository.
-- [GitHub Sponsors](https://github.com/sponsors/MikkoParkkola?metadata_project=nab): **USD 100/month** for a small business with up to five people in the whole organization, counting working owners, employees, and regular contractors; **USD 500/month** without a headcount limit. Separate direct-invoice offers are **EUR 100/month** and **EUR 500/month**, not currency conversions.
-- Both commercial tiers include internal use of the same published features with no per-tool, server, agent, or call charges. Support, SLA, unpublished repository access, resale, and third-party hosting rights are not included.
-- Optional support: **Coffee USD 5 one-time**, **Supporter USD 5/month**, or **Sustainer USD 25/month**. These support tiers do not purchase commercial rights.
-- Read [COMMERCIAL.md](COMMERCIAL.md) for the complete licensing, eligibility, registration, free-use, and custom-payment rules, or email **mikko.parkkola@iki.fi** for direct invoicing and custom terms.
-- All releases prior to v0.9.0 remain entirely MIT and stay MIT forever.
+From 0.16.0, nab is free software under the GNU Affero General Public License, version 3 only. Use it for anything, commercial use included. If you pass it on, or run a changed version for others over a network, share the source under the same licence and keep the credit "nab by Mikko Parkkola, https://github.com/MikkoParkkola/nab" (see [NOTICE](NOTICE)). Earlier versions keep their licences.

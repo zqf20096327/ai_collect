@@ -7,7 +7,7 @@
   A local-first desktop agent for editing files, reviewing code, and scheduling tasks alongside your chats.
 </p>
 <p align="center">
-  <a href="https://github.com/Inexplicable-YL/nisyro/releases"><img src="docs/assets/download.svg" alt="Download Nisyro for Windows or macOS"></a>
+  <a href="https://github.com/Nisyro/Nisyro-Harness/releases/latest"><img src="docs/assets/download.svg" alt="Download Nisyro for Windows x64"></a>
   <a href="https://github.com/earendil-works/pi"><img src="docs/assets/pi.svg" alt="Powered by Pi"></a>
   <a href="LICENSE"><img src="docs/assets/license.svg" alt="GPL-3.0-or-later"></a>
 </p>
@@ -28,14 +28,13 @@ _Example: a teammate follows the README and the first command fails. Compare the
 
 ## Get started
 
-Choose a package from [GitHub Releases](https://github.com/Inexplicable-YL/nisyro/releases). If no package is available, [run from source](#build-from-source). Read the [terms of use](docs/terms.md) and [privacy terms](docs/privacy.md) before installation. Both are in Chinese.
+Download [Nisyro 1.0.1 for Windows x64](https://github.com/Nisyro/Nisyro-Harness/releases/tag/v1.0.1) (Windows 10 or later). Read the [terms of use](docs/i18n/terms.en-US.md) and [privacy policy](docs/i18n/privacy.en-US.md) before installing.
 
-| Desktop                | Package                     |
-| ---------------------- | --------------------------- |
-| Windows x64            | `.exe` installer (unsigned) |
-| macOS on Apple Silicon | `.dmg` or `.zip` (preview)  |
+The installer is unsigned. Download `Nisyro-1.0.1-win-x64.exe` and `SHA256SUMS-win-x64` from the same release. In PowerShell, run `Get-FileHash .\Nisyro-1.0.1-win-x64.exe -Algorithm SHA256` and compare the result with the checksum before running the installer. Windows may show a security prompt.
 
-The first release uses its own data and workspace directories. It does not import data from Dela or earlier versions. Install updates manually from GitHub Releases. There is no desktop build for Intel Macs or Linux.
+Apple Silicon users can [run the preview from source](#build-from-source). There is no macOS installer for 1.0.1.
+
+The first release uses its own data and workspace directories. It does not import data from Dela or earlier versions. To upgrade from 1.0.0, manually install 1.0.1 from [OpenList](https://openlist.frameneo.com/@s/nisyro) or [GitHub Releases](https://github.com/Nisyro/Nisyro-Harness/releases/latest). Starting with 1.0.1, Windows builds check for updates and ask before downloading and installing. There is no desktop build for Intel Macs or Linux.
 
 ### Connect a model
 
@@ -221,8 +220,8 @@ Restricted modes limit writes but do not isolate all reads or network access. Pr
 Use Node.js [24.22.1](.node-version), [pnpm 12.10.0](package.json), and Go 1.25.2 or later. On Windows, install Git for Windows for the agent’s Bash commands.
 
 ```sh
-git clone https://github.com/Inexplicable-YL/nisyro.git
-cd nisyro
+git clone https://github.com/Nisyro/Nisyro-Harness.git
+cd Nisyro-Harness
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -231,7 +230,7 @@ Run `pnpm check` for the project checks, then `pnpm smoke` to test the built des
 
 ## Project links
 
-[Report a bug](https://github.com/Inexplicable-YL/nisyro/issues) · [Discussions](https://github.com/Inexplicable-YL/nisyro/discussions) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+[Report a bug](https://github.com/Nisyro/Nisyro-Harness/issues) · [Discussions](https://github.com/Nisyro/Nisyro-Harness/discussions) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 The following guides are in Chinese:
 

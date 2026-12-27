@@ -94,6 +94,15 @@ OrigRead supports OpenAI-compatible cloud providers, self-hosted services, and l
 
 Configure these as they become useful. Everyday subscriptions, extraction, and reading work without AI. See the [AI, search, and tools guide](AI_MCP_SKILLS.md) for advanced setup.
 
+### Sync across devices with OrigRead Sync
+
+Star an article on your phone and find it on your computer. With a Local account, subscriptions, groups, read and starred status, settings, and AI chat history sync both ways between Android (OrigRead / OrigRead X) and desktop, or between computers.
+
+- **Direct LAN sync:** Compare the security codes on both devices and confirm pairing. Transfers use TLS, and large libraries sync in snapshot pages without a server.
+- **Self-hosted sync:** Follow the [deployment guide](docs/sync-server.md) to pull the prebuilt Docker image from GHCR (`linux/amd64` and `linux/arm64`) with `deploy/sync/compose.yaml` once the **Sync Server Image** workflow publishes it. You can also build locally from source. Use HTTP on a trusted LAN or HTTPS via a subpath on an existing Nginx server or a dedicated domain. Either a phone or a computer can be the space owner (OWNER) and use the setup token to initialize an empty server. Other paired devices connect to the same address without the token.
+
+Protocol v1 uses device signatures, timestamps, and nonces to prevent impersonation and replay. Synced data is **not end-to-end encrypted** and the server can read it. A v1 cloud snapshot must fit in a single **64 MiB** request. For larger snapshots, use paged LAN sync. See the [pairing and setup instructions](USER_GUIDE.md#sync-a-local-account-across-devices).
+
 ## Download and get started
 
 Choose a package for your system from [GitHub Releases](https://github.com/ZGMFX01A/OrigRead-Desktop/releases/latest):
@@ -101,7 +110,7 @@ Choose a package for your system from [GitHub Releases](https://github.com/ZGMFX
 | System | Package |
 | --- | --- |
 | Windows 11 · x64 | `.exe` installer |
-| macOS 13+ · Intel / Apple Silicon | `.dmg` |
+| macOS 13+ · Apple Silicon / Intel | `.zip` (unzip and drag `OrigRead.app` into Applications) |
 | Linux · x64 | `.AppImage`; Ubuntu / Debian can also use `.deb` |
 
 Keep the default Local account, add a source or import OPML, and start reading. The app can check for updates. See [installation and updates](USER_GUIDE.md#installation-and-updates) if you need help installing.
@@ -138,7 +147,7 @@ npm run package:mac
 npm run package:linux
 ```
 
-On macOS, `npm run package:mac` produces a single Universal installer, `release/OrigRead-<version>-universal.dmg`, for both Intel (x86_64) and Apple Silicon (arm64).
+On macOS, `npm run package:mac` produces `release/OrigRead-<version>-macOS-arm64.zip` (Apple Silicon) and `release/OrigRead-<version>-macOS-x64.zip` (Intel); CI releases cross-build both archives on Ubuntu and package them with native `zip -y` to preserve symlinks.
 
 See [package.json](package.json) and [electron-builder.yml](electron-builder.yml) for build scripts and package settings.
 

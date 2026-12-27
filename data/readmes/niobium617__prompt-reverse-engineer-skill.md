@@ -1,16 +1,70 @@
-# Prompt Reverse Engineer — 多模态 Prompt 逆向工程 Skill
+# Prompt Reverse Engineer · 多模态提示词反推
 
-[下载 v3.7.0 完整安装包与校验值](https://github.com/niobium617/prompt-reverse-engineer-skill/releases/tag/v3.7.0) · [安装与验收](#二快速开始) · [发布说明](docs/2026-12-26-v3.7.0-发布说明.md)
+![雨夜咖啡馆的窗边，一杯热咖啡和取景框。Prompt Reverse Engineer 支持视频、图片、文本与 ComfyUI。](docs/media/rain-coffee.png)
 
-> **把任何优秀作品 → 逆向拆解 → 还原为可复用的专业 Prompt**
->
-> 支持 **Claude Code / Cursor / Codex / DeepSeek Harness / 豆包** 五大平台 · **文本 / 图片 / 视频 / 剧本小说 / ComfyUI 工作流** 多模态输入 · **Midjourney V8.2 / Stable Diffusion 3.5 / FLUX.2 / GPT Image 2.5 / Muse Image 1.0 / 即梦 5.0 / Nano Banana Pro / GPT-5.5·Claude 5.5 / DeepSeek V4.1 Flash / Seedance 2.5 / Sora 2 / Runway Gen-4.5 / Veo 3.1 / Kling 4.0 / Hailuo 3 / Vidu Q3** 多模型格式输出 · 附**百分制六维加权质量评分**（剧本可逐场景生成图片/视频提示词，实拍素材可逐镜反推镜头 Prompt，ComfyUI 工作流可只读拆解并出跨平台兼容报告，已写好的 Prompt 可诊断、改写并给出前后评分对比）
+[English quickstart](README.en.md) · [下载 v3.8.0 和 SHA-256](https://github.com/niobium617/prompt-reverse-engineer-skill/releases/tag/v3.8.0) · [安装到 Codex 等五个平台](#二快速开始) · [发布说明](docs/2026-12-27-v3.8.0-发布说明.md)
 
-看到一篇爆款文案、一张惊艳的 AI 图片、一段电影感短视频，想知道「它是怎么被生成的」？把作品丢给本技能，它会自动拆解其主体、风格、结构与参数，反向还原出可复刻、可修改的专业 Prompt，并适配输出为各主流生成模型的格式。手上已有写好的 Prompt 但效果不稳？同一套标准会先做确定性诊断（缺字段、模糊词、冲突、参数语法），再按原意改写并重编，给出字段覆盖与前后评分对比。
+**把视频拆成镜头卡，换模型时沿用分镜，只改需要返修的镜头。** 也可以从图片、文案和剧本提取创作要素，生成可编辑的提示词，或检查 ComfyUI 工作流迁移时会丢失哪些节点。
 
-纯插件形态：无前端、无后端、无数据库、无 API key、无状态、幂等、零新增依赖（脚本仅用 Python 标准库 + opencv/pillow/numpy）。
+支持 Claude Code、Cursor、Codex、DeepSeek Harness 和豆包。提供 16 种目标模型格式。反推结果是一份可修改的创作方案，无法确定原作者使用的提示词。
 
----
+## 同一段雨夜咖啡，分别写给 Seedance 和 Kling
+
+[三张模拟镜头卡](docs/rain-coffee/draft.json)描述一段 15 秒竖屏视频。第一镜推近，第二镜拍蒸汽，第三镜锁定机位。两份提示词都要求白瓷杯留在桌面同一处，杯柄朝右。
+
+| 第 2 镜 · 编译输出节选 | 提示词 |
+| --- | --- |
+| Seedance 2.5 | 5–10 秒<br>镜头 2：特写，平拍，运镜 固定。<br>主体与动作：杯沿上方蒸汽升起，玻璃上雨滴下滑 |
+| Kling 4.0 | 5–10 秒 【镜头 2】特写，平拍，运镜 固定。<br>【主体与动作】杯沿上方蒸汽升起，玻璃上雨滴下滑 |
+
+[直接看两份整片提示词](docs/rain-coffee/timeline-v3.6.md) · [看第二镜缩短 0.2 秒如何影响第三镜](docs/rain-coffee/返修验收.md#核对答案)
+
+**在本地复现。** 解压上方完整安装包，在包含 `VERSION` 的目录运行下方命令。这个示例只需 Python 3.10+，无需安装插件或填写 API 密钥。
+
+```bash
+python prompt-reverse-engineer-skill/scripts/prompt_compiler.py shots --analysis docs/rain-coffee/draft.json --timeline --format md
+```
+
+在输出的「整片提示词」下找到 `seedance` 和 `kling`，核对 0–5、5–10、10–15 秒三个区间。此命令只编译文字，不调用视频生成接口。
+
+### 返修演示 · 为什么第三镜提前了？
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/timing-zh.png">
+  <img src="docs/media/timeline-zh.gif" width="1000" alt="第二镜缩短 0.2 秒，第三镜提前到 9.8 秒开始。恢复第二镜时长后，保护镜头核对通过。">
+</picture>
+
+**约 21 秒 · 模拟分镜，离线实测。** 只允许改第二镜。把蒸汽改成向右飘时，如果顺手把第二镜从 5 秒缩到 4.8 秒，第三镜的卡片虽然没变，时间却会从 10–15 秒移到 9.8–14.8 秒。此时 `diff` 退出 4，`accept` 跳过编译并退出 6。
+
+<details>
+<summary>跟着做一次：只改蒸汽，保留所有切点</summary>
+
+在仓库根目录或解压后的完整包目录运行。下面的命令会保留原稿，另建一个以 `repair-` 开头的结果目录。
+
+```bash
+python prompt-reverse-engineer-skill/scripts/prompt_compiler.py repair --analysis docs/rain-coffee/draft.json --shot 2 --action "蒸汽先向右弯，再慢慢散开，玻璃上雨滴下滑"
+```
+
+将下一行的两处 `repair-XXXX` 替换为实际目录名。每次验收都要用新的输出目录。
+
+```bash
+python prompt-reverse-engineer-skill/scripts/prompt_compiler.py accept --before docs/rain-coffee/draft.json --after repair-XXXX/revised.json --feedback repair-XXXX/feedback.json --input-source simulated -o audit-coffee
+```
+
+打开 `audit-coffee/evidence.json`。预期 `passed` 为 `true`，只有第二镜的 `subject_action` 改变，第一、三镜的 `card_unchanged` 和 `interval_unchanged` 均为 `true`。这里验证的是镜头卡、提示词与时间区间，未生成视频。
+
+</details>
+
+### 按任务查看示例
+
+| 你想做什么 | 先看结果 |
+| --- | --- |
+| 从图片提取构图、光影和风格 | [图片反推](prompt-reverse-engineer-skill/assets/examples/image_example/output.md) |
+| 把剧本拆成场景，分别写图像和视频提示词 | [逐场景分镜](prompt-reverse-engineer-skill/assets/examples/story_example/output.md) |
+| 找出已有提示词的缺项和冲突 | [改写前后对比](prompt-reverse-engineer-skill/assets/examples/optimize_example/output.md) |
+| 换视频模型前核对草稿、画幅和编辑能力 | [Runway Dev 迁移预检](#模型迁移预检离线) |
+| 筛选适合口型同步的镜头 | [三镜风险报告](prompt-reverse-engineer-skill/assets/examples/lipsync_example/output.md) |
+| 检查返修是否误改其他镜头 | [执行记录和保护镜头核对](#返修执行证据可选离线) |
 
 ## 目录
 
@@ -128,10 +182,10 @@
 
 需要 Python 3.10+ 和支持 `plugin add`、`app-server` 的 Codex CLI。下面的 Windows PowerShell 命令只用 Python 标准库。预检和样例编译不调用生成模型。
 
-1. 从[固定版本发布页](https://github.com/niobium617/prompt-reverse-engineer-skill/releases/tag/v3.7.0)下载同名完整 ZIP 和 `.zip.sha256` 到空目录，在该目录打开 PowerShell。先核实仓库所有者、版本和 Release 正文里的 SHA-256。不要用 GitHub 自动生成的 Source code 包配这份校验值。哈希匹配只证明字节一致，仍需信任来源并审查代码。
+1. 从[固定版本发布页](https://github.com/niobium617/prompt-reverse-engineer-skill/releases/tag/v3.8.0)下载同名完整 ZIP 和 `.zip.sha256` 到空目录，在该目录打开 PowerShell。先核实仓库所有者、版本和 Release 正文里的 SHA-256。不要用 GitHub 自动生成的 Source code 包配这份校验值。哈希匹配只证明字节一致，仍需信任来源并审查代码。
 
 ```powershell
-$zip = 'prompt-reverse-engineer-v3.7.0.zip'
+$zip = 'prompt-reverse-engineer-v3.8.0.zip'
 $expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw).Trim() -split '\s+')[0]
 if ($expected -notmatch '^[0-9a-f]{64}$' -or (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'SHA-256 校验失败，停止安装' }
 $expected
@@ -141,7 +195,7 @@ $expected
 
 ```powershell
 Expand-Archive -LiteralPath $zip -DestinationPath . -ErrorAction Stop
-Set-Location prompt-reverse-engineer-v3.7.0
+Set-Location prompt-reverse-engineer-v3.8.0
 Get-Content SOURCE.json
 ```
 
@@ -161,7 +215,7 @@ codex plugin list
 python -B tools/check_codex.py
 ```
 
-应显示 `installed, enabled` 和 `3.7.0`。验收脚本通过 Codex 的 `skills/list` 确认已启用的技能和缓存位置，再从缓存解析随包的 ComfyUI 样例、自动加载 LibTV 映射并编译电动牙刷文案。预期看到 `loaded=true mapping_loaded=true nodes=1/7/3` 和 `compile OK gpt4_claude replicate`。这是安装自检，未测试真人独立上手或实际成片。新会话使用与安装时相同的配置目录。
+应显示 `installed, enabled` 和 `3.8.0`。验收脚本通过 Codex 的 `skills/list` 确认已启用的技能和缓存位置，再从缓存解析随包的 ComfyUI 样例、自动加载 LibTV 映射并编译电动牙刷文案。预期看到 `loaded=true mapping_loaded=true nodes=1/7/3` 和 `compile OK gpt4_claude replicate`。这是安装自检，未测试真人独立上手或实际成片。新会话使用与安装时相同的配置目录。
 
 **升级与回滚**　每个版本解压到独立目录。若旧配置指向其他版本，先备份 config.toml，仅修改 `[marketplaces.aps-local]` 下的 source 为新版目录的 `platform-adapters/codex` 绝对路径，保留原有引号，再执行第 4 步。同目录更新技能副本时，先备份改动，第二条命令追加 `--force`。回滚时恢复原有市场路径和备份，重新添加旧版并核对版本。若首次安装后希望移除，在相同配置下执行 `codex plugin remove prompt-reverse-engineer@aps-local` 并检查本地市场配置。
 
@@ -288,6 +342,17 @@ python prompt-reverse-engineer-skill/scripts/prompt_compiler.py compile   --anal
 
 Seedance 模板（`assets/templates/seedance.json`）与 Sora / Runway / Veo 模板**相互独立**，共用视频分镜与 `video_references` 底层契约；Seedance 模型更新只改自己的文件。六种模式、素材角色、参数边界与审查清单见 `references/seedance_rules.md`、`references/model_mappings.md` 5.4 节。
 
+### 模型迁移预检（离线）
+
+用同一张视频卡检查升级风险。下面的[模拟输入](prompt-reverse-engineer-skill/assets/examples/migration_example/input.json)保留 15 秒、9:16 和草稿要求。第一条命令会列出 Seedance 2.6 的草稿与 480p 冲突、待转换的画幅和未核验的水印字段。第二条会指出 Kling 4.5 无法编辑原视频。
+
+```bash
+python prompt-reverse-engineer-skill/scripts/prompt_compiler.py migrate --analysis prompt-reverse-engineer-skill/assets/examples/migration_example/input.json --platform runway_dev --model seedance --version 2.6 --task text-to-video --format md
+python prompt-reverse-engineer-skill/scripts/prompt_compiler.py migrate --analysis prompt-reverse-engineer-skill/assets/examples/migration_example/input.json --platform runway_dev --model kling --version 4.5 --task video-to-video --strict
+```
+
+默认生成 JSON，`--strict` 在出现需转换、不支持或未知项时先输出报告再退出 6。详见[迁移字段约定](prompt-reverse-engineer-skill/references/ir_spec.md#模型迁移预检)。只检查明确列出的约束，保留 Seedance 2.5 和 Kling 4.0 模板，不代为提交。
+
 ### 口型同步预检（3.7.0）
 
 可直接说“先筛查这批镜头是否适合对口型，列出原因和新配音超长秒数”。用本地人工标注离线分组，无需 API、密钥或生成积分。独立运行预检只需 Python 标准库。
@@ -303,13 +368,23 @@ python prompt-reverse-engineer-skill/scripts/prompt_compiler.py preflight --anal
 
 ### 整片时间轴与返修核对（3.6）
 
+**想改一镜动作**，把含 `draft.json` 的文件夹作为 DSH 工作区，用一句话说清镜号和动作，例如「只改《雨夜咖啡》第二镜，蒸汽先向右弯再慢慢散开，保留雨滴和所有切点，给我 Seedance 和 Kling 两份整片文字稿。」原稿会保留，结果在新的 `repair-` 文件夹。详见[默认权限与后台 MCP 验证](platform-adapters/deepseek/README.md#单镜动作返修)。
+
+**在 DSH 里直接问**「帮我核对这次返修。原稿是 draft.json，候选稿是 repair.json，允许改动的镜号在 feedback.json。哪一镜改了，哪一镜被带动了？」可在开头加 `/prompt-reverse-engineer`。只核对时优先使用只读会话，保留原稿。
+
+```bash
+python -B -X utf8 prompt-reverse-engineer-skill/scripts/prompt_compiler.py diff --before draft.json --after repair.json --feedback feedback.json --brief
+```
+
+`--brief` 显示中文结论，带 `-o diff.json` 可另存完整报告。不带 `--brief` 仍输出原有 JSON。未提供反馈时只列差异。若 DSH 提示 `grantWrite` 或 `Win32 5`，说明该次编译器未启动。可在只读会话重新核对，使用《雨夜咖啡》试做包时也可在本机双击「核对返修.cmd」。无需更改系统权限。
+
 同一份视频镜头卡换 Seedance 或 Kling 时，直接复用原卡。需要一条完整视频时使用 `shots --timeline`，不传模型则同时输出这两款。只把 Markdown 的「整片提示词」对应代码块或 JSON 的 `timeline.prompts[].text` 送入生成入口。后面的逐镜稿供审查和单镜返修。若无脚本环境，按各镜秒数累加时间段，只写一次整片时长、画幅与风格，保留运镜与转场，省略空字段。
 
 总秒数必须与镜头秒数之和相等。各镜的动作节奏沿用镜内时间。保留明确的转场，不自行补硬切。遇到不支持的模型组合时分别运行普通逐镜命令。检查 `filter` 和注入标记，确认平台入口的时长、画幅、素材与切点控制。`unsupported: null` 表示尚未核实。省略字段数按镜号和字段计，编译自动处理量不能换算成人工工时。
 
 局部返修时先保留原卡，复制后仅修改失败镜头。将盲评失败镜号写为 `{"failed_shots":[2]}`，再运行 `prompt_compiler.py diff --before 原卡.json --after 返修.json --feedback 反馈.json`。两版须同模态、镜号对应且数量一致。视频返修还会按秒累加两版时间轴。反馈范围外的镜头必须保持原起止时间，两版的逐镜时长之和都须严格等于各自声明的总时长。若只改动作，请保留原时长。多镜调整须在允许范围内补足时长，不能挪动中间未获准的镜头。全局变化、越界、漏改或总时长不符均返回 4。
 
-报告中 `unchanged_cards` 只说明卡片字段相同。`timing_changes` 列出移动前后的起止秒数及差值，负值表示提前。`outside_scope` 同时包含字段越界和时间越界。`duration_mismatches` 标明原卡或返修卡的总时长问题。被前镜带着移动的镜头仍需实际返修。程序按字段计数，数组按一个字段计。仅改备注和证据不算修复。省略反馈可只看差异。通过后重编并复核画面，范围通过不能证明成片已改善。
+报告中 `unchanged_cards` 只说明卡片字段相同。`timing_changes` 列出移动前后的起止秒数及差值，负值表示提前。`outside_scope` 同时包含字段越界和时间越界。`duration_mismatches` 标明原卡或返修卡的总时长问题。若前镜调整导致未指定镜头平移，优先修正前镜时长。被动平移不能算作完成该镜的返修。程序按字段计数，数组按一个字段计。仅改备注和证据不算修复。省略反馈可只看差异。通过后重编并复核画面，范围通过不能证明成片已改善。
 
 在仓库根目录离线复现[雨夜咖啡排练](docs/2026-12-13-雨夜咖啡.md)，示例卡为合成数据。查看[两款模型的整片输出](docs/rain-coffee/timeline-v3.6.md)。
 
@@ -331,6 +406,26 @@ python prompt-reverse-engineer-skill/scripts/prompt_compiler.py shots \
 ```
 
 输出分镜总表 + 每镜镜头卡 + 每个模型的独立 Prompt + 逐镜六维评分 + 镜头审查清单。未指定模型时按模态取默认：视频素材出四款视频模型，单张图片出六款图片模型，可用 `--models mj,sd` 等自选；镜头卡字段错误（编号不连续/重复、枚举不符、时长 ≤ 0、运镜超两轴、锚点超 5 个、证据无置信度标签）退出 4 并报镜头号；指定模型都没有 `shot_style` 段时退出 1。声明 `reuse_mode`（`replicate`/`local_edit`/`variant`/`continuation`/`repair`）时额外输出四栏复用计划（已修改 / 保留 / 必须联动 / 无法保证），审查清单由 6 项扩为 9 项；模式必填缺失退出 4，Delta 与 Preserve 冲突仅警告并标 `reuse_conflict=warn`。示例见 `assets/examples/shot_reverse_example/output.md` 与 `assets/examples/shot_reuse_example/`，规则见 `references/shot_reverse_rules.md` 第五节。
+
+### 返修执行证据（可选，离线）
+
+需要核实“只改了第二镜，两份整片稿都已编译”时，准备视频原稿、候选稿和允许修改的镜号文件（例如 `{"failed_shots":[2]}`）。在仓库根目录运行以下命令。示例使用模拟卡，实际素材请按来源调整参数。
+
+```bash
+python prompt-reverse-engineer-skill/scripts/prompt_compiler.py accept --before draft.json --after revised.json --feedback feedback.json --input-source simulated --claim success -o audit-01
+```
+
+每次指定新的目录。先执行 `diff`，范围通过后再执行 `shots --timeline`，使用本地 Seedance 2.5 和 Kling 4.0 模板。无需密钥。已有的 repair 或 MCP 结果可直接提供候选稿与反馈。命令重跑本次核对与编译，无法追溯之前的 Agent 是否真的运行过脚本。
+
+| 打开 audit-01/evidence.json 查看 | 如何判断 |
+|---|---|
+| steps | observed 表示实际执行记录，含命令参数、退出码、报告路径及 SHA-256。not_executed 代表跳过，退出码为 null。即使 shots.json 存在，编译退出 5 仍失败。 |
+| inputs、models、compiler、platform | 三份输入、模板及编译器的哈希，模板版本与本地 Python 版本。未请求远端平台，远端版本留空。 |
+| shots | protected 标出保护镜头。card_unchanged 比较排序后卡片的 JSON 哈希，interval_unchanged 单独比较十进制起止秒数。对照 before_s、after_s 排查被动平移。 |
+| input_source、claim | 来源由调用者声明（simulated 模拟、observed 实测、unknown 未知）。可用 success 或 failure 记录待核实的说法，省略则为 none。claim_conflict 表示与执行结论不符。 |
+| passed、failure | inferred 表示根据本次执行和输出推断。通过退出 0，验收不通过退出 6。若目录已存在或文件不可用，命令报错，勿以旧报告作证。 |
+
+验收只覆盖卡片、时间区间及本次生成的提示词结构。视频生成标记为未执行。核对语义、真实成片和外部交付文件仍需另外取证。报告含本机路径，编译结果含提示词，分享前请脱敏。哈希可供比对，无法防止整套记录被替换。
 
 ### 3.5 叙事文本场景化模式（剧本/小说/文章）
 
@@ -463,7 +558,7 @@ python prompt-reverse-engineer-skill/scripts/prompt_compiler.py optimize \
     ├── gen_examples.py                # 从 fixtures 重新生成全部示例（四模态 + 专项 + Prompt 优化，确定性）
     ├── gen_registry.py                # 从模板与 creative-platforms 生成三份注册表（确定性，--check）
     ├── benchmarks.py                  # 基准执行器（结构层自动校验，语义层只标记人工）
-    ├── verify.py                      # 离线端到端验证（94 项断言）
+    ├── verify.py                      # 离线端到端验证（103 项断言）
     └── fixtures/                      # 金标语义分析 JSON（契约测试/字段范例）
 ```
 
@@ -507,7 +602,7 @@ python tools/benchmarks.py --check
 python tools/benchmarks.py --suite image --check
 ```
 
-94 项断言、全部离线、可重复执行；基准结构层自动校验，语义层由 Agent/人工按 `benchmarks/rubric.md` 评分：
+103 项断言、全部离线、可重复执行；基准结构层自动校验，语义层由 Agent/人工按 `benchmarks/rubric.md` 评分：
 
 | 层 | 覆盖 |
 |---|---|

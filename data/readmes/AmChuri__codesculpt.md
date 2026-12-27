@@ -9,16 +9,16 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-dark.png">
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png">
-    <img src="https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png" width="100%" alt="CodeSculpt: code-first 3D modelling for LLM agents and makers: model, view, render and print. A 4.6 MB binary made for agents, not a mouse: on 7 print tasks it needs 14× fewer tokens than Blender, runs about 100× faster and is 200× smaller. A 6-line name tag script with its real eval output, benchmark numbers, and six parts rendered by codesculpt (textured pot, lidded box, name tag, SVG coaster, peg-and-hole joint, 3-colour plaque), each watertight, print-checked and sliced in OrcaSlicer.">
+    <img src="https://raw.githubusercontent.com/AmChuri/codesculpt/main/assets/banner-light.png" width="100%" alt="CodeSculpt: code-first 3D modelling for LLM agents and makers: model, view, render and print. A 6.1 MB binary made for agents, not a mouse: on 7 print tasks it needs 14× fewer tokens than Blender, runs about 100× faster and is 150× smaller. A 6-line name tag script with its real eval output, benchmark numbers, and six parts rendered by codesculpt (textured pot, lidded box, name tag, SVG coaster, peg-and-hole joint, 3-colour plaque), each watertight, print-checked and sliced in OrcaSlicer.">
   </picture>
 </p>
-<p align="center"><sub>Everything on the banner is real output of <code>codesculpt</code> 0.7.0; the benchmark numbers were measured with 0.6.0 on 2026-12-15 on an Apple-silicon Mac (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">on battery</a>, other apps running).
-Maker benchmark (7 print tasks, reference scripts, <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/three_way.py">bench/three_way.py</a>): CodeSculpt passes <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">7/7</a>, all <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">7 slice in OrcaSlicer</a>, and in the <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">3/3</a> multi-colour tasks its <code>.bambu.3mf</code> puts every part on its own filament slot;
-the 7 scripts total <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">505 tokens</a> against <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">7,158</a> for Blender 5.2 bpy (exact <code>o200k_base</code> counts; <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">6,186</a> of them are the 78-line helper module each bpy script carries for rounded prisms, booleans, text and colours), and the name-tag task alone is <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">110 vs 1,143</a>;
-a median task takes <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">10 ms</a> including process start (Blender <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">966 ms</a>); CLI binary <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">4.6 MB</a> (Blender install <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md">950 MB</a>).
-The 12 canonical upstream tasks (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/canonical_three_way.py">bench/canonical_three_way.py</a>) pass <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-15.md">12/12</a> in CodeSculpt, Sculta 0.4.6 and Blender against the reference meshes, at a median <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-15.md">7 ms</a> per task (Blender <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-15.md">868 ms</a>).
+<p align="center"><sub>Everything on the banner is real output of <code>codesculpt</code> 0.8.0; the benchmark numbers were measured with the 0.8.0 release binary on 2026-12-25 on an Apple-silicon Mac (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">on battery in Low Power Mode</a>, other apps running; that slows every arm alike, about 2×).
+Maker benchmark (7 print tasks, reference scripts, <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/three_way.py">bench/three_way.py</a>): CodeSculpt passes <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">7/7</a>, all <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">7 slice in OrcaSlicer</a>, and in the <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">3/3</a> multi-colour tasks its <code>.bambu.3mf</code> puts every part on its own filament slot;
+the 7 scripts total <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">505 tokens</a> against <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">7,158</a> for Blender 5.2 bpy (exact <code>o200k_base</code> counts; <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">6,186</a> of them are the 78-line helper module each bpy script carries for rounded prisms, booleans, text and colours), and the name-tag task alone is <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">110 vs 1,143</a>;
+a median task takes <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">14 ms</a> including process start (Blender <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">1,450 ms</a>); CLI binary <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">6.1 MB</a> (Blender install <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md">950 MB</a>).
+The 12 canonical upstream tasks (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/canonical_three_way.py">bench/canonical_three_way.py</a>) pass <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-25.md">12/12</a> in CodeSculpt, Sculta 0.4.6 and Blender against the reference meshes, at a median <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-25.md">12 ms</a> per task (Blender <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/canonical_three_way_2026-12-25.md">1,436 ms</a>).
 Rendering (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/render_bench.py">bench/render_bench.py</a>, codesculpt 0.8.0, same resolution, samples and denoising as Blender 5.2 Cycles on the CPU): studio, HDRI and textured stills take about half Cycles' time (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/render_2026-12-25.md">2.3×, 1.8×, 2.2×</a>), Cycles is a little faster on a three-light scene (<a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/render_2026-12-25.md">0.9×</a>), and preview images and turntable GIFs take <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/render_2026-12-25.md">25 ms and 0.12 s</a> against 1.1 s and 6.2 s for Blender's GPU Workbench; the machine was busy, so rows vary by up to ±60%.
-A 100-hole plate cuts <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/csg_vs_sculta_2026-12-15.md">13× faster</a> than in Sculta 0.4.6.
+A 100-hole plate cuts <a href="https://github.com/AmChuri/codesculpt/blob/main/bench/results/csg_vs_sculta_2026-12-25.md">18× faster</a> than in Sculta 0.4.6.
 The six parts are <a href="https://github.com/AmChuri/codesculpt/tree/main/assets/brand/renders/">scripts</a> rendered with <code>--out x.studio.png</code> (<code>--bg dark</code> on the dark banner); badges come from <code>eval --print</code> and <code>codesculpt slice --slicer orca</code> (<a href="https://github.com/AmChuri/codesculpt/blob/main/assets/brand/renders/checks.json">checks.json</a>).
 Rebuild: <code>python3 assets/brand/build.py</code> (with <code>tiktoken</code>).</sub></p>
 
@@ -28,15 +28,15 @@ Rebuild: <code>python3 assets/brand/build.py</code> (with <code>tiktoken</code>)
 **Code-first 3D modelling for LLM agents and makers: model, view, render and print.**
 
 AI agents write code well, but they can't use a mouse. Blender can be scripted, but it is a 950 MB
-app made for people, and its `bpy` scripts are long and slow to run. CodeSculpt is a 4.6 MB binary
+app made for people, and its `bpy` scripts are long and slow to run. CodeSculpt is a 6 MB binary
 made for agents. Describe an object in a few lines of `CodeSculpt-Pipe` and get a watertight model,
 a one-file 3D viewer, a studio render, GLB/STEP for other tools, and a print-checked multi-colour
 Bambu Studio / OrcaSlicer project, all from one command. No Blender, no GPU.
 
-On the same [7 print tasks](https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md)
+On the same [7 print tasks](https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md)
 as Blender 5.2, CodeSculpt needs **14× fewer script tokens** (505 against 7,158; each `bpy`
-script includes the helper block it needs), runs **about 100× faster** (a median 10 ms per task
-against 966 ms, process start included) and is **200× smaller** to install. All 7 parts pass
+script includes the helper block it needs), runs **about 100× faster** (a median 14 ms per task
+against 1,450 ms, process start included) and is **150× smaller** to install. All 7 parts pass
 their checks and slice in OrcaSlicer.
 
 CodeSculpt is a fork of [Sculta](https://github.com/wrong-nebula/sculta) (GPL-3.0-or-later) by
@@ -47,8 +47,8 @@ adds the maker toolkit on top. See [NOTICE.md](NOTICE.md) and [CHANGELOG.md](CHA
 
 - **Made for agents, not a mouse.** Everything is text in and text out: a short script goes in,
   and one line per part comes back. An agent can model, check and fix a part without a screen.
-- **Small and fast.** One 4.6 MB binary that runs a median print task in 10 ms with 48 MB of
-  memory. Blender needs a 950 MB install, 966 ms and 262 MB for the same tasks.
+- **Small and fast.** One 6.1 MB binary that runs a median print task in 14 ms with 46 MB of
+  memory. Blender needs a 950 MB install, 1,450 ms and 269 MB for the same tasks.
 - **Short scripts, cheap tokens.** A name tag with a magnet pocket is 4 lines. Recipes
   (`pot`, `lidbox`, `tray`, `plaque`, `peg`, `dovetail`, `snap_hook` ...) replace pages of
   boolean code, so an agent writes less and gets it right first time.
@@ -407,16 +407,17 @@ Start from the [**Documentation Hub (`docs/README.md`)**](docs/README.md) or jum
 ## Benchmarks
 
 The maker benchmark: 7 print tasks with reference scripts, checked geometry and OrcaSlicer
-slicing, measured 2026-12-15 on one Apple-silicon Mac
-([results](https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-15.md)).
+slicing, measured 2026-12-25 on one Apple-silicon Mac (on battery in Low Power Mode, which slows
+every arm alike)
+([results](https://github.com/AmChuri/codesculpt/blob/main/bench/results/three_way_2026-12-25.md)).
 
-| | CodeSculpt 0.6.0 | Sculta 0.4.6 | Blender 5.2 `bpy` |
+| | CodeSculpt 0.8.0 | Sculta 0.4.6 | Blender 5.2 `bpy` |
 |---|---|---|---|
 | Tasks passed | 7/7 | 6/7 | 7/7 |
 | Script tokens, 7 tasks | 505 | 865 | 7,158 (6,186 of them a helper block) |
-| Median time per task | 10 ms | 12 ms | 966 ms |
-| Peak memory | 48 MB | 96 MB | 262 MB |
-| Install size | 4.6 MB | 3.4 MB | 950 MB |
+| Median time per task | 14 ms | 17 ms | 1,450 ms |
+| Peak memory | 46 MB | 96 MB | 269 MB |
+| Install size | 6.1 MB | 3.4 MB | 950 MB |
 | Multi-colour projects with every part on its own slot | 3/3 | 0/3 | n/a |
 
 The kernel speed and token numbers in [`docs/EXTENDED_BENCHMARK_REPORT.md`](docs/EXTENDED_BENCHMARK_REPORT.md)
@@ -424,10 +425,10 @@ and [`docs/VERIFICATION_REPORT.md`](docs/VERIFICATION_REPORT.md) were measured u
 before the fork; CodeSculpt keeps that kernel. The scripts in [`bench/`](bench/) re-run them on your own build.
 The three-way maker benchmark ([`bench/three_way.py`](bench/three_way.py): CodeSculpt vs Sculta 0.4.6
 vs Blender on 7 print tasks, checked geometry, OrcaSlicer slicing) is in
-[`bench/results/three_way_2026-12-15.md`](bench/results/three_way_2026-12-15.md), and the 12 canonical upstream tasks for the
+[`bench/results/three_way_2026-12-25.md`](bench/results/three_way_2026-12-25.md), and the 12 canonical upstream tasks for the
 same three arms ([`bench/canonical_three_way.py`](bench/canonical_three_way.py), checked by `bench/verify.py`) are in
-[`bench/results/canonical_three_way_2026-12-15.md`](bench/results/canonical_three_way_2026-12-15.md); the boolean timings against Sculta 0.4.6
-([`bench/csg_bench.py`](bench/csg_bench.py)) are in [`bench/results/csg_vs_sculta_2026-12-15.md`](bench/results/csg_vs_sculta_2026-12-15.md).
+[`bench/results/canonical_three_way_2026-12-25.md`](bench/results/canonical_three_way_2026-12-25.md); the boolean timings against Sculta 0.4.6
+([`bench/csg_bench.py`](bench/csg_bench.py)) are in [`bench/results/csg_vs_sculta_2026-12-25.md`](bench/results/csg_vs_sculta_2026-12-25.md).
 
 ---
 

@@ -2,9 +2,9 @@
 
 「[简体中文](README_zh.md)」|「English」|「[日本語](README_ja.md)」|「[한국어](README_ko.md)」|「[Tiếng Việt](README_vi.md)」
 
-Fun-ASR is a family of speech recognition models from Tongyi Lab. Use **Nano** for Chinese (including Cantonese), English or Japanese. Choose **MLT-Nano** for 31 languages, including Korean, Arabic and Vietnamese.
+Fun-ASR is a family of speech recognition models from Tongyi Lab. Use **Nano** for Chinese (including Cantonese), English or Japanese. Choose **MLT-Nano** for 31 languages, including Korean, [Arabic](docs/arabic.md) and Vietnamese.
 
-[Try a public recording](https://huggingface.co/spaces/FunAudioLLM/Fun-ASR-Nano). Select **English · Fun-ASR-Nano** and click **Transcribe**. Look for “fifty pieces of gold” at the end. For Korean, try **Korean · Fun-ASR-MLT-Nano**.
+[Play the English example](https://funaudiollm-fun-asr-nano.hf.space/?demo=nano-en) and click **Transcribe**. Listen for “fifty pieces of gold” at the end. Try the same clip with [MLT-Nano](https://funaudiollm-fun-asr-nano.hf.space/?demo=mlt-en) or [SenseVoiceSmall](https://funaudiollm-fun-asr-nano.hf.space/?demo=sensevoice-en), or switch to [Korean](https://funaudiollm-fun-asr-nano.hf.space/?demo=mlt-ko). No upload is needed.
 
 <details>
 <summary>Transcribe a short clip locally on CPU · no repository checkout</summary>
@@ -34,7 +34,9 @@ For your own recording, replace the `clip` value with `"my recording.wav"`. Omit
 
 </details>
 
-[Windows MP3 to SRT without Python](#windows-subtitles) · [Python subtitle export](examples/README.md#local-subtitles)
+[Dictate into a desktop app with Handy](https://github.com/modelscope/FunASR/blob/main/docs/community_projects.md#handy) · Select **Fun-ASR Nano** for English, Mandarin or Japanese. For Cantonese, Korean or Arabic, choose **Fun-ASR Nano Multilingual**. No Python required.
+
+[Windows MP3 to SRT without Python](#windows-subtitles) · [Python subtitle export](examples/README.md#local-subtitles) · [31 languages to SRT on CPU](https://www.funasr.com/en/docs/command-line.html#multilingual-transcription-on-cpu)
 
 <div align="center">
 <img src="images/funasr-v2.png">
@@ -304,10 +306,11 @@ print(res[0]["text"])
 
 ### Speaker Diarization
 
-This example is a composed FunASR pipeline: FSMN-VAD segments the audio,
-Fun-ASR-Nano transcribes it, CAM++ assigns speaker labels, and CT-Punc restores
-punctuation. The `start` and `end` values are VAD segment boundaries, not
-reliable checkpoint-native character timestamps.
+[Run the speaker example](examples/README.md#speaker-diarization) on CPU or GPU.
+FSMN-VAD splits the recording, Fun-ASR-Nano transcribes it, and CAM++ assigns
+anonymous speaker labels. Each `start` and `end` pair marks a VAD segment in
+milliseconds. A speaker change within a segment can be missed.
+For a short two-person interview, try `--speakers 2` in the example script.
 
 ```python
 from funasr import AutoModel
@@ -322,7 +325,7 @@ def main():
         vad_model="fsmn-vad",
         vad_kwargs={"max_single_segment_time": 30000},
         spk_model="cam++",
-        punc_model="ct-punc",
+        spk_mode="vad_segment",
         device="cuda:0",
         hub="hf",
     )
@@ -330,8 +333,8 @@ def main():
     wav_path = f"{model.model_path}/example/zh.mp3"
     res = model.generate(input=[wav_path], cache={}, batch_size=1, language="中文")
 
-    # Per-sentence results with speaker labels
-    for sent in res[0]["sentence_info"]:
+    # A silent recording can have no sentence_info field.
+    for sent in res[0].get("sentence_info", []):
         print(f"Speaker {sent['spk']}: [{sent['start']}ms - {sent['end']}ms] {sent['sentence']}")
 
 
@@ -463,13 +466,17 @@ pip install "funasr>=1.3.26" "vllm>=0.12.0"
 
 # Finetune
 
-Please refer to [docs/finetune.md](docs/finetune.md)
+Adapt Nano on CPU or one GPU with [ms-swift and LoRA](examples/ms_swift/README.md). The four-clip example trains an adapter, reloads it and transcribes a held-out recording.
+
+For checkpoints with `model.pt`, use the [FunASR training guide](docs/finetune.md).
 
 <a name="performance-evaluation"></a>
 
 # Performance 📝
 
-We evaluated Fun-ASR against other state-of-the-art models on open-source benchmarks, Chinese dialect datasets, and industry-specific test sets. The results demonstrate that Fun-ASR achieves superior performance across various scenarios.
+**Lower word error rate (WER) is better.** Compare models within the same row. On AIShell1, for example, Seed-ASR reports 0.68% and Fun-ASR-nano reports 1.80%. The separate Seed-ASR\* column uses the official API. These comparisons apply to the listed test sets and evaluation settings.
+
+The Fun-ASR-nano column refers to the 0.8B model. The last column reports results for the 7.7B Fun-ASR model. See the [Fun-ASR Technical Report](https://arxiv.org/abs/2509.12508) for background.
 
 ### 1. Open-Source Dataset Performance (WER %)
 

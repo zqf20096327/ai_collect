@@ -239,6 +239,25 @@ A three-way merge, claim by claim, between the base, `main` and the request bran
 
 A branch is not merged while any of its claims is still `invalid` (it waits for the redo), and a cancelled branch is never merged. Thresholds live in `policy.yaml`, versioned in the same repository.
 
+### Edits to your files
+
+With a model connected, the same rules reach the files it edits. Each request works in a folder of its own, and what it changed goes into yours as one commit, or as nothing at all.
+
+| When | What happens |
+| --- | --- |
+| You are in the middle of a merge, rebase, cherry-pick or revert | It is left alone. The edit is kept, and "apply it" puts it in once you are done |
+| You moved to another branch, or dropped the commit it started from | Nothing goes into that branch, and the dropped commit stays dropped |
+| You have uncommitted edits | The model sees them, its lines land beside yours, and yours are not committed |
+| Both of you changed the same lines | Your file stays as it is. The answer shows both versions, and "apply it" or "discard it" settles it |
+| A commit hook refuses it, or it holds a secret key | It is kept, and the answer says why, with the file and line but not the key |
+| You say "show me before you apply it" | You get the diff first |
+| You say "undo", "undo the second request" or "put a.txt back" | One reverting commit; your later edits stay. It can be applied again |
+| You ask "which files did you change?" or "why did a.txt change?" | Answered from the claims and Git, with no model call |
+
+GOA never runs `git merge`, `reset`, `checkout` or `stash` in your folder. It builds the result elsewhere, writes the changed files, and moves the branch only if it is still where it was; if the process dies in between, the next start finishes the job or takes it back. Edits that were kept or cancelled live under `refs/goa/`, out of `git branch`, and outlast a new conversation.
+
+A folder without Git works the same way. Its versions live in `.goa`, and no `.git` appears in your folder. Above 3,000 files or 64 MB there is no snapshot, and GOA says once that it cannot undo there. `GOA_WORKTREE=0` turns all of this off and lets the model edit your folder directly.
+
 ## Commit convention
 
 Each commit records what changed, because of which request, and by what judgment. Commits are made with git plumbing only (no checkout, no working tree), so they are safe alongside other work. Older versions of the state are packed as deltas: a conversation of 200 corrections takes under 3 MB, every commit still reads with `git show`, and `git fsck --strict` passes.
@@ -297,6 +316,11 @@ With nothing left to merge, there is no final answer: the second interim is the 
 | You say | What happens |
 | --- | --- |
 | "What if the quantity were 30?" | the results with 30 next to the ones now; nothing is stored |
+| "Can you set the quantity to 30?", "Oops, wrong quantity. It's 30", "Redo it with a quantity of 30" | the same correction as "change the quantity to 30", in English and in Korean, on finished and running work |
+| "What quantity gives a total of 3,300,000?", "Compare the total for a quantity of 10 and 20" | answered with the result you named; nothing is stored |
+| "How does the total depend on the quantity?" | a row for each of five quantities around the current one |
+| "What did you assume?" | the values you gave, each with its request, and the defaults |
+| "What matters most?", "Who set the VAT?", "Remind me of the total" | one short answer from the stored claims |
 | "What if the unit price goes up 10%?", "What if the quantity doubled?" | the ratio worked out on the value there is: ₩363,000 |
 | "What if the quantity were 30?", then "OK, go with that" | the value on offer becomes one ordinary correction, from the request that accepts it; if the work changed in between, it asks first |
 | "What if the quantity were 30?", "and with a 10% discount on top?", then "do both" | the second stands on the first: ₩445,500; both values go in as one correction |
@@ -401,6 +425,10 @@ With nothing left to merge, there is no final answer: the second interim is the 
 | "Quote: 4 chairs and 2 desks", then "chairs are 120,000 won and desks 300,000 won" | the prices left out are asked for, then worked out: ₩1,188,000 with VAT |
 | "lunch 12000 won, taxi 8500 won, coffee 4500 won", then "How much in total?" | a list needs no heading: 25,000 |
 | "Expenses: lunch 12000, taxi 8500, coffee 4500" | the total; "What is the biggest item?" answers lunch |
+| "Set lunch and coffee to 13,000 and 5,000 respectively", "Take 500 off coffee", "Bring lunch down to 10,000" | each name takes its own value; 4,000; 10,000. "Raise lunch to 10,000" stores nothing when it is 12,000 already, and says so |
+| "Swap taxi for bus 1,500", "I forgot snacks 3,000", "That was dinner, not lunch" | the item is replaced, added or renamed; a new name keeps the numbers and rewrites the results that say it |
+| "What if I raise lunch by 1,000?", "What would it be without taxi?" | what that change would come to, next to what it is now; nothing is stored |
+| "What is the difference between lunch and taxi?", "Is coffee bigger than taxi?", "What is the median?" | 3,500; "No"; 8,500 |
 | "What share is lunch?", "What is the total without taxi?", "Which items are over 5000?", "Sort by amount" | 48%; 16,500; lunch and taxi; largest first. The list stays as it is |
 | "Set the desk price to the same as the chair" | 120,000, worked out this once; "Always set the desk price to the same as the chair" keeps them linked |
 | "Split a $90 dinner between 3. I paid $60 and Sam paid $30" | $30 each: the other one → I $30 |

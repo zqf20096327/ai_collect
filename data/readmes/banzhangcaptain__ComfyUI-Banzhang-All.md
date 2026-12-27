@@ -54,7 +54,7 @@ The codes below are **donation QR codes**; the WeChat QR code in "Contact & Upda
 ## External Components & Licenses
 
 - **Model mirrors**: the author keeps all models required by this pack in one place, ready to download:
-  - Quark: [https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu](https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu) (extraction code: KeEu).
+  - Quark: [https://pan.quark.cn/s/b320653595e7?pwd=vEwi](https://pan.quark.cn/s/b320653595e7?pwd=vEwi) (extraction code: vEwi).
   - Baidu: [https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666](https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666) (extraction code: 6666).
 - **ComfyUI-H3-Motion-Context** (GPLv3): Director Studio's latent-continuation math, tensor slicing and grid checks depend on it. A copy ships in `_h3mc/` under its own `LICENSE`; replace it with an upstream update if needed.
 - **MiniMax H3 model weights** (MiniMax H3 Community License, with territory and revenue restrictions), **NVIDIA VFX / DLSS / Topaz proprietary engines and binaries**, and **fonts** are not distributed with this repository; obtain them under their own licenses. Related nodes stay inactive without those engines.
@@ -80,6 +80,15 @@ Note: model weights carry their own license — the MiniMax H3 Community License
 Three ready-to-use workflows live in [`workflows/`](workflows/) — download a JSON and drag it into ComfyUI: a standard three-pass flow, a Tela three-pass engine flow, and an ACE Music one-click flow.
 
 ## Changelog
+
+### v2.2.9 — 2026-12-27
+
+- New: **H3 Spectral Tracing** — 2D-DCT coarse-to-fine frequency acceleration with zero audio drift and automatic passthrough for redraws, masks, first/last frames and ControlNet.
+- New: **LiveVAE streaming video VAE** (H3 / Wan2.2) — Windows zero-compile adaptive backend, up to 6.5× faster encoding and 1.5–3.1× faster decoding, plus O(1) FrameSink streaming into video combine and RelayVSR.
+- Updated: **UltraVSR / ReCaVSR** — VueNodes 2.0 compatible panel, built-in Wan VAE picker, pure-GPU spatial tiling + temporal streaming, WDDM-safe VRAM budget, sharpness control and white/dark themes.
+- Updated: **Omni Model Loader** — fully automatic VRAM guard, GGUF routing, unused-slot skipping, model merging and dedicated 3-port Checkpoint outputs.
+- Added: **SLA "Ultra + Pass 2/3" preset** — keeps first-step composition on pass 1 and accelerates all steps on short pass 2/3; restored H3 memory optimizer to the 12-09 version and reverted the MagCache experiment.
+- Updated: standard three-pass workflow to the 1224 version.
 
 ### v2.2.8 — 2026-12-24
 
@@ -302,7 +311,7 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 ## 外部组件与许可说明
 
 - **模型网盘**：作者已把本插件所需的全部模型汇总在网盘，直接下载即可：
-  - 夸克：[https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu](https://pan.quark.cn/s/4bd220ad63e9?pwd=KeEu)（提取码 KeEu）。
+  - 夸克：[https://pan.quark.cn/s/b320653595e7?pwd=vEwi](https://pan.quark.cn/s/b320653595e7?pwd=vEwi)（提取码 vEwi）。
   - 百度：[https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666](https://pan.baidu.com/s/17F-PEl8t8tm-oNg6WLkqhQ?pwd=6666)（提取码 6666）。
 - **ComfyUI-H3-Motion-Context**（GPLv3）：导演台的潜空间续写算术、钉帧切片、栅格校对依赖它。仓库内 `_h3mc/` 已随包内置一份实现，遵循其自带 `LICENSE`；如需上游更新可自行替换。
 - **MiniMax H3 模型权重**（MiniMax H3 Community License，含地域与营收门槛限制）、**NVIDIA VFX / DLSS / Topaz 专有引擎与二进制**、**字体**：不随本仓库分发，需按各自许可自行获取；相关节点未装引擎时不会生效。
@@ -328,6 +337,15 @@ Please open a GitHub Issue and include your ComfyUI version plus the last lines 
 [`workflows/`](workflows/) 目录提供三个成品工作流，下载 JSON 直接拖进 ComfyUI 即可使用：标准三采、Tela 三采引擎、ACE Music 一键流。
 
 ## 更新日志
+
+### v2.2.9 — 2026-12-27
+
+- 新增：**H3 频域加速（Spectral）** —— 2D-DCT 由粗到细正交频域采样，音频零偏移，重绘／遮罩／首尾帧／ControlNet 自动安全直通。
+- 新增：**LiveVAE 流式视频 VAE（H3 / Wan2.2）** —— Windows 零编译自适应后端，编码最高提速 6.5×、解码 1.5–3.1×，并打通 O(1) 常量内存帧流直出视频合并与 RelayVSR。
+- 更新：**终极流式超分 UltraVSR / ReCaVSR** —— VueNodes 2.0 适配、内置 Wan VAE 选择、纯 GPU 空间分块＋时间分块流式、WDDM 显存安全预算、细节锐度控制与白瓷／暗室双主题。
+- 更新：**万能模型中枢** —— 全自动防爆显存、GGUF 路由、未连线槽位跳过、模型融合与 Checkpoint 独立三输出口。
+- 新增：**SLA「⚡ 极速+二三采」档位** —— 一采首步保构图、二三采全步加速；「💾 H3 显存优化」还原至 12-09 版本，MagCache 实验已完整撤回。
+- 更新：标准三采工作流至 1224 版。
 
 ### v2.2.8 — 2026-12-24
 

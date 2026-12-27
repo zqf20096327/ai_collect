@@ -17,6 +17,7 @@ An LLM-powered soccer simulation where every player on the field is an AI agent.
 - **Real match rules.** Offside, fouls and cards, set pieces, substitutions, injuries, and extra time and shootouts in cups.
 - **2D and 3D match viewer.** Runs in the browser with a free camera, an event feed, and statistics. Any match exports to a single HTML file.
 - **Competitions.** Single matches, arena series, cups, and leagues.
+- **Tactics packs.** Import a club or a league with its tactics as one file, or pass on your own.
 - **Reproducible.** The same seed, strategies, and configuration give the same match.
 
 ## The two workspaces
@@ -26,6 +27,23 @@ An LLM-powered soccer simulation where every player on the field is an AI agent.
 | **Design** | Build teams and players, write strategies by hand or with an LLM, read the tactics guide, connect models |
 | **Play** | Play matches, arena series, cups, and leagues with them; set up match configs and game rules |
 
+## Platform and content
+
+This repository is the platform: the engine, the design tools, and the viewer. Teams, tactics, and recorded matches are content. You make your own, or import a [tactics pack](docs/packs.md): one file with a club or a whole league, whose teams can then be chosen in every match.
+
+```bash
+agent-pitch pack install river-league-1.0.pitchpack      # or Design → Teams → Import a pack
+```
+
+In the data folder they are ordinary files:
+
+| Content | Where |
+|---|---|
+| Teams with their players | `data/configs/teams/<team>.yaml` |
+| Strategies | `data/strategies/<strategy>.py`, `.js` or `.rs` |
+
+A team file names its strategy, so choosing the team is enough. Two invented 11-a-side teams and two 5-a-side teams come with the platform, and the `baseline` strategy plays for them.
+
 ## Documentation
 
 | Doc | Description |
@@ -33,6 +51,7 @@ An LLM-powered soccer simulation where every player on the field is an AI agent.
 | [Design & Architecture](docs/design.md) | System layers, data flow, sandbox internals, and key design decisions |
 | [Matches](docs/matches.md) | Running and replaying individual matches |
 | [Strategies](docs/strategies.md) | Creating, editing, and managing player strategies |
+| [Tactics packs](docs/packs.md) | Importing and making packs of teams with their tactics |
 | [Arena](docs/arena.md) | A series of matches between two teams |
 | [Cup](docs/cup.md) | Single-elimination tournament setup and bracket view |
 | [League](docs/league.md) | Round-robin league setup, matchdays, and standings |
@@ -76,6 +95,20 @@ pip install -e .
 
 ## Quickstart
 
+One line, without cloning anything. With Docker:
+
+```bash
+docker run --rm -p 8765:8765 -v "$PWD/data:/app/data" ghcr.io/gangtao/agentpitch:latest
+```
+
+Or with [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --python 3.12 --from "agent-pitch[all] @ git+https://github.com/gangtao/AgentPitch" agent-pitch serve
+```
+
+Both keep teams, strategies, and matches in the folder `data` where you run them. From a checkout:
+
 ```bash
 # 1. Install
 make install
@@ -99,6 +132,7 @@ Supported providers: OpenAI, Anthropic, Gemini, DeepSeek, OpenRouter, or a local
 | `agent-pitch generate-strategy` | Generate one strategy via LLM |
 | `agent-pitch cup-run` | Run a cup tournament |
 | `agent-pitch league-run` | Run a league tournament |
+| `agent-pitch pack` | Install, list, remove, and build [tactics packs](docs/packs.md) |
 | `agent-pitch check-match` | Warn about teams that keep the ball but never shoot, or rely on one shooter |
 | `agent-pitch share-shots` | Spread a strategy's shots across its attackers |
 
@@ -131,10 +165,10 @@ Open tools/match-viewer.html → click "Select Match Folder" → pick data/match
 
 ```bash
 python tools/bundle_match.py data/matches/<match_id>
-# → tools/match-viewer-bundled-<match_id>.html  (opens with no loader, ~11 MB)
+# → tools/match-viewer-bundled-<match_id>.html  (opens with no loader, about 2 MB for 18 minutes)
 ```
 
-The bundled file has no external dependencies beyond Google Fonts (degrades gracefully offline).
+The bundled file has no external dependencies beyond Google Fonts (degrades gracefully offline). It holds the match compressed, for browsers from 2023 on, and it does not contain the strategies, so you can share a match without giving away the tactics.
 
 ## Supported LLM providers
 

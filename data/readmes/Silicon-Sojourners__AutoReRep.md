@@ -94,7 +94,7 @@ Its agents iteratively select mathematical methods and evaluate the evidence, co
   <a href="./assets/autorerep-method.png"><sub>View the full method diagram</sub></a>
 </p>
 
-To build the first edition of our [structured knowledge base](./AutoReRep-Skill/autorerep/knowledge/AutoReRep-252/), we screened over 4,000 papers with the help of research agents. Our team selected 252 representative papers, reviewed each one by hand and documented 150 mathematical methods.
+With the help of research agents, we screened thousands of papers for the first edition of our [structured knowledge base](./AutoReRep-Skill/autorerep/knowledge/AutoReRep-252/). Our team manually reviewed 252 paper records and documented 150 mathematical methods. The current edition groups versions of the same work and adds three studies, bringing the collection to 252 distinct papers.
 
 Each record describes the problem a method addresses, its mathematical assumptions, when it applies, how to run it, the controls it requires, where it can fail and the limits of the conclusions it supports. Agents use these records to refine questions, generate hypotheses, select methods, plan experiments and design interventions. The knowledge base can grow as new research becomes available.
 

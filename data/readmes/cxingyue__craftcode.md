@@ -30,86 +30,104 @@
 | **技能与钩子** | 可复用的 `SKILL.md` 技能包与生命周期钩子 |
 | **子代理与团队** | 任务委派、团队协同、共享任务列表与信箱通信 |
 | **Git Worktree** | 独立 worktree 中的并行隔离开发 |
-| **实时 Web 控制台** | 浏览器里实时可视化每一个内部事件 |
+| **实时 Web 控制台** | 对话 / 轨迹 / 原始事件流三视图；过程时间线、文件变更卡片与 diff 侧栏 |
+| **多 API 与模型切换** | 多 provider 管理、测试连接、自动获取可用模型、按 provider 分组切换模型 |
+| **设置中心** | 模型与 API、权限与安全（规则 / 沙箱）、MCP 服务器、数据管理、技能管理 |
+| **技能系统** | 项目级 / 用户级 `SKILL.md`、GitHub / skills.sh 链接安装、`/<skill>` 命令、启用 / 禁用 |
+| **过程与回答分离** | 思考 / 过程说明 / 最终回答分类清洗，实时流与历史回放一致 |
+
+## 界面预览
+
+<div align="center">
+  <img src="docs/screenshots/web-home.png" alt="新对话：工作区选择与空状态引导" width="760">
+  <br>
+  <sub>新对话：工作目录选择、空状态引导</sub>
+</div>
+
+<div align="center">
+  <img src="docs/screenshots/web-chat-bugfix.png" alt="对话：过程折叠、回答与已编辑文件卡片" width="760">
+  <br>
+  <sub>对话：思考与执行过程折叠、回答正文、已编辑文件卡片</sub>
+</div>
+
+<div align="center">
+  <img src="docs/screenshots/web-trajectory.png" alt="轨迹视图：时间线、结构化行与工具详情" width="760">
+  <br>
+  <sub>轨迹：时长时间线、用户 / 上下文 / 助手 / 工具结构化行、详情面板</sub>
+</div>
+
+<div align="center">
+  <img src="docs/screenshots/web-raw-events.png" alt="原始事件流：按轮分组与事件筛选" width="760">
+  <br>
+  <sub>原始事件流：按轮分组、类型筛选、JSON 展开</sub>
+</div>
 
 ## 架构
 
-CraftCode 分为七层：两种入口共享同一个 Agent 主循环；主循环协调协议适配、上下文记忆与能力模块；所有工具调用经过权限与沙箱；全过程以事件流输出，终端与浏览器双端可视化。
+CraftCode 分为入口、核心编排、支撑模块、输出与持久化四层。用户在终端或浏览器输入消息后，Agent 主循环组装上下文并流式调用模型；模型返回文本或工具调用，工具经过权限与沙箱检查后执行，结果回填历史进入下一轮，直到模型不再调用工具。全过程以结构化事件实时推送给终端与浏览器，同时落盘到会话文件。
 
 ```mermaid
-flowchart TB
-    %% ===== 入口层 =====
-    subgraph ENTRY["① 入口层 · 两种界面共享同一内核"]
-        direction LR
+flowchart LR
+    subgraph UI["① 入口层"]
+        direction TB
         CLI["终端界面<br/>app.py · Textual"]
         WEB["浏览器控制台<br/>remote.py · WebSocket"]
     end
 
-    %% ===== 核心循环 =====
     subgraph CORE["② 核心编排 · agent.py"]
-        direction LR
-        LOOP["Agent 主循环<br/>流式输出 → 工具解析 → 执行 → 重试/回退"]
-        EVENTS["事件归一<br/>StreamText · ToolUse · Usage · TurnComplete"]
+        direction TB
+        PROMPT["组装上下文<br/>system prompt + 历史 + 记忆"]
+        CALL["调用模型（流式）"]
+        PARSE{"有工具调用？"}
+        EXEC["执行工具"]
+        DONE["本轮结束 · LoopComplete"]
+        PROMPT --> CALL --> PARSE
+        PARSE -->|"是"| EXEC
+        EXEC -->|"结果回填，进入下一轮"| PROMPT
+        PARSE -->|"否"| DONE
     end
 
-    %% ===== 协议层 =====
-    subgraph PROTO["③ 协议适配 · client.py"]
-        direction LR
-        PA["Anthropic<br/>Messages"]
-        PB["OpenAI<br/>Responses"]
-        PC["OpenAI<br/>Completions"]
+    subgraph SUPPORT["③ 支撑模块"]
+        direction TB
+        LLM["协议适配 · client.py<br/>Anthropic / OpenAI / 兼容"]
+        CTX["上下文与记忆<br/>conversation · compact<br/>memory · rewind"]
+        TOOLS["工具系统 · tools/<br/>统一注册表"]
+        PERM["权限与沙箱<br/>permissions/ + sandbox/<br/>规则 → 危险检测 → 确认"]
+        EXT["扩展能力<br/>mcp/ · skills/ · hooks/<br/>teams/ · worktree/"]
+        TOOLS --> PERM
     end
 
-    %% ===== 上下文与记忆 =====
-    subgraph CTX["④ 上下文与记忆 · 让长任务跑得动"]
-        direction LR
-        CONV["对话管理<br/>conversation.py"]
-        COMPACT["上下文压缩<br/>context/manager.py"]
-        MEM["分层记忆<br/>memory/ · 提取/召回/整理"]
-        REWIND["回退检查点<br/>rewind.py · filehistory/"]
+    subgraph OUT["④ 输出与持久化"]
+        direction TB
+        EVT["结构化事件流<br/>stream_text · tool_use<br/>permission_request · loop_complete"]
+        VIEW["终端 / 浏览器渲染<br/>对话 · 轨迹 · 原始事件流"]
+        SAVE["会话落盘<br/>sessions/*.jsonl<br/>*.events.jsonl"]
+        EVT --> VIEW
     end
 
-    %% ===== 能力层 =====
-    subgraph CAP["⑤ 能力模块 · 统一工具注册"]
-        direction LR
-        TOOLS["工具系统<br/>tools/ · 统一注册表"]
-        PERM["五层权限<br/>permissions/"]
-        MCP["MCP 接入<br/>mcp/ · stdio/HTTP/WS"]
-        SKILLS["技能与钩子<br/>skills/ · hooks/"]
-        TEAMS["多代理协同<br/>teams/ · agents/ · worktree/"]
-    end
+    CLI -->|"用户消息"| PROMPT
+    WEB -->|"用户消息"| PROMPT
+    CALL <-->|"请求 / 流式响应"| LLM
+    PROMPT <-->|"读写历史"| CTX
+    EXEC -->|"每次调用都经过"| TOOLS
+    EXEC -.->|"按需加载"| EXT
+    CALL -.->|"实时事件"| EVT
+    DONE --> SAVE
 
-    %% ===== 执行隔离 =====
-    subgraph SAFE["⑥ 执行隔离 · 默认不越界"]
-        SANDBOX["路径沙箱 sandbox/<br/>工作区外读写拦截 + 危险命令检测"]
-    end
-
-    %% ===== 可观测 =====
-    subgraph OBS["⑦ 可观测输出 · 每一步都是事件"]
-        STREAM["结构化事件流<br/>tool_use · permission_request · thinking · token"]
-        VIEW["终端 / 浏览器 双端实时可视化"]
-    end
-
-    %% ===== 数据流 =====
-    CLI --> LOOP
-    WEB --> LOOP
-    LOOP <--> PROTO
-    LOOP <--> CTX
-    LOOP --> CAP
-    CAP --> SANDBOX
-    LOOP --> EVENTS
-    EVENTS --> STREAM
-    STREAM --> VIEW
-    VIEW -.实时回传.-> WEB
-
+    style UI fill:#f5f8ff,stroke:#c6d7f7,color:#1a1a1a
+    style CORE fill:#fff6f5,stroke:#f3c9c4,color:#1a1a1a
+    style SUPPORT fill:#f4fbf6,stroke:#c9e8d1,color:#1a1a1a
+    style OUT fill:#fffaf0,stroke:#f0dfb5,color:#1a1a1a
     classDef entry fill:#e8f0fe,stroke:#4285f4,color:#1a1a1a
     classDef core fill:#fce8e6,stroke:#ea4335,color:#1a1a1a
-    classDef ctx fill:#e6f4ea,stroke:#34a853,color:#1a1a1a
-    classDef safe fill:#fef7e0,stroke:#fbbc04,color:#1a1a1a
+    classDef decision fill:#fff,stroke:#ea4335,color:#1a1a1a
+    classDef support fill:#e6f4ea,stroke:#34a853,color:#1a1a1a
+    classDef out fill:#fef7e0,stroke:#fbbc04,color:#1a1a1a
     class CLI,WEB entry
-    class LOOP,EVENTS core
-    class CONV,COMPACT,MEM,REWIND ctx
-    class SANDBOX safe
+    class PROMPT,CALL,EXEC,DONE core
+    class PARSE decision
+    class LLM,CTX,TOOLS,PERM,EXT support
+    class EVT,VIEW,SAVE out
 ```
 
 ## 运行效果
@@ -180,10 +198,15 @@ python -m craftcode --remote --workdir /path/to/your/workspace
 
 Web 控制台把每个内部事件渲染成可展开的卡片——工具参数与结果、可批准或拒绝的权限对话框、思考块，以及可筛选的原始事件日志（含耗时和 token 指标）。此外还提供：
 
-- **工作区切换** —— 点击工作目录标签即可改变 Agent 的操作范围，路径沙箱随之移动。
-- **访问模式** —— 默认（写文件和执行命令前询问）、接受编辑（写文件免确认）、计划模式（只读出方案）、完全访问（全部放行，慎用）。
-- **会话持久化** —— 对话保存在 `.craftcode/sessions/`，侧栏可列出、恢复或删除历史会话。
-- **停止按钮** —— 随时中断正在运行的任务。
+- **对话 / 轨迹 / 原始事件流** —— 对话页按轮展示「已完成，用时 X 秒」状态头、可折叠的思考与执行过程（工具步骤按类型分组）和最终回答；轨迹页以时长时间线 + 结构化行（用户 / 上下文 / 助手 / 工具 / 系统）呈现全过程，点击任意行查看详情（参数、结果、请求计时、Token 等）；原始事件流保留逐条事件与 JSON 供调试。
+- **过程与回答分离** —— 后端统一把模型输出拆分为思考、过程说明与最终回答，避免内部独白混入回答；切换会话回放时过程块与回答保持一致。
+- **文件变更卡片与 diff 侧栏** —— 一轮结束时汇总已编辑文件，点击文件在可调宽的侧栏查看逐行 diff。
+- **多 API 与模型切换** —— 在设置中管理多个 provider（名称 / 协议 / Base URL / Key），测试连接并自动获取可用模型；输入框右下角按 provider 分组切换模型。
+- **设置中心** —— 模型与 API、权限与安全（默认模式、规则增删、沙箱）、MCP 服务器（增删改 / 测试连接 / 热重载）、数据管理（清理空会话与旧会话、清空文件历史、导出 Markdown）、技能管理。
+- **技能管理** —— 支持项目级 / 用户级 `SKILL.md`，可在设置页新建、从 GitHub / skills.sh 链接安装、启用禁用，也可以在对话里直接把技能链接发给 Agent 安装；注册为 `/<skill>` 斜杠命令。
+- **工作区与会话** —— 工作目录分组、可拖动侧栏、相对时间、会话重命名 / 分支 / 删除、工作目录选择与新建。
+- **访问模式与权限确认** —— 默认（写文件和执行命令前询问）、接受编辑、计划模式、完全访问；权限确认条固定在输入框上方，支持允许 / 始终允许 / 拒绝。
+- **会话持久化与停止按钮** —— 对话保存在 `.craftcode/sessions/`，随时中断正在运行的任务。
 
 助手回复中的 Markdown（标题、加粗、列表、代码块、表格）会被原生渲染。
 
@@ -205,9 +228,11 @@ craftcode/
 ├── context/        # 上下文压缩
 ├── filehistory/    # 回退检查点
 ├── agent.py        # Agent 主循环与事件类型
+├── answer_split.py # 思考 / 过程说明 / 最终回答分类
 ├── client.py       # LLM 客户端（Anthropic / OpenAI / 兼容）
 ├── remote.py       # Web 控制台的 WebSocket 桥接
 └── app.py          # Textual 终端界面
+docs/screenshots/   # Web 控制台界面截图
 tests/              # pytest 测试套件
 .craftcode/         # 配置模板与内置技能
 ```
@@ -218,13 +243,8 @@ tests/              # pytest 测试套件
 python -m pytest -q
 ```
 
-## 边界
-
-这是一个用于学习和展示的个人工程项目，不是生产服务。它聚焦于 Agent 主循环、工具编排、上下文与记忆管理，以及可观测性；不包含 Web 后端、用户账户、计费或托管 API。
-
 ## 安全
 
-- API 密钥保存在 `.craftcode/config.yaml`，该文件已被 git 忽略——切勿提交真实凭据。
 - 文件与 Shell 工具运行在路径沙箱之后；工作区外的写入会被拦截或需要确认。
 - 危险命令（递归强制删除、磁盘格式化、把远程脚本管道给 Shell）在执行前会被拒绝。
 - 提供四种权限模式，从每次写入都询问到完全访问；完全访问请只在一次性工作区中使用。

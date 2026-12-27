@@ -23,12 +23,8 @@
 
 ## What it is
 
-Production-grade Rust-native event-driven trading engine
 
-- Rust core with a Python strategy API
-- Event-driven architecture shared by backtest and live
-- Order management, risk checks, adapters for venues
-- Deterministic replay and research-to-live parity
+With a compiled Rust message-bus core underneath ergonomic Python bindings, nautilus-trader unifies historical backtesting and live algorithmic order execution in one quantitative framework. Identical strategy code runs across deterministic tick simulations and real-time brokerage sessions, supported by multi-asset order-book modeling, pre-trade portfolio risk controls, and modular adapters for equities, derivatives, foreign exchange, and digital-asset venues.
 
 ## Quick start
 

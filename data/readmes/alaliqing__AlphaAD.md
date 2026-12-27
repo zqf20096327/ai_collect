@@ -3,8 +3,8 @@
 # 🚗 AlphaAD · Autonomous Driving Research
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--26-blue)
-![Total Papers](https://img.shields.io/badge/Papers-1410-green)
+![Last Update](https://img.shields.io/badge/Last%20Updated-2026--12--27-blue)
+![Total Papers](https://img.shields.io/badge/Papers-1387-green)
 ![Auto Update](https://img.shields.io/badge/Auto--Update-Daily-brightgreen)
 
 **A daily, explainable research signal for autonomous driving.**<br>
@@ -20,20 +20,20 @@ Browse one primary topic per paper, then refine the signal with method and resou
 
 ## Browse by topic
 
-All 1410 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
+All 1387 papers remain in this README. For full-text search, filters, and sorting, use the [interactive index](https://alaliqing.github.io/AlphaAD/).
 
 | Topic | Papers | Latest | Jump |
 |:--|--:|:--|:--|
-| Perception & Sensor Fusion | 227 | 2026-12-23 | [View papers](#category-perception-sensor-fusion) |
+| Perception & Sensor Fusion | 222 | 2026-12-23 | [View papers](#category-perception-sensor-fusion) |
 | Prediction & World Models | 110 | 2026-12-24 | [View papers](#category-prediction-world-models) |
-| Planning & Decision-Making | 81 | 2026-12-22 | [View papers](#category-planning-decision-making) |
+| Planning & Decision-Making | 79 | 2026-12-22 | [View papers](#category-planning-decision-making) |
 | Control & Vehicle Dynamics | 59 | 2026-12-18 | [View papers](#category-control-vehicle-dynamics) |
-| Mapping & Localization | 40 | 2026-12-19 | [View papers](#category-mapping-localization) |
-| End-to-End & VLA | 186 | 2026-12-24 | [View papers](#category-end-to-end-vla) |
-| Safety, Security & Verification | 200 | 2026-12-23 | [View papers](#category-safety-security-verification) |
-| Systems, Deployment & Connectivity | 150 | 2026-12-22 | [View papers](#category-systems-deployment-connectivity) |
+| Mapping & Localization | 39 | 2026-12-19 | [View papers](#category-mapping-localization) |
+| End-to-End & VLA | 183 | 2026-12-24 | [View papers](#category-end-to-end-vla) |
+| Safety, Security & Verification | 197 | 2026-12-23 | [View papers](#category-safety-security-verification) |
+| Systems, Deployment & Connectivity | 148 | 2026-12-22 | [View papers](#category-systems-deployment-connectivity) |
 | Human Factors & Policy | 31 | 2026-12-23 | [View papers](#category-human-factors-policy) |
-| Cross-cutting / Other | 326 | 2026-12-24 | [View papers](#category-cross-cutting-other) |
+| Cross-cutting / Other | 319 | 2026-12-24 | [View papers](#category-cross-cutting-other) |
 
 ---
 
@@ -45,16 +45,16 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 | Tag | Papers | Filter |
 |:--|--:|:--|
-| Dataset | 106 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
-| Benchmark | 103 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
-| Simulation | 211 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
-| Synthetic Data | 23 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
-| Cooperative / V2X | 114 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
-| VLA | 103 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
-| World Model | 134 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
-| Reinforcement Learning | 140 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
-| Imitation Learning | 31 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
-| Hardware / Real-Time | 93 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
+| Dataset | 104 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Dataset) |
+| Benchmark | 101 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Benchmark) |
+| Simulation | 206 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Simulation) |
+| Synthetic Data | 22 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Synthetic+Data) |
+| Cooperative / V2X | 113 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Cooperative+%2F+V2X) |
+| VLA | 102 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=VLA) |
+| World Model | 133 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=World+Model) |
+| Reinforcement Learning | 138 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Reinforcement+Learning) |
+| Imitation Learning | 30 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Imitation+Learning) |
+| Hardware / Real-Time | 91 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Hardware+%2F+Real-Time) |
 | Survey | 27 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Survey) |
 | Explainability | 79 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Explainability) |
 | Human Interaction | 21 | [Open filter](https://alaliqing.github.io/AlphaAD/?tag=Human+Interaction) |
@@ -63,7 +63,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="category-perception-sensor-fusion"></a>
 
-## Perception & Sensor Fusion · 227 papers
+## Perception & Sensor Fusion · 222 papers
 
 <a id="paper-2612-39590"></a>
 
@@ -515,7 +515,7 @@ Each paper has one primary topic and may carry several method or resource tags. 
 
 <a id="paper-2611-35802"></a>
 
-### A 360 Vision Dataset for Two-Wheeler-Centric Autonomous Driving in Mixed Traffic ![Recent](https://img.shields.io/badge/Recent-orange)
+### A 360 Vision Dataset for Two-Wheeler-Centric Autonomous Driving in Mixed Traffic ![Fresh](https://img.shields.io/badge/Fresh-yellow)
 
 **Authors:** Aditya Akhouri, Monalisa Ray, Kumar J. Jyothish, Subhankar Mishra<br>
 **Published:** 2026-11-26<br>
@@ -1649,4 +1649,4 @@ Each paper has one primary topic and may carry several method or resource tags. 
 **Research tags:** Cooperative / V2X<br>
 **Links:** [arXiv abstract](https://arxiv.org/abs/2609.06819) | [PDF](https://arxiv.org/pdf/2609.06819.pdf) | [↑ BackToTop](#browse-by-topic)
 
-**Abstract:** Scaling perception data in autonomous driving is hindered by manual 3D bounding box annotation, a costly and labor intensive process requiring substantial domain expertise. Ex
+**Abstract:** Scaling perception data in autonomous driving is hindered by manual 3D bounding box annotation, a costly and labor intensive process requiring substantial domain expertise. Exis

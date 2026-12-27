@@ -31,6 +31,12 @@ In Unity, open **Window > Package Manager > + > Add package from git URL...**
 https://github.com/Glade-tool/glade-mcp.git?path=/unity-bridge
 ```
 
+Or install it from [OpenUPM](https://openupm.com/packages/com.gladekit.mcp-bridge/). This needs a recent version of [Node.js](https://nodejs.org). Run it in your Unity project folder:
+
+```bash
+npx openupm-cli add com.gladekit.mcp-bridge
+```
+
 The Unity bridge starts automatically on `localhost:8765`. **Window > GladeKit MCP** shows bridge / client status and has one-click **Copy MCP Config** and **Copy Unity AI Gateway Config** buttons.
 
 </details>
@@ -616,7 +622,7 @@ Godot bridge (set in your shell *before* launching Godot):
 - Unity caches UPM git packages and never refetches, so an `?path=unity-bridge` install drifts behind `main` over time. Update via Unity → **Window > Package Manager > GladeKit MCP Bridge > Update**, or pin the manifest entry to a specific tag so future updates are explicit:
 
   ```json
-  "com.gladekit.mcp-bridge": "https://github.com/Glade-tool/glade-mcp.git?path=unity-bridge#v0.7.25"
+  "com.gladekit.mcp-bridge": "https://github.com/Glade-tool/glade-mcp.git?path=unity-bridge#v0.7.26"
   ```
 
 - The same warning also appears as a one-shot prefix on the next tool response so you see it in chat. To silence both: add `"GLADEKIT_MCP_SUPPRESS_BRIDGE_WARNING": "1"` to the `env` of your MCP client config. For Godot, replace the addon folder with the latest release zip.

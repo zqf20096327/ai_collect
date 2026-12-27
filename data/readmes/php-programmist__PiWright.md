@@ -2,14 +2,14 @@
 
 ![Release](https://img.shields.io/github/v/release/php-programmist/PiWright)
 ![License](https://img.shields.io/github/license/php-programmist/PiWright)
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue)
+![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-blue)
 
-**PiWright** is an open-source desktop GUI for the [pi coding agent](https://github.com/earendil-works/pi) — a native Windows and Linux app (Electron + React) that turns pi into a full IDE-like workspace: AI chat, agent-driven kanban, git branch graph, Monaco editor, terminal and remote access from your phone — in one window.
+**PiWright** is an open-source desktop GUI for the [pi coding agent](https://github.com/earendil-works/pi) — a native Windows, Linux and macOS app built on Tauri 2 with a Rust core and a React UI. It turns pi into a full IDE-like workspace: AI chat, agent-driven kanban, git branch graph, Monaco editor, terminal and remote access from your phone — in one window.
 
 ## Highlights
 
-- **Windows, Linux + WSL** — pi backends: native, WSL and SSH, auto-detection per project
-- **Background sessions** — closing a tab keeps the agent running in a daemon; sessions survive app restart
+- **Windows, Linux, macOS + WSL** — pi backends: native, WSL and SSH, auto-detection per project
+- **One Rust core** — services run in the app process; the same binary serves the window, the headless web UI and the phone
 - **Agent-driven kanban** — the agent picks tasks, moves cards, reports via comments
 - **Everything in one window** — chat, git branch graph, diffs, editor, terminal
 - **Remote access** — Telegram notifications, a PIN-protected web UI from a phone, or the full UI in any browser via the headless server
@@ -27,30 +27,21 @@
 - Live tok/s during streaming, turn timer, per-bucket context token breakdown popover
 - **Prompt editing with fork**: edit a sent prompt and fork the session from that point, after any agent reply
 - **Rewind**: roll back to any assistant answer — the session forks to a new branch and the working directory is restored from a snapshot taken before the next prompt (current state saved to git stash as a safety net)
-- **Built-in `/loop`**: run the agent in iterations with an exit condition, `loop_stop` tool, loop flags in session names and icons; loops survive session detach/attach and app restart, a turn ending with a model error stops the loop; loops restored after a restart start paused and resume manually; Stop pauses the loop instead of letting it continue
+- **Built-in `/loop`**: run the agent in iterations with an exit condition, `loop_stop` tool, loop flags in session names and icons; a turn ending with a model error stops the loop; Stop pauses the loop instead of letting it continue; loop iterations inherit the parent model, thinking level, Telegram and share toggles
 - **Handoff**: transfer a task to a new linked session with model, thinking level and project choice; the child session inherits the parent's enabled Telegram and share toggles. Off until enabled in Settings → Advanced (Session handoff); a native or WSL project can override that flag
 - Per-call diff tab for edit and write tool blocks
 - Interactive question cards (ask_question) with options, free-text answers and multi-select; choices and drafts persist across tab switches
 - Extension `notify` output lands in the chat feed as a left-aligned bordered info block (ANSI stripped, multi-line messages stay one block); `notifyType=error` renders as an error entry
 - **Retry banner**: when pi auto-retries a failed request, a banner shows the countdown with Cancel and Retry now actions
 - Todo widget pinned above the chat, live context-usage indicator with color grading and cache stats
-- Paste images and attach files (copied to `.pi/attachments` in the repo root so worktree sessions share them and survive worktree removal), with image previews and lightbox in the chat feed; click a pending attachment thumbnail to preview it before sending
+- Paste images and attach files (copied to `.piwright/attachments` in the repo root so worktree sessions share them and survive worktree removal), with image previews and lightbox in the chat feed; click a pending attachment thumbnail to preview it before sending
 - Resizable composer: auto-growing prompt field, drag handle on the top edge, double-click to reset; after a drag the prompt field stretches with the block
-- Idle pi process: after a turn ends, the pi process stops once the session has been idle for N minutes (Settings → Advanced, default 10; 0 stops immediately). The tab and transcript stay; the next prompt starts pi again. A running background subagent keeps the process alive
 - Session history with subagent sessions nested under their parent, unread dots and busy badges per project; rename sessions via dialog, search across history. Opening a project shows three sessions; Show all loads the rest under those rows (no count until the full list is cached), then Show less in the History header and at the bottom hides it again and the button becomes Show all (N). Later expand uses the cache. Searching the panel loads the full list once. Automatic titles from the first prompt are off until Settings → Advanced (Automatic session titles); manual rename and `rename_session` still work
-- Live tok/s during streaming, turn timer, per-bucket context token breakdown popover
 - Copy button on code blocks, view-diff button for write tool blocks; an expanded tool block keeps the header truncated and shows the full command in the body (including the phone remote UI)
 - Copy from agent replies: copy button under the reply, right-click "Copy" menu on selected text, optional auto-copy-on-selection setting
+- A stopwatch pill marks slow tool calls (from 60 seconds, yellow/orange/red at 5/10/30 minutes)
 
 ![Chat with todo widget and tool calls](docs/screenshots/chat.png)
-
-### Background sessions
-
-- Sessions run in a separate daemon process: closing a tab mid-turn keeps the turn running, and quitting the app lets running turns finish in the background
-- Sessions survive app restart: open tabs are restored, history sessions reopen and attach to the live process; turns interrupted by a daemon kill (app update or crash) auto-continue with a "Continue" prompt, pending question cards are restored
-- Footer counter with a popup list of background sessions, eject button on running tabs and session rows, stop-all button
-- Sound and Telegram notifications when a background turn or dialog finishes; configurable idle grace before a finished session is stopped
-- Off by default — enable in Settings → Advanced
 
 ### Kanban
 
@@ -58,6 +49,7 @@
 - Session status dots on cards (busy, waiting for answer, unread turn) survive session close until the card is opened; live board updates without manual refresh
 - Card comments with images and clickable session/commit chips, agent comments show a role badge; agent tools for cards, columns and workflow — the agent picks tasks, moves them and reports via comments. Picking a task names the session after the card title and writes one session-link comment. Every kanban tool accepts an optional project folder so the agent can target another project's board; if that project has no boards, only creating a card makes a Default board
 - Acceptance checklist on cards: the agent proposes 3–7 verifiable criteria, both agent and user can add and edit items, only the user marks them done
+- `Blocked by` links between cards, including cards on another board or in another project, with a reverse view on the blocking card
 - ask_question answers are recorded automatically into linked cards as a Q&A section in the card body
 - Multiple workflows, one per column; new workflows are added from the board gear menu. Column text autosaves and the editor stays open until it is closed; an empty draft does not delete the saved workflow. The workflow modal exports every column as one markdown file (one heading per column) and imports it in one step: matching columns replace their text, a missing column is inserted after its left neighbor from the file, and columns not in the file stay. A line that looks like a heading is escaped so a round trip keeps it. An empty section deletes that workflow. A bad file changes nothing
 - Copyable task and session links (card and session tab context menus) that render as clickable chips in the chat, card description and comments — a task chip opens the card, a session chip opens the session; in input fields tokens render as badges sized to the visible name (session names truncate at 20 characters), Backspace deletes a badge whole
@@ -69,10 +61,10 @@
 
 - Multiple projects in a sidebar, each with its own sessions, git repo and settings; drag to reorder projects
 - Project and branch in the app header (IDE style): project switcher, branch popup, ahead/behind arrows with automatic fetch. Rename project or branch in a centered dialog; an empty name cancels and does not reset the project display name to the folder name
-- Pi backends: native (Windows or Linux), WSL and SSH (per-project choice, auto-detection)
+- Pi backends: native (Windows, Linux, macOS), WSL (Windows only) and SSH (per-project choice, auto-detection)
 - Per-project settings in `<project>/.piwright/settings.json`
 - **Per-project advanced feature overrides** (native and WSL projects): the project `⋯` menu → Settings → Advanced features turns each feature on or off for that project without changing the global defaults. Overrides are a sparse `advanced` object in `.piwright/settings.json`: a missing key follows the global value, a value equal to it drops the key, and "Sync with global" clears the set; SSH projects keep the global flags. A disabled feature hides its UI in that project and is not loaded for its sessions. Automatic session titles and session handoff are new toggles, off by default
-- **SSH backend**: run pi on a remote Linux server over SSH (password, key + passphrase or ssh-agent) — remote projects with file browsing, git, terminal and kanban over SFTP/exec; add projects via a remote directory browser, manage servers in Settings → SSH, including an optional working directory that replaces the login home for terminals
+- **SSH backend**: run pi on a remote Linux server over SSH (password, key + passphrase or ssh-agent) — remote projects with file browsing, git, terminal, kanban, attachments, checkpoints and commit-message generation over SFTP/exec; add projects via a remote directory browser, manage servers in Settings → SSH, including an optional working directory that replaces the login home for terminals
 - Git worktree support: create, reuse and delete worktrees, sessions grouped under the project
 
 ### Git panel
@@ -88,6 +80,7 @@
 - Push and force-push open a dialog listing the commits and the tags on those commits; tags are sent only when the checkbox is on (Ctrl+Shift+K opens the dialog for the current branch). With no upstream the list is only commits not already on origin, and an empty list still allows Push. When the branch has no new commits, the dialog lists local tags missing on the remote and can push only those. A Force push button (`--force-with-lease` only) sits next to Push when the branch has an upstream and the dialog was not already opened as force
 - Amend mode for commits; Checkout Problem dialog when a checkout is blocked by local changes
 - Open a file from a diff: F4, header button or Git Log file context menu
+- Commit message generation with pi, on native, WSL and SSH projects
 
 ![Git Log dock with branch graph](docs/screenshots/git-log-dock.png)
 
@@ -105,7 +98,7 @@
 - "Show in folder" context menu item opens the file or folder in the system file manager
 - Markdown files: Obsidian-style live preview — click a block to edit the source, everything else renders; Source toggle switches to plain text
 - Drag a file or folder row into the prompt to insert its @path; drag&drop move of files and folders in the tree
-- HTTP client for `.http` files (JetBrains format) with env files resolved relative to the .http file; Run waits until the file model exists
+- HTTP client for `.http` files (JetBrains format) with env files resolved relative to the .http file; Run waits until the file model exists. The whole file is parsed and the request is picked by `requestIndex`, `Authorization: Basic user pass` is sent base64-encoded, `< ./file` bodies are read from the project, the `@no-redirect` and `@timeout` tags work, `>`/`>>`/`>>!` write the response into a project file, and `{{$auth.token("id")}}` resolves OAuth2 tokens (password, client credentials, authorization code, refresh) from `Security.Auth`
 - File tabs keep scroll position (and the editor view) when switching tabs or between Source and preview
 - Find in project files (Ctrl+Shift+F) in a bottom dock: case, whole word, regex and a file mask. A hit opens the file on that line and flashes it for 2 seconds (in markdown live preview, the table row or list item, not the heading). A magnifier on the lower right rail reopens the same results; opening search closes the other bottom docks, and the other way around
 
@@ -120,7 +113,7 @@
 
 ### Terminal
 
-- Docked terminal at the bottom (node-pty / ConPTY, native and WSL)
+- Docked terminal at the bottom (ConPTY on Windows, Unix PTY elsewhere, native, WSL and SSH)
 - Multiple tabs, renameable, restored after restart; cmd profile, copy selection to clipboard
 - New-terminal profile menu lists saved SSH servers; picking one opens an SSH tab in the current project (the project's own server starts in the project directory, any other in that server's working directory or login home)
 
@@ -133,21 +126,9 @@
 - Folder compare sync tab: one-sided/differing files grouped by folder, symlink resolution, apply in both directions
 - Per-target sync exclusions (with sensible defaults), file transfer log dock panel
 
-### Browser
-
-- Built-in browser panel: tabs, address bar, per-profile visit history with Chrome-style address bar autocomplete, closed-tab reopen (Ctrl+Shift+T)
-- Named profiles with cookie import (Netscape, JSON, Chrome/Edge) and per-project default profile
-- CDP proxy exposes browser tools to the agent (navigate, click, fill, snapshot, screenshot), each with an optional `tab` (id or 1-based index); optionally the agent can open the panel itself. The proxy requires a per-launch token in the WebSocket and HTTP paths; the endpoint handed to the agent includes it
-- Element pick in the address bar inserts a markdown grab of the clicked node into the composer
-- Draw annotates a captured viewport screenshot (rect, arrow, pen, text) and attaches the PNG to the composer
-- While the agent drives a tab, the click target is highlighted and a badge stays on the tab after a click, fill, or navigation
-- Per-tab mute with audible and muted indicators
-- Per-origin zoom on the Chrome step ladder, with a popup and View-menu shortcuts (Ctrl+/-/0) that zoom the browser tab instead of the app window
-- Docked DevTools at the bottom of the browser panel, resizable, following the active tab
-
 ### Models, MCP and skills
 
-- Manage pi providers and models (`models.json`) for all backends: add, edit, copy to any backend (Windows/WSL/SSH), raw models.json editor with validation
+- Manage pi providers and models (`models.json`) for all backends: add, edit, copy to any backend (native/WSL/SSH), raw models.json editor with validation
 - Thinking level remembered per model and restored on switch
 - xAI subscription limits shown in the status line when an xAI provider is active
 - Model dropdown re-reads the pi model catalog when opened and after saving models
@@ -182,90 +163,104 @@
 
 ## Requirements
 
-- Windows 10/11 or a modern Linux distribution
-- Node.js ≥ 22.19; on Windows also Git for Windows, on Linux `build-essential` (node-pty compiles from source)
+- Windows 10/11, a modern Linux distribution, or macOS (Apple Silicon and Intel)
+- Windows: Microsoft Edge WebView2 Runtime (the installer checks it and refuses to continue without it)
+- Linux: WebKitGTK 4.1, `libssl`, `libayatana-appindicator3`, `librsvg2`; `cmake` and a C compiler for the build
+- macOS: Xcode Command Line Tools
+- Node.js ≥ 18 for the npm channel
 - [pi CLI](https://github.com/earendil-works/pi): native (`irm https://pi.dev/install.ps1 | iex`) and/or inside WSL — selectable per project in settings
 
 ## Installation
 
-Download the latest installer (Windows) or AppImage/deb package (Linux) from [Releases](https://github.com/php-programmist/PiWright/releases/latest). The app checks this feed for updates automatically (configurable in Settings → Launch → Update feed URL). Updates are never downloaded silently — a banner offers to download and install or skip the version; click the version in the projects panel footer to see What's new.
-## Building from source
-```sh
-npm install
-npm run build          # compile to out/
-npm run dist           # build the NSIS installer (release/)
-npm run dist:linux     # AppImage + deb (from a Linux environment)
-```
-## Development
-```sh
-npm install
-npm run dev            # electron-vite dev (window + HMR)
-npm test               # vitest
-npm run typecheck      # tsc (node + web configs)
-npm run lint           # eslint
-```
-## Settings
-App settings live in `%APPDATA%\PiWright\settings.json` and are editable from the in-app settings window: backends, WSL distro, pi path, update feed, appearance, notifications, remote access.
-
-## Web mode (headless server)
-Besides the desktop window, PiWright can run as a headless web server serving the full UI to a browser. It is also published as the `piwright-server` npm package:
+### npm (Windows, Linux, macOS)
 
 ```sh
 npm i -g piwright-server
-piwright-server --port 7691
+piwright-server
 ```
 
-On Linux the `node-pty` dependency compiles from source: a C/C++ toolchain and Python >= 3.8 are
-required. On old distributions (e.g. Ubuntu 18.04 with system Python 3.6) the install fails
-silently — install `python3.8` and run `PYTHON=$(command -v python3.8) npx -y piwright-server`
-(details in the [package README](server/README.md)).
+The `piwright-server` package is a launcher: it ships the UI and pulls the binary for your platform from `@php-programmist/core-win32-x64`, `@php-programmist/core-linux-x64`, `@php-programmist/core-darwin-x64` or `@php-programmist/core-darwin-arm64`. `pi` is installed as a dependency of the launcher. The launcher always starts the headless server and prints the URL to open in a browser:
+
+```
+PiWright headless: http://127.0.0.1:7691/?s=<launch-secret>
+```
+
+### Desktop installers
+
+Download the latest Windows installer (NSIS) or Linux `.deb` / `.AppImage` from [Releases](https://github.com/php-programmist/PiWright/releases/latest). The bare binary is published with a `-portable` suffix — it ships without an installer, shortcuts or an uninstall entry. macOS has no `.app` bundle — use the npm channel.
+
+The app checks the update feed for new versions (configurable in Settings → Launch → Update feed URL) and shows a banner when a version is available; the download and install are manual.
+
+## Building from source
 
 ```sh
-npm run serve                                   # dev build required first (npm run build)
-# packaged (Windows/Linux):
-ELECTRON_RUN_AS_NODE=1 <binary> <app>/out/headless/index.js
+# Windows
+scripts\build.ps1      # Tauri build, NSIS bundle in %CARGO_TARGET_DIR%\release\bundle\nsis
+
+# Linux / macOS
+scripts/build.sh       # Tauri build, deb + AppImage in target/release/bundle
 ```
 
-Options: `--port` (default 7691), `--user-data` (defaults to the same directory the desktop app uses, so settings/projects/sessions are shared), `--host` (bind address, default `127.0.0.1`), `--tls-cert`/`--tls-key` (PEM files, enable HTTPS).
+`scripts/build.ps1` sets `CARGO_TARGET_DIR` to `D:\pwr-td` (short path for the `aws-lc-sys` build) and prunes stale build artifacts first. Plain cargo works too:
+
+```sh
+cd ui && npm install && npm run build && cd ..
+cargo build --release -p piwright-desktop --features custom-protocol
+```
+
+## Development
+
+```sh
+scripts\dev.ps1        # Tauri dev: builds the UI, serves it on 127.0.0.1:1420, opens the window
+scripts\dev.sh         # same on Linux / macOS
+```
+
+```sh
+cargo test -p piwright-core        # core test suites
+cd ui && npx vitest run            # UI tests
+cd ui && npx tsc --noEmit          # UI typecheck
+```
+
+npm packaging scripts: `scripts/pack-npm.ps1` / `scripts/pack-npm.sh` stage the launcher and platform packages into `tmp/npm-pack`; `scripts/pack-npm-test.ps1` publishes them to a local verdaccio and runs a smoke test; `scripts/parity-scenario.sh` installs both tarballs and runs the headless parity scenario.
+
+## Settings
+
+App settings live in the user data directory and are editable from the in-app settings window: backends, WSL distro, pi path, update feed, appearance, notifications, remote access.
+
+- Windows: `%APPDATA%\PiWright`
+- Linux: `$XDG_CONFIG_HOME/PiWright` or `~/.config/PiWright`
+- macOS: `~/Library/Application Support/PiWright`
+
+`PIWRIGHT_RUST_USER_DATA` overrides the directory. Secrets (Telegram token, SSH and database passwords) are stored as `dpapi:<base64>` on Windows and as `enc1:<base64>` (AES-256-GCM, key file mode 0600) elsewhere.
+
+## Web mode (headless server)
+
+The same binary runs without a window and serves the full UI to a browser:
+
+```sh
+piwright --headless --port 7691 --host 127.0.0.1 --user-data <dir>
+```
+
+Options: `--headless`, `--port` (default 7691), `--user-data` (defaults to the same directory the desktop app uses, so settings/projects/sessions are shared), `--host` (default `127.0.0.1`; only loopback addresses are accepted).
+
+On start the server prints `PiWright headless: http://127.0.0.1:<port>/?s=<launch-secret>`; opening that URL sets an `HttpOnly; SameSite=Strict` cookie and loads the UI. Requests without the cookie get `401`.
 
 ### Security model
 
-- **PIN auth**: a 6-digit PIN is printed to the console on start (or the static PIN from Settings → Notifications → Remote); login sets an `HttpOnly; SameSite=Strict` session cookie. Changing the static PIN revokes all sessions. 5 failed attempts lock the peer out for 30 seconds.
-- **Loopback by default**: the server binds `127.0.0.1` unless `--host` is given. An authenticated browser gets full access to the host (file system, terminal, RPC), so only expose it on the LAN if you accept that.
-- **Origin checks**: `POST /login` and WebSocket upgrades with an `Origin` header are rejected unless it matches `Host` (or `X-Forwarded-Host` behind a reverse proxy) — CSRF and DNS-rebinding protection on top of `SameSite=Strict`.
-- **HTTPS for LAN**: pass a certificate and key:
-
-  ```sh
-  # one-off self-signed certificate (browsers will warn; accept to proceed)
-  openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 365 -nodes -subj "/CN=piwright"
-  node out/headless/index.js --host 0.0.0.0 --tls-cert cert.pem --tls-key key.pem
-  ```
-
-  With TLS the session cookie is additionally marked `Secure`.
-- **Reverse proxy**: terminate TLS at the proxy and forward WebSocket upgrades; the proxy must pass `Host` or `X-Forwarded-Host` matching the public URL. Caddy example:
-
-  ```caddyfile
-  piwright.example.com {
-      reverse_proxy 127.0.0.1:7691
-  }
-  ```
-
-  (Caddy sets `X-Forwarded-Host` and upgrades WebSockets automatically; for nginx add `proxy_set_header X-Forwarded-Host $host;` and the usual `Upgrade`/`Connection` headers.)
+- **Launch secret**: a random secret is generated per launch and is required to log in. It is not the phone PIN.
+- **Loopback only**: the headless server binds `127.0.0.1` (or another loopback address) and refuses a non-loopback `--host`. An authenticated browser gets full access to the host (file system, terminal, RPC), so only expose it through a tunnel you control.
+- **Origin checks**: WebSocket upgrades with an `Origin` header are rejected unless it matches `Host` — CSRF and DNS-rebinding protection on top of `SameSite=Strict`.
+- **Phone remote** (desktop app only): a separate listener with a 6-digit PIN (or the static PIN from Settings → Notifications → Remote), an `HttpOnly` cookie, a 30-second lockout after 5 failed attempts, and a 403 for a foreign `Origin`. The phone sees only sessions shared with it.
 
 ## Project structure
-- `src/main` — Electron main process: pi RPC client, backends (native/WSL), settings, git, files, terminal, MCP, notifications, remote bridge
-- `src/preload` — contextBridge, the only IPC boundary
-- `src/shared` — IPC contracts and pi protocol types, no side effects
-- `src/renderer` — React UI (zustand stores, views)
-- `tests` — vitest
-## Code signing policy
 
-Free code signing provided by [SignPath.io](https://signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
-
-Team roles (solo-maintained project):
-- Authors, reviewers and approvers: [@php-programmist](https://github.com/php-programmist)
+- `crates/piwright-core` — Rust core: pi RPC client and backends (native/WSL/SSH), sessions, settings, secrets, git, files, terminal, kanban, MCP, skills, GitLab, deploy, databases, HTTP client, stats, notifications, remote bridge, headless server
+- `apps/desktop` — Tauri 2 shell: window, headless entry point, WebView2 check, NSIS installer hooks
+- `ui` — React UI (Monaco, xterm, zustand stores) and the shared RPC contract
+- `resources` — pi JS extensions installed into `~/.pi/agent/piwright`
+- `npm` — the `piwright-server` launcher and the `@php-programmist/core-<platform>` packages
+- `scripts` — build, dev, npm pack and parity scripts
 
 ## License
+
 [MIT](LICENSE)

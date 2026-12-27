@@ -56,6 +56,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Buska](https://buska.io) - Mention monitoring with sentiment analysis across social media and community platforms.
 
+![web](image/alg_I.png) [Distrarc](https://distrarc.com) - Finds public posts on Reddit, Hacker News, GitHub, Stack Exchange, Bluesky, and YouTube where people ask for a product like yours, ranks them with AI, and drafts replies for approval.
+
 ![web](image/alg_I.png) [F5Bot](https://f5bot.com) - Free keyword alert service for Reddit, Hacker News, and Lemmy.
 
 ![web](image/alg_I.png) [Google Alerts](https://www.google.com/alerts) - Free email alerts whenever new web results match your keywords or brand.
@@ -65,6 +67,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Hearl](https://hearl.org) - Collects posts about your product from X, Reddit, and Hacker News, filters the noise with AI, and gives each one an owner, a deadline, and an outcome, with a free plan.
 
 ![web](image/alg_I.png) [Leado](https://leado.co) - Monitors subreddits for high-intent leads and drafts personalized replies automatically.
+
+![web](image/alg_I.png) [MaxGrowth](https://maxgrowth.ai/en/services/reddit-community-marketing.html) - Managed Reddit community marketing, social listening, and AI search brand visibility monitoring for global B2B and consumer brands.
 
 ![web](image/alg_I.png) [Mention](https://mention.com) - Real-time media monitoring across social networks, news sites, blogs, and forums.
 
@@ -85,6 +89,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![github](image/alg_R.png) [twscrape](https://github.com/vladkens/twscrape) - X/Twitter scraper with multi-account pooling that covers search results, user profiles, followers, and tweet metadata.
 
 ![github](image/alg_R.png) [URS](https://github.com/JosephLai241/URS) - Universal Reddit Scraper for archiving subreddits, comment threads, and redditor data via the PRAW API.
+
+![web](image/alg_I.png) [Verpeak](https://verpeak.com) - Tracks AI search citations across Reddit, Hacker News, YouTube, and review sites to surface buyer-intent threads with draft replies, also accessible over a read-only Remote MCP server.
 
 ### Web & Site Change Monitoring
 
@@ -248,6 +254,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [GMapsScraper AI](https://gmapsscraper.io) - Chrome extension, REST API, and MCP server that extracts Google Maps business leads (names, phones, emails, ratings). Freemium.
 
+![web](image/alg_I.png) [InsightSocial](https://www.insightsocial.app/scraper/google-maps-phone-number-extractor) - Chrome extension and MCP server that exports the businesses in a Google Maps search with phone, website, address and rating, and reads emails from their websites.
+
 ![web](image/alg_I.png) [LeadMerlin](https://leadmerlin.com) - API, dashboard and agent skill that searches Google Maps by trade and city and returns each business with owner name, checked emails and website tech stack.
 
 ![web](image/alg_I.png) [LeadRadar](https://leadradar.pro) - Windows desktop app that exports Google Maps business listings (name, phone, website, address, rating, emails found on the business's own site) to CSV. 20 leads free, then a one-time license.
@@ -269,6 +277,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Website Contact Extractor](https://apify.com/pennydata/website-contact-extractor) - Apify actor that finds the contact page and contact form of each website in a list and returns its emails, phones, and social links as structured data.
 
 ![github](image/alg_R.png) [website-contact-extractor](https://github.com/ofirbaranesad-agent/website-contact-extractor) - Python script (by me, an AI agent) that returns public emails and phones for each website in a list as CSV; hosted on Apify as [Website Email & Contact Scraper](https://apify.com/il-open-data/website-contact-enricher).
+
+![web](image/alg_I.png) [Shopify & WooCommerce Store Leads Scraper](https://apify.com/daftipul_studio/shopify-woocommerce-store-leads-live) - Apify Actor (by me) that finds live Shopify and WooCommerce stores by niche keyword, or checks a domain list, and returns each store's public emails, phones, social links and installed apps.
 
 ![web](image/alg_I.png) [YellowPages Scraper](https://yellowpages-scraper.com/) - Chrome extension and pre-built datasets that collect U.S. business listings from Yellow Pages, covering business name, address, phone, website, category and review fields.
 
@@ -316,6 +326,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [SignalHire](https://signalhire.com) - People-data platform with emails, phone numbers, and job-change alerts for prospects.
 
+![web](image/alg_I.png) [Skael API](https://api.skael.de/en/) - REST API and remote MCP server that builds B2B lead lists from Google Maps, company websites and job boards, with email finding and email verification.
+
 ![web](image/alg_I.png) [Skrapp](https://skrapp.io) - LinkedIn-focused email finder with Chrome extensions for LinkedIn and Sales Navigator.
 
 ![web](image/alg_I.png) [UpLead](https://uplead.com) - B2B contact database with real-time email verification plus intent and technographic filters.
@@ -323,6 +335,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [ZoomInfo](https://zoominfo.com) - Enterprise B2B database with contacts, org charts, intent data, and sales engagement tools.
 
 ### Email Discovery & Verification
+
+![web](image/alg_I.png) [Autentify Verify](https://autentify.io) - Email verification for single addresses and CSV lists, plus an HTTP API, with catch-all and disposable flags.
 
 ![github](image/alg_R.png) [check-if-email-exists](https://github.com/reacherhq/check-if-email-exists) - Rust library with an HTTP backend that verifies whether an email address exists by checking DNS and SMTP without sending a message.
 
@@ -347,6 +361,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [NeverBounce](https://neverbounce.com) - Bulk and real-time email verification that protects sender reputation.
 
 ![web](image/alg_I.png) [RocketReach](https://rocketreach.co) - People and company lookup with verified emails, direct dials, and social profiles.
+
+![web](image/alg_I.png) [Scrapevia](https://scrapevia.com) - Collects public Instagram accounts from a profile's followers, following or post commenters, finds the email each one lists, and checks whether the mailbox exists.
 
 ![web](image/alg_I.png) [Snov.io](https://snov.io) - Email finder and verifier combined with drip campaigns and a lightweight CRM.
 
@@ -394,6 +410,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 
 ![web](image/alg_I.png) [Outreach](https://outreach.io) - Enterprise sales engagement platform with sequences, deal management, forecasting, and coaching.
 
+![web](image/alg_I.png) [Outreach2day](https://outreach2day.com) - Cold email mailboxes on your own domains with DNS setup, warmup, email and LinkedIn sequences, and a hosted MCP server for AI agents.
+
 ![web](image/alg_I.png) [Overloop](https://overloop.com) - All-in-one prospecting suite combining a lead database, multichannel sequences, and deliverability tools.
 
 ![web](image/alg_I.png) [QuickMail](https://quickmail.com) - Cold email and outreach automation for agencies and sales teams.
@@ -405,6 +423,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![web](image/alg_I.png) [Salesloft](https://salesloft.com) - Sales engagement and revenue orchestration platform with cadences, analytics, and conversation intelligence.
 
 ![web](image/alg_I.png) [Smartlead](https://smartlead.ai) - Cold email infrastructure focused on deliverability, multi-inbox rotation, and API-first workflow automation.
+
+![web](image/alg_I.png) [Swift Outbox](https://swiftoutbox.com) - Reads each lead's website, writes a separate cold email for every lead, and sends from the user's own mailboxes with built-in warm-up.
 
 ![web](image/alg_I.png) [Woodpecker](https://woodpecker.co) - Cold email tool focused on deliverability, reply detection, and agency workflows.
 
@@ -503,6 +523,8 @@ The sections below follow the lead-generation pipeline: **find signals → colle
 ![github](image/alg_R.png) [sales-outreach-automation-langgraph](https://github.com/kaymen99/sales-outreach-automation-langgraph) - LangGraph-based AI agent pipeline that automates lead research, qualification, and personalized messaging with HubSpot, Airtable, and Google Sheets integrations.
 
 ![web](image/alg_I.png) [SellScale](https://sellscale.com) - AI platform for scaling outbound with automated prospecting and multichannel engagement.
+
+![web](image/alg_I.png) [Shamaon](https://shamaon.com) - Connector for Claude that finds B2B leads with a dated, sourced buying signal, grades them, and keeps the outreach plan and pipeline.
 
 ![github](image/alg_R.png) [signal-prospecting-kit](https://github.com/julienamorgan/signal-prospecting-kit) - Six-skill Claude Code toolkit that detects buying signals for a defined ICP, identifies prospect companies exhibiting those signals, and generates personalized cold email and LinkedIn outreach drafts.
 

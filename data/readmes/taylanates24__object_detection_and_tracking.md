@@ -7,7 +7,7 @@ Follows the objects of a video from frame to frame and gives each one an id. The
 
 Fixing the bugs of the first version (2023) took the total HOTA on 13 synthetic scenes from 64.1 to 88.9, and the new design to 90.1. The scenes catch regressions; they do not measure accuracy on real video.
 
-**Status.** The tracker, the video program and their checks run on Python 3.12 and are tested in CI, with stand-in detectors. The YOLOX-x TensorRT detector in `detector.py` has not been run with this version: its Docker image has Python 3.8, which this version does not support. A new TensorRT runner is planned. To run the original program, see [The first version](#the-first-version-2023).
+**Status.** The tracker, the video program and their checks run on Python 3.12 and are tested in CI, with stand-in detectors. The program runs YOLOX-x with TensorRT 11 on an NVIDIA GPU. CI has no GPU, so the engine has [tests](#checks) that are run by hand. The program of 2023 is described under [The first version](#the-first-version-2023).
 
 ## Results on the synthetic scenes
 
@@ -80,7 +80,7 @@ class MyDetector:
 run(read_config("inference.yaml"), lambda section: MyDetector())
 ```
 
-The three keys of the `detector` section must be in the file even if your detector does not use them.
+The three keys of the `detector` section, `model`, `engine` and `score_thr`, must be in the file even if your detector does not use them.
 
 ### The program
 
@@ -88,11 +88,18 @@ The three keys of the `detector` section must be in the file even if your detect
 
 The program stops with a message before it loads the model if a key of the config file is unknown, missing or of the wrong type, if the input video cannot be opened, or if the output could not be written: the folder is not there, there is no right to write, or the output is the input video. At the end it logs how many frames it read and the mean time to detect, track and draw one, and it warns about detections that the tracker could not use and about a video that ended before the number of frames its header states.
 
-Set the paths of the model and the video in `inference.yaml`; a relative path is taken from the folder you run the program in. Run as a script, `python inference.py --infer_cfg inference.yaml`, the program uses the TensorRT detector of `detector.py` (see Status above).
+Run as a script, the program uses TensorRT:
+
+```bash
+pip install -r requirements-tensorrt.txt -c constraints.txt
+python inference.py --infer_cfg inference.yaml
+```
+
+It needs an engine, [built from the checkpoint](#export-the-model-to-onnx) on the machine that runs it. For a model that was trained with Pillow and takes the whole picture stretched to its input, as D-FINE, the input is [prepared on the GPU](#input-prepared-on-the-gpu). In the `detector` section of `inference.yaml`, `model` names the file that says what the model takes and gives, `models/yolox_x.yaml` for YOLOX-x, `engine` the engine file, and `score_thr` the least score of a detection. Set them and the path of the video; a relative path is taken from the folder you run the program in.
 
 ### Export the model to ONNX
 
-`export/yolox.py` is the YOLOX network, written for this project; it loads a checkpoint of mmdetection, and no code of mmdetection is needed. With Python 3.12, on the CPU:
+`export/yolox.py` is the YOLOX network, written for this project; it loads a checkpoint of mmdetection, such as [the one of the first version](#the-first-version-2023), and no code of mmdetection is needed. With Python 3.12, on the CPU:
 
 ```bash
 pip install -r requirements-export.txt -c constraints.txt
@@ -103,9 +110,50 @@ python -m export.to_fp16 --input model.onnx --output model_fp16.onnx \
 
 The exported model takes `images` (1, 3, height, width) and returns `boxes` (1, n, 4), `x1, y1, x2, y2` in input pixels, and `scores` (1, n, classes).
 
-The second command writes an FP16 copy for TensorRT 11, which takes the precision from the model. The decoding of the boxes stays FP32. The image is a picture like those the model will see: the converter runs the model on it to find the values that FP16 cannot hold.
+The second command writes an FP16 copy for TensorRT 11, which takes the precision from the model. What computes coordinates stays FP32: the decoding of the boxes and, in a transformer, the places where it samples the features. The image is a picture like those the model will see: the converter runs the model on it to find the values that FP16 cannot hold.
 
-`detection.detector.ModelDetector` is the detector for such a model: it prepares the image, runs the model and turns the outputs into detections. What a model takes and gives is written in a file, `models/yolox_x.yaml` for this one. The part that runs the model is not written yet, so the program does not use this detector.
+### D-FINE
+
+The detector also takes [D-FINE](https://arxiv.org/abs/2410.13842), a detection transformer, described in `models/dfine_s.yaml` for the S size trained on the ten classes of BDD100K. Its ONNX export takes a second input and returns the best pairs of a box and a class. `export/adapt_dfine.py` turns it into the inputs and outputs above, without any code of D-FINE:
+
+```bash
+python -m export.adapt_dfine --input dfine.onnx --output model.onnx \
+    --model models/dfine_s.yaml
+python -m export.to_fp16 --input model.onnx --output model_fp16.onnx \
+    --model models/dfine_s.yaml --image frame.jpg
+```
+
+The weights used with this file were trained with code whose licence does not allow commercial use.
+
+### The detector of an exported model
+
+`detection.detector.ModelDetector` is the detector for such a model: it prepares the image, runs the model and turns the outputs into detections. What a model takes and gives is written in a file: `models/yolox_x.yaml` for YOLOX, `models/dfine_s.yaml` for D-FINE. It also names the library whose bilinear resize the model was trained with, OpenCV or Pillow, because the two give different pixels when an image is made smaller.
+
+### Run it with TensorRT
+
+With an NVIDIA GPU and Python 3.12, tried with TensorRT 11.5 under WSL2:
+
+```bash
+pip install -r requirements-tensorrt.txt -c constraints.txt
+python -m export.build_engine --input model.onnx --output model.engine
+```
+
+```python
+from detection.detector import ModelDetector
+from detection.model import read_model
+from detection.trt_engine import TrtEngine
+
+model = read_model("models/yolox_x.yaml")
+detector = ModelDetector(model, TrtEngine("model.engine"), score_thr=0.4)
+```
+
+An engine runs only with the version of TensorRT that built it and on the kind of GPU it was built on, so build it on the machine that runs it, and load only engines you built yourself. The precision comes from the model: the FP16 copy gives an FP16 engine. TF32, which TensorRT allows for FP32 layers by default, is turned off so that an FP32 engine computes what the FP32 model says; `--tf32` leaves it on.
+
+### Input prepared on the GPU
+
+For a model whose file says `resampling: pil` and `resize: stretch`, as `models/dfine_s.yaml`, the program copies the picture to the GPU as it is and resizes it there, on the stream of the engine. The input is the one that the CPU makes, bit by bit: the kernel in `detection/resize.cu` repeats the integer sums of the resize of Pillow 13.0.0, and `tests/test_cuda_preprocess.py` compares the two. So the detections and the output video are the same as with the input made on the CPU. There is nothing to set.
+
+The kernel is compiled when the program starts, with NVRTC, the compiler of CUDA; `requirements-tensorrt.txt` installs it. The engine has to take float32 images, as the engines of the exported models do, the FP16 ones too. Other models, such as YOLOX-x, which was trained with the resize of OpenCV, have their input prepared on the CPU.
 
 ### Average precision
 
@@ -116,13 +164,43 @@ python -m evaluation.detection_ap --model models/yolox_x.yaml --onnx model.onnx 
     --labels labels.json --images images
 ```
 
-It refuses the official validation split unless `--official-val` is given. It runs the model with ONNX Runtime on the CPU, so it is slow on large sets.
+A box is a detection of its best class, as in the program. With `--several-classes` it is one of every class whose score is above the threshold, at most as many detections as the model has boxes; detection transformers are measured this way.
+
+It refuses the official validation split unless `--official-val` is given. With `--onnx` it runs the model with ONNX Runtime on the CPU, which is slow on large sets; with `--engine model.engine` in its place it runs [a TensorRT engine](#run-it-with-tensorrt) on the GPU.
+
+### Speed
+
+`scripts/bench_detector.py` times the engines on a folder of pictures, stage by stage (decoding, preparing, inference with the copies to and from the GPU, postprocessing), and reports p50 and p95 for each stage and for the whole frame. The engines take turns for a few rounds, each after a warm-up, and the frames a second are measured in a pass of their own. It does not start while the GPU is in use.
+
+```bash
+python -m scripts.bench_detector --run models/yolox_x.yaml fp32.engine \
+    --run models/yolox_x.yaml fp16.engine --images folder --output result.json
+```
+
+With `--model-only` the model alone is timed: one picture stays on the GPU and the engine is run on it back to back, without the copies and without work on the CPU between the runs. Non maximum suppression is timed on its own, on the outputs for real pictures, and added to give the time of a frame. In both modes the GPU clock is sampled while frames are timed.
+
+YOLOX-x, milliseconds a frame as p50 / p95:
+
+| The model alone | Engine | Non maximum suppression | Total | Frames a second |
+|---|---|---|---|---|
+| FP32 | 10.45 / 10.53 | 0.49 / 0.82 | 10.95 / 11.28 | 91 |
+| FP16 | 3.42 / 3.55 | 0.45 / 0.77 | 3.89 / 4.28 | 254 |
+
+| With the stages of the program | Whole frame, p50 | Frames a second |
+|---|---|---|
+| FP32 | 14.72 | 68 |
+| FP16 | 7.36 | 135 |
+
+Measured on an RTX 4080 and an i9-13900K under WSL2 with TensorRT 11.5, batch 1, a 640x640 model input and 1280x720 pictures; medians of five rounds.
+
+- The model alone is run back to back on one picture, without the copies. The suppression, with the score threshold of 0.4, is timed on the outputs of 1000 pictures. The frames a second come from the mean time of a run and its suppression. In the program the suppression takes about 0.15 to 0.2 ms more.
+- A whole frame is JPEG decoding, preparing, inference with the copies and postprocessing; tracking, drawing and writing a video are not in it. Its frames a second come from a pass without timers around the stages.
 
 ## How it works
 
 The papers and repositories behind this code are listed under [Credits](#credits).
 
-The detector of `inference.py` is a TensorRT module of YOLOX-x. For every frame, `tracking.Tracker`:
+The detector of `inference.py` is a TensorRT engine of YOLOX-x, with non maximum suppression on the CPU. For every frame, `tracking.Tracker`:
 
 1. predicts where every track is now, with a constant velocity Kalman filter;
 2. matches the detections with the predicted boxes by intersection over union (IoU), with the Hungarian algorithm; a pair below `iou_threshold` is not a match;
@@ -174,6 +252,8 @@ coverage run -m pytest       # tests
 coverage report              # threshold of the tracker and the program
 ```
 
+The tests of the TensorRT engine need a GPU, so CI does not run them. With `requirements-export.txt` and `requirements-tensorrt.txt` installed, `python -m pytest -m gpu -rs` runs them; [`tests/test_trt_engine.py`](tests/test_trt_engine.py) names the files the tests of the trained model need.
+
 ### Accuracy gate
 
 CI runs the tracker on small synthetic scenes and compares HOTA, IDF1 and MOTA with the recorded values. Objects move on simple paths and the detector errors are random, so the scores cannot be compared with published benchmarks.
@@ -185,24 +265,29 @@ A [closed pull request](https://github.com/taylanates24/object_detection_and_tra
 
 The metrics are implemented in `evaluation/metrics.py` and compared with [TrackEval](https://github.com/JonathonLuiten/TrackEval). The `trackeval` package on PyPI is a release of the [kovalp/TrackEval](https://github.com/kovalp/TrackEval) fork, not of the original author; it is not a dependency, and `tests/test_metrics.py` says how to run the comparison with it.
 
+`scripts/bench_program.py` times the program itself on a video: it runs `inference.py` as it is and notes, from outside, when every stage of every frame started and ended, from decoding to writing the output video. CUDA events split the work of the GPU into the copy to the GPU, the kernel that prepares the input if the program uses one, the model and the copy back. It reports p50 and p95 of each stage and of the latency of a frame, the frames a second, the part of the latency that no stage explains, and the memory, CPU and GPU use of the run. It runs on Linux and waits until the GPU and the CPUs are free.
+
+```bash
+python -m scripts.bench_program --run models/dfine_s.yaml dfine_s_fp16.engine \
+    --video video.mp4 --rounds 5 --output result.json
+```
+
+With `--compare-cpu` every case also takes turns with the input prepared on the CPU. With `--cost` the unchanged program runs beside the measured one, which tells what the measurement costs and checks that both write the same video.
+
 ## Project structure
 
 ```
 tracking/              the tracker: Kalman filter, matching, the life of the tracks
 detection/             the detector for exported models
-export/                the YOLOX network, its export to ONNX and the FP16 copy
+export/                the YOLOX network, its export to ONNX, the D-FINE graph change, the FP16 copy and the engine build
 models/                what each model takes and gives
 evaluation/            accuracy: synthetic scenes, metrics, recorded values, BDD100K evaluation, detector AP
 tests/                 golden files, regression tests of old bugs, unit and end-to-end tests
 inference.py           the program: detect, track and draw frame by frame
 config.py, video.py, drawing.py    its config file, its video files and its drawing
 config_checks.py       the checks of the keys and values of a YAML file
-detector.py            the TensorRT model of YOLOX
-convert_tensorrt.py    converts an mmdetection checkpoint to TensorRT
 inference.yaml         settings of the tracker, the detector and the video
-configs/               mmdetection configs of the model
-scripts/               CPU speed measurement of the tracker part
-docker/                the environment of the first version
+scripts/               speed measurement of the tracker part, of the engines and of the program
 docs/                  the measured state of the first version
 ```
 
@@ -241,6 +326,8 @@ Papers:
 
 4) [YOLOX: Exceeding YOLO Series in 2021](https://arxiv.org/abs/2107.08430), the network in `export/yolox.py`
 
+5) [D-FINE: Redefine Regression Task in DETRs as Fine-grained Distribution Refinement](https://arxiv.org/abs/2410.13842), the model of `models/dfine_s.yaml`
+
 Repositories:
 
 The first version of this project (`v0-legacy`) adapted code from these repositories. The tracker in `tracking/` was designed and written for this project from the papers above.
@@ -249,8 +336,6 @@ The first version of this project (`v0-legacy`) adapted code from these reposito
 
 2) [abewley/sort](https://github.com/abewley/sort) (GPL-3.0): the SORT implementation by the authors of the paper. The function in `process.py` of the first version that assigned detections to trackers closely followed the structure of the one there.
 
-The program still uses code from [open-mmlab/mmdetection](https://github.com/open-mmlab/mmdetection/tree/v2.28.1) (Apache-2.0): the model configs in `configs/` and the handling of the model output in `detector.py` are copied or adapted from version 2.28.1. The licence text is in [configs/LICENSE](configs/LICENSE).
+3) [open-mmlab/mmdetection](https://github.com/open-mmlab/mmdetection/tree/v2.28.1) (Apache-2.0): the model configs and the handling of the model output of the first version were copied or adapted from version 2.28.1. `export/yolox.py` was written for this project. Its layer names and structure follow the YOLOX of mmdetection, so that the checkpoints of mmdetection load into it; it contains no code of mmdetection.
 
-`export/yolox.py` was written for this project. Its layer names and structure follow the YOLOX of mmdetection, so that the checkpoints of mmdetection load into it; it contains no code of mmdetection.
-
-`docker/Dockerfile` is partly adapted from the one in [grimoire/mmdetection-to-tensorrt](https://github.com/grimoire/mmdetection-to-tensorrt) (Apache-2.0). The licence file of that project, with its own copyright line, is in [docker/LICENSE](docker/LICENSE).
+4) [grimoire/mmdetection-to-tensorrt](https://github.com/grimoire/mmdetection-to-tensorrt) (Apache-2.0): the Dockerfile of the first version was partly adapted from theirs.

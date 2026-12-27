@@ -282,7 +282,16 @@ cd dj-club
 
 When you're ready for an official run, run `pai login`, then `pai env submit` inside the `dj-club` folder. It sends in your program. Keep secrets out of it. Your terminal gives you a link, not a score: you watch your run first, and then the site shows how it did.
 
-FILAMENT is one of four rooms that count. See [the others, the rules and the leaderboard](https://robot.autonomous.ai).
+FILAMENT is one of four rooms that count:
+
+| Room | Open it |
+|---|---|
+| FILAMENT | `pai env open dj-club` |
+| A day with Margaret | `pai env open a-day-with-margaret --trust` |
+| Home Gym | `pai env open my-home-gym --trust` |
+| Shadow Story | `pai env open shadow-theatre --trust` |
+
+**Have Chrome ready for the last three.** `--trust` lets a room's own code run on your computer. Run `cd ..` before you open another room. See [the rules and the leaderboard](https://robot.autonomous.ai).
 
 **Can I use a coding agent?** Yes. But an agent can only fix what you can describe. People who watch their runs and know what `music/now` tells them ask better questions. Do the half hour above by hand first.
 

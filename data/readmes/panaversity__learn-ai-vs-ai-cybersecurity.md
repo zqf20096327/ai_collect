@@ -65,6 +65,8 @@ Every name in the first picture is an organisation hit by a cyberattack in 2026,
   <em>📺 <strong>How ARTEX works, and how you defend against it</strong> (<a href="https://youtu.be/e9aHS76XumM">watch on YouTube</a>) · more in <a href="docs/the-adversary.md">the adversary</a>.</em>
 </p>
 
+**Can't the AI companies just block the criminals?** Not completely. Anyone can download some powerful AI models. Their safety limits can be removed, and nobody can call them back. In December 2026 the UK government's [AI Security Institute](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges) tested one on small practice networks. It worked around antivirus software and finished a full attack in 4 of 20 tries, about as well as a leading company-controlled model from six months earlier. The UK's cyber security agency expects downloadable models to match today's best in 2027. The good news: it never beat the hardest network, and **no defender was watching any of them**. Being that defender is what you learn here.
+
 **What makes it so hard to stop?** It isn't cleverer than a good human hacker. It is faster, and it never gets tired. In one case a criminal typed only 166 short instructions. The AI agents then carried out more than 120,000 actions, day and night, and stole private data from a university in Japan.
 
 **Is it always AI?** No. Some of these attacks were ordinary ones, done by people. That is why only some names in the first picture carry a red AI mark.

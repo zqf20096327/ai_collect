@@ -168,6 +168,8 @@ Three commands do call a model when `ANTHROPIC_API_KEY` is set:
 
 With `HIPPO_LLM_BASE_URL` and `HIPPO_LLM_MODEL` set, the text goes to that OpenAI-compatible endpoint instead, and never to Anthropic.
 
+`hippo rules build` is apart from these. It runs your own Claude Code, on your Claude plan or key, and only when you type the command ([Your rule page](#your-rule-page)).
+
 Your own model needs two variables, and two more are optional. `HIPPO_LLM_BASE_URL` is the endpoint, such as `https://llm.internal/v1`. Hippo posts to `<base>/chat/completions`. `HIPPO_LLM_MODEL` is the model name it sends on every call. `HIPPO_LLM_API_KEY` is optional and goes out as a Bearer token; it holds visible ASCII only, with no space or newline. The URL must use https unless it is on this machine. Set `HIPPO_LLM_ALLOW_HTTP=1` to allow plain http to another host, and set `NODE_EXTRA_CA_CERTS` to trust a private certificate authority. Hippo refuses to call a model, and says why, when the base URL has no model, when a model or key is set without a base URL, when the URL carries a query or a fragment, when plain http lacks the opt-in, or when a key cannot be a header. A refusal never falls back to Anthropic.
 
 ---
@@ -513,6 +515,19 @@ The session-end hook also saves each message you type of 3 or more words, as you
 - **When it comes back:** a prompt near it in words or meaning, or `hippo recall`. It never fills the prompt hook's recent list, has no markdown mirror, and is never shared to the global store or merged.
 - **On and off:** the default is on. Set `{"capture": {"userMessages": false}}` in `.hippo/config.json` to turn it off. To remove one message, run `hippo forget <id> --archive --reason <why>`.
 - A capture after each reply (`--turn`, as VS Code's agent mode runs) never calls the model, so those runtimes gain little.
+
+#### Your rule page
+
+`hippo rules build` reads the messages you typed to Claude Code and writes one page of the lasting rules in them, such as how you want tests, commits and replies done. Every new Claude Code session then starts with that page. A rule that only makes sense in one project shows only there and in folders with no project.
+
+- **Commands:** `hippo rules` shows the page with a number for each line, and says how many lines at the end are too many for a session start. `hippo rules build` makes the page; run it again to add what you typed since. `hippo rules drop <n>` takes one line off. `hippo rules forget` deletes the page and its notes.
+- **What it reads:** the session files Claude Code keeps on this machine, which are the last 30 days unless you changed `cleanupPeriodDays`. It leaves out a project with `{"capture": {"userMessages": false}}`, a shared store (`"sharedStore": true`), a project whose settings hippo cannot read, and a folder that is gone, unless a project above it is still there. A session that starts in one of these is left out whole. The build counts what it left out.
+- **What it sends:** your messages, each cut to 3,000 characters, and the names of your projects. Pasted blocks are removed first, and secrets, email addresses and home paths are masked. The agent's replies are never sent.
+- **To whom:** Anthropic, or the provider your Claude Code is set up to use, through the `claude` command you installed and signed in to. Hippo never reads or keeps your login. Hooks, tools, MCP servers and memory files are off in these calls. `HIPPO_LLM_BASE_URL` does not change where they go.
+- **Who pays:** your Claude plan or key, as your Claude Code is set up. When `ANTHROPIC_API_KEY` is set, that key pays. Hippo never starts a build by itself. `hippo rules build --dry-run` prints the size and stops before any call.
+- **Where it is:** in `~/.hippo/rule-page.json`, for your user account only. A shared global store and a tenant other than `default` get no page.
+- **On and off:** there is no page until you build one. `{"pinnedInject":{"enabled":false}}` in a project's `.hippo/config.json` hides it there. From day 14, a session start shows you one line that asks for a new build, because Claude Code deletes old session files.
+- **Limits:** a model writes the lines, so read the page after a build. A line you dropped can come back in other words, or when you state the rule again on a later day. Pasted text that has no paste mark can give a line. Words you type after a slash command are not read. Two Claude accounts on one computer share one page. After you turn saving off in a project, run `hippo rules forget` and build again to remove what came from it.
 
 #### What the agent replies
 
@@ -1103,6 +1118,11 @@ These are the common commands. `hippo help --all` lists every command, among the
 | `hippo capture --stdin` | Extract memories from piped conversation text |
 | `hippo capture --file <path>` | Extract memories from a file |
 | `hippo capture --dry-run` | Preview extraction without writing |
+| `hippo rules` | Show [your rule page](#your-rule-page), one number per line |
+| `hippo rules build` | Make or refresh the page from the messages you typed. Uses your Claude plan or key |
+| `hippo rules build --dry-run` | Print the size of the build and stop before any model call |
+| `hippo rules drop <n>` | Take line `<n>` off the page |
+| `hippo rules forget` | Delete the page and its notes |
 | `hippo sleep` | Run consolidation (decay + merge) |
 | `hippo sleep --dry-run` | Preview consolidation without writing |
 | `hippo status` | Memory health: counts, strengths, last sleep |
@@ -1209,33 +1229,4 @@ On `heartbeat`, `block`, `review` and `complete`, a given `--run` is checked aga
 | Cursor | `AGENTS.md` | `AGENTS.md`, which Cursor reads from the project root |
 | OpenClaw | `AGENTS.md` | `AGENTS.md`; the native plugin is a separate install: `openclaw plugins install hippo-memory` |
 | OpenCode | `.opencode/` or `opencode.json` | `AGENTS.md` + TS plugin at `~/.config/opencode/plugins/hippo.ts` (subscribes to `session.idle` + `session.created`) |
-| Pi | `.pi` or `.pi/agent` | `AGENTS.md`; copy the [Pi extension](https://github.com/kitfunso/hippo-memory/tree/master/extensions/pi-extension) for session hooks |
-| GitHub Copilot | `$COPILOT_HOME`, `~/.copilot` or a VS Code User folder, checked on the machine, not in the project | `hooks/hippo.json`, the `hippo` server in `mcp-config.json` and a block in `copilot-instructions.md`; with VS Code, its User `mcp.json` and `prompts/hippo.instructions.md` |
-| Junie | `~/.junie`, checked on the machine, not in the project | the `hippo` MCP server in `~/.junie/mcp/mcp.json` |
-| Antigravity | `~/.gemini/antigravity` or `~/.gemini/antigravity-cli`, checked on the machine, not in the project | the `hippo` MCP server in `~/.gemini/config/mcp_config.json` |
-| Grok Build | `$GROK_HOME` (else `~/.grok`), checked on the machine, not in the project | the `hippo` MCP server in `$GROK_HOME/config.toml` (else `~/.grok/config.toml`) |
-| Muse Code | `$XDG_CONFIG_HOME/muse` or `~/.config/muse`, checked on the machine, not in the project | the `hippo` MCP server in `$XDG_CONFIG_HOME/muse/settings.json` or `~/.config/muse/settings.json` |
-| Hermes Agent | active Hermes profile folder (`$HERMES_HOME`, else `%LOCALAPPDATA%\hermes` or `~/.hermes`), checked on the machine, not in the project | copies the memory provider plugin and `launcher.json` into `plugins/hippo/` and prints `hermes config set memory.provider hippo` without editing `config.yaml` |
-
-Init patches a project's instruction file only if it already exists. It also sets up a daily run and imports your coding agents' own memories; [What hippo init changes](#what-hippo-init-changes) lists everything.
-
-Setup guides on the website: [Claude Code](https://hippo-memory.com/claude-code/) · [Codex](https://hippo-memory.com/codex/) · [Cursor](https://hippo-memory.com/cursor/).
-
-### Manual install
-
-If you prefer explicit control:
-
-```bash
-hippo hook install claude-code   # patches CLAUDE.md + adds the 9 settings.json hook entries listed below
-hippo hook install codex         # patches AGENTS.md + adds hooks to Codex's hooks.json + wraps the detected Codex launcher
-hippo hook install cursor        # patches AGENTS.md
-hippo hook install openclaw      # patches AGENTS.md
-hippo hook install opencode      # patches AGENTS.md + installs the opencode TS plugin
-hippo hook install hermes        # copies the memory provider plugin into the active Hermes profile (uninstall with `hippo hook uninstall hermes`)
-```
-
-This adds a `<!-- hippo:start -->` ... `<!-- hippo:end -->` block that tells the agent to:
-1. Run `hippo context --auto --budget 1500` at the start of a task. In Claude Code and Codex, whose prompt hook already injects pinned rules and matching memories, only if no hippo memory block has appeared in the session
-2. Everywhere but Claude Code, whose hooks store failed tool calls: run `hippo remember "<description of what went wrong>" --error` the moment it finds out why something failed, never as a closing step
-3. Everywhere but Claude Code, whose own auto memory does this job: run a plain `hippo remember` the moment it learns something that should outlive the session, leaving out secrets and personal details
-4. Capture a short summary with `hippo capture --stdin` when the session ends, but only where no hook ca
+| Pi | `.pi

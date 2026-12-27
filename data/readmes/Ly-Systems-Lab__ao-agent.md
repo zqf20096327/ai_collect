@@ -4,15 +4,15 @@
 
 <h1 align="center">AO Agent</h1>
 
-<p align="center"><b>啊噢 · 比特 BiTe —— 本地运行的轻量 AI 伙伴：会聊天、有记忆、有性格，模型可切换本地或云端，也能帮你控制设备</b></p>
+<p align="center"><b>啊噢 · 比特 BiTe —— 住在你手机里的 AI 伙伴：有性格、有记忆、会调工具，模型自由切换本地 / 云端 / 第三方中转，轻量、可控、安全</b></p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: Apache-2.0" title="许可证：Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2E7D32?style=flat-square"></a>
-  <a href="../../releases"><img alt="Version 2.7.7" title="最新发行版：v2.7.7" src="https://img.shields.io/badge/version-2.7.7-0A7EA4?style=flat-square"></a>
+  <a href="../../releases"><img alt="Version 2.7.9" title="最新发行版：v2.7.9" src="https://img.shields.io/badge/version-2.7.9-0A7EA4?style=flat-square"></a>
   <a href="#快速开始"><img alt="Platform: Windows / Linux" title="目标平台：Windows / Linux（Python 3.11+）" src="https://img.shields.io/badge/platform-Windows%20%2F%20Linux-C51A4A?style=flat-square"></a>
   <a href="#android-手机端"><img alt="Android 8+" title="Android 8.0+（arm64-v8a）" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
   <a href="#android-手机端"><img alt="HarmonyOS compatible" title="支持安装 APK 的 HarmonyOS（如 HarmonyOS 2/3/4）；HarmonyOS NEXT 不适用" src="https://img.shields.io/badge/HarmonyOS-%E5%85%BC%E5%AE%B9-0A59F7?style=flat-square"></a>
-  <a href="../../releases/download/mobile-0.2.11/ao-agent-0.2.11.apk"><img alt="Download Android APK" title="直接下载 Android 安装包 v0.2.11" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="../../releases/download/mobile-0.2.17/ao-agent-0.2.17.apk"><img alt="Download Android APK" title="直接下载 Android 安装包 v0.2.17" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
   <a href="app/core/harness_edge.py"><img alt="Harness: Ollama / OpenAI-compatible" title="模型：不绑定具体型号，本地 Ollama / 云端 OpenAI 兼容，向上兼容" src="https://img.shields.io/badge/harness-Ollama%20%2B%20OpenAI--compatible-4B67B4?style=flat-square"></a>
   <a href="#设备控制协议mqtt"><img alt="Devices: MQTT · multi-device" title="设备：MQTT 多设备兼容（P4 平板 / 曼波小车 / 平衡小车为日常在用的参考实现）" src="https://img.shields.io/badge/devices-MQTT%20%C2%B7%20multi--device-660066?style=flat-square"></a>
   <a href="requirements.txt"><img alt="Dependencies: 4" title="第三方依赖：4 个（其余为标准库）" src="https://img.shields.io/badge/dependencies-4-lightgrey?style=flat-square"></a>
@@ -20,17 +20,20 @@
 
 🔗 **仓库**：[GitHub](https://github.com/Ly-Systems-Lab/ao-agent) · [Gitee](https://gitee.com/LY115LY/ao-agent)
 
-📱 **手机安装**：只需下载 [`ao-agent-0.2.11.apk`](../../releases/download/mobile-0.2.11/ao-agent-0.2.11.apk)（Android 8+，约 19.3 MB）
+📱 **手机安装**：只需下载 [`ao-agent-0.2.17.apk`](../../releases/download/mobile-0.2.17/ao-agent-0.2.17.apk)（Android 8+，约 19.6 MB）
 
-> **AO Agent（啊噢）** 是一个轻量、本地运行的**聊天 + 工具调用 Agent 伙伴**（模型可切换本地 Ollama 或云端 OpenAI 兼容接口），内置的 AI 伙伴叫 **比特 BiTe**：
-> 它会记住你告诉过它的事，有自己的称呼与说话风格，能通过终端或你常用的聊天平台陪你聊天，
-> 也支持通过 MQTT 接入你自己的端侧设备（设备控制默认关闭，按需配置并开启）。
+> **AO Agent（啊噢）** 是住在你手机里的 **AI 伙伴**，内置的 AI 伙伴叫 **比特 BiTe**：偏向日常对话，有自己的人设与说话风格，会记住你告诉它的事（长期记忆），也能按需调用少量工具（联网搜索 / 看图 / 外置记忆 / 可选的设备控制）；能通过终端、本机 Web 控制台或你常用的聊天平台陪你聊天，也支持通过 MQTT 接入你自己的端侧设备。
+>
+> 它**轻量、可控、安全**：不直接操控手机，没有 shell、文件读写或编码工具；设备控制默认关闭，需要你自己配置 MQTT 并开启。一个核心（`app/core/edge_app.py`），三个入口：**终端 CLI**、**本机 Web 控制台** 与 **聊天平台桥（企业微信 / 飞书 / Slack）**。
+>
+> **模型自由**：不绑定具体型号或服务商——本地 Ollama（数据不出本机）、云端 OpenAI 兼容接口（如智谱 GLM、DeepSeek 等），也可以按需接入第三方中转站体验更多模型；第三方中转为非官方第三方服务，可用性、模型列表/质量、计费与隐私合规均以服务商为准，我们不提供任何担保（详见配置教程）。
+>
+> **本机数据与云端边界**：人格、长期记忆、会话记录与配置保存在本机；使用云端模型（含第三方中转）时，对话内容会发送给所选模型服务，请留意对应服务商的隐私政策与使用条款。
+>
+> **模型选择小提示**：免费或轻量模型适合日常聊天与体验；遇到复杂数学推导、代码、长文分析或进阶学习内容时，回答质量取决于模型自身能力，建议按需切换到更强的高端模型（具体支持、额度与条款以服务商为准）。
 >
 > 它是**非工作向**的日常伙伴 —— 写代码、跑工程任务交给 Claude Code 与云端 AI；比特负责陪伴、闲聊与顺手的工具调用。
-> 一个核心（`app/core/edge_app.py`），三个入口：**终端 CLI**、**本机 Web 控制台** 与 **聊天平台桥（企业微信 / 飞书 / Slack）**。
->
-> **不绑定设备、不绑定模型**：设备控制走通用的 MQTT 信封协议，接受任何按信封应答的可编程设备（参考实现见下文「设备控制协议」章节）；
-> 本地模型走 Ollama，云端走 OpenAI 兼容接口（可选）。参考配置 **`qwen3.5:9b-32k`（Q4_K_M 量化）在 RTX 4060 Laptop GPU（8GB 显存）上实测速度与效果稳定**；云端参考配置 **智谱 `glm-4-flash`**（免费 token，支持 function calling，实测稳定）。
+> **不绑定设备、不绑定模型**：设备控制走通用的 MQTT 信封协议，接受任何按信封应答的可编程设备（参考实现见下文「设备控制协议」章节）；本地模型走 Ollama，云端走 OpenAI 兼容接口（可选）。参考配置 **`qwen3.5:9b-32k`（Q4_K_M 量化）在 RTX 4060 Laptop GPU（8GB 显存）上实测速度与效果稳定**；云端参考配置 **智谱 `glm-4-flash`**（免费 token，支持 function calling，实测稳定）。
 
 ---
 
@@ -38,9 +41,10 @@
 
 | | |
 |---|---|
-| 💬 **聊天入口** | `app/cli.py` 轻量终端 REPL / 单次问答；`app/web.py` 本机 Web 控制台（对话 + 历史会话 + 单张图片发送 + Markdown / KaTeX 公式渲染 + 配置向导 + 状态 + 同进程企微 / 飞书桥启停，同一时间托管一个平台，密钥只写不读）；`app/bridge.py` 接入企业微信、飞书、Slack。三者装配**同一套** AO Agent 核心 |
+| 💬 **聊天入口** | `app/cli.py` 轻量终端 REPL / 单次问答；`app/web.py` 本机 Web 控制台（对话 + 历史会话 + 单张图片发送 + Markdown / KaTeX 公式渲染 + 配置向导（含配置教程、模型列表自动探测与第三方中转模板）+ 状态 + 同进程企微 / 飞书桥启停，同一时间托管一个平台，密钥只写不读）；`app/bridge.py` 接入企业微信、飞书、Slack。三者装配**同一套** AO Agent 核心 |
 | 🌐 **Web 历史会话** | 会话记录、模型上下文与上传图片保存在运行设备的本机 `data/` 下（`web_sessions.db` / `web_uploads/`）：刷新页面、重启服务、清理后台、保存配置都不丢；保留最近 50 个会话，支持切换 / 新建 / 删除；模型 / 人格 / 长期记忆仍是全局配置 |
 | 🧠 **本地 + 云端模型** | 本地 Ollama 主线 + 云端 OpenAI 兼容副线（可选），**不绑定具体型号、向上兼容**：本地参考 `qwen3.5:9b-32k`（Q4_K_M）在 RTX 4060 Laptop GPU（8GB 显存）实测稳定，更强的本地模型同样能跑；云端参考智谱 `glm-4-flash`（免费 token、支持 function calling）；聊天里 `/model` 列表 / 切换（切换前探测），**同一会话继续** |
+| 🔍 **模型列表探测** | Web 配置页「模型名称」旁「获取模型列表」按钮：通过 API 地址自动探测可用模型（OpenAI 兼容 `GET /models`、Ollama `/api/tags`），兼容多种返回字段，搜索结果可筛选点选；已保存的 API Key 可直接复用，探测只读、不写配置；接口不支持或列表未覆盖的模型仍可手动输入 |
 | 📊 **上下文预算** | 预算计入系统提示、工具 schema 与会话历史，超限按整轮裁剪；回复尾部 `📊 上下文 x% (used/win)`（`CC_SHOW_USAGE=0` 只关尾部回显，`/status` 仍显示最近数值）；窗口按模型档案可调（`/model ctx <窗口大小>`，不是锁死 32K）；可选自动滚动摘要（默认关）+ `/compact [重点]` 手动压缩当前会话（互补） |
 | 🎭 **人格层** | 内置「默认（比特）」「温柔」+ 自定义 `/persona set <文本>`；硬规则固定在提示词最前，人格只影响称呼 / 语气 / 表达风格；预设引导自然使用少量 emoji / 颜文字 |
 | 🗂️ **长期记忆** | `data/memory.json` 单真源；`/memory add/forget/search/clear confirm` 管理；聊天里明确说「记住…」由 `remember` 工具写入，只口头回复不调工具会强制重试，耗尽后转述反问或如实报错；纯关键词 top-k 注入，无需 embedding |
@@ -54,7 +58,7 @@
 
 ### 它是什么，不是什么
 
-- ✅ **本地运行的 AI 伙伴**：会聊天、有记忆、可调人格，模型可切换本地 Ollama 或云端 OpenAI 兼容接口；数据与配置保存在本机
+- ✅ **住在你手机里的 AI 伙伴**：会聊天、有记忆、可调人格，模型可切换本地 Ollama、云端 OpenAI 兼容接口或第三方中转；人格、记忆、会话与配置保存在本机（使用云端模型时对话内容会发送给所选服务商）
 - ✅ **轻量工具调用 Agent**：固定的工具集（设备控制 / 长期记忆 / 可选联网搜索 / 可选外置记忆 / 视觉识图），不碰 shell 与文件
 - ✅ **可扩展的设备控制**：任意可联网、可编程设备按 MQTT 信封接入；参考实现见协议章节（默认关闭）
 - ❌ **不是工作向编码 Agent**：需要改代码、跑工程任务时，交给 Claude Code 或其他编程 Agent + 云端 AI 更合适
@@ -80,37 +84,31 @@
 ## 看看实际效果
 
 <p align="center">
-  <img src="assets/showcase/cli.png" alt="终端 CLI 实际对话截图" width="100%">
+  <img src="assets/showcase/b01-web-cli.jpg" alt="Web 控制台（1M 上下文、看图识图与“啊噢”提示）与终端 CLI 实际对话截图" width="82%">
 </p>
-<p align="center"><sub>终端 CLI：陪聊、长期记忆注入、设备话题下保持克制（未明确请求动作时不乱调工具，必要时重试并如实纠偏）</sub></p>
+<p align="center"><sub>Web 控制台：云端 1M 上下文模型 · 看图识图 · 模型断连时的一句「啊噢！…」 · 终端 CLI：本地模型、长期记忆与设备控制护栏</sub></p>
 
 <p align="center">
-  <img src="assets/showcase/wecom-status.jpg" alt="企业微信：平衡小车状态与模糊设备反问" width="30%">
-  &nbsp;
-  <img src="assets/showcase/wecom-control.jpg" alt="企业微信：P4 播放/关闭与平衡小车遥控" width="30%">
-  &nbsp;
-  <img src="assets/showcase/wecom-chat.jpg" alt="企业微信：日常聊天与泰勒公式解释" width="30%">
+  <img src="assets/showcase/b02-mobile-web.jpg" alt="手机端 Web 控制台：对话 / 状态 / 配置三页" width="100%">
 </p>
-<p align="center"><sub>企业微信入口：模糊的「小车」会先反问确认 · P4 播放/关闭与平衡小车遥控 · 日常陪聊与知识解释</sub></p>
+<p align="center"><sub>手机端 Web 控制台：对话 / 状态 / 配置 —— 云端模型 1M 上下文、自定义人格、长期记忆与工具一览</sub></p>
 
 <p align="center">
-  <img src="assets/showcase/wecom-rag.jpg" alt="企业微信：比特通过 RAGBox 外置记忆库精准回答 C3 小电视长跑压测数据" width="30%">
-  &nbsp;
-  <img src="assets/showcase/ragbox-console.png" alt="RAGBox Web 控制台：同一 trace 的透明检索记录" width="68%">
+  <img src="assets/showcase/b03-ragbox.jpg" alt="本地模型经 RAGBox 外置记忆检索作答：RAGBox 透明检索记录与手机端回答" width="100%">
 </p>
-<p align="center"><sub>外置记忆（RAGBox）：比特（本地模型）经只读检索精准答出长跑压测数据 · RAGBox Web 控制台按同一 <code>trace_id</code> 展示分块、挑选/重排与语料原文——检索过程透明可核，并支持随时急停</sub></p>
+<p align="center"><sub>外置记忆（RAGBox）：左为同一 <code>trace_id</code> 的透明检索记录（分块、挑选 / 重排、语料原文，可急停）；右为手机端比特结合语料原文给出的带日志引用回答</sub></p>
 
 <p align="center">
-  <img src="assets/showcase/wecom-pc.png" alt="企业微信 PC 端：比特调整上下文窗口并展示可点击的联网搜索结果" width="92%">
+  <img src="assets/showcase/b04-mobile-entries.jpg" alt="移动端三个入口：飞书（人格与记忆）/ Web（公式渲染）/ 企业微信（设备控制）" width="100%">
 </p>
-<p align="center"><sub>企业微信 PC 端：<code>/model ctx 131072</code> 调大上下文窗口（上下文占比分母同步变为 131.1k）· 联网搜索给出可点击的来源链接 · 入口不限于手机——任何能安装类似聊天客户端的系统都可以成为 AO 控制面的入口之一</sub></p>
+<p align="center"><sub>移动端三个入口：飞书（人格与长期记忆）· Web 控制台（KaTeX 数学公式渲染）· 企业微信（设备控制：模糊「小车」先反问，确认后执行前进 / 转圈）</sub></p>
 
 ---
 
 ## Android 手机端
 
 <p align="center">
-  <a href="../../releases/download/mobile-0.2.11/ao-agent-0.2.11.apk"><img alt="下载 Android 安装包" title="直接下载 Android 安装包 v0.2.11" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
+  <a href="../../releases/download/mobile-0.2.17/ao-agent-0.2.17.apk"><img alt="下载 Android 安装包" title="直接下载 Android 安装包 v0.2.17" src="https://img.shields.io/badge/Android-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-3DDC84?style=flat-square&logo=android&logoColor=white"></a>
 </p>
 
 - **系统要求**：Android 8.0+（arm64-v8a）；支持安装 APK 的 HarmonyOS（如 HarmonyOS 2/3/4）也可使用，HarmonyOS NEXT 不适用。
@@ -226,7 +224,7 @@ cp ENV_SKELETON.txt .env
 | `CC_CONTEXT_SUMMARY` | `0` | 开启自动滚动摘要（窗口满时先把旧轮压成摘要）；每次压缩会多发一次无工具请求 |
 | `CC_SHOW_USAGE` | `1` | 回复尾部附上下文占用（`📊 上下文 x% (used/win)`）；`0` 只关尾部回显，`/status` 仍显示最近一次真实数值 |
 
-> **上下文窗口可调（不是锁死的）**：窗口按模型档案分别保存在 `data/agent_models.json` 的 `num_ctx`（首次启动由 `CC_OLLAMA_NUM_CTX` / `CC_CLOUD_NUM_CTX` 生成；模板默认本地 8192、云端 32768，常见参考配置 32768 = 32K，都只是初始值）。运行时发 `/model ctx <窗口大小>`（如 `/model ctx 131072` 或 `/model ctx 128k`）即可修改当前档案并落盘（或 `/model ctx <档案名> <窗口大小>`），下一轮生效；也可直接编辑该文件后重启。换更大上下文的模型时，把对应档案的窗口调大即可——窗口只影响上下文预算（`窗口 − 输出预留 − 256`）与占比分母，不会改变模型本身能力。窗口快满时可选自动滚动摘要（`CC_CONTEXT_SUMMARY=1`），或随时发 `/compact [重点]` 手动把当前会话压成摘要并清空历史（两者互补，手动压缩不依赖自动摘要开关）。
+> **上下文窗口可调（不是锁死的）**：窗口按模型档案分别保存在 `data/agent_models.json` 的 `num_ctx`（首次启动由 `CC_OLLAMA_NUM_CTX` / `CC_CLOUD_NUM_CTX` 生成；模板默认本地 8192、云端 32768，常见参考配置 32768 = 32K，都只是初始值）。运行时发 `/model ctx <窗口大小>`（如 `/model ctx 131072` 或 `/model ctx 128k`）即可修改当前档案并落盘（或 `/model ctx <档案名> <窗口大小>`），下一轮生效；也可直接编辑该文件后重启。Web 配置页「上下文窗口」填的是 token 数，例如模型支持 1M 上下文可填 `1000000`，不确定用默认值即可。换更大上下文的模型时，把对应档案的窗口调大即可——窗口只影响上下文预算（`窗口 − 输出预留 − 256`）与占比分母，不会改变模型本身能力。窗口快满时可选自动滚动摘要（`CC_CONTEXT_SUMMARY=1`），或随时发 `/compact [重点]` 手动把当前会话压成摘要并清空历史（两者互补，手动压缩不依赖自动摘要开关）。
 
 **人格 / 记忆 / 搜索**
 
@@ -376,6 +374,7 @@ cp ENV_SKELETON.txt .env
 - **记忆与人格不是指令**：人格不能覆盖硬规则；长期记忆与摘要段落明确标注「仅供参考」，且写入前会压平换行；`remember` 工具仅在用户当前消息含明确「记住…」意图时才允许写入。用户明确要求记住但模型未调用工具却口头声称已记住时，会强制重试（最多 2 次）；重试耗尽后若模型在反问/请求确认则转述反问，否则如实报错「没有写入长期记忆」，不采信假完成。
 - **视觉识图安全**：`look_at_image` 只读取聊天图片收件目录（系统临时目录下 `wecom-inbox` / `feishu-inbox` 与 Web 上传目录 `data/web_uploads`，可配白名单）里的图片，路径经真实路径校验，防止模型把任意本机文件发给视觉后端；图片大小上限 20 MB；视觉模型返回的观察标注为不可信数据、不是指令，不能据其执行命令或调用设备控制 / 记忆工具；观察输出会做退化检测（整串重复符号 / 无有效文字等判为异常），本地 Ollama 后端遇到退化会卸载模型自动重试一次，仍失败则如实报错、不把垃圾当观察交给主模型；日志只记大小 / 耗时 / 字数，不记图片内容；云端视觉后端需显式切换才会启用。模型在消息带图片路径时没调用 `look_at_image` 就回复「看不到」会强制重试（最多 2 次），连续不调用则如实报错；先反问用户「想看什么」视为合法回复。Web 上传原图保存在本机 `data/web_uploads/`，仅支持 PNG / JPEG / GIF / WebP / BMP、单张 ≤20 MB；若使用云端视觉后端，图片字节会发送给所配置的视觉服务。
 - **凭据**：API Key、MQTT 密码只从环境变量 / `.env` 读取；模型档案只保存环境变量名，拒绝明文 `api_key`；日志与错误回执会做密钥脱敏。
+- **第三方中转提示**：配置向导提供 FreeModel / FaroAPI 等第三方中转模板仅为方便填写 API 地址；它们是第三方服务（非模型官方，也非本项目合作服务），可用性、模型列表/质量、计费与隐私合规均以服务商为准，本项目不提供任何担保；API Key 与对话内容会经第三方服务器转发，请谨慎评估并勿发送敏感信息；教程中的官网入口为邀请链接（注册后双方可能获得官方奖励，具体以各官网为准）。
 
 ---
 
@@ -393,7 +392,7 @@ cp ENV_SKELETON.txt .env
 # 内核其余测试套件在 tools/test_*.py（源自 Agent-Ops-Nexus v2.2.0 快照 + v2 各层新增套件）
 ```
 
-v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开关与模板、模型档案与 `/model` 切换探测、OpenAI 兼容协议、人格层（含默认/温柔 emoji 引导）、长期记忆（召回 / 写入闸门 / 追问兜底 / 强制重试与反问转述）、联网搜索（博查 / SearXNG / Tavily / SSRF / 缓存 / 不可信数据）、外置记忆（RAGBox 只读 locate / chunk / 参数钳制 / 不可信语料 / 配置开关）、视觉识图（`look_at_image` 本地 / 云端双后端请求形状与错误映射、路径白名单、退化输出拦截与本地自动卸载重试、强制看图重试与反问放行、`/vision` 切换与落盘）、CLI 会话、三台参考设备的工具与护栏（模糊指代、口头完成重试、反问转述、P4 `arg=open` 纠正）、MQTT TLS 参数透传。
+v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开关与模板、模型档案与 `/model` 切换探测、模型列表探测（OpenAI 兼容 / Ollama、字段变体、鉴权错误脱敏、无列表接口兜底）、OpenAI 兼容协议、人格层（含默认/温柔 emoji 引导）、长期记忆（召回 / 写入闸门 / 追问兜底 / 强制重试与反问转述）、联网搜索（博查 / SearXNG / Tavily / SSRF / 缓存 / 不可信数据）、外置记忆（RAGBox 只读 locate / chunk / 参数钳制 / 不可信语料 / 配置开关）、视觉识图（`look_at_image` 本地 / 云端双后端请求形状与错误映射、路径白名单、退化输出拦截与本地自动卸载重试、强制看图重试与反问放行、`/vision` 切换与落盘）、CLI 会话、三台参考设备的工具与护栏（模糊指代、口头完成重试、反问转述、P4 `arg=open` 纠正）、MQTT TLS 参数透传。
 
 ---
 
@@ -412,7 +411,7 @@ v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开�
 | [`app/core/harness_edge.py`](app/core/harness_edge.py) | 公共 `EdgeRunner`：工具循环、上下文预算 / 摘要、设备控制白名单与护栏、MQTT（含 TLS） |
 | [`app/core/harness_ollama.py`](app/core/harness_ollama.py) | Ollama 本地主线适配（`/api/chat`、`/no_think`、截断重试） |
 | [`app/core/harness_openai.py`](app/core/harness_openai.py) | 云端 OpenAI 兼容副线适配（`/chat/completions`） |
-| [`app/core/agent_models.py`](app/core/agent_models.py) | 模型档案单真源 + `/model` + 切换前探测 |
+| [`app/core/agent_models.py`](app/core/agent_models.py) | 模型档案单真源 + `/model` + 切换前探测 + 模型列表探测（OpenAI 兼容 `/models` / Ollama `/api/tags`） |
 | [`app/core/agent_persona.py`](app/core/agent_persona.py) | 人格层（预设 / 自定义 / `/persona`） |
 | [`app/core/agent_memory.py`](app/core/agent_memory.py) | 长期记忆层（关键词检索 / `/memory` / `remember`） |
 | [`app/core/web_search.py`](app/core/web_search.py) | 联网搜索层（博查 / SearXNG / Tavily / `web_search` / `web_fetch`） |
@@ -425,7 +424,7 @@ v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开�
 | [`ENV_SKELETON.txt`](ENV_SKELETON.txt) | AO Agent `.env` 精简模板 |
 | [`.env.example`](.env.example) | 完整配置模板（含多平台与进阶选项） |
 | [`tools/test_*.py`](tools/) | 离线测试套件 |
-| [`assets/showcase/`](assets/showcase/) | README 展示图（终端 CLI / 企业微信实录 / 外置记忆实录） |
+| [`assets/showcase/`](assets/showcase/) | README 展示合集（Web + CLI / 手机 Web / RAGBox / 移动端多入口） |
 | `app/platforms/` `interop/` `platforms/` | 多平台适配（源自 Agent-Ops-Nexus v2.2.0 快照） |
 | `logs/` `data/` `.env` | 运行产物与凭证，**不入库** |
 
@@ -479,6 +478,8 @@ v2 新增的测试覆盖：上下文预算与滚动摘要、上下文回显开�
 - **v2.7.5**：调整默认 / 温柔人格与聊天能力边界：默认与温柔人格改为「比特星球小怪兽」的开放身份，不再写工程化自我描述；能力边界不再点名列举做不到的功能（如闹钟 / 计时器），改为只陈述当前真实能力、不谎报也不把路说死、不提内部硬规则 / 工具白名单，普通聊天更自然，工具调度护栏保持不变。Web「对话」页清理底部存储说明与署名，仅保留极浅色小字「回答由 AI 生成，仅供参考」；项目源、版权与署名链接移到「配置」「状态」两页底部。
 - **v2.7.6**：修复 Web 对话页布局：对话页锁定视口高度，只有消息列表区域可滚动，顶部工具栏、输入区与「回答由 AI 生成，仅供参考」固定在底部；解决手机端输入区不贴底、整页与消息区同时可滑动的双滚动问题（配置 / 状态页保持正常整页滚动）。
 - **v2.7.7**：项目更名为 **AO Agent**（仓库 `ao-agent`，中文「啊噢」），AI 伙伴保留为 **比特 BiTe**；同步更新仓库与下载链接、Web 控制台标题与页脚、默认 / 温柔人格称呼、移动端更新清单与 Android 安装包（v0.2.11 / versionCode 23）。
+- **v2.7.8**：Web 配置向导新增「配置教程」入口与弹窗（以智谱大模型 / 博查联网搜索为例，含操作步骤与示意图，官网链接可直接跳转系统浏览器）；配置分组「云端大模型」更名为「主力大模型」、「默认模型」改为「模型来源」，相关说明与校验提示同步更新；移动端更新清单与 Android 安装包更新为 v0.2.13（versionCode 25）。
+- **v2.7.9**：Web 配置页「模型名称」旁新增「获取模型列表」按钮，通过 API 地址自动探测可用模型（OpenAI 兼容 `GET /models`、Ollama `/api/tags`；兼容多种返回字段，自动排序去重，已保存的 API Key 可直接复用，接口不支持或未覆盖的模型仍可手动输入）；配置页新增 FreeModel / FaroAPI 第三方中转模板（标明非官方、不担保）与配置教程「三、第三方中转站」章节（含步骤、两张脱敏示意图与邀请链接说明）；模型名称与上下文窗口补充提示（列表不一定齐全可手动填写、上下文窗口如支持 1M 可填 1000000）；修复手机端长回答（表格 / 代码 / 超宽行内公式等）撑破气泡导致右侧被裁切的问题（宽度锁定 + 超宽行内公式横向滚动）；主力大模型说明补充免费/轻量模型与高端模型选择提示；移动端更新清单与 Android 安装包更新为 v0.2.17（versionCode 29）。
 
 </details>
 

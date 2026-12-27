@@ -15,15 +15,21 @@ Claude Code, ChatGPT GPTs, Gemini Gems에서 함께 쓰는 프롬프트 엔지�
 
 스킬이 [Agent Skills 오픈 표준](https://agentskills.io)을 따르므로 두 플랫폼에서 같은 저장소를 그대로 씁니다.
 
-```bash
-# Claude Code
-/plugin marketplace add https://github.com/treylom/tofukyung-plugins.git
-/plugin install prompt-engineering-skills
+Claude Code 대화창에 한 줄씩 입력하세요.
 
-# ChatGPT (Codex CLI)
+```bash
+/plugin marketplace add https://github.com/treylom/tofukyung-plugins.git
+/plugin install prompt-engineering-skills@tofukyung-plugins
+```
+
+ChatGPT (Codex CLI) 는 터미널에서 입력합니다.
+
+```bash
 codex plugin marketplace add treylom/tofukyung-plugins
 codex plugin add prompt-engineering-skills@tofukyung-plugins
 ```
+
+Claude Code 는 외부 마켓의 자동 업데이트가 처음에는 꺼져 있습니다. 켜 두시길 권합니다: /plugin → Marketplaces → tofukyung-plugins → Turn on auto-update. 이 마켓에서 설치한 플러그인에 모두 적용됩니다.
 
 ## 커버리지
 

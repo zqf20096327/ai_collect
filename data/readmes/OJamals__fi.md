@@ -8,7 +8,7 @@
 
 fi is an open-source coding app for macOS, Windows, and Linux.<br>Switch models in the same chat and let agents work across your code, desktop, and browser.
 
-**[Download fi 1.0.6][stable]** · [macOS][mac] · [Windows][win] · [Linux][linux] · [Project memory](#project-memory) · [Chrome connector](#fi-for-chrome) · [Get started](#get-started)
+**[Download fi 1.0.7][stable]** · [macOS][mac] · [Windows][win] · [Linux][linux] · [Project memory](#project-memory) · [Chrome connector](#fi-for-chrome) · [Get started](#get-started)
 
 [![Latest stable release](https://img.shields.io/github/v/release/OJamals/fi?label=stable)](https://github.com/OJamals/fi/releases/latest) [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -24,20 +24,21 @@ Build a drum machine with Codex, then ask Claude to add a bass line in the same 
 
 [film]: https://github.com/OJamals/fi/raw/refs/heads/fi-readme-assets/2026-12-19/fi-extended.mp4
 
-## What’s new in 1.0.6
+## What’s new in 1.0.7
 
-[fi Desktop 1.0.6][stable] is the latest stable release for [macOS on Apple silicon][mac], [Windows x64][win] and [Linux x64][linux].
+[fi Desktop 1.0.7][stable] is available for [macOS on Apple silicon][mac], [Windows x64][win] and [Linux x64][linux].
 
-[stable]: https://github.com/OJamals/fi/releases/tag/v1.0.6
-[mac]: https://github.com/OJamals/fi/releases/download/v1.0.6/fi-1.0.6-mac-arm64.dmg
-[win]: https://github.com/OJamals/fi/releases/download/v1.0.6/fi-1.0.6-win-x64-unsigned.exe
-[linux]: https://github.com/OJamals/fi/releases/download/v1.0.6/fi-1.0.6-linux-x64.AppImage
+[stable]: https://github.com/OJamals/fi/releases/tag/v1.0.7
+[mac]: https://github.com/OJamals/fi/releases/download/v1.0.7/fi-1.0.7-mac-arm64.dmg
+[win]: https://github.com/OJamals/fi/releases/download/v1.0.7/fi-1.0.7-win-x64-unsigned.exe
+[linux]: https://github.com/OJamals/fi/releases/download/v1.0.7/fi-1.0.7-linux-x64.AppImage
 
-- **[Recall a decision in another chat](#project-memory).** Automatic searches earlier conversations in the same project, even when you phrase a question differently. It checks whether a passage addresses the detail you asked for and skips replies that only say “I don’t know.”
-- **[Work in background tabs](#fi-for-chrome).** Assign tabs to Desktop with the Chrome 3 connector. fi can work across tabs and check the results while you keep typing in your current tab.
-- **[Watch an approved app](apps/desktop/README.md#native-computer-use).** Open **Preview window** to follow native Computer Use on macOS and Windows.
+- **[Browse plugins in one place](#plugins-and-app-control).** **Plugins → Browse** lists the Claude, Codex and fi catalogs. See what a plugin contains before you install it, then turn each skill, MCP server and hook on or off.
+- **[Reuse more of the provider cache](docs/agent-presets.md).** Automatic keeps its instructions stable within a chat, so providers reprocess less of the conversation on each request.
+- **[Clearer provider errors](docs/user/guide/providers.md).** fi says when a provider no longer offers a model and leaves that model out of the picker. It also explains when Google wants you to verify an Antigravity account.
+- **Current models.** Claude Opus 5.6 and Sonnet 5.6 are included, and a list with every fetched model keeps itself up to date.
 
-If you use custom profiles, review the changes to [agent presets](docs/upgrade-guide/v1.0.4/adaptive-cordis/guide.md), [image input checks](docs/upgrade-guide/v1.0.4/image-input/guide.md), and [subscription output limits](docs/upgrade-guide/v1.0.4/subscription-output/guide.md). When a model omits its image capabilities, fi may send a synthetic image to check support. Your provider may charge for that request.
+If you use custom profiles or the optional SQLite storage, read the [1.0.6 upgrade guides](docs/upgrade-guide/v1.0.6) first.
 
 ## Features
 
@@ -57,7 +58,7 @@ Open two chats in the same project folder. Tell the first chat “We decided tha
 
 ![fi searches the Website project locally and quotes the earlier color decision in the second chat’s logged prompt.](docs/assets/project-memory.svg)
 
-The search runs locally. Your selected model provider can receive a matching excerpt, even if you used another provider in the first chat. A focused question gets at most one excerpt. A recap can include two. The entire conversation memory section fits in 768 UTF-8 bytes. If no match qualifies, fi leaves it out.
+The search runs locally. Your selected model provider can receive a matching excerpt, even if you used another provider in the first chat. A focused question gets at most one excerpt. A recap can include two. The entire conversation memory section fits in 909 UTF-8 bytes. If no match qualifies, fi leaves it out.
 
 Add **Ignore project memory** to a request to skip excerpts for that turn. See [project memory controls](docs/agent-presets.md#what-the-model-receives) to manage preferences, reset recall or disable sharing.
 
@@ -85,11 +86,11 @@ See the [datasets, latency measurements and error breakdown](packages/core/agent
 - **[Agent Teams](packages/experimental/agent-team-profile/README.md).** Ask a lead agent to split work among named teammates. Track progress on a shared task board.
 - **[Automations](docs/user/guide/schedule.md).** Schedule one-time or recurring follow-ups in a chat. Try “Remind me to review open issues every Monday at 9 AM.”
 
-Turn on **Agent Teams** or **Automation tasks** under **Plugins → Experimental plugins**. Keep fi running for on-time reminders.
+Turn on **Agent Teams** or **Automation tasks** under **Plugins → Installed → Experimental plugins**. Keep fi running for on-time reminders.
 
 ### Plugins and app control
 
-- **[Claude Code and Codex plugins](packages/extensions/plugin-compat/README.md).** Download plugins directly from **Plugins → Plugin repositories**. Start a new chat to use skills from both catalogs together. Imported MCP servers and hooks stay off until you enable them.
+- **[Claude Code and Codex plugins](packages/extensions/plugin-compat/README.md).** Download plugins directly from **Plugins → Browse**. Start a new chat to use skills from both catalogs together. Imported MCP servers and hooks stay off until you enable them.
 - **[DeepSeek Harness plugins](packages/client/ui-plugin-manager/README.md#installing-a-bundle).** Choose **Plugins → Add plugin** to install a compatible bundle by package name, Git URL, or local path.
 - **[Native Computer Use](packages/computer-use/cua/README.md).** Inspect controls, read text from part of a window, and verify edits in approved macOS and Windows apps. Choose **Preview window** in chat to watch the work.
 - **[Browser Use](#fi-for-chrome).** Keep working in your current tab while fi compares other tabs, fills a draft, or waits for a confirmation. See the [live benchmark](#computer-and-browser-use-benchmark) for timings and completion rates.
@@ -108,7 +109,7 @@ Turn on **Agent Teams** or **Automation tasks** under **Plugins → Experimental
 
 ## Get started
 
-1. [Download fi 1.0.6][stable] for macOS, Windows, or Linux and open a project folder.
+1. [Download fi 1.0.7][stable] for macOS, Windows, or Linux and open a project folder.
 2. In **Settings → Models**, sign in with a subscription or add an [API key or custom endpoint](docs/user/guide/providers.md).
 3. Choose a model beside the message box. Ask “How do I run this project’s tests?” Then switch models and ask “Run them and explain any failures.”
 
@@ -119,7 +120,7 @@ Review [tool permissions](docs/SAFETY.md) before granting access to files, comma
 <details>
 <summary>Installer files and updates</summary>
 
-| Platform | 1.0.6 stable | Signing |
+| Platform | 1.0.7 stable | Signing |
 |---|---|---|
 | macOS · Apple silicon | [DMG][mac] | Signed and notarized |
 | Windows · x64 | [EXE][win] | Unsigned |
@@ -143,9 +144,9 @@ Choose **Settings → Models → Sign in with your subscription** for each provi
 
 ## fi for Chrome
 
-[Desktop 1.0.6][stable] includes **fi for Chrome 3.0**. The connector works while another tab is selected or Chrome is minimized. You can leave native Computer Use off.
+fi Desktop includes **fi for Chrome 3.0**. The connector works while another tab is selected or Chrome is minimized. You can leave native Computer Use off.
 
-1. In the updated Desktop app, open **Plugins → Computer Use → fi for Chrome → Set up in Chrome**.
+1. In the updated Desktop app, open **Plugins → Installed → Computer Use → fi for Chrome → Set up in Chrome**.
 2. At `chrome://extensions`, remove any old side panel version, enable **Developer mode**, choose **Load unpacked** and select the entire `fi-tabs` folder. Use Chrome 116 or later.
 3. Keep Desktop running. Open **fi for Chrome** in the toolbar and check for **Connected**. Choose **Assign this tab**, or ask Desktop to find an existing tab by title or site.
 
@@ -195,10 +196,10 @@ Across all 84 browser attempts, Chromium recorded zero tab activations and the f
 
 ## Run from source
 
-Install Node.js `^22.19.0 || >=24.0.0` and use the pnpm version pinned in the checkout’s `package.json`. To build the stable release, check out the [1.0.6 release tag](https://github.com/OJamals/fi/tree/v1.0.6).
+Install Node.js `^22.19.0 || >=24.0.0` and use the pnpm version pinned in the checkout’s `package.json`. To build the stable release, check out the [1.0.7 release tag](https://github.com/OJamals/fi/tree/v1.0.7).
 
 ```sh
-git clone --depth 1 --branch v1.0.6 https://github.com/OJamals/fi.git
+git clone --depth 1 --branch v1.0.7 https://github.com/OJamals/fi.git
 cd fi
 pnpm install
 pnpm run build

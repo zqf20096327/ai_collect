@@ -34,9 +34,9 @@ Paperless IQ goes deeper on every dimension — more providers, more control, st
 
 ### Full Document Analysis — understands what you have
 
-Every document is sent to the LLM with its OCR text. The LLM returns structured JSON: title, tags, correspondent, document type, storage path, and any custom fields. Suggestions land in an approval queue so nothing touches your archive without your sign-off.
+Every document is sent to the LLM with its OCR text. The LLM returns structured JSON: title, tags, correspondent, document type, storage path, document date, and any custom fields. Suggestions land in an approval queue so nothing touches your archive without your sign-off.
 
-**Smart entity selection** keeps prompts tight and accuracy high: instead of listing all 500 of your tags, ChromaDB or Qdrant finds the 10–20 documents most similar to the one being analysed, and only the entities that appear on those documents go into the prompt. The LLM picks from a focused, relevant shortlist — not a phone book.
+**Smart entity selection** keeps prompts tight and accuracy high: instead of listing all 500 of your tags, ChromaDB or Qdrant finds the 10–20 documents most similar to the one being analysed, and those documents (as ranked examples with their metadata) and their entities go into the prompt, plus the most used entities. The LLM picks from a focused, relevant shortlist — not a phone book.
 
 **Per-field instructions** let you teach the LLM your conventions: "always use the full legal company name for correspondent", "storage path format: `invoices/YYYY/MM`". Per-document-type prompt overrides handle invoices differently from contracts, letters differently from receipts.
 
@@ -64,7 +64,7 @@ Ask questions about your document archive in natural language and get answers gr
 
 Discovery is more than a search box:
 
-- **Multi-turn conversations** with query reformulation — follow-ups like "when does that one expire?" are rewritten into standalone search queries before hitting the vector store
+- **Multi-turn conversations** with query reformulation — follow-ups like "when does that one expire?" are rewritten into standalone search queries before hitting the vector store, and a correspondent, document type, tag or date range named in them ranks matching documents first
 - **Automatic conversation compression** — sessions are unlimited; older turns are summarised into a rolling prose summary so the context window stays bounded
 - **Long-term memory** — when you close a session, the LLM extracts memorable facts ("Telekom contract ends 2025-08, €30/month") and stores them. Duplicate facts are deduplicated by cosine similarity, not accumulated. The next session starts with those facts already in context.
 - **Memory management** — Settings → Memories lists every stored fact with inline edit and delete
@@ -84,7 +84,7 @@ With Qdrant you get:
 
 The Library page gives administrators tools to keep the entity space clean and the LLM context tight. It is gated behind the `can_groom` permission flag.
 
-- **Entity descriptions** — write or auto-generate LLM descriptions for every tag, correspondent, and document type. These descriptions are injected into the smart entity selection prompt so the LLM can distinguish between similarly-named entities and make better-informed picks from the shortlist.
+- **Entity descriptions** — write or auto-generate LLM descriptions for every tag, correspondent, and document type. While grooming is enabled, these descriptions are added to the analysis prompt so the LLM can distinguish between similarly-named entities, and excluded entities are not offered.
 - **Deduplication** — detects near-duplicate entities using a combination of fuzzy name matching and embedding cosine similarity (both thresholds configurable). One click merges duplicates in Paperless-NGX, consolidating all document assignments automatically.
 - **Mismatch scan** — re-analyses already-approved documents against the current entity set and flags ones where the LLM would now suggest different tags, correspondents, or document types. Useful after bulk merges or entity renames to catch stale assignments.
 - **Scheduled scans** — mismatch scans run automatically on a configurable cron schedule; on-demand scan also available.
@@ -130,8 +130,8 @@ Most tools give you one knob. Paperless IQ gives you a control panel:
 ## Features
 
 ### AI Metadata Analysis
-- **Automatic metadata suggestions** — document OCR text or vision-transcribed content is sent to an LLM which returns structured metadata: title, tags, correspondent, document type, storage path, and custom fields
-- **Smart entity selection** — vector similarity finds similar previously-processed documents and sends only the relevant subset of tags / correspondents / types to the LLM, reducing prompt size and improving accuracy
+- **Automatic metadata suggestions** — document OCR text or vision-transcribed content is sent to an LLM which returns structured metadata: title, tags, correspondent, document type, storage path, document date, and custom fields
+- **Smart entity selection** — vector similarity finds similar previously-processed documents, lists them in the prompt as examples (title, correspondent, type, tags, storage path, date, custom field values) and narrows the tag / correspondent / type lists to theirs plus the most used ones
 - **Per-field instructions** — tell the LLM exactly how to populate each metadata field
 - **Per-document-type prompt overrides** — different prompt templates for invoices vs. contracts vs. letters
 - **New value detection** — suggested values that don't exist in Paperless-NGX are highlighted; creation policies control whether they can be created on approval
@@ -147,7 +147,7 @@ Most tools give you one knob. Paperless IQ gives you a control panel:
 - **Approval queue** — every suggestion is staged for review before anything is written to Paperless-NGX
 - **Suggestion stacking** — multiple analysis runs on the same document are shown as tabs, ordered chronologically with the newest active; approving one supersedes its siblings
 - **Duplicate highlighting** — when a re-analysis produces a suggestion similar to an earlier one, changed fields are highlighted so you can see exactly what differs
-- **Editable suggestions** — edit title, tags, correspondent, document type, storage path, and custom fields inline before approving
+- **Editable suggestions** — edit title, tags, correspondent, document type, storage path, document date, and custom fields inline before approving
 - **Keep existing tags** — merge suggested tags with a document's current tags instead of replacing them
 - **Batch actions** — approve or reject multiple suggestions at once
 - **Auto-apply mode** — opt-in bypass of the approval queue for fully automated pipelines
@@ -185,7 +185,7 @@ Most tools give you one knob. Paperless IQ gives you a control panel:
 - **Configurable retention** — audit entries are automatically pruned after a configurable number of days (minimum 90)
 
 ### Library — Entity Grooming
-- **Entity descriptions** — write or LLM-generate descriptions for every tag, correspondent, and document type; injected into smart entity selection prompts so the LLM distinguishes similarly-named entities
+- **Entity descriptions** — write or LLM-generate descriptions for every tag, correspondent, and document type; added to the analysis prompt so the LLM distinguishes similarly-named entities; excluded ones are not offered
 - **Deduplication** — finds near-duplicate entity names via fuzzy string matching and embedding cosine similarity; merge candidates in Paperless-NGX with one click, reassigning all documents automatically
 - **Dismissals** — suppress individual dedup pairs that are intentionally distinct (dismissed pairs are not re-surfaced)
 - **Mismatch scan** — re-analyses approved documents against the current entity set and surfaces ones where the LLM would now suggest different metadata; runs on-demand or on a cron schedule
@@ -358,6 +358,7 @@ Set `SECRET_KEY` explicitly only if you need to restore an encrypted database fr
 |----------|---------|---------|
 | `PIQ_LLM_PROVIDER` | `ollama` | `ollama` · `anthropic` · `openai` · `bedrock` |
 | `PIQ_LLM_MODEL` | `llama3` | Model name (provider-specific) |
+| `PIQ_UTILITY_MODEL` | — | Model for short helper calls (currently the Discovery query rewrite). Empty uses `PIQ_LLM_MODEL`. Same endpoint and credentials as the LLM provider. |
 | `PIQ_LLM_CREDENTIALS` | — | API key (Anthropic/OpenAI) or JSON credentials (Bedrock) |
 | `PIQ_OPENAI_BASE_URL` | — | Custom base URL for OpenAI-compatible APIs (e.g. LM Studio, Open WebUI). Overrides the default OpenAI endpoint. |
 | `PIQ_OLLAMA_URL` | `http://localhost:11434` | Ollama server URL |
@@ -375,6 +376,7 @@ Set `SECRET_KEY` explicitly only if you need to restore an encrypted database fr
 |----------|---------|---------|
 | `PIQ_SMART_ENTITY_SELECTION` | `true` | Use vector similarity for entity pre-selection |
 | `PIQ_SIMILAR_DOCS_COUNT` | `10` | Similar documents to retrieve for entity selection |
+| `PIQ_SIMILAR_DOCS_MIN_SCORE` | `0.0` | Minimum dense similarity (0–1) of a similar document used as an example; `0.0` = off |
 | `PIQ_FREQUENCY_FALLBACK_COUNT` | `20` | Top-N frequent entities used as fallback |
 | `PIQ_TAG_CREATION_POLICY` | `existing_only` | `existing_only` or `allow_new` |
 | `PIQ_CORRESPONDENT_CREATION_POLICY` | `existing_only` | `existing_only` or `allow_new` |
@@ -399,6 +401,7 @@ Set `SECRET_KEY` explicitly only if you need to restore an encrypted database fr
 |----------|---------|---------|
 | `PIQ_SEARCH_OVERFETCH_MULTIPLIER` | `3` | Retrieve N× more candidates before filtering |
 | `PIQ_SEARCH_MIN_SCORE` | `0.0` | Minimum similarity score threshold |
+| `PIQ_DISCOVERY_TOP_N` | `8` | `1`–`50`. Discovery sends the model up to 2 × this many passages |
 | `PIQ_CHUNK_SIZE` | `1000` | Text chunk size for indexing |
 | `PIQ_CHUNK_OVERLAP` | `200` | Overlap between consecutive chunks |
 | `PIQ_CHUNK_STRATEGY` | `fixed` | Chunking strategy |
@@ -415,6 +418,7 @@ Set `SECRET_KEY` explicitly only if you need to restore an encrypted database fr
 | `PIQ_QDRANT_HNSW_M` | `16` | Qdrant HNSW M parameter |
 | `PIQ_QDRANT_QUANTIZATION` | `none` | `none` · `scalar` · `binary` |
 | `PIQ_QDRANT_HYBRID_SEARCH` | `false` | Enable dense + sparse BM25 hybrid search |
+| `PIQ_QDRANT_SPARSE_LANGUAGE` | `auto` | Stemming language of the BM25 half; `auto` follows `PIQ_TARGET_LANGUAGE`, else English |
 
 #### Automation
 

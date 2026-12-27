@@ -56,6 +56,14 @@ cd gwq
 go build -o gwq ./cmd/gwq
 ```
 
+### Verify a download
+
+To check that GitHub Actions built an archive from this repository, run this command. It works for releases after v0.2.1:
+
+```bash
+gh attestation verify gwq_Darwin_arm64.tar.gz --repo d-kuro/gwq
+```
+
 ## Quick Start
 
 ```bash
@@ -200,6 +208,8 @@ gwq remove --dry-run feature/old
 ```
 
 **Flags**: `-f` (force), `-b` (delete branch), `--force-delete-branch`, `-g` (global), `--dry-run`
+
+A worktree that contains another worktree of the same repository is not removed, even with `-f`. Remove the inner one first.
 
 ### `gwq status`
 

@@ -10,7 +10,6 @@ Self-hosted, open source, and built in Rust. General Bots gives you 80 sovereign
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange.svg?logo=rust&logoColor=white)](https://www.rust-lang.org/)
-[![Version](https://img.shields.io/badge/version-7.2.2-informational.svg)](https://github.com/generalbots/generalbots/releases)
 [![Contributors](https://img.shields.io/github/contributors/generalbots/generalbots?style=flat)](https://github.com/generalbots/generalbots/graphs/contributors)
 [![Stars](https://img.shields.io/github/stars/generalbots/generalbots?style=flat)](https://github.com/generalbots/generalbots/stargazers)
 [![Forks](https://img.shields.io/github/forks/generalbots/generalbots?style=flat)](https://github.com/generalbots/generalbots/network/members)
@@ -26,6 +25,79 @@ Self-hosted, open source, and built in Rust. General Bots gives you 80 sovereign
 <a href="https://github.com/generalbots/generalbots/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=generalbots/generalbots" alt="Contributors to General Bots" />
 </a>
+
+---
+
+## Winter of Code 6.0 — Student Contributor Guide
+
+<p align="center">
+  <a href="https://www.winter-of-code-6.tech/orgsPage/generalbots">
+    <img src=".github/woc/woc6-generalbots.png" alt="General Bots at Winter of Code 6.0 — Unlock innovation" width="420">
+  </a>
+</p>
+
+**General Bots is a Winter of Code 6.0 organisation.** We are looking for students who want real open-source engineering experience and a path to build their own sovereign AI company on their own cloud and stack. Read **[AGENTS.md](./AGENTS.md)** before opening a pull request.
+
+- **Start here (pinned):** **[WoC 6.0 — START HERE: choose your path (#4855)](https://github.com/generalbots/generalbots/issues/4855)**
+- **Official organisation page:** https://www.winter-of-code-6.tech/orgsPage/generalbots
+- **Mentor:** Rodrigo Rodriguez — founder & software architect, Pragmatismo / General Bots
+
+### Pick your path
+
+| # | Focus area | GitHub label |
+|---|------------|--------------|
+| 1 | **Chat/Drive** — Chat, Drive, files, uploads, search, sharing, RAG, agents, WebSocket, offline | `Chat/Drive` |
+| 2 | **Office Apps** — Docs, Sheets, Slides, Email/Mail: editing fidelity, import/export, collaboration | `Office Apps` |
+| 3 | **Business Apps** — XRM, Billing, POS, Retail, HR, Tax, Banking, Campaigns, Approvals, Tickets | `Business Apps` |
+| 4 | **Utility Apps** — Calendar, Tasks, Meet, Notes, People, Database, Research, Translation, Weather, Photos, Player, Browser, Terminal, Settings | `Utility Apps` |
+| 5 | **Vibe** — AI Dev Environment: projects, code generation, databases, deploy/publish, Incus VMs, metering | `Vibe` |
+| 6 | **Channels & Integrations** — Email, WhatsApp, Telegram, Teams, Slack, SMS, voice, OAuth2, webhooks, sync/retry, redaction | `Channels & Integrations` |
+| 7 | **Architecture** — Rust crates, multi-tenancy, RBAC, security, storage, mail, RAG, observability, migrations, backups | `Architecture` |
+| 8 | **Cloud/SaaS & Entrepreneurship** — provisioning, sovereign cloud, domains/white-label, billing/metering, onboarding, go-to-market | `Cloud/SaaS` |
+
+Each student picks **one primary area** (or a clearly scoped slice across two), proposes/claims a small issue, and closes a **sliced MVP** inside the platform as it exists today — the idea comes first, delivery is the consequence.
+
+### Team workflow — work directly on `main` (AI-managed merge)
+
+We work as a large parallel team **directly on `main` in the canonical repository** `generalbots/generalbots` — no fork and no PR required. This keeps speed, SEO, CI and continuous integration on the same repository. An **AI merge manager plus a responsible maintainer** coordinate integration and resolve conflicts.
+
+1. **Request your repo invite by email.** Email the mentor **Rodrigo Rodriguez — me@rodrigorodriguez.com** with your **GitHub username**, the email linked to your GitHub account, your **chosen path** and the subject `WoC 6.0 repo invite`. Accept the collaborator invite before you start.
+2. **Claim the work first.** Comment on [#4855](https://github.com/generalbots/generalbots/issues/4855) with your name, chosen path and the issue/slice you want. One student per issue; a mentor confirms the claim and adds `woc-6.0` plus the area label (`good first issue` where applicable).
+3. **Clone the canonical repo and start from `main`:**
+   ```bash
+   git clone https://github.com/generalbots/generalbots.git
+   cd generalbots
+   git fetch origin
+   git checkout main
+   git pull --rebase origin main
+   ```
+   Install dependencies with `./DEV-DEPENDENCIES.sh --user` and run the local stack with `./restart.sh --user`.
+4. **Work directly on `main`** for one issue/slice. Keep commits small and stage explicit paths only (never `git add -A`). Before every push run `git pull --rebase --autostash origin main`, run the focused tests/checks and `git diff --check`, then `git push origin main`.
+5. **Branches only when needed.** If a change is large, risky, or conflicts with other active work, create a branch named with the **EPIC/Issue number**: `issue-<number>-<short-name>` or `epic-<number>-<short-name>` (for example `issue-4855-woc-guide`). Merge it back to `main` with the AI merge manager / responsible maintainer.
+6. **Read [`AGENTS.md`](./AGENTS.md)** and follow it: no production `unwrap()`/`expect()`, no `#[allow()]` suppressions, no CDN assets, source files under 450 lines, localized strings in all 10 locale catalogs, tests for behavior changes, and documentation in the separate [BotBook](https://github.com/generalbots/botbook) repository (do not add scattered `.md` files here).
+7. **Verify before pushing:** run focused tests/checks for your area, add screenshots for UI changes where relevant, and confirm no secrets/PII are included.
+8. **Never force-push and never rewrite shared history.** If a push is rejected, `git pull --rebase origin main`; if conflicts are unclear, coordinate in the issue with the responsible maintainer before proceeding. Keep the issue open until verification evidence is recorded.
+9. **Weekly update:** comment on your claimed issue every week:
+   ```md
+   ### WoC 6.0 weekly update — <name> — <date>
+   - Path / issue:
+   - Technical progress / commits / branches:
+   - Own cloud / company progress:
+   - Next step:
+   - Blockers / help needed:
+   ```
+
+### Suggested milestones
+
+1. **Discovery & scope** — audit your area, select/propose a starter issue, define your target market and draft the company/cloud architecture.
+2. **Technical contribution** — deliver merged code (direct on `main`, or via a numbered branch when needed) with tests and docs where applicable.
+3. **Own cloud deployment** — deploy General Bots on your own cloud/stack (even a home data center) using the open-source Cloud/SaaS management; configure tenant, branding, backups and onboarding.
+4. **AI company & first customers** — define positioning, pricing and packages; onboard a pilot customer/design partner; collect feedback.
+5. **Final delivery** — public technical demo, repeatable deployment/sales playbook, company landing page and usage/cost/feedback metrics.
+
+**Timeline:** see the [official WoC 6.0 organisation page](https://www.winter-of-code-6.tech/orgsPage/generalbots) for updates. Mentor availability: Community Bonding **25–31 Jan 2027**, Coding **1 Feb–15 Mar 2027**, Final evaluation **16–31 Mar 2027**.
+
+All student contributions are released under the repository's **MIT licence** with credit in release notes and contributor listings. Let's unlock innovation together.
 
 ---
 
@@ -75,7 +147,7 @@ TALK "Hi! I can check orders or open a ticket for you."
 
 ## Applications
 
-Every application is a self-contained module that can be deployed alone or as part of the whole platform. This repository ships **80 suite applications** and **113 backend crates**; the catalogue below is the platform map, and every entry has its own icon in [`.github/svg/`](./.github/svg).
+Every application is a self-contained module that can be deployed alone or as part of the whole platform. This repository ships **80 suite applications** and **137 backend crates**; the catalogue below is the platform map, and every entry has its own icon in [`.github/svg/`](./.github/svg).
 
 | | Application | What it does |
 |---|-------------|--------------|
@@ -97,7 +169,7 @@ Every application is a self-contained module that can be deployed alone or as pa
 | <img src=".github/svg/calendar.svg" width="32"> | **Calendar**<br><sub>Business & Productivity</sub> | CalDAV integration with event creation, conflict detection and automated reminder workflows. Syncs with Google, Outlook and Apple Calendar. |
 | <img src=".github/svg/email.svg" width="32"> | **Email**<br><sub>Business & Productivity</sub> | IMAP/SMTP integration with automatic templating, attachment handling and trigger-based workflows across inbox, starred, sent and scheduled folders. |
 | <img src=".github/svg/meet.svg" width="32"> | **Meet / Video**<br><sub>Business & Productivity</sub> | Video conferencing with screen sharing, recording, transcription and auto-generated meeting notes. |
-| <img src=".github/svg/documents.svg" width="32"> | **Documents, Sheets & Slides**<br><sub>Business & Productivity</sub> | Office-compatible document processing. Read and generate Word, Excel and PowerPoint files from templates. |
+| <img src=".github/svg/documents.svg" width="32"> | **Documents, Sheets & Slides**<br><sub>Business & Productivity</sub> | Docs, Sheets and Slides editors with office-file import/export, formula evaluation and AI assistance. |
 | <img src=".github/svg/channels.svg" width="32"> | **WhatsApp & Teams**<br><sub>Business & Productivity</sub> | WhatsApp Business API and the MS Teams bot framework, with template messages, proactive notifications and rich media. |
 | <img src=".github/svg/crm.svg" width="32"> | **People / CRM**<br><sub>Business & Productivity</sub> | Contact management with CRM-style relationship tracking, tagging, deal pipelines and automated follow-up reminders. |
 | <img src=".github/svg/knowledge-base.svg" width="32"> | **Knowledge Base**<br><sub>AI & Intelligence</sub> | Automatic document ingestion with chunking, embedding and semantic search. PDFs, Word files and web pages all become queryable. |
@@ -123,7 +195,7 @@ Two Rust services, one workspace, thirteen platform services behind them.
 
 The full picture, top to bottom. **Clients and channels** reach **Caddy**, which routes to **botui** (three ports, one binary) and **botserver** (`8080`, HTTP and WebSocket). Inside botserver a message runs `channel_entry → consent_gate → start.bas → kb/RAG → api_catalog → tool_exec → sink`, over the BASIC (Rhai) engine, the drive compiler and the app registry that gives the model a UI automation surface. Below that sit the **AI layer** — `botllm` routing across Claude, Bedrock, Vertex, GLM, Kimi, Kiro or a local llama.cpp — the **data services** (PostgreSQL, Vault, Valkey, OtterIO, Zitadel, Qdrant, Stalwart, LiveKit) and the **drive tenancy model** (`{org}.gborg → {workspace}.gbai → {bot}`) that `drive_monitors` discovers from object storage at runtime.
 
-**botserver** is the platform core: 113 domain crates, one per business domain (`botcrm`, `botcalendar`, `botdrive`, `botlearn`, `botcloud`, …). Business logic belongs there, not in the API surface.
+**botserver** is the platform core: 137 domain and support crates (`botcrm`, `botcalendar`, `botdrive`, `botlearn`, `botcloud`, …). Business logic belongs there, not in the API surface.
 
 **botui** serves the front end on three ports from a single binary: the desktop suite on `3000`, the cloud/SaaS pages on `4000`, and login/signup on `5000`.
 
@@ -146,11 +218,11 @@ The long-form version — every module, the two security crates, the RAG modes �
 
 ### Download the desktop app (Linux x86_64)
 
-Product releases use `vMAJOR.MINOR.PATCH` tags. The `latest` links always point at the newest product release, which carries the desktop installer and its checksums:
+Product releases use `vMAJOR.MINOR.PATCH` tags and carry the desktop assets. General Bots Lite is published separately under `gblite-v*` tags and takes GitHub's `/releases/latest` alias, so pin the newest `v*` product tag from the [Releases page](https://github.com/generalbots/generalbots/releases) (replace `v7.0.36` in the commands below when a newer product tag is available):
 
 ```bash
-curl -fL -O https://github.com/generalbots/generalbots/releases/latest/download/generalbots-linux-x86_64.tar.gz
-curl -fL -O https://github.com/generalbots/generalbots/releases/latest/download/SHA256SUMS-linux
+curl -fL -O https://github.com/generalbots/generalbots/releases/download/v7.0.36/generalbots-linux-x86_64.tar.gz
+curl -fL -O https://github.com/generalbots/generalbots/releases/download/v7.0.36/SHA256SUMS-linux
 sha256sum -c <(grep ' generalbots-linux-x86_64.tar.gz' SHA256SUMS-linux)
 tar -xzf generalbots-linux-x86_64.tar.gz
 cd generalbots-*-linux-x86_64
@@ -158,7 +230,7 @@ cd generalbots-*-linux-x86_64
 general-bots        # first run opens the setup wizard
 ```
 
-Windows and macOS builds are published as `-windows` and `-macos` pre-releases so they never take `latest`; component builds (`alm-*`, `pythonbox-*`, `drive-bin-*`) are pre-releases too. See [`desktop/linux/README.txt`](./desktop/linux/README.txt) for the full platform matrix.
+Component (`alm-*`, `pythonbox-*`, `drive-bin-*`) and mobile builds are pre-releases. See [`desktop/linux/README.txt`](./desktop/linux/README.txt) for the full platform matrix.
 
 ### Requirements
 
@@ -190,7 +262,7 @@ Once it is up:
 - **Suite** → http://localhost:3000
 - **Cloud** → http://localhost:4000
 - **Login** → http://localhost:5000/login
-- **API** → http://localhost:8080/health
+- **API** → http://localhost:8080/health (use `http://localhost:$PORT/health`, default `3080`, for the rootless `./restart.sh --user` profile)
 
 First boot downloads the stack and models, so give it a few minutes. Logs go to `botserver.log` and `botui.log`:
 
@@ -236,7 +308,7 @@ Browse the [BASIC keyword reference](https://github.com/generalbots/botbook/blob
 
 | Directory | What it is |
 |-----------|------------|
-| `botserver/` | Platform core — API, agents, BASIC engine, 113 crates |
+| `botserver/` | Platform core — API, agents, BASIC engine, 137 crates |
 | `botui/` | Web front end — suite, cloud and login servers |
 | `botapp/` | Tauri desktop wrapper |
 | `botlib/` | Shared types and utilities |
@@ -244,7 +316,7 @@ Browse the [BASIC keyword reference](https://github.com/generalbots/botbook/blob
 | `bottest/` | Cross-crate integration tests |
 | `botdevice/` | Device and IoT integrations |
 | `botplugin/` | Browser extension |
-| `botmodels/` | Data-model tooling |
+| `botmodels/` | Multimodal AI inference service (Python) |
 
 This is a single repository — there are no git submodules. Push to `origin` for the public mirror; pushing to `alm` triggers the CI/CD pipeline that builds and deploys, so confirm first.
 
@@ -253,6 +325,8 @@ This is a single repository — there are no git submodules. Push to `origin` fo
 ## Contributing
 
 Read **[AGENTS.md](./AGENTS.md)** before opening a pull request. It carries the coding rules, security directives and testing workflow the project holds to: no `unwrap()`/`expect()` in production paths, no `#[allow()]` suppressions, no CDN assets, and files kept under 450 lines.
+
+**Winter of Code 6.0 students:** email **me@rodrigorodriguez.com** from the email linked to your GitHub account with your GitHub username and chosen path to receive direct collaborator access to `generalbots/generalbots` (no fork needed). Start at the pinned **[WoC 6.0 — START HERE (#4855)](https://github.com/generalbots/generalbots/issues/4855)**, pick an area/path, claim an issue and commit directly on `main` (no PR required; use an `issue-<number>-…` / `epic-<number>-…` branch only when needed). Post the weekly update on your issue.
 
 Before adding a `.md` file, search [BotBook](https://github.com/generalbots/botbook) for existing documentation.
 

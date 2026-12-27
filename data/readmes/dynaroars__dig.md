@@ -1,24 +1,39 @@
-# DIG
+# DIG — Dynamic invariant generation for nonlinear loops
 
+DIG infers numerical invariants from C programs and execution traces.
+For example, suppose a loop adds successive squares and we record the running sum `y` after `k` iterations.
 
-## Try out DIG live here: https://dig.roars.dev/
+| k | 0 | 1 | 2 | 3 | 4 | … |
+|---|---|---|---|---|---|---|
+| y | 0 | 1 | 5 | 14 | 30 | … |
 
-## Quick Install (CLI, no root required)
+From [30 observations](web/examples/ps3.csv), DIG discovers **6y = 2k³ + 3k² + k**, i.e., the sum of squares formula.
+The equation fits the trace.
+To see why it holds for every iteration under exact integer arithmetic, follow the [C loop walkthrough](https://dig.roars.dev/guide.html#loops).
+
+**[Try the trace online](https://dig.roars.dev/?example=csv_ps3#input)** ·
+[Analyze the C loop](https://dig.roars.dev/?example=nla_ps3#input) ·
+[Collect your own traces](https://dig.roars.dev/guide.html#traces) ·
+[Reproduce three NLA results](benchmark/README.md#reproduce-three-nonlinear-examples)
+
+## Quick start
+
+Install the `dig-inv` command and run the example from any directory.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/dynaroars/dig/dev/install.sh | sh
+curl -fsSLO https://raw.githubusercontent.com/dynaroars/dig/dev/web/examples/ps3.csv
+~/.local/bin/dig-inv ps3.csv -types eqt -maxdeg 3 -seed 1
 ```
 
-With optional LLM support (`-llm`):
+See [installation options](#setting-up-and-using-dig) for a local checkout, Docker, and optional LLM support.
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/dynaroars/dig/dev/install.sh | sh -s -- --llm
-```
+## What can DIG find?
 
-Installs `dig-inv` to `~/.local/bin/dig-inv` using an isolated Python 3.15 environment (see [Setting up and Using DIG](#setting-up-and-using-dig) for details and Docker/local options).
+DIG can infer loop invariants, postconditions, and properties at other program locations.
+With C source, DIG can use symbolic execution and Z3 to check candidates and search for counterexamples.
+See the [guide](https://dig.roars.dev/guide.html#loops) for the difference between checking traces, exploring symbolic states, and proving an invariant.
 
-
-**DIG** is an _invariant generation_ tool that discovers program properties at _arbitrary_ program locations (e.g., loop invariants, post conditions). DIG focuses on _numerical_ invariants and currently supports the following numerical relations:
 - *nonlinear/linear equalities* among arbitrary variables,  e.g.,  `x+y=5`, `x*y=z`, `x*3y^3 + 2*zw + pq + q^3 = 3`
 - *linear inequalities* (e.g., interval and octagonal invariants), e.g., `-4 <= x <= 7,  -2 <= - x - y <= 10`
 - *disjunction*:  certain types of disjunctions under the *min/max* forms, e.g., `max(x,y) <= z + 2`, and nonlinear forms, e.g., `x^2 −xy −xz +yz =0` is `(x −y)=0 v (x − z)=0`
@@ -35,22 +50,13 @@ DIG's numerical relations (in particular, nonlinear relations) have been used in
 - **Benchmarks**: The DIG project also produces a large set of **NLA** [benchmark programs](https://github.com/dynaroars/dig/tree/dev/benchmark) that contain nonlinear invariants.  Many of these programs are used in the annual SV-COMP (Software verification competition), e.g., [`dig-nla`](https://gitlab.com/sosy-lab/benchmarking/sv-benchmarks/-/tree/main/c/nla-digbench) and [`dig-nla-scaling`](https://gitlab.com/sosy-lab/benchmarking/sv-benchmarks/-/tree/main/c/nla-digbench-scaling).
 
 
-<!-- <details> -->
+## Which paper should I cite?
 
-<!-- <summary><kbd>details</kbd></summary> -->
-	
-<!-- DIG is written in Python and uses **Sympy** and **Z3**. It infers invariants using dynamic analysis, i.e., analyzing program execution traces.  If a C source code is available, DIG can check and refine invariants. -->
-<!-- DIG uses symbolic execution to collect symbolic states to check candidate invariants. -->
-<!-- DIG aims to be fully automated and can find good invariants with its default configuration (i.e., the user doesn't need to try different configurations for good performance).   -->
+- For dynamic inference from traces, see [DIG (TOSEM)](https://roars.dev/pubs/nguyen2014dig.pdf) and the [sum of squares trace](https://dig.roars.dev/?example=csv_ps3#input).
+- For inference with symbolic states and the NLA evaluation, see [Using Symbolic States to Infer Numerical Invariants (TSE)](https://roars.dev/pubs/nguyen2021using.pdf) and [Cohen’s division algorithm](https://dig.roars.dev/?example=nla_cohendiv#input).
+- For the tool demonstration, see [SymInfer (ICSE)](https://roars.dev/pubs/nguyen2022syminfer.pdf) and the [integer square root example](https://dig.roars.dev/?example=nla_sqrt1#input).
 
-<!-- </details> -->
-
-### :exclamation: Quick Info
-> - [various examples](./EXAMPLES.md) demonstrating the power of DIG.
-> - A good starting point to understand DIG and its usage at high level is reading our [ICSE'22 tool](https://dynaroars.github.io/pubs/nguyen2022syminfer.pdf) and [TSE'21](https://dynaroars.github.io/pubs/nguyen2021using.pdf) papers . 
-> - [FAQs](#question-faqs) might be useful for researches, e.g., what makes DIG different than others?
- 
-
+See also [examples](EXAMPLES.md), [FAQs](#question-faqs), and [publications and BibTeX](#page_with_curl-publications).
 
 ## Setting up and Using DIG 
 
@@ -539,7 +545,7 @@ $ ~/miniconda3/bin/python3  -O dig.py  ../benchmark/c/nla/sqrt1.c -types ieq -ic
   
 > What makes DIG different from other invariant generation tools? 
 
-- A good starting place to understanding DIG's technical details is our [TSE'21](https://dynaroars.github.io/pubs/nguyen2021using.pdf) paper.
+- A good starting place to understanding DIG's technical details is our [TSE'21](https://roars.dev/pubs/nguyen2021using.pdf) paper.
 - Main purpose of DIG is to discover the strongest possible invariants at desired locations, *not* to prove an assertion or post condition, which is the goal of many invariant tools.
   - Of course if the invariants found are stronger than the assertion or post condition, then those are proved
 - DIG infers invariants at arbitrary location and thus is not restricted to specific locations such as loops, e.g.,  inductive loop invariants
@@ -565,7 +571,7 @@ $ ~/miniconda3/bin/python3  -O dig.py  ../benchmark/c/nla/sqrt1.c -types ieq -ic
 
 <summary><kbd>BibTeX entries for citing DIG</kbd></summary>
 
-- Latest paper (TSE'21) on symbolic state and DIG
+- Symbolic states (TSE)
 ``` sh
 @article{nguyen2021using,
   title={Using symbolic states to infer numerical invariants},
@@ -597,14 +603,14 @@ $ ~/miniconda3/bin/python3  -O dig.py  ../benchmark/c/nla/sqrt1.c -types ieq -ic
 
 Technical information about DIG and projects build upon DIG can be found from these papers.  The `tool` paper (`ICSE22`) and `Symbolic States` paper (`TSE21`) are probably a good starting point.
 
-1. ThanhVu Nguyen, KimHao Nguyen, and Hai Duong. [**SymInfer: Inferring Numerical Invariants using Symbolic States**](https://dynaroars.github.io/pubs/nguyen2022syminfer.pdf). International Conference on Software Engineering-Tool Demo (ICSE-Demo), pages 197--201, 2022
-1. ThanhVu Nguyen, KimHao Nguyen, Matthew Dwyer. [**Using Symbolic States to Infer Numerical Invariants**](https://dynaroars.github.io/pubs/nguyen2021using.pdf). Transactions on Software Engineering (TSE), 2021
+1. ThanhVu Nguyen, KimHao Nguyen, and Hai Duong. [**SymInfer: Inferring Numerical Invariants using Symbolic States**](https://roars.dev/pubs/nguyen2022syminfer.pdf). International Conference on Software Engineering-Tool Demo (ICSE-Demo), pages 197--201, 2022
+1. ThanhVu Nguyen, KimHao Nguyen, Matthew Dwyer. [**Using Symbolic States to Infer Numerical Invariants**](https://roars.dev/pubs/nguyen2021using.pdf). Transactions on Software Engineering (TSE), 2021
 1. Didier Ishimwe, KimHao Nguyen, and ThanhVu Nguyen. **Dynaplex: Analyzing Program Complexity using Dynamically Inferred Recurrence Relations**, Proc. ACM Program. Lang. (OOPSLA), pages 1--23, 2021
 1. Ton Chanh Le, Timos Antonopoulos, Parisa Fathololumi, Eric Koskinen, ThanhVu Nguyen. **DynamiTe: Dynamic Termination and Non-termination** Proofs. Proc. ACM Program. Lang. (OOPSLA), 2020
 1. ThanhVu Nguyen, Didier Ishimwe, Alexey Malyshev, Timos Antonopoulos, and Quoc-Sang Phan. **Using Dynamically Inferred Invariants to Analyze Program Runtime Complexity**. Workshop on Software Security from Design to Deployment, 2020
 1. ThanhVu Nguyen, Matthew Dwyer, and William Visser. **SymInfer: Inferring Program Invariants using Symbolic States**. In Automated Software Engineering (ASE). IEEE, 2017.
 1. ThanhVu Nguyen, Timos Antopoulos, Andrew Ruef, and Michael Hicks. **A Counterexample-guided Approach to Finding Numerical Invariants**. In 11th Joint Meeting on Foundations of Software Engineering (ESEC/FSE), pages 605--615. ACM, 2017.
-1. ThanhVu Nguyen, Deepak Kapur, Westley Weimer, and Stephanie Forrest. **DIG: A Dynamic Invariant Generator for Polynomial and Array Invariants**. Transactions on Software Engineering Methodology (TOSEM), 23(4):30:1--30:30, 2014.
+1. ThanhVu Nguyen, Deepak Kapur, Westley Weimer, and Stephanie Forrest. [**DIG: A Dynamic Invariant Generator for Polynomial and Array Invariants**](https://roars.dev/pubs/nguyen2014dig.pdf). Transactions on Software Engineering Methodology (TOSEM), 23(4):30:1--30:30, 2014.
 1. ThanhVu Nguyen, Deepak Kapur, Westley Weimer, and Stephanie Forrest. **Using Dynamic Analysis to Generate Disjunctive Invariants**. In 36th International Conference on Software Engineering (ICSE), pages 608--619. IEEE, 2014.
 1. ThanhVu Nguyen, Deepak Kapur, Westley Weimer, and Stephanie Forrest. **Using Dynamic Analysis to Discover Polynomial and Array Invariants**. In 34th International Conference on Software Engineering (ICSE), pages 683--693. IEEE, 2012.  `Distinguish Paper Award`
 

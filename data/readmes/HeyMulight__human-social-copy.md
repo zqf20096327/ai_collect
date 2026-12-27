@@ -13,6 +13,12 @@
   <b>让你的AI写出的中文社交文案不再像AI，也更像你本人。</b>
 </p>
 
+![Human Social Copy · Notes / openers / final copy](.github/overview.svg)
+
+**先试一次**　先读一组改写对照，只给三条产品事实。让助手写两个开头，逐句检查有没有新增未经证实的体验。
+
+[改写对照](examples/before-after.md) · [通用提示词](prompts/universal-agent-prompt.md)
+
 ---
 
 ## 这是什么
@@ -69,7 +75,7 @@
 
 ```text
 按human-social-copy规则改写这段内容：
-https://github.com/0xMulight/human-social-copy
+https://github.com/HeyMulight/human-social-copy
 ```
 
 如果要写得像0xMulight本人，用这句话：
@@ -199,4 +205,4 @@ human-social-copy/
 
 ## 许可
 
-MIT © 2026 [0xMulight](https://github.com/0xMulight)
+MIT © 2026 [HeyMulight](https://github.com/HeyMulight)

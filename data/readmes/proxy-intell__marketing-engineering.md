@@ -143,17 +143,17 @@ set up "get cited in AI search" - https://marketingengineering.dev/setups/aeo.md
 
 ## AI search visibility (AEO)
 
+- [Semrush](https://www.semrush.com) - Tracks how a brand shows up in AI search answers, alongside keyword research, rank tracking and backlink data. · data · used by 7
 - [Perplexity Sonar API](https://docs.perplexity.ai) - API for answers grounded in live web search, returned with source citations. · data
-- [Semrush](https://www.semrush.com) - Tracks how a brand shows up in AI search answers, alongside keyword research, rank tracking and backlink data. · data
 
 ## Attribution & product analytics
 
-- [PostHog](https://posthog.com) - Open-source product analytics: events, funnels, session replay, feature flags and experiments. Self-hostable or cloud. · data · used by 3
+- [PostHog](https://posthog.com) - Open-source product analytics: events, funnels, session replay, feature flags and experiments. Self-hostable or cloud. · data · used by 14
 
 ## Billing, credits & paywalls
 
+- [Stripe](https://stripe.com) - Payments API with Checkout, subscriptions, invoicing and a customer billing portal. · used by 11
 - [Autumn](https://useautumn.com) - Billing layer on Stripe. Plans, credits and usage limits are defined in a config file; it tracks usage and keeps payments and webhooks in sync.
-- [Stripe](https://stripe.com) - Payments API with Checkout, subscriptions, invoicing and a customer billing portal.
 
 ## Bing & AI-search indexing
 
@@ -166,7 +166,7 @@ set up "get cited in AI search" - https://marketingengineering.dev/setups/aeo.md
 
 ## Competitor & market research
 
-- [Exa](https://exa.ai) - Web search API built for AI agents. Semantic search over the web, with page contents and structured results returned. · data
+- [Exa](https://exa.ai) - Web search API built for AI agents. Semantic search over the web, with page contents and structured results returned. · data · used by 17
 
 ## Creative strategy
 
@@ -187,7 +187,7 @@ set up "get cited in AI search" - https://marketingengineering.dev/setups/aeo.md
 
 ## Screenshots & browser automation
 
-- [Playwright](https://playwright.dev) - Browser automation library for Chromium, Firefox and WebKit. Drives pages, takes screenshots, runs end-to-end tests. Node, Python, Java and .NET.
+- [Playwright](https://playwright.dev) - Browser automation library for Chromium, Firefox and WebKit. Drives pages, takes screenshots, runs end-to-end tests. Node, Python, Java and .NET. · used by 17
 
 ## TikTok, Instagram & YouTube data
 

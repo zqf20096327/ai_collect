@@ -6,10 +6,10 @@
 [![GitHub stars](https://img.shields.io/badge/dynamic/json?label=Stars&query=%24.stargazers_count&url=https%3A%2F%2Fapi.github.com%2Frepos%2FZijian-Ni%2Fawesome-ai-agents-2026&color=yellow&logo=github&logoColor=white&style=flat&cacheSeconds=300)](https://github.com/Zijian-Ni/awesome-ai-agents-2026)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
-[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%2025%2C%202026-blue.svg)](#)
-[![Resources](https://img.shields.io/badge/Resources-1890%2B-orange.svg)](#)
+[![Last Updated](https://img.shields.io/badge/Last%20Updated-December%2027%2C%202026-blue.svg)](#)
+[![Resources](https://img.shields.io/badge/Resources-1920%2B-orange.svg)](#)
 [![Categories](https://img.shields.io/badge/Categories-38-purple.svg)](#)
-[![Audited](https://img.shields.io/badge/Spam_Audited-2026--12--25-success.svg)](#️-status-legend)
+[![Audited](https://img.shields.io/badge/Spam_Audited-2026--12--27-success.svg)](#️-status-legend)
 [![Chinese](https://img.shields.io/badge/Lang-中文-red.svg)](README.zh-CN.md)
 [![Japanese](https://img.shields.io/badge/Lang-日本語-purple.svg)](README.ja.md)
 [![Website](https://img.shields.io/badge/Website-Agent_Almanac-C8432B.svg)](https://zijian-ni.github.io/awesome-ai-agents-2026/en/)
@@ -72,16 +72,16 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [🧪 Sandboxing & Compute Isolation](#-agent-sandboxing--compute-isolation) | Secure runtimes for agent-generated code | 20+ |
 | [🛡️ Agent Security](#️-agent-security) | Prompt injection defense and guardrails | 115+ |
 | [🔍 RAG & Knowledge](#-rag--knowledge) | Retrieval-augmented generation systems | 25+ |
-| [⚙️ Local LLM Runtimes](#️-local-llm-runtimes--inference-serving) | Open-weight runtimes and serving engines | 35+ |
+| [⚙️ Local LLM Runtimes](#️-local-llm-runtimes--inference-serving) | Open-weight runtimes and serving engines | 40+ |
 | [🚦 LLM Gateways](#-llm-gateways-routing--cost-control) | Gateways, routing and spend limits | 20+ |
 | [🎯 Fine-tuning & Agent RL](#-fine-tuning-post-training--agent-rl) | Fine-tuning, post-training and agent RL | 25+ |
 | [🧩 Prompt Programming](#-prompt-programming--structured-output) | Prompt languages and JSON Schema output | 25+ |
 | [📄 Document AI & OCR](#-document-ai-ocr--parsing) | PDF, OCR and document parsers | 15+ |
 | [🕸️ Web Search & Crawl APIs](#️-web-search-crawling--data-apis-for-agents) | Search, crawl and page-text APIs | 15+ |
-| [💻 Coding Agents](#-coding-agents) | AI-powered software engineering | 95+ |
+| [💻 Coding Agents](#-coding-agents) | AI-powered software engineering | 100+ |
 | [🤖 Physical AI](#-physical-ai--embodied-agents) | Humanoid robots, embodied AI, industrial automation | 75+ |
 | [🎮 Simulation & World Models](#-agent-simulation--world-models) | Sim environments for training and stress-testing agents | 25+ |
-| [📊 Benchmarks](#-benchmarks--leaderboards) | Leaderboards tracking frontier capability | 55+ |
+| [📊 Benchmarks](#-benchmarks--leaderboards) | Leaderboards tracking frontier capability | 60+ |
 | [🖥️ Computer Use](#️-computer-use--desktop-agents) | Desktop automation and OS-level control | 30+ |
 | [🌐 Browser & Web Agents](#-browser--web-agents) | Agents that drive real browsers | 25+ |
 | [🗣️ Voice & Multimodal Agents](#️-voice--multimodal-agents) | Voice-enabled conversational AI | 40+ |
@@ -95,7 +95,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 | [🛠️ DevOps, SRE & SecOps](#️-devops-sre--secops-agents) | Incident, cluster and security-operation responders | 20+ |
 | [🧬 Science & Health](#-science-health--life-science-agents) | AI scientists, lab copilots and clinical evidence agents | 25+ |
 | [⚖️ Finance & Legal](#️-finance-legal--professional-services-agents) | Legal research, diligence and financial-workflow agents | 20+ |
-| [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 40+ |
+| [📊 Evaluation & Observability](#-agent-evaluation--observability) | Testing, monitoring, and benchmarking | 45+ |
 | [🔬 AI Research Tools](#-ai-research-tools) | Tools for AI/ML research and experimentation | 45+ |
 | [📚 Learning Resources](#-learning-resources) | Papers, courses, and tutorials | 45+ |
 | [🇨🇳 Chinese AI Ecosystem](#-chinese-ai-ecosystem) | Major projects from China-based teams | 60+ |
@@ -334,6 +334,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 
 - [Sarashina3.2v nano thinking](https://www.sbintuitions.co.jp/blog/entry/2026/12/03/123347) - 🆕 **December 3, 2026**. SoftBank subsidiary SB Intuitions' Japanese-focused multimodal thinking LLM (image + text input, 32K context), available via the free-beta `sarashina.ai` OpenAI-compatible API (proprietary, API-only).
 - [Sarashina3.2 mini thinking](https://www.sbintuitions.co.jp/blog/entry/2026/10/29/133000) - 🆕 **October 29, 2026**. Japanese thinking LLM with 128K context, configurable `reasoning_effort` and function calling on the free-beta [sarashina.ai API](https://docs.sarashina.ai/models) (proprietary, API-only).
+- [Sarashina3.2v embedding](https://docs.sarashina.ai/models#sarashina32v-embedding) - 🆕 🇯🇵 **December 24, 2026 (proprietary, API-only)**. SoftBank subsidiary SB Intuitions' Japanese multimodal embedding model accepting text, natural images, and document images (tables and charts), outputting 2,560-dimensional vectors with dimension reduction and 7 task types on the `sarashina.ai` API.
 
 ### Rakuten AI
 
@@ -341,6 +342,7 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 
 ### NII LLM-jp & ELYZA
 
+- [NII LLMC `LLM-jp-4.2` 8B (`llm-jp-4.2-8b-thinking`)](https://llmc.nii.ac.jp/topics/llm-jp-4-2-8b/) - 🆕 🇯🇵 **December 25, 2026 (Apache-2.0 ungated open weights)**. First release in NII LLMC's Japanese/English reasoning and tool-use `LLM-jp-4.2` series (~8.6B dense, built on Sept 2026 `LLM-jp-4.1` 8B with STEM/coding RL, multi-step tool-calling/bug-fixing environments, ~35B SFT tokens, and ~530K DPO pairs; [HF weights](https://huggingface.co/llm-jp/llm-jp-4.2-8b-thinking) alongside FP8, GGUF, Eagle3, and public SFT/DPO/RL datasets; 32B-A3B and 33B planned; NII-reported 5-domain average rises from 55.45 to 67.14, surpassing `LLM-jp-4.1` 33B at 65.16).
 - [NII LLM-jp-4 & ELYZA-Thinking-1.0](https://elyza.ai/news/2026/10/02/rsiresearch) - 🆕 **March–October 2026**. Apache-2.0 Japanese/English/code open-weight series combining NII LLMC's scratch-trained `llm-jp-4-33b-base` / `llm-jp-4-32b-a3b-base` checkpoints with ELYZA's reasoning and tool-calling models ([ELYZA-Thinking-1.0-llm-jp-4-33b](https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-33b) and [32b-a3b](https://huggingface.co/elyza/ELYZA-Thinking-1.0-llm-jp-4-32b-a3b)).
 
 ### NTT
@@ -387,5 +389,4 @@ Entries may carry one or more status tags so readers can judge maturity at a gla
 - [Mistral Multimodal Embed (Clipstral)](https://mistral.ai/news/mistral-multimodal-embed/) - 🆕 **November 30, 2026** (HF weights November 18). Apache-2.0 1.24B dual encoder mapping images, videos and multilingual text into a shared 1,024-dimensional embedding space for cross-modal retrieval; [weights on Hugging Face](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B).
 - [Voxtral 3](https://mistral.ai/news/voxtral-3/) - 🆕 **October 22, 2026**. Speech-to-text and text-to-speech model family plus a voice-agent SDK covering 50+ languages, real-time streaming, expressive synthesis and tool calling; available through Mistral's EU-hosted API or self-deployment.
 - [Mistral 5 Flash](https://docs.mistral.ai/models/mistral-5-flash) - 🆕 **December 17, 2026 (Public Preview, open weights)**. Multimodal MoE (`mistral-5-flash` / `mistral-5-0-flash`, **422.1B total / 24.1B active** per docs [blog rounds to 422B/24B], 1.6B vision encoder, 1M context, 256K max output, text+image in / text out) jointly pretrained with NVIDIA (Nemotron Coalition) and post-trained by Mistral for agentic and coding workloads; [NemoChonk Flash weights on Hugging Face](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview) under the non-OSI **Mistral Ecosystem Open-Weight 5 License** (modified MIT requiring a separate agreement for MaaS or organizations with >$1B annual revenue; preview API **$0.21** input / **$0.025** cached / **$0.60** output per 1M tokens; [launch post](https://mistral.ai/news/mistral-5/)).
-- [Mistral 5 Nano](https://docs.mistral.ai/models/mistral-5-nano) - 🆕 **December 17, 2026 (Public Preview, open weights)**. High-volume multimodal MoE (`mistral-5-nano` / `mistral-5-0-nano`, **95.2B total / 6.7B active** per docs [blog/slug round to 95B/7B], 1.6B vision encoder, 1M context, 256K max output, MXFP4, tunable reasoning effort `low`/`high`/`max`) fitting on one H100/H200 per model card; [NemoChonk Nano weights on Hugging Face](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) under the same non-OSI **Mistral Ecosystem Open-Weight 5 License** (preview API **$0.105** input / **$0.0125** cached / **$0.30** output per 1M tokens; [launch post](https://mistral.ai/news/mistral-5/)).
-- [Mistral Large 4](https://docs.mistral.ai/models/mistral-large-4-0) - 🆕 **October 6, 2026 (preview); October 29, 2026 (GA & open weights)**. Hybrid instruct-and-reasoning multimodal MoE (`mistral-large-4-0`, 1.05T total / 52B active, 1M context); [weights opened](https://mistral.ai/news/mistral-large-4-oss/) under the Mistral Ecosystem Open-Weight License with can
+- [Mistral 5 Nano](https://doc

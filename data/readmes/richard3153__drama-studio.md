@@ -28,7 +28,7 @@
 | 🖼️ 画布 | ![无限画布](docs/screenshots/p25/p25_05_canvas.png) | 节点式工作台：拖素材、连线即关系、改参考图不必回分镜页 |
 | 🎙️ 配音 | ![配音](docs/screenshots/p25/p25_06_voice.png) | 按角色锁音色、逐句配 TTS，时间轴按镜显示有没有视频 |
 | 📤 成片 | ![成片](docs/screenshots/p25/p25_08_export.png) | 拼接 + 混音 + 字幕烧录 + BGM 闪避；一键出 mp4 与 SRT |
-| ✂️ 剪辑 | ![剪辑](docs/screenshots/p25/p25_07_edit.png) | 时间线粗剪（入出点/变速/叠化）→ 特效层 → 分轨导出 → 按工程渲染 |
+| ✂️ 剪辑 | ![剪辑](docs/screenshots/p25/p25_07_edit.png) | 时间线粗剪（入出点/变速/叠化/打点）→ 镜头内关键帧 → 特效层 → 示波器读数 → 覆盖轨（动效贴上画面）→ 代理剪辑 → 预设队列 / 字幕独立导出 / 多序列 → 按工程渲染 |
 | 🧠 技能 | ![技能总览](docs/screenshots/p25/p25_09_skills.png) | 47 项内置能力的状态账本：实装 / 边界 / 需依赖 / 默认关，一眼看清哪些在跑 |
 | 📡 雷达 | ![研究雷达](docs/screenshots/p25/p25_10_radar.png) | 每天自动抓 GitHub / arXiv / hf-mirror，先跟本程序比，再判可行性，按适配度排序 |
 
@@ -151,7 +151,7 @@ edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男�
 | 步 | 页面 | 关键动作 | 主要接口 |
 |---|---|---|---|
 | 1 | 项目 | 建项目、锁风格与题材 | `POST /api/projects`、`PUT /api/projects/{pid}` |
-| 2 | 剧本 | 大纲 → 分集 → 剧本 → 拆解 | `POST /api/projects/{pid}/outline`、`POST /api/episodes/{eid}/breakdown` |
+| 2 | 剧本 | 大纲 → 分集 → 剧本 → 拆解；也可**给一组图直接串成分镜**（每图一镜、图作首帧） | `POST /api/projects/{pid}/outline`、`POST /api/projects/{pid}/outline/from-images`、`POST /api/episodes/{eid}/breakdown` |
 | 3 | 资产 | 候选确认 → 实体入库 → 设计图 | `POST /api/projects/{pid}/confirm-candidates`、`POST /api/regenerate` |
 | 4 | 分镜 | 首帧 / 尾帧 / 视频 / 质检 + 集数卡 | `POST /api/episodes/{eid}/batch-frames`、`POST /api/shots/{sid}/frame`、`POST /api/episodes/{eid}/cards` |
 | 5 | 配音 | 锁音色 → 逐句 TTS → SRT | `POST /api/episodes/{eid}/tts` |
@@ -175,10 +175,22 @@ edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男�
 **剧本与结构。** 一句话→高概念→分集大纲→标准剧本；内建爆款结构模板（0–300s 八节拍、每 15–20s 必须给新信息）、
 实体状态账本（人物手里拿什么、身上几道血，跨镜继承）、十套导演/表演方法论（按镜注入，不堆词）。
 
+**也可以从一堆图开始。** 剧本页 ① 卡片底部「🖼 上传图片」多选一组图（草稿/参考图/自拍照着/上一轮出的图），
+点「按图生成分镜」即出**真分镜**：本地视觉模型逐图取证（景别/主体/道具/光影/可拍运动）→ 本地文本模型
+把 N 张图串成一集的因果分镜（一图一镜、图号升序）→ 每镜首帧直接用你那张图，`status=first_ready`，
+接着批量视频/配音/剪辑/成片全都接得上。全程 Ollama 本地，零 token；4 张图端到端约 75s。
+细节与口径见 `docs/image-to-storyboard.md`。
+
 **资产与一致性。** 角色按「角色圣经」六层固化（脸型/发型/肤色/服装/配饰/体态）。
 定妆照走 **21:9 三视图 + 胸像特写**（同一块版里四种角度比例统一，修掉了"三视图和特写比例不一致"的老毛病）；
 场景/道具仍走设计板（主视图 + 多角度 + 材质与光影 + 平面布局 + 信息栏），并在提示词侧强制比例一致。
 服装改到道具板/分镜提示词里控制，表情交给分镜卡，资产板不再兼任表情表。
+
+**角色一致性验收（六帧表）。** 角色卡上「🎞 一致性六帧表」按钮（零显卡、秒级）把
+**三视图立绘（0°/90°/180°，补了左视时 +270°）+ 项目里已出的 3 张斜角实拍帧**拼成一排，
+每格带 `脸指纹 / 配色距 / 侧脸程度` 读数：全部是现成图、**一次合成都不做**，所以不可能出现
+Qwen-Edit 转视角那种半透明重影。缺 270° 时点「◀ 补左视立绘」单独出一张真左视
+（交领/右衽不会像镜像那样翻反）。口径、v1/v2 实测与边界见 `docs/costume_and_orbit.md` 的 B3 节。
 
 **角色锚点库。** 每个角色另挂三组各 8 项：**习惯动作 / 常用表情 / 随身配饰**（古今各一套词表，品类互不重复）。
 资产页角色卡点「🎭 锚点」即时生成，分镜页「参考溯源」里点一下就挂到本镜——动作→姿态与手部词、表情→面部肌肉词、
@@ -219,8 +231,12 @@ edge-tts 在线（零显存零费用），**1262 个 · 11 组**（普通话男�
 **配音与成片。** edge-tts 逐句合成并落 `final_ep{eid}.srt`（时间戳），旁白与角色分轨；成片拼接 + 四轨混音
 （台词 / BGM / 音效 / 环境音）+ BGM 节拍对齐 + 台词闪避 + 字幕烧录；GFPGAN 人脸修复可在首帧与成片两处开启。
 
-**剪辑与交付。** 时间线粗剪（入出点 / 整镜变速 / 镜间叠化）→ 特效层（LUT、颗粒、暗角、Bloom、转场、音床、片头尾卡、
-RIFE 插帧、音效点、Real-ESRGAN ×2）→ 分轨导出（整体 / 按镜批量两种口径）→ 剪映草稿与 FCPXML。
+**剪辑与交付。** 时间线粗剪（入出点 / 整镜变速 / 镜间叠化 / 手打标记）→ 镜头内关键帧（推拉 / 位移 / 压暗，`kf[]` 翻成
+`zoompan` + `geq`）→ 特效层（LUT、颗粒、暗角、Bloom、转场、音床、片头尾卡、RIFE 插帧、音效点、Real-ESRGAN ×2）
+→ 示波器读数（直方图 / 波形 / 矢量图，单镜或整集体检）→ 覆盖轨（动效贴纸压到画面上，落点改了只重跑这一段）
+→ 分轨导出（整体 / 按镜批量两种口径）→ 剪映草稿与 FCPXML（**FCPXML 按剪辑工程导**：入出点、变速、画幅随 EDL，
+**配音逐句进 `lane="-1"` 音轨**，叠化与 QC 未过镜头落成标记）→ 交付侧（代理剪辑 540p / 七档预设队列 /
+字幕独立导 SRT·ASS / 多序列拼跨集预告）。
 
 **研究雷达。** 每 24h 抓 GitHub / arXiv / hf-mirror，三源去云去收费后，**先跟本程序现有实现逐条对照**，
 再写技术可行性判定与优劣势，最后按**适配度**排序（旧总分降为第二键）。程序不改自己的代码，只出建议，采用/搁置由人拍板。
@@ -300,10 +316,33 @@ POST 到 `/prompt`，再轮询 `/history` 取产物。所以「装好它 + 让�
 # 装好后默认就在 127.0.0.1:11434；确认活着
 curl http://127.0.0.1:11434/api/tags
 
-ollama pull qwen3.5:4b    # 大纲 / 剧本 / 拆解 / 续写（8G 卡默认档）
+ollama pull gemma4:e4b    # 大纲 / 本集剧本 / 结构化拆解（当前默认档，53~87 tok/s）
+ollama pull qwen3.5:4b    # 备选档 + `ollama_model` 回退 + 续写/短调用（代码里硬编码）
 ollama pull qwen3-vl:2b   # 首帧质检的视觉模型（对照镜头卡看画面）
+ollama pull gemma4:e2b    # JSON 修补 / 短字段回填 / 质检的文本兜底
+ollama pull qwen3.5:2b    # 极短任务兜底（repair 第三顺位）
 # 16G 以上显存可再拉 ollama pull qwen3:8b，并把 ollama_model 换成它
 ```
+
+**当前实装的 5 个（2026-12-28 清理后）**——程序只认 `/api/tags` 里真实存在的模型，
+`prior` 链里写了但没装的会被自动跳过，所以清单保持"少而够用"：
+
+| 模型 | 体积 | 谁在用 |
+|---|---|---|
+| `gemma4:e4b` | 6.6GB | script / breakdown / plan 三角色的默认档 |
+| `qwen3.5:4b` | 3.3GB | 三角色的备选、`ollama_model` 回退、续写 |
+| `gemma4:e2b` | 4.6GB | repair 默认档、vision 的文本兜底 |
+| `qwen3.5:2b` | 2.7GB | repair 第三顺位 |
+| `qwen3-vl:2b` | 1.9GB | 首帧质检（唯一视觉档） |
+
+已清掉的 4 个（都不在路由候选里，或有实测硬伤）：`qwen3-vl:8b`（8G 卡上一张图 10 分钟，
+`qc_model` 已钉 2b）、`deepseek-r1:8b`（chat 模板坏、180s 零输出，代码里已标 `CHAT_BROKEN`）、
+`qwen3:8b`（只在"16G 卡再试"的注释里出现）、`qwen35-8k`（评测用的 8k ctx 变体，代码零引用）。
+`qwen4:35b-a3b-iq2xs`（24GB）保留待定——它只做过探针、没接路由，见 `docs/qwen4_35b_a3b_eval.md`。
+
+> 关于「本地跑 Gemini」：Gemini **没有开源权重**，本地能跑的 Google 系只有 Gemma，
+> `gemma4` 就是它的新一代（见 `docs/local-llm.md`）。DeepSeek 系在 8G 卡上不划算——
+> `deepseek-r1:8b` 的 chat 模板在本机 Ollama 下直接挂死，`7b` 能跑但只有 4 tok/s，只作离线备用。
 
 **2. 怎么和程序关联**
 
@@ -313,6 +352,8 @@ ollama pull qwen3-vl:2b   # 首帧质检的视觉模型（对照镜头卡看画�
 | 文本模型 | — | `ollama_model` | `qwen3.5:4b` |
 | 质检视觉模型 | — | `qc_model` | `qwen3-vl:2b` |
 | 上卡层数 | — | `ollama_num_gpu` | 留空（Ollama 自动分层）；填 `0` = 纯 CPU |
+| 分角色模型 | — | `llm.script_model` / `breakdown_model` / `plan_model` / `qc_model` / `repair_model` | 留空 = 自动按显存与实测分选（见 `docs/local-llm.md`） |
+| 选型黑名单 | — | `llm.ban` | 留空；逗号分隔的模型名，自动选型永不选 |
 
 `ollama_model` 改了**立即生效**（每次调用都读后台配置），不用重启后端；`ollama_url` 改完要重启后端。
 
@@ -351,6 +392,13 @@ cd backend; .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port
 
 前端开发模式：`cd frontend; npm run dev`（生产用 `npm run build` 后的静态产物，后端直接托管）。
 
+### 本地编码 Agent（Codex CLI / Claude Code）
+
+评估过、**未采用**：两家都要付费额度（订阅或 API 计费），按本项目"要额度就卸载"的口径已全部卸载、
+PATH 已还原。实测数据与卡点（包括"为什么接不了本机 Ollama"）留档在 `docs/local-agents.md`。
+仓库里的 `AGENTS.md`（环境硬事实 / 接口速查 / 改卡三铁律）与 `CLAUDE.md` 保留——对任何编码 Agent
+都是有用的上下文。
+
 ### 常驻与自启
 
 - `watchdog.ps1`：后端进程被杀死/崩溃后自动拉起（约 10–50 秒），状态写 `_watchdog.log`
@@ -369,6 +417,195 @@ cd backend; .venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port
 | `failed` | 真失败，带错误 | 「重试」；同一参数重试仍失败就查 `_server.err.log` |
 
 ---
+
+## 本轮（#396，2026-12-27）剪辑侧 9 项补齐：从 PR / AE 借来的最后一段
+
+上一轮（#393）只补了「导出不是那条时间线」。这一轮把差距表剩下的 9 项**全部落地**，
+逐条细节与实测见 [`docs/pr-ae-borrowed.md`](docs/pr-ae-borrowed.md)，这里只讲结论和踩到的坑。
+
+| 档 | 能力 | 落点 | 实测 |
+| --- | --- | --- | --- |
+| P0 | 配音轨随工程导出 | `export_fcpxml` 写 `<asset hasVideo="0">` + `lane="-1"`，变速用 `<timeMap>` | p25 ep13：补齐配音后 `audio_clips 2`、XML 自检通过 |
+| P0 | 标记 UI | 剪辑页时间线下方打点行（数据层早就通了，只缺入口） | 打点 → 落盘 → 删点均 200 |
+| P1 | 示波器 | `edit_scopes.py` 抽帧算 RGB/Y 直方图、波形、矢量图 + 人话判据 | p34 ep20 单镜 `lum 46.2 / 黑 22.3%`；整集体检正确挑出两张黑底卡 |
+| P1 | 镜头内关键帧 | `edit_kf.py`：`kf[]` → `zoompan` + `geq` | s1 `z 1.0→1.12 / o 1.0→0.85`，整集渲染 `keyframed 1`，画面可见推近 |
+| P1 | 动效进覆盖轨 | EDL `overlays[]`，渲染最后一步合成 | 修两个真 bug 后，10s 抽帧贴纸卡清晰压在画面上 |
+| P2 | 多序列 | `edit/seq/{sid}.json`，按「集号 + 成片区间」引用 | 0–2s 序列 → `sequence_1.mp4` 2.02s |
+| P2 | 代理剪辑 | 540p 代理按「源体积+时间戳」命名缓存，EDL `proxy.on` | ep13 `proxy {on, clips 1}`，时长仍 34.17s |
+| P2 | 导出预设队列 | 七档预设一次出多条 | `[preview, vertical_720, audio]` 3s 全 `made` |
+| P3 | 字幕独立导 SRT/ASS | `GET /episodes/{eid}/subtitles?fmt=srt\|ass`，不必先渲染 | ep13 SRT 两行、ASS `PlayRes 540×960` |
+
+### 一、覆盖轨的两个坑：光有 `enable` 是不够的
+
+**① 贴片流没平移。** `overlay` 的 `enable='between(t,9,13)'` 只决定"什么时候可见"，
+两路输入却**都从 0 秒取帧**。贴片本身 3.7s，落到 9s 时它已经 EOF —— 于是出现了最坏的一种情况：
+任务返回 `overlays: 1`（代码确实走进了这一支）、成片里什么都没有。修法是在贴片链最前面加
+`setpts=PTS-STARTPTS+{t0}/TB`，先把它整体推到落点。
+
+**② 动效 mp4 没有 alpha。** HyperFrames 产物是黑底 + 亮内容的普通 mp4，直接压上去是**一块黑板**。
+加 `key`（`colorkey=0x000000:0.16:0.04`，等价 AE 的"去黑底"），接口不传时按后缀自动判定：
+`.mp4` 默认抠黑，`.mov`（prores4444）保留 alpha；剪辑页每条也能手动勾。
+
+### 二、示波器的坑：静图不吃 `-ss`
+
+片头尾卡、单图镜是 PNG。`ffmpeg -ss 2.0 -i card.png` **空输出**——image2 单帧没有可 seek 的时间轴，
+于是"示波器对整集用不了"。现在先带 seek 跑一次，空了立刻退回不带 seek 再跑一次，
+一条铁律覆盖两种源，不按扩展名分支，也不用维护两份代码。
+
+### 三、不为了"像 PR"而放松门禁
+
+借功能时守住三条底线：`Shot` 仍是唯一真相（覆盖轨、序列都只引用，不复制素材）；
+QC 门禁不动（FCPXML 里 QC 未过照样打红标）；**音床不由剪辑侧重造**——
+配音轨只导 `line_plan` 已经算好的那几句，剪辑页不合成新音。
+
+### 四、顺手挖出的存量 bug：拖一下进度条就把标记抹了
+
+剪辑页改入出点走 450ms 防抖保存，PUT body 里**只有 `clips`**，而接口是整份覆盖——
+于是"打点 → 调一下出点 → 标记不见了"。现在 `PUT /edl` 先读旧 doc 再合并，
+显式传的键仍以传入值为准。这类 bug 只有真在界面上按一遍才会露头，纯接口测试看不出来。
+
+![剪辑页新增工具：代理开关 / 标记 / 示波器 / 关键帧 / 覆盖轨 / 预设 / 字幕 / 多序列](docs/screenshots/p34_edit_tools.png)
+
+细节与失败形状全部写在 [`docs/pr-ae-borrowed.md`](docs/pr-ae-borrowed.md)。
+
+## 本轮（#394，2026-12-27）本地 LLM 扩档：Gemma4 / DeepSeek 进 Ollama，选型改成按角色自适应
+
+口径是硬要求：**离线纯本地、无 token、无收费**，所以只走 Ollama 本地权重，任何云 API 都不碰。
+
+**先把一件事说清**：Gemini **没有开源权重**（Ollama registry 里 `gemini`/`gemini3` 都是 404），
+「本地 gemini」这一档只能落到 Google 的 **Gemma 家族**——本轮装的是 `gemma4:e2b`（4.6B）。
+它不是 Gemini，文本就是 4B 级开源模型的水平。
+
+**装了三档**：`gemma4:e2b` 4.59GB、`deepseek-r1:7b` 4.68GB、`deepseek-r1:8b` 5.23GB。
+
+**选型从"一个写死档位"改成"按角色 + 显存 + 本机实测"**。程序里 LLM 出现五处，需求各不相同：
+剧本要文笔、拆解要长 JSON 不漏镜、质检要能看图——用一个 `ollama_model` 顶所有角色必然拧巴。
+新模块 `services/llm_router.py`：先看显存能不能塞下（权重 + KV + 缓冲，塞不下先压 `num_ctx`），
+再用 `backend/data/llm_bench.json` 里**本机实测分**排序，没实测的退回家族先验，面板里可钉死。
+新增 `GET /api/llm/models`（各角色选型 + 候选表 + 显存估算）与 `POST /api/llm/bench`（跑实测）。
+
+实测（RTX 4070 Laptop 8GB）：
+
+| 模型 | 3 镜 JSON | **12 镜长 JSON** | 生成 | 结论 |
+| --- | --- | --- | --- | --- |
+| `gemma4:e2b` | ✅ 0.92s | ✅ **给满 12 镜 4.25s** | **163 tok/s** | 拆解/切镜/修补定档 |
+| `qwen3.5:4b` | ✅ | ❌ **只给 3 镜** | 17 tok/s | 剧本沿用（文笔分不出自动高低） |
+| `deepseek-r1:7b` | ✅ 100s+ | ❌ ctx 2048 跑不完 | 4.17 tok/s | chat 正常但卡装不下，离线备用 |
+| `deepseek-r1:8b` | — | — | **chat 零输出** | GGUF 模板坏，永久排除 |
+
+「12 镜长 JSON」是这轮最值钱的一项：3 镜小题所有模型都对，但真实拆解是 4k 字 + 12~25 镜，
+**qwen3.5:4b 在这题上只给 3 镜**——拆解"漏镜"的根因就在这里，小题目测不出来。
+
+三条硬教训：`deepseek-r1:8b` 的 chat 模板是坏的（`/api/chat` 180s 零 token，同模型 `/api/generate`
+86s 能出) —— 已登记 `CHAT_BROKEN` 永久排除，接口的 `unusable` 字段给原因；**`gemma4` 不能拿去跑
+QC**（三张人工 PASS 的帧判掉两张，理由是"要 3D 渲染，画面是手绘插画"这种画风误读）；**带 vision
+的模型要扣视觉投影器**（gemma4 4.6GB 里 0.9GB 是投影器，跑文本不加载，不扣会被判"塞不下"而降级）。
+
+细节与全部实测数据在 `docs/local-llm.md`。遗留：前端选型面板未做；没跑过真项目的
+`/api/projects/{pid}/breakdown` 端到端；`gemma4:latest/12b` 未拉未比。
+
+---
+
+## 本轮（#393，2026-12-27）从 PR / AE 借功能：先把「导出不是那条时间线」补掉
+
+拿 Premiere Pro / After Effects 的功能面逐条对照了剪辑到交付这一环，只挑**出片真会用到**的，
+分三档写在 `docs/pr-ae-borrowed.md`（已补 / 建议补 / 明确不借）。本轮落地两件事：
+
+**① FCPXML 改由剪辑工程（EDL）导出。** 旧版按分镜顺序 + 每镜整段拼，不读 EDL，于是剪辑页里做的
+入出点、整镜变速、镜间叠化**导进 PR 全丢**，画幅还写死 `1080×1920`（横屏项目也导成竖屏）。
+现在顺序 / 时长 / 入出点 / 叠化重叠一律走 `edit_edl.timeline()` 同一套算法，画幅取 EDL `canvas`，
+变速写成 `<timeMap>`。两个刻意的取舍：**叠化只打标记不生成 `<transition>`**（转场要引用滤镜资源，
+导坏一次整份工程被 PR 拒收，手动加一次 Cross Dissolve 更便宜）；**QC 未过的镜头打红标**
+（`QC 未过 s3：人体比例失真…`），审片一眼看到哪几镜要重出。导出后自检良构 / 段数 / 总时长，
+不对就让任务失败——导坏一份工程比没导更糟。
+
+实测三份真工程，EDL 与 FCPXML 同源：p25 ep13 9 段 34.2s / p24 ep12 6 段 21.0s / p27 ep15 2 段 6.0s，
+画幅全部 `540×960`（旧版一律 1080×1920）。
+
+**② 时间线标记升为一等公民。** 借 PR 的 marker：`edit_edl.normalize()` 新增 `markers[]`
+（`{t, label, kind}`，≤200 条，脏数据不炸），存进 EDL 落盘、导出时落成 PR 标记。没另开表——
+标记是"这条时间线的批注"，和入出点、速度同源。**UI 打点入口还没做**，数据层已通。
+
+> 没借的也写清了理由：多机位、代理协作、AE 表达式引擎、完整二级调色、混音台。
+> 反过来提醒一句：分镜→首帧→视频→剪辑的**单一数据源**和 **QC 门禁**是这套程序的护城河，
+> 补功能时不要为了"像 PR"把门禁放松。
+
+---
+
+## 本轮（#391，2026-12-27）新风格冒烟：黏土定格 `clay_stopmotion` 全链路，12 处修复
+
+换了从没跑过的**黏土定格**做冒烟（P30《冒烟P30-黏土定格》，童话寓言，9:16，25 实镜），
+从大纲一路跑到 25 镜首帧 + 质检。这条风格一进来就把链路里几条**长期潜伏**的问题照出来了——
+它们不是黏土专属，只是前五种风格恰好没踩到。
+
+### 一、最要命的一条：质检的画风族表根本没用上
+
+`frame_qc.expect_style_family()` 原来只做两件事：key 里有 `3d` 就算 3D，label 里有 `3D` 也算 3D，
+**其余一律当成"要 2D 动画"**。`clay_stopmotion` 的 key 里没有 `3d`、label 写的是"黏土定格"，
+于是质检一直拿"要 2D 动画"去比一张 3D 渲染图，s1/s2 连判两轮「画风跑偏」，每轮白烧 9 分钟。
+
+改成**先查 `style_presets.STYLE_FAMILY`**——那是出图侧唯一权威的族表（谁 3D、谁 photo、谁 2D 都写在
+那里），查不到才退回旧启发式。判据和出图用同一张表，这类"两边各有一份口径"的分叉以后不会再长出来。
+
+### 二、道具尺寸档位：18cm 以上不等于"双手捧"
+
+`character_bible.prop_size_class()` 原来是「尺寸 ≥ 18cm 就按 sheet 档（双手捧着的纸）处理」。煤油灯按
+实物锚取到 10–25cm，正向句直接写成 `held in two hands at chest height, 占身高三分之一`，模型照字面
+画了一盏**得两只手抱的灯**，质检再以"一只手拿不住"判死。
+
+新增 `carry` 档：**18–45cm 且不是纸/板/册**（report/document/letter/photo/book/paper/card…）走 carry，
+比例上限 0.26，正向句改成 `no taller than the character's head, gripped in one hand, never needs both arms`。
+只有纸类才继续走 sheet。
+
+### 三、道具名：内置短名表会把造型带跑
+
+`shot_service._localize_props()` 原来优先查内置短名表（煤油灯 → `kerosene lamp`）。这个底模对
+`kerosene lamp` 的先验是**金属玻璃罩马灯**，和道具板上那只陶土灯碗完全不是一件东西，还违反
+「古装一律不许出现金属冲压件」。改成**优先用道具 `prompt_json.subject` 的前 7 个词**，短名表只兜底。
+
+### 四、多人镜：负向在 Qwen 通道是空的，多出来的手只能靠正向拦
+
+s1 首版右下角多了一只比头还大的前景手（一共三只手）。Qwen 通道的负向是 `ConditioningZeroOut`
+（cfg 2.5，等于不做负向），写 `giant hand` 完全无效。补正向构图句时第一版写
+`the foreground stays clear`——**直接把两个人从画面里写没了**，s1 出成空阁楼全景、质检判 0 人。
+定稿写法是 `the {num} figures fill the frame, hands at chest height`：既锁人数，又把手的高度压住。
+
+### 五、定格语汇自带"三头身"先验
+
+黏土定格的人形会被底模按 Aardman 漫画比例画成大头娃（s2 首版三个头身）。在
+`_QUALITY_OVERRIDE["clay_stopmotion"]` 的 human/shot 两态补
+`adult human proportions, head about one seventh of the figure height`。
+
+### 六、物件特写不做画风判死
+
+s7 是一只陶油盏占满画面的道具特写，VL 读成"写实"、判「要 3D 渲染」。原来只对 `live_action` 空镜
+开豁免，现在放宽成**所有空镜/物件镜一律不做画风判死**——没有皮肤、没有布纹，画风本来就无从比对。
+单跑该镜复检 100 分通过。
+
+### 七、口径补丁：景别锚已自带裁剪，就别再灌一遍"腰以上"
+
+`SHOT_SIZE_EN` 里每个景别都写了裁剪锚（中景 `framed from the waist up`、中近景
+`framed from the chest up`、中全景 `from mid-thigh up`）。但"手部尺度守卫"那段只在
+特写/大特写/远景/全景时跳过，于是中景/中近景/中全景被**重复灌一遍**腰以上：P30 s4 的提示词里同时
+写着 `medium close-up` 与 `framed from the waist up`，中近景被拉回半身；s15 更是两句完全同义。
+改成景别已知就一律不再补，只有景别缺字段时才兜底。
+
+### 八、这一轮还踩到的一条硬边界：**首帧实际吃的是 `subject_action`，不是手写的 `image_prompt`**
+
+s4 想把「老陈捧着木偶头、惊恐」改成人物近景，手写 `image_prompt` 连改三版都没用——出图侧仍按
+`subject_action` 里的「双手扣住发条」组装，得到的是**没有头的一只巨手**。必须在同一时刻把
+`subject_action` 也改掉（连同 `props_json`：这一镜既然不拍木偶，就要把木偶从道具期望里撤掉，
+否则质检永远判"道具没入画"）。改完 s4 一次过。这条和 `rebuild-prompts` 不重跑 `_localize_props`
+是同一类坑：**库里有几份能各自独立影响出图的字段，改一张卡要同时改齐。**
+
+### 九、结果与遗留
+
+- 25 镜首帧：**14 镜 pass**（s1 s2 s4 s6 s7 s9 s11 s16 s17 s19 s22 s23 s24 s25），11 镜 fail。
+- 失败分布：画面内容/动作不符 8 镜（s3 s10 s12 s13 s14 s15 s20 s21）、景别 2 镜（s5 s8）、
+  比例 1 镜（s18 人占画高 51%）、道具 1 镜（s14 木偶未入画）、衣柜 1 镜（s3 要米色裙出成灰裙）。
+- 单镜耗时从 9 分钟降到 **141–291 秒**（每镜最多 2 个候选）；合并镜（双人）约 6–7 分钟。
+- 对照图：`docs/img/p30_ep18_frames.png`（25 格，绿 pass / 红 fail）。
+- 视频 / TTS / 字幕 / 成片未开始。老陈三视图背视图仍会把脸转向镜头，负向已加但未重出验证。
 
 ## 本轮（#388-AG，2026-12-27）P27 ep15 s3 定拍法 A：这一镜就是一块水面
 
@@ -2020,128 +2257,4 @@ P20 是「玄幻 × 电影写实」，本轮把画风族整个换掉——**日�
 
 ## 本轮（#339，2026-12-21）P20 玄幻仙侠 × 电影写实：从建项目到成片的 16 处硬缺陷
 
-新建 P20（`genre=xuanhuan_xianxia` + `style_preset=cinematic_film`，16:9，`lifelike=1`，`auto_polish=1`，`beauty_level=raw`），
-一句话 → 大纲（task 2035）→ 剧本（2036）→ 拆解（2037，**25 镜 / 90s**，场景 10「废弃剑冢」10 镜 + 场景 11「剑冢禁地」15 镜）
-→ 资产（角色 45 沈砚 / 46 韩铎 / 47 剑无咎，场景 10/11，道具 15/16/17）→ 25 镜首帧 → TTS（11 句）→ 6 镜视频 → EDL → 成片 **97.45s**。
-全程逐字段读库 + 逐帧看画面，修掉下面 16 条——前 9 条是"生成链路写错"，后 7 条是"判据写错导致自己把画面带歪"：
-
-| # | 现象 | 根因 | 做法 | 实测 |
-|---|---|---|---|---|
-| 1 | ep8 剧本 2347 字，尾部整段复读 | 生成收尾无限重复同一句 | `script_service._trim_degenerate_tail` | 2347 → **1476 字**，场景完整 |
-| 2 | 剧本解析出 **0 场景** | 剧本题头没写方括号，`[场景 N]` 正则不命中 | 新增 `_SCENE_RE_LOOSE` / `_SCENE_HDR_RE` 宽容匹配 | 解析回 2 场景 25 镜 |
-| 3 | s22 动作点名了角色，`characters` 却是空 | 拆解漏填主体 | `shot_consistency.fix_orphan_action` 兜底补主体 | s22 → `["沈砚"]` |
-| 4 | 重铸槽位后道具年代写成"现代都市"，画面出现现代器物 | `rebuild_slots` 不带题材上下文 | 传入 `world_ctx`，年代口径随题材走 | 道具 15 年代纠正为 `ancient chinese fantasy` |
-| 5 | 所有道具 `category` 一律 `core` | 槽位说明没给枚举 | 改成三选一枚举（core / hero / background） | 新板不再一律 core |
-| 6 | 双人镜"谁持武器"反转（韩铎剑指沈砚 → 画面变成沈砚持剑） | 合成提示词按出场顺序塞武器 | `_weapon_owner_clause` + `_slots_for` + `_multi_layout_hint(action=…)` 按动作归属 | s4 恢复「韩铎剑指沈砚下颌」 |
-| 7 | 中景镜被写成"手部特写"（构图退化） | 动作原文里的手部微观词（指尖/指缝）被当成景别 | `_action_short` 加 `_MICRO_HAND_RE` 剥离 | 中景镜不再退化成手特写 |
-| 8 | 剑冢里出现**现代玻璃煤油灯** | 玄幻负向词不含现代灯具 | `style_vocab.xuanhuan_xianxia.negative` 追加 modern lamp / glass shard | 重出场景不再带玻璃灯 |
-| 9 | **接续尾帧把下一镜的人拉进本镜**：s1 单人近景接 s2 双人中景首帧做 end_image，i2v 1.5s 后整幅重画成双人对峙 | 旧判据「人数差 ≤1」放行了单人→双人 | `_continuation_end_frame` 改**人数必须完全相等** + **特写不接非特写** | 全 25 镜只剩 s21→s22（mid→close 推进）会接尾帧 |
-| 10 | s1 手捏残片被 i2v 演成挥剑打戏 | `_STRIKE_WORDS` 里有裸 `sword`/`blade`/`knife`/`explode`，道具名词被当打斗 | 移除裸道具名与 explode，只认挥击/命中短语；补中文拔剑/出鞘/劈下/挑开 | 单测 `_t339_test_act.py` 7 例全过 |
-| 11 | s1 视频仍有侧脸转动 | `BEAT_TOKENS["hook"]` 写死 `body caught mid-motion`，逼模型给全身动作 | 改为 `eyes locked on the trigger object, shoulders tight, breath held`（不预设运动方向） | 不再自编转身 |
-| 12 | 人物在 i2v 里换脸 / 走位 / 凭空进人 | 视频提示词只有动作，没有"人别动"的硬约束 | `physics_guard._CAST_LOCK`：`the same people stay exactly where they are and keep the same pose, face and costume throughout … no new character enters the frame, no cut` | s11 构图与人物保住（脸型仍有漂移，见边界） |
-| 13 | 局部特写（s13 拳头握剑柄 / s9 双脚）一进 i2v 就崩成"白衣人张开双臂站在发光洞穴" | 特写镜没有空间信息，i2v 只能自由发挥 | `shot_service` 新增 `_LOCAL_CLOSEUP_RE` + `_local_closeup_spec`，命中即走 ffmpeg **静图推镜**（`__fx.mp4`）；也可在 `motion_json` 打 `{"local_closeup":true,"zoom":0.03}` 人工标记 | s1/s13 走推镜后四帧验证零漂移 |
-| 14 | 剪辑页预览是竖条，成片却是横幕 | `edit_edl.build` 里 canvas 写死 `{w:544,h:960}` | 按 `Project.aspect_ratio` + `h3_long_side` 反算 | P20 → `960×540`，EDL 25 条（6 video + 19 still） |
-| 15 | 视频跑到 85% 被判"服务重启导致中断"，s1 连废 3 条 | `watchdog.ps1` 探活超时 3s、连判 6 轮就强杀；i2v 忙时后端首字节要 4–8s | 超时 10s、判死 8 轮、强杀前查队列有无 running（有则 hold） | 长任务期间不再自杀 |
-| 16 | 渲染完成后**成片页仍是空态**：没有预览、没有下载 | `export-status` 只认 `final_epN.mp4`，而 EDL 渲染写的是 `final_epN_edit.mp4`；下载端点却指向 `_edit`，状态与产物两套口径 | 新增 `_episode_export_paths()` 统一回退解析（`_edit` 优先），状态/成片/混音/SRT 四个端点共用 | `final_ready/mix_ready/srt_ready` 全 true，成片页出现播放器与 SRT 下载 |
-
-**实测数据（全部本机 8G 卡）**：单镜首帧 3–5 分钟（双人 merge 8–10），i2v 单条 5–8 分钟，拆解 20 分钟，静图推镜秒级；
-EDL 渲染 25 段 → `final_ep8_edit.mp4` 97.45s / 2321 帧 / 960×544@24fps / 13.8MB，烧入 11 条字幕，另有 `_mix.mp4` 与 `.srt`。
-首帧联系表 `docs/screenshots/p20_firstframes_sheet.png`（25 格），成片抽帧 `docs/screenshots/p20/p20_final_sheet.png`（12 格）。
-
-> 本轮能力边界（照实记）：① **4 步 turbo + 4 秒 i2v 吃不住"人物静止 + 环境在动"的双层语义**，s11 带主体锁定重出后构图保住但脸型仍漂、光色由冷绿转暖橙——局部特写这类镜只能走静图推镜；② s4 剑尖处过曝耀斑、韩铎靴子仍是现代工装靴；③ 9 镜 QC fail（s3/s5/s7/s8/s9/s10/s12/s18/s19）是内容级构图问题（头被裁、主体反转、头身比），未在本轮返修；④ 场景 10 边缘仍有椅背残留。
-> 明细与逐镜证据：`docs/p20_issue_list.md`。
-
----
-
-## 本轮（#329，2026-12-20）分镜"各演各的"：承接 / 因果 / 像素约束三层修复
-
-P18 成片被用户判为「**所有的分镜完全没有关联性，各自演各自的，没有承接，完全不知道发生了什么**」。逐字段读库后确认是三层同时缺失：
-
-| 层 | 实证（修前） | 做法 | 修后实测 |
-|---|---|---|---|
-| 承接文案 | 20 镜 `continuity_guidance` 全是机位模板句，`prev_summary` 里中文 `action` 取不到 → 动作承接 **0/20** | `continuity.py`：取翻译层 `_en.action`，`prev_summary` 写成"上一镜 ended with: state;action，接着同一姿势/同一只手/同一道具/同一光"；新增 `entry_state`/`exit_state`（+中文版）并落库 | 动作承接 **17/20**（另 3 镜是跨场首镜），`entry/exit` **20/20** |
-| 拆解因果 | s6 `characters=[]`、`props=[]`，动作却是「手握着铁锹疯狂挖掘」——无主的手；s8 白骨凭空出现 | 三闸门升为四道：`fix_orphan_action()`（空 cast + 肢体动作 → 继承上一镜的人 → 全片首个出场角色 → 改环境动作）；拆解 prompt 加"叙事链自检"（不许重复起手 / 新道具要有铺垫 / 空镜不许写手部动作）；**rebuild 路径同跑** | s6 → `["小满"]` + 「小满双手握着铁锹疯狂挖掘」 |
-| 像素约束 | `needs_end_frame` 几乎全 0、`end_frame_path` **全空** → 每镜单帧 i2v 自由演化，镜间没有一帧相连 | `_continuation_end_frame()`：同场 + 紧邻 + 人有交集（人数差 ≤1）+ 景别跨度 ≤1 档 + **下镜首帧自身 QC 不为 fail** → **下镜首帧当本镜尾帧**走双帧 i2v；纳入 `has_end`（解除 49 帧封顶），H3/Wan 两分支都接 | 可接续镜 **0 → 5/20**（s2/s7/s10/s18/s19）；s13 因下镜首帧被判"分格拼版"而退回单帧，其余 14 镜是不同主体正反打/空镜/跨场，主动不接 |
-
-分镜页同步把承接摊开：卡片在 #323 承接条下新增一行 **`切入：… / 转出：…`**（hover 看英文原文），单看一张卡就能读出"从哪接上、交到哪去"。证据 `docs/screenshots/p18_cont_bridge.png`。
-
-**端到端验证（不只查库）**：真跑 s13 一镜视频（task 1988，`vid_h3_turbo`，`p18_s13_video_00002__lc.mp4`，960×544@24fps / 107 帧 / 4.46s，meta `end_frame: true`）。ComfyUI `/history` 里该 prompt 的原始输入确认 `first_frame = p18_s13_first_00006_.png`、`last_frame = p18_s14_first_00002_.png`、`length = 107`——首尾帧确实进了采样图。但 `docs/screenshots/p18_s13_cont_endframe.png` 三联对比显示：**turbo 4 步 LoRA 对 last_frame 收敛力弱**，末帧仍停在"人举灯"而没被拉到 s14 的静物特写。即双帧接续在 turbo 档只能保"同人同场同光"，像素级接缝要换全步数档或末帧 anchor 重采样（本轮未做，已记入文档边界）。
-
-完整诊断与实测：`docs/smoke_p18_continuity.md`。
-
----
-
-## 本轮（#328，2026-12-20）视频→成片：两处静默截断（时长 + 音轨）
-
-P19 的 25 镜视频跑完后走成片，发现"片子比剧本短 20 秒、而且几乎没声音"。两处都是**不报错但吃内容**的截断，已在链路里修掉：
-
-| # | 现象 | 根因 | 做法 | 实测 |
-|---|---|---|---|---|
-| 1 | 拆解 4–5s 的镜，出片一律 **3.06s**（49 帧 @16fps），`export_final` 按真实长度拼 → 103s 的戏拼成 ~80s | 单帧 i2v 为防末帧跑飞封顶 49 帧，下游没人把时长补回来 | `generate_shot_video` 出片后做**时长对齐**：实测与 `shot.duration` 差 >0.25s 且 ≤1.75 倍时 `setpts` 等比重定时（动作节奏还原、不补静帧），落 `*_rt.mp4` 写回 `video_path`，meta 记 `retime`；失败只告警 | 21 镜需要对齐，全部落在 4.00s / 4.94s；逐镜 `实际/目标` **25/25 OK**，成片 **102.81s**（拆解总长 103s） |
-| 2 | **103s 成片音轨只有 4.79s / 2 kbps**，后半段完全无声，字幕时间轴却是对的 | `export_final` 台词轨 `adelay=开始时间, atrim=0:remain`：先延迟再"从 0 截 remain 秒"，截掉的正好是延迟后的台词本身 | 改 `atrim=0:{start+adur}` + `asetpts` 复位；`amix` 后再 `atrim=0:total` 掐到成片总长 | 音轨 **101.53s / 60 kbps**；ASR 复核 19 行覆盖 07s→100s |
-
-另记两次环境故障（非代码）：批量末尾 ComfyUI 自行退出，s22–s25 报 `All connection attempts failed` → 重启后 `batch-videos` 幂等补齐；s23 卡在采样 4/4 超 40 分钟且 `/interrupt` 无效（8G 卡解码换页卡死）→ 结束进程树重启、单镜补跑。**这类推理中卡死只能重启进程。**
-
-报告：`docs/smoke_p19_guoman.md` 第 4.1 节；成片抽帧联系表 `docs/screenshots/p19_video_frames_sheet.png`（25 格，标实际/目标时长）。
-
----
-
-## 本轮（#327，2026-12-20）换风格锁冒烟：国漫（2D 族）漂成 3D 的五处修复
-
-前两轮跑的是写实摄影（P18 `cinematic_film`）与 3D 族（P17）。这轮换到 **2D 族的 `guoman`（国漫新番）**，因为它的风格锁自带 `semi-realistic cel shading`，正好卡在 2D↔3D 边界上。新建 P19（仙侠、16:9、25 镜）全链路实测，修掉 5 条：
-
-| # | 问题 | 做法 | 实测 |
-|---|---|---|---|
-| 1 | **2D 族双人合成镜漂成 3D**：单人镜是赛璐璐国漫，同场合成帧却是 3D 半写实；质检判「要 2D 动画，画面是 3D」 | 新增 `_fam_anchor(preset)`：2D 族给「句尾族锚（`single flat cel-shaded 2D animation frame, clean ink lineart…`）+ 反族负向（`3d render, cgi, octane render, unreal engine, pixar style…`）」，3D 族反向给；**合成路径与单镜路径都接**（动漫族的 `_ANTI_NEG_BY_FAM` 当初为防塑料感故意不含 3d 词，等于 3D 无人拦） | 修前 25 镜 **11 镜**被判 2D/3D 不符；修后 **0 镜**，整批 9 pass/16 fail → **17 pass/8 fail**（剩余全是内容级） |
-| 2 | **「暴雨夜外景」被写成「洞窟+火把」**：`_merge_tail` 只判"前现代+夜"就无条件写 `dark enclosed ancient interior … no daylight` | 内外景分档：室内走火把油灯原句；室外走「暴雨夜 + 火把/油灯唯一光源 + 湿石反光 + 雨丝，no electric light / no modern buildings」 | s2 合成帧：修前洞内无雨 → 修后雨丝+悬崖井台+火把油灯 |
-| 2b | 上一条首版用子串判室内，被镜头卡自身的英文骗了：`headroom` 命中 `room`、`temples` 命中 `temple`，`int_ext=外` 仍走室内 | 改成 **`int_ext` 含"内/外"时作权威**，为空才退回关键词，且用 `\b` 词边界 | s21 悬崖井边不再变砖墙洞窟 |
-| 3 | **跨表 id 撞号**：`scene 9` 与 `prop 9` 同号，道具的 `asset` 任务被去重逻辑判成场景任务的重复，直接 `cancelled`（0 秒、无产物） | `queue._target_key()` 并入 `entity_type / role` | 单资产 `POST /api/regenerate` 正常落 `p19_prop9_main_*.png` |
-| 4 | 拆解四类机械错误：主体越界、同拍重复、`定帧`（i2v 会真冻住）、自己的特效掐自己 | 新增 `services/shot_consistency.py` 三闸门（`fix_offcast_subjects / dedupe_shots / de_freeze / fix_self_vfx`）串在道具收口之后；道具侧补别名合并、body-vfx 不当道具、手持单次出现即晋升 | 首轮 32 镜 → 25 镜；主体越界修 2 处、去重 5 镜、定帧 0、自噬 0 |
-| 5 | ComfyUI 单任务卡死 30+ 分钟，后续全部积压（`/interrupt` 与删队列均无效） | 确认 8188 只有一套 ComfyUI → 结束进程树 → 原命令行重启；启动日志显示 `3.78GB free / 8.00GB total`（启动前已被其它程序占约 4.2GB），8G 卡上 3 参考合成极易换页 | 重启后在跑的那批 6 镜判失败（环境原因），已重跑补齐 |
-
-报告：`docs/smoke_p19_guoman.md`；首帧联系表 `docs/screenshots/p19_firstframes_sheet.png`（25 格，绿 pass / 橙 fail）；修前修后 `docs/screenshots/p19_s2_merge_before_after.png`。
-
-> 本轮未解决（照实记）：少将造型"现代军装感"（角色服装需年代档）、令牌没进资产库、8 镜内容级 fail（碎玉没入画/多出铁链/长剑比例/服色偏差/空镜里出现 2 人）。
-
----
-
-## 本轮（#326，2026-12-20）QC 内容判据接年龄表 + GPU 任务串行锁
-
-P18 收尾留下的两条尾巴，这轮都从根上改掉：
-
-| # | 问题 | 做法 | 实测 |
-|---|---|---|---|
-| 1 | QC 把"措辞/年龄的取证偏差"当画面错误：卡写「陈九斤拽住小满」，VL 复述「成年男性拉住成年女性」，裸文本 2-gram 零重合 → 连判 4 轮 fail、白烧 20 分钟 | 新增角色年龄表（`_cast_age_table`：名字→年龄/性别/未成年，存进 `evidence.cast_age`）；动作描述先归一（角色名/30 余种人称 →「人」，17 组近义动词 → 同一动作词）再比；归一后仍零重合但同动作组 → 过；表里是儿童而画面描述全用成年称谓 → 记取证偏差，不判内容无关 | S1 重检 `pass / 100`，理由「近义改写成同一动作（抓）」；真无关的内容仍 fail（「举刀劈颈骨」vs「女孩数铜钱」） |
-| 2 | 手工逐镜并发 5 条视频，3 条被判 `interrupted`：同一张 8G 卡上两条 i2v 撞车（`heavy` 由调用方传，新派发点忘传就并行上卡） | 队列层集中判定 37 类 GPU 任务并**只升不降**（传 `heavy=False` 也强制持锁）；同一镜头同类任务重复派发自动合并为一条；适配器再加进程级闸门（`run()` 拆成外壳 + `_run_locked()`），保证进程内同时只有一个 ComfyUI prompt 在飞 | 4 任务并发自测 `max 并发=1`、重复条 `cancelled`；HTTP 真跑两条质检：`#1958 running` / `#1959 pending「排队中：前面还有 1 条在等 GPU」`，前者完成后后者才转 running |
-
-队列快照现在直接在 `GET /api/settings.effective.queue` 里（`gpu.holder / queued_count / busy` 与 `comfy_gate`），
-配置面板「任务队列」页会显示"显卡被 #1958 占着 / 排队 2 条"。
-
-> 已知边界：串行锁是**进程内**的（单 uvicorn worker 前提）。多 worker 部署要换跨进程锁。
-
----
-
-## 本轮（#324，2026-12-19）逐秒叙事 / 施法编排 / 动作分层 / 运动模糊 / 自发光分层
-
-新模块 `backend/app/services/shot_language.py`，两条链路在视频提示词组装处调用：
-
-| 要求 | 做法 |
-|---|---|
-| 按秒拆解 | `second_timeline()` 每秒一条 `[0s-1s] …`，长拍按分句铺开，拍数多于秒数时合并拍；静势拍补"只呼吸/布料在动"，动作拍补"继续推进" |
-| 施法具体动作 | `concretize_beats()` 把"他施法"拆成掐诀（剑诀+拇指压小指）→ 翻掌（腕外翻、掌心朝目标）→ 推掌（胸口到肩高、重心上前脚、肩随掌转），一秒一步 |
-| 动作别只有一层 | 有人物镜固定追加次级动作：袖/袍摆滞半拍、碎发迟落、灯穗与垂布被同一次动作带起，且要求与主动作同秒可见 |
-| Motion Blur | 180° 快门观感，拖影只跟手/袖/粒子，脸与静止背景保持锐利；有快速动作或粒子才加（防整屏拖花） |
-| Massive 自发光 | 白热核心 → 琥珀中层 → 边缘雾化弥散三段写死，bloom 收在光源内，不许糊到皮肤与布纹；画面里有发光体才加 |
-
-实测 P17 ep3：18 镜逐秒 4–5 段；次级动作 13 镜、运动模糊 4 镜、自发光 18 镜（门控生效）；
-提示词 2078 → 2347–3199 字符。规则与踩坑（首版合并拍写成合并秒导致死循环，faulthandler 定位）
-写在 `docs/shot_language_324.md`。
-
----
-
-## 本轮（#323，2026-12-19）导演执法层：运镜弧线 / 手性 / 落地 / 转场 / 光影
-
-用户逐镜验收 P17 ep3 的 18 镜，指出九类"不像导演拍的"问题。新增 `backend/app/services/director_pass.py`
-做统一执法，拆解与 rebuild 两条链路都在**翻译之前**跑一次，18 镜一起改，不靠逐镜手调。
-
-| 现象（用户原话） 
+新建 P20（`genre=xuanhuan_xianxia` + `style_preset=cinematic_film`，16:9，`lifelike=1`，`auto_polish=1`，`be

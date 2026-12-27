@@ -21,6 +21,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/SikamikanikoBG/patzer?style=flat-square" alt="MIT"/></a>
   <a href="https://github.com/SikamikanikoBG/patzer/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/SikamikanikoBG/patzer/ci.yml?style=flat-square&label=CI" alt="CI"/></a>
   <a href="https://github.com/SikamikanikoBG/patzer/stargazers"><img src="https://img.shields.io/github/stars/SikamikanikoBG/patzer?style=flat-square" alt="stars"/></a>
+  <a href="https://discord.gg/2BSadFgTfS"><img src="https://img.shields.io/discord/1586688668079231066?style=flat-square&logo=discord&logoColor=white&label=Discord&color=5865F2" alt="Discord"/></a>
   <a href="https://www.opensourcealternatives.to"><img src="https://www.opensourcealternatives.to/badge-osa.svg" alt="As seen on Open Source Alternatives" width="270" height="20"/></a>
 </p>
 
@@ -55,7 +56,7 @@ Patzer is a tiny, self-hosted take on the Chess.com / Lichess workflow you actua
 - **Your board** — 17 boards and 14 piece sets, six of them 3D, two sound sets, light and dark, and whole-app Pixel and Heroes themes. Switches for auto-queen, move confirmation, focus mode, the evaluation bar and more.
 - **Family-ready** — multi-user with admin console, open / invite-only / closed sign-up, per-profile language, kid-mode blunder warnings, "horsey" piece names for the youngest profiles.
 - **Single sign-on (optional)** — sign in with Authentik, Keycloak or any other OpenID Connect provider: SSO next to passwords or SSO only, admins chosen by a provider group, automatic accounts, and a logout that ends the provider session too. See [docs/OIDC.md](docs/OIDC.md).
-- **Learn (beta)** — 71 interactive lessons in four levels, from how the pieces move to tactics, mating patterns and endgames. Stars and progress per profile; kid mode tells the same lessons in simpler words.
+- **Learn (beta)** — 71 interactive lessons in four levels, from how the pieces move to tactics, mating patterns and endgames. Stars and progress per profile; kids get the same lessons as a map of worlds, in simpler words, read aloud, with stickers to collect.
 - **Opening trainer (beta)** — drill 16 built-in main lines or any line from your own repertoire; the moves you miss come back in a daily review queue.
 - **Multilingual** — English, Bulgarian, Spanish, German, Russian, Ukrainian, French, Arabic and Persian out of the box, UI *and* coach prompts. Adding a language is one table entry per file — see CONTRIBUTING.
 - **Self-hosted, single container** — runs on a Pi, a NAS, an old laptop. Your games never leave home.
@@ -329,6 +330,10 @@ All user-facing configuration is done **through the UI** and persisted in SQLite
 | `COOKIE_SECURE`  | `false` | Set to `true` when terminating TLS at a reverse proxy so session cookies are flagged `Secure`. |
 | `ENGINE_BACKEND` | `local` | `chessapi` sends Game Review positions to the hosted chess-api.com engine instead of the bundled Stockfish (opt-in — for a Pi or a public demo instance) |
 | `CHESSCOM_SYNC_MINUTES` | `15` | How often linked Chess.com accounts are synced, analyzed and reviewed in the background; `0` turns the timer off |
+| `COACH_PROVIDER` | (none) | Coach provider from the environment: `ollama`, `lmstudio`, `vllm` (also for any other OpenAI-compatible server), `deepseek`, `gemini` or `openrouter`. Wins over *Admin → System*, where the fields set this way become read-only |
+| `COACH_URL` | (none) | Server URL for `COACH_PROVIDER`; optional for `deepseek`, `gemini` and `openrouter`. Ignored without `COACH_PROVIDER` |
+| `COACH_MODEL` | (none) | Model for `COACH_PROVIDER`. Ignored without `COACH_PROVIDER` |
+| `COACH_API_KEY` | (none) | Key for `COACH_PROVIDER`; not used with `ollama`. The three provider keys below win over it. Ignored without `COACH_PROVIDER` |
 | `DEEPSEEK_API_KEY` | (none) | DeepSeek key for the coach; wins over the key saved in *Admin → System* (handy with Docker secrets) |
 | `OPENROUTER_API_KEY` | (none) | OpenRouter key for the coach; wins over the key saved in *Admin → System* (handy with Docker secrets) |
 | `GEMINI_API_KEY` | (none) | Google AI Studio (Gemini) key for the coach; wins over the key saved in *Admin → System* (handy with Docker secrets) |
@@ -353,7 +358,7 @@ Per-profile settings (language, audience, coach behavior, TTS voice, sound sets,
 
 ## Play Coach traces
 
-Enable **Settings → Coach → Save my Play Coach traces** to record your own Play Coach conversations. Patzer stores up to 200 requests from the past 30 days in its SQLite database. Traces contain the prompts, visible replies, model timing and token counts when the provider reports them, and any engine checks the Coach ran. They stay on this instance until you download them. Turning the setting off and saving deletes all your stored traces.
+Enable **Settings → Coach → Save my Play Coach traces** to record your own Play Coach conversations. Patzer stores up to 200 requests from the past 30 days in its SQLite database. Traces contain the prompts, visible replies, model timing and token counts when the provider reports them, and any engine checks the Coach ran. They stay on this instance until you download them. Turning the setting off and saving deletes all your stored traces. **Delete my traces** in Settings → Coach removes them immediately without changing the setting.
 
 **Download OTLP traces** exports an [OTLP/HTTP JSON trace request](https://opentelemetry.io/docs/specs/otlp/#otlphttp). Each Coach request has its own trace, with a shared `gen_ai.conversation.id` across messages about the same position. A download contains private conversation content.
 
@@ -405,6 +410,15 @@ Estimated Elo comes from average centipawn loss on a piecewise curve calibrated 
 - **[FAQ](docs/FAQ.md)** — what Patzer is and isn't, Chess.com API legality, playing a friend across the internet, NAT/proxy notes, backup, "I lost my admin password", language additions.
 - **[Roadmap](ROADMAP.md)** — what's queued and what's deliberately out of scope.
 - **[Changelog](CHANGELOG.md)** — every release, with why-not-just-what entries.
+
+## Community
+
+Questions about running Patzer, setups worth showing off, and release discussion happen on Discord:
+**https://discord.gg/2BSadFgTfS**
+
+Bugs go to [issues](https://github.com/SikamikanikoBG/patzer/issues), feature discussion to
+[Discussions](https://github.com/SikamikanikoBG/patzer/discussions), and vulnerabilities to
+[private reporting](https://github.com/SikamikanikoBG/patzer/security/advisories/new) - as before.
 
 ## Contributing
 

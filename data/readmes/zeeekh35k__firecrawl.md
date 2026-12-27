@@ -23,12 +23,8 @@
 
 ## What it is
 
-Knowledge infrastructure for agents — turn web pages into clean Markdown
 
-- Scrape a page into clean Markdown
-- Crawl whole sites with depth/limit controls
-- Structured extraction against a schema
-- Search + page fetch combo for agent RAG pipelines
+To convert sprawling multi-page websites into clean training corpora and retrieval indexes, engineering teams deploy firecrawl as a programmable web-to-data ingestion engine. Recursive site traversal discovers nested routes even when sitemaps are absent; headless rendering resolves client-side single-page applications; and schema-driven extractors inside firecrawl emit sanitized Markdown or typed JSON objects ready for downstream vector pipelines.
 
 ## Quick start
 

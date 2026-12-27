@@ -64,6 +64,9 @@ python -m tfkit.task.clas.check demo_data/classification.csv
 Expect 3 rows and a multi-label target. To check your own splits, use UTF-8 CSV
 **without a header**. Keep the same number and order of target columns in each
 file. Quote text containing commas and separate multiple labels with `///`.
+Both the checker and the training reader warn about common first rows such as
+`text,label` and `input,target`. All rows still count. Remove a header from
+the file before training so its column names do not create extra labels.
 
 ```csv
 "Fast, accurate service",positive
@@ -75,6 +78,10 @@ python -m tfkit.task.clas.check training_data.csv --test testing_data.csv
 ```
 
 A test split can omit labels. New labels require a matching training example.
+For an unseen test label, the checker points to a record and the one-based
+CSV column. For example, `testing_data.csv:4-5: column 3` means the second
+target of a quoted record spanning physical lines 4 and 5. Check for typos
+before changing the training vocabulary. Keep held-out examples out of training.
 After editing CSVs, remove any previously generated dataset caches before reusing them.
 See [other task formats](docs/tasks.md).
 

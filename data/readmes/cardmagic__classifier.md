@@ -1,10 +1,14 @@
 # Classifier
 
-[![Gem Version](https://badge.fury.io/rb/classifier.svg)](https://badge.fury.io/rb/classifier)
-[![CI](https://github.com/cardmagic/classifier/actions/workflows/ruby.yml/badge.svg)](https://github.com/cardmagic/classifier/actions/workflows/ruby.yml)
-[![License: LGPL](https://img.shields.io/badge/License-LGPL_2.1-blue.svg)](https://opensource.org/licenses/LGPL-2.1)
+[![CI](https://github.com/cardmagic/classifier/actions/workflows/ruby.yml/badge.svg?branch=master)](https://github.com/cardmagic/classifier/actions/workflows/ruby.yml)
+[![Gem Version](https://img.shields.io/gem/v/classifier)](https://rubygems.org/gems/classifier)
+[![Downloads](https://img.shields.io/gem/dt/classifier)](https://rubygems.org/gems/classifier)
+[![License](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Frubygems.org%2Fapi%2Fv1%2Fgems%2Fclassifier.json&query=%24.licenses%5B0%5D&label=license)](LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/cardmagic/classifier/badge)](https://scorecard.dev/viewer/?uri=github.com/cardmagic/classifier)
 
 Text classification in Ruby. Five algorithms, native performance, streaming support.
+
+**Fast repeated Bayes inference.** With the optional `packed_arena` gem, a [reproducible comparison](docs/packed-inference.md#experimental-comparison) on seven public models found explicit snapshot scoring at 1.8-5.5× the Ruby baseline and the warmed default API at 0.99-1.82× baseline speed. All 18,256 compared scores and labels matched exactly. These are measured scoring results, not end-to-end guarantees; the comparison reports table storage separately from process RSS.
 
 **[Reference](docs/)** · **[Documentation](https://rubyclassifier.com/docs)** · **[Tutorials](https://rubyclassifier.com/docs/tutorials)** · **[API Reference](https://rubydoc.info/gems/classifier)**
 
@@ -15,7 +19,7 @@ Text classification in Ruby. Five algorithms, native performance, streaming supp
 | **Algorithms** | ✅ 4 classifiers + TF-IDF vectorization | ❌ 2 classifiers only |
 | **Command line** | ✅ `classifier` and `keywords` commands | ❌ No executables |
 | **Incremental LSI** | ✅ Brand's algorithm (no rebuild) | ❌ Full SVD rebuild on every add |
-| **LSI Performance** | ✅ Native C extension (5-50x faster) | ❌ Pure Ruby or requires GSL |
+| **LSI Performance** | ✅ Native C extension (5-50x faster) | ❌ Numo, optional GSL, or pure Ruby |
 | **Streaming** | ✅ Train on multi-GB datasets | ❌ Must load all data in memory |
 | **Persistence** | ✅ Pluggable: file and memory built in; custom backends (Redis, S3, SQL, ...) via `Storage::Base` | ❌ Marshal only |
 
@@ -402,7 +406,8 @@ development again since 2024.
 No. This gem bundles a C extension that needs no external library, and falls
 back to pure Ruby when the extension is unavailable. Check which backend is
 running with `Classifier::LSI.backend`, which returns `:native` or `:ruby`.
-`classifier-reborn` uses GSL, which you install separately.
+`classifier-reborn` tries Numo first, falls back to GSL only when it is
+installed, and finally to pure Ruby.
 </details>
 
 <details>

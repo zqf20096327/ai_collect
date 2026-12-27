@@ -5,7 +5,9 @@ An app to try out servers that use the [Model Context Protocol](https://modelcon
 - Connect to a server: a command on your computer (stdio) or an address (Streamable HTTP).
 - Run its tools by hand, read its resources, fill in its prompts.
 - Let a model use the tools, and see each step: what was called, with which arguments, how long it took and what came back.
+- Follow a slow tool that the server runs as a task, answer its questions and stop it.
 - See the skills that a server offers, read them, and let a model load one after you allowed it.
+- Open the small app that a tool can bring with it, in a frame that is cut off from the page and the internet.
 - Decide which calls may run. In the chat, the app asks by default before each tool that the server does not mark as read only.
 
 ![A chat turn. The trace shows each step, a card asks before a loan is renewed, and a panel shows the details of one call.](docs/screenshots/chat.png)
@@ -30,7 +32,7 @@ The scripted model is not a language model. It follows fixed rules and knows a f
 docker compose up --build
 ```
 
-In a container the app cannot run commands on your computer, so it connects to addresses only. The example server works. See the comments in [`docker-compose.yml`](docker-compose.yml) to reach servers on your own computer.
+Open http://localhost:8501. In a container the app cannot run commands on your computer, so it connects to addresses only. The example server works. See the comments in [`docker-compose.yml`](docker-compose.yml) to reach servers on your own computer.
 
 ## Models
 
@@ -67,6 +69,23 @@ The form for a tool comes from its input schema. A field that you leave empty is
 
 A server can ask you something while a tool runs (elicitation). The question appears as a form, or as an address that you can open.
 
+## Tasks
+
+A server can run a slow tool as a task ([MCP Tasks](https://modelcontextprotocol.io/extensions/tasks/overview)). It answers at once with an ID, and the app asks for the state until the task ends. The server decides which calls become a task. In the example server, `check_shelves` does. The scripted model runs it when you ask "Check the shelves."
+
+![A task in the chat asks a question. The panel shows its ID and each message about it.](docs/screenshots/task-chat.png)
+
+- The call shows the status message of the server. The **Task** tab in its details shows the ID and each message about the task.
+- A task can ask you something on the way. The question looks like any other question of a server.
+- **Stop** asks the server to stop the task. The app then says whether the server did. A server does not have to stop.
+- On a server with tasks, **Stop** in the first second of a call takes effect at the end of that second. The app has to know first whether the call became a task. A quick tool can finish in that time. A task whose ID comes later than that cannot be stopped.
+- The app waits at most 30 minutes, or for as long as the server keeps the task when that is shorter. Time in which a question waits for you does not count. After that the app asks the server to stop the task.
+- When you disconnect a server, the app first asks it to stop the tasks that it started for you. After a reload of the page this happens about three minutes later. If the app itself is ended, the server is not told.
+- The app keeps no tasks. You cannot come back to a task after a reload.
+- A question before a tool runs comes before the task starts, as for every tool.
+
+Tasks work only on a connection with protocol version `2026-07-28`. The extension is in beta, so this part can change. Tasks were tried with the example server, with the scripted model and with `claude-haiku-5-5` and `gpt-5.4-mini`.
+
 ## Skills
 
 A server can offer skills ([SEP-2640](https://modelcontextprotocol.io/seps/2640-skills-extension)). A skill is a folder with a `SKILL.md` and other files. It tells a model how to do one kind of task. The example server has one, `late-return`.
@@ -87,7 +106,44 @@ A server can offer skills ([SEP-2640](https://modelcontextprotocol.io/seps/2640-
 
 Skills work only on a connection with protocol version `2026-07-28`. A skill whose files the server makes on demand is listed but cannot be loaded. The extension is in beta, so this part can change.
 
-Skills were tried with the example server and the scripted model only, not with a model of a provider.
+Skills were tried with the example server, with the scripted model and with `claude-haiku-5-5` and `gpt-5.4-mini`.
+
+## Apps
+
+A tool can bring its own small page, an [MCP App](https://modelcontextprotocol.io/extensions/apps/overview). It is HTML and JavaScript from the server. In the example server, `list_loans` has one. The scripted model calls it when you ask "Show my loans in the app. I am member 1042." You can also run `list_loans` on the Tools page.
+
+![An app shows two loans. Its button Renew has made a card appear that asks before the loan is renewed.](docs/screenshots/app-ask.png)
+
+- An app does not start by itself. The result has a button, **Show the app**.
+- The app runs in a frame of its own, on a second address. It cannot reach the page, your cookies or the connections of this app.
+- It cannot load anything from the internet. When a server asks for some addresses, you see them and can choose **Allow**. Then the app can also send data there.
+- It can call tools of its own server only. The rule is the same as for the model: what you chose under **Before a tool runs** decides if you are asked. With **Never ask** you are not asked.
+- It can ask to open a link or to write a message for the model. You are always asked, also with **Never ask**. The message goes into the message box, and you send it or not.
+- Below the app you see what it asked for. The **App** tab in the details of the call has the address, the size and the SHA-256 of its page.
+- The app ends when you close it, go to another page, choose **Clear** (for apps in the chat), reload or disconnect the server. Three can be open at the same time.
+
+**Which browsers.** Apps start only in a browser that enforces the header `Connection-Allowlist`. Without it an app could send data out over WebRTC and in other ways. The app checks this before each start and says so when the check fails. The tests with hostile apps pass in Chromium 159 on Linux. They also pass in Edge 159 on Windows. In Firefox 162 and WebKit 27.2, the engine of Safari, the tests pass too: there no app starts. Other browsers, and Chrome itself, were not tested.
+
+**The second address.** On your own computer it needs no setup: open the app at `http://localhost` or `http://127.0.0.1`. With Docker, open it at `http://localhost:8501`. A copy for other people needs a second host name that leads to port 8502 of the same process:
+
+```
+MCP_PLAYGROUND_APPS_ORIGIN=https://apps.example.com
+MCP_PLAYGROUND_APPS_PORT=8502
+```
+
+It must be another name than the one of the page, not only another port. Without it there are no apps, and the page says why. Streamlit Community Cloud gives you no second name, so there are no apps there.
+
+What is left over:
+
+- An app can draw anything in its frame, also a false login. Do not type a password there. The line above the frame says which server it is from.
+- For a few seconds after you click in an app, it can take the keyboard while you type in the page. This app gives it back at once and closes an app that does it more than three times, but a single key can get lost to it each time.
+- While an app is open, a button that allows something is grey until nothing has moved for a second. An app could otherwise move it under your pointer.
+- An app can use much of your processor. Close it when the browser gets slow.
+- An app that needs cookies, storage, the camera, the microphone, your location, the clipboard, full screen or frames of its own does not work.
+- An app cannot give the model something to remember (`ui/update-model-context`).
+- For one second after you click in the page, messages of an app wait. Streamlit could otherwise lose your click.
+
+Apps were tried with the example server and the test server only, not with an app that others wrote.
 
 ## Security
 
@@ -101,13 +157,11 @@ Read this before you let other people use your copy.
 - Text from a server can try to steer the model. The model may then ask for calls that you did not want. The question before a call protects you only where there is one. With **Ask unless read only**, which is the default, a tool marked read only runs without a question.
 - Take care when one server reads your files and another one reaches the internet. A web page can hold hidden text that tells the model to read a file and then to open an address with the content of that file in it. If both tools are marked read only, this happens without a question. Choose **Always ask** when you connect servers like these together. Then you see every call, with the full address, before it runs.
 - A skill is text from a server that the model follows. Read a skill before you allow it. The card names the server, and the Skills page shows every file. After you allowed a skill, what the model does next can come from that text.
-- Texts from servers are shown as text, never as HTML. Images in answers of a model become links, so that they do not load by themselves.
+- Texts from servers are shown as text, never as HTML. The one exception is an MCP App, which runs in a frame of its own. See [Apps](#apps). Images in answers of a model become links, so that they do not load by themselves.
 
 ## What it does not do
 
 - It keeps no history. A chat ends with the page. A reload starts a new session. **Export** saves the chat as JSON.
-- It does not show the user interfaces that some tools bring (MCP Apps). It tells you when a tool has one.
-- It does not run tools as tasks (MCP Tasks). This is planned, see the [v3 plan](docs/v3/plan.md).
 - It does not answer requests for model output from a server (sampling).
 - It does not connect with the old HTTP+SSE transport.
 

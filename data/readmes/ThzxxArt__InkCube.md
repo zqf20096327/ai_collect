@@ -5,9 +5,9 @@
 <div align="center">
 
 [![CI](https://github.com/ThzxxArt/InkCube/actions/workflows/ci.yml/badge.svg)](https://github.com/ThzxxArt/InkCube/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-1044%20passed-4FAE7A?style=for-the-badge&logo=vitest&logoColor=white)](./tests)
-[![Coverage](https://img.shields.io/badge/coverage-95.48%25%20stmts-C8A15A?style=for-the-badge&logo=vitest&logoColor=white)](./vitest.config.ts)
-[![Version](https://img.shields.io/badge/version-0.1.70-C8A15A?style=for-the-badge&logo=semver&logoColor=white)](./CHANGELOG.md)
+[![Tests](https://img.shields.io/badge/tests-1133%20passed-4FAE7A?style=for-the-badge&logo=vitest&logoColor=white)](./tests)
+[![Coverage](https://img.shields.io/badge/coverage-95.3%25%20stmts-C8A15A?style=for-the-badge&logo=vitest&logoColor=white)](./vitest.config.ts)
+[![Version](https://img.shields.io/badge/version-0.1.72-C8A15A?style=for-the-badge&logo=semver&logoColor=white)](./CHANGELOG.md)
 
 [![License](https://img.shields.io/badge/license-MIT-4FAE7A?style=flat-square&logo=opensourceinitiative&logoColor=white)](./LICENSE)
 [![Electron](https://img.shields.io/badge/electron-45.5-47848F?style=flat-square&logo=electron&logoColor=white)](https://www.electronjs.org/)
@@ -22,7 +22,7 @@
 
 </div>
 
-> **正式发行版 · v0.1.70**：深度回归修复——G-C 归档抽查弹框升级为共享 `CheckpointSampleModal`，摘要卡字段化展示（数组列表、嵌套对象 2 空格缩进 JSON），交接卡同时展示字段化内容与“交接 JSON（格式化）”代码块（可滚动、可复制），不再显示单行原始 JSON；夜航遇 G-C/G-B 人工闸门、预算耗尽或用户中止立即安全挂起并写入 `pauseReason`（`onError=skip` 也不再空转），面板显示待确认章节与剩余章数，通过 G-C 后可直接继续剩余章数；修复 P8 伏笔编号独立 token 匹配（`FS-1` 不再被 `FS-10` 冒充）、数组/对象“伏笔动作”容错、P7 伏笔编号大写归一与审稿报告逾期结论。不改变 67 条机检码、26 blocking / 41 advisory、15 门控、15 维 150 分与规则包 `1.1.1`。完整实测见发布说明。
+> **正式发行版 · v0.1.72**：安全与一致性审查修复——收紧 `PathGuard` 真实路径写保护、清单符号链接/真实路径 containment、密钥 keychain 失败回滚、沙箱强杀、严格工具参数布尔校验、内部 `file:` URL 精确校验、导入路径符号链接防护与桌面备份/下载/回放边界；修复素材原子替换与 DOCX/zip/市场流式上限、归档备份回滚/恢复、夜航上限/硬停止/陈旧 delta、蓝图落盘、阶段入口前置守卫、`R-C`/`R-F`/`R-L`/`R-P` 规则误判、锚点 CRLF/尾随空格保真、SSE 混合换行与 Responses 累积、EPUB 控制字符；修复稿件台/设置/夜航/流水线面板/快捷键/书架/轨迹/指挥台/质量台/插件/文风雷达的加载守卫与异步令牌。不改变 67 条机检码、26 blocking / 41 advisory、15 门控、15 维 150 分与规则包 `1.1.1`。完整实测见发布说明。
 
 ---
 
@@ -332,9 +332,9 @@ pnpm dev                # 启动 Electron + Vue 工作台
 | `pnpm dev` | Electron 开发模式（主进程 + preload + renderer HMR） |
 | `pnpm build` | 构建桌面应用 |
 | `pnpm package` | electron-builder 打包（Windows NSIS / macOS DMG / Linux AppImage + deb） |
-| `pnpm test` | Vitest 单测 / 集成测试（1006 个 / 107 文件） |
+| `pnpm test` | Vitest 单测 / 集成测试（1133 个 / 111 文件） |
 | `pnpm test:coverage` | 覆盖率门禁（per-file ≥ 85%） |
-| `pnpm test:e2e` | Playwright Chromium E2E + 视觉回归（100 个测试） |
+| `pnpm test:e2e` | Playwright Chromium E2E + 视觉回归（110 个测试） |
 | `pnpm test:electron` | 真实 Electron：启动冒烟 + 22 张 1280×900 截图基线 + 布局断言 + IPC 主链路 |
 | `pnpm lint` / `pnpm format:check` | ESLint / Prettier |
 | `pnpm typecheck` | Node + Electron main + Vue 三端类型检查 |
@@ -418,10 +418,10 @@ inkcube/
 
 | 类别 | 当前基线 |
 | --- | --- |
-| Vitest | **1044 个测试 / 110 个文件**，全部通过 |
-| 覆盖率 | 语句 **95.48%** / 分支 **89.34%** / 函数 **97.55%** / 行 **96.76%** |
-| Chromium E2E | **109 个**（73 交互 + 14 验收 + 5 更新中心 + 17 视觉基线） |
-| Electron | **9 个**：启动冒烟 + 渲染失败兜底页 + 22 张 1280×900 页面基线 + 1024/1440/1920 布局断言 + IPC 主链路 + 本地兼容模型 P0–P9 生成归档 + 非流式 transport 回归 + 文风雷达页与 `prose.radar` 工具调用 + 修订罗盘页与 `revision.impact` 工具调用 + 去 AI 味精修生成/选择性应用/stale 校验 IPC 主链 + 真实更新中心读取本地 Release feed/Markdown 渲染/无原生弹框 + 本地 feed HTML Release Notes 安全渲染；另有 4 个真实模型 opt-in（单章 / 3 章夜航 / 3 章中断续跑 / 指挥台蓝图与续写闭环，无 key 跳过；v0.1.70 实测 4/4 通过） |
+| Vitest | **1133 个测试 / 111 个文件**，全部通过 |
+| 覆盖率 | 语句 **95.3%** / 分支 **89.62%** / 函数 **97.25%** / 行 **96.59%** |
+| Chromium E2E | **110 个**（73 交互 + 15 验收 + 5 更新中心 + 17 视觉基线） |
+| Electron | **9 个**：启动冒烟 + 渲染失败兜底页 + 22 张 1280×900 页面基线 + 1024/1440/1920 布局断言 + IPC 主链路 + 本地兼容模型 P0–P9 生成归档 + 非流式 transport 回归 + 文风雷达页与 `prose.radar` 工具调用 + 修订罗盘页与 `revision.impact` 工具调用 + 去 AI 味精修生成/选择性应用/stale 校验 IPC 主链 + 真实更新中心读取本地 Release feed/Markdown 渲染/无原生弹框 + 本地 feed HTML Release Notes 安全渲染；另有 4 个真实模型 opt-in（单章 / 3 章夜航 / 3 章中断续跑 / 指挥台蓝图与续写闭环，无 key 跳过；v0.1.72 实测 4/4 通过） |
 | 门控夹具 | 15 门控 × 4 夹具 = **60** |
 | 规则码 | **67 条**（59 条机检 + 8 条 P4 风格评审），blocking **26 条** |
 | CI | **15 个 job**：Quality / Test × 3 OS / Coverage / E2E / Electron / 打包与安装冒烟；tag 额外运行 Release job |
@@ -453,13 +453,11 @@ xvfb-run -a pnpm exec playwright test \
 # 可选：INKCUBE_QA_REVISE_ROUNDS=2 开启自动修订；默认 0 只测首轮
 ```
 
-**v0.1.70 深度回归修复：归档抽查弹框格式化与夜航人工闸门挂起/续跑（2026-12-18）：**
+**v0.1.72 全面审查修复：安全边界、事务一致性与加载守卫（2026-12-27）：**
 
-- **归档抽查弹框格式化**：新增共享 `CheckpointSampleModal.vue` 与 `json-display.ts`，指挥台 / 单章流水线 / 夜航控制台共用；摘要卡字段化展示（数组列表、嵌套对象 2 空格缩进 JSON），交接卡展示字段化内容与“交接 JSON（格式化）”代码块（可滚动、可复制），删除两处重复弹框与单行 `JSON.stringify` 原文。
-- **夜航人工闸门**：`NightRunReport` / `HeadlessGenerateReport` 增加可选 `pauseReason`；G-C/G-B、预算耗尽、取消（`AbortError`/`INK_RUN_CANCELLED`）即使 `onError=skip` 也立即挂起，不再空转；夜航控制台显示待确认章节与剩余章数，支持“查看抽查 / 通过 G-C 并继续夜航 / 继续夜航（剩余 N 章）”。
-- **深度回归修复**：P8 伏笔编号改为独立 token 匹配（`FS-1` 不被 `FS-10` 冒充）并兼容数组/对象“伏笔动作”；P7 `foreshadow.upsert` 编号大写归一避免重复行；审稿报告存在逾期伏笔时结论明确提示；焦点上下文说明修正。
-- **真实模型探针**：新增 `pnpm check:nightrun-gate`（`scripts/check-nightrun-checkpoint.ts`）验证 G-C 挂起 → 未通过零成本阻断 → 通过后从第 2 章续跑归档并再次挂起；与完整 Provider/缓存/风格/开书/人味/精修/QA/伏笔焦点/真实 Electron 矩阵一并复跑。
-- **测试基线**：Vitest **1044 / 110**，覆盖率语句 95.48% / 分支 89.34% / 函数 97.55% / 行 96.76%；Chromium E2E **109 通过**；Electron **9 通过 + 4 个真实模型 opt-in 跳过**（4/4 真实 opt-in 通过）；真实模型矩阵与探针结果见发布说明。
+- **安全与内核边界**：`PathGuard` 真实路径再次封锁 `chapters`/`ledger`，`fs.write` 拒绝否定/extglob/首段通配/花括号拆段；清单入口真实路径 containment 并拒绝符号链接入口/`plugin.yaml`；keychain 持久化前验证主文件可解密、仅健康 `.bak` 滚动、`set/delete` 失败回滚；沙箱超时/卸载 `SIGKILL` 强杀；tools/agent/kernel/沙箱参数校验统一严格 `=== true`（SDK `toolArgsPass`）；桌面 `file:` 内部导航精确比较协议/host/路径，导入路径逐段 realpath 防符号链接逃逸；备份目录允许列表/重启授权、下载流式上限/总超时、回放失败记账/预算/取消/`maxChapter`、`limitForModel` 应用 `modelOverrides`、`llmSave` 回滚 `.bak`、导入正则防 ReDoS；CLI `lint` 初始化规则包；`ink-gatepack-webnovel` 附加词按转义长度截断并重新 seal。
+- **流水线/规则/Provider**：素材全量替换原子 staging 换位、DOCX 流式解压限长；归档备份 staging、rollback 仅用完整备份、untouched 恢复同步回退全状态、拒绝 `files` 覆盖正文；`restoreRevision`、`transitionStage`、P4 复审清理旧状态；`chapter-stages` 模型调用前拒绝已归档/非法阶段；蓝图 P2 全成功后才落盘；夜航 `maxChapter` 上限、跳过分支 `shouldPause`/预算检查与陈旧 delta 按当前 `subjectHash` 重写；zip/市场流式上限；轨迹请求事件、R-W-10 分子、诊断全路径脱敏、素材标题转义、精修专名边界、JSON 多起点解析；修正 `R-C-03/04/07/11`、`R-F-07`、`R-L-11`、`R-P-10/11`、规则包 `exemptions`/`mutex`、锚点 CRLF/尾随空格保真；SSE 混合换行/跨 chunk 分帧、Responses 多 done 累积、EPUB 控制字符清洗与 `bookId` 统一。
+- **渲染层与测试基线**：稿件台 ready/上下文守卫；设置/模型设置加载前禁保存且预览不写持久化基线；夜航/流水线/轨迹/质量台/插件视图/书架导入/指挥台/文风雷达异步令牌与重置；全局快捷键 IME/可编辑/模态框保护。Vitest **1133 / 111**，覆盖率语句 95.3% / 分支 89.62% / 函数 97.25% / 行 96.59%；Chromium E2E **110 通过**；Electron **9 通过 + 4 个真实模型 opt-in 跳过**（1.7 分钟）；真实模型矩阵与探针结果见发布说明。
 
 > 历史版本说明见 [CHANGELOG](./CHANGELOG.md) 与 [发布说明](./docs/release/)；本节只保留当前版本摘要。
 >
@@ -496,7 +494,7 @@ xvfb-run -a pnpm exec playwright test \
 | **M3 多智能体** | 8 角色、子代理、夜航、预算 | 夜航连跑 10 章，阻断率 < 25% |
 | **M4 生态** | 插件市场、官方插件、文档与示例 | 第三方插件 ≥ 3 个可用 |
 
-当前版本 **0.1.70** 已覆盖 M0–M2 的主要链路，并补齐 M3 的 headless P0–P9 生成入口、阶段推进统一守卫、应用内更新中心（Markdown/HTML 安全渲染）、伏笔到期/逾期闭环、结构化 G-C 归档抽查弹框、夜航人工闸门挂起/续跑与定点去 AI 味精修；真实 DeepSeek / OpenCode Go 项目完成端到端、300–9000 字 QA 矩阵、开书素材注入、P4 风格评审、人味/定点精修探针、夜航闸门与伏笔焦点探针及 P0–P9 归档验证；M3/M4 持续演进中。
+当前版本 **0.1.72** 已覆盖 M0–M2 的主要链路，并补齐 M3 的 headless P0–P9 生成入口、阶段推进统一守卫、应用内更新中心（Markdown/HTML 安全渲染）、伏笔到期/逾期闭环、结构化 G-C 归档抽查弹框、夜航人工闸门挂起/续跑与定点去 AI 味精修；真实 DeepSeek / OpenCode Go 项目完成端到端、300–9000 字 QA 矩阵、开书素材注入、P4 风格评审、人味/定点精修探针、夜航闸门与伏笔焦点探针及 P0–P9 归档验证；M3/M4 持续演进中。
 
 ---
 

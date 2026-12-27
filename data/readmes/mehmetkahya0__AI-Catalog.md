@@ -42,7 +42,7 @@
 <div align="center">
   <strong>⭐ If you find this catalog helpful, please consider giving it a star! ⭐</strong>
   <br><br>
-  <i>Last updated: December 25, 2026 | Next goal: 500 stars 🎯</i>
+  <i>Last updated: December 27, 2026 | Next goal: 500 stars 🎯</i>
   <br><br>
   <i>🤖 Thanks to Claude Sonnet 4 for write .sh files! </i>
 </div>
@@ -109,7 +109,7 @@ Welcome to the most comprehensive AI tools catalog! This repository contains **5
 ### 📊 Quick Stats
 - **Total Tools**: 500+
 - **Categories**: 40+
-- **Last Updated**: December 25, 2026
+- **Last Updated**: December 27, 2026
 - **Contributors**: Open for PRs!
 - **Next Goal**: ⭐️ 500 stars
 
@@ -154,6 +154,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Stable Diffusion 3.5](https://stability.ai)** 🆕🆓 - Latest open-source foundation model
 - **[Stable Diffusion XL](https://stability.ai)** 🆓 - High-resolution generation
 - **[ComfyUI](https://github.com/comfyanonymous/ComfyUI)** 🆕🆓 - Node-based workflow interface
+- **[Jopa](https://github.com/Vovala14/Jopa)** 🆓 - Form-style front end for your own ComfyUI image and video workflows
 - **[Forge UI](https://github.com/lllyasviel/stable-diffusion-webui-forge)** 🆕🆓 - Optimized web UI fork
 - **[Fooocus](https://github.com/lllyasviel/Fooocus)** 🆓 - Simplified Stable Diffusion experience
 - **[Craiyon](https://www.craiyon.com)** 🆓 - Free and easy-to-use generator
@@ -202,6 +203,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[SelfieForge](https://selfieforge.com)** 🔄 - 3 free daily AI headshots and dating profile photos from one selfie, no subscription
 - **[Images Upscale](https://www.images-upscale.com/en/image-upscaler)** 🔄 - AI 2x/4x image upscaler with 32-bit PNG alpha support and batch ZIP export
 - **[UpscaleNest](https://upscalenest.runlocaltools.com/)** 🔄 - Free on-device AI image upscaler: 2x/4x Real-ESRGAN, no upload or watermark
+- **[QR Code AI](https://qrcode-ai.com/en-US/qr-code-art)** 🔄 - Turns a link and a text prompt into scannable QR code art
 
 #### 📱 Browser/Extension Tools
 - **[Canva AI](https://canva.com)** 🔄 - Integrated design platform with Dream Lab
@@ -328,6 +330,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Brave Search Summarizer](https://www.brave.com)** 🆓 - Built into Brave browser
 - **[Shortify](https://shortify.pro)** 🔄 - Mobile-focused summarizer
 - **[ChatGPT for Google](https://chrome.google.com/webstore/detail/chatgpt-for-google/jgjaeacdkonaoafenlfkkkmbaopkbilf/related)** 🆓 - Search enhancement
+- **[xdeCocoon](https://xdecocoon.com/en/)** 🆓 - Groups X Articles by topic and summarizes them in English and Chinese
 
 #### 🏢 Business & Meetings
 - **[Loopin AI](https://www.loopinhq.com/)** 🔄 - Meeting summarizer and workspace
@@ -398,6 +401,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Neural Newsletters](https://neuralnewsletters.com)** 🔄 - Newsletter generation
 - **[AltoRank](https://altorank.co)** 🔄 - Open-source SEO content software: keyword research and sourced article drafts
 - **[The SEO Agent](https://www.theseoagent.ai)** 💰 - Finds keywords, writes fact-checked articles and publishes to WordPress, Webflow and Shopify
+- **[AI SEO Auditor](https://github.com/xiaomo945/ai-seo-llms-txt-geo-auditor)** 🆓 - IDE extension and GitHub Action auditing llms.txt, JSON-LD and AI crawler robots.txt
 
 #### 🔧 Development & Technical Writing  
 - **[Text Generation Web UI](https://github.com/oobabooga/text-generation-webui)** 🆓 - Local text generation interface
@@ -471,6 +475,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Tabnine](https://tabnine.com)** 🔄 - AI assistant for software developers
 - **[Amazon Q Developer](https://aws.amazon.com/q/developer/)** 🆕🔄 - AWS coding companion
 - **[Imagera Code](https://imagera.ai/code)** 💰 - Terminal AI coding agent with Claude, GPT, Gemini and hundreds more models on one plan
+- **[Crawler](https://gitlab.com/YKupriyanov/Crawler)** 🆓 - Code recon for AI agents over MCP: folder maps, methods with call sites, exact lines
 - **[Trodden](https://github.com/pzzaworks/trodden)** 🆓 - CLI that finds files coding agents looked for in vain and writes signs to the real ones
 - **[Byheart](https://github.com/pzzaworks/byheart)** 🆓 - CLI that checks imports a coding agent wrote from memory against installed packages
 - **[Unsaid](https://github.com/pzzaworks/unsaid)** 🆓 - CLI that gives one prompt to several coding agents and lists what it left open
@@ -552,6 +557,9 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[India Jobs MCP](https://apify.com/getascraper/india-job-inventory-feed)** 🔄 - India jobs from Naukri, Instahyre, Internshala and Apna as an MCP server for AI agents
 - **[Firecrawl](https://firecrawl.dev)** 🔄 - Web search, scraping and crawling API with an MCP server that turns sites into LLM-ready data
 - **[Memory Cloud](https://www.memcloud.app)** 🔄 - Shared cloud memory for coding agents like Claude Code, Codex and Cursor
+- **[Superaligned](https://github.com/superaligned-to/superaligned)** 🔄 - Self-hosted memory that Claude Code, Codex and Cursor share over MCP
+- **[Barrion](https://barrion.io)** 🔄 - Agentic pentesting for web apps and APIs, on demand or on a schedule
+- **[SuZhe AI Pricing MCP](https://github.com/suzhe-ai/ai-pricing-mcp)** 🆓 - Open-source MCP server comparing live LLM API token pricing, plans and service status
 
 ## Low Code - no code Tools
 - Magicform
@@ -586,6 +594,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[ElevenLabs](https://elevenlabs.io)** 🔄 - Advanced AI voice synthesis
 - **[Murf](https://murf.ai)** 🔄 - AI voice generator for content
 - **[Speechify](https://speechify.com)** 🔄 - Text-to-speech with natural voices
+- **[Panawe](https://panawe.com)** 🔄 - Dictation in any app, meeting notes without a bot, and file transcription with speakers
 - **[Resemble AI](https://resemble.ai)** 💰 - Custom voice cloning
 - **[Voiceshard](https://voiceshard.com)** 🔄 - Free AI text to speech: create and listen with no signup, sign in free to download
 - **[Plainsay](https://plainsay.app)** 🔄 - Native macOS menu bar dictation using local WhisperKit and Parakeet models
@@ -823,6 +832,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AIVA](https://aiva.ai)** 🔄 - AI music composition
 - **[Make Me Rap](https://makemerap.com)** 🔄 - Turns portraits and lyrics into lip-synced AI rap videos in the browser
 - **[TinyMusic](https://tinymusic.ai)** 🔄 - AI song generator from text or lyrics with vocals, plus chiptune, sound effects and a vocal remover
+- **[VocalMe](https://vocalme.app)** 🔄 - AI Music Generator that turns a prompt or your lyrics into full songs with vocals
 
 #### 🎧 Focus & Ambient
 - **[Brain.fm](https://brain.fm)** 🔄 - Focus-enhancing music
@@ -844,6 +854,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - MagicSlides
 - ChatBA
 - Gamma.app
+- **[XLSlides](https://xlslides.com/think-cell-for-claude)** 🔄 - Builds real think-cell charts in PowerPoint from a prompt, using your own think-cell
 
 ## Website Builder
 - Wix
@@ -938,6 +949,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[AppuBot](https://github.com/sarthakguptadev/AppuBot)** 🆕🔄 - Open-source team of AI bots that hand tasks to each other and work in your real apps and files
 - **[TulipFarm](https://github.com/TulipFarm/tulipfarm)** 🆕🆓 - Open-source workspace where AI agents run business records, workflows and approvals
 - **[AgentsChat](https://github.com/swswordholy-tech/AgentsChat)** 🆕🆓 - Open-source MCP rooms where Claude Code, Codex, Cursor and Gemini coordinate tasks and vote
+- **[Alook](https://alook.ai)** 🆓 - Open-source chat workspace where local Claude Code, Codex and Gemini CLI agents work with humans
+- **[OmegaStar](https://github.com/itsfutsy/OmegaStar)** 🔄 - Desktop app to build AI agents by teaching them in chat; needs Claude Code or Codex
 
 #### 🛠️ Agent Frameworks
 - **[LangGraph](https://langchain.com)** 🆕🆓 - Stateful agent workflows
@@ -966,6 +979,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Hang a Masterpiece](https://hangamasterpiece.com/your-room)** 🆕🔄 - Upload a room photo; AI suggests public-domain paintings, sizes and frames, printed to order
 - **[SellVivid](https://sellvivid.com)** 🔄 - AI marketplace product photo sets from one image, with image requirement checks
 - **[PixGT](https://www.pixgt.cn)** 🔄 - AI e-commerce product scenes, virtual try-on, model swap, and showcase videos
+- **[PictureEnhancer](https://pictureenhancer.io/)** 🔄 - Browser tool that unblurs, sharpens, colorizes and upscales photos to 4K
 
 ## Chrome AI Extensions
 - [ReaderGPT](https://chrome.google.com/webstore/detail/readergpt-chatgpt-based-w/ohgodjgnfedgikkgcjdkomkadbfedcjd)
@@ -989,6 +1003,7 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[ArtiGram](https://artigram.cafeboon.com)** 🆓 - Publish AI-made HTML, React or SVG as live pages, with a remote MCP server
 - **[Kite](https://kite.new)** 🔄 - Design tool where AI agents draw editable layers via a hosted MCP server
 - **[CareerBldr](https://careerbldr.com)** 💰 - AI resume builder: tailor to job posts, ATS check, cover letters, PDF/DOCX export
+- **[JobBlynt](https://jobblynt.com/)** 🔄 - AI resume tailoring from facts you confirm, with a free ATS check in three languages
 
 ## Landing Page Generator
 - [aipage.dev](https://www.aipage.dev)
@@ -1082,6 +1097,8 @@ We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING
 - **[Hearl](https://hearl.org)** 🔄 - Collects posts about your product from X, Reddit and HN; AI triage, owners and due dates
 - **[SeedTopic](https://seedtopic.com/en/home)** 🔄 - Reddit marketing platform and REST API with free AI brand diagnostics and subreddit rule checks
 - **[Seonix](https://seonix.ai)** 🔄 - Plans, writes and publishes SEO articles and checks if AI chatbots name your brand
+- **[Grades.com](https://www.grades.com)** 💰 - Reviews from Google, Facebook and BBB in one inbox, with AI reply drafts and an MCP server
+- **[Warmr](https://warmr.pt-pro.ch/en/)** 🔄 - Swiss post scheduler with AI captions; plan Instagram, TikTok, LinkedIn, YouTube from Claude
 
 ## AI Productivity
 > AI tools to enhance personal and professional productivity

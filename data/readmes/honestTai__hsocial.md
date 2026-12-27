@@ -79,8 +79,8 @@ Check progress, approve actions, or take over the desktop from your iPhone.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🧠 7+ AI Engines · Official Sign-In · Shared Memory</h3>
-      Run <b>Claude Code, Codex, Antigravity, Gemini, Kimi Code, Qwen Code, and OpenCode</b> in one desktop UI with in-app official sign-in, per-agent default models, mid-run steering (including Codex), cross-agent local memory (refuses secrets), and machine-wide shared MCP servers. Switch 30+ API providers or add any relay by URL + key, syncing defaults across devices.
+      <h3>🧠 29 agent integrations · Per-device model selection</h3>
+      Select <b>Claude Code, Codex, GitHub Copilot CLI, Cursor, Pi, OpenCode</b> and more in one menu. Install 17 agents in the workbench or use existing CLIs and adapters. Share local memory across sessions and choose from 30+ provider presets on supported agents. Sign-in, shared MCP and live steering vary by agent. <a href="docs/en/harnesses.md">Check setup and permissions</a>.
     </td>
     <td width="50%" valign="top">
       <h3>🖥️ 4K / 60fps Hardware Remote Desktop &amp; Phone Mirroring</h3>
@@ -119,7 +119,7 @@ Check progress, approve actions, or take over the desktop from your iPhone.
 
 | Capability | **hsocial** | Single-Machine Terminal CLI | Cloud AI Coding SaaS |
 | --- | :---: | :---: | :---: |
-| **Multi-Engine (Claude Code + Codex + Gemini + 4 more)** | ✅ Unified UI + Handoff | ⚠️ Separate terminals | ❌ Locked to 1 vendor |
+| **Multi-Engine (Claude Code + Codex + Gemini + 26 more)** | ✅ Unified UI + Handoff | ⚠️ Separate terminals | ❌ Locked to 1 vendor |
 | **Zero Cloud Account / Zero Data Upload** | ✅ 100% Local + Noise E2EE | ✅ Local only | ❌ Cloud hosted |
 | **Control Home/Office PC & Linux VPS from iPhone** | ✅ LAN / Tailscale / Self-Relay | ❌ No mobile / remote | ⚠️ Cloud-dependent |
 | **4K/60fps Hardware Remote Desktop Built-In** | ✅ macOS &amp; Windows H.264 + Mirroring | ❌ Requires 3rd-party tools | ❌ Not available |
@@ -138,7 +138,7 @@ High-privilege tools deserve verifiable guardrails:
 - **Explicit Approval Gates**: Mutating/dangerous MCP actions require explicit `confirm: true` (read-only actions stay strictly allowlisted). Remote desktop includes a **per-device kill switch** and top stop bar.
 - **Hard-Blocked Sensitive Surfaces**: Background computer control refuses password managers (1Password, Bitwarden, Keychain), OS permission/auth prompts, and hsocial's own approval dialogs.
 - **Signed Auto-Updates**: Release manifests are **Ed25519 cryptographically signed** and SHA-256 verified before installation.
-- **Auditable Core**: Licensed under **AGPL-3.0** with **zero hardcoded proprietary social platform code** in the core repository. Details in [SECURITY.md](SECURITY.md).
+- **Auditable Core & Code Signing**: Licensed under **AGPL-3.0** with **zero hardcoded proprietary social platform code** in the core repository. Details in [SECURITY.md](SECURITY.md) and our [Code signing policy](CODE_SIGNING_POLICY.md).
 
 ---
 
@@ -180,18 +180,18 @@ flowchart TB
 
 ## 📦 Latest Release & Downloads
 
-**Current Release: [`v0.7.5`](CHANGELOG.md#075---2026-12-26)** — Adds the **unified cross-device Scheduler** (Cron / interval / one-shot jobs across macOS, Windows, and 24/7 headless Linux nodes with AI, assistant, and zero-token shell executors), **secret-free `hsocial://` provider deep-link import** (with `ccswitch://` compatibility and HRouter preset), **live System Memory & Process Footprint telemetry popover**, **full-screen Artifact preview & inline chat images**, **native macOS/Windows external-link handoff** (never opens in automation Chrome), and a **website-synced bilingual in-app Changelog** — alongside **bundled Node.js v24**, **automatic marketplace plugin updates**, **4K/60fps hardware Remote Desktop**, and **multi-device Noise IK Mesh**.
+**Current Release: [`v0.7.7`](CHANGELOG.md#077---2026-12-27)** — Adds **Workspace-App Plugin Host v1** (sandboxed sidebar app slots, manifest v1 schema & bilingual plugin docs), expands the **ACP agent directory to 29 engines** with **session workspace tabs, live subagent status bar, steer queue & resumable event-buffer transport**, adds **Apple Notarization, Homebrew Cask & Microsoft Store MSIX packaging**, and fixes **`hsocial-chrome` MCP `roots/list` workspace negotiation** across Antigravity, Codex, and Claude Code — alongside **scheduled task session isolation**, **loopback Byte-Range media streaming**, **bundled Node.js v24**, **4K/60fps hardware Remote Desktop**, and **multi-device Noise IK Mesh**.
 
 | Platform | Artifact | Download |
 | --- | --- | --- |
-| **macOS (Apple Silicon)** | `hsocial_0.7.5_macos_aarch64.dmg` (Bilingual Retina Studio DMG) | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Website](https://hsocial.app/#download) |
+| **macOS (Apple Silicon)** | `hsocial_0.7.7_macos_aarch64.dmg` (Signed & Apple Notarized) · `brew install --cask honestTai/tap/hsocial` | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Homebrew Tap](https://github.com/honestTai/homebrew-tap) · [Website](https://hsocial.app/#download) |
 | **macOS (Intel x64)** | Build from source (`npx tauri build`) | [Quick Start](#-quick-start) · [Desktop Guide](desktop/README.md) |
-| **Windows (x64)** | `hsocial_0.7.5_windows_x64-setup.exe` (Branded EN/ZH Setup) | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Website](https://hsocial.app/#download) |
+| **Windows (x64)** | `hsocial_0.7.7_windows_x64-setup.exe` (Branded EN/ZH Setup) | [GitHub Releases](https://github.com/honestTai/hsocial/releases/latest) · [Website](https://hsocial.app/#download) |
 | **iOS Companion (iPhone)** | TestFlight Public Beta (`0.2.0`) | [Join TestFlight Beta](https://testflight.apple.com/join/FnP6fz5z) · [Website](https://hsocial.app/#download) |
 | **Linux Server / NAS** | Docker Compose / bare-metal `systemd` | [Headless Node Guide](deploy/linux-node/README.md) |
 | **Core CLI & MCP** | Node.js `22 / 24 / 26` | Build from source (`npm ci && npm run build && npm link`) |
 
-> **First-launch note**: Verify checksums against `SHA256SUMS.txt` on GitHub Releases. On Windows, click **More info → Run anyway** if SmartScreen prompts for an open-source installer without an EV certificate. See [FAQ](docs/en/faq.md) for macOS/Windows install tips and [CHANGELOG.md](CHANGELOG.md) for full release history.
+> **First-launch note**: Verify checksums against `SHA256SUMS.txt` on GitHub Releases and review our **[Code signing policy](CODE_SIGNING_POLICY.md)** (Microsoft Store MSIX packaging with Microsoft Store signing is being onboarded; direct GitHub `.exe` installers are currently unsigned open-source builds — click **More info → Run anyway** if SmartScreen prompts). See [FAQ](docs/en/faq.md) for macOS/Windows install tips and [CHANGELOG.md](CHANGELOG.md) for full release history.
 
 ---
 
@@ -345,6 +345,7 @@ hsocial is free, open-source software maintained independently with no cloud pay
 | --- | --- | --- |
 | **Docs Hub** | [docs/README.md](docs/README.md) | [docs/zh-CN/README.md](docs/zh-CN/README.md) |
 | **Desktop Workbench & Nodes** | [desktop/README.md](desktop/README.md) | [desktop/README.zh-CN.md](desktop/README.zh-CN.md) |
+| **Coding agent compatibility** | [docs/en/harnesses.md](docs/en/harnesses.md) | [docs/zh-CN/harnesses.md](docs/zh-CN/harnesses.md) |
 | **Linux Node & Private Relay** | [deploy/linux-node/README.md](deploy/linux-node/README.md) | [deploy/linux-node/README.zh-CN.md](deploy/linux-node/README.zh-CN.md) |
 | **Google sign-in (Gmail, Calendar and more)** | [docs/en/google-sign-in.md](docs/en/google-sign-in.md) | [docs/zh-CN/google-sign-in.md](docs/zh-CN/google-sign-in.md) |
 | **CLI Quick Start** | [docs/en/quick-start.md](docs/en/quick-start.md) | [docs/zh-CN/quick-start.md](docs/zh-CN/quick-start.md) |
@@ -356,7 +357,7 @@ hsocial is free, open-source software maintained independently with no cloud pay
 | **Docker** | [docs/en/docker.md](docs/en/docker.md) | [docs/zh-CN/docker.md](docs/zh-CN/docker.md) |
 | **FAQ** | [docs/en/faq.md](docs/en/faq.md) | [docs/zh-CN/faq.md](docs/zh-CN/faq.md) |
 | **Capability Matrix (Auto)** | [docs/capabilities.md](docs/capabilities.md) | [docs/capabilities.md](docs/capabilities.md) |
-| **Contributing & Security** | [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) | [贡献指南](docs/zh-CN/contributing.md) · [安全策略](docs/zh-CN/security.md) |
+| **Contributing & Security** | [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [Code signing policy](CODE_SIGNING_POLICY.md) | [贡献指南](docs/zh-CN/contributing.md) · [安全策略](docs/zh-CN/security.md) · [代码签名策略](docs/zh-CN/code-signing-policy.md) |
 
 ---
 
@@ -376,4 +377,4 @@ Copyright © 2026 **honestTai-studio**.
 
 Licensed under the **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)**. Commercial use is permitted under AGPL-3.0 terms: if you distribute modified versions or offer a modified version over a network, you must provide the complete corresponding source code under the same license.
 
-Third-party attributions (including model provider presets and card design inspired by [CC Switch](https://github.com/farion1231/cc-switch) under MIT) are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Third-party attributions (including model provider presets and card design inspired by [CC Switch](https://github.com/farion1231/cc-switch) under MIT) are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). See [Code signing policy](CODE_SIGNING_POLICY.md) for release signing & verification details.

@@ -45,9 +45,9 @@ The vault is built so Claude doesn't burn your usage: short main notes up top, d
 | [19 Resources](19%20Resources/) | 15 | whats new in Roblox AI tools, AI skills and MCP servers, Studio plugins, Luau libraries, free asset packs, YouTube tutorials, community tips |
 | [20 FAQ](20%20FAQ/) | 13 | straight answers to the questions people ask most about making Roblox games with AI |
 
-About 1,330 of the notes are deep dives from LihFolk Vault V2, included with permission. 91 notes are short previews of VIP notes (marked VIP).
+91 notes are short previews of VIP notes (marked VIP).
 
-**Free assets in the full download (all CC0, use them in anything, even paid games):** 7 low-poly Kenney kits, 80 textures, 30 skies and 32 models from Poly Haven, UI packs, 400+ game icons, 230 sound effects, rank and keyboard key icons, R6/R15/animal/weapon rigs and Blender scripts that build models.
+**Free assets in the full download (CC0, use them in anything, even paid games):** 7 low-poly Kenney kits, 80 textures, 30 skies and 32 models from Poly Haven, UI packs, 400+ game icons, 230 sound effects, rank and keyboard key icons. Plus R6/R15/animal/weapon rigs and Blender scripts that build models (CC BY 4.0).
 
 ## faq: making Roblox games with AI
 
@@ -89,17 +89,6 @@ This is the free version. VIP ($10/month on Whop) has the full versions of the 9
 
 New versions come out on Whop: https://whop.com/adam-does-roblox-llc/adam-does-roblox-vault/
 
-## license and credits
-
-This vault mixes work from different creators, each with its own license. Short version:
-
-- my notes: CC BY-NC 4.0. Share and remix with credit, don't sell them. Any code in them is free to use in any game, even paid ones
-- deep dives, rigs and Blender scripts: LihFolk Vault V2, CC BY 4.0, included with permission
-- Kenney, Poly Haven and rhosgfx assets: CC0, free for anything
-- everything in 19 Resources is linked, not copied, with each creator and license listed
-
-Full details in [LICENSE.md](LICENSE.md) and [Credits and Licenses](00%20Start%20Here/Credits%20and%20Licenses.md).
-
 ## links
 
 - website: https://adamroblox.com
@@ -115,3 +104,7 @@ Full details in [LICENSE.md](LICENSE.md) and [Credits and Licenses](00%20Start%2
 - portfolio: https://roport.lol/adamdoesroblx
 
 Not affiliated with or endorsed by Roblox Corporation or Anthropic.
+
+---
+
+<sub>**license and credits:** Adam's notes: CC BY-NC 4.0, share and remix with credit, don't sell them. Any code in them is free to use in any game, even paid ones. About 1,320 deep dive notes, plus the rigs and Blender scripts: [LihFolk Vault V2](https://github.com/lihfolk-cy/v2-vault), edited, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Kenney, Poly Haven and rhosgfx assets: CC0. Everything in 19 Resources is linked, not copied. Full details: [LICENSE.md](LICENSE.md) and [Credits and Licenses](00%20Start%20Here/Credits%20and%20Licenses.md).</sub>

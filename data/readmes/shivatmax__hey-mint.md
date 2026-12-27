@@ -25,6 +25,8 @@ curl -fsSL https://raw.githubusercontent.com/shivatmax/hey-mint/main/packaging/i
 
 <a href="https://www.producthunt.com/products/hey-mint?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-heymint"><picture><source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1381362&amp;theme=dark"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1381362&amp;theme=light" width="250" height="54" alt="Hey Mint, featured on Product Hunt"></picture></a>
 
+[![As seen on Open Source Alternatives](https://www.opensourcealternatives.to/badge-osa.svg)](https://www.opensourcealternatives.to)
+
 If Hey Mint is useful to you, a star helps other people find it.
 
 </div>
@@ -86,6 +88,7 @@ convert it or zip it, right there.
 
 Small apps that stay out of Hey Mint until you click Install, in **Settings ▸ Mint apps ▸ Get more**. They are free, each one is
 reviewed first, and one that is off uses no memory. They update themselves, and the ones you **pin** stay in the sidebar.
+Search them by what you want to do, or show one kind at a time.
 Dictation, Meetings, Clipboard and Files come with Hey Mint.
 
 **Rather type than talk?** Turn off **Voice** in Settings ▸ General: nothing listens any more, and the notch and the chat stay.
@@ -94,6 +97,9 @@ about 230 MB of memory. Dictation, Clipboard, Files and Meetings have a switch e
 
 <p align="center">
   <img src="docs/media/readme/apps.webp" width="100%" alt="“Small apps. Add what you like.” Hey Mint's Settings, on the Mint apps page: Mint Face ID is installed with one click, opened, and pinned to the sidebar.">
+</p>
+<p align="center">
+  <img src="docs/media/readme/mint-apps.webp" width="100%" alt="All 19 Mint apps: Windows, Switches, Files, Dictation, Clipboard, Meetings, Clean, Compress, Drops, Face ID, Peek, Quit, Shots, Sketch, Sound, Studio, Touch, Video and Widgets. The last tile says Make your own.">
 </p>
 <p align="center">
   <img src="docs/media/readme/face.webp" width="49%" alt="“Look. Blink. You're in.” A drawing of a locked Mac: Mint Face ID says “Looking for you”, “Blink to unlock” and “Hello, Alex”, and the desktop opens.">
@@ -111,7 +117,11 @@ about 230 MB of memory. Dictation, Clipboard, Files and Meetings have a switch e
 | **Mint Clean** | Free up storage and memory: caches, big files, copies, and apps with all they kept. You see everything first, and can put it back |
 | **Mint Compress** | Files into a small zip or 7z with <kbd>⌃⌥Z</kbd>, and archives back into files |
 | **Mint Video** | Make videos play anywhere, smaller, or fit a size to send, with <kbd>⌃⌥X</kbd>. HandBrake's engine does the work |
+| **Mint Studio** | Record your screen and it zooms in where you click, with your face and voice. Also edits videos, pictures and sound: background away, pauses cut, crop, GIF, and captions on macOS 26. <kbd>⌃⌥O</kbd> |
+| **Mint Shots** | Screenshots with <kbd>⌃⌥4</kbd>: draw on them, hide private things, take pages longer than the screen, copy text, record, make GIFs |
 | **Mint Touch** | Slide along the trackpad's edges for volume and brightness; tap its corners, or your screen's frame, to open what you chose |
+| **Mint Sketch** | An **Edit** button on pictures you paste: draw, write, blur what is private, and it goes back in its place. Or press <kbd>⌃⌥P</kbd> |
+| **Mint Sound** | A volume of its own for every app, and for websites such as Google Meet; one app on the headphones, the rest on the speakers |
 | **Mint Drops** | What you copied in the last two minutes, one click away, to paste one thing or several |
 
 **Anyone can make one.** An add-on is a folder in [`mint-apps`](mint-apps): one small file that describes it, and your Swift
@@ -224,7 +234,8 @@ hand in **Settings ▸ Updates & Help**.
 ## Your Mac stays yours
 
 - **No Hey Mint server, account or analytics in the app.** Requests go straight from your Mac to the services they need.
-- **Asleep means asleep.** The wake word runs on your Mac; no audio leaves it until Hey Mint is awake.
+- **Asleep means asleep.** The wake word runs on your Mac; no audio leaves it until Hey Mint is awake,
+  unless Gemini is writing down your dictation, a recording or a call for Copilot.
 - **You say yes first.** Risky steps ask, and doing whole jobs in your apps by itself is off until you turn it on.
 - **No passwords.** Hey Mint never fills in passwords or card numbers.
 - **Stop is instant.** Say “stop”, or press <kbd>esc</kbd> twice.
@@ -269,8 +280,14 @@ Yes. Settings ▸ Mint apps ▸ Get more has apps that are there only when you c
 Mint Switches, Mint Peek (your windows as pictures from the Dock, and ⌥Tab through all of them), Mint Widgets (22 soft
 widgets on your desktop, in the colours of your wallpaper), Mint Quit (close an app's last window and the app quits),
 Mint Clean (frees up storage and memory, and uninstalls apps with all their files),
-Mint Compress (files into a small zip or 7z, and back), Mint Video (videos that play anywhere, or get smaller), Mint Drops (what you just copied, one click away),
-Mint Touch (the trackpad's edges and taps on the screen's frame do what you choose)
+Mint Compress (files into a small zip or 7z, and back),
+Mint Video (videos that play anywhere, or get smaller),
+Mint Studio (record your screen and edit videos, pictures and sound),
+Mint Shots (screenshots to draw on, long pages, text from the screen, recordings),
+Mint Drops (what you just copied, one click away),
+Mint Touch (the trackpad's edges and taps on the screen's frame do what you choose),
+Mint Sketch (draw and write on any picture or video before you send it),
+Mint Sound (a volume of its own for every app)
 and Mint Face ID, which unlocks your Mac when it sees you. An app is a folder in <a href="mint-apps"><code>mint-apps</code></a>:
 follow <a href="mint-apps/README.md">its guide</a>, open a pull request, and it can show up for everyone.
 The four that come with Hey Mint (Dictation, Clipboard, Files and Meetings) can be switched off or removed too.

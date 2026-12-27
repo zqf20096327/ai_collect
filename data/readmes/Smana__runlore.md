@@ -109,6 +109,7 @@ flowchart LR
 1. **An event fires** — a pluggable *source* triggers RunLore: an Alertmanager webhook, a GitOps failure event, or any adapter you register.
 2. **RunLore investigates** — it reads your cluster, metrics, logs, and network flows.
 3. **Findings land in chat** — ranked root causes with confidence, the evidence trail, and suggested next steps, delivered through a pluggable *notifier* (Slack, Matrix, a generic webhook…).
+   If RunLore gives up on an alert, it says so on Slack or Matrix, with the reason.
 4. **A PR opens in your KB repo** — RunLore drafts what it found as a knowledge-base entry.
 5. **A human reviews and merges** — after adding resolution context, the PR is merged.
    That entry is indexed: the same incident next time gets an instant answer, no re-investigation.
@@ -165,10 +166,11 @@ directly into KB notes, and external tools can query the live catalog over HTTP 
 > memory you own from a dump of LLM output.
 >
 > **The volume is bounded by design.** A known incident produces **no PR at all** (it is served from
-> the catalog — recalled findings are never curated); a duplicate is dropped; an incident that already
-> has an open PR gets a **comment on it** rather than a new one. Only a **novel, verified** finding
-> above `forge.min_confidence` (0.75), carrying evidence *and* a change-ref or a suggested action,
-> ever becomes a PR.
+> the catalog — recalled findings are never curated). A finding whose **cause is already known** opens
+> no second PR, even when another alert reported it: while the draft is open, repeats update **one
+> comment** on it. An incident that healed by itself becomes a PR only if it returns within 30 days.
+> Only a **novel, verified** finding above `forge.min_confidence` (0.75), carrying evidence *and* a
+> change-ref or a suggested action, ever becomes a PR.
 >
 > **And nothing says you review by hand.** Keep an agent in the loop during the diagnosis itself: have
 > it cross-check RunLore's draft against what you found while resolving the incident, and enrich it
@@ -253,7 +255,7 @@ Resource: Deployment apps/harbor-core
    • harbor-db-0 FATAL: could not obtain migration lock; another migration is in progress
    • Chart bump to 1.15.0 enabled DB schema migrations
    → suggested: Investigate and resolve the migration deadlock in harbor-db pod, then restart
-     the database to clear the lock (reversible)
+     the database to clear the lock
 ```
 
 That is a genuine root cause, not canned copy — recorded once against a live model, replayed

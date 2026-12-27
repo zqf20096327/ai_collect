@@ -135,7 +135,7 @@ architecture & data-model reference, **[`CLAUDE.md`](CLAUDE.md)** /
 An agent that builds a report, a dashboard or a prototype as an HTML page can
 publish it to ctxlayer. The page gets a permanent address (`/a/<id>`) that any
 colleague who is signed in can open, without a claude.ai account. It stays
-inside the org: there are no public links.
+inside the org, unless the deployment allows public links.
 
 <p align="center">
   <img src="docs/screenshots/artifact.png" alt="A published artifact with its comments panel open" width="760"><br>
@@ -149,6 +149,9 @@ inside the org: there are no public links.
   with teams, or with the whole org. Each grant has a level (`view`,
   `comment`, `edit`), and ownership can be transferred. An agent never gets
   more than its user's own level.
+- **Public link** — off by default. Where it is on, a page's owner can put one
+  version of it on the internet for anyone with the link. A new version is not
+  public until the owner says so, and agents cannot make or change the link.
 - **Comment** — threads on the page, or attached to a passage of its text.
   Mentioning a colleague tells them, in the app and by email. Agents read and
   answer comments with `list_artifact_comments` and `comment_on_artifact`.
@@ -163,7 +166,7 @@ inside the org: there are no public links.
   valid for 60 seconds.
 
 Setup is one hostname and one variable:
-[Artifact hosting](#2f-artifact-hosting-artifact_public_url). To teach agents
+[Artifact hosting](#artifact-hosting-artifact_public_url). To teach agents
 when and how to publish, import
 [`skills/publish-artifact/SKILL.md`](skills/publish-artifact/SKILL.md) as an
 org skill. Design notes: [`docs/plan/P-artifacts.md`](docs/plan/P-artifacts.md)
@@ -260,7 +263,8 @@ provides real HTTPS for the public hostname automatically.
 The install has four phases: **(1)** provision Cloudflare resources,
 **(2)** configure at least one identity provider, **(3)** set deployment
 secrets, **(4)** deploy and pin to a custom domain. The step-by-step
-sequence is in the four numbered subsections below.
+sequence is in the four numbered subsections below. What you can turn on
+afterwards is under [Optional features](#optional-features).
 
 ### 1. Provision Cloudflare resources
 
@@ -424,79 +428,6 @@ identity, FK-cleans memberships/roles/credentials). A suspended or deleted user
 is cut on their next request — the session is re-checked against the DB every
 call. Design notes: [`docs/plan/L-entitlement.md`](docs/plan/L-entitlement.md).
 
-#### 2e. Skill publish policy (`SKILL_PUBLISH_POLICY`)
-
-Any signed-in user can write a skill; it starts as a private draft that only
-its author (and admins) can see and load. Publishing puts it in every user's
-agent skill list, so `SKILL_PUBLISH_POLICY` (`wrangler.toml [vars]`,
-injectable from `.prod.vars`) decides who may do that:
-
-| `SKILL_PUBLISH_POLICY` | Who publishes |
-| --- | --- |
-| `open` *(default)* | Every author publishes their own skill directly. |
-| `review` | A non-admin's publish becomes a request; an admin approves or rejects it in **Admin · Skills › Awaiting review**. Admins publish directly. |
-
-Under either policy, edits to a published skill stay private to its author
-until they are published again — the org keeps the last published version.
-
-#### 2f. Artifact hosting (`ARTIFACT_PUBLIC_URL`)
-
-Optional. Agents publish single-file HTML pages through MCP tools. The pages appear
-under **Artifacts**, each at a permanent address (`/a/<id>`), and their authors can
-share them with the organization. They run their own JavaScript, so they are served
-from a second hostname that has no API and no session. Without that hostname the
-feature is off.
-
-1. Add the hostname as a second custom domain of the same Worker:
-
-   ```toml
-   [[routes]]
-   pattern = "artifacts.example.com"
-   custom_domain = true
-   ```
-
-2. Set `ARTIFACT_PUBLIC_URL=https://artifacts.example.com` in `.prod.vars`, and
-   deploy with `bun run deploy`. The script also allows that host in the app's
-   `frame-src` header; a bare `wrangler deploy` does not, and pages then stay blank.
-3. Behind Cloudflare Access: leave this hostname out of the Access application. A
-   page is opened with a signed URL that is valid for 60 seconds.
-
-To tell agents when and how to publish, import
-[`skills/publish-artifact/SKILL.md`](skills/publish-artifact/SKILL.md) as an org
-skill. An agent uploads from its shell to this hostname, so allow the hostname where
-that shell has restricted network access.
-
-Design notes: [`docs/plan/P-artifacts.md`](docs/plan/P-artifacts.md).
-
-#### 2g. Email notifications (`EMAIL_FROM`)
-
-Optional. People find mentions, replies, comments and shared pages under
-**Notifications** in the app. With this on, what they have not read after 10 minutes also
-goes out by email. Each person can turn it off there.
-
-1. In the Cloudflare dashboard, onboard a domain under **Email Service › Email Sending**.
-   A subdomain such as `notify.example.com` keeps it apart from other mail. Sending to
-   any address needs the Workers Paid plan.
-2. Set `EMAIL_FROM=notifications@notify.example.com` in `.prod.vars`, and deploy with
-   `bun run deploy`.
-
-Email goes to the address people sign in with. Behind Cloudflare Access that can be a login
-name without a mailbox. Then change the identity provider in the Zero Trust dashboard:
-
-1. Find the claim with the login name. Add candidates under **OIDC Claims**, each as its own
-   entry, sign in again, and open `/cdn-cgi/access/get-identity` on the app: they are in
-   `oidc_fields`. For Entra ID it is `unique_name`; Access signs in at its v1.0 endpoint,
-   which has no `preferred_username`. Check a guest account too. The claim must have the
-   address that is in `email` there now, or people get a new account.
-2. Set **Email claim** to that claim. This is for every app behind that provider. Without
-   it, a mail address that differs from the login name becomes the identity.
-3. Add `email` under **OIDC Claims**. Entra ID sends it for members only with the optional
-   ID token claim `email` on the app registration. Add that after step 2, not before.
-
-ctxlayer sends email to that address, and uses it for nothing else.
-
-Design notes: [`docs/plan/R-notifications.md`](docs/plan/R-notifications.md).
-
 ### 3. Deployment secrets
 
 Beyond the IdP credentials, the worker needs:
@@ -583,6 +514,92 @@ zone_name = "acme.com"
 Routes don't auto-create DNS; you'll need a CNAME/A record pointing the
 subdomain at the worker beforehand. For green-field deployments
 `custom_domain = true` is simpler.
+
+### Optional features
+
+None of these is needed for a working install. Each is off, or at its default,
+until you set its value.
+
+#### Skill publish policy (`SKILL_PUBLISH_POLICY`)
+
+Any signed-in user can write a skill; it starts as a private draft that only
+its author (and admins) can see and load. Publishing puts it in every user's
+agent skill list, so `SKILL_PUBLISH_POLICY` (`wrangler.toml [vars]`,
+injectable from `.prod.vars`) decides who may do that:
+
+| `SKILL_PUBLISH_POLICY` | Who publishes |
+| --- | --- |
+| `open` *(default)* | Every author publishes their own skill directly. |
+| `review` | A non-admin's publish becomes a request; an admin approves or rejects it in **Admin · Skills › Awaiting review**. Admins publish directly. |
+
+Under either policy, edits to a published skill stay private to its author
+until they are published again — the org keeps the last published version.
+
+#### Artifact hosting (`ARTIFACT_PUBLIC_URL`)
+
+Optional. Agents publish single-file HTML pages through MCP tools. The pages appear
+under **Artifacts**, each at a permanent address (`/a/<id>`), and their authors can
+share them with the organization. They run their own JavaScript, so they are served
+from a second hostname that has no API and no session. Without that hostname the
+feature is off.
+
+1. Add the hostname as a second custom domain of the same Worker:
+
+   ```toml
+   [[routes]]
+   pattern = "artifacts.example.com"
+   custom_domain = true
+   ```
+
+2. Set `ARTIFACT_PUBLIC_URL=https://artifacts.example.com` in `.prod.vars`, and
+   deploy with `bun run deploy`. The script also allows that host in the app's
+   `frame-src` header; a bare `wrangler deploy` does not, and pages then stay blank.
+3. Behind Cloudflare Access: leave this hostname out of the Access application. A
+   page is opened with a signed URL that is valid for 60 seconds.
+
+**Public links.** Set `ARTIFACT_PUBLIC_LINKS=on` to let the owner of a page give it a
+link that anyone can open without signing in. It is off by default: decide first whether
+people may publish on the internet from your domain. Visitors see a fixed version,
+and nothing that says who made it or that it is hosted by ctxlayer. They can add it to
+the home screen of a phone, where it opens full screen. Admins see and remove public
+links under **Admin · Artifacts**. Taking the setting away stops all of them. A visitor's
+browser contacts Google Fonts and the script CDNs if the page uses them.
+
+To tell agents when and how to publish, import
+[`skills/publish-artifact/SKILL.md`](skills/publish-artifact/SKILL.md) as an org
+skill. An agent uploads from its shell to this hostname, so allow the hostname where
+that shell has restricted network access.
+
+Design notes: [`docs/plan/P-artifacts.md`](docs/plan/P-artifacts.md).
+
+#### Email notifications (`EMAIL_FROM`)
+
+Optional. People find mentions, replies, comments and shared pages under
+**Notifications** in the app. With this on, what they have not read after 10 minutes also
+goes out by email. Each person can turn it off there.
+
+1. In the Cloudflare dashboard, onboard a domain under **Email Service › Email Sending**.
+   A subdomain such as `notify.example.com` keeps it apart from other mail. Sending to
+   any address needs the Workers Paid plan.
+2. Set `EMAIL_FROM=notifications@notify.example.com` in `.prod.vars`, and deploy with
+   `bun run deploy`.
+
+Email goes to the address people sign in with. Behind Cloudflare Access that can be a login
+name without a mailbox. Then change the identity provider in the Zero Trust dashboard:
+
+1. Find the claim with the login name. Add candidates under **OIDC Claims**, each as its own
+   entry, sign in again, and open `/cdn-cgi/access/get-identity` on the app: they are in
+   `oidc_fields`. For Entra ID it is `unique_name`; Access signs in at its v1.0 endpoint,
+   which has no `preferred_username`. Check a guest account too. The claim must have the
+   address that is in `email` there now, or people get a new account.
+2. Set **Email claim** to that claim. This is for every app behind that provider. Without
+   it, a mail address that differs from the login name becomes the identity.
+3. Add `email` under **OIDC Claims**. Entra ID sends it for members only with the optional
+   ID token claim `email` on the app registration. Add that after step 2, not before.
+
+ctxlayer sends email to that address, and uses it for nothing else.
+
+Design notes: [`docs/plan/R-notifications.md`](docs/plan/R-notifications.md).
 
 ### Production health checklist
 

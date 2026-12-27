@@ -130,10 +130,9 @@ opencode mcp add fortran-mcp --global --env FORTRAN_MCP_SEARCH_PROVIDER=hybrid -
 | `fortran-mcp`                         | Start the stdio MCP server.                                                                                                     |
 | `fortran-mcp serve`                   | Start the HTTP server (`--host`, `--port`, `--path`, `--allowed-host`).                                                         |
 | `fortran-mcp search <query>`          | Search installed docs (`--limit`, `--source-id`, `--compiler`, `--source-version`, `--fortran-version`, `--json`).              |
-| `fortran-mcp doctor`                  | Show configuration and installed data. Use `--json` for machine-readable output.                                                |
+| `fortran-mcp doctor`                  | Show configuration and verify installed data (`--data-dir`, `--json`); exits non-zero if an installed package is invalid.       |
 | `fortran-mcp data install <package>`  | Download and install `core` or `semantic` from the release catalog or a local bundle (`--catalog`, `--bundle`, `--data-dir`).   |
 | `fortran-mcp data remove <package>`   | Remove an installed `core` or `semantic` package (`--data-dir`).                                                                |
-| `fortran-mcp data verify`             | Verify installed data packages (`--data-dir`).                                                                                  |
 | `fortran-mcp source list`             | List reviewed sources with versions and provenance. Use `--json` for machine-readable output.                                   |
 | `fortran-mcp source sync <source>...` | Download reviewed sources and rebuild their chunks and lexical index. Accepts one or more source IDs or `--all` (`--data-dir`). |
 
@@ -157,7 +156,7 @@ under its applicable license.
 | Source | License |
 | --- | --- |
 | [Fortran Package Manager documentation website](https://github.com/fortran-lang/fpm-docs/tree/5097350c24ea7b5ceec233714f5a2604f79d0c02/pages) | MIT |
-| [Fortran Standard Library specifications and guides](https://github.com/fortran-lang/stdlib/tree/v0.8.1/doc) | MIT |
+| [Fortran Standard Library specifications](https://github.com/fortran-lang/stdlib/tree/v0.8.1/doc/specs) | MIT |
 | [GNU Fortran Compiler manual](https://gcc.gnu.org/git/?p=gcc.git;a=tree;f=gcc/fortran;hb=releases/gcc-16.2.0) | GFDL-1.3-or-later |
 | [LLVM Flang documentation](https://github.com/llvm/llvm-project/tree/8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3/flang/docs) | Apache-2.0 WITH LLVM-exception |
 | [LFortran documentation](https://github.com/lfortran/lfortran/tree/78ac7d0837b283abbc104dc477727ed1f7f98f57/doc) | BSD-3-Clause |

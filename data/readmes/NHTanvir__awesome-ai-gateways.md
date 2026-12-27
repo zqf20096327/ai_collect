@@ -14,7 +14,7 @@ Gateways, routers and relays that put many model providers behind one API. Each 
 
 Reviewed within 48 hours. No referral links. One entry per PR.
 
-**19 entries.** Links last checked on 2026-12-21.
+**20 entries.** Links last checked on 2026-12-21.
 
 ## Contents
 
@@ -46,7 +46,7 @@ Gateways you run yourself: one API in front of many model providers, with keys, 
 Gateways run as a service by a named company. You keep your own provider keys or buy through them.
 
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) - Hosted gateway with caching, rate limits, logs and fallbacks in front of your provider keys. Pick it when you already use Cloudflare and want logs and caching without a server. closed source, OpenAI-compatible, freemium, operated by Cloudflare, Inc.
-- [MartLLM](https://martllm.com) - Open model market for chat, image, video and speech that quotes the hard maximum cost of a request. Pick it when you need media generation inside a known per-request cost ceiling. closed source, OpenAI-compatible, paid, operated by MartLLM, Inc.
+- [MartLLM](https://martllm.com) - Marketplace where sellers compete on price for text, image, video and audio models behind one key. Pick it when you want the cheapest live offer on a model and a price quote before the request runs. closed source, OpenAI-compatible, paid, operated by MartLLM, Inc.
 - [Portkey](https://portkey.ai) - Hosted version of the Portkey gateway with observability, prompt management and guardrails. Pick it when you want the Portkey gateway plus logs and governance without hosting it. closed source, OpenAI-compatible, freemium, operated by Portkey, Inc.
 - [Vercel AI Gateway](https://vercel.com/ai-gateway) - Hosted gateway with one key for many providers, budgets, fallbacks and usage tracking. Pick it when you deploy on Vercel or use the AI SDK. closed source, OpenAI-compatible, freemium, operated by Vercel Inc.
 
@@ -63,6 +63,7 @@ Pick the model for each request by cost, quality or rules. Hosted routers must n
 Resell access to several providers' models behind one key and one bill. Every relay names its operator, terms and pricing.
 
 - [AIGROW](https://aigrow.gg) - Independent reseller of Claude, GPT, Gemini and Grok on prepaid credit, with a public price list in JSON. Pick it when you want several makers' models on one prepaid key, or an upstream whose prices a New API panel can import. closed source, OpenAI-compatible, paid, operated by PeakCore LLC.
+- [Heli](https://getheli.ru) - OpenAI-compatible relay for chat, image, video and audio models from several providers, paid in rubles. Pick it when you want one OpenAI-compatible key for models from several providers and payment in rubles. closed source, OpenAI-compatible, freemium, operated by Индивидуальный предприниматель Нагай Виталий Витальевич.
 - [Kunavo](https://kunavo.com) - Prepaid API for GPT and Claude with daily spend reports for each API key. Pick it when you give each project a separate key and need to export monthly costs by key as CSV. closed source, OpenAI-compatible, paid, operated by DaoWorks Limited.
 
 ## For AI Agents

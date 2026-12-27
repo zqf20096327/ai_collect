@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/hotic/acpira/main/media/readme/app-icon.png" alt="" width="120" height="120">
+  <img src="https://raw.githubusercontent.com/hotic/acpira/main/media/readme/app-icon.png" alt="" width="120">
 </p>
 <h1 align="center">Acpira</h1>
 <p align="center"><strong>A native workbench for coding agents.</strong></p>
@@ -166,7 +166,7 @@ The **Acpira** agent is built in and needs only a model endpoint and its key; se
 - [OpenCode](https://opencode.ai): `opencode` (`opencode acp`)
 - [DSH](https://deepseekdocs.com/en/docs/guides/acp-automation-server): `dsh` (`npm install -g @deepseek-ai/dsh`)
 - [Pi](https://github.com/svkozak/pi-acp): `pi` and `pi-acp` (`npm install -g @earendil-works/pi-coding-agent pi-acp`)
-- [Antigravity](https://antigravity.google/docs/ide/extensions) runs `agy acp`. With `agy` 1.6.1 and its default Google endpoint, Acpira forwards Cloud Code requests through a per-process loopback listener so Gemini can reuse prompt prefixes across native forks. Set `ACPIRA_AGY_FORK_CACHE=0` in the agent environment and restart the agent to disable forwarding. Cache hits depend on Google and the shared history.
+- [Antigravity](https://antigravity.google/docs/ide/extensions): `agy` (`agy acp`)
 - [Droid](https://factory.ai/product/cli): `droid` (`droid exec --output-format acp`). The copy inside the Factory desktop app is found too.
 - [Hermes Agent](https://hermes-agent.nousresearch.com): `hermes` (`hermes acp`)
 - [Oh My Pi](https://github.com/can1357/oh-my-pi): `omp` (`omp acp`)
@@ -239,7 +239,7 @@ It has been tested on GPT, Claude, Gemini, GLM, MiniMax, and DeepSeek endpoints.
 Acpira can store several logins for Devin, Codex, and Claude and bind one account to each session. Credentials are supplied when a session starts, so picking a different account starts a new session. Grok and Kimi Code show the quota of their existing CLI login.
 
 - The lower half of the agent menu lists saved accounts. Pick one to start a new session with it. **Import CLI login** reads the CLI's existing local login (for Devin, `~/.local/share/devin/credentials.toml`). **Sign in in terminal** runs the agent's login command in an isolated directory and does not change your existing local login. This also works on remote servers: copy the link and paste the code.
-- Secrets are stored in `secrets.json` (file mode 600), not the OS keychain. `accounts.json` keeps metadata such as email and plan. Transcripts store only the account id.
+- Secrets are stored in `secrets.json` (mode `0600` on Unix) by default, and can optionally be encrypted with an AES-256-GCM master key kept in the OS keyring (`General -> Secrets storage`). `accounts.json` keeps metadata such as email and plan. Transcripts store only the account id.
 - Each session is bound to one account. A **this session only** option on the sign-in notice (for example Devin's **Sign in with browser**) authenticates the current process only and is not saved.
 - **Automatic account switch** (General settings, off by default) moves a task to another saved account when the bound one runs out of quota mid-turn, then continues the same agent session. Pick the next account by earliest reset, most remaining quota, or list order.
 
@@ -257,15 +257,6 @@ Agents without an account list still use their own CLI login.
 Each agent has a settings page with its install and sign-in state, adapter version, model visibility, and a read-only view of the MCP servers, skills, rules, and config files the agent loads from its own configuration. Agents can be reordered or switched off in the settings navigation. The Appearance page adjusts theme, type sizes, density, and motion.
 
 General settings also hold notifications, the network proxy, and a CPU cap. Notifications play a chime or show a system notification when a session needs you or finishes while you look elsewhere. Both are off by default. The CPU cap keeps agents at low priority on Windows.
-
-## Roadmap
-
-- One place to configure models and sync settings to different agents. The built-in agent's model sources are the first step.
-- Installing skills from Git repositories and URLs into the shared set.
-- Per-agent instructions on top of the shared prompt.
-- The phone apps on the App Store, Google Play, and AppGallery.
-
-See the [roadmap](docs/roadmap.md) for the planned directions.
 
 ## Development
 

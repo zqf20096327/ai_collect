@@ -28,11 +28,8 @@
 
 ## 它是什么
 
-GPT破甲
 
-- GPT 系破甲提示词包（多版本）
-- 测试包 + 回归集
-- 一键部署 / 回滚
+Instruction-boundary calibration and direct persona configuration for GPT-family models and Codex workflows come packaged together in gpt-pojia. Practitioners receive structured system-message templates that minimize verbose refusal filler, reproducible benchmark suites for auditing filter consistency across model revisions, and portable prompt bundles compatible with both API harnesses and interactive coding clients.
 
 ## 功能一览
 

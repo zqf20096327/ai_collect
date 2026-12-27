@@ -195,6 +195,25 @@ bifrost remote browser --local status
 bifrost remote mcp
 ```
 
+macOS 的 Computer Use 由 Helper 在目标窗口显示细发光边框和虚拟光标。识别到左上角三个标准按钮时，按钮位置会显示 Bifrost 青绿色胶囊。实体或虚拟光标靠近时，胶囊会让出按钮。这是本地操作提示，不会启动屏幕共享。
+
+同一数据目录的最后一个宿主退出后，Helper 会等待约 3 秒，方便重启时接续。仅从 CLI 启动且没有宿主接管时，空闲 5 分钟后退出。已有操作会有收尾时间。用 `bifrost remote setup --launch-helper` 重新启动。旧版 Helper 需要通过 `bifrost remote setup --install-helper --launch-helper` 更新，macOS 可能要求重新授权。
+
+浏览器后台悬停会发送 DOM 事件并保留当前活动页。返回 `status: "partial"` 和 `hovered.css_hover: "unsupported"` 时，仅依赖 CSS `:hover` 的菜单不会展开。若需要这类菜单，请显式激活目标页后再悬停。
+
+后台拖动也只派发 DOM 事件。收到 `status: "partial"` 和 `dragged.native_drag: "unsupported"` 时，先检查网页是否已处理事件。需要拖动原生滑块或选择文字时，请显式激活标签页再操作。
+
+**在浏览器中局部编辑文本**
+
+假设测试页的 `#field` 内容为“甲 CUA 乙 CUA 丙”。从 `bifrost browser tabs` 获取目标页 ID 并赋给 `TAB_ID`，用相邻文本定位第二个 CUA，再向当前选区输入。
+
+```bash
+bifrost browser select-text --tab-id "$TAB_ID" --selector '#field' --text CUA --prefix '乙 ' --suffix ' 丙'
+bifrost browser type-text --tab-id "$TAB_ID" 'Bifrost'
+```
+
+匹配必须唯一。添加 `--selection-type cursor_before` 或 `cursor_after` 可改为在匹配文本前或后插入。REPL 方法为 `browser.selectText`，MCP 工具为 `browser_select_text`，需要控制权限和目标来源的写入许可。有关后台操作和标签页回收，见[自动化设计](design/remote-computer-browser-use.md)。
+
 搜索命令补充说明：
 
 - `bifrost search` 与 `bifrost traffic search` 等价

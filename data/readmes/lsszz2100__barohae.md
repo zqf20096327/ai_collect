@@ -9,7 +9,7 @@
 ![Claude | GPT | Gemini](https://img.shields.io/badge/AI-Claude%20%7C%20GPT%20%7C%20Gemini-ff9ec7?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5ee7df?style=flat-square)](LICENSE)
 
-**English** · [한국어](README.ko.md)
+[**English**](README.md) · [한국어](README.ko.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 [See it work](#see-it-work) · [How fast is it?](#how-fast-is-it) · [Get started](#get-started) · [Things to ask](#things-to-ask) · [Mac](#using-a-mac) · [Make it yours](#make-it-yours) · [FAQ](#faq)
 
@@ -54,6 +54,7 @@ A real run with Claude Sonnet 5.6 in an empty test browser, not a mock-up. The A
 | 🔁 **It learns routines** | Ask it to register what you just did, then start it by name whenever you like. |
 | ⏱️ **It keeps time** | "Keep scrolling for 30 seconds" really lasts 30 seconds. |
 | 🛠️ **It does not give up at once** | It looks a second and a third time and tries another way before it tells you that something cannot be done. |
+| ⌨️ **Text entry** | `type` types short text character by character. For 48 or more characters or text with line breaks, it tries a clipboard paste and falls back to typing character by character if that fails. |
 
 ## How fast is it?
 

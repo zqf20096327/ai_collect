@@ -54,9 +54,9 @@
 | :--- | ---: | ---: |
 | 专项优先代理 | <!--count:standard.p0-->135 | <!--count:lite.p0-->135 |
 | 国内业务直连 | <!--count:standard.cn-->3,755 | <!--count:lite.cn-->3,755 |
-| 广告拦截 | <!--count:standard.ads-->60,961 | <!--count:lite.ads-->636 |
+| 广告拦截 | <!--count:standard.ads-->61,346 | <!--count:lite.ads-->644 |
 | 本地、海外例外与兜底 | <!--count:standard.other-->64 | <!--count:lite.other-->64 |
-| **总计** | **<!--count:standard.total-->64,915** | **<!--count:lite.total-->4,590** |
+| **总计** | **<!--count:standard.total-->65,300** | **<!--count:lite.total-->4,598** |
 
 > **开启自动更新**：导入远程配置后，在 Shadowrocket「设置 → 自动更新 → 配置」中打开自动后台更新（间隔选 1 天），并保持系统「后台 App 刷新」开启即可自动同步新版。原有 V2 订阅可直接刷新原地址，V1 用户可继续使用 [v1 分支](https://github.com/byx020119/Shadowrocket-ADBlock-Rules-AI/tree/v1)。
 
@@ -68,11 +68,11 @@
 
 | 专项 | 覆盖范围 | 单项完整配置 | 纯规则（`RULE-SET`） |
 | :--- | :--- | :--- | :--- |
-| **Claude / Claude Code** | Anthropic、登录认证、API 与开发工具 | [claude.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/claude.conf)（<!--count:claude.total-->4,515 条） | [claude.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/claude.list)（<!--count:claude.p0-->60 条） |
-| **Meta Muse** | Muse、Meta AI、账号与相关后端 | [muse.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/muse.conf)（<!--count:muse.total-->4,488 条） | [muse.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/muse.list)（<!--count:muse.p0-->33 条） |
-| **二代 Siri** | Apple Intelligence、PCC 与 ChatGPT 扩展 | [siri2.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri2.conf)（<!--count:siri2.total-->4,476 条） | [siri2.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri2.list)（<!--count:siri2.p0-->21 条） |
-| **三代 Siri** | 包含二代，补充新版 Siri AI 云端接入点 | [siri3.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri3.conf)（<!--count:siri3.total-->4,487 条） | [siri3.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri3.list)（<!--count:siri3.p0-->32 条） |
-| **Telegram 推送** | Apple 推送服务 APNs 域名与网段 | [telegram.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/telegram.conf)（<!--count:telegram.total-->4,465 条） | [telegram.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/telegram.list)（<!--count:telegram.p0-->10 条） |
+| **Claude / Claude Code** | Anthropic、登录认证、API 与开发工具 | [claude.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/claude.conf)（<!--count:claude.total-->4,523 条） | [claude.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/claude.list)（<!--count:claude.p0-->60 条） |
+| **Meta Muse** | Muse、Meta AI、账号与相关后端 | [muse.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/muse.conf)（<!--count:muse.total-->4,496 条） | [muse.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/muse.list)（<!--count:muse.p0-->33 条） |
+| **二代 Siri** | Apple Intelligence、PCC 与 ChatGPT 扩展 | [siri2.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri2.conf)（<!--count:siri2.total-->4,484 条） | [siri2.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri2.list)（<!--count:siri2.p0-->21 条） |
+| **三代 Siri** | 包含二代，补充新版 Siri AI 云端接入点 | [siri3.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/siri3.conf)（<!--count:siri3.total-->4,495 条） | [siri3.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/siri3.list)（<!--count:siri3.p0-->32 条） |
+| **Telegram 推送** | Apple 推送服务 APNs 域名与网段 | [telegram.conf](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/single/telegram.conf)（<!--count:telegram.total-->4,473 条） | [telegram.list](https://raw.githubusercontent.com/byx020119/Shadowrocket-ADBlock-Rules-AI/main/lists/telegram.list)（<!--count:telegram.p0-->10 条） |
 
 <details>
 <summary>展开单项配置二维码</summary>
@@ -184,3 +184,7 @@ V2 构建会同步推送到 `v2` 兼容分支，[V1 构建](https://github.com/b
 - **Siri / Apple Intelligence 参考**：[ma-wenqian/ai-proxy-rules](https://github.com/ma-wenqian/ai-proxy-rules)、[iab0x00/ProxyRules](https://github.com/iab0x00/ProxyRules)、[LingJingMaster/Shadowrocket-Rules](https://github.com/LingJingMaster/Shadowrocket-Rules)、[Accademia/Additional_Rule_For_Clash](https://github.com/Accademia/Additional_Rule_For_Clash)、[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[Hawaiine/mihomo-rules](https://github.com/Hawaiine/mihomo-rules)、[BrownieCoder/SiriAI-RouteKit](https://github.com/BrownieCoder/SiriAI-RouteKit)
 
 更多专项文档、社区帖子与实测出处见 [RULES_SOURCES.md](RULES_SOURCES.md)；完整上游提交、SHA-256 与许可信息见 [manifest.json](manifest.json)、[NOTICE](NOTICE) 与 [LICENSE](LICENSE)。
+
+## 许可
+
+本项目自有构建代码和文档采用 [MITNC-1.1](LICENSE)（[MIT + No Capture](https://github.com/the-shop/mitnc/tree/v1.1)，源码可用许可）。此前已按 MIT 发布的版本沿用原授权。第三方素材、规则及含广告数据的配置适用各自条款，详见 [NOTICE](NOTICE) 和 [licenses](licenses/)。

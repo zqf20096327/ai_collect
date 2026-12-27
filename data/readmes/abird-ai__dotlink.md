@@ -47,7 +47,7 @@ dotlink
 
 Setup is transactional: choose `0`, `none`, or `cancel` to exit successfully without writing anything. Re-running `--setup` on an existing profile uses its current values as defaults; secret prompts show only `[existing key]`, and blank input keeps the stored key.
 
-Compatible older profile schemas are migrated forward automatically in memory. In particular, schema v9 loads directly as v10 because the v10 fields are additive/defaulted; the profile is written as the current schema the next time it is edited or saved. Newer schemas are never guessed, and older configs that need an explicit security decision—such as newly protected public ingress—fail with the specific setting that must be updated.
+Profiles from v9 through v12 migrate to schema v13 in memory. The next edit or save writes v13. Unsupported versions are rejected, and settings that need an explicit security decision—such as newly protected public ingress—must be updated before startup.
 
 The launch directory is readable by default. Add capabilities only when needed:
 
@@ -90,7 +90,7 @@ dotlink v0.14.3
 • Profile    aw
 • Transports openai
 • Tunnel     tunnel_…
-• Access     read:2 write:1 deny-read:0 deny-write:0 caches:0 + shell
+• Access     read:2 write:1 deny-read:0 deny-write:0 mounts:0 + shell
 • Sandbox    Bubblewrap
 • Network    enabled
 • Logging    TOOL
@@ -144,10 +144,12 @@ If **Create MCP App** is unavailable, enable **Developer mode** under **Settings
 The tools ChatGPT discovers follow dotlink's local permissions:
 
 ~~~text
-read-only      ls, grep, read, bread
-write          + write, bwrite
-read + write   + edit, patch, bedit
-shell          + bash/powershell + durable job controls
+read           ls, find, grep, read, bread
+write          write, bwrite, mv, rm
+read and write cp (read source, write destination)
+overlapping rw edit, patch, bedit
+shell          + bash (Unix) or pwsh/powershell (Windows), plus jobs_send
+any of these   + batch, jobs_list, jobs_get, jobs_read, jobs_ack, jobs_cancel
 ~~~
 
 Never paste a Runtime or Admin API key into ChatGPT. ChatGPT only needs the `tunnel_...` ID.
@@ -293,7 +295,7 @@ Local MCP clients ── stdio/HTTP ─────┘
                                       └─ shell → Bubblewrap on Linux
 ~~~
 
-Profiles persist transports, path grants/denies, shell/network policy, HTTP/ngrok options, and approved developer caches. Enabled profile transports start automatically; CLI flags add or suppress local transports for one run.
+Profiles persist transports, path grants/denies, shell/network policy, HTTP/ngrok options, developer caches, and shell mounts. Enabled profile transports start automatically; CLI flags add or suppress local transports for one run.
 
 ### Default security
 
@@ -303,7 +305,7 @@ launch-directory write   OFF
 extra filesystem paths   OFF
 shell                    OFF
 shell network            OFF
-shared developer caches  OFF
+shell mounts and caches  OFF
 KVM / GPU devices        OFF
 public HTTP ingress      OFF
 unsandboxed host mode    OFF
@@ -314,16 +316,28 @@ Capabilities are independent: `--allow-read`, `--allow-write`, `--allow-rw`, `--
 ### Filesystem policy
 
 ~~~text
-ls / grep / read / bread      require read
-write / bwrite                require write
-edit / patch / bedit          require read + write
+ls / find / grep / read / bread   require read
+write / bwrite / mv / rm          require write
+cp                                requires read source + write destination
+edit / patch / bedit              require overlapping read + write
 ~~~
 
 Targets are canonicalized before checks; create targets canonicalize their nearest existing ancestor, preventing symlink escapes. The advertised MCP tool list is permission-aware, so unavailable write/shell tools are omitted rather than merely rejected later. Detailed tool, paging, mutation, replay, and platform invariants live in [Architecture](docs/ARCHITECTURE.md) and [Security](docs/SECURITY.md).
 
 ### Linux sandbox
 
-With `--allow-shell`, Bash runs inside Bubblewrap by default. Read grants mount RO, read+write grants mount RW, denied paths are masked or downgraded, networking is isolated unless `--allow-network` is granted, credentials stay hidden, and only approved developer caches/Nix runtime paths are exposed. See `docs/SECURITY.md` for the full sandbox model.
+With `--allow-shell`, Bash runs inside Bubblewrap by default. Read grants mount RO, read+write grants mount RW, denied paths are masked or downgraded, and networking is isolated unless `--allow-network` is granted. See the [security model](docs/SECURITY.md).
+
+To share a host directory with Bash without granting native MCP file access:
+
+~~~bash
+dotlink --allow-shell --mount /srv/reference:/tmp/home/reference
+~~~
+
+The mount is read-only by default. Append `:rw` to allow changes to the host
+files. Unlike optional developer caches, explicit mounts are required. See
+[shell mounts](.agents/docs/configuration.md#shell-mounts) for profile `mounts`,
+`DOTLINK_MOUNTS`, and how to replace a cache at the same target.
 
 ### Full unsandboxed access
 
@@ -375,7 +389,7 @@ The Runtime key is stored separately from JSONC config and follows the selected 
 
 When OpenAI transport is disabled for a profile, that profile does not require a runtime key. To run against files locally without joining a configured tunnel, use `dotlink --stdio --no-tunnel`; this one-run override is resolved before reading OpenAI credentials and does not change the saved profile.
 
-Shell execution is durable: if a `bash`/`powershell` call cannot return its complete result inside the tunnel response window, the same execution continues behind a job/task handle instead of being restarted. The shell tool surface includes explicit background start, status, output paging, acknowledgement, and cancellation controls. See [Architecture](docs/ARCHITECTURE.md) for the transport and replay model.
+Shell execution is durable: if a shell call cannot return its complete result inside the tunnel response window, the same execution continues behind a job/task handle instead of being restarted. Set `background: true` on the shell tool or `batch` to get a Job reference immediately. See [Architecture](docs/ARCHITECTURE.md) for the transport and replay model.
 
 ### Automatic tunnel recovery
 
@@ -513,6 +527,9 @@ DEVELOPER CACHES (discovered paths; bare flag = ro, =rw enables writes)
 --allow-cache-go-build[=ro|rw]         --allow-cache-maven[=ro|rw]
 --allow-cache-gradle[=ro|rw]           --allow-cache-sccache[=ro|rw]
 --allow-cache-ccache[=ro|rw]
+
+SHELL MOUNTS (Linux Bubblewrap only; default ro)
+--mount SOURCE:TARGET[:ro|rw]   repeatable; last mount wins per target below /tmp/home
 
 OUTPUT & DIAGNOSTICS
 --list-tools                    show tools exposed by the effective policy
@@ -677,12 +694,12 @@ AW Remote Start issuance is a separate, narrower capability than ordinary MCP OA
 Usually not. dotlink is local and answers every tool call; a stuck conversation is normally the hosted client ending its own turn.
 
 - ChatGPT decides how long one turn may run and can abort it or drop the reply — the UI then looks frozen or stops updating, and dotlink cannot extend that budget.
-- Long `bash`/`powershell` runs continue behind a job handle instead of being cut to the transport deadline, so a turn that ends mid-build leaves the work running rather than losing it.
+- Long shell runs continue behind a job handle instead of being cut to the transport deadline, so a turn that ends mid-build leaves the work running rather than losing it.
 
 Those measures reduce it; they do not remove it. When it happens:
 
 1. Stop the turn and refresh the ChatGPT page (or reopen the conversation).
-2. Ask it to continue. `job_list` finds a run that was still in flight, and `job_get` / `job_output` return its status and output.
+2. Ask it to continue. Use `jobs_list` to recover an exposed Job's reference, then pass it as `ref` to `jobs_get` for status or `jobs_read` for output.
 
 ## NixOS service
 
@@ -748,14 +765,14 @@ CI runs these checks before building release artifacts.
 Build the complete reproducible release bundle from an x86_64 Linux host:
 
 ~~~bash
-nix build .#release-all
-# or copy the bundle into ./dist:
-./scripts/build-release-artifacts.sh
+out=$(nix build .#release-all --no-link --no-write-lock-file --print-out-paths) &&
+  (cd "$out" && sha256sum --check ./*.sha256 &&
+    test "$(./dotlink-linux-x86_64 --version)" = "dotlink v$(cat VERSION)")
 ~~~
 
 The bundle contains static Linux x86_64/ARM64 binaries, Windows x86_64/ARM64, and macOS ARM64. The static Linux builds run across NixOS, Debian, and other compatible distributions. Individual Nix outputs are available as `dist-linux-*`, `dist-windows-*`, and `dist-macos-aarch64`.
 
-To publish a GitHub Release, push a tag matching the Cargo version, such as `v0.14.3`. CI rebuilds the Nix release graph and uploads each binary plus its `.sha256` sidecar as an individual release asset; the Actions ZIP bundle is not published as the release.
+Building from `main` does not publish a release. The [unreleased changes](CHANGELOG.md#unreleased) and maintenance branches have separate histories. Do not reuse an existing tag, even when it matches the version in `Cargo.toml`. For an approved release, the new tag must match `v` followed by the bundle's `VERSION`. A version tag triggers CI publication of each binary and its SHA-256 sidecar, not the Actions ZIP.
 
 Cross-build outputs, stable filenames, installer overrides, and platform release details: `.agents/docs/release-install.md`.
 

@@ -7,6 +7,28 @@
 > 依据优先：[官方文档 docs.grok.com/grok-bot](https://docs.grok.com/grok-bot/overview)；资格与价格以 [x.ai/bot](https://x.ai/bot) / App 内账单为准  
 > 截图来源：Flavio Copes 实机教程、awesome-grok-bot 公开实录、官方文档页；截图已收录于本仓库 `docs/assets/`
 
+<!-- AUTO-SYNC:START -->
+## 自动同步的 Grok Bot 教程资源库
+
+![每日自动同步](https://img.shields.io/badge/%E6%AF%8F%E6%97%A5%E8%87%AA%E5%8A%A8%E5%90%8C%E6%AD%A5-09%3A30%20JST-22d3ee)
+
+当前收录 **117** 条有效资源：官方文档与指南 **53** 条 · 精选 GitHub 仓库 **16** 个 · 自动发现仓库 **40** 个 · 社区网站 **8** 个。
+
+每天 09:30（日本时间 JST，北京时间 08:30）自动同步、去重并检查链接，有变更时直接更新本页和在线网站。
+
+[完整资源目录](docs/awesome-index.md) · [在线资源目录](https://grokbotai.asia/awesome-index.html)
+
+| 精选资源 | Stars | 最后更新（JST） | 简介 |
+| --- | ---: | --- | --- |
+| [Grok Bot 概览](https://docs.grok.com/grok-bot/overview) | — | — | 介绍 Grok Bot 的基本能力，以及 Bot 共享的持久云端电脑。 |
+| [KinGao294/grok-bot-orange-book](https://github.com/kingao294/grok-bot-orange-book) | 202 | 2026-08-24 | 中文《Grok Bot 橙皮书》，讲解 AI 团队分工、Routine、审批和节省额度。 |
+| [unicodef1wn/grokbot-field-notes](https://github.com/unicodef1wn/grokbot-field-notes) | 752 | 2026-09-20 | 根据官方团队直播整理的英文实战手册，涵盖工程、营销、Bot 角色和常见错误。 |
+| [sit-in/awesome-grokbot-playbooks](https://github.com/sit-in/awesome-grokbot-playbooks) | 530 | 2026-12-27 | 以中文为主的配方库，按输入、步骤、提示词和产出整理用法，并标注验证情况。 |
+| [RongleCat/awesome-grok-bot](https://github.com/ronglecat/awesome-grok-bot) | 535 | 2026-10-10 | 铁柱AGI 维护的中英日三语导航，汇总官方资源、教程、案例和扩展工具。 |
+| [RongleCat/grok-bot-learn](https://github.com/ronglecat/grok-bot-learn) | 23 | 2026-12-05 | 25 章中文学习站源码，涵盖记忆、额度、备份以及飞书和微信接入。 |
+| [AIPMAndy/grok-bot-handbook](https://github.com/aipmandy/grok-bot-handbook) | 8 | 2026-12-19 | 带练习验收的中文系统教程，包含任务指令、故障诊断和七天上手计划。 |
+<!-- AUTO-SYNC:END -->
+
 ---
 
 ![封面](docs/assets/grok-bot-guide-cover-2026.png)
@@ -760,6 +782,7 @@ Teach a task 可用时可以（约 10 分钟上限）。
 ### 社区精选
 
 - [Flavio Copes 深潜](https://flaviocopes.com/grok-bot/)  
+- [grokguide.si 中文实测教程](https://grokguide.si) — 非官方中文站：Linux/rpm 安装纠错、多 Bot 规则底座、Routine 提案对照；站方自荐
 - [DataCamp：Skill / Routine / Approvals](https://www.datacamp.com/tutorial/grok-bot-tutorial)  
 - [electrify.tw 中文总览](https://electrify.tw/what-is-grok-bot/)  
 - [橙皮书 × Awesome 手册](https://grokbot.aihuangshu.com/)  
@@ -886,3 +909,18 @@ Teach a task 可用时可以（约 10 分钟上限）。
 - 正文为学习整理与翻译，**不代表** xAI / X / 原作者立场；价格、额度、地区可用性以官方与 App 内为准。
 - 涉及账号、支付、隐私删除、外联发送等操作：自行承担风险，保留人工审批。
 - 原作者与源链接均保留在各篇文首。
+
+## 资源索引自动同步
+
+[Grok Bot 教程与资源索引](docs/awesome-index.md)每天 09:30（日本时间 JST，北京时间 08:30）自动同步。工作流会抓取官方文档和 GitHub 仓库信息、去重并检查链接，有变更时自动提交到 main 并更新在线网站。
+
+手动运行：打开 [Daily resource sync](https://github.com/xianyu110/grokbot/actions/workflows/daily-sync.yml)，选择 **Run workflow**，分支选择 main。
+
+本地运行（仅需 Python 3.10+ 标准库）：
+
+```bash
+python3 -m unittest discover -s tests
+python3 scripts/sync_resources.py
+```
+
+需要新增或调整精选资源时，编辑 data/sources.json。

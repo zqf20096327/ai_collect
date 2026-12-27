@@ -1,7 +1,7 @@
 # Enterprise Knowledge Copilot
 
 An AI assistant for company knowledge and task coordination. Ask questions about shared company
-documents, assign work in chat, and notify teammates when tasks change.
+documents, assign work in chat, and notify teammates when tasks change..
 
 Built with **FastAPI**, **LangGraph**, **MCP**, and **PostgreSQL + pgvector**. The frontend is plain
 HTML, CSS, and JavaScript and is served by the application.

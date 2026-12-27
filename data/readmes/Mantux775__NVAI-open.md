@@ -6,16 +6,18 @@
 
 <p align="center">I vibe-coded it for my own projects, now it's yours too: free and open source (MIT), for NVIDIA, AMD Radeon, Intel Arc and Mac.</p>
 
-<p align="center"><a href="#download"><b>Download</b></a> · <a href="docs/tutorials/README.md">Tutorials</a> · <a href="#what-you-can-do">What it does</a> · <a href="#whats-new">What's new</a> · <a href="#tips">Tips</a> · <a href="#more">Docs</a> · <a href="#video">Videos</a> · <a href="#deutsch">Deutsch</a></p>
+<p align="center">A 15-minute film costs about €4 of electricity here, and about $100 to $800 with the big online services: <a href="docs/COSTS.md"><b>What would it cost with others?</b></a></p>
 
-**Version 1.12.2 is here, now for the Mac too:** write one sentence about your idea, and the assistant fills in the scenes and writes out what moves in them. The Mac app also gets character cards and can compute on a rented graphics card ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.12.2)).
+<p align="center"><a href="#download"><b>Download</b></a> · <a href="docs/tutorials/README.md">Tutorials</a>&nbsp;<a href="docs/tutorials/README.md"><img src="docs/images/tutorials-new.svg" height="16" alt="17" title="17 tutorials"></a> · <a href="#what-you-can-do">What it does</a> · <a href="#whats-new">What's new</a> · <a href="#tips">Tips</a> · <a href="#more">Docs</a> · <a href="#video">Videos</a> · <a href="#deutsch">Deutsch</a></p>
+
+**Version 1.12.4 is here, for Windows and Mac:** write one sentence about your idea, and the assistant fills in the scenes and writes out what moves in them. New: give somebody another sweater in a finished clip, and the room, the camera and the face stay as they were ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.12.4)).
 
 ## Download
 
 | | |
 |---|---|
-| Windows 10/11, NVIDIA, AMD Radeon or Intel | [NVAI-open-Setup-1.12.2.exe](https://github.com/Mantux775/NVAI-open/releases/download/v1.12.2/NVAI-open-Setup-1.12.2.exe) |
-| macOS 15+ on Apple Silicon, signed and notarized | [NVAI-open-1.12.2.dmg](https://github.com/Mantux775/NVAI-open/releases/download/v1.12.2/NVAI-open-1.12.2.dmg) |
+| Windows 10/11, NVIDIA, AMD Radeon or Intel | [NVAI-open-Setup-1.12.4.exe](https://github.com/Mantux775/NVAI-open/releases/download/v1.12.4/NVAI-open-Setup-1.12.4.exe) |
+| macOS 15+ on Apple Silicon, signed and notarized | [NVAI-open-1.12.4.dmg](https://github.com/Mantux775/NVAI-open/releases/download/v1.12.4/NVAI-open-1.12.4.dmg) |
 
 ### New here? The [tutorials](docs/tutorials/README.md) show you every step, with short videos and many pictures.
 
@@ -30,24 +32,57 @@ The Windows setup is not code-signed: if Windows shows "Windows protected your P
 
 <details><summary><kbd>&nbsp;Features&nbsp;▾&nbsp;</kbd></summary>
 
-- **[Studio](#studio-whole-videos-from-scenes):** build a whole video from scenes, cut it and export it with your graphics card's encoder.
-- **[Swap in a face](#from-a-portrait-to-a-video):** a person from a photo (someone who agreed to it) in a new role, as a start image from FLUX 3 and a video with sound from LTX-2.5.
-- **[Photos to an animated film](#from-photos-to-an-animated-film):** one photo per person, twelve styles, a narrator and music.
-- **[Camera and motion from a blocking](#from-a-grey-blocking-to-a-film-shot):** a grey animation from Blender sets the camera and the motion, one character sheet per person sets who is seen, and MiniMax H3 makes the shot.
-- **[Swap in the video](docs/VIDEO_SWAP.md):** other clothes, objects or a posture in a finished clip, or the movement of one clip performed by another person; movement, camera and sound stay.
-- **[Someone speaks your recording](docs/TALKING_PHOTO.md):** from a picture and a recording or a written line. LongCat moves lips, face and hands; TalkingHead moves only the face of a photo, on any card.
-- **[Remote GPU](#remote-gpu):** for a project your own card cannot manage, rent one by the hour; the app and your projects stay on your PC.
-- **[Images](#images):** FLUX 3, Qwen-Image-2512, Krea 2, MOSS-Image and many more. Edit with reference images, [fill in or extend](#edit-pictures-extend-and-fill) a picture.
-- **[LoRAs](docs/LORAS.md):** from Hugging Face, Civitai or your own training; NVAI-open reads the file header and shows which models a LoRA fits.
-- **Music and sounds:** instrumental music up to 5 minutes, sound effects.
-- **Speech:** a narrator voice you describe in one sentence, your own voice through the microphone, or a real person's voice from a recording, in 22 languages including Turkish.
-- **[Singing](docs/SINGING.md):** a song sung again in your own voice, a short spoken recording is enough; melody, lyrics and backing stay.
-- **[3D models](#3d-from-an-image-to-a-model):** from an image to a GLB model for Unity, Blender or any engine; with textures through TRELLIS.2, installed from source.
-- **[Old photos](#restore-old-photos):** remove scratches, tears and water stains, colorize, sharpen.
-- **[Audio and audio forensics](docs/AUDIO.md):** separate voices from music, speech from noise, remove one recurring sound such as an alarm, also in recordings of many hours; examine a case with a translation track and hand it over as a review package.
-- **[AI agents](#claude-code-and-other-ai-agents-your-assets-on-request):** Claude Code, WorkBuddy, Cursor and other agents create your assets over MCP while they work on your project.
-- **[No filter of its own](#graphics-cards-and-uncensored-models):** uncensored models are one click away. You are responsible for what you make.
-- **[Windows and Mac](#mac-app-photocraft-add-on-ios)**, NVIDIA, AMD Radeon and Intel Arc, and an add-on for the photo editor PhotoCraft.
+Everything here runs on your own computer, and most of it has a [tutorial](docs/tutorials/README.md) with a short video.
+
+<table>
+<tr><th colspan="3" align="left">Your film</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/tutorials/assistant.md"><img src="docs/images/feature-assistant.jpg" width="280" alt="A butterfly made of light flies out of an old open book"></a><br><b><a href="docs/tutorials/assistant.md">From one sentence to a film</a></b><br>You write one sentence, the assistant suggests the scenes, the voice and the music. You decide.</td>
+<td width="33%" valign="top"><a href="docs/CHARACTER_CARDS.md"><img src="docs/images/feature-cards.jpg" width="280" alt="The character card of a grandmother in a red cardigan: close-up, front and back"></a><br><b><a href="docs/CHARACTER_CARDS.md">The same person in every scene</a></b><br>A character card keeps the face, the clothes and every view, so people look the same from shot to shot.</td>
+<td width="33%" valign="top"><a href="docs/ANIMATED_FILM.md"><img src="docs/images/feature-photos.jpg" width="280" alt="A photo of a girl, the same girl as an animated character, and in the film"></a><br><b><a href="docs/ANIMATED_FILM.md">Your photos as an animated film</a></b><br>One photo per person, twelve styles, and your family plays the story.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/MUSIC_VIDEO.md"><img src="docs/images/feature-music-video.jpg" width="280" alt="A rusty car races through the desert, a convoy behind it"></a><br><b><a href="docs/MUSIC_VIDEO.md">A music video to your song</a></b><br>The cuts sit on the beat, and the singer's lips follow the real vocals.</td>
+<td width="33%" valign="top"><a href="docs/BLOCKING.md"><img src="docs/images/feature-blocking.jpg" width="280" alt="Grey figures in a grey street from Blender, next to it the finished film shot"></a><br><b><a href="docs/BLOCKING.md">The camera from Blender</a></b><br>A grey animation sets the camera and the motion, MiniMax H3 turns it into the shot.</td>
+<td width="33%" valign="top"><a href="docs/tutorials/share.md"><img src="docs/images/feature-share.jpg" width="280" alt="Three upright versions of an animated film, as on a phone"></a><br><b><a href="docs/tutorials/share.md">Ready to share</a></b><br>Upright versions for TikTok, Instagram and Facebook, with subtitles and a text for the post.</td>
+</tr>
+<tr><th colspan="3" align="left">Your clips</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/PHOTO_TO_VIDEO.md"><img src="docs/images/feature-video.jpg" width="280" alt="A ship captain in a storm calls out his line"></a><br><b><a href="docs/PHOTO_TO_VIDEO.md">Video with sound</a></b><br>LTX-2.5 makes picture, speech and sounds in one go, in 1080p. MiniMax H3 and Wan 2.2 are there too.</td>
+<td width="33%" valign="top"><a href="docs/TALKING_PHOTO.md"><img src="docs/images/feature-speak.jpg" width="280" alt="A baker in a white apron speaks into the camera"></a><br><b><a href="docs/TALKING_PHOTO.md">Someone speaks your line</a></b><br>A picture and a recording are enough: LongCat moves lips, face and hands to the voice.</td>
+<td width="33%" valign="top"><a href="docs/VIDEO_SWAP.md"><img src="docs/images/feature-swap.jpg" width="280" alt="The same dance twice: a dad in a grey sweater, then in a red one with a reindeer"></a><br><b><a href="docs/VIDEO_SWAP.md">Change a finished clip</a></b><br>Another sweater, another pose, another person. The movement, the camera and the sound stay.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/tutorials/clip-goes-wrong.md"><img src="docs/images/feature-fix.jpg" width="280" alt="The face of a girl, soft on the left, clear on the right"></a><br><b><a href="docs/tutorials/clip-goes-wrong.md">When a clip goes wrong</a></b><br>The Studio checks every new clip, and you fix it right there: a new face, a wider picture, a new take.</td>
+<td width="33%" valign="top"><a href="docs/tutorials/lettering.md"><img src="docs/images/feature-lettering.jpg" width="280" alt="A cookie tin with clearly readable lettering"></a><br><b><a href="docs/tutorials/lettering.md">Lettering that stays readable</a></b><br>The real print of your package goes back into the video, even when the camera moves.</td>
+<td width="33%" valign="top"><a href="docs/GREENSCREEN.md"><img src="docs/images/feature-green-screen.jpg" width="280" alt="A singer in front of a green screen, and on a stage"></a><br><b><a href="docs/GREENSCREEN.md">Green screen</a></b><br>You stand wherever you like, in the light of that place. No AI touches the face.</td>
+</tr>
+<tr><th colspan="3" align="left">Pictures and 3D</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="#images"><img src="docs/images/feature-images.jpg" width="280" alt="An astronaut, a travel poster of Lisbon and a hiker"></a><br><b><a href="#images">Images</a></b><br>FLUX 3, Qwen-Image-2512, Krea 2, MOSS-Image and many more, each with its best settings.</td>
+<td width="33%" valign="top"><a href="#edit-pictures-extend-and-fill"><img src="docs/images/feature-extend.jpg" width="280" alt="A lion in the savanna; a frame shows the original picture, everything around it is new"></a><br><b><a href="#edit-pictures-extend-and-fill">Extend, fill, change</a></b><br>Show more of a picture, take something out, or say in one sentence what should be different.</td>
+<td width="33%" valign="top"><a href="docs/tutorials/old-photos.md"><img src="docs/images/feature-old-photos.jpg" width="280" alt="An old scratched photo of a woman with cookies, and the restored one in color"></a><br><b><a href="docs/tutorials/old-photos.md">Old photos</a></b><br>Scratches, tears and stains go, and black and white turns into color.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/tutorials/photo-alive.md"><img src="docs/images/feature-photo-alive.jpg" width="280" alt="A young woman in an old kitchen smiles and holds a plate of cookies"></a><br><b><a href="docs/tutorials/photo-alive.md">A photo comes to life</a></b><br>The curtain sways, she looks up and smiles: a few seconds from one single picture.</td>
+<td width="33%" valign="top"><a href="docs/LORAS.md"><img src="docs/images/feature-loras.jpg" width="280" alt="The same lighthouse as a photo, a watercolor and a woodcut"></a><br><b><a href="docs/LORAS.md">Your own look</a></b><br>Add LoRAs from Hugging Face or Civitai, or train your own character or style.</td>
+<td width="33%" valign="top"><a href="#3d-from-an-image-to-a-model"><img src="docs/images/feature-3d.jpg" width="280" alt="A picture of a wooden crate, next to it the 3D model"></a><br><b><a href="#3d-from-an-image-to-a-model">3D models</a></b><br>One picture becomes a GLB model for Unity, Blender or any engine, with textures through TRELLIS.2.</td>
+</tr>
+<tr><th colspan="3" align="left">Voice, music and sounds</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/tutorials/your-voice.md"><img src="docs/images/feature-voice.jpg" width="280" alt="A mother reads to her two children from an old book"></a><br><b><a href="docs/tutorials/your-voice.md">Your own voice</a></b><br>Read a short text aloud once, and every line of your film sounds like you, in 22 languages.</td>
+<td width="33%" valign="top"><a href="docs/SINGING.md"><img src="docs/images/feature-singing.jpg" width="280" alt="A dad sings into a wooden spoon in the kitchen"></a><br><b><a href="docs/SINGING.md">Sing it yourself</a></b><br>A short spoken recording is enough, and the song is sung again in your voice.</td>
+<td width="33%" valign="top"><a href="docs/tutorials/music-and-sounds.md"><img src="docs/images/feature-music.jpg" width="280" alt="Two children look into a glowing book, golden sparks rise"></a><br><b><a href="docs/tutorials/music-and-sounds.md">Music and sounds</a></b><br>One sentence gives you instrumental music up to five minutes long, or a door that creaks.</td>
+</tr>
+<tr><th colspan="3" align="left">The way you like it</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/CARDS.md"><img src="docs/images/feature-graphics-card.jpg" width="280" alt="A woman in a green hoodie next to her computer with green fans"></a><br><b><a href="docs/CARDS.md">Your graphics card</a></b><br>NVIDIA, AMD Radeon with ROCm, Intel Arc and older cards with Vulkan, and Macs. On RTX cards <a href="#tela-and-minimax-acceleration">tela</a> computes MiniMax H3 in about half the time.</td>
+<td width="33%" valign="top"><a href="docs/tutorials/remote-gpu.md"><img src="docs/images/feature-remote-gpu.jpg" width="280" alt="The menu with the choice between this PC and a rented server"></a><br><b><a href="docs/tutorials/remote-gpu.md">Remote GPU</a></b><br>For a project your own card cannot manage, rent one by the hour. The app and your projects stay on your PC.</td>
+<td width="33%" valign="top"><a href="docs/tutorials/agent.md"><img src="docs/images/feature-agent.jpg" width="280" alt="A snowman with a red hat looks at a robin on his arm"></a><br><b><a href="docs/tutorials/agent.md">An AI agent at your side</a></b><br>Claude Code or another agent makes pictures, sounds or a whole little film for you.</td>
+</tr>
+</table>
+
+Also inside: [audio clean-up and audio forensics](docs/AUDIO.md) for recordings of many hours, an [add-on for the photo editor PhotoCraft](#mac-app-photocraft-add-on-ios), [uncensored models without a filter of its own](#graphics-cards-and-uncensored-models) (you are responsible for what you make), and an interface in five languages.
 
 </details>
 
@@ -142,29 +177,29 @@ Your own computer does the work, and that stays the default. But sometimes a pro
 
 ## What's new
 
-December 2026: NVAI-open 1.12.2 for Windows and Mac ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.12.2))
+December 2026: NVAI-open 1.12.4 for Windows and Mac ([release notes](https://github.com/Mantux775/NVAI-open/releases/tag/v1.12.4))
 
+- **Change things in a finished clip** (1.12.4): give somebody a new sweater, and the room, the camera and the face stay your real clip, up to 5 seconds in 1080p. A new pose now holds to the end. [How it works](docs/VIDEO_SWAP.md)
 - **The assistant suggests the scenes** (1.12.1): one idea is enough. Before the videos it looks at your start images and writes out what moves in them, so small subjects no longer just sit there. [Tutorial with video](docs/tutorials/assistant.md)
-- **Rent a stronger card** (1.12.0): for the big project a rented server computes, the app and your projects stay on your PC. One button sets it up. Stopping it is always your click, NVAI-open reminds you. [Remote GPU](docs/REMOTE_GPU.md)
+- **Rent a stronger card** (1.12.0): for the big project a rented server computes, the app and your projects stay on your PC. One button sets it up, and since 1.12.3 two computers can share it. Stopping it is always your click. [Remote GPU](docs/REMOTE_GPU.md)
 - **Someone speaks your recording** (1.12.0): LongCat moves lips, face and hands to a voice. In my test the mouth was closer to the filmed one than with LTX-2.5. [How it works](docs/MODELS.md#longcat-video-avatar-16-someone-speaks-your-recording)
-- **A song in your own voice** (1.11.0): choose a song and a short recording of you speaking; melody, lyrics and backing stay. 30 seconds take about two minutes. [Step by step](docs/SINGING.md)
 <details><summary><kbd>&nbsp;Read more&nbsp;▾&nbsp;</kbd></summary>
 
+- **Cleaner faces, pictures and labels** (1.12.4): "Recompute face" follows blinking and a camera that comes closer, "Extend picture" no longer doubles heads at the seam, "Restore print" finds a light product by itself. [Eyes and mouths](docs/EYE_CORRECTION.md)
+- **A song in your own voice** (1.11.0): choose a song and a short recording of you speaking; melody, lyrics and backing stay. 30 seconds take about two minutes. [Step by step](docs/SINGING.md)
 - **Better speaking faces** (1.11.0): the lips follow the sound you give more closely, and "Recompute face with sound" draws the mouth anew, with clean teeth. [Eyes and mouths](docs/EYE_CORRECTION.md)
 - **Pictures in the shape you need** (1.11.0): "Extend picture" fills a portrait photo up to the format of your film, "Structure from a template" takes over a pose, a sketch or a depth map. [Studio](docs/STUDIO.md#extend-a-picture)
 - **Your voices and cards stay with you** (1.11.0): recorded voices stand under "My voices" in every project, and a deleted character card can be brought back for a day. [Character cards](docs/CHARACTER_CARDS.md)
-- **Your own voice as the narrator** (1.10.1): "record it yourself" shows you a text to read aloud, in 22 languages. After that every line sounds like you, with your accent or without it. [Narrator voice](docs/STUDIO.md#narrator-voice)
+- **Your own voice as the narrator** (1.10.1): "record it yourself" shows you a text to read aloud, in 22 languages. After that every line sounds like you, with your accent or without it. [Tutorial with video](docs/tutorials/your-voice.md)
 - **The next scene in the same room** (1.10.1): one tick, and the start image goes on from the last picture. Room, people and light stay, only who is new joins them. [Tutorial with video](docs/tutorials/scenes.md)
-- **The real print back on a product** (1.10.1): label and logo sit right in all ten shots of our test clip, after under 2 instead of 13 minutes, on the processor alone. [How it works](docs/MODELS.md#restoring-melted-product-print-since-130)
-- **Tutorials:** ten short videos, each with a page full of pictures: a quick tour, your graphics card, first steps, the timeline, a new scene, the assistant, character cards, old photos, sharing and the rented card. More will follow. [Start here](docs/tutorials/README.md)
+- **The real print back on a product** (1.10.1): label and logo sit right in all ten shots of our test clip, after under 2 instead of 13 minutes, on the processor alone. [Tutorial with video](docs/tutorials/lettering.md)
+- **Tutorials:** seventeen short videos, each with a page full of pictures. New: sound, picture and video on Generate, saving a clip, readable lettering, a photo that moves, your own voice, music, and an AI agent. More will follow. [Start here](docs/tutorials/README.md)
 - **1080p clips much faster** (1.10.0): 5 s at 1920 × 1088 from a start image, LTX-2.5 in best quality, in 4 instead of 5 to 13 minutes on an RTX 5060 Ti with 16 GB; cards with 8 and 12 GB gain as well. [Times](docs/SETTINGS.md#video)
 - **The draft becomes the clip** (1.10.0): "⇧ Final" goes on from the draft, so motion, lips and sound stay the same and only the picture gets sharp. LTX-2.5 and MiniMax H3. [Studio](docs/STUDIO.md#project-settings)
 - **Character cards that know age and gender** (1.10.0): all views equally large on the sheet, and "Variant …" puts the same person into other clothes or makes a matching one. [Tutorial with video](docs/tutorials/character-cards.md)
 - **Assistant with your own cast** (1.10.0): characters from your cards or LoRAs, a voice from your own recording, drafts first. [Studio](docs/STUDIO.md#the-assistant)
 - **Photos become an animated film** (1.9.16): twelve styles with a preview, from 3D fairy tale to stop motion, for the whole project; one photo per person is enough. [Step by step](docs/ANIMATED_FILM.md)
 - **The whole film as a draft first** (1.9.16): all clips small in a third of the time, then the ones you keep in 1080p, in the same place in the edit. [Studio](docs/STUDIO.md#project-settings)
-- **GeForce GTX 900, 1000 and 16** (1.9.16): pictures and videos through Vulkan; after a card change, projects go on with the models of the new card. [Cards](docs/CARDS.md#which-card-gets-which-models)
-- **MiniMax H3 at 1080p in two passes** (1.9.15): motion first, then NVIDIA's refiner; "Finalize" makes the clip you keep finer still. [Times](#tela-and-minimax-acceleration)
 
 Older ones: [all releases](https://github.com/Mantux775/NVAI-open/releases)
 
@@ -398,6 +433,8 @@ The same list with the measurements, written for Claude Code: [docs/CLAUDE_CODE.
 
 ### Claude Code and other AI agents: your assets on request
 
+[Tutorial with video](docs/tutorials/agent.md): an agent builds a small film from one sentence.
+
 NVAI-open comes with an MCP server at `http://127.0.0.1:8100/mcp`. While NVAI-open is running, register it once in Claude Code:
 
 ```
@@ -450,6 +487,7 @@ The code is under the [MIT License](LICENSE): do whatever you want with it. Thir
 - [docs/CHARACTER_CARD_PHOTOS.md](docs/CHARACTER_CARD_PHOTOS.md): how to take the photos for a character card
 - [docs/tutorials/README.md](docs/tutorials/README.md): tutorials with short videos and many pictures, the best place to start
 - [docs/ANIMATED_FILM.md](docs/ANIMATED_FILM.md): from photos of people to a small animated film, step by step with screenshots
+- [docs/COSTS.md](docs/COSTS.md): what a 15-minute film costs here and with online services
 - [docs/REMOTE_GPU.md](docs/REMOTE_GPU.md): computing on a rented server, step by step with screenshots
 - [docs/TALKING_PHOTO.md](docs/TALKING_PHOTO.md): someone speaks your recording, step by step
 - [docs/SINGING.md](docs/SINGING.md): a song in your own voice, step by step
@@ -467,20 +505,27 @@ The code is under the [MIT License](LICENSE): do whatever you want with it. Thir
 ## Video
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=n_5TX-D3pu0"><img src="docs/images/tutorial-tour-video.jpg" width="200" alt="YouTube: tutorial, a quick tour through NVAI-open"></a>
-  <a href="https://www.youtube.com/watch?v=kEA7QoPs-Yc"><img src="docs/images/tutorial-hardware-video.jpg" width="200" alt="YouTube: tutorial, your graphics card and the right models"></a>
-  <a href="https://www.youtube.com/watch?v=7WPE_Ceu0p4"><img src="docs/images/tutorial-first-steps-video.jpg" width="200" alt="YouTube: tutorial, first steps in the NVAI Studio"></a>
-  <a href="https://www.youtube.com/watch?v=v7fml0cvu4U"><img src="docs/images/tutorial-timeline-video.jpg" width="200" alt="YouTube: tutorial, the timeline of the NVAI Studio"></a>
-  <a href="https://www.youtube.com/watch?v=FlT0-Pr_qVE"><img src="docs/images/tutorial-scenes-video.jpg" width="200" alt="YouTube: tutorial, add a new scene to your film in the NVAI Studio"></a>
-  <a href="https://www.youtube.com/watch?v=34enk1_kNP0"><img src="docs/images/tutorial-assistant-video.jpg" width="200" alt="YouTube: tutorial, the assistant and its helpers"></a>
-  <a href="https://www.youtube.com/watch?v=xSUUx9k5Dz8"><img src="docs/images/tutorial-cards-video.jpg" width="200" alt="YouTube: tutorial, character cards, people who stay the same in every scene"></a>
-  <a href="https://www.youtube.com/watch?v=phnoj4Hh854"><img src="docs/images/tutorial-old-photos-video.jpg" width="200" alt="YouTube: tutorial, old photos, repaired, colored and put into your film"></a>
-  <a href="https://www.youtube.com/watch?v=QYdmJrYLmRo"><img src="docs/images/tutorial-share-video.jpg" width="200" alt="YouTube: tutorial, share your film, wide or upright for phones"></a>
-  <a href="https://www.youtube.com/watch?v=bhqxoSbUvAc"><img src="docs/images/tutorial-remote-gpu-video.jpg" width="200" alt="YouTube: tutorial, rent a strong graphics card"></a>
+  <a href="https://www.youtube.com/watch?v=n_5TX-D3pu0"><img src="docs/images/tutorial-tour-video.jpg" width="160" alt="YouTube: tutorial, a quick tour through NVAI-open"></a>
+  <a href="https://www.youtube.com/watch?v=kEA7QoPs-Yc"><img src="docs/images/tutorial-hardware-video.jpg" width="160" alt="YouTube: tutorial, your graphics card and the right models"></a>
+  <a href="https://www.youtube.com/watch?v=7WPE_Ceu0p4"><img src="docs/images/tutorial-first-steps-video.jpg" width="160" alt="YouTube: tutorial, first steps in the NVAI Studio"></a>
+  <a href="https://www.youtube.com/watch?v=v7fml0cvu4U"><img src="docs/images/tutorial-timeline-video.jpg" width="160" alt="YouTube: tutorial, the timeline of the NVAI Studio"></a>
+  <a href="https://www.youtube.com/watch?v=FlT0-Pr_qVE"><img src="docs/images/tutorial-scenes-video.jpg" width="160" alt="YouTube: tutorial, add a new scene to your film in the NVAI Studio"></a>
+  <a href="https://www.youtube.com/watch?v=34enk1_kNP0"><img src="docs/images/tutorial-assistant-video.jpg" width="160" alt="YouTube: tutorial, the assistant and its helpers"></a>
+  <a href="https://www.youtube.com/watch?v=xSUUx9k5Dz8"><img src="docs/images/tutorial-cards-video.jpg" width="160" alt="YouTube: tutorial, character cards, people who stay the same in every scene"></a>
+  <a href="https://www.youtube.com/watch?v=umGTBNpHDSI"><img src="docs/images/tutorial-generate-video.jpg" width="160" alt="YouTube: tutorial, Generate, a sound, a picture and a video that listens to the sound"></a>
+  <a href="https://www.youtube.com/watch?v=smOeazFuHh8"><img src="docs/images/tutorial-clip-goes-wrong-video.jpg" width="160" alt="YouTube: tutorial, when a clip goes wrong, where to look and what helps"></a>
+  <a href="https://www.youtube.com/watch?v=loG5B4s_QWU"><img src="docs/images/tutorial-lettering-video.jpg" width="160" alt="YouTube: tutorial, lettering that stays readable on a product in the video"></a>
+  <a href="https://www.youtube.com/watch?v=phnoj4Hh854"><img src="docs/images/tutorial-old-photos-video.jpg" width="160" alt="YouTube: tutorial, old photos, repaired, colored and put into your film"></a>
+  <a href="https://www.youtube.com/watch?v=6DK2TCygtzU"><img src="docs/images/tutorial-photo-alive-video.jpg" width="160" alt="YouTube: tutorial, an old photo comes to life"></a>
+  <a href="https://www.youtube.com/watch?v=QudjrfA-5as"><img src="docs/images/tutorial-your-voice-video.jpg" width="160" alt="YouTube: tutorial, your own voice tells the story"></a>
+  <a href="https://www.youtube.com/watch?v=-zWQE0z76NQ"><img src="docs/images/tutorial-music-video.jpg" width="160" alt="YouTube: tutorial, music and sounds for your film"></a>
+  <a href="https://www.youtube.com/watch?v=QYdmJrYLmRo"><img src="docs/images/tutorial-share-video.jpg" width="160" alt="YouTube: tutorial, share your film, wide or upright for phones"></a>
+  <a href="https://www.youtube.com/watch?v=bhqxoSbUvAc"><img src="docs/images/tutorial-remote-gpu-video.jpg" width="160" alt="YouTube: tutorial, rent a strong graphics card"></a>
+  <a href="https://www.youtube.com/watch?v=9u4W0gJ2H4E"><img src="docs/images/tutorial-agent-video.jpg" width="160" alt="YouTube: tutorial, an AI agent builds a small film in the NVAI Studio"></a>
 </p>
 
-<p align="center">Tutorials on YouTube, told in the maker's own voice. Each has a <a href="docs/tutorials/README.md">page with every step in pictures</a>: a quick tour, your graphics card, first steps in the Studio, the timeline, a new scene, the assistant, character cards, old photos, sharing your film and the rented graphics card.<br>
-Tutorials auf YouTube, erzählt mit der eigenen Stimme. Zu jedem gibt es eine <a href="docs/de/tutorials/README.md">Seite mit jedem Schritt in Bildern</a>: Rundgang, Grafikkarte, erste Schritte im Studio, Zeitleiste, neue Szene, Assistent, Charakterkarten, alte Fotos, den Film teilen und gemietete Grafikkarte.</p>
+<p align="center">Tutorials on YouTube, told in the maker's own voice. Each has a <a href="docs/tutorials/README.md">page with every step in pictures</a>: from the quick tour and the first steps in the Studio to your own narrator voice, music, old photos that move, and an AI agent that builds a small film.<br>
+Tutorials auf YouTube, erzählt mit der eigenen Stimme. Zu jedem gibt es eine <a href="docs/de/tutorials/README.md">Seite mit jedem Schritt in Bildern</a>: vom Rundgang und den ersten Schritten im Studio bis zur eigenen Erzählstimme, Musik, alten Fotos, die sich bewegen, und einem KI-Agenten, der einen kleinen Film baut.</p>
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=lEfmMvQorj8"><img src="https://i.ytimg.com/vi/lEfmMvQorj8/maxresdefault.jpg" width="480" alt="YouTube: Hanging Eleven, a music video made in the NVAI Studio, a guitarist with goggles plays a red guitar on the front of a rusty truck in the desert"></a>
@@ -548,6 +593,8 @@ Das Update: das Studio für den Mac und neue lokale KI-Modelle, auf YouTube.<br>
 
 <p align="center">Ich habe es für meine eigenen Projekte „vibegecodet“, jetzt gehört es auch dir: kostenlos und Open Source (MIT), für NVIDIA, AMD Radeon, Intel Arc und Mac.</p>
 
+<p align="center">Ein 15-Minuten-Film kostet hier rund 4 € Strom, bei den großen Online-Diensten etwa 100 bis 800 $: <a href="docs/de/KOSTEN.md"><b>Was würde es bei anderen kosten?</b></a></p>
+
 ### Hallo
 
 Getestet ist NVAI-open auf meiner eigenen Hardware: Windows mit RTX 5060 Ti (16 GB) und 64 GB Arbeitsspeicher (DDR4-3600) und ein Mac mini M1 (8 GB). Das Testen auf AMD kommt voran: Berichte von Besitzern einer Radeon RX 580, RX 5700 XT und RX 9060 XT haben zu Korrekturen geführt, und [welche Modelle auf welcher Karte laufen](docs/de/KARTEN.md) zeigt, was ich für Radeon- und Intel-Karten gemessen habe. Über Feedback als [Issue](https://github.com/Mantux775/NVAI-open/issues) freue ich mich sehr, am einfachsten mit „Problem melden“ in der App, das hängt einen anonymisierten Bericht an. Ich habe einen Vollzeitjob, Antworten können also dauern. Alle Apps gibt es auf Deutsch und Englisch, die Windows-Oberfläche auch auf Chinesisch, Französisch und Türkisch.
@@ -556,7 +603,7 @@ Getestet ist NVAI-open auf meiner eigenen Hardware: Windows mit RTX 5060 Ti (16 
 
 Die Downloads für Windows und Mac stehen [oben](#download). Das Windows-Setup ist nicht signiert: Zeigt Windows „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. [Installation im Detail](docs/de/INSTALL.md) · [Voraussetzungen](#voraussetzungen)
 
-### Neu hier? Die [Tutorials](docs/de/tutorials/README.md) zeigen dir jeden Schritt, mit kurzen Videos und vielen Bildern.
+### Neu hier? Die [Tutorials](docs/de/tutorials/README.md)&nbsp;<a href="docs/de/tutorials/README.md"><img src="docs/images/tutorials-new.svg" height="18" alt="17" title="17 Tutorials"></a> zeigen dir jeden Schritt, mit kurzen Videos und vielen Bildern.
 
 ### Was geht damit?
 
@@ -567,24 +614,57 @@ Die Downloads für Windows und Mac stehen [oben](#download). Das Windows-Setup i
 
 <details><summary><kbd>&nbsp;Funktionen&nbsp;▾&nbsp;</kbd></summary>
 
-- **[Studio](#studio-ganze-videos-aus-szenen):** ein ganzes Video aus Szenen bauen, schneiden und mit dem Encoder der Grafikkarte exportieren.
-- **[Gesicht tauschen](#vom-porträt-zum-video):** eine Person aus einem Foto (die damit einverstanden ist) in einer neuen Rolle, als Startbild von FLUX 3 und als Video mit Ton von LTX-2.5.
-- **[Fotos zum Trickfilm](#von-fotos-zum-trickfilm):** ein Foto je Person, zwölf Stile, Erzählstimme und Musik.
-- **[Kamera und Bewegung aus einem Blocking](#vom-grauen-blocking-zur-filmszene):** Eine graue Animation aus Blender gibt Kamera und Bewegung vor, je Person ein Charakterblatt, wer zu sehen ist, und MiniMax H3 macht daraus die Szene.
-- **[Im Video tauschen](docs/de/VIDEO_TAUSCHEN.md):** andere Kleidung, Objekte oder eine Haltung in einem fertigen Clip, oder eine andere Person führt seine Bewegung aus; Bewegung, Kamera und Ton bleiben.
-- **[Jemand spricht deine Aufnahme](docs/de/SPRECHENDES_FOTO.md):** aus einem Bild und einer Aufnahme oder einem geschriebenen Satz. LongCat bewegt Lippen, Gesicht und Hände; TalkingHead bewegt nur das Gesicht eines Fotos, auf jeder Karte.
-- **[Remote-GPU](#remote-gpu-1):** für ein Projekt, das deine Karte nicht schafft, stundenweise eine mieten; die App und deine Projekte bleiben auf deinem PC.
-- **[Bilder](#bilder):** FLUX 3, Qwen-Image-2512, Krea 2, MOSS-Image und viele weitere. Mit Referenzbildern bearbeiten, [Bereiche füllen, Bilder erweitern](#bilder-bearbeiten-erweitern-und-füllen).
-- **[LoRAs](docs/de/LORAS.md):** von Hugging Face, Civitai oder aus eigenem Training; NVAI-open liest den Dateikopf und zeigt, zu welchen Modellen eine LoRA passt.
-- **Musik und Sounds:** instrumentale Musik bis 5 Minuten, Soundeffekte.
-- **Sprache:** eine Sprecherstimme, die du in einem Satz beschreibst, deine eigene Stimme übers Mikrofon oder die Stimme einer echten Person aus einer Aufnahme, in 22 Sprachen samt Türkisch.
-- **[Gesang](docs/de/GESANG.md):** ein Lied, neu gesungen mit deiner eigenen Stimme, eine kurze gesprochene Aufnahme reicht; Melodie, Text und Begleitung bleiben.
-- **[3D-Modelle](#3d-vom-bild-zum-modell):** aus einem Bild ein GLB-Modell für Unity, Blender oder jede Engine; mit Texturen über TRELLIS.2, installiert aus dem Quelltext.
-- **[Alte Fotos](#alte-fotos-restaurieren):** Kratzer, Risse und Wasserflecken entfernen, einfärben, schärfen.
-- **[Audio und Ton-Forensik](docs/de/AUDIO.md):** Stimmen von Musik trennen, Sprache von Rauschen, ein wiederkehrendes Geräusch wie einen Alarm entfernen, auch in Aufnahmen von vielen Stunden; einen Fall mit Übersetzer-Spur untersuchen und als Prüfpaket weitergeben.
-- **[KI-Agenten](#claude-code-und-andere-ki-agenten-assets-auf-zuruf):** Claude Code, WorkBuddy, Cursor und andere Agenten erzeugen deine Assets per MCP, während sie an deinem Projekt arbeiten.
-- **[Kein eigener Filter](#grafikkarten-und-unzensierte-modelle):** unzensierte Modelle sind einen Klick entfernt. Für das, was du erzeugst, bist du selbst verantwortlich.
-- **Windows und Mac**, NVIDIA, AMD Radeon und Intel Arc, dazu ein Add-on für den Bildeditor PhotoCraft.
+Alles hier läuft auf deinem eigenen Rechner, und zum meisten gibt es ein [Tutorial](docs/de/tutorials/README.md) mit kurzem Video.
+
+<table>
+<tr><th colspan="3" align="left">Dein Film</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/de/tutorials/assistent.md"><img src="docs/images/feature-assistant.jpg" width="280" alt="Ein Schmetterling aus Licht fliegt aus einem alten, offenen Buch"></a><br><b><a href="docs/de/tutorials/assistent.md">Aus einem Satz ein Film</a></b><br>Du schreibst einen Satz, der Assistent schlägt die Szenen, die Stimme und die Musik vor. Du entscheidest.</td>
+<td width="33%" valign="top"><a href="docs/de/CHARAKTERKARTEN.md"><img src="docs/images/feature-cards.jpg" width="280" alt="Die Charakterkarte einer Oma in roter Strickjacke: nah, von vorn und von hinten"></a><br><b><a href="docs/de/CHARAKTERKARTEN.md">Dieselbe Person in jeder Szene</a></b><br>Eine Charakterkarte hält Gesicht, Kleidung und jede Ansicht fest, damit alle von Szene zu Szene gleich aussehen.</td>
+<td width="33%" valign="top"><a href="docs/de/TRICKFILM.md"><img src="docs/images/feature-photos.jpg" width="280" alt="Das Foto eines Mädchens, dasselbe Mädchen als Trickfigur und im Film"></a><br><b><a href="docs/de/TRICKFILM.md">Deine Fotos als Trickfilm</a></b><br>Ein Foto je Person, zwölf Stile, und deine Familie spielt die Geschichte.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/de/MUSIKVIDEO.md"><img src="docs/images/feature-music-video.jpg" width="280" alt="Ein rostiges Auto rast durch die Wüste, dahinter ein Konvoi"></a><br><b><a href="docs/de/MUSIKVIDEO.md">Ein Musikvideo zu deinem Lied</a></b><br>Die Schnitte sitzen auf dem Takt, und die Lippen folgen dem echten Gesang.</td>
+<td width="33%" valign="top"><a href="docs/de/BLOCKING.md"><img src="docs/images/feature-blocking.jpg" width="280" alt="Graue Figuren in einer grauen Straße aus Blender, daneben die fertige Filmszene"></a><br><b><a href="docs/de/BLOCKING.md">Die Kamera aus Blender</a></b><br>Eine graue Animation gibt Kamera und Bewegung vor, MiniMax H3 macht daraus die Szene.</td>
+<td width="33%" valign="top"><a href="docs/de/tutorials/teilen.md"><img src="docs/images/feature-share.jpg" width="280" alt="Drei Hochkant-Fassungen eines Trickfilms, wie auf dem Handy"></a><br><b><a href="docs/de/tutorials/teilen.md">Fertig zum Teilen</a></b><br>Hochkant für TikTok, Instagram und Facebook, mit Untertiteln und einem Text für den Beitrag.</td>
+</tr>
+<tr><th colspan="3" align="left">Deine Clips</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/de/FOTO_ZU_VIDEO.md"><img src="docs/images/feature-video.jpg" width="280" alt="Ein Schiffskapitän ruft im Sturm seinen Satz"></a><br><b><a href="docs/de/FOTO_ZU_VIDEO.md">Video mit Ton</a></b><br>LTX-2.5 macht Bild, Sprache und Geräusche in einem Zug, in 1080p. MiniMax H3 und Wan 2.2 sind auch dabei.</td>
+<td width="33%" valign="top"><a href="docs/de/SPRECHENDES_FOTO.md"><img src="docs/images/feature-speak.jpg" width="280" alt="Eine Bäckerin mit weißer Schürze spricht in die Kamera"></a><br><b><a href="docs/de/SPRECHENDES_FOTO.md">Jemand spricht deinen Satz</a></b><br>Ein Bild und eine Aufnahme reichen: LongCat bewegt Lippen, Gesicht und Hände zur Stimme.</td>
+<td width="33%" valign="top"><a href="docs/de/VIDEO_TAUSCHEN.md"><img src="docs/images/feature-swap.jpg" width="280" alt="Derselbe Tanz zweimal: ein Vater im grauen Pullover, dann im roten mit Rentier"></a><br><b><a href="docs/de/VIDEO_TAUSCHEN.md">Einen fertigen Clip ändern</a></b><br>Ein anderer Pullover, eine andere Haltung, eine andere Person. Bewegung, Kamera und Ton bleiben.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/de/tutorials/clip-retten.md"><img src="docs/images/feature-fix.jpg" width="280" alt="Das Gesicht eines Mädchens, links weich, rechts klar"></a><br><b><a href="docs/de/tutorials/clip-retten.md">Wenn ein Clip danebengeht</a></b><br>Das Studio prüft jeden neuen Clip, und du hilfst ihm gleich dort: mit neuem Gesicht, größerem Ausschnitt oder neuer Fassung.</td>
+<td width="33%" valign="top"><a href="docs/de/tutorials/schrift.md"><img src="docs/images/feature-lettering.jpg" width="280" alt="Eine Keksdose mit gut lesbarer Schrift"></a><br><b><a href="docs/de/tutorials/schrift.md">Schrift, die lesbar bleibt</a></b><br>Der echte Druck deiner Packung kommt zurück ins Video, auch wenn sich die Kamera bewegt.</td>
+<td width="33%" valign="top"><a href="docs/de/GREENSCREEN.md"><img src="docs/images/feature-green-screen.jpg" width="280" alt="Eine Sängerin vor dem Greenscreen und auf einer Bühne"></a><br><b><a href="docs/de/GREENSCREEN.md">Greenscreen</a></b><br>Du stehst, wo du willst, im Licht dieses Ortes. Das Gesicht rührt keine KI an.</td>
+</tr>
+<tr><th colspan="3" align="left">Bilder und 3D</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="#bilder"><img src="docs/images/feature-images.jpg" width="280" alt="Eine Astronautin, ein Reiseplakat von Lissabon und eine Wanderin"></a><br><b><a href="#bilder">Bilder</a></b><br>FLUX 3, Qwen-Image-2512, Krea 2, MOSS-Image und viele mehr, jedes mit seinen besten Einstellungen.</td>
+<td width="33%" valign="top"><a href="#bilder-bearbeiten-erweitern-und-füllen"><img src="docs/images/feature-extend.jpg" width="280" alt="Ein Löwe in der Savanne; ein Rahmen zeigt das ursprüngliche Bild, alles darum herum ist neu"></a><br><b><a href="#bilder-bearbeiten-erweitern-und-füllen">Erweitern, füllen, ändern</a></b><br>Zeig mehr von einem Bild, nimm etwas heraus oder sag in einem Satz, was anders sein soll.</td>
+<td width="33%" valign="top"><a href="docs/de/tutorials/alte-fotos.md"><img src="docs/images/feature-old-photos.jpg" width="280" alt="Ein altes, zerkratztes Foto einer Frau mit Keksen, daneben restauriert und in Farbe"></a><br><b><a href="docs/de/tutorials/alte-fotos.md">Alte Fotos</a></b><br>Kratzer, Risse und Flecken verschwinden, und aus Schwarzweiß wird Farbe.</td>
+</tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/de/tutorials/foto-lebendig.md"><img src="docs/images/feature-photo-alive.jpg" width="280" alt="Eine junge Frau in einer alten Küche lächelt und hält einen Teller mit Keksen"></a><br><b><a href="docs/de/tutorials/foto-lebendig.md">Ein Foto wird lebendig</a></b><br>Der Vorhang weht, sie schaut auf und lächelt: ein paar Sekunden aus einem einzigen Bild.</td>
+<td width="33%" valign="top"><a href="docs/de/LORAS.md"><img src="docs/images/feature-loras.jpg" width="280" alt="Derselbe Leuchtturm als Foto, als Aquarell und als Holzschnitt"></a><br><b><a href="docs/de/LORAS.md">Dein eigener Look</a></b><br>Nimm LoRAs von Hugging Face oder Civitai oder trainiere deine eigene Figur oder deinen Stil.</td>
+<td width="33%" valign="top"><a href="#3d-vom-bild-zum-modell"><img src="docs/images/feature-3d.jpg" width="280" alt="Das Bild einer Holzkiste, daneben das 3D-Modell"></a><br><b><a href="#3d-vom-bild-zum-modell">3D-Modelle</a></b><br>Aus einem Bild wird ein GLB-Modell für Unity, Blender oder jede Engine, mit Texturen über TRELLIS.2.</td>
+</tr>
+<tr><th colspan="3" align="left">Stimme, Musik und Klang</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/de/tutorials/eigene-stimme.md"><img src="docs/images/feature-voice.jpg" width="280" alt="Eine Mutter liest ihren zwei Kindern aus einem alten Buch vor"></a><br><b><a href="docs/de/tutorials/eigene-stimme.md">Deine eigene Stimme</a></b><br>Lies einmal einen kurzen Text vor, und jeder Satz deines Films klingt nach dir, in 22 Sprachen.</td>
+<td width="33%" valign="top"><a href="docs/de/GESANG.md"><img src="docs/images/feature-singing.jpg" width="280" alt="Ein Vater singt in der Küche in einen Holzlöffel"></a><br><b><a href="docs/de/GESANG.md">Sing es selbst</a></b><br>Eine kurze gesprochene Aufnahme reicht, und das Lied wird mit deiner Stimme neu gesungen.</td>
+<td width="33%" valign="top"><a href="docs/de/tutorials/musik-und-klang.md"><img src="docs/images/feature-music.jpg" width="280" alt="Zwei Kinder schauen in ein leuchtendes Buch, goldene Funken steigen auf"></a><br><b><a href="docs/de/tutorials/musik-und-klang.md">Musik und Klang</a></b><br>Ein Satz gibt dir Instrumentalmusik bis fünf Minuten oder eine Tür, die knarrt.</td>
+</tr>
+<tr><th colspan="3" align="left">So, wie du es magst</th></tr>
+<tr>
+<td width="33%" valign="top"><a href="docs/de/KARTEN.md"><img src="docs/images/feature-graphics-card.jpg" width="280" alt="Eine Frau im grünen Kapuzenpullover neben ihrem Rechner mit grünen Lüftern"></a><br><b><a href="docs/de/KARTEN.md">Deine Grafikkarte</a></b><br>NVIDIA, AMD Radeon mit ROCm, Intel Arc und ältere Karten mit Vulkan, dazu Macs. Auf RTX-Karten rechnet <a href="#tela-und-minimax-beschleunigung">tela</a> MiniMax H3 in rund der halben Zeit.</td>
+<td width="33%" valign="top"><a href="docs/de/tutorials/remote-gpu.md"><img src="docs/images/feature-remote-gpu-de.jpg" width="280" alt="Das Menü mit der Wahl zwischen diesem PC und einem gemieteten Server"></a><br><b><a href="docs/de/tutorials/remote-gpu.md">Remote-GPU</a></b><br>Für ein Projekt, das deine Karte nicht schafft, mietest du stundenweise eine. Die App und deine Projekte bleiben auf deinem PC.</td>
+<td width="33%" valign="top"><a href="docs/de/tutorials/ki-agent.md"><img src="docs/images/feature-agent.jpg" width="280" alt="Ein Schneemann mit roter Mütze schaut zu einem Rotkehlchen auf seinem Arm"></a><br><b><a href="docs/de/tutorials/ki-agent.md">Ein KI-Agent hilft dir</a></b><br>Claude Code oder ein anderer Agent macht Bilder, Klänge oder einen ganzen kleinen Film für dich.</td>
+</tr>
+</table>
+
+Auch dabei: [Ton aufräumen und Ton-Forensik](docs/de/AUDIO.md) für Aufnahmen von vielen Stunden, ein [Add-on für den Bildeditor PhotoCraft](#mac-app-photocraft-add-on-ios-1), [unzensierte Modelle ohne eigenen Filter](#grafikkarten-und-unzensierte-modelle) (für das, was du erzeugst, bist du selbst verantwortlich) und eine Oberfläche in fünf Sprachen.
 
 </details>
 
@@ -679,29 +759,29 @@ Es rechnet dein eigener Computer, und dabei bleibt es auch. Manchmal wird ein Pr
 
 ### Was gibt's Neues?
 
-Dezember 2026: NVAI-open 1.12.2 für Windows und Mac ([Release-Notizen](https://github.com/Mantux775/NVAI-open/releases/tag/v1.12.2)).
+Dezember 2026: NVAI-open 1.12.4 für Windows und Mac ([Release-Notizen](https://github.com/Mantux775/NVAI-open/releases/tag/v1.12.4)).
 
+- **Etwas im fertigen Clip tauschen** (1.12.4): Jemand bekommt einen neuen Pulli, und Raum, Kamera und Gesicht bleiben dein echter Clip, bis 5 Sekunden in 1080p. Eine neue Haltung hält jetzt bis zum Schluss. [So geht’s](docs/de/VIDEO_TAUSCHEN.md)
 - **Der Assistent schlägt die Szenen vor** (1.12.1): Eine Idee genügt. Vor den Videos sieht er sich deine Startbilder an und schreibt aus, was sich darin bewegt, so sitzen kleine Motive nicht mehr nur da. [Tutorial mit Video](docs/de/tutorials/assistent.md)
-- **Eine stärkere Karte mieten** (1.12.0): Fürs große Projekt rechnet ein gemieteter Server, die App und deine Projekte bleiben auf deinem PC. Ein Knopf richtet ihn ein. Du hältst ihn selbst an, NVAI-open erinnert dich. [Remote-GPU](docs/de/REMOTE_GPU.md)
+- **Eine stärkere Karte mieten** (1.12.0): Fürs große Projekt rechnet ein gemieteter Server, App und Projekte bleiben auf deinem PC. Ein Knopf richtet ihn ein, seit 1.12.3 auch für zwei Rechner. Anhalten tust nur du. [Remote-GPU](docs/de/REMOTE_GPU.md)
 - **Jemand spricht deine Aufnahme** (1.12.0): LongCat bewegt Lippen, Gesicht und Hände zu einer Stimme. In meinem Test war der Mund näher am gefilmten als mit LTX-2.5. [So geht’s](docs/de/MODELLE.md#longcat-video-avatar-16-jemand-spricht-deine-aufnahme)
-- **Ein Lied mit deiner eigenen Stimme** (1.11.0): ein Lied wählen, dazu eine kurze gesprochene Aufnahme von dir; Melodie, Text und Begleitung bleiben. 30 Sekunden dauern rund zwei Minuten. [Schritt für Schritt](docs/de/GESANG.md)
 <details><summary><kbd>&nbsp;Weiterlesen&nbsp;▾&nbsp;</kbd></summary>
 
+- **Sauberere Gesichter, Bilder und Etiketten** (1.12.4): „Gesicht nachrechnen“ folgt Blinzeln und Kamerafahrten, „Erweitern“ verdoppelt an der Naht keine Köpfe mehr, „Druck wiederherstellen“ findet ein helles Produkt von selbst. [Augen und Mund](docs/de/AUGENKORREKTUR.md)
+- **Ein Lied mit deiner eigenen Stimme** (1.11.0): ein Lied wählen, dazu eine kurze gesprochene Aufnahme von dir; Melodie, Text und Begleitung bleiben. 30 Sekunden dauern rund zwei Minuten. [Schritt für Schritt](docs/de/GESANG.md)
 - **Bessere sprechende Gesichter** (1.11.0): Die Lippen folgen dem vorgegebenen Ton genauer, und „Gesicht mit Ton nachrechnen“ zeichnet den Mund neu, mit sauberen Zähnen. [Augen und Mund](docs/de/AUGENKORREKTUR.md)
 - **Bilder in der Form, die du brauchst** (1.11.0): „Erweitern“ füllt ein Hochkantfoto bis zum Format deines Films auf, „Aufbau nach Vorlage“ übernimmt eine Haltung, eine Skizze oder eine Tiefenkarte. [Studio](docs/de/STUDIO.md#ein-bild-erweitern)
 - **Deine Stimmen und Karten bleiben dir** (1.11.0): Aufgenommene Stimmen stehen in jedem Projekt unter „Meine Stimmen“, und eine gelöschte Charakterkarte lässt sich einen Tag lang zurückholen. [Charakterkarten](docs/de/CHARAKTERKARTEN.md)
-- **Deine eigene Stimme als Erzähler** (1.10.1): „selbst aufnehmen“ zeigt dir einen Text zum Vorlesen, in 22 Sprachen. Danach klingt jeder Satz nach dir, mit deinem Akzent oder ohne. [Sprecherstimme](docs/de/STUDIO.md#sprecherstimme)
+- **Deine eigene Stimme als Erzähler** (1.10.1): „selbst aufnehmen“ zeigt dir einen Text zum Vorlesen, in 22 Sprachen. Danach klingt jeder Satz nach dir, mit deinem Akzent oder ohne. [Tutorial mit Video](docs/de/tutorials/eigene-stimme.md)
 - **Die nächste Szene im selben Raum** (1.10.1): ein Haken, und das Startbild geht vom letzten Bild aus weiter. Raum, Personen und Licht bleiben, nur wer neu ist, kommt dazu. [Tutorial mit Video](docs/de/tutorials/szenen.md)
-- **Der echte Druck zurück aufs Produkt** (1.10.1): Etikett und Logo sitzen in allen zehn Einstellungen unseres Testclips, nach unter 2 statt 13 Minuten. [So geht’s](docs/de/MODELLE.md#zerlaufenen-produktdruck-wiederherstellen-seit-130)
-- **Tutorials:** zehn kurze Videos, jedes mit einer Seite voller Bilder: Rundgang, Grafikkarte, erste Schritte, Zeitleiste, neue Szene, Assistent, Charakterkarten, alte Fotos, Teilen und gemietete Karte. Weitere folgen. [Hier anfangen](docs/de/tutorials/README.md)
+- **Der echte Druck zurück aufs Produkt** (1.10.1): Etikett und Logo sitzen in allen zehn Einstellungen unseres Testclips, nach unter 2 statt 13 Minuten. [Tutorial mit Video](docs/de/tutorials/schrift.md)
+- **Tutorials:** siebzehn kurze Videos, jedes mit einer Seite voller Bilder. Neu: Ton, Bild und Video unter Generieren, einen Clip retten, lesbare Schrift, ein Foto, das sich bewegt, deine eigene Stimme, Musik und ein KI-Agent. Weitere folgen. [Hier anfangen](docs/de/tutorials/README.md)
 - **1080p-Clips viel schneller** (1.10.0): 5 s in 1920 × 1088 aus einem Startbild, LTX-2.5 in höchster Qualität, in 4 statt 5 bis 13 Minuten auf einer RTX 5060 Ti mit 16 GB; auch Karten mit 8 und 12 GB gewinnen. [Zeiten](docs/de/EINSTELLUNGEN.md#video)
 - **Der Entwurf wird der Clip** (1.10.0): „⇧ Final“ rechnet am Entwurf weiter, Bewegung, Lippen und Ton bleiben gleich, nur das Bild wird scharf. LTX-2.5 und MiniMax H3. [Studio](docs/de/STUDIO.md#projekteinstellungen)
 - **Charakterkarten mit Alter und Geschlecht** (1.10.0): alle Ansichten gleich groß auf dem Blatt, und „Variante …“ steckt dieselbe Person in andere Kleidung oder macht eine passende dazu. [Tutorial mit Video](docs/de/tutorials/charakterkarten.md)
 - **Assistent mit deiner Besetzung** (1.10.0): Figuren aus deinen Karten oder LoRAs, eine Stimme aus deiner Aufnahme, erst Entwürfe. [Studio](docs/de/STUDIO.md#der-assistent)
 - **Aus Fotos wird ein Trickfilm** (1.9.16): zwölf Stile mit Vorschau, vom 3D-Märchen bis Stop-Motion, fürs ganze Projekt; ein Foto je Person genügt. [Schritt für Schritt](docs/de/TRICKFILM.md)
 - **Erst der ganze Film als Entwurf** (1.9.16): alle Clips klein in einem Drittel der Zeit, dann die, die du behältst, in 1080p, an derselben Stelle im Schnitt. [Studio](docs/de/STUDIO.md#projekteinstellungen)
-- **GeForce GTX 900, 1000 und 16** (1.9.16): Bilder und Videos über Vulkan; nach einem Kartenwechsel gehen Projekte mit den Modellen der neuen Karte weiter. [Karten](docs/de/KARTEN.md#welche-karte-welche-modelle-bekommt)
-- **MiniMax H3 in 1080p, zwei Durchgänge** (1.9.15): erst die Bewegung, dann NVIDIAs Refiner; „Finalisieren“ macht den Clip, den du behältst, noch feiner. [Zeiten](#tela-und-minimax-beschleunigung)
 
 Ältere: [alle Releases](https://github.com/Mantux775/NVAI-open/releases)
 
@@ -754,134 +834,4 @@ Das Studio ist der erste Reiter, wenn NVAI-open startet. Oben komponierst du: Sz
 
 Schritt für Schritt: [docs/de/STUDIO.md](docs/de/STUDIO.md)
 
-**Der Kurzfilm mit dem Hasen:** Somi begann als schnelle Handskizze. FLUX 3 machte daraus eine Figur und gab ihr als Bearbeitung eine müde Stimmung; jede Einstellung bekam ein Startbild, Qwen3-TTS sprach seinen Satz, Stable Audio 3 machte die Musik, und LTX-2.5 bewegte die Einstellungen im Studio, den Satz mit seinen Lippen. Claude Code bediente die App über MCP, die Entscheidungen traf ein Mensch, und die 30 Sekunden brauchten rund 50 Minuten auf einer Grafikkarte. [Schritt für Schritt mit Bildern](docs/de/KURZFILM.md) · [Der Film auf YouTube](https://www.youtube.com/watch?v=cDhmiLMU6WQ)
-
-![Der Kurzfilm im Studio: die Einstellungen in der Bahn Bild/Video, der Satz unter Einstellung 4, die Musik über den ganzen Film; darunter der Schnitt mit den gewählten Takes](docs/images/short-film-studio-de.jpg)
-
-### Augen bei kleinen Gesichtern
-
-Ist eine Person klein im Bild (ab den Knien oder ganz), malen Videomodelle die Augen als verschwommene Löcher: MiniMax H3 fasst je 32 × 32 Pixel zu einer Einheit zusammen, in 1344 × 768 ist ein Gesicht von rund 105 px nur drei Einheiten hoch und ein Auge kleiner als eine. Die Pupillen fehlten schon ab dem ersten Bild, mit jedem Seed.
-
-1. **Näher heran:** ab der Hüfte hat das Gesicht 250 px und mehr. NVAI misst in jedem neuen Bild den Augenabstand und warnt unter 40 px: So ein Gesicht zerfiel im Video, sobald sich der Kopf bewegte, ab etwa 70 px hielt es auch beim Singen; ein solches Standbild besser näher neu erzeugen als nachrechnen.
-2. **Augen erst im Finalformat beurteilen:** In 1920 × 1088 blieben die Pupillen im Test. „Entwurf zuerst“ zeigt schnell die Bewegung, „⇧ Final“ macht denselben Clip danach in 1080p; Gesichter werden erst dort scharf.
-3. **Gesicht nachrechnen:** „☺ Gesicht nachrechnen“ unter einem Ergebnis (Generieren) oder unter den Takes einer Szene (Studio) malt das Gesicht mit FLUX 3 aus dem Originalfoto neu und legt es in jedem Bild auf den laufenden Kopf, rund 75 s für 3 s Video. Für Clips ohne Sprechen: Mund und Lider bewegen sich danach nicht. Mit Sprechen zeichnet „☺ Gesicht mit Ton nachrechnen“ nur den Mund nach dem eigenen Ton des Clips neu, gegen breiige Zähne: rund 2,5 min für 5 s.
-
-![Vorher und nachher: ein kleines Gesicht aus einem Video von LTX-2.5 in 1280 × 704, aus dem Foto nachgerechnet (erfundene Person, RTX 5060 Ti)](docs/images/face-recompute-de.jpg)
-
-Hochskalieren oder ein anderer Seed helfen nicht. Mehr, mit einem Leitfaden Schritt für Schritt für ein Video, in dem eine Person die Rollen wechselt: [docs/de/AUGENKORREKTUR.md](docs/de/AUGENKORREKTUR.md)
-
-### 3D: vom Bild zum Modell
-
-Ein Bild eines Objekts erzeugen und daraus ein GLB-Modell machen. TripoSG, das das Setup mitbringt, baut die Form. TRELLIS.2 malt die Texturen gleich mit, braucht aber eine Installation aus dem Quelltext ([Einzelheiten](docs/de/INSTALL.md#optional-3d-worker)).
-
-<p align="center">
-  <img src="docs/images/image-to-3d-source.jpg" width="400" alt="Verwitterte Holzkiste mit Eisengriffen, erzeugt mit FLUX 3">
-  <img src="docs/images/image-to-3d-turntable.webp" width="400" alt="Dieselbe Kiste als texturiertes 3D-Modell, drehend">
-</p>
-
-Schrift geht auf dem Weg zum Mesh verloren. „Vorderseite aus dem Bild übernehmen“ legt das Quellbild auf die Vorderseite des Modells:
-
-![Ein Wegweiser: Quellbild, Mesh von TripoSG, mit der Vorderseite aus dem Bild und von hinten](docs/images/front-projection-de.jpg)
-
-### Bilder
-
-Vier Modelle sind empfohlen, jedes für etwas anderes. **Krea 2** wirkt am ehesten wie ein Foto (rund 18 s je Bild). **MOSS-Image** ist am stärksten bei Schrift und Layout (rund 57 s, Apache-2.0). **Qwen-Image-2512** trifft Details und Konstruktion (rund 100 s, Apache-2.0). **FLUX 3 Image Klein** bearbeitet ein Bild und lässt den Rest, wie er ist (rund 28 s). Gleicher Prompt und Seed, je ein Bild:
-
-![Eine Astronautin mit Aufnäher: Qwen-Image-2512, FLUX 3, Krea 2 und MOSS-Image, gleicher Prompt und Seed](docs/images/compare-astronaut-de.jpg)
-
-Auf dem Aufnäher soll „ARES VII“ stehen: MOSS-Image schrieb es am saubersten, Krea 2 schrieb „ARES VIII“.
-
-<details><summary><kbd>&nbsp;Weitere Beispiele&nbsp;▾&nbsp;</kbd></summary>
-
-**Jeveration** skizziert nur, aber schnell: Ein Sprachmodell schreibt das ganze Bild in einem Durchlauf, acht Entwürfe in 512 × 512 in rund zwei Sekunden (NVIDIA ab RTX 30 mit 16 GB). Den besten anklicken und „⇧ Fertigstellen“: Qwen-Image-2512 zeichnet ihn in 1024 × 1024 in rund 22 s neu, mit richtiger Schrift. Links die Entwürfe, rechts fertig:
-
-![Zwei Jeveration-Entwürfe mit Buchstabensalat und die fertigen Bilder von Qwen-Image-2512 mit „WELCOME“ und „SUPPLIES“](docs/images/jeveration-draft-to-final.jpg)
-
-Wie es funktioniert, Messungen und Grenzen: [docs/de/JEVERATION.md](docs/de/JEVERATION.md).
-
-Krea 2 nimmt auch ein Bild als Stilvorlage: Der Leuchtturm behält seinen Inhalt und wird zum Aquarell oder zum Holzschnitt.
-
-![Zwei Vorlagen von FLUX 3, Krea 2 ohne und mit Stilvorlage](docs/images/krea2-style-reference-de.jpg)
-
-MOSS-Image schreibt Plakate und Schilder buchstabengenau. Mit seinen 50 Schritten laufen die Seilgriffe der Kiste durch Bohrungen; mit 25 hingen sie in einem von drei Bildern ohne Halt:
-
-![MOSS-Image: Plakat mit Schrift, Kiste mit 25 und mit 50 Schritten](docs/images/moss-image-de.jpg)
-
-Bearbeiten mit FLUX 3: „replace the rope handles with iron handles, keep everything else unchanged“.
-
-![Bearbeiten mit Referenzbild in FLUX 3](docs/images/flux3-edit.jpg)
-
-LoRAs bringen einem Modell einen Stil bei, zum Beispiel einen fotografischeren Look:
-
-![Porträt ohne LoRA, mit Boreal und mit Lenovo UltraReal](docs/images/lora-realism.jpg)
-
-Welche Modelle LoRAs nehmen, eine selbst trainierte hinzufügen und die getesteten LoRAs: [docs/de/LORAS.md](docs/de/LORAS.md).
-
-</details>
-
-Die vier Modelle nebeneinander, mit Prompts und Zeiten (englisch): [docs/MODEL_COMPARISON.md](docs/MODEL_COMPARISON.md). Weitere Vergleiche und Prompt-Tipps: [docs/de/MODELLE.md](docs/de/MODELLE.md). Alle Bilder in diesem README hat NVAI-open erzeugt.
-
-### Bilder bearbeiten: erweitern und füllen
-
-Ein Bild breiter oder höher machen, und NVAI-open malt den neuen Rand passend dazu. Oder einen Bereich markieren und füllen: Dinge entfernen, neue hinzufügen. Der Rest des Bildes bleibt, wie er war. Das Rechteck zieht man direkt in der App, dazu lässt sich eine Figur aus den Karten des Projekts wählen: Sie kommt mit ihrem eigenen Gesicht hinein.
-
-![Rundum erweitert: Original, NVAI-open 0.5.4 und 0.5.5](docs/images/outpaint-before-after.jpg)
-
-![Füllen mit FLUX 3: Kisten entfernt, Möwe hinzugefügt](docs/images/fill-flux3.jpg)
-
-### Alte Fotos restaurieren
-
-Kratzer, Staub, Risse, Flecken und Ausbleichen verschwinden, auf Wunsch bekommt das Foto Farbe, und SeedVR2 schärft und vergrößert es. „Automatisch“ sieht sich das Foto an und entscheidet, wie viel neu gemalt wird: das ganze Bild bei flächiger Alterung wie Wasserflecken, nur die beschädigten Stellen bei Staub und Kratzern auf einem sonst guten Foto. Bei 20 von 21 Testfotos lag es richtig. Beim Einfärben kommt nur die Farbe dazu, Helligkeit und Detail bleiben die des Fotos. NVAI-open für Mac kann alles davon nativ. [Tutorial mit Video](docs/de/tutorials/alte-fotos.md) · [Mehr dazu](docs/de/MODELLE.md#alte-fotos)
-
-![Ein gealtertes Testfoto, von NVAI-open restauriert und eingefärbt, neben der Farbvorlage, aus der es gealtert wurde](docs/images/restore-car-de.jpg)
-
-### Tipps
-
-In jedem Reiter steht unter **Empfohlene Einstellungen**, was wir gemessen haben. Das Wichtigste:
-
-<details><summary><b>Loslegen</b></summary>
-
-- **Dem grünen Knopf folgen:** Unter Generieren und im Studio nennt er den nächsten Schritt und wie lange er auf deiner Karte dauert. Der erste Auftrag nach dem Start startet zusätzlich den Rechner und lädt das Modell (rund eine Minute), danach zählt nur die Rechenzeit.
-- **Modelle auf eine interne SSD:** Auf einem USB-Laufwerk oder einer Festplatte dauert das Laden eines großen Modells Minuten. „Einrichten …“ im Klappmenü der Speicher-Anzeige oben misst das Laufwerk deiner Modelle und schlägt ein schnelleres vor.
-- **FLUX 3 und LTX-2.5:** die Lizenz auf Hugging Face annehmen und unter „Modelle“ einen Token mit Leserecht eintragen. Schritt für Schritt: [docs/de/HUGGINGFACE.md](docs/de/HUGGINGFACE.md)
-
-</details>
-
-<details><summary><b>Bilder</b></summary>
-
-- **Format vor Prompt:** Das beste Format ist vorgewählt; Hochformat für eine stehende Figur, Querformat für ein Fahrzeug, quadratisch für Gegenstände. Das Format entscheidet mehr als der Prompt.
-- **Ganze englische Sätze:** zuerst der Stil, dann das Motiv mit Material, Farbe und Zustand, dann Licht und Hintergrund. Die Tageszeit nennen, sonst wird es Dämmerung.
-- **Ordnen statt zählen:** „the front truck …, behind it a line of separate trucks, each with its own cab“. Ohne „separate“ verschmelzen gleiche Dinge zu einem.
-- **Schrift** in Anführungszeichen, mit Ort und Art („black stencilled letters on the front read …“).
-- **4 Bilder machen** und in voller Größe beurteilen, nicht als Vorschaubild.
-- **Jeveration:** acht Entwürfe in zwei Sekunden, dann „⇧ Fertigstellen“ beim besten. Schrift kommt erst beim Fertigstellen; Anordnung und Licht bleiben.
-- **FLUX 3:** zuerst den Stil nennen, sonst wird es ein Foto. „Prompt ausbauen lassen“ abschalten, wenn Bauweise oder Anzahl genau stimmen müssen (sonst kam in 4 von 6 Bildern eine zweite Angelschnur dazu).
-- **Krea 2 und Z-Image Turbo:** den Bildausschnitt nennen („medium shot from the waist up, his whole head inside the frame“), sonst fehlt womöglich der Kopf; Z-Image braucht dazu „with space above it“.
-- **MOSS-Image:** das fertige Bild beschreiben, die Schrift in Anführungszeichen mit Ort und Schriftart angeben und bei 50 Schritten lassen.
-
-</details>
-
-<details><summary><b>Video</b></summary>
-
-- **Zuerst der Weg:** nur Text, Startbild, Start und Ende, Schleife, Layout-Video oder Verlängern; angeboten wird nur, was zum Weg passt.
-- **Eigene Fotos als Trickfilm:** im Projekt einen Stil wie „3D-Trickfilm“ wählen, je Person aus einem scharfen Foto eine Charakterkarte machen, dann Startbilder und Clips; der Stil geht von selbst mit. Schritt für Schritt mit Bildern: [docs/de/TRICKFILM.md](docs/de/TRICKFILM.md)
-- **MiniMax H3, Bildqualität:** Der Prompt entscheidet am meisten: erst das Startbild, wie es ist, dann die Handlung mit Tempo, zuletzt die Kamera ([so schreibst du ihn](docs/de/MINIMAX_QUALITAET.md#den-prompt-schreiben)); „Prompt ausbauen“ macht das aus einer Idee. Von einem scharfen Startbild mit großem Gesicht ausgehen und 5 s oder länger rechnen. „Bestes Bild“ rechnet zwei Durchgänge, der zweite mit NVIDIAs Refiner; den Clip, der bleibt, „Finalisieren“. Für lebhafte Szenen LTX-2.5 nehmen. [Was ist gut wofür](docs/de/MINIMAX_QUALITAET.md#für-agenten-mcp-was-ist-gut-wofür)
-- **Körper in schneller Bewegung** (Tanz, Sport, Akrobatik): Wan 2.2 A14B in 720p. Beim Turnen blieb der Körper in jedem Bild anatomisch richtig, wo LTX-2.5 ihn verschmierte; 5 s in rund 5 Minuten. Die Zahl der Personen nennen („exactly one dancer“).
-- **1080p ist schneller:** Auf NVIDIA (ab RTX 20) rechnet LTX-2.5 die Attention vorgewählt in INT8: 5 s in 1080p in rund 160 statt 209 s, dieselben Gesichter, gleich scharf. Höchste Qualität (DFR) dauert seit 1.10.0 rund 240 s. „Entwurf zuerst“ zeigt die Bewegung nach rund 85 s, und „⇧ Final“ rechnet genau diesen Clip fertig.
-- **Mehr Bewegung aus einem Startbild:** LTX-2.5 komprimiert das Startbild wie ein Videobild, seit 1.9.2 mit 33 statt 18: An drei Fahrzeug-Einstellungen bewegte sich das Bild 1,3- bis 2,7-mal so stark, Gesichter blieben gleich stabil. Je mehr sich bewegen soll, desto mehr hilft es; unter „Feineinstellung“ änderbar, 0 hält sich am engsten an das Startbild. Zurück auf 18 machte die Augen nicht schärfer (fünf Gesangs-Nahaufnahmen, Median 0,97×), es nahm nur ein Drittel der Bewegung.
-- **Greenscreen:** Generieren → Greenscreen stellt eine vor Grün gefilmte Person frei und setzt sie in eine erzeugte Szene. Für die Ähnlichkeit das ganze Video freistellen: das echte Spiel mit seinem Ton, an der Person wird nichts erzeugt. Ein Startbild für LTX-2.5 mit deiner Aufnahme als Ton gibt Lippen, die dem Satz folgen, aber ein neu gezeichnetes Gesicht. [Greenscreen](docs/de/GREENSCREEN.md)
-- **Grafikspeicher bei langen Läufen:** Browser-Tabs schließen, die viele Videos zeigen oder abspielen. Derselbe 1080p-Clip brauchte bei freier Karte 164 s, 328 s, solange der Browser 3 bis 5 GB hielt. Studio und Verlauf zeigen seit 1.9.2 Standbilder statt Video-Vorschauen.
-- **Ist die GPU frei?** Vor langen Video- und Studio-Läufen prüft NVAI-open, ob ein anderes Programm auf der Karte rechnet (ein Spiel, ein Browser mit laufendem Video, ein anderes KI-Werkzeug), und fragt vor dem Start nach. Für volles Tempo das Programm vorher schließen.
-- **MiniMax H3 mit tela:** Auf NVIDIA RTX 30, 40 und 50 rechnet MiniMax H3 mit tela (Auto): 5,2 s in 1344 × 768 in rund 4,5 Minuten mit seiner NVFP4-Fassung (empfohlen auf RTX 50) statt rund 9 Minuten mit ComfyUI auf einer RTX 5060 Ti. Es lädt einmal rund 600 MB.
-- **Ein Anfang, der steht:** Nach dem Startbild steht LTX-2.5 bis 1,2 s. Das Studio erzeugt 1,4 s mehr und steigt im Schnitt danach ein (Projekteinstellung „Vorlauf nach dem Startbild“); die Handlung als schon laufend schreiben („is singing“, nicht „starts to“).
-- **1080p direkt, nicht hochskaliert:** für 1080p gleich in 1080p erzeugen (LTX-2.5 rechnet dafür selbst in zwei Stufen). „⤡ Hochskalieren“ (RelayVSR) gibt es weiter, empfohlen ist es nicht: bei schneller Bewegung rundete es Kanten, schärfte sie zu stark und erfand Inhalte.
-- **Auf einer Radeon:** LTX-2.5 startet mit 1280 × 704; 1080p lief dort noch nicht sicher durch, Generieren warnt bei dieser Wahl.
-- **Zerlaufener Produktdruck** (MiniMax H3 beim Produktersatz, LTX, Wan): „🏷 Druck wiederherstellen“ legt den echten Druck aus einem scharfen Bild derselben Produktseite zurück aufs Video, so weich wie das Video ringsum; bei einem Foto das Etikett als Rechteck aufziehen. Wird eine Einstellung nicht gefunden (kleines Produkt neben einem Gesicht), dort ein grobes Rechteck um das Produkt ziehen. Nur CPU.
-- **Ein kurzer Prompt:** 4 bis 8 Sätze im Präsens: Einstellung, Ort und Licht, Handlung, Personen, Kamera, Ton. Laute Geräusche ausdrücklich nennen; leise beschriebene kommen leise (NVAI-open hebt sie auf −23 LUFS an).
-- **Stillstand in einem positiven Satz** („sits perfectly still like a statue“): Mit kurzem Prompt bewegte sich die Figur 38 bis 49 % weniger. Was nicht passieren soll, gar nicht nennen, auch nicht verneint.
-- **Ruhige Stimmen:** „shouts“ wird zur Grimasse, „says firmly in a rough, deep voice“ bleibt ruhig.
-- **Gesichter:** das Gesicht groß halten und das Startbild mit FLUX 3 aus einem frontalen Foto machen. Darf sich die Kamera nicht bewegen, „Schleife“ (ruhige Kamera) oder „Start und Ende“ wählen; der Preis: Wasser und Rauch stehen dann auch still. Personen nur mit Gesicht im Bild sprechen lassen, rund 2 Wörter je Sekunde, und aus ein paar Varianten nach Gehör wählen.
-- **Klare Augen beim Singen:** Rütteln und Hüpfen aus dem Prompt lassen, die Kamera fest ans Fahrzeug und den Blick nennen („His eyes stay wide open and he looks straight into the camera.“). Mit gleichem Seed blieben die Augen so in 7 von 7 Nahaufnahmen offen und scharf; Startbild-Kompression 18 half nicht.
-- **Bewegung im Hintergrund:** Es bewegt sich nur, was der Prompt nennt. Wasser, Rauch, Regen, Lichter in Pfützen oder eine langsame Kamerafahrt ausdrücklich beschreiben; eine Nachtstraße mit fester Kamera und ohne einen solchen Satz stand still.
-- **Regen ab dem ersten Bild:** Das Video übernimmt das Startbild genau, also Regen oder Schnee erst ins Startbild setzen (Bearbeiten mit FLUX 3), dann ohne Schleife animieren.
-- **Doppelt
+**Der Kurzfilm mit dem Hasen:**

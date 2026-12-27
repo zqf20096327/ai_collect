@@ -347,6 +347,7 @@ Learn AI System Design step by step: [AI System Design](https://github.com/amits
 - [How does Model Serving work?](https://outcomeschool.com/blog/model-serving)
 - [How does an LLM Gateway work?](https://outcomeschool.com/blog/llm-gateway)
 - [How to Deploy an LLM in Production?](https://outcomeschool.com/blog/llm-deployment-in-production)
+- [Self-Hosted LLM vs API: When Does Self-Hosting Become Cheaper?](https://outcomeschool.com/blog/self-hosted-llm-vs-api)
 - [How does a GPU work for Deep Learning?](https://outcomeschool.com/blog/how-does-a-gpu-work-for-deep-learning)
 - [How do CUDA Kernels work?](https://outcomeschool.com/blog/how-do-cuda-kernels-work)
 - [How does a Google TPU work?](https://outcomeschool.com/blog/how-does-a-google-tpu-work)

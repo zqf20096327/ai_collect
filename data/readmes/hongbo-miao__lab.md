@@ -1,11 +1,11 @@
 <div align="center">
   <p>
-    <a href="https://www.hongbomiao.com"><img width="100" src="web/public/favicon.png" alt="Jellyfish" /></a>
+    <a href="https://www.hongbomiao.com"><img width="100" src="web/app/public/favicon.png" alt="Jellyfish" /></a>
   </p>
   <h2>lab</h2>
   <p>research &amp; development</p>
   <p>
-    <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/build.yaml?branch=main" /></a>
+    <a href="https://github.com/hongbo-miao/lab/actions"><img alt="GitHub Actions" src="https://img.shields.io/github/actions/workflow/status/hongbo-miao/lab/docker-publish.yaml?branch=main" /></a>
     <a href="https://depfu.com/github/hongbo-miao/lab"><img alt="Depfu" src="https://img.shields.io/depfu/dependencies/github/hongbo-miao%2Flab" /></a>
     <a href="https://stats.uptimerobot.com/RoOoGTvyWN"><img alt="Uptime Robot status" src="https://img.shields.io/uptimerobot/status/m783305207-c7842815153e530df85633fe" /></a>
     <a href="https://www.http3check.net/?host=hongbomiao.com"><img alt="HTTP/3" src="https://img.shields.io/badge/http%2F3-supported-brightgreen" /></a>
@@ -30,7 +30,7 @@
     <a href="https://github.com/hongbo-miao/lab/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/hongbo-miao/lab" /></a>
   </p>
   <p>
-    <a href="https://twitter.com/hongbo_miao"><img alt="X follow" src="https://img.shields.io/badge/follow-x-blue" /></a>
+    <a href="https://x.com/hongbo_miao"><img alt="X follow" src="https://img.shields.io/badge/follow-x-blue" /></a>
     <a href="https://github.com/hongbo-miao"><img alt="GitHub follow" src="https://img.shields.io/badge/follow-github-blue" /></a>
   </p>
   <p>
@@ -76,6 +76,8 @@ Some experiments go beyond what's practical in production. Take what works for y
   - **Rig** - Large language model (LLM) application framework
   - **PydanticAI** - Large language model (LLM) agent framework
   - **LangGraph** - Large language model (LLM) workflow library
+- Prompt Optimization
+  - **GEPA** - Prompt optimizer that uses a large language model (LLM) to study an agent's failures and rewrite its prompt
 - Agent Communication Protocol
   - **Model Context Protocol (MCP)**
   - **Agent Communication Protocol (ACP)**
@@ -232,6 +234,12 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Q-Learning** - Model-free reinforcement learning algorithm for learning optimal actions
 - **Actor-Critic Algorithm** - Policy gradient method combining actor (policy) and critic (value) networks
 
+### recommendation systems
+
+- **SASRec** - Transformer that reads a person's history like a sentence and predicts the next item
+- **Matrix Factorization** - Collaborative filtering technique that learns a vector for each person and each item
+- **Maximal Marginal Relevance (MMR)** - Re-ranking technique that balances relevance and variety
+
 ### convolutional neural networks (CNNs)
 
 - **Convolutional Neural Network (CNN)** - A deep learning architecture that uses learnable convolutional filters to automatically detect spatial hierarchies and local patterns in data, primarily used for image recognition, computer vision, and spatial data processing
@@ -338,6 +346,8 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **ROS** - Robot operating system
 - **CoppeliaSim** - Multi-engine robotics simulator for prototyping
 - **Genesis World** - GPU multiphysics simulator for robotics and physical AI
+- **Imitation Learning** - Robot learning technique that trains a policy to reproduce demonstrated behavior
+- **MetaDrive** - Driving simulator with procedurally generated roads and traffic
 - **MuJoCo** - Physics engine for robotics, biomechanics, and control
 - **Newton** - Warp-based GPU physics engine for robotics
 - **NVIDIA Omniverse** - OpenUSD platform for physical AI and digital twins
@@ -579,6 +589,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **DBOS** - Database-backed durable execution framework
 - **Temporal** - Durable execution platform for stateful workflows
 - **Apache Airflow** - DAG-based workflow orchestration platform
+- **Argo Workflows** - Kubernetes-native workflow engine that runs each step in its own container
 
 ### data processing
 
@@ -864,6 +875,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **OpenTofu** - Infrastructure as code (IaC)
 - **Pulumi** - Infrastructure as code (IaC)
 - **Atlantis** - OpenTofu and Terraform pull request automation
+- **OpenTaco** - OpenTofu and Terraform pull request automation
 - **Ansible** - Configuration management and automation
 - **Vagrant** - Development environments building and distributing
 - **Packer** - Machine image building
@@ -1063,9 +1075,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **Lighthouse CI** - Performance, accessibility, search engine optimization (SEO), progressive web app (PWA) analysis
 - **Sentry** - Error tracking
 - **Report URI** - Security reporting
-- **Google Tag Manager** - Tag management
-- **Google Analytics** - Web analytics
-- **FullStory** - Experience analytics, session replay, heatmaps
+- **PostHog** - Web analytics, session replay, heatmaps
 - **Namecheap** - Domain
 - **Cloudflare** - DNS, DDoS protection, CDN
 - **[HTTP/3 Check](https://www.http3check.net/?host=www.hongbomiao.com)** - HTTP/3 checking
@@ -1189,6 +1199,7 @@ Some experiments go beyond what's practical in production. Take what works for y
 - **hadolint** - Dockerfile linter
 - **dotenv-linter** - dotenv linter
 - **editorconfig-checker** - EditorConfig linter
+- **zizmor** - GitHub Actions linter
 - **gofmt** - Go formatter
 - **golangci-lint** - Go linter
 - **@html-eslint** - HTML linter

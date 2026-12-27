@@ -148,7 +148,7 @@ Measured on an **iPhone 16 Pro Max** on **8 and 9 Dec 2026** (see [docs/ios-phon
 > [!IMPORTANT]
 > - The app needs Apple's `com.apple.developer.kernel.increased-memory-limit` entitlement for Qwen4's full speed (paid Apple Developer account). With less memory it picks a smaller expert cache by itself and is slower.
 > - On its first load Qwen4 writes helper files beside the model, so that later loads take seconds. In Fast mode they take about 9 GB of extra storage.
-> - A question and its answer share 4,096 tokens.
+> - A question and its answer share 4,096 tokens by default (10+ GiB devices have an opt-in 16K setting in Settings).
 
 ---
 
@@ -269,7 +269,9 @@ Not covered by that licence:
 
 ### Contributions
 
-ThinkOff plans to distribute this app through the Apple App Store, which is only possible for code ThinkOff holds the
-rights to. Outside contributions can therefore only be merged from people who have signed a contributor agreement.
-That agreement is not set up yet, so pull requests cannot be merged for now. Bug reports and suggestions as issues are
-welcome.
+Pull requests are welcome, and so are bug reports and suggestions as issues. What you contribute stays public under
+AGPL-3.0, and you keep your copyright.
+
+ThinkOff also plans to distribute this app through the Apple App Store, in a version that contains closed source parts.
+A contribution goes into that version only if its author has agreed to it in writing, for example in a comment on the
+pull request. Without that it stays in the public version here.

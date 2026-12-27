@@ -1,8 +1,8 @@
 # [![typ0](.github/assets/banner.webp)](https://typ0.sh)
 
 <p align="center">
-  <b>An open-source terminal coding agent under <a href=".github/workflows/build.yml">300 KB</a>.</b><br>
-  Try several fixes in parallel and review the first patch that passes your tests.
+  <b>A lightweight, open-source coding agent for your terminal.</b><br>
+  Explore your code, try fixes in parallel and review the changes before you commit.
 </p>
 
 <p align="center">
@@ -17,11 +17,9 @@
   <a href="#quick-start">Quick start</a> ·
   <a href="#features">Features</a> ·
   <a href="#integrations">Integrations</a> ·
-  <a href="#benchmarks">Benchmarks</a>
-</p>
-
-<p align="center">
-  We're looking for <a href="#contribute">contributors</a> and <a href="#sponsor">sponsors</a>.
+  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#contribute">Contribute</a> ·
+  <a href="#sponsor">Sponsor</a>
 </p>
 
 ## Install
@@ -30,7 +28,9 @@
 curl -fsSL https://typ0.sh/install.sh | sh
 ```
 
-The [installer](tools/install.sh) puts the latest release in `~/.local/bin`. Make sure that directory is on your `PATH`. Supported platforms are Apple silicon with macOS 15 or later and Linux x86_64 or arm64 with glibc and libcurl. Run `typ0 upgrade` to update.
+On macOS and Linux, the [installer](tools/install.sh) verifies the download and installs to `~/.local/bin`. Make sure that directory is on your `PATH`. Run `typ0 upgrade` to update.
+
+See [system requirements](site/public/install.md#check-the-target) or try a preview build for [Alpine Linux](tools/README.md#alpine-linux), [Android](tools/android/) or [Windows](tools/windows/).
 
 ## Quick start
 
@@ -39,25 +39,22 @@ cd your-project
 typ0
 ```
 
-Choose a provider on first launch. Try asking **“Find where this project handles expired sessions and show me the tests.”**
+Choose a model provider on first launch. Try asking **“How do I run the tests for this project?”**
 
-Use `@` to add a file, `!` to run a command, `/help` to explore and `Ctrl+D` to leave. Run `typ0 -c` to continue later.
+Use `@` to add a file, `!` to run a command and `/help` to explore. Press `Ctrl+D` to exit and run `typ0 -c` to pick up where you left off.
 
 ### Connect a model
 
-Open `/connect` to switch between [Vercel AI Gateway](https://vercel.com/ai-gateway), OpenAI, Anthropic, Google, xAI, DeepSeek, Mistral, OpenRouter and Groq. For local models, choose Ollama or LM Studio.
-
-With a ChatGPT subscription, `typ0 login chatgpt` signs you in through your browser. For a custom OpenAI Chat Completions endpoint, use `typ0 login --url https://llm.example.com/v1 --name work KEY`.
+Use `/connect` to switch providers or run a local model with Ollama or LM Studio. With a ChatGPT subscription, run `typ0 login chatgpt` to sign in through your browser.
 
 ## Features
 
-- **Compare fixes.** Give `race` a failing test. Each agent works in a separate copy of your project. Use `--smallest` to wait for the smallest passing patch.
-- **Explore a codebase.** Search files, inspect images and PDFs, read URLs and delegate tasks to subagents.
-- **Review a turn.** Use `/diff` to inspect edits, `/undo` to restore files and `/redo` to bring changes back. In a Git repository, undo also tracks changes made by commands.
-- **Choose when to approve actions.** The default `auto` mode asks before risky steps. Use `--mode ask` for every edit and most commands. `--mode full` skips approval prompts.
-- **Control command access.** On supported macOS and Linux 6.2+ systems, the default sandbox limits writes to the project, temporary folders and build caches. It also restricts reads of sensitive paths such as `~/.ssh`. Network access is on by default. Use `/sandbox` to change it.
+- **Explore a codebase.** Search files, trace how a feature works or ask a subagent to investigate a question.
+- **Compare fixes.** Give `race` a failing test. Agents work in separate copies of your project so you can review the first patch that passes.
+- **Review changes.** Inspect edits with `/diff`, revert them with `/undo` or restore them with `/redo`.
+- **Control access.** Choose when to approve edits and commands. Use `/sandbox` to check file and network access on your system.
 
-This project is experimental. Work under version control and review changes before committing.
+The agent is experimental. Use version control and review changes before committing. On [Windows and Android](tools/README.md#installation), commands run without a sandbox by default.
 
 ## From the shell
 
@@ -72,51 +69,22 @@ git ls-files '*.py' | typ0 each "Add type hints to {}"
 typ0 race -n 3 --check "npm test" "fix the login bug"
 ```
 
-Use `typ0 commit` to commit staged changes with a generated message. On a feature branch, `typ0 pr` asks before pushing and creating or updating a GitHub pull request. For setup problems, run `typ0 doctor`.
-
-### Verify and replay a repair
-
-**Requires a [build from this branch](#build-from-source).** The v0.2.1 release predates `--prove` and `--replay`. Start in the source directory after building, then switch to a project with a failing `check.sh`.
-
-```sh
-export AGENT_BIN="$PWD/build/typ0"
-REPAIR_HELPER="$PWD/tools/repair.sh"
-cd /path/to/project
-patch=$(mktemp)
-"$AGENT_BIN" race --prove -n 2 --check 'sh check.sh' 'fix the parser' > "$patch"
-cat "$patch"
-```
-
-The check must exit with code 1 twice on the original project and 0 twice after applying the candidate patch. Each run starts from a fresh copy. The verifier rejects edits to common test paths and scripts. Use a focused regression check and review the diff, since an exit code alone cannot tell you why the check failed.
-
-To verify a saved patch without calling a model, run the same check with `--replay`.
-
-```sh
-"$AGENT_BIN" race --prove --check 'sh check.sh' --replay "$patch"
-```
-
-For recurring failures, use the [repair helper](tools/repair.sh) in place of the two commands above. On the first run it asks a model for a fix and saves the verified patch. On subsequent runs with the same check and prompt, it tries the saved patch first. It writes the patch to standard output for review.
-
-Run the helper from a clean Git root. Choose a private store outside the checkout, one per project.
-
-```sh
-export REPAIR_STORE="$HOME/.local/state/repairs/my-parser"
-"$REPAIR_HELPER" 'sh check.sh' 'fix the parser' -n 2
-```
+Use `typ0 commit` to generate a commit message and commit staged changes. Run `typ0 pr` to open or update a GitHub pull request.
 
 ## Integrations
 
-| Where | How |
-| --- | --- |
-| Scripts and CI | Read `final_output` from `ask --json` or follow events with `ask --json-stream`. Limit a run with `--max-cost`, `--max-steps` or `--max-time`. |
-| Editors | Start the `acp` subcommand over stdio from an [Agent Client Protocol](https://agentclientprotocol.com) client. |
-| Project instructions | Put rules in `AGENTS.md` and [skills](https://agentskills.io) in `.agents/skills/`. |
-| External tools | Connect MCP servers over stdio or HTTP using `.mcp.json`. |
-| Cloudflare | Use [Workers AI locally](tools/worker/#use-workers-ai-from-a-local-checkout) or run the [source build](#build-from-source) in a Linux container on your account. The experimental [Worker](tools/worker/) lets you start, inspect or cancel repairs and retrieve patches over MCP. |
+- **Editors and automation.** Connect an [ACP](https://agentclientprotocol.com) client, [write a script](tools/sdk/) or run the agent in [GitHub Actions](tools/setup/).
+- **Project instructions.** Add project rules to `AGENTS.md` and [skills](https://agentskills.io) to `.agents/skills/`.
+- **Tools.** Connect MCP servers through `.mcp.json` or add [local extensions](tools/extensions/).
+
+[Explore more integrations](tools/README.md), including remote workspaces, containers and browser embedding.
 
 ## Benchmarks
 
-**Six terminal coding agents on one Apple M3 Pro.** The 0.2.1 release fits in 300 KB and showed its first screen in 6.5 ms. For comparison, Codex took 95.6 ms and Claude Code took 104.9 ms.
+We tested six terminal coding agents on macOS. Our build had the smallest executable and reached the first screen in **6.5 ms**, the fastest in the group.
+
+<details>
+<summary>Compare size, startup time and memory use</summary>
 
 | Agent | Version | Executable | First screen | RSS after 2 s |
 | --- | --- | ---: | ---: | ---: |
@@ -127,20 +95,11 @@ export REPAIR_STORE="$HOME/.local/state/repairs/my-parser"
 | Codex | 0.174.0 | 279.1 MB | 95.6 ms | 80.1 MB |
 | Claude Code | 2.1.358 | 339.7 MB | 104.9 ms | 113.5 MB |
 
-Time and memory are medians of 11 launches per agent on macOS with fresh profiles. Setup and sign-in screens count. We measured the native executable and main process only, excluding extra files and child processes such as OpenCode’s server. No prompts were sent.
-
-[Explore the charts](https://typ0.sh/#bench) · [Reproduce the comparison](site/README.md#benchmarks) · [Raw samples and binary hashes](site/bench/compare.json)
-
-<details>
-<summary>Earlier fx comparison and demo</summary>
-
-The [0.2.0 run against fx](site/bench/results.md) also measured streaming with a local server. Median delay from receiving a word to displaying it was **0.9 ms** versus **14.5 ms** for fx. Peak RSS over one 150-step session was **2.94 MiB** versus **14.41 MiB**. The demo below shows version 0.0.2.
-
-<p align="center">
-  <a href=".github/assets/typ0.mp4"><img src=".github/assets/typ0.gif" alt="typ0 0.0.2 next to fx in the benchmarks, then rewriting a small app" width="100%"></a>
-</p>
+Time and memory are medians of 11 launches with fresh profiles on an Apple M3 Pro running macOS. Measurements cover the native executable and main process only. Setup screens count. No prompts were sent.
 
 </details>
+
+[Explore the charts](https://typ0.sh/#bench) · [Reproduce the comparison](site/README.md#benchmarks) · [Raw data](site/bench/compare.json)
 
 ## Build from source
 
@@ -153,19 +112,13 @@ tools/build.sh
 ./build/typ0 --help
 ```
 
-Use the executable in `build/` to try your changes. Your shell may still find an older release on `PATH`.
-
 ## Contribute
 
-A good first contribution is a small reproduction of a terminal glitch. Include your OS, terminal, window size and the shortest sequence of keystrokes that triggers it. [Open an issue](https://github.com/galfrevn/typ0/issues) or send a pull request. We're especially interested in Linux testing, Markdown rendering and ways to reduce startup time or binary size.
-
-Before opening a pull request, read [AGENTS.md](AGENTS.md), [build your changes](#build-from-source) and describe how you verified them. For performance changes, include before and after measurements on the same machine.
-
-The agent lives in [src/](src/). The [C code](csrc/) handles system calls and networking. The [packer](tools/pack/) compresses the executable and, on macOS, unpacks code as it runs.
+[Report a bug](https://github.com/galfrevn/typ0/issues) or send a pull request. We especially welcome help with Linux testing, terminal rendering and performance. The [contributing guide](CONTRIBUTING.md) lists good first tasks and local checks you can run without a model key.
 
 ## Sponsor
 
-We welcome individual and company sponsors. Sponsorship helps cover model calls for evaluations and testing across platforms. [Email the maintainer](mailto:work@galfrevn.com?subject=Project%20sponsorship) to discuss supporting the project.
+Sponsorship helps cover model calls and testing across platforms. [Email the maintainer](mailto:work@galfrevn.com?subject=Project%20sponsorship) to discuss supporting the project.
 
 ## License
 

@@ -23,12 +23,8 @@
 
 ## What it is
 
-Free and open-source ERP — full stack, no locked modules
 
-- Accounting, invoicing and multi-currency ledgers
-- Manufacturing BOM, work orders and scheduling
-- Stock, purchasing and warehouse management
-- HR, payroll, projects and CRM
+Rather than splitting back-office workflows across paywalled vendor tiers, growing organizations deploy erpnext as a community-licensed enterprise resource platform with every operational domain included from initial setup. Double-entry financial ledgers, warehouse stock control, manufacturing schedules, human-resource payroll, and service desks run cohesively inside erpnext atop a customizable low-code document framework.
 
 ## Quick start
 

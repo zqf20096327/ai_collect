@@ -3,7 +3,7 @@
 ### Build an LLM that you own
 
 **You teach it your own work and it runs on your computer. This one reads receipts: 154 of 187
-new ones fully right, up from 87 before the training.** A million receipts cost about $9,000
+new ones fully right, up from 87 with the best prompt.** A million receipts cost about $9,000
 with Claude Opus. Your own LLM sends no bill. [See every
 answer](https://ambujone.github.io/frugl/receipts.html) or [try an LLM in your
 browser](https://huggingface.co/spaces/ambuj1/medical-paper-sorter).
@@ -15,28 +15,30 @@ You get     6 | TWIST DONUT | 54000
             total | 63000
 ```
 
-**Now build your own.** A small LLM learned to sort customer reviews from 60 examples in about
-2 minutes without a graphics card. The last line tests yours on 500 reviews that it never saw:
+**Now build your own.** Yours learns to sort customer reviews from 60 examples in 4 to 6 minutes
+on a Mac, the download included. Then put your own text between the quotes of the last line:
 
 ```
 brew install ambujone/tap/frugl
 curl -fLO https://ambujone.github.io/frugl/own-your-ai/reviews.csv
 frugl new reviews.csv --job labels -o reviews
 frugl train reviews/job.frugl --tokenizer reviews/tokenizer.json --save reviews/learned.safetensors
-curl -fLO https://ambujone.github.io/frugl/own-your-ai/new-reviews.csv
-frugl score reviews/job.frugl --load reviews/learned.safetensors --tokenizer reviews/tokenizer.json --test new-reviews.csv
+echo "The food was cold and nobody said sorry." | frugl chat reviews/job.frugl --load reviews/learned.safetensors --tokenizer reviews/tokenizer.json --system "$(cat reviews/system.txt)" --temperature 0
 ```
 
 ```
-467 of 500 right
-always "happy": 257 of 500
-untrained model: 0 of 500
-counting words: 281 of 500, your model: 467 of 500, +37.2 points
+unhappy
 ```
+
+It got 467 of 500 new reviews right and counting words got 281. [Test yours or give it a whole
+list](docs/own-your-ai.md).
 
 On Ubuntu [two other lines](docs/own-your-ai.md) take the place of the first one. On Windows
 [install it like this](docs/guide.md#windows) and write `curl.exe` in PowerShell.
 
+- **Coming in 0.5.15: 35 billion parameters answer you on one 16 GB NVIDIA GPU.** Qwen4 writes 36
+  tokens a second there. Or [train one model on two computers](docs/train-on-two-computers.md). [Get both
+  today](#coming-in-0515).
 - **For your team.** Get an LLM for one task on your own computers. [Pilots are free](#for-teams).
 - **Try one in your browser.** [Paste a medical paper](https://huggingface.co/spaces/ambuj1/medical-paper-sorter)
   and an LLM says what kind of study it is. It got 473 of 500 right and so did Claude Opus. It
@@ -56,8 +58,7 @@ Star the repo to find it again.
 <sub>The full tests: [receipts](examples/jobs/README.md#receipt), where Claude Opus 5.5 got 169 of
 the 187, [papers](https://huggingface.co/ambuj1/medical-paper-sorter-0.6b-frugl) and
 [reviews](docs/own-your-ai.md). The bill is at the list price of December 20, 2026 without
-discounts. The 2 minutes are 115 seconds on a Linux server without a GPU, download
-included.</sub>
+discounts. The 4 to 6 minutes are two runs with frugl 0.5.14, one on a MacBook Air.</sub>
 
 ## Quickstarts
 
@@ -66,8 +67,8 @@ Pick the work that you want to hand over. Each one starts with one command after
 
 ### Read receipts
 
-**154 of 187 receipts fully right and 87 before the training.** That test reads every item
-and price. To pull out single fields such as company, date and total put the text of each
+**154 of 187 receipts fully right and 87 with the best prompt before the training.** That test
+reads every item and price. To pull out single fields such as company, date and total put the text of each
 receipt in a CSV file with a column for each field:
 
 ```
@@ -80,8 +81,9 @@ right](examples/jobs/README.md#receipt), Qwen3-0.6B, Tesla T4.</sub>
 
 ### Answer support tickets
 
-**314 of 400 chats with the next step and every detail right and 190 before the
-training.** With 250 old chats it already got 282. Save your chats with one conversation on each line:
+**314 of 400 chats with the next step and every detail right and 190 with the
+best prompt before the training.** With 250 old chats it already got 282. Save your chats with one
+conversation on each line:
 
 ```
 frugl new chats.jsonl --job answers --model Qwen/Qwen3-0.6B -o support
@@ -252,7 +254,7 @@ reads.
 notebook teaches Qwen3-0.6B one job on Colab. Open it and click **Runtime > Run all**. You need a
 Google account.
 
-| Job | Start | What comes out | Before | After |
+| Job | Start | What comes out | Before, without examples in the prompt | After |
 |---|---|---|---|---|
 | Support chats | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/support.ipynb) (24 minutes) | The agent's next step with every detail | 42 of 400 right | **274 of 400 right** |
 | Receipts | [Start on Colab](https://colab.research.google.com/github/ambujone/frugl/blob/main/notebooks/receipt.ipynb) (25 minutes) | Each item with its count and price and the total | 2 of 187 right | **131 of 187 right** |
@@ -411,13 +413,11 @@ such a run:
 With an NVIDIA GPU add `--backend cuda` to the `train` and `chat` lines. [What to install for
 it](docs/guide.md#cuda) is three lines on Ubuntu.
 
-**3. Run it in Ollama.** This writes your model as one GGUF file for
-[Ollama](https://ollama.com/download) and prints the command that loads it, which
-is the second line here:
+**3. Run it in Ollama.** This writes your model as one GGUF file and gives it to
+[Ollama](https://ollama.com/download) if that runs:
 
 ```
 frugl export smol/pirate.frugl --load pirate.ck --merge-lora --ollama -o pirate.gguf
-ollama create pirate -f pirate.Modelfile
 ollama run pirate "Where should I go on holiday?"
 ```
 
@@ -431,6 +431,32 @@ line](docs/fine-tune-on-your-chats.md). Then
 A few hundred chats teach a style, such as the voice of a character. Do you want it to
 know facts, such as those in a handbook? [Turn the text into
 questions](docs/guide.md#teach-a-model-facts-from-your-own-text) and train for more steps.
+
+## Coming in 0.5.15
+
+**You can have it today.** With [Rust](https://rustup.rs) this installs the newest frugl:
+
+```
+cargo install --git https://github.com/ambujone/frugl frugl-cli
+```
+
+- **Talk to 35 billion parameters on one 16 GB NVIDIA GPU.** Qwen4-35B-A3B writes 36 tokens a second
+  on a Tesla T4. [Copy the command](docs/newest-models.md#talk-to-35-billion-parameters-on-one-16-gb-gpu).
+- **Train one model on two computers.** A step was 1.78 times as fast with the second one. [Add
+  `--host`](docs/train-on-two-computers.md).
+- **Ask about a long text and wait less.** The answer to 4,000 tokens starts after 0.76 seconds in
+  place of 1.88 on a T4. [Serve long texts](docs/guide.md#long-texts).
+- **Start training sooner.** The first loss of GPT-2 124M comes after 3.4 seconds in place of 5.3 on a
+  T4.
+- **Pick from more models.** Chat with [Granite 4.2](docs/guide.md#granite),
+  [SmolLM3](docs/guide.md#smollm3) and [OLMo 2](docs/guide.md#olmo-2) and teach them your work.
+- **Write a new model on the day it comes out.** It is a page of text and one command compares it with
+  the PyTorch code. [Add a model in an evening](docs/add-a-model.md).
+
+<sub>The tests: [Qwen4](https://github.com/ambujone/frugl/blob/main/bench/expert-cache/MARKS.md#result-of-part-3-pass),
+[two computers](https://github.com/ambujone/frugl/blob/main/bench/two-computers.md) with 4
+processor cores each in one data centre and [the long text](docs/guide.md#long-texts) with a Qwen3 0.6B model in 4 bits.
+[Everything that is coming](https://github.com/ambujone/frugl/blob/main/CHANGELOG.md#unreleased).</sub>
 
 ## New in 0.5.14
 

@@ -231,14 +231,14 @@ Additionally, as of May 2026, Nubenetes has reached the **Platinum Operational T
 ## 2. Repository Metrics and Evolution
 
 ### 2.1. The "Heart" of Nubenetes
-(Stats as of 2026-12-26)
+(Stats as of 2026-12-27)
 
 <!-- HEART_STATS_START -->
 | Metric | Value |
 | :--- | :--- |
-| **Total Technical Resources (Links)** | **21915+** |
-| **Specialized MD Pages** | **195** |
-| **Total Commits** | **8099+** |
+| **Total Technical Resources (Links)** | **22019+** |
+| **Specialized MD Pages** | **200** |
+| **Total Commits** | **8170+** |
 | **Primary AI Engine** | **Google Gemini (Agentic)** |
 <!-- HEART_STATS_END -->
 
@@ -276,7 +276,7 @@ The growth of Nubenetes reflects the acceleration of the Cloud Native ecosystem.
 | 6 | 2023 | 30 | 123 | Maintenance & Refinement |
 | 7 | 2024 | 53 | 218 | Curation Strategy Pivot |
 | 8 | 2025 | 5 | 20 | Stability & Research Phase |
-| 9 | 2026 | 4540 | 18,750 | **Agentic AI Surge** (May 2026 Inception) |
+| 9 | 2026 | 4611 | 19,043 | **Agentic AI Surge** (May 2026 Inception) |
 <!-- ANNUAL_GROWTH_END -->
 
 <!-- ANNUAL_CHART_START -->
@@ -291,9 +291,9 @@ config:
 xychart-beta
     title "Nubenetes Annual Growth Metrics (2018–2026)"
     x-axis ["2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"]
-    y-axis "Volume (Commits / Estimated New Refs)" 0 --> 19000
-    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 18750]
-    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4540]
+    y-axis "Volume (Commits / Estimated New Refs)" 0 --> 20000
+    bar [1445, 586, 8449, 2193, 1660, 123, 218, 20, 19043]
+    bar [350, 142, 2046, 531, 402, 30, 53, 5, 4611]
 ```
 <!-- ANNUAL_CHART_END -->
 
@@ -304,7 +304,7 @@ xychart-beta
 | 2026-04 | 25 | 103 | Active Curation |
 | 2026-05 | 2101 | 8,677 | **Agentic Inception (Gemini Era)** |
 | 2026-06 | 853 | 3,522 | Active Curation |
-| 2026-12 | 478 | 1,974 | Active Curation |
+| 2026-12 | 549 | 2,267 | Active Curation |
 | 2026-11 | 394 | 1,627 | Active Curation |
 | 2026-07 | 382 | 1,577 | Active Curation |
 | 2026-10 | 170 | 702 | Active Curation |
@@ -322,16 +322,16 @@ This distribution is calculated dynamically from `data/inventory.yaml` across in
 <!-- PILLAR_CHART_START -->
 ```mermaid
 pie title Nubenetes Major Ecosystem Pillars
-    "Kubernetes and Containers" : 5664
+    "Kubernetes and Containers" : 5696
     "Hyperscalers and Public Cloud" : 2422
     "Foundations, Linux and Demos" : 2222
-    "CI/CD, Git and GitOps" : 2056
-    "SRE, Observability and Platform Eng" : 1824
+    "CI/CD, Git and GitOps" : 2058
+    "SRE, Observability and Platform Eng" : 1825
     "Developer Ecosystem and APIs" : 1660
-    "AI, Agents, MCP and MLOps" : 1309
-    "Infra as Code and Config Mgmt" : 1287
+    "AI, Agents, MCP and MLOps" : 1333
+    "Infra as Code and Config Mgmt" : 1289
     "Security and DevSecOps" : 1059
-    "Data, Messaging and Storage" : 916
+    "Data, Messaging and Storage" : 972
     "Networking and Service Mesh" : 772
     "FinOps, Agile and Career" : 752
     "Sovereign Cloud and AI Neoclouds" : 373
@@ -341,17 +341,17 @@ pie title Nubenetes Major Ecosystem Pillars
 <!-- PILLAR_SUMMARY_START -->
 | Ecosystem Pillar | Indexed Refs | Share | Pages | Scope and Key Domains |
 | :--- | :---: | :---: | :---: | :--- |
-| **Kubernetes and Containers** | 5,664 | 25.4% | 31 | Core K8s, tools, operators, autoscaling, storage, Helm, Kustomize, Docker, OpenShift (OCP 3/4/5), VMware Exit and Virtualization, Rancher, Managed K8s, Serverless |
-| **Hyperscalers and Public Cloud** | 2,422 | 10.9% | 30 | AWS (core + specialized sub-hubs), Azure, GCP, IBM Cloud, OCI, DigitalOcean, Edge Computing, Architecture Diagrams |
-| **Foundations, Linux and Demos** | 2,222 | 10.0% | 10 | Cloud Native introductions, Linux internals, live demos and boilerplates, cheatsheets, curated awesome lists |
-| **CI/CD, Git and GitOps** | 2,056 | 9.2% | 14 | Git workflows, Argo CD, Flux, Tekton, Jenkins and alternatives, OpenShift Pipelines, SonarQube, OCI registries |
-| **SRE, Observability and Platform Eng** | 1,824 | 8.2% | 13 | Monitoring, Prometheus, Grafana, K8s observability, SRE, DevOps, Developer Portals, Chaos Engineering, QA and TestOps |
+| **Kubernetes and Containers** | 5,696 | 25.4% | 32 | Core K8s, tools, operators, autoscaling, storage, Helm, Kustomize, Docker, OpenShift (OCP 3/4/5), VMware Exit and Virtualization, Nutanix AHV/NKP, Rancher, Managed K8s, Serverless |
+| **Hyperscalers and Public Cloud** | 2,422 | 10.8% | 30 | AWS (core + specialized sub-hubs), Azure, GCP, IBM Cloud, OCI, DigitalOcean, Edge Computing, Architecture Diagrams |
+| **Foundations, Linux and Demos** | 2,222 | 9.9% | 10 | Cloud Native introductions, Linux internals, live demos and boilerplates, cheatsheets, curated awesome lists |
+| **CI/CD, Git and GitOps** | 2,058 | 9.2% | 14 | Git workflows, Argo CD, Flux, Tekton, Jenkins and alternatives, OpenShift Pipelines, SonarQube, OCI registries |
+| **SRE, Observability and Platform Eng** | 1,825 | 8.1% | 13 | Monitoring, Prometheus, Grafana, K8s observability, SRE, DevOps, Developer Portals, Chaos Engineering, QA and TestOps |
 | **Developer Ecosystem and APIs** | 1,660 | 7.4% | 25 | Python, Go, Java and JVM tuning, JavaScript, .NET, REST/gRPC/OpenAPI, Postman, VS Code, Chrome DevTools |
-| **AI, Agents, MCP and MLOps** | 1,309 | 5.9% | 12 | AI Agents and MCP, AI Engineering 2026 Roadmap, Forward Deployed Engineering (FDE), RAG and OKF, Enterprise AI Platforms, LLM Evals, AI Infra, MLOps |
-| **Infra as Code and Config Mgmt** | 1,287 | 5.8% | 8 | Terraform/OpenTofu, Ansible, Crossplane, Pulumi, IaC patterns, Liquibase database migrations |
+| **AI, Agents, MCP and MLOps** | 1,333 | 5.9% | 13 | AI Agents and MCP, AI Engineering 2026 Roadmap, Forward Deployed Engineering (FDE), RAG and OKF, Enterprise AI Platforms, LLM Evals, AI Infra, MLOps |
+| **Infra as Code and Config Mgmt** | 1,289 | 5.7% | 8 | Terraform/OpenTofu, Ansible, Crossplane, Pulumi, IaC patterns, Liquibase database migrations |
 | **Security and DevSecOps** | 1,059 | 4.7% | 5 | DevSecOps, Kubernetes security, Policy as Code (OPA/Kyverno), container and supply-chain security |
-| **Data, Messaging and Storage** | 916 | 4.1% | 6 | Relational databases, Crunchy Data PostgreSQL Operator, NoSQL, Kafka/NATS/RabbitMQ messaging, YAML |
-| **Networking and Service Mesh** | 772 | 3.5% | 7 | K8s CNI/eBPF/Gateway API networking, Istio, Service Mesh, Cloudflare, caching, reverse proxies and web servers |
+| **Data, Messaging and Storage** | 972 | 4.3% | 9 | Cloud Data Platforms (Databricks, Snowflake, Open Lakehouse, Iceberg, ClickHouse, Trino), Relational databases, Crunchy Data, NoSQL, Kafka/NATS/RabbitMQ messaging, YAML |
+| **Networking and Service Mesh** | 772 | 3.4% | 7 | K8s CNI/eBPF/Gateway API networking, Istio, Service Mesh, Cloudflare, caching, reverse proxies and web servers |
 | **FinOps, Agile and Career** | 752 | 3.4% | 13 | Cloud FinOps, Agile/PM tooling, e-learning, interview preparation, recruitment, freelancing, remote engineering |
 | **Sovereign Cloud and AI Neoclouds** | 373 | 1.7% | 20 | European Sovereign Cloud and Private DCs (12 EU/country guides) and Global GPU AI Neoclouds (8 regional/stack guides) |
 <!-- PILLAR_SUMMARY_END -->
@@ -362,10 +362,10 @@ Reflecting Nubenetes' mission of global access while maintaining technical Engli
 <!-- SUB_ECO_CHART_START -->
 ```mermaid
 pie title Linguistic Diversity (Global Access)
-    "English" : 19723
-    "Spanish" : 1314
-    "French" : 219
-    "Others" : 657
+    "English" : 19817
+    "Spanish" : 1321
+    "French" : 220
+    "Others" : 660
 ```
 <!-- SUB_ECO_CHART_END -->
 
@@ -1181,4 +1181,4 @@ The debate protocol executes in the following phases:
 4.  **Consensus and Synthesis**: The final consensus score is the average of the revised scores of the three personas. A curation synthesis agent compiles the justifications and rebuttals, generating a refined, high-density technical summary (2–5 sentences) and selecting precise ecosystem tags (e.g., `[DE FACTO STANDARD]`, `[ENTERPRISE-STABLE]`, `[EMERGING]`).
 
 #### 8.3.3. Integration Points
-*   **Discovery Ingestion**: Hooked into [`src/agentic_curator.py`](src/agentic_curator.py) for new links with borderline initial 
+*   **Discovery Ingestion**: Hooked into [`s

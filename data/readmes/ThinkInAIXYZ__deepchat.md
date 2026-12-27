@@ -643,6 +643,18 @@ Common commands include `/start`, `/help`, `/pair`, `/new`, `/sessions`, `/use`,
       <img src="./src/renderer/src/assets/llm-icons/scenepond.svg" width="50" height="50" alt="Scenepond Icon"><br/>
       <a href="https://open.scenepond.ai">Scenepond</a>
     </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/droprouter.svg" width="50" height="50" alt="DropRouter Icon"><br/>
+      <a href="https://droprouter.com">DropRouter</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/voight.svg" width="50" height="50" alt="Voight Icon"><br/>
+      <a href="https://voight.xyz">Voight</a>
+    </td>
+    <td>
+      <img src="./src/renderer/src/assets/llm-icons/sidehop.svg" width="50" height="50" alt="Sidehop Icon"><br/>
+      <a href="https://sidehop.com">Sidehop</a>
+    </td>
   </tr>
 
 </table>

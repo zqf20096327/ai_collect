@@ -35,12 +35,21 @@ educational, academic, and other non-commercial use under the included
 
 1. Download the latest DMG from [GitHub Releases](https://github.com/georgekhananaev/spark-clean/releases/latest).
 2. Drag **SparkClean** to **Applications**, then open it.
+   <!-- first-launch-note -->
+   First launch: macOS blocks SparkClean because it is not notarized yet. Close the
+   warning. Do not move the app to the Trash. Then open **System Settings > Privacy &
+   Security**, click **Open Anyway** and confirm. macOS may ask for your password.
+   <!-- /first-launch-note -->
 3. Grant Full Disk Access if you want complete coverage of protected locations.
 4. Click **Scan**, review the selected categories and paths, then click **Clean**.
 5. Empty Trash when you are satisfied, or use **Restore Last Cleanup** first.
 
 You can also open one category in the sidebar and click **Scan _Category Name_**. This
 refreshes only that tab instead of running the full scan.
+
+GitHub Releases is the only official download. SparkClean never asks you to paste a
+Terminal command to install it.
+SHA-256 of SparkClean-1.5.0.dmg: `e84a4c3458435f5713a8aa2036f8760771a374ab933e3391677cd7635304ee1a`
 
 ## What SparkClean Includes
 
@@ -96,7 +105,7 @@ SparkClean labels every cleanup category before you act:
 
 | Level | Meaning | Selection behavior |
 | --- | --- | --- |
-| **Safe** | Low-risk caches, logs, and generated files that are expected to rebuild. | Included by **Select Safe Only**. |
+| **Safe** | Low-risk caches, logs, and generated files that are expected to rebuild. | Included by **Select Safe Only** and **Select All**, except permanent removals such as Docker. |
 | **Review** | User-owned or context-sensitive files such as old downloads, archives, models, and stale project data. | Review the category or individual paths before cleaning. |
 | **Caution** | App data or managed stores where removal can affect content or app state. | Never included by **Select All**; requires explicit selection and always goes to Trash. |
 
@@ -116,7 +125,7 @@ selected Safe or Review category permits it. Caution categories still go to Tras
 
 The following operations are not recoverable through Trash:
 
-- Docker resources removed with Docker CLI prune commands.
+- Docker resources removed with the Docker CLI. Stopped containers are chosen one by one.
 - Ollama models removed with `ollama rm`.
 - Items that were already inside Trash.
 - Items removed while explicit permanent-delete mode was enabled.
@@ -128,10 +137,15 @@ cleanup starts.
 
 ### Clean only developer files
 
-1. Open **Developer Tools** in the sidebar.
-2. Click **Scan Developer Tools**.
-3. Expand categories such as Xcode DerivedData, `node_modules`, Rust targets, or virtual environments.
-4. Deselect any active project data, then clean the remaining selection.
+1. Open **Developer Tools** and click **Scan Developer Tools**. It covers Xcode
+   DerivedData, Next.js builds and other build output.
+2. Open **Package Managers** and click **Scan Package Managers**. It covers
+   `node_modules`, Rust target folders and virtual environments.
+3. Rows marked **Safe**, such as `node_modules` and Rust targets, start ticked and are
+   cleaned as a whole. Untick the row if any project in it is in use. **Virtual
+   Environments** starts unticked. Tick it, open its details and untick the ones you want
+   to keep.
+4. Click **Clean Selected** in each section. It cleans only that section.
 
 ### Find out why the disk is full
 
@@ -250,7 +264,7 @@ Translations live in `SparkClean/Localizable.xcstrings`. See the
 | --- | --- |
 | **Cmd+R** | Scan |
 | **Cmd+E** | Export report |
-| **Shift+Cmd+A** | Select all except Caution categories |
+| **Shift+Cmd+A** | Tick Safe categories, leave the rest |
 | **Shift+Cmd+D** | Deselect all |
 | **Shift+Cmd+S** | Select Safe only |
 | **Shift+Cmd+Z** | Restore Last Cleanup |
@@ -288,7 +302,7 @@ available only through an explicit cleanup category or tool with its own confirm
 ## Requirements
 
 - macOS 14.0 Sonoma or later.
-- Apple Silicon or Intel Mac.
+- Apple silicon Mac, or Intel Mac with macOS 14 to 26.
 - Xcode 26 with Swift 6.2 or later when building from source.
 
 See [SUPPORTED.md](SUPPORTED.md) for tested hardware and compatibility details.
@@ -339,7 +353,7 @@ xcodebuild test \
 
 ## License
 
-SparkClean is available under the [SparkClean Non-Commercial Open Source License](LICENSE).
+SparkClean is available under the [SparkClean Source-Available License (Non-Commercial)](LICENSE).
 Commercial use, redistribution through an app store or marketplace, and other uses
 outside the license require permission from George Khananaev.
 

@@ -93,7 +93,7 @@ Analyses in the paper:
 |-|-|-|
 | [fig1_pretrained_embeds](notebooks/fig1/fig1_pretrained_embeds.ipynb) | UMAP of modality-specific embeddings before and after modality alignment (Fig. 1d) | Dataverse |
 | [fig2_model_analyses](notebooks/fig2/fig2_model_analyses.ipynb) | Test performance as a function of similarity to training drugs (Fig. 2e,f) | Dataverse |
-| [fig2_modality_ablations](notebooks/fig2/fig2_modality_ablations.ipynb) | Outcome-stratified performance of Madrigal and its ablations, and performance by available modalities (Fig. 2g) | Dataverse |
+| [fig2_modality_ablations](notebooks/fig2/fig2_modality_ablations.ipynb) | Outcome-stratified performance of Madrigal and its ablations (Fig. 2g), and performance by available modalities (Supplementary Fig. S4a) | Dataverse |
 | [fig2_benchmark](notebooks/fig2/benchmark/) | Benchmark of Madrigal and eight existing methods, and Madrigal's ablations, drawn from per-run test metrics (Fig. 2b-d, Supplementary Fig. S3) | Included in the folder |
 | [fig2_gpt54](notebooks/fig2/gpt54/) | GPT-5.4 benchmark: request and scoring code; the prediction table and metrics are in the Dataverse folder `llm_benchmark/gpt54/` | Dataverse |
 | [fig3_self_combo](notebooks/fig3/fig3_self_combo.ipynb) | Organ-specific adverse effects of individual drugs vs. FDA concern levels (Fig. 3a-c) | Dataverse |
@@ -103,7 +103,7 @@ Analyses in the paper:
 | [fig5_t2d_mash](notebooks/fig5/fig5_t2d_mash.ipynb) | Combinations for type 2 diabetes, heart failure, and MASH (Fig. 4d-f) | Dataverse, prediction scores |
 | [fig6_beataml](notebooks/fig6/beataml/) | Drug combination synergy in BeatAML (Fig. 5b); `run_finetune_beataml.sh` then `plot_beataml.py` | Dataverse (the BeatAML cohort data are not distributed) |
 | [fig6_PDX](notebooks/fig6/fig6_PDX.ipynb) | Drug combination efficacy in patient-derived xenografts (Fig. 5c-e) | Dataverse |
-| [fig6_clinical_validation_dfci](notebooks/fig6/fig6_clinical_validation_dfci.ipynb) | Adverse events in the DFCI oncology cohort; [`dfci_patient_prediction_per_run.py`](notebooks/fig6/dfci_patient_prediction_per_run.py) computes the patient-level AUROCs (Fig. 5i, Supplementary Table S18) | Dataverse (the patient-level data are not distributed) |
+| [fig6_clinical_validation_dfci](notebooks/fig6/fig6_clinical_validation_dfci.ipynb) | Adverse events in the DFCI oncology cohort; [`dfci_patient_prediction_per_run.py`](notebooks/fig6/dfci_patient_prediction_per_run.py) computes the patient-level AUROCs (Fig. 5i, Supplementary Table S17) | Dataverse (the patient-level data are not distributed) |
 | [discussions_proteomics_analysis](notebooks/discussions/discussions_proteomics_analysis.ipynb) | Correlation with proteomics data (Supplementary Fig. S9) | Dataverse |
 | [discussions_combomatch](notebooks/discussions/discussions_combomatch.ipynb) | Predictions for ComboMATCH drug pairs (Supplementary Fig. S9) | Dataverse, prediction scores |
 | [figure_code](figure_code/) | Bar panels with one dot per run (Fig. 5b,h,i; Supplementary Fig. S4a, S8b), box panels (Fig. 2e, 3a-c, 4c; Supplementary Fig. S5, S9) and the interval panel (Fig. 2f), drawn from the Source Data sheets | Source Data (CSV sheets) |

@@ -22,18 +22,18 @@
 
 A minimal, strictly-typed, hackable **agent harness** for understanding agent internals, running real experiments, and daily coding work. Focused, lightweight dependencies — no agent frameworks.
 
-> **Status**: `v0.3.0` released (see [CHANGELOG](./CHANGELOG.md) & [roadmap](./docs/roadmap.md)).
+> **Status**: `v0.4.0` released (see [CHANGELOG](./CHANGELOG.md) & [roadmap](./docs/roadmap.md)).
 
 > *"What I cannot create, I do not understand."* — Richard Feynman
 >
 > The best way to truly understand an agent harness is to build one from first principles. No heavyweight agent frameworks, no black-box orchestration SDKs — every layer, from OpenAI-compatible SSE parsing and Fail-Closed safety guardrails to stdio/remote MCP, tree-structured sessions, and trajectory evals, is small enough to read end-to-end and hack directly.
 
 <p align="center">
-  <img alt="Tau v0.3.0 WebUI — three-column layout with session sidebar, tool disclosure flow, floating composer, and context budget inspector" src="./assets/tau-webui-preview.png" width="900" />
+  <img alt="Tau WebUI — three-column layout with session sidebar, tool disclosure flow, floating composer, and context budget inspector" src="./assets/tau-webui-preview.png" width="900" />
 </p>
 
 ```text
-   TAU  v0.3.0 · the full loop · sandbox: seatbelt
+   TAU  v0.4.0 · the full loop · sandbox: seatbelt
 
   model   deepseek-v4.1-flash:1214 [main] (https://ollama.com/v1)
   tools   read, glob, grep, write, edit, bash, delegate_explore, web_search, web_fetch, load_skill, todo_write, ask_user
@@ -48,11 +48,11 @@ A minimal, strictly-typed, hackable **agent harness** for understanding agent in
 | Layer | Core Capabilities |
 | :--- | :--- |
 | **L1 · Model & Protocol** | **Protocol**: OpenAI-compatible SSE (`reasoning` / `reasoning_content`), optional multi-vendor `PiAiProvider` (`pi-ai`)<br>**Multimodal & Resilience**: image attachments, `reasoning_effort`, `RetryingProvider` (exponential backoff + jitter, `AbortSignal`-aware) |
-| **L2 · Core Loop & Concurrency** | **Execution Loop**: multi-turn `TauAgent` loop with in-flight `steer` / `followUp` / `abort` queue & synthetic `tool_result` invariants<br>**Concurrency & Guardrails**: read-only parallel tool batching with write barriers, `DoomLoopDetector`, structured `TauError` |
-| **L3 · Fail-Closed Safety** | **Policy & AST**: `L0–L3` Fail-Closed policy, WASM tree-sitter Bash AST analysis, permanent hard-deny on physical deletion (`rm`/`unlink`/`git clean`), `realpath` symlink & `.env` guards<br>**Review & Recovery**: unified-diff approval previews, pre-write `.tau/backups/` snapshots with `/undo`, `code` / `plan` modes, `[y/s/N]` session grants<br>**OS Isolation**: macOS `SeatbeltExecutor` & cross-platform `DockerExecutor` |
-| **L4 · Tools, Context & Ecosystem** | **Tools & Web**: `glob` (`tinyglobby` + nested `.gitignore`), `grep`, `todo_write`, `ask_user`, `delegate_explore` read-only subagent, `web_search` & local Readability `web_fetch` (SSRF-guarded)<br>**Context & Sessions**: >32KB output externalization, `ToolResultPruner`, `/context` budget inspector, tree JSONL sessions (`/checkout`, `/compact`), layered `.tau/config.json` profiles (`/model`)<br>**Memory & Extensibility**: `AGENTS.md` / `.tau/memory.md`, progressive `SKILL.md`, `jiti` `.ts` extensions (`registerCommand` / `registerContextProvider`), stdio & Streamable HTTP/SSE Remote MCP |
-| **L5 · Surfaces & Control Plane** | **CLI & Pipe**: global `tau` CLI (`commander` + `tsup`) with interactive TTY & `-p` non-interactive pipe mode<br>**Protocol Surface**: **ACP v1** stdio server (`session/load`, `set_mode`, `set_model`, image passthrough) + Paseo provider plugin<br>**Web Control Plane**: multi-session Hono HTTP/SSE server (snapshot-first) + 3-column React 19 WebUI (collapsible sidebar, floating composer, approval takeover, Inspector panel) |
-| **L6 · Observability & Evals** | **Tracing & Replay**: `SessionTracer` (TTFT, tokens, prompt cache hit rate → `.tau/traces.jsonl`, `/stats`), JSONL timeline export & deterministic offline `ReplayProvider`<br>**Benchmarking**: 10-case Trajectory Evals (`--mock`, `--live`, `--profiles` multi-model comparison matrix) |
+| **L2 · Core Loop & Concurrency** | **Execution Loop**: multi-turn `TauAgent` loop with in-flight `steer` / `followUp` / `abort` queue & synthetic `tool_result` invariants<br>**Concurrency & Guardrails**: read-only parallel tool batching with write barriers, immediate doom-loop dispatch halt (zero pending writes/approvals), per-turn `onDecision` records, structured `TauError` |
+| **L3 · Fail-Closed Safety** | **Policy & AST**: `L0–L3` Fail-Closed policy, WASM tree-sitter Bash AST analysis, permanent hard-deny on physical deletion (`rm`/`unlink`/`git clean`), `realpath` symlink & `.env` guards<br>**Review & Recovery**: unified-diff approval previews, pre-write `.tau/backups/` snapshots with `/undo`, `code` / `plan` modes, `[y/s/N]` session grants<br>**OS Isolation**: macOS `SeatbeltExecutor`, cross-platform `DockerExecutor`, and explicit container profile (`tau -p --container`, state isolated via `TAU_STATE_DIR`) |
+| **L4 · Tools, Context & Ecosystem** | **Tools & Web**: `glob` (`tinyglobby` + nested `.gitignore`), `grep`, `todo_write`, `ask_user`, `delegate_explore` read-only subagent, `web_search` & local Readability `web_fetch` (SSRF-guarded)<br>**Context & Sessions**: >32KB output externalization, cache-stable `ToolResultPruner` with high-water re-arming, context-window-scaled compaction thresholds, `/context` budget inspector, tree JSONL sessions (`/checkout`, `/compact`), layered `.tau/config.json` profiles (`/model`), env-only `TAU_*` configuration<br>**Memory & Extensibility**: `AGENTS.md` / `.tau/memory.md`, progressive `SKILL.md`, `jiti` `.ts` extensions (`registerCommand` / `registerContextProvider`), stdio & Streamable HTTP/SSE Remote MCP |
+| **L5 · Surfaces & Control Plane** | **CLI & Pipe**: global `tau` CLI (`commander` + `tsup`) with interactive TTY & `-p` non-interactive pipe mode, `--trace-out` ATIF-ready per-turn artifacts, `--max-turns`, `--container`<br>**Protocol Surface**: **ACP v1** stdio server (`session/load`, `set_mode`, `set_model`, image passthrough) + Paseo provider plugin<br>**Web Control Plane**: multi-session Hono HTTP/SSE server (snapshot-first) + 3-column React 19 WebUI (collapsible sidebar, floating composer, approval takeover, Inspector panel) |
+| **L6 · Observability & Evals** | **Tracing & Replay**: `SessionTracer` (TTFT, tokens, prompt cache hit rate → `.tau/traces.jsonl`, `/stats`), JSONL timeline export & deterministic offline `ReplayProvider`<br>**Benchmarking**: 5-dimension Trajectory Evals (outcome / coverage / effect / safety / budget) with 10-case `core` + 7-case `reliability` suites, `--mock` / `--live` and `--profiles` matrix reports<br>**Harbor & ATIF**: thin Harbor adapter, 12-task Oracle manifest, native ATIF v2.0 export, and zero-dependency `@tau/forensics` offline KV-cache / paired A/B analysis |
 
 See [docs/architecture.md](./docs/architecture.md) and [docs/roadmap.md](./docs/roadmap.md) for architecture diagrams, roadmap, and explicit Non-Goals.
 
@@ -89,7 +89,8 @@ Verify, build, and launch any surface:
 ```bash
 pnpm typecheck                        # tsc -b + strict test/eval check
 pnpm test                             # unit & integration tests (vitest)
-pnpm eval                             # deterministic offline Trajectory Evals (--mock)
+pnpm eval                             # deterministic offline Trajectory Evals (core suite, --mock)
+pnpm exec tsx packages/evals/src/runner.ts --mock --suite reliability  # 7-case forced-trigger & counterexample suite
 pnpm eval:live -- -v                  # run Trajectory Evals against your live LLM
 pnpm eval:matrix -- --profiles a,b    # multi-model matrix comparison report
 
@@ -144,15 +145,17 @@ tau/
 │   ├── releasing.md               # Versioning policy & release script guide
 │   └── experiments/               # Reproducible multi-model & harness empirical reports
 ├── integrations/
+│   ├── harbor-agent-tau/          # Thin Python Harbor adapter (single-file tau.mjs + native ATIF v2.0)
 │   └── paseo-provider-tau/        # Paseo ACP Provider plugin
 ├── scripts/release.mjs            # Zero-dependency version sync, lockfile check & release script
 └── packages/                      # pi-style pnpm workspace monorepo (strict unidirectional deps)
-    ├── ai/                        # @tau/ai    — LLM protocol, OpenAI-compatible SSE, pi-ai & RetryingProvider
-    ├── core/                      # @tau/core  — TauAgent loop, security, session tree, extensions & observability
-    ├── agent/                     # @tau/agent — Tools, sandboxes, skills, MCP, SessionManager & ApprovalCoordinator
-    ├── cli/                       # @tau/cli   — Global `tau` CLI, `-p` pipe, ACP v1 stdio & HTTP/SSE Control Plane
-    ├── web/                       # @tau/web   — 3-column WebUI (Vite + React 19 + Tailwind CSS v4)
-    └── evals/                     # @tau/evals — Trajectory Evals runner (--mock / --live / --profiles) & cases
+    ├── ai/                        # @tau/ai        — LLM protocol, OpenAI-compatible SSE, pi-ai & RetryingProvider
+    ├── core/                      # @tau/core      — TauAgent loop, security, session tree, extensions & observability
+    ├── agent/                     # @tau/agent     — Tools, sandboxes, skills, MCP, SessionManager & ApprovalCoordinator
+    ├── cli/                       # @tau/cli       — Global `tau` CLI, `-p` pipe, ACP v1 stdio & HTTP/SSE Control Plane
+    ├── web/                       # @tau/web       — 3-column WebUI (Vite + React 19 + Tailwind CSS v4)
+    ├── evals/                     # @tau/evals     — Trajectory Evals runner (--mock / --live / --profiles) & cases
+    └── forensics/                 # @tau/forensics — Zero-dep offline ATIF v2.0 KV Cache & paired A/B forensics engine
 ```
 
 ---
@@ -160,8 +163,13 @@ tau/
 ## Documentation & Community
 
 - **Architecture & Roadmap**: [docs/architecture.md](./docs/architecture.md) · [docs/roadmap.md](./docs/roadmap.md)
-- **ACP / Paseo Integration**: [integrations/paseo-provider-tau/README.md](./integrations/paseo-provider-tau/README.md)
-- **Empirical Experiments**: [Multi-Model 5D Behavior Jagged-Profile Report](./docs/experiments/261219-multidim-eval-jagged-profile.md)
+- **Integrations**: [Harbor Adapter (ATIF v2.0)](./integrations/harbor-agent-tau/README.md) · [Paseo ACP Provider](./integrations/paseo-provider-tau/README.md)
+- **Empirical Experiments**:
+  - [9 Open-Source Agent Harnesses (135 Trials) & Verifier Forensics](./docs/experiments/261227-nine-harness-135trial-forensics.md)
+  - [5 Coding Harnesses (75 Trials) & Prompt/Tool Marginal Returns](./docs/experiments/261226-five-harness-75trial-forensics.md)
+  - [Phase 2 KV Cache Stabilization: 3.00× Speedup Paired A/B](./docs/experiments/261225-tau-phase2-kv-cache-ab.md)
+  - [Harbor 44-Trial Forensics: DeepSeek Harness vs Tau](./docs/experiments/261224-harbor-dsh-vs-tau-forensics.md)
+  - [Multi-Model 5D Behavior Jagged-Profile Report](./docs/experiments/261219-multidim-eval-jagged-profile.md)
 - **Contributing & Security**: [CONTRIBUTING.md](./CONTRIBUTING.md) · [SECURITY.md](./SECURITY.md) · [docs/releasing.md](./docs/releasing.md)
 
 This project continues to evolve as a personal lab for agent engineering. If you're building your own harness, running eval experiments, or curious about any design trade-off here, feel free to open an Issue or Discussion to exchange ideas.

@@ -401,6 +401,7 @@ Set `SEARCH_PROVIDER=<name>` and supply that provider's key. Every provider work
 | Bluesky | `bluesky` | none | Built in — zero config (public AT Protocol API) |
 | GitHub | `github` | none (`GITHUB_TOKEN` optional, raises rate limit) | Built in — zero config (public REST Search API) |
 | Xquik | `xquik` | `XQUIK_API_KEY` | [dashboard.xquik.com](https://dashboard.xquik.com/) |
+| Monid | `monid` | `MONID_API_KEY` | [app.monid.ai](https://app.monid.ai/access/api-keys) |
 
 > **Google PSE is ending.** Google closed its Custom Search JSON API to new customers and shuts it down on 2027-01-01 ([Google](https://developers.google.com/custom-search/v1/overview)). Existing keys work until then. For new setups, use Brave, Serper, SearXNG, or another provider. From that date, Google keys alone no longer select Google when `SEARCH_PROVIDER` is unset: the server uses DuckDuckGo.
 
@@ -472,6 +473,7 @@ You choose which search engine powers your research. All of them work with lense
 | **Bluesky** | Bluesky only | — | — | Zero-config (public AT Protocol API); searches Bluesky posts, not the full web |
 | **GitHub** | GitHub only | — | Yes | Zero-config (public REST Search API); searches issues/PRs, not the full web |
 | **Xquik** | X/Twitter only | — | Yes | Searches X posts, not the full web; needs `XQUIK_API_KEY` |
+| **Monid** | Yes | — | Yes | Paid, with free YouTube, Reddit and X search; used only when named; needs `MONID_API_KEY` |
 
 ### Multiple Providers (recommended)
 
@@ -749,7 +751,7 @@ The server starts even with missing credentials (to allow MCP handshake). Set yo
 <details>
 <summary><strong>Some pages come back empty</strong></summary>
 
-For JavaScript-heavy sites, the tool uses a real browser (Chromium). With the binary install it auto-downloads on first use (~200MB). If you already have Chrome installed, set `CHROME_PATH` to point to it. The Docker image ships with Chromium bundled (`CHROME_PATH` preset), so JavaScript rendering works out of the box — no download.
+For JavaScript-heavy sites, the tool uses a real browser. With the binary install it uses the Chrome, Chromium or Edge already on your machine; set `CHROME_PATH` to choose another one. With none installed, it downloads Google's Chrome for Testing (about 200 MB) on first use; `CHROME_AUTO_DOWNLOAD=false` turns that off. The Docker image ships with Chromium bundled (`CHROME_PATH` preset), so JavaScript rendering works out of the box — no download.
 
 </details>
 
@@ -784,6 +786,14 @@ codesign --force -s - /path/to/web-researcher-mcp   # ad-hoc re-sign
 Then reconnect your client. (Re-running `install.sh` does this correctly for you.)
 
 </details>
+
+---
+
+## Sister project
+
+[**Onion Researcher MCP**](https://github.com/zoharbabin/onion-researcher-mcp) ([website](https://zoharbabin.com/onion-researcher-mcp/)) lets your AI assistant search, read, check and watch public `.onion` pages. It is a separate server that runs only in Docker and reaches the network only through Tor. web-researcher-mcp stays on the regular web.
+
+It is a pre-release with no outside security review yet. To check an onion claim with both, follow [check claims outside the container](https://github.com/zoharbabin/onion-researcher-mcp/blob/main/docs/outside-verification.md).
 
 ---
 

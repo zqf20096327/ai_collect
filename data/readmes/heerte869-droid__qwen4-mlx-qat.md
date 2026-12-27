@@ -1,284 +1,246 @@
 <div align="center">
 
-# Qwen4-MLX-QAT
+# Qwen4-MLX-QAT (`v2.5.0`)
 
-**Zero-Drift Native-BF16 Pure-KL QAT Recipe, Zero-Download MLX Safetensors Auditor, and Auto-Tuned Apple Silicon (`Splash` + `DFlash2`) Toolkit for `Qwen4-35B-A3B`**
+**Qwen4-35B-A3B v2.5 Apple Silicon Precision Suite (`8 GB` → `48 GB+` Mac): Auto-Tuned `Splash 1.8.1` + `incoai/DFlash2` Launcher, DeepSeek Harness (DSH) Presets & Zero-Download MLX Safetensors Auditor**
 
-[![HuggingFace Weights](https://img.shields.io/badge/%F0%9F%A4%97%20Weights-Bill09219%2FQwen4--35B--A3B--QAT--5.2bit--MLX-ffd21e?style=for-the-badge)](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX)
+[![HF Collection](https://img.shields.io/badge/%F0%9F%A4%97%20Collection-V2.5%20Apple%20Silicon%20Suite-ff9d00?style=for-the-badge)](https://huggingface.co/collections/Bill09219/qwen4-35b-a3b-apple-silicon-precision-suite-6b310aed16faac3c93c276db)
+[![Flagship DPO-4.5bit](https://img.shields.io/badge/Flagship-DPO--4.5bit--MLX-2da44e?style=for-the-badge)](https://huggingface.co/Bill09219/Qwen4-35B-A3B-DPO-4.5bit-MLX)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg?style=for-the-badge)](LICENSE)
 [![CI](https://github.com/heerte869-droid/qwen4-mlx-qat/actions/workflows/ci.yml/badge.svg)](https://github.com/heerte869-droid/qwen4-mlx-qat/actions/workflows/ci.yml)
-[![Apple Silicon MLX](https://img.shields.io/badge/Apple%20Silicon-MLX%20%2F%20Splash-000000?style=for-the-badge&logo=apple)](https://github.com/incoai/splash)
+[![Apple Silicon MLX](https://img.shields.io/badge/Apple%20Silicon-Splash%201.8.1%20%2B%20DFlash2-000000?style=for-the-badge&logo=apple)](https://github.com/incoai/splash)
 
-**[English](README.md)** · **[中文说明](README_ZH.md)** · **[Download 5.2-bit QAT Weights on HuggingFace](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX)**
+**[English](README.md)** · **[中文说明](README_ZH.md)** · **[Official HuggingFace Collection (All 4 Repos)](https://huggingface.co/collections/Bill09219/qwen4-35b-a3b-apple-silicon-precision-suite-6b310aed16faac3c93c276db)**
 
 </div>
 
-![Qwen4-35B-A3B Native-BF16 Pure-KL QAT Architecture](assets/architecture_banner.svg)
+![Qwen4-35B-A3B v2.5 Coding and Agentic Benchmarks](assets/v25_coding_benchmarks.png)
+
+![Qwen4-35B-A3B v2.5 Apple Silicon 8GB to 48GB+ Memory and Speed Matrix](assets/v25_apple_silicon_memory_matrix.png)
 
 ---
 
-## Why This Exists
+## Pick Your Mac Memory Tier (`v2.5.0` Precision Suite)
 
-Standard 48 GB Mac quantizations of **Qwen4-35B-A3B** (35B MoE + 20.5B N-gram PLE + Vision + MTP) hit two silent accuracy killers:
+All three v2.5 tiers ship with **100% Native BF16 scales & biases (`876/876` scales, `876/876` biases, `0` F16 tensors)**, shared **128-shard 4-bit `g64` `ple4` (`11.52 GB` SSD-streamed)**, BF16 Vision tower, and full compatibility with official speculative draft head **[`incoai/Qwen4-35B-A3B-DFlash2`](https://huggingface.co/incoai/Qwen4-35B-A3B-DFlash2)**:
 
-1. **Aggressive 3-bit MoE Expert Crushing**: Pushing 15–20 routed expert layers to 3-bit causes silent regressions in strict JSON extraction, edge-case coding, and long-horizon SWE tasks.
-2. **FP16 → BF16 Quantization Scale Cast Drift**: Storing quantization `scales`/`biases` in `F16` and casting them to `BF16` at load time injects systematic per-group scale rounding noise across sensitive dense attention, GDN, and `lm_head` layers.
+| Target Mac RAM | HuggingFace Repository | Backbone / Total Disk\* | Main-Layer Precision | Hard30 (`T=0`) | Coding / Quality | Clean Decode (M5 Pro `307 GB/s`) |
+| :---: | :--- | :---: | :--- | :---: | :--- | :--- |
+| **48 GB+ Mac** | **[`DPO-4.5bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-DPO-4.5bit-MLX)** | **`23.50 GB` / `35.02 GB`** | Pure `g64`: 18L 5b + 22L 4b MoE, 6b `lm_head`/QSA/Embed | **`30/30` (100%)** | **LCB v6: `108/175` (`61.71%`)**<br>DeepSWE: **`92.04%`** (`97.70%` Micro F2P) | **`144.1 tok/s`** avg · **`172.7`** warm tools<br>**`167.4 tok/s`** 4-way (`1M` INT8 KV) |
+| **32 GB Mac** | **[`DPO-4.5bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-DPO-4.5bit-MLX)** | **`23.50 GB` / `35.02 GB`** | Identical weights to 48 GB+ Flagship | **`30/30` (100%)** | **LCB v6: `108/175` (`61.71%`)**<br>Bare stress: **`100/100`** (`0` garble/loop) | **`144.1 tok/s`** avg (`256K` NVFP4 KV,<br>`~7–8 GB` free daily RAM) |
+| **24 GB Mac** | **[`QAT-3.5bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-3.5bit-MLX)** | **`17.24 GB` / `28.76 GB`** | **Zero 2-bit across all 40 main layers** (`3b/4b` + 6b `lm_head`) | **`29/30` (96.7%)** | LCB-35: **`27/35` (`77.14%`)**<br>Beats BF16 teacher PPL on **8/8** domains | **`170.8 tok/s`** text (100% resident!)<br>**`153.9 tok/s`** multimodal (`~7 GB` free) |
+| **16 GB Mac** | **[`QAT-2.6bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-2.6bit-MLX)** | **`13.56 GB` / `25.08 GB`** | 10.45 GB Experts (`2b` gate/up + `3b/4b` down + 5b `lm_head`) | **`30/30` (100%)** | LCB-35: **`20/35` (`57.14%`)**<br>Beats BF16 teacher PPL on **6/8** domains | **`147.2 tok/s`** text (`64K` tuned)<br>**`120.9 tok/s`** multimodal (`~4.2 GB` free) |
+| **8 GB Mac** | **[`QAT-2.6bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-2.6bit-MLX)** | **`13.56 GB` / `25.08 GB`** | Same 10.45 GB Experts + NVMe expert streaming | **`30/30` (100%)** | Zero OOM on 8 GB unified memory | **`39.0 tok/s`** text / **`33.6 tok/s`** MM<br>*(NVMe I/O bound · `~2.4 GB` free)* |
+| *Legacy V1 (48 GB+)* | [`QAT-5.2bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX) | `25.8 GB` / `37.7 GB` | 40L 5b/g64 + 8b Dense (V1 Archive) | `30/30` (100%) | LCB v6: `96/175` (`54.86%`) | `154.3` Hard30 · `155.1` 4-way |
 
-Because **[Splash](https://github.com/incoai/splash)** streams the 12.8 GB (`11.94 GiB`) N-gram PLE table directly from NVMe SSD (`~215 MiB` RAM row cache), **`+12 GB` of unified memory is freed** on 48 GB Macs. We reinvest that RAM budget into:
+*\*Total disk includes the shared `11.52 GB` (`10.73 GiB`) 4-bit `g64` Per-Layer Embedding (`ple4`, 128 shards) streamed from SSD with only `32–199 MB` RAM cache.*
 
-- **Zero 3-bit tensors** (`0` 2-bit / 3-bit modules anywhere in the checkpoint)
-- **Zero `F16` tensors** (`1,752` native `BF16` scales/biases, `0` `F16` tensors → **`0.000%`** load-time cast drift)
-- **6-bit native-BF16 Pure Forward-KL QAT** on all **310 dense/GDN/QSA/shared-expert modules** (`Layers 0–39`) + **Top-10 sensitive MoE layers** (`0–7, 10, 12`)
-- **8-bit native-BF16 scale-refined `lm_head`** + **100% untouched BF16 Vision Tower**
-
-> If this toolkit or checkpoint saves you RAM on Apple Silicon or passes your coding evals, please consider **⭐ Starring this repo** and dropping a **❤️ Like on [HuggingFace](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX)** so more Mac MLX developers can find it.
-
----
-
-## Live Audit Comparison: Top 8 `Qwen4-35B-A3B` MLX Repos on HuggingFace
-
-Audited directly from live Safetensors headers via `qwen4-mlx-audit --repo <repo>` (zero weight downloads):
-
-| HuggingFace MLX Repo | Total Disk | Splash Resident RAM* | 6-bit + 8-bit Protected Params | 3-bit Modules | MTP Head | Training |
-|---|---:|---:|---:|---:|:---:|:---:|
-| **[`Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX)** | **`34.47 GiB`** | **`~22.73 GiB`** | **`10.88B`** (`9.46B` 6b + `1.42B` 8b) | **`0`** | Yes (`0.48 GiB`) | **Pure-KL QAT** |
-| `unsloth/Qwen4-35B-A3B-MLX-4bit` | `33.01 GiB` | `~22.47 GiB` | **`0.00B`** (all `35.53B` flat 4-bit) | `0` | Yes (`0.51 GiB`) | PTQ only |
-| `mlx-community/Qwen4-35B-A3B-oQ4e-mtp` | `32.80 GiB` | `~21.06 GiB` | `2.71B` (`0.51B` 6b + `2.20B` 8b) | `0` | Yes (`0.48 GiB`) | PTQ only |
-| `mlx-community/Qwen4-35B-A3B-oQ6e-mtp` | `45.37 GiB` | `~28.87 GiB` | `35.73B` | `0` | Yes (`0.66 GiB`) | PTQ only |
-| `mlx-community/Qwen4-35B-A3B-4bit` | `29.95 GiB` | `~19.42 GiB` | `0.00B` | `0` | **Dropped (`0`)** | PTQ only |
-| `mlx-community/Qwen4-35B-A3B-6bit` | `42.87 GiB` | `~27.56 GiB` | `34.99B` | `0` | **Dropped (`0`)** | PTQ only |
-| `mlx-community/Qwen4-35B-A3B-oQ3e-mtp` | `28.74 GiB` | `~17.01 GiB` | `2.15B` | **`120`** | Yes (`0.45 GiB`) | PTQ only |
-| `mlx-community/Qwen4-35B-A3B-oQ8e-mtp` | `57.79 GiB` | `~36.52 GiB` | `35.86B` | `0` | Yes (`0.85 GiB`) | PTQ only |
-
-<sub>*Splash resident RAM = Backbone + BF16 Vision (`0.88 GiB`) + MTP + `~0.21 GiB` PLE SSD row cache. All 8 repos above use native BF16 scales (`0` F16 tensors).</sub>
-
-**Key takeaways from the live audit**:
-- **Only `+0.26 GiB` (+266 MB) more RAM than `unsloth/MLX-4bit` (`22.73` vs `22.47 GiB`)** buys **`+10.88B` parameters upgraded to 6-bit/8-bit Dual-Blackwell Pure-KL QAT** instead of flat 4-bit PTQ.
-- **Only `+1.67 GiB` more RAM than `mlx-community/oQ4e-mtp`** buys **4× more high-precision (6/8-bit) parameters** (`10.88B` vs `2.71B`) + Pure-KL QAT (`108/108` DeepSWE PASS vs `92/108` FAIL).
-- **`6.14 GiB` lighter in RAM than `mlx-community/oQ6e-mtp`** (`22.73` vs `28.87 GiB`), keeping plenty of headroom for lossless 569K BF16 KV cache on 48 GB Macs while preserving MTP (`0.48 GiB`) and BF16 Vision (`0.88 GiB`).
-- **Runtime compatibility**: Standard MLX affine Safetensors format — runs on **[Splash](https://github.com/incoai/splash)** (recommended on 48 GB Macs for 12 GB PLE SSD offloading + DFlash2), **`oMLX`**, **`mlx-lm`**, and any **LM Studio / MLX** runtime supporting `qwen4_moe` (64 GB+ Macs can also load the full 34.47 GiB directly in RAM without PLE offloading).
+> If this toolkit or suite powers your Apple Silicon workflow, a **Star** on GitHub and a **Like** on our **[HuggingFace Collection](https://huggingface.co/collections/Bill09219/qwen4-35b-a3b-apple-silicon-precision-suite-6b310aed16faac3c93c276db)** help other Mac developers find it!
 
 ---
 
-## 1. Verify Any MLX Checkpoint in 2 Seconds (Zero-Download Auditor)
+## One-Command Auto-Tuned Mac Launcher (`Splash >= 1.8.1`)
 
-You do **not** have to trust any model card — or download 37 GB of weights first.  
-`qwen4-mlx-audit` reads **only the Safetensors JSON headers via HTTP Range requests** (~200 KB total) on **any** HuggingFace MLX repo (or local directory) to audit:
-
-- Exact `F16` vs `BF16` quantization scale/bias counts (catches FP16→BF16 cast drift)
-- Exact per-bitwidth parameter & storage breakdown (catches hidden 3-bit expert crushing)
-- Exact Splash PLE SSD-streaming resident RAM footprint
+`run_splash_mac.sh` / `qwen4-mlx-launch` detects your Mac's unified memory via `sysctl -n hw.memsize` and generates (or executes) the exact verified `Splash >= 1.8.1` + `incoai/Qwen4-35B-A3B-DFlash2` command for `8 GB`, `16 GB`, `24 GB`, `32 GB`, or `48 GB+`:
 
 ```bash
-git clone https://github.com/heerte869-droid/qwen4-mlx-qat.git
-cd qwen4-mlx-qat
+# 1. Install Splash >= 1.8.1 (Apple Silicon)
+brew install incoai/tap/splash
 
-# Audit our published checkpoint remotely in ~2 seconds (0 GB downloaded, zero external deps!)
-python3 -m qwen4_mlx_qat.audit --repo Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX --drift-sim
-
-# Or audit ANY other HuggingFace MLX repo or local folder to compare:
-python3 -m qwen4_mlx_qat.audit --repo <org>/<any-mlx-model>
-python3 -m qwen4_mlx_qat.audit --local-dir ./Qwen4-35B-A3B-QAT-5.2bit-MLX
-```
-
-<details>
-<summary><strong>Click to view real verified output from <code>qwen4-mlx-audit</code></strong></summary>
-
-```markdown
-## MLX Safetensors Audit: `hf://Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX@main`
-
-- **Shards / Tensors**: `10` shards, `3,260` tensors
-- **Total Logical Params**: `56.823B`
-- **Total Disk Storage**: **`34.466 GiB`** (`37.01 GB`, `5.210` effective bpw)
-- **Estimated Splash Resident RAM**: **`~22.73 GiB`** (Backbone `21.22` + Vision `0.83` + MTP `0.48` + PLE cache `0.21` GiB; PLE SSD `11.94` GiB)
-- **Native-BF16 Scale Check**: **PASS (0 F16 scales/biases)** (BF16 scales/biases: `1,752`, Total F16 tensors: `0`)
-- **Zero 3-bit Crushing Check**: **PASS (0 2-bit/3-bit modules)**
-
-| Format Bucket | Logical Params | Share | Storage | Effective bpw | Tensors |
-|---|---:|---:|---:|---:|---:|
-| Affine 4-bit g64 | `24.964B` | `43.93%` | `13.078 GiB` | `4.50` | `279` |
-| N-gram Affine 4-bit g32 | `20.480B` | `36.04%` | `11.921 GiB` | `5.00` | `384` |
-| Affine 6-bit g64 | `9.462B` | `16.65%` | `7.160 GiB` | `6.50` | `1020` |
-| Affine 8-bit g64 | `1.422B` | `2.50%` | `1.407 GiB` | `8.50` | `930` |
-| BF16 (Unquantized) | `0.470B` | `0.83%` | `0.875 GiB` | `16.00` | `629` |
-| N-gram Affine 8-bit g64 | `0.021B` | `0.04%` | `0.021 GiB` | `8.50` | `6` |
-| Affine 8-bit g128 | `0.003B` | `0.01%` | `0.003 GiB` | `8.25` | `9` |
-```
-
-</details>
-
----
-
-## 2. Benchmarks on Apple M5 Pro (48 GB Unified Memory)
-
-Measured locally on **Apple M5 Pro 48 GB** (`Splash v1.7.7`, `--kv-format bf16`, `--cached-states exact`, `--max-context 1M`, paired with [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)):
-
-![M5 Pro 48GB DeepSWE and Long-Context Benchmarks](assets/benchmarks_m5pro.svg)
-
-### Official DeepSWE v1.1 (`httpx-streaming-json-iteration`, Isolated Docker)
-
-| Checkpoint & Runtime | Hidden F2P | Regression P2P | Official Reward | Agent Steps / KV Hit | Wall Time |
-|---|---:|---:|:---:|---:|---:|
-| Community PTQ (`oQ4e-mtp`, `oMLX`) | `92 / 108` (`85.2%`) | `1,404 / 1,404` | `0` (FAIL) | `84` steps | `37m 37s` |
-| Earlier QAT v1 (3-bit compressed, `oMLX`) | `105 / 108` (`97.2%`) | `1,404 / 1,404` | `0` (FAIL) | `81` steps / `98.3%` | `23m 44s` |
-| **`Qwen4-35B-A3B-QAT-5.2bit-MLX` (`Splash` + `DFlash2`)** | **`108 / 108` (`100%`)** | **`1,404 / 1,404` (`100%`)** | **`1.0` (PASS)** | **`71` steps / `99.08%`** | **`14m 40s` (`-38.2%`)** |
-
-### Deterministic 30-Task Suite & 32K–512K Multi-Hop Repo Suite
-
-| Benchmark Suite | Score | Warm TTFT | Decode Throughput | Notes |
-|---|---:|---:|---:|---|
-| **30 Hard Deterministic Tasks** (Math, Algo, Logic, Multilingual) | **`30 / 30` (`100%`)** | — | **`154.3 tok/s`** avg (`216.1` peak) | `100.8s` total (`2.72×` faster vs `oMLX` `274.0s`) |
-| **32K–512K Multi-Hop Repo Assertions** (Thinking OFF) | **`71 / 71` (`100%`)** | `0.14–0.28s` | **`247.4 tok/s`** peak @ 128K | Lossless BF16 KV in RAM up to `569K` → `1M` via SSD spill |
-| **Multimodal Vision** (`1024×768` PNG) | Bit-exact BF16 | `~1.05s` E2E | — | Untouched BF16 Vision Encoder (`0.893 GB`) |
-
-### Real-World Speed Breakdown: Writing Code vs. Divergent `<think>` (`DFlash2`)
-
-From live millisecond-timestamped agent sessions on **Apple M5 Pro 48 GB** (`Splash v1.7.7`, `--kv-format bf16`, `--cached-states exact`, `DFlash2`):
-
-| Session Stage | Context | Pure Decode | E2E (incl. TTFT) | Workload |
-|---|---:|---:|---:|---|
-| Three.js code block (`step 15`) | `47.6K` | **`255.4 tok/s`** | `193.3 tok/s` | Structured code generation (brief think) |
-| Three.js code block (`step 16`) | `54.6K` | **`195.0 tok/s`** | `190.7 tok/s` | Structured code generation |
-| 38 KB single-file HTML (`step 3`) | `15.9K` | **`137.5 tok/s`** | `137.4 tok/s` | Single-shot `16,697`-token Three.js scene |
-| Pelican SVG+JS (`step 1`) | `9.2K` | **`144.7 tok/s`** | `140.0 tok/s` | `9,084`-token IK animation (`136.0 tok/s` turn avg) |
-| Open-ended design `<think>` (`step 1`) | `11.5K` (cold) | `86.9 tok/s` | `76.0 tok/s` | High-entropy creative planning + `7.02s` cold prefill |
-| Multimodal visual review (`steps 30–43`) | `75K–92K` | `85.3–87.0 tok/s` | `79.1–80.8 tok/s` | Screenshot vision encoding (`+1.45s`) + open critique |
-| **Full 62-step multimodal agent run** | **`11.5K → 116K`** | **`108.0 tok/s`** | **`101.0 tok/s`** | `74,797` output tokens + `15+` browser screenshots |
-
-> **Why speeds vary by 2× between code and `<think>`**: Speculative decoding (`DFlash2`) accepts `4–6` tokens/step on structured HTML/JS/JSON (`138–255 tok/s`), whereas high-entropy creative `<think>` naturally drops to `~85–110 tok/s` on M5 Pro (and `~75–95 tok/s` on M4 Pro `273 GB/s`). This is normal speculative-acceptance physics, not throttling.
-
----
-
-## 3. One-Command Auto-Tuned Apple Silicon Launcher
-
-`qwen4-mlx-launch` inspects your Mac's unified memory via `sysctl -n hw.memsize` and selects the verified `Splash + DFlash2` context & KV profile automatically:
-
-| Unified Memory | Auto-Selected Profile | Max Context | KV Cache | Notes |
-|---|---|---:|---|---|
-| **32 GB Mac** | Balanced Headroom | `256K` | `q8` | Keeps safe macOS headroom alongside `~22.5 GiB` resident weights |
-| **48 GB Mac** | **Verified Gold Standard** | **`1M`** | **`bf16` (lossless)** | `569K` pure-RAM BF16 KV → `1M` seamless NVMe SSD spill |
-| **64–128 GB+ Mac** | Full-RAM 1M BF16 | `1M` | `bf16` (lossless) | Zero memory pressure |
-
-```bash
-# Preview the exact install + serve commands tuned for your Mac:
+# 2. Preview auto-tuned command for THIS Mac (or pass --ram-gb 8/16/24/32/48)
 ./scripts/run_splash_mac.sh
 
-# Or preview another Mac tier:
-./scripts/run_splash_mac.sh --ram-gb 32
-
-# Execute `splash serve` directly once weights are downloaded:
+# 3. Launch immediately (Splash auto-downloads & caches HF weights on first run)
 ./scripts/run_splash_mac.sh --execute
+
+# Optional: 24 GB Mac high-residency text-only 96K mode (88% resident on stock 24 GB Metal cap)
+./scripts/run_splash_mac.sh --ram-gb 24 --text-only
+
+# Optional: 16 GB or 8 GB Mac with Vision enabled
+./scripts/run_splash_mac.sh --ram-gb 16 --multimodal
 ```
 
-Verify your live local server's TTFT, decode speed, and deterministic JSON/code/math checks with zero extra packages:
+### Verified `Splash 1.8.1` Parameter Matrix (All 5 Tiers)
 
+| Target Tier | HF Model | `--max-context` | `--kv-format` | `--max-memory` | `--ple-memory` / `--ple-file-cache` | Concurrency | Key Extra Flags |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **48 GB+ Flagship** | `DPO-4.5bit-MLX` | `1M` | `int8` | `34G` | `auto` / `auto` | `4` | `--activations auto --cached-states int8 --strict-thinking auto --thinking-token-budget 14336 --max-cache-disk 16G --persistent-cache --idle-release off` |
+| **32 GB Balanced** | `DPO-4.5bit-MLX` | `256K` | `nvfp4` | `24G` | `128M` / `auto` | `2` | `--activations auto --cached-states int8 --strict-thinking auto --thinking-token-budget 14336 --max-cache-disk 8G --persistent-cache` |
+| **24 GB Multimodal** | `QAT-3.5bit-MLX` | `256K` | `nvfp4` | `auto` | `128M` / `auto` | `2` | `--activations auto --cached-states int8 --strict-thinking auto --thinking-token-budget 14336 --max-cache-disk 4G --persistent-cache --expert-memory auto` |
+| **16 GB Zero-Swap** | `QAT-2.6bit-MLX` | `64K` | `nvfp4` | `12.5G` | `64M` / `off` | `1` | `--language-only --expert-memory auto --activations auto --cached-states int8 --strict-thinking auto --thinking-token-budget 14336 --max-cache-disk 3G --persistent-cache` |
+| **8 GB Zero-OOM** | `QAT-2.6bit-MLX` | `32K` | `nvfp4` | `5.8G` | `32M` / `off` | `1` | `--language-only --expert-memory auto --activations auto --cached-states int8 --strict-thinking auto --thinking-token-budget 8192 --max-cache-disk 2G --persistent-cache` |
+
+Universal draft model & golden sampling defaults across every tier:
 ```bash
-python3 -m qwen4_mlx_qat.bench --base-url http://127.0.0.1:18800/v1
+--draft-model incoai/Qwen4-35B-A3B-DFlash2 \
+--sampling-default temperature=0.6 \
+--sampling-default top_p=0.95 \
+--sampling-default top_k=20
 ```
 
-### Verified 48 GB Mac Golden Settings (`Splash` GUI/CLI + `DSH` Coding Agents)
+> **Critical DFlash2 Redline**: **Never** set `presence_penalty > 0` or `repetition_penalty > 1.0`. Both shift token logits away from the `DFlash2` draft head and slash speculative decode throughput by `20%–40%`.
+>
+> **Splash >= 1.9.1 Streamed-Expert Boost (`16 GB` & `24 GB` Macs)**: `run_splash_mac.sh` automatically detects `Splash >= 1.9.1` and appends `--expert-file-cache on` for `16 GB` and `24 GB` streamed-expert tiers (safely omitted on `Splash 1.8.1–1.9.0` and kept off by default on tight `8 GB` Macs). On a real **Apple M5 24 GB** running `QAT-3.5bit` multimodal at **`1M`** context, enabling `--expert-file-cache on` raised 3-workload average decode from **`39.7 → 66.3 tok/s` (`+67%`, Chinese `16.8 → 41.2 tok/s`, `2.45×`)** using reclaimable macOS file pages outside `--max-memory`.
 
-If you use the **Splash Desktop GUI** or connect a coding agent like **DSH (`DeepSeek Harness`)**, use these verified production settings (full JSON preset in [`configs/dsh_splash_presets.json`](configs/dsh_splash_presets.json)):
+### Two-Tier Sampling Strategy (Coding / Agent vs Creative)
 
-- **Splash Memory & State Settings (Important for 48 GB Macs!)**:
-  - **KV cache**: **`bf16` (16-bit lossless)** — avoid leaving it on `8-bit` on 48 GB Macs (`569,344` tokens fit in RAM before spilling seamlessly to 1M on SSD; fixed runtime `25.03 GiB`, dynamic KV/state budget `11.41 GiB`, hard ceiling `36.44 GiB`).
-  - **Cached state**: **`exact` (`fp32`)** — Qwen4 uses Gated DeltaNet (GDN) linear-attention recurrent states in `30/40` layers; leaving `Cached state` on `8-bit` increases long-generation syntax drift.
-  - **Concurrency**: **`1`** at `1M` context (or lower `--max-context 512K` to unlock `2` concurrent lanes).
-  - **Draft model**: Explicitly attach **`RadixArk/Qwen4-35B-A3B-Dflash2`** (`387 MiB`), `--idle-release off`, `--persistent-cache`, `--max-cache-disk 32G`.
-  - **Sampling & Thinking**: `temperature=0.6`, `top_p=0.95`, `top_k=20`, `--thinking-token-budget 4096`, **`presence_penalty=0.0`** (avoid global high `presence_penalty` or unbounded `High` thinking + `temp=1.0` when generating 1,000-line single-file HTML/Three.js in raw chat).
+| Mode | Recommended Sampling | Best For & Verified Trade-Off |
+| :--- | :--- | :--- |
+| **Coding / Agent (Default)** | `temperature=0.60`, `top_p=0.95`, `top_k=20`, `presence_penalty=0.0`, `repetition_penalty=1.0` | Maximum `DFlash2` acceptance (`3.3–4.2 tok/cycle`, `144–193 tok/s`); reproduces `61.71%` LCB v6, `30/30` Hard30, and `92.04%` DeepSWE. |
+| **Creative / Divergent Reasoning** | `temperature=0.80–1.00`, `top_p=0.95`, `top_k=20`, `presence_penalty=0.0`, `repetition_penalty=1.0` | Bare-model verified **`100/100`** zero-garble across `50× T=0.7` & `50× T=1.0` (`20/20` tool calls); higher entropy naturally lowers `DFlash2` speed by `~6%–15%` (e.g., `59.7` vs `63.7 tok/s`). |
 
-<details>
-<summary><strong>Click to copy DSH (<code>cordis.patch.yml</code>) 128K / 256K presets (inherits Splash sampling defaults)</strong></summary>
+### Long-Context Cold Prefill vs Warm Prefix Cache (`--persistent-cache`)
+
+Always keep **`--persistent-cache`** enabled (included in all launcher tiers) so heavy agent tool schemas and long files only pay cold prefill once:
+
+| Prompt Size / Workload | Cold Prefill (1st Turn) | Warm Cache TTFT (Next Turn) | Speedup | Verified Decode |
+| :--- | :---: | :---: | :---: | :---: |
+| **`12.8K`** *(39-tool Agent prompt, M5 Pro)* | `5.83s` | **`0.147s`** | **`40×`** | `172.7 tok/s` |
+| **`77.0K`** *(64K NIAH `3/3`, M5 Pro)* | `33.36s` | **`0.110s`** | **`303×`** | `118.6 tok/s` |
+| **`153.9K`** *(128K NIAH `3/3`, M5 Pro)* | `71.31s` | **`0.116s`** | **`615×`** | `130.8 tok/s` |
+| **`256K`** *(reference estimate)* | `~2–4.5 min` *(chip dependent)* | **`~0.15–0.30s`** | **`>400×`** | Instant reuse |
+
+*(Note: On a base 10-core Apple M5 24 GB running `QAT-3.5bit` in DSH with a `13.8K` 32-tool system prompt, first-turn cold prefill takes `~14.8s`, then drops to **`0.43s`** on turn 2 with `99.4%` prefix cache hit and `83.9 tok/s` decode.)*
+
+---
+
+## Agentic & DeepSeek Harness (DSH) Presets
+
+The v2.5 suite is designed to shine inside multi-turn agentic harnesses (**DeepSeek Harness (DSH)**, **Cline**, **Roo Code**, **Continue**, **Open WebUI**) rather than bare single-shot prompts. Ready-to-use JSON presets for all tiers live in [`configs/dsh_splash_presets.json`](configs/dsh_splash_presets.json).
+
+Sanitized DSH `cordis.patch.yml` snippet (upgraded for `Splash 1.8.1`: `thinkingFormat: openai`, `supportsReasoningEffort: true`, 4-level `reasoningEfforts`, `defaultMaxTokens: 65536`):
 
 ```yaml
-local-splash:
-  displayName: Local Apple Silicon (Splash Qwen4)
-  api: openai-completions
-  baseURL: http://127.0.0.1:18800/v1
-  compat:
-    thinkingFormat: qwen-chat-template
-    maxTokensField: max_tokens
-  defaultContextWindow: 262144
-  defaultMaxTokens: 32768
-  retryPolicy:
-    mode: normal
-    maxRetries: 3
-  models:
-    - id: Qwen4-35B-A3B-LabQAT-128K
-      name: Qwen4-35B-A3B LabQAT · 128K Fast
-      input: [text, image]
-      contextWindow: 131072
-      maxTokens: 32768
-    - id: Qwen4-35B-A3B-LabQAT-256K
-      name: Qwen4-35B-A3B LabQAT · 256K Default
-      input: [text, image]
-      contextWindow: 262144
-      maxTokens: 32768
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      local-splash:
+        displayName: Local Apple Silicon (Splash 1.8.1 · Qwen4-35B-A3B v2.5)
+        api: openai-completions
+        baseURL: http://127.0.0.1:18801/v1   # Use 18800 if running a multi-context guard proxy
+        headers:
+          Authorization: Bearer local-splash
+        compat:
+          thinkingFormat: openai
+          supportsReasoningEffort: true
+          maxTokensField: max_tokens
+        reasoning: high
+        defaultContextWindow: 262144
+        defaultMaxTokens: 65536
+        retryPolicy:
+          mode: normal
+          maxRetries: 3
+        models:
+          - id: Qwen4-35B-A3B-V2.5-DPO-4.5bit
+            name: Qwen4-35B-A3B v2.5 DPO-4.5bit (256K Default)
+            input: [text, image]
+            contextWindow: 262144
+            maxTokens: 65536
+            reasoningEfforts:
+              "off": none
+              low: low
+              high: high
+              xhigh: xhigh
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: local-splash
+    model: Qwen4-35B-A3B-V2.5-DPO-4.5bit
 ```
 
-</details>
+*(If placing a guard proxy in front of Splash for zero-reload 128K/256K/512K/1M aliases, recommended reasoning-effort token budgets are: `low → 2048`, `medium → 8192`, `high → 14336`, `xhigh → 32768`.)*
 
 ---
 
-## 4. Reference Pure-KL Native-BF16 QAT Recipe (`qwen4_mlx_qat/qat_recipe.py`)
+## Benchmark Scorecard & Head-to-Head Comparisons (Full 175/175, Zero Missing Cells)
 
-This repository includes both the exact machine-readable mixed-precision recipe ([`configs/qwen4_35b_a3b_5p2bit_native_bf16.json`](configs/qwen4_35b_a3b_5p2bit_native_bf16.json)) and clean reference implementations in [`qwen4_mlx_qat/qat_recipe.py`](qwen4_mlx_qat/qat_recipe.py):
+### Table 1A — Full 175/175 LiveCodeBench v6 Head-to-Head (`effort=high`)
 
-- **`NativeBF16AffineFakeQuant`**: Group-wise MLX affine STE quantizer (`g64`, `bits ∈ {4, 6, 8}`) that rounds `scale` and `bias` to exact IEEE-754 `bfloat16` inside the forward pass (`0.000%` train-to-MLX cast drift).
-- **`TopKForwardKLLoss`**: Pure distribution-preserving Forward KL (`top_k = 64`, `CE_weight = 0.0`) against the full-precision BF16 teacher — reducing validation Top-64 KL from `0.10535 → 0.08647` (`-17.92%`, and `-28.3%` lower than 3-bit-compressed QAT v1) while raising BF16 Teacher Top-1 token agreement to **`93.97%`** in just 140 zero-shock steps (`655,360` packed tokens on 2× RTX PRO 6000 Blackwell).
-- **`classify_qwen4_module()`**: Deterministic policy router mapping every `Qwen4-35B-A3B` module to its exact QAT tier, bit-width, group size, LoRA rank, and learning rate.
+| Metric | [`lmstudio-community/Qwen4-35B-A3B-MLX-4bit`](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-MLX-4bit) | [`unsloth/Qwen4-35B-A3B-GGUF`](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) (`UD-Q4_K_XL`) | [`Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX) (V1) | **`Bill09219/Qwen4-35B-A3B-DPO-4.5bit-MLX` (v2.5.0)** |
+| :--- | :---: | :---: | :---: | :---: |
+| **LCB v6 Overall (`175/175`)** | `81/175 (46.29%)` | `87/175 (49.71%)` | `96/175 (54.86%)` | **`108/175 (61.71%)`** |
+| **Delta vs `DPO-4.5bit`** | **`+15.42 pp` (+27)** | **`+12.00 pp` (+21)** | **`+6.85 pp` (+12)** | **Winner** |
+| **Easy (`43`)** | `41/43 (95.35%)` | `39/43 (90.70%)` | `41/43 (95.35%)` | **`41/43 (95.35%)`** |
+| **Medium (`52`)** | `28/52 (53.85%)` | `30/52 (57.69%)` | `36/52 (69.23%)` | **`40/52 (76.92%)`** |
+| **Hard (`80`)** | `12/80 (15.00%)` | `18/80 (22.50%)` | `19/80 (23.75%)` | **`27/80 (33.75%)`** *(2.25× MLX-4bit)* |
+| **Format / Backbone (Total Disk)** | MLX `g64` `~20.7 GB` (`32.17 GB`) | GGUF `~22.4 GB` (`llama.cpp`) | MLX `g64` `25.8 GB` (`37.7 GB`) | **MLX `g64` `23.50 GB` (`35.02 GB`)** |
 
-```python
-from qwen4_mlx_qat.qat_recipe import Qwen4TieredQATConfig, classify_qwen4_module
+### Table 1B — Apple Silicon MLX Same-Host Comparison (`Splash 1.8.1 + incoai/DFlash2`, M5 Pro `307 GB/s`)
 
-cfg = Qwen4TieredQATConfig()
-print(classify_qwen4_module("language_model.model.layers.10.mlp.switch_mlp.gate_proj", cfg))
-# ModuleQATPolicy(tier='tier2_sensitive_moe_6bit', bits=6, group_size=64, trainable=True, ...)
-```
+| Metric (`256K int8 KV`) | [`lmstudio-community/MLX-4bit`](https://huggingface.co/lmstudio-community/Qwen4-35B-A3B-MLX-4bit) | [`Bill09219/QAT-5.2bit`](https://huggingface.co/Bill09219/Qwen4-35B-A3B-QAT-5.2bit-MLX) (V1) | **`DPO-4.5bit-MLX (v2.5.0)`** |
+| :--- | :---: | :---: | :---: |
+| **Hard30 Deterministic (`T=0.0`)** | `29/30 (96.7%)` @ `190.0 tok/s` (`103.0s`) | `30/30 (100.0%)` @ `154.3 tok/s` (`100.8s`) | **`30/30 (100.0%)` @ `193.4 tok/s` (`71.9s`)** |
+| **G2 Python Coding (`2500` tok)** | `151.3 tok/s` | `116.4 tok/s` | **`130.1 tok/s`** *(`+11.8%` vs V1)* |
+| **G2 Warm-KV Tool Call (`12.9K`)** | `190.3 tok/s` | `135.2 tok/s` | **`172.7 tok/s`** *(`+27.7%` vs V1)* |
+| **G2 4-Way Parallel Aggregate** | `171.3 tok/s` | `155.1 tok/s` | **`167.4 tok/s`** *(`+7.9%` vs V1)* |
+| **256K Resident RAM / Native 1M (48 GB)** | `22 GB` / Yes | `25 GB` / No *(852K cap)* | **`24 GB` / Yes (Native 1M)** |
+| **Native BF16 Scales Audit** | `894/894` BF16 (`0` FP16) | `100%` BF16 (`0` FP16) | **`876/876` BF16 (`0` FP16)** |
+
+### Table 2 — Flagship Deep Production Verification (`DPO-4.5bit-MLX`)
+
+- **DeepSWE v1.1 (4 Repos / 3 Languages, Official Docker Verifier)**: **`92.04%` Macro Partial** · **`97.70%` Micro F2P (`383/392`)** · **`99.95%` Macro P2P** (`httpx 100.0% Full` · `fastapi 99.88%` · `drizzle-orm 99.86%` · `go-git 68.42%`)
+- **BigCodeBench-Hard (`v0.1.4`, Full-Dep Python 3.11)**: **`36/131 (27.48%)`** canonical-runnable · **`37/148 (25.00%)`** all-148 (`0` missing packages)
+- **Bare-Model Stress (No Proxy / No `min_p`)**: **`100/100` zero-fault** (`T=0.7` & `T=1.0`, 50 turns each: `0` garble, `0` skip, `0` loop, `20/20` tool calls)
+- **Long-Context NIAH (`77K` / `154K`)**: **`3/3` & `3/3` (`100%`)** (warm TTFT `0.110s / 0.116s`, decode `118.6 / 130.8 tok/s`)
+- **8-Domain BF16 Teacher Fidelity**: **`94.40%` Top-1** · `KL64 = 0.0297` · `DFlash2 cos = 0.963–0.982`
 
 ---
 
-## Installation & Testing
+## Runtime & M1/M2 Compatibility Matrix (Honest Verification Scope)
 
-Zero third-party dependencies are required for `qwen4-mlx-audit`, `qwen4-mlx-launch`, and `qwen4-mlx-bench` (Python `>= 3.9` standard library only). Optional PyTorch STE modules activate when installed with `.[qat]`.
+All v2.5 checkpoints use standard MLX affine Safetensors (`model_type="qwen4_moe"`, `quantization.mode="affine"`, 100% Native BF16 scales, tensor-level mixed `{2,3,4,5,6,8}-bit` & `{g64,g128}`, and 128-shard 4-bit `g64` `ple4`):
+
+| Runtime / Fork | Status | Exact Compatibility Notes |
+| :--- | :---: | :--- |
+| **`Splash >= 1.8.1` (Official, M3 / M4 / M5)** | **Verified (Primary)** | All 3 tiers end-to-end verified: `ple4` SSD streaming, mixed 2/3/4/5/6/8-bit, `--expert-memory auto` LRU streaming, `int8`/`nvfp4` KV, `--activations auto` (M5 GPU Family 10), and `incoai/DFlash2`. |
+| **`paperniuk/splash` (`splash-m1`, M1 / M2 fork)** | **Expected (Not Tested Locally)** | Should run on M1/M2 once synced with upstream Splash 1.8.x (`qwen4_moe` + `ple4` g64 + mixed-bit expert streaming); not locally benchmarked on physical M1/M2 hardware—community feedback welcome. |
+| **`oMLX` (`jundot/omlx`)** | **Compatible (32 GB+ Rec.)** | Recent builds supporting `qwen4_moe` + `qwen4_ple_ssd_offload` load standard MLX affine mixed-bit weights; lacks Splash's NVFP4 KV + expert LRU streaming, so 24G/16G/8G Macs should strongly prefer `Splash 1.8.1`. |
+| **`mlx-lm`** | **Upstream Only (32–64 GB+)** | Requires recent upstream builds supporting `qwen4_moe` + sharded `ple_embedding`; no expert LRU SSD streaming (not recommended for `<= 24 GB` Macs). |
+| **`LM Studio` (MLX backend)** | **Unverified in GUI** | Not tested in GUI; requires `Try mmap()` on and `mlock` off to avoid loading the 11.52 GB `ple4` table into RAM, plus bundled `mlx-lm` support for sharded `ple4` and per-tensor mixed bitwidths. |
+| **`LocalKVFlash`** | **Unverified** | Not tested on v2.5 `ple4` + mixed 2/3/5-bit checkpoints. |
+
+---
+
+## Zero-Download MLX Safetensors Auditor & Smoke Bench
+
+Inspect **any** HuggingFace or local MLX checkpoint in ~2 seconds via HTTP Range requests (downloads only Safetensors JSON headers, never multi-GB weights):
 
 ```bash
 pip install -e .
-# Optional: enable PyTorch NativeBF16AffineFakeQuant & TopKForwardKLLoss
-pip install -e ".[qat]"
 
-# Run full unit test suite
+# Audit any official v2.5 tier in 2 seconds (zero weight download!)
+qwen4-mlx-audit --tier 4.5bit
+qwen4-mlx-audit --tier 3.5bit   # Verifies 0 F16 scales, 0 2-bit across all 40 main layers, 128/128 ple4 shards
+qwen4-mlx-audit --tier 2.6bit
+
+# Audit any third-party HF MLX repo or local directory
+qwen4-mlx-audit --repo <org>/<model-mlx> --drift-sim
+qwen4-mlx-audit --local-dir ./Qwen4-35B-A3B-DPO-4.5bit-MLX
+
+# Run deterministic TTFT + decode tok/s smoke benchmark against your local Splash 1.8.1 endpoint
+qwen4-mlx-bench --base-url http://127.0.0.1:18801/v1 --model Qwen4-35B-A3B-V2.5-DPO-4.5bit
+```
+
+What `qwen4-mlx-audit` verifies automatically:
+1. **Native-BF16 Scale Check**: Counts `BF16` vs `F16` `.scales`/`.biases` (`0` F16 across all 3 v2.5 repos: `876` BF16 scales + `876` BF16 biases).
+2. **Main-Layer Zero-2bit Check**: Distinguishes main Transformer layers (`language_model.model.layers.0..39`) from unused auxiliary `mtp.layers.0` (confirms `QAT-3.5bit` has **0** 2-bit modules across all 40 main layers).
+3. **Sharded `ple4` Integrity Check**: Verifies all `128/128` sharded `ngram_embedding.shards.*` tensors and separates SSD-streamed PLE size from Splash resident RAM.
+4. **Mixed-Bitwidth Distribution**: Reports exact per-`(bits, group_size)` counts across `{2,3,4,5,6,8}-bit` and `{g32,g64,g128}`.
+
+---
+
+## Repository Scope & V1 Legacy Archive
+
+- **What is open-sourced here**: The `v2.5.0` Apple Silicon auto-tuned launcher (`qwen4_mlx_qat/launch.py`, `scripts/run_splash_mac.sh`), DSH + Splash 1.8.1 presets (`configs/dsh_splash_presets.json`), public v2.5 suite metadata (`configs/qwen4_35b_a3b_v25_suite.json`), zero-download MLX auditor (`qwen4_mlx_qat/audit.py`), smoke bench (`qwen4_mlx_qat/bench.py`), and the legacy V1 Pure-KL QAT reference implementation (`qwen4_mlx_qat/qat_recipe.py`, `configs/qwen4_35b_a3b_5p2bit_native_bf16.json`).
+- **What stays private**: V2.5 post-training LoRA weights, DPO/RFT/3D synthetic corpora, and Stage-B QAT training recipes are intentionally not included in this repository.
+
+## Development & Tests
+
+```bash
 python3 -m unittest discover -s tests -v
 ```
 
----
+## License
 
-## Repository Structure
-
-```text
-qwen4-mlx-qat/
-├── assets/
-│   ├── architecture_banner.svg         # Tiered mixed-precision & PLE streaming overview
-│   └── benchmarks_m5pro.svg            # DeepSWE v1.1 & 32K-512K M5 Pro 48GB benchmarks
-├── configs/
-│   ├── dsh_splash_presets.json         # Verified 48GB Splash v1.7.7 + DSH 128K/256K presets
-│   └── qwen4_35b_a3b_5p2bit_native_bf16.json
-├── qwen4_mlx_qat/
-│   ├── audit.py                        # Zero-download remote & local MLX safetensors auditor
-│   ├── qat_recipe.py                   # Native-BF16 STE quantizer, Top-K Forward KL & tier policy
-│   ├── launch.py                       # Auto-tuned Apple Silicon Splash + DFlash2 launcher
-│   └── bench.py                        # Zero-dependency TTFT / tok/s / deterministic smoke suite
-├── scripts/
-│   └── run_splash_mac.sh               # Convenience shell launcher
-└── tests/
-    └── test_toolkit.py                 # Unit tests for drift math, auditor, QAT recipe & launcher
-```
-
----
-
-## Acknowledgements & License
-
-- **Base Model**: [`Qwen/Qwen4-35B-A3B`](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Apache-2.0)
-- **Serving Runtime**: [`incoai/splash`](https://github.com/incoai/splash) (NVMe PLE streaming + lossless BF16 KV + DFlash2 speculative decoding)
-- **Speculative Draft**: [`RadixArk/Qwen4-35B-A3B-Dflash2`](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2)
-- **License**: Released under **[Apache License 2.0](LICENSE)**.
+Apache 2.0 (inherits from `Qwen/Qwen4-35B-A3B`).

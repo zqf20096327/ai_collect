@@ -20,8 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/github/v/release/Parad0x-Labs/vool?style=for-the-badge&label=Download_macOS,_Windows_%26_Linux&color=ea580c&labelColor=1c1917" alt="Download latest VOOL Goblin release for macOS, Windows, and Linux" /></a>
-  <a href="https://github.com/Parad0x-Labs/vool/releases/latest"><img src="https://img.shields.io/github/downloads/Parad0x-Labs/vool/total?style=for-the-badge&label=downloads&labelColor=1c1917&color=ea580c" alt="VOOL total downloads" /></a>
+  <a href="#install"><img src="docs/assets/badge-release.svg" alt="Download latest VOOL Goblin release for macOS, Windows, and Linux" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool/stargazers"><img src="docs/assets/badge-stars.svg" alt="Star Parad0x-Labs/vool on GitHub" /></a>
+  <a href="https://github.com/Parad0x-Labs/vool/releases/latest"><img src="docs/assets/badge-downloads.svg" alt="VOOL total downloads" /></a>
   <a href="docs/ARCHITECTURE.md"><img src="https://img.shields.io/badge/0_npm_deps-~115_MiB_RAM-eee8d5?style=for-the-badge&labelColor=1c1917" alt="Zero runtime npm dependencies and ~115 MiB RAM" /></a>
   <a href="#8-family-iterative-coding--prompt-caching-benchmark-vool-desktop-v10"><img src="https://img.shields.io/badge/KV_Cache-83.4%25--97.2%25_Hit-eee8d5?style=for-the-badge&labelColor=1c1917" alt="83.4% to 97.2% KV prompt cache hit rate" /></a><br />
   <a href="SECURITY.md"><img src="https://img.shields.io/badge/PQ--TLS-X25519MLKEM768_%2B_SHA3--512-22c55e?labelColor=1c1917" alt="Hybrid Post-Quantum TLS X25519MLKEM768 and SHA3-512" /></a>
@@ -33,13 +34,27 @@
 
 <p align="center">
   <a href="#install"><strong>Install</strong></a> ·
-  <a href="#inside-the-v108-workbench"><strong>Screenshots</strong></a> ·
+  <a href="#inside-the-v109-workbench"><strong>Screenshots</strong></a> ·
   <a href="#why-goblin-edition"><strong>9 Engineering Pillars</strong></a> ·
   <a href="#sealed-competitive-benchmarks"><strong>H2H Benchmarks</strong></a> ·
   <a href="#8-family-iterative-coding--prompt-caching-benchmark-vool-desktop-v10"><strong>8-Family Cache Proof</strong></a> ·
   <a href="docs/ARCHITECTURE.md"><strong>Architecture</strong></a> ·
   <a href="FOR-AI-AGENTS.md"><strong>Facts with Proof</strong></a> ·
   <a href="SECURITY.md"><strong>Security</strong></a>
+</p>
+
+<p align="center">
+  <sub><strong>Guides on <a href="https://vool.dev">vool.dev</a>:</strong>
+  <a href="https://vool.dev/local-ai">Local AI (<code>$0</code> Offline)</a> ·
+  <a href="https://vool.dev/openrouter-desktop">OpenRouter Desktop</a> ·
+  <a href="https://vool.dev/free-ai-apis">Free AI APIs</a> ·
+  <a href="https://vool.dev/compare">Compare Agents</a> ·
+  <a href="https://vool.dev/cloud-pass">Cloud Pass</a> ·
+  <a href="https://vool.dev/news">VOOL News</a></sub>
+</p>
+
+<p align="center">
+  <sub>⭐ <strong>100% Independent &amp; Open Source (<code>Apache-2.0</code>, <code>0</code> telemetry, <code>0</code> VC lock-in):</strong> If VOOL saves you RAM, cloud tokens, or subscription fees, please <a href="https://github.com/Parad0x-Labs/vool"><strong>click ★ Star at the top-right of this repo</strong></a> so more builders can discover it.</sub>
 </p>
 
 > **What is VOOL Goblin (`v1.0.9`)?** **VOOL Desktop** (`1.0.9`) is a clean-sheet local-first AI agent and coding assistant engineered without Electron bloat (`0` `node_modules`, `<40K` core engine LOC across 30 focused ESM modules + a `<700` LOC native **Tauri v2** Rust shell). Run **100% offline at `$0.00`** on hardware-matched local models (Ollama, Apple MLX, LM Studio, `llama.cpp` with automatic Apple Metal, NVIDIA `CUDA`, and AMD `ROCm` VRAM sizing), or connect your own OpenRouter key over **hybrid Post-Quantum TLS (`X25519MLKEM768`)** with byte-exact KV prompt caching and zero private-memory leakage. Looking for the legacy Python `0.8.x` beta? See [`Parad0x-Labs/vool-legacy`](https://github.com/Parad0x-Labs/vool-legacy).
@@ -226,7 +241,7 @@ Outside developers can understand the entire codebase in 5 minutes and get CI fe
 
 ## Support VOOL
 
-VOOL is free, open-source, and **Apache-2.0 licensed** (see [LICENSE](LICENSE) and [TRADEMARKS.md](TRADEMARKS.md)). If VOOL saves you time or cloud spend, star the repository or [sponsor Parad0x Labs on GitHub](https://github.com/sponsors/Parad0x-Labs).
+VOOL is `$0` forever, `0`-telemetry, and **Apache-2.0 licensed** (see [LICENSE](LICENSE) and [TRADEMARKS.md](TRADEMARKS.md)). If VOOL saves you RAM, cloud tokens, or `$20–$200/mo` AI subscriptions, **[click ★ Star on `Parad0x-Labs/vool`](https://github.com/Parad0x-Labs/vool)** (top-right of this page) or [sponsor Parad0x Labs on GitHub](https://github.com/sponsors/Parad0x-Labs).
 
 ---
 

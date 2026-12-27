@@ -15,6 +15,8 @@ settings change is refused before it leaves the browser.
 
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-db2777)](LICENSE)
 [![CI](https://github.com/onlyreadai/onlyread/actions/workflows/ci.yml/badge.svg)](https://github.com/onlyreadai/onlyread/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/onlyreadai/onlyread)](https://github.com/onlyreadai/onlyread/stargazers)
+[![Contributors](https://img.shields.io/github/contributors/onlyreadai/onlyread)](https://github.com/onlyreadai/onlyread/graphs/contributors)
 ![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
 ![Tested sites](https://img.shields.io/badge/tested%20sites-100%2B-0f9f6e)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-f472b6)](CONTRIBUTING.md)

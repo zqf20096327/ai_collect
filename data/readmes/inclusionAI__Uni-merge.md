@@ -21,7 +21,7 @@
   <a href="#methods"><img src="https://img.shields.io/badge/Merge%20Toolkit-17%20Baselines-4f46e5?style=flat-square&logo=pytorch&logoColor=white" alt="Merge Toolkit · 17 Baselines"></a>
   <a href="https://arxiv.org/abs/2612.38977"><img src="https://img.shields.io/badge/Paper-arXiv%3A2612.38977-b91c1c?style=flat-square&logo=arxiv&logoColor=white" alt="CalibFlow Technical Report · arXiv:2612.38977"></a>
   <a href="https://huggingface.co/inclusionAI/MergeBench-VL"><img src="https://img.shields.io/badge/Benchmark-MergeBench--VL-0f766e?style=flat-square&logo=huggingface&logoColor=white" alt="Benchmark · MergeBench-VL"></a>
-  <a href="https://huggingface.co/collections/inclusionAI/uni-merge"><img src="https://img.shields.io/badge/HuggingFace-8%20Checkpoints-fbbf24?style=flat-square&logo=huggingface&logoColor=111827" alt="HuggingFace Collection"></a>
+  <a href="https://huggingface.co/collections/inclusionAI/uni-merge"><img src="https://img.shields.io/badge/HuggingFace-9%20Models%20(%2BGGUF)-fbbf24?style=flat-square&logo=huggingface&logoColor=111827" alt="HuggingFace Collection"></a>
   <a href="#agent-auto-merge"><img src="https://img.shields.io/badge/Agent-Auto--Merge%20Skill-0ea5e9?style=flat-square" alt="Agent · Auto-Merge Skill"></a>
   <a href="mailto:yanhong.sjtu@gmail.com"><img src="https://img.shields.io/badge/Contact-yanhong.sjtu%40gmail.com-0d9488?style=flat-square&logo=gmail&logoColor=white" alt="Contact · Yan Hong"></a>
 </p>
@@ -46,9 +46,9 @@
 > Follow the latest **open-weight models**, **in-house merging algorithms**, **merging benchmarks**, and **toolkit releases** — synced with our [Project Page](https://www.inclusion-ai.org/Uni-merge/#releases).
 
 ### `2026-12`
-- **📦 Models** — Released **[Domain-Mix 16-in-1](#domain-mix-16in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→81.0` **+29.8**, `GSM8K` `69.8→95.4` **+25.6**, `EmbSpatial` `70.4→81.6` **+11.2**, `ScreenSpot-Pro` `41.8→46.9` **+5.1**; **0.8B** `MMLU` `3.9→52.8` **+49.0**, `GSM8K` `0.0→49.0` **+49.0**, `MATH-500` `0.0→30.6` **+30.6**) & **[General-10in1](#general-10in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→87.4` **+36.2**, `LiveCodeBench` `26.9→48.6` **+21.7**; 2B `GSM8K` `20.7→79.8` **+59.1**; **0.8B** `GSM8K` `0.0→46.1` **+46.1**, `ARC-C` `43.4→72.3` **+28.8**). ([🤗 HF Collection](https://huggingface.co/collections/inclusionAI/uni-merge))
-- **🔬 Methods** — Open-sourced in-house **[CalibFlow](#methods)** (general anchor `λ_gen` + smooth 2-pass IRLS), **[CADS-Flow](#methods)** (lightweight specialist-only dual-subspace spectral flow), and **[ModuleFit](#methods)** (hierarchical module activation fitting, powering Domain-Mix 2B). ([CalibFlow Technical Report · arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) · ModuleFit paper coming soon)
-- **🧰 Toolkit & Agent** — Launched **Uni-merge Toolkit** (**17 baselines**) & **[Auto-Merge Agent](#agent-auto-merge)** ([`SKILL.md`](skills/unimerge-auto-merge/SKILL.md) + 9-domain answer-free calibration builder).
+- **📦 Models** — Released **[Uni-Merge-Qwen4-35B-A3B-General-10in1](#qwen4-moe-10in1)** (our first **256-expert Sparse-MoE Full + LoRA Hybrid** 10-in-1 VLM, 100% Apache-2.0: `All-19` `75.13→77.64` **+2.51**, `SecEval` **+17.40**, `C-Eval` **+16.27**, `CTI-MCQ` **+11.40**, `IFEval` **+5.36**, `MATH-500` **+3.40**, `HumanEval+` **+3.05**, `LiveCodeBench` **+2.86**, `BFCL-MT` **+2.63**, `BFCL-v3` **+2.02**, `TVGBench-Halo` **+1.59**) with **in-repo official `imatrix` GGUFs** (`gguf/`: `Q8_0` + `Q4_K_M` + unquantized `mmproj-F16`) bundled across **all 9 released models** (**Qwen4-35B-A3B** & **Qwen3.5-0.8B/2B/4B/9B**); alongside **[Domain-Mix 16-in-1](#domain-mix-16in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→81.0` **+29.8**, `GSM8K` `69.8→95.4` **+25.6**, `EmbSpatial` `70.4→81.6` **+11.2**; **0.8B** `MMLU` `3.9→52.8` **+49.0**) & **[General-10in1](#general-10in1)** (`0.8B/2B/4B/9B`, e.g., 9B `MATH-500` `51.2→87.4` **+36.2**, `LiveCodeBench` `26.9→48.6` **+21.7**; 2B `GSM8K` `20.7→79.8` **+59.1**). ([🤗 HF Collection](https://huggingface.co/collections/inclusionAI/uni-merge))
+- **🔬 Methods** — Open-sourced in-house **[CalibFlow](#methods)** (general anchor `λ_gen` + smooth 2-pass IRLS, now adapted for **Sparse-MoE** with Base-Anchored Zero-Init, relative-norm trust region, 3D expert-slice calibration, and router/PLE/vision protection — see [MoE Support](#moe-support)), **[CADS-Flow](#methods)** (lightweight specialist-only dual-subspace spectral flow), and **[ModuleFit](#methods)** (hierarchical module activation fitting, powering Domain-Mix 2B & 0.8B). ([CalibFlow Technical Report · arXiv:2612.38977](https://arxiv.org/abs/2612.38977) · [PDF](https://arxiv.org/pdf/2612.38977) · ModuleFit paper coming soon)
+- **🧰 Toolkit & Agent** — Upgraded **Uni-merge Toolkit** (**17 baselines**, now supporting **6 Qwen Sparse-MoE families**, zero-copy Full + LoRA hybrid merging, and lossless SparseDelta streaming — see [MoE Support](#moe-support)) & **[Auto-Merge Agent](#agent-auto-merge)** ([`SKILL.md`](skills/unimerge-auto-merge/SKILL.md) + 9-domain answer-free calibration builder).
 - **🧪 Benchmark** — Released **[MergeBench-VL](https://huggingface.co/inclusionAI/MergeBench-VL)** (Apache-2.0): a standardized **12-expert** suite across two backbones (**`Qwen3.5-9B`** & **`Gemma-4-12B-IT`**, both available now · 6 domains: `Grounding / Chart / VQA / OCR / GUI / Embodied`), complete with **per-expert calibration/validation datasets** (`validation_dataset/`: `1k/` base-wrong expert-right, `3k/` random pool, `qwen_expert_responses_256/`, 31,771 shared images) and **25 reproducible eval baselines** (18 domain + 7 general).
 
 <a id="models"></a>
@@ -57,6 +57,36 @@
 > [!TIP]
 > **Which series should I use?** Choose **[Domain-Mix 16-in-1](#domain-mix-16in1)** for broadest General + Vertical coverage (10 general + 6 medical/e-commerce/embodied/multilingual specialists), or **[General-10in1](#general-10in1)** for peak general & reasoning gains.
 > Tables below mirror our [Project Page](https://www.inclusion-ai.org/Uni-merge/#models): each cell reports **category-level average gain vs Base** (`+Δ` across improved benchmarks) alongside top benchmark jumps. Full positive-gain breakdowns (`Category | Benchmark | Base | UniMerge | Δ vs Base`) live in each [HuggingFace model card](https://huggingface.co/collections/inclusionAI/uni-merge) and the interactive explorer.
+
+<a id="qwen4-moe-10in1"></a>
+### ⚡ UniMerge Qwen4-MoE 10-in-1 Series (Sparse-MoE Hybrid · 3 Full + 7 LoRA · Apache-2.0)
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Model</th>
+      <th rowspan="2" align="center">Avg Gain<br><sub>(vs Base)</sub></th>
+      <th align="center">General Benchmarks</th>
+      <th colspan="3" align="center">Specialist Benchmarks</th>
+    </tr>
+    <tr>
+      <th align="center">General-9 (6 gains)</th>
+      <th align="center">LLM Specialist</th>
+      <th align="center">MLLM Specialist</th>
+      <th align="center">Thinking Reasoning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1"><strong>UniMerge Qwen4-35B-A3B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen4-35B-A3B · 3 Full + 7 LoRA · Base-Anchored CalibFlow</sub></td>
+      <td align="center"><strong>+4.7</strong><br><sub>14 gains (All-19 +2.5)</sub></td>
+      <td align="center"><strong>+4.0</strong><br><sub>C-Eval 59.8→76.1, IFEval +5.4, MMMU +1.0</sub></td>
+      <td align="center"><strong>+6.9</strong><br><sub>SecEval 60.6→78.0, CTI-MCQ +11.4, HE+ +3.1, BFCL +2.0</sub></td>
+      <td align="center"><strong>+1.6</strong><br><sub>TVGBench-Halo 34.6→36.2</sub></td>
+      <td align="center"><strong>+3.1</strong><br><sub>MATH-500 79.6→83.0, LiveCode +2.9</sub></td>
+    </tr>
+  </tbody>
+</table>
 
 <a id="domain-mix-16in1"></a>
 ### 🚀 UniMerge Domain-Mix 16-in-1 Series (Flagship · General + Vertical)
@@ -80,7 +110,7 @@
   </thead>
   <tbody>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1"><strong>UniMerge 9B</strong></a><br><sub>Qwen3.5-9B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1"><strong>UniMerge 9B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-9B</sub></td>
       <td align="center"><strong>+7.5</strong><br><sub>19 gains</sub></td>
       <td align="center"><strong>+1.6</strong><br><sub>MMStar +3.0</sub></td>
       <td align="center"><strong>+21.5</strong><br><sub>GSM8K 69.8→95.4</sub></td>
@@ -90,7 +120,7 @@
       <td align="center"><strong>+20.6</strong><br><sub>MATH-500 51.2→81.0</sub></td>
     </tr>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1"><strong>UniMerge 4B</strong></a><br><sub>Qwen3.5-4B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1"><strong>UniMerge 4B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-4B</sub></td>
       <td align="center"><strong>+8.0</strong><br><sub>22 gains</sub></td>
       <td align="center"><strong>+6.9</strong><br><sub>MMMU 40.4→56.3</sub></td>
       <td align="center"><strong>+18.1</strong><br><sub>MMLU 57.0→83.0</sub></td>
@@ -100,7 +130,7 @@
       <td align="center"><strong>+15.7</strong><br><sub>MATH-500 50.4→79.0</sub></td>
     </tr>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1"><strong>UniMerge 2B</strong></a><br><sub>Qwen3.5-2B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1"><strong>UniMerge 2B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-DomainMix-16in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-2B</sub></td>
       <td align="center"><strong>+11.1</strong><br><sub>21 gains</sub></td>
       <td align="center"><strong>+3.2</strong><br><sub>MMMU 36.0→43.4</sub></td>
       <td align="center"><strong>+46.1</strong><br><sub>GSM8K 20.7→81.0</sub></td>
@@ -110,7 +140,7 @@
       <td align="center"><strong>+24.8</strong><br><sub>MATH-500 12.0→57.8</sub></td>
     </tr>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1"><strong>UniMerge 0.8B</strong></a><br><sub>Qwen3.5-0.8B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1"><strong>UniMerge 0.8B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-0.8B</sub></td>
       <td align="center"><strong>+12.1</strong><br><sub>20 gains</sub></td>
       <td align="center"><strong>+10.5</strong><br><sub>ARC-C 43.4→66.3, IFEval +4.8</sub></td>
       <td align="center"><strong>+49.0</strong><br><sub>MMLU 3.9→52.8, GSM8K +49.0</sub></td>
@@ -142,7 +172,7 @@
   </thead>
   <tbody>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1"><strong>UniMerge 9B</strong></a><br><sub>Qwen3.5-9B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1"><strong>UniMerge 9B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-9B</sub></td>
       <td align="center"><strong>+8.4</strong><br><sub>18 gains</sub></td>
       <td align="center"><strong>+1.3</strong><br><sub>MMStar 67.5→70.8</sub></td>
       <td align="center"><strong>+22.8</strong><br><sub>GSM8K 69.8→96.1, MMLU +19.3</sub></td>
@@ -150,7 +180,7 @@
       <td align="center"><strong>+23.7</strong><br><sub>MATH-500 51.2→87.4, LiveCode +21.7</sub></td>
     </tr>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1"><strong>UniMerge 4B</strong></a><br><sub>Qwen3.5-4B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1"><strong>UniMerge 4B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-4B</sub></td>
       <td align="center"><strong>+10.4</strong><br><sub>16 gains</sub></td>
       <td align="center"><strong>+8.5</strong><br><sub>MMMU 40.4→60.7, BBH +18.5</sub></td>
       <td align="center"><strong>+19.0</strong><br><sub>MMLU 57.0→80.4, GSM8K +18.9</sub></td>
@@ -158,7 +188,7 @@
       <td align="center"><strong>+17.9</strong><br><sub>MATH-500 50.4→80.4</sub></td>
     </tr>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1"><strong>UniMerge 2B</strong></a><br><sub>Qwen3.5-2B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1"><strong>UniMerge 2B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-2B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-2B</sub></td>
       <td align="center"><strong>+18.7</strong><br><sub>14 gains</sub></td>
       <td align="center"><strong>+4.5</strong><br><sub>MMMU 36.0→48.6</sub></td>
       <td align="center"><strong>+47.7</strong><br><sub>GSM8K 20.7→79.8, MMLU +36.4</sub></td>
@@ -166,7 +196,7 @@
       <td align="center"><strong>+34.0</strong><br><sub>MATH-500 12.0→65.8, GPQA +34.3</sub></td>
     </tr>
     <tr>
-      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1"><strong>UniMerge 0.8B</strong></a><br><sub>Qwen3.5-0.8B</sub></td>
+      <td align="left"><a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1"><strong>UniMerge 0.8B</strong></a> · <a href="https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-General-10in1/tree/main/gguf">GGUF</a><br><sub>Qwen3.5-0.8B</sub></td>
       <td align="center"><strong>+16.1</strong><br><sub>14 gains</sub></td>
       <td align="center"><strong>+16.0</strong><br><sub>ARC-C 43.4→72.3, MMBench +18.8</sub></td>
       <td align="center"><strong>+39.9</strong><br><sub>GSM8K 0.0→46.1, MMLU +33.6</sub></td>
@@ -183,8 +213,9 @@
 <a id="methods"></a>
 ## 🧰 Merge Toolkit
 
-- **17 merging methods** — Run CalibFlow, CADS-Flow, ModuleFit, and other methods across PMB, SMB, and EMPP from one CLI.
-- **LLM and MLLM merging** — Combine text and multimodal experts while keeping text-only updates out of vision layers.
+- **17 merging methods** — Run CalibFlow (dense & Sparse-MoE), CADS-Flow, ModuleFit, and 14 baselines across PMB, SMB, and EMPP from one CLI.
+- **Dense & Sparse-MoE LLM/MLLM merging** — Supports dense models (`Qwen3.5`, `Gemma-4`, etc.) and **6 Qwen Sparse-MoE families** with text-only vision isolation (see [Sparse-MoE Architecture Support](#moe-support)).
+- **Zero-copy hybrid inputs** — Mix full BF16 weights, PEFT / 3D MoE LoRAs, and lossless streaming SparseDeltas without writing expanded intermediate checkpoints.
 - **Auto-Merge Agent** — Discover experts, audit licenses, prepare answer-free calibration data (16–256 samples per expert for CADS-Flow and CalibFlow), and plan the merge.
 
 ### Supported Merging Methods (17 Baselines)
@@ -213,6 +244,22 @@ Calibration budgets are per expert and configurable via `--samples-per-expert` (
 
 CalibFlow extends CADS-Flow-IRLS with a general-domain Gram regularizer whose target update is zero relative to the Base. A pilot spectral solve estimates specialist functional residuals. Robust, bounded smooth-tanh weights then determine a second solve. The frozen activation carrier makes it possible to reuse verified Gram statistics across runs with different solver settings. The default `lambda_gen` is 0, and a positive value requires an independent general-domain calibration source.
 
+<a id="moe-support"></a>
+### 🧩 Sparse-MoE Architecture Support
+
+Uni-merge natively adapts our in-house **CalibFlow** solver and checkpoint pipeline to **Sparse-MoE** backbones across **6 Qwen MoE families** (verified by 207 unit tests):
+
+| MoE Architecture (`model_type`) | Preset Scope Dir (`--parameter-scope`) | Representative Backbones |
+| :--- | :--- | :--- |
+| `qwen4_moe` | [`configs/qwen4-moe/`](configs/qwen4-moe/) | `Qwen/Qwen4-35B-A3B` (256-expert Top-8 MoE + PLE + Vision) |
+| `qwen4_exp` | [`configs/qwen4-exp/`](configs/qwen4-exp/) | `Qwen/Qwen3.8-Flash-Next` (125B+ Sparse-MoE + PLE + Vision) |
+| `qwen3_5_moe` | [`configs/qwen35-moe/`](configs/qwen35-moe/) | `Qwen3.5-MoE` hybrid linear-attention + MoE models |
+| `qwen3_vl_moe` · `qwen3_moe` · `qwen2_moe` | [`configs/qwen-moe/`](configs/qwen-moe/) | `Qwen3-VL-MoE`, `Qwen3-30B-A3B`, `Qwen2-57B-A14B` |
+
+- **In-House MoE Merging (`CalibFlow` / `TR-CalibFlow`)**: Per-expert-slice calibration for 3D fused routed experts (`gate_up_proj`, `down_proj`, with automatic `alpha=0` fallback on unrouted slices), Base-Anchored Zero-Init (`--calibflow-init-mode zero`) + relative-norm trust-region cap (`--calibflow-trust-cap`) to tame outlier full-SFT experts, Active-Only per-layer participation (preventing `1/K` dilution of surgical adapters), and automatic protection of MoE routers (`mlp.gate`), PLE / N-gram tables, `mtp.*`, and untouched vision layers.
+- **Zero-Copy Hybrid Full + PEFT LoRA** ([`core/checkpoint_audit/lora.py`](core/checkpoint_audit/lora.py)): Materializes standard 2D LoRAs, non-prefixed text-backbone LoRAs, `modules_to_save`, and 3D MoE `ParamWrapper` LoRAs on-the-fly alongside full BF16 checkpoints.
+- **Lossless SparseDelta Streaming** ([`scripts/extract_sparse_delta.py`](scripts/extract_sparse_delta.py) · [`core/checkpoint_audit/sparse_delta.py`](core/checkpoint_audit/sparse_delta.py)): Extracts and streams lossless sparse deltas for 100B+ MoE checkpoints (`60×+` disk compression) without staging full duplicate weights.
+
 <details><summary><strong>🗂️ Repository Structure</strong></summary>
 
 ```text
@@ -227,20 +274,26 @@ Uni-merge/
 |-- configs/
 |   |-- launcher.json         # Default seed and calibration budgets
 |   |-- with-vision/          # 17 full-modality scope presets
-|   `-- without-vision/       # 17 language-only scope presets
+|   |-- without-vision/       # 17 language-only scope presets
+|   |-- qwen4-moe/            # Qwen4-35B-A3B Sparse-MoE presets & expert rosters
+|   |-- qwen4-exp/            # Qwen3.8-Flash-Next (125B+) Sparse-MoE presets
+|   |-- qwen35-moe/           # Qwen3.5-MoE scope presets
+|   `-- qwen-moe/             # Generalized Qwen3-MoE / Qwen3-VL-MoE / Qwen2-MoE presets
 |-- core/
 |   |-- baseline.py           # Planning and backend orchestration
-|   |-- parameter_scope.py    # Declarative parameter selection
-|   `-- checkpoint_audit/     # Safetensors and tokenizer audits
+|   |-- parameter_scope.py    # Declarative parameter selection (incl. 3D MoE & routers)
+|   |-- resource_probe.py     # GPU/VRAM & memory probe (dense + MoE PLE-aware)
+|   `-- checkpoint_audit/     # Safetensors, virtual PEFT LoRA, SparseDelta & tokenizer audits
 |-- docs/
 |   |-- CALIBRATION_DATA.md   # Public registry and private data guide
 |   `-- index.html            # Bilingual project page and Expert Radar
 |-- scripts/
 |   |-- prepare_calib.py      # Build and validate answer-free packs
+|   |-- extract_sparse_delta.py # Streaming lossless sparse-delta extractor for 100B+ MoE
 |   |-- auto_merge.py         # Discover, audit, plan and run
 |   |-- merge.py              # Unified command-line launcher
 |   |-- check_dependencies.py # Structural and runtime checks
-|   `-- run_tests.py          # Unified test runner
+|   `-- run_tests.py          # Unified test runner (207 tests incl. MoE/LoRA/SparseDelta)
 |-- skills/unimerge-auto-merge/SKILL.md  # Portable agent workflow
 |-- tests/                    # Interface, solver, and integration tests
 |-- LEGAL.md

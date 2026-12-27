@@ -99,6 +99,7 @@ Chat clients, local workspaces, and web apps for day-to-day interaction with a c
 
 Interfaces that give a companion a home-like space, phone-like surface, or persistent private environment beyond a plain chat window.
 
+- [小手机 (Xiaoshouji)](https://github.com/zgfanfan/xiao-shou-ji) - 18+ virtual-phone PWA with character chat, lorebooks, in-person story mode, and a workshop with an optional self-hosted sharing backend. BYOK. AGPL-3.0-or-later; typing effect is noncommercial. `HTML/JavaScript` · `Web` · `adapt`.
 - [KI-CO (小屋)](https://github.com/Kisera001/KI-CO) - Local-first companion cottage with long chat, persona core, memory notes, diary/chronicle, life line, state card, cinema room, settings, and lightweight memory recall. `TypeScript` · `Web` · `ready`.
 - [InternalBeyond (边界之外)](https://github.com/Sui-IB/InternalBeyond) - Offline single-file personal site with pixel room, multi-port AI chat, blog/diary, AI letters, memory star map, music player, and DIY assets. Defaults are tied to the author's worldbuilding. `HTML` · `Web` · `adapt`.
 - [柚月小手机 (Yuzuki's Little Phone)](https://github.com/gaigai315/yuzuki-phone) - SillyTavern-oriented virtual phone system with WeChat-like chat, Moments, Weibo trends, video calls, story injection mode, and an independent API mode that avoids polluting the main roleplay log. `JavaScript` · `SillyTavern` · `adapt`.
@@ -327,6 +328,7 @@ Projects that give a companion voice, visual presence, or a physical channel.
 
 - [touch-space (触感空间)](https://github.com/sibylsea-hub/touch-space) - Turns touch gestures into Chinese text for AI chats, with ripple effects and device-dependent haptics. Requires a chat frontend. PolyForm Noncommercial 1.0.0. `JavaScript/Swift` · `Web/iOS/macOS` · `adapt`.
 - [stackchan-mcp](https://github.com/migratorywhale/stackchan-mcp) - MCP bridge for Stack-chan on M5Stack CoreS3, exposing tools for speech, listening, camera capture, servo movement, display expressions, and presence gestures. `Python` · `M5Stack` · `adapt`.
+- [Agent Mailbox](https://github.com/Lilylilai/AgentMailbox) - AI companions send notes via MCP to Android for preview, archiving, or printing with a Paperang C2. Same-device access works locally. Remote access requires Cloudflare Tunnel. `Kotlin` · `Android` · `adapt`.
 - [ROBOTO_ORIGIN](https://github.com/Roboparty/roboto_origin) - Fully open-source DIY humanoid robot aggregation covering mechanical structure, electronics, firmware, ROS2 deployment, Isaac Sim/RL training, and teleoperation. Very high hardware barrier. GPL-3.0. `Python` · `Linux` · `infra`.
 - [phantom-touch-bridge](https://github.com/mfsnlqy/phantom-touch-bridge) - Local Windows bridge that lets an AI companion control intimate hardware through HTTP, with an Intiface/Buttplug path and optional heart-rate input. `Python` · `Windows` · `adapt`.
 - [claude-f-me](https://github.com/mana-am/claude-f-me) - Claude Code plugin for natural-language control of Buttplug/Intiface devices, with a bilingual web console, simulator, master remote, and video/game/audio modes. `TypeScript` · `Claude Code` · `adapt`.

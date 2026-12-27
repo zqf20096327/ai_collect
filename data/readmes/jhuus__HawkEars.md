@@ -81,6 +81,8 @@ pip install torch==2.8.0 torchvision==0.23.0 torchaudio==2.8.0 --index-url https
 ```
 Note that cu126 refers to CUDA 12.6.
 
+The desktop app keeps data and preferences separate by major and minor version. On Linux, HawkEars 2.4 defaults to `~/.local/share/hawkears2.4` and stores preferences in `~/.config/HawkEars/HawkEars2.4.conf`. The GUI ignores the launch directory. A saved data directory or `HAWKEARS_DATA_DIR` overrides the default. Use a separate directory for each release series.
+
 After installing with pip, either for a new or upgraded installation, initialize a working directory using the `init` command:
 ```
 hawkears init
@@ -330,7 +332,7 @@ hawkears analyze recordings --cache --songs-only -o song-results
 
 The song detector runs once per recording when a selected, supported bird reaches the minimum score and no valid song scores are cached. Lowering the threshold or adding species can qualify additional recordings. Updating the song model invalidates only its scores.
 
-For each species, a frame must meet the main detection threshold, score higher for song than call, and reach the song threshold (0.50 for most species). HawkEars also keeps the adjacent quarter-second frame on either side if it meets the main threshold. Retained frames keep their original confidence. The filter also applies to rarity labels. Raw `--rtype frames` exports are unchanged, and `--top` cannot be combined with `--songs-only`.
+For each species, a frame must meet the main detection threshold, score higher for song than call, and reach the song threshold (0.50 for most species). HawkEars also keeps the adjacent quarter-second frame on either side if it meets the main threshold. Between two qualifying song frames, HawkEars also keeps up to one second of intervening frames if each meets the main threshold and scores higher for song than call. Retained frames keep their original confidence. The filter also applies to rarity labels. Raw `--rtype frames` exports are unchanged, and `--top` cannot be combined with `--songs-only`.
 
 ## Summarizing Analysis Output
 
@@ -363,7 +365,7 @@ The `analyze` command requires an input path, supplied either as a positional ar
 * `--cfg <YAML file>`
     * Path to YAML file defining config overrides.
 * `--cache`
-    * Save and reuse frame scores in `HawkEars-cache` in the input directory or beside a single input file. Use this flag on both the first run and subsequent runs to try different thresholds or species selections. Each scope and model configuration uses a separate cache. Omit the flag to bypass the cache. The flag has no effect with `--top`.
+    * Save and reuse frame scores in `HawkEars-cache` in the input directory or beside a single input file. Use this flag on both the first run and subsequent runs to try different thresholds or species selections. Each scope and model configuration uses a separate cache. New cache files store scores in float16 and reload them as float32. Rounding can change detections near a threshold. Existing float32 caches remain readable. Omit the flag to bypass the cache. The flag has no effect with `--top`.
 * `--rtype <format type>`
     * Output format type. Options are "audacity", "csv", or "raven". Default="audacity". To get multiple output formats, specify "audacity+csv" for example. Only the first three characters are needed, so you could specify "aud+csv+rav" to get all three output formats.
 * `--include <text file>`

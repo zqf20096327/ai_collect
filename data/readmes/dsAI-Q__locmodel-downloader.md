@@ -4,7 +4,7 @@
 
 LocModel 官网：<https://locmodel.com/>
 
-当前版本 **1.1.22** · [下载最新版](../../releases/latest) · [更新记录](#更新记录)
+当前版本 **1.1.26** · [下载最新版](../../releases/latest) · [更新记录](#更新记录)
 
 ![主界面](screenshots/main-1.1.2.png)
 
@@ -87,6 +87,28 @@ screenshots/            界面截图
 - 下载时令牌会出现在 aria2 的命令行参数里，同机其他进程理论上可见（单用户机器风险低）
 
 ## 更新记录
+
+**1.1.26**
+- 搜索候选新增「模型大小」列：HF 结果并发查询各仓库文件列表汇总大小（最多 6 并发），魔塔直接用接口返回的 `file_size`；命令行 `--search` 同步输出 `size`
+- 搜索弹窗改为 980×500（最小 820×400），列表、提示和按钮随窗口自适应，列宽重新分配（仓库列 500、"模型大小" 104）
+
+**1.1.25**
+- 界面显示版本号：窗口标题和右上角都有 `v1.1.25`；新增命令行 `--version`
+- 发布文件带版本号：`LocModel模型下载器_v1.1.25.exe`、`LocModel下载器_便携版_v1.1.25.zip`（GitHub release 资产：`LocModelDownloader_v1.1.25.exe`、`LocModelDownloader-portable_v1.1.25.zip`）
+
+**1.1.24**
+- 新增「搜索模型」：输入模型名称（如 Qwen4-35B、DeepSeek、Z-Image），同时搜 HF 镜像（`/api/models?search=...&filter=gguf&sort=downloads`）和魔塔（`/openapi/v1/models?search=...&filter.library=gguf&sort=downloads`），候选列表显示来源、仓库、下载量、赞、更新时间；双击或点「选用」填入仓库框，自动切换来源并拉文件列表
+- 全程不需要 VPN（hf-mirror / modelscope.cn 直连）；`gguf` 过滤搜不到时自动去掉过滤再搜一次（非 GGUF 仓库也能搜到）
+- 新增命令行 `--search <关键词> [hf|ms|all]`
+
+**1.1.23**
+- 新增「接管 ACE Music 下载」：扫描 `D:\ACE Music\models` 下 ACE Music 的半成品 `<文件名>.<sha256>.part`，从 ACE Music 安装目录（`acemusic.exe` / `acemusic-desktop.exe`）内嵌的 catalog 解析 `repo / revision / path / size / sha256`，按固定的 revision URL 交给 aria2 接管，下完自动核对 sha256
+- 安全闸：检测到 ACE Music 正在运行会拦下并要求先退出；确认框会说明会先删掉 ACE 的 `.part` 从头下（ACE 自己的 `.part` 本来能续传）
+- 下载 URL 支持 `resolve/<revision>/...`（原来 HF 固定用 main）；新增命令行 `--ace-scan <models 目录>` 和 `--ace-download <models 目录> [文件名]`
+
+**1.1.22**
+- 修复「接管正在下载的」和「继续未完成」在仓库带子目录时 404：LocModel 的 `.part` 是平铺保存的，丢掉了 `unsloth/UD-IQ3_XXS/` 这样的仓库内目录；现在按文件名回查仓库文件列表，把真实子路径补回来（日志多一行「补齐仓库内路径」）
+- 新增命令行 `--resolve <repo> <文件>`
 
 **1.1.21**
 - 续传可选来源：「继续未完成」右下角新增「来源」，默认**自动：仓库在魔塔就用魔塔**，魔塔没有该仓库再回退 HF 镜像；魔塔失败也会自动用 HF 重试一次

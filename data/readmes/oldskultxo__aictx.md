@@ -1,89 +1,100 @@
 # AICTX
 
-[![PyPI](https://img.shields.io/pypi/v/aictx.svg)](https://pypi.org/project/aictx/)
+**Switch agents. Work in parallel. Keep your progress.**
+
+[![PyPI version](https://img.shields.io/pypi/v/aictx)](https://pypi.org/project/aictx/)
+[![Downloads per month](https://img.shields.io/pypi/dm/aictx)](https://pypistats.org/packages/aictx)
 [![CI](https://github.com/oldskultxo/aictx/actions/workflows/ci.yml/badge.svg)](https://github.com/oldskultxo/aictx/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/pypi/pyversions/aictx.svg)](https://pypi.org/project/aictx/)
-[![Website](https://img.shields.io/badge/website-aictx.org-94b41e)](https://aictx.org)
 
-**Switch coding agents without losing your place.**
+Claude Code hits its usage limit halfway through a refactor. Codex is already working on another branch. Open a second Codex session in Claude’s worktree and ask it to resume. AICTX can return the last recorded decision, the next step and files that still need review.
 
-A parser fix is blocked. A different agent starts working on billing. Which task should it inherit? AICTX lets the agent select an explicit task ID and inspect what still applies in the current checkout.
+**[Try the three-branch walkthrough](docs/WORKTREES.md)** · [See the measured results](docs/BENCHMARKS.md)
 
-[Quickstart](docs/QUICK-START.md) · [Transfer protocol](docs/TRANSFERS.md) · [Evidence and benchmarks](docs/BENCHMARKS.md) · [Compatibility](docs/UPGRADE.md)
+In one checkout, supported edits block on overlapping reservations. In separate linked worktrees, agents can edit independent copies and get an integration warning. The same team task always has a single owner.
 
-## Try a transfer
+[![Claude reserves billing.py, Codex gets a conflict and Copilot takes README.md. Claude then hands the task to Codex.](https://raw.githubusercontent.com/oldskultxo/aictx/main/docs/images/agent-team.svg)](docs/TEAM.md)
 
-This is the development branch. Install from this checkout until a release includes `aictx transfer`. Requires Python 3.11+ with SQLite. The core has no third-party runtime dependencies.
+**Local CLI and MCP · Python 3.11+ · No runtime dependencies or model calls by AICTX**
 
-```bash
-python -m pip install .
-# Inside a trusted project
-aictx init --workflow transfer --yes
-aictx transfer start API-42 --goal "Handle empty input" --agent-id claude
-aictx transfer checkpoint API-42 --revision 1 --agent-id claude --status blocked --file parser.py --failure "Empty strings raise ValueError" --next-action "Add an empty-input test"
+## Quickstart · 8.2
+
+[Install 8.2 and verify your first handoff](docs/QUICKSTART.md) · [Upgrading from 7.x](docs/UPGRADE.md)
+
+With Git and Python 3.11+, run this in an empty directory in a POSIX shell. If upgrading, stop older sessions and [update all linked worktrees together](docs/UPGRADE.md).
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade "aictx>=8.2,<9"
+aictx --version
 ```
 
-Open a different agent in the same working directory.
+Try a disposable project without any model accounts. The names are labels.
 
-```bash
-aictx transfer resume API-42
-aictx transfer start VAT-9 --goal "Add VAT to invoices" --agent-id codex
+```sh
+mkdir refund-demo
+cd refund-demo
+git init -q
+aictx setup --client codex
+aictx diagnose
+aictx transfer start R7 --agent-id claude --goal "Refund rounding" --decision "Round per line"
+aictx discover --sender claude
 ```
 
-The first command returns the parser checkpoint. The second creates an independent task. Run `aictx transfer list` to find known IDs. Use `aictx_transfer` over local MCP for the same workflow.
+Look for **found**, **R7** and **Round per line**. Launch Codex there, review and approve the integrations, then ask **“Continue the refund work Claude left. Which rounding rule was recorded?”**
 
-## What survives a switch
+In your own trusted Git project, run `aictx setup` once. New integration files stay local using Git info/exclude. Check `skipped` for existing settings, then restart your clients. Use `aictx setup --shared` only to merge and share project settings. Supported edits reserve files automatically. Ask the agent to save decisions and next steps before switching sessions. Check `aictx diagnose` for observed starts and `aictx activity --days 7` for local activity. [Client setup and limits](docs/ASSIST.md)
 
-- **Task state.** Stable IDs, goals, dependencies, latest author and 20 revisions per task. Conflicting writes fail instead of silently overwriting another agent.
-- **Evidence.** A reported success stays separate from a recorded process exit. The CLI `transfer check` wrapper saves a pending marker before execution.
-- **Drift.** A changed commit, branch, worktree path or scoped file suppresses stale guidance. Inspect the old snapshot on demand.
-- **Context.** Normal reads return a compact JSON brief. There is no required startup banner or closing report in transfer mode.
+## Try a collision
 
-AICTX stores checkpoints locally under `.aictx/`. Agents must save progress. Work after the last checkpoint may be lost. There is no automatic cloud sync, model call, task scheduler or guarantee of lower cost. [Measure it](docs/BENCHMARKS.md) with your own tasks.
+Run in a new empty directory after installation. The agent names below are labels. You can try the whole exchange without installing any coding clients.
 
-## Existing installations
+```sh
+git init -q
+aictx team add R7 --agent-id lead --goal "Round refunds per line" --file billing.py
+aictx team add R8 --agent-id lead --goal "Review tax" --file billing.py
+aictx team claim R7 --agent-id claude
+aictx team claim R8 --agent-id codex
+```
 
-Fresh repositories use transfer guidance. Existing classic workflows keep `aictx resume`, `aictx finalize`, Work State, failure memory, contracts, RepoMap, Git portability and Continuity View. Select `aictx init --workflow classic` to use those managed instructions. The two workflows store separate state. [Read the migration guide](docs/UPGRADE.md) before switching.
+The last command exits with code 2 and identifies the owner.
 
-## Documentation
+```json
+{"error": "Scope reserved by claude on R7"}
+```
 
-Start here:
+Pass the original task to Codex. These revisions assume no intervening edits.
 
-- [Quickstart](docs/QUICK-START.md)
-- [Installation](docs/INSTALLATION.md)
-- [Usage](docs/USAGE.md)
-- [What AICTX writes](docs/WHAT-AICTX-WRITES.md)
-- [Continuity View](docs/CONTINUITY_VIEW.md)
-- [Doctor diagnostics](docs/DOCTOR.md)
+```sh
+aictx team handoff R7 --agent-id claude --revision 2 --to codex --summary "Review rounding" --decision "Round per line"
+aictx team claim R7 --agent-id codex
+```
 
-Core concepts:
+The final claim returns the decision. In a real session, read `aictx team status R7` for the latest revision. [Set up client hooks](docs/TEAM.md) to check supported edits. Reservations are cooperative and shell writes can bypass them.
 
-- [Technical overview](docs/TECHNICAL_OVERVIEW.md)
-- [Work State](docs/WORK_STATE.md)
-- [Handoffs and Decisions](docs/HANDOFFS.md)
-- [Failure Memory](docs/FAILURE_MEMORY.md)
-- [Execution Summary](docs/EXECUTION_SUMMARY.md)
-- [Execution Contracts](docs/EXECUTION_CONTRACTS.md)
+## What changes in your workflow?
 
-Advanced:
+| Situation | Without AICTX | With AICTX |
+|---|---|---|
+| Two tasks touch one file | Compare task scopes or coordinate in chat | [Team mode](docs/TEAM.md) blocks overlap in one checkout and warns across linked worktrees |
+| A dependency changed after a check | Compare the handoff with the current diff | [A transfer](docs/TRANSFERS.md) flags detected drift and retires stale evidence in the same checkout |
+| A change could undo a decision | Find the rationale and relevant test by hand | [A decision](docs/DECISIONS.md) links Git paths to a reason and regression tests |
 
-- [MCP](docs/MCP.md)
-- [RepoMap](docs/REPOMAP.md)
-- [Portability](docs/PORTABILITY.md)
-- [Continuity Guard](docs/CONTINUITY_GUARD.md)
-- [Steer Guard](docs/STEER_GUARD.md)
-- [Cleanup](docs/CLEANUP.md)
-- [Safety](docs/SAFETY.md)
-- [Limitations](docs/LIMITATIONS.md)
+Use each feature independently. For a self-contained request you can skip AICTX. Separate clones share committed decisions through Git. Private task databases stay local.
 
-Legacy/internal compatibility surfaces are intentionally kept out of the first-run path; see [Usage](docs/USAGE.md) for the split between supported advanced commands and compatibility-only commands.
+## Check a decision in your own repository
 
-For the full command reference, see [Usage](docs/USAGE.md).
+Use existing paths. Commit the new JSON record under `.aictx-decisions/`. In a trusted project with pytest installed, run the matching tests for your changes.
 
-## Project links
+```sh
+aictx decision add refund --why "Round each line before summing" --file billing.py --test tests/test_billing.py
+aictx decision check --base HEAD --run python -m pytest -q
+```
 
-- Website: https://aictx.org
-- PyPI: https://pypi.org/project/aictx/
-- CLI: `aictx`
-- Official identity: [docs/OFFICIAL_PROJECT.md](docs/OFFICIAL_PROJECT.md)
+## What we measured
+
+Run `python benchmarks/worktrees.py` from the source checkout. In both switch directions, a fresh MCP process recovered a saved decision. With only a pre-edit event in another worktree it correctly reported partial progress. The test uses simulated client events and no models. A checkpoint can preserve only what an agent records.
+
+In three local runs, eight CLI processes competed for one file under eight different task IDs. **Each run accepted one claim and refused seven.** The experiment measures reservation behavior. It makes no prediction about model costs, productivity or client compliance.
+
+[Measurements and limits](docs/BENCHMARKS.md) · [Raw CSVs](benchmarks/results/) · [MCP](docs/MCP.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)

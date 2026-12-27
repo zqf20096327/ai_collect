@@ -364,6 +364,14 @@ if (!isFulfilled) {
 }
 ```
 
+A throw the function does not await, such as one in a timer or a rejected promise nobody handles, is reported the same way when it happens before the function answers. The process then exits. When what the function logged cannot be converted to JSON, the error is reported with an empty `logging`.
+
+A throw after the function answers, or an exit with a nonzero code, rejects with a `ChildProcessError` instead, and the answer is discarded. What the process wrote to stderr is its `stderr` property and ends its message. For a throw, that is the error's stack.
+
+Node.js wraps a rejection whose reason is not an `Error`: the reported error has the code `ERR_UNHANDLED_REJECTION`, and its message contains the reason.
+
+A function that adds its own `uncaughtException` listener handles those errors itself, for as long as the listener is attached. An `unhandledRejection` listener does the same for rejections only.
+
 # API
 
 ## isolatedFunction([options])
@@ -384,6 +392,26 @@ const isolatedFunction = require('isolated-function')({
   tmpdir: '/tmp/my-isolated-deps'
 })
 ```
+
+#### installSsrf
+
+Type: `function`
+
+Called on the host as `installSsrf(address, port)` with each address a dependency install is about to dial. Return `true` to allow it. Any other result, or a throw, refuses the connection before it opens. It has to be synchronous.
+
+```js
+const ip = require('ipaddr.js')
+
+const isolatedFunction = require('isolated-function')({
+  installSsrf: address => ip.process(address).range() === 'unicast'
+})
+```
+
+It covers every connection of the install: the registry, a tarball URL, the URLs a nested dependency names, and redirects. A name is refused when any address it resolves to is refused, and the address checked is the one dialed. When Node.js sends requests through a proxy (`NODE_USE_ENV_PROXY`), the address checked is the proxy's.
+
+Allow what is public rather than listing what is not: `0.0.0.0` and `::` also reach the local machine.
+
+With it set, installs run on a worker thread the instance keeps until `teardown()`. An install still pending then is rejected, and the instance installs nothing after it. The thread loads files from the package, so a bundled host has to keep `isolated-function` external: otherwise each install is rejected with `MODULE_NOT_FOUND`. Omit it and installs connect without a check. It does not apply to the connections the code itself opens: those follow the `ssrf` option of the call.
 
 #### esbuild
 
@@ -469,13 +497,52 @@ The same method and arguments resolve once per run, so asking twice costs one re
 - Each remembered call costs 256 bytes. Calls are remembered by a fixed-size digest of their method and arguments, so large arguments are not held after their call is answered.
 - A call still running is also charged the size of its arguments until it answers.
 - Replies on their way to the isolate are not counted: they leave the host as fast as the isolate reads them.
-- With `ssrf` set, each distinct address, port, and name a dial checks is a remembered call.
+- With `ssrf` set, each distinct address, port, and name checked for a dial, a datagram, or a DNS server is a remembered call.
 
 Once that reaches `memory`, a new call, or one whose answer does not fit, rejects with `the host call results exceed the run memory limit`, and a dial needing a new check is refused. A call already answered still answers. An answer refused for space is not remembered, so the next identical ask runs the method again. Without `memory`, what the host keeps is not limited.
 
 Passing `host` opens an IPC channel to the child. The isolate runs untrusted code and can write to that channel descriptor directly, so treat every argument as untrusted input: a message proves that something in the child asked, never that your code asked. A method absent from `host` is refused without being reached, and a malformed message is ignored.
 
 A call the code starts but never awaits does not take the run down, and a value the channel cannot carry, such as a `BigInt`, rejects that call rather than hanging it.
+
+#### ssrf
+
+Type: `function`
+
+Decides on the host which addresses the code can reach. It is called with each resolved address and port, and the connection goes ahead only when it returns `true`:
+
+```js
+const ipaddr = require('ipaddr.js')
+
+const fn = isolatedFunction(code, {
+  allow: { permissions: ['net'] },
+  ssrf: address => ipaddr.process(address).range() === 'unicast'
+})
+```
+
+It covers what the code can open:
+
+- TCP connections, `fetch` included. A refused one fails with `ERESERVEDADDRESSRANGE`.
+- UDP datagrams, connected or not. The callback of `send` or `connect` gets the same error, or the socket emits it when there is no callback and something listens for `error`. `socket.connectSync()` cannot wait for the host, so it fails with `EACCES` unless that address and port were allowed before.
+- DNS servers set with `dns.setServers()` or on a `Resolver`. Queries wait for the answer, and fail with the same code when a server is refused. The servers of the system are not checked, so `dns.lookup()` and `dns.resolve()` keep working.
+
+A Unix socket is always refused, and so is joining a multicast group. A TCP connection to a name is refused when any address the name resolves to is refused. UDP uses one of those addresses, and that one is checked. `ssrf` must be synchronous, and it cannot be combined with the `worker` or `child-process` permissions.
+
+Code granted the `addons`, `ffi` or `inspector` [permissions](#allow) is not held to these checks. Do not grant them to code you do not trust.
+
+#### hosts
+
+Type: `{ host: string, port: string }[]`
+
+The only hosts and ports the code can reach. Anything else fails with `EOUTGOINGREQUEST` and the result has `outgoing: true`. What is listed still goes through [ssrf](#ssrf), which is required.
+
+```js
+const fn = isolatedFunction(code, {
+  allow: { permissions: ['net'] },
+  hosts: [{ host: 'example.com', port: '443' }],
+  ssrf: isPublicAddress
+})
+```
 
 #### Naming your own phases
 
@@ -604,7 +671,7 @@ When empty, the function runs with minimal privileges and will throw an error if
 Type: `string[]`<br>
 Default: `undefined`
 
-A whitelist of package names that are allowed to be installed. When provided, only packages in this list can be required/imported by the isolated function.
+A whitelist of package names that are allowed to be installed. When provided, only packages in this list can be required/imported by the isolated function. Node.js builtins, with or without `node:`, are never installed, so the list does not apply to them. What they can do is limited by [permissions](#permissions), which restrict network access only on Node.js v25 and later.
 
 This is a critical security feature when running untrusted code, as it prevents arbitrary package installation which could lead to remote code execution via malicious packages.
 

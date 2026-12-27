@@ -7,7 +7,7 @@
 [![CI](https://github.com/f4roukb/open-data-sci/actions/workflows/continuous-integration.yaml/badge.svg)](https://github.com/f4roukb/open-data-sci/actions/workflows/continuous-integration.yaml)
 [![PyPI version](https://img.shields.io/pypi/v/open-data-sci.svg)](https://pypi.org/project/open-data-sci/)
 [![Python versions](https://img.shields.io/pypi/pyversions/open-data-sci.svg)](https://pypi.org/project/open-data-sci/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![GitHub release](https://img.shields.io/github/v/release/f4roukb/open-data-sci.svg)](https://github.com/f4roukb/open-data-sci/releases)
 
 </div>
@@ -17,7 +17,7 @@
 Give OpenDataSci your data and a goal. It explores, engineers features, trains and evaluates models, and hands you notebooks, charts and files you can open and check. Use it from your terminal, call it from Python, or deploy it as a multi-tenant service in your AWS account.
 
 - **Your model.** Anthropic, OpenAI, Gemini, Bedrock, Vertex AI, Azure, or a model you host yourself.
-- **Your infrastructure.** Linux, macOS or AWS, under the Apache 2.0 license.
+- **Your infrastructure.** Linux, macOS, Windows or AWS, under the MIT license.
 - **Made for data work.** Live notebooks, dataset profiles, database queries and a ready-made Python environment.
 
 One instruction and no further guidance took it to the **top 30% of 3,000+ teams** in a live Kaggle competition ([details](#benchmark)).
@@ -60,7 +60,7 @@ General coding agents can write a pandas script. OpenDataSci is built around wha
 | **Work in notebooks** | Runs cells one by one in a live, sandboxed kernel and saves a standard `.ipynb` with its outputs. If you edit the notebook meanwhile, your changes are kept |
 | **Stop re-explaining your data** | Saves a profile and notes for each dataset as Markdown files in your workspace, and reads them in later sessions |
 | **Query a database without sharing its password** | The agent sees connection names, never URLs or passwords. Results are saved as Parquet, ready to analyse |
-| **Limit what generated code can reach** | Commands and notebook cells run in a sandbox that blocks writes outside your workspace (apart from temporary files and caches) and sites you haven't allowed. They can still change or delete files in the workspace, so [keep a copy of your data](https://opendatasci.readthedocs.io/en/latest/getting-started/#what-the-sandbox-does-not-protect) |
+| **Limit what generated code can reach** | Commands and notebook cells run in a sandbox that blocks writes outside your workspace (apart from temporary files and caches) and sites you haven't allowed. Not on Windows, where [code isn't sandboxed](https://opendatasci.readthedocs.io/en/latest/getting-started/#windows) unless you use WSL2. They can still change or delete files in the workspace, so [keep a copy of your data](https://opendatasci.readthedocs.io/en/latest/getting-started/#what-the-sandbox-does-not-protect) |
 | **Build it into your product** | An async Python SDK, A2A routes for your own web app, and AWS backends that keep tenants apart |
 
 ---
@@ -166,5 +166,5 @@ OpenDataSci takes on the repetitive part of the job: first-pass exploration, bas
 ---
 
 <div align="center">
-  <sub>Licensed under Apache 2.0 · Copyright 2027 Farouk Boukil</sub>
+  <sub>Licensed under MIT · Copyright 2027 Farouk Boukil</sub>
 </div>

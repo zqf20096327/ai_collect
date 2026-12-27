@@ -74,7 +74,7 @@ You do need one habit: when the agent gets something wrong, correct it once, in 
 - `tools/` — two checking scripts: `verify_branch.sh` (audits a builder's branch before anyone trusts it) and `memory_lint.py` (keeps the memory file within its size budget and scans for secrets that should never be in a file).
 - `modules/` — optional thinking frameworks that load only when their topic comes up: a rationalist lens for decisions, a wealth lens for money, and release discipline for app builders.
 - `packs/` — optional rule sets for a domain, installed only when you say yes: genealogy, app builder, wordpress, vercel, cloudflare.
-- `protocols/` — the nightly review, where the agent folds the day's corrections into its files, and the forget protocol, for removing information completely when you order it.
+- `protocols/` — the nightly review, where the agent folds the day's corrections into its files, the automation layer that carries the discipline between reviews, the compaction defense that keeps long conversations from taxing the work, and the forget protocol, for removing information completely when you order it.
 - `registry/` — the Agent Failure Registry: numbered failure modes of delegated agent work, what each one costs, and the gate that answers it. A living document.
 - `connectors/` — how to wire the agent to your email, calendar, and other services safely: least access first, passwords only in the secure store, a health check before any job depends on one.
 - `RECEIPTS.md` — a dated log of real verification runs from the system this was taken from: what was claimed, how it was checked at the source, and what the check returned. Also the instructions for keeping your own.
@@ -91,6 +91,16 @@ Keep it. Your existing files stay exactly as they are and remain the source of t
 ## The one warning
 
 Your filled memory files are your life in text form. Keep the filled copy **private**. This template is the machine, emptied: share the machine if you like, never the contents. No passwords, keys, account numbers, or private details of any person belong in these files, filled or not. The linter's secret scan exists because that mistake is easy to make and hard to undo.
+
+## Updating
+
+A clone is a snapshot: nothing reaches it after the day you make it, and this repository cannot notify you. To stay current:
+
+- **Watch this repository** and turn on release notifications. Releases are tagged here, and watching is the only way GitHub tells you one landed.
+- **Pull, then read the changelog.** Run `git pull` in your clone and read the top entry of `CHANGELOG.md` for what changed and whether anything you rely on moved.
+- **Cite the concept DOI.** [10.5281/zenodo.25650335](https://doi.org/10.5281/zenodo.25650335) always resolves to the newest archived version, so a citation never goes stale. Pin a version DOI instead when you need one exact release.
+
+Releases are calendar-versioned, and every release's notes say what it carries.
 
 ## License
 

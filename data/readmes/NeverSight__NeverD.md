@@ -152,9 +152,19 @@ Install or update the standalone CLI on Windows PowerShell:
 irm https://raw.githubusercontent.com/NeverSight/NeverD/HEAD/install.ps1 | iex
 ```
 
+Windows CLI and desktop ZIPs contain `bin/` at the archive root. For a manual install, extract the entire ZIP into an empty folder dedicated to NeverD. Updates replace that folder.
+
 The default channel is nightly. Pin a channel or a published tag with `NEVERD_CHANNEL=stable` or `NEVERD_VERSION=v3389.0.1`. After install, `neverd update` downloads the matching CLI archive for this install.
 
 The macOS CLI package is currently unsigned. If Gatekeeper blocks `neverd`, clear the quarantine attribute with `xattr -dr com.apple.quarantine ~/.neverd`, or use the extracted directory path. `install.sh` also runs that `xattr` command on macOS when `xattr` is available.
+
+**Using an AI assistant:** Paste the path printed after `AI skill:` into a prompt like this:
+
+> Read `<path-to-SKILL.md>` and show me how to identify a binary’s format and architecture with NeverD.
+
+If you unpacked the archive manually, use `bin/skills/neverd-cli/SKILL.md` under the extracted directory. Keep `references/` next to the file. The installer does not register the skill or change your assistant’s settings.
+
+An interactive `neverd update` prints the same path to stderr after the portable install is replaced. If an older CLI performed the update, the first interactive text command shows the path once, provided the matching CLI archive is still in the update cache. JSON output, redirected streams, CI and unattended updates (`--yes` or `--apply`) neither show nor consume this reminder.
 
 <!-- i18n-section: building -->
 
@@ -162,7 +172,7 @@ The macOS CLI package is currently unsigned. If Gatekeeper blocks `neverd`, clea
 
 **Requirements:** CMake ≥ 3.20 · Ninja · a C++20 compiler · Git submodules (including the LLVM fork and Capstone)
 
-The first configure builds the LLVM fork locally, which often takes 30–60 minutes; later builds are incremental. The presets in `CMakePresets.json` are `release`, `relwithdebinfo` and `debug`. To skip the LLVM build, use a [prebuilt LLVM package](docs/prebuilt-llvm.md) with `-DNEVERD_LLVM_PREBUILT=ON`.
+The first build compiles the LLVM submodule together with NeverD and often takes 30–60 minutes. Later builds are incremental. The presets in `CMakePresets.json` are `release`, `relwithdebinfo` and `debug`.
 
 | Output | Description |
 |--------|-------------|
@@ -171,8 +181,7 @@ The first configure builds the LLVM fork locally, which often takes 30–60 minu
 | `build/bin/sdk/` | Canonical C SDK include root; keep the `neverd/sdk/` hierarchy, as in `<neverd/sdk/NeverDCAPI.h>` |
 | `build/bin/sdk/python/` | Typed Python plugin package and examples |
 | `build/bin/signature/` | Bundled signature libraries |
-| `build/bin/neverd-bench` | Benchmark harness (JSON timings) |
-| `build/bin/neverd-sigmaker` | `.pat` generator from static libraries |
+| `build/bin/skills/neverd-cli/SKILL.md` | Offline CLI skill and local references |
 
 Run the tests with:
 
@@ -185,7 +194,6 @@ cmake --build build --target check-neverd
 
 | CMake option | Default | Description |
 |--------------|---------|-------------|
-| `NEVERD_LLVM_PREBUILT` | `OFF` | Use a prebuilt LLVM package instead of building the fork |
 | `NEVERD_BUILD_SHARED` | `ON` | Build `libneverd` |
 | `NEVERD_ENABLE_PYTHON_PLUGINS` | `ON` | Embed CPython 3.10+ plugin support |
 | `NEVERD_BUILD_PLUGINS` | `OFF` | Build the example plugins |
@@ -226,6 +234,10 @@ available. `neverd update` downloads and verifies that release for this install.
 | `decompile --llvm` | `.c` | Via LLVM IR and the optimizer |
 | `decompile --devirtualize` | `.c` + optional JSON | Experimental x64 interpreter recovery; needs `--func`; see the [contract and examples](docs/interpreter-recovery.md) |
 | `fast-decompile` | `.c` | Fast pseudocode for reading; not recompilable |
+| `wasm` | `.c` / JSON | [WebAssembly binary modules](docs/wasm.md) |
+| `cil` | `.c` / JSON | [Managed .NET assemblies](docs/cil.md) |
+| `bytecode` / `bytecode-observe` | `.c` / JSON | [External decoder profiles and bounded observations](docs/bytecode-profiles.md) |
+| `web` | JSON | [Offline JavaScript, source maps, archives and packages](docs/web-analysis.md) |
 | `java` | Java / JVM IR / bytecode / JSON | [Class files and multi-release JARs](docs/jvm-recovery.md) |
 | `python` | `.py` / JSON / native components | [CPython and PyInstaller artifact recovery](docs/python-recovery.md) |
 | `lua` | `.lua` / `.luau` / JSON | [Lua, LuaJIT and Luau source recovery](docs/lua-recovery.md) |
@@ -294,6 +306,9 @@ An assertion that conflicts with verified binary metadata fails loading; a valid
 | `imports` / `exports` / `symbols` / `relocs` | Tables |
 | `segments` / `sections` / `entrypoints` | Layout |
 | `diff` | Compare two binaries (`-a` / `-b`) |
+| `bench` | Benchmark harness (JSON timings) |
+| `sigmaker` / `sigmaker --verify` | `.pat` generator from static libraries |
+| `emulate` | [Guest process emulation](docs/process-emulation.md) |
 | `sigs` | Signature patterns (`--auto`) |
 | `rename` / `annotate` / `bookmarks` | Session markup |
 | `export` | Export results |

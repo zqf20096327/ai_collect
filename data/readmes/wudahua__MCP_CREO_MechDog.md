@@ -1,8 +1,21 @@
-# MCP_CREO_MechDog 0.121.0
+# MCP_CREO_MechDog 0.128.0
 
-![version](https://img.shields.io/badge/version-0.121.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
+![version](https://img.shields.io/badge/version-0.128.0-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![platform](https://img.shields.io/badge/platform-Windows%20x64-lightgrey) ![python](https://img.shields.io/badge/python-3.12%2B-blue) ![Creo](https://img.shields.io/badge/Creo-9%20%2F%2010%20%2F%2012-orange) ![MCP](https://img.shields.io/badge/MCP-stdio-purple)
 
-当前正式版 **0.121.0**（2026-12-26 MINOR，公开工具 130 / 默认 compact 20，内置种子 12 枚，内置工程配方 15 篇，**纯 Python / Skill / 配方 / 文档变更，无需重编 `creo_worker.exe`**）。扩展 `FEAT-257` 阶段 4B 参数联动（统一 RFC 6901 + `locator` + `semantic` 契约支持双侧拉伸 `depth`/`depth2`、圆角/倒角 `radius`/`distance`/`distance2`/`angle` 与消费角柱面回退校验、线性/圆周阵列 `count`/`spacing`/`angle` 及拓扑校验、草图显式驱动尺寸 `FEAT-235` 确定性同步与重放，全程 Fail-Closed；Creo 10 实机 `test_v0121_feat257_param_edit_live.py` 4/4 全通过且 4 组恢复误差均为 `0.0 mm³`）；交付 `FEAT-258`（`creo_capabilities` 展开 `sheetmetal_flange` 的 `FlangeMiterCuts`/`FlangeRelief`/`FlangeCornerRelief` 嵌套 `nested_fields`、新增 180° 闭合卷边实体等效配方 `sheetmetal_closed_hem`，并通过 **Creo 10 全量 56/56 公开 MCP 黑盒回归** `run_id=e21456`，耗时 `320.578s`）。开放台账维持 **3** 项（2 项 PTC SDK 硬边界保留项 `FEAT-123`/`FEAT-032` + 1 项部分交付项 `FEAT-257`，待独立机器 B / SW 消费端跨端复核）。[版本说明](docs/release-notes/RELEASE_NOTES_0.121.0.md) · [发布记录](docs/validation/RELEASE-0.121.0.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.121.0) · [上一版 0.120.1](docs/release-notes/RELEASE_NOTES_0.120.1.md)
+## 实机建模展示
+
+以下装配体由本服务在 **Creo Parametric 10.0.0.0** 中建模并按零件分色。点击图片可查看 Creo 实机原图。
+
+| 五缸星形活塞机构 | 双链轮滚子链传动 | 行星齿轮组 |
+| :---: | :---: | :---: |
+| [![五组气缸呈星形分布，金色活塞通过青色连杆连接中心盘](docs/images/radial_five.jpg)](docs/images/radial_five.jpg) | [![红色外链板和深色内链板绕过两只不同颜色的链轮](docs/images/roller_chain.jpg)](docs/images/roller_chain.jpg) | [![三只青色行星轮位于金色太阳轮和深蓝色内齿圈之间](docs/images/planetary_gearset.jpg)](docs/images/planetary_gearset.jpg) |
+| **16 种零件 · 113 个实例**<br>五组气缸相隔 72°，每缸配 7 片散热片。 | **9 种零件 · 116 个实例**<br>两只 12 齿链轮由 24 节滚子链连接，节距 20 mm。 | **8 种零件 · 25 个实例**<br>18 齿太阳轮、3 只行星轮与 54 齿内齿圈配合。 |
+
+三套装配均已保存并重新打开，逐件核对了颜色。Creo 精确干涉检查在图示姿态下均为 **0 处干涉**，未验证完整运动行程。
+
+[CrossCAD-IR 跨 CAD 规范](https://github.com/wudahua/CrossCAD-IR) · [实机互通能力矩阵](https://github.com/wudahua/CrossCAD-IR#实机互通能力矩阵由-evidence-自动生成)
+
+当前正式版 **0.128.0**（2026-12-27 MINOR，公开工具 130 / 默认 compact 20，内置种子 12 枚，内置工程配方 15 篇；修改原生预览 `native/preview.h`/`generic_dispatch.cpp` 并已重编 `creo_worker.exe`）。交付 `BUG-380`–`BUG-386` 运动眼镜 IR 直通与预览反馈修复：`trim_surface` C1 补 `surface_bodies` 并按存活未消耗曲面片解析目标、自由曲面经草图帘面直裁与 NURBS `knots` 优先（BUG-380），`mirror_body` 支持 `combine`/cut 别名账本追踪与独立对称 `thicken` 草图/曲面 op 确定性镜像重放（BUG-381），明确 IR `thicken` `side='both'` 为单侧半厚 T（总壁厚 `2T`）并警示 `README_REBUILD.md` 模板措辞（BUG-382），建模手册区分数据/格式 GAP 与 C1 子集 GAP、禁止篡改节点几何凑 C1 并新增 `crosscad-package/1` 原生 `.stages.json` 内联串行 `creo_execute_plan` 配方与包路由提示（BUG-383），清除 `mirror(scope='part')`/`kind='body'` 手册误导（BUG-384），修复 `combine` cut 标签误报实体不独立与 compact ≤8 GAP 完整 `message` 保留（BUG-385），JPEG `fit='tight'` 默认按实体紧包络取景并导出前隐藏草图/曲线后精确恢复（BUG-386）。Creo 10.0.0.0 实机 5/5 场景全部通过且 `saved_file_reloaded_and_verified=true`，服务声明保持 `"L2"`。开放台账维持 **3** 项（`FEAT-123`/`FEAT-032` SDK 边界保留项 + 部分交付项 `FEAT-257`）。[版本说明](docs/release-notes/RELEASE_NOTES_0.128.0.md) · [发布记录](docs/validation/RELEASE-0.128.0.md) · [GitHub Release](https://github.com/wudahua/MCP_CREO_MechDog/releases/tag/v0.128.0) · [上一版 0.127.0](docs/release-notes/RELEASE_NOTES_0.127.0.md)
 
 > 让 AI 客户端通过 MCP，直接在 Creo Parametric 里创建**原生可编辑的参数化特征**——不是导出死网格，也不是脚本录屏模拟。
 

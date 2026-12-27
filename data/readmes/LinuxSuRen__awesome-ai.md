@@ -7,7 +7,7 @@
 
 [![Stars](https://img.shields.io/github/stars/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/stargazers)
 [![Last Commit](https://img.shields.io/github/last-commit/LinuxSuRen/awesome-ai?style=flat-square)](https://github.com/LinuxSuRen/awesome-ai/commits)
-[![Tools](https://img.shields.io/badge/tools-262-blue?style=flat-square)](#目录)
+[![Tools](https://img.shields.io/badge/tools-266-blue?style=flat-square)](#目录)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green?style=flat-square)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 
@@ -17,8 +17,8 @@
 - 💬 [Chatbot](#chatbot)（16）
 - 🧑‍💻 [CodeAssistant](#codeassistant)（7）
 - 🛠️ [Develop Tool](#develop-tool)（98）
-- 🏠 [Local](#local)（7）
-- 🎁 [Other](#other)（108）
+- 🏠 [Local](#local)（8）
+- 🎁 [Other](#other)（111）
 - 🔍 [Search](#search)（9）
 - 🌐 [Search Engine](#search-engine)（4）
 - 🎨 [Text to Image](#text-to-image)（13）
@@ -170,7 +170,7 @@
 | [YYLO](https://github.com/yylo-dev/yylo) | yylo-dev |
 
 <a id="local"></a>
-## 🏠 Local(7)
+## 🏠 Local(8)
 
 > 本地部署与私有化运行
 
@@ -182,10 +182,11 @@
 | [Cue Office](https://cueoffice.ai) | Sophon LLC |
 | [Ollama](https://github.com/ollama/ollama) | Unknown |
 | [OrbitCore AI](https://orbitcoreai.app) | OrbitCore AI |
+| [Refto](https://refto.one/) | ActNow |
 | [rust-norion](https://github.com/yanghao1143/rust-norion) | yanghao1143 |
 
 <a id="other"></a>
-## 🎁 Other(108)
+## 🎁 Other(111)
 
 > 其他实用 AI 服务
 
@@ -293,11 +294,14 @@
 | [VideoTranslator AI](https://videotranslatorai.com) | VideoTranslator AI |
 | [Vidmoat](https://www.vidmoat.com) | Buzz Innovations Ltd |
 | [Vidney](https://vidney.ai/) |  |
+| [VidSoundLab](https://vidsoundlab.com) | VidSoundLab |
 | [VocalMe](https://vocalme.app) | VocalMe |
+| [Warmr](https://warmr.pt-pro.ch/en/) | Pro Digital Services Sàrl |
 | [Watch YouTube Highlights](https://funcove.dev/watchhighlights/) | FunCove |
 | [Wavegrain](https://wavegrain.com/) | Wavegrain |
 | [Whiteboard AI Tutor](https://github.com/molly554/whiteboard-ai-tutor) |  |
 | [WizGenerator Story Generator](https://wizgenerator.com/tools/story-generator/) |  |
+| [ZeroLog Public Records Observatory MCP](https://records.zerolog.ch/api) | ZeroLog |
 | [ZoneIA](https://zoneia.fr/) | ZoneIA |
 
 <a id="search"></a>

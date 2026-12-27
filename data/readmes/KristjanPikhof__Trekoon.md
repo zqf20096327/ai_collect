@@ -31,15 +31,30 @@
 
 ## Quick start
 
-With [Bun](https://bun.sh/) 1.2 or later installed, run these commands in your Git repository.
+Open your Git repository in your coding agent and paste this into chat.
+
+```text
+Set up Trekoon for this project by following https://raw.githubusercontent.com/KristjanPikhof/Trekoon/main/INSTALL.md
+```
+
+Your agent follows the [setup guide](INSTALL.md) and checks what’s already installed. With one confirmation, it installs the Trekoon CLI and skill if needed and initializes this repository. You can also choose agents or keep the installation local to this project.
+
+### Manual setup
+
+With [Bun](https://bun.sh/) 1.2 or later, install the CLI and skill once.
 
 ```sh
 bun add -g trekoon
-trekoon init
-trekoon skills install
+trekoon skills install -g
 ```
 
-Open your coding agent in the same repository. If it can’t find Trekoon, [link the skill to your editor](docs/ai-agents.md#install-the-skill). In the agent’s chat, ask for a plan.
+[skills.sh](https://skills.sh/) installs only the skill. You can replace the second command with `npx skills add KristjanPikhof/Trekoon -g`. If you already installed the skill that way, run just `bun add -g trekoon` for the CLI.
+
+Run `trekoon init` once in each Git repository. If your agent can't find the skill, run `trekoon skills status` and check the [agent guide](docs/ai-agents.md#install-the-skill).
+
+### Plan your first feature
+
+In the same repository, ask your agent for a plan.
 
 > `/trekoon plan` Restore the reader’s last paragraph when they reopen an article.
 
@@ -52,9 +67,11 @@ Replace `<epic-id>` with the ID the agent returned. You can use it in a new chat
 
 Your agent acts as the **lead**. It assigns ready tasks to other agents, called **workers**, or takes a task itself. It checks the results and asks you for a decision if needed.
 
-Use `/trekoon brainstorm: <idea>` to discuss a design before planning, or `/trekoon code-review: <scope>` for a standalone code review.
+Use `/trekoon brainstorm: <idea>` to explore a design without saving, ask for a plan preview before creating an epic, or run `/trekoon code-review: <scope>` for a standalone review.
 
 ## Save an idea for later
+
+In chat, "save a task for the backlog" creates an open idea. To [extend an existing epic](docs/commands.md#amend-a-saved-pilot), say which one, for example `/trekoon add idea <idea-id> to epic <epic-id> for later`. The agent keeps the epic ID and leaves the new work unassigned.
 
 Open **Ideas** on the board, enter a title and choose **Add idea**. Open the row to edit the note or post a comment. Ideas belong to the repository and stay out of epic counts and assignments.
 
@@ -75,13 +92,17 @@ Run this in the same repository to open the board in your browser.
 trekoon board open
 ```
 
-The board opens the newest active epic. Choose another in the sidebar or search **All epics**.
+The board opens the newest active epic. Check the workspace folder in the heading or browser tab to see which project is open. Choose another epic in the sidebar or search **All epics**.
 
 The screenshots use a fictional reading app and the [board built from source](CONTRIBUTING.md#get-the-code-running). In the middle column, **Check large text on a phone** is waiting for **Support larger text** in the left column. Each waiting card lists the tasks it needs.
 
 - **Overview** shows what needs attention and what can start next.
 - **List** shows who owns each task and why it’s waiting.
 - **Activity** records decisions. Search for `reopened`, open the linked task, then use Back to return to the same results.
+
+To change a task's status, select its badge or type `/status` in the task's comment box and choose a status. Manual acceptance counts toward progress. The lead still checks the evidence.
+
+In **All epics**, choose [Archive](docs/commands.md#archive-an-epic) to set an epic aside without finishing its tasks. Finished ideas keep their links in **Archived**. Unfinished ideas stay linked in **Planned** unless you select them to return to **Open**.
 
 The [board](docs/quickstart.md#follow-along-on-the-board) and CLI use the same local SQLite database. Git ignores it, and all worktrees in the repository share it.
 

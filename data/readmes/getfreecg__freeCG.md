@@ -18,13 +18,51 @@ It is one native program. It needs Git, and nothing else: no Node, no database s
 
 ## Get started
 
-Download [the latest release](https://github.com/getfreecg/freeCG/releases/latest) for Windows, Linux or macOS, put `freecg` on your PATH, and add it to your agent's MCP settings:
+**1. Install the program.** Download [the latest release](https://github.com/getfreecg/freeCG/releases/latest) for Windows, Linux or macOS and put `freecg` on your PATH. The plugins below need it too.
+
+**2. Connect your agent.** The [plugin](plugin/README.md) adds the server and a short skill that tells the agent when to use it.
+
+Claude Code:
+
+```sh
+claude plugin marketplace add getfreecg/freeCG
+claude plugin install freecg@freecg
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add getfreecg/freeCG
+codex plugin add freecg@freecg
+```
+
+Antigravity (not tried yet):
+
+```sh
+agy plugin install https://github.com/getfreecg/freeCG/tree/main/plugin
+```
+
+Mistral Vibe, in `~/.vibe/config.toml`. It also needs [one line in your instructions file](docs/agents.md#mistral-vibe), or it hardly uses freeCG:
+
+```toml
+[[mcp_servers]]
+name = "freecg"
+transport = "stdio"
+command = "freecg"
+args = ["mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 300
+```
+
+Cursor (`~/.cursor/mcp.json`), Gemini CLI (`~/.gemini/settings.json`) and many others:
 
 ```json
 {"mcpServers": {"freecg": {"command": "freecg", "args": ["mcp"]}}}
 ```
 
-Or install the [plugin](plugin/README.md) for Claude Code, Codex, Gemini CLI or Antigravity. [Connect your agent](docs/agents.md) has the settings for others and a prompt that lets the agent set itself up. freeCG also works from a shell:
+[Connect your agent](docs/agents.md) covers VS Code, OpenCode and Zed, and has a prompt that lets the agent set itself up. Restart the agent afterwards.
+
+**3. Or use it from a shell:**
 
 ```sh
 freecg index                 # build or update the index
@@ -93,7 +131,20 @@ Also compared: [CodeGraphContext](baseline/codegraphcontext/README.md), by the s
 
 Some code picks what to call only while it runs, for example by a name from a file. No index can link that, so freeCG adds a short note to the answer instead of staying silent.
 
-Only freeCG indexes the languages from Elixir down in this table. It also indexes SQL, and links the modules of Maven and Gradle builds, so an agent can ask what depends on a module.
+Only freeCG indexes the languages from Elixir down in this table. It links the modules of Maven and Gradle builds, so an agent can ask what depends on a module.
+
+**Also indexed and linked, but not in the table above.** Except for SQL, we have not checked these against a compiler, so we cannot say how many of their links are right:
+
+| Kind | Languages |
+| --- | --- |
+| Web pages and templates | Svelte, Vue, Astro, Razor, Liquid |
+| Infrastructure | Terraform and OpenTofu, other HCL such as Terragrunt and Packer, Nix |
+| Graphics cards | CUDA, Metal |
+| Applications | ArkTS, Erlang, Pascal and Delphi, Solidity, R |
+| Business systems | COBOL, CFML and CFScript |
+| Databases | SQL (98.5% correct and 92.2% found on four projects, see below) |
+
+YAML, Twig and `.properties` files are only listed, except for the few that say how a project is built or routed.
 
 **On projects that we did not use to improve freeCG**, by their first score:
 
@@ -122,59 +173,37 @@ Where it finds less:
 
 We fixed mistakes in freeCG on many of these projects, so other code can score lower. In TypeScript and C++ about 40% of freeCG's links are in code that the compiler did not build, and they are not scored. [Rule, limits and every project](baseline/accuracy/README.md).
 
-**Agents spend less for the same answer.** Claude answered seven "how does this work" questions about seven open-source projects, four times with each tool, at low effort. High effort was not tested. The average question:
+**Agents spend less for the same answer.** How much depends on the agent. We compared three with and without freeCG 3.0, at low effort. Your own code is closer to the first two columns, because no model has seen it:
 
-| | Search and read only | With freeCG | Change |
-| --- | ---: | ---: | ---: |
-| Cost | $0.40 | **$0.24** | **-40%** |
-| Time | 27 s | **19 s** | **-28%** |
-| Tokens | 150,000 | **117,000** | **-21%** |
-| Tool calls | 11.9 | **4.1** | **-68%** |
-| Expected parts named in the answer | 87.5% | 87.5% | same |
+| Change with freeCG | Measured | Code newer than the model | Every caller of a function | Famous projects |
+| --- | --- | ---: | ---: | ---: |
+| Claude Code, Opus 5.6 | cost | **-41%** | **-36%** | **-30%** |
+| Codex, GPT-6.2 Sol | tokens | **-20%** | **-25%** | **-6%** |
+| Codex, GPT-6.3 Astra | tokens | +16% | **-15%** | **-6%** |
+| Mistral Vibe, Mistral 5 Flash | tokens | **-71%** | **-38%** | **-50%** |
 
-- **Why it is cheaper:** one call to freeCG returns the code that matters, where the agent would otherwise search and open file after file.
-- **Tokens** are all text that the model reads and writes over the whole question, including text it reads again from its cache. Cost falls more than tokens because the kinds have different prices: output is the most expensive and cached text the cheapest.
-- **Expected parts** are six names per question that a good answer should mention. This shows whether an answer is complete, not whether every statement in it is right.
-- Changes are averaged per project, so they can differ slightly from the amounts. Your numbers will vary with the model, the code and the question.
+- **Claude Code gains on any code.** It was cheaper on every question.
+- **Mistral Vibe gains the most tokens**, but only with [our line in its instructions](docs/agents.md#mistral-vibe).
+- **Codex gains less**, because it already searches in few, large steps. Sol mostly saves. Astra saves on finding callers and is about even otherwise.
+- **As correct:** the answers named about as many of the expected parts as without freeCG. For callers the TypeScript compiler was the judge: 97 to 100% found, with and without.
+- **Changing code** is measured less well. Before the last fixes, Claude's runs on eight real bugs cost 11% less with freeCG, with 12 of 15 solved instead of 13.
+- There were 1 to 4 runs per question, so small differences mean little. [Every question, high effort and the limits](docs/agent-tests.md)
 
-The same test with each tool. Tectum knows the language of two of the projects:
-
-| Change against no tool | freeCG | SpannerCG | CodeGraph | Tectum (2 projects) |
-| --- | ---: | ---: | ---: | ---: |
-| Time | **-28%** | +6% | -8% | -2% |
-| Cost | **-40%** | -14% | -12% | -6% |
-| Tokens | **-21%** | +27% | +3% | -8% |
-| Tool calls | **-68%** | -21% | -34% | -10% |
-
-Over all seven projects the answers named 86% to 89% of the expected parts, with and without a tool. [Every project and the limits](docs/release-candidate.md#agent-benchmark).
-
-This is Claude with freeCG 1.0. In small trials with 2.2.0, Mistral Vibe used about half the tokens and time, and Codex made fewer calls but did not really save tokens. [Claude, Codex and Vibe](docs/agent-tests.md)
-
-**It is fast, also on large code.** Medians of five rounds on an idle Windows PC:
+**It is fast, also on large code.** Medians on an idle Windows PC, with freeCG 3.0:
 
 | | freeCG | SpannerCG | CodeGraph |
 | --- | ---: | ---: | ---: |
-| Index VS Code (21,743 files) | **46 s** | 143 s | 262 s |
-| Memory to index VS Code | **3.0 GB** | 10.2 GB | 12.7 GB |
-| Answer a question about VS Code | **14 ms** | 8,524 ms | 452 ms |
-| See an edit in VS Code | **2.5 s** | 10.7 s | 44.7 s |
-| Index TypeORM (3,620 files) | **2.6 s** | 5.9 s | 7.6 s |
-| Answer a question about TypeORM | **9 ms** | 172 ms | 24 ms |
-| See an edit in TypeORM | **0.25 s** | 0.63 s | 0.93 s |
+| Index VS Code (21,743 files) | **20 s** | 151 s | 276 s |
+| Memory to index VS Code | **2.2 GB** | 9.8 GB | 12.2 GB |
+| Answer a question about VS Code | **22 ms** | 8,846 ms | 460 ms |
+| See an edit in VS Code | **1.3 s** | 10.9 s | 45.8 s |
+| Index TypeORM (3,620 files) | **1.2 s** | 6.3 s | 7.8 s |
+| Answer a question about TypeORM | **13 ms** | 172 ms | 24 ms |
+| See an edit in TypeORM | **0.24 s** | 0.64 s | 0.74 s |
 
-freeCG 1.0 was measured here. Other tools win in places: `impact` on TypeORM takes 9 ms in freeCG and 2 to 3 ms in the others. [All figures](docs/release-candidate.md#speed-and-size).
+Other tools win in places: `impact` on TypeORM takes 10 ms in freeCG and 3 to 4 ms in the others, and the first edit of VS Code after a start 2 s instead of about 1 s. [All figures](docs/release-candidate.md#speed-and-size).
 
-freeCG 1.1 is faster again. VS Code on the same PC, medians of three rounds:
-
-| | freeCG 1.0 | freeCG 1.1 |
-| --- | ---: | ---: |
-| Index | 48 s | **27 s** |
-| Disk space of the index | 1.9 GB | **1.0 GB** |
-| First answer after an edit | 6.1 s | **4.0 s** |
-| Later answers after an edit | 2.6 s | **2.4 s** |
-| Peak memory while editing | **3.1 GB** | 3.6 GB |
-
-It also indexes a repository with over 100,000 files, on which 1.0 ran out of memory, in about 4 minutes. [Measurements](PROGRESS.md).
+It also indexes repositories with over 100,000 files. [Measurements](docs/history.md#the-first-index-and-memory).
 
 **It finds the code a question is about.** We asked 51 questions in plain English and by name about five projects that played no part in tuning, and checked which files the answer showed:
 
@@ -187,7 +216,7 @@ The questions and the ranking have the same author, so small differences mean li
 
 **Answers are never out of date.** freeCG looks for changes before every answer, so an edit is in the next one, committed or not. You never run a sync command. A team server checks with every request that you ask about the current publication, also when it gives an answer again that it has kept.
 
-**A team can share one index.** The optional [team server](docs/team-server.md) is one program and one folder. PostgreSQL is an option for a long history, or to move the work to a database that you run anyway. Answers per second on one PC in use, for this repository:
+**A team can share one index.** The optional [team server](docs/team-server.md) is one program and one folder. Agents on other machines can take their first index [from it](docs/team-server.md#agents). PostgreSQL is an option for a long history, or to move the work to a database that you run anyway. Answers per second on one PC in use, for this repository:
 
 | Clients at once | Files (default) | PostgreSQL (option) |
 | --- | ---: | ---: |
@@ -249,10 +278,10 @@ The environment variable `FREECG_CACHE` or the option `--cache DIR` chooses anot
 
 ## What it does not do yet
 
-- **Other languages.** 53 languages are indexed. HCL files of Terragrunt, Packer and Nomad are read like Terraform, but no compiler has checked their links. For VB.NET, constants are linked in their own file only, as in C#, and most links to fields are left out. In Java, Kotlin and Scala, a call whose type comes from a library outside the repository gets a link only if a build has [downloaded the jar](rust/extraction/README.md#library-jars) on this machine.
-- **Very large repositories.** Memory grows with the source: Mathlib needs 2.2 GB and VS Code 2.0 GB. From 1.1 on, a repository with over 100,000 files and several gigabytes of source needs about 14 GB, where 1.0 ran out of memory at 42 GB. An edit of a Lean file there takes 1 to 2 seconds. In projects of 4,096 files or more, freeCG links only the edited files and those that mention what changed. It links everything again after a new or removed file, a change to a very widely used name, or a changed declaration in PHP, Ruby, Lua or Objective-C. The first index can take minutes. Leave out large folders of data or generated code with [`exclude`](rust/cli/README.md#project-settings) before you start it. VS Code (21,743 files) takes 27 s and 2.0 GB of memory to index, and 1 GB of disk. An answer after an edit takes 2.4 s and up to 3.6 GB there, and 4 s for the first edit after a start. In a repository of 3,600 files it takes 0.3 s.
+- **Other languages.** CUDA and Metal are read as C++, so code that only they allow can be missed. HCL files of Terragrunt, Packer and Nomad are read like Terraform, but no compiler has checked their links. For VB.NET, constants are linked in their own file only, as in C#, and most links to fields are left out. In Java, Kotlin and Scala, a call whose type comes from a library outside the repository gets a link only if a build has [downloaded the jar](rust/extraction/README.md#library-jars) on this machine.
+- **Very large repositories.** Memory grows with the source: Mathlib needs 2.2 GB and VS Code about the same. From 1.1 on, a repository with over 100,000 files and several gigabytes of source needs about 14 GB, where 1.0 ran out of memory at 42 GB. An edit of a Lean file there takes 1 to 2 seconds. In projects of 4,096 files or more, freeCG links only the edited files and those that mention what changed. It links everything again after a new or removed file, a change to a very widely used name, or a changed declaration in Ruby, Lua or Objective-C. The first index can take minutes. Leave out large folders of data or generated code with [`exclude`](rust/cli/README.md#project-settings) before you start it. VS Code (21,743 files) takes 20 s and 2.2 GB of memory to index, and 1.2 GB of disk. An answer after an edit takes 1.3 s and up to 2.9 GB there, and 2 s for the first edit after a start. In a repository of 3,600 files it takes 0.24 s.
 
-[The progress tracker](PROGRESS.md) has the current state, including results that went against us.
+[The progress tracker](PROGRESS.md) has the current state, and [the record](docs/history.md) what was built and measured, including results that went against us.
 
 ## Contributing
 

@@ -21,14 +21,14 @@ OfflineGPT Standalone is an independent, local-first Android AI application buil
 - **Local-first AI architecture** — Language models, image generation (including Snapdragon NPU support), speech recognition, text-to-speech, OCR, and document processing run directly on your device.
 - **Efficient memory & stability** — Refined resource management, improved background memory handling, and local on-device exit diagnostics.
 - **Full control over models & storage** — Store models in app-private storage by default, or use a custom folder or SD card when needed.
-- **Optional online capabilities** — User-initiated model downloads, optional web search, custom OpenAI-compatible API endpoints (including local LAN servers), and an optional manual GitHub update checker.
+- **Optional online capabilities** — User-initiated model downloads, optional web search (DuckDuckGo Lite, Brave, Tavily, or AnySearch), custom OpenAI-compatible API endpoints (including local LAN servers), and an optional manual GitHub update checker.
 - **Code Lab with integrated Python** — Run and test local Python scripts offline.
 - **Independent & free to use** — No account required, no subscriptions, and installable alongside the Google Play edition.
 
 ## Installation
 
 1. Open the download link above.
-2. Download the APK under **Assets** (`OfflineGPT-SA-v3.2.5.apk`).
+2. Download the APK under **Assets** (`OfflineGPT-SA-v3.2.6.apk`).
 3. Install the APK on your Android device.
 4. Open **OfflineGPT (SA)**.
 
@@ -42,11 +42,11 @@ OfflineGPT Standalone is **not** a fully open-source application. Instead, it pu
 
 | **18** Source code files | **6** Verification test suites |
 |---|---|
-| Exact, unmodified release source files in [`transparency/source/`](transparency/source/) | Automated JVM & on-device Android tests in [`transparency/tests/`](transparency/tests/) |
+| Unmodified `v3.2.5` inspection snapshot in [`transparency/source/`](transparency/source/) | Automated JVM & on-device Android tests in [`transparency/tests/`](transparency/tests/) |
 
 The program is built on three pillars:
 
-- **Source Transparency** — 18 selected original source files covering manifest permissions, storage handling, backup rules, transport policy, AndroidKeyStore secret encryption, token/search preferences, model download integrity, Zip Slip protection, manual update checking, memory trim handling, and local diagnostics. Published under an inspection-only license ([`LICENSE_TRANSPARENCY.md`](transparency/LICENSE_TRANSPARENCY.md)).
+- **Source Transparency** — 18 selected original source files from the `v3.2.5` inspection snapshot, covering manifest permissions, storage handling, backup rules, transport policy, AndroidKeyStore secret encryption, token/search preferences, model download integrity, Zip Slip protection, manual update checking, memory trim handling, and local diagnostics. Published under an inspection-only license ([`LICENSE_TRANSPARENCY.md`](transparency/LICENSE_TRANSPARENCY.md)). The snapshot is not refreshed for `v3.2.6`; verify the published APK with the compiled manifest, signature, and checksum.
 - **Behavioral Transparency** — 6 publicly inspectable test suites ([`transparency/tests/`](transparency/tests/)), documented verification results, and reproducible ADB verification instructions for per-UID network, job, alarm, and permission checks ([`BEHAVIORAL_VERIFICATION.md`](transparency/BEHAVIORAL_VERIFICATION.md)).
 - **Release Integrity** — SHA-256 checksums ([`checksums/`](checksums/)), signing-certificate fingerprints, and `apksigner` / manifest inspection steps to verify official downloads before installation ([`RELEASE_INTEGRITY.md`](transparency/RELEASE_INTEGRITY.md)).
 

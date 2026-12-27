@@ -23,12 +23,8 @@
 
 ## What it is
 
-Flexible headless commerce platform for developers and agents
 
-- Products, variants, pricing and inventory
-- Orders, carts, payments and fulfilment flows
-- Modular: swap or add modules per business
-- Storefront API + admin API; self-hosted
+To build bespoke digital storefronts and machine-operable retail backends without rigid SaaS lock-in, engineering teams adopt medusa as an API-first transactional foundation. Composable domain modules govern multi-region catalogs, cart calculations, inventory ledgers, and payment orchestration independently. Event-driven workflows and typed TypeScript hooks further connect medusa smoothly to custom frontends, ERP synchronizers, and autonomous fulfillment assistants.
 
 ## Quick start
 

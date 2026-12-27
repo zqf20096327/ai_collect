@@ -45,6 +45,22 @@ Your own app works the same way: point any OpenAI or Anthropic SDK, or plain HTT
 
 > **Don't want to host it yourself?** Use the hosted version on Voight: one API key, no server to run, and Qwen 3.8 free for verified accounts. [Get a key](https://dashboard.voight.xyz/models)
 
+## Where Voight is built in
+
+These open-source projects ship Voight as a provider or document how to connect it, through the hosted version.
+
+| Project | Stars | What is there |
+|---|---|---|
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent/blob/main/plugin-catalog/voight.yaml) | ★ 276K | Plugin in the official catalog |
+| [claw-code](https://github.com/ultraworkers/claw-code/pull/4154) | ★ 194K | Setup guide in the official docs |
+| [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo/pull/2020) | ★ 151K | Built-in provider |
+| [claude-mem](https://github.com/thedotmack/claude-mem/pull/8192) | ★ 124K | Built-in provider preset |
+| [Fabric](https://github.com/danielmiessler/Fabric/pull/2498) | ★ 45K | Built-in provider |
+| [DeepChat](https://github.com/ThinkInAIXYZ/deepchat/pull/2839) | ★ 6.4K | Built-in provider |
+| [WebBrain](https://github.com/webbrain-one/webbrain/pull/3585) | ★ 1.9K | Built-in provider |
+
+Want Voight in your project? [Open an issue](https://github.com/Voightxyz/gateway/issues).
+
 ## Quick start
 
 Start the gateway in front of your provider. Keys are read from environment variables, never from arguments.

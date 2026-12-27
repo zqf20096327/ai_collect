@@ -26,18 +26,18 @@ Your code calls the model and runs the tools; Karyo never does. It gives your co
 
 ## Your language
 
-| Language and install | Runs on | You also write |
-|---|---|---|
-| [**Python**](python/examples/1_smallest.py)<br>`pip install karyo` | 3.10 and newer: Linux, Windows, macOS, Android | — |
-| [**TypeScript, JavaScript**](wasm)<br>`npm install @kohaku-lab/karyo` | Node, Deno, browsers (WebAssembly) | — |
-| [**Rust**](rust)<br>`cargo add karyo` | Rust 1.89 and newer, no dependencies | — |
-| [**C**, and what can call C](c/include/karyo.h): Go, Java, C#, Swift …<br>the library from a [release](https://github.com/Kohaku-Lab/Karyo/releases) | Linux, Windows, macOS | the loop over `step`, saving the record |
+| Language and install | Runs on |
+|---|---|
+| [**Python**](python/examples/1_smallest.py)<br>`pip install karyo` | 3.10 and newer: Linux, Windows, macOS, Android |
+| [**TypeScript, JavaScript**](wasm)<br>`npm install @kohaku-lab/karyo` | Node, Deno, browsers (WebAssembly) |
+| [**Rust**](rust)<br>`cargo add karyo` | Rust 1.89 and newer, no dependencies |
+| [**C**, and what can call C](c/include/karyo.h): Go, Java, C#, Swift …<br>the library from a [release](https://github.com/Kohaku-Lab/Karyo/releases) | Linux, Windows, macOS |
 
-Python, TypeScript and Rust come with that loop, `Kernel`, which you iterate with `async for`, `for await` or `for`, and which can save the record to a file by itself. From C you call `step` in a loop of your own, and Karyo hands you the rows of the record to save.
+Python, TypeScript and Rust come with the loop, `Kernel`. `FileStorage` keeps a session in one file, which Python, Rust and Node read from each other; in a browser `PageStorage` keeps it. From C you call `step` yourself, and Karyo hands you the rows of the session.
 
 ## The smallest agent
 
-You write the function that calls your model, and the tools; the names and schemas of the tools go into your request to the model. Then you answer each want. The programs below are the same agent with a stand-in for the model. Each is a file of this repository, run by its tests, and each prints:
+You write the function that calls your model, and the tools; their names and schemas go into your request to the model. Then you answer each want: `want.start(tools)` runs the tool that the model named, and in Rust a `match` on the name does. The programs below are the same agent with a stand-in for the model. Each is a file of this repository, run by its tests, and each prints:
 
 ```text
 user      How is the fern?
@@ -207,7 +207,7 @@ asyncio.run(main())
 - **You stop it.** The calls are told to stop and each still gets a result, so the model service accepts the next request. Calls in the background go on, unless you stop everything. [More](docs/stop.md)
 - **The model service does not answer.** With one option the request is made again, after 1 second, then 2, then 4. [More](docs/choices.md#how-a-turn-goes-on-and-ends)
 - **You edit, branch or summarize.** The conversation is never changed in place: each of these makes a new one that shares the older messages. [More](docs/lines.md)
-- **The program is killed.** With a session, a call is on disk before its tool begins. Opened again, the agent goes on, no call runs a second time unless you ask for it, and the model is told which ones were cut off. [More](docs/sessions.md)
+- **The program is killed.** With a session in a file, or in a browser's `PageStorage`, a call is saved before its tool begins. Opened again, the agent goes on, no call runs a second time unless you ask for it, and the model is told which ones were cut off. [More](docs/sessions.md)
 
 These are defaults. [What Karyo decides, and how to choose otherwise](docs/choices.md).
 
@@ -249,7 +249,7 @@ Time spent in Karyo itself, not in your model. Measured with [`python/scripts/me
 
 [Five programs](examples), each in Python, TypeScript and Rust, go from the smallest over asking the user, the order of calls and a stop to a program that is killed and goes on.
 
-Eleven more in [`python/examples/`](python/examples) run without a key: tools, rules, a session opened again, two agents, streaming and more. One more, [`with_a_real_model.py`](python/examples/with_a_real_model.py), asks any service that speaks the API of OpenAI. Three follow the order in which known agents handle messages, calls and stops: [pi](python/examples/in_the_way_of_pi.py) and [Claude Code](python/examples/in_the_way_of_claude_code.py), compared with pi-agent-core 1.12.0 and Claude Code 2.1.358 in the situations named at the top of each, and [agy](python/examples/in_the_way_of_agy.py), after its documentation and not compared.
+Eleven more in [`python/examples/`](python/examples) run without a key: tools, rules, a session opened again, two agents, streaming and more. One more, [`with_a_real_model.py`](python/examples/with_a_real_model.py), asks any service that speaks the API of OpenAI. Three of the eleven follow the order in which known agents handle messages, calls and stops: [pi](python/examples/in_the_way_of_pi.py) and [Claude Code](python/examples/in_the_way_of_claude_code.py), compared with pi-agent-core 1.12.0 and Claude Code 2.1.358 in the situations named at the top of each, and [agy](python/examples/in_the_way_of_agy.py), after its documentation and not compared.
 
 There is [a page for the browser](wasm/examples/page.html), and the smallest agent with a loop of your own over `step`, in [TypeScript](wasm/examples/steps.ts), [Rust](rust/examples/steps.rs) and [C](c/examples/smallest.c).
 

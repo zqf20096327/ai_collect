@@ -361,6 +361,22 @@ startup_timeout_sec=60
 </details>
 
 <details>
+  <summary>Install in AtomCode</summary>
+
+  Add the published stdio server from a Windows terminal:
+
+  ```shell
+  atomcode mcp add --global windows-mcp -- uvx windows-mcp serve
+  ```
+
+  This writes to `%USERPROFILE%\.atomcode\mcp.json`. Without `--global`, the server goes into the current project's `.mcp.json` and stays off until you run `/mcp trust` in AtomCode.
+
+  *Note: AtomCode waits 30 seconds for each request by default, both for the start of the server and for every tool call. The first `uvx` launch downloads dependencies, and some tool calls take longer too, so add `"timeout_ms": 120000` to the `windows-mcp` entry in `mcp.json`. Then run `/mcp reload` or restart AtomCode.*
+
+  See [AtomCode](https://github.com/atomgit-atomcode/atomcode) for installation.
+</details>
+
+<details>
   <summary>Install in Claude Code</summary>
 
   1. Install [Claude Code](https://code.claude.com/docs/en/setup):
@@ -954,6 +970,12 @@ sampling filters transient readings but cannot distinguish persistent query fail
 | Variable | Default | Description |
 |---|---|---|
 | `WINDOWS_MCP_LANGUAGE` | `en` | Language of the tool descriptions, server instructions and on-screen prompts: `en` keeps English, `auto` follows the Windows display language, or use a tag such as `zh-CN`. Missing translations fall back to English. Overrides `[server] language` in `config.toml`; `--language` overrides it, and an empty value counts as unset. Restart required. |
+
+### Audit log
+
+| Variable | Default | Description |
+|---|---|---|
+| `WINDOWS_MCP_AUDIT_LOG` | _(off)_ | Path to a file (for example `~/.windows-mcp/audit.jsonl`). When set, every tool call appends one JSON line with `ts`, `tool`, `arguments`, `result` (`ok`, `error` or `cancelled`), `error` and `duration_ms`. The values of `text`, `content`, `value`, `command` and `message`, and strings inside lists (such as MultiEdit text or App arguments), are replaced by `<redacted N chars>`; `labels`, `locs` and `args` sent as a JSON string are parsed and redacted the same way, or hidden entirely when the string is not valid JSON; for `url`, only the scheme, host and path are kept, a login (user name and password) is replaced by `<redacted login>`, and the query string and fragment are replaced by `<redacted query>` and `<redacted fragment>`; in MultiEdit `locs` (`[x, y, text]`) and `labels` (`[label, text]`) the typed text is hidden even when it is sent as an unquoted number; other strings are cut to 200 characters. `error` records only the exception type (the original one when FastMCP wraps it in a `ToolError`), never its message. Tool output is never logged. A failed write only produces a warning; the tool call is unaffected. The file is not rotated. |
 
 ### WatchDog
 

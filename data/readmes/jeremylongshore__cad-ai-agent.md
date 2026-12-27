@@ -70,11 +70,11 @@ This single-user setup runs on your computer with a local SQLite document librar
 | DXF files (2D) | DWG native editing; DWG import/export requires the separately installed ODA File Converter |
 | Model space + paper space layouts | |
 | LINE, LWPOLYLINE, TEXT, MTEXT, INSERT, CIRCLE, ARC | |
-| [Regenerate linked linear, aligned, angular, radius, diameter and X/Y ordinate dimensions](#check-dimensions-before-an-edit) | Nested and cross-layout dimension updates |
+| [Regenerate linked linear, aligned, angular, radius, diameter and X/Y ordinate dimensions](#check-dimensions-before-an-edit) | Nested and cross-layout dimension updates, 3D, fitted and mesh POLYLINE links |
 | 13 edit operations (move, edit_text, delete, add_block, rotate, copy, scale, mirror, add_line, add_polyline, add_circle, add_arc, add_text) | |
 | [Inspect, measure and compare nested DXF paths](#check-external-dxf-references) · [Save a drawing set](#save-and-reissue-a-drawing-set) · [Issue a host revision with its references](#issue-a-referenced-sheet) | Editing externally owned entities through the host |
 | Compliance screening (ADA, IBC 2021, residential), [single-floor exit routes](#trace-a-route-to-a-designated-exit) and [reviewed PDF project limits](#check-a-measured-quantity-against-project-rules) | Regulatory sign-off |
-| [Preview title-block rows](#preview-a-title-block-revision) and [issue an approved ISSUE_BOX or text grid row in the browser, desktop or CLI](#issue-an-approved-title-block-row) | Native writes to other templates and ACAD_TABLE entities |
+| [Preview title-block rows](#preview-a-title-block-revision), [compare native table cells](#compare-native-table-cells), [check a row returned from CAD](#check-a-native-revision-row-returned-from-cad) and [issue an approved ISSUE_BOX or ruled text grid row](#issue-an-approved-title-block-row), including [frames without placeholders](#fill-an-empty-revision-frame) | Native writes to other templates and ACAD_TABLE entities |
 | Health reports + quality metrics | |
 | Automated quantity takeoff and [selected DXF spans, routes and area ratios](#measure-dxf-spans-routes-and-area-ratios) | |
 | Plain-English drawing summaries | |
@@ -131,8 +131,23 @@ use `cad-analyze dimensions original.dxf --issued edited.dxf --output receipt.js
 to record a fresh check. Repeat `--edit HANDLE` for each affected source if a
 transform left its coordinates unchanged.
 
-For decimal linear and aligned dimensions in the XY plane at zero elevation, each extension
-point must have a verified native link to a LINE endpoint on the same layout.
+For decimal linear and aligned dimensions in the XY plane at zero elevation,
+one or both extension points can follow a LINE endpoint or an indexed
+LWPOLYLINE or ordinary 2D POLYLINE edge endpoint on the same layout. An unlinked point stays fixed.
+Open `tests/fixtures/revision/dimensions/plate.dxf` and request
+`scale 31 by 1.25 about (0,0)`. The width grows from 80 to 100 mm while
+the clearance to the stationary line shrinks from 40 to 20 mm. Check the
+edge numbers in the review. Edge 4 ends at the first vertex on this closed
+path. Keep the vertex order intact. A changed vertex count, changed closure,
+collapsed linked edge or conflicting snap stops the edit.
+
+For a classic POLYLINE, try the same edit on `classic-plate.dxf` in that
+directory. The review identifies the VERTEX handle at the picked end of each
+edge. Edge 4 ends at vertex 33. A revision can change the coordinates,
+bulges and widths of an ordinary path in place. Match the vertices in order
+and keep the same count. The receipt checks both handles of each linked edge.
+Use manual review for fitted paths, 3D polylines and meshes.
+
 The edit updates the snap points, native measurement, arrows and label in the
 existing dedicated graphics block. An aligned dimension turns with the span.
 A linear dimension keeps its projection angle. The app reopens the saved DXF
@@ -164,7 +179,8 @@ Request `move 32 by (15, -5) then move 31 by (5, 2)`. The hole moves to
 Y uses a fixed origin at (10, 20), so it changes from 25 to 20 mm.
 The third measurement changes from 85 to 80 mm and still prints FIELD.
 
-The origin, feature or both can link to LINE endpoints or CIRCLE centers on
+The origin, feature or both can link to LINE endpoints, indexed LWPOLYLINE
+or ordinary 2D POLYLINE edge endpoints or CIRCLE centers on
 the same zero-elevation XY layout. Unlinked points stay fixed. The leader
 follows the feature and keeps its offset. Readings are absolute distances
 along the dimension's local X or Y axis, including on rotated axes.
@@ -310,6 +326,8 @@ The review matches each owner path, sequence of insert handles and array cells, 
 ### Drawing review limits
 
 The workstation accepts individual source uploads up to 25 MiB. For local CLI sheet matching, DXF quantity comparisons, redline review and PDF quantity changes, each original can be up to 512 MiB. Use regular files for these operations. Each reviewed label, calibration, saved report or preview can be up to 25 MiB. A sheet comparison accepts up to 1,024 reviewed labels per revision and 4,096 confirmed pairs. Manual redline registration accepts up to 256 point pairs in the workstation. Use the CLI to reopen a larger registration with up to 4,096 pairs.
+
+For the browser PDF ruler, choose a calibration JSON file on your device. The workstation sends the file contents in `calibration_json`. A filename alone is invalid. In the CLI, `--calibration` takes a local file path.
 
 When measuring a PDF, check **all** pages in the calibration against the same original. A missing page or mismatched crop stops the measurement even if the selected page looks correct. A path or area can contain up to 100,000 vertices in total, including up to 1,024 openings.
 
@@ -1285,6 +1303,10 @@ cad-analyze inspect-import "issued plan.dwg" --json
 
 `backend_available` reports converter discovery. `success` reports whether the drawing converted. The DWG report leaves fidelity unverified. Compare known dimensions and entities against the original before relying on the conversion. On the current workstation, apply an edit and choose **Download Edited DWG** to export the current drawing. **Download Edited DXF** works with the default installation.
 
+When a model or paper layout contains a top-level native table (`ACAD_TABLE`), desktop and browser exports check the source and reopen the staged DWG with ODA before delivery. This takes an extra conversion. If the labels disagree, a cell changes or the table cannot be verified, save the edited DXF and [inspect the native table](#compare-native-table-cells) in CAD. An address such as R3C4 means row 3, column 4. A failed export leaves an existing desktop file intact.
+
+Review the plotted sheet before issuing it. The checks cover readable labels, stored values and supported local copies. They cannot validate every proxy graphic, evaluate external fields or inspect tables nested inside blocks.
+
 Each API worker runs one DWG conversion at a time. Additional DWG uploads, revision comparisons and exports wait for that worker’s converter. Other drawings can still be opened or downloaded as DXF. A queued DWG download keeps the approved drawing from the time of the request, even if you apply another edit before it finishes.
 
 ### Run Tests (Mock Mode — No API Key Needed)
@@ -1415,45 +1437,4 @@ Run `cad-analyze compliance plan.dxf --profile ibc-2021 --json` or upload the DX
 `POST /api/v1/compliance?profile=ibc-2021`. The built-in profiles read the model
 unit from `$INSUNITS` and express lengths in inches and areas in square inches.
 Paper layouts are excluded. A missing scale or PDF-derived page coordinates
-produce a review reason and no physical checks. [DXF unit conventions](https://ezdxf.readthedocs.io/en/stable/concepts/units.html)
-
-CLI exit 1 indicates a profile
-violation and exit 2 indicates review is needed when there are no violations.
-
-Use the returned handles and zone IDs to inspect the geometry. Door-width findings
-use declared numeric model-unit widths on the door instance. Missing or conflicting
-declarations require review.
-
-For straight rectangular corridors, the profile measures the short and long sides
-of a closed polyline or a matching loop of native LINE walls, at any rotation.
-Bent, tapered, curved or holed outlines and walls that close only after snapping
-require manual width and path review. The same applies when the precision of the
-stored coordinates cannot resolve the corridor outline. Check furnishings and other obstructions
-on the source plan to establish the clear width.
-
-The egress screen looks for door and window insertions near a room on the
-same floor. It reports a warning even when it finds one. The room still needs
-a connected route review. A nearby block cannot establish an exit.
-
-### Trace a route to a designated exit
-
-Use `measure-dxf` to check one starting point on a single floor. Select the
-room outlines, openings and obstacles. The tool builds the connections and
-searches for the shortest path in that graph. You can inspect each turn,
-the room it belongs to and the openings used.
-
-Try the [example floor](tests/fixtures/revision/egress) from the repository root.
-
-```bash
-floor=tests/fixtures/revision/egress
-cad-analyze measure-dxf "$floor/floor-ft.dxf" --selection "$floor/route.json" \
-  --rules "$floor/limits.json" --output path-review.json
-cad-analyze measure-dxf "$floor/floor-ft.dxf" --selection "$floor/route.json" \
-  --rules "$floor/limits.json" --verify path-review.json
-cad-analyze measure-dxf "$floor/floor-mm.dxf" --selection "$floor/route.json"
-```
-
-The route starts at POINT 35. It travels 10 ft across room 33 to door 36,
-then goes around obstacle 38 in room 34 to exit 37. A one-foot obstacle
-margin gives two 3–4–5 triangles and a 12 ft middle leg. Both drawings
-measure **10 +
+produce a review rea

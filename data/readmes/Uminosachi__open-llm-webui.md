@@ -9,7 +9,7 @@ Please follow these steps to install the software:
 * Create a new conda environment:
 
   ```bash
-  conda create -n ollm python=3.10
+  conda create -n ollm python=3.11
   conda activate ollm
   ```
 
@@ -30,6 +30,8 @@ Please follow these steps to install the software:
   pip install -r requirements.txt
   ```
 
+* ⚠️ Important: To use an NVIDIA GPU on Windows or Linux, follow the platform-specific instructions below instead. The pre-built `llama-cpp-python` wheels need CUDA 12, but the command above installs the latest PyTorch, which uses CUDA 13, and the application then fails to start.
+
 #### (Optional) Installation for Flash Attention
 
 * To enable Flash Attention in some models, if CUDA is available, install Flash Attention:
@@ -49,8 +51,9 @@ Please follow these steps to install the software:
     * Source URL: [https://abetlen.github.io/llama-cpp-python/whl/cu124/llama-cpp-python/](https://abetlen.github.io/llama-cpp-python/whl/cu124/llama-cpp-python/)
 
     ```bash
-    wget https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.16-cu124/llama_cpp_python-0.3.16-cp310-cp310-linux_x86_64.whl
-    pip install llama_cpp_python-0.3.16-cp310-cp310-linux_x86_64.whl
+    pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+    wget https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.4-cu124/llama_cpp_python-0.3.4-cp311-cp311-win_amd64.whl
+    pip install llama_cpp_python-0.3.4-cp311-cp311-win_amd64.whl
     pip install -r requirements.txt
     ```
 
@@ -90,8 +93,9 @@ Please follow these steps to install the software:
     * Source URL: [https://abetlen.github.io/llama-cpp-python/whl/cu121/llama-cpp-python/](https://abetlen.github.io/llama-cpp-python/whl/cu121/llama-cpp-python/)
 
     ```bash
-    wget https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.4-cu121/llama_cpp_python-0.3.4-cp310-cp310-linux_x86_64.whl
-    pip install llama_cpp_python-0.3.4-cp310-cp310-linux_x86_64.whl
+    pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cu126
+    wget https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.4-cu121/llama_cpp_python-0.3.4-cp311-cp311-linux_x86_64.whl
+    pip install llama_cpp_python-0.3.4-cp311-cp311-linux_x86_64.whl
     pip install -r requirements.txt
     ```
 
@@ -125,7 +129,7 @@ Please follow these steps to install the software:
   * Install the necessary Python packages:
 
     ```bash
-    BUILD_CUDA_EXT=0 pip install -r requirements.txt
+    pip install -r requirements.txt
     ```
 
   * Rebuild the `bitsandbytes` package with the CPU option.
@@ -184,7 +188,6 @@ To download the model:
 | Mistral AI    | Mistral-7B-Instruct-v0.3                                                                   |
 | Rakuten       | RakutenAI-7B-chat, RakutenAI-7B-instruct                                                   |
 | rinna         | youri-7b-chat                                                                              |
-| TheBloke      | Llama-2-7b-Chat-GPTQ, Kunoichi-7B-GPTQ                                                     |
 
 * 📋 Note: By adding the repository paths of models to `model_manager/add_tfs_models.txt`, they will be included in the list of Model IDs and displayed in the UI.
 * 🔍 Note: The downloaded model file will be stored in the `.cache/huggingface/hub` directory of your home directory.
@@ -195,13 +198,14 @@ To download the model:
   * [Llama 3 model by Meta](https://huggingface.co/meta-llama/Meta-Llama-3-8B)
   * [Llama 2 model by Meta](https://huggingface.co/meta-llama/Llama-2-7b-hf)
   * [Gemma 1.1 model by Google](https://huggingface.co/google/gemma-1.1-2b-it)
+  * [TranslateGemma model by Google](https://huggingface.co/google/translategemma-4b-it) (required for the translation option)
 
 #### Login to Hugging Face
 
 * Before downloading any models, please log in via the command line using:
 
   ```bash
-  huggingface-cli login
+  hf auth login
   ```
 
 ### 🦙 Model List (llama.cpp)
@@ -209,7 +213,6 @@ To download the model:
 | Provider      | Model Names                                                                                |
 |---------------|--------------------------------------------------------------------------------------------|
 | Microsoft     | Phi-3-mini-4k-instruct-q4.gguf, Phi-3-mini-4k-instruct-fp16.gguf                           |
-| TheBloke      | llama-2-7b-chat.Q4_K_M.gguf                                                                |
 | QuantFactory  | Meta-Llama-3-8B-Instruct.Q4_K_M.gguf                                                       |
 
 #### Using any GGUF file
@@ -222,18 +225,14 @@ To download the model:
 | Provider      | Model Names                                                                                |
 |---------------|--------------------------------------------------------------------------------------------|
 | Google        | google/gemma-3-4b-it, google/paligemma2-3b-pt-224, google/paligemma2-3b-pt-448             |
-| Microsoft     | Phi-3.5-vision-instruct, Phi-3-vision-128k-instruct                                        |
-| Meta          | Llama-3.2-11B-Vision (limited support as a trial)                                          |
 | llava-hf      | llava-v1.6-mistral-7b-hf, llava-v1.6-vicuna-7b-hf, llava-1.5-7b-hf                         |
-| tinyllava     | TinyLLaVA-Phi-2-SigLIP-3.1B                                                                |
-| openbmb       | MiniCPM-V-2_6-int4, MiniCPM-V-2_6, MiniCPM-Llama3-V-2_5-int4, MiniCPM-Llama3-V-2_5         |
 | SakanaAI      | EvoVLM-JP-v1-7B                                                                            |
 
-#### Access and Download Llama 3 Models
+#### Access and Download Gemma and PaliGemma Models
 
 * Before downloading any models, ensure that you have obtained the necessary access rights through Hugging Face. Please visit the following pages to request access:
-  * [Llama 3.2 Vision model by Meta](https://huggingface.co/meta-llama/Llama-3.2-11B-Vision)
-  * [Llama 3 model by Meta](https://huggingface.co/meta-llama/Meta-Llama-3-8B)
+  * [Gemma 3 model by Google](https://huggingface.co/google/gemma-3-4b-it)
+  * [PaliGemma 2 model by Google](https://huggingface.co/google/paligemma2-3b-pt-224)
 
 ## Usage
 
@@ -280,7 +279,10 @@ To download the model:
 
 * When you enable the `Translate (ja->en/en->ja)` checkbox:
   * Any input in Japanese will be automatically translated to English, and responses in English will be automatically translated back into Japanese.
-  * ⚠️ Note: Downloading the translation model for the first time may take some time.
+  * Translation uses [google/translategemma-4b-it](https://huggingface.co/google/translategemma-4b-it). Request access on its model page and log in to Hugging Face before enabling the checkbox.
+  * ⚠️ Note: If the model cannot be loaded, the reason is shown on the screen. After getting access and logging in, send your message again.
+  * ⚠️ Note: About 8.6 GB is downloaded the first time.
+  * ⚠️ Note: The translation model uses about 3.5 GB of additional VRAM (4-bit) and stays loaded until the application is restarted. If less than 5 GB of VRAM is free, it runs on the CPU, which is much slower. To move it back to the GPU, free up VRAM and restart the application.
 
 ![UI image](images/open-ollm-webui_ui_image_1.png)
 
@@ -288,26 +290,22 @@ To download the model:
 
 | Developer     | Model                                    | License                          |
 | ------------- | ---------------------------------------- | -------------------------------- |
-| Meta          | Llama-3.2                                | [Llama 3.2 Community License][1] |
 | Meta          | Llama-3.1                                | [Llama 3.1 Community License][2] |
 | Meta          | Llama-3                                  | [Llama 3 Community License][3]   |
 | Meta          | Llama-2                                  | [Llama 2 Community License][4]   |
 | Microsoft     | Phi-4                                    | [The MIT License][5]             |
 | Google        | Gemma                                    | [Gemma Terms of Use][6]          |
+| Google        | TranslateGemma                           | [Gemma Terms of Use][6]          |
 | NVIDIA        | Llama3-ChatQA                            | [Llama 3 Community License][3]   |
 | Alibaba Group | Qwen2.5-3B-Instruct                      | [Qwen RESEARCH LICENSE][7]       |
 | Alibaba Group | Qwen2.5-7B-Instruct                      | [Apache License 2.0][8]          |
 | Mistral AI    | Mistral-7B-Instruct                      | [Apache License 2.0][8]          |
 | Rakuten       | RakutenAI                                | [Apache License 2.0][8]          |
 | rinna         | Youri                                    | [Llama 2 Community License][9]   |
-| Sanji Watsuki | Kunoichi-7B                              | [CC-BY-NC-4.0][10]               |
 | Hugging Face  | llava-v1.6-mistral-7b-hf                 | [Apache License 2.0][8]          |
 | Hugging Face  | llava-v1.6-vicuna-7b-hf, llava-1.5-7b-hf | [Llama 2 Community License][9]   |
-| TinyLLaVA     | TinyLLaVA-Phi-2-SigLIP-3.1B              | [Apache License 2.0][8]          |
-| OpenBMB       | MiniCPM                                  | [MiniCPM Model License][11]      |
 | Sakana AI     | EvoVLM-JP-v1-7B                          | [Apache License 2.0][12]         |
 
-[1]: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE
 [2]: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE
 [3]: https://github.com/meta-llama/llama3/blob/main/LICENSE
 [4]: https://github.com/facebookresearch/llama/blob/main/LICENSE
@@ -316,6 +314,4 @@ To download the model:
 [7]: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE
 [8]: https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md
 [9]: https://ai.meta.com/llama/license/
-[10]: https://spdx.org/licenses/CC-BY-NC-4.0
-[11]: https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md
 [12]: https://www.apache.org/licenses/LICENSE-2.0

@@ -5,9 +5,9 @@
 [![Tests](https://img.shields.io/github/actions/workflow/status/reveler-hub/Quill-and-Dice/tests.yml?branch=main&label=tests)](https://github.com/reveler-hub/Quill-and-Dice/actions/workflows/tests.yml)
 [![License](https://img.shields.io/github/license/reveler-hub/Quill-and-Dice)](LICENSE)
 
-A single-player fantasy roleplaying game in your browser or terminal, made for new players but also welcomes experienced players as well, with Claude, Gemini, ChatGPT, OpenRouter or a Local model as the Game Master.
+A single-player roleplaying game in your browser or terminal, in a fantasy world or a world of your own, made for new players but also welcomes experienced players as well, with Claude, Gemini, ChatGPT, OpenRouter or a Local model as the Game Master.
 
-For players aged 13 and up: the adventures include fantasy combat and danger.
+For players aged 13 and up: the adventures include combat and danger (and, in the city world, guns and crime).
 
 <img width="2293" height="1232" alt="Quill and Dice demo vid" src="https://github.com/user-attachments/assets/e8fadf7c-cbbe-45a9-bd6f-cd1a8025654f" />
 
@@ -25,8 +25,10 @@ Quill & Dice takes all of that away, so you can learn by playing:
 
 - **No group needed.** Play on your own, whenever you like, for as long as you like. Your game saves itself.
 - **No pressure.** Nobody is waiting on you. Take your time, try things out, and ask as many questions as you want.
-- **No rulebook first.** The game rolls the dice and does the maths. The GM explains a rule in a sentence when it
-  first matters, and a tips panel shows a hint that fits what's happening.
+- **No rulebook first.** The game does the maths. The GM explains a rule in a sentence when it first matters,
+  and a tips panel shows a hint that fits what's happening.
+- **You roll your own dice.** When your hero needs a roll, a die waits in the story: press Ctrl+R, and it spins
+  and lands on your number, green for a success and red for a failure.
 - **Just say what you do.** Type it in your own words, like "I sneak up and shoot the goblin", and the GM takes
   it from there.
 
@@ -43,7 +45,8 @@ At a real table you trust the GM not to fudge the dice. Here the GM is an AI, an
 be talked into things. So the GM never touches the numbers:
 
 - **The game does every roll and every sum**, on your computer: attacks, damage, HP, spell slots, gold, XP and
-  every monster's turn.
+  every monster's turn. When the roll is yours, you press the key (Ctrl+R), but the game still picks the number,
+  fairly.
 - **The GM can only ask the game to do things**, through a small set of actions, such as *ask for a DC 13
   Perception check* or *start a fight with two goblins*. The game carries them out, within limits: no fight far
   beyond what your hero can survive, no mountain of loot in one go.
@@ -53,6 +56,11 @@ be talked into things. So the GM never touches the numbers:
 - **People remember.** How each person you meet feels about you (Friendly, Indifferent or Hostile) is kept by
   the game, not left to the AI's memory, and it lasts until you give them a reason to change. Trying to win over
   a Friendly person gets Advantage; a Hostile one, Disadvantage. `/people` lists everyone you've met, and why.
+- **Mysteries add up.** When the GM decides a secret (who's really behind it, where the thing really is), it
+  writes it in a hidden notebook that the game keeps and shows it every turn, so the answer can't drift partway
+  through the story. You never see the notebook.
+- **You get a notebook too.** Press **F4** or type `/notes` to write down clues, names and hunches. Your notes are
+  saved with your hero, and only you can see them: the GM never reads them.
 
 ## The rules
 
@@ -61,7 +69,7 @@ to read more about the rules themselves, the SRD is available at https://www.dnd
 
 A few things are simpler than at a real table, which experienced players may want to know:
 
-- One hero, plus any companions who join you in the story. The game plays their turns, unless you take them
+- One hero (and, in some settings, their partner), plus any companions who join you in the story. The game plays their turns, unless you take them
   over (see [Companions](#companions)).
 - No battle map. Each enemy is either *close* (within reach) or *far* (about 30 feet away).
 - All twelve classes (barbarian, bard, cleric, druid, fighter, monk, paladin, ranger, rogue, sorcerer, warlock and
@@ -92,7 +100,8 @@ turn, `/attack` an enemy, `/ready` or `/end`. `/control mira off` hands them bac
 When you start a new hero, you can pick a written story instead of a random adventure. The game comes with an
 example, **The Drowned Bell**: a bell rings at night from the bottom of a lake, and a fishing village wants it
 to stop. It's a file in your `stories` folder, so you can play it, open it to see how a story is written, or copy
-it to start your own.
+it to start your own. Solace Bay's story, **The Wexley Case**, is there too (don't open that one before you've
+played it: its secrets are in the file).
 
 You can write your own, too. A story is a text file whose name ends in `.md` (like `the-drowned-bell.md`), which
 you can write in any text editor. Inside, it's plain text under a few headings: where it starts, the people in it
@@ -102,16 +111,50 @@ can be surprised. The GM follows the story as a guide, but you can still do anyt
 decide every roll, fight and reward. Put your stories in the `stories` folder next to your saves (`/story`
 shows where); the how-to there explains the rest. Each hero plays one story, and `/story` shows which.
 
-## Magic items
+## Settings: other worlds
 
-Treasure can include magic items: potions, rings, cloaks, wands, staffs, weapons, and stranger things like a
-figurine that turns into a lion or a deck of cards that can change your life. Just say what you do with one ("I
-drink the potion", "I wave the wand at the ogre"), or use `/use` and the item's name. `/inventory` shows what each
-of yours does.
+Fantasy is only the first world. When you start a new hero, you pick a **setting** first (the world the story
+happens in), then a story, then a hero. A setting renames what's already in the game: a line like
+`Ranger = Hunter` makes a Hunter that plays exactly like a ranger. It can rename classes, skills, species,
+spells, weapons, items, monsters, money and even the game's own words ("spell" can become "program"), describe
+them its own way, and leave out what isn't in its world (no dragons, or no magic for heroes). The rules
+underneath stay the same, and the game checks every name.
 
-Some items only work once you're **attuned** to them: you spend an hour with the item, outside a fight, and
-then its magic is yours. You can be attuned to three at a time (`/attune` lists them). A few items are **cursed**:
-once attuned, you can't let them go until the curse is lifted.
+The game comes with two: **Fantasy**, the classic world, and **Solace Bay** (below). Each is a folder of text
+files in your `settings` folder, next to your saves, so you can play them, open them to see how they're made,
+or copy one to build your own world. The how-to there explains the rest. To share a setting, just send the
+folder: it's only text.
+
+(A setting here means a world to play in. It's nothing to do with the game's options file, `settings.toml`,
+further down.)
+
+### Solace Bay
+
+A bright, clean, near-future city where everything works, crime keeps going down, and everyone carries a
+**DigiDaemon**: a cheerful AI partner on their handheld, made by one big company. Shiny on top, rotten
+underneath. You play a human hero and their DigiDaemon together. Humans fight, sneak and talk; DigiDaemons run
+programs (spells), hack, and heal you through your health band. Money is credits, monsters are viruses, and
+potions are repair files. Its first story is **The Wexley Case**: a private investigator with nothing to do
+gets a visitor, because a neighbour's husband never came home and his wife seems a bit off.
+
+## Partners
+
+A setting can give every hero a **partner**, a second hero you make with them, who levels up with them, and
+that you play too (in Solace Bay, the DigiDaemon). Press **F3** or type `/partner` to flip the sheet between
+them: whoever is showing is who your commands are for. Or just say it: "Vector, open the door."
+
+- **Fights:** each takes their own turns. A partner at 0 HP is only knocked out, never gone for good.
+- **Backing up:** one of you fights while the other helps from out of reach, where enemies can't get at them:
+  hacking, sending a potion (`/send`), giving Advantage on the other's next attack (`/assist`), or healing and
+  protecting them. `/step out` and `/step in` switch between the two.
+- **Upgrades:** partners install upgrade files found in the story (`/install`): a hacking module, a skill,
+  extra toughness, a program and more. How many fit depends on their level.
+- **Duels:** a rival can challenge you, for money, an upgrade or pride. Nobody dies in a duel.
+
+In worlds with computers you can **hack** doors, cameras, lights, cars and cash machines (`/hack`). Guarded
+systems take several rolls, and each failure raises the alarm. In a fight a hack can kill the lights or take
+over a turret, and a partner can take over a drone or a robot and fight through it (`/ride`). Worlds with
+**modern guns** have handguns, rifles and shotguns: each holds a few shots, and `/reload` is a Bonus Action.
 
 ## Stuck?
 
@@ -234,7 +277,7 @@ messages are short. You can read more on the wiki:
 
 ### Settings
 
-Settings live in a file, `settings.toml`, which the game makes the first time it starts:
+The game's options (not the worlds above) live in a file, `settings.toml`, which the game makes the first time it starts:
 
 - Linux: `~/.config/quill-and-dice/settings.toml`
 - Mac: `~/Library/Application Support/quill-and-dice/settings.toml`
@@ -255,6 +298,7 @@ value, then restart the game. If something in the file is wrong, the game still 
 | `openrouter_model` | `deepseek/deepseek-v4-flash` | any OpenRouter model that can use tools, e.g. `"anthropic/claude-sonnet-5.5"` (`/switchgm` sets it) |
 | `local_url`, `local_model` | `http://localhost:11434/v1`, none | where your local model runs and its name (experimental; `/local` sets both) |
 | `saves` | your own saves folder (see Playing) | any folder |
+| `dice` | `"on roll"` | how the die in the story moves: `"always"` (its numbers keep changing while it waits) or `"still"` (no spinning) |
 | `update_check` | `true` | `false` stops the check for new versions |
 | `dev` | `false` | `true` turns on `/gm`, a developer command for calling the GM's actions by hand |
 

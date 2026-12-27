@@ -1,9 +1,62 @@
-# GIS Task CLI
+<!-- mcp-name: io.github.CalamityXeroc/gis-task-cli -->
 
-面向 **OpenGeo 零授权地理栈（Windows / Linux / macOS）** 与 **ArcGIS Pro（Windows 可选商业后端）** 的通用 GIS 任务求解平台（Harness v2）。
+# GIS Task CLI (GISagent)
+
+面向 **OpenGeo 零授权地理栈（Windows / Linux / macOS）** 与 **ArcGIS Pro（Windows 可选商业后端）** 的通用 GIS 任务求解平台（Harness v2，当前版本 `v0.9.0`）。
+
+- **对比在线地图 API 包装器**：零 API Key 离线运行，内置执行前空间数据体检（模块 A）与物理守恒/血缘溯源硬门禁（模块 B），而非薄封装外部地图接口。
+- **对比桌面 QGIS 桥接类 MCP**：无需安装桌面 GIS 软件，MCP 服务端严格限定 6 个受控工具且绝不暴露裸 `execute_code`，全部文件读写锁定在 workspace 沙箱内。
+- **对比纯确定性空间计算引擎**：在 19 个确定性专家原语之外，内置 H1–H14 无头出版级制图、断网可开的离线成果包（HTML/PDF）与 6 工具极简 MCP 接入面，端到端产出可复核成品。
 
 - **零授权全链路开箱可用**：无 ArcGIS Pro 机器通过 `python install.py --geo`（或 `pip install -e ".[primitives,cartography]"`）即可运行 FastGeo 常驻地理栈 + 模块 C 19 个确定性专家原语 + 模块 D 无头出版级制图 + 合规提示 + 离线成果包 + Web GIS 工作台。
 - **ArcGIS Pro 双轨兼容（可选）**：已适配 **ArcGIS Pro 3.7**（Pro 3.7.0.1901 / Python 3.13，真机实测通过），并保留 **3.6** 兼容；解释器与制图样式目录按实际安装自动发现，不写死安装路径（仅 `.aprx` 与 ArcPy 专属配方需要 Pro）。
+
+## 5 分钟零 Key 首跑
+
+无需填写 LLM API Key、无需联网、无需 ArcGIS Pro，安装完成后即可跑通端到端离线示例与双轨自检：
+
+```powershell
+# 1. 一条命令离线首跑：生成 9 个模拟行政片区、运行模块 A/B 审计并产出离线「成果包.html」与「溯源卡.html」
+giscli demo --workspace ./demo_ws --no-browser --no-pdf
+
+# 2. 双轨环境自检（OpenGeo 零授权栈 + 可选 ArcGIS Pro + 10 项核心依赖含 httpx + llm_config 提示）
+giscli doctor
+
+# 3. 独立轻量 MCP Server（Dual-Era 2026-07-28，6 个受控工具，零 execute_code）
+gisagent-mcp --version
+gisagent-mcp --workspace ./demo_ws
+# 或使用 uvx 启动：
+# uvx --from "gis-task-cli==0.9.0" gisagent-mcp --workspace ./demo_ws
+
+# 4. 一键生成 / 写入 7 个主流 MCP 客户端配置（加 --dry-run 预览不落盘）
+# 支持：claude / claude-code / claude-desktop / cursor / codex（TOML）/ vscode-copilot / devin
+giscli mcp install claude-desktop --workspace ./demo_ws --dry-run
+giscli mcp install claude-code --workspace ./demo_ws --dry-run
+giscli mcp install cursor --workspace ./demo_ws --dry-run
+giscli mcp install codex --workspace ./demo_ws --dry-run
+giscli mcp install vscode-copilot --workspace ./demo_ws --dry-run
+giscli mcp install devin --workspace ./demo_ws --dry-run
+```
+
+客户端配置参考片段（JSON 系适用于 Claude Desktop / Claude Code / Cursor / VS Code Copilot / Devin；Codex 使用 `~/.codex/config.toml`）：
+
+```json
+{
+  "mcpServers": {
+    "gisagent": {
+      "command": "gisagent-mcp",
+      "args": ["--workspace", "/path/to/workspace"]
+    }
+  }
+}
+```
+
+```toml
+# ~/.codex/config.toml
+[mcp_servers.gisagent]
+command = "gisagent-mcp"
+args = ["--workspace", "/path/to/workspace"]
+```
 
 ## 架构概览
 
@@ -485,3 +538,26 @@ giscli loop "制图并导出广西专题图" --workspace .\workspace --yes
 - `workspace/.gis_agent/hooks.json`（可选）：轻量声明式生命周期 Hooks（`pre_tool` / `post_tool` / `on_verify` / `on_finish`；command 钩子超时上限 10s）
 - `workspace/.gis_agent/packs/registry.json`（可选）：工作区已安装 `gispack` 扩展包登记表（配方/模板/技能安装后分别落入 `recipes/`、`templates/`、`skills/` 即刻生效）
 - `config/mcp_servers.example.json`：外部只读 MCP server 配置示例（复制为 `config/mcp_servers.json` 启用，缺失时零开销）
+
+## 评测现状（内部自测，非公开基准）
+
+当前已完成的自动化实机评测来自项目内部 **S8 v1.2** 测试集（锁定基线 `b4873c17`，共 12 题）：
+
+| 维度 | 题数 | 实测结果 |
+|---|---|---|
+| Dim A（常规任务） | 8 题 | `24/24 = 100%` |
+| Dim B（高壁垒任务） | 4 题 | `3/12 = 25%` |
+| 全 12 题综合 | 12 题 | `75.0%` |
+| `M2_SW` | — | `0%` |
+| 阴性对照（防假红） | 6 组 | `0/6` 假红 |
+
+**口径边界说明**：
+- 上述成绩属于**内部自测结果**，**不可**与 GISAgentBench、GeoAgentBench、GeoNatureAgent、GeoBenchX 等外部公开基准直接横向比较。
+- **模块 B 门禁边界**：物理守恒与执行溯源硬门禁证明的是空间守恒与血缘溯源约束得到满足，**不等于**对业务正确性的完整认证。
+- **Phase 7 公开基准计划**：拟于 Phase 7 接入标准化公开 GIS Agent 基准，并同步提供可复现的评测脚本与原始运行记录。
+
+## 合规与坐标系边界提示
+
+- **坐标系偏移说明**：WGS-84 与国内常用加密坐标系（GCJ-02 / BD-09）之间存在非线性偏移，跨源矢量/栅格叠加前请先经模块 A 体检核验，并使用模块 C（C5）纠偏原语统一基准，避免混用导致数百米级偏移。
+- **开源地图数据署名**：使用 OpenStreetMap 衍生地理数据时，请严格遵守 ODbL 许可要求并保留署名：`© OpenStreetMap contributors`。
+- **国内公开出图与测绘合规**：在中国境内公开发布地图须遵守《中华人民共和国测绘法》及地图审核相关法规并依法取得审图号；本仓库自带的 `giscli demo` 与内置示例数据均为程序合成的模拟片区，不包含真实涉密或敏感行政边界。

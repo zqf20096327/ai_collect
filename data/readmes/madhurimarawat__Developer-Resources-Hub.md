@@ -340,6 +340,7 @@ It also covers all the little-to-big annoyances you might face, like not being a
 
 - **[🎨 Bing Image Creator](https://www.bing.com/create)**: Generate AI images from text prompts using DALL·E.
 - **[🧠 Midjourney](https://midjourney.com/)**: Advanced AI art generation via Discord-based workflow.
+- **[🎬 SpokesX](https://www.spokesx.com/)**: AI spokesperson video creation and marketing workspace with brand workspaces, reusable AI actors, dual-mode video generation, pre-publish review, and [9 free browser video planning tools](https://www.spokesx.com/tools).
 
 ---
 
@@ -584,6 +585,8 @@ Looking for APIs and useful resources for your next project? Explore curated dir
 - **🌊 [AquaScript](https://aquascript.xyz/)**: Create mock JSON APIs for development and testing. Useful when you need sample data or API responses without setting up a backend.
 - **🔗 [Free APIs - GitHub](https://free-apis.github.io/#/)**: A collection of free APIs that developers can explore and use while learning, building projects, or testing integrations.
 - **📖 [Free Developer Resources - GitHub](https://github.com/codu-code/free-developer-resources)**: A comprehensive collection of free resources for web developers, covering accessibility, APIs, blogs, books, courses, CSS, design, databases, developer tools, coding practice, and learning resources.
+- **🤖 [Free LLM API Hub - GitHub](https://github.com/pacocartones/free-llm-api-hub)**: An open dataset (MIT) of free-tier and trial-credit LLM API providers, each entry dated and sourced to the provider's docs, available as a no-auth JSON API, CSV and llms.txt.
+  - **🌐 [Free LLM API Hub Website](https://freellmapihub.com/)**: Browse and filter the providers on the project website.
 - **🔌 [Public API Lists](https://github.com/public-api-lists/public-api-lists)**: A curated collection of free public APIs across multiple categories, searchable and community-maintained, with a free JSON API.
   - **🌐 [Public API Lists Website](https://public-api-lists.github.io/public-api-lists/)**: Browse and search a categorized collection of free public APIs through an easy-to-use website.
 - **📚 [Public APIs - publicapis.dev](https://publicapis.dev/)**: Browse and search APIs across various categories to find services that fit your project requirements.
@@ -593,6 +596,7 @@ Looking for APIs and useful resources for your next project? Explore curated dir
 
 Boost your productivity with ready-to-use command references:
 
+- **📖 [Chrome Secret Menus - GitHub](https://github.com/sparkyrider/chrome-secret-menus)**: Guide to Chrome's hidden chrome:// pages and which ones help with debugging.
 - **📚 [Devhints - Developer Cheatsheets](https://devhints.io/)**: A broad collection of concise cheat sheets for programming languages, frameworks, command-line tools, JavaScript, React, Docker, Bash, and more.
 - **:octocat: [Git Cheat Sheet - GitHub Docs](https://docs.github.com/en/get-started/git-basics/git-cheatsheet)**: A handy reference for everyday Git commands, including commits, branches, remotes, staging, and managing changes.
 - **🐧 [Linux Commands Cheatsheet - Linuxize](https://linuxize.com/cheatsheet/linux-commands/)**: A practical reference for Linux terminal commands covering file management, permissions, searching, processes, networking, and archives.
@@ -630,13 +634,17 @@ Explore structured learning paths, interactive roadmaps, and curated guides to h
 ### 💻 Developer Tools
 
 - **🧪 [agent-qa](https://vostride.com/)**: Run natural-language web and mobile tests through CLI or MCP, with memidex persistent memory, validated self-improvement, and reviewable run evidence.
+- **💱 [AllRatesToday Open API](https://allratestoday.com/open-api/)**: Fetch daily ECB reference exchange rates for about 30 currencies as JSON, with no key and CORS enabled, so it can be called straight from a front-end project. Pages that show the rates publicly need a credit link.
 - **🔍 [BestJSON JSON Diff](https://bestjson.com/json-diff)**: Compare JSON API responses and inspect added, removed, or changed values by path, with positional, unordered, and record-ID array comparison modes.
 - **📸 [CurlShot](https://curlshot.com/)**: Screenshot API and online tool that turns a URL, HTML, or Markdown into an image, PDF, or scrolling video, with [docs](https://curlshot.com/docs) and a hosted MCP server. Free plan: 50 screenshots a month, no card.
 - **📊 [Datacircle API](https://api.datacircle.dev/v1)**: Find the best GTM APIs. Compare benchmarks and explore results at [datacircle.dev](https://datacircle.dev).
 - **🎨 [DESIGN:OS Studio](https://jangtrinh.github.io/design-os-studio/)**: Free desktop interface design app written in Rust that opens and saves .fig files, with an Agents panel and a local MCP server so AI coding agents can read and edit the open design. Source-available under PolyForm Shield 1.0.0.
 - **🌐 [easi.run](https://easi.run/)**: Self-hosted Chrome browser infrastructure for external AI agents via MCP or REST, with live browser viewing and human takeover for logins, 2FA, and approvals. Licensed under AGPL-3.0.
 - **🎬 [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs)**: Fetch YouTube video transcripts as JSON or text with timestamps, and search videos and channels through REST or a hosted MCP server. Includes 100 free credits on sign-up.
+- **🩺 [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)**: Free, zero-auth OpenAPI 3.1 medical reference API and Streamable HTTP Remote MCP server (`https://healthvietnam.com/mcp`), paired with 5 installable `SKILL.md` skills, 16 browser-private clinical calculators, and a 15-language health directory (CC BY 4.0, informational/non-diagnostic).
+- **🌐 [IsDownNow](https://isdownnow.com/)**: Check website and online service availability in real time. Provides instant outage checks, HTTP status codes, and global downtime reports. Free to use without requiring an account.
 - **🔒 [NoCert](https://nocert.io/)**: Find TLS certificates on public services and internal networks, and get alerts before they expire.
+- **🔎 [Qilivo JSON Schema Validator](https://qilivo.com/en/structured-data/schema/)**: Validate JSON responses against JSON Schema (Draft-07) directly in your browser. Identifies validation errors with precise JSON paths, such as quoted quantities where numbers are expected. Supports local references, with validation performed entirely client-side.
 
 ### ⚙️ Dev Starter Kits
 
@@ -725,6 +733,8 @@ Choosing between two technologies can be tricky, especially when they offer simi
 
 ### 🎨 Frontend
 
+- **[Gelatin UI](https://gelatinui.com/)**: React components and blocks with live previews, individual shadcn installs and free and Pro items.
+
 - **[📘 JavaScript Algorithms GitHub Repo](https://github.com/trekhleb/javascript-algorithms)**: Collection of JavaScript algorithms explained and implemented.
 
 - **💻 JavaScript Projects by CodeWithFaraz**
@@ -747,8 +757,9 @@ Choosing between two technologies can be tricky, especially when they offer simi
 
 #### ✨ CSS Resources
 
-- **[🎓 Learn CSS - Web.Dev Interactive Course](https://web.dev/learn/css/?gclid=CjwKCAiAhJWsBhAaEiwAmrNyq7diJcdiPFwCMteAeNW83eE98qwMiHF_zD80SZkdyznxHVX5fHs87hoCRUoQAvD_BwE)**: Learn CSS fundamentals and advanced concepts through interactive lessons and practical examples.
 - **[🎨 ArtDriveThru CSS Formatter Tool](https://artdrivethru.com/about)**: Online CSS beautifier and formatter for front-end developers.
+- **[🎓 Learn CSS - Web.Dev Interactive Course](https://web.dev/learn/css/?gclid=CjwKCAiAhJWsBhAaEiwAmrNyq7diJcdiPFwCMteAeNW83eE98qwMiHF_zD80SZkdyznxHVX5fHs87hoCRUoQAvD_BwE)**: Learn CSS fundamentals and advanced concepts through interactive lessons and practical examples.
+- **[🎨 Prism Responsive Design Exercise](https://thamaraiselvans2005.github.io/prism/#lang=ta&scale=200&width=232)**: Explore how text size and language affect button layouts in responsive design. Compare Tamil and English labels at different text sizes while keeping button dimensions fixed. Helps developers understand text wrapping, overflow, and localization challenges. Runs directly in the browser without signup or installation. [GitHub Repository](https://github.com/ThamaraiselvanS2005/prism) (MIT License).
 - **[🌈 ShowPro CSS Gradient Generator](https://showprosoftware.com/tools/css-gradient-generator)**: Create linear and radial CSS gradients, customize color stops and gradient angles, preview designs, and copy the generated CSS.
 
 <a id="books"></a>
@@ -882,6 +893,7 @@ No setup needed—just upload your file and convert:
 
 * 🌐 [Sejda HTML to PDF](https://www.sejda.com/html-to-pdf)
 * 🌐 [PDFCrowd](https://www.pdfcrowd.com/)
+* 📄 [PDFFields HTML to PDF](https://www.pdffields.com/html-to-pdf): Convert HTML markup and styled documents into clean PDF files directly in your browser. Runs entirely client-side with no uploads or trackers. The free tier requires no signup, while optional paid plans offer additional features such as batch ZIP exports.
 
 ---
 
@@ -1254,9 +1266,10 @@ Explore dedicated online platforms that help you discover, compare, and choose f
 
 Explore creative project ideas, practical development challenges, and portfolio inspiration for developers at every skill level. Discover beginner-friendly projects, software development concepts, UI/UX ideas, and opportunities to contribute to open-source projects.
 
-- **💡 [Creative Project Ideas & Inspiration - GitHub Gist](https://gist.github.com/madhurimarawat/98294b842b05aaae00c82ac9335f1b9e)**: A curated collection of unique, creative, and placement-worthy AI, ML, and Full Stack project ideas. Includes GitHub-linked projects and original concepts to inspire developers. Pick, build, customize, and contribute your own implementations.
-- **🔥 [200 Project Ideas from Beginner to Advanced - DEV Community](https://dev.to/kishansheth/200-project-ideas-from-beginner-to-advanced-with-open-source-contributions-3g6a)**: Explore 200 project ideas across different difficulty levels, including opportunities to gain practical experience and contribute to open-source projects.
 - **🎨 [12 Unique UI/UX Project Ideas - GUVI](https://www.guvi.in/blog/most-unique-ui-ux-project-ideas/)**: Find creative UI/UX design project ideas to improve your design skills and build an impressive portfolio.
+- **🔥 [200 Project Ideas from Beginner to Advanced - DEV Community](https://dev.to/kishansheth/200-project-ideas-from-beginner-to-advanced-with-open-source-contributions-3g6a)**: Explore 200 project ideas across different difficulty levels, including opportunities to gain practical experience and contribute to open-source projects.
+- **💡 [Creative Project Ideas & Inspiration - GitHub Gist](https://gist.github.com/madhurimarawat/98294b842b05aaae00c82ac9335f1b9e)**: A curated collection of unique, creative, and placement-worthy AI, ML, and Full Stack project ideas. Includes GitHub-linked projects and original concepts to inspire developers. Pick, build, customize, and contribute your own implementations.
+- **🎬 [GitSteam](https://gitsteam.51winwin.com/en/)**: Browse GitHub projects like Steam. Watch project demos, collect ideas for inspiration, and follow English or Chinese guides to explore original repositories and downloads. The free gallery requires no account. [GitSteam Repository](https://github.com/jordanxjason08-ironman/GitSteam)
 - **🌟 [Stand Out: Creative Portfolio Concepts for Developers - DEV Community](https://dev.to/madhurima_rawat/stand-out-creative-portfolio-concepts-for-developers-b6g)**: Explore creative portfolio concepts and presentation ideas to showcase your skills, projects, and developer identity.
 - **💻 [Top 50 Software Development Project Ideas - GeeksforGeeks](https://www.geeksforgeeks.org/software-engineering/top-software-development-project-ideas/)**: Discover beginner-friendly software development project ideas to practice programming and strengthen your problem-solving skills.
 
@@ -1378,7 +1391,9 @@ Convert, scan, edit, organize, and manage PDFs with these handy tools:
 - **📑 [Adobe Acrobat Online](https://www.adobe.com/acrobat/online.html)**: Convert PDFs to and from other formats, compress files, organize pages, and fill or sign documents.
 - **📷 [Adobe Scan Play Store App](https://adobescan.app.link/LYfBUdFMlY)**: Scan documents and convert them into clean, shareable PDFs easily.
 - **🔗 [iLovePDF](https://www.ilovepdf.com/)**: Merge, split, compress, convert, rotate, and protect PDF files with a broad collection of online tools.
+- **🏰 [PDF Bastion](https://pdfbastion.com/)**: Merge, split, compress, sign, redact, and compare PDFs in the browser without uploading them. No account is needed, and the open-source TypeScript library behind it is available on npm.
 - **📄 [PDF Fan](https://pdf.fan/)**: Merge and split PDFs, insert or reorder pages, compress files, and convert documents. The page organizer runs in the browser.
+- **📄 [PDF TrimBox and BleedBox Checker](https://kit.chcbz.net/tools/pdf-production-box-audit/)**: Read the declared trim and bleed boxes of a selected PDF page and compare its bleed on each edge with a printer's minimum, without uploading the file.
 - **📚 [PDFgear](https://www.pdfgear.com/)**: Explore PDF editing, annotation, conversion, page organization, and document management tools for desktop and other supported platforms.
 - **🛠️ [PDF24 Tools](https://tools.pdf24.org/en/all-tools)**: Access a large collection of free PDF utilities, including merging, splitting, compression, OCR, page editing, and format conversion.
 - **🔄 [PDFsam Basic](https://pdfsam.org/)**: Free, open-source desktop software for merging, splitting, rotating, and extracting PDF pages without uploading documents to an online service.
@@ -1407,6 +1422,8 @@ Create clean, professional resumes quickly using these helpful tools and templat
 
 ### 💼 Selling Projects & Digital Products
 
+- **🏁 [FinderLaunch](https://finderlaunch.com/)**: A launch platform and directory where makers publish a product page and get upvotes, comments, and a link to their site.
+  - Free launches go live 65 or more days after you submit; a one-time $4.99 option lets you pick any day.
 - **🛒 [Gumroad](https://gumroad.com/)**: A professional platform that empowers creators to monetize their knowledge and digital products, whether it's code, design assets, or eBooks.
   - Just start with what you know, share it with the world, and get paid. Simple and effective.
 - **🚀 [Product Hunt](https://www.producthunt.com/)**: A launch platform for makers to showcase their products and gain traction from a tech-savvy audience.
@@ -1436,6 +1453,7 @@ Make your text stand out with stylish fonts, Unicode designs, bold formatting, a
 #### 🎨 Image Tools
 
 - **🧼 [Remove.bg - Background Remover](https://www.remove.bg/upload)**: Remove image backgrounds instantly using AI.
+- **🖼️ [ThumbGlance - Pixelate an Image](https://thumbglance.com/pixelate-image)**: Convert JPG and PNG images into pixelated artwork by choosing the number of columns. Includes a numbered color grid for manually recreating sprites and supports full-size PNG export. Works entirely in the browser without requiring an account.
 
 #### 🖋️ Signature Tools
 

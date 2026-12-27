@@ -16,7 +16,7 @@
 > or "I wish it could...".
 
 **Code intelligence for Delphi: explains, checks, documents and refactors your projects.**
-It keeps an index of your code (766 lint rules, 515 on by default, 166 auto-fixable), and AI assistants and the IDE ask that index instead of grepping.
+It keeps an index of your code (796 lint rules, 468 on by default, 166 auto-fixable), and AI assistants and the IDE ask that index instead of grepping.
 Pure Object Pascal at runtime -- no Python, Node, or Rust. No cloud AI.
 
 **Use it as:** CLI tool &middot; LSP server (Zed / VS Code) &middot; MCP server (Claude / Cursor) &middot; RAD Studio 13 plugin.
@@ -174,7 +174,7 @@ findings (here: clean).
 `feeds-from`, `lands-where`, `round-trip` (one grid field, client -> pipe ->
 server -> SQL and back; `--mode data-flow` draws only where the value goes, 1.69), `path`, `implementors`, `value-origin`, `value-use`,
 `class-diagram`, `sequence`, `control-flow`, `sent-not-handled`,
-`dependency-matrix`, `main-sequence`, `architecture-delta` (what changed in the unit dependencies between two indexes; `--db` the after index, `--counterpart-db` the before index), `risk` (complexity x missing coverage, from `import-coverage`), `hotspots` (a treemap of units by size, coloured by complexity) `change-coupling` (units that change together in the version-control history; `--since <rev|YYYY-MM-DD>`, `--min-support N`), `container-map` and `field-journey` (1.65), and since 1.66 `table-relations` (the ER page of the field repository: foreign keys, stored relations, lookups), `form-data-map` (one form or data module: datasets, sources, master-detail, bound controls, lookups), `findings-map` (a treemap of lint findings per unit; `--mode severity`, `--to <older lint-all.json>` for new / fixed) , `thread-map` (thread entries and the UI, globals and DI resolves they reach) and `datamodule-map` (one data module: its components by role, who binds / calls each, links to other modules, unused components marked; 1.67). `value-origin` shows where the value
+`dependency-matrix`, `main-sequence`, `architecture-delta` (what changed in the unit dependencies between two indexes; `--db` the after index, `--counterpart-db` the before index), `risk` (complexity x missing coverage, from `import-coverage`), `hotspots` (a treemap of units by size, coloured by complexity) `change-coupling` (units that change together in the version-control history; `--since <rev|YYYY-MM-DD>`, `--min-support N`), `container-map` and `field-journey` (1.65), and since 1.66 `table-relations` (the ER page of the field repository: foreign keys, stored relations, lookups), `form-data-map` (one form or data module: datasets, sources, master-detail, bound controls, lookups), `findings-map` (a treemap of lint findings per unit; `--mode severity`, `--to <older lint-all.json>` for new / fixed) , `thread-map` (thread entries and the UI, globals and DI resolves they reach) and `datamodule-map` (one data module: its components by role, who binds / calls each, links to other modules, unused components marked; 1.67). `knowledge-map` (2.9) lists the units at risk because few people have changed them: people per unit from the git or hg history, units with a single owner with the most used one first, `--if-leaves "<person>"`, `--no-names`, `--html`. `value-origin` shows where the value
 of a field, unit variable, property, parameter or function result comes from
 (`data_flows`, numeric / Boolean / date-time value rows since 1.56; `--depth N`
 steps, `--cap N` rows per step) and `value-use` where that value goes; a row
@@ -420,7 +420,8 @@ the three must agree (see the DOCS-IN-SYNC rule in `CLAUDE.md`).
   relevant slice instead of whole source files; add `--full-surface` only when the
   task is about a form's components, DFM or event wiring.
 * A `note: N of M indexed file(s) changed since this index was built` line means
-  **reindex first**. The answer may be stale.
+  **reindex first**. The answer may be stale. A file saved while an `index` run is reading
+  is read once more by that run (`read again, edited during this run: <file>`).
   The note is on **stderr**, never inside a JSON document. The object envelopes of
   `reverse-calltree`, `butterfly`, `callgraph`, `sql`, `schema` and `deps-report`
   also carry `"stale": true|false` and `"stale_files": <n>`, so a consumer can
@@ -908,6 +909,11 @@ and exactly one statement is allowed:
 
 ```
 drag-lint sql --db myapp.sqlite --limit 5 \n  --query "SELECT kind, COUNT(*) AS n FROM refs GROUP BY kind ORDER BY n DESC"
+
+# a lint rule of your own: one SELECT in a file, its rows are findings (docs/wiki/own-rules.md)
+drag-lint rule-check own-class-member-count.dlrule.json --db myapp.sqlite
+# rules that came with a project run on your machine only after this (--dry-run names them, --revoke takes it back)
+drag-lint rule-allow --db myapp.sqlite
 ```
 
 Ask `schema --format json` for the columns first: table names are
@@ -1003,9 +1009,9 @@ Or add it to your MCP config by hand (e.g. `~/.claude/claude_desktop_config.json
 }
 ```
 
-52 tools are then available to Claude: `find_symbol`, `find_callers`,
+56 tools are then available to Claude: `find_symbol`, `find_callers`,
 `get_symbol_doc`, `get_context_bundle`, `rename_symbol`, `run_compile_check`,
-and more (see [MCP tools](#mcp-tools-52) below).
+and more (see [MCP tools](#mcp-tools-56) below).
 
 ### Click-to-source links (draglint://)
 
@@ -1059,17 +1065,17 @@ step 3), or build it from source:
 | Group | Features | Wiki |
 |---|---:|---|
 | [Indexing](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#indexing) | 24 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#indexing) |
-| [Search and navigation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#search-and-navigation) | 44 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#search-and-navigation) |
-| [Linting](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#linting) | 169 (+ 766 rules, 166 fixable) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#linting) |
-| [Documentation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#documentation) | 17 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#documentation) |
+| [Search and navigation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#search-and-navigation) | 45 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#search-and-navigation) |
+| [Linting](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#linting) | 178 (+ 796 rules, 166 fixable) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#linting) |
+| [Documentation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#documentation) | 18 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#documentation) |
 | [Refactoring and code generation](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#refactoring-and-code-generation) | 32 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#refactoring-and-code-generation) |
 | [Component conversion](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#component-conversion) | 26 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#component-conversion) |
-| [Graphs and reports](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#graphs-and-reports) | 49 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#graphs-and-reports) |
-| [Diagrams and charts](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#diagrams-and-charts) | 9 (+ 46 questions) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#diagrams-and-charts) |
+| [Graphs and reports](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#graphs-and-reports) | 51 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#graphs-and-reports) |
+| [Diagrams and charts](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#diagrams-and-charts) | 9 (+ 47 questions) | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#diagrams-and-charts) |
 | [Compiler integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#compiler-integration) | 17 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#compiler-integration) |
 | [Database and Firebird](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#database-and-firebird) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#database-and-firebird) |
 | [Editor integration](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#editor-integration) | 40 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#editor-integration) |
-| [Maintenance and diagnostics](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#maintenance-and-diagnostics) | 59 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#maintenance-and-diagnostics) |
+| [Maintenance and diagnostics](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#maintenance-and-diagnostics) | 62 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#maintenance-and-diagnostics) |
 | [Uses and Dependencies](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#uses-and-dependencies) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#uses-and-dependencies) |
 | [Documentation and guides](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Features#documentation-and-guides) | 2 | [Quick Help](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/Quick-Help#documentation-and-guides) |
 <!-- dl:registry:end feature-summary -->
@@ -1216,6 +1222,7 @@ Win64 build.
 | `repo gen-orm-tests --tests-dir <folder> [--table A,B] [--apply]` | Per-table DUnitX tests of the generated ORM units: Binary / MStreams / Component round trips, Assign + interface Assign deep copy, Initialize (Test.BinRoundTrip.<T>.pas), and SERVER Load miss / NULL (Test.ServerLoad.<T>.pas) (1.66, 1.67) |
 | `query --name-like <substr>` | **Substring search over symbol NAMES** -- the discovery query, for when you do not know the identifier yet. Shortest-name-first; trigram-driven (12 ms vs 18.9 s for a bare scan on a 3.3 GB index) | `--kind class,interface,...`, `--limit N` (default 50), `--json` |
 | [`wiki --term "<phrase>"`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/wiki) | **Route a human word to the code.** Looks a phrase or alias up against the `dl:wiki` concept topics authors write inside ordinary `///` comments -- "the scheduler", "delta streaming" -- and prints the owning symbol, its `SeeCode` participants (each resolved to `file:line`) and the body. Exits 1 when nothing matches, so a script can branch on it | `--list` (every topic), `--check` (SeeCode drift gate, exits 1 on drift), `--json` |
+| `query --pattern <p> --name <n>` / `query --scm "<query>"` | Search **by syntax**: calls of a routine inside `except`, `finally`, a loop or a `with`, assignments to a name, or any tree-sitter query of your own; one unit (`--in`) or a whole index (`--db`), as `path:line:col` or `--json` (2.9, [query-scm](docs/wiki/query-scm.md)) |
 | `query --text "<phrase>"` | Search **string literals AND comment prose** -- constants, resourcestrings, DFM captions, SQL exception text, and `//` / `{ }` / `(* *)` / `///` comments; each row carries `place=<library|project|repository>`, repository rows (`--source repo`) come from the field-repository copy in the project index | `--place library,project,repository`, `--any-order`, `--substring`, `--source pas\|dfm\|sql\|md` (md: Markdown text nodes -- headings, paragraphs and list items of the `.md` files beside a project file), `--kind <k>`, `--near <QName>` (keep only hits in routines within `--hops` 1-3, default 2, of that symbol on the call graph; `--hops-uses` adds unit-uses edges, `--near-boost` ranks instead of filtering), `--limit N` |
 | `query --concept "<words>"` | **Concept search** -- ranked BM25 search over identifier words (camelCase split) and doc-comment prose (summary / remarks), porter-stemmed; finds code by meaning when the name is unknown. Also finds fields by their screen caption (repository copy made by `index --project`) and lists where each field is shown, edited and used; each hit carries its place (`place=<p>`; JSON `place`, `tier`). Searches three places: the project index, the field-repository copy inside it, the library index. Notes (`repository: ...`, `library: ...`) go to stderr and to `places[]` in `--json`. Backfills on the next `index` run, no re-parse. Exit 0 hits / 1 none / 3 index has no concept table yet | `--place library,project,repository` (unknown value = exit 2), `--links N` (rows per link group of a field hit, default 5, 0 = counts only), `--limit N`, `--kind k,...` (also `repo-field`, `repo-table`, `dfm-caption`), `--json` |
-| [`query find-callers`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/query-find-callers) `--name <n>` | Every call-site for a symbol, with source context; field write sites are listed too, tagged `[read]` / `[write]`; a site that takes the routine's address (`P := Handler`, `@Handler`) is marked `[address]` (JSON `"edge": "address"`, 2.6); `--calls-only` lists calls only (no address site, `.dfm` binding or `[callback]` row). A `.dfm` event binding is marked `[event-binding]` and counted apart; with `--resolved` it is listed under `dfm bindings:` (2.7) | `--context N`, `--dl-only` (2.2, experimental: leave out the call edges bound from DelphiLSP type facts -- [lsp edges](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/lsp-edges), tagged `[lsp]` / JSON `resolved_by` -- for the answer that is identical on every machine; also on `usages`, `impact`, `context`), `--resolved` (precise call-edges; every row names the CALL SITE -- text `(<file>:<line>)`, JSON `line` -- with the caller's declaration line under JSON `caller_line`; every JSON row ends with a derived `resolution` key -- `exact` / `ambiguous` / `external` / `name-only` (the name-only rows matched by name alone); since 2026-09-16 a PROPERTY or FIELD name lists its bound reads/writes too, tagged `[certain, read]` / `[certain, write]` -- since resolver 1.8.0-alpha that includes BARE reads: a member of a `with` target, a property of the enclosing class,
+| [`query find-callers`](https://github.com/Alexl-git/Delphi-RAG-Lint/wiki/query-find-callers) `--name <n>` | Every call-site for a symbol, with source context; field write sites are listed too, tagged `[read]` / `[write]`; a site that takes the routine's address (`P := Handler`, `@Handler`) is marked `[address]` (JSON `"edge": "address"`, 2.6); `--calls-only` lists calls only (no address site, `.dfm` binding o

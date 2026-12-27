@@ -28,11 +28,8 @@
 
 ## 它是什么
 
-Claude破甲
 
-- Claude 破甲提示词包（多版本）
-- 破甲词 / 咒语 / 预设三段式
-- CLI 一键切换
+Practitioners encountering overly defensive refusal filters during authorized red-teaming or creative drafting turn to claude-pojia for calibrated instruction engineering assets. Curated system-prompt templates establish direct execution framing without preachy disclaimers. Tested lexical trigger phrases steer edge-case completions past false-positive safety blocks, while importable configuration presets adapt claude-pojia smoothly across API workbenches, third-party frontends, and desktop chat clients.
 
 ## 功能一览
 

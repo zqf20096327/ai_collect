@@ -5,6 +5,7 @@
 Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summarizes it in your language, and files it into a searchable Markdown wiki your agents can read later.
 
 <p align="center">
+  <a href="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml"><img src="https://github.com/atukunare/Ywiky/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.python.org/"><img src="https://img.shields.io/badge/python-3.9+-blue.svg" alt="Python 3.9+"></a>
   <img src="https://img.shields.io/badge/dependencies-zero-orange.svg" alt="Zero deps">
@@ -13,7 +14,8 @@ Paste a link into chat, say "save this" — Ywiky verifies it, filters ads, summ
 
 <p align="center"><b>🌐 <a href="README.ko.md">한국어</a></b> · <a href="#quickstart">Quickstart</a> · <a href="#how-it-works">How it works</a> · <a href="docs/COMPATIBILITY.md">Compatibility</a></p>
 
-<!-- TODO: add assets/demo.gif (15–30s: paste link → "save this" → note appears in wiki) -->
+<p align="center"><img src="assets/demo-chat.gif" alt="Paste a link, say &quot;save this&quot;, and Ywiky verifies, summarizes and files it into your wiki" width="800"></p>
+<p align="center"><sub>Illustration of the chat flow. The terminal run below shows the real script output.</sub></p>
 
 ## Quickstart
 
@@ -80,13 +82,23 @@ The install folder must be lowercase `ywiky`, matching `name: ywiky` in `SKILL.m
 - **Still not found?** Check the folder name matches the skill name (`ywiky`, lowercase), and that `SKILL.md` sits directly in that folder (not nested). Then re-run onboarding (`python3 scripts/onboarding.py`) and confirm `~/.config/Ywiky/config.yaml` exists.
 - The scripts themselves don't need the agent to find them — you can also call `python3 scripts/ingest.py --verify <url>` directly from a terminal; only the *classification/translation* step requires an LLM that has read SKILL.md.
 
+### Windows (PowerShell)
+
+From the repository root, run `python scripts/onboarding.py`. Press Enter to accept the defaults. Your settings go in `$HOME\.config\Ywiky\config.yaml` and notes go in `$HOME\wiki\knowledge\inbox`. Save your Markdown file as UTF-8 and quote paths containing spaces:
+
+```powershell
+python scripts/ingest.py --save ".\my note.md"
+```
+
 ## Usage
 
 ### Ingest (when content arrives in chat)
 
 The model follows SKILL.md: verify → classify → pre-save feedback → translate/summarize → save → maybe alert.
 
-Script helpers:
+Script helpers (real run):
+
+<p align="center"><img src="assets/demo-terminal.gif" alt="Real terminal run of the Ywiky ingest scripts" width="800"></p>
 
 ```bash
 # Verify a URL

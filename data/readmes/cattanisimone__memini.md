@@ -161,7 +161,19 @@ The Ideator reads related pages. The Ideas API records reviews in a private Git 
 
 [Explore Ideas and configure the review workflow](docs/ideas.md)
 
+## Skill extraction
+
+An [optional weekly worker](docs/skill-extractor.md) can assess repeated procedures using
+approved Wiki citations and optional read-only evidence. It compares old, new and unassisted
+results. The optional **Skills** view in the control room shows proposals, the local catalog,
+comparisons and review settings. Personal catalogs and deployment remain under instance control.
+
 ## Architecture
+
+Dreamer can [assemble an event page](docs/dreamer-graph.md#event-pages)
+from separate daily notes. For example, a fair announcement and a venue
+confirmation can become one page. A later move updates that page with
+the new venue first and the earlier plan in its cited history.
 
 The Dreamer can turn separate, cited observations into one searchable
 question and a short answer with limits. It checks for contrary evidence,
@@ -185,7 +197,7 @@ Each installation decides which document sources and operations it permits. [Che
 
 [![Memory view from the Memini control room showing agents, retrieval, Git stores, processing and ingestion](docs/screenshots/components.png)](docs/screenshots/components.png)
 
-Open **Architecture** in the control room. **Memory** traces evidence and search. Switch to [**Ideas**](docs/screenshots/architecture-ideas.png) to follow proposal generation and review. Shared components stay in place. **Deployment** groups services by host. Select Storage, API / MCP or Worker to highlight a type, or open a card to follow its connections. The screenshots use a sample installation with optional collectors and synthetic status data.
+Open **Architecture** in the control room. **Memory** traces evidence and search. Switch to [**Ideas**](docs/screenshots/architecture-ideas.png) to follow proposal generation and review. Shared components stay in place. **Deployment** groups services by host. Open **Legend** to highlight Storage, API / MCP or Worker and see what the dots and arrows mean. On a phone, choose **Diagram** first. Open a card to follow its connections. The screenshots use a sample installation with optional collectors and synthetic status data.
 
 [See where each component runs](docs/deployment.md#reference-topology) · [Track Cloud usage and retrieval quality](docs/monitoring.md#cloud-and-quality)
 
@@ -273,6 +285,12 @@ Supabase and Grafana Cloud both offer free tiers with usage limits. Neither is r
 Memini is a personal project shared for technical review. See the [development notes](docs/development.md) for checks and limitations. The name comes from the Latin *meminī*, “I remember.”
 
 ## Design influences
+
+[Purver et al.](https://www.sri.com/publication/speech-natural-language-pubs/detecting-and-summarizing-action-items-in-multi-party-dialogue/) informed the distinction between suggesting and accepting work. [Zep](https://arxiv.org/abs/2501.13956) informed the separation of observation and effective dates. [Hindsight](https://hindsight.ai/oss/developer/observations) informed revisiting a conclusion when its evidence changes. The tests separate lookup from use of evidence following [LongMemEval](https://arxiv.org/abs/2410.10813), [StateMemBench](https://arxiv.org/abs/2608.19652) and [the obsolete facts study](https://arxiv.org/abs/2610.36308). These are design and evaluation references only.
+
+[Agent Skills evaluations](https://agentskills.io/skill-creation/evaluating-skills) and
+[OpenAI skill evaluation](https://developers.openai.com/blog/eval-skills) informed the
+offline comparisons and near-miss tests in the skill worker. Neither runs in the worker.
 
 The [GitHub MCP Server tool definitions](https://github.com/github/github-mcp-server/tree/abadc771cdadacb4de16dc59dd8faf748ee82ab6/pkg/github) informed the optional project adapter. Memini checks the repository, pins each tree and verifies returned bytes against the blob ID. Only the GitHub MCP route needs a compatible server.
 

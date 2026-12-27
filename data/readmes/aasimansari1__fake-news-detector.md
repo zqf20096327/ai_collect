@@ -30,7 +30,7 @@
 **🧠 Multi-Model ML**
 - 4 models compared: Passive Aggressive, Naive Bayes, Logistic Regression, Random Forest
 - Best model auto-selected at training time
-- ~91% accuracy on Kaggle Fake News dataset
+- 90.7% accuracy on a small sample dataset (172 training, 43 test articles)
 
 </td>
 <td width="50%">

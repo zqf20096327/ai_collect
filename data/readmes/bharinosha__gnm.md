@@ -23,12 +23,8 @@
 
 ## What it is
 
-Parametric human models and perception stacks
 
-- 3D human body and head models with biomechanics
-- Recovers body shape and pose from ordinary video
-- Perception stacks for pose and landmarks
-- Apache 2.0 — free for commercial use
+Articulated 3D body reconstruction and visual-spatial sensing pipelines converge inside gnm, a research framework built for digital avatars and embodied robotics. Differentiable skeletal rigs and deformable surface meshes capture realistic anatomical shape and posture variations, multi-view pose estimators align motion sequences from monocular or depth feeds, and modular export routines supply simulation-ready kinematic assets across training environments.
 
 ## Quick start
 

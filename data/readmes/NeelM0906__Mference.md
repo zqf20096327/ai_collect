@@ -122,7 +122,7 @@ Optional models need your approval in **Settings › Models** and use
 For an offline [engine source check](docs/ENGINE.md#check-the-engine-from-a-source-archive),
 use Git and Python 3.9 or later. The [model-free Metal checks](docs/ENGINE.md#metal-prefill-and-memory-checks)
 exercise the GGUF engine the app and server share through `MferenceEngine`
-and llama.cpp. The native CLI and repacker are separate developer tools.
+and llama.cpp.
 
 Build on an Apple silicon Mac with macOS 26 or later, full Xcode and
 Swift 6.2 or later. SwiftPM fetches pinned dependencies on the first
@@ -158,21 +158,16 @@ installation or [Hugging Face](https://huggingface.co/LordNeel/gemma4-12b-mferen
 - [Engine API](docs/ENGINE.md)
 - [Local OpenAI-compatible server](docs/OPENAI_SERVER.md) and
   [runtime controls](docs/RUNTIME_CONTROLS.md)
-- [Compare GGUF engine builds](docs/GGUF_BENCHMARKS.md) or
-  [benchmark the native CLI](docs/COMMUNITY_BENCHMARKS.md)
+- [Compare GGUF engine builds](docs/GGUF_BENCHMARKS.md)
 - [CLAUDE.md](CLAUDE.md) for architecture, commands and invariants,
   [CONTRIBUTING.md](CONTRIBUTING.md) before a pull request, and
   [SECURITY.md](SECURITY.md) to report a security issue
 
 ## License
 
-New Mference code is [MIT](LICENSE). Its foundation comes from
-[TurboFieldfare](https://github.com/drumih/turbo-fieldfare) by Andrey
-Mikhaylov ([Apache 2.0](LICENSE-APACHE)). Vendored llama.cpp and ggml are
-under [LICENSE-GGML](LICENSE-GGML) and Maple's MLX-derived kernels under
-[LICENSE-MLX](LICENSE-MLX). The app bundles SearXNG (AGPL-3.0, shipped with
-its source) and the Geist font (OFL). See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Mference is released under the [MIT License](LICENSE). Bundled open
+source components are listed in
+[Open Source Licenses](OPEN_SOURCE_LICENSES.md).
 
 Model weights retain their own licenses. The offline installer supplies
 the [Gemma modification notice](App/Scripts/OfflineInstaller/Gemma.txt)

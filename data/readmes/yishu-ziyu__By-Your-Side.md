@@ -1,332 +1,50 @@
-# By Your Side
+<p align="center">
+  <img src="./extension/icons/icon-128.png" width="64" height="64" alt="">
+</p>
 
-**An AI agent that works alongside you in Chrome.**
+<h1 align="center">By Your Side</h1>
 
-Read pages, navigate websites, and carry out multi-step tasks from a side panel that keeps you in control.
+<p align="center">陪你读网页，也帮你动手的 AI 助手。</p>
 
-`Chrome Extension (Manifest V3)` · `Local-First Runtime` · `Human-in-the-Loop`
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/by-your-side/emmojfmjolcafmjicpdaeljfgmefacng"><strong>安装到 Chrome</strong></a> ·
+  <a href="./README.zh-CN.md">使用指南</a> ·
+  <a href="./README.en.md" lang="en">English</a>
+</p>
 
-[Chrome Web Store](https://chromewebstore.google.com/detail/by-your-side/emmojfmjolcafmjicpdaeljfgmefacng) · [Quick Start](#quick-start) · [Features](#features) · [See It in Action](#see-it-in-action) · [How It Works](#how-it-works) · [Safety & Control](#safety--control) · [Development](#development) · [简体中文](./README.zh-CN.md)
+![左侧的到店预约表已填好人数、姓名和手机号，右侧的助手提供「恢复这 3 处填写」选项。](./extension/assets/demo/fill-a-form.jpg)
 
----
+<p align="center">预约表已填好，提交前可以一键还原。</p>
 
-## Why By Your Side?
+## 在这一页试试
 
-Most browser work splits across two awkward tools. Standalone chat tabs cannot see what is on your screen, so you spend half your time copying text, describing layouts, and pasting answers back into forms. Headless browser agents go to the other extreme: they spin up an isolated browser without your logins, act out of sight, and stall when a page asks for two-factor authentication or a judgment call.
+1. 在电脑上安装扩展，从 Chrome 的扩展程序菜单点 By Your Side，打开侧栏。
+2. 点「连接模型」，登录自己的模型账号或填入密钥，选好主模型。费用和额度由服务商决定。
+3. 回到[仓库首页](https://github.com/yishu-ziyu/By-Your-Side#readme)，在侧栏试试下面的问题。
 
-**By Your Side** lives inside the Chrome you already use. It sits in the native Side Panel next to your open tabs, reads live page structure, and acts inside your active session only when you ask. Every step reports what it did and how long it took. Before sending a message, submitting a non-search request, or touching a checkout button, it stops and leaves the decision to you.
+> 这个项目最新的正式版是哪天发布的？给我版本号和发布页链接。
 
----
+点开回答中的链接，和[最新发布页](https://github.com/yishu-ziyu/By-Your-Side/releases/latest)对照一下。
 
-## Features
+## 还可以这样用
 
-### Grounded reading with verifiable citations
-Ask questions across active tabs, background tabs, PDFs, and video captions. First-turn page reads handle modern `display:contents` layouts, surface visible main-text links, and skip unrelated page bodies when a question does not depend on the current page. Citations, figures, and flowchart nodes link back to verified source passages on the live webpage without scrolling your viewport away, and selecting text in the Side Panel binds each quote into its own follow-up block.
+- **核对报道里的数字。** 问「这里说的增长 30%，是跟哪一年比？」点回答中带出处的数字，回到原文核对。
+- **比较两个标签页。** 打开两家酒店的预订页，问「这两家最晚分别能在什么时候免费取消？」
+- **让它指路。** 问「收货地址在哪里改？」跟着网页上圈出的按钮操作。想交给助手时，点「你帮我做」。
+- **改一段草稿。** 按[快捷键](./README.zh-CN.md#快捷键)点选网页上的输入框，打字或口述「缩成两句，保留日期」。
 
-### On-demand reading for seven sites
-Ask about the open page on X, YouTube, Bilibili, GitHub, Xiaohongshu, Zhihu, or flomo. For example, a chapter list can answer “What comes next?” while a question about a specific explanation may require captions. The [site reading guide (in Chinese)](./SITE_READING.md) covers what the assistant sees first, what it can look up, and the results of side panel tests before and after each change.
+[查看七个常用网站的提问示例](./SITE_READING.md)
 
-### Point-and-ask, in-page guidance, margin notes, and translation plugin
-Press `Cmd+J` (`Ctrl+J` on Windows/Linux) on any HTTP(S) page to open a floating composer beside your cursor: type or dictate by voice while pointing at elements, fill or rewrite text in place with multi-step undo, or ask "how do I do this?" to get hand-drawn on-page step circles with a one-click **Do it for me (`你帮我做`)** handoff. Highlighting text opens an adaptive toolbar (**Generate Chart** for tables, **Add Event** for dates, **Find Route** for addresses, **Fact-Check** for claims) with paper-toned margin cards. Full-page inline translation (`Alt+T`) lives under **Plugins** with a full toggle, custom translation text color, and in-place restore.
+## 操作和隐私
 
-### Co-piloted multi-step web actions with pre-submit undo
-Navigate tabs, read and act inside same-site iframes, click controls, fill forms, make surgical edits in rich-text editors without losing formatting, select dropdowns, upload or download files, and run multi-step browser programs (`browser_run`). Whenever you touch or edit the active tab while the assistant is working, it immediately yields the cursor, lets you steer right from the edge capsule, and resumes automatically once you finish. After form fills, DOM readback verifies saved values and exposes a one-click **Restore** action before submission.
+助手使用你当前登录的账号。当它识别到发送消息、发布内容、删除或提交表单（搜索除外）时，会先请你确认。付款由你亲自完成。想自己操作，随时可以点「接管」。
 
-### Sandboxed charts, answer UIs, and reusable mini-tools
-Generate interactive charts, diagrams, and page-specific mini-tools directly inside an answer. Mini-tools run inside strict offline sandboxes: they read the current page first and trigger page actions only when you click inside the tool. Saved mini-tools and learned site workflows resurface as up to two starter buttons above the input box when you start a new chat on that site.
+对话和设置保存在本机。处理请求时，相关的网页内容、截图或录音会按需发给你选的模型或语音服务。
 
-### Unified voice and live dictation
-Choose between built-in Chrome dictation, StepFun, MiniMax China plan live Chinese preview & finalization, SiliconFlow, push-to-talk, and realtime duplex voice—all without switching between "chat mode" and "task mode". Open sites, steer, or cancel mid-utterance while listening to spoken updates.
+**浏览习惯观察默认开启**，可以在「记忆 → 看到的操作」中暂停。记忆备份以未加密文件保存在下载目录。
 
-### Direct multi-provider connections, no middleman server
-Connect straight from the extension's offscreen runtime to your own accounts and keys, with live provider model-list refresh so newly released models appear without waiting for an extension update:
-- **Account sign-in (OAuth / local CLI)**: OpenAI Codex (ChatGPT account), Kimi For Coding, Google Antigravity, GitHub Copilot, and xAI.
-- **API keys**: Anthropic, OpenAI, Google Gemini, DeepSeek, OpenDesign, StepFun, OpenRouter, Moonshot AI, MiniMax, Qwen, Xiaomi Token Plan, Zhipu GLM, Groq, Cerebras, Together, Fireworks, Mistral, Hugging Face, Command Code, OpenCode Go, Inception, or any **custom OpenAI-compatible endpoint**.
-- **Role routing**: Assign separate **Main**, **Fast**, and **Backup** models with per-provider concurrency gating.
-
----
-
-## See It in Action
-
-A typical task: asking the assistant to fill out a store reservation form while holding short of submission.
-
-![By Your Side with three reservation fields filled in on the page, a one-click undo link in the side panel, and the form left unsubmitted](./extension/assets/demo/fill-a-form.jpg)
-
-What happens in this turn:
-1. **Task bound to page context**: You ask *"Fill out the reservation for 4 people, Wang Xiaoming, 13800000000, hold off on submitting"* while viewing the reservation page.
-2. **Verified execution receipt**: The agent fills all three inputs, reads back their values, and collapses the work into a single receipt (`3 fields filled · 12s`) with an expandable step trace.
-3. **One-click undo before submit**: Because the form has not been sent to the server, the receipt exposes a live undo action to restore the three inputs to their prior values.
-4. **Clean handoff**: The agent stops before the submit button so you can inspect the page and submit yourself.
+[隐私政策](./PRIVACY.md) · [管理记录和备份](./README.zh-CN.md#数据与隐私) · [许可说明](./README.zh-CN.md#许可说明)
 
 ---
 
-## Quick Start
-
-### Option A: Install from Chrome Web Store (Recommended)
-
-Install **[By Your Side on the Chrome Web Store](https://chromewebstore.google.com/detail/by-your-side/emmojfmjolcafmjicpdaeljfgmefacng)** for desktop Chrome (`120+`), then pin the extension or press `Cmd+Shift+Y` (`Ctrl+Shift+Y` on Windows/Linux) and jump to [Connect a model provider](#connect-a-model-provider-required). Chrome updates the store release automatically after each store review.
-
-### Option B: Build and load from source (Development build)
-
-#### Prerequisites
-
-- **Node.js** `>= 22.0.0` (`.node-version` pins Node `22`)
-- **npm** (included with Node.js)
-- **Google Chrome** `120+` on desktop (macOS, Linux, or Windows)
-
-#### 1. Clone and install dependencies
-
-```bash
-git clone https://github.com/yishu-ziyu/By-Your-Side.git
-cd By-Your-Side
-npm install
-```
-
-#### 2. Build the extension
-
-```bash
-npm run build
-```
-
-This bundles the Service Worker, Side Panel, Offscreen Agent Runtime, Content Scripts, PDF/QuickJS WebAssembly assets, and `manifest.json` into **`extension/dist/`**.
-
-#### 3. Load unpacked in Chrome
-
-1. Open `chrome://extensions` in Chrome.
-2. Turn on **Developer mode** in the top-right corner.
-3. Click **Load unpacked** and select the **`extension/dist`** directory (do not select `extension/` itself; the compiled entrypoints live in `extension/dist`).
-4. Pin **By Your Side** to your Chrome toolbar, or press `Cmd+Shift+Y` (`Ctrl+Shift+Y` on Windows/Linux) to open the Side Panel.
-
-### Connect a model provider (Required)
-
-> **Interface language note**: Built-in UI chrome in `v0.3.0` uses Simplified Chinese labels, while prompts, page reading, translations, and answers work in English, Chinese, and other languages supported by your model.
-
-1. In the Side Panel header, open the menu (`...`) and select **Models & Voice (`模型与语音`)** (or right-click the extension icon and open **Options**).
-2. Pick a provider and either sign in via OAuth (for example, OpenAI Codex / ChatGPT, GitHub Copilot, Kimi, or xAI) or paste an API key / custom OpenAI-compatible base URL.
-3. Wait for the built-in connection probe (`OK` handshake) to pass. Optional: configure separate **Fast** and **Backup** models or voice credentials on the same page.
-
-### Use a Google Antigravity account
-
-1. Install the [Google Antigravity CLI](https://antigravity.google/docs/getting-started?tab=cli) with ACP support and make `agy` available on your PATH.
-2. On macOS or Linux, run `node connector/bys-connector.mjs install` from this checkout. If you installed the connector before, run the command again to register the Antigravity host.
-3. In **Models & Voice → Antigravity**, click **用 Google 账号登录**, allow the connection to the local program, and complete Google sign-in if prompted. The CLI can reuse its existing Google sign-in. You can also sign in by running `agy` in a terminal first.
-4. Choose a model from your account, verify the connection, and select it as the main model. **刷新模型** reloads the list. **断开连接** removes it from the extension.
-
-The connector calls Google's [official ACP interface](https://antigravity.google/docs/cli/acp). The CLI manages Google credentials and may retain local session records. The extension stores the model catalog and sends the task context to the CLI. Browser actions continue through the extension's usual confirmation and execution flow.
-
-### Verify on a live page
-
-- Open any article or documentation tab, open the Side Panel, and ask *"Summarize the key claims and numbers on this page."*
-- Highlight a paragraph or table on the page and press `Cmd+J` (`Ctrl+J`) to test the margin annotation card, or press `Alt+T` to toggle inline page translation.
-
----
-
-## How It Works
-
-By Your Side runs entirely inside Chrome as a Manifest V3 extension without a companion cloud backend. Privileged browser APIs stay inside the background Service Worker, while the stateful agent loop runs inside an extension Offscreen Document.
-
-### System Architecture
-
-```mermaid
-flowchart LR
-  subgraph Web["WebSurface (Untrusted Page)"]
-    DOM["Page DOM & Selection Bar"]
-  end
-
-  subgraph Browser["Chrome Extension (Manifest V3)"]
-    subgraph Panel["PanelSandbox"]
-      SP["Side Panel & Settings"]
-      SBX["Offline CSP Sandboxes"]
-    end
-
-    subgraph Host["BrowserHost (Service Worker)"]
-      SW["Execution Mediator"]
-      GATE["ControlGate & Guards"]
-    end
-
-    subgraph Runtime["AgentRuntime (Offscreen)"]
-      LOOP["Durable Agent Loop"]
-      STORE["Local Storage · IndexedDB · OPFS"]
-    end
-  end
-
-  subgraph External["External Providers"]
-    LLM["Model & Voice APIs"]
-  end
-
-  SP <-->|"Runtime port"| SW
-  SP <-->|"postMessage"| SBX
-  SW <-->|"Uplink protocol"| LOOP
-  LOOP <--> STORE
-  SW --> GATE
-  GATE <-->|"Scripting & CDP"| DOM
-  LOOP <-->|"HTTPS / WSS"| LLM
-```
-
-### Agent Execution and Control Loop
-
-Every tool call passes through effect classification (`shared/effect-policy.ts`) before touching a tab. Read-only observations run directly; state-changing actions must hold active turn and tab ownership, pass confirmation or payment guards, and report observed DOM effects back to the loop.
-
-```mermaid
-sequenceDiagram
-  actor User
-  participant Panel as Side Panel
-  participant Agent as Offscreen Agent
-  participant Host as Service Worker (ControlGate)
-  participant Tab as Target Tab
-
-  User->>Panel: Prompt or voice instruction
-  Panel->>Agent: ClientMessage (task + tab context)
-  Agent->>Host: Read tool (snapshot / page_text / read_element)
-  Host->>Tab: Extract structured snapshot & wrap as untrusted
-  Tab-->>Agent: Wrapped page observation
-  Agent->>Host: Write tool (fill / click / navigate / fetch)
-  Host->>Host: Check ControlGate, tab ownership & restricted-page policy
-  alt Outbound send or non-search POST
-    Host->>Panel: Pause & request user confirmation
-    User-->>Host: Approve or Decline (Esc)
-  else Payment / checkout control
-    Host->>Tab: Highlight button & stop before click
-    Host-->>Agent: HeldReason = "pay" (manual click required)
-  else Authorized page action
-    Host->>Tab: Dispatch input + read back field/DOM effect
-    Tab-->>Host: Verified effect + undo snapshot (if form fill)
-    Host-->>Panel: Action receipt (name · duration · undo link)
-    Host-->>Agent: Structured tool result
-  end
-  Agent-->>Panel: Grounded answer + verifiable source highlights
-```
-
----
-
-## Safety & Control
-
-Because By Your Side operates inside your signed-in browser, all visited web content, DOM attributes, screenshots, downloads, and model-generated UI code are treated as **untrusted input**. See [`SECURITY_MODEL.md`](./SECURITY_MODEL.md) for the full threat model and component boundaries.
-
-### Enforced Technical Controls
-
-- **Read vs. write gating (`shared/effect-policy.ts`, `shared/control.ts`)**: Declarative read tools (`snapshot`, `page_text`, `read_element`, `video_captions`, `screenshot`) are separated from write tools (`click`, `fill`, `navigate`, `upload_file`, `cdp`, and authenticated `fetch`). Every write operation checks turn identity and `TabOwnership` ownership before dispatch.
-- **Send and mutating-request confirmation (`extension/src/background/send-confirm.ts`, `shared/request-confirm.ts`)**: Clicking send, publish, submit, or delete buttons or issuing non-search `POST` requests pauses execution, highlights the target on the page, and waits for explicit approval in the Side Panel. Pressing `Escape` or declining blocks alternative retry paths (Enter key, script submission, other buttons) for the remainder of that turn.
-- **Hard stop before payment (`extension/src/background/pay-stop.ts`)**: The extension refuses to click payment or checkout buttons. It brings the tab forward, outlines the button on the page, and hands the final click to you.
-- **Immediate cancellation and tab takeover**: Pressing Stop or taking over a tab occupied by a paused task immediately invalidates the old turn's dispatch token so late model callbacks cannot fire stale browser actions. Cancellation and takeover invariants are checked with bounded verification and 10,000-trace simulation in Quint (`scripts/formal/`).
-- **Offline CSP sandboxes (`extension/manifest.json`, `sandbox-offline.ts`)**: Generated answer UIs, charts, and mini-apps run in MV3 sandbox pages with `connect-src 'none'`, `frame-src 'none'`, `worker-src 'none'`, `form-action 'none'`, and WebRTC disabled. Generated code cannot access Chrome extension APIs or make network calls; in-answer mini-tools only trigger page operations after a user click.
-- **Restricted browser surfaces (`shared/restricted-page.ts`)**: The agent cannot read or script `chrome://`, `chrome-extension://`, `devtools://`, `view-source:`, `about:` (other than `about:blank`), or Chrome Web Store pages.
-
-### Reversibility and Undo Scope
-
-- **Supported**: Unsubmitted form fills (`extension/src/sidepanel/fill-undo.ts`) can be reverted in one click as long as you stay on the page and have not submitted the form (excluding password inputs and rich-text editors, which are noted explicitly). Full-page inline translation (`Alt+T`) toggles cleanly back to original text, and memory edits can be restored from the memory drawer.
-- **Not reversible by the extension**: Once a form is submitted, a message is sent, or a server-side mutation completes, the extension cannot undo remote state.
-
-### Data Handling and Known Security Limits
-
-See [`PRIVACY.md`](./PRIVACY.md) for the full user data and privacy policy (Chinese).
-
-- **Local storage**: Provider credentials, conversations, learned site operations, attached files, and sanitized traces (`shared/trace-sanitize.ts`) are stored locally inside your Chrome profile (`chrome.storage.local`, IndexedDB, and OPFS). Memory backups exported to disk leave extension storage and should be treated as sensitive files.
-- **External model providers**: To answer questions or plan actions, relevant page excerpts, screenshots, prompts, and tool results are transmitted over HTTPS/WSS (`credentials: "omit"`) to whichever model and voice providers you configure.
-- **Open risks**:
-  - Indirect prompt injection from hostile webpage content remains a live risk class for all browser agents; untrusted-content wrapping (`shared/untrusted.ts`) and system-prompt rules reduce risk as defense in depth, not absolute isolation.
-  - Background fetch address-space enforcement under local proxy configurations (where Chrome may classify connections as `unknown` or drop `targetAddressSpace` on `new Request(existingRequest)`) is still under active compatibility engineering (`extension/src/AGENTS.md`).
-
----
-
-## Development
-
-### Repository Structure
-
-| Path | Responsibility |
-| --- | --- |
-| [`agent/src/`](./agent/src) | Session management, durable agent loop, tool definitions, model routing, realtime voice, and local memory |
-| [`extension/src/background/`](./extension/src/background) | Privileged MV3 Service Worker, CDP/scripting execution, tab ownership, send confirmation, and payment stop |
-| [`extension/src/inproc/`](./extension/src/inproc) | Offscreen Document host bridging `agent/` to browser storage (IndexedDB/OPFS), OAuth/API providers, and push-to-talk audio |
-| [`extension/src/sidepanel/`](./extension/src/sidepanel) | Side Panel UI, streaming answer cards, verifiable source highlights, fill-undo controls, and sandbox hosts |
-| [`extension/src/content/`](./extension/src/content) | In-page selection bar, margin annotation cards, inline translation, visual cursor/marks, and push-to-talk keys |
-| [`extension/src/settings/`](./extension/src/settings) | Provider connections, Main/Fast/Backup model picker, dictation, and reading-voice settings |
-| [`shared/`](./shared) | Host-agnostic protocol schemas, `ControlGate`, tool effect policy, request classification, and trace sanitization |
-| [`scripts/checks/`](./scripts/checks) | Architecture boundary, complexity, zero-comment, UI style/motion token, copy, and contributor checks |
-| [`scripts/formal/`](./scripts/formal) | Quint formal state models (`page-control.qnt`, `send-confirm.qnt`) for cancellation, takeover, and confirmation invariants |
-| [`scripts/acceptance/`](./scripts/acceptance) | Real-extension end-to-end acceptance runner in isolated Chrome instances |
-| [`eval/`](./eval) | Benchmark task suites (`tasks.jsonl`, `duplex.jsonl`, `tasks/browser-perf-replay.json`) and evaluation harnesses |
-
-### Common Commands
-
-```bash
-# Build unpacked extension into extension/dist/
-npm run build
-
-# Run static typechecking across extension and agent workspaces
-npm run typecheck
-
-# Run default code quality gate (contributor allowlist, hardcoded-matching, zero-comment rule, complexity, typecheck, build)
-npm run check:code
-
-# Run full static gate (adds copy, UI style/motion token, and architecture boundary checks; matches CI Quality workflow)
-npm run check:all
-
-# Run deterministic fake-clock & property simulations (*.sim.ts)
-npm run sim
-
-# Run Quint formal verification of cancellation & tab-takeover invariants (verify | simulate | negative | witness)
-npm run formal -- verify
-
-# Check the shared import boundary across the build graph, including the negative control.
-npm run formal -- shared
-npm run formal -- shared --negative
-
-# Check settings drafts and the stale-reply counterexample with TLC (set TLA2TOOLS_JAR to the tools jar).
-npm run formal -- draft
-
-# Inspect local test environment, model auth status, test sites, and worktrees
-npm run lab -- env
-
-# Run headless real-extension smoke test or a specific acceptance case
-npm run smoke
-npm run lab -- case security-fetch-isolation security-mini-apps security-content
-
-# Reload the extension in a running development browser
-npm run reload:ext
-```
-
-### Worktrees and Deeper Docs
-
-- Use `npm run task -- <branch-name>` to create an isolated Git worktree with dependencies wired up, and `npm run lines` to inspect active worktrees.
-- New to the code? Start with [`MAP.md`](./MAP.md) (Chinese): how one message travels through the system, a glossary, and known traps.
-- Read [`AGENTS.md`](./AGENTS.md) for engineering conventions (including the strict no-comment policy allowing only `WHY:` and `SAFETY:` prefixes, and real-path testing standards) and [`extension/src/AGENTS.md`](./extension/src/AGENTS.md) for UI and design rules.
-- Read [`SECURITY_MODEL.md`](./SECURITY_MODEL.md) for trust boundaries, sensitive assets, and security review rules.
-
----
-
-## Limitations & Roadmap
-
-### Current Limitations
-
-- **Desktop Chrome only**: Relies on Chrome Manifest V3 `sidePanel`, `offscreen`, and `debugger` APIs (`Chrome 120+`). Mobile browsers and non-Chromium browsers are not supported.
-- **Chinese-first UI labels in `v0.2.1`**: Built-in menus, confirmation prompts, and settings pages are currently written in Simplified Chinese, even though the agent can read and reply in English or other languages.
-- **Browser-protected pages**: Chrome blocks extensions from reading or acting on `chrome://` pages, other extensions, DevTools, and the Chrome Web Store; for those screens, you have to paste text or a screenshot manually.
-- **Complex canvas and custom editors**: Canvas-only apps (such as spreadsheets or WebGL boards) expose limited DOM semantics and rely on screenshot/coordinate fallbacks; rich-text editors do not support one-click form-fill undo.
-- **User-supplied model credentials**: No hosted free tier is bundled; you bring your own OAuth subscription or API key.
-
-### Active Engineering Directions
-
-Based on ongoing work in the codebase and issue tracker (with no fixed release dates):
-- **Proxy-compatible network address-space isolation**: Preserving public-network-only constraints for background fetches when local proxies cause Chrome to label destinations as `unknown`.
-- **Side Panel accessibility**: Adding enforced accessibility regression checks for the side panel.
-- **Replay-driven UX & reliability climbing**: Using real-path trace review (`self-use:review`) and paired evaluation (`npm run climb`) to tighten recovery when dynamic pages redraw mid-action.
-
----
-
-## Contributing & License
-
-### Contributing
-
-1. **Bug reports**: Open a GitHub Issue describing what happened from a user perspective, the target URL (if public), the model provider used, and how to reproduce it.
-2. **Feature proposals**: Align on the user problem and expected behavior in an Issue before opening a large pull request.
-3. **Pull requests**:
-   - Keep changes modular and run `npm run check:code` (plus `npm run check:ui` / `npm run check:copy` when touching UI or text) before submitting.
-   - Code comments are stripped by `npm run check:comments` unless prefixed with `WHY:` (non-obvious browser/protocol/security constraints) or `SAFETY:` (narrow typed DOM/library casts).
-   - End-to-end fixes should be verified through real extension paths (`npm run lab`) rather than synthetic mocks; see [`AGENTS.md`](./AGENTS.md) for details.
-
-### License
-
-No root `LICENSE` file is currently published in this repository (`"private": true` in `package.json`). Under standard GitHub terms, source code without an explicit license grants no permission for redistribution or commercial reuse beyond viewing and forking on GitHub until the maintainer publishes a license.
-
-License notices for third-party open-source assets bundled into the extension build (such as OpenUI, Lobe Icons, Caveat font, and Voice Orbs) are located in [`extension/licenses/`](./extension/licenses/) and `extension/src/vendor/openui/LICENSE`.
+[手动安装](./README.zh-CN.md#手动安装) · [模型设置](./README.zh-CN.md#模型语音与本机连接) · [开发指南](./README.zh-CN.md#开发指南) · [反馈问题](https://github.com/yishu-ziyu/By-Your-Side/issues)

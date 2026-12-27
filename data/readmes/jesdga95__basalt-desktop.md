@@ -9,7 +9,9 @@ computer or on a GPU box elsewhere.
 
 - **The app** (`desktop/`, Rust and GPUI) for macOS, Windows and Linux. Its pages are first run, models, engine,
   chat, Salty, settings and machines. A chat can work in a folder: the model reads and searches it, and its edits
-  (shown as a diff) and commands wait for your approval in a card above the composer (allow once, allow a command always, or deny with a reason). The files and git panel sits beside the chat. Chats are kept
+  (shown as a diff) and commands wait for your approval in a card above the composer (allow once, allow a command always, or deny with a reason).
+  Shift+Tab switches the chat between Ask, Plan (it reads and hands in a plan, and changes no file until you say Go ahead) and
+  Auto. When a choice is yours the model asks, and you pick an answer or write your own. The files and git panel sits beside the chat. Chats are kept
   on this computer, grouped by folder. Folders are always on the computer the app runs on; the agent works there while a
   GPU box elsewhere runs the model.
 - **Chat** streams as it is written, with the model's thought folded and a short title per chat. You can edit and

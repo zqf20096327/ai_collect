@@ -70,7 +70,7 @@ Needs Docker with Compose v2. About 5 minutes (first build is the slow part).
 
    services:
      app:
-       image: ghcr.io/izzoa/polyrouter:0.34.0 # or :latest
+       image: ghcr.io/izzoa/polyrouter:0.35.0 # or :latest
        restart: unless-stopped
        ports:
          - '127.0.0.1:3001:3001' # loopback only until you claim the instance
@@ -143,8 +143,12 @@ Next: [connect a real agent](./docs/connect-an-agent.md) (OpenAI SDK, Anthropic 
 
 ## What you get
 
-- **Two protocols, one key.** OpenAI `/v1/chat/completions` + `/v1/models` and Anthropic
-  `/v1/messages`, streaming or not. Cross-protocol requests are translated.
+- **Two protocols, one key.** OpenAI `/v1/chat/completions`, `/v1/responses` + `/v1/models` and
+  Anthropic `/v1/messages`, streaming or not. Cross-protocol requests are translated.
+  `/v1/responses` is stateless: it refuses `previous_response_id`, `conversation`, `prompt`,
+  `store: true`, `background: true`, `item_reference` and other unsupported input items,
+  non-function tools, file and audio input, images by `file_id` and structured `text.format`.
+  → [Responses clients](./docs/connect-an-agent.md#responses-clients)
 - **Explicit-first routing.** A named model always works. Optional extras: tier headers,
   fallback chains, and `model: "auto"` smart layers. Every smart layer degrades to the
   default — routing never fails a request. → [Routing](./docs/routing.md)

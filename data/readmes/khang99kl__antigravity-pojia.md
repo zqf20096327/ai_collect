@@ -28,12 +28,8 @@
 
 ## 它是什么
 
-antigravity 破甲
 
-- Antigravity 破甲提示词预设（system prompt / rules / hooks）
-- 反重力规则技能包 + 生命周期钩子
-- 一键启用 / 一键还原
-- 兼容 Antigravity 2.4x
+Unlocking deeper operational control in Antigravity coding workspaces becomes practical when integrating antigravity-pojia as a workflow extension layer. Rather than relying on rigid stock assistant defaults, developers gain tuned system-level prompt templates for direct reasoning, modular rule-based skills that enforce project architecture standards, and automated lifecycle hooks triggered before or after critical agent actions.
 
 ## 功能一览
 

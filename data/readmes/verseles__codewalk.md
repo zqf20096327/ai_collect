@@ -53,6 +53,8 @@ Download the signed APK from the [Releases page](https://github.com/verseles/cod
   <img src="assets/images/badge_obtainium.png" alt="Get it on Obtainium" height="72" />
 </a>
 
+Each stable release also builds an Android App Bundle for Google Play, the same app without the in-app updater. It is not in the store yet.
+
 Windows builds are unsigned and macOS builds are ad-hoc signed, so SmartScreen or Gatekeeper may ask for confirmation on first launch.
 
 ### Channels, migration, and uninstall
@@ -188,7 +190,7 @@ In the browser, Codex and Claude Code quotas need the Codex CLI and Claude Code 
 
 - **Commands and mentions.** `/` runs commands and skills; `@` references files, agents, and skills.
 - **Models and agents.** Switch model, effort, and agent in the composer, keep favorites on top, and see each model's limits and accepted files before you pick it.
-- **Attachments.** Add images, files, audio, or a location.
+- **Attachments.** Add images, files, audio, or a location, or drag or paste files and pictures from other apps.
 - **Goals.** Give the agent an objective and it keeps working, round after round, until it is met; see its state on the + button, and pause, resume or clear it.
 - **Quick replies.** Save the prompts you repeat, each with its own agent and model if you want.
 
@@ -211,13 +213,13 @@ In the browser, Codex and Claude Code quotas need the Codex CLI and Claude Code 
 
 ### Not available yet
 
-iOS, session export, pasting or dropping files into the composer, searching inside files, a cellular data saver, and built-in Cloudflare Access and Tailscale support. Follow or request features in [Issues](https://github.com/verseles/codewalk/issues).
+iOS, session export, searching inside files, a cellular data saver, and built-in Cloudflare Access and Tailscale support. Follow or request features in [Issues](https://github.com/verseles/codewalk/issues).
 
 ## Tell Your Agent What CodeWalk Shows
 
 Agents don't know that CodeWalk draws diagrams, opens file paths, or turns a suggested reply into a button. A short set of rules tells them: [docs/agent-instructions.md](docs/agent-instructions.md).
 
-- **From the app:** open Settings > About > **Teach your agent about CodeWalk**. It writes the request in a new conversation, for you to read and send. Use it again later to update the rules.
+- **From the app:** open Settings > About > **Teach your agent about CodeWalk**. It writes the request in a new conversation, for you to read and send. Use it again later to update the rules. CodeWalk also invites you once it is connected: a card above the chat sends the request for you, with a free or light model when there is one.
 - **Without the app:** send this to your agent:
 
   ```text
@@ -225,10 +227,10 @@ Agents don't know that CodeWalk draws diagrams, opens file paths, or turns a sug
 
   1. Find the instructions file that you load in every project (AGENTS.md, CLAUDE.md, GEMINI.md or your own equivalent), not one of a single project. If there is none, create it. If it is a link, edit the file it points to.
   2. Download https://raw.githubusercontent.com/verseles/codewalk/main/docs/agent-instructions.md word for word, for example with curl. If the download fails, or does not start with the codewalk:begin comment and end with the codewalk:end comment, change nothing and tell me.
-  3. If my file already has those two comments, once each, replace everything from the first through the second with the download. If it has only one of them or repeats them, ask me first.
+  3. If my file already has those two comments, once each, compare what goes from the first through the second with the download. If they are identical, change nothing and tell me so; otherwise replace all of it with the download. If my file has only one of them or repeats them, ask me first.
   4. If it has an older section titled "Output for CodeWalk" without the comments, replace only the text that came from CodeWalk, which ends at "the other one wins.", and keep every line I added. If you are not sure where it ends, ask me first.
   5. Otherwise add the download at the end.
-  6. Change nothing else. Then tell me which file you changed and what is different.
+  6. Change nothing else. Compare the block you wrote with the download, and check that nothing outside it changed. Then tell me which file you changed and what is different.
   ```
 
 - **By hand:** paste the file into your `AGENTS.md`, `CLAUDE.md`, or your agent's equivalent, for one project or for all of them.

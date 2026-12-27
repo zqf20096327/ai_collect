@@ -5,7 +5,7 @@
 **Lexical + vector channels, transactional outbox, cross-encoder rerank, OTel tracing, A/B framework, and nightly offline eval — production-ready out of the box.**
 
 [![CI](https://github.com/Reider85/OriaHS/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Reider85/OriaHS/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/Reider85/OriaHS?include_prereleases&label=release)](https://github.com/Reider85/OriaHS/releases)
+[![Release](https://img.shields.io/github/v/release/Reider85/OriaHS?label=release)](https://github.com/Reider85/OriaHS/releases)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-async-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -16,7 +16,7 @@
 [![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-distributed%20tracing-000000.svg?logo=opentelemetry&logoColor=white)](https://opentelemetry.io/)
 [![Status: Production-Ready](https://img.shields.io/badge/status-production--ready-brightgreen.svg)](#-development-phases)
 
-[Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Phases](#-development-phases) · [API](#-api-contracts) · [Observability](#-observability) · [Testing](#-testing-and-quality) · [Contributing](./CONTRIBUTING.md)
+[Features](#-features) · [Architecture](#-architecture) · [Quick Start](#-quick-start) · [Phases](#-development-phases) · [API](#-api-contracts) · [Observability](#-observability) · [Testing](#-testing-and-quality) · [Changelog](./CHANGELOG.md) · [Contributing](./CONTRIBUTING.md)
 
 > **Full guide:** [analitics/README.md](./analitics/README.md)
 
@@ -220,11 +220,37 @@ docker compose exec postgres psql -U postgres -d orlahs -c "CREATE EXTENSION IF 
 ### 3. Local development (hot-reload)
 
 ```bash
-uv sync                 # creates .venv and installs dependencies
+uv sync                 # creates .venv and installs dependencies (+ all extras for dev)
 uv run uvicorn app.main:app --reload --port 8000
+# or via the public CLI:
+uv run oriahs-api serve --reload
 ```
 
 Verify: `curl http://localhost:8000/health/live` → `{"status":"alive"}` ✅
+
+### 4. Install from PyPI (PS-13)
+
+```bash
+pip install oriahs                  # core API only (no torch / ML stack)
+pip install "oriahs[all]"           # full production feature set
+oriahs-api version                  # installed package version
+oriahs-api serve --host 0.0.0.0 --port 8000
+```
+
+| Extra | Adds | When to use |
+|---|---|---|
+| *(base)* | FastAPI, asyncpg, SQLAlchemy, Qdrant, Redis, OTel, Prometheus | API / client schemas only |
+| `embedding` | `sentence-transformers` | bge-m3 query & document vectorization |
+| `rerank` | `FlagEmbedding` (pulls `torch`) | `bge-reranker-v2-m3` cross-encoder rerank |
+| `eval` | `scikit-learn`, `pyarrow`, `boto3` | nightly offline eval, Parquet/S3 archive |
+| `langid` | `fasttext-wheel`, `cyrtranslit` | FastText language ID + transliteration |
+| `all` | all of the above | full deployment (default in Docker image) |
+
+Public API: `oriahs.*` is the stable, semver-governed contract
+(`create_app`, `get_settings`, `AppConfig`, `SearchRequest`, `SearchResponse`,
+`IndexRequest`, `IndexResponse`, `AuthContext`, `__version__`); `app.*` is internal.
+See [`docs/public_api.md`](./docs/public_api.md) for details and the full list of
+`oriahs-*` console scripts.
 
 ---
 
@@ -585,6 +611,7 @@ uv run pytest                               # unit + integration + e2e
 | [`docs/schema_drift.md`](./docs/schema_drift.md) | Schema drift contract (PR-14) |
 | [`C03_IMPLEMENTATION_REPORT.md`](./C03_IMPLEMENTATION_REPORT.md) | Circuit breaker report (C-03) |
 | [`AGENTS.md`](./AGENTS.md) | Guideline for AI agents |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Release history and SemVer rules |
 | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | Contributor guide |
 
 ---

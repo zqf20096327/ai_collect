@@ -10,8 +10,6 @@ OpenAI-compatible API. It writes at about 240 tokens a second and reads a 128,00
 
 **The model files are on Hugging Face: [Volta 8X AmPLIfy, a mixed EXL3 and 4-bit quantization](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4).** The scripts here download them.
 
-**The model files are still being uploaded.** Until this line is gone `scripts/model.sh` stops at the first file that is not there yet; started again later, it goes on.
-
 The engine is PLI Labs' copy of [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), the SM70 fork of vLLM; its whole source
 with every change of this build is in [`engine/src`](engine/src), the kernels are in [`kernels/`](kernels).
 
@@ -235,6 +233,6 @@ serving of your own, from the hardware to the measured stack: [proprietarylegal.
 ## Licence and credits
 
 Original documentation and code are Apache-2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)); engine files keep the licence of
-1Cat-vLLM and vLLM. The EXL3 kernels derive from Rivet Philbot's Volta implementation. Thanks to DeepSeek, Avifenesh,
-turboderp (exllamav3), 1CatAI, Dennis Vertzyas (v100-skinny), NVIDIA (CUTLASS) and the vLLM project. Every source:
+1Cat-vLLM and vLLM. The EXL3 kernels derive from philbert440's Volta implementation. Thanks to DeepSeek, Avifenesh,
+turboderp (exllamav3), 1CatAI, dnv2003 (v100-skinny), NVIDIA (CUTLASS) and the vLLM project. Every source:
 [CREDITS.md](CREDITS.md).

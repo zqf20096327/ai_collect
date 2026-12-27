@@ -10,24 +10,26 @@
 
 ---
 
-## 为什么做 v2.0：从「换词降 AI 率」转向「自然表达 + 事实保真 + 合规留痕」
+## 为什么做 v2.0 / v2.1：从「换词降 AI 率」转向「自然表达 + 事实保真 + 合规留痕」
 
-- **换同义词式改写正在失效**：知网在 2026 年 1 月发布的 AIGC 检测 4.0 官方公告中明确提出「文本—语义—逻辑」三层识别，并强化了对人机混写中「非实质性表达变换」的识别能力（[知网官方公告](http://mp.weixin.qq.com/s?__biz=MzAwMTI4NTE0OA==&mid=2247551121&idx=1&sn=871dd9b956c24848f9fa7f000bf218e7)）。单纯拿替换词表洗一遍，既容易把文章改坏，也难有稳定效果。
+- **知网 AIGC 检测 2026 年连升两版，10 月 V4.5 让很多原先「绿」的稿子变「红」**：2026-01-08 官方的 4.0 升级提出「文本—语义—逻辑」三层识别，并称强化了对「非实质性表达变换」的抗干扰（[知网官方公告](http://mp.weixin.qq.com/s?__biz=MzAwMTI4NTE0OA==&mid=2247551121&idx=1&sn=871dd9b956c24848f9fa7f000bf218e7)）；**2026-10-24 22:00 至 10-25 02:00 又进行了 V4.5 版技术升级**（知网登录页 10-23 预告）。澎湃新闻 11 月报道多篇一字未改的论文在 10 月 24 日后由「没事」变为大面积标红；知网客服 11-17 回应称「升级后检测的（AI）疑似率会更高，目前属于版本迭代的过渡阶段」，并强调疑似率「仅作参考，不能作为判定论文由 AI 生成的最终依据」，有异议可申请人工复核。同期媒体实测还发现，纯人工论文、作者姓名、项目名称、录音转写也会被误标，同一文稿多次检测结果还会波动。**时间线、官方/媒体/传言的区别见 [`docs/cnki-2026-aigc-updates.md`](docs/cnki-2026-aigc-updates.md)。**
+- **换同义词式改写正在失效**：从 1 月 4.0 到 10 月 V4.5，方向都是看结构、语义与行文一致性，而不是数几个「赋能/抓手」。单纯拿替换词表洗一遍，既容易把文章改坏，也难有稳定效果。
 - **高校要的是透明与可追溯**：2026 年 5 月《规范研究生学位论文与实践成果中人工智能工具使用指南》发布后，多所高校陆续要求提交《AI 工具使用声明》、脚注披露工具使用环节，或保存提示词、修改痕迹与多版本记录（[中国教育和科研计算机网报道](https://cernet.edu.cn/info/focus/rd_xin_wen/202610/t20261029_2788123.shtml)）。
 - **因此本 Skill 不承诺「包过任何 AIGC 检测」**。`ai_score` 只是内部规则密度参考分（0–100），不代表知网、维普或任何第三方系统的检测结果。它帮你把话写得像具体业务现场的人写的，并确保事实不被润色带跑、修改过程说得清楚。
+- **遇到「原来绿、现在红」不要慌**：先核对检测日期/版本与本校当批次要求，优先看官方报告里**哪几段**被标红，而不是只盯总百分比；规范、通顺的学术文字和固定信息本身就可能被误判，别把自然段落越改越差，更不要用隐藏字符或代降服务。详见 [`docs/cnki-2026-aigc-updates.md`](docs/cnki-2026-aigc-updates.md)。
 
 ---
 
 ## 特性一览
 
-- **统一检测引擎**（`scripts/detect_ai_patterns.py`）：66 类 TOML 正则规则（242 条正则）+ 5 个散文结构分析器（段落级句长 CV、段长 CV、段首末模板、结构均一性、章节章法）+ 10 个跨段模板/链式统计 + 按句聚合的 `high_risk_annotations`。一次扫描，一处出结果。
+- **统一检测引擎**（`scripts/detect_ai_patterns.py`）：67 类 TOML 正则规则（253 条正则）+ 5 个散文结构分析器（段落级句长 CV、段长 CV、段首末模板、结构均一性、章节章法）+ 10 个跨段模板/链式统计 + 按句聚合的 `high_risk_annotations` + **段落级规则密度排行 `paragraph_risk`**（v2.1）。一次扫描，一处出结果。
 - **一致的评分与计划**：TOML 的 `weight` 真正参与打分；`modify_plan` 覆盖全部正则与分析器问题（`modify_plan` 清空即没有剩余命中）。
 - **事实锚点保真门**（`scripts/fact_guard.py`）：改写前后比对百分比、金额、年份、样本量、文献标号 `[12]`、作者-年份引用、图表编号与关键否定结论（如「未通过」被改成「通过」）；区分硬锚点与「三个方面」这类软计数，减少误报。
-- **安全格式自动修复**（`feedback_generator.py --apply`）：白名单机制只清理多余空白，不执行外部 JSON 传来的任意正则，绝不覆盖原稿。
+- **安全格式自动修复**（`feedback_generator.py --apply`）：白名单机制只清理多余空白，不执行外部 JSON 传来的任意正则，绝不覆盖原稿。v2.2 起覆盖中英数字混排、方括号引用、图表编号、全角括号边界，以及统计符号 `M = 3.263`→`M=3.263`、`p < 0.05`→`p<0.05`、`N = 120`→`N=120`（纯英文单词间空格保留）。
 - **Word 原生修订稿（深度集成 `docx-trackdiff`）**：本仓库直接内嵌了 [`docx-trackdiff`](https://github.com/stephenlzc/docx-trackdiff) v1.0.0 引擎（`scripts/vendor/docx_trackdiff/`，MIT 协议），生成真正的 `<w:ins>`/`<w:del>` 修订痕迹并自动开启 Word「修订模式」。每次生成后自动跑官方 **7 项机器自检**（接受全部修订=新稿、拒绝全部修订=原稿、图片字节无损等），未通过自动删文件报错。
 - **改写留痕与 AI 使用声明**：自动追加 `revision_log.jsonl`（时间、模型、用途、章节、SHA256、改动幅度、锚点校验结果），渲染 Markdown 留痕报告，并按学校常见要求生成《AI 工具使用声明》或简短脚注草稿（内置 4 套可自定义模板）。
 - **与姐妹项目分工清晰**：五章写作课、选题闸门、理论菜单不在本仓库重复维护，统一链接到 [`MBA-thesis-writing-guidance`](https://github.com/stephenlzc/MBA-thesis-writing-guidance)。
-- **测试与公开评测门禁**：159+ 项单元/集成测试 + 独立评测门禁 `evals/run_evals.py`（不误伤自然写作、模板分离度、保真回归），在 GitHub Actions Python 3.11 / 3.13 上运行。
+- **测试与公开评测门禁**：176 项单元/集成测试 + 独立评测门禁 `evals/run_evals.py`（不误伤自然写作、模板分离度、保真回归），在 GitHub Actions Python 3.11 / 3.13 上运行。
 
 ---
 
@@ -76,13 +78,24 @@ python3 scripts/detect_ai_patterns.py input.txt --output report.json
 python3 scripts/detect_ai_patterns.py input.txt --format markdown --output report.md
 ```
 
-报告里重点看三个字段：
+报告里重点看四个字段：
 
+- `paragraph_risk` / `paragraph_risk_summary`（v2.1 新增）：**段落级规则密度排行**。媒体报道 2026-10-24 知网升级 V4.5 后检测更敏感、可能按段标红，总率低不代表某一段安全。按 `density_score` 从高到低（Markdown 报告给出 Top 10 表格）优先复核高密度段；同时对照官方送检报告里真正标红的段落。它是本地规则命中密度，**不是**知网按段结果。
 - `high_risk_annotations`：**按句聚合**的高风险句子列表，附触发规则、短语替换建议与示例改写对。适合直接交给大模型逐句改说法。
 - `modify_plan`：按严重程度（high → medium → low）排序的改写清单，包含模板方向与参考示例。正则和分析器问题都在里面。
 - `matches`：逐条命中的原始列表，带真实 `line_number` 和 `char_start/char_end`。
 
-### 2. 生成可读的修改建议（或做安全格式清理）
+### 2. 让 Agent 直接帮你改写（推荐用法）
+
+**注意：Python 脚本只做检测定位，不会自动改写句式。** 直接跑 `detect_ai_patterns.py` 得到的是报告和建议；`feedback_generator.py --apply` 只清理空格等机械格式，不改措辞（这是为了避免自动删词把论文改坏）。真正的「改说法」由宿主 Agent（Claude Code / Codex / DSH 等）按报告逐句完成，并由 `fact_guard.py` 校验。
+
+所以最省事的用法是直接对 Agent 说：
+
+> 「帮我把这篇论文（文件路径：xxx.docx / xxx.txt）的 AI 腔去掉，改完把全文给我；数字、引用、图表编号不能变。」
+
+Agent 会被 `SKILL.md` 的默认交付契约要求：检测 → **逐句改写** → 交付改写后的完整正文/修订稿 → `fact_guard.py` 保真校验 → 再检测确认改善 → 汇报前后对比。**只交检测报告不算完成任务。**
+
+### 3. 生成可读的修改建议（或做安全格式清理）
 
 ```bash
 # 直接吃第 1 步的 report.json
@@ -94,7 +107,7 @@ python3 scripts/feedback_generator.py report.json --text input.txt --apply
 
 安全说明：`--apply` 只执行内置白名单空白规则，**不会**拿 JSON 里的自定义正则去删词；找不到对应字段或传了不认识的 JSON 时，会报错并以退出码 `2` 结束，绝不静默输出「0% 低风险」。
 
-### 3. 兼容入口 `multi_detector.py`
+### 4. 兼容入口 `multi_detector.py`
 
 如果你习惯用 `multi_detector.py`（或旧脚本调用它的类），它现在走同一个统一引擎，可以直接跑：
 
@@ -107,7 +120,7 @@ python3 scripts/feedback_generator.py plan.json --text input.txt -o feedback_fro
 
 上面四种 JSON 文件都可以互相喂给 `feedback_generator.py`，分数口径完全一致（`humanization_score = 1 - final_probability`）。
 
-### 4. 改写后的必做一步：事实保真校验
+### 5. 改写后的必做一步：事实保真校验
 
 把你改写前后的文本分别存为 `before.txt` 和 `after.txt`：
 
@@ -126,7 +139,7 @@ python3 scripts/fact_guard.py --original before.txt --revised after.txt --strict
 
 而「3 个方面」改成「以下几个方面」、把 `N=240` 写成「240 份问卷」这类正常表达变化不会被误判为失败（细节见 `scripts/fact_guard.py` 顶部注释）。
 
-### 5. Word 原生修订稿（内置 `docx-trackdiff`，无需另装）
+### 6. Word 原生修订稿（内置 `docx-trackdiff`，无需另装）
 
 它把 `docx-trackdiff` 直接集成在本仓库里（`scripts/vendor/docx_trackdiff/`），一条命令完成：**生成修订稿 → 7 项自检 → 事实保真校验 → 写留痕日志 → 出声明草稿**。
 
@@ -153,7 +166,7 @@ python3 scripts/docx_redline.py redline \
 - 如果内置自检（7 项）本身不通过，程序会**直接删除生成的 `.docx` 并报错退出（退出码 2）**，不会把坏文件交给你。
 - 打开输出的 `revised_tracked.docx` → Word「审阅」→「所有标记」，可逐条接受或拒绝修订；「拒绝所有修订」能还原原稿与原图。
 
-### 6. 纯文本改写的留痕与声明
+### 7. 纯文本改写的留痕与声明
 
 没有 `.docx` 时，用 `revision_log.py` 一次完成事实校验与留痕披露文件：
 
@@ -220,7 +233,8 @@ humanize-mba-text-skill/
 ├── README_EN.md                     # 英文说明
 ├── FEATURE.md                       # 历史版本记录（v1.2–v1.4）
 ├── docs/
-│   ├── usage-and-schema.md          # v2 统一 JSON 契约、评分口径与安全边界
+│   ├── cnki-2026-aigc-updates.md    # 知网 2026 年 1 月 4.0 / 10 月 V4.5 升级时间线与来源
+│   ├── usage-and-schema.md          # v2.1 统一 JSON 契约、评分口径与安全边界
 │   ├── cv-report.md                 # 句长 CV 报告说明
 │   └── semantic-chain-analyzers.md  # 跨段链式分析器设计说明
 ├── references/
@@ -232,7 +246,7 @@ humanize-mba-text-skill/
 │       ├── index.toml               # 渐进式规则索引
 │       ├── chapter-categories.toml  # 章节类型识别规则
 │       ├── metrics.toml             # 连接词/第一人称/并列词表
-│       └── categories/*.toml        # 6 个规则文件，共 66 类正则规则
+│       └── categories/*.toml        # 6 个规则文件，共 67 类正则规则
 ├── scripts/
 │   ├── rule_loader.py               # TOML 加载（进程内缓存）
 │   ├── detect_ai_patterns.py        # 主检测器：统一管线 + CLI 主入口

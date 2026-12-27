@@ -30,7 +30,8 @@ HTTP API plus the host's `sysfs`/`hwmon` and draws in your terminal.
   [Gufo](https://gufo.blog/) the speculative settings are read from its load log
   (`--unit gufo`), and where an engine publishes nothing the panel says so
 - **Hardware** — GPU load, GTT/VRAM, clocks, power, temperature, CPU temperature, RAM, and
-  a **memory split** (weights vs KV + buffers vs free)
+  a **memory split** (weights vs KV + buffers vs free). On a **multi-GPU** box every card
+  gets its own block, so a second GPU is not invisible
 - **Log** — the server's journal tail, severity-coloured, with **the age of every line**
   and anything older than two minutes dimmed, so a stale error cannot masquerade as a
   live one
@@ -179,16 +180,22 @@ When stdout is not a terminal the live view refuses to run — use `--once` (or
 
 | source | used for |
 |---|---|
-| `/v1/models` | loaded/unloaded state, per-model `context_length`, tags, **input modalities**, and each model's **effective launch arguments**. On Gufo: its build, weights path and modalities, with the repeated served names folded into one model |
+| `/v1/models` | loaded/unloaded state, per-model `context_length`, tags, **input modalities**, and each model's **effective launch arguments**. On Gufo: its build, weights path and modalities, with the repeated served names folded into one model. A **single-model** server publishes no `status` at all, so a status-less model is taken to be the running one |
+| `/props` | the server's own **build** (`build_info`), which is right even for a remote `--host`. A local `/opt/llama.cpp/VERSION` or `llama-server --version` is used only when the server is this machine |
 | `/metrics?model=` | throughput counters, prompt-cache reuse, speculative-decode totals and per-position acceptance. `?model=` is router-mode only and is never sent to Gufo |
 | `/slots?model=` | per-slot context occupancy, live decode counters, and the **sampling parameters actually in force** |
 | `hwmon`/`sysfs` | GPU load, GTT/VRAM, clocks, power, temperature; CPU temperature; RAM; load average |
+| `nvidia-smi` | the same figures for NVIDIA, **every card** on a multi-GPU box, with `[N/A]` fields skipped rather than fatal |
 | `systemctl` | the server unit's uptime (optional; skipped if unavailable) |
 
 ## Notes and limitations
 
 - **`--metrics` is required** on llama.cpp. Without it the endpoint 404s and the panels will
   be empty. Gufo always serves it.
+- **A single-model server reports no `status`** on `/v1/models` — the router is what adds
+  that field — so a model without one is read as the model this process serves, i.e. running.
+  That is what gives `llama-server -m model.gguf` its Slots and Throughput panels. On a
+  router every model carries a `status`, and those still decide.
 - **On Gufo the acceptance-by-draft-position row cannot be drawn**, and says so. llama.cpp
   publishes `spec_decode_num_accepted_tokens_per_pos_total`; Gufo publishes draft totals and
   nothing per position. The rest of that panel works — `--unit gufo` reads `speculative=` and
@@ -212,6 +219,10 @@ When stdout is not a terminal the live view refuses to run — use `--once` (or
   and temperature are the more trustworthy load signals.
 - **Hardware support is best-effort**: AMD via `amdgpu` sysfs, NVIDIA via `nvidia-smi`.
   Everything server-side is vendor-independent.
+- **NVIDIA multi-GPU is read card by card**, and each field is parsed on its own. Mining
+  and compute cards return `[N/A]` for values the driver does not expose — `power.draw`
+  and `clocks.sm` especially — so an unreadable field is omitted rather than blanking the
+  panel, and the other cards are still drawn.
 - Context accounting differs by architecture. On a hybrid model (linear-attention /
   SSM layers mixed with full attention) most layers have a *fixed-size* state that does
   not grow with context, so a large context costs far less memory than the layer count
@@ -236,7 +247,7 @@ No server and no network needed — the pure helpers carry the logic that fails 
 when it is wrong:
 
 ```sh
-python -m unittest discover -s tests -v      # 132 tests
+python -m unittest discover -s tests -v      # 150 tests
 ```
 
 CI runs them on Linux (3.11, 3.13) and macOS (3.12) — and on **3.8**, the declared

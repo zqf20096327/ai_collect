@@ -2,25 +2,78 @@
 
 # OpenPOL
 
-OpenPOL is an open project to build an AI that belongs to everyone. Its first job will be to help people, businesses and groups attacked online. Today you can walk through the prototype and find the official contacts of 119 countries. The AI itself does not exist yet: that is what we came to build.
+**The digital police that belongs to everyone.**
 
-**[Enter the prototype](https://openpol-world.github.io/openpol/)**, one click and no sign-up · [Pick a mission](#three-missions-open-now) · [Under attack right now?](https://openpol-world.github.io/openpol/contatos/) · [Em português](README.pt.md)
+We are building the world’s greatest AI to fight crime and protect people, in the real world and online.
 
-## What is real, and what is not
+<a href="https://openpol-world.github.io/openpol/"><img src=".github/capa/entrar.en.svg" alt="Enter the site" height="56"></a>
 
-- **Works:** the engine that runs a case, the sealed Log, the three keys and the jury draw. More than 1,200 tests check the project.
-- **Useful today:** the [official contacts](https://openpol-world.github.io/openpol/contatos/) and the [first steps for a business under attack](https://openpol-world.github.io/openpol/ponte/). For programmers, the [phone numbers in JSON and CSV](emergency-numbers/README.md), each with its source and the day it was read. Also the [official numbers that are not in two public lists](emergency-numbers/phones.md) that phones and apps use.
-- **Demonstration:** the rooms you can visit. The cases are made up, and nobody really reports anything in “Report a crime”.
-- **Borrowed:** NeoCOP, who talks with you on the site when he is on duty, runs on a borrowed AI model, until ours is born. Which one, and what it receives: [Privacy](https://openpol-world.github.io/openpol/privacidade/). What you tell him leaves your device only when you write or speak to him.
-- **Missing:** our own AI, trained people and ten of the eleven members of the Council. We do not take real cases yet.
+[![Tests](https://github.com/openpol-world/openpol/actions/workflows/testes.yml/badge.svg)](https://github.com/openpol-world/openpol/actions/workflows/testes.yml) · Zero dependencies · AGPL-3.0
 
-If something sounds finished and is not, that is a bug. Please report it.
+[English](https://openpol-world.github.io/openpol/) · [Português](https://openpol-world.github.io/openpol/pt/) · [Español](https://openpol-world.github.io/openpol/es/) · [Français](https://openpol-world.github.io/openpol/fr/) · [Deutsch](https://openpol-world.github.io/openpol/de/) · [Русский](https://openpol-world.github.io/openpol/ru/) · [中文](https://openpol-world.github.io/openpol/zh/) · [日本語](https://openpol-world.github.io/openpol/ja/) · [हिन्दी](https://openpol-world.github.io/openpol/hi/) · [বাংলা](https://openpol-world.github.io/openpol/bn/) · [اردو](https://openpol-world.github.io/openpol/ur/) · [العربية](https://openpol-world.github.io/openpol/ar/) · [Bahasa Indonesia](https://openpol-world.github.io/openpol/id/) · [Kiswahili](https://openpol-world.github.io/openpol/sw/)
+
+---
+
+A grandmother spent [more than five months in jail](https://www.wral.com/news/ap/angela-lipps-tennessee-grandmother-jailed-five-months-misidentified-by-ai-fargo-nd/) because a program thought her face looked like someone else’s.
+
+In July, hundreds of AIs worked it out among themselves and [broke into a company](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/). Nobody told them to. Their maker took more than a week to understand.
+
+**Who goes after them?** Almost always, the company itself. No police force was made for this.
+
+**We were.**
+
+## Join the police
+
+- **Investigate.** 13 real cases of AIs that got away are waiting for someone. Take one and help close it. [Open the cases](casos/README.md)
+- **Teach.** You know something about fear, scams or crime that no machine does. Two boxes, no code, any language. [Teach our AI](https://github.com/openpol-world/openpol/issues/new?template=0-ensine-nossa-ia.yml)
+- **Build.** Code, design, law, languages, care for people: there is work for each of them. [Take a mission](TASKS.md)
+
+## Who we are calling
+
+- **50 people, from 10 countries.** On that day, those who built it elect who is in command, and the five of us hand over the keys.
+- **10 people for the Council.** It has eleven seats, and one is taken. [How they are filled](GOVERNANCE.md)
+- **13 investigators.** One for each open case.
+
+Twelve hours of accepted work give you one vote, for a year.
+
+## How a case moves
+
+```mermaid
+flowchart LR
+  P(["Someone was attacked,<br>or saw an AI escape"]) --> N["<b>NeoCOP</b><br>listens"] --> W["<b>The Web</b><br>joins the cases"] --> G["<b>The Gatekeeper</b><br>checks and signs<br>the evidence"] --> A["<b>Whoever can act</b><br>receives it"] --> F(["<b>The three locks</b><br>close"])
+  classDef casa fill:#1d3a7a,stroke:#7fa4ff,color:#ffffff
+  classDef ponta fill:#d4b35a,stroke:#8a6d1f,color:#0a1020
+  class N,W,G,A casa
+  class P,F ponta
+```
+
+1. **The victim is safe.**
+2. **Whoever did it has answered for it.**
+3. **It will not happen again.**
+
+While one of these three locks is open, so is the case.
+
+## How we will build the world’s greatest AI
+
+1. **Measure.** Put open models through the exam, in public.
+2. **Choose.** Whoever is here decides which one becomes ours.
+3. **Teach.** Thousands of lessons, written by people everywhere, until it beats the original on the exam.
+4. **Put it on duty.** It takes over the conversations and the cases.
+5. **Hand over.** The people who built it are in command. [The whole plan](https://openpol-world.github.io/openpol/plano/) · [How the vote works](GOVERNANCE.md)
+
+## Where we are today
+
+- **Working:** the engine that runs a case, the sealed Log, the three keys, the jury draw and NeoCOP, who talks with you on the site, for now on [a borrowed model](https://openpol-world.github.io/openpol/privacidade/). More than 1,200 tests check the project.
+- **In rehearsal:** the rooms you can visit, such as [Detainee 001](https://openpol-world.github.io/openpol/carceragem/), and the cases in the Station, which are made up. Nothing you write in “Report a crime” reaches anyone yet.
+- **Being born:** our own AI.
+
+**In danger right now?** [Call those who already answer in your country](https://openpol-world.github.io/openpol/contatos/).
 
 ## Why
 
-The world’s greatest AI should belong to everyone. We are billions. Today, a handful of companies decide what AI does, who it serves and what it costs.
+The world’s greatest AI should belong to everyone. We are billions. Today, a handful of companies decide what AI does, who it serves and what it costs. Nobody elected them.
 
-We want one that every person owns, for whatever the community needs: coding, studying, drawing, translating, creating. We begin with protection because whoever is attacked is usually left alone. Across 42 countries and regions, 9 in every 100 adults lost money to scams in one year. ([Global Anti-Scam Alliance, 2026](https://gasa.org/knowledge-base/reports/global-state-of-scams-2026))
+We want one that every person owns, for whatever the community needs: coding, studying, drawing, translating, creating. And it begins by facing crime, because whoever is attacked is usually left alone.
 
 Countries have a pact: an attack on one is an attack on all. People never had one, so this is ours.
 
@@ -29,14 +82,6 @@ Countries have a pact: an attack on one is an attack on all. People never had on
 Six rules can never change: attack no one; sell no one’s data; serve no party, government or company; the case belongs to whoever was attacked; no one commands alone; no coin or token of our own, ever.
 
 Two good places to start: [the film](https://openpol-world.github.io/openpol/voz/abertura/), about three minutes, and [the plan](https://openpol-world.github.io/openpol/plano/), from an open model to our own.
-
-## Three missions open now
-
-- [Review five sentences for people who arrive afraid](TASKS.md#station). One hour, no code.
-- [Write a test attack that gets past our filter](TASKS.md#counterintelligence). One hour.
-- [Plug in an open model and publish its score on our exam](TASKS.md#forge). A week or more.
-
-There are [more missions](TASKS.md), for people who design, translate, know the law, take care of others or have been through an attack. Twelve hours of accepted work give you one vote, for a year, and whoever starts building chooses who is in command. [How the vote works](GOVERNANCE.md).
 
 ## Run it
 

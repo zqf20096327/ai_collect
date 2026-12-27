@@ -66,7 +66,7 @@ with a layout after [Caelestia's shell](https://github.com/caelestia-dots/shell)
 </tr>
 <tr>
 <td><img src="docs/screenshots/plant-room.png" alt="Plant room: NixOS generations, flake inputs and garbage collection"><br><sub>Plant room (NixOS generations)</sub></td>
-<td><img src="docs/screenshots/settings-window.png" alt="Settings window, Appearance page"><br><sub>Settings window</sub></td>
+<td><img src="docs/screenshots/settings-window.png" alt="Settings window, a tablet with the Common page and both panels out"><br><sub>Settings window</sub></td>
 </tr>
 <tr>
 <td colspan="2"><img src="docs/screenshots/lock-screen.png" alt="Seal-containment lock screen with the core monitor and operator console"><br><sub>Lock screen</sub></td>
@@ -150,7 +150,9 @@ flicker of bad signal before they lock on.
 - **Windows of the apps**: one of each, it follows you between workspaces
   and keeps the size you gave it; each goes down to a quarter of the
   screen at large text, scrolling what does not fit, and zooms like a
-  browser with a touchpad pinch or Ctrl+plus, minus and 0, kept by window.
+  browser: a touchpad pinch magnifies it about the pointer (the
+  assistant's plate too), and Ctrl+plus,
+  minus and 0 lay it out larger, kept by window.
   The heavy ones (the editor, the assistant, the shift log, the grapher)
   can hold their text while you resize them and fade into it re-wrapped
   once you stop.
@@ -167,15 +169,23 @@ flicker of bad signal before they lock on.
   once, each in its own session and folder, under a name of your own if
   you give it one, and ask first; a reply can be passed on from one tab
   to another, and the words you select in one answered on their own, as
-  a quote. A session started in a terminal or on another machine can be
+  a quote. `/btw` asks something on the side, in the middle of a turn or
+  not: the answer comes on a card and the conversation never hears of it.
+  A session started in a terminal or on another machine can be
   taken up on a tab by its id. Replies are coloured by Markdown element (headings, lists,
   links, code), each colour a setting. Paths in a reply (absolute, `~/`,
   or from the tab's folder, `src/foo.cpp:42` too) are links once found
   there: the desktop's app for the file, or the shell's editor at the
-  line. Model, effort, mode and commands
+  line; a right click on a link opens it with something else, shows the
+  file in its folder or copies the path. Model, effort, mode and commands
   are menus rising from their keys, and the agents a plate over the
   conversation; the header keeps the lock, the history and a new
-  conversation in sight and the rest behind a small arrow. Under the last
+  conversation in sight and the rest behind a small arrow. Its window,
+  made wide, is laid out as a desk: tabs, past conversations by day with
+  a search and the plan's use in a column at the left, a box of one piece
+  under the conversation, the workflows, agents and changed files at the
+  right. Tiled low, its keys go behind one chevron, so most of the
+  height is for reading. Under the last
   reply, COPY and RETRY keys. Pictures you send show over your
   message, a click holding one up larger. A focus mode folds each
   stretch of tool calls into one summary row that opens to the calls.
@@ -199,6 +209,9 @@ flicker of bad signal before they lock on.
 
 ### Apps
 
+- **A restart leaves them as they were**: every app window open when the
+  shell restarts comes back where it was, showing what it showed.
+  ([manual](docs/manual.md#windows-after-a-restart))
 - **Graphing calculator**: typeset equations, implicit curves, sliders,
   derivatives and integrals. ([manual](docs/manual.md#graphing-calculator))
 - **Reactor training simulator**: hold k<sub>eff</sub> at 1 while faults
@@ -208,26 +221,31 @@ flicker of bad signal before they lock on.
 - **Shift log and work orders**: tag-out cards for what needs doing
   (the tab it opens on, a list that stays quick with hundreds), with an
   overview of them in groups by what their titles start with and on a
-  cleared card a report of what was done and how long it took; a page a
-  day, and a notes page rendered as Markdown. A SYNC key carries the
+  cleared card a report of what was done, how long it hung and how long
+  the work took; a page a day, and a notes page rendered as Markdown. A SYNC key carries the
   orders between machines through a file in a git repo you keep
   ([manual](docs/manual.md#shift-log-sync)).
 - **Fuel handling**: a dual-pane file manager with vim keys, undo, the
   trash, a menu bar, a terminal docked below, a preview of the picture,
   video or PDF (page by page) under the cursor, a search inside files that opens each
-  match in the editor at its line, a deck that plays the sound under it or
+  match in the editor at its line, places of your own choice in a side bar
+  you can drag wider, two fingers across the touchpad for back and forward,
+  its settings a key away, a deck that plays the sound under it or
   opens it in a trimmer, and a name cut short shown whole as the pointer
   rests on it.
   ([manual](docs/manual.md#fuel-handling))
 - **File picker**: opening and saving in a window made of the file
   manager's own parts, for the shell's editor, darkroom, trimmers, readers,
   settings and assistant: kinds of file to list, several at once, a new
-  folder, a question before anything is replaced, and the last folder kept
-  for each purpose. Other applications can have it as their dialog, through
+  folder, a question before anything is replaced, the trash (and back), and
+  the last folder kept for each purpose. Other applications can have it as their dialog, through
   xdg-desktop-portal (off by default).
   ([manual](docs/manual.md#file-picker))
 - **Procedures**: a text editor with your language servers (started only in
-  a folder you have trusted), Vim's keys or
+  a folder you have trusted), a card with the docs of the word under the
+  pointer or the cursor (functions, types, constants and the keywords of
+  a dozen languages, QML and its JavaScript included, with or without a
+  server), Vim's keys or
   your own nvim, in a window, on a bench beside the assistant plate or
   beside the conversation in the assistant's window, a right-click menu
   on the text, a search across the folder's files and a split showing two
@@ -295,7 +313,9 @@ flicker of bad signal before they lock on.
 - **Displays**: arrange, scale and rotate screens; a change reverts unless
   you keep it. ([manual](docs/manual.md#displays))
 - **Network and Bluetooth** windows.
-- **Settings window**: every key, with help beside it and Ctrl+Z.
+- **Settings window**: the common ones on one page, and every key, with
+  help beside it and Ctrl+Z, on a floating steel tablet whose hand grips
+  slide out with a panel behind each.
   ([manual](docs/manual.md#settings))
 - **Per-machine settings**: one `shell.json` shared by several machines,
   each with keys of its own, marked HOST in the settings window.
@@ -310,10 +330,10 @@ flicker of bad signal before they lock on.
   ruler, magnifier, a picture viewer for ~/Pictures, checksums, a regex
   tester, a unit and time zone converter, TRIM VIDEO and TRIM SOUND
   (cut the ends off a video or a sound file; TRIM SOUND can LOOP what is
-  kept while you set the handles, and cut spans dragged out of the middle,
-  which PLAY then skips) and more.
+  kept while you set the handles, cut spans dragged out of the middle,
+  which PLAY then skips, and turn the sound down) and more.
   ([manual](docs/manual.md#tool-rack))
-- **Freeze-frame screenshots**, with a darkroom to retouch them (zoom in to mark small things, a right-click menu to duplicate, copy, paste and straighten marks, save to a folder and name of your choosing).
+- **Freeze-frame screenshots**, with a darkroom to retouch them, fullscreen or in a window (zoom in to mark small things, text boxes that wrap and stay editable, a right-click menu to duplicate, copy, paste and straighten marks, save to a folder and name of your choosing).
   ([manual](docs/manual.md#screenshots))
 - **Screen recorder**, with desktop audio and the mic: the screen, a region,
   or one window picked in the switcher (through the screen-share portal).
@@ -353,7 +373,7 @@ flicker of bad signal before they lock on.
 - **UI scale** from the text size up.
 - **Panel sound board**: switches, drawers, the frame's own strokes, the
   horn and Geiger clicks, recorded or synthesised, with a switch for them in the audio panel,
-  and any one of them swapped for a file of your own in the settings.
+  and any one of them swapped for a file of your own in a table of them all.
   ([manual](docs/manual.md#sounds), [your own](docs/manual.md#your-own-sounds-sound-by-sound))
 
 ### For scripts
@@ -420,6 +440,10 @@ by several.
   [Criticality boot theme](https://github.com/taksyon/criticality-boot-theme).
 - The layout and drawer design are after
   [Caelestia](https://github.com/caelestia-dots/shell). No code is copied.
+- The editor's docs for a word are excerpts of Qt's documentation (GFDL
+  1.3), TypeScript's library declarations (Apache 2.0), the Rust
+  standard library's (MIT or Apache 2.0) and .NET's reference (MIT): see
+  [assets/docs](assets/docs/README.md).
 - Built on [Quickshell](https://quickshell.org) and Qt.
 
 ## License

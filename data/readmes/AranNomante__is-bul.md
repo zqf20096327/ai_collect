@@ -56,7 +56,7 @@ In Claude Code:
 | Command | What it does |
 |---|---|
 | `/apply [lane] [max]` | A whole round, as above. `max` caps how many new postings it scores (default 100). |
-| `/scan [lane] [max] [websearch]` | Only the first step: fetch, score and show the best matches. With `websearch` it also searches the web for postings on company career pages and job-application sites that have no adapter. |
+| `/scan [lane] [max] [websearch\|rescore]` | Only the first step: fetch, score and show the best matches. With `websearch` it also searches the web for postings on company career pages and job-application sites that have no adapter. With `rescore` it scores stored postings again after your profile or preferences changed. |
 | `/check <posting>` | Requirement check of one posting. |
 | `/tailor <posting>` | CV, cover letter, notes and form answers for one posting. |
 | `/cv [answers] [focus] [tr]` | One general CV, tied to no posting, for LinkedIn and quick applications: `cv.md`, its PDF, `answers.md` (ready answers to the questions forms keep asking) and `notes.md` in `out/general/` (`out/general-backend/` for `/cv backend`; add `tr` for Turkish, in a folder ending in `-tr`), after one review as a recruiter for that kind of role would read it. No cover letter. `/cv answers` writes only the answers, for a general CV you already have. Run again, it can revise the CV you have, keeping your edits and a dated copy, with what your best-fit postings ask for in view. For a posting that matters, `/tailor` writes a better one. |
@@ -65,7 +65,8 @@ In Claude Code:
 | `/inbox` | Searches your Gmail (through the Gmail connector) for employers' answers to the applications you sent, one narrow search per application, and suggests replies, rejections, interviews and offers to record; records only what you approve and never sends, labels or deletes mail. |
 | `/reply <id>` | Drafts your answer to an employer's mail about one application, into `out/<id>/reply.md`. It first checks the mail for text hidden from you, lines aimed at an AI, misleading links and scam signs (fees, ID or bank details, chat-only interviews, unpaid real work), and stops to show you any. Then it asks you for the facts only you know. You send the reply yourself. |
 | `/interview <id>` | Interview prep for a posting you applied to: what the company does (from its own site), likely questions with the real examples to answer them, honest answers for your gaps, questions to ask and what not to claim, in `out/<id>/interview.md`. Then, if you want, a mock interview in chat: one question at a time with short feedback. `/interview <id> mock` goes straight to the mock. |
-| `/upskill [min score]` | Ranks the requirements your saved evaluations mark as missing by how many good-fit postings ask for them, and suggests what to learn first. Writes nothing. |
+| `/outreach <id>` | Finds who is probably hiring for a posting (hiring manager, technical founder or team lead) on public pages, and drafts a short personal message to them in `out/<id>/outreach.md`. You check it and send it yourself; the dashboard then shows whether such messages bring more answers. |
+| `/upskill [min score]` | Ranks the requirements your saved evaluations mark as missing by how many good-fit postings ask for them, and suggests what to learn first. Offers to rescore stored postings when your profile has changed since. |
 | `/profile [cv.pdf]` | First setup, or an update when your CV or preferences change. |
 
 A `<posting>` is the id from the last column of is-bul's tables (such as `greenhouse:acme:1234`), a link, or the posting's text pasted in.
@@ -128,6 +129,7 @@ For each posting you apply to, a folder `out/<id>/` (every `:` in the id becomes
 | `form.md` | Suggested answers to the application form, when there is one. Every question gets an answer; one that rests on an assumption is marked `assumed`, so look at those first. |
 | `email.txt` | When the posting itself gives applicants an address: a short email to it, to send from your own mail once you have submitted the form, if there is one. For kariyer.net postings: an email to an address printed on the company's own website (careers or HR first). Without an address you apply on kariyer.net. |
 | `interview.md` | Written by `/interview`, for you only: your prep pack for this posting's interview. |
+| `outreach.md` | Written by `/outreach`: who to write to and how sure that is, the message, a short version for LinkedIn, and what to check first. |
 | `followup.md` | Written by `/outcome silent` when an application has had no news for 14 days: a follow-up email for you to edit and send. |
 | `reply.md` | Written by `/reply`: your draft answer to an employer's mail, then notes for you (what the mail check found, what to fill in, where each fact comes from). |
 
@@ -176,7 +178,7 @@ The session that runs the round costs more than all of these. On 2026-12-17 a ro
 
 Before any model sees a posting, is-bul drops:
 
-- postings first published more than 60 days ago (mostly evergreen or ghost listings), except on the own boards of the companies you watch, which list only open roles;
+- postings first published (or, without a date, last seen) more than 60 days ago (mostly evergreen or ghost listings), except on the own boards of the companies you watch, which list only open roles;
 - companies on `blockedCompanies`: AI-interview talent pools, AI-training gig platforms and slow talent marketplaces, each with its reason (`/profile` shows the starter list so you can keep, drop or add companies);
 - places on `blockedCountries`, which `/profile` proposes from the regions whose pay sits well below your level;
 - postings that screen applicants with an AI interview, unless `skipAiInterviews` is `false`;
@@ -191,7 +193,7 @@ Stored postings you have not acted on are deleted when they start to match these
 
 ### Troubleshooting
 
-- **A source says "skipped".** It was fetched recently: every source has a minimum interval. `node src/cli.ts fetch --force` ignores it for one run; use it sparingly.
+- **A source says "skipped".** It was fetched recently, or a fetch of it was stopped: every source has a minimum interval. `node src/cli.ts fetch --force` ignores it for one run; use it sparingly. It sends the same searches again, so soon after a fetch it finds little or nothing new.
 - **kariyer.net answers 403 or shows a captcha.** That is its bot check. Wait a few hours and try again; never solve or get around it.
 - **A page shows a bot check in the built-in browser** (Himalayas pages often do). Open the link yourself. is-bul does not get around it, so it writes the CV without seeing the form; paste the form's questions if you want answers.
 - **No PDF.** Install pandoc and Chrome, Edge or Chromium. Or paste the Markdown into Google Docs (Edit > Paste from Markdown) and download it as PDF.
@@ -281,7 +283,7 @@ Claude Code içinde:
 | Komut | Ne yapar |
 |---|---|
 | `/apply [hat] [en fazla]` | Yukarıdaki gibi tam bir tur. `en fazla`, puanlanacak yeni ilan sayısının üst sınırı (varsayılan 100). |
-| `/scan [hat] [en fazla] [websearch]` | Yalnızca ilk adım: çeker, puanlar, en iyi eşleşmeleri gösterir. `websearch` ile, adaptörü olmayan şirket kariyer sayfalarında ve başvuru sitelerinde de web araması yapar. |
+| `/scan [hat] [en fazla] [websearch\|rescore]` | Yalnızca ilk adım: çeker, puanlar, en iyi eşleşmeleri gösterir. `websearch` ile, adaptörü olmayan şirket kariyer sayfalarında ve başvuru sitelerinde de web araması yapar. `rescore` ile, profilin veya tercihlerin değiştikten sonra kayıtlı ilanları yeniden puanlar. |
 | `/check <ilan>` | Tek bir ilanın şart kontrolü. |
 | `/tailor <ilan>` | Tek bir ilan için CV, ön yazı, notlar ve form cevapları. |
 | `/cv [answers] [odak] [tr]` | Hiçbir ilana bağlı olmayan, LinkedIn ve hızlı başvurular için tek bir genel CV: `out/general/` içinde `cv.md`, PDF'i, `answers.md` (formların sürekli sorduğu sorulara hazır cevaplar) ve `notes.md` (`/cv backend` için `out/general-backend/`; Türkçe için `tr` ekle, klasör `-tr` ile biter); o tür bir rol için işe alımcının gözüyle bir kez gözden geçirilir. Ön yazı yok. `/cv answers`, elindeki genel CV için yalnızca cevapları yazar. Tekrar çalıştırınca elindeki CV'yi de iyileştirebilir: düzeltmelerini ve tarihli bir kopyayı korur, en uygun ilanların ne istediğine bakar. Önemli bir ilan için `/tailor` daha iyisini yazar. |
@@ -290,7 +292,8 @@ Claude Code içinde:
 | `/inbox` | Gönderdiğin başvurulara işverenlerden gelen cevapları Gmail'inde (Gmail bağlayıcısıyla) arar, her başvuru için tek bir dar aramayla; kaydedilecek cevap, ret, mülakat ve teklifleri önerir, yalnızca onayladıklarını kaydeder, hiçbir postayı göndermez, etiketlemez ya da silmez. |
 | `/reply <id>` | Bir başvuru hakkında işverenden gelen e-postaya cevabını `out/<id>/reply.md` dosyasına taslak olarak yazar. Önce e-postada senden gizlenmiş metin, bir yapay zekâya yönelik satırlar, yanıltıcı linkler ve dolandırıcılık işaretleri (ücret, kimlik ya da banka bilgisi, yalnızca sohbetle mülakat, ücretsiz gerçek iş) arar; bulursa durup sana gösterir. Sonra yalnızca senin bildiğin bilgileri sorar. Cevabı kendin gönderirsin. |
 | `/interview <id>` | Başvurduğun bir ilan için mülakat hazırlığı: şirketin ne yaptığı (kendi sitesinden), olası sorular ve onları cevaplayacağın gerçek örnekler, eksiklerin için dürüst cevaplar, soracağın sorular ve iddia etmemen gerekenler, `out/<id>/interview.md` içinde. İstersen ardından sohbette bir deneme mülakatı: her seferinde bir soru ve kısa geri bildirim. `/interview <id> mock` doğrudan denemeye geçer. |
-| `/upskill [en düşük puan]` | Kayıtlı değerlendirmelerin eksik dediği şartları, iyi eşleşen ilanlardan kaçının istediğine göre sıralar ve önce neyi öğrenmen gerektiğini önerir. Hiçbir şey yazmaz. |
+| `/outreach <id>` | Bir ilan için işe alımı büyük olasılıkla yapan kişiyi (işe alım yöneticisi, teknik kurucu ya da ekip lideri) herkese açık sayfalardan bulur ve ona `out/<id>/outreach.md` içinde kısa, kişisel bir mesaj taslağı yazar. Kontrol edip kendin gönderirsin; pano da bu mesajların daha çok cevap getirip getirmediğini gösterir. |
+| `/upskill [en düşük puan]` | Kayıtlı değerlendirmelerin eksik dediği şartları, iyi eşleşen ilanlardan kaçının istediğine göre sıralar ve önce neyi öğrenmen gerektiğini önerir. Profilin o zamandan beri değiştiyse kayıtlı ilanları yeniden puanlamayı teklif eder. |
 | `/profile [cv.pdf]` | İlk kurulum; CV'n ya da tercihlerin değişince güncelleme. |
 
 `<ilan>`, is-bul tablolarının son sütunundaki id (örneğin `greenhouse:acme:1234`), bir link ya da yapıştırılmış ilan metni olabilir.
@@ -353,6 +356,7 @@ Başvurduğun her ilan için, gereken dosyalarla bir `out/<id>/` klasörü (id'd
 | `form.md` | Varsa başvuru formu için önerilen cevaplar. Her soruya bir cevap yazılır; varsayıma dayananlar `assumed` diye işaretlidir, önce onlara bak. |
 | `email.txt` | İlan adaylara kendisi bir adres veriyorsa: o adrese, varsa formu gönderdikten sonra kendi e-postandan göndereceğin kısa bir e-posta. kariyer.net ilanları için: şirketin kendi sitesinde yazan bir adrese (önce kariyer ya da İK adresi) bir e-posta. Adres bulunamazsa kariyer.net üzerinden başvurursun. |
 | `interview.md` | `/interview` yazar, yalnızca senin için: bu ilanın mülakatı için hazırlık dosyan. |
+| `outreach.md` | `/outreach` yazar: kime yazılacağı ve bunun ne kadar kesin olduğu, mesaj, LinkedIn için kısa hâli ve önce neyi kontrol edeceğin. |
 | `followup.md` | Bir başvurudan 14 gündür haber gelmediğinde `/outcome silent` yazar: düzenleyip kendin göndereceğin bir hatırlatma e-postası. |
 | `reply.md` | `/reply` yazar: işverenin e-postasına cevap taslağın, ardından sana notlar (e-posta kontrolünün bulduğu, doldurman gerekenler, her bilginin kaynağı). |
 
@@ -401,7 +405,7 @@ Turu yürüten oturum bunların hepsinden fazla tutar. 17 Aralık 2026'da genel 
 
 Hiçbir model ilanı görmeden önce is-bul şunları düşürür:
 
-- ilk yayını 60 günden eski ilanlar (çoğu evergreen ya da hayalet ilan); takip ettiğin şirketlerin kendi ilan sayfaları hariç, çünkü orada yalnızca açık ilanlar durur;
+- ilk yayını (tarihi yoksa son görülüşü) 60 günden eski ilanlar (çoğu evergreen ya da hayalet ilan); takip ettiğin şirketlerin kendi ilan sayfaları hariç, çünkü orada yalnızca açık ilanlar durur;
 - `blockedCompanies` listesindeki şirketler: AI mülakatlı aday havuzları, AI eğitim gig platformları ve yavaş aracı pazar yerleri, her biri gerekçesiyle (`/profile` başlangıç listesini gösterir; tutmak, çıkarmak ya da eklemek sana kalır);
 - `blockedCountries` listesindeki yerler: `/profile`, maaşları senin seviyenin belirgin altında kalan bölgeleri önerir;
 - `skipAiInterviews` `false` değilse, adayı AI mülakatıyla eleyen ilanlar;
@@ -416,7 +420,7 @@ Henüz dokunmadığın kayıtlı ilanlar bu kurallara takılınca silinir.
 
 ### Sorun giderme
 
-- **Bir kaynak "skipped" diyor.** Yakın zamanda çekilmiş: her kaynağın en kısa çekme aralığı var. `node src/cli.ts fetch --force` bir seferliğine bunu yok sayar; idareli kullan.
+- **Bir kaynak "skipped" diyor.** Yakın zamanda çekilmiş: her kaynağın en kısa çekme aralığı var. `node src/cli.ts fetch --force` bir seferliğine bunu yok sayar; idareli kullan. Aynı aramaları yeniden yapar; son çekmeden hemen sonra yeni ilan ya çok az çıkar ya hiç çıkmaz.
 - **kariyer.net 403 veriyor ya da captcha gösteriyor.** Bu onun bot kontrolü. Birkaç saat bekleyip yeniden dene; asla çözmeye ya da atlatmaya çalışma.
 - **Yerleşik tarayıcıda bir sayfa bot kontrolü gösteriyor** (Himalayas sayfaları sık gösterir). Linki kendin aç. is-bul bunu atlatmaz, bu yüzden CV'yi formu görmeden yazar; cevap istersen formun sorularını yapıştır.
 - **PDF yok.** pandoc ile Chrome, Edge ya da Chromium kur. Ya da Markdown'ı Google Docs'a Markdown olarak yapıştırıp PDF olarak indir.

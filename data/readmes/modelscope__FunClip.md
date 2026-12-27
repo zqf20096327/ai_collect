@@ -7,7 +7,11 @@
 
 [**Try a 9-second Mandarin video**](https://huggingface.co/spaces/FunAudioLLM/FunClip) · No installation or personal upload needed.
 
-Select **Load the 9-second sample** → **Transcribe Speech**. Open **2. Clip**, check the first and last lines, then select **Generate Clip**. The result should jump from card **01** to **03**. [Download the sample](https://huggingface.co/spaces/FunAudioLLM/FunClip/resolve/main/chapters.mp4) to try the same recording locally.
+[Original · 8.84 s](./docs/chapters/chapters.mp4) · [Finished clip · 3.28 s](./docs/chapters/first-last.mp4) · [Subtitles, local commands and credits](./docs/chapters/README.md)
+
+Already have subtitles? [Cut a video by SRT number](./docs/chapters/README.md#cut-by-srt) with one local command. You can skip recognition and the model download.
+
+Select **Load the 9-second sample**, then **Transcribe Speech**. Wait for the timestamped transcript to appear. Open **2. Clip**, check the first and last lines, then select **Generate Clip**. The video should cut from **01** to **03**. If the demo is busy, compare the two videos above without waiting for a transcription.
 
 <p align="center"> <img src="docs/images/interface.jpg" width=444/></p>
 
@@ -58,6 +62,9 @@ Select **Load the 9-second sample** → **Transcribe Speech**. Open **2. Clip**,
 ### Python env install
 
 Use a separate Python environment for FunClip. The commands below use Python 3.12; install a matching PyTorch/torchaudio pair for your platform before the remaining requirements. See the [installation and troubleshooting guide](docs/installation.md#english) for the Linux CPU recipe, Windows activation and certificate errors.
+
+**Only transcribing, adding subtitles or clipping by text?** If your checkout has `requirements-local.txt`, use `python -m pip install -r requirements-local.txt` in place of the full install below. This skips the optional LLM clients. Model weights still need to be available. You can add the full requirements later in the same environment.
+
 ```shell
 git clone https://github.com/modelscope/FunClip.git
 cd FunClip
@@ -70,9 +77,11 @@ python funclip/launch.py --help
 
 Keep this environment on the repository's **Transformers 4.x** requirements. Nano's separate native **Transformers 5.x** quickstart is not an upgrade command for an existing FunClip installation.
 
-For a packaged installation, open the [latest published release](https://github.com/modelscope/FunClip/releases/latest). Download its numbered `FunClip-*.tar.gz` or `FunClip-*.zip` and `SHA256SUMS` from the **same release**. The [2.2.2 source notes](docs/releases/v2.2.2.md) describe the stage-2 video export and upload-page fixes; the older v2.2.1 archives do not contain them. These are source archives, not bundled model weights.
+Download `FunClip-*.tar.gz` or `FunClip-*.zip` and the matching `SHA256SUMS` from the [latest published release](https://github.com/modelscope/FunClip/releases/latest). Model weights are not included.
 
-FunClip v2.2.1 keeps the supported Gradio 4 runtime and renders built-in subtitles with Pillow so the selected foreground color survives video encoding. Existing installations should run `python -m pip install -U -r requirements.txt` inside their FunClip environment before restarting.
+**Reusing a saved transcript?** Use [v2.3.1 or later](docs/releases/v2.3.1.md) and keep the original stage 1 folder. Only open saved results from sources you trust. If you already have an SRT, [clip by caption number](docs/releases/v2.3.0.md) with v2.3.0 or later.
+
+For Gradio 4, keep `starlette<1.0` as specified in the requirements. Existing installations should run `python -m pip install -U -r requirements.txt` inside their FunClip environment before restarting.
 
 FunClip's current model and subtitle compatibility paths require `funasr>=1.4.9`. This includes the MOSS vLLM adapter, long-audio generation controls, normalized `sentence_info` speaker segments, and the earlier SenseVoice and realtime fixes. If you installed FunClip before this requirement was updated, run `python -m pip install -U "funasr>=1.4.9"` before starting the Gradio service. [Release notes](https://github.com/modelscope/FunASR/releases/tag/v1.4.9) · [PyPI](https://pypi.org/project/funasr/1.4.9/)
 
@@ -170,6 +179,21 @@ Select an example or type `prefix/model-id`. FunClip removes only the first pref
 | `runcrate/` | `https://api.runcrate.ai/v1/chat/completions` | `RUNCRATE_API_KEY` | `RUNCRATE_API_BASE` |
 | `nodecode/` | `https://api.nodecode.ai/v1/chat/completions` | `NODECODE_API_KEY` | `NODECODE_API_BASE` |
 | `atlara/` | `https://api.atlara.ai/v1/chat/completions` | `ATLARA_API_KEY` | `ATLARA_API_BASE` |
+| `ainestra/` | `https://api.ainestracloud.com/v1/chat/completions` | `AINESTRA_API_KEY` | `AINESTRA_API_BASE` |
+| `martllm/` | `https://api.martllm.com/v1/chat/completions` | `MARTLLM_API_KEY` | `MARTLLM_API_BASE` |
+| `trustedrouter/` | `https://api.trustedrouter.com/v1/chat/completions` | `TRUSTEDROUTER_API_KEY` | `TRUSTEDROUTER_API_BASE` |
+| `gmi/` | `https://api.gmi-serving.com/v1/chat/completions` | `GMI_API_KEY` | `GMI_API_BASE` |
+| `haryai/` | `https://api.haryai.com/v1/chat/completions` | `HARYAI_API_KEY` | `HARYAI_API_BASE` |
+
+For MartLLM, get a key at https://martllm.com/dashboard/keys and use `martllm/<vendor>/<model>` such as `martllm/deepseek/deepseek-v4.1-flash`. The live catalog is at https://martllm.com/models.
+
+For TrustedRouter, select `trustedrouter/anthropic/claude-sonnet-5.5` or enter `trustedrouter/<vendor>/<model>` for another chat model available to your account. For the model ID `trustedrouter/auto`, enter `trustedrouter/trustedrouter/auto`. **LLM Inference** sends the system prompt, user prompt and subtitles to TrustedRouter or the endpoint set by `TRUSTEDROUTER_API_BASE`. This request does not include audio or video files.
+
+For [GMI Cloud](https://docs.gmicloud.ai/quickstart), create an API key and select `gmi/deepseek-ai/DeepSeek-V4-Flash`, or enter `gmi/<model-id>` with another chat model ID from the [GMI Cloud model list](https://docs.gmicloud.ai/model-quickstarts/text/overview), such as `gmi/zai-org/GLM-5.3`. **LLM Inference** sends the system prompt, user prompt and subtitles to GMI Cloud or the endpoint set by `GMI_API_BASE`. This request does not include audio or video files.
+
+For [HaryAI](https://haryai.com/en/docs/api), create an API key and select `haryai/deepseek-flash`, or enter `haryai/<model-id>` with another chat model ID from the [HaryAI model list](https://haryai.com/en/docs/api), such as `haryai/claude-sonnet-5-6`. HaryAI is a third-party gateway. **LLM Inference** sends the system prompt, user prompt and subtitles to HaryAI or the endpoint set by `HARYAI_API_BASE`. This request does not include audio or video files.
+
+For Ainestra, select a model in an [OpenAI protocol group](https://docs.ainestracloud.com/en/getting-started/protocols/#protocol-to-group-alignment). The presets use single-group keys. For a [multi-group key](https://docs.ainestracloud.com/en/multi-group/overview/), type `ainestra/<route_slug>/<model>` in **LLM Model Name**, using the route from your account. FunClip removes only `ainestra/`. Groups that require `/v1/messages` are incompatible with this client.
 
 For MiniMax, the picker starts with `minimax/MiniMax-M3.1-Flash` and `minimax/MiniMax-M4`. You can type a saved model ID with the `minimax/` prefix. Use `MINIMAX_API_KEY` and set `MINIMAX_API_BASE` to `https://api.minimaxi.com/v1` for a mainland China account. The default base is `https://api.minimax.io/v1`. Model access depends on your account.
 
@@ -214,6 +238,8 @@ For mixed-language subtitles such as `AI模型`, if the saved timing has separat
 
 Portrait video from a phone is often stored as landscape frames with a rotation flag. The exported clip is written upright at the size a player shows, for example 1080x1920, and carries no rotation flag.
 
+FunClip skips captions whose end time is at or before their start time in the exported SRT. This leaves the selected media and the timing of later captions unchanged.
+
 A match and a subtitle are separate: a word can have a timestamp even when there is no sentence caption for that part. Download the [three-second video](docs/uncaptioned-range.mp4) and its [SRT subtitles](docs/uncaptioned-range.srt) into the same folder and open the video with subtitles enabled. The picture goes red, blue, red, with a higher tone in the middle. Only the two red seconds are captioned; the blue second is kept, not cut out.
 
 **Clipping an audio file instead (current source):** Run stage 1 on your recording first. Then reuse that same file and state directory. For example, if the recording is `talk.wav` and the saved transcript contains “later”:
@@ -239,7 +265,7 @@ If a short interview has two speakers but both turns show `spk0`, add `--preset_
 
 If stage 1 ran without speaker labels, rerun it with `--sd_switch yes`. Running stage 1 again with the default `no` clears the previous speaker selection data. Use a separate directory for each recording.
 
-To adapt the text example above, replace `--dest_text later` with `--dest_spk spk0` **only if your recognition result lists that ID**. A speaker selection takes priority over text for both audio and video. Without speaker labels, FunClip stops instead of exporting a text match. Use text alone, or recognize the recording with speaker labels first. Leaving the selection blank does not mean “export everything.”
+To adapt the text example above, replace `--dest_text later` with `--dest_spk spk0` **only if your recognition result lists that ID**. A speaker selection takes priority over text for both audio and video. Keep the `spk` prefix on each ID. For example, `spp0` does not select `spk0`. Without speaker labels, FunClip stops instead of exporting a text match. Use text alone, or recognize the recording with speaker labels first. Leaving the selection blank does not mean “export everything.”
 
 <a name="Community"></a>
 ## Community Communication🍟

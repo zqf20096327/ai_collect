@@ -65,9 +65,9 @@ pf seed --build             # only build queued models and submit them; run it a
 pf seed --budget 200G --build  # also build queued models, submit them under your account, and seed them
 pf submit --repo org/model FOLDER  # package and submit a folder (--dry-run to preview; still writes the output folder)
                                    # stops if a file may hold a private key (--include-key-files packs it)
-pf work                    # build torrents for queued model requests, streamed from Hugging Face
-pf work --seed --budget 500G  # also keep what it builds and seed it, within a disk budget
-pf work --hashing-threads 3  # stream and hash up to three files of the same model at once
+pf work                    # deprecated: use pf seed --build; still works for --once, --drain, --status, --allowance, --log-json
+pf work --seed --budget 500G  # deprecated: use pf seed --budget 500G --build; also keep what it builds and seed it
+pf work --hashing-threads 3  # deprecated: use pf seed --build --hashing-threads 3; stream and hash up to three files at once
 pf restore PATH            # upload .torrent files to fix a listing whose magnet stalls (prompts first; -y skips the prompt)
 pf index [--sync]          # the cached magnet index: what it holds, and mirror the newest build
 pf find-model FILE         # which listed models hold this file (sha256)
@@ -79,9 +79,11 @@ pf status                  # local hook settings, site reachability, cache usage
 
 After the first successful `pf download` or magnet seed on a machine, one line asks for a star. Set `PF_NO_STAR_HINT=1` or `PF_QUIET=1` to suppress it.
 
+`pf work` is deprecated in favor of `pf seed --build` (or `pf seed --budget SIZE --build` to also keep and seed what it builds). It still works for now, including `--once`, `--drain`, `--status`, `--allowance` and `--log-json`.
+
 `pf work` streams queued models from Hugging Face into memory and builds their torrents without saving model bytes to disk. By default it processes one file at a time, saving completed pieces and the unfinished file's SHA-256 state every few seconds. Without the native hasher it saves progress at file boundaries. A job whose file list would make a `.torrent` over the 3 MB upload limit is given back before any file is hashed.
 
-Files are read from Xet, Hugging Face's storage, with its own client `hf_xet`. The plain download link is used when a file is not in Xet, when `hf_xet` is missing or older than 1.7, when `HF_HUB_DISABLE_XET=1` is set, and when Xet sends nothing for a minute, which also happens on connections below about 1 MB/s. A file that makes no progress for three minutes on either route is tried again later. `--max-download-rate` holds on average: `hf_xet` can fetch up to about 64 MB ahead of it.
+Files are read from Xet, Hugging Face's storage, with its own client `hf_xet`. The plain download link is used when a file is not in Xet, when `hf_xet` is missing or older than 1.7, when `HF_HUB_DISABLE_XET=1` is set, and when Xet sends nothing for a minute, which also happens on connections below about 1 MB/s. A file that makes no progress for three minutes on either route is tried again later. `--max-download-rate` holds on average: `hf_xet` can fetch up to about 64 MB per connection ahead of it.
 
 Run `pf work --drain --name box-1` in another terminal to stop a local worker after its current job. Omit `--name` for the unnamed worker. Both commands must share the checkpoint directory. A claim already in flight can finish, and the worker retries a saved lease before exiting. An idle worker exits without asking for another job. A restart ignores earlier drain requests. Use Ctrl-C to interrupt immediately.
 

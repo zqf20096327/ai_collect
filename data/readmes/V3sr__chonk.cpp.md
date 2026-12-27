@@ -2,7 +2,7 @@
 
 chonk.cpp runs sparse MoE models on a single GPU. It keeps frequently used experts in VRAM and loads the rest from system RAM or NVMe.
 
-The chart shows **v2.4.1** cold decode. The installers below download **v2.4.2**. This staging checkout adds Ling-3.3-flash and engine selection.
+The chart shows **v2.4.1** cold decode. The installers below download **v2.4.2**. Ling-3.3-flash and `--engine` require a [source build](#source-builds) until v2.5.0 binaries publish.
 
 [Quickstart](#quickstart) | [Models](#supported-models) | [What's New](#whats-new-in-v242) | [GPUs & Speed](#gpus--speed) | [Serving](#multi-user-serving--live-race) | [Quality](#quality--fidelity) | [Benchmarks](docs/BENCHMARKS.md) | [Clients](docs/CLIENTS.md) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/V3sr/chonk.cpp/blob/main/release_bundle/colab_g4_nemochonk_nano.ipynb)
 
@@ -43,7 +43,7 @@ chonk run nemochonk
 
 The launcher downloads missing files from [V3sr](https://huggingface.co/V3sr) and starts the server. Check `GET /health` on port `8080` for HTTP 200. Use `--print-cmd` to preview the settings. On CUDA, `--preset auto` sizes the context for your GPU. Vulkan presets start at 8,192 tokens. Use `-c` to set the total context explicitly.
 
-In this staging checkout, `--engine auto|cuda-native|llama` selects the inference engine. The default, `auto`, routes all MoEs and all Vulkan runs to `llama` until the native CUDA engine passes qualification. Forcing `cuda-native` on an unsupported configuration stops the launch.
+`--engine auto|cuda-native|llama` selects the inference engine. The default, `auto`, routes all MoEs and all Vulkan runs to `llama` until the native CUDA engine passes qualification. Forcing `cuda-native` on an unsupported configuration stops the launch.
 
 <details><summary>Use local GGUFs or verify a manual download</summary>
 
@@ -90,9 +90,9 @@ Use `chonk serve MODEL.gguf` for a local model or `chonk -hf OWNER/REPO:QUANT` t
 
 Drafting supports up to 16 slots (`-np 16`). Above that, the launcher skips automatic drafts and rejects explicit ones. On cards with 24 GB or less, it also skips automatic drafts for large MoEs quantized at 4 bits or more. Use `--force-draft` to override the VRAM guard or `-md FILE` to supply your own draft.
 
-The `ling33`, `glm54` and `nemo422b` aliases do not download a draft by default. For staging examples on Linux, replace `chonk` with `python3 chonk_launch.py --bin-dir llama_src/build/bin` after a [source build](#source-builds).
+The `ling33`, `glm54` and `nemo422b` aliases do not download a draft by default. For source builds on Linux, replace `chonk` with `python3 chonk_launch.py --bin-dir llama_src/build/bin` after a [source build](#source-builds).
 
-<details><summary>Ling-3.3-flash and Ling-3.3-flash-dspark (staging)</summary>
+<details><summary>Ling-3.3-flash and optional DSpark draft</summary>
 
 `chonk run ling33` selects `IQ2_XS` and downloads all 14 shards of [V3sr/Ling-3.3-flash-chonk-GGUF](https://huggingface.co/V3sr/Ling-3.3-flash-chonk-GGUF). The `IQ2_XS-Q6p` pack totals 161.56 GiB (173,469,926,016 B).
 
@@ -100,7 +100,7 @@ Use `chonk run ling33 --force-draft` to add the [DSpark draft](https://huggingfa
 
 | File | Size | SHA-256 | Notes |
 | - | - | - | - |
-| [`Ling-3.3-flash-dspark-Q4_K_M.gguf`](https://huggingface.co/V3sr/Ling-3.3-flash-dspark-chonk-GGUF/resolve/main/Ling-3.3-flash-dspark-Q4_K_M.gguf) | 3.67 GiB (3,941,250,496 B) | `fe1f3cecf7923b8d93dd584f56a9132cb7dee2fa6b066f23bdebb5b2c69a2f86` | Optional DSpark draft |
+| [`Ling-3.3-flash-dspark-Q4_K_M.gguf`](https://huggingface.co/V3sr/Ling-3.3-flash-dspark-chonk-GGUF/resolve/6c9c4f97d8e694b4e2470ede1541695f27a9a2b3/Ling-3.3-flash-dspark-Q4_K_M.gguf) | 3.55 GiB (3,806,780,960 B) | `ec30e87346260e0c7ee26fd95eae20da6370d46346a68fcaf075c447b8ec7230` | Optional DSpark draft |
 
 </details>
 
@@ -143,7 +143,7 @@ Pair any `hy_v4_flash` GGUF with the DFly2.1 draft. The default draft is `DFly2.
 </details>
 <details><summary>GLM-5.4, GLM-5.3-Flash and GLM-4.7-Flash</summary>
 
-`chonk run glm54` downloads [GLM-5.4](https://huggingface.co/V3sr/GLM-5.4-chonk-GGUF) in `IQ2_XS`. In staging, `chonk run glm54 --force-draft` adds the `Q4_K_M` [DFlash2 draft](https://huggingface.co/V3sr/GLM-5.4-DFlash2-chonk-GGUF). The `glm-loop` cache favors experts the loop visits most often.
+`chonk run glm54` downloads [GLM-5.4](https://huggingface.co/V3sr/GLM-5.4-chonk-GGUF) in `IQ2_XS`. Drafting is off by default; `chonk run glm54 --force-draft` adds the `Q4_K_M` [DFlash2 draft](https://huggingface.co/V3sr/GLM-5.4-DFlash2-chonk-GGUF). The `glm-loop` cache favors experts the loop visits most often.
 
 For GLM-5.3-Flash, supply a `glm5-next` GGUF. GLM-4.7-Flash also runs in stock `llama.cpp`.
 
@@ -391,7 +391,7 @@ We have not measured Hy4.1-flash `IQ2_M-Q6p` against BF16. For the other models,
 | `--moe-cache-cpu-share` | The engine defaults to `0`. For a fixed CUDA cache the launcher passes `0.00`. |
 | `CHONK_STARTUP_SEED` | Off when unset or `0`. Set `CHONK_STARTUP_SEED=1` to seed the cache. The default seed fraction is `CHONK_STARTUP_SEED_FRAC=0.85`. Without a `CHONK_STARTUP_SEED_FILE` trace this can slow the first long prompt. |
 | `--chonk-fast` | Off by default. Approximate routing needs the CUDA MoE cache and cannot run with `--preset quality`, Vulkan or fully resident weights. Hy4.1-flash also requires `CHONK_FAST_ALLOW_UNVERIFIED_ROUTER=1`. |
-| `--moe-cache-host-mib` | HostTier is off by default in v2.4.2. In staging it turns on automatically for [NVMe spill](docs/LINUX.md#glm-54-deepseek-v41-flash-and-large-moe-models) above 1.2x free RAM. Pass a budget in MiB or `0` to disable it. Only raw `llama-server` accepts `auto` here. |
+| `--moe-cache-host-mib` | HostTier is off by default in v2.4.2. On `main`, it turns on automatically for [NVMe spill](docs/LINUX.md#glm-54-deepseek-v41-flash-and-large-moe-models) above 1.2x free RAM (subject to direct I/O and loop-carry). Pass a budget in MiB or `0` to disable it. Only raw `llama-server` accepts `auto` here. |
 
 </details>
 <details><summary>FAQ and troubleshooting</summary>
@@ -409,7 +409,7 @@ We have not measured Hy4.1-flash `IQ2_M-Q6p` against BF16. For the other models,
 </details>
 ### Source builds
 
-This staging checkout applies [patches/chonk-v2.4.patch](patches/chonk-v2.4.patch) to `llama.cpp` base `5090ef2882aa8c665218b633b840ef48afd186c0` for engine `04c4aaa9128245b6e8fa2dee4cc7b85be20b8b10`. To build the published binaries from source, start from the corresponding release tag.
+Source builds from `main` apply [patches/chonk-v2.4.patch](patches/chonk-v2.4.patch) to `llama.cpp` base `5090ef2882aa8c665218b633b840ef48afd186c0` for engine `c69082bc0adb3ed66c387a66a38bf095c7c98cd7`. To build the published binaries from source, start from the corresponding release tag.
 
 On Linux, run `bash scripts/build_linux_cuda.sh --v2.4 --portable`. See the [Linux guide](docs/LINUX.md) for build options and the [release guide](docs/V2_RELEASE_ROADMAP.md) for bundle contents.
 

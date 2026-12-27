@@ -8,10 +8,11 @@
 
 It covers how to use Muse for everyday tasks, image creation, video, social media management, scheduling, PDFs and reports, plus setup guides, security notes, copy-paste prompts and code examples for developers and businesses.
 
-> Independent community project. Not affiliated with or endorsed by Meta. Every claim links to an official page where one exists. Product details change, so re-check pricing, regions and limits before relying on them.
+> Independent community project. Not affiliated with or endorsed by Meta. The guide distinguishes official-source citations from community reports and unverified claims. Product details change, so re-check pricing, regions and limits before relying on them. See [source and verification policy](#source-and-verification-policy).
 
 ## Table of contents
 
+- [Source and verification policy](#source-and-verification-policy)
 - [What is Muse?](#what-is-muse)
 - [Guides](#guides)
 - [Quick start by role](#quick-start-by-role)
@@ -21,6 +22,16 @@ It covers how to use Muse for everyday tasks, image creation, video, social medi
 - [Further reading](#further-reading)
 - [Star history](#star-history)
 - [Contributing and license](#contributing-and-license)
+
+## Source and verification policy
+
+| Label | Meaning |
+|---|---|
+| **Official source cited** | Supported by a linked Meta or protocol documentation source from the original research; not a guarantee that it is still current or independently tested. |
+| **Community-reported** | Supplied by a contributor, provider or third-party source; not independently confirmed. |
+| **Unverified** | A claim or detail without sufficient confirmation, or an invite code whose redemption has not been independently confirmed. |
+
+For changing details, check the linked official source or your account before acting. See [contribution guidelines](CONTRIBUTING.md#documentation-examples-and-community-resources).
 
 ## What is Muse?
 
@@ -91,19 +102,19 @@ Details in [Meta Model API](docs/06-model-api.md).
 Meta's personal AI agent. It takes tasks and long-term goals, works in the background on its own cloud computer, and asks for approval before actions like sending email or buying. See [What is Muse](docs/01-what-is-muse.md).
 
 **Is Muse free?**
-Free with a usage limit that refreshes. Paid plans raise the allowance (Power $20/month, Max $100/month at the time of reading). See [plans](docs/01-what-is-muse.md#plans-as-of-the-help-center-page).
+**Official source cited (historical):** Free with a usage limit that refreshes. Paid plans raise the allowance (Power $20/month, Max $100/month at the time of the original research). See [plans](docs/01-what-is-muse.md#plans-as-of-the-help-center-page).
 
 **Is Muse safe? Can it spend money without asking?**
 Sensitive actions need your approval each time, and purchases use one-time cards through Stripe Link. Prompt injection is still an open problem, so start with read-only connectors. See [security and privacy](docs/03-security-and-privacy.md).
 
 **Where is Muse available?**
-The US at launch, with Canada reported on Meta's business page, for adults 18 and over. Check [muse.ai](https://muse.ai) for your region.
+**Official source cited (historical):** The US at launch, with Canada reported on Meta's business page, for adults 18 and over. Check [muse.ai](https://muse.ai) for your region.
 
 **How do I use Muse in Chrome?**
 Install the [Muse from Meta extension](https://chromewebstore.google.com/detail/muse-from-meta/jnakhhjmpmoohbjgfccbccfoifnmbdjd) and open the side panel. See the [Chrome extension guide](docs/10-chrome-extension.md).
 
 **Can Muse generate images and videos?**
-Images, yes (Muse app and the Muse Image API at $0.01 per image). Video is available through Meta AI and Vibes. See [image and video](docs/11-image-and-video.md).
+Images, yes (Muse app and the Muse Image API; **official source cited**, $0.01 per image at the time of the original research). Video is available through Meta AI and Vibes. See [image and video](docs/11-image-and-video.md).
 
 **Can Muse schedule social media posts?**
 Meta documents reminders and recurring tasks, not publishing to your accounts. You can draft with Muse and schedule through a connector to a scheduler you control. See [social media and scheduling](docs/12-social-media-and-scheduling.md).

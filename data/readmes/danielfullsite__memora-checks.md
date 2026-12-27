@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  <a href="https://danielfullsite.github.io/memora-checks/try/#en"><strong>Try one question</strong></a> · No install or account. Compare two rankings with anonymous IDs and save the pair for your next update.
+</p>
+
+<p align="center">
   <a href="https://github.com/danielfullsite/memora-checks/actions/workflows/ci.yml"><img alt="CI status" src="https://img.shields.io/github/actions/workflow/status/danielfullsite/memora-checks/ci.yml?branch=main&label=CI"></a>
   <a href="https://pypi.org/project/memora-checks/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/memora-checks?label=PyPI"></a>
   <a href="https://www.npmjs.com/package/memora-checks"><img alt="npm version" src="https://img.shields.io/npm/v/memora-checks?label=npm"></a>
@@ -44,8 +48,12 @@
   <sub>A LanceDB upgrade, 0.17.0 to 0.42.1, on 300 public questions. The score rose and eight questions lost their source.<br>Real output with color added, long lines wrapped and the list shortened.</sub>
 </p>
 
+<p align="center">
+  <a href="https://danielfullsite.github.io/memora-checks/what-the-average-hides/"><strong>See what the average hides</strong></a>: ten search changes, 3,672 public questions, each one before and after.
+</p>
+
 - **Per-question results.** Every lost or gained source, with its rank before and after.
-- **Made for CI.** Exit code 1 when a question loses its source.
+- **Made for CI and pre-commit.** Exit code 1 when a question loses its source. [Set it up](docs/guide.md#make-the-check-part-of-your-next-release).
 - **Python and Node.js.** The same comparison from either command line, or as a library.
 - **Text, JSON, CSV or HTML.** The HTML report is a single file you can open and share.
 - **Runs on your machine.** No dependencies, no account and no API key.
@@ -56,6 +64,10 @@
 pip install memora-checks                  # Python 3.10 or later
 npm install --save-dev memora-checks       # Node.js 20 or later
 ```
+
+If `pip` answers `externally-managed-environment`, create a virtual environment first: `python3 -m venv .venv && . .venv/bin/activate`.
+
+Can't add a package to your CI? [Copy one Python file](docs/guides/copy-one-file.md) into your repository instead.
 
 To try it on a small made-up example before you add it to a project:
 
@@ -192,6 +204,8 @@ Three changes that raised the total number of hits, and what happened to individ
 
 The first row uses SQuAD questions and the other two use five BEIR datasets. Each study includes its data, code and limitations. [All studies](lab/README.md)
 
+**Correction, December 26, 2026:** in one of the five datasets, ArguAna, most queries retrieve their own text. Without it, the reranker loses **182** hits and the embedding change loses **323**. Thanks to John6666, who [found it](https://discuss.huggingface.co/t/a-reranker-left-recall-10-identical-and-214-of-1-388-queries-lost-their-evidence/194610/4). [Details](research/rank-v4/README.md#correction-december-26-2026)
+
 ## Limitations
 
 - It checks which sources were retrieved, not whether the generated answer is correct.
@@ -199,15 +213,11 @@ The first row uses SQuAD questions and the other two use five BEIR datasets. Eac
 - Source IDs must stay the same between runs. Map them first if rebuilding the index changes them.
 - A small sample can miss a regression. [See how many questions you need](lab/02-smoke-tests/README.md).
 
-## Documentation
-
-- [Documentation index](docs/README.md)
-- Guides by change: [embedding model](docs/guides/embedding-model-change.md), [index](docs/guides/reindex.md), [chunking](docs/guides/chunking-change.md), [reranker](docs/guides/reranker-change.md), [runtime](docs/guides/runtime-change.md)
-- Reference: [Python](python/README.md), [Node.js](javascript/README.md)
-
 ## Contributing
 
 Bug reports, adapters and examples are welcome. Start with the [contributing guide](CONTRIBUTING.md) or a [good first issue](https://github.com/danielfullsite/memora-checks/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). For help, use [Discussions](https://github.com/danielfullsite/memora-checks/discussions). Report vulnerabilities through the [security policy](SECURITY.md).
+
+Ran it on your own project? [Tell us what it found](https://github.com/danielfullsite/memora-checks/issues/new?template=tried-it.yml), also when it found nothing or did not run. To hear about new versions, choose **Watch → Custom → Releases** at the top of this page. Each version is in the [changelog](CHANGELOG.md), and [what comes next](CONTRIBUTING.md#what-comes-next) is in the contributing guide.
 
 ## License
 

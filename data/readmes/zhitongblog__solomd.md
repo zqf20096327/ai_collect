@@ -17,7 +17,28 @@
   <a href="README.nl.md">Nederlands</a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="README.sv.md">Svenska</a> ·
-  <a href="README.uk.md">Українська</a>
+  <a href="README.uk.md">Українська</a> ·
+  <a href="https://solomd.app/zh-tw/">繁體中文</a> ·
+  <a href="https://solomd.app/ru/">Русский</a> ·
+  <a href="https://solomd.app/ar/">العربية</a> ·
+  <a href="https://solomd.app/he/">עברית</a> ·
+  <a href="https://solomd.app/vi/">Tiếng Việt</a> ·
+  <a href="https://solomd.app/id/">Bahasa Indonesia</a> ·
+  <a href="https://solomd.app/th/">ภาษาไทย</a> ·
+  <a href="https://solomd.app/hi/">हिन्दी</a> ·
+  <a href="https://solomd.app/cs/">Čeština</a> ·
+  <a href="https://solomd.app/no/">Norsk</a> ·
+  <a href="https://solomd.app/da/">Dansk</a> ·
+  <a href="https://solomd.app/fi/">Suomi</a> ·
+  <a href="https://solomd.app/ca/">Català</a> ·
+  <a href="https://solomd.app/ro/">Română</a> ·
+  <a href="https://solomd.app/hu/">Magyar</a> ·
+  <a href="https://solomd.app/el/">Ελληνικά</a> ·
+  <a href="https://solomd.app/sk/">Slovenčina</a> ·
+  <a href="https://solomd.app/ms/">Bahasa Melayu</a> ·
+  <a href="https://solomd.app/hr/">Hrvatski</a> ·
+  <a href="https://solomd.app/fa/">فارسی</a> ·
+  <a href="https://solomd.app/ur/">اردو</a>
 </p>
 
 <p>
@@ -27,6 +48,7 @@
   <a href="https://github.com/zhitongblog/solomd/stargazers"><img src="https://img.shields.io/github/stars/zhitongblog/solomd?style=flat-square&logo=github&color=yellow" alt="GitHub stars" /></a>
   <a href="https://github.com/zhitongblog"><img src="https://img.shields.io/github/followers/zhitongblog?style=flat-square&logo=github&label=Follow%20%40zhitongblog&color=181717" alt="Follow @zhitongblog" /></a>
   <a href="https://solomd.app"><img src="https://img.shields.io/badge/Website-solomd.app-ff9f40?style=flat-square" alt="Website" /></a>
+  <a href="https://solomd.app/plugins/#wanted"><img src="https://img.shields.io/badge/Plugins_%26_Skills-28%2B_%C2%B7_Creators_Wanted-10b981?style=flat-square" alt="Plugins & Skills Marketplace — Creators Wanted" /></a>
 </p>
 
 <p>
@@ -38,7 +60,8 @@
 </p>
 
 <p>
-  <a href="https://github.com/zhitongblog/solomd/releases/latest"><strong>⬇ Download v5.6.5</strong></a> ·
+  <a href="https://github.com/zhitongblog/solomd/releases/latest"><strong>⬇ Download Latest</strong></a> ·
+  <a href="https://solomd.app/plugins/#wanted"><strong>🔌 Plugins &amp; Skills (28+ · Creators Wanted)</strong></a> ·
   <a href="https://solomd.app/docs/"><strong>Docs &amp; Help Center</strong></a> ·
   <a href="https://solomd.app/whats-new/"><strong>What's New</strong></a> ·
   <a href="https://solomd.app/compare/"><strong>vs Obsidian &amp; Typora</strong></a> ·
@@ -64,22 +87,32 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="web/public/v5/en/mac-split.webp"><img src="web/public/v5/en/mac-split.webp" alt="Synced Split View with live Markdown rendering" /></a>
-      <p align="center"><sub>Synced Split View (Live Edit / Pure WYSIWYG / Source / Preview / Mindmap)</sub></p>
+      <a href="web/public/v5/en/mac-mindmap.webp"><img src="web/public/v5/en/mac-mindmap.webp" alt="Whole-Note Lossless Mindmap View" /></a>
+      <p align="center"><sub>One-Click Whole-Note Mindmap View (Lossless Editing + PNG/SVG Export)</sub></p>
     </td>
     <td width="50%" valign="top">
-      <a href="web/public/v5/en/mac-dark.webp"><img src="web/public/v5/en/mac-dark.webp" alt="Dark mode workspace with sidebar & outline" /></a>
-      <p align="center"><sub>5 Dark Themes + 17 Built-in Styles &amp; Custom CSS</sub></p>
+      <a href="web/public/v5/en/mac-split.webp"><img src="web/public/v5/en/mac-split.webp" alt="Synced Split View with live Markdown rendering" /></a>
+      <p align="center"><sub>Synced Split View (Live / Source / Split / Preview / Mindmap)</sub></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="web/public/v5/en/mac-dark.webp"><img src="web/public/v5/en/mac-dark.webp" alt="Dark mode workspace with sidebar & outline" /></a>
+      <p align="center"><sub>5 Dark Themes + 17 Built-in Styles &amp; Custom CSS</sub></p>
+    </td>
+    <td width="50%" valign="top">
       <a href="web/public/v5/en/mac-bubble.webp"><img src="web/public/v5/en/mac-bubble.webp" alt="Floating selection formatting bubble & AI rewrite" /></a>
       <p align="center"><sub>Selection Formatting Bubble, Content Folding &amp; Anchored AI Rewrite</sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="web/public/v5/en/windows-light.webp"><img src="web/public/v5/en/windows-light.webp" alt="Windows native desktop build (~14 MB)" /></a>
       <p align="center"><sub>Windows Native (~14 MB MSI / Portable ZIP) with Full CJK IME Guard</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="web/public/v5/en/mac-focus.webp"><img src="web/public/v5/en/mac-focus.webp" alt="Distraction-free focus window" /></a>
+      <p align="center"><sub>Distraction-Free Writing Window (Sidebar Hidden, Centered Column)</sub></p>
     </td>
   </tr>
   <tr>
@@ -98,7 +131,7 @@
 
 ## Quick Install
 
-Latest release (**v5.6.5**): [**GitHub Releases**](https://github.com/zhitongblog/solomd/releases/latest) · [**AtomGit China Mirror**](https://atomgit.com/zhitongblog/solomd/releases/latest) · [**Gitee China Mirror**](https://gitee.com/zhitong45/solomd/releases)
+Latest release (**v5.8.0**): [**GitHub Releases**](https://github.com/zhitongblog/solomd/releases/latest) · [**AtomGit China Mirror**](https://atomgit.com/zhitongblog/solomd/releases/latest) · [**Gitee China Mirror**](https://gitee.com/zhitong45/solomd/releases)
 
 | Platform | Package Manager / One-Liner | Direct Download / Store |
 |---|---|---|
@@ -198,6 +231,17 @@ solomd agent "Summarize this week's daily notes into a weekly review and commit"
 
 ---
 
+## 🔌 Plugins &amp; Agent Skills Marketplace — Call for Co-Creators
+
+> **🚀 Co-Create with Us!** SoloMD's standalone plugin &amp; skill registry ([**`zhitongblog/solomd-plugins`**](https://github.com/zhitongblog/solomd-plugins) · [**Web Marketplace &amp; Wanted List**](https://solomd.app/plugins/#wanted)) ships **28 official multi-platform publishers** (X, X Articles, Instagram, Threads, LinkedIn, Reddit, Hacker News, Substack, Medium, Ghost, Dev.to, Hashnode, Bluesky, Mastodon, WordPress, WeChat MP OpenAPI/Browser/Image-Text, Xiaohongshu, Zhihu, Juejin, CSDN, Tencent Cloud, CNBlogs, Weibo, Toutiao &amp; Fanqie) + **11 single-YAML Agent Skills** — with SHA-256 verification, OS Keychain secret isolation, and instant hot updates via `https://plugins.solomd.app/`.
+
+- **⚡ Build in 3 minutes with AI:** Run `npm run create` in [`solomd-plugins`](https://github.com/zhitongblog/solomd-plugins) + paste our [**AI Prompt Pack (`AI_PLUGIN_PROMPT.md`)**](https://github.com/zhitongblog/solomd-plugins/blob/main/AI_PLUGIN_PROMPT.md) into Cursor / Claude Code, then hot-reload locally via *Settings → Plugins &amp; Publish → Link Local Dev Folder* (zero Rust rebuild).
+- **✨ Zero-code contributions welcome:** Write a **10-line YAML Agent Skill** ([submit here](https://github.com/zhitongblog/solomd-plugins/issues/new?template=submit-skill.yml)) for writing polish, research workflows, or weekly reviews.
+- **🎯 Wanted Bounty List:** Claim high-demand platforms (**Notion, Confluence, Yuque, Feishu, Telegraph, Micro.blog, Tumblr, Bilibili**) in [**`WANTED.md`**](https://github.com/zhitongblog/solomd-plugins/blob/main/WANTED.md).
+- **🏅 Permanent Creator Credit:** Merged plugins &amp; skills receive clickable `by @handle ↗` attribution right inside the SoloMD desktop marketplace, on [solomd.app/plugins](https://solomd.app/plugins/) &amp; [solomd.app/thanks](https://solomd.app/thanks), and in Release Notes.
+
+---
+
 ## Privacy &amp; Security
 
 Pure client-side architecture. Your `.md` files stay in the folder you chose. API keys live in the OS keychain (macOS Keychain / Windows Credential Manager / Linux `libsecret`), never in `localStorage` or plaintext files. AI requests go directly from your machine to the provider you picked — zero SoloMD relay. RAG embeddings and AutoGit history stay local-only. E2EE sync uses `Argon2id + XChaCha20-Poly1305` and `AES-256-GCM` on-device so cloud providers and Git remotes see only ciphertext. Script snippets run via strict CSP-compliant `blob:` ES modules (zero `'unsafe-eval'`), and HTML previews run in sandboxed iframes without `allow-same-origin`.
@@ -251,7 +295,7 @@ SoloMD is developed under a human maintainer who owns architecture, product dire
 
 Thank you to everyone who sponsors SoloMD: **tyysoft(太阳雨)** · **m*p** · ***和**
 
-*(Note: This is a partial opt-in list — WeChat Pay, Alipay, and App Store / Google Play in-app tips are anonymous by default. If you supported SoloMD and would like your name listed, please open an issue or see [solomd.app/thanks](https://solomd.app/thanks).)*
+*(Note: This is a partial opt-in list — WeChat Pay, Alipay, and App Store / Google Play in-app `✨ Supporter` tips are anonymous by default. Heartfelt thanks to every silent supporter! Tipped anonymously and want to be listed? Use our [10-second Thanks Wall check-in](https://github.com/zhitongblog/solomd/issues/new?template=sponsor-thanks.yml) or visit [solomd.app/thanks](https://solomd.app/thanks).)*
 <!-- sponsors:end -->
 
 > **✨ 100% Free Forever &amp; Supporter Badge:** Every feature in SoloMD is 100% free forever — no paywalls, no subscriptions, no ads. To support independent open-source development, you can sponsor via [GitHub Sponsors](https://github.com/sponsors/zhitongblog) / [PayPal / Alipay / WeChat Pay](https://solomd.app/#sponsor), or use the 3 optional one-time in-app tip tiers on **Mac App Store, iOS App Store, and Google Play** (`☕ Buy a Coffee $0.99` · `🍜 Buy a Lunch $2.99` · `🚀 Generous Support $9.99`) to permanently unlock the exclusive **`✨ Supporter`** badge in Settings and About.

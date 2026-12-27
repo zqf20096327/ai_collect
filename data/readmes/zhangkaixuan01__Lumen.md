@@ -6,62 +6,58 @@
   <img src="./docs/assets/logo-lockup-dark.svg" height="54" alt="Lumen" />
 </picture>
 
-<br />
-<br />
+# 让未知，自然浮现
 
-### 让未知，自然浮现。
+**原生 AI Agent × AI 原生画布**<br />用自然语言创作和编辑图像、音频、视频。
 
-**在一张画布上写分镜、生成素材、剪出成片。**
+[![Stability](https://github.com/zhangkaixuan01/Lumen/actions/workflows/stability.yml/badge.svg)](https://github.com/zhangkaixuan01/Lumen/actions/workflows/stability.yml) [![License](https://img.shields.io/badge/License-Apache_2.0-111318?style=flat-square)](./LICENSE)
 
-[![Stability](https://github.com/zhangkaixuan01/Lumen/actions/workflows/stability.yml/badge.svg)](https://github.com/zhangkaixuan01/Lumen/actions/workflows/stability.yml)
-[![License](https://img.shields.io/badge/License-Apache_2.0-111318?style=flat-square)](./LICENSE)
+[English](./README_EN.md) · **[本地启动](#本地启动)** · [创作者指南](./docs/USER_GUIDE.md) · [更新日志](./docs/CHANGELOG.md)
 
-**简体中文** · [English](./README_EN.md) · [创作者指南](./docs/USER_GUIDE.md) · [更新日志](./docs/CHANGELOG.md) · [本地启动](#本地启动)
-
-<img src="./docs/assets/lumen-showcase.svg" width="100%" alt="Lumen 工作台，画布中的分镜、图像和视频节点与右侧的导演对话面板" />
+<img src="./docs/assets/lumen-showcase.svg" width="100%" alt="Lumen 工作台示意图。左侧画布展示脚本、图像、音频和视频节点，右侧 Agent 面板展示任务进度。" />
 
 </div>
 
-Lumen 是可自行部署的多模态创作工作台。你可以让导演 Agent 把想法拆成镜头，也可以从一张图或一段录音开始，手动连接节点。脚本、参考素材、生成版本和剪辑工程都保留在画布上，便于单独修改一个镜头。
+Lumen 是一款可自行部署的开源创作工作台。**你和 Agent 在同一张无限画布上工作。** 你可以把整个创作任务交给它，也可以只选中一个节点，请它接着改。
 
-## 先试一个镜头
+## 和 Agent 一起创作
 
-已有账号时，在**设置 → 模型服务**配置个人密钥。先选择对话模型，再按需接入图像、视频或音频服务。首次搭建请从[本地启动](#本地启动)开始。
+1. **说出目标，指明范围。** 用 `@` 引用素材或角色，也可以直接在画面上框选、画箭头、写批注。Agent 会结合这些标记、节点连线和画布设定理解你的要求。
+2. **让 Agent 搭好画布。** 它能拆解任务，创建并连接节点，为每一步选择可用模型、填写提示词和参数。你可以直接修改这些节点。
+3. **选择要生成的内容。** 默认在生成前确认。你可以只勾选想先试的任务，Agent 会按依赖顺序调用工具。结果回到画布后，你可以接手编辑，或把批注交给 Agent 继续修改。
 
-> 为一家夜间营业的花店写一支 15 秒竖屏短片。分成三个镜头，分别写出景别、运镜、时长和环境音。先只写分镜，等我选定一个镜头再生成画面。
+[了解 Agent 的生成模式与批注操作 →](./docs/USER_GUIDE.md#与-agent-协作)
 
-1. 在首页输入这段话，可用 `#` 选择风格或体裁。在画布中用 `@` 指定产品图、角色或其他参考节点。
-2. 在**画布基调与记忆**中设定 `9:16`、色调和光线。保留默认的**生成前确认**，在确认卡中先勾选一个镜头，核对模型、尺寸和费用估算。
-3. 选好关键帧后，拖动节点的 `+` 端口连接视频节点，按模型支持的方式指定首帧或参考图。素材齐备后打开**分镜剪辑台**，调整节奏、配音与字幕，导出 MP4。
+## 图像、音频、视频
 
-[创作者指南](./docs/USER_GUIDE.md)还演示了如何修改局部、并行生成一组镜头，以及处理保存冲突和任务状态未确认的情况。
+- **[图像](./docs/USER_GUIDE.md#图像)**　从文字或参考图起稿，在图像工坊裁剪、扩图、局部重绘、抠图或调整光线。比较不同版本，选定后下载原图。
+- **[音频](./docs/USER_GUIDE.md#音频)**　生成配音、音乐和音效，或导入已有录音。在音频工坊裁剪片段，调整速度、音高和响度，添加淡入淡出后导出。
+- **[视频](./docs/USER_GUIDE.md#视频)**　从文字或关键帧生成视频，或导入已有片段。拆分镜头、截帧、修剪，在多轨时间线上混音、加字幕并导出成片。
 
-## 工作台
+用 `#` 选取风格，用角色卡复用形象和音色。你可以把相关节点打组，交给团队成员在画布上定点批注。对外分享前，请先核对画布内容，再开启公开只读链接。
 
-| 想做的事 | 可用工具 |
-| --- | --- |
-| 让几个镜头沿用同一套设定 | 用画布基调记录画幅、光影与镜头语言，用角色卡复用外貌和音色参考，也可以从样图提取风格卡。 |
-| 保留原图，试几种改法 | 圈选画面并写批注，在图像工坊里裁剪、扩图、局部重绘、抠图或调整光线。通过版本切换对比结果。 |
-| 从现有视频或录音继续创作 | 在视频工坊里拆分镜头、截帧和修剪，在音频工坊里变速、变调、调节响度或提取字幕。 |
-| 剪出可交付的版本 | 在视频、人声、音效、配乐和字幕轨上安排素材。可导出 MP4、SRT 或包含 FCPXML 的工程包。 |
-| 邀请同事审片 | 在个人或团队空间管理项目，在画布上定点批注。对外展示前核对画布内容，再开启公开只读链接，审片结束后可关闭。 |
-
-### 模型与费用
+<details>
+<summary><strong>模型、个人密钥与费用核对</strong></summary>
 
 | 用途 | 项目已接入的模型系列举例 |
 | --- | --- |
-| 对话与镜头规划 | DeepSeek、Doubao Seed |
+| 对话、写作与创意策划 | DeepSeek、Doubao Seed |
 | 图像生成和编辑 | Seedream、Wan Image、Qwen Image、Z-Image |
-| 视频生成 | Seedance、Kling、Hailuo、Wan |
 | 语音、声音复刻和配乐 | Seed Audio、CosyVoice、Qwen TTS、火山 ICL、MiniMax Speech / Music |
+| 视频生成 | Seedance、Kling、Hailuo、Wan |
 
 可用模型、参考槽位与输出规格取决于账号权限和节点选项。团队画布中的成员各自配置个人密钥（BYOK）。在**设置 → 偏好**中可以切换**生成前确认**、**仅写参数**或**全自动**。仅写参数时由你手动触发素材生成，对话和分析仍可能产生费用。
 
 **提交后没有收到确认时，先核对任务状态和供应商记录。** 再点生成可能发起新的付费任务。停止等待或撤销画布编辑无法撤回供应商已受理的请求。费用估算和用量记录可用于核对，实际扣费以供应商账单为准。
 
-### 外部工具和用量
+</details>
+
+<details>
+<summary><strong>外部工具与用量 · MCP、审计和 Agent 评测</strong></summary>
 
 在**设置 → 连接器**中接入远程 HTTP MCP 服务，选择所需工具并设置写入确认方式。打开 `#/audit` 可核对用量，团队和全站视图按权限显示。管理员可在 `#/admin/evals` 比较 Agent 评测结果。
+
+</details>
 
 ## 本地启动
 
@@ -116,9 +112,15 @@ npm run dev -- --host localhost
 - 首页能打开但任务排队时，先查看第二个终端和就绪检查。只有 API 存活时，[存活检查](http://127.0.0.1:8000/api/v1/health) 也可能成功。
 - 停止本地环境时，在三个终端按 `Ctrl+C`，再从仓库根目录执行 `docker compose stop`。下次启动先执行 `docker compose up -d --wait`。
 
+## 参与项目
+
+如果 Lumen 对你的创作有帮助，欢迎点一个 **Star**，也欢迎[分享你的工作流或反馈问题](https://github.com/zhangkaixuan01/Lumen/issues)。反馈问题时请告诉我们你做到了哪一步、希望发生什么，附图前请遮住密钥和私人素材。
+
+准备改代码？从[架构入口](./docs/ARCHITECTURE.md)找到对应模块，再按[回归指南](./docs/STABILITY.md)验证改动。
+
 ## 升级与维护
 
-**升级到 `0015_detach_receipts` 时**，先暂停新任务，待在途任务结束，停止旧 Worker 并备份数据库和媒体。迁移后使用同一版本的 Worker、API 和前端。删除节点会保留用于去重的请求编号，旧编号在保留期内无法重新提交。详见[升级与回退步骤](./docs/STABILITY.md#升级顺序)。
+**升级到 `0018_stability_state` 时**，先暂停新任务，待在途任务结束，停止旧 Worker 并备份数据库和媒体。迁移后使用同一版本的 Worker、API 和前端。旧页面请刷新后再编辑或审批。新迁移会记录画布修订号、视频续查信息、评测输入和运行失败时间。详见[升级与回退步骤](./docs/STABILITY.md#升级顺序)。
 
 | 入口 | 内容 |
 | --- | --- |

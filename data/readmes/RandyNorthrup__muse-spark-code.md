@@ -261,6 +261,21 @@ the next review or the conversation closing ends it; a history repost ends
 nothing. A window with no playbook folder loads no playbook code for child
 work, including when the optional bundle is absent.
 
+### Release roles (M131)
+
+On top of the seven core team roles (`research`, `design`, `marketing`,
+`engineering`, `qa`, `code-review`, `docs`), eight built-in release roles ship
+through the same copy-and-narrow `AGENT.md` role keys: `merge-share`,
+`fix-round`, `branch-review` (using the isolated `review-fix` workspace mode),
+`real-use`, `suite-triage`, `test-truth-audit`, `security-audit`, and
+`notes-truth`. Five report shapes (`verdict`, `share`, `fix`, `real-use`,
+`triage`) validate machine-read `Verdict: mergeable` / `Verdict: not mergeable`
+decisions, forbid skipped tests or widened timeouts during triage, reconcile
+`real-use` runs against M102 usage journal records under a stated model tier,
+call cap and dollar cap, and enforce candidate ancestry discipline,
+generated-file regeneration, verify-the-verdict tree checks, and explicit
+not-taken records while keeping the orchestrator in charge of merging.
+
 ## Highlights
 
 - **Streaming chat with tools you can see.** Every read, edit, write and shell
@@ -835,25 +850,35 @@ This setup follows JetBrains' documentation and has not been tested here yet.
 Add `"--backend", "modelApi"` to `args` in either editor to use the Model
 API backend instead of Muse Code.
 
-**Phone chat control over Tailscale (M132, no OS or container image):** run
-the portable companion on loopback and expose it privately to your own
-Tailscale tailnet via `tailscale serve`:
+### Phone chat control over Tailscale
+
+Control live Muse Spark conversations from your phone over your private
+Tailscale tailnet without any custom OS or container image (`M132`, `D267`):
+
+- **In VS Code:** run **`Muse Spark: Open Phone Companion (Tailscale)`**
+  (`museSpark.openPhoneCompanion`) from the Command Palette. It loads lazily on
+  first use, opens a pairing tab with an SVG QR code and one-time launch link,
+  attaches to your active VS Code conversation, and tears down the loopback
+  server and `tailscale serve` automatically when you click **Stop Session** or
+  close the tab.
+- **From the CLI / ACP package:** run the portable companion on loopback and
+  expose it privately to your tailnet via `tailscale serve`:
 
 ```bash
 muse-spark-code-acp panel --help
 muse-spark-code-acp panel --companion --tailscale --workspace .
 ```
 
-The companion still binds strictly to loopback (`127.0.0.1`), verifies via
+Both paths bind strictly to loopback (`127.0.0.1`), verify via
 `tailscale status --json` and `tailscale serve status --json` that Tailscale
-Funnel (public internet access) is off, starts a foreground `tailscale serve`
+Funnel (public internet access) is off, start a foreground `tailscale serve`
 HTTPS proxy (port `8443` by default, or `--tailscale-port 443|8443|10000`)
-that tears down automatically on exit, and prints a one-time `#k=` launch URL
-with a compact UTF-8 QR code to scan from your phone. To manage
-`tailscale serve` yourself, pass
-`--tailscale-origin https://<machine>.<tailnet>.ts.net[:port]` instead.
-`Tailscale-User-*` headers never bypass the one-time launch code, closure-scoped
-Bearer token, or host approval and paid-use gates.
+that tears down automatically on exit, and issue a one-time `#k=` launch URL
+with a QR code to scan from your phone. To manage `tailscale serve` yourself on
+the CLI, pass `--tailscale-origin https://<machine>.<tailnet>.ts.net[:port]`
+instead. `Tailscale-User-*` headers never bypass the one-time launch code,
+closure-scoped Bearer token, or host approval and paid-use gates; D48 paid-use
+confirmations stay in VS Code.
 
 **ChatGPT subscription sign-in (M95b preview):** terminal-capable ACP editors
 offer Continue with ChatGPT, Remove and Check; other editors show the same
@@ -1433,28 +1458,4 @@ tools", and probes of 1.4.2 on 2026-10-04 confirmed it
 ([certification](docs/certification/musecode-write-asks.md)). The panel
 warns once per window when Muse Code runs without its sandbox, and
 **Muse Spark: Diagnostics** says where its file tools can write.
-On Linux, where Muse Code's sandbox is bubblewrap with a user namespace, a
-machine that cannot create one (an outer sandbox, or Ubuntu's AppArmor
-default `kernel.apparmor_restrict_unprivileged_userns=1`) stops every
-command Muse Code runs without asking with a `bwrap` error. At host start
-the app probes that same mechanism once, and when the sandbox cannot start
-it says so once in words on every surface — panel notice, editor-protocol
-session update, terminal log — naming the two ways out (turn
-`museSpark.shellSandbox` off, or allow unprivileged user namespaces,
-e.g. an AppArmor profile granting `bwrap` the `userns` rule as
-[Claude Code documents](https://code.claude.com/docs/en/sandboxing)).
-The posture never changes on its own: turning the sandbox off stays your
-choice, and the model hears it once too, so it never reads a failing
-read-only command as a dead shell
-([certification](docs/certification/sandbox-say.md)).
-
-**Protected writes.** On the Model API backend, writes to files that
-configure or run code always ask, whatever the mode: `.git`, `.husky`,
-`.vscode`, `.idea`, `.devcontainer`, `.github/workflows`, `.agents` (the
-agent's own skills and memory), `.muse` (Muse Code's hooks), other coding
-agents' folders, whose hooks, MCP servers, plugins and settings those agents
-run on their own (`.claude`, `.codex`, `.cursor`, `.gemini`,
-`.github/hooks`, `.github/copilot`, `.devin`, `.windsurf`, `.kiro`,
-`.clinerules`, `.amp`, `.opencode`, `.continue` and `.roo`), their MCP
-server and instruction files (`.mcp.json`, `opencode.json`,
-`
+On Linux, where Muse Code's sandbox is bubblewrap with a user namesp

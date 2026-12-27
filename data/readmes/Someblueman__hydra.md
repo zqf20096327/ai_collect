@@ -20,16 +20,17 @@ use ordinary shell sessions alongside agents.
 [![Release](https://img.shields.io/github/v/release/Someblueman/hydra)](https://github.com/Someblueman/hydra/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![hydra tui: the Work screen with heads, workflow runs and a remote head beside an agent's live conversation, then talking to the agent, the Plan and Run pages, an Inbox approval dialog, Hosts, Stats and help](assets/demos/quick-tour.gif)
+![hydra tui: the Work screen with heads, workflow runs and a remote head beside an agent's live conversation, then talking to the agent, the diff page with a note, the Plan page, a run at work drawn as step cards, an Inbox approval dialog, Hosts, Stats with tokens and account limits, and help](assets/demos/quick-tour.gif)
 
-A tour of the four screens of `hydra tui`, recorded from this checkout against a
+A tour of the main screens of `hydra tui`, recorded from this checkout against a
 throwaway repository: real heads, plan and workflow runs, a scripted stand-in for
 the agent and a recorded remote-host observation.
 [What it shows and how to re-record it](assets/demos/README.md)
 
-**v5.1.0** fixes security, workflow and data-loss defects. Existing gate approvals must
-be run again, and templates that set `ai_tool:` now start that agent; see the
-[upgrade notes](CHANGELOG.md#510---2026-12-25).
+**v5.2.0** installs with one command, lets plans ask you, be reviewed, push and run on your
+other computers, adds epics, and lets you answer waiting agents from Inbox. Some plans that
+passed before are refused, and some keys changed; see the
+[upgrade notes](CHANGELOG.md#520---2026-12-27).
 
 **v5.0.0** makes Hydra faster and harder to break: `hydra list` and `status`
 answer in milliseconds, the control centre stays light at dozens of heads, state
@@ -62,7 +63,8 @@ and the [TUI review guide](docs/TUI-REVIEW.md).
   durable approval waits and bounded retries. Exchange messages, declare file
   scopes, and detect collisions between heads.
 - **Deliver an objective.** Let an agent propose a short plan, read and approve it
-  in one step, and land the commit its checks verified.
+  in one step, and land the commit its checks verified. For a bigger goal, approve
+  an [epic](docs/workflows.md#epics): several plans, side by side where they can be.
 - **Review and integrate.** Inspect diffs and provenance, run verification gates,
   and use guarded integration commands to assemble changes.
 
@@ -71,11 +73,37 @@ that a task is complete or that its changes are correct.
 
 ## Installation
 
-You need Git, Make, and a C99 compiler. Interactive heads need tmux 3.0 or newer;
-headless execution and installation work without it. Fleet additionally needs
-`pkg-config` and JSON-C development files (`brew install json-c pkg-config` on
-macOS, or `apt install libjson-c-dev pkg-config` on Ubuntu). The installer builds
-the native TUI; build the fleet coordinator before installing.
+```sh
+curl -fsSL https://github.com/Someblueman/hydra/releases/latest/download/get-hydra.sh | sh
+```
+
+This downloads a ready-built Hydra for macOS or Linux (Intel or ARM), checks it against
+the release's checksums and installs it in `~/.local`. It needs no compiler and no
+root, and tells you if Git, tmux or a `PATH` entry is missing. Works with v5.2.0 and
+later; [build](#build-from-source) older versions from source.
+
+- **Upgrade:** run the same command again.
+- **Choose a version or place:** end the command with `| sh -s -- --version X.Y.Z --prefix DIR`.
+- **Remove:** `sh ~/.local/share/hydra/uninstall.sh`. It asks before it deletes your Hydra data.
+
+Hydra needs Git, and tmux 3.0 or newer for interactive heads; headless execution
+works without tmux. `hydra doctor` checks your setup.
+
+Headless agents: **Antigravity (`agy`), Cursor Agent, OpenCode, Claude Code,
+Codex, and Pi**. See [agent profiles and inputs](docs/USAGE.md#agent-profiles-and-inputs) for interactive
+launch support, executable names, capabilities, and live qualification limits.
+Cursor requires `cursor-agent`. Cursor local/remote and Antigravity remote live
+qualification await sign-in; Claude remote qualification remains deferred.
+GitHub CLI, `fzf`, and coding agents are optional integrations.
+
+Upgrading from 2.5 or earlier? If `hydra init` stops on `.hydra/local.yml`, see
+[project registration](docs/USAGE.md#project-registration-and-shared-config).
+
+### Build from source
+
+You need Git, Make, a C99 compiler, `pkg-config` and JSON-C development files
+(`brew install json-c pkg-config` on macOS, or
+`apt install build-essential libjson-c-dev pkg-config` on Ubuntu).
 
 ```sh
 git clone https://github.com/Someblueman/hydra.git
@@ -89,23 +117,14 @@ hydra doctor
 
 Add `$HOME/.local/bin` to your shell's `PATH` to keep the command available in new
 terminals. You can also run `bin/hydra` directly from a checkout without installing.
-Headless agents: **Antigravity (`agy`), Cursor Agent, OpenCode, Claude Code,
-Codex, and Pi**. See [agent profiles and inputs](docs/USAGE.md#agent-profiles-and-inputs) for interactive
-launch support, executable names, capabilities, and live qualification limits.
-Cursor requires `cursor-agent`. Cursor local/remote and Antigravity remote live
-qualification await sign-in; Claude remote qualification remains deferred.
 
-GitHub CLI, `fzf`, and coding agents are optional integrations. For a compiler-free
-local installation, skip `make build-fleet` and set `HYDRA_INSTALL_TUI=never` when
+To install only the shell commands, skip `make build-fleet` and set `HYDRA_INSTALL_TUI=never` when
 running the installer. `hydra tui` is then unavailable; `hydra list` and
 `hydra switch` work without the native helper. Workflows are unavailable too:
 `hydra workflow run` and plans need the `hydra-fleet` helper that
 `make build-fleet` builds (there is no shell fallback), so the installer says
 so when it installs none, and `hydra doctor` reports "workflows unavailable".
 Every other command works without it.
-
-Upgrading from 2.5 or earlier? If `hydra init` stops on `.hydra/local.yml`, see
-[project registration](docs/USAGE.md#project-registration-and-shared-config).
 
 ## Start a task
 
@@ -148,8 +167,8 @@ To steer an agent, queue an inbox message with `hydra send feature/search "Revie
 the failing test"`; read it with `hydra recv --peek` inside that head. A queued
 message is not evidence of consumption or completion.
 
-In the native control centre `1`-`4` switch between Work, Inbox, Hosts and
-Stats, `Tab` moves between a screen's panes, `[` / `]` between a pane's pages,
+In the native control centre `1`-`5` switch between Work, Inbox, Hosts, Stats and
+Settings, `Tab` moves between a screen's panes, `[` / `]` between a pane's pages,
 arrows select, `Enter` opens and `Esc` steps back. In Work `n` starts a task,
 Enter (or `a`) talks to the selected agent, `x` removes heads after an in-app
 confirmation; Inbox is where approvals, failed checks and results to review wait,
@@ -187,7 +206,7 @@ hydra fleet tui
 Remote heads and tasks then appear in `hydra tui` beside local work, with their
 host and observation age; `L` filters by location, `a` attaches and `x`
 interrupts through the fleet commands, and `hydra fleet tui` opens the same
-four screens with the location filter set to remote work. Agent executables and repositories live
+screens with the location filter set to remote work. Agent executables and repositories live
 on the host that runs the work. See [fleet setup](docs/FLEET.md) for pinned
 bootstrap, host requirements, remote workflows, and recovery behavior.
 `hydra fleet discover --source ssh-config|

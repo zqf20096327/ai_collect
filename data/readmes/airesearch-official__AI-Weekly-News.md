@@ -5,7 +5,7 @@
 **Curated weekly archive of frontier AI releases, open-source tools, and research breakthroughs.**  
 Every episode includes structured technical breakdowns, verified source links, and full YouTube roundups.
 
-[![YouTube](https://img.shields.io/badge/YouTube-ReSearch%20AI-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@ReSearchAIs) [![X](https://img.shields.io/badge/X-@airesearch__ai-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/airesearch_ai) [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/airesearchs) ![Episodes](https://img.shields.io/badge/Episodes-54-2563EB?style=flat-square) ![Updated Weekly](https://img.shields.io/badge/Updated-Weekly-16A34A?style=flat-square)
+[![YouTube](https://img.shields.io/badge/YouTube-ReSearch%20AI-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/@ReSearchAIs) [![X](https://img.shields.io/badge/X-@airesearch__ai-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/airesearch_ai) [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/airesearchs) ![Episodes](https://img.shields.io/badge/Episodes-55-2563EB?style=flat-square) ![Updated Weekly](https://img.shields.io/badge/Updated-Weekly-16A34A?style=flat-square)
 
 **Quick Jump:** [Latest Episode](#latest-episode) · [2026 Archive](#archive-2026) · [2025 Archive](#archive-2025) · [How It’s Organized](#whats-inside) · [Follow](#follow-and-support)
 
@@ -20,15 +20,15 @@ Every episode includes structured technical breakdowns, verified source links, a
 <table>
   <tr>
     <td width="340" valign="top">
-      <a href="https://youtu.be/wp0nqJgRd5Q">
-        <img src="https://img.youtube.com/vi/wp0nqJgRd5Q/maxresdefault.jpg" alt="Gemini Helium &amp; Titanium, OpenAI Skydive &amp; 45s AI Video!" width="320" />
+      <a href="https://youtu.be/jA7lDm91gYA">
+        <img src="https://img.youtube.com/vi/jA7lDm91gYA/maxresdefault.jpg" alt="Claude Opus 5.6, OpenAI GPT-Ada, 60s AI Video &amp; Open-Source Returns" width="320" />
       </a>
     </td>
     <td valign="top">
-      <h3><a href="videos/2026/dec-gemini-helium-titanium-openai-skydive-45s-ai-video/README.md">Gemini Helium &amp; Titanium, OpenAI Skydive &amp; 45s AI Video!</a></h3>
-      <p><b>📅 December 19, 2026</b></p>
-      <p>Highlights: <b>Gemini Helium</b> (250+ tok/s), <b>Gemini Titanium</b> cyber defense, <b>OpenAI Skydive</b> real-time desktop agent, <b>Meta Muse Glimmer 1.5</b> (30B local), <b>Muse Video 2 &amp; Image 2</b>, <b>HappyWan</b> (45s AI video), <b>FLUX 3.1 Video</b>, <b>Lyria 4</b>, <b>MRT3</b>, and 15+ more open-source drops.</p>
-      <p><a href="videos/2026/dec-gemini-helium-titanium-openai-skydive-45s-ai-video/README.md"><b>📖 Read Full Breakdown</b></a> &nbsp;·&nbsp; <a href="https://youtu.be/wp0nqJgRd5Q"><b>▶️ Watch on YouTube</b></a></p>
+      <h3><a href="videos/2026/dec-claude-opus-5-6-gpt-ada-60s-ai-video-open-source/README.md">Claude Opus 5.6, OpenAI GPT-Ada, 60s AI Video &amp; Open-Source Returns</a></h3>
+      <p><b>📅 December 26, 2026</b></p>
+      <p>Highlights: <b>Claude Opus 5.6 &amp; Sonnet 5.6</b>, <b>OpenAI GPT-Ada</b> (Voyager), <b>PixVerse V7</b> (60s 2K video), <b>Seedance 2.6</b>, <b>Mistral 5 Nano &amp; Flash</b>, <b>Ling-3.3-Flash</b>, <b>Kimi K3.2 Flash</b>, <b>Gemini Decision 2</b>, <b>Dust 9B</b>, <b>Mochi 2</b>, and 14+ more releases.</p>
+      <p><a href="videos/2026/dec-claude-opus-5-6-gpt-ada-60s-ai-video-open-source/README.md"><b>📖 Read Full Breakdown</b></a> &nbsp;·&nbsp; <a href="https://youtu.be/jA7lDm91gYA"><b>▶️ Watch on YouTube</b></a></p>
     </td>
   </tr>
 </table>
@@ -38,7 +38,7 @@ Every episode includes structured technical breakdowns, verified source links, a
 
 | Year | Episodes | Coverage | Navigate |
 |:---:|:---:|:---:|:---|
-| **2026** | `36` | Jan – Dec 2026 | [Jump to 2026 ↓](#archive-2026) · [Browse folder](videos/2026/) |
+| **2026** | `37` | Jan – Dec 2026 | [Jump to 2026 ↓](#archive-2026) · [Browse folder](videos/2026/) |
 | **2025** | `18` | Aug – Dec 2025 | [Jump to 2025 ↓](#archive-2025) · [Browse folder](videos/2025/) |
 
 > 💡 **Tip:** Click any month below to expand or collapse its episodes. Each new weekly episode is added to the top of its month and highlighted in the **Latest Episode** card above.
@@ -52,12 +52,13 @@ Every episode includes structured technical breakdowns, verified source links, a
 
 <a id="december-2026"></a>
 <details open>
-<summary><b>December 2026</b> — 3 episodes</summary>
+<summary><b>December 2026</b> — 4 episodes</summary>
 
 <!-- Add new episodes at the top of this table -->
 
 | Date | Episode | Watch |
 |:---|:---|:---:|
+| Dec 26, 2026 | [Claude Opus 5.6, OpenAI GPT-Ada, 60s AI Video & Open-Source Returns](videos/2026/dec-claude-opus-5-6-gpt-ada-60s-ai-video-open-source/README.md) | [▶️ Video](https://youtu.be/jA7lDm91gYA) |
 | Dec 19, 2026 | [Gemini Helium & Titanium, OpenAI Skydive & 45s AI Video!](videos/2026/dec-gemini-helium-titanium-openai-skydive-45s-ai-video/README.md) | [▶️ Video](https://youtu.be/wp0nqJgRd5Q) |
 | Dec 12, 2026 | [OpenAI’s GPT-6.3 Astra, Nano Banana 3 & #1 Open Music AI](videos/2026/dec-gpt-6-3-astra-nano-banana-3-open-music-ai/README.md) | [▶️ Video](https://youtu.be/Qe_IFBl0XVA) |
 | Dec 5, 2026 | [#1 MiniMax M4, GTA 6 vs AI, Qwen4-35B & Flux 3.1 (3s Image AI)](videos/2026/dec-minimax-m4-gta-6-vs-ai-qwen4-35b-flux-3-1/README.md) | [▶️ Video](https://youtu.be/PUzD-QYv3To) |

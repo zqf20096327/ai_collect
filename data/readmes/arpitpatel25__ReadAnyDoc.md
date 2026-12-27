@@ -263,7 +263,24 @@ Docling server for Markdown can use [examples/docling_serve.py](https://github.c
 ([setup](https://readanydoc.com/docs/guides/integrations/#paperless-gpt-gowall-and-synaplan)), haiku.rag and JamAIBase
 ([setup](https://readanydoc.com/docs/guides/integrations/#haikurag-and-jamaibase)), the Nextcloud MCP server
 ([setup](https://readanydoc.com/docs/guides/integrations/#nextcloud-mcp-server)), docling-graph
-([setup](https://readanydoc.com/docs/guides/integrations/#docling-graph)), CubePlex
+([setup](https://readanydoc.com/docs/guides/integrations/#docling-graph)), docling-mcp
+([setup](https://readanydoc.com/docs/guides/integrations/#docling-mcp)), docling-agent
+([setup](https://readanydoc.com/docs/guides/integrations/#docling-agent)), docling-pipelines
+([setup](https://readanydoc.com/docs/guides/integrations/#docling-pipelines)), Docling Studio
+([setup](https://readanydoc.com/docs/guides/integrations/#docling-studio)), Lemma
+([setup](https://readanydoc.com/docs/guides/integrations/#lemma)), LaunchStack
+([setup](https://readanydoc.com/docs/guides/integrations/#launchstack)), rag.computer
+([setup](https://readanydoc.com/docs/guides/integrations/#ragcomputer)), CatWiki
+([setup](https://readanydoc.com/docs/guides/integrations/#catwiki)), docbank
+([setup](https://readanydoc.com/docs/guides/integrations/#docbank)), Ragvia and Eclaire
+([setup](https://readanydoc.com/docs/guides/integrations/#ragvia-and-eclaire)), Wingman
+([setup](https://readanydoc.com/docs/guides/integrations/#wingman)), AI4J
+([setup](https://readanydoc.com/docs/guides/integrations/#ai4j)), Trenova
+([setup](https://readanydoc.com/docs/guides/integrations/#trenova)), Taiwan Health MCP
+([setup](https://readanydoc.com/docs/guides/integrations/#taiwan-health-mcp)), dsh Paper Reader
+([setup](https://readanydoc.com/docs/guides/integrations/#dsh-paper-reader)), MemSlides
+([setup](https://readanydoc.com/docs/guides/integrations/#memslides)), MinerU Web
+([setup](https://readanydoc.com/docs/guides/integrations/#mineru-web)), KnowFlow ([setup](https://readanydoc.com/docs/guides/integrations/#knowflow)), Loupe ([setup](https://readanydoc.com/docs/guides/integrations/#loupe)), CubePlex
 ([setup](https://readanydoc.com/docs/guides/integrations/#cubeplex)) and Haystack's `DoclingServeConverter`
 ([setup](https://readanydoc.com/docs/guides/integrations/#haystack)) can use the same file. FastGPT can use
 [examples/fastgpt.py](https://github.com/arpitpatel25/ReadAnyDoc/blob/main/examples/fastgpt.py) for its enhanced PDF parsing
@@ -278,8 +295,9 @@ SAG ([setup](https://readanydoc.com/docs/guides/integrations/#sag)),
 Knowhere ([setup](https://readanydoc.com/docs/guides/integrations/#knowhere)),
 Banana Slides ([setup](https://readanydoc.com/docs/guides/integrations/#banana-slides)),
 LandPPT ([setup](https://readanydoc.com/docs/guides/integrations/#landppt)),
-PPTAgent ([setup](https://readanydoc.com/docs/guides/integrations/#pptagent)),
+PPTAgent ([setup](https://readanydoc.com/docs/guides/integrations/#pptagent)), DeepSlide ([setup](https://readanydoc.com/docs/guides/integrations/#deepslide)),
 MemoryBear and Bisheng ([setup](https://readanydoc.com/docs/guides/integrations/#memorybear-and-bisheng)),
+KnowWork ([setup](https://readanydoc.com/docs/guides/integrations/#knowwork)),
 Cherry Studio and OpenMAIC ([setup](https://readanydoc.com/docs/guides/integrations/#cherry-studio-and-openmaic)),
 llm-for-zotero and DEEIX-Chat ([setup](https://readanydoc.com/docs/guides/integrations/#llm-for-zotero-and-deeix-chat)),
 LaTeXSnipper ([setup](https://readanydoc.com/docs/guides/integrations/#latexsnipper)), and
@@ -296,6 +314,9 @@ In Claude Code you can install the plugin instead (server plus a skill): `/plugi
 then `/plugin install readanydoc@readanydoc`.
 
 Gives the assistant two tools, `parse_document` and `extract_fields` (with citations), on files on your computer.
+In Codex CLI: `codex mcp add readanydoc --env ANTHROPIC_API_KEY=your-key -- readanydoc mcp`, plus a
+[longer tool time limit](https://readanydoc.com/docs/get-started/mcp/#codex-cli).
+
 Setup for Claude Desktop, Cursor and others: [MCP guide](https://readanydoc.com/docs/get-started/mcp/).
 
 ### LangChain and LlamaIndex

@@ -9,6 +9,8 @@ want ("make the title bold", "where do I turn on dark mode?"), and Altitude sees
 clicks, types, and draws arrows and checklists over your apps. It is a native, double-clickable Mac app with its own
 window, icon and menus.
 
+Built by [Carbon](https://x.com/carbongotfound). I'm also building [Hench](https://github.com/carbongotfound/hench?utm_source=chatgpt.com), a crew of desktop AI agents for Mac and Windows.
+
 [![Altitude fills in an expense form from a receipt: merchant, date, amount, category, then submits it](docs/media/altitude-demo.gif)](docs/media/altitude-demo.mp4)
 
 <sub>**[Watch the 3-minute demo](docs/media/altitude-demo.mp4)**: it fills a form from a receipt, replies to an email,

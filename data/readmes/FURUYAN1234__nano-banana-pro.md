@@ -5,7 +5,7 @@
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
 
-> Current source version: **v9.0.0** / 現在のソース版: **v9.0.0**
+> Current source version: **v9.0.3** / 現在のソース版: **v9.0.3**
 
 MCP-compatible production AI can use this same manga engine to create multipage works in color or monochrome, carry character/prop/background references across pages, and save PNG + JSON. / MCP対応の制作AIから同じ漫画エンジンを使い、人物・小道具・背景を引き継いだカラー／白黒の複数ページ作品を作り、PNG＋JSONで保存できます。
 
@@ -27,6 +27,8 @@ OpenAI and Gemini support free page composition with four to eight panels in col
 **Crossing panel borders / 人物の枠越え** In STEP2, specify which part of the character crosses into which panel. Keep the neighboring face and speech balloon visible. Check the overlap in STEP4. / STEP2で「右の大ゴマから主人公の腕が左上の小ゴマに入る」と指定し、隣の人物の顔と吹き出しを空けます。STEP4で枠をまたぐ輪郭を確認します。[Example / 指定例](docs/releases/v8.8.3.md)
 
 **Muse export / Muse用コピー** In STEP4, open the Web instructions and use the teal button below full copy. Attach reference images separately in the indicated order. This local conversion sends no data and leaves your original prompt intact. / STEP4のWeb用手順で、全文コピーの下にある青緑色のボタンを押すと、Muse用本文だけをコピーできます。変換は端末内で完結し、原文を保持します。画像は表示順に別途添付してください。[Instructions / 手順](docs/releases/v8.8.2.md)
+
+Muse keeps the camera and depth instructions from an automatic 3D guide. Only attach the user references listed after copying. For older prompts, check the restored footer, speakers and dialogue before pasting. / 自動生成の3D背景ガイドは、視点や奥行きの指示を本文に引き継ぎます。貼り付け先にはコピー後に表示された順で手元の資料だけを添えます。以前のプロンプトを使う場合は、末尾のクレジット、話者、台詞を確認してください。
 
 **Gemini and the workspace / Geminiと操作画面** New four-panel Gemini pages use free layouts. Existing projects retain their saved layout. Expand the short headings for more detail. Automatic checks continue in STEP4. / Geminiの新規4コマは自由なコマ割りで作成します。保存済みの原稿は従来のレイアウトで開けます。各STEPの補足は見出しを押すと開きます。STEP4の自動検査は引き続き動作します。
 
@@ -100,6 +102,16 @@ The monochrome sample uses open floor to lead the eye from the people to the cab
 
 ## Introduction video / 紹介動画
 
+**v9.0.1 全機能ガイド（36分43秒） / Full video guide to v9.0.1 (36:43)**
+
+[![YouTubeで全機能ガイドを再生 / Play the v9.0.1 guide on YouTube](docs/assets/guide-901-youtube.jpg)](https://www.youtube.com/watch?v=F5wBu8VKI8U)
+
+『温室の赤い札』を例に、台本を作り、コマを描き直し、保存したファイルを開いて台詞を直します。原画と用紙に合わせた出力を比べ、PNG・TIFF・SVG・PSD・CLIPの使い分けを実演します。STEP2など操作が共通する場面にはv9.0.0の画面も含みます。 / Follow *The Red Tag in the Greenhouse* from script to panel revisions. Compare the original image with the print layout, open the exported files and edit dialogue in CLIP STUDIO PAINT. Some unchanged steps, including parts of STEP2, were recorded in v9.0.0.
+
+[04:53 台本 / Script](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=293s) · [09:51 作画と査読 / Drawing and review](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=591s) · [13:38 5形式の保存 / Five export formats](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=818s) · [19:34 クリスタで編集 / Edit in CLIP STUDIO PAINT](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=1174s) · [21:13 用紙変更 / Change paper](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=1273s) · [23:47 実効解像度 / Effective resolution](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=1427s) · [29:40 入稿 / Print delivery](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=1780s) · [32:42 複数ページ / Multiple pages](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=1962s) · [34:57 5アプリ連携 / Five-app workflow](https://www.youtube.com/watch?v=F5wBu8VKI8U&t=2097s)
+
+**旧版の動画 / Earlier videos**
+
 **Windows v8.5.2 full narrated guide, 23 chapters, 20 min 50 sec / Windows版 v8.5.2 対応のナレーション付き全機能ガイド、全23章・20分50秒**
 
 [Watch the Windows v8.5.2 guide on YouTube / Windows版 v8.5.2 の全機能ガイドをYouTubeで見る](https://www.youtube.com/watch?v=4063CDrdPUo)
@@ -164,7 +176,7 @@ In “Super FURU AI 4-koma System — How a Comic Comes Together,” five charac
 
 Rendering follows confirmation of the detailed script and character sheets. The app saves PNG and JSON for each page. Script-only consultation needs no MCP, and an ordinary single page can be made manually. / 詳細台本と設定画の確認後に作画し、アプリがページごとにPNGとJSONを保存します。脚本相談だけならMCPは不要で、通常の1ページは手動でも制作できます。
 
-The skill shows the script and character sheets for confirmation. It then renders and reviews each page, saves the images and reviews the saved book in reading order. After showing the finished book, it asks whether to post it and follows the user’s answer. / 台本と設定画を示して確認を得たら、各ページを自動査読しながら作画・保存し、最後に全ページの採用画像を読順で自動査読します。完成原稿を提示した後は、SNSに投稿するかを聞いて利用者の回答に従います。
+The skill shows the script and character sheets for confirmation. It then renders and reviews each page, saves the images and reviews the saved book in reading order. The last step is to show the finished book and ask whether the user wants to share it on social media. / 台本と設定画を示して確認を得たら、各ページを自動査読しながら作画・保存し、最後に全ページの採用画像を読順で自動査読します。完成原稿を提示し、SNSに投稿するかを確認したら、制作スキルの手順は完了です。
 
 For an outstretched hand, trace the shoulder, sleeve, wrist and base of the thumb in the rendered panel. A bent elbow can disappear behind an object if the rest of the pose makes its path clear. Read each balloon from its tail, including speech split across vertical columns, and compare the spoken line with the approved script. Use the saved PNG at reading size when checking the final lettering. / 差し出した手は、描かれた肩・袖・手首・親指の付け根を順にたどります。肘が物の陰にあっても、腕の経路が読めればそのポーズを生かせます。吹き出しはしっぽで話者を確かめ、縦書きの列をつないで台詞と文末を採用台本と照合します。終了表記は保存したPNGを掲載時の大きさで確認します。
 
@@ -269,7 +281,7 @@ When a handoff or a change to a prop resolves a scene, the manga skill checks th
 
 The manga skill checks panel dimensions during lettering edits, the effect of overlapping foregrounds on adjacent panels, rear-view readability, and costume and prop continuity. / 漫画制作スキルに、文字だけを直すときのコマの寸法、隣のコマに重なる前景、後ろ姿の読みやすさ、ページをまたぐ衣装と小道具の確認を追加しました。
 
-The production checklist includes the final sharing decision. Uploads start with a file-chooser listener and end after the chooser is verified closed. / 完成作品のSNS掲載確認を手順に含め、画像添付はファイル選択の待ち受けから閉じたことの確認まで行います。
+The skill shows the finished pages in reading order and asks whether to share them on social media. Attaching images and publishing the post are separate tasks. / 完成原稿を読順に提示し、「SNSに投稿しますか？」と確認します。画像の添付と投稿は別の作業です。
 
 ## Single-page design approach / 1ページ制作の設計方針
 
@@ -343,6 +355,10 @@ For a curved or open edge, add `borders` to the frame, for example `"borders":{"
 ### An action beat in color and ink / カラーと白黒で描く動きの見せ場
 
 In OpenAI free layout, describe who moves, what supports their weight, what comes toward the reader and how the action ends. STEP2 selects the beat that benefits from a large panel. A low, wide view can enlarge a near hand, foot or prop and leave the face small in the distance. The staging follows the script and camera. A pause or a telephoto shot can remain quiet. / OpenAIの自由配置では、誰が何を支えに動くか、何が読者に迫るか、どこで止まるかを題材に書けます。STEP2は大きく見せる場面を台本から選びます。地面に近い広角なら、手前の手足や小道具を大きく、奥の顔を小さく描きます。静かな間や望遠を指定した場面には、その意図を引き継ぎます。
+
+**Gemini STEP2 · Free layouts / 自由コマ割り**
+
+Gemini checks the final balloon array before accepting a draft. A cut-off array triggers a retry within the existing three attempts. For automatic staging, STEP2 can supply a missing camera elevation or slope a shared row boundary, then checks the result again. Review each Camera line and the layout before STEP3. / Geminiの自由コマ割りでは、撮影の高さが抜けている場合に視点を補い、水平段が続く場合に段の境界を斜めに調整して再検査します。撮影位置や配置を明示した場合はその指定を優先します。最後の吹き出し配列が途中で切れた場合は初回を含め最大3回の範囲で再取得します。STEP3へ進む前に各コマのCamera欄と配置を確認できます。
 
 When STEP2 generates a free-layout script for a single page, it compares any suitable alternatives returned with an evenly divided grid. It prefers a larger focal panel when the alternative keeps the reading order, leaves room for the scripted shots and dialogue, and retains the direction of each panel crossing. The script carries the selected layout and the original Camera, action, dialogue, and art style into STEP3. An explicitly requested grid or an intentional repetition can still be used. / STEP2で1ページの自由配置の台本を作るとき、均等割りに対して別の配置案があれば比較します。読順を保ち、指定のカメラや台詞に必要な余白と枠越えの方向を確保できる案から、見せ場が大きくなる配置を優先します。STEP3には選んだコマ割りと、元のCamera・動作・台詞・画風を引き継ぎます。均等割りの明示指定や、演出として意図した反復にも対応します。
 
@@ -474,10 +490,4 @@ After STEP3, review the layout and drawing instructions, then generate one image
 
 Automatic camera design / 自動カメラ設計: STEP2 requires a high or low viewpoint for every automatically designed panel; only an explicit user request can permit eye level. Missing elevation is rejected after bounded retries, with the unaccepted candidate retained in the progress log. Japanese camera-height phrases and positive pitch angles share the same projection parser used by assembly and QA. / STEP2の自動構成は全コマで俯瞰またはアオリを指定し、アイレベルはユーザーの明示指定があるコマだけに限定します。高さ未指定の候補は規定回数の検査後も未達なら次工程へ送らず、進捗欄へ保持します。「高めに撮る」「低めから」などの表現と正の仰俯角を共通判定し、画像QAでは指定文の丸写しを観察証拠にしません。高低の投影証拠が不足する画像は未確認として保持します。画像の出来を保証するものではなく、Webで別途生成した画像はアプリの自動QA対象にはなりません。
 
-Camera parsing distinguishes prohibitions such as "no fisheye or eye-level shots" from positive instructions, recognizes face-to-chest framing and long lenses, and preserves upward face/body projection through compression. Inspected API examples show gekiga faces, pale watercolor and chibi differentiation; variation remains and unconfirmed findings are not shown as successful. Automatic direction retains rectilinear wide angles and excludes fisheye. Its six style candidates are normal, gekiga, watercolor, pop art, pencil sketch and chibi, selected for each scene and its acting without a fixed order or frequency. Selected-mode locks and imported styles remain supported. QA requires observed figure construction, linework and paint, not background effects or classification labels alone. / 「魚眼・アイレベルは使わない」などの禁止指定を採用指示と取り違えず、「顔〜胸の寄り」「長焦点」も画角として認識します。短縮後も顔・身体のアオリ投影指示を保持します。API作例では劇画の顔・淡い水彩・ちびキャラ等の描き分けを確認しています。生成ごとの差は残り、未確認項目を成功として表示しません。通常の広角は自動構成に残し、魚眼は自動候補から外しています。画風の自動候補は通常・劇画・水彩・ポップアート・鉛筆スケッチ・ちびキャラの6種類です。コマの内容と演技に応じて選び、順番や回数は固定しません。選択モードの画風固定を守り、取り込んだ台本の既存画風も保持します。画像QAは背景効果や分類名だけで合格にせず、人物の形・線・塗りを確認します。
-
-Relative shooting origins such as a wide view from below a reference surface and the front, rear or diagonal side are recognized as camera placement, including full directional names. Actor or prop height alone and rejected viewpoints do not establish a camera; explicit eye-level permission remains panel-specific. Phrases such as “slightly below eye height, looking up” describe a shallow low-angle shot. Camera text, side, lens, acting and projection strength are preserved. / 基準面より低い位置から前方・後方・斜めに捉える広角など、比較で示した撮影起点と方位を認識します。「右前方」等の表記も扱い、人物・物の高さだけや否定された視点とは区別します。「目の高さよりわずかに低い位置から見上げる」は浅いアオリとして読み取ります。アイレベルの例外は明示されたコマに限り、元のCamera・撮影側・レンズ・演技・投影の強さを保持します。
-
-For a detail panel, the Camera line can specify a close-up from slightly above a workbench on the diagonal right. STEP2 reads the relative height and STEP3 carries both the high viewpoint and the tight framing into the drawing instructions. A close-up without a height or pitch leaves the elevation unspecified. / 手元を見せるコマでは、Camera欄に「作業台の高さより少し上、右斜めからの寄り」と書けます。STEP2で基準面との高低差を読み取り、STEP3で撮影位置と寄りの画角を描画指示へ渡します。高さやレンズの向きが書かれていなければ、「寄り」だけでは上下角は決まりません。
-
-Drawing options: STEP2 mosaic masking starts on. STEP3 watermarking starts off and remembers the manual choice in this browser. The former adds a large-mosaic instruction to scenario and image prompts; disabling the latter removes both footer marks. The settings apply to OpenAI/Gemini API and Web-copy prompts. Rebuild from STEP2 for mosaic changes or STEP3 for watermark changes; toggling alone does not call an API. The mosaic setting lasts until a full reset or reload. Changes apply when you generate a new
+Camera parsing distinguishes prohibitions such as "no fisheye or eye-level shots" from positive instructions, recognizes face-to-chest framing and long lenses, and preserves upward face/body projection through compression. Inspected API examples show gekiga faces, pale watercolor and chibi differentiation; variation remains and unconfirmed findings are not shown as successful. Automatic direction retains rectilinear wide angles and excludes fisheye. Its six style

@@ -52,11 +52,12 @@ whether this is the project for your card:
 
 | You want | Weights | ComfyUI can run it on |
 |---|---|---|
-| Photos: generate, edit, style, background, upscale | about 22.6 GB (Krea 2 + the pack) | 16 GB of VRAM, comfortably |
-| A person from a reference photo (compose) | + 17.3 GB | 16 GB |
+| Photos: generate, edit, style, background | about 22.6 GB (Krea 2 + the pack) | 12 GB of VRAM and 32 GB of RAM |
+| Upscale a photo or a short clip | + about 5.3 GB (RelayVSR x4 for photos, x2 for clips) | 12 GB of VRAM |
+| A person from a reference photo (compose) | + about 18 GB | 12 GB of VRAM |
 | Relight | + 5.6–6.2 GB | 16 GB |
 | Music | 14.3 GB | 16 GB |
-| Video (MiniMax H3), any length | 76–88 GB | 24 GB, and patience: a clip is minutes, not seconds |
+| Video (MiniMax H3), any length | 78–89 GB | 12 GB of VRAM and 32 GB of RAM: a 3 s clip at 0.9 MP takes about a minute |
 
 The first request that needs something ComfyUI does not have offers to install
 it: node packs at the version this studio was tested with, weights checked file
@@ -95,6 +96,12 @@ Docker, the from-source checkout, and how updates work.
 - **Chat that drives the graphs.** You describe what you want; the studio picks
   an action, stages the files you dropped in, and asks the text model to write
   the prompt for that specific graph.
+- **The composer picks from the studio's files.** The "+" beside the field
+  opens a media panel — **Creations** (what the studio drew, newest first) and
+  **Uploads** (what came in through the upload route) — searched with the Media
+  page's own index; a click stages a file or takes it out, **Upload media**
+  takes files from disk or a drop, and on a phone the panel is a sheet with the
+  two lists as one row of tabs.
 - **Recipes, not single nodes.** "Recreate" reads a video with the vision
   model, redraws its opening frame and renders the clip again from it. "Edit
   object" tracks an object in a clip and changes, removes or adds it;
@@ -154,15 +161,15 @@ point at another graph — see [The workflows](#the-workflows).
 
 | Action | Model family | Weights the graph loads |
 |---|---|---|
-| Generate image, redraw a video's first frame | **Krea 2 Turbo** ([Comfy-Org/Krea-2](https://huggingface.co/Comfy-Org/Krea-2)) | `krea2_turbo_int8_convrot` (or `krea2_turbo_nvfp4` on an RTX 50), text encoder `qwen3vl_4b_int8_convrot`, VAE `qwen_image_vae` |
-| Edit photo, precise edit (brush), reference image | **Krea 2 Turbo** + identity-edit LoRA | the three above + `krea2_identity_edit_v1_2` (LoRA) |
-| Compose a person with a reference (costume, setting) | **Qwen-Image 2.1** | `qwen_image_2.1_int8_convrot`, `qwen3vl_8b_int8_convrot`, `qwen_image_2.1_vae_bf16` |
-| Relight a photo | **FLUX.3 Klein** | `flux3-image-klein-int8-convrot` ([black-forest-labs](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy), gated), `qwen3vl_4b_int8_convrot` (the Krea 2 text encoder), `flux2-vae` |
-| Make video, loop, extend, video on a song, recreate video (chained scenes past 6 s) | **MiniMax H3** + Pika H3 Flex LoRAs | `minimax_h3_fl2va` / `minimax_h3_ref2va` (int8), text encoder `qwen3vl_32b_minimax_h3_nvfp4_awq`, video and audio VAEs; the Pika adapters: `pika_h3_flex_turbo_4step_{fl2va,ref2va}` (fast recipe, 4 steps) and `pika_h3_flex_{fl2va,ref2va}_v1_bf16` (quality recipe, 6 steps) |
+| Generate image, redraw a video's first frame | **Krea 2 Turbo** + 3-step distillation LoRA ([lvladikov/Krea2-Turbo-Distill-3step-LoRA](https://huggingface.co/lvladikov/Krea2-Turbo-Distill-3step-LoRA)) | `krea2_turbo_int8_convrot` (or `krea2_turbo_nvfp4` on an RTX 50), text encoder `qwen3vl_4b_int8_convrot`, VAE `qwen_image_vae`, the 3-step LoRA `krea2_turbo_3step_rank_64_lora_comfyui` (3 steps, euler/simple, with Kitchen int8 attention); the quality graph is the 8-step teacher with the LC123 LC Speed Boost KSampler (`pathHigh`) |
+| Edit photo, precise edit (brush), reference image | **Krea 2 Turbo** + identity-edit LoRA + 3-step distillation LoRA | the three above + `krea2_identity_edit_v1_2` (LoRA) and `krea2_turbo_3step_rank_64_lora_comfyui` (3 steps, with Kitchen int8 attention); the quality graph uses the 8-step teacher with the LC Speed Boost KSampler (LC123 node pack) |
+| Compose a person with a reference (costume, setting) | **Qwen-Image 2.1** | `qwen_image_2.1_int8_convrot`, `qwen3vl_8b_int8_convrot`, `qwen_image_2.1_vae_bf16`, the viggle turbo LoRA `Qwen-Image-2.1-viggle-turbo-v0.3-6step-lora-r128` (6 steps on the viggle sigma schedule; `QwenImage21Cache` int8 prefix cache) |
+| Relight a photo | **FLUX.3 Klein** | `flux3-image-klein-int8-convrot` ([black-forest-labs](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy), gated), `qwen3vl_4b_int8_convrot` (the Krea 2 text encoder), `flux2-vae`, with ComfyUI's `ForecastCache` on the 16-step schedule |
+| Make video, loop, extend, video on a song, recreate video (chained scenes past 6 s) | **MiniMax H3** + pi-H3 DWD adapters (image-to-video) + Pika H3 Flex LoRAs | `minimax_h3_fl2va` / `minimax_h3_ref2va` (int8), text encoder `qwen3vl_32b_minimax_h3_nvfp4_awq`, video and audio VAEs; image-to-video uses `pi_h3_1_5_2step_dwd_adapter_int8_convrot` for the fast recipe and `pi_h3_1_5_4step_dwd_adapter_int8_convrot` for quality (both with Spark attention); loop, extend and video-on-song use `pika_h3_flex_turbo_4step_{fl2va,ref2va}` (fast, 4 steps) and `pika_h3_flex_{fl2va,ref2va}_v1_bf16` (quality, 6 steps) |
 | Edit object in a video: change, remove, background, add; character swap (lip-sync on or off) | **MiniMax H3** + **SAM 3.1** + Qwen3-VL 8B (describer) | `minimax_h3_ref2va` + the DMAD 4-step LoRA ([Kijai/MiniMax-H3-experimental](https://huggingface.co/Kijai/MiniMax-H3-experimental)) at 6 steps, `sam3.1_multiplex_fp16` — the masked-edit recipe Openjutsu uses |
-| Regenerate detail (video at 1.5×) | **MiniMax H3** | latent upscaler 3D + `minimax_h3_open_regenerate_2k` LoRA |
+| Regenerate detail (video at 1.5×) | **MiniMax H3** | the 3D latent upscaler `minimax_h3_latent_upscaler_3d_conv_v1` + `minimax_h3_open_regenerate_2k` LoRA, decoded by the fast non-causal `minimax_h3_sol_vae_int8_convrot` |
 | Segments (objects in a photo) | **SAM 3.1** + the vision model | `sam3.1_multiplex_fp16`, node in [comfyui-nodes/comfyui-imagine](comfyui-nodes/comfyui-imagine) |
-| Upscale photo / video | **SeedVR2** | `seedvr2_7b_sharp_int8_convrot` (photo), `seedvr2_3b_int8_convrot` (video), `ema_vae_fp16` — ComfyUI's native SeedVR2 nodes, NVFP4 builds on an RTX 50 ([Comfy-Org/SeedVR2](https://huggingface.co/Comfy-Org/SeedVR2)) |
+| Upscale photo / video | **RelayVSR** (long videos: **SeedVR2**) | `relayvsr_x4_int8_convrot` + `relayvsr_flash_vae_x4_fp32` (photo, 4×), `relayvsr_x2_lightx2v_int8_convrot` + `relayvsr_flash_vae_x2_fp32` (short video, 2×), ComfyUI's native RelayVSR nodes ([Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR)); long videos keep `seedvr2_3b_int8_convrot` + `ema_vae_fp16` ([Comfy-Org/SeedVR2](https://huggingface.co/Comfy-Org/SeedVR2)) |
 | Remove background | **BiRefNet** | `birefnet` |
 | Music | **MiniMax Music 3** | `minimax_music3_dit_fp16`, its text encoder and `minimax_music3_dav` |
 | Change voice / extract vocals | **RVC** / **MelBand RoFormer** | your `voice-model.pth`; `MelBandRoformer_fp16` |
@@ -172,7 +179,22 @@ Two notes on the video rows: the Pika LoRAs are adapters on top of MiniMax H3,
 not a separate model ([Pika-Labs/Pika-H3-Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex),
 [Pika-H3-Flex-Turbo-LoRA](https://huggingface.co/Pika-Labs/Pika-H3-Flex-Turbo-LoRA)),
 and the ComfyUI builds of them come from
-[Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3).
+[Comfy-Org/MiniMax-H3](https://huggingface.co/Comfy-Org/MiniMax-H3). The image-to-video
+graphs add the pi-H3 DWD adapters ([Lakonik/pi-H3](https://huggingface.co/Lakonik/pi-H3), 2 steps fast and 4 steps quality)
+and the LakonLab pi-Flow nodes ([ComfyUI-piFlow](https://github.com/Lakonik/ComfyUI-piFlow)),
+with Spark attention; every H3 clip graph (loop, extend, song, the object and
+character swaps and the three chains) also uses Spark
+(`BlockSparseAttention`, `ModelAttentionBackend`), and the regenerate-detail
+graph decodes with the Sol-H3-VAE and lifts the latent with the 3D upscaler.
+The Krea 2 graphs run the 3-step distillation LoRA
+([lvladikov/Krea2-Turbo-Distill-3step-LoRA](https://huggingface.co/lvladikov/Krea2-Turbo-Distill-3step-LoRA))
+and the core Kitchen int8 attention (`ModelAttentionBackend`); their quality
+graphs use the LC123 node pack's LC Speed Boost KSampler
+([ComfyUI_LC123_nodes](https://github.com/lonecatone23/ComfyUI_LC123_nodes)).
+The relight graph uses ComfyUI's `ForecastCache`, and the compose graph caches
+the Qwen-Image 2.1 text/reference prefix with `QwenImage21Cache`.
+All of these packs and weights are in the comfyui-imagine manifest, so the
+setup check installs them; `workflows/README.md` names the graphs that use them.
 
 **Installed for you:** every action that runs in ComfyUI except the two voice
 ones. With the
@@ -180,14 +202,15 @@ ones. With the
 needs them downloads the weights above from Hugging Face and the node packs
 they use:
 
-- Krea 2, Segments, Remove background: about 22.6 GB. On an RTX 50 (Blackwell)
+- Krea 2, Segments, Remove background: about 23 GB (the 3-step distillation LoRA included). On an RTX 50 (Blackwell)
   it takes the NVFP4 build of Krea 2 instead: 7.7 GB rather than 13.5, and on
   an RTX 5070 Ti about 11% faster with 3.5 GB less VRAM at the same quality.
-- MiniMax H3 video: about 76 GB with the NVFP4 text encoder on an RTX 50, or
-  about 88 GB with the INT8 one on other cards; each action downloads only the
-  files it uses.
+- MiniMax H3 video: about 82 GB with the NVFP4 text encoder on an RTX 50, or
+  about 93 GB with the INT8 one on other cards (the pi-H3 2-step and 4-step
+  adapters, the 3D latent upscaler and the Sol-H3-VAE included); each action
+  downloads only the files it uses.
 - Music: about 14.3 GB.
-- Compose (Qwen-Image 2.1): about 17.3 GB.
+- Compose (Qwen-Image 2.1): about 18 GB, the viggle turbo LoRA included.
 - Relight (FLUX.3 Klein): about 5.6 GB on an RTX 50 (NVFP4), 6.2 GB on other
   cards, on top of the Krea 2 text encoder. Its
   weights are in a **gated** repo: accept the licence on
@@ -195,8 +218,9 @@ they use:
   with your Hugging Face account and put a token of that account in
   Settings → ComfyUI setup; without one, the chat says so before anything is
   downloaded.
-- Upscale: photo 4.8 GB on an RTX 50 (8.3 GB on other cards), video 2.0 GB
-  (3.5 GB), plus a 0.5 GB VAE; long videos also use Video Helper Suite.
+- Upscale: photo or short video about 5.3 GB (RelayVSR x4 or x2 with its
+  Flash VAE); long videos use SeedVR2 (about 2.0-3.5 GB) plus a 0.5 GB VAE and
+  Video Helper Suite.
 
 Most of the H3 node packs are marked **Flagged** in the Comfy Registry, and a
 few come straight from GitHub because the registry does not carry them. Imagine
@@ -220,7 +244,9 @@ recommended — Segments, Recreate and the photo descriptions need it.
 - `git`, to get the code and to update it.
 - `ffmpeg` and `ffprobe` on the `PATH`: thumbnails, crops, trims and every
   video step use them (`apt install ffmpeg` on Debian/Ubuntu).
-- A reachable ComfyUI (0.45 or newer) with the **comfyui-imagine** pack — see
+- A reachable ComfyUI (0.50 or newer: the shipped graphs use `ForecastCache`
+  and `QwenImage21Cache`, and the native RelayVSR nodes and Spark attention
+  introduced in 0.48) with the **comfyui-imagine** pack — see
   [The ComfyUI pack](#the-comfyui-pack). It installs the models and nodes of the
   Krea 2 actions by itself; for the other actions, the custom nodes and weights
   their graphs name go in by hand. **Weights are not included in this repository.**
@@ -473,7 +499,7 @@ The files live in two places:
 | Where | What |
 |---|---|
 | Paths in `config.yaml`, read relative to that file (`./data/…` in the example) | the media the studio makes (`toolComfy.outputDir`), the password hash (`passwordFile`) and the cookie secret (`secretFile`) |
-| `<data>`: `$IMAGINE_HOME`, or `~/.imagine` when the variable is not set | projects, likes and tags, thumbnails, installed plugins and language packs, custom workflows, custom covers, and the settings the page writes |
+| `<data>`: `$IMAGINE_HOME`, or `~/.imagine` when the variable is not set | projects, likes and tags, thumbnails, installed plugins and language packs, custom workflows (graph, settings and cover), and the settings the page writes |
 
 Back up both. Pointing `toolComfy.outputDir` inside `<data>` keeps everything
 in one folder.
@@ -501,15 +527,6 @@ The sixteen models of the home page live in `shared/imagine-templates.ts`: the
 fields a form asks for, the runs of each model, and the expansion that turns
 answers into runs. [docs/templates.md](docs/templates.md) explains the shape, the
 chains, and the two runs that are composed by ffmpeg instead of a model.
-
-## The home covers
-
-The cards on the home page come with covers made with the studio itself, from
-invented subjects (`web/public/imagine/`). To use your own, pick an action in
-**Settings → Workflows** and choose a file under "Cover for this action" (an
-image or a short video), or put files named after the card's key into
-`<data>/covers/` (for example `<data>/covers/video.webp`). Your covers live in
-the data directory, win over the shipped ones, and updates do not touch them.
 
 ## Languages
 
@@ -570,8 +587,9 @@ into the `index.mjs` the host loads, inlining the host modules it imports.
 
 This is a working studio published as-is, not a framework. The graphs are tied to
 specific model families (Krea 2 for images, MiniMax H3 for video; Qwen-Image,
-FLUX.3 Klein, SeedVR2 and MiniMax Music for single actions) because
-that is what the recipes were measured on. Other families work if you write the graph.
+FLUX.3 Klein, RelayVSR and SeedVR2 for upscaling, MiniMax Music for music)
+because that is what the recipes were measured on. Other families work if you
+write the graph.
 
 ## When it is not for you
 
@@ -580,8 +598,9 @@ Say it early, so nobody installs 22 GB to find out:
 - **You want to build graphs by hand.** ComfyUI itself does that better: the
   studio picks the graph. It is a front door, not an editor — you can point an
   action at your own graph, but you will not wire nodes on a canvas here.
-- **You have 8 GB of VRAM.** Photos start at about 16 GB comfortably; the video
-  recipes want 24 GB and minutes per clip.
+- **You have 8 GB of VRAM.** The shipped graphs were measured on 12 GB of VRAM
+  and 32 GB of RAM (a 1080x1920 still in about half a minute, a 3 s clip at
+  0.9 MP in about a minute); 8 GB was not tested.
 - **You need Windows signing or a support contract.** The installer is not
   signed yet, and this is a project, not a product: answers come when they come.
 - **You want a cloud service.** Nothing runs outside your machine except the
@@ -621,6 +640,10 @@ Imagine was built with a lot of help, and it shows in the code and in the studio
   Harness (see `NOTICE`), and DeepSeek models drive its chat.
 - **[Qwen](https://qwen.ai)** (Alibaba) — Qwen-Image and the Qwen3-VL text and
   vision encoders behind Krea 2, MiniMax H3 and FLUX.3 Klein in these graphs.
+- **[OpenCode](https://opencode.ai)** — coding agent on some of the machines
+  the studio was built on, for code, reviews and tests.
+- **Hermes** — the self-hosted assistant in the same home lab, for
+  cross-checks, logs and measurements.
 
 - **Openjutsu**, **[D3voz's one-click swap nodes](https://github.com/D3voz/comfyui-h3-oneclick-swap)**
   and **[ethanfel's MiniMax H3 Context Loop](https://github.com/ethanfel/ComfyUI-MiniMaxH3-Context-Loop)**

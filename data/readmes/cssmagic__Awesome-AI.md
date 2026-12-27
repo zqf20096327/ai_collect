@@ -255,6 +255,9 @@ A curated guide to using and building with AI, covering large language models (L
 	* [Memory Cloud](https://www.memcloud.app) — save project decisions and preferences in the cloud and reuse them across devices in Claude Code, Codex, and Cursor. Reading or writing memories via MCP requires signing in or providing a device token. The [client, CLI, MCP server, and plugins](https://github.com/DomiAi2026/memory-cloud) are open source under Apache 2.0. The hosted service is closed source.
 	* [Vesper](https://github.com/Kernel-Hunter/vesper) — an MIT-licensed coding agent for the terminal and desktop. It shows each edit as a diff and asks before making changes unless you turn that off. Use a cloud provider with your own API key, or a local model through Ollama or LM Studio.
 	* [Superaligned](https://github.com/superaligned-to/superaligned) — share memories across Claude Code, Codex, and Cursor via MCP. Corrections replace the active memory and preserve the previous version in its history. Run locally with PostgreSQL 18, self-host with Docker Compose, or use the hosted service. MIT-licensed.
+	* [Depot Review Agents](https://depot.dev/docs/review-agents/overview) — choose a model and write instructions for reviewing code changes. The agent can run commands, builds, and tests in a disposable cloud sandbox and report findings as GitHub checks.
+		* [Paid plans](https://depot.dev/pricing) start at $20/month with a 7-day trial. Sandbox compute and model tokens are billed separately.
+	* [AgentTraceLab](https://github.com/Maffiay/agent-tracelab) — replay five agent failures locally, including retry loops and malformed tool calls, to compare runs with and without safeguards. Inspect traces offline or export them to Sentry or OpenTelemetry. MIT-licensed. Requires Node.js 22 or later, no model API key needed for replay.
 
 
 
@@ -530,6 +533,7 @@ This list is updated regularly.
 * [Offline GIF Editor](https://offlinegifeditor.com/) — crop and compress animated GIFs for free in your browser without signing up or uploading files. The optional AI portrait cutout tool downloads the U²-Net model on first use and runs it locally. Export to MP4, WebP or APNG.
 * [PixGT](https://www.pixgt.cn) — upload product photos to create lifestyle images and short videos. Show clothing and accessories on different models and change their poses. Sign up for a free trial.
 * [cv.cm Depth Map Generator](https://cv.cm/en/depth-map/) — turn a photo into a depth map in your browser with Depth Anything V2 Small. Download a grayscale or color PNG at the photo’s size for ControlNet, Blender displacement, or 3D photo effects. The model (about 25–100 MB) downloads once, and the photo is not uploaded. Free, no sign-up. Depth is relative, not in meters.
+* [Refto](https://refto.one/) — organize images, videos, PDFs, and web pages on your Mac. Search with on-device models using text or a similar image. AI assistants can access the library via a local MCP server. Requires macOS 15 or later on Apple silicon. Sign in with a free account to download. Each Mac gets a 15-day trial. A one-time licence for two Macs costs $12.99.
 * AI background removal: [Four free AI background removers, with a surprising fourth pick (in Chinese)](https://www.cssmagic.net/blog/wx/56).
 
 ### Writing and Presentations
@@ -548,10 +552,4 @@ This list is updated regularly.
 * [GuruTrans](https://gurutrans.app/) — a translation and text tool covering language pairs such as Chinese–English and Japanese–English, as well as Greek. Rewrite English in historical styles such as Shakespeare’s, or convert Morse code. Registered users get five free translations per day. Additional uses require a one-time credit pack.
 * [Unive AI](https://unive.ai/) — a US college application coach. Its [essay grader](https://unive.ai/college-essay-grader) reviews a draft against the application prompt and suggests revisions to specific sentences. One essay review is free without an account. The application workspace also matches students with colleges and scholarships based on their grades, activities, and goals, and tracks deadlines.
 * [Inplain](https://inplain.app/) — turn AI output into editable slides, reports, spreadsheets, or dashboards and share them via a live link. Includes a [CLI and MCP server](https://github.com/io-oi-ai/inplain). Sign-up includes 200 free credits.
-* [AwkwardReply AI](https://awkwardreply.io) — paste a message or upload a screenshot to draft a reply to a colleague, client or friend. Choose from five tones and draft follow-ups. Get five free generations a day without signing up. The limit resets at midnight UTC.
-* [Pagora](https://trypagora.com/) — turn reports, spreadsheets or meeting notes into slides. Present online or export an editable PowerPoint file. Sign up for trial credits without a credit card. Pages published on the free plan show “Made with Pagora”. [Pro](https://trypagora.com/pricing) costs $20 a month for 7,000 credits that expire at the end of each month.
-* [Cue Office](https://cueoffice.ai/) — view Word, Excel, PowerPoint and PDF files for free on Windows and macOS. Editing, exporting, advanced PDF tools and AI writing or formatting may require a [paid plan](https://cueoffice.ai/terms).
-
-### Content Analysis, Recognition, and Summarization
-
-* [AssetFeed AI Content Detector](https://assetfeed.com/ai-content-detector) — estimates whether English text is AI-generated. It requires at least 50 words and returns an overall score, with suspected passages highlighted for
+* [AwkwardReply AI](https://awkwardreply.io) — 

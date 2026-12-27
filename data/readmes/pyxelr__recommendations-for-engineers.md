@@ -987,6 +987,7 @@ As there are many, I highly encourage you to check my custom feeds:
 - [Mathlab Graphing Calculator](https://www.mathlab.app/) ← scientific, graphing, fraction and matrix calculator in one app
 - [MMKV](https://github.com/Tencent/MMKV) ← efficient, small mobile key-value storage framework developed by WeChat. Works on iOS and Android
 - [Mobile Verification Toolkit](https://github.com/mvt-project/mvt) ← forensic tool to look for signs of infection in smartphone devices
+- [Morphe](https://morphe.software/) ← patches YouTube, YouTube Music and Reddit apps to block ads and add customisation
 - [Network Analyzer](https://techet.net/netanalyzer/) ← network analysis, scanning and problem detection
 - [One Calendar](https://www.onecalendar.nl/) ← manage all your calendars on all your devices
 - [Paprika](https://github.com/GeoffreyHecht/paprika) ← toolkit to detect some code smells in analysed Android applications
@@ -1010,7 +1011,6 @@ As there are many, I highly encourage you to check my custom feeds:
 - [WiGLE WiFi Wardriving](https://play.google.com/store/apps/details?id=net.wigle.wigleandroid) ← open source network observation, positioning, and display client from the world's largest queryable database of wireless networks
 - [Winlator](https://winlator.org/index.php) ← Android application that lets you to run Windows (x86_64) applications with [Wine](https://www.winehq.org/) and [Box86/Box64](https://github.com/ptitSeb)
 - [Yanosik](https://play.google.com/store/apps/details?id=pl.neptis.yanosik.mobi.android&hl=pl) ← navigation for Polish roads that provides real-time alerts about police patrols, speed checks, accidents. You can use it in Android Auto in the background, while using Google Maps
-- [YouTube ReVanced](https://github.com/ReVanced/revanced-manager) ← official replacement for YouTube Vanced
 
 **[⬆ Back to Contents](#contents)**
 
@@ -1195,4 +1195,4 @@ As there are many, I highly encourage you to check my custom feeds:
 
 ### programming
 
-- [Andrzej on Software](https://www.spreaker.com/show/andrzej-krzywdas-show) ← software, including but not limited to Ruby, JS, OOP, DDD, CQRS, AI
+- [Andrzej on Software](https://www.spreaker.com/show/andrzej-krzywdas-show) ← software, including but not limited to Ruby, JS, OOP, D

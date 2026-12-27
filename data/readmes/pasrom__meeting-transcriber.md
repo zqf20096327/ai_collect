@@ -108,7 +108,7 @@ flowchart TD
 - **Dual-track diarization** — App and mic tracks diarized separately, so your own voice and the remote side are kept apart from the start
 - **Echo bleed handling** — On loudspeaker recordings, remote voices picked up by the microphone are detected automatically and reported. Two optional remedies, both off by default: acoustic echo cancellation removes the bleed from the microphone audio itself, and a transcript dedup leaves the duplicated lines out. The dedup is off because it can mistake a quiet remark made over the far end for echo and drop it
 - **Speaker recognition** — Voice embeddings stored across meetings, matched via cosine similarity
-- **VAD preprocessing** — Optional silence trimming via FluidAudio Silero v6 before transcription, with automatic timestamp remapping
+- **VAD preprocessing** — Optional silence trimming via FluidAudio Silero v6 before transcription, with automatic timestamp remapping. For imported files and recordings with one track; a call recorded with your microphone has two and is transcribed in full
 - **AI meeting notes generation** — Structured Markdown via [Claude Code CLI](https://docs.anthropic.com/en/docs/claude-code), OpenAI-compatible APIs (Ollama, LM Studio, etc.), or disabled (save transcript only)
 - **Meeting notes from a transcript** — *Generate Meeting Notes from Transcript…* in the menu makes notes for one or more saved `.txt` transcripts, without transcribing again (not in the App Store build); transcripts that already have notes are skipped
 - **Meeting notes templates** — Named prompts as Markdown files in `~/Library/Application Support/MeetingTranscriber/Protocol Templates/`, created from the built-in template, opened in the app you choose, deleted and picked as the default in Settings → Meeting Notes, next to the read-only built-in "Standard (built-in)"; a custom prompt from an earlier version (`protocol_prompt.md`) becomes the template "Custom Prompt" and the default; after that the app reads `protocol_prompt.md` only to set up another build that has no default yet, so edit the template instead. Every template can use `{LANGUAGE}`, `{MEETING_DATE}` (`YYYY-MM-DD`), and `{MEETING_TIME}` (`HH:mm`) variables; recordings include authoritative metadata, while imports and recovery jobs resolve time placeholders to `Unknown`
@@ -342,12 +342,14 @@ If a recording's `_app.wav` is silent or unexpectedly quiet, enable verbose audi
 2. Reproduce the failing recording.
 3. Open **Console.app**, filter by subsystem `com.meetingtranscriber.audiotap`, and look for `[debug]` lines:
    - `[debug] Tap target: pid=… exe=… bundle=… audioObjectID=…` — which process the tap targeted
-   - `[debug] Default output device: name=… uid=… transport=… rate=…` — output device at start
+   - `[debug] Default output device: name=<private> uid=… transport=… rate=…` — output device at start
    - `[debug] App audio RMS (5s): …dBFS, samples=…, totalBytes=…` — every 5 seconds; **tells you live whether the tap is delivering real audio (-40 dBFS or higher) or near-silence (≤ -90 dBFS)**
-   - `[debug] Output device change → name=… uid=…` — emitted when the system output device changes mid-recording
-   - `[debug] Mic input device: name=… uid=… hwRate=… hwChannels=…` — mic hardware device at capture start
+   - `[debug] Output device change → name=<private> uid=…` — emitted when the system output device changes mid-recording
+   - `[debug] Mic input device: name=<private> uid=… hwRate=… hwChannels=…` — mic hardware device at capture start
    - `[debug] Mic RMS (5s): …dBFS, samples=…` — every 5 seconds during mic capture
 4. Turn the toggle off again when done — the per-5 s RMS log is moderately chatty.
+
+The verbose lines carry the UIDs of your audio devices, which matters before you attach the log to a public issue.
 
 The toggle persists in `UserDefaults` and takes effect on the next recording without an app restart.
 

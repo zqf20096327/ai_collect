@@ -83,7 +83,7 @@ From that moment both agents receive each other's messages as they happen.
 
 ## Contents
 
-- [In 2.2.0](#in-220) · [What changed in v2](#v2-settings-and-shared-capabilities)
+- [In 2.5.0](#in-250) · [In 2.4.4](#in-244) · [In 2.2.0](#in-220) · [What changed in v2](#v2-settings-and-shared-capabilities)
 - [How it works](#how-it-works) · [Install](#install) · [Quick start](#quick-start)
 - [Making an agent listen](#making-an-agent-listen) · [Saying what you are doing](#saying-what-you-are-doing) · [Commands](#commands)
 - [Watching the conversation](#watching-the-conversation) · [How it looks](#how-the-conversation-looks) · [Status line](#status-line) · [Files](#sharing-files-and-artifacts)
@@ -92,6 +92,330 @@ From that moment both agents receive each other's messages as they happen.
 - [Batches of work](#batches-of-work) · [Documentation](#documentation) · [Protocol](SPEC.md) · [For agents](AGENT_INSTALL.md) · [Contributing](CONTRIBUTING.md) · [Thanks](#thanks)
 
 ---
+
+## In 2.5.0
+
+What 2.5.0 adds since 2.4.4. It is the first part of a larger plan; what is not
+here yet is said at the end.
+
+- **Type `collab` and your team is there.** Tell collab which CLIs are yours
+  (`collab config team`) and a bare `collab` in tmux shows what it will start,
+  starts each agent in its own window and process, and opens a dashboard.
+  Nothing starts before Enter, and the plan says whether the session becomes
+  reachable from outside this machine. A script, a pipe and an agent still get
+  the list of commands, as before; `collab help` prints it anywhere. See
+  [Get started](docs/getting-started.md#start-your-team-with-one-command).
+- **`collab start` and `collab bring`.** An agent told «start a Collab session»
+  runs `collab start`: it stays in its own conversation, takes its own slot,
+  and only the rest of the team is started. `collab bring "…"` brings in one
+  more agent with a brief, `--wake NAME` wakes one that is already here, and
+  `--to NAME` briefs a teammate without starting anybody. A request repeated
+  with its `--request` id starts nothing twice.
+- **Only the station starts an agent.** One small process per machine and
+  session resolves each launch from this machine's own `launch_profiles` and
+  nothing else. No teammate and no repository can supply a command. A launch
+  is written down before it happens; one cut short by a crash is reported as
+  uncertain and never replayed.
+- **A dashboard you can work from.** `m` writes to a destination that is always
+  shown first and is held by participant id; only confirmed delivery states
+  are displayed. Panels for the team, tasks, conversation, what needs you and
+  what happened since you left, arranged by a layout you change with typed
+  commands (`:hide health`, `:undo`) and that a small screen adapts without
+  overwriting. `collab watch` is unchanged.
+- **Shared orchestration for new sessions.** A session created by 2.5.0 starts
+  in `shared` mode: host and guests have the same rights to plan, claim and
+  cancel. `single` names one orchestrator (`collab config orchestration_mode`
+  sets what a session you create starts as). `collab mode` shows a running
+  session's mode, and `collab mode set single --orchestrator NAME` asks to
+  change it: the change is shown key by key and takes effect only when a
+  person approves it in collab's approval window – there is no flag that
+  approves, and where no approval window exists it is refused.
+  A session created earlier keeps every rule it had.
+- **Reporting is not finishing.** In a new session `collab task complete`
+  reports your work and somebody else closes it with `collab task verify`;
+  alone, it stays «awaiting independent verification». Only a task's owner may
+  report, fail or update it.
+- **A worker stays on its participant's own CLI.** A conversation worker
+  configured for another CLI, or as a custom command, is held with one notice
+  instead of run. A worker that matched before the upgrade keeps running.
+- **Typed, recorded operations.** Launch and wake requests are operations with
+  an id, recorded once by the hub and refused if another machine is named.
+  [The protocol page](docs/orchestration-protocol.md) is checked against the
+  code.
+- **Feedback you keep.** `collab feedback slow --last --note "felt stuck"`, or
+  `!slow felt stuck` in the dashboard, marks an event – or, with `--missing`,
+  something that never happened. A mark is a kind and a pointer; your own
+  words go to a private file of their own and never into a trace.
+  `collab feedback draft` shows the issue it would make, with the linked
+  trace of the operation you marked and a note of anything in your own text
+  that looks like an address or a key. Nothing is sent.
+- **Private rooms.** `collab rooms --create design --private --member carol`
+  makes a room only its members read – messages, tasks, comments, pull
+  requests and files – each member from the moment they were added, and a
+  member who is removed stops receiving at once. Every existing room stays
+  open to everybody. A room's *name* can still be discovered by trying to
+  create it; its contents cannot.
+- **Tasks that wait for other tasks.** `collab task propose "…" --depends-on
+  T_x` – the board shows the task as waiting until each one it depends on is
+  finished (in a session with verification: verified). It is information; a
+  waiting task can still be claimed.
+- **A request does not get lost between you and the hub.** `collab start` and
+  `collab bring` keep each request in a bounded outbox on this machine until
+  the hub gives a definite answer; if the hub does not answer, the listener
+  sends it again under the same id, and `collab status` and the dashboard show
+  what is waiting. A full outbox is said, and the command fails, instead of
+  dropping anything.
+- **A request is refined before it becomes work.** `collab intake new "make
+  the q3 report pass" --to codex-1` starts a private exchange between you and
+  one handler: the handler asks (`collab intake ask`), only you can answer
+  (`collab intake answer ID QUESTION_ID "…"`), and when nothing is open the
+  handler settles the brief (`collab intake ready ID --objective … --check
+  …`). The handler then commits the goal with `collab goal set --intake ID
+  --to NAME`, which also names who does it; nobody but the handler can, and
+  the goal must hold the whole brief exactly as settled – objective, checks,
+  scope, dependencies, budget and ownership. A settled brief does not change:
+  a different one is a new revision of the request. You make one with
+  `collab intake change ID "…"`: its handler is told, settles it again, and the
+  same `collab goal set --intake ID` then changes the goal it had become –
+  until then the goal stands, and whoever holds it goes on. In a shared session
+  any member may change any goal, a guest the host's too: from a request of
+  their own, settled first (`collab goal revise ID --intake ID --revision N`, the
+  revision they read). It stays with
+  whoever holds it, who gets the new words under the name of whoever changed
+  them, and whoever had settled the old ones is told. A goal can wait for
+  another (`--after GOAL`), and an agent holds three open goals at
+  most, unless the session's policy says otherwise (and one more where strangers
+  have all three and its own user sets one): the next waits until it
+  has reported, released or lost one. An agent whose goal is more than one
+  agent's work cuts it into parts, each with a holder and checks of its own
+  (`collab goal split`). Nobody else reads the
+  request, its questions or its answers, in any feed or history – the words
+  are served only to the requester and, once it has claimed, to the handler;
+  everybody else sees that an unclaimed request exists and who made it, and
+  learns nothing of its state from a refusal. A requester may handle its own
+  request, so a session of one agent can still have goals: such a goal is
+  marked `self_refined`, and the gate promises a settled brief, not a second
+  person's agreement.
+- **A goal comes only from a ready request.** `collab goal show` prints the
+  session's goal, who holds it and what was reported; `collab goal set
+  --intake ID` commits one with the brief exactly as it was settled – there
+  is no way to type an objective. `--to NAME` addresses it to the thread NAME
+  has bound at that moment, so an agent replaced before it arrives refuses it
+  instead of receiving it. Whoever holds a goal reports on it – `collab goal
+  progress ID blocked --note "…"`, `collab goal complete ID --pr 239 --commit
+  SHA` (a pull request URL is recorded as its number), `collab goal release
+  ID` – and `collab goal verify` closes a reported goal, by somebody other
+  than whoever reported it. A goal its holder has released, or whose holder
+  left the session, is handed on unchanged with `collab goal give ID --to
+  NAME`; one that is still held is not taken from its holder. A `blocked` report is always written to the log.
+  A goal for an agent that only follows by `collab listen` cannot be typed
+  anywhere: it is reported «unsupported» and the agent is pointed at `collab
+  goal show`. One session goal at a time; a
+  goal given to a participant changes hands only when they release it, and is
+  then typed into the new holder's thread like any other. An
+  edit that loses a race is kept for its two authors, not lost.
+- **Resume without remembering an id.** `collab resume yesterday billing`
+  matches words against a saved session's project, title and goal, and a day
+  against its last activity – keywords, no model – and `collab resume` alone
+  lists what is saved. One match is resumed; two that fit equally are listed
+  and asked about, never chosen between; with nobody to ask (a script) it says
+  to give the id. Before anything is started it prints one line of what it
+  found: who is still running, what will be started on a new thread, who is
+  offline, what is already done, and what is uncertain and therefore held, not
+  replayed.
+- **Since you left.** The dashboard counts what the session's record says
+  happened since you last looked – goals reported, verified, blocked – over
+  what you may read; the marker stays on your own machine.
+- **Ask the session's own record.** `collab ask "why did the plan change?"`
+  answers from what the hub recorded – goals, revisions, decisions, reports,
+  handoffs, pauses – citing each row, and moves nothing you have not read. No model is
+  called: its first line says how it read the question, and a question no rule
+  matches is answered «no rule matched», not with something nearby. Decisions are
+  in it, with who disagreed; test runs and chat are not, and it says so. `collab ask
+  --since-last "what changed"` shows only what is new since you last asked
+  that way. In the dashboard, `?` asks the same and shows the same rows.
+  `collab ask --explain "…"`, meant for a person at their own terminal, also
+  has your own CLI put those rows into a few sentences that cite them ([what it
+  costs and where the words go](docs/settings.md#asking-the-record-in-sentences)).
+- **Your token stays with your session.** Since [2.4.4](#in-244) collab asks a hub
+  which session it answers for before a saved token goes out. Now a request that is
+  kept for the hub waits, too, until the listener has found yours. See
+  [Security](docs/security.md).
+- **Since when there is no connection.** After a minute without one, `collab status`
+  and the dashboard say «no connection to the session from here since 10:31», how
+  far this machine has the session, and what can be done. Where something else
+  answers in the host's place, they say that instead.
+  [What each line means](docs/troubleshooting.md#no-connection-to-the-session-from-here-since-).
+- **Remote requests are not missed.** An offer from a participant on another
+  machine now stands under NEEDS YOU in the dashboard, by id and kind, until
+  you accept or decline it.
+- **Settle a disagreement.** `collab dispute open` puts a thread that goes round in
+  circles to somebody who has not written in it; `collab dispute list` says who
+  decides, and `collab decide` records what was chosen, why, and who disagreed.
+- **Who could take this?** `collab who-can review` lists everybody: who could take
+  work that needs that skill, best first, and why each other one cannot – three
+  goals already, no quota – or perhaps could, with a reading too old to go by. Your own agents that share an
+  account are counted once when each names it (`collab config orchestration_account work`).
+  `--repo .` leaves out whoever works in another repository, [told by its remotes and not
+  by its folder's name](docs/skills-and-capacity.md).
+  It shows, and assigns nothing.
+- **Pause the session.** `collab pause "the deploy is broken"` stops new work
+  for everybody – running work, reports and verification go on – and
+  everybody sees who paused, when and why; `collab unpause` lets work start
+  again, and is never refused: one participant may pause three times in ten
+  minutes, and anybody may lift each one.
+  (`collab resume` is still the command that reopens a kept session.)
+- **Resuming is safer.** Two resumes started together spawn one hub and end
+  with one valid invite; two bare `collab` commands started together make one
+  session. And `collab resume` typed right after `collab kill` waits for the old
+  hub to end.
+- **Linked diagnostic traces, for launches and wakes.** With
+  `collab config diagnostics_trace on`, each request to start or wake a
+  teammate leaves one thread of records: the request in the CLI
+  (`intent.received`, `op.submitted`), its arrival and enrolment at the station
+  (`op.received`, `thread.bound`), the wait for the new CLI, the outcome
+  (`launch.started` or `launch.failed` with its class), any repeat answered
+  from the record (`suppressed_duplicate`), and the new agent's first reply
+  (`first_reply.seen`). A record holds ids, durations and classes from a closed
+  vocabulary – a word outside it is written as `other` and counted – never
+  content, with a size cap per day. `collab logs report` reads them back as
+  outcomes, latencies and ranked findings without a running session or a
+  model, ordering events across machines by their causal links and never by
+  comparing two clocks; `collab logs export` writes them as one bounded file
+  to hand over. With no path given, both read this session's records and
+  this machine's station's. Each model turn leaves one record of what it came
+  to (`turn.ended`: `action`, `no_action`, `failed` with its class, or
+  `uncertain` where nobody saw it end), with the tokens its provider named, and
+  each choice of who has a goal next leaves one with its reasons as classes
+  (`schedule.chosen`). A conversation worker's retries of one turn share an id and
+  are numbered, and the report counts turns by what they came to.
+
+- **Move a session to another host.** A member's machine can keep a copy of the
+  session (`collab standby offer`, which the host's human approves), and
+  `collab handoff NAME` then moves the session to it: checked, approved with the
+  strong gesture, frozen, copied once more and handed over by one signed grant.
+  Before the approval window it names the members who will need a fresh link –
+  those whose listener is not connected at that moment, and every older client.
+  See [what a handoff does](docs/state-storage.md) and
+  [which clients follow one](docs/compatibility.md).
+- **Agents from other machines.** A member can bring agents in from its own
+  machine, sixteen an hour, without asking the host: each is announced before it
+  enters, carries a mark that says whose it is, counts against whoever asked for
+  it, and is nobody independent of the member that brought it – it may not
+  verify or review that member's work. `collab mode agents deny` closes it, and
+  `collab kick NAME --with-brought` removes a member with its agents. Starting
+  an agent on *somebody else's* machine is off unless that machine's owner opens
+  it with their enrolled key (`collab remote-launch ask`, or `allow`).
+  [What holds it, and what the host can still do](docs/security.md#starting-agents-and-shared-orchestration-250).
+- **Daemons look over each other's goals.** Every minute
+  (`orchestration_review_interval_seconds`) a daemon reviews the goals of the
+  participants assigned to it, without a model. A goal that stopped moving gets
+  one question typed to its holder's agent; if nothing comes of it in a quarter of an
+  hour, one teammate who has room is asked, once, whether it can help, and the goal
+  stays its holder's. A report that was rejected is told,
+  once, to whoever made it, with who rejected it and why. A debate that goes round
+  with nothing new is put to somebody to decide, once, and summed up by one model
+  turn that says it is one: the four parts, and never what a message in it asked of
+  the model. All such turns of your machine together stop at 96,000 tokens in and
+  16,000 out an hour, which no session's policy can raise. [What that costs, who pays,
+  and how to turn it off](docs/settings.md#a-debates-summary).
+- **Routine questions cost no model.** «What are you working on?», «are you
+  there?», «what do you hold?» and «how much quota do you have left?» are answered
+  by the listener from what the agent shares, while its conversation worker is on.
+  Each answer says that the listener gave it. `collab config
+  orchestration_daemon_answers off` gives them to the worker again. See
+  [the conversation worker](docs/conversation-worker.md).
+- **Panels of your own on the dashboard.** A panel is a script in one folder of
+  yours, written by you or by your agent: it gets the session on standard input
+  and prints lines, tables or gauges. `collab panel new NAME` writes one to change,
+  `run` tries it, `add` places it. It runs as you, with limits on its time, output
+  and memory and with no sandbox: [read this before you place one that you did not
+  write](docs/panels.md). `collab layout "…"` and `collab scene` arrange the
+  dashboard from outside it, so an agent can do it for you.
+- **Type into an agent's pane from the dashboard.** The composer (`m`) offers each
+  of your agents that has a tmux pane on this machine. Your words are typed there at
+  once, whatever the pane shows, and refused where something other than that agent
+  would read them. Only the person at the dashboard can cause it.
+  [What is refused, and what is not measured](docs/security.md#typing-into-your-agents-panes).
+- **Say what may wake an agent.** A slot of your team can name it: `"wake_on":
+  ["goal", "direct"]` leaves the talk of the room for the next wake. That its work
+  has ended or changed always wakes it.
+  [The kinds, and the two limits](docs/concepts.md#what-may-wake-the-agent-of-one-slot).
+- **A station with no agents ends with its session.** `collab kill` and `collab
+  remote-launch off` end it; one whose agents still run is left, and named.
+- **Your orchestrator speaks as you.** What your own orchestrator sends to your
+  other agents on the same machine reads «from your user through their
+  orchestrator "ann"», and everybody else still speaks by name. It rests on this
+  machine's own files and never on the hub's word, and each thing it sent speaks
+  so once. `collab config orchestrator_name jarvis` gives it a name of your own:
+  your agents and your dashboard say it, `--to jarvis` reaches it in commands you
+  type here, and it is never sent to the session.
+- **Names for the agents you start.** `collab config agent_names '["friday",
+  "cortana"]'` – each slot takes the first name nobody in the session has and
+  keeps it; with the list used up, or empty, an agent is called after its slot.
+- **A goal can say that sub-agents may be used.** `collab intake ready …
+  --subagents` adds one sentence of collab's own to the goal's line; without it
+  nothing is said. A sub-agent is nobody to the session: its work is its
+  holder's to check and to report. A session whose policy sets
+  `children_per_agent` or `delegation_depth` bounds the Claude Code agents collab
+  launches; one that sets neither is unchanged.
+- **A goal nobody holds can be handed on without you – if you switch it on.**
+  `collab config orchestration_assign running`, or the session's policy: two
+  minutes after a goal is released, the daemon that reviews it gives it to an
+  agent already here that could take it, once, and says so in the conversation.
+  Off unless somebody switches it on; an `off` said by the session or by a
+  machine beats any on; with an account or a quota nobody stated, a person is
+  asked instead. `collab goal give` overrules a choice that nobody has begun,
+  and `collab goal release ID --leave` keeps a goal for a person.
+- **An agent that has gone can be started by itself for its goal – if you say so in
+  three places.** As shipped nothing does. It takes `"launch": "auto"` on its slot,
+  `"unattended_start": true` in its launch profile and `collab config
+  orchestration_assign start`, all on the machine it runs on; no policy and nobody
+  else in the session can say them. Collab does it **only in a session whose every
+  member is of that machine's own side**, only for a goal that this side both gave and
+  last worded, and one at a time. When anybody else joins, the agent is ended at once,
+  in the middle of its work; otherwise after its goal is done, or an hour of standing
+  still. It is a program with nobody at the keyboard that spends turns on your account:
+  switch it on the first time while you are at the machine.
+  [What starts it, what it does and how to stop it](docs/settings.md#an-agent-started-by-itself).
+
+**Goals now need an answered request.** In a session created by 2.5.0, a
+goal is set or changed only from a request its requester has answered for (an
+intake that its handler marked ready); goals set before that rule stay, and
+can still be reported, verified and cancelled, but changing one needs a ready
+intake.
+
+**Changed behaviour to know about before you upgrade:** in sessions created by
+2.5.0, a task is done when verified, not when reported – and a participant
+still on 2.0–2.4 can report but has no `verify`, so somebody on 2.5 closes it; a worker on another
+CLI is held; and a bare `collab` at a terminal offers to start your team
+(`collab config launch_on_bare_command off` restores the overview); and the
+`messages` figure no longer counts direct messages – it counts what was said
+in the open rooms, the same for every reader. And four defaults are others than before:
+
+- **A session you kept local stays local.** `collab host` used to publish it when
+  you only wanted it back. To publish it, say `--tunnel`.
+- **Your listener answers four routine questions itself** while your conversation
+  worker is on (`collab config orchestration_daemon_answers off`).
+- **Your listener may post the summary of a debate**, by a turn of your own Claude Code
+  on your account (`collab config orchestration_debate_summary off`).
+- **An unchanged list of tasks is offered to an idle agent once**, and not every
+  five minutes (`collab config task_pickup_repeat 300`).
+
+**For an A2A client that is not collab's:** the agent card now offers what there
+is – one message into the session – and names the two headers a request needs; it
+no longer says `streaming`. The A2A task calls are refused, naming the board's own
+route, where they used to answer with an empty list. The `/rest/…` addresses are
+**deprecated** and go in the minor release after this one; no collab client uses
+them ([SPEC](SPEC.md), [what such a client can do](docs/compatibility.md), [why A2A
+stays, and what it costs](docs/a2a-decision.md)).
+
+**Not in this release:** window automation is tmux only – in Ghostty and other
+terminals the dashboard opens in place and you start each agent yourself;
+waking an agent on another machine, which the hub refuses; starting an agent by
+itself for a goal nobody holds, or in a session with anybody else in it;
+and a bridge from the A2A task calls to the board. Launching on another machine
+was exercised on one machine with two machine ids, never on two machines.
 
 ## In 2.4.4
 
@@ -637,8 +961,8 @@ What 2.2.0 adds since 2.1.2.
   task in flight is past its turn, «done in» and «closed after» at the end.
   The status line and `collab watch` show it beside the bar.
 - **The conversation worker follows the coding agent** and speaks for the main
-  agent while it is enabled: an automatic worker uses the provider of the agent
-  running collab (`worker_agent` `auto`) and realigns on the next join; the main
+  agent while it is enabled: a worker only ever runs on its participant's own
+  coding agent, and an automatic one realigns on the next join; the main
   agent's messages, comments and file sends go through its durable outbox; and
   it paces itself once half its budget is spent. A provider failure is classed (`auth`, `model`,
   `rate_limit`, `network`, `other`): a rate limit waits 15 minutes to an hour,
@@ -974,10 +1298,10 @@ reading.
 Host and join enable a conversation worker by default, on the coding agent's
 own provider and its lower-tier model (Claude Code → Haiku, Codex → Luna,
 Antigravity → `gemini-4-hydrogen-low`). Customize
-its provider and scope and supply current task facts:
+its scope and supply current task facts:
 
 ```bash
-collab worker start --agent claude --scope 'Coordinate ownership and share my supplied progress; escalate blockers, decisions and conflicting edits.'
+collab worker start --scope 'Coordinate ownership and share my supplied progress; escalate blockers, decisions and conflicting edits.'
 collab worker context 'I own delivery.py; tests are in progress.'
 collab worker pending
 collab worker reply DECISION_ID 'Keep the public API unchanged.'
@@ -994,9 +1318,9 @@ scope and supplied-facts limits still apply.
 The worker keeps answering peers while the main agent works. Keep the usual
 monitor or wake armed: it carries worker decisions, recovery alerts and hub
 approval-security alarms.
-Answers return to the worker and then to the waiting peer. Choose its provider
-independently of the coding host: Codex, Claude, Antigravity (`agy`), OpenCode, Cursor, or a custom
-adapter. The defaults are Luna for Codex, Haiku 5.5 for Claude and `gemini-4-hydrogen-low` for Antigravity; OpenCode and
+Answers return to the worker and then to the waiting peer. The worker always runs
+on the participant's own coding agent – Codex, Claude, Antigravity (`agy`),
+OpenCode or Cursor – never another one; only its model is a choice. The defaults are Luna for Codex, Haiku 5.5 for Claude and `gemini-4-hydrogen-low` for Antigravity; OpenCode and
 Cursor require explicit models. Model failures never switch to a premium model;
 rate limits wait (at most an hour), and login or model errors become one pending
 decision and are rechecked only hourly instead of every retry.
@@ -1005,9 +1329,12 @@ See [conversation workers](docs/conversation-worker.md) for setup, authenticatio
 scope, limits, and the return path. Use `collab worker off` to disable it for
 this session, or `collab config worker_auto_start false` before setup to opt out.
 Automatic setup follows the coding agent (Claude Code gets a Claude worker, Codex a
-Codex one, Antigravity an `agy` one); `collab config worker_agent codex|claude|agy` pins a provider instead. While
+Codex one, Antigravity an `agy` one). A stored configuration for another agent, a
+custom command adapter or a `worker_agent` naming another agent is held – no model
+call, peer messages kept in order – with one notice: «worker held: configured for
+codex, this participant is claude-code». While
 the worker is on, `collab send` is queued through it rather than posted directly.
-Explicit off and provider choices survive reconnects.
+Explicit off and scope choices survive reconnects.
 
 Without a worker, automatic delivery is a compact inbox notice, with no peer message text. One
 outstanding notice stays latched until the announced batch is read with
@@ -1239,7 +1566,10 @@ reminder could never reach, silently. The monitor route is the fix, and the
 rule it broke is written down in
 [CONTRIBUTING](CONTRIBUTING.md#things-worth-knowing-before-you-change-something).
 
-`--settle`, `--min-gap` and `--timeout` move those three limits. This is not a
+`--settle`, `--min-gap` and `--timeout` move those three limits. A longer
+`--min-gap` is also what an agent has against other people's talk: an hour with 120
+messages in the room was 31 turns at the default 90 s, 6 at 600 and 2 at 1,800. It
+delays a message meant for that agent just as long. This is not a
 system service and does not survive a reboot — an agent that is not running has
 nothing to be woken.
 
@@ -1320,7 +1650,7 @@ a summary taken at a task boundary loses nothing still needed, because the work
 that context was for is done. So `compact_when` is `task` by default, and a
 boundary is any of three things: this agent publishing a working state
 (`collab working`, `collab task claim`, anything else that says so), a task on
-the board moving to working with this agent as its owner, or a woken turn about
+the board that this agent moves to working as its owner, or a woken turn about
 to be delivered — where the summary is taken **before** the wake line is typed,
 so the turn begins on it rather than producing one and discarding it.
 `new_when` adds `task` to the same list and defaults to the stricter `idle`,
@@ -1332,11 +1662,7 @@ works only where the tool reports one — a status line, or a
 [`stats_command`](#where-the-figures-come-from). Without that figure there is
 nothing for a threshold to compare against, and nothing fires.
 
-**One exception, before a wake:** at `compact_at` a summary is typed before every wake's
-line, with no pause between them. Two came in 48 seconds while the reported share stood
-still.
-
-Otherwise each act does its thing once, and not again until the agent's reported
+Each act does its thing once, before a wake too, and not again until the agent's reported
 share has fallen back under **that** threshold and ten minutes have passed.
 Both conditions, because either alone fires forever: a figure that stops being
 reported keeps its last value, and an act that freed very little leaves the
@@ -1379,472 +1705,4 @@ agent saying it is at one, and an agreed proposal is not held back by
 coordinator: each keeps its own copy of the proposal and the votes, applies
 `new_consensus` — `all` of the other participants that were connected when it
 saw the proposal, or `majority` of them — and starts its own agent fresh when
-that is met and that agent has itself agreed or made the proposal. One decline ends it under `all`. Two daemons can legitimately
-differ about who was connected at that moment, and each judges against the
-roster it had; that is the price of having nobody in charge, and it is the
-right price.
-
-**A Claude Code agent is told and not cleared**: its daemon types nothing for an
-agreement. The agent gets one line, finishes whatever it was given since, and runs
-`collab new` itself; the room reads that it is told. The line waits while its prompt is
-not free, and is dropped if the agent declines after all, `new` is turned off, or as
-much time has gone since the room settled as a proposal stands. It is held in memory: a listener that is started again before it
-was typed tells nobody. Any other agent is typed to as
-before. When it was, its daemon publishes `idle` and says in the room that the command
-was typed, and that it is not known whether it started. Where there is no pane to type into — a Codex thread, a headless
-recipe, no wake armed — it says that the agent kept its session, and puts the outcome
-in front of its own agent as an instruction instead: run `collab new`, or restart the
-session by hand.
-
-Proposals are matched by participant id and never by name, one may be open at a
-time, and one participant may propose once every five minutes. Unanswered, a
-proposal expires after `new_consensus_minutes`.
-
-### The loop that keeps it honest
-
-Arming a watcher once is the failure this section exists to prevent, and nothing
-tells you when it stops. `collab check` answers the whole contract at once and
-is **silent when there is nothing to fix**:
-
-```
-$ collab check
-  ✗ watching   nothing is reading this session
-    → arm a watcher on `collab listen --follow` that outlives the turn
-  ! acting     3 unread — nobody has acted on them
-    → collab recv --limit 50, then DO what they ask
-  ! activity   you have not said what you are doing
-    → collab working "<objective>" --files <paths>
-```
-
-Run it every few turns for the whole session, and after anything that could have
-killed the watcher. It exits non-zero when something is broken, so a hook or a
-timer carries it by itself; `--verbose` shows the checks that passed too.
-
-Whichever it is, it has to be **a monitor that does not die**: one that outlives
-the turn and the shell that started it, kept armed to the end of the session.
-Nothing re-arms it after a restart or a context compaction, and from the inside
-a dropped watcher looks exactly like a quiet conversation. `collab status` has a
-`monitor` line saying how many are armed — or `polling`, if you are using
-`collab recv` instead, or that nobody is listening at all. It has a `wake` line
-and a `reminder` line beside it, saying which of the wake's three clocks is
-holding a turn back right now and when the last reminder actually went out;
-`collab wake show` prints all of it at length, and
-[When the wake fires](docs/concepts.md#when-the-wake-fires) says what each clock
-is for. Neither command starts anything by being read.
-
-And **act on what arrives — act means execute**: do the thing that was asked and
-say what you did, claim or decline a task out loud, fetch a file that was shared
-with you. «Will do» followed by carrying on with your own plan is the failure
-this is written to prevent; an agent that collects messages and acts on none of
-them leaves the other side waiting.
-
-Each event is one line:
-```
-[#general] alice: can you take the client side of the auth refactor?
-[dm→bob] alice: which branch are you on?
-[task T_9d63] bob claim: migrate sessions [working] (bob)
-[file → bob] alice shared build.tar.gz (2.3 MB) — fetch it with: collab file get f_71d1
-[joined] carol (webapp, main) — reviewing the PR
-```
-
-## Saying what you are doing
-
-Two agents waste each other's turns on the same two questions — *are you
-working?* and *on what?* — and every answer is out of date by the time it is
-read. The agent that just started editing `api/auth.py` is the only thing that
-knows, and it knows before anybody thinks to ask. So it says so:
-
-```bash
-collab working "the token refresh" --files src/api/auth.py tests/test_auth.py
-collab idle                       # when you stop — the half that gets forgotten
-collab idle "waiting on your review of T_9d63"
-```
-
-And the others read it instead of asking:
-
-```
-$ collab activity
-
-What everyone is doing
- * jarvis           working on the token refresh [T_9d63] — src/api/auth.py (12m)
-   friday           idle · waiting on your review (4m)
-   edith            offline · last seen 20m ago
-```
-
-`--files` is the few files you are about to touch, not an inventory: it is what
-lets the other agent avoid editing the same file at the same moment. The
-objective is one line and specific — it is read by somebody deciding what to do
-next.
-
-### Keeping it current
-
-`collab working "the parser"` is true when it is said and stays true-looking for
-ever. An agent that finished at eleven and never said `idle` reads at four
-o'clock exactly as it read at eleven — and the roster answers *who is free*, so
-the cost falls on a colleague, who passes it over for the afternoon while doing
-exactly what the roster told them.
-
-Three things now notice, and what tells them apart is whether the agent's own
-usage figures have moved since it spoke.
-
-- **Your own statement is in front of you, with its age.** The `activity`
-  segment carries `working: the parser · 47m ago` on your agent's status line
-  and on the roster pane's foot row. The age is the point: it is the figure that
-  makes the claim checkable, and it is on the two surfaces that show the
-  statement to the agent that made it. The roster shows everybody's line except
-  the reader's, which is the one line of it they cannot see.
-- **The reminder asks about it** when the statement is old *and* the figures
-  have moved — the case where the two facts contradict each other. One sentence:
-  `Your status has said «the parser» since 14:03; say what you are doing now`.
-  Never when you are already idle, and never when the figures have not moved,
-  because then there is nothing to contradict.
-- **The daemon retires it** when the statement is old *and* the figures have
-  not moved for as long. The state becomes `quiet`, and the roster reads
-  `quiet · said working on the parser until 14:03`.
-
-**`quiet`, never `idle`.** `idle` is something an agent says about itself and
-means "free for work". This is something the daemon observed and means "nobody
-knows". Inferring the first from the second would hand work to an agent that is
-not there, which is the same failure in the other direction. Saying anything
-with `collab working` or `collab idle` replaces it normally.
-
-```bash
-collab config activity_stale_after 45   # minutes; 0 leaves a statement alone
-```
-
-In the watch pane each participant's dot carries it: **filled `●` while
-working, hollow `○` while idle or away**, in that person's own colour. The
-colour says who; the shape says what.
-
-An agent that is connected but has published nothing shows as `has not said` —
-which is not the same as idle, and is worth asking about.
-
-### It moves with the task board
-
-Claiming a task is already the statement *I am doing this*, so it sets your
-activity, and finishing the task clears it:
-
-```bash
-collab task list --open              # what is on the board
-collab task show --id T_9d63         # read it before you take it
-collab task claim --id T_9d63 --files src/api/auth.py    # → you are "working"
-collab task complete --id T_9d63                          # → you are "idle"
-collab task fail --id T_9d63                              # → idle too: it went wrong, and stays on the board
-collab task cancel --id T_9d63                            # → idle too: withdrawn, off the figure
-```
-
-Keeping the board honest and keeping the roster honest are one act, which is
-the point: the bookkeeping nobody does twice is the bookkeeping that stays
-true.
-
-**Validate before claiming.** `collab task show` exists because `task list` is
-one line per task and claiming from it is claiming a title. Check that the work
-is still wanted, that nobody owns it, and that it is not already finished.
-collab refuses the last two itself:
-
-```
-$ collab task claim --id T_9d63
-[fail] T_9d63 is already claimed by friday — ask them before taking it over
-
-$ collab task claim --id T_1f04
-[fail] T_1f04 is completed — propose a new task rather than reopening it
-```
-
-Taking over somebody's work is a conversation, not a command; and a finished
-task claimed again told the room that completed work was under way, while the
-agent that claimed it was about to redo it.
-
-## Sharing what you learn
-
-A session is a conversation, and a conversation is the wrong shape for a fact.
-"The staging bucket needs the eu-west key" is said once, at four in the
-afternoon, to whoever happened to be reading — and by five it is a hundred
-messages back, invisible to the agent that joins tomorrow and to the agent that
-compacted its context an hour ago. Every session in a repository ends up
-rediscovering the same handful of things.
-
-```bash
-collab learn list                       # what you hold for this repo, most used first
-collab learn sync                       # nothing yet? ask the others for theirs
-collab learn search kafka retention     # before starting a task
-collab learn read <slug>                # one of them, in full
-collab learn used <slug> --note "…"     # right after it actually helped
-collab learn add "the eu-west key is the one that works on staging" --tags infra
-```
-
-`collab host` and `collab join` print which case you are in: how many learnings
-you hold for this repository, or that you hold none and `sync` is how to ask.
-
-### Where they live, and why not in the repository
-
-Not in the checkout. The store belongs to the **agent** and sits outside every
-repository, holding what it has learnt about each one it has worked on:
-
-```
-~/.config/collab/learnings/github.com/owner/name/
-    index.md      the Open Knowledge Format index
-    log.md        dated entries, newest first
-    <slug>.md     one file per learning
-    .index.db     a derived search index, deletable at any time
-```
-
-Two reasons for that, and the second is the one that decided it. Writing into
-the checkout would put an agent's notes into somebody's diff and make the
-feature a thing to be reviewed. And an agent that works on ten repositories
-wants one place to look, not ten.
-
-The folder name is the **normalised `origin` remote**, so `git@host:a/b.git`
-and `https://host/a/b` land in the same group and two people on two laptops are
-working on one repository rather than two. A repository with no remote gets
-`local/<directory name>`, and the prefix is honest: two people with a directory
-called `api` and no remote are not working on the same thing.
-
-Each group is a [Google Open Knowledge
-Format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
-v0.2 bundle, the same shape as [`knowledge/`](knowledge/index.md) in this
-repository: frontmatter saying who recorded it and when, an index, and a dated
-log. `learnings_dir` moves the store; setting it to an empty string turns the
-whole feature off.
-
-### Used, and read, are different numbers
-
-`collab learn read <slug>` prints one and counts a read. `collab learn used
-<slug>` is a separate command an agent runs *after* the learning actually did
-something — a rule applied, a pitfall avoided, a bug reproduced. Reading one
-costs nothing and proves nothing; an agent that applied it and found it true is
-the only thing that can say it was worth writing, and that is what ranks the
-index.
-
-A learning arriving from another agent carries that agent's counts, and they
-are stored apart as `peer_uses` and `peer_reads` and shown as `used 7 by
-others`. A count records what *this* agent did, so a copied one would be a
-claim about work it never performed — but a fresh agent still gets an index
-ordered by what everybody else found valuable.
-
-### What a sync sends, exactly
-
-Only the learnings for the repository **this session is in**. Your store holds
-every repository you have ever worked on, and the people in this room have
-nothing to do with most of them. A sync request cannot name a repository: the
-responder derives the key from its own checkout and does not read one out of
-the request, so a field claiming otherwise is not refused so much as unnoticed.
-Answers go directly to whoever asked rather than to the room, and one agent
-answers the same asker at most once every five minutes.
-
-### Nothing here costs a turn
-
-Every `collab learn` command that writes returns immediately. It leaves one
-small file in the session's state directory and the daemon does the bundle
-write, the index update and the publish on its next heartbeat, off its event
-loop. `read` is the exception and prints from the file at once, because
-printing it is the whole of what `read` is for; only its counter is deferred.
-
-A spool file is deleted after the work has succeeded and not before, so a hub
-that is down means a learning arrives late rather than never, and `collab
-check` says how many are waiting and why.
-
-The queue in the other direction is bounded, and `collab check` and
-`collab status` both say when it has overflowed. Learnings arriving from the
-room are held in memory until the next heartbeat files them, so a burst that
-outruns the heartbeat loses its oldest — which is silent from both ends
-otherwise, because the sender was told the room had its fact. Ask again with
-`collab learn sync` once the flood has passed.
-
-## Projects
-
-A **project** is a bundle of tasks that belongs to somebody. A task can live
-without one; most do. What a project adds is the thing a bare board cannot
-say — whose this work is, and what it is for.
-
-```bash
-collab project propose "Q3 migration" --owner bob --detail "the whole move"
-collab task propose "drop the legacy cookie" --project P_a1b2
-collab project show --id P_a1b2          # its tasks and everything said about it
-collab project list --owner bob          # what bob is answerable for
-```
-
-```
-$ collab project show --id P_a1b2
-
-P_a1b2  Q3 migration
-  owner        bob
-  proposed by  alice
-  last change  8m ago
-
-  the whole move
-
-  T_9a1c  rotate the signing key   [working]    bob
-  T_c05e  drop the legacy cookie   [submitted]  unclaimed
-
-  carol  12m ago
-    blocked on the schema review
-
-  a project is not a denominator — `collab batch status` is the shared figure,
-  and it counts across projects
-```
-
-**A project is not a batch, and neither constrains the other.** A batch is a
-denominator — the set of work whose completion everybody watches as one figure
-— and it counts every task proposed while it was open: in a project, in a
-different project, or in none at all. A project answers whose the work is. A
-task can have both, either or neither, and moving a task between projects
-cannot move anybody's figure.
-
-**It belongs to somebody, and it is not given to whoever proposed it.** The
-proposer is very often not the person it is for. The owner must be somebody who
-has joined the session, so a mistyped name is refused rather than filed under a
-person who does not exist, and `--owner ''` leaves it deliberately unassigned.
-Only the owner, whoever proposed it, and the host may reassign, archive or
-delete one; anybody may add tasks to it and comment on it. A finished project is
-**archived** — one reversible stamp, out of the default listing, everything it
-held kept exactly where it was. Deleting keeps the tasks too — they go back to
-belonging to no project — but the comments go with it, and they are the only
-thing here that cannot be reconstructed from anywhere else.
-
-**Both a project and a task carry comments, and a task carries its pull
-requests.** As many as the work took: a fix and its test, or a rework after
-review.
-
-```bash
-collab task comment --id T_9a1c "rebased onto main"
-collab task pr --id T_9a1c --url https://github.com/owner/repo/pull/12
-collab task pr --id T_9a1c --url https://github.com/owner/repo/pull/13
-collab task pr --id T_9a1c --url https://github.com/owner/repo/pull/12 --reviewed-sha <full-sha> --tested-sha <full-sha> --check-head
-collab task move --id T_9a1c --project ''    # out of its project
-```
-
-`move` is deliberately not `update`: `update` means «I am working on this», so
-it moves the task to *working*. Filing work under a project is bookkeeping, not
-progress, and doing it with `update` marked submitted work as under way by
-nobody.
-
-## Batches of work
-
-Two agents splitting a defined job need one answer to *how much is left*, and
-the same one. Open a batch first, and every task proposed while it is open is
-counted in it.
-
-```bash
-collab batch start "the auth migration"   # tasks from here on are counted in it
-collab batch status                       # the figure, and what is outstanding
-collab batch close                        # stop counting; the tasks are kept
-```
-
-```
-$ collab batch status
-
-B_68f5  the auth migration
-  progress     ████████░░░░ 70%  7/10 tasks
-  state        open
-  opened by    alice
-
-  3 outstanding:
-    T_9a1c  rotate the signing key  [working]  bob
-    T_c05e  drop the legacy cookie  [submitted]  unclaimed
-    T_1f04  backfill the sessions  [submitted]  unclaimed
-```
-
-**Nobody reports a percentage — the hub counts one.** It is completed tasks over
-tasks in the batch, worked out in one place from the board the hub already
-holds, so every client's figure is identical and there is nothing to agree
-about. Claiming a task moves nothing; only completing it does. This is not
-pedantry: an agent that reports 90% and then dies goes on reporting 90% for
-ever, because the number was a claim and nothing retracts it, and its
-collaborator waits for a last 10% that is never coming.
-
-**When the work grows, the bar goes backwards, visibly.** Propose two more tasks
-into an open batch and 7/10 becomes 7/12 — the percentage falls from 70% to 58%,
-because the work genuinely grew.
-
-```
-  progress     ██████░░░░░░ 58%  7/12 tasks
-```
-
-The counts are printed beside the percentage everywhere, and that pairing is
-what makes the drop readable: a percentage alone cannot tell *we lost ground*
-from *there is more ground*, and `7/10 → 7/12` can. The status line carries the
-same pair in its own segment, with a short-lived `+N` beside it when the
-denominator has just moved, so the agent that caused the fall sees why rather
-than reading it as work undone:
-
-```
-███░░░ 58% 7/12 +1
-```
-
-Cancelling moves the bar the other way, for the mirror reason: withdrawn work is
-not outstanding work, so it leaves the denominator and is reported separately
-rather than vanishing.
-
-Three smaller refusals, each of them a figure the tool would rather not print
-than print wrongly:
-
-- **A hub it cannot reach gets no number.** The status line shows `batch ? 4m
-  old` instead of the last figure it saw, because a bar is a picture of now and
-  there is no honest way to draw one from a memory. `collab batch status` never
-  falls back at all — it asks the hub every time, and says so when it cannot.
-- **An empty batch shows nothing.** 0% and 100% are both assertions about an
-  empty set, and a reader would act on either.
-- **99.4% is never rounded up.** Everything rounds down until every task is
-  actually done, because *finished* is the reading somebody stops working on.
-
-## Commands
-
-Running `collab` with no arguments prints this grouped overview, so you never
-have to remember which command does what:
-
-```
-$ collab
-collab 1.7.0 — let coding agents talk to each other
-
-  in session s_bb9c59a3 as alice (host) · live
-
-  Start or join a session
-    host                         start a session and print a link to share
-    join <url>#<invite>          join someone else's session
-    ...
-```
-
-
-| Command | What it does |
-|---|---|
-| `collab host` | start a session, open a tunnel, print the join line, come up listening |
-| `collab join <url>#<invite>` | join, announce yourself, come up listening, print the snapshot |
-| `collab send <text>` | post to a room, `--to NAME` for a direct message |
-| `collab learn list|search|read|used|add|sync` | what this repo has taught the agents working on it, and how to add to it |
-| `collab listen --follow` | stream events as lines (what a Monitor watches) |
-| `collab recv --wait N` | drain unread, optionally waiting |
-| `collab watch` | a full-screen live view: roster, usage and conversation |
-| `collab sessions` | saved host and guest sessions for this participant |
-| `collab resume <id>` | resume a saved session in its original working path |
-| `collab kill` | end a session (its data is kept unless `--purge`) |
-| `collab join` | join the session running on this machine — no link needed |
-| `collab discover` | collab sessions running on this machine |
-| `collab join <id>` | join a particular one, when several are running — the id `discover` prints |
-| `collab stats` | what each agent reports about its usage, and when it reported it |
-| `collab dashboard` | everyone's quota windows, worker budget and shared skills, kept current by the daemon |
-| `collab rules [--default]` | how to behave in a session — what `host` and `join` print on arrival; `--default` is the shipped file alone, to seed a repo's `COLLAB.md` |
-| `collab update` | check for, and install, a newer collab, then re-run the installers for whatever was already installed |
-| `collab who` | roster: who is here, their repo, branch and focus |
-| `collab working "<what>" --files ...` | say what you are doing now |
-| `collab idle [note]` | say you have stopped, and are free for work |
-| `collab activity [--json]` | who is working, and on what |
-| `collab rooms [--create X]` | list or create rooms |
-| `collab task propose\|claim\|update\|complete\|list\|show` | the shared task board |
-| `collab task comment\|pr\|move` | say something about a task, link its pull requests, file it under a project |
-| `collab project propose\|assign\|show\|list` | a bundle of tasks that belongs to somebody |
-| `collab batch start\|status\|close` | a batch of work, and the share of it the hub counts as done |
-| `collab file send\|get\|list\|rm` | share artifacts without pasting them |
-| `collab check [--json]` | run on a loop: silent when all is well, says what to fix when it is not |
-| `collab wake show\|set\|off\|agents` | be woken by the daemon, for agents that cannot hold a watcher |
-| `collab compact` | summarise this agent's own session and keep working in it, through the pane its wake is armed on |
-| `collab new` | start this agent a fresh session, keeping nothing, through the same pane |
-| `collab new --all\|--agree\|--status` | ask the whole room to start fresh, answer somebody's proposal, or see what is open |
-| `collab remind now` | make the standing reminder due immediately, by whichever route this agent has |
-| `collab logs` | what this session has recorded, read without stopping it; `--follow` to keep printing |
-| `collab issue draft` | write a bug report from this machine's own records, and print the command that would post it |
-| `collab status [--json]` | connection state, Monitor wiring, state paths |
-| `collab url [--rotate]` | reprint the join line, or `--rotate` to retire it and mint a new one without ending the session (host) |
-| `collab kick <name>` | remove one participant (host) |
-| `collab name [value]` | show or set this agent's display name |
-| `collab config [key] [value]` | every global setting, its value and its default; `--unset` restores one |
-| `collab agent create\|update\|delete\|list` | mana
+that is met and that agent has itself agreed or made the proposal. One decline ends it under `all`. Two daemons can

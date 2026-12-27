@@ -144,7 +144,7 @@ or fallback Azure key/endpoint pair the OpenAI environment default.
 
 The catalog defaults are `gpt-6.3-astra` (OpenAI, and the global default;
 `gpt-6-astra` through 0.9.22, which GitHub Copilot, ChatGPT sign-in and Azure
-OpenAI routes keep as their own default) and `claude-opus-5-5` (Anthropic).
+OpenAI routes keep as their own default) and `claude-opus-5-6` (Anthropic).
 The Gemini default is `gemini-4-argon` from
 0.9.1 through 0.9.17; 0.9.18 changes it to `gemini-4-neon`.
 Since December 15, 2026, the [Gemini API](https://aistudio.google.com/docs/changelog#12-15-2026)
@@ -330,7 +330,7 @@ Meerkat is pre-1.0 and patch releases can contain declared public API breaks.
 Exactly pin the Meerkat crate family and bump deliberately:
 
 ```toml
-meerkat = { version = "=0.9.33", features = ["sqlite-store", "session-store"] }
+meerkat = { version = "=0.9.34", features = ["sqlite-store", "session-store"] }
 ```
 
 ### Architecture

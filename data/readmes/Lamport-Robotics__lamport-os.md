@@ -176,8 +176,10 @@ run to run.
 
 The numbers were not all taken at one commit. Where a section does not say: reaching and
 arriving turned are from `bdd5570` and `5dda4b4`, the random bodies from `ba1a53e`, the stereo
-camera's three robots from `5dda4b4`. What has changed since is for cameras that stand still,
-and leaves the other cameras' pictures the same to the bit.
+camera's three robots from `5dda4b4`. What changed from there to `591d8fc` is for cameras that
+stand still, and leaves the other cameras' pictures the same to the bit. `ab23162` and `1f69781`
+changed the learning itself: parts chained on one motor, and the time a robot with many motors
+takes. Only [Imago](#imago) has been learned again since.
 
 ### 63 robots
 
@@ -291,6 +293,39 @@ Where it falls short, and it says so itself in every case but the wrong joints:
 
 The worst reach in a row follows from this. Where a joint in a limb is wrong or missing, the limb
 ends up millimetres or centimetres out: 55 mm on TIAGo, 44 on Adam Lite.
+
+### Imago
+
+Imago is our own humanoid: 1.5 m tall, 42 motors. It is not in Menagerie and LamportOS was not
+built against it. It was learned once, hung on a stand, with no setting changed.
+
+| robot | motors | parts found, of those that move | right | robot time | reach after one look | carried |
+|---|---|---|---|---|---|---|
+| Lamport Imago | 42, moving 52 parts | 52 of 52 | 51 | 26 min | 0.13 mm (0.51) | 3 of 3 |
+
+Every part was found, and nothing was reported that is not there: the legs, the waist, the neck,
+both arms and the hands. Each hand has six motors, and five of them bend a finger whose second
+knuckle is tied to the first. All twelve finger motors are right, to 0.1 mm and 0.5°. All ten tied
+knuckles were found as joints on their own fingers, within 0.2 mm of where they are. Nine have
+their axis within 2.1°. The tenth is 3.8° off, and the count above takes 3° as right: a tied
+knuckle is measured over a tenth of a radian, which is little to take a direction from.
+
+Both feet, the head and all ten fingertips went to the points they were shown to within 0.5 mm.
+The can was taken from one place and put down at another three times out of three, and stood 2 to
+14 mm from where it was meant to.
+
+The two joints furthest out are the left shoulder's turn about the arm's own length, 12.7 mm, and
+the right hip's turn about the leg's, 10.9 mm and 4% in its rate. A limb hanging straight turns
+about its own length there and shows little of it. A look at the hand or the foot makes up for
+that, which is why the reach above is what it is.
+
+One run, at commit 1f69781, 26 minutes of robot time. The run before it, at 33fe832, took 77. It
+found 41 of the 52 parts, had three finger joints wrong and seven tied knuckles unnoticed, reported
+a slide at the right shoulder that is not there, and the can did not stay in the hand once. Of the
+51 minutes saved, 19 were looks at pairs of joints to see which carries which, and 28 were joints
+measured again from scratch in other poses. The twelve finger motors were also measured on their
+own under four different draws of camera noise. All 88 parts were found, the worst of them 0.2 mm
+and 3.4° off.
 
 ### Picking something up
 
@@ -712,8 +747,9 @@ What it gets wrong in simulation:
   reaches centimetres out and nothing says so until it looks.
 - **Parts it cannot see move.** A round flange turning about its own length, a wheel, a caster.
   They are listed as not seen. Bolt the tool on first.
-- **One motor, a chain of parts.** Two fingers on one motor are found. A linkage gripper, a
-  telescoping arm and a tendon hand are found in part or not at all.
+- **One motor, a chain of parts.** Two fingers on one motor are found, and so is a finger whose
+  second knuckle is geared to its first. A linkage gripper, a telescoping arm and a tendon hand
+  are found in part or not at all.
 - **Talos.** 19 of its 44 parts. The check left 17 joints out. Why has not been looked into.
 - **Travel.** It is measured from the start pose, so it stops early where the robot would hit
   itself there. It is right for 677 of the 920 parts, and for 17 of the G1's 29.
@@ -766,6 +802,15 @@ Each further part becomes a joint of its own that goes by the same motor, with i
 own rate. Two fingers alike moving apart can also be read as one finger turned right round onto the
 other, so until two looks agree, every look is also read from nothing and the plainer reading kept.
 
+The parts of one motor can also hang on each other: a finger whose second knuckle is geared to the
+first. Seen from outside, the far part turns about a line that itself moves, and no one joint does
+that. At the step it was measured at nothing can tell riding from not riding, because any motion
+can be written as riding on any other there. So the motor is sent to where the two accounts put the
+part furthest apart, and one look is taken: the part is in one of those places. A part found to
+ride on another is written down as a joint on that part, with its own axis and its own rate there.
+Nothing can move one of the two without the other, so in other poses such a part is tried with its
+mate left out of the looks.
+
 A part that moves over its neighbour hides a strip of it, and a strip that went missing looks like
 one that left. So the looks taken on the way are kept, and one more is taken with the joint turned
 the other way. What any of them shows still in its place was not carried, and the motion is fitted
@@ -773,7 +818,10 @@ again without it.
 
 The tree comes from what each joint carries. A joint further down the chain moves a subset of what
 its ancestors move. When two joints carry exactly the same parts (a shoulder with three axes through
-one point), both are moved and we check whose axis got dragged along.
+one point), both are moved and we check whose axis got dragged along. That takes two looks a pair,
+and on a robot with forty motors there are many pairs. So the pairs most alike in what they carry
+are settled first, and whatever follows from them is not looked at: what is above a joint is above
+everything under it, and a joint that was seen to leave a part alone is not above it.
 
 How far apart two looks at the same still pose come out is measured first, and everything is judged
 against that. Nothing is tuned to a robot's size.
@@ -794,7 +842,9 @@ different distance and returns, and it says so if that does not free it.
 Then the skeleton is put on trial (`lamportos/prove.py`). The robot goes to four poses it was not
 measured in, a different share of every joint's travel each time, and steps each motor there. The
 skeleton says where the carried points should land. If they do, the joint holds. If they land
-somewhere else, the joint is measured again from scratch in that pose. An axis that two poses agree
+somewhere else, the joint is measured again from scratch in that pose. A joint far down a chain is
+wherever everything above it has put it, so where its part did what the joint says, only about a
+line a little to one side, that counts neither for it nor against it. An axis that two poses agree
 on replaces the one from the start pose. The look that got that axis wrong had the joint's part
 wrong too, and the model files surface by that look, so what the joint carries is then measured
 again in the start pose, close up, now that it is known where its part lies. A part is hung on

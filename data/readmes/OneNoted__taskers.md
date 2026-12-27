@@ -61,8 +61,6 @@ Arch Linux (AUR):
 
 ```bash
 yay -S taskers-bin
-# or
-yay -S taskers-git
 ```
 
 `cargo install taskers` installs the Linux launcher entrypoint. On first launch,
@@ -73,7 +71,6 @@ runtime assets when needed.
 
 `taskers-bin` installs the published Linux bundle under `/opt/taskers` that
 matches the current AUR package version.
-`taskers-git` builds the current `dev` branch into the same layout.
 
 The Linux app requires GTK4/libadwaita plus the host WebKitGTK 6.0 development
 packages at install time and the WebKitGTK 6.0 runtime at launch time. Taskers

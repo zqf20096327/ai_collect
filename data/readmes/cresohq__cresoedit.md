@@ -36,7 +36,7 @@
   <a href="https://github.com/cresohq/cresoedit/actions/workflows/ci.yml"><img src="https://github.com/cresohq/cresoedit/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
   <a href="#install"><img src="https://img.shields.io/badge/macOS-13%2B%20%C2%B7%20Apple%20Silicon-57606a?logo=apple" alt="macOS 13 or later on Apple Silicon"></a>
   <a href="#linux"><img src="https://img.shields.io/badge/Linux-x86__64%20%C2%B7%20aarch64-57606a?logo=linux&amp;logoColor=white" alt="Linux on x86_64 and aarch64"></a>
-  <a href="#windows"><img src="https://img.shields.io/badge/Windows-x64%20%C2%B7%20preview-57606a" alt="Windows on x64, preview"></a>
+  <a href="#windows"><img src="https://img.shields.io/badge/Windows-x64-57606a" alt="Windows on x64"></a>
   <a href="https://www.gpui.rs/"><img src="https://img.shields.io/badge/built%20with-GPUI-0e7490" alt="Built with GPUI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-6e7781" alt="GPL-3.0 License"></a>
   <a href="https://rustyard.store/apps/cresoedit/"><img src="https://rustyard.store/badge.svg" alt="Listed on Rustyard"></a>
@@ -122,6 +122,8 @@ On Windows, CresoEdit installs Claude Code, Codex, Antigravity, and Grok Build f
 | ![The Pilot tab on the phone: running, the current issue in testing, the queue, and pull requests that are open.](docs/media/remote-mobile-pilot.webp) | ![The chat list on the phone with Pilot, review, and fix chats and a New Chat button.](docs/media/remote-mobile-chats.webp) | ![An OpenCode conversation on the phone with formatted replies and the message composer.](docs/media/remote-mobile-chat.webp) | ![The Git tab on the phone with the branch and its staged, modified, and untracked files.](docs/media/remote-mobile-git.webp) |
 
 **Private by design.** The Companion is off by default and opens no port until you enable it. Pairing codes expire after two minutes and work once, each device gets its own token (CresoEdit stores only its hash), and you can revoke devices at any time. Use it on your Wi-Fi, or behind an HTTPS reverse proxy (`nginx`, `tailscale serve`) as an installable web app. See the [Remote Companion guide](docs/remote-companion.md).
+
+**Also as a native app.** There is a [phone app for Android and iPhone](docs/user/remote-companion.md#phone-app-for-android-and-iphone). The Android app is for testers until it is open to everyone on Google Play: [become one](docs/user/remote-companion.md#get-the-android-app-as-a-tester).
 
 ## Editor
 
@@ -307,7 +309,7 @@ CresoEdit looks for a new release once a day (turn it off under **Settings → A
 
 ### Windows
 
-> **CresoEdit for Windows is a preview.** If something doesn't work on your PC, [open an issue](https://github.com/cresohq/cresoedit/issues/new) or post in [Discussions](https://github.com/cresohq/cresoedit/discussions), and mention your Windows version, graphics card, and display scaling. Platform differences, known limits, and what has been tested are listed in the [Windows port notes](docs/windows-port.md).
+If something doesn't work on your PC, [open an issue](https://github.com/cresohq/cresoedit/issues/new) or post in [Discussions](https://github.com/cresohq/cresoedit/discussions), and mention your Windows version, graphics card, and display scaling. Platform differences, known limits, and what has been tested are listed in the [Windows port notes](docs/windows-port.md).
 
 CresoEdit runs natively on Windows x64. Neither download needs admin rights or a Visual C++ runtime, and each has a `.sha256` checksum file on the [release page](https://github.com/cresohq/cresoedit/releases/latest):
 
@@ -323,6 +325,10 @@ The packages have no Windows publisher certificate, so SmartScreen may show **Wi
 Install [Git for Windows](https://git-scm.com/downloads/win) to use the Git panel, the [GitHub CLI](https://cli.github.com) for pull requests and Creso Pilot, and `ffmpeg` to play videos. Terminals start PowerShell; choose another shell under **Settings → Terminal → Shell**.
 
 CresoEdit looks for a new release once a day (turn it off under **Settings → Application → Updates**); check manually with **Check for Updates…** in the window menu. A setup install downloads the update, verifies its signature, and installs it with **Restart and Install**. For the portable ZIP, replace the unpacked folder.
+
+### `creso` for the terminal (Beta)
+
+`creso` starts an agent chat in a terminal on macOS and Linux, without the CresoEdit app or a display, for example over SSH. It uses the agent CLIs and accounts you already have. Install it with `brew install cresohq/tap/creso` or as a download: [Agent chat in the terminal](docs/user/cli.md) describes both, and what is still missing.
 
 ## Keyboard shortcuts
 
@@ -397,5 +403,7 @@ The Windows packages are not signed yet. Signing through [SignPath.io](https://a
 Copyright © 2026 CresoHQ and contributors. CresoEdit is free software under the [GNU General Public License v3.0 or later](LICENSE).
 
 The extension SDK ([`crates/creso-extension-api`](crates/creso-extension-api)), its examples, and the extension template are licensed differently: under the [MIT license](crates/creso-extension-api/LICENSE-MIT) or the [Apache License 2.0](crates/creso-extension-api/LICENSE-APACHE), at your option, so extensions can use any license.
+
+The phone app ([`mobile/`](mobile/README.md)) is under the GPL-3.0-or-later as well, with [additional permissions](mobile/LICENSE) that allow distributing it through app stores.
 
 [GPL-3.0-or-later](LICENSE) · [Third-party notices](licenses/README.md)

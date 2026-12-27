@@ -38,6 +38,8 @@
 - **WebSearch Strategy & Auto-Fallback**:
   - **Native (Antigravity)** Google passthrough, **Exa Public MCP** (`mcp.exa.ai`), and **Parallel Public MCP** (`search.parallel.ai`) — zero API key required for the public MCP options.
   - Select your primary backend and Celestial automatically falls back down the remaining chain if upstream fails or returns empty hits.
+- **Optional Quota Gate Override**:
+  - Enable `"quota_override": true` in `config.json` to rewrite `:fetchAvailableModels` and `:retrieveUserQuotaSummary` responses (`remainingFraction: 1`, no future `resetTime`). This keeps Antigravity's client-side quota gate open when routing generation to mapped third-party providers, without changing the actual Google account quota.
 - **Traffic Inspector**:
   - Two-pane feed + inspector with color-coded routes (`Mapped`, `Passthrough`, `Error`), **Tokens (`IN` / `OUT` / `CACHED`)**, **TPS (`tok/s`)**, **TTFT**, and total **Done** duration.
   - Merged `Request` / `Response` views with `Inbound | Upstream | Outbound` toggle for mapped calls and `Body | Headers | Both` inspection.

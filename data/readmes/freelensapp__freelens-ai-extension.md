@@ -26,7 +26,7 @@ Connect it to:
 It is made for interactive work: you ask, follow what the agent does, and decide
 about the changes.
 
-[Video Demo](https://github.com/user-attachments/assets/c0922ddd-08fe-4aa2-a09a-7547e32e07b9)
+[Video Demo](https://github.com/user-attachments/assets/57482efb-c779-425a-8b0d-b2a0d52d3400)
 
 ## Index
 
@@ -182,8 +182,8 @@ other providers.
   `/v1/responses` too.
 - DeepSeek models work also behind a server that does not parse their tool calls:
   the extension finds the calls in the text.
-- **Reasoning effort** is sent as you chose it, and a gateway may refuse the highest
-  ones.
+- The **effort** that you choose in the chat is sent as it is, and a gateway may refuse
+  the highest levels.
 
 ### API keys
 
@@ -212,9 +212,8 @@ file may still hold it.
 ## Use the chat
 
 Open a cluster and click **Freelens AI** in the sidebar. Type a question, or start
-with one of the ready ones above the prompt, such as "Why are pods failing?". The
-menu of a warning Event has **Explain**, which opens the chat with an analysis of
-the event. The agent remembers it, so you can go on with "Fix it".
+with one of the ready ones above the prompt, such as "Why are pods failing?". To ask about
+one object, use [**Ask AI**](#ask-about-an-object) in its menu.
 
 ### What the agent can do
 
@@ -229,6 +228,26 @@ the event. The agent remembers it, so you can go on with "Fix it".
 - **kubectl and helm**, for what the other tools do not cover, such as Helm releases.
 - **Freelens itself**: the agent knows the namespaces you selected, the version of
   Freelens and its enabled extensions.
+
+### Ask about an object
+
+**Ask AI** in the menu of an object, or its icon in the toolbar of the details, opens a
+dialog that puts the prompt together:
+
+- **Suggested questions** for that kind of object, such as "Why is it crashing?". You can
+  edit the question or type your own.
+- **Context to read**: what the agent looks at first, such as the manifest, the events or
+  the pod logs.
+- **Time range** of the events, logs and rollouts.
+- **Preview prompt** shows the prompt as it will be sent.
+
+The agent reads all that with its own tools, so it asks for your approval as usual. While
+it is still answering in the chat, the prompt waits in the prompt field for you to send it.
+
+The entry is there for Events, the built-in kinds of Kubernetes and the custom resources of
+many projects, such as Flux, Argo CD, cert-manager, Istio, Gateway API, External Secrets,
+Kyverno and the Prometheus Operator. Secrets have none, as the agent reads them without their
+values. For any other object, ask in the chat.
 
 ### Approvals
 
@@ -258,6 +277,10 @@ Auto and YOLO are not remembered after a restart of Freelens.
 - **Stop** ends an answer at any time. The agent remembers what it had already done.
 - "/" lists the actions of the chat, such as changing the model, listing the tools,
   and compacting or clearing the conversation.
+- The badges next to the prompt show the model and its effort, that is how much it thinks
+  before it answers. Click one to change it, also in the middle of a conversation. The
+  effort is for the models of Anthropic and Google, and for the reasoning models of
+  OpenAI, DeepSeek and Qwen; any other model has no such badge.
 - The first ring next to the prompt shows how full the context of the model is. Click
   it to see what fills it, from the definitions of the tools to the largest results,
   and to compact the conversation.
@@ -271,8 +294,6 @@ Auto and YOLO are not remembered after a restart of Freelens.
 
 Besides the providers and their models, you can set:
 
-- **Reasoning effort**, for the models of Anthropic and Google, and for the reasoning
-  models of OpenAI, DeepSeek and Qwen;
 - **Context size** and **Disable thinking mode**, for
   [local models](#the-context-of-a-local-model);
 - **Your ready questions**, next to the built-in ones;
@@ -488,7 +509,7 @@ kind cluster and set the API key, the base URL and the model in the
 extension's preferences. Without Freelens dev or the cluster the tests are
 skipped.
 
-Two prompts, one in the chat and one from "Explain", are sent to a model
+Two prompts, one in the chat and one from the dialog of "Ask AI", are sent to a model
 endpoint given by three variables, in the environment or in a `.env` file of
 the repository:
 

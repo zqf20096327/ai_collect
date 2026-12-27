@@ -1,12 +1,21 @@
 # VCTX — Virtual memory for coding agents
 
-[![npm version](https://img.shields.io/npm/v/pi-vctx?style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/pi-vctx) [![Pi Catalog](https://img.shields.io/badge/Pi-Catalog-2563EB?style=flat-square)](https://pi.dev/packages/pi-vctx)
+[![Pi package](https://img.shields.io/npm/v/pi-vctx?label=pi-vctx&style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/pi-vctx) [![Pi Catalog](https://img.shields.io/badge/Pi-Catalog-2563EB?style=flat-square)](https://pi.dev/packages/pi-vctx) [![OpenCode package](https://img.shields.io/npm/v/opencode-vctx?label=opencode-vctx&style=flat-square&logo=npm&logoColor=white&color=CB3837)](https://www.npmjs.com/package/opencode-vctx)
 
-VCTX archives older turns locally without an extra model call. Retrieve the original output with `read_ref`. Available for [Pi](#installing-in-pi), [Oh My Pi](#installing-in-omp), and TypeScript through `pi-vctx/core`.
+VCTX archives older turns locally without an extra model call. Retrieve the original output with `read_ref`. Available for [Pi](#installing-in-pi), [Oh My Pi](#installing-in-omp), [OpenCode](#installing-in-opencode), and TypeScript through `pi-vctx/core`.
+
+<details>
+<summary><strong>Watch the demo (0:36)</strong> — Archive a test log and retrieve the exact failure with <code>read_ref</code>.</summary>
+
+https://github.com/user-attachments/assets/55af796b-8fd0-4a21-8b6e-f0334c18fde3
+
+[Open the MP4 directly](https://vctx.nethangabrielb.dev/launch/vctx.mp4)
+
+</details>
 
 **Upgrading?** Pi and OMP use capsules automatically on the next plugin load, including resumed sessions. No switch or new session is required. Old tool-result checkpoints no longer control projection; existing archived files remain readable by ID. The first projection can change the cached prefix.
 
-- **Append-only capsules:** pi-vctx replaces closed assistant turns and their tool results together, without a summarization call. User messages stay intact. Each capsule travels as a `read_ref` tool result, not a user instruction. Later flushes leave earlier capsules alone.
+- **Append-only capsules:** VCTX replaces closed assistant turns and their tool results together, without a summarization call. User messages stay intact. Each capsule travels as a `read_ref` tool result, not a user instruction. Later flushes leave earlier capsules alone.
 
 - **Cache-aware timing:** On hosted APIs, a flush pays off when `c × tokens saved × turns since flush / 2 ≥ (w − c) × rewritten tokens`. The plugin derives cache prices from the model. Safety limits and a local fixed-KV high-water mark handle context pressure.
 
@@ -38,8 +47,9 @@ VCTX archives older turns locally without an extra model call. Retrieve the orig
 apps/web/public/       # Static site and interactive context demo
 packages/
 ├── pi-vctx/          # Pi entry point and npm distribution
-├── runtime/          # Shared session hooks and tool registration
+├── runtime/          # Shared settings and Pi/OMP session hooks
 ├── omp-vctx/         # OMP entry point, presentation and tool descriptions
+├── opencode-vctx/    # OpenCode server, terminal UI and npm distribution
 └── core/             # Zero Pi imports (reusable in proxies or other harnesses)
     ├── types.ts      # Core types, checkpoints, metrics, and structural message contracts
     ├── store.ts      # L3 atomic disk store + normalized artifact keys + L2 manifest
@@ -62,32 +72,36 @@ bench/
 
 ## Configuration
 
-`pi-vctx` works out of the box with zero configuration. Optional environment variables override auto-derived defaults:
+VCTX works without configuration. See [OpenCode setup](#installing-in-opencode) for host-specific defaults and limits.
 
 | Variable | Default | Description |
 | --- | --- | --- |
 | `VCTX_HOT_WINDOW` | `8` | Recent assistant turns to retain, bounded by 13% of the window with a two-turn minimum at default settings |
 | `VCTX_MIN_BATCH_TOKENS` | adaptive (`35%` of window, `[4000, 20000]`) | Minimum savings for ceiling or local pressure flushes below 95% occupancy |
-| `VCTX_CONTEXT_WINDOW` | `model.contextWindow - compaction.reserveTokens` | Optional effective context budget cap (tokens); auto-derived from active model and Pi compaction settings when unset |
+| `VCTX_CONTEXT_WINDOW` | host model budget | Optional effective context budget cap (tokens); auto-derived from the model and host when unset |
 | `VCTX_CACHE_PRICE_RATIO` | model-derived (fallback `0.1`) | Prefix cache read price ratio `c` (API mode); auto-derived from `model.cost.cacheRead / model.cost.input` when unset (`w` also auto-derived from `model.cost.cacheWrite`) |
 | `VCTX_ESTIMATED_REMAINING_TURNS` | `12` | Legacy only: remaining turn horizon `R_est` (API mode) |
 | `VCTX_HARD_CEILING` | `0.80` | Hard safety ceiling ratio of effective window (API mode; imminent overflow bypass at `0.95`) |
 | `VCTX_LOCAL_HIGH_WATER` | `0.65` | High-water ratio of effective window (local fixed-KV mode; imminent overflow bypass at `0.95`) |
-| `VCTX_ENGINE` | unset | Set to `legacy` only to restore the old tool-result folding and pinning behavior. |
+| `VCTX_ENGINE` | unset | Pi and OMP: set to `legacy` only to restore the old tool-result folding and pinning behavior. |
 | `VCTX_MODE` | `auto` | Gate mode: `auto`, `api`, or `local` |
 | `VCTX_READ_REF_MAX_BYTES` | `32768` | Maximum UTF-8 bytes returned per `read_ref` call before paginating (`0` disables cap) |
-| `VCTX_STORAGE_ROOT` | `$PI_CODING_AGENT_DIR/vctx` (default `~/.pi/agent/vctx`; OMP defaults to its own agent dir) | Dedicated root directory for archived refs and metrics (`pi-vctx` enforces `0700` dirs and `0600` files). Existing sessions under `<cwd>/.pi/vctx/<sessionId>` resume automatically when no new store exists. Set `VCTX_STORAGE_ROOT=.pi/vctx` for project-local storage (and add `.pi/` to `.gitignore`). |
-| `VCTX_RETENTION_DAYS` | `7` | On `session_start`, VCTX removes session directories under `VCTX_STORAGE_ROOT` older than this many days only if they contain no archived output (`0` disables cleanup). VCTX retains archived output so old sessions can resume. To reclaim that space, delete the session directory manually. |
+| `VCTX_STORAGE_ROOT` | `$PI_CODING_AGENT_DIR/vctx` (default `~/.pi/agent/vctx`; OMP defaults to its own agent dir) | Dedicated root directory for archived refs and metrics (VCTX enforces `0700` dirs and `0600` files). Existing sessions under `<cwd>/.pi/vctx/<sessionId>` resume automatically when no new store exists. Set `VCTX_STORAGE_ROOT=.pi/vctx` for project-local storage (and add `.pi/` to `.gitignore`). |
+| `VCTX_RETENTION_DAYS` | `7` | On Pi and OMP `session_start`, VCTX removes session directories under `VCTX_STORAGE_ROOT` older than this many days only if they contain no archived output (`0` disables cleanup). VCTX retains archived output so old sessions can resume. To reclaim that space, delete the session directory manually. |
 | `VCTX_HSA_EMPTY_WRAP` | `true` | Wrap silent empty non-error search results in explicit `EMPTY_RESULT` envelopes (`0`/`false` disables) |
-| `VCTX_INTERCEPT_COMPACT` | `true` | Intercept auto-compaction via `session_before_compact` (`0`/`false` disables) |
+| `VCTX_INTERCEPT_COMPACT` | `true` | Pi and OMP: intercept auto-compaction via `session_before_compact` (`0`/`false` disables) |
 
 In `auto` mode, local providers (`llama.cpp`, `ollama`, `vllm`, `sglang`, `lmstudio`, `basalt`, `localhost`, `127.0.0.1`, and zero-cost LAN/Tailscale endpoints such as `192.168.x.x`, `10.x.x.x`, `100.64.0.0/10`, `*.ts.net`) use the local fixed-KV high-water gate; hosted APIs (including paid corporate gateways on private IPs) use the break-even cache gate.
 
-> **Extension load order (`session_before_compact`):** Pi skips the remaining `session_before_compact` handlers when an extension returns `{ cancel: true }`. Load `pi-vctx` **before** extensions that run tasks ahead of compaction (such as `memory-flush`) to avoid redundant handoffs when VCTX cancels compaction. Alternatively, set `VCTX_INTERCEPT_COMPACT=0` to let the other extension control compaction.
+> **Compaction in Pi:** VCTX shortens model requests, not Pi's stored history. Loading `pi-vctx` before an extension such as `memory-flush` lets VCTX cancel a redundant threshold compaction before later `session_before_compact` handlers run. Set `VCTX_INTERCEPT_COMPACT=0` to disable that veto. Manual compaction and overflow recovery always pass through.
+>
+> **With pi-tuck:** Tuck can compact independently at a request boundary using the retained history. Neither load order nor the interception setting makes Tuck use VCTX's estimate. A low “Compacted from” count alone does not identify the trigger. Compare `/vctx status` and `/tuck`. To isolate the behavior, resume a copy with Tuck disabled.
+
+**Resuming a Pi session:** No previous VCTX checkpoint is required. Run `/vctx status` to inspect the current branch. If folding is paused, ensure `read_ref` is enabled in Pi's active tools. With a `--tools` allowlist, add `read_ref` to that list before resuming. VCTX never enables a restricted tool itself. Existing capsules stay in place; new folds resume on the next eligible request. A full window alone does not guarantee eligible older turns.
 
 ---
 
-## Commands & Tools in Pi
+## Commands & tools
 
 ### Tool `read_ref`
 
@@ -95,22 +109,22 @@ In `auto` mode, local providers (`llama.cpp`, `ollama`, `vllm`, `sglang`, `lmstu
 
 ### Command `/vctx`
 
-- `/vctx` or `/vctx status`: show gate mode, effective window, `minBatch`, active pricing (`c`, `w`), provider cache hit rate, flush/fault counts, folded refs and legacy pins.
+- `/vctx` or `/vctx status`: show mode, effective window, batch size, pricing, provider cache reuse, archive counts and legacy pins. On Pi, the read-only preview shows why folding is waiting, estimated history size before and after VCTX, Pi's reported usage when available, and the last compaction on the active branch. The estimates exclude later extensions' edits and are not billed token counts.
 - `/vctx manifest`: show the L2 event ledger.
 - `/vctx flush`: archive eligible closed turns immediately, keeping recent turns intact.
-- Legacy only: `/vctx pins` lists pinned keys; `/vctx unpin <artifactKey>` releases one.
+- Pi and OMP, legacy engine only: `/vctx pins` lists pinned keys; `/vctx unpin <artifactKey>` releases one.
 
 ---
 
 ## Development & Benchmarks
 
-Use Node.js 22.19+ and the pnpm version in `package.json`. The workspace root is private. `packages/pi-vctx` publishes `pi-vctx` and its `pi-vctx/core` export. OMP loads the native adapter from a tagged checkout without a separate Pi installation. The npm package also retains the OMP entry point for existing npm users.
+Use Node.js 22.19+ and the pnpm version in `package.json`. The workspace root is private. Pi installs `pi-vctx`, which also exposes `pi-vctx/core`. OpenCode installs `opencode-vctx` with its own `./server` and `./tui` entry points. Both packages build from the same core. OMP loads `omp-vctx` from a tagged checkout. The existing OMP entry point in `pi-vctx` remains available for npm installations.
 
 ```bash
 pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
-pnpm run pack:pi
+pnpm run pack:hosts
 pnpm run check:web
 pnpm run check:release
 pnpm run bench:tier1
@@ -119,9 +133,9 @@ pnpm run bench:omp --report omp-replay.json
 
 **Website:** Serve `apps/web/public` directly (e.g. `python3 -m http.server 4173 --bind 127.0.0.1 --directory apps/web/public`). Use that directory as the static publish root for `vctx.nethangabrielb.dev`; no build command is required.
 
-**Releases:** Set the same version in the root and both adapter manifests. After CI passes, tag the merged commit `vX.Y.Z`. Stable tags publish the verified `pi-vctx` tarball through npm trusted publishing (`nethangabrielb/vctx`, `release.yml`) and create the GitHub release. Prereleases skip npm and the stable catalog.
+**Releases:** Set the same version in the root and all three adapter manifests. Run `pnpm run pack:hosts` to build the Pi and OpenCode tarballs. After CI passes, tag the merged commit `vX.Y.Z`. Stable tags publish both verified tarballs through npm trusted publishing (`nethangabrielb/vctx`, `release.yml`) and create the GitHub release. An already-published version must match the built tarball byte for byte. Prereleases skip npm and the stable catalog.
 
-**Marketplace:** After both stable releases are public, run `pnpm run marketplace:promote` from the release checkout with GitHub CLI authenticated. Submit the updated `.omp-plugin/marketplace.json` through a PR. Until that PR merges, OMP installs the previous stable version.
+**Marketplace:** After the stable GitHub release and both npm packages are public, run `pnpm run marketplace:promote` from the release checkout with GitHub CLI authenticated. Submit the updated `.omp-plugin/marketplace.json` through a PR. Until that PR merges, OMP installs the previous stable version.
 
 ### Real-world OMP performance
 
@@ -161,9 +175,9 @@ To upgrade, run `pi update npm:pi-vctx`. Running `pi install` again keeps the or
 
 ### When built-in compaction still runs
 
-`pi-vctx` delays built-in compaction but cannot always replace it. User messages, archived capsules and recent turns can eventually fill the window.
+VCTX delays built-in compaction but cannot always replace it. User messages, archived capsules and recent turns can eventually fill the window.
 
-When folding cannot free enough space, `pi-vctx` reports the fallback and lets Pi run its built-in compaction. For models with slow compaction, run `/compact` during a pause in the session.
+When folding cannot free enough space, VCTX reports the fallback and lets Pi run its built-in compaction. For models with slow compaction, run `/compact` during a pause in the session.
 
 ---
 
@@ -207,6 +221,27 @@ ln -s "$PWD" ~/.omp/agent/extensions/omp-vctx
 The OMP status line leads with estimated tokens saved. On wider terminals it also shows folded outputs, pins, and warm cache reuse when available. Reuse is token-weighted across the active branch, excluding the first response with reported prompt usage. Resuming restores totals without rewriting earlier metrics. Local mode omits reuse and pricing. Run `/vctx status` for the full breakdown.
 
 Check `/vctx status` for the effective OMP threshold. Refs and metrics live under the active agent directory (normally `~/.omp/agent/vctx/`), not in each checkout. OMP keeps manual compaction, overflow retries and native fallback when folding cannot free enough space. Unless explicitly configured, speculative and idle compaction, superseded-read pruning and uneventful-result removal are off, and cache warming uses keepalive. OMP applies these defaults in memory without changing the configuration file.
+
+---
+
+## Installing in OpenCode
+
+OpenCode 2.4.2 loads the VCTX server and terminal UI from [`opencode-vctx`](https://www.npmjs.com/package/opencode-vctx). No Pi installation is required.
+
+**Migrating from v0.6.0?** Before installing, remove the exact package listed in OpenCode’s `plugins` configuration. Run `opencode plugin remove pi-vctx` for the default installation or `opencode plugin remove pi-vctx@0.6.0` for a pinned installation. For a project-local configuration, replace the old entry with `opencode-vctx` instead of adding a global copy. Leave the archive directory and plugin storage in place. Removing the OpenCode entry does not affect Pi.
+
+```sh
+opencode plugin add opencode-vctx
+opencode plugin list
+```
+
+Restart OpenCode after installation. To update, run `opencode plugin update opencode-vctx`. For local development, add the absolute path to the VCTX checkout (not a file) to the `plugins` array in `opencode.json` instead of installing a second copy.
+
+VCTX projects capsules into primary model requests without rewriting the stored conversation. The original system instructions and user messages remain intact. OpenCode still manages native compaction. Agents without access to `read_ref` keep the original prompt.
+
+The prompt footer shows estimated token savings, folded outputs and warm cache reuse when available. In an open session, run `/vctx status`, `/vctx manifest` or `/vctx flush`, or select a VCTX action in the command palette. These controls do not make a model request. The agent can retrieve a capsule (`gen_001`), an original result (`obs_001`) or the archive ledger (`manifest`) with `read_ref`.
+
+OpenCode stores checkpoints in plugin storage and archived files under `$XDG_DATA_HOME/opencode/vctx` (default `~/.local/share/opencode/vctx`). Keep both for resumed sessions. Set `VCTX_STORAGE_ROOT` to override the archive directory. The plugin uses the model’s input limit or context window minus output allowance, capped by `VCTX_CONTEXT_WINDOW`. Gate, hot-window and retrieval limits apply; the legacy engine, Pi compaction hooks and retention sweep do not.
 
 ---
 

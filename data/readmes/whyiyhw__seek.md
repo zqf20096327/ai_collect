@@ -9,7 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/license-MIT-f5a623?style=flat-square" alt="MIT">
   <img src="https://img.shields.io/badge/CI-race--tested-2ea043?style=flat-square&logo=github&logoColor=white" alt="CI">
-  <img src="https://img.shields.io/badge/release-v0.18.0-f5a623?style=flat-square" alt="release">
+  <img src="https://img.shields.io/badge/release-v0.18.2-f5a623?style=flat-square" alt="release">
   <img src="https://img.shields.io/badge/platforms-macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-2b2b32?style=flat-square" alt="Platforms">
   &nbsp;·&nbsp; <a href="README.zh.md">中文</a>
 </p>
@@ -58,7 +58,7 @@ In CI, set `VER` to a fixed version instead of looking up the latest. To save a 
 {"type":"agent_end","prompt_tokens":…,"cache_hit_tokens":…,"finish_reason":"stop","turns":2,"session_id":"…"}
 ```
 
-**Check two things when it exits.** The exit code is `0` when the run ended, `1` on an error and `2` for an unknown flag. Errors during the run also arrive as an `error` event; errors before it starts, such as a missing key, go to stderr only. Hitting a limit also exits `0`, so read `finish_reason` on the `agent_end` line as well: `stop` is a normal finish, while `max_turns`, `wall_clock` and `token_budget` mean a limit cut the run short.
+**Check two things when it exits.** The exit code is `0` when the run ended, `1` on an error, `2` for an unknown flag and `130` when Ctrl-C or a stop signal cut it short (v0.18.2 and earlier exit `0` there). Errors during the run also arrive as an `error` event; errors before it starts, such as a missing key, go to stderr only. Hitting a limit also exits `0`, so read `finish_reason` on the `agent_end` line as well: `stop` is a normal finish, while `max_turns`, `wall_clock` and `token_budget` mean a limit cut the run short.
 
 Running tests needs shell access, so this example uses `--yolo`. That allows **any** command, access outside the project and `git push`. Run it in a disposable container or CI job, without credentials you wouldn't hand to a stranger's script.
 
@@ -122,9 +122,7 @@ Full guide: [`docs/guide-zed.md`](docs/guide-zed.md).
 
 ## What it can do without asking
 
-seek can read and edit files inside the project (in plan mode, only read). The rest depends on how you start it.
-
-> **v0.18.0 and earlier are looser than the table below.** In those versions `grep` and `list_dir` read outside the project in every mode without asking, and under `goal run` the push block doesn't cover sub-agents. Both are fixed on `main` and will be in the next release.
+seek can read and edit files inside the project (in plan mode, only read). Editing anything in a `.git` or `.hg` folder counts as outside the project. The rest depends on how you start it.
 
 | Started as | Shell commands | Files outside the project | `git push` |
 |---|---|---|---|
@@ -195,7 +193,6 @@ It also has [sub-agents](docs/guide-subagent.md), [skills](docs/guide-skills.md)
 
 - **Anthropic models can't use tools yet.** The provider is there, but a run stops with an error at the first tool call.
 - **No SDK.** You integrate with the process, over JSONL or ACP.
-- **ACP has no `session/close` yet.** Close the process's stdin to end its sessions.
 - **One turn at a time per ACP process.** Start more processes to work in parallel.
 - **No sandbox on Windows.** If you turn it on there, seek refuses to start rather than run without it.
 

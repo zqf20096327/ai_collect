@@ -23,12 +23,8 @@
 
 ## About this project
 
-Big AI models on any consumer hardware — one-click install for Windows / Linux / Mac
 
-- Big AI models on consumer hardware
-- One-click install for Windows / Linux / Mac
-- Auto-tuned inference runtime
-- Local, private
+Across everyday desktop graphics cards with tight memory ceilings, high-parameter neural networks run locally through the tiered execution runtime inside strata. Adaptive weight streaming coordinates layer residency between host DRAM and device buffers, quantized KV-cache compression curbs peak footprint growth during extended context windows, and automated allocation diagnostics clear six out of six GPU memory-budget checks before strata begins inference.
 
 ## Get started
 

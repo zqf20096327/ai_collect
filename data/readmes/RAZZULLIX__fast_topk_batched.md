@@ -72,4 +72,6 @@ indices = indices.reshape(16, 50)  # Top-50 indices per sequence
 
 ## License
 
-MIT
+Copyright (c) 2026 LABORATORI RAZZULLIX SRL <https://laboratorirazzullix.it>.
+
+MIT — see [`LICENSE`](LICENSE).

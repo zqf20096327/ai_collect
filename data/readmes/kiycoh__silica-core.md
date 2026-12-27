@@ -237,9 +237,9 @@ is +0.135 over zvec-grep's hybrid (95% interval +0.01 to +0.27), paired per
 question. The fusion also gains +0.21 MRR and +0.30 symbol hit over Silica's
 lexical arm; no reranker or graph expansion is involved.
 
-On this measured scope, Silica is a compact, local, SOTA-competitive
-retriever: it matches zvec-grep on BEIR and leads the paired SWE-QA
-code-localization replay with the same embedder.
+On this measured scope, Silica matches zvec-grep 0.2.2 on BEIR and leads
+the paired SWE-QA code-localization replay with the same embedder. Later
+versions of zvec-grep were not run.
 
 The static model is kept for code. On documents, at 100,019 passages and with
 the whole question as the query, it ranked below words alone (MRR@20 0.536 against
@@ -450,6 +450,11 @@ The vectors of notes are taken over as they are. The old files, `embed.json` and
 disk, 17 to 34 MB for 32,000 sections by the model: an older version that opens the same folder still
 uses them. When none does, they can be deleted by hand. Nothing here deletes them.
 
+Code is the other way round. This version cuts fourteen more languages by
+function, Go and Rust among them. An older silica-core that searches an index
+this version built finds none of their functions until it rebuilds the index
+itself, with its own `silica-core index --rebuild`.
+
 ### When a folder changes kind
 
 The first source file in a folder of documents, or the last one gone from a
@@ -623,7 +628,7 @@ one sends your files, prompts or conversation anywhere.
   also downloads, once each, the `potion-retrieval-32M` and `shimmer` (1.5 MB)
   models from Hugging Face and the parsers of the languages it reads (19 MB on Linux) from GitHub.
   Without the parsers a source file is indexed in unnamed 80-line windows;
-  once they can be downloaded, `silica-core index --rebuild` names them.
+  once they can be downloaded, the server's next start or `silica-core index` names them.
   Nothing else is downloaded. If you ran `silica-core models install`, in
   folders of documents it starts [those models](#the-models-on-your-gpu).
 - **Indexing.** In a folder that isn't indexed yet, the mod shows an

@@ -213,9 +213,12 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   every decision as `Proposed` until you accept it, and records existing code as a first
   milestone whose tasks are ticked only when their tests pass. It ends with a check that every
   cited task and decision record exists and that dependencies run in order. Given one piece,
-  such as `roadmap`, it builds only that piece and what it needs. It relies on
-  `roadmap-and-docs.md`, `commits.md`, and `writing.md`, and uses `dependencies.md` and
-  `testing.md` where they are adopted.
+  such as `roadmap`, it builds only that piece and what it needs. To prevent mistakes, it works
+  with a swarm of agents, separate runs of the LLM with contexts of their own: surveyors read the
+  code, skeptics look for gaps in the plan before you see it, reviewers check each document
+  against the code and what you approved, and a newcomer tries to follow the finished documents.
+  It relies on `roadmap-and-docs.md`, `commits.md`, and `writing.md`, and uses `dependencies.md`
+  and `testing.md` where they are adopted.
 - [`skills/add-roadmap-tasks/`](skills/add-roadmap-tasks/SKILL.md): `/add-roadmap-tasks [work]`
   extends `/build-roadmap-and-docs` to work that comes up once the roadmap exists: a feature, a
   bug, an issue, or a backlog item whose trigger has happened. It first checks whether a task, the
@@ -227,8 +230,12 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   feature list, the milestone's gate, the agent guide, and the status counts. It proposes every
   change before it writes, and never ticks a task or rewrites a finished one. With `backlog:`, it
   adds a backlog item with its trigger instead, and given nothing, it finds work the documents
-  promise that no task covers. It relies on `roadmap-and-docs.md`, `commits.md`, and
-  `writing.md`, and runs the roadmap check from `build-roadmap-and-docs`, so adopt that skill too.
+  promise that no task covers. To prevent mistakes, it works with a small swarm of agents, separate
+  runs of the LLM with contexts of their own: searchers look for the work under other names,
+  skeptics look for what is wrong with the plan before you see it, newcomers try to follow the new
+  tasks, and reviewers compare the old documents with the new ones. It relies on
+  `roadmap-and-docs.md`, `commits.md`, and `writing.md`, and runs the roadmap check from
+  `build-roadmap-and-docs`, so adopt that skill too.
 - [`skills/next-task/`](skills/next-task/SKILL.md): `/next-task [task-id]` works through the
   roadmap one task at a time. It picks the next unblocked task (or the one named), asks the
   questions and checks the decisions the task depends on, makes the smallest complete change,
@@ -237,31 +244,45 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   so adopt those first.
 - [`skills/fix-doc-drift/`](skills/fix-doc-drift/SKILL.md): `/fix-doc-drift [scope]` finds
   statements in the documentation that no longer match the code, the tools, or the project's
-  records, and corrects them. The scope is a path, an area, a Git range, or, when empty, every
-  document. It decides which side is wrong before it edits, asks wherever a spec or decision may
-  be right and the code wrong, leaves the records of the past alone, and suggests checks that
-  would catch the same drift next time. It relies on `writing.md` and `commits.md`, and uses
-  `roadmap-and-docs.md` where it is adopted.
+  records, and statements that were never accurate, and corrects them. It opens the sources each
+  document rests on, such as a specification or a paper, and checks that the document says what they
+  say. It also checks the documents against the project's plans, and reports what a plan requires
+  and the documents leave out. The scope is a path, an area, a Git range, or, when empty, every
+  document. It decides which side is wrong before it edits, and asks first where the document may be
+  right and the code, the source, or the plan may be wrong. It leaves the records of the past alone,
+  and suggests checks that would catch the same error next time. To prevent mistakes, it works with
+  a swarm of agents, separate runs of the LLM with contexts of their own: finders split up the
+  documents and the plans, skeptics try to prove each finding wrong, and reviewers check each
+  corrected document against its sources. It relies on `writing.md` and `commits.md`, and uses
+  `roadmap-and-docs.md` and `teaching-materials.md` where they are adopted.
 - [`skills/draw-diagrams/`](skills/draw-diagrams/SKILL.md): `/draw-diagrams [file or view]`
   draws formal architecture diagrams of the project as Mermaid in Markdown, in `diagram/` or the
   folder `roadmap-and-docs.md` names: C4 views, UML class, component, and sequence diagrams,
   data-flow, state, data-model, and deployment diagrams. Built parts are solid and planned ones
   dashed with their task, and every file records the commit it was drawn from, so later runs
-  rebuild only the diagrams whose sources changed. It relies on `roadmap-and-docs.md`,
-  `commits.md`, and `writing.md`.
+  rebuild only the diagrams whose sources changed. To prevent mistakes, it works with a swarm of
+  agents, separate runs of the LLM with contexts of their own: mappers list every part and
+  connection in the code, skeptics try to prove each box and arrow false, surveyors look for what a
+  diagram leaves out, and a reader who sees only the diagrams says what they show. It relies on
+  `roadmap-and-docs.md`, `commits.md`, and `writing.md`.
 - [`skills/phase-gates/`](skills/phase-gates/SKILL.md): `/phase-gates [plan | phase ID]`
   clusters the roadmap's tasks into phases by dependency, risk, and deliverable, and gives each
   phase a gate of checkable criteria: integration, budgets, the full check, open work,
   decisions, documents, and risks. Given a phase, it evaluates that gate with evidence gathered
   in this session and records the result, and you confirm a pass. Empty, it shows every gate's
   state. It relies on `roadmap-and-docs.md`, `commits.md`, and `writing.md`.
-- [`skills/sweep-code/`](skills/sweep-code/SKILL.md): `/sweep-code [scope]` scans the code for bugs
-  and dead code: the bugs tools miss, from dropped errors to races, and unreachable code, unused
-  declarations, files, and dependencies, and suppressions that hide nothing. It proves each finding
-  with a failing test, a traced path, or a check of every way the code could be reached, and shows
-  them all before it changes anything. It fixes only what you approve, one change at a time, with a
-  regression test for each bug. It relies on `commits.md`, `writing.md`, and the language rules, and
-  uses `roadmap-and-docs.md` and `pair-programming.md` where they are adopted.
+- [`skills/sweep-code/`](skills/sweep-code/SKILL.md): `/sweep-code [scope]` scans the code for
+  bugs, dead code, and slow code: the bugs tools miss, from dropped errors to races; unreachable
+  code, unused declarations, files, and dependencies, and suppressions that hide nothing; and code
+  that a profiler shows takes more time or memory than its job needs. It proves each finding with a
+  failing test, a traced path, a check of every way the code could be reached, or a measurement, and
+  shows them all before it changes anything. It fixes only what you approve, one change at a time,
+  with a regression test for each bug, and undoes any optimization that measurements show saved
+  nothing. Add `bugs`, `dead code`, or `performance` to look for one kind only. To prevent mistakes,
+  it works with a swarm of agents, separate runs of the LLM with contexts of their own: finders
+  split up the search, skeptics try to prove each finding wrong, and reviewers look for what each
+  fix breaks. It relies on `commits.md`, `writing.md`, and the language rules, and uses
+  `testing.md`, `roadmap-and-docs.md`, and `pair-programming.md` where they are adopted.
 - [`skills/security-sweep/`](skills/security-sweep/SKILL.md): `/security-sweep [scope]` finds and
   patches security vulnerabilities. It starts from a threat model of what an attacker would want and
   where data comes in, then checks the Git history for secrets, the dependencies for known
@@ -269,17 +290,21 @@ Doctrina's courses. "Website," at the end of this README, explains how it is bui
   the Common Weakness Enumeration (CWE), and the continuous integration (CI) workflows for script
   injection and unpinned actions. It proves each finding with a local test, never against a deployed
   system, never uses a secret it finds, and keeps findings private until you decide how to disclose
-  them. It patches only what you approve, each with a regression test. It relies on `commits.md`,
-  `writing.md`, and the language rules, and uses `roadmap-and-docs.md` and `pair-programming.md`
-  where they are adopted.
+  them. It patches only what you approve, each with a regression test. To prevent mistakes, it
+  works with a swarm of agents, separate runs of the LLM with contexts of their own: finders split
+  up the search, skeptics try to prove each finding wrong, and reviewers try to get around each
+  patch. It relies on `commits.md`, `writing.md`, and the language rules, and uses
+  `roadmap-and-docs.md` and `pair-programming.md` where they are adopted.
 - [`skills/simplify-code/`](skills/simplify-code/SKILL.md): `/simplify-code [scope]` finds code that
   is longer or more convoluted than its job requires, such as deep nesting, long functions, copied
   code, and layers that only forward calls. It simplifies the parts you approve without giving up
   any functionality: every input, output, error, side effect, edge case, option, supported platform,
   and performance budget stays as it was. It first checks why code is long, because much length is
   functionality, pins the current behavior with tests, and then makes one simplification at a time.
-  It relies on `commits.md`, `writing.md`, and the language rules, and uses `roadmap-and-docs.md`
-  and `pair-programming.md` where they are adopted.
+  To prevent mistakes, it works with a swarm of agents, separate runs of the LLM with contexts of
+  their own: finders split up the search, skeptics look for a behavior each proposal would lose, and
+  reviewers compare the old code with the new. It relies on `commits.md`, `writing.md`, and the
+  language rules, and uses `roadmap-and-docs.md` and `pair-programming.md` where they are adopted.
 - [`skills/build-course/`](skills/build-course/SKILL.md): `/build-course <description>` builds
   a whole course from a description such as "numerical methods for second-year engineers, 12
   weeks". It proposes a plan for you to approve, with the learning objectives, modules,

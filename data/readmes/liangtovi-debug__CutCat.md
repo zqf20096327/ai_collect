@@ -6,16 +6,17 @@
 
 **免费、本地优先的原生桌面专业视频剪辑软件：左右分离影院级多布局 · 4K 原画实时预览 · 专业色轮与 3D LUT 调色 · AI 人像精修美颜与 DirectML 实时抠像 · 内置多模态剪辑 Agent 与 18 工具本机 MCP**
 
-![Version](https://img.shields.io/badge/Release-v0.9.0--beta.7-7B5CF5)
+![Version](https://img.shields.io/badge/Release-v0.9.0--beta.11-7B5CF5)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![PySide6](https://img.shields.io/badge/UI-PySide6%20Native-41CD52?logo=qt&logoColor=white)
 ![FFmpeg](https://img.shields.io/badge/Engine-FFmpeg%206%2F7%2F8%20HDR%2F10--bit-007808?logo=ffmpeg&logoColor=white)
 ![DirectML](https://img.shields.io/badge/AI%20Matting-DirectML%20%2B%20MODNet-0078D4)
 ![MCP](https://img.shields.io/badge/MCP-JSON--RPC%202.0%20(18%20Tools)-8A6BFF)
+![AI Policy](https://img.shields.io/badge/AI%20Policy-No%20Claude%20%2F%20Anthropic-E11D48)
 ![Platform](https://img.shields.io/badge/Platform-Windows%2011%20%7C%20macOS-1F1F2E)
 ![License](https://img.shields.io/badge/License-Free%20%2F%20No--Sale-6B4CD8)
 
-[v0.9.0-beta.7 升级亮点](#-v090-beta7-全功能补齐核心升级) · [核心功能一览](#-核心功能亮点一览) · [图文功能详解](#-图文功能详解) · [MCP 与内置 Agent](#-mcp-本地接口与内置剪辑-agent) · [下载与安装](#-下载与快速开始) · [支持作者](#-支持与打赏作者)
+[v0.9.0-beta.11 顺手体验打磨、红蓝智能缓存与 DirectML/ONNX 加速](#-v090-beta11-主工作台顺手打磨智能后台预渲染缓存与-directmlonnx-加速) · [AI 生态立场声明](#-ai-生态立场声明抵制-claude--anthropic) · [核心功能一览](#-核心功能亮点一览) · [图文功能详解](#-图文功能详解) · [MCP 与内置 Agent](#-mcp-本地接口与内置剪辑-agent) · [下载与安装](#-下载与快速开始) · [支持作者](#-支持与打赏作者)
 
 <br/>
 
@@ -35,11 +36,95 @@
 
 ---
 
+## ✊ AI 生态立场声明（抵制 Claude / Anthropic）
+
+> **CutCat 剪辑猫 Studio 正式加入抵制 Claude / Anthropic 行列，坚定支持开放、透明、尊重创作者与开发者的本地与开放标准 AI 生态。**
+
+自 **`v0.9.0-beta.9`** 起，剪辑猫在代码、协议、界面与本机服务端全面落实以下策略：
+- **彻底下线支持**：从 AI 模型预设、API 协议下拉框、快捷命令与文档中彻底移除全部 Claude / Anthropic 选项。
+- **全链路主动拦截**：在 API 配置校验、模型目录拉取（自动过滤聚合网关返回列表中的 `claude-*` / `anthropic/*` 模型）、内置剪辑 Agent、AI 电影规划、语音转写以及本机 **MCP 服务端（HTTP + stdio）** 中，主动拒绝 `api.anthropic.com` / `claude.ai`、`claude-*` 模型及 Claude 客户端连接（返回 HTTP 403 / JSON-RPC `-32003`）。
+- **推荐开放替代方案**：软件默认 **100% 离线可用**（内置本地剪辑 Agent + 本地 Qwen / MiniLM / Whisper / Kokoro），在线或本地局域网模式原生支持 **Ollama / LM Studio / OpenAI 兼容接口 / Google Gemini / DeepSeek / OpenRouter（已过滤受限模型）**。
+
+---
+
+## 🆕 v0.9.0-beta.11 主工作台顺手打磨、智能后台预渲染缓存与 DirectML/ONNX 加速
+
+1. **主工作台零弹窗高效交互闭环（左侧直挂 · 右侧内联 · 时间线直拖）**
+   - **左侧特效库新增「实时特效（Live FX）」独立分类**：8 套非破坏实时特效节点（相机色彩还原 CST / 镜头去畸变 / 手持镜头抖动 / 故障 VHS / 局部放大镜 / 景深移轴虚化 / 防泄密水印 / 人像数字彩妆）直接以可视化卡片呈现，双击或点击 `+` 一键挂载到当前片段（单步撤销），立即联动主监视器可拖拽手柄与右侧检视器。
+   - **右侧检视器内置可折叠「实时特效栈（Inline Live FX）」卡片**：无需打开二级弹窗即可直接开关节点、调节混合不透明度与主参数、上下重排/移除节点，并内置**播放头自由关键帧菱形按钮（`◆`）**，在任意播放头帧一键打点/删点并实时评估关键帧插值。
+   - **时间线鼠标直拖翡翠绿 Rubber-Band 音频音量包络**：音频片段上支持 `Alt + 左键` 或**双击音量线**原地新增关键帧、**左键直接拖拽关键帧点**实时联动调节时间与增益（`-24 dB ~ +12 dB`，`0.0 dB` 柔和吸附 + 实时 dB 浮标，单步撤销），以及 **`Alt + 右键` 快速删除关键帧**。
+2. **时间线红 / 黄 / 蓝智能后台预渲染缓存（Smart Background Render Cache）**
+   - 自动识别携带重特效（Live FX / 美颜 / 光学 / 空间抠像 / 蒙版 / 防抖 / 3D LUT）的片段，并在时间线标尺顶部绘制 **红（待预渲染）/ 琥珀（后台渲染中）/ 蓝（已命中指纹缓存）** 状态条。
+   - 编辑停顿 2 秒后后台静默预渲染，任意编辑操作立即取消过期任务并采用**严格片段级 SHA-256 指纹局部失效**（修改单个片段仅将当前片段由蓝变红，其余已缓存片段继续保持蓝色就绪），支持在时间线菜单随时开关或管理磁盘缓存。
+3. **可选 DirectML / CoreML / ONNX 神经网络显卡加速中心（零臃肿瘦身架构）**
+   - 保持 Windows 基础安装包瘦身轻量化（约 166 MB，零捆绑数百 MB 权重），自动探测本机 `onnxruntime` 算力提供器（`DmlExecutionProvider` / `CoreMLExecutionProvider` / `CUDAExecutionProvider` / `CPUExecutionProvider`）与 `~/.cutcat/models/neural/` 本地已校验模型。
+   - 导入本地 `rife*.onnx`、`lama*.onnx` 或 `deepfilternet*.onnx` / `*.rnnn`（完整 SHA-256 校验）后，**超级慢动作补帧**、**视频物体/水印擦除**与**人声隔离**自动切换至神经推理加速；未导入时无缝回退至内置双向光流 / 时空融合 / 频谱隔离引擎。
+   - 统一封装 **`CutCat Studio.exe`** 原生启动器，并同步更新内置版本号至 `v0.9.0-beta.11`。
+
+---
+
+## 🆕 v0.9.0-beta.10 非破坏实时引擎与全栈能力大升级
+
+1. **时间线非破坏实时效果栈（Live FX Stack）· 节点关键帧曲线 · 主画布直接操控**
+   - 全新 **`Clip.live_fx_stack` 非破坏实时效果栈**（零临时 MP4 中间文件，贯通实时播放、高清暂停预览、工程存档/撤销与最终导出），支持离线 CST（编译级 C 3D LUT **16.4× 加速**，640×360 预览 `4.4 ms` / 全 4K `165 ms`）、镜头畸变校正、程序化镜头抖动、RGB/VHS/CRT 故障、动态放大镜/聚光灯、4K 9× 加速 SIMD 景深散景、水印与数字彩妆自由堆叠与**逐节点参数关键帧动画（拉焦 / 跟随放大镜 / 渐强抖动）**。
+   - **主监视器直接拖拽控制点 & 空间运动路径**：直接在主画面拖拽放大镜/聚光灯/景深焦点十字靶与半径手柄，自动绘制空间贝塞尔运动轨迹与关键帧编号；主时间线音频片段直接绘制翡翠绿 **Rubber-Band 音量包络折线**，视频片段直接显示 **`FX×N`** 实时角标，右侧检查器一键直达。
+2. **光学、离线 CST 灰片还原、CinemaDNG RAW 显影与 4K 人像时序优化**
+   - 新增 **镜头径向畸变去鱼眼与电影变形宽银幕还原（1.33×–2.0×）**、**离线数学色彩空间转换 CST**（Sony S-Log3/S-Log2、Canon Log 3、Panasonic V-Log、DJI D-Log、Fujifilm F-Log2、Apple Log、ARRI LogC3 直转 Rec.709/P3/Rec.2020 并一键烘焙 `33³ .cube` LUT）、**CinemaDNG / 16-bit 线性 RAW 序列解拜耳与元数据显影（ISO EV / 色温 Kelvin / 高光找回）**。
+   - 升级 **人像逆光补光时序限幅与镜头硬切瞬时重置**（消除闪烁呼吸感）、**人脸占比感知自适应调色**、**大侧脸远侧五官渐隐保护**，并将 **4K 景深散景加速 9.0×（`63 ms`）**。
+3. **动态特效、包装、延时、超级慢动作与物体消除**
+   - 新增 **视频动态追踪物体 / 去水印 / 去路人消除器**（静态/追踪框选 + 时序背景融合与 Telea/PDE 修复）、**双向光流超级慢动作（2× / 4× / 8×）**、**音乐鼓点自动驱动画面缩放脉冲 / 闪白 / RGB 冲击**、**程序化手持抖动 / 地震 / 冲击合成器**、**RGB 故障 / 90 年代 VHS 录像带 / CRT 扫描线**、**动态 2×–4× 局部放大镜与聚光灯标注**、**台标与斜向防泄密平铺水印**，以及 **动态模糊大范围延时与照片序列防闪烁延时摄影**。
+   - 新增 **动态数据图表（排名柱状 / 折线）与旅行地图大圆航线动画**、**6 套动能文字动画与 JSON 参数模板**、**离线人像数字彩妆（三质地口红 / 腮红 / 眼影 / 眼神光 / 发色）** 与 **12 套一键套用离线精选工程模板中心（`.cctpl.json`）**。
+4. **播客自动切机位、5.1 环绕声、人声隔离、口播错字补录与 HTML 审片协作**
+   - 新增 **播客 / 访谈按说话人自动切机位**、**时间线波形直绘音量包络编辑器**、**5.1 影院环绕声二维空间声像与六声道母带（`.wav`/`.ac3`/`.mp4`）**、**一键录音棚语音隔离（5 级自适应谱减 + 可选本地 RNNoise 加速）** 与 **口播错字无缝补录接缝替换（自动匹配响度与环境底噪）**。
+   - 新增 **专业字幕工具箱（SRT / WebVTT / ASS / TXT 互转、平移、帧率校正与 CPS 质检修复）**、**广电 SMPTE 彩条 / 数字场记板 2-Pop 同步片头与批量响度审计校准**、**智能最清晰关键帧提取与 MediaInfo 缩略图墙**，以及 **零服务器自包含交互式 HTML5 客户审片协作包**。
+
+---
+
+## 🆕 v0.9.0-beta.9 影院全栈能力大升级与 AI 生态立场声明
+
+1. **高阶非编剪辑台与多序列工程管理**
+   - 新增 **Roll 卷动 / Slip 滑移 / Slide 滑动修剪**、**源/节目双监视器**、**拖动音频擦洗监听**、**多序列切换与版本快照对比器**、**片段禁用/颜色标签**、**智能素材筛选箱**、**媒体场记（精选/剔除）与自动粗剪拼片**、**本地渲染缓存（Render-in-Place）**、**故事板导出**与 **OTIO / FCPXML / EDL 双向工程导入导出**。
+   - 新增 **广电时间线质检审计与一键自动修复**（黑场空隙 / ≤3 帧误剪闪帧 / 字幕重叠 / 离线素材 / 音频削波），以及 **多音频波形自动对齐同步**。
+2. **电影级监看示波器、调色实验室与色彩无障碍质检**
+   - 监视器新增 **11 档伪色曝光（False Color IRE）**、**70%/95% 斑马纹曝光提示**、**矢量示波器 123° 肤色 I-Line**、**CIE 1931 色度色域示波器（Rec.709 / DCI-P3 / BT.2020）** 与 **安全框 / 时间码烧录**。
+   - 新增 **多节点可视化调色图**、**RGB 通道混合与高光阴影分离色调**、**24 色卡色彩校准**、**PowerGrade 静帧画廊**、**3D LUT 混合/级联/反相实验室**、**视觉 LUT 缩略图画廊**、**多镜头序列批量色彩一致性统一（单步撤销）**、**自动肤色 I-Line 对齐与灰世界白平衡**、**红盲/绿盲/蓝黄盲/全色盲无障碍校对**及 **2×2 导演四宫格风格审片样张导出**。
+3. **空间合成、360° 全景重构图与电影级创意特效**
+   - 新增 **360° 全景 VR 重构图与小行星虚拟摄影机**、**四点透视屏幕画面替换与样机贴合**、**动作定格残影分身特效**、**离线天空替换**、**自动人脸隐私打码（YuNet ONNX）**、**景深虚化/移轴与动态残影**、**贝塞尔钢笔蒙版与平面四点追踪器**、**36 款转场特效**。
+   - 新增 **去隔行/降噪/有机胶片颗粒**、**回旋镖/无缝循环/频闪时间特效**、**程序化雨雪/光斑/胶片划痕/漫剪速度线**、**单色留色/日漫赛璐珞/漫画网点/时间切片狭缝扫描**。
+4. **广播级音频母带、创意音效与播客自动混音**
+   - 新增 **立体声相位相关表与 45° 李萨茹示波器（Goniometer）**、**广电音频修复与母带总线（50/60Hz 去交流声 / 去爆音 / 去混响 / 多段压缩 / 真峰值限幅 / EBU R128 响度）**、**智能音乐自适应重混剪**、**3D 空间环绕声像**、**黑胶唱盘刹停与倒放起速**、**一键广播级播客自动混音母带（人声 EQ + 自动侧链闪避 + -16 LUFS）**、**离线人声伴奏拆分与 5 款程序化环境底噪铺底**，以及 **音频响应频谱可视化（环形/镜像柱/示波器）**。
+5. **创作者包装与智能交付自动化**
+   - 新增 **电影片尾滚动演职员表与社交关注引导条**、**动态人名字幕条（4 款样式）**、**视频阅读进度条与倒计时器**、**动态 Ken Burns 照片幻灯片**、**AI 高光片段识别**、**爆款封面图自动设计师**、**LRC 歌词导入 / 双语字幕 / 提词器与录屏**、**多宫格分屏拼贴**。
+   - 新增 **智能目标文件体积 2-Pass 精准压缩（8/25/50/100 MB 预算）**、**多画幅同步打包交付（16:9 / 9:16 / 1:1 / 4:5 / 3:4）**、**动态 WebP 与无损 APNG 贴纸导出**、**本地监控文件夹自动转码入库队列**、**批量转码器**与 **Cue Sheet / 审片批注 CSV 标记互通**。
+
+---
+
+## 🆕 v0.9.0-beta.8 专业非编全能力补齐升级
+
+1. **专业时间线操控：`V` 选择 / `C` 剃刀直切 · 通用波纹修剪 (`R`) · 轨道独奏 `S` & 高度切换**
+   - 时间线新增 **`V`（选择）/ `C`（剃刀直切）** 双工具模式（剃刀模式下悬停片段实时显示切刀引导线，单击即精准切断片段或音画关联对）；新增 **`R` 波纹修剪模式**（拖边裁剪自动平移同轨后续片段，零空隙），补齐 `Shift+Delete` 波纹删除与 `Alt+X` 清除选区快捷键。
+   - 每条轨道头新增可点击 **`S`（独奏）** 按钮，工具栏支持 `↕` 三档轨道高度切换（紧凑 / 标准 / 加高）。
+2. **GPU 硬件加速 H.265 导出 · `I→O` 区间导出 · 动态 GIF 与 PNG 无损序列帧**
+   - 导出面板新增 **H.265 (HEVC) GPU 硬件加速（NVENC / AMF / QSV / VideoToolbox）** 与 **仅导出入出点选区（`I → O`）** 选项。
+   - 新增 **两遍自适应调色板动态 GIF** 与 **无损编号 PNG 序列帧** 导出向导。
+3. **跨轨调色调整图层（Adjustment Layer）& 音频等功率交叉淡化（Audio Crossfade）**
+   - 时间线新增 **`+ 调色层`** 按钮，可在专用上层轨道放置全局调色与 3D `.cube` LUT 调整图层（双击即可编辑参数并实时烘焙 33³ 3D LUT 统一作用于下方全部视频轨道，支持 8-bit SDR 与 10-bit ProRes 导出）。
+   - 新增 **音频等功率 / 线性 / 对数交叉淡化**，在相邻音频接缝处自动绘制 `✕` 过渡标记，彻底消除剪辑爆音。
+4. **智能自动重构图（Auto-Reframe）· 12 套片头/字幕条模板 · 视频章节时间戳导出**
+   - 新增 **16:9 ↔ 9:16 / 1:1 / 4:5 智能自动重构图**，结合人脸与视觉运动焦点追踪生成平滑满屏缩放/运镜关键帧，支持单步撤销。
+   - 左侧字幕面板内置 **12 套开箱即用片头大字 / 下三分之一字幕条 / 霓虹卡拉OK / 金句卡片模板**；新增 **视频章节时间戳导出**（一键复制 `00:00` 章节目录、导出 `.txt`/`.srt`，并支持 FFmpeg 无损内嵌 MP4 章节元数据）。
+5. **多机位同步剪辑 · 文本删词剪辑 · 时间线麦克风配音 · 工程打包归档与批量重连**
+   - 正式打通菜单与命令面板直达 **多机位音频同步剪辑（Multicam）** 与 **文本删词口播粗剪（Transcript Editing）**。
+   - 新增 **时间线麦克风配音录制（`🎙 配音`）**（3 秒倒计时 + 实时 dB 电平表 + 停止即自动插入当前播放头音轨）。
+   - 新增 **工程与素材打包归档**（一键整理全部引用素材/LUT/贴纸 + SHA-256 校验清单导出便携 `.zip` 或文件夹）及 **批量重连离线素材**。
+
+---
+
 ## 🆕 v0.9.0-beta.7 全功能补齐核心升级
 
 1. **音频工作台闭环：语音降噪 · 免模型人声伴奏分离 · 轨道内联混音台**
    - 轨道混音引擎（`AudioStrip`）新增 **AI/频谱语音降噪（`highpass + afftdn`）**，并在右侧音频面板内置可折叠 **轨道混音台（人声降噪 / 3 段 EQ / 压缩器 / 完整多轨混音台直达）**，预览、分析与导出共享同一音频图。
-   - 新增免外部模型开箱可用的 **频谱人声与伴奏分离** 及 **一键智能人声降噪**，同时继续兼容可选本地进阶语音模型。
+   - 本地[音频拆分与降噪](docs/LOCAL_AUDIO.md)支持中置频段估算、Mid/Side 和 FFT 降噪。中置的乐器或环境声也可能进入估算轨。使用 Demucs 估算人声或 RNNoise 降噪需自行选择可信的本地组件。
 2. **时间线可视化关键帧轨道 + 统一贝塞尔缓动曲线抽屉 & 多层逐字高亮字幕**
    - 时间线片段直接绘制 **运动（青色）/ 蒙版（金色）/ 音量（翠绿）菱形关键帧**，时间线工具栏一键展开 **`◆ 关键帧`** 统一编辑器（支持单帧打点/删点/拖动改时 + 交互式贝塞尔 P1/P2 手柄与 6 套缓动预设）。
    - 字幕系统升级支持 **逐字高亮（卡拉 OK）动画**、**半透明背景气泡框**、**立体阴影**与多轨道层叠标题，所见即所得直出 H.264 / HEVC / ProRes。
@@ -146,7 +231,7 @@ Studio 2.2 全面采用左右解耦布局：左侧专注于资源浏览与添加
 剪辑猫内置双层决策剪辑 Agent 与标准 **Model Context Protocol (JSON-RPC 2.0)** 服务端：
 
 - **直接用自然语言对话剪辑**：在左侧 **「AI」** 面板或顶栏 **「AI剪片」** 输入指令（如 *「改成 9:16 竖屏，应用青橙电影调色，加自然清透美颜和柔光特效轨道，添加字幕“剪辑猫 Studio”」*），Agent 将自动编排并调用多步真实剪辑工具，每一步均可 `Ctrl+Z` 撤销；无外部 API 时可 100% 离线使用，也可配置自定义大模型与视觉/语音模型增强规划能力。
-- **GUI 实时 HTTP MCP 模式**（推荐）：在「AI → MCP 本地服务接口」勾选启用，即可在任意支持标准 MCP 的 AI 客户端中配置接入：
+- **GUI 实时 HTTP MCP 模式**（推荐）：在「AI → MCP 本地服务接口」勾选启用，即可在支持标准 MCP 的开放 AI 客户端（如 Cursor、Antigravity 及本地自研 Agent）中配置接入（注：根据 AI 生态立场策略，本服务主动拒绝 Claude / Anthropic 客户端连接）：
   ```json
   {
     "mcpServers": {
@@ -171,28 +256,38 @@ Studio 2.2 全面采用左右解耦布局：左侧专注于资源浏览与添加
 
 ### 方式一：下载 Windows 测试版安装包（免配 Python 环境）
 
-前往本仓库右侧 **[Releases](https://github.com/liangtovi-debug/CutCat/releases)** 下载最新版 `CutCat-Studio-Beta-Windows-*.zip`（v0.9.0-beta.7 瘦身版约 165 MB，内置 DirectML / OpenColorIO 2.6 / QtAV / MODNet / YuNet）：
+前往本仓库右侧 **[Releases](https://github.com/liangtovi-debug/CutCat/releases)** 下载最新版 `CutCat-Studio-Beta-Windows-*.zip`（v0.9.0-beta.11 瘦身版约 166 MB，内置 OpenCV / PySide6 / DirectML / OpenColorIO 2.6 / QtAV / FriBidi / MODNet / YuNet）：
 1. 解压压缩包到本地目录；
-2. 双击 `LumenEdit-Draft.exe` 启动剪辑猫（若本机尚未安装 **FFmpeg 与 ffprobe**，可在顶部 **帮助 → FFmpeg 环境检测与安装向导** 中指定本机路径或通过 Winget 一键安装引导，兼容 FFmpeg 6 / 7 / 8）。
+2. 双击 `CutCat Studio.exe` 启动剪辑猫（若本机尚未安装 **FFmpeg 与 ffprobe**，可在顶部 **帮助 → FFmpeg 环境检测与安装向导** 中指定本机路径或通过 Winget 一键安装引导，兼容 FFmpeg 6 / 7 / 8）。
 
-### 方式二：从源码运行（Windows / macOS）
+### 方式二：从源码运行（Windows x64 / Apple Silicon Mac）
+
+推荐用 Python 3.12 和独立虚拟环境。Mac 需要 Xcode 命令行工具，Windows 需要 Visual Studio C++ 构建工具。请先进入包含当前 Mac 改动的干净检出目录。
+
+在 macOS 上执行以下命令。
 
 ```bash
-# 1. 克隆仓库
-git clone https://github.com/liangtovi-debug/CutCat.git
-cd CutCat
-
-# 2. 创建 Python 3.12 虚拟环境并安装依赖
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS:
-# source .venv/bin/activate
-python -m pip install -e .
-
-# 3. 确认本机已安装 FFmpeg 与 ffprobe，启动剪辑猫
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test,build]'
+python scripts/provision_caption_runtime.py --build
+# 使用已安装的完整 FFmpeg 和 ffprobe，例如 Homebrew 的 ffmpeg@7
+export PATH="$(brew --prefix ffmpeg@7)/bin:$PATH"
+python scripts/provision_ffmpeg.py --report build/ffmpeg-provenance.json
 python -m lumen
 ```
+
+在 Windows PowerShell 上执行以下命令，另需准备 FFmpeg 和 ffprobe。
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -e ".[test,build]"
+python scripts/provision_caption_runtime.py --build
+python -m lumen
+```
+
+[Mac 编译和本地验证说明](docs/MAC_STUDIO_BUILD.zh-CN.md) 包含 Finder 的工具查找方式、字幕依赖、归档验证和当前限制。
 
 > **提示**：建议先使用备份素材体验；可选本地语音转写（Whisper）、离线 TTS（Kokoro）、本地大模型（Qwen / MiniLM）及进阶人像模型（478 点人脸网格 / 五官语义 / 身体姿态）均不自动联网下载，可在界面向导中按需导入本地文件并经 SHA-256 校验后使用。
 

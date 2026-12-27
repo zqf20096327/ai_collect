@@ -2,7 +2,8 @@
 
 [![CI on main](https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/weijianzhg/edgeforager/actions/workflows/ci.yml?query=branch%3Amain)
 [![Installer checks](https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml/badge.svg)](https://github.com/weijianzhg/edgeforager/actions/workflows/release.yml)
-[![Latest release](https://img.shields.io/github/v/release/weijianzhg/edgeforager)](https://github.com/weijianzhg/edgeforager/releases/latest)
+[![Latest release](https://custom-icon-badges.demolab.com/github/v/release/weijianzhg/edgeforager)](https://github.com/weijianzhg/edgeforager/releases/latest)
+[![OpenSSF Baseline Level 1](https://www.bestpractices.dev/projects/18868/baseline)](https://www.bestpractices.dev/en/projects/18868/baseline-1)
 
 <a href="docs/mascot.md"><img align="right" src="src/assets/mo-solo.png" width="104" alt="Mo, the EdgeForager scout"></a>
 
@@ -95,7 +96,7 @@ Four minutes later, the analyst sent the [Telegram alert](docs/telegram.md) belo
 <details>
 <summary>See how to limit research scans and Telegram alerts to working hours</summary>
 
-[![Settings → Working hours lets you set a daily start and end time for research and automatic alerts.](docs/screenshots/working-hours.png)](docs/screenshots/working-hours.png)
+[![Profile settings → Working hours lets you set a daily start and end time for research and automatic alerts.](docs/screenshots/working-hours.png)](docs/screenshots/working-hours.png)
 
 </details>
 
@@ -138,7 +139,7 @@ edgeforager dashboard
 
 Keep the terminal open. Live scans need a [connected OpenShell gateway](https://tunedtensor.com/edgeforager/docs#setup). On Apple silicon, run `brew install coreutils` and use a local gateway. In a second terminal, run `openshell status -o json` and look for `connected`.
 
-Open [the local dashboard](http://127.0.0.1:18895/) and choose **Findings → Start research**. [Monitor the run](https://tunedtensor.com/edgeforager/docs#monitor) in **Activity → Latest checks**. The starter watch records a baseline on its first scan. Look under **Settings → Alerts** for later price moves.
+Open [the local dashboard](http://127.0.0.1:18895/) and choose **Findings → Start research**. [Monitor the run](https://tunedtensor.com/edgeforager/docs#monitor) in **Activity → Latest checks**. The starter watch records a baseline on its first scan. Look under **Profile settings → Alerts** for later price moves.
 
 ### Upgrade or uninstall
 

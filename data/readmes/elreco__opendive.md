@@ -22,6 +22,8 @@ In **Drive** mode, GPT-Live 1.2 passes the spoken task to ChatGPT via Codex. Cua
 
 > **Help build an open-source alternative to OpenAI Skydive.** Can you help an agent tell when a task is really finished? We welcome JavaScript tests, accessibility fixes and reports from macOS and Linux. You can start without an API key.
 >
+> [Compare Qwen3-VL 2B and 4B on six tasks](https://elreco.github.io/opendive/benchmarks/) · [Watch the moving target test](https://elreco.github.io/opendive/benchmarks/reorder.mp4) · [Try three experiments without API keys](https://elreco.github.io/opendive/community/)
+>
 > [Try a broken Save button in your browser](https://elreco.github.io/opendive/guides/vibe-coding/#draft-lab) · [Watch a Windows test (21s)](https://elreco.github.io/opendive/demo/draft-check.mp4) · [How to verify the result](https://elreco.github.io/opendive/guides/verify-ai-actions/)
 >
 > [Good first issues](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) · [Help wanted](https://github.com/elreco/opendive/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) · [Roadmap](https://github.com/elreco/opendive/milestone/1) · [Meet the community](https://github.com/elreco/opendive/discussions/51)
@@ -34,18 +36,18 @@ In **Drive** mode, GPT-Live 1.2 passes the spoken task to ChatGPT via Codex. Cua
 | [macOS](https://elreco.github.io/opendive/download/) | Apple silicon or Intel. Ad hoc signed, without Apple notarization. Check microphone, screen recording and accessibility permissions. |
 | [Linux](docs/linux.md) | x64 or ARM64. Install the desktop tools for your session and check the Wayland notes. |
 
-[SHA-256 checksums and packages](https://github.com/elreco/opendive/releases/latest) · [Source ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Setup guides](https://elreco.github.io/opendive/guides/)
+[SHA-256 checksums and packages](https://github.com/elreco/opendive/releases/latest) · [How to verify your download](docs/verify-download.md) · [Source ZIP](https://github.com/elreco/opendive/archive/refs/heads/main.zip) · [Setup guides](https://elreco.github.io/opendive/guides/)
 
 ## Quick start
 
-The [desktop companion](docs/desktop-companion.md) has four modes. Choose **Dry run** to preview actions, **Background** to target one window, **Drive** for foreground control or **Guide** for visual help.
+Type a request or tap the microphone in the [desktop companion](docs/desktop-companion.md). Click the sun for Settings, History and control modes. Choose **Dry run** to preview actions, **Background** to target one window, **Drive** for foreground control or **Guide** for visual help.
 
 **Already use ChatGPT?** [Connect your account](https://elreco.github.io/opendive/#chatgpt) in **Settings → Connection → ChatGPT subscription · Codex**. You need [Codex CLI](https://developers.openai.com/codex/cli/) and a plan with Codex access. No API key is required. Your plan’s Codex usage limits apply.
 
 **Optional live video** · With ChatGPT selected, enable **GPT-Live 1.2** under **Settings → Voice & language** for continuous main-screen video and two-way voice. Start manually with the microphone. This preview requires a separately billed OpenAI API key. [How sharing and actions work](https://elreco.github.io/opendive/guides/voice/#how-do-i-use-gpt-live-1-2-with-chatgpt).
 
 1. **Try the bar.** Choose **Skip for now**, enter `label Hello` and press Enter. Try `open downloads`. Both work without an account.
-2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking.
+2. **Choose a connection** for a request like “Where is the export button?” Open **Settings → Connection**, select a model and check **Permissions** before speaking. The picker uses each provider’s capabilities. If a catalog is empty, refresh it. For DeepSeek, enter your key before refreshing. Only a custom OpenAI-compatible endpoint takes an unverified model ID.
 3. **Preview an action.** Select **Dry run** and ask for a change. Check the first proposed steps, then switch to **Drive** to send input. OpenDive automatically offers [native Cua tools](docs/cua-driver.md#native-sequences) to compatible models.
 
 ![Preview a proposed action in the OpenDive bar](docs/screenshots/simulation.png)
@@ -61,6 +63,7 @@ The [desktop companion](docs/desktop-companion.md) has four modes. Choose **Dry 
 | **Background work** | Choose **Background** in the companion and select an open window on any display. Review each proposed call. OpenDive stops if the app cannot accept background input. [Supported connections and limits](docs/cua-driver.md#background-windows) |
 | **Browser tasks** | In Settings → Workspace, open a temporary browser or opt in to connecting your signed-in browser for web tasks. [Browser controls and permission limits](docs/cua-driver.md#work-in-a-browser) |
 | **Action review** | Review predictable steps together in a [native Cua sequence](docs/cua-driver.md#native-sequences). With local Whisper, you can optionally answer routine prompts by voice. [Review settings and limits](SECURITY.md) |
+| **Native app control** | In Drive, supported models can [target controls by name](docs/cua-driver.md#live-desktop-tools), work through a form and read the updated window in the same call. |
 | **Change request** | Edit a running request or interrupt by voice. OpenDive stops pending work and includes the prior goal and action types in the next request. Completed actions stay in place. |
 | **A window changes** | Before sending input, OpenDive can wait for focus to settle or ask the model to look again. It drops stale coordinates. An uncertain click or changed text field can still stop the task. |
 | **An app name is approximate** | OpenDive asks you to confirm a unique inferred match. If several apps fit, use a more specific name. |
@@ -72,7 +75,7 @@ The [desktop companion](docs/desktop-companion.md) has four modes. Choose **Dry 
 <summary>Explore the bar, connections, permissions and session history</summary>
 
 <table>
-<tr><td width="50%"><img src="docs/screenshots/command.png" alt="Light command bar with a typed calendar request and active ChatGPT model"></td><td width="50%"><img src="docs/screenshots/listening.png" alt="Dark listening bar with a calendar answer, waveform and stop control"></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/command.png" alt="Light command bar with a typed calendar request"></td><td width="50%"><img src="docs/screenshots/listening.png" alt="Dark listening bar with a calendar answer, waveform and stop control"></td></tr>
 <tr><td align="center">Type a request</td><td align="center">Ask out loud</td></tr>
 <tr><td><img src="docs/screenshots/connect.png" alt="ChatGPT sign-in detected and voice-capable model selected"></td><td><img src="docs/screenshots/permissions.png" alt="Permissions checklist for desktop control, screen capture and microphone"></td></tr>
 <tr><td align="center">Choose your connection and model</td><td align="center">Check permissions before listening</td></tr>
@@ -102,11 +105,13 @@ In **Settings → Connection**, start with the suggested models. You can save a 
 
 ## Speed and accuracy
 
-Both models ran the same ten tasks in simulated Windows apps. Each task required two correct clicks and a fresh confirmation code.
+We tested 11 models from ChatGPT and Gemini Live on the same ten tasks in a Windows test window. **Cua Driver** read the controls and delivered the clicks. The list changed order after the first read. To pass, a model had to select the right item, take the right action and return a new confirmation code in a completed reply.
 
-[![Median first click, total time and success rates for ten shared OpenDive tasks](docs/benchmarks/performance.svg)](https://elreco.github.io/opendive/#latency)
+[![Cua Driver on Windows, median first click, total time and verified tasks by model](docs/benchmarks/performance.svg)](https://elreco.github.io/opendive/#latency)
 
-[Explore each result](https://elreco.github.io/opendive/#latency) · [50-task benchmark](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
+Open a model on the [interactive chart](https://elreco.github.io/opendive/#latency) to compare each request with the actual clicks. A fast stop can lower the median. [See timings for successful tasks, raw data and how to reproduce the run](docs/latency.md#live-selected-window-test-on-windows).
+
+[Earlier screenshot tests](docs/latency.md#isolated-tasks) · [Recovery and form tests](docs/latency.md#recovery-tests) · [Test a model on a changing screen](docs/latency.md#testing-a-provider-against-a-changing-screen)
 
 ## Local commands
 
@@ -168,10 +173,8 @@ Thanks to everyone who [contributes code](https://github.com/elreco/opendive/gra
 
 ## Credits
 
-OpenDive builds on [Opensky](https://github.com/saadkamal/opensky). The original measurements, benchmark inputs and engineering article come from that project. OpenDive's [illustrated demos](demo/showcase/README.md) use fictional data. [Recording credits](demo/README.md#credits).
+Saad Kamal and the original contributors provided the early benchmarks, test inputs and engineering article. See the [original copyright notice](LICENSE). OpenDive's [illustrated demos](demo/showcase/README.md) use fictional data. [Recording credits](demo/README.md#credits).
 
 ## License
 
 [MIT](LICENSE). Third-party software, model weights, media and hosted services have their own terms.
-
-Copyright 2026 Saad Kamal and Opensky contributors.

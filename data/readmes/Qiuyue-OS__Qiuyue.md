@@ -73,22 +73,11 @@ The first two categories describe common designs. Individual projects vary.
 
 ## Preview
 
-Try the **[interactive web preview](https://qiuyue-os.github.io/#playground)** right in your browser, or finish the [three-step desktop setup](#quick-start) to open **Local Chat** (`local-chat`) with no external chat account needed.
+Follow a sunset photo as it becomes an album cover in the [interactive story](https://qiuyue-os.github.io/en/#playground). It uses sample content and requires no sign-in or uploads.
 
-- **Across rooms & apps.** Mention in `main` that you like jasmine tea, then switch to `lounge` and see them bring it up naturally.
-- **Real group-chat restraint.** Select **+ New simulated group** and switch between speakers with **@Mention** off to watch them stay quiet on scheduling and riff when a joke lands.
-- **Their own days.** Open **Life Chronicle** and **Thought X-Ray** to see what they followed while chats were quiet and what came to mind before replying.
+Complete the [three-step desktop setup](docs/desktop.md), then open **Now** to see how the day is going. Send a picture in **Chat** and revisit shared artwork in **Us**. No external chat account is required. The gear takes you back to the workbench.
 
-<p align="center">
-  <a href="docs/assets/demo-overview.gif"><img src="docs/assets/demo-overview.gif" alt="15-second Qiuyue OS walkthrough: Life Chronicle, group-chat restraint, and cross-app recall" width="100%" /></a>
-</p>
-
-[![Life Chronicle showing what Qiuyue got up to on their own](docs/assets/preview-chronicle.png)](docs/assets/preview-chronicle.png)
-
-<p align="center">
-  <a href="docs/assets/preview-local-chat.png"><img src="docs/assets/preview-local-chat.png" alt="Local Chat where Qiuyue riffs on a joke, with what Qiuyue recalled beside it" width="49%" /></a>
-  <a href="docs/assets/preview-memories.png"><img src="docs/assets/preview-memories.png" alt="Memories &amp; people: the people and events remembered across chats" width="49%" /></a>
-</p>
+[![Life with Qiuyue, showing a sample conversation](docs/assets/life-en.webp)](docs/usage.md#life)
 
 ## Meet Qiuyue
 
@@ -112,20 +101,19 @@ Autonomous life is on by default. Install the apps you want — such as Discord,
 
 Download the installer or portable bundle for Windows, macOS, or Linux from **[GitHub Releases](https://github.com/Qiuyue-OS/Qiuyue/releases/latest)**. Both include Node.js 24, keep running in the system tray when you close the window, and bundle 11 official App packages for offline installation.
 
-In the [three-step wizard](docs/desktop.md), name your Agent, connect a vision model, then wake the Agent and open Local Chat. The wizard dynamically loads 30+ vision-capable providers from the embedded Pi catalog (Gemini, OpenAI, Claude, OpenRouter, DeepSeek, Kimi, Qwen, Z.AI, MiniMax, OpenCode, xAI, and more), alongside local Ollama and custom OpenAI-compatible endpoints.
+In the [three-step wizard](docs/desktop.md), choose a starter persona, import a character card or write your own. Connect a vision model and select **Start & enter Life**. You can use an online provider, local Ollama or a custom OpenAI-compatible endpoint.
 
-### 2. Docker Compose (24/7 on a server, VPS, or NAS)
+### 2. Docker (server, VPS, or NAS)
 
-Save [`docker-compose.yml`](docker-compose.yml) in an empty directory and run these commands there. Compose pulls the multi-arch GHCR image, creates `./docker-data` and writes the initial configuration.
+Run this on a host with Docker and curl. The [installer](website/install.sh) pulls the [official GHCR image](https://github.com/Qiuyue-OS/Qiuyue/pkgs/container/qiuyue) `ghcr.io/qiuyue-os/qiuyue:latest`, initializes the `qiuyue-data` volume and starts the WebUI.
 
-```bash
-docker compose up -d qiuyue-webui
-docker compose logs -f qiuyue-webui
+```sh
+curl -fsSL https://qiuyue-os.github.io/install.sh | sh
 ```
 
-Copy the current login token and press `Ctrl+C` to exit the logs. The WebUI binds only to `127.0.0.1:8848` on the host. For remote access, run `ssh -N -L 8848:127.0.0.1:8848 user@server` on your computer with your username and host. Keep the tunnel open.
+For remote access, run the printed SSH command on your computer first. Sign in to the [WebUI](http://127.0.0.1:8848) with the token from the terminal. Choose a vision model in the wizard, enter a key if required and start chatting.
 
-Sign in to the [WebUI](http://127.0.0.1:8848) with the token. Save a vision model and key in **Models & keys**, then run `docker compose up -d` in the deployment directory. Keep the existing `./docker-data` when upgrading.
+You can also [deploy manually with Docker Compose](https://qiuyue-os.github.io/en/guides/ai-companion/). Existing [Compose](docker-compose.yml) deployments should keep using their original `./docker-data` directory.
 
 ### 3. From source (CLI and development)
 
@@ -157,7 +145,7 @@ Use the Node.js version in [`.nvmrc`](.nvmrc) and a model that supports image in
    npm start -- run --config config.json
    ```
 
-   In another terminal, run `npm start -- webui --config config.json`. On first launch, use the printed token to sign in at `http://127.0.0.1:8848` and open **Overview → Local Chat**. For the terminal interface, run `npm start -- tui --config config.json`.
+   In another terminal, run `npm start -- webui --config config.json`. On first launch, use the printed token to sign in at `http://127.0.0.1:8848` and select **Open Life**. For the terminal interface, run `npm start -- tui --config config.json`.
 
 > Already running Qiuyue OS? See [Upgrading an installation](docs/apps.md#upgrading-an-installation) and [Offline migration](docs/apps.md#offline-migration).
 

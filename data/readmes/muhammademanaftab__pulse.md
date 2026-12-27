@@ -2,9 +2,11 @@
 
 A memory layer for your work with Claude Code. It quietly remembers every session and turns it into a knowledge base you own.
 
-![A sample Pulse vault: six months of daily and project notes, shown as an Obsidian graph](assets/graph.png)
+![Pulse records a week of Claude Code prompts, writes a note every night and a recap every week, and answers a question about past work](assets/demo.gif)
 
-*Every session becomes a linked note. Over months it builds a connected map of what you have built. This is a sample vault, shown as an Obsidian graph.*
+```
+/plugin install pulse --marketplace muhammademanaftab/pulse
+```
 
 You finish a week of building and most of it is already gone. What did I ship on Tuesday? Why did I redo that whole feature? It is buried in old chat history you will never scroll through again.
 
@@ -53,6 +55,10 @@ Made the app open much faster, fixed a bug that was dropping some notifications,
 - [x] Pick a session length. (Web App, since May 29, done Jun 2)
 ```
 
+![A sample Pulse vault: six months of daily and project notes, shown as an Obsidian graph](assets/graph.png)
+
+*Every session becomes a linked note. Over months it builds a connected map of what you have built. This is a sample vault, shown as an Obsidian graph.*
+
 ## More than a journal
 
 Pulse is built from small skills. The daily note is the first one: it reads your day and writes it up like you would.
@@ -60,10 +66,16 @@ Pulse is built from small skills. The daily note is the first one: it reads your
 Every other skill just reads those notes. These work today:
 
 - A **weekly recap** of what you got done.
+- **Wrapped**: a private month or year in review, with recorded activity counts and sourced highlights. Run `/pulse-wrapped`; it never publishes the draft.
 - A **page per project** that collects its decisions, bugs, rules and open items, and links every day you worked on it.
 - **Recall**: ask "when did I fix the alert bug?" or "why did we pick CSV?" from any project and get the answer with the date and the note it came from.
 - **Post drafts**: a LinkedIn post, an X thread and a devlog about your week, written from your notes for you to review. Pulse never posts for you.
-- **Standup**: a short Yesterday, Today and Blockers draft from your latest completed daily note. Run `skills/standup/SKILL.md` when you need a team update; it never sends the draft.
+- **Standup**: a short Yesterday, Today and Blockers draft from your latest completed daily note. Run `/pulse-standup` when you need a team update; it never sends the draft.
+- **Brag document**: a review draft for a date range, grouped by project, with outcomes, decisions and hard bugs fixed. Every claim links to its daily note. Run `/pulse-brag` and name the period; it never sends the draft.
+- **Estimated timesheet**: captured Claude Code hours per project, with configurable gaps and rounding. Run `/pulse-timesheet` for a JSON, Markdown or CSV draft.
+- **Rules suggestions**: turns the `Rule:` entries your notes hold for a project into proposed additions to that project's CLAUDE.md. Run `/pulse-rules` inside the project; nothing is written without your approval.
+
+The skills named `/pulse-...` are installed one by one, see [On-demand skills](#on-demand-skills).
 
 More can follow the same pattern: small skills that read your notes. They are all possible because your history is plain files you own, not locked inside an app.
 
@@ -90,9 +102,13 @@ skills/
   digest/         writes the daily note
   projects/       keeps one page per project
   synth/          writes the weekly note
+  wrapped/        counts a month or year and drafts a private review
   posts/          drafts a LinkedIn post, an X thread and a devlog
   standup/        drafts a team update from the latest completed daily note
+  brag/           drafts a sourced review document for a date range
+  timesheet/      estimates captured Claude Code hours per project
   recall/         answers questions from your notes
+  rules/          proposes CLAUDE.md additions from your notes
   shared/         code and the writing guide the skills share
 routines/        instructions for the nightly and weekly cloud runs
 tests/           run with python3 tests/test_<name>.py
@@ -108,18 +124,26 @@ tests/           run with python3 tests/test_<name>.py
 
 ## Setup
 
-Clone the repo and ask Claude to set it up:
+Install the plugin in Claude Code (2.1.275 or newer):
+
+```
+/plugin install pulse --marketplace muhammademanaftab/pulse
+```
+
+Then say **"set up pulse"**.
+
+Or clone the repo and ask Claude to set it up:
 
 ```
 git clone https://github.com/muhammademanaftab/pulse.git
 cd pulse
 ```
 
-Then, in Claude Code, say **"set up pulse"**. Claude follows the runbook
+Either way, Claude follows the runbook
 ([skills/setup/SKILL.md](skills/setup/SKILL.md)) and walks you through three steps:
 
 1. **Capture:** deploys your Convex backend, stores your credentials, wires the hook. You log in to Convex in your browser once, when Claude asks.
-2. **Daily notes:** Claude asks where your notes should live (it can create `~/pulse-notes`, or use a path you give), writes the config for you, shows you a first note, and installs `/pulse-recall`.
+2. **Daily notes:** Claude asks where your notes should live (it can create `~/pulse-notes`, or use a path you give), writes the config for you, shows you a first note, and installs `/pulse-recall` (the plugin already has it as `/pulse:recall`).
 3. **Nightly routine (optional):** Claude walks you through the cloud routine so notes build every night on their own.
 
 If you would rather run the mechanical parts yourself:
@@ -127,22 +151,60 @@ If you would rather run the mechanical parts yourself:
 ```
 python3 skills/setup/install.py                                       # capture
 python3 skills/setup/install.py notes --repo ~/pulse-notes --create   # notes config
-python3 skills/setup/install.py recall                                # /pulse-recall
 ```
 
 After setup, capture is on and every session is recorded. One exception: a turn that ends
 in an API error is recorded only while the session stays open, so a one-shot `claude -p`
 that ends in one is usually missing.
 
+### On-demand skills
+
+The plugin already has them all, with a colon: `/pulse:recall`, `/pulse:standup` and so on.
+
+From a clone, install the ones you want, then use them in Claude Code from any folder:
+
+```
+python3 skills/setup/install.py recall      # /pulse-recall
+python3 skills/setup/install.py rules       # /pulse-rules
+python3 skills/setup/install.py brag        # /pulse-brag
+python3 skills/setup/install.py wrapped     # /pulse-wrapped
+python3 skills/setup/install.py timesheet   # /pulse-timesheet
+python3 skills/setup/install.py standup     # /pulse-standup
+```
+
+They run the scripts in your clone, so keep the clone and re-run the command if you move it.
+
+### Where setup writes
+
+The hook goes into `settings.json` and the skills into `skills/`, both in Claude Code's own
+folder: `~/.claude`, or the folder in `CLAUDE_CONFIG_DIR` if you set that variable. If you
+set or change it later, run the commands again.
+
+`settings.json.bak`, next to your settings, holds your last settings without Pulse in them.
+Upgrading and uninstalling do not replace it.
+If Pulse v0.3.3 or older made the backup, it may already contain Pulse's hook.
+
 ## Upgrade
+
+With the plugin, run `claude plugin update pulse@eman` in your terminal, restart
+Claude Code and say "set up pulse" again. It asks for the Convex login again: choose the
+existing project.
 
 From your clone, run:
 
 ```
 git pull
+cd backend && npm install && npx convex dev --once
+cd ..
 python3 skills/setup/install.py
-python3 skills/setup/install.py recall   # only if you use /pulse-recall
 ```
+
+The second line updates your deployed backend. It is what lets a turn that continues after
+it ended stay one row, and `install.py` checks for it, so keep this order. Without it,
+capture works as before.
+
+Then run the install command again for each `/pulse-...` skill you use, for example
+`python3 skills/setup/install.py recall`.
 
 If you use the cloud routines, open each one on claude.ai and replace its instructions
 with the new block from [routines/](routines/) (`digest.md`, `synth.md`, `posts.md`).
@@ -160,15 +222,20 @@ Monday, a few hours after the digest. See
 
 ## Uninstall
 
-From this clone, run:
+With the plugin, first ask Claude to "uninstall pulse", then run
+`claude plugin uninstall pulse@eman` in your terminal. Removing only the plugin
+leaves the capture hook on.
+
+From a clone, run:
 
 ```
 python3 skills/setup/install.py uninstall
 ```
 
-This removes Pulse's hooks, the installed capture script and `/pulse-recall`.
-Other hooks are kept, and settings are backed up to `~/.claude/settings.json.bak`
-before any Pulse entries are removed. Running it again prints `nothing to remove`.
+This removes Pulse's hooks, the installed capture script and every `/pulse-...` skill, from
+`~/.claude` and from `CLAUDE_CONFIG_DIR` if it is set. Other hooks are kept. If you added a
+command of your own to Pulse's hook, only Pulse's part is taken out. An earlier `settings.json.bak`
+is not changed. Running it again prints `nothing to remove`.
 
 Your credentials, config, logs and any unsent turns in `~/.pulse/`, your Convex
 deployment and your notes repo are kept. To remove that data too, delete the local folders manually
@@ -235,7 +302,7 @@ project name in your notes (`my-app-backend: My App`), and to list scratch folde
 
 ## Status
 
-Pulse is early (0.x). Capture, the daily note, project pages, the weekly recap, recall, the standup and post drafts (including a devlog) work today. Expect rough edges and breaking changes until 1.0.
+Pulse is early (0.x). Capture, the daily note, project pages, the weekly recap, Wrapped, recall, rules suggestions, the standup, the brag document, the estimated timesheet and post drafts (including a devlog) work today. Expect rough edges and breaking changes until 1.0.
 
 ## Contributing
 

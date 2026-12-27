@@ -74,7 +74,7 @@ LilyDive works in Studio only and does not control other programs.
 5. **Typeset** puts the translation on the page, ready for you to adjust.
 6. **Export** a folder of PNG pages or PSD pages with separate layers, a PDF or a CBZ, or save an LZP project to go on later.
 
-Run the steps one at a time, or let **Translate page** do all of them for one page or every page. **Batch** works through several chapters.
+Run the steps one at a time, or let **Translate page** do all of them for one page or every page. **Batch** works through several chapters. The **Bookshelf** tab shows the comics in a folder on your computer, with covers and a mark on the chapters you have translated. It also finds chapters in Pepper&Carrot and in OPDS catalogs you add, such as your Komga server, and downloads them to read or edit. For other comics it shows a short introduction and links to the chapters on the publisher's own site. **Read translated** opens the original there, and the **Companion** translates it on your screen.
 
 For adjusting by hand:
 
@@ -153,6 +153,7 @@ On the first start the app opens its **Quick guide** with a practice page. The f
 | Google Translate | The dialogue |
 | ChatGPT or an API key | The dialogue. In Studio, a model that can read pictures also gets the page picture; in Companion it does not |
 | Chat in the Agent tab | Your message and the recent chat, to the model you connected |
+| **Find online** in the Bookshelf | The title you search for, to MangaDex and the catalogs you added; for a comic you open, its name to Wikipedia |
 | LilyDive, when a request needs a model | Your request, the names of the buttons and the text in the fields on screen, including the dialogue. No pictures and no API keys |
 
 With Ollama and LM Studio, this goes to that program on your computer. Models are downloaded from Hugging Face. The app asks GitHub for a new version when it starts and every six hours. It sends no usage statistics.

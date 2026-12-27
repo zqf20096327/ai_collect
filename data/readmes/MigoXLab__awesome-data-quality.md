@@ -81,11 +81,13 @@ This section covers data quality for traditional structured and unstructured dat
 - [dedupe-csv](https://github.com/ljm2002cn/automation-packs/tree/main/free-tools/dedupe-csv) - A standard-library Python CLI that trims whitespace, drops blank rows and removes duplicate rows by a chosen key column in one CSV file, keeping the first (or last) occurrence. (2026)
 - [SheetReview](https://github.com/uniqueopensource/unique-sheetreview) - Checks CSV and Excel files for data-quality issues and exports an annotated Excel review workbook.
 - [DataSimula](https://datasimula.com/) - A free browser-local synthetic data and relational fixture generator (no upload) with seeded SQLite, DuckDB, Parquet, JSON Schema boundary/negative cases, and CC0 reconciliation benchmarks. (2026)
+- [Records FHIR Validator](https://github.com/medvertical/records-fhir-validator) - Pure TypeScript HL7 FHIR (R4, R4B, R5, R6) resource and Implementation Guide validator with CLI, GitHub Action, stateless HTTP $validate API, and zero-retention online UI for clinical data quality pipelines. (2026)
 - [pygarble](https://github.com/brightertiger/pygarble) - A Python library that flags gibberish text (keyboard mashing, random strings, mojibake) locally with no dependencies in the base install, for data cleaning and input validation. (2025)
 - [QuorumProof Data & Rounding Verifiers](https://quorumproof.com/tools/spreadsheet-compare/) - Free browser-local CSV/spreadsheet diffing and C# vs SQL Server banker's rounding tie-out tools with zero server upload, paired with the MIT offline SHA-256/MANIFEST.sha256 and batch rounding CLI [quorumproof-verify](https://github.com/Quorum-Proof/quorumproof-verify).
 - [upc-tools](https://github.com/proofsku/upc-tools) - A dependency-free Python and JavaScript library that checks UPC, EAN and GTIN check digits, restores leading zeros dropped by Excel, flags codes already lost to scientific notation, and converts GTIN-14, EAN-13 and UPC-E to UPC-A where possible. (2026)
 - [CAT by justcat.it](https://justcat.it) - Data quality toolkit for data teams: shared tests for databases, BI models and files, run from a desktop app, the command line or a pipeline, and written by people or coding agents. (2023)
 - [Zetrenoid](https://zetrenoid.com/) - Free browser-local data toolbox (no signup, no upload) that cleans, validates, deduplicates, merges, splits and converts CSV, Excel, JSONL, Parquet and SQLite files. (2026)
+- [WolfKatharsis](https://github.com/cristopv-dev/WolfKatharsis) - A local-first Python toolkit for cleaning and validating CSV/XLSX data, with multilingual schema inference and reproducible quality audits.
 
 ### Data Readiness Assessment
 
@@ -194,6 +196,7 @@ This section covers data quality for multimodal data, including image-text pairs
 - [img2dataset](https://github.com/rom1504/img2dataset) - A tool for efficiently downloading and processing image-text datasets. (2021)
 - [Kalanos](https://github.com/KalanosAI/kalanos) - Open-source CLI for auditing LeRobot, HDF5, and ROS 2 MCAP recordings before training, with per-episode HTML and JSON reports and optional frozen-frame checks.
 - [leCop](https://github.com/michele-xilo/leCop) - A fast Rust CLI that checks LeRobot robot-learning datasets (state, action and video) for broken episodes, timestamp drift, wrong stats and video/metadata mismatches, without decoding video. (2026)
+- [What moved?](https://github.com/abdumutalipabay0/what-moved) - An open-source browser page and CLI that finds after which episode a standing camera moved in a LeRobot robot-learning recording, and lists which episodes share one viewpoint. (2026)
 
 ## Tabular Data
 

@@ -23,12 +23,8 @@
 
 ## What it is
 
-Open-source platform for secrets, certificates and identity
 
-- Secrets stored encrypted; injected at runtime, never in code
-- Certificate lifecycle management
-- Identity and access policies per environment
-- CLI + SDK + self-hosted deployment
+Engineering teams seeking unified credential governance and internal PKI automation often adopt community-driven, self-hostable infisical deployments across hybrid cloud stacks. Encrypted secret synchronization distributes runtime variables cleanly to CI/CD runners and Kubernetes clusters; integrated X.509 lifecycle management automates TLS rotation; and scoped machine-access controls record verifiable audit trails across every connected service.
 
 ## Quick start
 

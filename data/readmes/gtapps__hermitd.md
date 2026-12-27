@@ -40,7 +40,7 @@ Make it yours: change its [prompt](plugins/hermitd/docs/how-to-use.md#replacing-
 
 ## Set up
 
-**Choose one installation method below.** Run it from the folder where you want your agent, empty or existing. Runs on Linux, macOS, or Windows via WSL2, with your Claude subscription or an API key. See [prerequisites](plugins/hermitd/docs/how-to-use.md#prerequisites).
+**Choose one installation method below.** Run it in a new folder for your agent. An agent lives in its own folder with its own Git repository, and works on projects from there, not from inside them. Runs on Linux, macOS, or Windows via WSL2, with your Claude subscription or an API key. See [prerequisites](plugins/hermitd/docs/how-to-use.md#prerequisites).
 
 <details open>
 <summary>Already run Claude Code? Install the plugin</summary>
@@ -50,7 +50,7 @@ With Claude Code 2.1.354+ and Bun 1.5.0+ installed:
 > Check `claude --version` against [the plugin manifest](plugins/hermitd/.claude-plugin/plugin.json) before installing. Use the minimum in `engines.claude-code` if it differs from the version above.
 
 ```bash
-claude plugin install hermitd --marketplace gtapps/hermitd --scope local
+claude plugin install hermitd --marketplace gtapps/hermitd --scope project
 claude --chrome "/hermitd:hatch"
 ```
 
@@ -73,7 +73,7 @@ curl -fsSL https://gtapps.github.io/hermitd/install.sh | bash
 Open Claude Code, Codex or another coding assistant anywhere on the machine and send:
 
 ```text
-Set up a hermitd agent by following the Set up and Keep it running sections of https://github.com/gtapps/hermitd#quick-start. First ask me which folder the agent should live in. Install or update what's missing, then hand me each Claude Code command I have to type myself, starting with hatch in that folder. Stop and tell me when something needs my login or approval.
+Set up a hermitd agent by following the Set up and Keep it running sections of https://github.com/gtapps/hermitd#quick-start. First ask me which new folder the agent should live in. Install or update what's missing, then hand me each Claude Code command I have to type myself, starting with hatch in that folder. Stop and tell me when something needs my login or approval.
 ```
 
 </details>
@@ -142,7 +142,7 @@ Moving from OpenClaw, Hermes, or any other agent? Run this in Claude Code from y
 
 - **Control and visibility.** Track progress, pending decisions, and usage through the dashboard. Pause is enforced at the tool boundary, and optional usage caps can alert you or pause further work. From the host, `hermitd doctor` checks health and can upgrade a shared Bun installation with `--fix`, `hermitd audit` reports what to change without touching anything, and `hermitd update` upgrades the agent.
 
-**Part of your team's channels.** Team members can assign work, receive results and manage the routines that belong to their chat. Each channel keeps its own instructions, [access controls and approval policies](plugins/hermitd/docs/access-model.md). On supported channels, passive mode captures group messages without model calls and wakes on mentions from people you allow. Fixed policies you set for a chat change only through an approval prompt, and an optional scheduled review proposes rule updates when the same correction keeps coming up.
+**Part of your team's channels.** Team members can assign work, receive results and manage the routines that belong to their chat. Each channel keeps its own instructions, [access controls and approval policies](plugins/hermitd/docs/access-model.md). On supported channels, passive mode captures group messages without model calls and wakes on mentions from people you allow. Fixed policies you set for a chat change only when someone you gave that right asks, and an optional scheduled review proposes rule updates when the same correction keeps coming up.
 
 **Work that belongs to a chat.** Routines, watches, and reminders created from a chat report back to that chat. A team chat lists and edits its own routines, and changing one it does not own asks for approval. [Third-party channel plugins](plugins/hermitd/docs/channel-plugins.md) can join in: a small send script gives them proactive notices and routine chats, and Docker approves them for you.
 
@@ -157,9 +157,9 @@ Add [skills, plugins, hooks, MCP servers](plugins/hermitd/docs/build-your-agent.
 ## Safe to leave running
 
 - **Reviewed scripts:** routine gate and channel send scripts run only as reviewed text.
-- **No prompt left hanging:** a notice when a permission prompt waits unanswered, `unattended_prompts: "deny"` for an agent nobody answers, and `!cancel` to end the current turn.
+- **No prompt left hanging:** a permission prompt [nobody is there to answer](plugins/hermitd/docs/access-model.md#approvers) is refused at once, one raised from a chat closes after 60 seconds, and `!cancel` ends the current turn.
 - **Chat-scoped permissions:** a routine or watch runs with its chat's permissions and cannot change another chat's work without a prompt.
-- **[Team approvals](plugins/hermitd/docs/access-model.md):** only typed turns or DM-paired approvers can approve.
+- **[Your own rules](plugins/hermitd/docs/access-model.md):** you decide who may have the agent do what, person by person or chat by chat.
 - **[Credential proxy](plugins/hermitd/docs/docker-security.md#credential-proxy):** on Docker, API keys stay outside the agent's container.
 
 ## Reuse plugins from other agents
@@ -197,7 +197,7 @@ Tune from a terminal with `/hermit-settings`, or change permitted settings from 
 | Key | Default / options (default **bold**) |
 |-----|--------------------------------------|
 | `agent_name` | your assistant's name |
-| `operator_profile` | primary-chat audience: **`technical`** / `non-technical` |
+| `groups`, `grants` | the lab's own groups, and who may do what |
 | `timezone` | machine's zone stored at setup; must be usable by the scheduler |
 | `language` | unset until chosen or learned in the first conversation |
 | `escalation` | how much it does before asking: `conservative` / **`balanced`** / `autonomous` |
@@ -207,10 +207,9 @@ Tune from a terminal with `/hermit-settings`, or change permitted settings from 
 | `AGENT_HOOK_PROFILE` | guardrail profile: `minimal` / **`standard`** (interactive) / **`strict`** (always-on) |
 | `channels` | Discord / Telegram / iMessage / third-party channel plugins (+ `allowed_users`) |
 | `channels.primary` | which channel gets outbound pings |
-| `channels.<name>.maintainer_channel_id` | optional separate chat for technical alerts, diagnostics, and usage details |
+| `routes`, `send` | which chat gets briefings, technical detail, spending and the agent's questions; everything but briefings stays on the **host** until you choose |
 | `push_notifications` | native/mobile push on alerts: **`true`** |
 | `remote` | remote control; `false` also requires approval for cross-machine peer messages; **`true`** |
-| `approvals` | auto-mode approval policy: **`personal`** (existing behavior) or `team` (typed turns and DM-paired approvers in chats on the maintainer chat's channel, narrowed to the maintainer chat by `approval_chats: "console"`; chat prompts close after 60 seconds); effective at next start |
 | `ask_gate` | route unattended questions to a paired channel: **`true`** |
 | `budget` | optional daily / weekly / monthly caps; **`alert`** or binding `pause` action |
 | `artifacts` | dashboard page: **off**, turn on with `/hermit-settings artifact-dashboard` |
@@ -328,7 +327,7 @@ See [budgets](plugins/hermitd/docs/config-reference.md#budget) and [routine sche
 
 - **Reach your agent.** Use a connected channel or open the running session in the Claude app with [Remote Control](https://code.claude.com/docs/en/remote-control). With [hermitd-connector](plugins/hermitd-connector/README.md), paired users can ask for work by voice or text in Claude, ChatGPT, Grok, or Gemini. They can receive files, and apps that support background tasks can follow longer replies.
 - **Start independent sessions from the Claude app.** Type [`/hermitd:rc-gate start`](plugins/hermitd/docs/remote-endpoint.md#operator-only-spawn-gate) yourself after an interactive Claude.ai login on the machine. Each new session gets its own Git worktree. This optional gate is separate from reaching your running agent.
-- **Delegate across projects.** [`/spawn-session`](plugins/hermitd/skills/spawn-session/SKILL.md) starts a Claude Code helper in a Git project. Choose a folder, model, and effort. Local helpers use worktree isolation by default. Pass `--worktree` to create one at launch. You can also send a helper to a [remote-controlled machine](https://code.claude.com/docs/en/remote-control) or run one locally under another configured Claude account.
+- **Delegate across projects.** [`/spawn-session`](plugins/hermitd/skills/spawn-session/SKILL.md) starts a Claude Code helper in a Git project. Choose a folder, model, and effort. A helper changes the agent's own folder directly and works on a branch of its own everywhere else. Pass `--worktree` to give it a separate copy at launch. You can also send a helper to a [remote-controlled machine](https://code.claude.com/docs/en/remote-control) or run one locally under another configured Claude account.
 - **Get results and follow up.** Helpers report back in the task conversation, or give you a summary with the full report on request in the terminal and reply-only channels. Continue related work with the same helper. Use `!model` or `!effort` in its thread to switch it. Ask the agent to watch another local Claude Code session and tell you when it goes idle. [Session watching](plugins/hermitd/skills/watch/SKILL.md)
 - **Steer from chat.** Operators can use `!pause`, `!resume`, `!snooze`, `!cancel`, `!model`, `!effort`, `!advisor`, `!compact`, `!clear`, `!doctor` (or `!checkup`), `!permission-mode`, `!mcp reconnect|enable|disable <server>`, `!reload-plugins`, and `!context`. Use [`/when-done-switch-to`](plugins/hermitd/skills/when-done-switch-to/SKILL.md) to switch model or effort after the current turn. [Who can use controls](plugins/hermitd/docs/access-model.md#control-commands)
 
@@ -351,8 +350,8 @@ You can run separate agents for different responsibilities, each with its own wo
 
 - **Check the agent.** Run `hermitd status` for current work, `hermitd list` for other agents on the host, or `hermitd doctor` for health findings. In a host terminal, `hermitd doctor --fix` can upgrade Bun for all your agents and open a pending Docker review. You decide whether to approve the changes. Run `hermitd audit` for a report of what to change, also over SSH. [Audit an agent](plugins/hermitd/docs/always-on-ops.md#9-audit-an-agent) [Troubleshooting](plugins/hermitd/docs/troubleshooting.md)
 - **Manage it from the host.** Start, stop, restart, or attach with the `hermitd` CLI. Use `hermitd agents` to open Claude Code’s agent view and `hermitd skills --help` to see how to manage learned skills. Run `hermitd --help` for the full command list. [Host operations](plugins/hermitd/docs/always-on-ops.md)
-- **Renew sign-ins.** Use `/relogin` from your connected chat to renew the agent’s Claude sign-in. An admin reconnects tools and Claude connectors with `/mcp` in the agent’s terminal. The agent uses that account across chats and routines. [Login renewal](plugins/hermitd/docs/always-on-ops.md#6-login-renewal)
-- **Back up its state.** Optional scheduled backups save knowledge, session reports, settings, and Claude Code memory to Git, with an optional private remote copy. Backups use no model tokens. [Backup guide](plugins/hermitd/docs/backup.md)
+- **Renew sign-ins.** Use `/relogin` to renew the agent’s Claude sign-in: at its terminal, or from the chat you choose for sign-in requests. An admin reconnects tools and Claude connectors with `/mcp` in the agent’s terminal. The agent uses that account across chats and routines. [Login renewal](plugins/hermitd/docs/always-on-ops.md#6-login-renewal)
+- **Review and undo its changes.** The agent’s whole folder is saved in its own Git repository each night, with an optional private remote, and a change can be undone alone by asking. State and secrets stay out of Git, with a private local copy kept for 7 days. No model tokens. [Git and private copy](plugins/hermitd/docs/backup.md)
 - **Audit instructions.** Type `/doctor prompt-audit` in the agent’s terminal or the Claude app to check its `CLAUDE.md` files, skills, and subagents for outdated or conflicting guidance. The agent’s standing instructions are not included by default, so check them by path: `/doctor prompt-audit .hermit/INSTRUCTIONS.md`. Do the same for `.hermit/HEARTBEAT.md`.
 
 ## Upgrading

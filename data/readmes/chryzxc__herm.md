@@ -1,4 +1,4 @@
-# Herm
+# Herm — Native macOS app for Hermes Agent
 
 [![CI](https://github.com/chryzxc/herm/actions/workflows/ci.yml/badge.svg)](https://github.com/chryzxc/herm/actions/workflows/ci.yml)
 [![Stable release](https://img.shields.io/github/v/release/chryzxc/herm)](https://github.com/chryzxc/herm/releases/latest)
@@ -6,26 +6,30 @@
 [![Swift 6](https://img.shields.io/badge/Swift-6-F05138)](#development)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**Herm is a native macOS workspace for [Hermes Agent](https://github.com/NousResearch/hermes-agent).** Start a conversation from the screen edge, return to your work, and let the notch tell you when a run needs approval or has a result to review.
+**Herm is an open-source desktop client for [Hermes Agent](https://github.com/NousResearch/hermes-agent) on Mac.** Start a chat by voice or text from the menu bar, then return to your work. The notch shows you when an agent needs approval or has a result to review.
+
+Built with SwiftUI, Herm gives you a native GUI for local and remote agents. [Compare chats side by side](#chats-and-inspector-tabs), [review GitHub pull requests](#github) or [schedule recurring tasks](#tasks-calendar-and-automation) from the same workspace.
 
 [Download for Mac](https://github.com/chryzxc/herm/releases/latest) · [Nightly build](https://github.com/chryzxc/herm/releases/tag/nightly) · [User guide](docs/guide.md) · [All 26 skins](docs/skins.md)
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/media/skins/glass.webp">
-  <img src="docs/media/workspace-glass-dark.webp" alt="Herm in Glass with Agents &amp; Groups on the left, an offline map comparison in chat and two parallel workers in Timeline">
+  <img src="docs/media/workspace-glass-dark.webp" alt="Herm on macOS showing Hermes Agent chats in the sidebar, an offline map comparison and two parallel workers in Timeline">
 </picture>
 
 [Dark Glass](docs/media/workspace-glass-dark.webp) · [Light Glass](docs/media/skins/glass.webp) · [Explore the workspace](docs/workspace.md)
 
 *The screenshots use fictional sessions and sample data. This tour follows the development build. Stable releases and earlier recordings may look different.*
 
-## Getting started
+<a id="getting-started"></a>
+
+## Install Herm for Hermes Agent on macOS
 
 1. On **macOS 14 or later**, [install Hermes Agent](https://github.com/NousResearch/hermes-agent) and check that `hermes` runs in Terminal for a local setup.
 2. Download **Herm.dmg** from [Releases](https://github.com/chryzxc/herm/releases/latest), open it and drag Herm into Applications.
 3. Open Herm and follow the welcome guide to check your connection, choose a bot and customize the notch. To connect another backend, open **Settings → Gateway → Add gateway**. [Compare local, remote, SSH and Cloud connections](docs/guide.md#local-vs-remote-backends).
 
-Open **Settings → Updates** to check Herm and Hermes Agent separately. Nightly updates show the installed and available commits even when the version stays the same. **Save DMG** downloads another channel without changing the running app.
+Open **Settings → Updates** to check Herm and Hermes Agent separately. Settings and the Updates popover highlight **Current build**. Nightly updates show the installed and available commits even when the version stays the same. Hover over the small line below for details about the other channel. Its download icon saves the DMG without changing the running app.
 
 Double-tap **⌘** to open or close the workspace. Press **⌥ Space** for a quick message or **⌥ ⇧ Space** to talk. Change shortcuts in **Settings → General**.
 
@@ -38,6 +42,10 @@ Click **1 active** to center the only working or blocked bot. With several activ
 choose one from the count menu or step through them with the arrows.
 **Work** shows current assignments, open Kanban lanes and recent activity. Select a lane to inspect its tasks.
 
+| Office overview | At the desks |
+| --- | --- |
+| ![Office floor plan with work areas, meeting rooms and the garden](docs/media/office-overview.webp) | ![Bots working at their desks beside the Office café](docs/media/office-workers.webp) |
+
 In **Chats**, open a bot’s main chat, expand **Sessions** for its loaded conversations, or select a group chat.
 Search by bot, session title, group or member. Use **Load older sessions** to search further back.
 Opening a bot chat or session also selects it in the gateway’s workspace. **All gateways** provides a read-only overview.
@@ -46,11 +54,13 @@ Opening a bot chat or session also selects it in the gateway’s workspace. **Al
 
 Turn on **Settings → Status bar** to see task counts, upcoming events and peak gateway usage. The gear menu’s **Enabled only** filter shows your current choices. On a local gateway, enable **Git branch**, **Changed files** or **Behind upstream** to open Source Control from the bar. Hover for details, including staged and untracked counts. In a narrow window, **+N** opens the remaining items.
 
+![Workspace status bar with an attention request, two unpushed commits, four changed files and the overflow menu](docs/media/status-bar.webp)
+
 ## The notch
 
 Use the bell in **Tasks** to start a quiet period. Choose **Review digest** from the bell menu to see updates by chat, profile and time. Select a completed chat to read its reply.
 
-Hover over the side notch or top island to see which sessions need a decision, which are running and which have replies you haven’t opened. Pick a session to answer it, or switch to **Quota** for provider limits and reset times. **Quick message** keeps your workspace draft intact.
+Hover over the side notch or top island to see which sessions need a decision, which are running and which have replies you haven’t opened. The preview fits its content and scrolls when it reaches its maximum height. Pick a session to answer it, or switch to **Quota** for provider limits and reset times. **Quick message** keeps your workspace draft intact.
 
 | Tasks | Quota |
 | --- | --- |
@@ -58,7 +68,24 @@ Hover over the side notch or top island to see which sessions need a decision, w
 
 [See the side notch in Tasks and Quota](docs/workspace.md#the-notch) · [Watch the side notch](docs/media/notch-side.mp4) · [Set up Voice mode](docs/voice-native.md) · [Customize the companion](docs/guide.md#hermes-companion)
 
+Select a finished chat to inspect a generated chart in the notch. Pick a point to read its exact values or switch to **Table** to see the same data six rows at a time.
+
+| Inspect a value | Read a table |
+| --- | --- |
+| ![Trail visits in the notch with Monday selected at 117 visits and a Sunday peak of 318](docs/media/notch-result-chart.webp) | ![Table preview of the first six days of trail visits with controls to page through the rows](docs/media/notch-result-table.webp) |
+
 ## Chats and inspector tabs
+
+<details>
+<summary>See Inbox, session history, individual steps and Artifacts</summary>
+
+| Find a reply in Inbox | Return to an earlier session |
+| --- | --- |
+| ![Inbox with the agent filter set to All](docs/media/workspace-inbox.webp) | ![Sessions grouped by day in the sidebar](docs/media/workspace-sessions.webp) |
+| **Inspect the steps in a reply** | **Reopen a file in Artifacts** |
+| ![Eight timed steps above the offline map results](docs/media/workspace-steps.webp) | ![Artifacts beside the chat that produced field-notes.md](docs/media/workspace-artifacts.webp) |
+
+</details>
 
 Open an HTML file in the inspector to see the rendered page. Choose **Source** to inspect the markup or edit it in Files. The offline preview supports inline styles, scripts and embedded images. It cannot load neighboring files or network resources. Local HTML previews support up to 2 MiB. The gateway limit is 256 KiB. Local PDFs, office documents and media use macOS Quick Look. Gateway tabs can display images and PDFs directly from the remote file.
 
@@ -77,11 +104,16 @@ A finished response shows its message first, then one line with its steps, pull 
 | To do this | Open |
 | --- | --- |
 | Find out where a run spent its time | **Timeline** for tool calls and delegated work |
+| See which workers read or wrote the same path | **Subagents → Files** from an open work journal |
 | Check a file or send a line of feedback | **Explorer** for previews and revision notes |
 | Revisit a chart, table or interactive reply | **Artifacts** for [generated content](docs/generative-ui.md) |
 | Sketch a layout and pin feedback to the board | **Canvas** in a local chat |
 | Send command output back to the agent | **Terminal**, select the text and choose **Attach to chat** |
 | Inspect staged and working changes | **Show more → Source Control** |
+
+In **Subagents → Files**, select a path to see which workers touched it. Solid lines show reported writes and dashed lines show reads alone. Select a worker and choose **Open worker** to return to its journal.
+
+<img src="docs/media/worker-file-map.webp" width="560" alt="Files by worker with two writers and one reader connected to MapRow.swift">
 
 <details>
 <summary>See a Canvas artboard and a generated chart</summary>
@@ -96,7 +128,40 @@ Select an object in **Canvas** to edit it or ask Herm for a change. In a generat
 
 [Chat layouts](docs/guide.md#chat-views) · [Message pins](docs/message-pins.md) · [Bots and group chats](docs/guide.md#bots) · [Generated replies demo](docs/media/genui-demo.mp4)
 
+### Visual replies
+
+Ask Herm to compare options, outline dependencies or summarize a test run. These examples show [native generated replies](docs/generative-ui.md) with sample trail data.
+
+Try “How did we split our time between reading, practice and review?” with your
+minutes, “Compare the travel time ranges for these routes” or “Which hours are
+busiest each day?” with hourly counts. Herm can show a donut chart, an interval
+plot or a heatmap. Select a row to highlight it in a linked table. Ordinary
+Markdown tables can also show small bars beside measurements. These bars,
+single-series plots, ranges and heatmaps follow your selected skin. Donut
+slices and multiple series keep consistent category colors.
+
+For an editable reply, try “Plan my week by day” or “Make a to-do list from
+these notes.” Add items, star priorities, move work between groups, and filter
+by **Open** or **Done**. The planner keeps edits with the reply on this Mac.
+Use **Copy plan** to take the edited list elsewhere. Checking a box leaves
+Herm Tasks, calendars and reminders unchanged.
+
+| Compare downloads | Inspect checks and findings |
+| --- | --- |
+| ![Three map packs compared by download size, coverage and use, with size bars below](docs/media/generated-comparison.webp) | ![A failed offline launch test, the affected line and a suggested fix](docs/media/generated-workflow.webp) |
+
+<details>
+<summary>See a dependency graph and dated release steps</summary>
+
+![A three-step graph with a failed launch check above a selectable release timeline](docs/media/generated-graph.webp)
+
+</details>
+
 ## Bots and voice
+
+Open **Agents & Groups → …** to compare agents, their models and their available tools. Select a card to open that agent’s main chat.
+
+![Four agent cards with different roles, models, fallback settings and tool counts](docs/media/agents-grid.webp)
 
 Open a bot’s main chat for a one-on-one conversation, or bring several bots into a group and use `@` to address a member. In **Voice mode**, you can interrupt a spoken reply, steer the conversation and follow along with captions.
 
@@ -104,16 +169,31 @@ Open a bot’s main chat for a one-on-one conversation, or bring several bots in
 | --- | --- |
 | [![Several bots replying in a group chat](docs/media/bots-demo-poster.webp)](docs/media/bots-demo.mp4) | ![Voice mode with live captions](docs/media/voice-speaking.webp) |
 
+<details>
+<summary>Follow a handoff between bots</summary>
+
+![A bot handing off work in a conversation](docs/media/bot-handoff.webp)
+
+</details>
+
 ## Browser and devices
 
-Share a Chromium browser with the agent. Follow its cursor, take over to explore, then annotate an element and send it back to the conversation.
+Share a Chromium browser with the agent. Follow its cursor and take over to explore.
+
+Choose **Annotate** to pin notes to up to eight elements on the page. Open **Review pins** to edit notes and choose which ones to add to your chat draft. Herm includes cropped screenshots when available. You decide when to send.
+
+![Two numbered pins on a trail page, with the note for the Download GPX button open for editing before both pins go into a draft](docs/media/browser-review-pins.webp)
 
 [![Watch Herm and an agent share a browser beside a conversation](docs/media/browser-demo-poster.webp)](docs/media/browser-demo.mp4)
 
 Open **iOS Simulator** or **Android Emulator** to test an app and attach screenshots, annotations or logs. See [device setup](docs/direct-simulators.md) for the required tools and bridge.
 
 <details>
-<summary>See a simulator annotation and a source control review</summary>
+<summary>See the device tabs and a source control review</summary>
+
+The Android Emulator tab shows a sample trail app frame. The tools beside the device include annotation, diagnostics, Back and Home.
+
+<img src="docs/media/android-emulator.webp" width="360" alt="Android Emulator tab showing a sample list of saved trails and the device toolbar">
 
 ![Annotating a control in the iOS Simulator tab](docs/media/workspace-annotate-ios.webp)
 
@@ -142,6 +222,10 @@ Turn a suggestion from **Tasks → To plan** into a task when you’re ready. As
 
 Open a Kanban card to read or copy the full description in **Overview**, reply and follow runs in **Activity**, or check the board, branch, model and timing in **Details**. Use the pencil to edit, the chat icon to attach the card, and the status dropdown to move it between available lanes. You can switch tabs without losing an unsent comment. Completed cards show lead time from creation to completion when both dates are available.
 
+In **Tasks** or **Kanban**, follow the arrows in **Dependencies** to see what a card waits on and which tasks need it. Select a linked card to preview its details, then choose **Open task** when available.
+
+<img src="docs/media/kanban-dependencies.webp" width="700" alt="Publish guide waits on Approve copy and Test routes. The selected prerequisite shows its latest update and the Open task link.">
+
 Hover over toolbar icons for their action names. In Issues, the paired bubbles open the issue chat menu and the single bubble attaches the issue to a chat. Calendar uses the same attachment icon. The copy icon beside a commit, message, trace field or automation output confirms with a checkmark.
 
 **Calendar** puts scheduled runs and active Kanban work beside optional Mac events and reminders. Select a day to plan it in chat.
@@ -158,9 +242,24 @@ Hover over toolbar icons for their action names. In Issues, the paired bubbles o
 
 ![Activity showing the yearly usage grid, daily cost and token totals](docs/media/page-activity.webp)
 
+<details>
+<summary>See the day’s agenda and check progress in the side notch</summary>
+
+![Calendar Agenda listing tasks and scheduled checks for the day](docs/media/workspace-agenda.webp)
+
+| Side notch with work in progress | Provider reset times |
+| --- | --- |
+| ![Running sessions and Quick Message in the side notch](docs/media/notch-side-tasks.webp) | ![Provider allowances and reset times in the side notch](docs/media/notch-side-quota.webp) |
+
+</details>
+
 ## Appearance
 
 Choose a skin in **Settings → Appearance**. See the workspace in [dark and light Glass](docs/workspace.md) or compare [Brutalist and Cartoon](docs/skins.md#paper-and-print) with [Storm](docs/media/skins/storm.webp). **Compact** density reduces spacing while keeping text at the same size. You can also [import a T3Code palette](docs/guide.md#appearance).
+
+**Blink** is the default Herm Face. Choose **Blink**, **Wave** or **Plush** in **Settings → Appearance** to update faces across Herm, including running subagents. Custom agent appearances and uploaded portraits stay in place.
+
+If you used Classic as your shared appearance, Herm switches to Blink once on upgrade. Choose **Wave** to get the original face back. Hover over its info icon to see where to choose accessories.
 
 | Cartoon | Brutalist | Storm |
 | --- | --- | --- |

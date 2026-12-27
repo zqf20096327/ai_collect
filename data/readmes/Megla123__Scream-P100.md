@@ -173,6 +173,7 @@ The engines come from these places:
 - **Mistral 5 Nano** (preview) runs on `m5n`, our own engine.
   - A 95B MoE: its experts wait in RAM, and a cache in VRAM holds the ones in use.
   - It writes 104 tok/s and reads a 33.6k prompt at 1,540 (990 in FP32, a switch), at 125 W.
+  - An agent's short next turn is answered at once: the first token comes 69 ms after 17 new tokens, 171 ms after 100.
   - Up to 1M of context, and it reads pictures (1.9 s for a big one).
 - **DeepSeek V4 Flash** and **V4.1 Flash** (🧪 test builds) run on `ds4`, our own engine. Both need **128 GB of RAM** and a CPU with AVX-512 VNNI for the full speed; without it the cards compute everything.
   - V4 Flash, a 284B MoE, writes 50 tok/s and reads long prompts at 940-974. It does not read pictures.
@@ -205,7 +206,7 @@ bash engine-inkling2/build.sh && bash engine-inkling2/setup.sh /data/inkling2
 bash engine-inkling2/run.sh /data/inkling2 256k   # or 512k
 ```
 
-🆕 🐧 **Hy4.1 flash** (test build) runs on its own engine and server; 96 GB of RAM, a CPU with AVX-512, 125 GB of disk. The two downloads are in its
+🆕 🐧 **Hy4.1 flash** (test build) runs on its own engine and server; 96 GB of RAM, a CPU with AVX-512 or AVX2, 125 GB of disk. The two downloads are in its
 [guide](engine-hy41/README.md#try-it), then:
 
 ```bash
@@ -473,6 +474,7 @@ We build and measure on the Tesla P100 (sm_60). These builds run the same engine
 | 2× **Tesla M40 24 GB** (sm_52) | `q4e` · Qwen4-35B-A3B UD-Q4_K_XL, 512k | 89.7 | 173 / 178 | 787 | us, 17 Dec |
 | 2× Tesla M40 24 GB | `strata-split-2` (branch `m40-2x`) · Flash-Next IQ3_XXS, 256k | 45.7 | 62.9 / 66.7 | 420 | us, 20 Nov |
 | 2× **Tesla P40 24 GB** (sm_61) | `q4e` (the Titan Xp build) · Qwen4-35B-A3B UD-Q4_K_XL, 384k | 117.9 | | 1,076 (12k) | spamferkel |
+| 2× **Tesla P40 24 GB** (sm_61) | `strata-split-2 --p5000` · Qwen4-35B-A3B UD-Q4_K_XL, 131k, **ECC off** (with it 81.5, 102.7 / 105.7 and 1,399) | 93.4 | 107.3 / 109.8 | 1,459 (39k) | spamferkel, 25 Dec |
 | 2× **Titan Xp 12 GB** (sm_61) | `m5n` · Mistral 5 Nano MXFP4, 64k, read in FP32 ([how](engine-m5n/README.md#other-cards)) | 79.6 | | 1,137 (14k) | dexmac221 |
 | 2× **Tesla P40 24 GB** (sm_61) | `m5n` · Mistral 5 Nano MXFP4, 256k, read in FP32 ([how](engine-m5n/README.md#other-cards)) | 70.5 | | 1,176 (14k) | spamferkel |
 | 2× **Quadro P5000 16 GB** (sm_61) | `q4e --p5000` · Qwen4-35B-A3B UD-Q4_K_XL, 768k | 81 | | 696 | mdh-technics |
@@ -480,12 +482,13 @@ We build and measure on the Tesla P100 (sm_60). These builds run the same engine
 | 2× Quadro P5000 16 GB | `strata-split-2 --p5000` · Flash-Next IQ3_S, 512k | 46.9 | 58.9 / 60.9 | 487 | mdh-technics |
 | 2× Quadro P5000 16 GB | `ink2 --p5000` · Inkling 2 Mini | 53.9 | 81.7 | 490 (53k) | mdh-technics |
 | **RTX 4070 12 GB + RTX 3060 12 GB** (sm_86) | `ds4` · DeepSeek V4.1 Flash IQ1_M, 64k, a CPU without AVX-512 ([how](engine-ds4/README.md#other-machines)) | 28.1 | | 423 (3.8k) | dexmac221 |
+| RTX 4070 12 GB + RTX 3060 12 GB | `hy41` · Hy4.1 flash INT4, 16k, a CPU with AVX2 only ([how](engine-hy41/README.md#another-machine)) | 31.8 | | 517 (3.7k) | dexmac221 |
 
 None of the Tesla, Titan and Quadro builds gives the P100's bits: Kepler and Maxwell have no f16 arithmetic and the Pascal GP104 / GP102 cards run it at
 1/64 of f32, so these builds compute the prompt's products (and the P5000's expert rows) in f32 where the P100 rounds f16
 ones. Their answers are the P100's at rounding level. CUDA 12.x is required for all of them (13 dropped Maxwell and Pascal),
-except the K6000's: CUDA 12 dropped Kepler, so it builds with 11.8. The RTX pair runs the P100's own FP16 code, built with CUDA 12.9; its logits have not been
-compared with llama.cpp's yet.
+except the K6000's: CUDA 12 dropped Kepler, so it builds with 11.8. The RTX pair runs the P100's own FP16 code, built with CUDA 12.9; on 400 tokens
+of prose its logits are at a mean KL of 0.004 from llama.cpp's.
 
 ### Two Tesla M40 24 GB
 
@@ -677,6 +680,7 @@ It answers one conversation at a time; the others wait in RAM and are back in we
 |---|---:|---:|
 | 📖 Reading 4,198 tokens | **1,100 tok/s** | 810 tok/s |
 | 📖 Reading 33,577 tokens | **1,540 tok/s** | 990 tok/s |
+| ⚡ The first token after 17 / 100 / 300 new tokens of a running conversation | **69 / 171 / 382 ms** (164 / 319 / 464 before) | |
 | 📖 A 459,080-token document | **6.6 min** | 9.4 min |
 | 📖 A 733,780-token document | **12 min** | |
 | ✍️ Writing after 223,936 / 465,811 / 733,780 tokens | **91 / 85 / 79 tok/s** (82 / 70 / 52 the day before) | the same |
@@ -793,7 +797,7 @@ The build-by-build story, with the gain of each step, is in [docs/HISTORY.md](do
   builds of their own ([Other cards](#-other-cards-p40-p5000-m40)); other cards (GTX 10x0, ...) are not supported. DeepSeek V4.1 Flash has run on
   an RTX 4070 with an RTX 3060, once and not by us.
 - **Above 4G Decoding** on in the BIOS, so each card gets its 16 GiB BAR1. The engine refuses a card without one.
-- **64 GB of RAM** for Qwen4-35B-A3B; about 52 GB free for Mistral 5 Nano; Inkling 2 Mini and Muse Glimmer 1.5 sit in VRAM; **96 GB** and a CPU with AVX-512 for Hy4.1 flash; **128 GB** for DeepSeek V4 Flash and V4.1 Flash. For Flash-Next, **96 GB of RAM**, or 64 GB with the IQ3_S 64 GB mode or the exact UD-Q4_K_XL's 64 GB mode (model files on an SSD), or
+- **64 GB of RAM** for Qwen4-35B-A3B; about 52 GB free for Mistral 5 Nano; Inkling 2 Mini and Muse Glimmer 1.5 sit in VRAM; **96 GB** and a CPU with AVX-512 or AVX2 for Hy4.1 flash; **128 GB** for DeepSeek V4 Flash and V4.1 Flash. For Flash-Next, **96 GB of RAM**, or 64 GB with the IQ3_S 64 GB mode or the exact UD-Q4_K_XL's 64 GB mode (model files on an SSD), or
   32 GB with UD-Q4_K_XL's 32 GB mode, the Coder's experts exact or the fast profile (lossy), model files on an SSD.
 - **CUDA 12.x** (CUDA 13 dropped sm_60) with a host compiler it accepts (CUDA 12.4: gcc 13 at most), CMake 3.22+,
   git and Python 3.10+. The driver must support both CUDA 12 and Pascal (the 580 branch is NVIDIA's last for Pascal).
@@ -834,6 +838,9 @@ What changed lately, in short; every entry in full, back to 13 Nov 2026, is in [
 
 | Date | What |
 |---|---|
+| 27 Dec 2026 | ⚡ **Mistral 5 Nano answers an agent's short next turns much sooner**, at the same 125 W and with the same bits: after 17 new tokens the first one comes in **69 ms** (164 before), after 100 in **171** (319), after 300 in **382** (464). A prompt that leaves the conversation somewhere in the middle reads hardly any known text again, and only new text is tokenized. Long prompts are read as fast as before ([more](engine-m5n/README.md#how-it-works)) |
+| 26 Dec 2026 | 🔧 **Please rebuild `q4e`, `m5n`, `mg` and `hy41` if you built them for the P100 before today.** The tool that renames registers after ptxas could reuse one before a late instruction had read it (SentientSun, #103). We never saw a wrong answer from it, and the repaired q4e and m5n give the same bits on our cards, but nothing guaranteed that ([more](engine-mg/README.md#register-banks-toolssassfixpy)). Also repaired: q4e with two or more conversations and a Q8_0 draft head, as in UD-Q4_K_M, ended at its first request (canusorn, #105) |
+| 26 Dec 2026 | 🤝 **Seven contributions are merged.** **DeepSeek V4.1 Flash** on an RTX 4070 and an RTX 3060 goes from 28 to **35 tok/s**, and a conversation that another one interrupts waits in RAM: 80k tokens are back in under a second (dexmac221, #96, #97, #99, #102; [more](engine-ds4/README.md#other-machines)). Flash-Next's engine writes faster on the **P40** (spamferkel, #91), q4e no longer reads a long prompt twice when another conversation takes its place (mdepa91, #95), and Muse Glimmer 1.5's server survives a picture encoder that hangs (Neon-Pumpkin, #104) |
 | 25 Dec 2026 | 🤝 **Two contributions are merged.** Muse Glimmer 1.5's server has a **monitor page** for the browser: what the model is doing, its speeds, the context in use and the disks (Neon-Pumpkin, #89; [more](engine-mg/README.md#serving-serve)). And q4e loads the smaller **UD-Q2_K_XL** of Qwen4-35B-A3B, which fits 64k of context on two **12 GB** P100s, where UD-Q3_K_XL fits 32k. Its quality has not been measured yet (ajoakim, #90; [more](docs/Q4E.md#other-weights-ud-q3_k_xl-ud-q5_k_xl-and-an-abliterated-ud-q4_k_xl)) |
 | 25 Dec 2026 | 🐋 **The DeepSeek engine builds and runs on processors without AVX-512 VNNI**: there the cards compute every expert. Before, the program ended with SIGILL at its start, which dexmac221 found on a machine with an RTX 4070 and an RTX 3060, where V4.1 Flash, 552B, writes at **28 tok/s** ([more](engine-ds4/README.md#other-machines)) |
 | 25 Dec 2026 | 🐧 **Hy4.1 flash reads a text it has never seen as fast as a known one**: 16,384 tokens at **761-789 tok/s** at the same 125 W (689 the day before). The quarter of the Engram table that a prompt needs first now waits in page-locked RAM; the rest comes from the SSD while the cards compute. After another model it starts in 188 s instead of 227, a conversation of 32,000 tokens is set aside in 0.2 s instead of 0.7, and a slow half minute no longer leaves the writing slower until the next start ([more](engine-hy41/README.md#what-was-tried-and-what-it-brought)) |

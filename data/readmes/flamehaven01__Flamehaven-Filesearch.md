@@ -69,6 +69,7 @@ Operational caveats kept visible in-repo</p>
 | **Search modes** | Keyword (BM25), semantic (vectors; similar spelling counts, so a typing error still finds the word), and hybrid (both rankings merged). English and Korean word forms |
 | **Sections of a paper** | Ask for the conclusion, the methods or the limitations of a paper and get that section ([how](docs/wiki/Hybrid_Search.md#sections-of-a-paper)) |
 | **Is the answer there?** | `search_confidence` says how much of the question was found; `low_confidence` marks results that probably do not answer it, and `missing_words` names the words of the question that the first document does not have ([how often they are right](docs/wiki/Benchmarks.md)) |
+| **For AI agents** | An agent with its own model gets up to 20 passages to read, has its quote checked, and can have the question remembered so that it is found without a model next time ([how](docs/wiki/Search_for_AI_Agents.md)) |
 | **34 file formats** | PDF, DOCX/DOC, XLSX, PPTX, RTF, HTML, CSV, LaTeX, WebVTT, images and plain text, see [Document Parsing](docs/wiki/Document_Parsing.md) |
 | **Built-in vectors** | Hashes of words and parts of words: no model, no download, the same text always gives the same vector. Ollama embeddings are optional |
 | **Answers** | Gemini, OpenAI, Anthropic, Ollama or any OpenAI-compatible server; without one you get the best passages |
@@ -79,7 +80,7 @@ Operational caveats kept visible in-repo</p>
 | **Dashboard** | Search, upload, stores, keys and usage in the browser |
 | **Storage** | A folder (SQLite files) or PostgreSQL with pgvector; optional Redis cache |
 
-`missing_words` and the sections of a paper are on the main branch and not yet in the release on PyPI. What changed in each release: [CHANGELOG.md](CHANGELOG.md).
+What changed in each release: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
@@ -305,12 +306,14 @@ All settings: [Configuration Reference](docs/wiki/Configuration.md).
 
 Measured on one Windows PC with 8 processors, with the built-in vectors and without a language model:
 
-| | v1.6.5 | v1.8.0 |
+| | v1.6.5 | v1.9.0 |
 |---|---|---|
-| Right document first, `hybrid` / `keyword` (43 questions not used while improving the search, 178 documents) | 77% / 28% | 81% / 81% |
-| Search in 1,000 documents, `hybrid` / `keyword` | 207 ms / 80 ms (commit `ec6f555`, shortly after v1.6.5) | 43 ms / 11 ms (v1.7.0) |
-| Add a small file to 214 real documents | 2,349 ms (v1.7.0) | 44 ms |
+| Right document first, `hybrid` / `keyword` / `semantic` (43 questions not used while improving the search, 178 documents) | 77% / 28% / 30% | 86% / 86% / 86% |
+| Search in 1,000 documents, `hybrid` / `keyword` | 207 ms / 80 ms (commit `ec6f555`, shortly after v1.6.5) | 22 ms / 16 ms (v1.8.0 in the same turns: 66 ms / 28 ms) |
+| Add a small file to 214 real documents | 2,349 ms (v1.7.0) | 43 ms |
 | Attacks stopped, of 28 | 0 | 28 |
+
+**The search matches words.** On 15 kinds of text (116 documents, 395 questions), v1.9.0 `hybrid` showed the right passage for 89% of the questions asked in the words of the document, 28% of those in other words, and 20% of those about a meaning the text does not state ([details](docs/wiki/Benchmarks.md#fifteen-kinds-of-text)).
 
 How it was measured, what does not work well, and how to repeat it: [Benchmarks](docs/wiki/Benchmarks.md).
 
@@ -388,7 +391,7 @@ Documents are text from strangers, and a language model may follow what is writt
 
 Around it: API keys for single stores, a stop after 20 wrong keys per minute, size limits before a body is read, security headers, a log with request numbers.
 
-`python benchmarks/run.py attacks` runs 28 attacks against a real server: v1.6.5 stops none of them, v1.8.0 stops all. That is no proof of safety. A model can still be persuaded by text that everybody can see, so check answers that matter. Limits, and how to report a problem: [SECURITY.md](SECURITY.md).
+`python benchmarks/run.py attacks` runs 28 attacks against a real server: v1.6.5 stops none of them, v1.9.0 stops all. That is no proof of safety. A model can still be persuaded by text that everybody can see, so check answers that matter. Limits, and how to report a problem: [SECURITY.md](SECURITY.md).
 
 Use HTTPS (nginx, Traefik) and a random admin key:
 
@@ -446,6 +449,7 @@ More: [Troubleshooting Guide](docs/wiki/Troubleshooting.md).
 |-------|-------------|
 | [Document Parsing](docs/wiki/Document_Parsing.md) | Supported formats, internal parsers, RAG chunking |
 | [Hybrid Search](docs/wiki/Hybrid_Search.md) | How documents are ranked, and how `search_confidence` is computed |
+| [Search for AI Agents](docs/wiki/Search_for_AI_Agents.md) | Passages, checked quotes and remembered questions for Claude Code, Codex and other agents |
 | [Obsidian Light Mode](docs/wiki/Obsidian_Light_Mode.md) | Markdown-first vault ingest, exact note resolution, dense-note retrieval tuning |
 | [Framework Integrations](docs/wiki/Framework_Integrations.md) | LangChain, LlamaIndex, Haystack, CrewAI adapters |
 | [API Reference](docs/wiki/API_Reference.md) | REST endpoints, payloads, rate limits |

@@ -12,7 +12,7 @@
 
 **A background second screen on your Android phone, for any AI agent: on the phone, on a computer or in the cloud.**
 
-[中文](README.zh-CN.md) · English · [日本語](README.ja.md) · [Español](README.es.md)
+[中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · English · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [Bahasa Indonesia](README.id.md)
 
 <sub>Need another language? [Open an issue](https://github.com/kilolonion/agent-vscreen/issues/new?title=Translation%20request%3A%20) and we can add it in a future release.</sub>
 
@@ -22,7 +22,7 @@
 Agent-VScreen opens and drives other apps on an invisible virtual display so your main screen stays untouched. A small floating window shows what the AI is doing and lets you take over or stop it at any moment. Model-agnostic and works over the `vscreen` CLI, MCP, or plain HTTP.
 
 <!-- version:start -->
-- Version on `main`: 2.1.1-beta3 (versionCode 117) · [Latest stable APK](https://github.com/kilolonion/agent-vscreen/releases/latest) · [All releases / betas](https://github.com/kilolonion/agent-vscreen/releases)
+- Version on `main`: 2.1.1-beta7 (versionCode 121) · [Latest stable APK](https://github.com/kilolonion/agent-vscreen/releases/latest) · [All releases / betas](https://github.com/kilolonion/agent-vscreen/releases)
 <!-- version:end -->
 - Requirements: Android 11+ (arm64, Android 14+ recommended) · Package `com.kilon.agentvscreen` · Privileges: [Shizuku](https://shizuku.rikka.app/) / compatible forks or Root
 
@@ -33,7 +33,7 @@ Agent-VScreen opens and drives other apps on an invisible virtual display so you
 - **Human-in-the-loop control**: color-coded floating window shows who owns the screen; hold 0.5s to take over or stop in one tap; supports pointing questions (`ask`), recorded lessons (`teach`), and main-screen handoffs for passwords/codes (`handoff`).
 - **Per-agent permissions & strong confirmation**: each agent gets its own token and 6-row permission table (Look only / Steady / Easy / Full), apps can be blocked or read-only, and payments or high-risk actions require biometric/PIN confirmation on the phone.
 - **Any agent, any model**: anything speaking CLI, MCP, or HTTP can connect; the app itself calls no model for them.
-- **Realtime control** (experimental): sign in with ChatGPT and let OpenAI Skydive watch the background screen as video and drive it live, by text or by voice, and correct it while it works. It needs ChatGPT Pro (outside the EEA, the UK and Switzerland) or Business Premium. It uses an unpublished interface that may stop working; the screen (and your voice) goes to OpenAI only while a session runs.
+- **Realtime control** (experimental): sign in with ChatGPT and let OpenAI Skydive watch the background screen as video and drive it live, by text or by voice, and correct it while it works. It needs ChatGPT Pro (outside the EEA, the UK and Switzerland) or Business Premium. It uses an unpublished interface that may stop working; the screen (and your voice) goes to OpenAI only while a session runs. You can go on with an earlier conversation, and your agents can hand it whole tasks (`vscreen live`).
 
 <p align="center"><img src="docs/control.en.png" width="860" alt="Hold the floating window to take over, tap to hand the screen back, and set what each agent may do"></p>
 
@@ -53,7 +53,7 @@ Agent-VScreen opens and drives other apps on an invisible virtual display so you
 
 1. Download and install the APK, then open Agent-VScreen.
 2. In **Setup**, choose one permission source:
-   - **Shizuku / compatible forks (default)**: start Shizuku (or a compatible `API_V23` fork such as Sui or AXManager), then tap **Grant**. Restart the provider after each reboot.
+   - **Shizuku / compatible forks (default)**: start Shizuku (or a compatible `API_V23` fork such as Sui or AXManager), then tap **Grant Shizuku**. Restart the provider after each reboot.
    - **Root**: on a rooted phone (or when official Shizuku is restricted on Android 17+), tap **Use Root instead (no Shizuku needed)** and approve the prompt.
 3. Tap **Turn it on** to grant overlay, notifications, read-only accessibility, and battery exemption; on OEM ROMs (Honor, Huawei, Xiaomi, OPPO, vivo), also allow auto-start and background activity.
 
@@ -75,7 +75,7 @@ apksigner verify --print-certs downloaded.apk
 
 ### 2. Connect an agent
 
-Open **Connect › Connect a new agent**, pick where the agent runs and how it connects, then tap **Copy message for your agent** and send it as is. New tokens are permanent by default; you can pick 30, 7 or 1 day instead, or for CLI, HTTP and Operit a **10-minute one-time onboarding code (`avc_...`)** that keeps the token out of chat logs and shell history. Copied credentials are marked `IS_SENSITIVE` to hide clipboard previews.
+Open **Connect › Connect a new agent**, pick where the agent runs and how it connects, then tap **Copy setup message** and send it as is. New tokens are permanent by default; you can pick 30, 7 or 1 day instead, or for CLI, HTTP and Operit a **10-minute one-time onboarding code (`avc_...`)** that keeps the token out of chat logs and shell history. Copied credentials are marked `IS_SENSITIVE` to hide clipboard previews.
 
 <p align="center"><img src="docs/connect.en.png" width="860" alt="Agents on the phone, on a computer or in the cloud connect to Agent-VScreen, which gives them a screen of their own beside yours"></p>
 <p align="center"><sub>Minis, Eta, RikkaHub and Muse all connect with the same install command.</sub></p>
@@ -110,6 +110,6 @@ To bundle the built-in Tailscale/ngrok (`tsbridge/`) and Cloudflare Tunnel (`clo
 
 MIT. Bundled OCR models (`app/src/main/assets/vscreen-ocr/`) are from PaddleOCR (Apache-2.0). The optional textless-icon detector (`app/src/main/assets/vscreen-detector/model.onnx` and [agent-vscreen-models](https://github.com/kilolonion/agent-vscreen-models)) is a separate AGPL-3.0 data file, enabled only after user consent.
 
-Realtime control uses [WebRTC](https://webrtc.org) (BSD-3-Clause) as packaged by [webrtc-sdk](https://github.com/webrtc-sdk/android) (MIT). The Skydive protocol was learned from the open clients [joyride-2.0](https://github.com/xy-byt/joyride-2.0), [Skydive-Android](https://github.com/Whom001x/Skydive-Android) and [skyphone](https://github.com/qybaihe/skyphone) (all MIT).
+Realtime control uses [WebRTC](https://webrtc.org) (BSD-3-Clause) as packaged by [webrtc-sdk](https://github.com/webrtc-sdk/android) (MIT). The Skydive protocol was learned from the open clients [joyride-2.0](https://github.com/xy-byt/joyride-2.0), [Skydive-Android](https://github.com/Whom001x/Skydive-Android), [skyphone](https://github.com/qybaihe/skyphone), [skydive-linux-niri-dms](https://github.com/lihaoze123/skydive-linux-niri-dms), [freefall](https://github.com/colonelpanic8/freefall) and [ripcord](https://github.com/INotSleep/ripcord) (all MIT).
 
 Thanks: [LINUX DO](https://linux.do) · [OpenMinis](https://github.com/OpenMinis)

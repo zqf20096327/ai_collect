@@ -32,15 +32,15 @@
 
 | Platform | Download | First translation |
 | --- | --- | --- |
-| Windows 10/11 · x64 | [Windows installer (.exe), v1.5.7](https://github.com/chengcczzjj/LavaTranslate/releases/download/v1.5.7/LavaTranslate-Setup-1.5.7.exe) | Double-click the tray icon to turn on **Local offline translation** (no API key required) or connect ChatGPT / an API key. Press **Win + Space** and drag over text to translate. |
-| macOS · Apple Silicon (M-series) | [Mac installer (.dmg), v1.5.7](https://github.com/chengcczzjj/LavaTranslate/releases/download/v1.5.7/LavaTranslate-Mac-1.5.7-arm64.dmg) | Open **Settings** from the menu bar to enable local offline translation or add a cloud service. Press **Option + Space**, grant Screen Recording permission, then drag over text. |
-| Android 10+ · arm64 | [Android APK, v1.4.7](https://github.com/chengcczzjj/LavaTranslate/releases/download/v1.4.7/LavaTranslate-Android-1.4.7.apk) | Open the app and add an API key. On Android 11+, enable LavaTranslate under Accessibility, then tap the app icon → **Translate**. On Android 10, use screen sharing. |
+| Windows 10/11 · x64 | [Windows installer (.exe), v2.0.0](https://github.com/chengcczzjj/LavaTranslate/releases/download/v2.0.0/LavaTranslate-Setup-2.0.0.exe) | Double-click the tray icon to turn on **Local offline translation** (no API key required) or connect ChatGPT / an API key. Press **Win + Space** and drag over text to translate. |
+| macOS · Apple Silicon (M-series) | [Mac installer (.dmg), v2.0.0](https://github.com/chengcczzjj/LavaTranslate/releases/download/v2.0.0/LavaTranslate-Mac-2.0.0-arm64.dmg) | Open **Settings** from the menu bar to enable local offline translation or add a cloud service. Press **Option + Space**, grant Screen Recording permission, then drag over text. |
+| Android 10+ · arm64 | [Android APK (test, debug-signed), v2.0.0](https://github.com/chengcczzjj/LavaTranslate/releases/download/v2.0.0/LavaTranslate-Android-2.0.0-arm64-test.apk) · [v1.4.7 signed](https://github.com/chengcczzjj/LavaTranslate/releases/download/v1.4.7/LavaTranslate-Android-1.4.7.apk) | Open the app, add an API key, grant overlay permission, then tap **Start translating** and accept screen recording (uninstall v1.4.7 before installing the debug-signed v2.0.0 test APK). |
 
 The Windows installer is unsigned. If SmartScreen shows **Unknown publisher**, verify the file comes from the release linked above and choose **More info → Run anyway**.
 
 ### Recent changes
 
-- **Windows and Mac 1.5.7** — Fixed mixed-language screenshots (e.g. Japanese + English) skipping English names, bilingual parallel titles, display names next to `@handles`, and `#hashtags` across both cloud and offline engines, and fixed left-column lines with trailing emojis falsely shifting to right alignment. [Release notes](docs/releases/v1.5.7.md)
+- **Windows, Mac and Android 2.0.0** — Moved desktop PP-OCRv6 onto a dedicated worker thread to eliminate first-capture and post-idle UI freezes, cut macOS OCR memory between captures (~1170 MB → ~140 MB) by disabling the ORT CPU arena, rebuilt Android around a single screen-recording entry with touch-through live translation and color-compensated 80% patches, and included mixed-language name/hashtag translation and trailing-emoji alignment fixes. [Release notes](docs/releases/v2.0.0.md)
 - **Windows and Mac 1.5.6** — Translates people's names, object/item names, and product/brand/game titles by default (only skipping code, commands, paths, URLs, emails, `@handles`, version strings, and numbers with units), adds an opt-in **Keep proper nouns and names untranslated** setting across desktop (12 languages) and Android, and fixes offline `Hy-MT3-1.8B` skipping slash-separated ordinary words like `Sword/Shield` or `Yes/No`. [Release notes](docs/releases/v1.5.6.md)
 - **Windows and Mac 1.5.5** — Fixed dense UI card alignment (preventing narrow headings above wider descriptions from dropping or pushing body lines to the center, eliminating left-margin jitter, and keeping bordered low-contrast input placeholders at natural font size and fill) and removed partial block-level `LiveCache` splicing so repeat/scrolled captures always translate and lay out cleanly in reading order. [Release notes](docs/releases/v1.5.5.md)
 - **Windows and Mac 1.5.4** — Automatically resets stale macOS Screen Recording and Input Monitoring TCC grants on packaged build updates when ad-hoc signatures change (eliminating the "switch already ON yet stuck without permission" loop while automatically stepping aside once Developer ID signing is enabled), and adds a manual **Reset** button in Settings and the permission prompt. [Release notes](docs/releases/v1.5.4.md)
@@ -261,15 +261,14 @@ Use `npm run pack:mac` for a local `.app` or `npm run dist:mac` for a DMG and ZI
 
 ## Android
 
-Install the APK linked under [Download and install](#download-and-install), then follow the setup prompts for your Android version ([▶ 0:51 in the 60s demo](docs/media/watch-en.md)).
+Get the APK from [Download and install](#download-and-install).
 
-- **Turn it on once (Android 11+, recommended).** Enable LavaTranslate under Accessibility — no overlay permission, no repeated screen-sharing prompt, no persistent notification, and ready again after reboot.
-- **Floating panel & Quick Settings.** Tap the LavaTranslate app icon to drop down a frosted-glass bar (Translate / Reply / Settings / Close), draggable up or down. The Quick Settings tiles "翻译屏幕 (Translate screen)" and "快捷回复 (Quick reply)" work too.
-- **Live full-screen translation.** Tap **Translate**: the bar slides away, a small edge capsule appears, and the screen is translated in place. **Keep scrolling and tapping normally** — touches pass straight through, the translation steps aside as your finger lands, and **the new screen translates automatically once scrolling or page navigation settles** (taps that change nothing restore the existing translation). Previously seen blocks are cached and appear instantly.
-- **Edge capsule.** Hold **Compare** (eye icon) to peek at the original, tap **Reply** for the reply composer, or **Exit** to return to the bar.
-- **Reply assistant.** Write in your own language to get a reply in the conversation's language with a back-translation; the panel's **Reply** action (or the Quick reply tile) also supports standalone typed translation.
-- **Text extraction & battery.** Standard app views are read directly from accessibility text nodes (faster and more accurate); games and images fall back to on-device PP-OCRv6. Nothing runs while idle — WebView and OCR models load on demand and release 3 minutes after use (or when the screen turns off).
-- **Fallback mode.** On Android 10 (or without Accessibility), switch to "截屏授权 (screen sharing)" for a floating orb plus Android's screen-sharing permission.
+- **One button to start.** Open the app, tap **开始翻译 (Start translating)** and accept Android's screen-recording prompt. The "翻译屏幕 (Translate screen)" Quick Settings tile does the same.
+- **Scroll as usual; it translates when you stop.** Translations sit over the original text while scrolling and taps go through to the app. They step aside as soon as you touch the screen, and the page is translated again once it settles. Every screen is recognized and translated afresh; old translations are never reused.
+- **Floating orb.** Its color and progress ring show the current state, with a short label next to it. Tap to pause or resume; long-press for the menu (translate again, reply, copy, language, settings, quit).
+- **Reply assistant.** Write in your own language to get a reply in the other person's language with a back-translation. The "快捷回复 (Quick reply)" tile translates typed text directly.
+- **Turn it back on after locking.** Recent Android versions end screen recording when the phone locks; tap the orb after unlocking.
+- **On-device text recognition, low battery use.** PP-OCRv6 runs on the phone. Screen recording stops 5 minutes after you pause, and the app quits after a long idle period.
 - **In-app updates.** Checks for new releases automatically, downloads APKs over Wi-Fi, and installs with one tap.
 
 ## Privacy

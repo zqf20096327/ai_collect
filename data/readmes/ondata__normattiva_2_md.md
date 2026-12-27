@@ -46,8 +46,9 @@ Convertire le norme legali da XML Akoma Ntoso a Markdown offre vantaggi signific
 - ✅ **Machine-to-machine ready** per LLM, RAG e parsing automatici
 - ✅ **CLI flessibile** con argomenti posizionali e nominati
 - ✅ **Gestione errori robusta** con messaggi informativi
+- ✅ **Tabelle e allegati**: tabelle in Markdown, anche negli allegati; ogni allegato ha il nome dato da Normattiva
 - ✅ **Dipendenze minime**: requests (URL fetch), rich (output terminalizzato)
-- ✅ **Ricerca in linguaggio naturale** richiede [Exa AI API](https://exa.ai) per l'integrazione AI
+- ✅ **Ricerca in linguaggio naturale** con la ricerca ufficiale di Normattiva; una chiave [Exa AI API](https://exa.ai) serve per la scelta automatica
 - ✅ **Modalità debug interattiva** (v2.0.16+) con download guidato e nomi file intelligenti
 
 ## 📦 Installazione
@@ -69,7 +70,7 @@ normattiva2md input.xml output.md
 
 ### Configurazione Exa AI API (opzionale - per ricerca in linguaggio naturale)
 
-Per utilizzare la funzionalità di ricerca in linguaggio naturale (`--search`), è necessario configurare una [API key di Exa AI](https://exa.ai).
+La ricerca in linguaggio naturale (`--search`) usa la ricerca ufficiale di Normattiva, che non richiede chiavi. Una [API key di Exa AI](https://exa.ai) serve per la scelta automatica (`--auto-select`) quando la query non contiene gli estremi dell'atto, e aggiunge risultati alla selezione interattiva.
 
 #### Metodo 1: File .env (Raccomandato)
 
@@ -116,9 +117,12 @@ normattiva2md input.xml output.md
 
 ### Esecuzione diretta (senza installazione)
 
+Servono comunque le due dipendenze, meglio se in un ambiente virtuale:
+
 ```bash
 git clone https://github.com/ondata/normattiva_2_md.git
 cd normattiva_2_md
+pip install "requests>=2.25" "rich>=13,<14"
 python3 __main__.py input.xml output.md
 ```
 
@@ -186,6 +190,7 @@ for i, url in enumerate(urls):
 from normattiva2md import (
     convert_url,
     InvalidURLError,
+    ActMismatchError,
     ConversionError,
     APIKeyError,
     Normattiva2MDError,
@@ -195,6 +200,8 @@ try:
     result = convert_url("https://www.normattiva.it/...")
 except InvalidURLError as e:
     print(f"URL non valido: {e}")
+except ActMismatchError as e:
+    print(f"Atto diverso: richiesto {e.requested}, ricevuto {e.received}")
 except ConversionError as e:
     print(f"Errore conversione: {e}")
 except Normattiva2MDError as e:
@@ -243,16 +250,27 @@ normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legi
 # Conversione articolo specifico (solo art. 3)
 normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto-legge:2018-07-12;87~art3" art3.md
 
-# Conversione articolo con estensione (art. 16-bis)
-normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53~art16bis" art16bis.md
+# Conversione articolo con estensione (art. 14-bis)
+normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art14bis" art14bis.md
+
+# Articolo di un codice: :2 indica l'allegato con il codice civile
+normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2043" art2043.md
 
 # Forza conversione completa anche con URL articolo-specifico
 normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto-legge:2018-07-12;87~art3" --completo legge_completa.md
-normattiva2md -c "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53~art16bis" legge_completa.md
+normattiva2md -c "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art14bis" legge_completa.md
 
 # Conservare l'XML scaricato
 normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53" legge.md --keep-xml
 ```
+
+#### Controllo dell'atto ricevuto
+
+Se l'URN richiesta non esiste, Normattiva può rispondere con un altro atto che ha lo stesso numero e lo stesso anno. Dopo il download `normattiva2md` confronta tipo, data e numero dell'URN richiesta con quelli dichiarati nell'XML: se non coincidono non scrive il file, mostra su stderr le due URN e il titolo dell'atto ricevuto ed esce con codice 1.
+
+Se l'URN richiesta indica solo l'anno, deve coincidere anche l'autorità: ogni ministero numera i propri decreti, quindi `ministero.dell.interno:decreto:2013;55` non può essere il D.M. 55/2013 dell'Economia.
+
+Se cambia solo il nome dell'autorità ma la data è completa, o se data e numero coincidono ma il tipo ha un altro nome (per esempio `codice.civile` e `regio.decreto`), la conversione prosegue con un avviso su stderr, mostrato anche con `--quiet`. Con `--with-references` un atto citato che non corrisponde viene contato fra quelli non scaricati.
 
 ### Metodo 2: Da file XML locale
 
@@ -275,7 +293,7 @@ normattiva2md --art 4 input.xml output.md
 normattiva2md --art 3bis input.xml articolo.md
 
 # Filtrare articolo da URL (più semplice che costruire URL con ~artN)
-normattiva2md --art 16bis "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53" art16bis.md
+normattiva2md --art 14bis "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241" art14bis.md
 
 # Il flag --art ha priorità su ~artN nell'URL
 normattiva2md --art 3 "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82~art5" art3.md
@@ -289,9 +307,12 @@ normattiva2md --art 3 input.xml > articolo.md
 ```
 
 **Note:**
-- Formato articoli: numero + estensione opzionale (es: `4`, `16bis`, `3ter`)
+- Formato articoli: numero + estensione opzionale (es: `4`, `16bis`, `3ter`, `473bis.1`, `314/2`)
 - Case-insensitive: `16BIS` = `16bis`
-- Se articolo non trovato: output con solo metadata + warning su stderr
+- Se l'articolo non esiste nell'atto: errore su stderr, nessun file scritto ed exit code 1. Vale anche per `~artN` nell'URL
+- Nei codici gli articoli sono pubblicati come allegati: il numero dell'allegato va nell'URN, come su Normattiva. Per il codice civile `;262:2~art2043` è l'art. 2043 del codice, `;262:1~art1` l'art. 1 delle Disposizioni sulla legge in generale, `;262~art1` l'art. 1 del regio decreto
+- Senza il numero dell'allegato vale prima il corpo dell'atto (con un avviso se l'articolo esiste anche negli allegati), poi l'unico allegato che contiene l'articolo. Se sono più di uno: errore con l'elenco delle alternative
+- Con `--with-references` si limita all'articolo solo `main.md`: le leggi citate sono quelle dell'atto intero e vengono convertite complete
 - `--art` ha priorità su `--completo` e `~artN` nell'URL
 
 ### Metodo 3: Esportazione provvedimenti attuativi
@@ -316,20 +337,27 @@ normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1973;2
 - Nome file: `{anno}_{numero}_provvedimenti.csv`
 - Posizione: stessa directory del file markdown
 
-### Metodo 4: Ricerca in linguaggio naturale (con Exa AI)
+### Metodo 4: Ricerca in linguaggio naturale
 
-**⚠️ Richiede API key Exa AI configurata**
+La ricerca usa quella ufficiale di Normattiva. Senza `--auto-select` mostra i risultati e chiede quale scaricare.
 
-Prima di utilizzare questa funzionalità, assicurati di aver configurato l'[API key di Exa AI](#configurazione-exa-ai-api-opzionale---per-ricerca-in-linguaggio-naturale).
+Con `--auto-select` l'atto viene convertito solo se la scelta è confermata:
+
+- la query ne contiene gli estremi (es. `"legge 241/1990"`): non serve nessuna chiave;
+- oppure è il primo risultato di Normattiva e lo cita anche una pagina trovata da Exa sul web: serve l'[API key di Exa AI](#configurazione-exa-ai-api-opzionale---per-ricerca-in-linguaggio-naturale).
+
+Negli altri casi il comando elenca i candidati su stderr, esce con codice 1 e non scrive nessun file.
 
 **Importante**: Per la ricerca in linguaggio naturale devi **sempre usare il flag `-s` o `--search`**:
 
 ```bash
 # Di default la ricerca mostra i risultati e chiede quale scaricare.
-# Usa --auto-select per evitare i prompt interattivi e usare il primo risultato suggerito.
+# Usa --auto-select per evitare i prompt interattivi: converte solo se la scelta è confermata.
 normattiva2md -s "legge stanca accessibilità" output.md
 normattiva2md -s "codice amministrazione digitale" --auto-select > cad.md
-normattiva2md --search "decreto dignità" --exa-api-key "your-key" > decreto.md
+normattiva2md -s "legge 241/1990" --auto-select > legge_241.md  # con gli estremi: senza chiave Exa
+normattiva2md -s "art. 14-bis legge 241/1990" --auto-select > art14bis.md
+normattiva2md --search "decreto dignità" --auto-select --exa-api-key "your-key" > decreto.md
 
 # Output su stdout
 normattiva2md -s "codice della strada"
@@ -402,9 +430,9 @@ normattiva2md decreto_82_2005.xml codice_amministrazione_digitale.md
 # Con percorsi assoluti
 normattiva2md /percorso/documento.xml /percorso/output.md
 
-# Ricerca in linguaggio naturale (richiede Exa AI API - usa SEMPRE -s)
+# Ricerca in linguaggio naturale (usa SEMPRE -s)
 normattiva2md -s "legge stanca accessibilità" legge_stanca.md
-normattiva2md -s "decreto dignità" > decreto.md
+normattiva2md -s "legge 241/1990" --auto-select > legge_241.md
 
 # Visualizzare l'aiuto
 normattiva2md --help
@@ -441,7 +469,7 @@ opzioni:
    -o OUTPUT, --output OUTPUT
                          File Markdown di output (default: stdout)
    -s SEARCH, --search SEARCH
-                         Cerca documento in linguaggio naturale (richiede Exa AI API)
+                         Cerca documento in linguaggio naturale
   --keep-xml            Mantiene il file XML temporaneo dopo la conversione
   --opendata            Forza download Akoma Ntoso via API OpenData (ZIP AKN)
    -q, --quiet           Modalità silenziosa (nessun output su stderr)
@@ -450,7 +478,7 @@ opzioni:
    --with-urls           Genera link markdown agli articoli citati su normattiva.it
    --provvedimenti       Esporta provvedimenti attuativi in CSV (richiede URL normattiva.it)
    --debug-search        Modalità debug interattiva per la ricerca (mostra tutti i risultati)
-   --auto-select         Seleziona automaticamente il miglior risultato (default: selezione interattiva)
+   --auto-select         Sceglie da solo l'atto, solo se confermato; altrimenti elenca i candidati ed esce con 1 (default: selezione interattiva)
    --exa-api-key EXA_API_KEY
                          API key di Exa AI (alternativa a EXA_API_KEY env var)
 
@@ -458,8 +486,9 @@ nota: per ricerca in linguaggio naturale usare -s/--search
 ```
 
 **Modalità ricerca:**
-- **Automatica** (default): `-s "query"` seleziona automaticamente il miglior risultato
-- **Interattiva**: `-s "query" --debug-search` mostra tutti i risultati e permette selezione manuale con download interattivo
+- **Interattiva** (default): `-s "query"` mostra i risultati e chiede quale scaricare
+- **Automatica**: `-s "query" --auto-select` converte l'atto solo se la scelta è confermata
+- **Debug**: `-s "query" --debug-search` mostra anche il JSON di Exa e permette selezione manuale con download interattivo
 
 ## 📋 Formato di input supportato
 
@@ -550,16 +579,15 @@ git clone https://github.com/ondata/normattiva_2_md.git
 cd normattiva_2_md
 python3 -m venv .venv
 source .venv/bin/activate  # Su Windows: .venv\Scripts\activate
-pip3 install -e .
+pip3 install -e ".[dev]"  # con gli strumenti per test e pacchetti
 ```
 
 ### Creazione di un eseguibile autonomo (opzionale)
 
-Per creare un eseguibile autonomo per uso locale:
+Per creare un eseguibile autonomo per uso locale, nell'ambiente di sviluppo configurato sopra:
 
 ```bash
-pip install pyinstaller
-python3 -m PyInstaller --onefile --name normattiva2md __main__.py
+python3 -m PyInstaller --onefile --name normattiva2md --copy-metadata normattiva2md __main__.py
 # L'eseguibile sarà in dist/normattiva2md
 ```
 
@@ -567,8 +595,8 @@ python3 -m PyInstaller --onefile --name normattiva2md __main__.py
 
 Ogni tag `v*` scatena la GitHub Action [`Build Releases`](.github/workflows/release-binaries.yml) che genera gli eseguibili standalone PyInstaller per **Linux x86_64** e **Windows x86_64**. I pacchetti (`.tar.gz` per Linux, `.zip` per Windows) vengono caricati come asset della release corrispondente e sono disponibili anche come artifact quando il workflow viene avviato manualmente (`workflow_dispatch`). Per pubblicare una nuova release:
 
-1. Aggiorna il numero di versione in `setup.py` (e negli altri file pertinenti, se necessario).
-2. Esegui i test locali (`make test`) e documenta eventuali cambiamenti in `LOG.md` e `VERIFICATION.md`.
+1. Aggiorna il numero di versione in `pyproject.toml`.
+2. Esegui i test locali (`make test`) e documenta i cambiamenti in `LOG.md`.
 3. Crea un tag Git `vX.Y.Z` e pushalo su GitHub (`git tag vX.Y.Z && git push origin vX.Y.Z`), oppure avvia manualmente il workflow specificando lo stesso tag già pubblicato.
 4. Verifica che la release su GitHub contenga gli asset `normattiva2md-X.Y.Z-linux-x86_64.tar.gz` e `normattiva2md-X.Y.Z-windows-x86_64.zip`.
 

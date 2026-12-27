@@ -65,6 +65,7 @@
 | 2026-12-09 | **3.1.0（Windows 端功能对齐与四端全量发布）**：Windows 桌面端完整对齐 `v3.1.0`（`Videos / Pictures / Music` 默认目录探测、盘符根标签、`$RECYCLE.BIN` / `AppData` / `NTUSER.DAT` 过滤拦截、Win32 `SHFileOperationW` 回收站清理、`winget` 参数化安装、「设置 → 文件与管家 / 系统」平台动态适配、修复 `is_safe_project_path` Windows 临时目录判定）；构建内嵌 Python 运行时的 NSIS 安装包并通过 17899 烟测，正式集齐 **macOS（`.zip`）/ Windows（`.exe`）/ Android（`.apk` 即装即用）/ iOS（`.ipa` 自签即用）** 四端至 GitHub `v3.1.0` Release（附 `SHA256SUMS.txt`） |
 | 2026-12-14 ~ 12-25 | **3.2.1（极速文件搜索 V2、桌面端体验修复、官网与 Windows 秒级热更新）**：桌面端新增 `fast_search_index.py` 纯标准库 SQLite WAL + FTS5 搜索引擎（办公文档白名单、内部/敏感目录拉黑、独立只读连接、两阶段并发索引、中文 2-gram 正文穿透、GB2312 拼音首字母、自然时间/来源/格式词解析、同大小 SHA-256 跨软件去重与版本簇对比、`open/locate/copy/diff` 动作闭环），并在工作台新增「极速搜文件」黑白极简面板、`jai_chat` `file_search` 透传；修复桌面端对话区 Markdown 管道表格渲染、历史会话标题省略号与侧栏账户卡片防重叠；新增 Windows 秒级热更新脚本 `desktop/win/sync-win-hot.ps1`（改完前后端直同步已安装目录并重启，免重编 Rust/NSIS）；新增纯静态单色极简官网 `website/`（四端 `v3.1.0` 直链 + 自动系统识别 + `SHA256SUMS.txt`，可直发 Cloudflare Pages 绑定 `trumpcard.cn`） |
 | 2026-12-26 | **移动端 Android 主力化 Phase 1 与云同步/持久化稳定性修复**：完成 Expo Prebuild 原生工程骨架与纯 Apache-2.0 Kotlin 沙盒桥接/前台服务设计；手机端上线纯黑白 **「Linux 沙盒」** 管理页（`app/sandbox.tsx`，支持 Android ABI/插件状态检测与非 Android 平台友好降级提示）及对话页 **「随身编程沙盒」** 开关（接入 `linux_file_ops` / `linux_exec` 契约与 `L2/L3` 审批确认条、一键中止）；对齐移动端 `/v1/sync/push` 与 `/v1/sync/pull` 命名空间契约；修复 SQLite 对话持久化外键约束（`conversations.model_id` 与 `messages.conversation_id`）及 SSE 错误帧/`reasoning_content` 吞没问题 |
+| 2026-12-27 ~ 12-28 | **Codex 工作台融合、Mini-Linux AIDL 桥接、自托管双轨热更新与内测官网**：桌面端上线 **Codex 工作台**融合（`app_server_bridge` / `responses_proxy` 支持线程失效自动重建与 `local_shell`/`shell` 工具转换）、**Plugins Phase A** 内置技能与文件管理器 + 极速搜索融合（批量操作栏、文件预览抽屉），并加固云端会话超时与模型缓存；手机端通过 **AIDL 桥接**集成独立 Mini-Linux 插件、上线新手友好沙盒 UX 与对话 Agent 工具调用，修复 JarvisHub 云端模型多轮工具调用与远程桌面桥接（`PcBridgeWorkbench`）；Android 端落地**自托管应用内更新**（APK 安装器 + SHA-256 校验）与 **JS OTA 热更新**（`runtimeVersion` 锁定 + 崩溃自动回滚）；官网上线 **1 月 11 日内测预注册**（150 席位控制、自托管黑白 SVG 数学验证码与实时 API） |
 
 ---
 
@@ -194,7 +195,7 @@ deliverables/         阶段交付与独立审计报告
 | **智能能力与执行层** | JAI（智能中枢）、JAR（统一安全执行与审批运行时，衔接桌面 Agent 桥接）、JCP、JPA、JMM、JVA |
 | **记忆基础设施层** | JME（双模统一接口 + 双向增量同步）、JMR（隐私/权限/治理）、JKG（派生知识图谱）、MCE（跨会话长期上下文） |
 
-### 默认开发顺序与当前进度（2026-12-26）
+### 默认开发顺序与当前进度（2026-12-28）
 
 | # | 项目 | 定位 | 优先级 | 当前状态 |
 |---|---|---|---|---|
@@ -203,8 +204,8 @@ deliverables/         阶段交付与独立审计报告
 | 3 | `JME-API-01 / OPEN-01` | 对外公开 API、SDK 与独立开源记忆基础设施 | P1 | ✅ 已独立开源为 [JarvisMind](https://github.com/marcuslong0618/JarvisMind) |
 | 4 | `SEC-CLOSURE-01` | 遗留安全债（`PB-1`/`WT-1`/`WT-2`/`JB-1`/`PB-7`）与公开仓隐私清理 | P0 | ✅ 已于 `v2.1.1` 清零 |
 | 5 | `JME-UNIFIED-01` | JME 双模统一记忆系统（桌面内置 + App 离线兜底 + 双向同步 + 旧库只读导入） | P0 | ✅ 已于 `v2.1.0` 落地 |
-| 6 | `DESKTOP-NATIVE-01` | 轻量化 Win/Mac 原生客户端（Tauri 2 + 内置 JME + CC Switch + 原生 Agent 会话） | P0 | ✅ 已升级至 **v3.1.0**（纯黑极简指挥中心、JAI 对话引擎、文件检索与 HTTP 206 流媒体、受控管家、macOS 权限引导页） |
-| 7 | `MOBILE-CONNECT-01` | Expo Go 单开关发现配对 + 首页「远程项目」原生 Agent 续聊 + 模型双向同步 + 独立文件管理 + Android 沙盒 Phase 1 | P0 | ✅ 已于 `v2.1.0` 落地，并在 `v3.1.0` 接入文件管理页与流媒体播放；2026-12-26 完成 Android 沙盒 Phase 1 UI/桥接骨架与云同步/持久化稳定性修复 |
+| 6 | `DESKTOP-NATIVE-01` | 轻量化 Win/Mac 原生客户端（Tauri 2 + 内置 JME + CC Switch + 原生 Agent 会话） | P0 | ✅ 已升级至 **v3.2.x**（纯黑极简指挥中心、JAI 对话引擎、极速搜索 V2 与文件管理融合、Codex 工作台融合、Plugins Phase A、HTTP 206 流媒体、受控管家） |
+| 7 | `MOBILE-CONNECT-01` | Expo Go 单开关发现配对 + 首页「远程项目」原生 Agent 续聊 + 模型双向同步 + 独立文件管理 + Android 沙盒与自托管热更新 | P0 | ✅ 已于 `v2.1.0` 落地，并在 `v3.1.0` 接入文件管理页与流媒体播放；2026-12-27~28 完成 Mini-Linux AIDL 桥接、远程桌面桥接、云端多轮工具调用及 Android 自托管 APK/OTA 热更新闭环 |
 | 8 | `LINUX-HUB-01` | Linux 远程记忆服务端与多设备中继（支持外出 5G / Tailscale 跨网漫游） | P1 | ⏳ 下一阶段规划（闭源商业版已提供多设备记忆同步与网关 V1 作为前置） |
 | 9 | `JAI-01` | 智能中枢：快慢模型路由、自主三态联网、`web_search -> web_fetch` 两步深读、8 种声明式可视化、免 Key 工具套件（行情/天气/计算）与 `L0–L3` 审批验证 | P1 | ✅ 已于主线落地 |
 | 10 | `JAR-01` | 安全执行运行时：L0–L3 权限分级、幂等、审计、高风险人工确认 | P1 | ⏳ 规划中（`L0–L3` 分级与人工确认已在 `JAI-01` 率先落地，后续承接桌面桥接引擎） |
@@ -218,7 +219,7 @@ deliverables/         阶段交付与独立审计报告
 
 ### 阶段重点
 
-- **已完成基线（1–7 & 9，至 `v3.1.0`）**：形成「手机端 Expo App + Mac/Win Tauri 2 原生桌面端」统一单仓，双模 JME 双向同步、单开关局域网自动发现配对、电脑端模型统一管理、CC Switch 只读成本看板与统一「工作台」全部跑通；手机端与桌面端均已对齐 `JAI-01` 智能中枢、双引擎可视化渲染（`jarvis-viz` 8 类原生组件 + `jarvis-ui` 沙盒卡片）、三态自主联网与免 Key 实时工具套件，桌面端已落地纯黑/纯白单色指挥中心、每日定时晨报、SQLite Online Backup 热备、`⌥+Space` / `Alt+Space` 全局快捷键、跨平台（Mac/Win）文件检索与 HTTP 206 免下载流媒体、受控系统管家（废纸篓/回收站清理、SSRF 守卫下载、参数化 `brew`/`winget` 安装）及 macOS 权限引导页，手机端同步上线独立「文件管理」页与第三方播放器拉起，并已完成 macOS / Windows / Android / iOS 四端 Release 发布。
+- **已完成基线（1–7 & 9，至 `v3.2.x`）**：形成「手机端 Expo App + Mac/Win Tauri 2 原生桌面端」统一单仓，双模 JME 双向同步、单开关局域网自动发现配对、电脑端模型统一管理、CC Switch 只读成本看板与统一「工作台」全部跑通；手机端与桌面端均已对齐 `JAI-01` 智能中枢、双引擎可视化渲染（`jarvis-viz` 8 类原生组件 + `jarvis-ui` 沙盒卡片）、三态自主联网与免 Key 实时工具套件；桌面端进一步落地极速文件搜索 V2 与文件管理融合、Codex 工作台融合、Plugins Phase A、每日定时晨报、SQLite Online Backup 热备、`⌥+Space` / `Alt+Space` 全局快捷键、跨平台文件检索与 HTTP 206 免下载流媒体、受控系统管家及 macOS 权限引导页；手机端同步上线独立「文件管理」页、远程桌面桥接、Mini-Linux AIDL 插件沙盒、Android 自托管 APK 与 JS OTA 双轨热更新，并完成四端 Release 与内测预注册官网上线。
 - **云端商业化基线（`CLOUD-V1`，闭源）**：商业版已跑通邮箱验证码注册登录、积分额度与流水、CDK 兑换、[OI] 兼容网关（多渠道加权调度 + 单 Key 美元预算熔断 + 缓存命中计价 + 虚拟子 Key）、管理台 6 大页与合伙人 RBAC，桌面端「设置 → 账号与额度」可完成登录、查流水、兑换与注销。
 - **下一阶段（8：`LINUX-HUB-01`）**：提供可选的 Linux Docker 独立部署与反向长连接中继，解决电脑关机或外出切 5G 时的跨网漫游与多设备（公司 Windows + 家里 Mac）统一调度。
 - **远期智能与行动阶段（10–14）**：承接 `JAI-01` 已落地的 `L0–L3` 分级闸门，演进 JAR 统一安全执行运行时（幂等与审计）、JCP 派生认知画像、JPA 授权主动智能、JMM 多模态记忆与 JVA 实时语音交互。

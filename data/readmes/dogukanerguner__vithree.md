@@ -269,6 +269,18 @@ stage: real glass with liquid, brushed metal, a mirror floor, macro details with
 Templates: `product-launch`, `reel`, `app-promo`, `sale`, `testimonial`, `event`, `countdown`, `before-after`, `logo-sting`, `carousel`, `feature-tour`, `unboxing`, `comparison`, `price-drop`, `premium`, `website-launch`, `saas-demo`, `app-launch`, `changelog`. Products: browser, laptop, desktop and tablet with your own screens, can, bottle, box, watch, speaker, perfume, flacon, tumbler, jar, lipstick, serum, wine, coffee, earbuds, phone with app screens (drawn, screenshots or screen recordings), your own image (a poster, or a product photo with a transparent background that stands as a cut-out), a video, or a glTF model. Add a logo with `brand.logo`, and share one brand between ads with a kit in `films/brands/`.
 The brands in the examples are made up. → **[Ads and social videos](docs/promo.md)**
 
+### One film, many videos
+
+Write `{{name}}` in the film and its default in `"vars"`; then one command makes a video per row of a spreadsheet:
+a greeting per customer, an ad per product, the same film in five languages.
+
+```bash
+npx vithree render welcome --set name=Ada          # one version
+npx vithree render welcome --data people.csv       # out/welcome-ada.mp4, out/welcome-bo.mp4, …
+```
+
+→ [docs/getting-started.md](docs/getting-started.md#one-film-many-videos)
+
 ## A different look every time
 
 Films should not all look alike. One field picks a whole art direction: palette, patterned wall and floor, title
@@ -410,7 +422,8 @@ tells you the wave height under anything you want to float (`npm run render open
 ## The one rule
 
 **A composition is a pure function from a frame number to pixels.** No clocks, no `Math.random()`, no state carried
-between frames. That single constraint buys you everything else:
+between frames. `vithree lint` checks it: it draws a few frames a second time, each after another frame than before, and reports `impure`
+when the pixels differ. That single constraint buys you everything else:
 
 - **Seek anywhere** — drag the timeline in the studio, or render just `--frames 600-900`.
 - **Parallel rendering** — frames are drawn in several browser tabs at once and reassembled in order.
@@ -508,7 +521,8 @@ and the result is both muxed into the mp4 and analysed per frame (level + 32 FFT
 
 On an Apple M5, a 24-second 1080p30 cartoon (`catch`, 731 frames) renders in about 10 seconds and a 16-second ad
 (`product-launch`, 479 frames) in about 8, warm-up included; a film in the forest takes 30 to 50. `--debug` prints
-where the time went ([render speed](docs/getting-started.md#render-speed)).
+where the time went ([render speed](docs/getting-started.md#render-speed)). Set-up (people, room light, camera
+placements) is cached on disk after the first run of a film, so the second `still` or `render` starts in about a third of the time.
 
 ## CLI
 
@@ -522,8 +536,10 @@ vithree info   <composition> [--json]       # length and, for screenplays, each 
 vithree tempo  <audio file>                 # BPM and first beat, for cutting promos on the beat
 vithree voice  <film> [--provider elevenlabs | say | import --from <dir>] [--script] [--force]
 vithree render <composition> [--out out/x.mp4] [--scale 0.5] [--concurrency 4] [--loudness -14|off]
-                             [--frames 600-900] [--crf 19] [--preset faster] [--debug]
+                             [--frames 600-900] [--crf 19] [--preset faster] [--encoder hardware] [--debug]
                              [--as mp4|webm|mov|gif] [--motion-blur 8] [--shutter 180]
+vithree render <composition> --captions [srt|vtt|both]            # also the spoken lines as out/x.srt (vtt, both)
+vithree render <composition> --data people.csv [--set name=value]  # one video per row: {{name}} places in the film
 vithree still  <composition> --frame 120 [--out frame.png]
 vithree still  <composition> --frame 0,60,120 --out "out/frame-%d.png"
 vithree lint   <composition…> [--json] [--every 1] [--strict] [--motion]   # problems in picture, motion, text and timing
@@ -547,6 +563,17 @@ npx vithree render my-film              # → out/my-film.mp4
 
 Your folder holds `films/*.json` (with `films/music`, `films/assets`, `films/voices`), optional code compositions in
 `compositions/*.js`, and `out/`. The engine, templates, typefaces and bundled music come from the package.
+
+## Use it from Node
+
+```js
+import { render } from 'vithree/node';
+
+await render('welcome', { vars: { name: 'Ada' }, out: 'out/ada.mp4', captions: 'srt' });
+```
+
+One call, one video: for a server, a queue or a script. Options are those of the command line; `info`, `still` and `lint`
+come the same way. → [docs/getting-started.md](docs/getting-started.md#from-node)
 
 ## Typed, without TypeScript
 

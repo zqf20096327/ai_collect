@@ -8,7 +8,7 @@
 ![PyPI version](https://img.shields.io/pypi/v/torch-webgpu)
 ![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)
 
-See also the WebGPU benchmark paper: [Characterizing WebGPU Dispatch Overhead for LLM Inference Across Four GPU Vendors, Three Backends, and Three Browsers](https://arxiv.org/abs/2604.02344)
+See also: [Dispatch Overhead, Not Kernel Quality: The Performance Bottleneck in Single-Stream WebGPU LLM Inference](https://arxiv.org/abs/2608.08730) and [Inference Everywhere with torch-webgpu: A Portable, Open-Source PyTorch Backend for Distributing Inference Across Heterogeneous Edge Devices](https://openreview.net/forum?id=mvSb28WSoj)
 
 ## Example: Tensors and models on WebGPU
 
@@ -188,11 +188,13 @@ That's ok. The main goal here is to build a bridge (for community) and learn ML 
 
 You can fund the project to give me more spare time to work on it. My email: `github@maczan.pl`
 
-### Did AI built it?
+### Did AI build it?
 
 The project started 26 Oct 2025. I have been coding it by hand and learning a lot about PyTorch internals and ML compilation in general. Once I made the project to the point where you could compile and run MLP on WebGPU, on 10 Jan 2026 I started to generate many missing ops using AI agents. In just 2 days, AI boosted the project from compiling and running MLPs to compiling and running LLMs ❤️
 
-### Open a GitHub issue if you have more questions. Thanks and let's build this bridge!
+### Contributing, bug reports, and support
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on contributing, reporting bugs, and seeking support, or open a [GitHub issue](https://github.com/jmaczan/torch-webgpu/issues).
 
 ## Resources
 

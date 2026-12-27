@@ -23,12 +23,8 @@
 
 ## What it is
 
-LLM-ready web crawling and extraction
 
-- Any page → clean Markdown suited for RAG
-- Structured extraction with schemas
-- Batch crawling with concurrency limits
-- Adaptive crawling: follows links that matter
+To supply language models and RAG indexes with structured knowledge from live websites, crawl4ai pairs asynchronous headless-browser automation with intelligent document parsing. Dynamic client-side scripts and lazy-loaded page sections render cleanly before heuristic filters strip navigation clutter. Output pipelines then emit compact Markdown or schema-validated JSON records ready for downstream embedding and agentic search workflows.
 
 ## Quick start
 

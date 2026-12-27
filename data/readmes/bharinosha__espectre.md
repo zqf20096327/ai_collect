@@ -16,12 +16,8 @@
 
 ## What it is
 
-Wi-Fi motion sensing platform for ESP32
 
-- Turns ordinary Wi-Fi signal changes into presence / motion detection
-- C++ SDK, ESPHome component and native drivers
-- No camera, no wearables, no cloud subscription
-- Runs on cheap ESP32 boards
+Radio-frequency channel state fluctuations turn inexpensive ESP32 microcontrollers into contactless room-activity detectors through espectre. Rather than deploying optical cameras or wearable tags, firmware nodes analyze 2.4 GHz multipath signal perturbations to recognize human presence and movement patterns, calibrate ambient noise thresholds dynamically, and publish real-time occupancy events from espectre sensors to smart-home telemetry brokers.
 
 ## Quick start
 

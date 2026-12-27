@@ -35,6 +35,42 @@ functions and get the same numbers: every function describes itself in a
 machine-readable schema, and the bundled MCP server lets an agent call it
 directly.
 
+## Try it in one minute
+
+`pip install statspai`, then run a staggered difference-in-differences on real
+data:
+
+```python
+import statspai as sp
+
+df = sp.datasets.castle_doctrine(event_time=True)      # 50 U.S. states, 2000-2010
+cs = sp.callaway_santanna(df, y="l_homicide", g="gvar", t="year", i="sid",
+                          control_group="nevertreated", base_period="varying")
+att = sp.aggte(cs, type="simple")
+print(f"ATT {att.estimate:.4f}  SE {att.se:.4f}")
+print(sp.parity_status("callaway_santanna")["reference"])
+```
+
+```text
+ATT 0.1104  SE 0.0387
+did::att_gt + aggte
+```
+
+R's `did` package gives the same estimate and standard error on this data. The
+last line names the reference that the function is checked against.
+
+**Nothing to install.** Open a chapter notebook of our free book in Google
+Colab. The install line is in its first code cell; uncomment it.
+
+[First analysis](https://colab.research.google.com/github/brycewang-stanford/statspai-book/blob/gh-pages/notebooks/03-first-analysis.ipynb) ·
+[Double ML](https://colab.research.google.com/github/brycewang-stanford/statspai-book/blob/gh-pages/notebooks/17-double-ml.ipynb) ·
+[IV](https://colab.research.google.com/github/brycewang-stanford/statspai-book/blob/gh-pages/notebooks/20-instrumental-variables.ipynb) ·
+[RD](https://colab.research.google.com/github/brycewang-stanford/statspai-book/blob/gh-pages/notebooks/21-regression-discontinuity.ipynb) ·
+[Staggered DiD](https://colab.research.google.com/github/brycewang-stanford/statspai-book/blob/gh-pages/notebooks/24-staggered-did.ipynb) ·
+[Synthetic control](https://colab.research.google.com/github/brycewang-stanford/statspai-book/blob/gh-pages/notebooks/25-synthetic-control.ipynb)
+
+Each everyday task also has [one page with runnable code](https://brycewang-stanford.github.io/StatsPAI/tasks/).
+
 **New to the methods?** Read the free online book
 [*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/),
 in English and [Chinese](https://brycewang-stanford.github.io/statspai-book/zh/), with
@@ -264,13 +300,14 @@ need that part, they are good choices.
 
 | Package | What it focuses on | How StatsPAI relates |
 | --- | --- | --- |
-| [`pyfixest`](https://github.com/py-econometrics/pyfixest) | fixest-style OLS / IV / GLM with high-dimensional fixed effects, event-study DiD, wild bootstrap, tables | StatsPAI has its own `sp.feols` (checked against R `fixest`) and uses pyfixest as an optional wrapper and cross-validation engine. |
-| [`linearmodels`](https://github.com/bashtage/linearmodels) | panel models, IV / GMM, system estimation | A core StatsPAI dependency for parts of the panel module, and an independent engine in `sp.cross_validate`. |
-| [`DoubleML`](https://github.com/DoubleML/doubleml-for-py) | double/debiased ML (PLR, PLIV, IRM, IIVM), with an R twin | `sp.dml` is checked against DoubleML on identical learners and folds. |
+| [`pyfixest`](https://github.com/py-econometrics/pyfixest) | fixest-style OLS / IV / GLM with high-dimensional fixed effects, event-study DiD, wild bootstrap, tables | StatsPAI has its own `sp.feols` (checked against R `fixest`) and uses pyfixest as an optional wrapper and cross-validation engine. On worker-firm data pyfixest is several times faster than StatsPAI 1.65; 1.66 closes most of that gap. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/fixed-effects-python-packages/). |
+| [`linearmodels`](https://github.com/bashtage/linearmodels) | panel models, IV / GMM, system estimation | A core StatsPAI dependency for parts of the panel module, and an independent engine in `sp.cross_validate`. See the [IV side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/iv-python-packages/). |
+| [`DoubleML`](https://github.com/DoubleML/doubleml-for-py) | double/debiased ML (PLR, PLIV, IRM, IIVM), with an R twin | `sp.dml` is checked against DoubleML on identical learners and folds. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/dml-python-packages/). |
 | [`EconML`](https://github.com/py-why/EconML) | heterogeneous treatment effects: DML, causal forests, DR learners, IV, policy learning | `sp.metalearner` is checked against EconML's S/T/X learners. |
 | [`DoWhy`](https://github.com/py-why/dowhy) | graph-based model → identify → estimate → refute workflow; graphical causal models | StatsPAI has DAG and causal-discovery tools, but is estimator-first rather than graph-first. |
 | [`CausalPy`](https://github.com/pymc-labs/CausalPy) | Bayesian-first quasi-experiments in PyMC (plus OLS via scikit-learn): DiD, synthetic control, RD, ITS, IV | StatsPAI centres frequentist econometric conventions (clustered / robust SEs, bias-corrected RD, CS-DiD aggregation) and cross-language parity evidence. |
 | [`diff-diff`](https://github.com/igerber/diff-diff), [`csdid`](https://github.com/d2cml-ai/csdid), [`differences`](https://github.com/bernardodionisi/differences), [`moderndid`](https://github.com/jordandeklerk/moderndid) | staggered DiD: Callaway–Sant'Anna and newer estimators | On the same data every Callaway–Sant'Anna implementation, StatsPAI's included, returns the R `did` number; diff-diff is faster on small panels. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/staggered-did-python-packages/). |
+| [`rdrobust`](https://github.com/rdpackages/rdrobust) and its sister packages | regression discontinuity, by the authors of the method | StatsPAI returns the same numbers as R `rdrobust` 4.0.0 by default. New fixes appear in rdrobust first. See the [side-by-side run](https://brycewang-stanford.github.io/StatsPAI/tasks/rd-python-packages/). |
 | [`causallib`](https://github.com/BiomedSciAI/causallib) | scikit-learn-style IPW, standardization, doubly robust estimation, and causal evaluation | StatsPAI covers these alongside regression, panel, DiD, RD, and synthetic-control workflows in one API. |
 
 Use StatsPAI when you want one package, one function registry, and one agent

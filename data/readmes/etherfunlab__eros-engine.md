@@ -24,9 +24,9 @@ The engine has ten foundations:
 - ⚡ **A complete chat path** — SSE streaming, image understanding and generation requests, prompt traits, per-task model selection, fallbacks, and call auditing. OpenRouter is the default; additional OpenAI-compatible chat and embedding providers can be configured through `[providers]`. → [API reference](docs/api-reference.md) · [Model config](docs/model-config.md) A downstream can also let its end users bring their own chat endpoint and key per turn. → [BYOK](docs/byok.md) A downstream can also serve characters the engine never stores: each request carries the character card, sealed under a per-instance key. → [BYOC](docs/byoc.md)
 - 🎙️ **A voice turn path built for interruption** — a lean, low-latency turn endpoint on its own channel, with barge-in: the client stops playback and reports what was actually spoken, so history records what the user *heard* rather than what the model produced. A turn lost to a dropped connection can be regenerated instead of stranded. → [API reference](docs/api-reference.md#post-compvoicesession_idturnstream)
 - 🌍 **A simulated world** — personas have an off-screen life. A scheduled world director evolves a shared relationship graph and daily scripts; a feed lets personas post and comment on one another; per-persona stories keep work, romance, and daily living consistent over time. Fully opt-in and layered behind independent switches — an unconfigured deployment runs zero queries and spawns zero sweepers. → [World system](docs/world-system.md)
-- 🗓️ **Life events and needs** — the persona has a day of her own. When the caller asks, the engine draws what happens in it: incidents of up to a few hours, and trips or illnesses that last days, shaped by per-persona settings and cooldowns. Some take her offline — napping, busy, away from the phone: she goes quiet, then explains. With the LLM judge she also has an inner state of four needs (company, being cared about, going out, letting loose) and six feelings, which moves with your messages, what she accepts, what happens to her and time (what a message says counts when the opt-in `[tasks.turn_signal]`, or the `legacy` judge, labels it), and tilts what happens and how she writes. With a timezone on her card she sleeps at night on her own clock, and a message wakes her. → [Life events and needs](docs/life-events-needs.md)
+- 🗓️ **Life events and needs** — the persona has a day of her own. When the caller asks, the engine draws what happens in it: incidents of up to a few hours, and trips or illnesses that last days, shaped by per-persona settings and cooldowns. Some take her offline — napping, busy, away from the phone: she goes quiet, then explains. With the LLM judge she also has an inner state of four needs (company, being cared about, going out, letting loose) and six feelings, which moves with your messages, what she accepts, what happens to her and time (what a message says counts when the opt-in `[tasks.turn_signal]` labels it), and tilts what happens and how she writes. With a timezone on her card she sleeps at night on her own clock, and a message wakes her. → [Life events and needs](docs/life-events-needs.md)
 - 🥂 **Dates** — the user can ask the persona out: a place, a plan, an hour or four. If she says yes, the two of them talk in a conversation of their own while the main chat waits. When the date ends it is judged once as a whole, moves each line of the relationship by at most one tier, and is remembered as one episode with its milestones. → [Activities](docs/activities.md)
-- 👥 **Group chat** — one user and up to seven personas in a single conversation. A director call picks who answers and in what order; each speaker replies in its own voice with its own 1:1 relationship, and later speakers hear the earlier ones. A group reads affinity but never writes it. → [Group chat](docs/group-chat.md)
+- 👥 **Group chat** — one user and up to 64 personas in a single conversation. A director call picks who answers and in what order; each speaker replies in its own voice with its own 1:1 relationship, and later speakers hear the earlier ones. A group reads affinity but never writes it. → [Group chat](docs/group-chat.md)
 
 This is not a generic agent framework. It is the stateful core for products where one persona gets to know the same person over time: companions, journals, coaches, tutors, and character chat.
 
@@ -60,9 +60,9 @@ cargo add eros-engine-core eros-engine-store eros-engine-llm
 
 ```toml
 [dependencies]
-eros-engine-core  = "3.3"
-eros-engine-store = "3.3"   # optional: Postgres + pgvector persistence
-eros-engine-llm   = "3.3"   # optional: model and embedding clients
+eros-engine-core  = "3.4"
+eros-engine-store = "3.4"   # optional: Postgres + pgvector persistence
+eros-engine-llm   = "3.4"   # optional: model and embedding clients
 ```
 
 `eros-engine-server` is not published to crates.io; run it as a Docker image instead.
@@ -72,14 +72,14 @@ eros-engine-llm   = "3.3"   # optional: model and embedding clients
 Multi-architecture images are published to GitHub Container Registry for every `v*` tag:
 
 ```bash
-docker pull ghcr.io/etherfunlab/eros-engine:3.3.2
+docker pull ghcr.io/etherfunlab/eros-engine:3.4
 # Or follow the latest tagged release
 docker pull ghcr.io/etherfunlab/eros-engine:latest
 ```
 
 ```bash
 docker run --rm -p 8080:8080 --env-file .env \
-  ghcr.io/etherfunlab/eros-engine:3.3.2 serve
+  ghcr.io/etherfunlab/eros-engine:3.4 serve
 ```
 
 Bring your own Postgres and `.env`; the same `docker/Dockerfile` can be deployed to any container host. See [Deploying](docs/deploying.md).
@@ -89,7 +89,7 @@ Bring your own Postgres and `.env`; the same `docker/Dockerfile` can be deployed
 - [Architecture](docs/architecture.md) — crate boundaries, pipeline phases, and data flow.
 - [Affinity model](docs/affinity-model.md) — relationship dimensions, graded scoring, decay, and labels.
 - [Ghost mechanics](docs/ghost-mechanics.md) — when and why a companion may stay silent.
-- [Group chat](docs/group-chat.md) — groups of up to seven personas, the director, and the speaker relay.
+- [Group chat](docs/group-chat.md) — groups of up to 64 personas, the director, and the speaker relay.
 - [Memory layers](docs/memory-layers.md) — shared and private memory, dreaming, embeddings, and retrieval.
 - [World system](docs/world-system.md) — experimental World Memories, World Town, and World Stories simulations.
 - [Model config](docs/model-config.md) — tasks, selection, fallbacks, and multi-provider routing through `[providers]`.

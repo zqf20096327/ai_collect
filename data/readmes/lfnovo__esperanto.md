@@ -143,7 +143,7 @@ pip install "langchain-core>=1.2.7,<2.0.0"
 # Provider-specific LangChain packages (install only what you need)
 pip install "langchain-openai>=1.1.7,<2.0.0"
 pip install "langchain-anthropic>=1.3.1,<2.0.0"
-pip install "langchain-google-genai>=4.2.0,<5.0.0"
+pip install "langchain-google-genai>=4.3.0,<5.0.0"
 pip install "langchain-ollama>=1.0.1,<2.0.0"
 pip install "langchain-groq>=1.1.1,<2.0.0"
 pip install "langchain-mistralai>=1.1.1,<2.0.0"
@@ -257,10 +257,9 @@ for model in claude_models:
     print(f"{model.id} - Context: {model.context_window} tokens")
 
 # Example output:
-# claude-opus-5-5 - Context: 1000000 tokens
-# claude-sonnet-5-5 - Context: 1000000 tokens
+# claude-opus-5-6 - Context: 1000000 tokens
+# claude-sonnet-5-6 - Context: 1000000 tokens
 # claude-fable-5-2 - Context: 1000000 tokens
-# claude-fable-5-1 - Context: 1000000 tokens
 # ...
 
 # OpenAI-compatible endpoints (requires base_url)
@@ -304,7 +303,7 @@ from esperanto.providers.llm.anthropic import AnthropicLanguageModel
 # Initialize a provider with structured output
 model = OpenAILanguageModel(
     api_key="your-api-key",
-    model_name="gpt-4",  # Optional, defaults to gpt-4o-mini
+    model_name="gpt-4",  # Optional, defaults to gpt-5.4-mini
     structured={"type": "json"}  # Optional, for JSON output
 )
 
@@ -427,7 +426,7 @@ model = AIFactory.create_embedding(
     model_name="jina-embeddings-v3",
     config={
         "task_type": EmbeddingTaskType.RETRIEVAL_QUERY,  # Optimize for search queries
-        "late_chunking": True,                           # Better long-context handling
+        "late_chunking": True,                           # Better long-context handling (Jina, Transformers)
         "output_dimensions": 512                         # Control vector size
     }
 )
@@ -732,6 +731,11 @@ async def stream_async():
 
 asyncio.run(stream_async())
 ```
+
+HTTP errors raise from the call; chunks arrive as the server sends them, and an
+error the provider reports mid-stream raises from the loop. Close
+the iterator (`stream.close()` / `await stream.aclose()`) to release the
+connection when you stop early. See [streaming responses](docs/capabilities/llm.md#streaming-responses).
 
 ## Structured Output 📊
 

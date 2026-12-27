@@ -171,6 +171,10 @@ Must-read Papers on Large Language Model Agents.
 13. **LLM Agents as Programmable Subjects: Assays and Benchmarks for Agentic Behavior and Alignment**
 
     *Gaurav Koley, Aditya Thiruvengadam* [[abs](https://www.preprints.org/manuscript/202510.0476)], 2025.10
+
+14. **Cross-Task Dissociation in Frontier Vision-Language Model Theory of Mind**
+
+    *Kejia Zhang, Youran Sun, Chugang Yi, Haizhao Yang.* [[abs](https://arxiv.org/abs/2608.00261)], 2026.8
     
 #### Memory. 💭💫
 
@@ -1087,6 +1091,19 @@ Must-read Papers on Large Language Model Agents.
     *Zhiling Yan, Dingjie Song, Hanrong Zhang, Wei Liang, Yuxuan Zhang, Yutong Dai, Lifang He, Philip S. Yu, Ran Xu, Xiang Li, Lichao Sun.* [[abs](https://arxiv.org/abs/2606.06741)] [[code](https://github.com/OpenLAIR/OpenSkill)], 2026.6
 
 
+
+
+11. **ReGE: Stronger Agents through Experience Synthesis**
+
+    *Jiarong Liang, Yubo Wang, Zijie Liu, Yuxuan Zhang, Ping Nie, Wenhu Chen.* [[abs](https://arxiv.org/abs/2610.33861)], 2026.10
+
+12. **StopLoss: Teaching Agents to Predict Failure and Stop Early**
+
+    *Jiarong Liang, Xueguang Ma, Dongfu Jiang, Yuxuan Zhang, Ping Nie, Wenhu Chen.* [[abs](https://arxiv.org/abs/2610.25525)], 2026.10
+
+13. **WebsiteBench: Can AI Agents Rebuild Websites through Browser Exploration?**
+
+    *Yuxuan Zhang, Yiwen Xie, Haoxiang Cao, Shaoyong Li, Hao Zhang, et al.* [[abs](https://arxiv.org/abs/2612.39766)] [[code](https://github.com/TIGER-AI-Lab/WebsiteBench)], 2026.12
 
 ### 🔖 Others
 

@@ -2,8 +2,6 @@
 
 Currently, the official installation scripts make it incredibly easy to get Ollama running, but there is no readily discoverable documentation for cleanly uninstalling it.
 
-I propose adding a dedicated `Uninstall.md` file to the repository. Placing this in its own explicitly named file makes it much easier for users to find when they need to remove the software or do a clean reinstall, rather than burying it inside a general troubleshooting guide.
-
 Below, you will find the accurate, reverse-engineered manual teardown commands for macOS, Windows, and Linux. **I have also included interactive script files (`.sh` and `.ps1`) in this folder if you prefer an automated one-click removal.**
 
 >[!WARNING]

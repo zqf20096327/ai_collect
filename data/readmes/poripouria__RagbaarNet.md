@@ -25,6 +25,11 @@ android/RagbaarNetPlatformApp/   Android WebView and telemetry client
 Dataset/                         Training and evaluation datasets
 ```
 
+## Architecture
+
+![Architecture](assets/Architecture(EN).jpg)
+
+
 ## Interface
 
 ![RagbaarNet Platform UI](assets/ui/Platform-UI.png)

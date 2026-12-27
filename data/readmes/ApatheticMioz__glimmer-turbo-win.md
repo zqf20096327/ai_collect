@@ -22,12 +22,12 @@
 
 </div>
 
-`glimmer-turbo-win` packages pinned `llama.cpp` (`e922afc6`) plus **12 audited patches**, portable AVX2 CPU binaries (`0` AVX-512 `zmm` instructions), CPU-checked kernel proofs, and launch presets aligned with **[Glimmer Forge](https://github.com/ApatheticMioz/glimmer-forge)**. It builds on [NevermindNilas/glimmer-turbo](https://github.com/NevermindNilas/glimmer-turbo) and targets a single **24 GB RTX 3090 (`sm_86`)**.
+`glimmer-turbo-win` packages pinned `llama.cpp` (`e922afc6`) plus **15 audited patches**, portable AVX2 CPU binaries (`0` AVX-512 `zmm` instructions), CPU-checked kernel proofs, and launch presets aligned with **[Glimmer Forge](https://github.com/ApatheticMioz/glimmer-forge)**. It builds on [NevermindNilas/glimmer-turbo](https://github.com/NevermindNilas/glimmer-turbo) and targets a single **24 GB RTX 3090 (`sm_86`)**.
 
 > [!IMPORTANT]
-> **Flagship engine: [Glimmer Forge](https://github.com/ApatheticMioz/glimmer-forge) (`v0.2.5`)**
+> **Flagship engine: [Glimmer Forge](https://github.com/ApatheticMioz/glimmer-forge) (`v0.3.0`)**
 >
-> For maximum RTX 3090 throughput, lowest VRAM/RAM footprint, and native OpenAI/Anthropic serving with zero `llama.cpp` or Python runtime, use **[Glimmer Forge](https://github.com/ApatheticMioz/glimmer-forge)**. Stay on `glimmer-turbo-win` (`v0.7.5`) if you want a `llama.cpp`-based `llama-server` workflow, experimental Linux scripts, or `batch64`/`batch128` presets.
+> For maximum RTX 3090 throughput, lowest VRAM/RAM footprint (`98 MiB` P1 WDDM shared), and native OpenAI/Anthropic serving with zero `llama.cpp` or Python runtime, use **[Glimmer Forge](https://github.com/ApatheticMioz/glimmer-forge)**. Stay on `glimmer-turbo-win` (`v0.8.0`) if you want a `llama.cpp`-based `llama-server` workflow, experimental Linux scripts, or `batch64`/`batch128` presets.
 >
 > Pairing with a local coding agent? **[Castor](https://github.com/usecastor/castor)** ([usecastor.dev](https://usecastor.dev)) is an open-source MCP harness that routes repository reads, edits, and test runs to the local 3090.
 
@@ -75,14 +75,14 @@ powershell -ExecutionPolicy Bypass -File scripts\start.ps1 -CpuVision
 
 All Windows figures below were measured on one **RTX 3090 24 GB (`sm_86`), `262.5 W` cap, CUDA 13.1, Meta recommended sampling (`temperature=1.0`, `top_p=0.95`, `top_k=64`, `min_p=0.0`)** unless explicitly marked `350 W`. Reference RTX 3090 ceilings: **`843.6 GB/s` practical / `936.2 GB/s` nominal HBM**, **`142 TFLOPS` FP16 TC**, **`284 TOPS` INT8 TC**.
 
-### Current `v0.7.2` profile gates (`production_gate.py`, `262.5 W`)
+### Current `v0.8.0` profile gates (`production_gate.py`, `262.5 W`)
 
 | Profile | Model | Gate | Prefill (short / ~25.5K) | Decode (short / ~25.5K) | `N=8` aggregate | Free VRAM |
 |---|---|---|---:|---:|---:|---:|
 | **1 (`1m`)** | Unsloth `UD-Q4_K_XL` + Meta DFlash-2 | **5/5** | `1,156.1` (`+23.6%` vs `v0.7.1`) / `1,297.1 tok/s` | `445.6` / `121.1 tok/s` | `265.39 tok/s` | `513 MiB` |
 | **2 (`2m`)** | ISTA `GSQ-RCO IQ3_XXS` + ISTA DFlash-2 | **5/5** | `1,094.1` / `1,194.4 tok/s` | `401.6` / `77.9 tok/s` | `161.01 tok/s` | `842 MiB` |
 
-`v0.7.2` raises default `PrefillBatch` to `1024` on `1m` and `2m` so `GLIMMER_PREFILL_W8A8_MIN_M=768` engages on short and medium prompts, and syncs `bench/roofline.py` (`roofline/2.0`) to separate speculative from unspeculated `N=8` ceilings.
+`v0.8.0` expands the audited chain to **15 patches** (porting upstream `#35113`, `#35103/#35144/#35243/#35307`, `#35642`, and `#35740`, root-causing & fixing `sched_slot_swap` synchronization, and unifying PR `#12` + PR `#13` under `GLIMMER_SPEC_ADAPT_*` with `GLIMMER_HIDRAFT=1` support; gate table figures above are from the prior `v0.7.x` baseline and `v0.8.0` was live GPU smoke-verified at `-np 2 --kv-unified` with `[ADAPT-DFLASH] startup=ENABLED` and `0` CUDA errors).
 
 - **Profile 3 (`Unbound + Spellbreak F16 LoRA`, `v0.7.1` unchanged binaries, `xhigh`, `6144` cap):** `5/5` capability, `12/12` benign (`0` refusals / `0` empty), `1` refusal / `1` empty out of `16` harmful, `sse` passed.
 - **2M pool capacity probe (`v0.7.0`, `350 W`):** `1,214,114` active prompt tokens across `8/8` concurrent streams (up to `163,863` tokens in one sequence), `16,384` completion tokens in `1,677.738 s`, `8/8` recalled, `0` leaks, `23,939 MiB` peak VRAM.
@@ -90,7 +90,7 @@ All Windows figures below were measured on one **RTX 3090 24 GB (`sm_86`), `262.
 
 ### Long-context baseline (`v0.6.0`, `1m` Meta INT4, `262.5 W`)
 
-The `v0.7.2` binaries carry the same W8A8 prefill and speculative decode kernels documented in [RESULTS.md](RESULTS.md) and `results/`:
+The current binaries carry the same W8A8 prefill and speculative decode kernels documented in [RESULTS.md](RESULTS.md) and `results/`:
 
 | Workload | Result | Reference point |
 |---|---|---|
@@ -111,7 +111,7 @@ The `v0.7.2` binaries carry the same W8A8 prefill and speculative decode kernels
 
 ## Quickstart
 
-### Option 1: Prebuilt Windows binaries (`v0.7.5`, CI-attested, portable AVX2)
+### Option 1: Prebuilt Windows binaries (`v0.8.0`, CI-attested, portable AVX2)
 
 Tagged releases are built from source on GitHub Actions (`windows-2022`, CUDA 13.1, `sm_86`) and carry build-provenance attestations (`SHA256SUMS.txt` + `actions/attest-build-provenance@v4`).
 Download the release archive from the [latest release](https://github.com/ApatheticMioz/glimmer-turbo-win/releases/latest), verify provenance with `gh attestation verify <archive.zip> --repo ApatheticMioz/glimmer-turbo-win`, extract into the repo root, and run:
@@ -132,14 +132,14 @@ powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1
 ```
 
-`scripts\build.ps1` fetches pinned `llama.cpp` (`e922afc6`), verifies all 12 patch SHA-256s and patched CUDA file hashes, and builds with `-DGGML_NATIVE=OFF -DGGML_AVX512=OFF` (`0` `zmm` instructions confirmed by `dumpbin /disasm ggml-cpu.dll`).
+`scripts\build.ps1` fetches pinned `llama.cpp` (`e922afc6`), verifies all 15 patch SHA-256s and patched CUDA file hashes, and builds with `-DGGML_NATIVE=OFF -DGGML_AVX512=OFF` (`0` `zmm` instructions confirmed by `dumpbin /disasm ggml-cpu.dll`).
 
 ### Option 3 - Linux (experimental)
 
-The Linux scripts apply the identical 12-patch chain and verify byte-identical CUDA sources against Windows. CI validates syntax, patch application, and CUDA hashes; a full Linux CUDA compile and live GPU run have not been verified yet.
+The Linux scripts apply the identical 15-patch chain and verify byte-identical CUDA sources against Windows. CI validates syntax, patch application, and CUDA hashes; a full Linux CUDA compile and live GPU run have not been verified yet.
 
 ```bash
-scripts/build.sh              # fetch pinned llama.cpp, verify & apply 12 patches, compile
+scripts/build.sh              # fetch pinned llama.cpp, verify & apply 15 patches, compile
 scripts/download_models.sh    # target, DFlash-2 drafter, vision projector (~19 GB)
 scripts/start.sh              # default 1m mode on http://127.0.0.1:18020/v1
 ```
@@ -152,7 +152,7 @@ Related Linux engines: [Glimmer Forge](https://github.com/ApatheticMioz/glimmer-
 
 ## Patch Chain
 
-`patches/` contains 12 incremental LF-only patches applied in order:
+`patches/` contains 15 incremental LF-only patches applied in order:
 
 1. `glimmer-turbo.patch` (`8c469cf8338ea196b03c36d6c8f84667d71b90280475822e84ecc6e5a961db43`)
 2. `glimmer-w8-attn.patch` (`01fa09db03f070cc35f29c950202ae35fbd4f38d921fa68ecb62350f269b9ead`)
@@ -165,7 +165,10 @@ Related Linux engines: [Glimmer Forge](https://github.com/ApatheticMioz/glimmer-
 9. `glimmer-v070-srpf-sched.patch` (`ae1632c6cf2e71834906247c84a051a2b779e6b66357e1f28ff4e1114c9437a2`): SRPF shortest-remaining prompt admission with anti-starvation aging
 10. `glimmer-v073-swa-donor-guard.patch` (`acc27763b9c6775a07ac51d3d347f98c65eab4b01973be639a560035b5e94a67`): guards SWA donor prefix copies when target or draft cells were evicted (adapted from PR #10 by `@liljom`)
 11. `glimmer-cache-prefix.patch` (`250755280aec70b16ac79e429a9ae4e35bc6f56b9241b85e1b1008eaa34c98b8`): longer-prefix ranking in RAM and disk cache lookups with candidate retention margin (PR #11 by `@sypher01`)
-12. `glimmer-adaptive-k.patch` (`4fec9dcbf69eed2efd0ee39c891d031b6ad363ee1448d25c43c70c878c9578e6`): opt-in `GLIMMER_SPEC_ADAPT_K` uniform draft shortening (`7 -> 3`) for 3 and 4 generating slots (PR #13 by `@lucasezer`)
+12. `glimmer-v080-kv-rows-f16.patch` (`f660c28443f39f9e7a9f03990159b64fe6599e1f6d465ee802ae13fd7121306e`): per-row F16 KV dequantization for `q4_1`/`q5_0`/`q5_1`/`bf16` (upstream `llama.cpp` PR #35113)
+13. `glimmer-v080-mmq-requant-q8.patch` (`654c03ee51548fc397654e18229d50828dd17bb86e5a385a3086c773a53fabb1`): MMQ re-quant `q2_k`/`q3_k`/`iq2_xs`/`iq2_s` to `q8_0` on load (upstream `llama.cpp` PRs #35103, #35144, #35243, #35307)
+14. `glimmer-v080-dflash-sched-fix.patch` (`5b3d9d3dba7ad10e2acf9d12f89462af13396f79c7e01be05851dcb68965b43a`): target-device DFlash feature gather (upstream PR #35642) and `sched_slot_swap` synchronization fix (adapted from upstream PR #35740)
+15. `glimmer-v080-spec-adapt.patch` (`67894e00c833e4abe97bd338ac1d3833a63ab7f22c4cce661a17fe8240091821`): unified `GLIMMER_SPEC_ADAPT_*` controller combining wall-clock DFlash-2 calibration ladder (PR #12 by `@sypher01`, now compatible with `GLIMMER_HIDRAFT=1`) and uniform-K batch rule (PR #13 by `@lucasezer`)
 
 | Directory | Contents |
 |---|---|
@@ -173,14 +176,16 @@ Related Linux engines: [Glimmer Forge](https://github.com/ApatheticMioz/glimmer-
 | `bench/` | `production_gate.py` (deterministic `cache_prompt: false` SSE parity), `roofline.py` (`roofline/2.0`), eval suites |
 | `proofs/` | CPU-only kernel proofs (`verify_kernel_proofs.py`, `verify_cascade_lse.py`, `verify_q4u_wht256.py`, `verify_u4_p2_p1.py`, `verify_ze_suffix.py`) |
 | `results/` | Sanitized JSON evidence, `MANIFEST.json`, historical logs, rejected experiments |
-| `tests/` | Repo validation suite (`python -m unittest discover -s tests -v`, `41/41` passing) |
+| `tests/` | Repo validation suite (`python -m unittest discover -s tests -v`, `44/44` passing) |
 | `config/` & `proxy/` | Chat compatibility templates and optional OpenAI/Anthropic proxy |
 
 ---
 
 ## Checksums
 
-Verified `v0.7.4` release artifacts (`glimmer-turbo-win-cu131-sm86.zip`, `65,564,224` B, SHA-256 `239d55ed2c4648f27624c3715763d8a093a730de341c348483a43389531c7101`):
+CI-attested `v0.8.0` release archive: `glimmer-turbo-win-v0.8.0-cu131-sm86.zip` (`469,430,906` B, SHA-256 `b1096e344376b1142e35ae99e9351f12bc00f2641a74d5de998559eb6c5c5010`, plus `SHA256SUMS.txt` on the [v0.8.0 release](https://github.com/ApatheticMioz/glimmer-turbo-win/releases/tag/v0.8.0)).
+
+Historical `v0.7.3` reference binary digests (retained for evidence lineage in `results/MANIFEST.json`):
 
 | File | Bytes | SHA-256 |
 |---|---:|---|

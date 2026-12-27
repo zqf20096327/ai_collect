@@ -31,6 +31,8 @@
 
 ## 这是什么
 
+> **能力现状先查这张表**：[docs/CAPABILITY-STATUS.md](docs/CAPABILITY-STATUS.md) —— 11 层、五端、八赛道的每一项能力都逐行标了 **✅ 实装 / 📋 规划 / 🔒 预留** 与证据路径；README 里出现的每个能力名词都能在表里找到对应行，📋 / 🔒 不当已实现讲。
+
 
 **不重造物理引擎，不重造数据集格式**——把自己做成便宜、可复位、可回放的训练场（world as benchmark）。物理与数据出口对接开源标准：[Rapier](https://rapier.rs) 3D 接触物理 × [LeRobotDataset v2.1](https://huggingface.co/docs/lerobot) 训练数据导出 × [Gymnasium](https://gymnasium.farama.org) Python 桥。
 
@@ -42,6 +44,13 @@
 2. **Studio**：具身仿真台工作台，不敲命令录制、一键导出 LeRobot 训练数据（需要含 /sim 页的版本，见 [Studio 发布页](https://github.com/OriEra-engine/studio/releases/latest)）；
 3. **CLI**：`embodied_sim_collect` 确定性采集（默认 12 集，每集带逐位指纹回执），直出 LeRobotDataset v2.1 / v3.0 + npz，见 [docs/EMBODIED-PIPELINES.md](docs/EMBODIED-PIPELINES.md)；
 4. **Python**：Gymnasium 桥接 stable-baselines3 / lerobot-train。
+
+**训练闭环（P2-⑨）**：`oriera-infer` 的 `onnx` feature 提供 ONNX Runtime 真执行器（默认关闭）；BC 小模型（`obs21 + step/700` 22→5）训练→导出 ONNX→`course@v1` 固定 12 seed 评测→回归闸门一条命令复跑：`python scripts/train_gate.py --run out/bc500`。已落库实测：`pick_place@v1 · course@v1 · 12 集（1000, 66538..66548）· 金标 spec c90869dc · release · BC-ONNX 22→5 = 11/12（91.7%）`，与脚本 dls-ik 基线 11/12 持平（同平台双跑逐位一致；跨平台只承诺统计口径：Linux x86_64 CI 复跑 12/12 / 3,551 transitions，与 macOS arm64 落库 11/12 / 3,978 transitions 成功率差 1 集，12 集轨迹字段有跨平台浮点差异，仍过闸门）；证书见 [results/training-gate/pick_place_bc_v1/CERTIFICATES.md](results/training-gate/pick_place_bc_v1/CERTIFICATES.md)（产物随 P2-⑨ 提交落库），训练口径见 [docs/TRAINING-PLAN.md](docs/TRAINING-PLAN.md)。
+
+**外部策略基线（P0-2）**：SB3 PPO（2.9.2 / MlpPolicy / seed=7 / 名义 100k 步）同尺 `pick_place@v1 · course@v1 · 12 集（1000, 66538..66548）· 金标 spec c90869dc` 实测 **0/12（0%，外部负基线）**，归档 [results/reference/c90869dc/ppo_course_v1.json](results/reference/c90869dc/ppo_course_v1.json) + 模型 `ppo_course_v1_model.zip`；复跑校验 `python scripts/ppo_reference.py --verify`。
+
+**PD 参数辨识（P2-⑩，第五道检查 report-only）**：不训练模型，直接对伺服驱动律做 OLS：`qdd = a·(cmd−q) + b·qd + c`（`a=kp/I_eff`、`b=−kd/I_eff`）。开环正弦 `--excite --excite-period 12 --excite-amp 0.15` 下 j0 的 `a` 在 mass ×0.90/×1.10 比值 **1.064 / 0.943**、dt ×0.95/×1.05 **1.017 / 0.983**（R² ≥ 0.9999），离线 `python scripts/identify_pd.py --verify evidence/pd-identify.json`、在线 `embodied_sim_collect --pd-identify`（`<out>/pd_report.json`）与证据 [evidence/pd-identify.json](evidence/pd-identify.json) 三处对账；接触轴 friction/density 在自由空间逐位不可见、holding 段仅探索不作判据；不设硬闸、不进 success。**跨平台对照（P2-⑪）**：CI job `pd-identify-linux`（Linux x86_64，run 52085915499）与 macOS arm64 落库证据同源（`source_tree_sha256=f2ca31e2…`、同 spec）对拍，两平台判据均 8/8 pass，j0 `a` 最大差 **2.2e-05%**、比值差 **1.3e-05pp**——dt±5% 的 1.65–1.70% 分离度约为跨平台噪声底的 **7.7×10⁴ 倍**，不会被跨平台浮点差吞掉；对照判据 `pd_platform_parity@v1` 6/6 pass，证据 [evidence/pd-identify-linux.json](evidence/pd-identify-linux.json) + [evidence/pd-platform-compare.json](evidence/pd-platform-compare.json)，复跑 `python scripts/compare_pd_platforms.py evidence/pd-identify.json evidence/pd-identify-linux.json --baseline-label "macOS arm64" --other-label "Linux x86_64"`。**接触轴专用开环激励（P2-⑫，report-only）**：独立采集器 `embodied_contact_collect`（不改 `embodied_sim_collect` 与 P2-⑩/⑪ 源码锚点）在 pick_place 前 5 相位（335 tick）夹取并搬到目标上方后保持夹爪闭合、叠加开环正弦关节抖动（period 12 / amp 0.12）；从 tick 335 起取 `holding==true` 转移做 OLS，j0 `a=kp/I` 相对标称比值在两带（main seed0 1000 / holdout seed0 2000）分别 **dens200 0.866 / 0.812**、**fricn030 1.077 / 1.061**、**fricp030 0.912 / 0.928**（排序 fricn030 > normal > fricp030 > dens200 两带均成立，j0 R² ≥0.928，`j0_pd_contact_separation@v1` 12/12 pass），证据 [evidence/contact-identify.json](evidence/contact-identify.json)（Linux x86_64）、脚本 `python scripts/identify_contact_pd.py --verify evidence/contact-identify.json --work /tmp/contact-pd`；仍 report-only、不设硬闸、不进 success。**接触轴跨平台对照（P2-⑬，report-only）**：macOS arm64 用同一采集器复采 `evidence/contact-identify-mac.json`（同 source/script 锚点、同 spec、同协议），与 Linux x86_64 基线对拍：两平台两带各自 **12/12 pass**、排序一致，8 档 j0 `a` 最大相对差 **3.524%**、j0 比值最大差 **1.798pp**（`contact_pd_platform_parity@v1` **9/9 pass**），两平台两带判据均未被翻转；**边界**：2.5pp 预算相对最紧判据余量（holdout/fricn030 macOS 1.856pp）偏紧，若升格硬闸需收紧阈值或扩集；对照证据 [evidence/contact-platform-compare.json](evidence/contact-platform-compare.json)，脚本 `python scripts/compare_contact_platforms.py evidence/contact-identify.json evidence/contact-identify-mac.json --baseline-label "Linux x86_64（落库）" --other-label "macOS arm64（本机）" --out evidence/contact-platform-compare.json`；仍 report-only、不设硬闸、不进 success。**CI 复测发现（P2-13 附带）**：CI Linux（run 52116416540，commit 975b834）重采 [evidence/contact-identify-ci.json](evidence/contact-identify-ci.json)（12/12 pass）与 macOS 落库对拍 9/9 pass（max 1.928% / 1.738pp），但与落库 Linux 同 arch 对拍 **FAIL**（max 4.698% / **2.790pp**，ratio 超 2.5pp 预算，[evidence/contact-host-variance-compare.json](evidence/contact-host-variance-compare.json)）——判据只对预注册 pair 成立、**不可外推跨主机稳定**；P2-14 先做同源主机确定性/扩集。
+**接触轴确定性采集器（P2-⑭，report-only）**：新增独立采集器 `embodied_contact_collect_det`（协议与 P2-⑫ 完全相同：period 12 / amp 0.12 / tick≥335 holding / 12 集双带），将采集热路径与 rapier3d 求解器路径的 f32 超越函数全部固定为 libm 0.2.16 纯 Rust 实现——构建开启 `rigid3d-det`（透传 `rapier3d/parry3d enhanced-determinism`，simba/libm_force + glamx/libm + scalar-math），并在采集器二进制内以同名 C 符号覆盖 glibc 的 `sinf/cosf/sincosf/acosf/asinf/atan2f/powf/expf/log2f`（覆盖后二进制不再导入任何 glibc 数学符号）；云主机（commit `df7da19`）与 CI（commit `7168d24`，run 52123192907）同协议复采：两主机两带各自 **12/12 pass**、排序一致，main+holdout 8 个配置档原始 demo JSONL **逐字节 manifest 8/8 相等**，j0 `a` 最大相对差 **0.000000%**、j0 比值最大差 **0.000000pp**（`contact_pd_host_determinism@v1` **10/10 pass**）；新基线 j0 比值 dens200 **0.8786/0.8159**、fricn030 **1.0827/1.0871**、fricp030 **0.9273/0.9517**（main/holdout，fricp030 距 0.96 紧边界余量 main 3.27pp / holdout 0.83pp）；证据 [evidence/contact-identify-det-vm.json](evidence/contact-identify-det-vm.json) + [evidence/contact-identify-det-ci.json](evidence/contact-identify-det-ci.json) + [evidence/contact-det-host-compare.json](evidence/contact-det-host-compare.json)，复跑 `python scripts/identify_contact_pd_det.py --verify evidence/contact-identify-det-vm.json --work /tmp/contact-det` 与 `python scripts/compare_contact_determinism.py evidence/contact-identify-det-vm.json evidence/contact-identify-det-ci.json --baseline-label "Linux x86_64 云主机" --other-label "Linux x86_64 CI" --out evidence/contact-det-host-compare.json`；原 P2-⑫/⑬ 冻结证据不改，仍 **report-only**：不设硬闸、不进 success；确定性范围仅限该 det 采集器/构建配置（Linux x86_64 已验证，默认 glibc 采集器仍不承诺跨主机逐位一致）。
 
 本地 10 秒看臂动（任意终端，仓库根目录）：`python -m http.server 8124 -d examples` → 浏览器打开 http://localhost:8124/15-embodied-sim/ ；从跑基线到交报告的全程走查见 [docs/LAB-GUIDE.md](docs/LAB-GUIDE.md)。
 
@@ -153,6 +162,16 @@ graph TB
 
 直接打开 **https://oriera-engine.github.io/engine/**
 
+### 免 Rust 工具链：预编译采集 CLI（oriera-collect）
+
+下载 [Releases](https://github.com/OriEra-engine/engine/releases/latest) 里对应平台的 `oriera-collect-<版本>-<平台>.tar.gz`（macOS arm64 / Linux x86_64 / Windows x86_64，由 `.github/workflows/release.yml` 的 `build-collect` 腿构建；最新 tag 是否已带该包以 Releases 页为准）。解包后只需本机 python3（标准库，无 pip 依赖）：
+
+```bash
+./oriera-collect --task pick_place --episodes 2 --out out/run1      # 1) 确定性采集（每集带逐位指纹）
+python3 episode_bundle.py --run out/run1 --out out/dist              # 2) 打包分发包（零依赖）
+python3 verify_episode_bundle.py --bundle out/dist/*.tar.gz --manifest out/dist/*.bundle.json   # 3) 第三方独立校验
+```
+
 ### 本地跑 Web demo
 
 ```bash
@@ -212,6 +231,7 @@ ORIERA_SMOKE_PROVIDER=zhipu cargo run -p oriera-infer --example provider_smoke  
 | 让智能体读懂场景（语义节点 / 关系 / 可供性 / 快照摘要） | [SEMANTIC-SCENE.md](docs/SEMANTIC-SCENE.md) |
 | 看一帧到底多少毫秒（帧预算探针 / 实测数字 / 90fps 口径） | [PERF.md](docs/PERF.md) |
 | 审计一次 AI 世界（回放包 / 独立验证器 / 证明边界） | [AUDITABILITY.md](docs/AUDITABILITY.md) |
+| 查一条场景的因果账本（帧→状态→机制→seed / WSG / PCC 三道门 / 反事实翻转） | [CAUSAL-LEDGER.md](docs/CAUSAL-LEDGER.md) |
 | 报安全问题 | [SECURITY.md](SECURITY.md)（不要开公开 issue） |
 
 - [贡献指南](CONTRIBUTING.md) · [治理模式](GOVERNANCE.md) · [路线图](ROADMAP.md) · [行为准则](CODE_OF_CONDUCT.md)

@@ -73,7 +73,7 @@ cargo install patent
 
 **Ollama** (optional) powers the LLM verdict — install from [ollama.com](https://ollama.com), then `ollama pull qwen3.5`. Use `--fast` to skip it entirely.
 
-**GitHub token** (optional) — set `GITHUB_TOKEN` to raise the search rate limit from 10 to 30 requests/minute. Each run uses two.
+**GitHub token** (optional) — set `GITHUB_TOKEN` to raise the search rate limit from 10 to 30 requests/minute. Each run uses three.
 
 ## Usage
 
@@ -123,7 +123,13 @@ api_key  = "sk-..."
 
 Precedence: CLI flag > environment variable > config file > built-in default.
 
-> **Privacy:** with `--api-base`, your search query is sent to that remote server to generate the verdict. The default local Ollama backend — and `--fast`, which skips the LLM entirely — keep everything on your machine.
+## What leaves your machine
+
+- **Search words** go to GitHub, Hacker News and the package registries picked for your idea, either as you typed them or cut down to keywords. Leave out anything private. With `GITHUB_TOKEN` set, the token is sent to GitHub's API and nowhere else.
+- **The embedding model** (about 90 MB) is downloaded from Hugging Face on the first run. Ranking then happens on your machine.
+- **The verdict** is written by Ollama on your machine, or skipped with `--fast`. With `--api-base`, your idea and the top matches (names, descriptions, links) go to that server, along with your API key if you set one.
+
+Search results, including the words you searched for, are saved in your user cache directory under `patent/results` and reused for 24 hours. They stay on disk until you delete them. `--no-cache` skips saved results and searches again. There is no telemetry.
 
 ## Exit codes
 
@@ -139,13 +145,22 @@ Precedence: CLI flag > environment variable > config file > built-in default.
 
 ## Use with coding agents
 
-Coding agents tend to write a tool that already exists. The [`patent` skill](skills/patent/SKILL.md) makes yours search first, name the closest match, and ask before it builds:
+Coding agents tend to write a tool that already exists. The [`find-existing` skill](skills/find-existing/SKILL.md) makes yours search first, name the closest match, and ask before it builds:
 
 ```bash
 npx skills add r14dd/patent
 ```
 
+In Claude Code you can install it as a plugin instead:
+
+```bash
+claude plugin marketplace add r14dd/patent
+claude plugin install find-existing@r14dd
+```
+
 It needs `patent` itself [installed](#install) too.
+
+The skill is a text file of instructions, with no code or hooks of its own. It has your agent run `patent` with `--fast --json` three times, each with a different wording of the job, then open the READMEs of the closest one to three matches. The three wordings go to the public services listed under [What leaves your machine](#what-leaves-your-machine), and the skill tells the agent to leave out project names and private details. With `--fast`, no language model is called, so nothing goes to an `--api-base` server either.
 
 ## Use as a library
 

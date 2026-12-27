@@ -604,6 +604,10 @@
 
 <details>
 <summary><h4>💡 Pre-Print Papers</h4></summary>
+
+* **[arXiv 2026]** ***VGI-Bench:*** *Probing Visual Intelligence in Video Generation Models*<br>
+[![Paper](https://img.shields.io/badge/Paper-PDF-red?style=for-the-badge)](https://arxiv.org/abs/2608.19583) [![Project Page](https://img.shields.io/badge/Project-Page-blue?style=for-the-badge&logo=googlechrome&logoColor=white)](https://hexuan21.github.io/VGI-Bench/)
+
 </details>
 
 </details>
@@ -870,8 +874,4 @@
 
 *   **[CVPR 2024]** *Grid Diffusion Models for Text-to-Video Generation*<br>
     [![ArXiv](https://img.shields.io/badge/arXiv-PDF-b31b1b?style=for-the-badge&logo=arxiv)](https://arxiv.org/pdf/2404.00234.pdf)
-    [![GitHub](https://img.shields.io/badge/GitHub-Repo-blue?style=for-the-badge&logo=github)](https://github.com/taegyeong-lee/Grid-Diffusion-Models-for-Text-to-Video-Generation)
-    [![Demo](https://img.shields.io/badge/Video-Demo-orange?style=for-the-badge&logo=youtube)](https://taegyeong-lee.github.io/text2video)
-
-*   **[ECCV 2024]** ***Emu Video:*** *Factorizing Text-to-Video Generation by Explicit Image Conditioning*<br>
-    [![ArXiv](https://img.shields.i
+    [![GitHub](https://img.shields.io/badge/GitHub-Repo-blue?style=for-the-badge&logo=github)](http

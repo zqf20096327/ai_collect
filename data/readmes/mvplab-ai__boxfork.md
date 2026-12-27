@@ -31,15 +31,22 @@ CPU and GPU sandboxes that you can snapshot and fork, on your own machine.
 
 </div>
 
-An AI agent writes code, and then it must run that code.
-With boxfork, the agent gets an isolated Linux sandbox for that code, on a machine that you own.
-One binary changes a Linux machine into a sandbox service.
+## When to use boxfork or BoxMyAgent
+
+**Use boxfork to work in a Linux sandbox.** Install packages once, [preview a web app](docs/guide.md#reach-a-port-in-a-sandbox) and try a change in a copy.
+A [fork](docs/internals/snapshots-and-forks.md) copies files. Start the app again in each copy.
+
+**Use [BoxMyAgent](https://boxmyagent.com/) to check which fix passed.** Submit two fixes to a controller that stays online.
+Save the run IDs, close the client and [compare the test reports](https://boxmyagent.com/docs/compare-runs/) after the sandboxes are gone.
+
+Each project works on its own. [Compare the two workflows](docs/guide.md#when-to-use-boxfork-or-boxmyagent).
+
+## Install boxfork
 
 The host is a Linux machine or a Linux VM.
 The installer needs root, and it sets up gVisor.
-On macOS, a daemon runs too: the program for macOS of a release from 0.5.0, or a build from the source with `make build`.
-The sandboxes are then plain containers, and gVisor does not run.
-Run only code that you trust in those containers.
+On macOS, gVisor does not run. Use the Mac as the client of a daemon on a Linux machine.
+A daemon on a Mac starts only with `--isolation container`, which you give for code that you trust only: each sandbox is then a plain container.
 
 ```sh
 curl -fsSL https://github.com/mvplab-ai/boxfork/releases/latest/download/install.sh | sudo sh   # on a Linux machine
@@ -86,7 +93,7 @@ The name tells you what it does: a box, which is the sandbox, that you can fork.
 
 | Sandboxes | Speed and size |
 |---|---|
-| **Fork a sandbox that runs.** Prepare an environment one time, then copy it. An agent can try four solutions in parallel from the same state. | **A new sandbox in 1.5 ms.** A pool keeps sandboxes started. A command in a sandbox took 4 ms. |
+| **Fork the files of a sandbox.** Prepare an environment once. Give each agent a separate copy of the files. | **A new sandbox in 1.5 ms.** A pool keeps sandboxes started. A command in a sandbox took 4 ms. |
 | **Strong isolation.** Each sandbox runs under [gVisor](https://gvisor.dev), which gives it a kernel of its own in user space. [Security model](#security-model) says what that protects. | **A whole GPU for a sandbox.** `gpu=1` gives an NVIDIA GPU, with a check when the sandbox starts. |
 | **One binary.** There is no Kubernetes, no database and no account. One command installs it. | **Kubernetes, when one machine is too small.** An operator moves sandboxes with their files when a node drains. |
 | **Reset for RL.** `sandbox.reset(snapshot)` puts the files back in 64 ms from a pool, with the same ID. | **Free and open.** The licence is Apache-2.0. There is no licence key and no telemetry. |
@@ -173,8 +180,8 @@ A sandbox runs code that nobody trusts. This is what stands between that code an
 - **gVisor is a kernel in user space, not a virtual machine.** Each sandbox has a kernel of its own that runs as a program. That kernel takes each system call of the sandbox, and no call goes directly to the kernel of your machine.
 - **A way out needs more than one defect.** Code that breaks the kernel of gVisor is in a process that gVisor limits to a small set of system calls. To get further, such code needs a second defect, in the kernel of your machine. [The security model of gVisor](https://gvisor.dev/docs/architecture_guide/security/) gives the design.
 - **boxfork adds limits of its own.** A sandbox gets no path of the host, no published port and no privileged mode. The daemon checks for each sandbox that the engine used the runtime that it asked for. That runtime is gVisor, except for a trusted sandbox. On Docker on Linux, a sandbox cannot reach a different sandbox.
-- **Without gVisor, a sandbox is a plain container.** This is the case on macOS, and on Linux when `runsc` is not installed. A defect in the kernel is then a way out. Start the daemon with `--isolation gvisor`, and it refuses to run without gVisor.
-- **A trusted sandbox has no gVisor, and it is off by default.** Where the administrator starts the daemon with `--allow-trusted`, a request can ask for one plain container without gVisor and without Linux capabilities. A model that has the tools can ask for one too. A defect in the kernel is then a way out, so it is for your own code only ([docs/security.md](docs/security.md#the-trusted-level-of-one-sandbox)).
+- **Without gVisor, the daemon does not start.** This is the default from release 0.6.0. A plain container comes only when you start the daemon with `--isolation container` or `--isolation auto`, for code that you trust. A defect in the kernel is then a way out. On macOS, gVisor does not run, so a daemon there needs `--isolation container`.
+- **A trusted sandbox has no gVisor, and it is off by default.** Where the administrator starts the daemon with `--allow-trusted`, a request can ask for one plain container without gVisor and without Linux capabilities. A model that has the tools gets the level only where the person turns it on in `boxfork mcp` or in the tool kit. A defect in the kernel is then a way out, so it is for your own code only ([docs/security.md](docs/security.md#the-trusted-level-of-one-sandbox)).
 - **On a machine where no container can be made, `--isolation process` makes none.** A sandbox is then a folder and a Linux user of its own, kept apart by that user, Landlock and a seccomp filter. It is for your own code, `--isolation auto` never selects it, and [docs/security.md](docs/security.md#the-process-isolation-mode) gives each gap of it.
 - **Some things are not protected.** gVisor does not stop an attack through a side channel of the hardware. A sandbox with a GPU sends calls to the NVIDIA driver in the kernel of your machine. A sandbox with a network can reach the internet, and the API has one key for all clients.
 - **For code that nobody trusts on a machine with other tenants,** give each tenant a machine of its own. A microVM backend with a kernel for each sandbox on virtual hardware is planned and not built ([#37](https://github.com/mvplab-ai/boxfork/issues/37)).
@@ -298,9 +305,9 @@ make build              # needs Go 1.26 or later
 On the first start, the daemon prints an API key one time.
 The API listens on `127.0.0.1:7070`.
 
-On macOS, gVisor does not run, so each sandbox is a plain container.
-On Linux, the sandboxes run under gVisor when `runsc` is installed.
-When it is not installed, the sandboxes are plain containers, and the daemon tells you this.
+On Linux, the sandboxes run under gVisor.
+When gVisor does not work, the daemon does not start, and it tells you why and what to do.
+On macOS, gVisor does not run. There, start the daemon with `--isolation container`, or use the Mac as the client of a daemon on Linux.
 
 **Caution:** Run only code that you trust in plain containers.
 
@@ -465,7 +472,7 @@ The settings stay in `/etc/boxfork/boxfork.env`.
 | Setting | Default | What it does |
 |---|---|---|
 | `--listen` | `127.0.0.1:7070` | The address of the API. The default address is open only to the machine itself. |
-| `--isolation` | `auto` | With `gvisor`, the daemon does not start without gVisor. With `auto`, it uses plain containers and writes a warning where gVisor does not work. `process` is for a container that you rent, for your own code only. |
+| `--isolation` | `gvisor` | With `gvisor`, the daemon does not start without gVisor. With `container`, each sandbox is a plain container. With `auto`, it uses plain containers and writes a warning where gVisor does not work. `process` is for a container that you rent, for your own code only. |
 | `--tls-cert`, `--tls-key` | none: plain HTTP | The certificate and its key, to serve the API over HTTPS. |
 | `--tls-domain` | none | Get a certificate for this domain name with certbot, and serve the API over HTTPS on port 443. |
 | `--extra-args` | empty | The other flags of `boxfork serve`. A new value replaces the old one. |
@@ -478,7 +485,7 @@ The settings stay in `/etc/boxfork/boxfork.env`.
 | `--volume` | none | Mount a volume in each new sandbox, for example `models:/models:ro` for model weights. |
 | `--block-metadata` | `auto` | Keep sandboxes from the metadata service of the cloud. With `require`, the daemon does not start without that block. |
 | `--dns` | the name servers of Docker | A name server for the sandboxes. |
-| `--allow-trusted` | off | Permit a request, and a model that has the tools, to ask for a trusted sandbox without gVisor. For your own code only. |
+| `--allow-trusted` | off | Permit a request to ask for a trusted sandbox without gVisor. A model that has the tools also needs `boxfork mcp --allow-trusted`, or the same setting of the tool kit. For your own code only. |
 
 [Settings for hosting](docs/self-hosting.md#settings-for-hosting) gives more rows, and [docs/reference/configuration.md](docs/reference/configuration.md) gives each flag.
 

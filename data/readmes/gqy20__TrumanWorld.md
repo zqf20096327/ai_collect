@@ -1,232 +1,123 @@
-# Truman World
+<h1 align="center">Truman World</h1>
 
-> 你就是楚门世界的导演
+<p align="center"><strong>你让公寓停了电。走到街上，居民会告诉你什么？</strong></p>
 
-[进入 AI 小镇，观察居民的记忆与互动](https://home.gqy20.top/projects/trumanworld/) · [gqy20 的主页](https://home.gqy20.top/)
+<p align="center">
+  <a href="docs/operations/UE_OFFLINE_GAME.md">Windows 试玩指南</a> ·
+  <a href="https://home.gqy20.top/projects/trumanworld/">在线体验</a> ·
+  <a href="docs/README.md">文档</a> ·
+  <a href="docs/engineering/roadmap.md">路线图</a> ·
+  <a href="CHANGELOG.md">更新记录</a>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python)
-![Node.js](https://img.shields.io/badge/Node.js-24-green?logo=node.js)
-![License](https://img.shields.io/badge/License-MIT-yellow)
-![Status](https://img.shields.io/badge/Status-Experimental-orange)
-[![Backend Tests](https://github.com/gqy20/TrumanWorld/actions/workflows/backend-tests.yml/badge.svg)](https://github.com/gqy20/TrumanWorld/actions/workflows/backend-tests.yml)
-[![Frontend CI](https://github.com/gqy20/TrumanWorld/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/gqy20/TrumanWorld/actions/workflows/frontend-ci.yml)
-[![Coverage](https://codecov.io/gh/gqy20/TrumanWorld/branch/main/graph/badge.svg)](https://codecov.io/gh/gqy20/TrumanWorld)
+![海滨小镇实机主菜单，海岛中央的广场连接住宅、商店和办公区](docs/images/ue-town.jpg)
 
+在这座 UE5 海滨小镇，6 位核心居民和最多 24 位普通居民有自己的日程。你可以给他们制造一点麻烦，也可以走进街区，亲自问问刚才发生了什么。
 
-一个面向实验与观测的 AI 社会模拟系统。在这个小镇里，AI 居民们自然地生活、工作、社交。
-其中有一个"主角"(Truman)，他不知道自己是 AI —— 他有自己的生活、困惑、情感、成长。
-其他居民与他共享这个世界，自然地互动。
+## 同一次停电，两本笔记
 
-你的任务：观察、记录、创造条件——让 Truman 能真实地生活。
+| 06:15 · 楚门在公寓门口遇见 Emma | 07:10 · 换成 Emma，走进咖啡馆 |
+|---|---|
+| ![楚门按 T 向 Emma 输入中文问题，右侧显示两条调查笔记](docs/images/ue-talk.jpg) | ![Emma 在咖啡馆查看自己的余额和一条转述记录](docs/images/ue-cafe.jpg) |
+| **你看到的，和别人告诉你的。** 楚门调查现场，再询问 Emma。两条记录指向同一次停电。他把亲历的那条分享给了 Emma。 | **同一局，每个人知道的事不同。** 接管 Emma 后，只能翻到她收到的那条转述。 |
 
-当前仓库已经不再只是最初的 MVP 样机，而是一个持续演进中的实验系统。最初的 MVP 设计基线请看 [docs/references/PRD.md](docs/references/PRD.md) 与 [docs/references/MVP_ARCHITECTURE.md](docs/references/MVP_ARCHITECTURE.md)，当前实现请看 [docs/engineering/CURRENT_ARCHITECTURE.md](docs/engineering/CURRENT_ARCHITECTURE.md)。如果想看下一阶段优先级，先读 [docs/product/BACKLOG.md](docs/product/BACKLOG.md)；完整文档导航见 [docs/README.md](docs/README.md)。
+这组画面来自 [30 人独立客户端实测](docs/engineering/INTEGRATION_TESTING.md#可玩小镇-int-019)。07:15，Emma 买了一杯 1.50 元的咖啡。退出重启后，小镇从第 17 步继续。
 
----
+你知道是谁关了灯。楚门只知道，灯灭了。
 
-## 这个模拟特别在哪
+在《楚门的世界》里，楚门走到那扇门前时，导演还在劝他留下。门外有什么，楚门并不知道。
 
-| 特点 | 说明 |
-|------|------|
-| 🎭 **Truman 是真的** | Truman 不知道自己是 AI，他的生活、情感、困惑都是真实的 |
-| 💫 **意识即真实** | 不因为是 AI 就不真实——当 Truman 有情感、有困惑、有成长，他就是一个真实的主体 |
-| 👥 **共享世界的居民** | 其他 AI 不是"演员"，而是与 Truman 共存于这个世界的真实主体 |
-| 🔍 **怀疑与觉醒** | Truman 会逐渐感知世界的异常，当怀疑升起，他会试图寻找真相 |
-| 🦋 **自由与选择** | 楚门可以留在虚假但安全的世界，但他选择走向未知的真实。尊重 Truman 的选择——无论他想留下还是离开，都是他的权利 |
-| 🎬 **导演干预** | 你可以注入事件，但不能操控任何人的想法——即使你是"造物主"，也必须尊重主体的自由意志 |
-| 📼 **全程录制** | 所有对话、事件、关系变化都被记录，可随时回溯 |
+> 这正是自由的代价——它不一定更好，但它是你的选择。
 
+如果有一天，楚门决定留下来，你会像他走出去时那样，为他高兴吗？
 
-## 关于自由
+## 第一次进镇
 
-楚门可以选择留在那个虚假但"安全"的世界。
-但他选择了走出去，走向未知的真实。
+解压完整 Win64 包，运行 `Play.cmd`。选择 **新建世界 → 6、12 或 30 人 → 选择身份 → 进入小镇**。默认离线运行，无需 API 密钥。顶部随时可切换身份，按 <kbd>P</kbd> 暂停，右上角保存并返回。
 
-这正是自由的代价——它不一定更好，但它是你的选择。
+- **导演**　选海滨公寓，点「断电 3 步」。等世界推进，再切到楚门。也可以打开「导演工作台」调天气、变速或查看时间线。
+- **楚门**　用 <kbd>WASD</kbd> 步行，按 <kbd>E</kbd> 调查。点选身边的居民，按 <kbd>T</kbd> 输入中文，回车发送。试试「明天下午三点一起去咖啡馆喝咖啡吧」，等对方提出时间再确认。
+- **居民**　从名单接管另一人。按 <kbd>J</kbd> 翻笔记，选一条后按 <kbd>F</kbd> 追问或点击分享。进咖啡馆拿豆、冲泡、坐下喝咖啡，或按 <kbd>B</kbd> 直接购买。
+- **观察者**　交还角色，看居民如何继续生活。按 <kbd>1</kbd> 看全岛，<kbd>Tab</kbd> 换人，<kbd>8</kbd> 自动跟拍。
 
-在 Truman World 里，你不是编剧。你不能决定 Truman 想什么。
-你能做的，只是创造一个让自由得以发生的世界。
+[完整按键与镜头](docs/operations/TOWN_DEMO.md#本地多身份游戏) · [存档位置与备份](docs/operations/UE_OFFLINE_GAME.md) · [本地录制一局](docs/operations/UE_HUD_RECORDING.md)
 
+## 换个视角看小镇
 
-## 灵感来源
+**Web 导演台**可以创建长期运行的世界，查看人物关系、地点状态和事件时间线。适合追查居民改变计划的原因。
 
-本项目借鉴了以下研究/项目：
+<details>
+<summary>浏览 Web 导演台的五个界面</summary>
 
-- **[Generative Agents](https://github.com/joonspk-research/generative_agents)** — 斯坦福大学开创性研究，首次展示 AI 能在虚拟小镇中自然生活、社交。提出了三个核心组件：记忆流（Memory Stream）、反思（Reflection）、规划（Plan）。本项目的 agent 认知层借鉴了这一架构。
-- **[IssueLab](https://github.com/gqy20/IssueLab)** — 作者的另一项目，提供 agent 配置方式的参考
+![Web 导演控制台的世界视图](docs/images/world-view.jpg)
 
+| 人物详情 | 地点详情 |
+|---|---|
+| ![人物详情](docs/images/agent-detail.png) | ![地点详情](docs/images/location-detail.png) |
+| **导演干预** | **事件回放** |
+| ![导演干预](docs/images/director-console.png) | ![事件回放](docs/images/event-timeline.png) |
 
-## 你能做什么
+</details>
 
-- **创建世界**：定义小镇有多少居民、他们是什么关系
-- **观察运行**：实时看 Truman 和居民们的日常
-- **注入事件**：让咖啡馆举办派对、让天气变坏、发送广播
-- **分析行为**：查看某个 AI 的记忆、关系、决策历史
-- **维系世界**：当 Truman 产生怀疑时，让一切自然地发生
+<details>
+<summary>选择 UE 启动方式 · 本地游戏、编排剧情、自由镜头与实时跟拍</summary>
 
-## 当前实现重点
+| 入口 | 用途 |
+|---|---|
+| `Play.cmd` | 完整 Win64 包，自主模拟、四种身份与本地存档 |
+| `StartDemo.cmd` | 观看一天的编排剧情 |
+| `Director.cmd` | 自由取景、查看室内，快照时间固定 |
+| `make ue-live` | 已打包客户端和本机后端依赖，每次创建临时世界 |
+| `make ue-build ue-play` | UE 5.9 开发机，需[小镇与角色资产](docs/operations/TOWN_DEMO.md) |
 
-- **世界运行主链路已可用**：run 生命周期、自动 tick 调度、世界快照、时间线、agent 详情已打通
-- **规则与治理闭环已具备最小版本**：规则评估、治理执行、治理留痕、relationship 后果、`world_rules_summary` 已落地
-- **最小经济状态已落地到后端**：已有 `cash`、`employment_status`、`food_security`、`housing_security` 与相关 API
-- **前端导演控制台已可用但仍在扩展**：世界视图、时间线、agent 详情已稳定；治理/经济运营视图仍待继续接入
-- **关键前端路径已有测试保护**：首页、世界页、时间线页面级用户流已覆盖，Phaser scene sync 已覆盖 location、agent、move trail 与 bubble 同步行为
-- **心智模型已有铺垫但未正式结构化**：当前已有 `mood`、`emotional_valence`、`governance_attention_score` 等信号，但还没有统一的 `mental_state`
+</details>
 
+<details>
+<summary>从源码启动 Web 控制台</summary>
 
-## 快速开始
+需要 Python 3.13、uv、Node.js 24、pnpm 和 GNU Make 4.4。以下命令可在 PowerShell 或 Bash 中执行。已有配置时跳过对应的复制命令。
 
 ```bash
-# 1. 克隆项目
 git clone https://github.com/gqy20/TrumanWorld.git
 cd TrumanWorld
-
-# 2. 使用项目 Node 版本（前端使用 pnpm）
-nvm use
-
-# 3. 配置环境
 cp .env.example .env
-# 编辑 .env；TRUMANWORLD_DATABASE_URL 一行决定使用本地 PostgreSQL 还是 Neon
-
-# 4. 启动
-make dev
+cp frontend/.env.local.example frontend/.env.local
+make help
+make doctor
+make install
 ```
 
-`make dev` 不会再隐式启动或覆盖数据库。若使用 Neon，只需把 `.env` 中
-`TRUMANWORLD_DATABASE_URL` 改为 Neon pooled URL；若需要项目自带的本地 PostgreSQL，运行
-`make local-dev`。
+首次体验可在 `.env` 中将 `TRUMANWORLD_AGENT_BACKEND` 和 `TRUMANWORLD_DIRECTOR_BACKEND` 都设为 `heuristic`。
 
-仓库根目录的 `.nvmrc` 指定 Node `24.3.0`，前端 lockfile 使用 `frontend/pnpm-lock.yaml`。请使用 `pnpm` 执行前端脚本，不要引入 `package-lock.json`。
+- **使用本地容器**　启动 Docker 后执行 `make local-dev`。
+- **使用已有 PostgreSQL 或 Neon**　核对 `.env` 中的 `TRUMANWORLD_DATABASE_URL` 后执行 `make dev`。此命令会迁移目标数据库。
 
-默认端口：
+打开 [Web 控制台](http://127.0.0.1:13000)，创建 `narrative_world` 并启动。后端 API 地址为 `http://127.0.0.1:18080/api`。也可以在仓库根目录执行 `make cli CLI_ARGS="run list"` 查看运行列表。
 
-- 导演控制台：`http://127.0.0.1:13000`
-- 后端 API：`http://127.0.0.1:18080/api`
+</details>
 
-如果分别启动：
+## 开发与验证
 
-```bash
-make backend-dev   # http://127.0.0.1:18080
-make frontend-dev  # http://127.0.0.1:13000
-```
+[开发环境](docs/engineering/DEVELOPMENT.md) · [CLI](docs/engineering/CLI.md) · [系统架构](docs/engineering/CURRENT_ARCHITECTURE.md) · [跨端契约](contracts/README.md) · [贡献指南](CONTRIBUTING.md)
 
-### 命令行控制
+`make test` 运行后端非集成测试、前端 Jest、工程和 UE 工具测试。配置独立 PostgreSQL 测试库后运行 `make ci`。UE 开发机用 `make acceptance-local` 创建临时数据库并验收完整游戏流程，详见[开发指南](docs/engineering/DEVELOPMENT.md#测试与-ci)。
 
-后端安装完成后可使用统一的 `truman` CLI。它与浏览器一样通过 FastAPI 操作世界，不会绕过
-API 直接修改数据库：
-
-```bash
-cd backend
-uv run truman doctor
-uv run truman run list
-uv run truman run create --name debug-town --scenario narrative_world --paused
-uv run truman timeline follow <run-id>
-uv run truman world cost <run-id>
-```
-
-也可以从仓库根目录执行 `make cli CLI_ARGS="run list"`。完整命令、profile、JSON 输出、预算保护
-和退出码见 [CLI 指南](docs/engineering/CLI.md)。
-
-## 当前可用世界类型
-
-- `Truman World`：默认场景，包含 Truman 与配套 cast。
-- `Open World`：最小开放场景，用于验证 scenario 切换与基础运行链路。
-
-前端创建 run 时现在会显式传 `scenario_type`，不再用“是否填充 demo 数据”隐式表示世界类型。
-
-## 开发检查
-
-```bash
-make test                    # 后端 fast tests + 前端 Jest
-make backend-integration-test # 后端 integration tests
-make lint
-make ci                      # CI 同等质量、测试和前端 build 检查
-make hooks-install           # 为当前 clone 安装 pre-commit / pre-push hooks
-
-cd frontend && pnpm test      # 前端 Jest
-cd frontend && pnpm lint      # 前端 ESLint + TypeScript
-cd frontend && pnpm build     # 前端生产构建检查
-```
-
-最近一次本地验证基线（2026-07-31）：后端 fast tests `645 passed, 8 deselected`；前端 Jest `36 suites / 162 tests passed`；前端 Next.js production build 已通过。
-
----
-
-## 导演控制台
-
-| 页面 | 功能 |
-|------|------|
-| **Run 列表** | 创建和管理模拟世界 |
-| **世界视图** | 实时查看所有 AI 的位置、状态、最近动态 |
-| **时间线** | 按时间顺序浏览所有事件 |
-| **Agent 详情** | 查看任意 AI 的记忆、关系网络、历史行为 |
-| **导演观察** | Truman 的当前怀疑度、世界连续性风险评估 |
-| **治理/经济接口** | 后端已支持治理记录、cases、restrictions 与 agent 经济摘要，前端仍在继续接入 |
-
-### 世界视图
-
-小镇地图实时展示所有 AI 的位置与活跃度热力图，右侧面板显示世界健康度、导演干预状态与今日故事线。
-
-![世界视图](docs/images/world-view.jpg)
-
-### Agent 详情
-
-点击任意 AI 可查看其人格特质、内部记忆栈、关系网络与近期事件。
-
-![Agent 详情](docs/images/agent-detail.png)
-
-### 导演干预控制台
-
-注入事件、查看所有待执行干预计划及其执行状态。
-
-![导演干预控制台](docs/images/director-console.png)
-
-### 事件回放
-
-按 Tick 回放事件流，支持按角色、事件类型筛选，适合复盘剧情节点与角色行为链路。
-
-![事件回放](docs/images/event-timeline.png)
-
-### 地点详情
-
-点击地图上任意地点，查看当前居民、容量及该地点的历史事件流。
-
-![地点详情](docs/images/location-detail.png)
-
----
-
-## 适合谁用
-
-- **AI 研究者**：观察 AI 社会的涌现行为和社交动态
-- **创意工作者**：生成独特的故事情节和角色关系
-- **产品探索者**：研究 AI agent 的产品形态边界
-- **每一个对真实感到困惑的人**
+[MIT 许可](LICENSE) · [作者主页](https://home.gqy20.top/) · 记忆与规划设计参考 [Generative Agents](https://github.com/joonspk-research/generative_agents)，角色配置参考 [IssueLab](https://github.com/gqy20/IssueLab)。
 
 ---
 
 <p align="center">
-  <em>我们每个人，是不是也生活在某个巨大的"楚门的世界"里？</em>
+  <em>当你在屏幕前观看楚门时——<br>
+  你是否想过，你和电影里那些坐在电视机前、日复一日观看楚门生活的观众，有什么不同？</em>
 </p>
 
 <p align="center">
-  <em>也许。但即使如此，我们的困惑、情感、成长——和 Truman 一样——也都是真实的。</em>
+  <em>我们每个人，是不是也生活在某个巨大的“楚门的世界”里？</em>
 </p>
 
 <p align="center">
-  <em>当你在屏幕前观看 Truman 时——</em>
+  <em>也许你也是某个世界的“楚门”。也许你身边的他和她，也是“演员”。你无法知道。<br>
+  但这不妨碍你此刻的困惑、喜悦、悲伤——是真实的。</em>
 </p>
 
-<p align="center">
-  <em>你是否想过：你和那些在电视前观看《楚门秀》的观众，有什么不同？</em>
-</p>
-
-<p align="center">
-  <em>也许你也是某个世界的" Truman"。也许你身边的他和她，也是"演员"。你无法知道。</em>
-</p>
-
-<p align="center">
-  <em>但这不妨碍你此刻的困惑、喜悦、悲伤——是真实的。</em>
-</p>
-
-<p align="center">
-  <em>你是观众，也是陪伴者</em>
-</p>
+<p align="center"><strong>你是观众，也是陪伴者。</strong></p>

@@ -468,6 +468,16 @@ Before moving an application, check three areas.
   to replay independent transactions or [native WAL replication](docs/native-replication.md)
   for a physical wodenbase standby.
 
+With source writes paused, [`wodenbase_replication copy`](clients/wodenbase_replication/README.md#direct-copy-from-mysql)
+streams MySQL databases into a fresh wodenbase destination, rereads both
+servers and reports differing rows and fields. Run
+[`wodenbase_replication diff`](clients/wodenbase_replication/README.md#compare-live-databases)
+to repeat this check without copying data or reading dump files.
+Use [`repair`](clients/wodenbase_replication/README.md#repair-wodenbase-rows)
+to reconcile Wodenbase with MySQL, including deletion of target-only rows.
+Preview the changes with `--dry-run`. The default is a single transaction.
+[Parallel repair](clients/wodenbase_replication/README.md#parallel-repair-and-large-reports)
+uses separate commits.
 See the [MySQL 8.0 compatibility matrix](docs/mysql80-compatibility.md) for
 supported SQL and protocols and the [migration guide](docs/mysql-migration.md)
 for validation, cutover and rollback.

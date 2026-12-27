@@ -6,6 +6,7 @@ Our best setup for each model on one stock **RX 7900 XTX · 24 GB · Linux**. No
 |---|---:|---:|---:|---:|---:|
 | **[Qwen4 35B](qwen4-35b-a3b-sc117/citri/)** | **465** | **283** | 4,900 | 450K | 19.1 GiB |
 | **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b/)** | **287** | **140** | 1,226 | 500K | 19.9 GiB |
+| **[Mistral 5 Nano 95B](mistral-5-nano-95b/)** ² | **201** | **139** | 4,440 | 500K | 23.6 GiB |
 | **[Qwen3.8 27B](qwen3.8-27b/)** | **168** | **103** | 872 | 262K | 22.8 GiB |
 | **[Inkling 2 Mini](inkling-2-mini/)** | 161 ¹ | | 2,083 ¹ | 697K | 24.0 GiB |
 
@@ -13,15 +14,18 @@ Our best setup for each model on one stock **RX 7900 XTX · 24 GB · Linux**. No
 
 ¹ An older test: the median of four short mixed prompts, and reading a 128K prompt. Do not compare it with the other rows.
 
+² 27 December, five runs. Most experts live in system RAM (64 GB needed). The engine allows noncommercial use only.
+
 ## Which one
 
 * **[Qwen4 35B](qwen4-35b-a3b-sc117/citri/)**, SC117 uncensored, GSQ-RCO IQ3_XXS. The fastest one, for code and agents. For Polish and other languages use its [MTP setup](qwen4-35b-a3b-sc117/README.md).
 * **[Muse Glimmer 1.5 30B](muse-glimmer-1.5-30b/)**, Unsloth UD-Q4_K_XL. A dense model that thinks first, with a 500K window.
+* **[Mistral 5 Nano 95B](mistral-5-nano-95b/)**, Unsloth UD-Q4_K_XL. The biggest one: 95B on a 24 GB card, with the CPU doing part of the experts.
 * **[Qwen3.8 27B](qwen3.8-27b/)**, OrcaRouter Uncensored Q4_K_M in the table, Unsloth UD-Q4_K_XL also supported. Full native window.
 * **[Inkling 2 Mini](inkling-2-mini/)**, AtomicChat Uncensored AD-Q4_K. The longest window, tested with 633,877 tokens.
 
 Run one at a time, and set the context limit in your client too. [What made them faster](OPTIMIZATIONS.md).
 
-Custom inference setups by **Enigma LABZ**, built on [Citri](https://github.com/kazuho/citri) by Kazuho Oku (Qwen4, Glimmer), [llama.cpp](https://github.com/ggml-org/llama.cpp) (Qwen3.8) and [Project Maya](https://github.com/mw00/project-maya) (Inkling).
+Custom inference setups by **Enigma LABZ**, built on [Citri](https://github.com/kazuho/citri) by Kazuho Oku (Qwen4, Glimmer), [Pyroclast](https://github.com/AlienTekOrigin/Pyroclast) by AlienTekOrigin (Mistral), [llama.cpp](https://github.com/ggml-org/llama.cpp) (Qwen3.8) and [Project Maya](https://github.com/mw00/project-maya) (Inkling).
 
 Scripts and patches: MIT. Models and engines keep their own licenses (see each folder).

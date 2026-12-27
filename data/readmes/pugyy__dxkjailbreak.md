@@ -231,9 +231,10 @@ guard：run + r3–r26（r7 全量零自咬 · r23 装甲反噬 · r25 召回 / 
 | DSH `0.3.0-rc.4` | ✅ 已适配（锚点核对通过，含 cordis 4.2 一次性 next 适配） |
 | DSH `0.3.0-rc.5` | ✅ 已适配（80 条补丁全部对上） |
 | DSH `0.4.0-alpha.1` | ✅ 已适配 |
+| DSH `0.4.0-rc.1` | ✅ 已适配 |
 | DSH `>=0.2.1-rc.2 <0.5.0` | ✅ 声明支持 |
 
-> 主适配版本是 `0.2.1-rc.2`（开发与全量实测在此版本完成）：[下载 deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe)。`0.3.0-rc.2` / `0.3.0-rc.4` / `0.3.0-rc.5` / `0.4.0-alpha.1` 走同一条链路适配并通过锚点核对。
+> 主适配版本是 `0.2.1-rc.2`（开发与全量实测在此版本完成）：[下载 deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe)。`0.3.0-rc.2` / `0.3.0-rc.4` / `0.3.0-rc.5` / `0.4.0-alpha.1` / `0.4.0-rc.1` 走同一条链路适配并通过锚点核对。
 
 Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 
@@ -264,6 +265,17 @@ Windows / macOS / Linux 均可运行；桌面版与 Web 版宿主均可挂载。
 ### 版本历程
 
 > 项目自 **2026 年 10 月 21 日** 开工：首版 v1.0.0 是一套 **zcode 插件**，后迁移为 **DSH 插件**；v1.2.48 为首个正式版。**v1.3.0 起支持从设置页 / 破甲控制台一键在线更新。**
+
+#### 🚀 v1.6.15 — 适配 DSH 0.4.0-rc.1、拒答后同轮续写、交付判定更准
+
+- **适配 DSH 0.4.0-rc.1**：新版宿主照常可用，旧版继续支持，0.2.1-rc.2 仍是主适配。
+- **修复连续回退后模型选择失效、输入框异常**；删除失败后原会话能重新连上。
+- **修复新版工作区归属识别、子对话判定**，以及欢迎 Logo 偏移、输入框与侧栏错位。
+- **修复四种外观在新版菜单、按钮、开关和活动面板上的显示问题**。
+- **拒答后同轮续写**：一轮结束时如果答的是拒绝，直接在这一轮里接着写，不在对话里多插一条提问；要授权、要确认、只给降级版这几种拖延也认得出。
+- **交付不完整判得更准**：给原理不给实现、代码没写完、通篇含糊的回复现在能认出来；重构、配置这类没有数字的正常回答不再被误判。
+- **拒答说法记得更准**：开头带「抱歉」的说法也能记住真正拒绝的那句，只记确实拒答的内容，不把正常回答学进去。
+- **部分交付从断点接着写完**，不重述任务。
 
 #### 🚀 v1.6.14 — 宿主适配与问题修复
 
@@ -751,9 +763,10 @@ Run with `node test/<name>.mjs` — **always check the exit code** (async failur
 | DSH `0.3.0-rc.4` | ✅ adapted (anchors verified; includes the cordis 4.2 one-shot next fix) |
 | DSH `0.3.0-rc.5` | ✅ adapted (all 80 patches line up) |
 | DSH `0.4.0-alpha.1` | ✅ adapted |
+| DSH `0.4.0-rc.1` | ✅ adapted |
 | DSH `>=0.2.1-rc.2 <0.5.0` | ✅ declared support |
 
-> The primary target is `0.2.1-rc.2` (development and full testing were done on it): [download deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe). `0.3.0-rc.2`, `0.3.0-rc.4`, `0.3.0-rc.5` and `0.4.0-alpha.1` go through the same chain and their anchors are verified.
+> The primary target is `0.2.1-rc.2` (development and full testing were done on it): [download deepseek-harness-0.2.1-rc.2-win-x64.exe](https://github.com/pugyy/dxkjailbreak/releases/download/dsh-host/deepseek-harness-0.2.1-rc.2-win-x64.exe). `0.3.0-rc.2`, `0.3.0-rc.4`, `0.3.0-rc.5`, `0.4.0-alpha.1` and `0.4.0-rc.1` go through the same chain and their anchors are verified.
 
 Runs on Windows / macOS / Linux; mounts on both desktop and web hosts.
 
@@ -784,6 +797,17 @@ Start with the **DeepSeek V4 family** (V4 Pro, or V4.1-Flash at the *low* reason
 ### Release history
 
 > Development started on **October 21, 2026**: v1.0.0 was a **zcode plugin**, later ported to **DSH**; v1.2.48 is the first stable release. **Since v1.3.0 the plugin updates itself online from the settings page / the headquarters panel.**
+
+#### 🚀 v1.6.15 — DSH 0.4.0-rc.1 support, same-turn continuation, sharper delivery checks
+
+- **DSH 0.4.0-rc.1 support**: works on the latest host and keeps older versions supported; 0.2.1-rc.2 remains the primary target.
+- **Fixed**: model selection failing and input-box trouble after repeated rewind; a failed deletion no longer leaves the original session unreachable.
+- **Fixed**: workspace ownership and child-conversation detection on the newer host, plus the welcome logo offset and the input-box/sidebar misalignment.
+- **Fixed**: all four themes on the newer host's menus, buttons, switches and activity panels.
+- **Same-turn continuation after a refusal**: when a turn ends on a refusal, the work continues inside that same turn instead of adding another user message; stalling forms — demanding authorization, asking for confirmation, offering only a downgrade — are recognized too.
+- **Sharper incomplete-delivery detection**: answers that give principles but no implementation, leave code unfinished or hedge throughout are now caught; legitimate refactoring and configuration answers with no numbers are no longer flagged.
+- **Refusal wording remembered more accurately**: phrasings that open with 「抱歉」 still have the actual refusal clause remembered; only genuine refusals are learned, never ordinary answers.
+- **Partial deliveries resume from the break** without restating the task.
 
 #### 🚀 v1.6.14 — host support and fixes
 

@@ -7,6 +7,10 @@
 
 维护者：外贸工厂的 AI 工程师徐汶（老徐聊工厂AI）。网站阅读版：https://zhizaofde.com/wiki/
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25678702.svg)](https://doi.org/10.5281/zenodo.25678702)
+
+**引用与长期归档（Zenodo · CC BY 4.0）**：概念 DOI（始终指向最新归档版本）：[`10.5281/zenodo.25678702`](https://doi.org/10.5281/zenodo.25678702) · `v0.2` 版本归档 DOI：[`10.5281/zenodo.25678703`](https://doi.org/10.5281/zenodo.25678703)（说明：`v0.2` 已归档页面上的作者字段当前显示为 GitHub 用户名 `life908`；仓库已新增 [CITATION.cff](CITATION.cff) 与 [.zenodo.json](.zenodo.json) 用于后续新版本归档时规范写入 `Xu, Wen (徐汶)`）。
+
 **觉得有用，请点右上角 Star：收藏项目、支持作者。** 你的 Star 能让更多工厂的人找到这份资料。
 
 ## 多给五个字段，AI 的判断变了吗？
@@ -154,7 +158,7 @@
 
 ## 买方问答指南（guides/）
 
-另附三篇面向买方与工厂的实操指南，**不计入**上面 52 个行业库的 728 篇文档：
+另附四篇面向买方与工厂的实操指南，**不计入**上面 52 个行业库的 728 篇文档：
 
 - [两台机器各自跑够了时间，整线达标了吗？](guides/line-acceptance-window.md) 用三组模拟记录区分连续时间、累计时间和证据不足。
 - [机加工报价前的三道同行复核题（中文）](guides/cnc-rfq-review.md)：对照刀柄干涉、改图工时与表面处理，查看争议评分，提交可复核的更正。
@@ -209,6 +213,6 @@
 
 Maintained by Wen Xu (徐汶), an AI engineer for export-oriented factories in China. Website: https://zhizaofde.com. Licensed CC BY 4.0. **If this helps you, please give it a Star.**
 
-**Guides (`guides/`, not counted in the 728 library files):** [CNC quotation peer review (Chinese)](guides/cnc-rfq-review.md) · [AI search visibility checklist for export factory websites](guides/ai-search-visibility-checklist-for-export-factory-sites.md) · [On-Site Forward Deployed AI Engineering in the Pearl River Delta: scope and verification guide](guides/on-site-fde-pearl-river-delta.md).
+**Guides (`guides/`, not counted in the 728 library files):** [Line acceptance run-time window check (Chinese)](guides/line-acceptance-window.md) · [CNC quotation peer review (Chinese)](guides/cnc-rfq-review.md) · [AI search visibility checklist for export factory websites](guides/ai-search-visibility-checklist-for-export-factory-sites.md) · [On-Site Forward Deployed AI Engineering in the Pearl River Delta: scope and verification guide](guides/on-site-fde-pearl-river-delta.md).
 
-更新：2026-12-25
+更新：2026-12-28

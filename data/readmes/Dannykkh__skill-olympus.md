@@ -35,7 +35,7 @@ evidence report. Olympus treats running out of turns as incomplete, not success.
 
 [Installation impact](#before-installing-what-changes) · [Skill safety](#skill-safety-check) · [Quick start](#quick-start) · [Choose a workflow](#choose-a-workflow) · [CLI support](#cross-cli-support) · [Browse all skills](#whats-inside)
 
-> Olympus is not a prompt dump. Twenty-one focused entry points stay discoverable by default; lower-level
+> Olympus is not a prompt dump. Twenty-two focused entry points stay discoverable by default; lower-level
 > modules remain available through a source catalog, while each integrated CLI keeps its native agents,
 > review engine, and task primitives.
 
@@ -52,7 +52,7 @@ evidence report. Olympus treats running out of turns as incomplete, not success.
 | **Memory across sessions** | `mnemo` recalls conversational context from tags and evidence, keeps existing memories current, and supports resumable handoffs |
 | **Less prompt noise** | A small active registry routes into 77 source-only modules only when the work needs them |
 
-**104 public skill sources (default allowlist union: 27 = 21 user entry points + 6 runtime adapters; 23 or 24 active per integrated surface, 21 on skills-only hosts, 77 source-only internal/optional modules) · no custom agents (native subagents + skills) · 9 hooks · 4 integrated CLIs + Devin Mnemo compatibility + 2 skills-only hosts · 1 mythology**
+**105 public skill sources (default allowlist union: 28 = 22 user entry points + 6 runtime adapters; 24 or 25 active per integrated surface, 22 on skills-only hosts, 77 source-only internal/optional modules) · no custom agents (native subagents + skills) · 9 hooks · 4 integrated CLIs + Devin Mnemo compatibility + 2 skills-only hosts · 1 mythology**
 
 ---
 
@@ -221,7 +221,7 @@ the source; live provider calls and model-driven execution in all five CLIs rema
 
 ### OpenClaw and Hermes Agent: skills-only install
 
-These entry points install the 21 portable user-facing skills plus the 77 source-only modules. They
+These entry points install the 22 portable user-facing skills plus the 77 source-only modules. They
 do not install plugins, hooks, Mnemo, MCP, custom agents, or the existing four-CLI runtime adapters.
 
 ```powershell
@@ -453,6 +453,18 @@ and her remembering crosses every session, every CLI, every dawn.
 
 ## Recent changes
 
+**[v8.3.0](CHANGELOG.md#830---2026-12-27)** adds [checks for dashboard totals and query limits](skills/zephermine/references/test-scenario-guide.md#표시-수치와-조회-범위) as you build. If three payments total ₩5,500 and the list shows two per page, both pages should show a grand total of ₩5,500. Narrow the date range to exclude the ₩3,500 payment and the total should drop to ₩2,000, even though the first two rows stay the same.
+
+Zephermine defines which records count and how much data a query may return. For API work, Iris checks the response against totals calculated from test data. When the change includes a screen, Poseidon checks the displayed values too. Both inspect the actual query for filters, date bounds and page limits to catch servers that fetch every row before slicing the results.
+
+**[v8.2.0](CHANGELOG.md#820---2026-12-27)** keeps the [test plan](docs/workflow-guide.md#테스트를-작성하고-실행하는-시점) current as you build. If you discover that reorders calculate shipping separately, add the expected shipping fee for a discounted reorder to the same acceptance criterion before continuing. Write the test alongside the change.
+
+Poseidon checks the feature and affected callers when the feature is complete, then verifies the full suite at final integration. Minos derives independent counterexamples from the requirements. Zeus treats a previously passing item as unverified while its checklist notes start with `재검증 대기:` (recheck pending).
+
+**[v8.1.0](CHANGELOG.md#810---2026-12-27)** adds [Aegis](skills/aegis/SKILL.md) for standalone security reviews. Run `/aegis` for the current project, `/aegis DB uploads` for selected controls, or `/aegis operations` for deployment and recovery records. In Codex, try `$aegis login permissions` to review evidence that signed-in users can access only the records and fields their role permits.
+
+Aegis compares settings and existing test and deployment records with official guidance. It reports confirmed failures, gaps in evidence and priority actions without editing files or sending requests to the target service. To upgrade, update your checkout, run `install.bat` or `bash install.sh`, and restart your CLI.
+
 **[v8.0.0](CHANGELOG.md#800---2026-12-27)** makes **Poseidon the single way to build**. `/agent-team "add CSV export"` now works without a design: it researches and proposes first, then runs the same waves as a planned build. The separate Daedalus skill (`workpm`) and the Orchestrator MCP server with its `pmworker` terminals are gone. Asking for Daedalus by name reaches Poseidon.
 
 Update the checkout and rerun `install.bat` or `bash install.sh`. This removes the old server and the registration that points to it, and keeps an `orchestrator` entry you wrote for your own server. If you still need several CLIs on one task board, stay on v7.24.0.
@@ -611,6 +623,7 @@ without silently adding the optional business, CEO, or documentation stages.
 | Verify code against the plan | `/argos` | Evidence-linked construction inspection report |
 | Design, build, or check a REST API or MCP server on its own | `/iris` | `api-spec.md`/`mcp-spec.md` (new or reverse-engineered from code), the implementation with tests, and a spec-vs-code check with real calls; MCP picks per-tool definitions or Code Mode (`search`+`execute`) |
 | Build or audit a TermSnap component map in a project with `codemap/` | `/atlas` | `codemap/component-map.json` with responsibilities and related changes. Atlas [shares file reviews with Mnemo handoffs](skills/mnemo/references/component-map.md#아틀라스와-확인-기록-공유) and assigns only unreviewed or changed files |
+| Review security controls separately | `/aegis`, `$aegis login permissions` (Codex), `/aegis operations` | Compares existing evidence with expected protections and reports gaps and next steps without changing files |
 | Compare a feature’s rules across entry points | `/consistency-audit session resume` | A read-only report of conflicting results and duplicated rules, with the inputs and source locations that show them |
 | Make browser and API tests pass | `/minos` | Playwright tests and bounded repair cycles |
 | Keep fixing until a measurable condition is met | `/chronos` | Resumable audit log, verified fixes, or an honest blocker brief |
@@ -652,7 +665,8 @@ without silently adding the optional business, CEO, or documentation stages.
 - **Role interview:** step 6 builds on research and existing answers to identify who signs in, their work and prohibited actions, then recommends shared or separate screens. Only unresolved internal facts or scope choices become critical questions; agreed decisions are not asked again. Role defaults are marked `[inferred]` and follow the [interview protocol](skills/zephermine/references/interview-protocol.md).
 - **Roles:** the Role Inventory in `spec.md` is the single source of role IDs. `api-spec.md` lists allowed roles per endpoint, `flow-diagrams/` splits role lanes with permission-denial paths, and `operation-scenarios.md` carries the RBAC matrix (role x resource x CRUD) plus denial behaviour. Single-role or unauthenticated projects record `NOT APPLICABLE: single role` and skip all of it.
 - **Acceptance checklist:** every section's Acceptance Criteria carry a stable ID (`AC-NN-k`), an observable behaviour, a trace (problem, screen, endpoint, role) and a verification (test, QA case, command). Step 22A collects them into `checklist.md` — the contract between design and build — and the final check verifies every problem has an AC and every AC can be verified. Poseidon and Chronos record progress in the shared `checklist-status.md` ledger (`proved`/`weak`/`missing`/`contradicted`, evidence required for `proved`); Argos re-checks the evidence and Clio counts unmet AC as a NO-GO blocker.
-- **API contract:** `api-spec.md` starts from a screen data-requirements table (what each screen shows, does, filters and sorts) and derives endpoints from it plus the DB CRUD, so screens that need joined or aggregated data do not force the backend to be rebuilt mid-implementation. Conventions are fixed up front: every list endpoint is paginated (offset `page`/`size` + `total` by default, cursor for feeds; size cap, sort allow-list), every error uses `{ "error": CODE, "message", "details" }`, and list filter/sort columns are backfilled into the `db-schema.md` index table. Section files carry these rules to implementers, and the final check verifies screen↔API coverage.
+- **API contracts** start with what each screen shows, which actions it supports and how users filter and sort results. Zephermine combines those requirements with database operations to define endpoints in `api-spec.md`. Lists use `page`/`size` and `total` by default, while feeds use cursors. The contract sets page size limits and allowed sort fields, records indexes for filters and sorting in `db-schema.md`, and uses `{ "error": CODE, "message", "details" }` for errors.
+- **[Totals and query limits](skills/zephermine/references/api-spec-guide.md)** link each displayed metric to a response field, a calculation, access rules and a time window. Section acceptance criteria specify expected values across page and filter changes and how to verify limits at the data source. The final review checks that the API covers each screen’s requirements.
 - **MCP contract:** `mcp-spec.md` is written for web, server and local programs (libraries and static sites record why not). It starts from an agent-task table built on what the agent knows (an email, a shop name, a date — not an id), then fixes the server (transport, process, auth, call limits, audit) and defines each tool: what it wraps (a REST endpoint by name, or for local programs the internal command the UI also calls), allowed roles no wider than the wrapped target, MCP annotations, per-tool limits and duplicate guards for outbound sends, and model-facing error text. Exposure is off by default; turning a tool on or lowering its risk needs user confirmation.
 - **Diagrams:** `flowchart` always; `stateDiagram-v2` when an entity has 3+ state transitions; `sequenceDiagram` when the ecosystem map has external systems.
 - **Modules and harness:** sections are split by feature, not by layer, so one feature owns its data, API, screen and tests and can be opened and fixed on its own. Layer splits (`api-layer`, `frontend`) scatter a feature and are rejected unless an existing codebase forces them. Each section declares a Module Contract — Provides, Consumes, Owns, Composition Point — and `sections/index.md` records the runtime harness: the existing router / DI container / plugin registry the modules register into. Empty Provides means the section is internal work and gets merged; overlapping Owns means a parallel-build conflict and gets raised to the shared foundation.
@@ -684,42 +698,4 @@ without silently adding the optional business, CEO, or documentation stages.
 **`/agent-team "<request>"` — Build without a spec (free mode)**
 - **When:** no design exists and you want to go straight to implementation.
 - **Use:** `/agent-team "add CSV export"`. Poseidon took over the former Daedalus (`workpm`), so asking for Daedalus by name reaches it too.
-- **Process:** research → a recommended plan, with alternatives only when a real design choice is open → completion criteria, flow diagram and impact check → waves → verify (tests/lint, bounded retries). Small, well-scoped changes skip the diagram and proposal. API work follows zephermine's list and error conventions (paginated lists, size cap, sort allow-list, one coded error format) even without a spec, and the review checks them along with N+1 queries and filter/sort indexes. MCP work follows the `mcp-spec-guide.md` conventions the same way. See the [direct build guide](skills/zephermine/references/direct-build-guide.md).
-- **Output:** working code + decision/activity log.
-- **Next:** `/argos`, `/minos`.
-
-Poseidon can adjust task context, decomposition, or tool order when execution evidence
-points to a workflow problem. It uses the shared [execution adjustment contract](skills/zephermine/references/execution-adjustment.md)
-within the existing retry budget. Task recovery and evidence that a strategy improved are recorded
-separately; normal implementation defects still use direct fixes. Mnemo later retains the evidence
-and applicability conditions.
-
-### Verify — prove it works
-
-**`/argos` — Construction inspection (Watchman)**
-- **When:** after build — confirm the code matches the design artifacts.
-- **Use:** `/argos [planning_dir]` (aliases: 아르고스, 감리)
-- **Process:** static analysis → runtime checks → API and MCP spec matching → QA and acceptance checks → flow and security checks → permitted repairs → separate final recheck of the selected scope.
-- **Output:** `<planning_dir>/verify-report.md`.
-- **Next:** review remaining findings and use `/minos` for additional E2E testing when needed.
-
-**`/minos` — E2E test loop (Judge)**
-- **When:** you need real browser/E2E tests that actually pass, not "looks done".
-- **Use:** `/minos` (aliases: 미노스)
-- **Process:** scenarios (from `qa-scenarios.md` or auto-generated) → Playwright code → run → fix-until-pass → browser-exploration QA.
-- **Output:** `tests/e2e/{feature}.spec.ts` + `tests/api/{feature}-api.spec.ts` + pass results.
-- **Next:** `/clio`.
-
-### Deliver — write it down
-
-**`/clio` — Closer + docs (Chronicler)**
-- **When:** the work is done and you need a GO/NO-GO call plus deliverable docs.
-- **Use:** `/clio` (aliases: 클리오; legacy `/closer`)
-- **Process:** pipeline GO/NO-GO (reads argos/minos and the acceptance ledger + runs build/test; unmet AC block GO) → source-based flow extraction → PRD / technical / manual generation → doc fact-check gate.
-- **Output:** `docs/clio/latest/` → `CHECKLIST.md`, `flow-diagrams/`, `PRD.md`, `TECHNICAL.md`, `USER-MANUAL.md`, `FINAL-REPORT.md`.
-- **Next:** ship.
-
-### Reuse — carry what worked forward
-
-**`/recipe` — Recipe library**
-- **When:** you built something well (a popup, an upload flow, an MCP tool wrapper, a CI script) and want the next project to st
+- **Process:** research → a recommended plan, with alternatives only when a real design choice is open → completion criteria, flow diagram and impact check → waves → verify (tests/lint, bounded retries). Small, well-scoped changes skip the diagram and proposal. API work follows zephermine's list and error conventions (paginated lis

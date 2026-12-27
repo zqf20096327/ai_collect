@@ -16,13 +16,13 @@ Python 3.10+ · Final Cut Pro for Mac 10.4 to 12.4 ([compatibility](#compatibili
 claude mcp add fcpxml -e FCP_PROJECTS_DIR=~/Movies -- uvx fcp-mcp-server
 ```
 
-Then open your project in Final Cut Pro and ask Claude to fetch it and work on it. (`File → Export XML…` by hand works too.)
-
-If it saves you an edit, a star on GitHub is how the next editor finds it.
-
 [![A staged close-up of the real ui://fcp/timeline view, drawn large on black, with a caption naming each of Claude's tool calls and its result: the finished cut rewinds and empties, view_timeline draws the imported cut in, then the camera pushes in as the long squat set splits and its pieces slide together (the rests cut), as a marker lands on each lift, and as a B-roll clip marked MOCK is laid in on lane 1 over the long set](docs/assets/hero-watch-claude-cut.gif)](docs/assets/hero-watch-claude-cut.mp4)
 
 Staged close-up of the real app's results · [unedited recording →](docs/assets/hero-unedited-recording.mp4)
+
+Then open your project in Final Cut Pro and ask Claude to fetch it and work on it. (`File → Export XML…` by hand works too.)
+
+If it saves you an edit, a star on GitHub is how the next editor finds it.
 
 **You:** Cut the rest between sets, mark every lift, and put B-roll over the
 long set.
@@ -70,7 +70,7 @@ the whole cut, filmstrips with their waveforms, Final Cut's role colours, a glyp
 per marker kind, a playhead that snaps to cuts, buttons that call the other
 tools.
 
-**Cut it.** 15 grouped tools, 123 operations: trims, splits, silence removal,
+**Cut it.** 15 grouped tools, 124 operations: trims, splits, silence removal,
 markers from transcripts and beats, rough cuts, keyframes and speed ramps,
 transcript edits, cross-NLE export, and a push into a running Final Cut Pro.
 
@@ -117,6 +117,19 @@ simulated editors only. Usage: [Learn from a finished cut](docs/TOOLS.md#learn-f
 words landed early, by 0.6 s ten minutes into a clip. They land on the frame now: run them again from the original if
 you used them at those rates. And a clip whose sound you detached in Final Cut Pro 13 was black and silent in previews
 and missing from exports; both halves are read now. Details in [CHANGELOG.md](CHANGELOG.md).
+
+## New in 0.53.0
+
+**Multicam interviews.** Give Claude the camera files and each person's mic. It lines them up by sound, cuts to whoever is
+talking, and gives Final Cut Pro a real multicam: click a clip, pick another angle, and the sound does not move. It says
+what it could not line up instead of guessing. [How to use it](docs/multicam.md).
+
+## New in 0.52.0
+
+**Break a compound clip apart by name.** `generate.flatten_compound_clip` used to answer "Clip not found" for compounds
+in a file Final Cut Pro exported. It finds them now, keeps every cut and dissolve inside in place, and leaves the
+compound alone, with the reason, when breaking it apart would lose something. By
+[@kolinabir](https://github.com/kolinabir). Details in [CHANGELOG.md](CHANGELOG.md).
 
 ## New in 0.51.0
 
@@ -351,7 +364,7 @@ it needs `mcp` 2.x.
 ## Tools
 
 Fifteen groups: `inspect`, `diagnose`, `edit`, `mark`, `generate`, `transcript`, `deliver`, `preview`, `watch`,
-`index`, `scenes`, `organize`, `find`, `view` and `gen`. What each covers, all 123 operations, the built-in
+`index`, `scenes`, `organize`, `find`, `view` and `gen`. What each covers, all 124 operations, the built-in
 prompts, the environment variables and the timestamp formats are in [docs/TOOLS.md](docs/TOOLS.md).
 
 Every call takes the grouped form — the tool name is the group, and the
@@ -383,7 +396,7 @@ run time, so there is no fixture to keep.*
 
 | Page | What is in it |
 |---|---|
-| [Tool reference](docs/TOOLS.md) | The 15 groups, all 123 operations, built-in prompts, prompt cookbook, generative fill, MCP tasks and skills, timestamp parsing, environment variables |
+| [Tool reference](docs/TOOLS.md) | The 15 groups, all 124 operations, built-in prompts, prompt cookbook, generative fill, MCP tasks and skills, timestamp parsing, environment variables |
 | [Preview pictures](docs/PREVIEW.md) | The `preview://` page, the labelled proof pictures, the MCP Apps timeline |
 | [How it works](docs/HOW-IT-WORKS.md) | What Claude reads, the round trip, Live mode, design rules, the code layout, the tests |
 | [When to use it](docs/COMPARE.md) | What it is good for, and how it compares with SpliceKit, CommandPost and other tools |

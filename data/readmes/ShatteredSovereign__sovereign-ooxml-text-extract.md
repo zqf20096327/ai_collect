@@ -9,7 +9,7 @@
 
 Extract plain text from Word, Excel and PowerPoint files (`.docx`, `.xlsx`, `.pptx`) in Node.js, with no runtime dependencies. It uses Node's built-in `zlib`, reads only the XML parts that hold text, and enforces limits on entry count and uncompressed size, counted while inflating, so a hostile archive cannot expand past a budget you control. [Limits and safety](#limits-and-safety) says what that does and does not cover.
 
-It is meant for ingestion tasks such as search indexing, document classification and feeding text to a language model. It is not a document converter: layout, styles, images, comments and formulas are not preserved.
+It is meant for ingestion tasks such as search indexing, document classification and feeding text to Grok Build or another BYOK (Bring Your Own Key) workflow. This package does not run a model and does not read an API key. It is not a document converter: layout, styles, images, comments and formulas are not preserved.
 
 ## Quickstart: command line
 
@@ -118,7 +118,7 @@ The suite also found a real bug in 0.1.5: a Word part made of 400,000 start tags
 | `maxCompressionRatio` | off | Optional zip-bomb check: a part that inflates to 1 MiB or more and to more than this many times its compressed size is skipped with reason `compression-ratio`. Off by default, because legitimate XML can compress about 1,000:1 (close to deflate's maximum of about 1,032:1), so any useful default would reject real documents. |
 | `maxOutputChars` | none | Truncates the returned text to this many UTF-16 code units (`string.length`). The cut never splits an emoji or other astral character, so the text can be one unit shorter than the limit but is always well-formed. |
 
-Entries that cannot be read are skipped and listed in `skippedEntries` with a reason: `size-limit` (also used for a worksheet whose text would be more than four times `maxXmlBytes`, which shared strings reused by many cells can cause), `inflate-error`, `unsupported-compression`, `encrypted`, `compression-ratio`, `duplicate` or `unsupported-encoding`. `entryLimitReached` is true when more matching parts existed than `maxEntries` allowed. `directoryIncomplete` is true when the archive's end record named a central directory that could not be walked to the declared entry count and size; entries read before the stop are still returned, and later entries may be missing. When `text` is empty because the input could not be read, `emptyReason` says why: `not-a-zip` (not a ZIP archive, or not bytes at all), `encrypted` (an OLE compound file: a password-protected or legacy Office file) or `no-text-parts` (a ZIP archive with no readable parts for the requested format). Malformed archives never throw, and XML is scanned in linear time, so a part stuffed with unclosed tags or nested 100,000 elements deep cannot stall or crash the process. The only exception is an unsupported `format` argument, which throws a `TypeError`.
+Entries that cannot be read are skipped and listed in `skippedEntries` with a reason: `size-limit` (also used for a worksheet whose text would be more than four times `maxXmlBytes`, which shared strings reused by many cells can cause), `inflate-error`, `unsupported-compression`, `encrypted`, `compression-ratio`, `duplicate`, `unsupported-encoding` or `unsafe-entry`. `entryLimitReached` is true when more matching parts existed than `maxEntries` allowed. `directoryIncomplete` is true when the archive's end record named a central directory that could not be walked to the declared entry count and size; entries read before the stop are still returned, and later entries may be missing. When `text` is empty because the input could not be read, `emptyReason` says why: `not-a-zip` (not a ZIP archive, or not bytes at all), `encrypted` (an OLE compound file: a password-protected or legacy Office file) or `no-text-parts` (a ZIP archive with no readable parts for the requested format). Malformed archives never throw, and XML is scanned in linear time, so a part stuffed with unclosed tags or nested 100,000 elements deep cannot stall or crash the process. The only exception is an unsupported `format` argument, which throws a `TypeError`.
 
 ### What the limits do and do not cover
 
@@ -126,7 +126,7 @@ Entries that cannot be read are skipped and listed in `skippedEntries` with a re
 - **Inflated size is counted, not trusted.** Sizes written in a ZIP header are chosen by whoever made the file, so the budget is checked against the bytes that actually come out of `inflate`. A 256 MiB bomb in a few hundred KiB is skipped without being inflated.
 - **The whole archive is held in memory.** A Buffer input is read without copying; other byte arrays are copied once. The input size is not limited here; cap uploads before you call.
 - **Work is synchronous.** A part at the default 16 MiB budget takes a few hundred milliseconds and roughly four times its size in transient heap (measured at about 60 MiB over the baseline for a 15.5 MiB part of plain text, and about 70 MiB for one made entirely of entity references). On a server that handles untrusted uploads, run extraction in a worker thread with its own heap limit and a timeout; do not rely on any one library's limits as your only defence.
-- **Nothing touches the file system.** Entries are read from memory and never written, and names are matched exactly (a part named `../word/document.xml` or `word\document.xml` is not `word/document.xml` and is ignored), so path-traversal names have nowhere to go.
+- **Nothing touches the file system.** Entries are read from memory and never written. A part whose name is not a plain relative path (null bytes, `..`, absolute paths, Windows drive letters or backslashes) or whose ZIP metadata marks it as a symlink, directory or other non-regular file is skipped with reason `unsafe-entry` and is not read.
 - **DTDs and entity declarations are not processed.** Only the five predefined entities and numeric references are decoded, so external entities are never fetched and entity-expansion ("billion laughs") input stays inert text.
 - **No guarantee beyond that.** This has been exercised with the hostile files described in the smoke test and the tests, not audited. A parser this small can still have attack surface nobody has found.
 
@@ -147,23 +147,33 @@ Types `EmptyReason`, `OoxmlFormat`, `ExtractOptions`, `ExtractTextOptions`, `Ext
 - **Legacy formats.** `.doc`, `.xls`, `.ppt`, OpenDocument and Pages/Numbers/Keynote files are not supported.
 - **Tested** with synthetic archives and with small files written by python-docx, openpyxl and python-pptx (`test/fixtures/`). A play test also ran about 720 public test files (Apache POI, python-docx, python-pptx) and compared the text with LibreOffice's own conversion; what it found is fixed above. It has not been run against a large corpus of documents from Word, Excel and PowerPoint themselves.
 
-## Check for a newer version (`check-update`)
+## Check the local changelog (`check-update`)
 
 ```sh
 npx sovereign-ooxml-text-extract check-update          # human-readable
 npx sovereign-ooxml-text-extract check-update --json   # machine-readable
+npx sovereign-ooxml-text-extract check-update --changelog ./CHANGELOG.md
+npx sovereign-ooxml-text-extract check-update --manifest ./releases.json
 ```
 
-This is the only time the tool looks for updates, and it happens only when you run this command. It makes one read-only HTTPS request to `https://registry.npmjs.org/sovereign-ooxml-text-extract/latest`, gives up after 5 seconds, and installs nothing. No command checks for updates on startup or in the background, every other command stays offline, and nothing is sent beyond the package name in the URL.
+This command is manual and offline. It compares the installed version with local `CHANGELOG.md`, or with a file you name using `--changelog` or `--manifest`, and prints an aggregated multi-version delta grouped by Features, Bug fixes, and Tax-law updates. Nothing is fetched. No command checks for updates on startup or in the background.
 
 | Result | Output | Exit code |
 | --- | --- | --- |
-| Up to date | `sovereign-ooxml-text-extract <version> is up to date.` (or a note when your copy is newer than npm's `latest`) | 0 |
-| Update available | Current version, latest version, `npm install -g sovereign-ooxml-text-extract@latest` and `npx sovereign-ooxml-text-extract@latest` | 0 |
-| Not published on npm | Says no published version was found | 0 |
-| Offline, timeout, or an unusable registry response | `Could not check for updates: ...` on standard error, no stack trace | 2 |
+| Up to date | `sovereign-ooxml-text-extract <version> is up to date.` | 0 |
+| Newer notes in the changelog | Current version, latest documented version, and the grouped delta | 0 |
+| Unreadable changelog, vault path, or wrong arguments | A short message on standard error, no stack trace | 2 |
 
-`--json` prints `{ package, currentVersion, latestVersion, updateAvailable, status, upgradeCommand?, error? }` on standard output, with `status` one of `up-to-date`, `update-available`, `unpublished` or `error`, and `latestVersion` `null` when unknown. Wrong arguments exit 2.
+`--json` prints `{ package, currentVersion, latestVersion, updateAvailable, status, message, changelogDelta }`. Wrong arguments exit 2.
+
+## What's New (`whats-new`)
+
+```sh
+npx sovereign-ooxml-text-extract whats-new --state ./whats-new.json
+npx sovereign-ooxml-text-extract whats-new --state ./whats-new.json --dismiss
+```
+
+`whats-new` is user-initiated. It prints local release notes since the last dismissed version. `--dismiss` records the current version in the `--state` file you choose. The state path must be a regular file path: symlink paths, paths under `.vault`, `vault`, or secret directories, and file-as-parent paths are refused with a clear error and a non-zero exit. Nothing is written unless you pass `--state`.
 
 ## Report a bug or request a feature
 
@@ -237,8 +247,9 @@ MIT. Copyright (c) 2026 Infinite Systems LLC. See [LICENSE](LICENSE).
 
 ### Updating (zero telemetry)
 
-- **Manual check**: `check-update [--json]` queries the npm registry once when you run it. Nothing checks in the background or at startup.
-- **Explicit opt-in upgrade**: `update [--dry-run] [--json]` or `check-update --apply [--dry-run] [--json]` detects global npm/pnpm/yarn/bun installs and upgrades via direct argument list (no shell). Local `node_modules`, `npx` caches, and source checkouts are never modified; the exact upgrade command is printed instead.
+- **Manual check**: `check-update [--changelog <file>] [--manifest <file>] [--json]` compares this version with the local changelog when you run it. Nothing checks in the background or at startup, and `check-update` makes no network request.
+- **What's New**: `whats-new --state <file> [--dismiss] [--json]` prints dismissible first-launch notes and stores the last seen version in the path you choose.
+- **Explicit opt-in upgrade**: `update [--dry-run] [--json]` queries the npm registry once because you ran it, then detects global npm/pnpm/yarn/bun installs and upgrades via direct argument list (no shell). Local `node_modules`, `npx` caches, and source checkouts are never modified; the exact upgrade command is printed instead.
 - **Offline build-age hint**: when a build is more than 90 days past its release date, interactive terminals receive one neutral stderr line suggesting `check-update`. Zero network calls, zero state files, and strictly suppressed in CI, non-TTY pipes, `--json`, `--format=json`, `--quiet`, or when `NO_UPDATE_NOTIFIER=1` is set.
 
 ## More from Tyler

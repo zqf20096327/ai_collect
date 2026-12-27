@@ -19,16 +19,17 @@
   <a href="#models"><img alt="Qwen" src="https://img.shields.io/badge/Qwen4-local-615CED?style=flat-square&logo=qwen&logoColor=white"></a>
 </p>
 
-<p align="center"><a href="#-news">News</a> · <a href="#quick-start">Quick start</a> · <a href="#use-cases">Use cases</a> · <a href="#models">Models</a> · <a href="#options">Options</a></p>
+<p align="center"><a href="#-news">News</a> · <a href="#quick-start">Quick start</a> · <a href="#leaderboard">Leaderboard</a> · <a href="#use-cases">Use cases</a> · <a href="#models">Models</a> · <a href="#options">Options</a></p>
 
 <p align="center">
   <img alt="Kalino: one core, any desktop, any model" src=".github/assets/poster.svg" width="100%">
 </p>
 
-[Kalino](https://heykalino.com/docs/) is the open-source Skydive: a voice agent for your computer. Say what you want, and it clicks, types and opens things while you watch. It answers in 1.5 s, keeps listening while it works, and can run self-hosted and private.
+[Kalino](https://heykalino.com/docs/) is the open-source Skydive: a voice agent for your computer. Say what you want, and it clicks, types and opens things while you watch. It ranks #1 among open-source Skydive alternatives in [SkyBench](#leaderboard). It answers in 1.5 s, keeps listening while it works, and can run self-hosted and private.
 
 ## 🔥 News
 
+- 🏆 **2026-12-27** Kalino ranks #1 among open-source Skydive alternatives on both macOS and Linux in [SkyBench](https://0xtigerclaw.github.io/skybench/)! 🎉
 - 🎉 **2026-12-25** We released [Kalino 0.2.1](https://github.com/anycua/kalino/releases/tag/v0.2.1). It's faster, more accurate, and can run longer sequences of steps in one go.
 - 🎬 **2026-12-25** We uploaded a demo video to YouTube, 👉 [see Kalino in action](https://www.youtube.com/watch?v=VuxPY-w-cfQ).
 - 🎉 **2026-12-23** We released [Kalino 0.2.0](https://github.com/anycua/kalino/releases/tag/v0.2.0), rebuilt in Rust, with Windows support.
@@ -77,6 +78,17 @@ To switch how you sign in, or to log out:
 kalino login
 kalino logout
 ```
+
+## Leaderboard
+
+<p align="center">
+  <a href="https://0xtigerclaw.github.io/skybench/"><img alt="SkyBench on macOS: Kalino 0.2.1 with Claude Opus 5.6 is first among open-source agents, with 3 of 3 forms right in 68 s and $0.54 for each" src=".github/assets/skybench-mac.png" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://0xtigerclaw.github.io/skybench/"><img alt="SkyBench on Linux: Kalino 0.2.1 with Claude Opus 5.6 is first, with 5 of 5 forms right in 47 s and $0.35 for each" src=".github/assets/skybench-linux.png" width="100%"></a>
+</p>
+<p align="center"><em>The <a href="https://0xtigerclaw.github.io/skybench/">SkyBench</a> leaderboard on December 27, 2026. Perfect scores are ordered by time.</em></p>
 
 ## Use cases
 

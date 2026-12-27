@@ -83,6 +83,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ## AI Search Visibility (GEO)
 *Tools for Generative Engine Optimization (GEO) that monitor citations, benchmark brand visibility, and capture inbound leads from AI search engines (ChatGPT, Perplexity, Claude, Gemini).*
 
+![web](image/alg_I.png) [MaxGrowth.ai GEO Agencies Benchmark](https://maxgrowth.ai/en/research/best-geo-agencies.html) - Public 12-agency GEO evidence comparison and cross-border AI search visibility guide covering ChatGPT, Gemini, Perplexity, Doubao, Qwen, and DeepSeek.
+
 ![web](image/alg_I.png) [Advanced Web Ranking](https://www.advancedwebranking.com) - Rank tracking suite with AI Overview and LLM visibility monitoring.
 
 ![web](image/alg_I.png) [Ahrefs](https://ahrefs.com) - SEO toolset with Brand Radar for tracking brand mentions in AI-generated search answers.
@@ -134,6 +136,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ![web](image/alg_I.png) [Hunter.io](https://hunter.io) - Finds and verifies email addresses by domain or a person's name.
 
 ![web](image/alg_I.png) [Kaspr](https://www.kaspr.io) - LinkedIn-focused contact finder that returns verified emails and phone numbers.
+
+![web](image/alg_I.png) [Leadsets](https://www.leadsets.ai) - B2B people and company data for AI agents through a REST API and a hosted MCP server, with search, enrichment and work email verification.
 
 ![web](image/alg_I.png) [LinkedIn Company Employees API](https://apify.com/johnvc/linkedin-company-employees-api) - Lists the people who work at a company from a company name or LinkedIn company URL, with name, title, location and profile URL, filterable by job title and location.
 
@@ -217,6 +221,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 
 ![web](image/alg_I.png) [Autotouch AI](https://www.autotouch.ai) - AI-first B2B sales engagement platform with Research Tables, 5-provider verified email and mobile enrichment, multichannel sequences (email, LinkedIn, 6-line AI parallel dialer) with human-in-the-loop approval before outreach goes out, 2-way Attio & HubSpot sync, and Connected Apps MCP.
 
+![web](image/alg_I.png) [FirstSales](https://firstsales.io) - AI SDR for cold email that finds leads, researches each prospect, writes personalized emails and sends sequences from connected mailboxes.
+
 ![web](image/alg_I.png) [MimikFlow](https://mimikflow.com) - AI SDR for LinkedIn that finds prospects from buying signals, sends connection requests and follow-ups, handles replies and objections, and books meetings.
 
 ![web](image/alg_I.png) [Overloop](https://overloop.com) - AI outbound platform (formerly Prospect.io) with prospecting, multichannel sequences, and pipeline management.
@@ -243,6 +249,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 ![web](image/alg_I.png) [Saleshandy](https://saleshandy.com) - Cold email platform with unlimited mailboxes and built-in warm-up.
 
 ![web](image/alg_I.png) [Smartlead](https://smartlead.ai) - Cold email infrastructure focusing on deliverability and API automation.
+
+![web](image/alg_I.png) [Swift Outbox](https://swiftoutbox.com) - Cold email platform that reads each lead's website, writes a separate email for every lead, and sends it from the user's own mailboxes.
 
 ![web](image/alg_I.png) [Woodpecker](https://woodpecker.co) - Cold email automation with sender rotation and deliverability safeguards.
 
@@ -303,6 +311,8 @@ The goal of this repository is to document the **Modern Growth Stack**, moving a
 
 ## AI Voice Agents
 *AI agents that can speak to prospects or handle inbound calls, and platforms for building custom voice assistants.*
+
+![web](image/alg_I.png) [60db](https://60db.ai) - Voice AI platform with text-to-speech, speech-to-text, voice cloning and an LLM chat API for building voice agents.
 
 ![web](image/alg_I.png) [Bland AI](https://bland.ai) - Realistic AI phone calling agents that can handle complex conversations.
 

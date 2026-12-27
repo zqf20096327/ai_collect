@@ -22,7 +22,7 @@ dependencies** — only the Nim standard library.
 
 - Nim >= 2.0 (tested with Nim 2.2.12, macOS arm64; runs on Linux and Windows,
   where OpenBLAS is loaded dynamically when present)
-- Nimble (for `nimble build` / `nimble test`)
+- Nimble (for `nimble test`)
 
 ## Install / use as a Nimble package
 
@@ -38,18 +38,20 @@ Or install the latest development version straight from GitHub:
 nimble install https://github.com/bung87/tract@#head
 ```
 
-From a checkout:
+From a checkout, run the tests with:
 
 ```sh
-nimble build          # builds the `tract` CLI
-nimble test           # runs the test suite
+nimble test
 ```
+
+tract is a library-only package: Nimble does not build or install an executable,
+and GitHub releases contain no prebuilt binaries.
 
 To use it from another project, add it as a dependency in your `.nimble` file
 (or run `nimble develop` inside a checkout):
 
 ```nim
-requires "tract >= 0.5.2"
+requires "tract >= 0.8.0"
 ```
 
 ## Quick start
@@ -81,10 +83,12 @@ let outputs = state.run(@[inputTensor])   # seq[Tensor]
 
 ### Core types
 
-- `Tensor` — row-major raw bytes with a `DType` and `shape`; helpers include
+- `Tensor` — row-major raw bytes with a `DType` and `shape` (`t.data` is an
+  inline var accessor over the backing byte sequence); helpers include
   `tensor(shape, data)`, `fromSlice[T]`, `fromRawBytes`, `zeros`, `ones`,
   `full`, `scalar`, `toSeq[T]`, `toFloats`, `convertTo`, `reshape`, `flatten`,
-  `allClose`, `at[T]`.
+  `allClose`, `at[T]`, and `newTensorView(t, shape)` which builds a zero-copy
+  view sharing the backing bytes (`t.reshape` keeps its copying semantics).
 - `DType` — `bool`, `u8/u16/u32/u64`, `i8/i16/i32/i64`, `f16/bf16/f32/f64`,
   with `parseDType("float32")`, `promoteDTypes`, `dtypeSize`.
 - `Fact` — a `DType` plus `seq[Dim]`; parses/renders the tract format
@@ -111,9 +115,16 @@ let outputs = state.run(@[inputTensor])   # seq[Tensor]
   fusion into Softmax's reduction passes (`fusedAdd`), and dead code elimination
   (shared intermediate nodes are kept whenever other consumers or graph
   outputs still reference them).
-- `runtime.nim` — `Runnable`, `State`, `Runtime`.
-- `src/tract.nim` — library entry point (re-exports the modules) and the
-  `tract` CLI.
+- `runtime.nim` / `execplan.nim` — `Runnable`, `State`, `Runtime`. `State.run`
+  executes a cached static plan per concrete input shape/dtype signature
+  (slot layout, use counts and concrete output shapes precomputed once) and
+  recycles non-output intermediate `Tensor` buffers through a state-local
+  pool at their last consumer; `state.lastPlanStats(inputs)` reports pool
+  hits/misses, retained buffers/bytes and in-place counts. In-place unary/binary
+  writes are available as an opt-in (`state.planCache.inPlace = true`).
+- `profile.nim` — per-node execution profiling with `profile(runnable, inputs,
+  runs, warmup)` or `profileModel`, `summarizeOps`, and `formatProfile`.
+- `src/tract.nim` — library entry point (re-exports the modules).
 
 ### Supported ONNX operators
 
@@ -125,7 +136,7 @@ Element-wise: `Add`, `Sub`, `Mul`, `Div`, `Pow`, `Max`, `Min`, `Mod`, `PRelu`,
 `Clip`.
 
 Comparisons/logic: `Equal`, `Greater`, `GreaterOrEqual`, `Less`,
-`LessOrEqual`, `And`, `Or`, `Xor`, `Not`, `Where`.
+`LessOrEqual`, `And`, `Or`, `Xor`, `Not`, `IsNaN`, `Where`.
 
 Neural net: `Softmax` (legacy and opset 13+ semantics), `LogSoftmax`,
 `MatMul`, `Gemm`, `Conv` (1D convolutions lowered to height-1 2D kernels;
@@ -138,7 +149,7 @@ default Sigmoid/Tanh gates).
 
 Shape/array: `Reshape` (0/-1/allowzero), `Flatten`, `Squeeze`, `Unsqueeze`,
 `Transpose`, `Concat`, `Split`, `Slice` (negative indices, steps), `Gather`,
-`Pad` (constant/reflect/edge), `Tile`, `Expand`, `Shape` (start/end),
+`GatherElements`, `Pad` (constant/reflect/edge), `Tile`, `Expand`, `Shape` (start/end),
 `ConstantOfShape`, `Range`, `Cast`, `Identity`, `Dropout` (inference mode),
 `Resize`/`Upsample` (nearest/linear, common coordinate transformation and
 nearest modes), `Constant`.
@@ -148,6 +159,9 @@ Reductions/indexing: `ReduceSum`, `ReduceMean`, `ReduceMax`, `ReduceMin`,
 `ReduceSumSquare`, `ArgMax`, `ArgMin`, `CumSum`, `TopK`,
 `ScatterND` (reduction `none`), `ScatterElements` (reduction `none`),
 `QuantizeLinear`, `DequantizeLinear`.
+
+Signal processing: `STFT` (`onesided` / full spectrum, custom or default
+rectangular window, inferred or explicit frame length, real and complex input).
 
 Control flow & random: `If` (`then_branch`/`else_branch` subgraphs, outer
 tensor scope captured explicitly; output facts follow `then_branch`),
@@ -161,30 +175,33 @@ Both legacy attribute-based forms (for example opset 7/9/11 `Slice`, `Pad`,
 `Clip`, `Squeeze`, `Unsqueeze`, `Split`, `ReduceSum`, `TopK`) and newer
 input-based forms are handled by the importer.
 
-### CLI
+### Runtime threading
 
-```sh
-nimble build
-./tract info  tests/data/mobilenetv2-7.onnx
-./tract dump  tests/data/mobilenetv2-7.onnx [--optimize]
-./tract run   tests/data/mobilenetv2-7.onnx tests/data/grace_hopper_3_224_224.f32.raw \
-              --raw --fact 1,3,224,224,f32 --top 5 --output logits.npy
-./tract run   model.onnx input.npy -o output.npy
-./tract bench model.onnx input.npy --runs 20 --warmup 2
-```
-
-`run` and `bench` accept `.npy` inputs by default; `--raw` reads raw
-little-endian bytes whose shape/dtype come from the model input fact or
-`--fact`. Multiple inputs can be given with repeated `--input name=file.npy`.
-
-Global option `--threads N` selects the number of worker threads for any
-command (also configurable via the `TRACT_THREADS` environment variable or
-`setThreadCount` from Nim). By default the worker pool uses the performance
-cores on Apple Silicon. On Linux the default also respects container cgroup
-CPU quotas (cgroup v2 `cpu.max` and v1 `cfs_quota_us`/`cfs_period_us`) and
-`sched_getaffinity` CPU masks; elsewhere it uses the detected processor count.
+`setThreadCount(n)` or the `TRACT_THREADS` environment variable configures the
+worker thread count (must be set before the pool starts to change the number of
+worker threads created; `setThreadCount` after startup still caps per-job worker
+participation). Precedence is `setThreadCount` > `TRACT_THREADS` env var >
+`-d:tractDefaultThreads` > auto-detected default. By default the worker pool uses
+the performance cores on Apple Silicon. On Linux the default also respects
+container cgroup CPU quotas (cgroup v2 `cpu.max` and v1 `cfs_quota_us`/`cfs_period_us`)
+and `sched_getaffinity` CPU masks; elsewhere it uses the detected processor count.
 Pools of 32+ threads use a shorter idle spin before sleeping to limit
-hyperthread-sibling contention.
+hyperthread-sibling contention. Multiple host threads may run separate `Model` instances concurrently;
+each parallel region publishes an independent job to the shared pool and
+participating workers claim chunks dynamically from open jobs, so concurrent
+sessions overlap instead of serializing on a global dispatch lock. Callbacks
+must not call `parallelFor` recursively. Each `State` (including its cached
+execution plan and buffer pool) is a single-session object and must stay on one
+thread; concurrent host threads should each `spawnState` their own state.
+Under the default ORC memory manager (refcounts are not atomic), each
+`Model`/`Runnable`'s `Tensor` references must stay on one thread unless built
+with `--mm:atomicArc`.
+
+Compile-time thread count option (default behavior unchanged when omitted):
+
+- `-d:tractDefaultThreads=N` (`N >= 1`) sets the default thread count when neither
+  `setThreadCount` nor `TRACT_THREADS` was provided. `TRACT_THREADS` and
+  `setThreadCount` still take precedence.
 
 ### Performance
 
@@ -199,17 +216,29 @@ avoiding slow reference Netlib BLAS. On Windows OpenBLAS is loaded from
 `openblas_set_num_threads` thread control for outer worker bands). 64-bit
 integer OpenBLAS builds (`libopenblas64_`) are not loaded by the 32-bit CBLAS
 interface.
-`OPENBLAS_NUM_THREADS` controls OpenBLAS thread count (Accelerate uses its own
-policy or `BLASSetThreading`). Batched BLAS MatMul runs on our worker pool with
-single-threaded BLAS per worker (restoring the previous policy on the main
-thread afterwards). Vector MatMul (`M=1` or `N=1`) uses `cblas_sgemv` (or a
+OpenBLAS threading follows tract's execution mode: outer parallel bands and
+convolution slices keep it single-threaded, while direct main-thread GEMM/GEMV
+calls use one thread when tract has multiple workers and the startup OpenBLAS
+default when tract is single-threaded. The policy is reapplied on the next BLAS
+call after `setThreadCount`. Explicit `OPENBLAS_NUM_THREADS`,
+`GOTO_NUM_THREADS` or `OMP_NUM_THREADS` settings take precedence. A positive
+setting other than 1 is left untouched and outer BLAS parallel bands run only
+when OpenBLAS's effective thread count is 1; a requested value of 1 is enforced
+through `openblas_set_num_threads` as well, because OpenMP builds can ignore
+`OPENBLAS_NUM_THREADS`. Accelerate uses its own policy or `BLASSetThreading`;
+batched BLAS MatMul runs on our worker pool with single-threaded BLAS per
+worker and restores the previous Accelerate policy on the main thread
+afterwards. Vector MatMul (`M=1` or `N=1`) uses `cblas_sgemv` (or a
 parallel pure-Nim GEMV without BLAS). Without BLAS, `MatMul`/`Gemm` fall back
 to parallel, cache-panel-blocked 4x16 SIMD FMA tiles with fused bias/GELU
 epilogue. On x86 (gcc/clang) pure-Nim `MatMul`/`Gemm` and 1x1/im2col conv 4x16
 kernels also build runtime-dispatched AVX2+FMA and AVX-512F+FMA variants
 selected via `__builtin_cpu_supports`, so binaries stay portable to baseline
-x86-64 CPUs (`-d:tractNoAvx2` disables these wider variants; MSVC builds use
-the baseline kernels). Non-AMX `sysConv*` BLAS paths apply on Linux, Windows
+x86-64 CPUs. Float32 depthwise 3x3, float32 pointwise unary activations and
+binary / scalar-broadcast arithmetic additionally build runtime-dispatched
+AVX2+FMA variants (used at `x86SimdLevel() >= 2`, including AVX-512 hosts).
+`-d:tractNoAvx2` disables these wider variants; MSVC builds use the baseline
+kernels. Non-AMX `sysConv*` BLAS paths apply on Linux, Windows
 and POSIX hosts when `systemBlasAvailable()` and thread control allow it.
 `-d:tractNoBlas` disables runtime BLAS (including BLAS conv paths);
 `-d:tractNoAmx` skips the macOS AMX specialization to exercise the BLAS (or,
@@ -218,7 +247,7 @@ disables only the non-AMX BLAS convolution path.
 
 
 The CPU runtime is tuned for convolution-heavy vision models (build with
-`nimble build -d:release`):
+`-d:release`):
 
 - 1x1 convolutions use a 4x16 register-blocked tile kernel that compiles to
   NEON FMA instructions, K-unrolled 4x, with compile-time specialized epilogues
@@ -244,7 +273,26 @@ The CPU runtime is tuned for convolution-heavy vision models (build with
   outside the AMX path use a K-vectorized GEMV path with four 4-lane accumulators.
 - Group-1 convolutions with other kernel sizes, strides, dilations or padding
   are lowered to im2col + the same 1x1 GEMM kernel; depthwise 3x3 convolutions
-  use branch-free pad-1 vector kernels for both stride 1 and stride 2.
+  use branch-free pad-1 vector kernels for both stride 1 and stride 2, with
+  runtime-dispatched AVX2+FMA variants on x86.
+- Pointwise kernels avoid unnecessary memory passes and allocations: scalar
+  broadcasts (`Add`/`Sub`/`Mul`/`Div` with a scalar operand) and last-axis
+  broadcasts whose inner stride is 0 or 1 run specialized contiguous row loops
+  (switching on the operator outside the inner loop, parallelized across rows
+  for large tensors) instead of decoding coordinates per element. Unary,
+  binary, `Clip`, `Softmax`, `Conv`, `MatMul`, `Gemm`, pooling and norm kernels
+  accept reusable caller/pool output buffers (`dst`) and fall back to a fresh
+  uninitialized tensor whenever shape, dtype or capacity differs.
+- `Reshape`, `Flatten`, `Squeeze` and `Unsqueeze` in graph evaluation are
+  zero-copy views (`newTensorView` sharing the backing bytes and holding the
+  owner alive). `State.run` plans static slot shapes and lifetimes once per
+  input signature, returns last-use intermediate buffers to its pool, and
+  never recycles model inputs, model outputs, constants or buffers shared
+  with a view. Control-flow (`If`/`Loop`) models and highly dynamic shape
+  streams fall back to the stateless executor. In-place unary/binary ops on
+  exclusive last-use intermediates exist behind `state.planCache.inPlace`
+  (off by default: out-of-place broadcast kernels measured faster in local
+  benchmarks).
 - The optimizer fuses Conv + Relu/Clip and Conv + Add (residual) into the
   convolution epilogue, removing most pointwise passes from MobileNetV2-style
   graphs.
@@ -258,6 +306,22 @@ The CPU runtime is tuned for convolution-heavy vision models (build with
   pooling, transpose, reduce and top-k kernels that overwrite every output
   byte allocate uninitialized buffers (`newTensorRaw`) instead of zeroing
   them first (and MaxPool only allocates its indices tensor when requested).
+
+### Operator profiling
+
+Use `profile(runnable, inputs, runs, warmup)` (or `profileModel`) to measure
+per-node `evalOp` wall time after warmup and aggregate it by operator type,
+or run the developer CLI with `--profile`:
+
+```nim
+let r = im.intoRunnable()
+echo formatProfile(profile(r, @[inputTensor], runs = 50, warmup = 10), topN = 20)
+```
+
+```sh
+nim c -d:release --path:src -o:/tmp/tract-cli tools/tract_cli.nim
+/tmp/tract-cli bench model.onnx input.npy --threads 2 --warmup 5 --runs 30 --profile --top 15
+```
 
 Cross-engine end-to-end comparison on MobileNetV2 (`mobilenetv2-7.onnx`,
 f32, full graph optimizations enabled, Apple M1, macOS 27.3.1, re-measured
@@ -279,7 +343,7 @@ sessions; values below are medians of the five session mins / medians):
 
 Measurement notes:
 
-- tract: `tract bench <model> <grace_hopper.raw> --raw --runs 50 --warmup 10`
+- tract: local developer driver `tools/tract_cli.nim` with `bench <model> <grace_hopper.raw> --raw --runs 50 --warmup 10`
   (Nim 2.2.12 `-d:release` build; AMX is enabled by default on macOS). The
   default worker count uses performance cores only. Routing main-thread
   non-AMX convolutions to single-threaded Accelerate `cblas_sgemm` makes
@@ -298,7 +362,8 @@ Measurement notes:
 
 ### Operator and fusion microbenchmarks
 
-`tools/bench_ops.nim` benchmarks Softmax, Transpose, GELU/Erf, LayerNorm and
+`tools/bench_ops.nim` benchmarks Softmax, Transpose, GELU/Erf, LayerNorm,
+Conv1x1/Conv3x3, Depthwise 3x3 (stride 1/2), scalar-broadcast `Mul`/`Add`, and
 linear-layer `MatMul`/`Gemm` shapes (including ViT attention shapes) plus fused
 graph patterns (`MatMul+Bias`, exact GELU subgraph, `MatMul+Bias+GELU`,
 `Residual Add+LayerNorm`), reporting median/min latency, compute node counts,
@@ -399,7 +464,7 @@ This runs:
 
 1. `tests/tcore.nim` — facts/dims/tensors/npy, symbolic model building,
    runtime checks, error handling, optimizer and API behavior.
-2. `tests/tfixtures.nim` — runs 25 generated ONNX fixture models (189 outputs
+2. `tests/tfixtures.nim` — runs 28 generated ONNX fixture models (201 outputs
    covering all supported op families, including legacy opsets) and compares
    them against golden `.npy` outputs produced by `onnxruntime`.
 3. `tests/tmobilenet.nim` — MobileNetV2 on `grace_hopper`: checks that

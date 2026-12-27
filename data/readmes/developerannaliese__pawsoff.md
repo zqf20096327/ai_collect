@@ -6,6 +6,7 @@ PawsOff stops that. It sits between you and every AI tool, swaps real personal d
 
 Zero npm dependencies. Runs entirely on Node built-ins. Nothing phones home.
 
+[![Pawsoff MCP server](https://mcprush.com/badge/pawsoff-mcp/card.svg)](https://mcprush.com/to/pawsoff-mcp?ref=badge)
 [![npm](https://img.shields.io/npm/v/pawsoff)](https://www.npmjs.com/package/pawsoff)
 
 ## Quick start
@@ -54,6 +55,7 @@ PawsOff runs as an [MCP server](https://modelcontextprotocol.io/) so Claude Code
 
 ```bash
 pawsoff init --mcp    # adds PawsOff as a Claude Code MCP server
+pawsoff mcp           # starts the MCP server directly
 ```
 
 Or configure manually in `.claude/settings.json`:
@@ -154,7 +156,7 @@ redact:
   # local_model: "ollama:pawsoff-detect"
 ```
 
-When multiple rules match the same file, the strictest rule wins. Rules are evaluated as: `allow` < `warn` < `review` < `block` for edits, and `allow` < `redact` < `block` for reads.
+When multiple rules match the same file, the strictest rule wins. Rules are evaluated as: `allow` < `warn` < `review` < `block` for edits, and `allow` < `redact` < `block` for reads. An `ai_read: allow` rule exempts a path from the global `redact: enabled` default, but if an explicit `ai_read: redact` rule also matches the same path, redact wins. To let specific detector types through on a path that is being redacted, use `allow_types` on the rule that matches.
 
 | Directive | Effect |
 |-----------|--------|

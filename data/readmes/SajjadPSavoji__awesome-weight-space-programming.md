@@ -5,7 +5,7 @@
 **Language models that read, edit and write the weights of other neural networks directly, without gradient descent.**
 
 [![Last commit](https://img.shields.io/github/last-commit/SajjadPSavoji/awesome-weight-space-programming?color=green)](https://github.com/SajjadPSavoji/awesome-weight-space-programming/commits/main)
-![Entries](https://img.shields.io/badge/entries-846-blue)
+![Entries](https://img.shields.io/badge/entries-852-blue)
 ![Updated](https://img.shields.io/badge/updated-daily-orange)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](LICENSE)
@@ -16,18 +16,18 @@
 
 ## 🔥 Recently Added
 
+- **2026-12-27** · [Mad-Deecent/wsp-evolve](https://github.com/Mad-Deecent/wsp-evolve) (Tools, Harnesses and Agent Skills)
+- **2026-12-27** · [DeepWeightBench](https://github.com/Exorust/deepweightbench) (Benchmarks and Evaluations)
+- **2026-12-27** · [Anatomy of Single-Shot Weight-Space Programming: Sparse Zero-Gradient Edits Break Reasoning Loops, While Long-CoT LoRA Recovers Precision](https://github.com/mabdullahasif/anatomy-of-wsp) (Analyses and Critiques)
+- **2026-12-27** · [WSP vs LoRA vs Training from Scratch: How Model Choice Shapes Planetary Crater Counts](https://github.com/zubin-zhou/Crater-WSP-LoRA-Scratch) (Scientific Models)
 - **2026-12-26** · [dakshjain24/lwsp](https://github.com/dakshjain24/lwsp) (Tools, Harnesses and Agent Skills)
 - **2026-12-26** · [Gogun: Weight-Space Programming](https://github.com/jun0101oo/gogun) (Games)
+- **2026-12-26** · [Sudarsh3301/voice-patches](https://github.com/Sudarsh3301/voice-patches) (Audio and Speech Models)
+- **2026-12-26** · [devesh2003/weight-bourne](https://github.com/devesh2003/weight-bourne) (Repairing behavior)
 - **2026-12-26** · [semihuzundal13/WSP-Surgeon](https://github.com/semihuzundal13/WSP-Surgeon) (Analyses and Critiques)
 - **2026-12-26** · [harlyn1/weight-space-insurance](https://github.com/harlyn1/weight-space-insurance) (Analyses and Critiques)
 - **2026-12-25** · [System One Decision Models for Weight-Space Programming](https://github.com/SSB-Coder/DWSP) (Repairing behavior)
 - **2026-12-25** · [WSP4VLA: Cross-Task Generalization in Weight Space Programming for Vision-Language-Action Models](https://arxiv.org/abs/2612.41035) (Vision-language-action models)
-- **2026-12-24** · [wsp-lab](https://github.com/Priyanshu-5257/wsp-lab) (Tools, Harnesses and Agent Skills)
-- **2026-12-24** · [Weight-Space Claude](https://github.com/nihilistau/weight-space-claude) (Analyses and Critiques)
-- **2026-12-24** · [Rekigan/minatar-weights-vs-python](https://github.com/Rekigan/minatar-weights-vs-python) (Analyses and Critiques)
-- **2026-12-23** · [Which Weights Should Change, and by How Much? Machine Unlearning with Language Agents](https://arxiv.org/abs/2612.37502) (Other Domains)
-- **2026-12-23** · [Defeating the Backdoor-Defense Playbook: Can an LLM Weave an Unremovable Weight-Space Backdoor?](https://arxiv.org/abs/2612.37432) (Implanting behavior (backdoors))
-- **2026-12-23** · [Weight-Space Programming as Knowledge Editing: An Exploratory Study of Agent Strategies](https://arxiv.org/abs/2612.36214) (Repairing behavior)
 
 ## 🧭 Milestones
 
@@ -40,8 +40,8 @@
 ## Contents
 
 - [🌟 The Original Report](#-the-original-report) (1)
-- [💬 Language Models](#-language-models) (89)
-  - [Repairing behavior](#repairing-behavior) (65)
+- [💬 Language Models](#-language-models) (90)
+  - [Repairing behavior](#repairing-behavior) (66)
   - [Reading and predicting from weights](#reading-and-predicting-from-weights) (3)
   - [Writing networks from scratch](#writing-networks-from-scratch) (14)
   - [Implanting behavior (backdoors)](#implanting-behavior-backdoors) (6)
@@ -57,13 +57,13 @@
 - [🎮 Games](#-games) (15)
 - [🧪 Quantum Circuits](#-quantum-circuits) (3)
 - [🧪 Diffusion and Generative Media Models](#-diffusion-and-generative-media-models) (3)
-- [🧪 Audio and Speech Models](#-audio-and-speech-models) (2)
+- [🧪 Audio and Speech Models](#-audio-and-speech-models) (3)
 - [🧪 Other Curated Lists](#-other-curated-lists) (6)
 - [🧪 Medical Imaging](#-medical-imaging) (3)
-- [🧪 Scientific Models](#-scientific-models) (8)
-- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (26)
-- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (31)
-- [🔍 Analyses and Critiques](#-analyses-and-critiques) (73)
+- [🧪 Scientific Models](#-scientific-models) (9)
+- [📊 Benchmarks and Evaluations](#-benchmarks-and-evaluations) (27)
+- [🛠️ Tools, Harnesses and Agent Skills](#-tools-harnesses-and-agent-skills) (32)
+- [🔍 Analyses and Critiques](#-analyses-and-critiques) (74)
 - [📜 Foundations: Weight Programming Before WSP](#-foundations-weight-programming-before-wsp) (195)
   - [Hand-set and compiled weights](#hand-set-and-compiled-weights) (19)
   - [Rule insertion and extraction](#rule-insertion-and-extraction) (12)
@@ -121,12 +121,17 @@
 <a id="repairing-behavior"></a>
 
 <details>
-<summary><b>Repairing behavior (65)</b></summary>
+<summary><b>Repairing behavior (66)</b></summary>
 
 - **[System One Decision Models for Weight-Space Programming](https://github.com/SSB-Coder/DWSP)**  
   Shashank S Bhat · *GitHub* · 2026-12-25 · `💻 code / results`  
   [[Code](https://github.com/SSB-Coder/DWSP)] ![GitHub stars](https://img.shields.io/github/stars/SSB-Coder/DWSP?style=social)  
   A controller built from d1-Omni-600M chose the layer, channel groups and edit strength for reversible edits to Qwen3.5-2B-Base. A fixed executor computed updates from Qwen gradients. On CounterFact, the pretrained head had 726/4,000 strict successes and the random-start head 652/4,000. The paired difference was +1.85 points (95% interval −1.17 to +5.02).
+
+- **[devesh2003/weight-bourne](https://github.com/devesh2003/weight-bourne)**  
+  devesh2003 · *GitHub* · 2026-12-23 · `💻 code / results`  
+  [[Code](https://github.com/devesh2003/weight-bourne)] ![GitHub stars](https://img.shields.io/github/stars/devesh2003/weight-bourne?style=social)  
+  Fine-tunes Qwen4-35B-A3B on WeightSmith repair transcripts, then applies RL, and scores it on WeightBench (42 tasks) and 84 unseen planted faults. SFT v3 scores 0.325, against 0.255 for the base model and 0.535 for published Claude Opus 5.5. The base model with thinking on repairs 21 of 84 faults.
 
 - **[Weight-Space Programming as Knowledge Editing: An Exploratory Study of Agent Strategies](https://arxiv.org/abs/2612.36214)**  
   Nikolai Bolik, Artur Andrzejak · *Preprint* · 2026-12-22 · `📝 preprint`  
@@ -890,9 +895,4 @@
 - **[Reparameterizing Your Object Detectors for Weight Space Programming](https://arxiv.org/abs/2611.29882)**  
   Chien-Yao Wang · *Preprint* · 2026-11-23 · `📝 preprint`  
   [[Paper](https://arxiv.org/abs/2611.29882)]  
-  IR-ODWSP edits converged object detectors without backpropagation by lifting layers into function-preserving subspaces and folding back with no added parameters or FLOPs. It improves all 26/26 MS COCO settings across 17 detectors (up to +0.31 APs), +1.42 mAP on COCO-O, +2.95 mAP in zero-image repair and +2.79 AP in label-free weather adaptation.
-
-- **[Weight-space programming of Janus-Pro-1B](https://github.com/dataphysician/janus-pro-1b-wsp)**  
-  dataphysician · *GitHub* · 2026-11-23 · `💻 code / results`  
-  [[Code](https://github.com/dataphysician/janus-pro-1b-wsp)] ![GitHub stars](https://img.shields.io/github/stars/dataphysician/janus-pro-1b-wsp?style=social)  
-  An AI programmer (Kimi K3.1 Pro on Cerebras) rewrites a few neurons of Janus-Pro-1B in closed form, with no gradient train
+  IR-ODWSP edits converged object detectors without backpropagation by lifting layers into function-preserving subspaces and folding back with no added parameters or FLOPs. It improves all 26/26 M

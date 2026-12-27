@@ -28,7 +28,7 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 - **Own GPU kernels.** 130+ GLSL compute shaders (int8 dot-product matmuls, flash attention,
   split-K decode attention, fused norms, MoE dispatch) driven through raw Vulkan (`ash`). One
   GPU submit per generated token.
-- **Wide model support.** 43 architectures: dense, mixture-of-experts, hybrid (Gated DeltaNet, Mamba2, short convolutions) and
+- **Wide model support.** 44 architectures: dense, mixture-of-experts, hybrid (Gated DeltaNet, Mamba2, short convolutions) and
   looped models, with image, audio and speech input ([list](#supported-models)). 24 weight formats on the GPU, from `F32`
   down to `Q2_0`, 1.58-bit `PTQ1_0` and `MXFP4`.
 - **Speculative decoding.** Native NextN MTP draft heads (Qwen, GigaChat 4), DFlash / DFlash-2 block-diffusion drafters (Muse Glimmer, LFM3 1.7B), and lossless prompt-lookup (including adaptive `3–7`-token drafting on pure-attention models and lossless Mamba-2 state rollback on Nemotron-H / Cascade-3 / Bolt), all verified to be lossless (greedy output is identical with speculation on and off, and sampled DFlash-2 uses exact rejection sampling).
@@ -47,19 +47,19 @@ https://github.com/user-attachments/assets/a656eda9-a26e-41b3-9249-a7a4ffdd46f0
 
 ## Supported models
 
-**43 model architectures run natively**, from 0.6B models for old laptops to a 95B mixture-of-experts on a 12 GB card with 32 GB of RAM:
+**44 model architectures run natively**, from 0.6B models for old laptops to a 95B mixture-of-experts on a 12 GB card with 32 GB of RAM:
 
 | | Models |
 | :--- | :--- |
-| **Qwen** | Qwen4 35B 🖼️ · Qwen3.8 27B · Qwen3.5 (4B, 35B, 122B) · Qwen3 (0.6B-32B, 30B-A3B) · Qwen3-VL 🖼️ · Qwen3-ASR 🎤 · Qwen2 |
+| **Qwen** | Qwen4 35B 🖼️ · Qwen3.8 27B 🖼️ · Qwen3.5 (4B, 35B, 122B) 🖼️ · Qwen3 (0.6B-32B, 30B-A3B) · Qwen3-VL 🖼️ · Qwen3-ASR 🎤 · Qwen2 |
 | **Google** | Gemma 4 (E2B, E4B, 12B, 26B, 31B) 🖼️ 🎤 · DiffusionGemma 26B · Gemma 3 🖼️ · Gemma 2 |
 | **Meta** | Muse Glimmer 1.5 30B 🖼️ · Llama |
 | **OpenAI** | gpt-oss 20B, 120B · Whisper (tiny to large-v3-turbo) 🎤 |
-| **NVIDIA** | Nemotron 3 Nano 30B · Nemotron 3.5 Bolt 74B · Cascade-3 30B · Dory 2.0 4B · Nemotron-Labs-Diffusion 3B, 8B · Parakeet TDT 0.6B v3 🎤 |
+| **NVIDIA** | Nemotron 3 Nano 30B · Nemotron 3.5 Bolt 74B · Cascade-3 30B · Nemotron-H dense (untested) · Dory 2.0 4B · Nemotron-Labs-Diffusion 3B, 8B · Parakeet TDT 0.6B v3 🎤 |
 | **Mistral** | Mistral 5 / NemoChonk Nano 95B · Mistral Small 3.1, 3.2 · Ministral 3 · Devstral |
 | **Liquid AI** | LFM3 1.7B · LFM2.5 (2.6B, 8B-A1B, 24B-A2B) |
 | **DeepSeek, GLM, Kimi** | DeepSeek V2, V3, R1 · GLM-4 to GLM-4.7, GLM-4.7-Flash · Kimi-K2 |
-| **And more** | Cohere Transcribe 2.0 🎤 · GigaChat 4 37B · Raon-1 mini · ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · Phi-3, 3.5 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
+| **And more** | Cohere Transcribe 2.0 🎤 · GigaChat 4 37B · Raon-1 mini · ZAYA1, ZAYA1.5 8B · Flint 1.1 40B · SenseNova Loop 9B · Relic-Y2K 20B · Spark X2.5, X2.6 · MiniCPM5 · Phi-3, 3.5, 4 · OLMo 2 · Bienenelfe · Xing4.0 · Inkling-2-Mini, Neutrino-2 · Nanbeige4.3 · Ornith · RVN · Ternary-Bonsai |
 
 🖼️ image input · 🎤 audio input (Gemma 4: E2B, E4B and 12B)
 
@@ -81,6 +81,7 @@ RX 6700 XT, Vulkan backend, `ocak bench --prompt-tokens 512 --decode-tokens 64` 
 | Qwen3.5-4B Q4_K_M | 2.6 GiB | 2275 | 106 |
 | Gemma 4 E4B Q4_K_M | 4.6 GiB | 1893 | 90 |
 | gpt-oss-20b Q4_K_M (MoE) | 10.8 GiB | 1683 | 109 |
+| Neutrino-2 (26B MoE compressed to 1.5 bits) | 4.9 GiB | 1386 | 67 |
 | Ornith-1.5-9B Q4_K_M (with MTP, 2026-12-14) | 5.4 GiB | 1122 | 122 |
 | Xing4.0-29B-A4B IQ3_M (MoE) | 12.9 GiB | 1054 | 56 |
 | Nemotron-Labs-Cascade-3-30B-A3B IQ4_XS (MoE, VRAM + host) | 17.0 GiB | 1074 | 89 |
@@ -154,7 +155,7 @@ tested models that suit your graphics card, RAM and free disk space, and downloa
 
 ```bash
 # Get a model from Hugging Face into ~/models (owner/repo[:QUANT], default Q4_K_M;
-# a split GGUF, -00001-of-0000N, comes with all its parts)
+# a split GGUF, -00001-of-0000N, comes with all its parts). Run it again to check the file: a damaged one is replaced
 ocak pull unsloth/Qwen3-4B-GGUF
 # With the model's drafter, a small helper for faster answers, where the repository has one
 ocak pull meta-models/Muse-Glimmer-1.5-30B-GGUF --drafter
@@ -217,9 +218,9 @@ run `cargo build --release`.
 .\ocakd.exe --models-dir C:\models --port 8090
 ```
 
-- The Vulkan backend needs a Vulkan 1.3 GPU with `shaderFloat16`, `shaderInt8` and 8-bit storage
-  support (check with `vulkaninfo`). Older cards such as NVIDIA Maxwell (GTX 750 Ti) lack fp16
-  arithmetic and are rejected; use `--backend cpu` there (slow, but works for small models).
+- The Vulkan backend needs a Vulkan 1.3 GPU with `shaderInt8` and 8-bit storage
+  support (check with `vulkaninfo`). Older cards without fp16 arithmetic (`shaderFloat16`),
+  such as NVIDIA Maxwell (GTX 750 Ti), work too, but not with Qwen4.
 - The HIP backend (ROCm) is Linux-only; on Windows Ocak uses Vulkan, which is slower for large
   Mixture-of-Experts models such as Xing and Inkling.
 - GPU telemetry read from amdgpu sysfs is Linux-only, so power and temperature readings are not
@@ -250,5 +251,5 @@ run `cargo build --release`.
 
 ## License
 
-MIT — see [LICENSE](LICENSE). Release packages list the licences of the included Rust crates in
-`THIRD-PARTY-LICENSES.txt`.
+MIT — see [LICENSE](LICENSE). Code adapted from other projects is listed in [THIRD_PARTY.md](THIRD_PARTY.md). Release
+packages list the licences of the included Rust crates and of that code in `THIRD-PARTY-LICENSES.txt`.

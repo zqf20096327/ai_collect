@@ -597,6 +597,24 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 <!-- AUTO-GENERATED from CHANGELOG.md by scripts/stamp-whats-new.mjs — do not hand-edit between the ork:whats-new markers. -->
 <!-- Regenerated on `npm run build`; CI (`--check`) fails if this is stale. Full history: [CHANGELOG.md](CHANGELOG.md). -->
 
+**[v12.5.1](https://github.com/yonatangross/orchestkit/compare/v12.5.0...v12.5.1)** · 2026-12-27
+
+- **auto:** describe development goals, steady 59 test checks (#5975)
+- **docs:** say what agents really do, stop measuring on a failed step (#5973)
+- **memory:** run the memory commands through a linked folder (#5974)
+- **review-pr:** run own scripts through a linked account folder (#5971)
+- **site:** keep Get started visible on a phone and show a mail contact [deploy] (#5972)
+- …and 1 more (see [CHANGELOG.md](CHANGELOG.md))
+
+**[v12.5.0](https://github.com/yonatangross/orchestkit/compare/v12.4.0...v12.5.0)** · 2026-12-26
+
+- **doctor:** warn on plugin copies at two scopes and on the guard move (#5957)
+- **site:** changelog you can filter, search and link to (#5964)
+- **ci:** close 2 gaps in the check of our own workflow files (#5966)
+- **docs:** keep focus and filter when the changelog retries (#5965)
+- **review-pr:** run its own scripts on a marketplace install (#5963)
+- …and 5 more (see [CHANGELOG.md](CHANGELOG.md))
+
 **[v12.4.0](https://github.com/yonatangross/orchestkit/compare/v12.3.0...v12.4.0)** · 2026-12-23
 
 - **hooks:** announce that 13.0.0 moves the command guards (#5951)
@@ -645,21 +663,6 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) for details.
 - **site:** serve NLWeb Schema Feeds and name the map in robots.txt (#5778)
 - **skills:** cut the catalog to 35 skills (merge 9, remove 7) (#5760)
 - …and 12 more (see [CHANGELOG.md](CHANGELOG.md))
-
-**[v11.1.0](https://github.com/yonatangross/orchestkit/compare/v11.0.1...v11.1.0)** · 2026-12-11
-
-- **analytics:** opt-in outcome recorder for skill runs (#5719)
-- **analytics:** outcomes send, a dry run that prints the rows to send (#5734)
-- **evals:** guard-scorecard measured-record writer (#5731)
-- **evals:** measured record schema, publish rule and scrub (#5725)
-- **evals:** run the guard scorecard at each named commit (#5732)
-- …and 40 more (see [CHANGELOG.md](CHANGELOG.md))
-
-**[v11.0.1](https://github.com/yonatangross/orchestkit/compare/v11.0.0...v11.0.1)** · 2026-12-09
-
-- **ci:** add an invented canary digest to the private-names list (#5677)
-- rolling 2026-12-09 (hook-cut and lean-CI follow-ups, test diet 1b-1d, Claude Code mods docs) [deploy] (#5679)
-- scan bun.lock with OSV and Renovate before any npm lock goes (#5685)
 
 _See [CHANGELOG.md](CHANGELOG.md) for the full release history._
 <!--/ork-->

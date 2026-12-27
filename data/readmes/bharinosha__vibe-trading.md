@@ -23,12 +23,8 @@
 
 ## What it is
 
-Your personal multi-role trading research desk
 
-- Multi-role research desk: macro, fundamentals, quant, risk
-- Strategy backtests on your own data
-- Paper trading with live market data
-- Exports a structured daily research note
+Instead of juggling disconnected charting tabs and ad-hoc spreadsheets, independent investors rely on vibe-trading to coordinate specialized AI analyst roles within a unified market-investigation workbench. Dedicated macro, technical, and risk-review agents cross-examine thesis assumptions from contrasting angles, ingest live price feeds alongside earnings filings, and compile structured conviction memos before capital allocation decisions.
 
 ## Quick start
 

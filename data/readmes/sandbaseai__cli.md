@@ -1,7 +1,7 @@
 <p align="center">
   <h1 align="center">@sandbaseai/cli</h1>
   <p align="center">
-    <strong>SandBase CLI and MCP server for 26 AI clients. Search 3,900+ models and APIs, inspect prices, and track runs from your terminal.</strong>
+    <strong>SandBase CLI and MCP server for 26 AI clients. Search 4,500+ models and APIs, inspect prices, and track runs from your terminal.</strong>
   </p>
   <p align="center">
     English | <a href="./README.zh-CN.md">中文</a> | <a href="./README.ja.md">日本語</a> | <a href="./README.ko.md">한국어</a> | <a href="./README.es.md">Español</a> | <a href="./README.fr.md">Français</a> | <a href="./README.de.md">Deutsch</a> | <a href="./README.pt-BR.md">Português</a>
@@ -17,15 +17,20 @@
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 3,900+ AI models and APIs" width="100%">
+  <img src="https://raw.githubusercontent.com/sandbaseai/cli/main/.github/assets/sandbase-cli-hero.webp" alt="SandBase CLI connects AI clients to 4,500+ AI models and APIs" width="100%">
 </p>
 
 ---
 
 ## Start here
 
-Requires **Node.js 20 or newer**. Use CLI / MCP to connect your AI tools, or discover and call APIs directly from your terminal.
+**Try it without installing anything or getting an API key.** [Search models and APIs](https://sandbaseai.github.io/cli/catalog/) or [estimate a Qwen text request](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000). Change the input from 32,000 to 8,000 tokens to compare costs. The calculator uses a price snapshot and makes no model calls.
 
+[Try Exa web search](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Under `exa/search`, expand **Input types and inspection commands** and select **Load input types and limits** to verify that `query` is a required string. If you’re signed in to the CLI, copy `sandbase inspect exa/search` to check live pricing without running a search.
+
+Local CLI and MCP setup requires **Node.js 20 or newer**. Use CLI / MCP to connect your AI tools, or discover and call APIs directly from your terminal.
+
+- **Client setup and troubleshooting** [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [Fix API key errors and HTTP 401](https://sandbaseai.github.io/cli/api-key/)
 - **Website, API or agent setup**: [Quick Start](https://www.sandbase.ai/docs/getting-started/quickstart).
 - **Python, TypeScript, Go and HTTP examples**: [SandBase SDK and catalog repository](https://github.com/sandbaseai/sandbase).
 - **Reusable workflows and browser utilities**: [Skills](https://www.sandbase.ai/skills) · [Tools](https://www.sandbase.ai/tools).
@@ -47,13 +52,13 @@ set up https://www.sandbase.ai/SKILL.md
 It reads the SandBase Skill, runs `connect` itself, and asks you to approve one browser sign-in. Prefer to drive it yourself:
 
 ```sh
-npm install -g https://github.com/sandbaseai/cli/releases/download/v0.3.17/sandbaseai-cli-0.3.17.tgz
+npm install -g @sandbaseai/cli@latest
 sandbase --version
 sandbase catalog --json
 sandbase connect
 ```
 
-**Want to connect just one client?** Replace the final command above with the following example for [MiniMax Code](https://sandbaseai.github.io/cli/?client=minimax-code#install). If no browser opens, use the printed link on a trusted device. [GitHub v0.3.17](https://github.com/sandbaseai/cli/releases/tag/v0.3.17) includes the latest setup fixes. npm may serve an earlier version.
+**Want to connect just one client?** Replace the final command above with the following example for [MiniMax Code](https://sandbaseai.github.io/cli/?client=minimax-code#install). If no browser opens, use the printed link on a trusted device. [GitHub v0.3.18](https://github.com/sandbaseai/cli/releases/tag/v0.3.18) adds a read-only setup menu. Run `sandbase` in a terminal to choose your client.
 
 ```sh
 sandbase connect --client minimax-code
@@ -77,10 +82,10 @@ Approve the browser authorization once; each supported client can then discover,
 inspect, and run available SandBase models and APIs through the local MCP bridge.
 Start a new session afterwards so the `sandbase_*` tools load.
 
-To verify v0.3.17 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.
+To verify v0.3.22 before installing, download the archive and compare its SHA-256 with the digest on the GitHub release page.
 
 ```sh
-V=0.3.17
+V=0.3.22
 curl -fL -O "https://github.com/sandbaseai/cli/releases/download/v$V/sandbaseai-cli-$V.tgz"
 openssl dgst -sha256 "sandbaseai-cli-$V.tgz"   # compare against the checksum on the release page
 ```
@@ -241,6 +246,8 @@ sandbase connect --client cursor
 
 ### OpenClaw quickstart
 
+[OpenClaw setup and troubleshooting](https://sandbaseai.github.io/cli/guides/openclaw/)
+
 Target OpenClaw directly, then ask the CLI to read back the managed MCP server
 and SandBase Skill before you rely on them:
 
@@ -263,6 +270,8 @@ OpenClaw currently exposes no supported Skill removal command, so `unregister`
 reports that limitation and leaves the verified SandBase Skill installed.
 
 ### Hermes quickstart
+
+[Hermes setup and troubleshooting](https://sandbaseai.github.io/cli/guides/hermes/)
 
 SandBase can install both its managed Hermes Skill and local MCP entry in one
 authorization transaction:
@@ -293,7 +302,7 @@ The integration is independently listed by
 ```
 ┌─────────────────┐         ┌───────────────┐         ┌────────────────────┐
 │   Your Agent    │  MCP    │  Local Bridge │  HTTPS  │    SandBase API     │
-│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 3,900+ models/APIs │
+│  (Cursor, etc.) │────────▶│  (on-demand)  │────────▶│ 4,500+ models/APIs │
 │                 │◀────────│               │◀────────│                    │
 └─────────────────┘         └───────────────┘         └────────────────────┘
 ```
@@ -310,7 +319,7 @@ The integration is independently listed by
 A one-off `npx ... connect` does not install the `sandbase` command. Before running more commands, install it once. Each `npx -y @sandbaseai/cli@latest …` call first checks the npm registry, which adds seconds per command (more on slow networks or registry mirrors):
 
 ```sh
-npm install -g https://github.com/sandbaseai/cli/releases/download/v0.3.17/sandbaseai-cli-0.3.17.tgz
+npm install -g @sandbaseai/cli@latest
 sandbase connect
 sandbase discover -q "Twitter posts" -t api
 sandbase inspect sandbase_twitter_web_search_timeline
@@ -334,18 +343,52 @@ sandbase catalog --json               # List all supported clients
 
 ### Agent Commands (shell transport, same capabilities as the MCP tools)
 
-Agents without MCP, or with a broken MCP session, use the same catalog from a shell. Credentials come from `connect` automatically (or `SANDBASE_API_KEY` / `sandbase keys add -k <key>`).
+Agents without MCP, or with a broken MCP session, use the same catalog from a shell. Credentials come from `connect` automatically (or `SANDBASE_API_KEY` / `sandbase keys add -k -`).
+
+#### Search and inspect without starting a run
+
+If you see `AUTH_REQUIRED`, [choose your client](https://sandbaseai.github.io/cli/#install) and sign in, or set `SANDBASE_API_KEY` privately. Without credentials, use the [offline Python catalog](https://github.com/sandbaseai/sandbase/blob/main/docs/guides/offline-catalog.md).
 
 ```sh
-sandbase discover -q "twitter posts"                       # search; -t api|llm|multimodal|embedding|service
-sandbase inspect sandbase_twitter_web_search_timeline       # fields, price, ready-to-run command
-sandbase run sandbase_twitter_web_search_timeline -i '{"keyword":"AI agents"}'
-sandbase run <video_tool> -i '{"prompt":"..."}' -w -o result.json   # wait with backoff, save output to disk
-sandbase runs get -r <run_id> -w -o result.json            # resume a long run instead of re-running it
-sandbase upload ./photo.png                                # local image/audio/video -> public URL for tools that take a URL
-sandbase runs list
-sandbase balance
+sandbase discover -q "web search exa" -t api -l 3
+sandbase inspect exa/search
 ```
+
+Use `-t` to filter by `api`, `llm`, `multimodal`, `embedding` or `service`.
+
+#### How many free data API calls are left today?
+
+Run `sandbase balance --json` and check `free_api_quota.remaining`. Eligible data APIs share this allowance across your organization. Free chat models have separate limits. In Bash or Zsh, use this filter to show just the remaining calls, daily limit and reset time.
+
+```sh
+sandbase balance --json | node -e '
+const data = JSON.parse(require("node:fs").readFileSync(0, "utf8"))
+const q = data.free_api_quota
+if (q == null) {
+  console.error(data.error?.code || "Quota unavailable")
+  process.exit(1)
+}
+console.log({ remaining: q.remaining, daily_limit: q.daily_limit, resets_at: q.resets_at })
+'
+```
+
+#### Start a run only after checking the price
+
+This separate example searches social posts. Check `sandbase inspect sandbase_twitter_web_search_timeline` first. The following command may consume quota or credits.
+
+```sh
+sandbase run sandbase_twitter_web_search_timeline -i '{"keyword":"AI agents"}'
+```
+
+#### Recover after an interruption
+
+If a request may have reached the server, check `sandbase runs list` before submitting again. Replace `RUN_ID` with the original ID. For Agent Service runs, also supply `--service SERVICE_ID`.
+
+```sh
+sandbase runs get -r RUN_ID -w -o result.json
+```
+
+For new asynchronous jobs, append `-w -o result.json` to wait and save the result. To upload an image, audio or video, use `sandbase upload ./photo.png` only if you intend to make the file available through a public URL.
 
 `-j` prints JSON; errors are `{"error":{"code","message","hint"}}` with the next step in `hint`. Exit codes: `0` success or still running, `1` failure (including a failed run), `2` usage.
 
@@ -355,7 +398,7 @@ Sync tools (LLMs, most data APIs) return their result directly; async tools (ima
 
 | Tool | Purpose |
 |------|---------|
-| `sandbase_discover` | Search all 3,900+ available AI models and APIs — free |
+| `sandbase_discover` | Search all 4,500+ available AI models and APIs — free |
 | `sandbase_inspect` | Get input schema, current price, and a ready-to-run template — free |
 | `sandbase_run` | Execute a model or API endpoint — eligible data APIs: 100 free calls/day per organization, then paid per call; models: paid per call |
 | `sandbase_run_get` | Poll status/result of an async run (video gen, etc.) — free |
@@ -434,6 +477,12 @@ Community-curated listings:
 - [Awesome MCP Server](https://github.com/AIAnytime/Awesome-MCP-Server)
 - [Awesome Agent Cortex](https://github.com/0xNyk/awesome-agent-cortex)
 - [Awesome AI Agent Tools](https://github.com/michielhdoteth/awesome-ai-agent-tools)
+
+## Community and roadmap
+
+Thanks to [ofri-peretz](https://github.com/sandbaseai/cli/pull/85) for fixing sign-in on hosts without a browser launcher and [SaladDay](https://github.com/sandbaseai/cli/pull/86) for adding MiniMax Code.
+
+Our next priorities are clearer first-run diagnostics and consistent releases across npm, MCP Registry and Homebrew. [Follow the project](https://github.com/sandbaseai/cli) or [report a client compatibility issue](https://github.com/sandbaseai/cli/issues/new).
 
 ## License
 

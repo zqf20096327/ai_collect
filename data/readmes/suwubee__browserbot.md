@@ -33,6 +33,14 @@ Keep Developer mode on. Chrome disables unpacked extensions without it.
 
 To run from source, load the `extension` folder of this repository. The local service is not stored in git: build it with `npm run build:bridge` (Go 1.22+), or skip it if you do not need MCP, the HTTP API, one-click restart or system-level input.
 
+### Update BrowserBot
+
+The top of **Settings** shows your version, [GitHub releases](https://github.com/suwubee/browserbot/releases/latest) and **Check for updates**. By default, BrowserBot checks for stable releases daily and adds a dot to Settings when an update is available. Choose **Check manually** to turn off automatic checks. Checks use the public GitHub releases API and send no flows, page content or credentials.
+
+Choose **Check daily and download** to save the ZIP for your system in the `BrowserBot` folder under Downloads, or click **Download ZIP** when an update is available. Click **Show in folder**, extract the ZIP into the **existing extension folder** and replace the old files. Open **Manage extensions**, reload BrowserBot and refresh the tabs you want to automate. Unpacked extensions cannot overwrite their own installation folders. Keeping the same folder preserves the extension ID, flows and settings.
+
+Version 0.2.5 fixes a blank panel after installation or a silent restart. Reload the extension once when upgrading from an older version. You can keep the 0.2.4 local service.
+
 ## Tutorial
 
 ### 1. Record your first flow
@@ -98,6 +106,30 @@ page.get('https://www.bing.com')
 page.ele('@name=q').input('browser automation', enter=True)
 rows = page.scrape('css:#b_results > li.b_algo', {'title': 'css:h2', 'link': 'css:h2 a | href'})
 ```
+
+### 7. Work with iframes and file uploads
+
+Use the element picker or `browser_snapshot` to find controls and text in accessible, visible frames, including nested cross-origin frames. A locator searches the main page first. When several frames match, use the full path from the snapshot, such as `#outer >> #second >> #pick`. A `ref` is useful for the current snapshot.
+
+In the side panel, select **Quick add → Upload files**, then pick a file input, its label or a button that opens a file chooser. This adds one `upload` step. Skip the preceding click. In the side panel, leave the value blank to choose files for this run. The selection stays out of the saved flow.
+
+```python
+page.ele('#outer >> #second >> #pick').upload('~/Downloads/sample.pdf')
+```
+
+For MCP and scheduled runs, provide an absolute path on the browser machine. Examples include `D:\\docs\\sample.pdf` in JSON on Windows, `/Users/ana/Downloads/sample.pdf` on macOS and `/home/ana/Downloads/sample.pdf` on Linux. Use an array of paths for multiple files or names containing a semicolon. Upload steps use CDP and may show the debugging banner. Check the site's confirmation after selecting files and submitting the form.
+
+The progress bar shows the transfer from the panel to the page. On sites that upload immediately, you can wait for a new confirmation and stop on an error. Both indicators must be absent or hidden before the step starts. If confirmation times out after file selection, check the site before retrying. BrowserBot skips automatic retries in this case.
+
+```python
+page.ele('#frame >> #pick', timeout=30).upload(
+    '~/Downloads/sample.pdf',
+    success='#frame >> .upload-complete',
+    failure='#frame >> .upload-error',
+)
+```
+
+With bridge 0.2.4, `browser_snapshot` accepts a unique iframe URL fragment in `frame`. Use `maxItems: 0` for text only.
 
 ## Tested and not tested
 

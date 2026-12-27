@@ -89,7 +89,7 @@ See the **[Model Guide](docs/MODELS.md)** for recommendations, capability detail
 
 ## Integrations
 
-- **[Prometheus metrics](docs/integrations/PROMETHEUS.md)** — `/metrics` endpoint with 29 metrics for Grafana, Datadog, etc.
+- **[Prometheus metrics](docs/integrations/PROMETHEUS.md)** — `/metrics` endpoint with 30 metrics (10 counters and 20 gauges) for Grafana, Datadog, etc.
 - **[Home Assistant REST API](docs/integrations/HOME_ASSISTANT.md)** — monitor server status, control model, update settings remotely
 
 ## API Endpoints
@@ -102,15 +102,21 @@ See the **[Model Guide](docs/MODELS.md)** for recommendations, capability detail
 | `POST` | `/v1/chat/completions` | OpenAI Chat Completions API (streaming + non-streaming) |
 | `POST` | `/v1/completions` | OpenAI Completions API |
 | `POST` | `/v1/responses` | OpenAI Responses API |
+| `POST` | `/generate` | Simple text generation (`{"prompt": "..."}`) |
 | `POST` | `/v1/messages` | Anthropic Messages API (streaming + non-streaming) |
 | `POST` | `/v1/messages/count_tokens` | Anthropic input-token estimator |
 | `POST` | `/v1/audio/transcriptions` | Audio transcription |
 | `GET`  | `/v1/models` | List available models |
 | `GET`  | `/v1/models/{id}` | Get detail for a specific model |
-| `GET`  | `/` or `/v1` | Server info (version, status, endpoints) |
-| `GET`  | `/health` | Health check (with optional `?metrics=true`) |
+| `GET`  | `/debug/models` | Model list alias for debugging |
+| `GET`  | `/`, `/v1`, or `/api/version` | Server info (version, status, endpoints) |
+| `GET`  | `/health` or `/v1/health` | Health check (with optional `?metrics=true`) |
 | `GET`  | `/metrics` | Prometheus metrics |
 | `GET`  | `/ping` | Simple liveness check |
+| `HEAD` | `/`, `/v1`, `/ping`, `/health`, `/v1/health` | Liveness probes (headers only) |
+| `POST` | `/v1/server/stop` | Stop the server |
+| `POST` | `/v1/server/reload` | Reload the current model |
+| `POST` | `/v1/server/thinking` | Toggle thinking mode |
 | `GET`  | `/v1/server/config` | Read model and server configuration |
 | `POST` | `/v1/server/config` | Update model and server configuration |
 
@@ -124,12 +130,12 @@ Full API docs and examples: **[docs/api/API.md](docs/api/API.md)**
 <summary><strong>Known limitations — click to expand</strong></summary>
 
 - **arm64-v8a only** — OlliteRT supports inference on ARM64 devices only. Other architectures (`armeabi-v7a`, `x86`, `x86_64`) are not supported. The LiteRT runtime includes x86_64 libraries, but native inference fails on Android emulators. Emulators can still be used for Android integration tests.
-- **Single model, single request** — one model loaded at a time, requests queue sequentially (LiteRT SDK limitation). On-demand model loading via client requests is planned for a future release.
+- **Single model, single request** — one model loaded at a time, requests run one after another (LiteRT SDK limitation). One request can wait, and more get HTTP 503. On-demand model loading via client requests is planned for a future release.
 - **Tool calling is model-dependent** — Native tool calling requires models trained for function calling (such as Gemma 4). For models that don't support native tool calling, you can disable **Tool Schema Injection** in settings to use prompt-based fallback parsing instead.
 - **Token counts are estimated** — the LiteRT runtime doesn't expose a tokenizer API, so counts are approximated using character length ÷ 4. Reasonably accurate for English text, less so for code or multilingual content.
 - **Imported models are copied to app storage** — when importing a model from your device, the file is copied rather than moved. You can delete the original after import to reclaim space.
 - **No GGUF support** — only `.litertlm` models are supported (LiteRT runtime limitation). Models are available from the [LiteRT Community on HuggingFace](https://huggingface.co/litert-community). Advanced users can convert HuggingFace models to `.litertlm` using Google's [`litert-torch`](https://github.com/google-ai-edge/litert-torch) tooling (Linux, 32GB+ RAM required).
-- **LiteRT runtime constraints** — OlliteRT is built on Google's [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) runtime, optimized for mobile. Features like logprobs, grammar-based output constraints, repetition penalties, and LoRA adapters are not available.
+- **LiteRT runtime constraints** — OlliteRT is built on Google's [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) runtime, optimized for mobile. Features like logprobs and LoRA adapters are not available.
 
 </details>
 

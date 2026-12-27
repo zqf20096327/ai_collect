@@ -6,7 +6,7 @@
 
 An open research initiative for recursive intelligence, epistemic sovereignty, human–AI coevolution and mutual flourishing.
 
-[Craftax replay](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/) · [Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE) · [Yug-Cybera Discord](https://discord.gg/y3tKqYgpr)
+[Research playground](https://open-recursion-lab.meanderingjaguar.chatgpt.site/) · [Craftax replay](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/) · [Vision](docs/YUG_CYBERA.md) · [Proposed ecosystem architecture](docs/ECOSYSTEM_ARCHITECTURE.md) · [Constitutional lineage](docs/CONSTITUTIONAL_LINEAGE.md) · [Contribute](CONTRIBUTING.md) · [Apache 2.0](LICENSE) · [Yug-Cybera Discord](https://discord.gg/y3tKqYgpr)
 
 ## The premise
 
@@ -47,6 +47,13 @@ These are proposed philosophical commitments informed by the [ASI Safety Fund co
 
 This is a foundational documentation and governance phase, not an operational autonomous research system. No research ambition overrides applicable safeguards. Dissent about the project's aims is welcome.
 
+## Explore the research playground
+
+[Trace six price feeds](https://open-recursion-lab.meanderingjaguar.chatgpt.site/#feeds), [rescore a $50 shipping test](https://open-recursion-lab.meanderingjaguar.chatgpt.site/#shipping)
+or [move a Boolean polynomial](https://open-recursion-lab.meanderingjaguar.chatgpt.site/#cube). Each experiment changes one
+assumption at a time and runs in the browser. The [build instructions](playground/research/README.md)
+explain the examples, the source records and the limits of each result.
+
 ## Replay a Craftax episode
 
 **[Open the interactive replay](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/)** · [Watch the 18-second film with sound](https://open-recursion-craftax.meanderingjaguar.chatgpt.site/#film)
@@ -66,6 +73,10 @@ runs. The plan also counted 20 timeouts as failures. With a baseline of
 Open the [benchmark playground](playground/README.md) to change the scoring
 rule, inspect each trial and test a claim locally in your browser.
 
+The [distribution pilot](deploy/claim-audit/README.md) packages the playground
+for a static Hugging Face Space. A separate Cloud Run service lets teams
+check the same timeout example from BigQuery using the Python checker.
+
 Two reviewers agree. Did anyone repeat the test? Try the two-round
 [evidence challenge](playground/README.md#evidence-challenge) to find out.
 
@@ -81,6 +92,9 @@ denominators and rewrite the claim**. Or [run the four offline examples](skills/
 with Python alone. Can you contribute a case where the arithmetic checks
 out but the conclusion still fails?
 
+Using GitHub Copilot CLI? [Install Evidence Audit](plugins/evidence-audit/README.md)
+to get both `claim-audit` and `independent-review` in one plugin.
+
 ## Compare independent reviews
 
 Two models confirm a benchmark gain. One checked the arithmetic. The other
@@ -95,6 +109,11 @@ the checks, find shared sources and preserve dissent. Try the
 [three-review challenge](skills/independent-review/README.md) offline
 or use the optional script with an [evidence trail](docs/evidence-trail.md).
 
+[Try the Inspect AI adapter](integrations/inspect_ai/README.md). A checkout
+charges shipping on a $50 order that qualifies for free delivery and passes
+every test. Replay two saved runs to see which answer in the test key flips
+the winner.
+
 ## Trace a public claim
 
 When two reports agree, did they draw on the same statement?
@@ -108,6 +127,134 @@ who can inspect the original readings and see which explanations survive.
 apart. Track forecast accuracy by domain and date in a separate offline ledger.
 **Standing** compares one forecast with earlier independently checked
 outcomes and flags source overlap before updating a reader's estimate.
+**Over time** tracks changes in access and calibration, then tests whether
+an earlier adjustment improves later forecasts in another domain.
+**Exchange** predicts how two observers would answer the same question
+if they swapped evidence, then compares both under identical information.
+**Convergence** tracks disagreement as records become shared and tests
+whether the observers’ local time coordinates admit a global alignment.
+**Resolution** ranks conditional repairs by cost and tests whether
+simulated observations actually reconcile the clock readings.
+**Council** keeps competing models and dissent visible, matches people
+and AI to tasks, and compares acting now with one more observation.
+[Live Council](playground/parallax/live/README.md) connects human browsers
+and MCP agents to a persistent shared record. Try a matched task, challenge
+a conclusion, and see why an objection reopens when someone revises
+the evidence that settled it.
+[Replay a scripted Hermes Agent audit](playground/parallax/live/README.md#replay-the-hermes-demo)
+over MCP. Six reports of a flash trace to just two source records.
+[Inspect six live agents on a synthetic trading desk](calibration/hermes_desk/README.md).
+Majority voting and source-aware aggregation tied at 12/24. Direct
+numerical checks scored 21/24.
+
+[PARALLAX-040](calibration/hermes_desk/p040/README.md) asks whether a
+correction sticks after help disappears. A temporary list of compatible
+mappings yielded 28 correct revisions out of 90, compared with one after
+repetition alone. Neither branch abstained on the uncertainty controls
+at the final pass.
+
+[PARALLAX-039](calibration/hermes_desk/p039/README.md) lets you pick the
+next experiment. Replay the role that distinguished every wiring and
+still gave the same answer six times.
+
+[PARALLAX-038](calibration/hermes_desk/p038/README.md) asks whether two
+readings suffice to recover a hidden translation. The behavior is
+identifiable even when the physical explanation remains ambiguous.
+
+[PARALLAX-037](calibration/hermes_desk/p037/README.md) tests whether
+successful past repairs can guide search. Reverse the sensors to see
+when that advantage disappears and how a translation restores it.
+
+[PARALLAX-036](calibration/hermes_desk/p036/README.md) revisits 36 failed
+audit rules. Follow a repair through three counterexamples and test how
+many examples force every remaining rule to work.
+
+[PARALLAX-034](calibration/hermes_desk/p034/README.md) asks whether
+one new yes-or-no measurement can expose shared control. Try the rule
+that passed practice and inspect the two worlds it confused.
+
+[PARALLAX-033](calibration/hermes_desk/p033/README.md) asks which
+control records are worth buying. Try a conditional audit, change the
+prices and find a majority no available record can establish.
+
+[PARALLAX-032](calibration/hermes_desk/p032/README.md) asks when
+four votes represent one sponsor. Hold the ballots fixed, change who
+controls them and follow a minority objection through a change of chair.
+
+[PARALLAX-031](calibration/hermes_desk/p031/README.md) asks whose
+preferences should count when efficient strategies disagree. Change
+a human or AI mandate and inspect the exact shares and missing input.
+
+[PARALLAX-030](calibration/hermes_desk/p030/README.md) asks when
+symmetry makes a stable decision impossible. Build one of 54 strategies,
+then change prices to see a solvable tie become an impossible one.
+
+[PARALLAX-029](calibration/hermes_desk/p029/README.md) asks who pays
+when two strategies tie. Relabel an instrument to exchange two bills
+while preserving the entire cost histogram and both efficiency minima.
+
+[PARALLAX-028](calibration/hermes_desk/p028/README.md) asks what a
+strategy should ignore and what should change its mind. Swap two labels
+to double the bill for a single fault while the worst-case cost stays flat.
+
+[PARALLAX-027](calibration/hermes_desk/p027/README.md) asks whether
+agents can learn an experiment strategy from two industries and reuse it
+in a third. Shuffle the labels to see why a tie can cost nine credits.
+
+[PARALLAX-026](calibration/hermes_desk/p026/README.md) asks which
+experiment is worth buying when four decoders fit every observation.
+Try both answers and compare your cost with the Lean-verified minimum.
+
+[PARALLAX-025](calibration/hermes_desk/p025/README.md) asks six agents to
+invent a two-bit description of a six-pin instrument. Shift one clock
+and test which features still identify the hidden mode.
+
+[PARALLAX-024](calibration/hermes_desk/p024/README.md) asks six agents
+to invent a one-bit sensor for theories that agree on every old reading.
+Wire your own sensor and see where a shared rule works and the agents fail.
+
+[PARALLAX-023](calibration/hermes_desk/p023/README.md) asks which four
+experiments can expose every wrong map that passed eight old tests.
+Replay six agents' designs, swap a sensor and inspect the Lean proof.
+
+[PARALLAX-022](calibration/hermes_desk/p022/README.md) asks six agents
+to find maps that preserve operations and paths. Two drafts got every
+reading right and still failed a commuting square. Inspect the Lean proof
+or edit the map in the offline lab.
+
+[Choose two experiments](calibration/hermes_desk/p021/README.md) in
+PARALLAX-021. Try to distinguish six equally plausible laws, then swap
+the follow-up measurements and see which distinctions disappear.
+
+[PARALLAX-014](calibration/hermes_desk/p014/README.md) separates arithmetic
+from receipt checks. On faulty feeds with visible sources, a metadata rule
+scored 17/24, numerical majority 15/24 and agent screening 12/24.
+
+[PARALLAX-015](calibration/hermes_desk/p015/README.md) tests whether
+reviewers can qualify for a specific check. All 576 fields fell back to
+metadata. The replay also shows what happened when a choice was forced.
+
+[PARALLAX-016](calibration/hermes_desk/p016/README.md) asks what an extra
+observation is worth. Replay a scoped request, a specialist response and
+a simulated payment. Compare newly supported decisions per dollar and minute.
+
+[PARALLAX-017](calibration/hermes_desk/p017/README.md) gives every agent a
+turn to ask for a second opinion. Two policies corrected 24 decisions each
+at different costs. Reverse only the peer’s options to see the gap change.
+
+[PARALLAX-018](calibration/hermes_desk/p018/README.md) changes record order,
+wording and urgency one at a time and together. On faulty feeds, a skill
+ranking fixed at least 24 decisions in every display. No individual fix
+survived all eight displays.
+
+[PARALLAX-019](calibration/hermes_desk/p019/README.md) gives a council
+three attempts. Adaptive routing saved simulated fees. Only a simple
+two-record search with a perfect verifier fixed every correctable case
+across all displays. [What if the right answer is missing?](calibration/hermes_desk/p019/HORIZON.md)
+
+[PARALLAX-020](calibration/hermes_desk/p020/README.md) asks six agents to
+construct a missing state from a synthetic lab notebook. Try your own
+equation, predict a new experiment and see when several explanations fit.
 
 ## Check whether a reviewed file changed
 

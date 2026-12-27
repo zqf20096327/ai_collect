@@ -23,12 +23,8 @@
 
 ## What it is
 
-The open CRM designed for AI
 
-- Contacts, companies, deals and pipelines
-- Custom fields and views without code
-- REST + GraphQL APIs, webhooks, workflows
-- Self-hosted with Docker; also hosted cloud
+Modern revenue and customer-operations teams adopt twenty as a self-hostable relationship workspace built around extensible data schemas and intelligent workflow automation. Custom objects and relational views adapt easily to organization-specific sales pipelines, bidirectional email and calendar sync captures interaction history automatically, and GraphQL or webhook interfaces connect twenty with autonomous enrichment agents.
 
 ## Quick start
 

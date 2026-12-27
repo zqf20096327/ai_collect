@@ -367,6 +367,7 @@ r = client.chat.completions.create(
 
 - 网关内置 `cli-service-keepalive` 后台线程（`local_cli.service_keepalive=true`，默认开启）：每 `service_check_seconds`（默认 60 秒）用 `doubao --service-status` 检查**远程控制服务**是否「已开启」——注意普通 `doubao -p` 任务也会起一个 `--type=service` 共享后端，但此时 `--service-status` 仍是「未开启」，所以不能按 `--type=service` 进程判断（否则长任务运行期间会误以为服务在线，网页「本地电脑」实际不可用并回退云电脑）。未开启时自动拉起 `doubao --service-start`（注意 CLI 不允许 `--service-start` 与 `--permission-mode` 等业务参数同用，必须裸启动）；首次初始化约 30～50 秒，日志写入 `cli_service.log`。
 - 控制台「号池 → 本地 CLI 服务（保活）」卡片可查看运行状态、PID、上次检查时间/错误，并可手动「启动 / 停止」；手动停止会暂停自动保活，直到再次点击启动。
+- **与 `-p` 任务互斥**：CLI 同一账号的 `--service-start` 远程控制服务与普通 `doubao -p` 任务同时运行会导致 `cli_dispatch_authorization timed_out`、任务互相干扰（表现为两个 opencode 会话都卡住/不可用）。因此网关在执行任何 `/v1/local` CLI 任务前会自动停掉远程控制守护进程，任务结束后空闲 `local_cli.service_idle_seconds`（默认 60 秒）再由保活线程重新拉起 `--service-start`。
 - 对应管理接口（仅回环或管理令牌）：`GET /api/local-cli/service`、`POST /api/local-cli/service/start`、`POST /api/local-cli/service/stop`；`GET /v1/local/status` 也会附带 `service_keepalive` / `service_running` / `service_pids`。
 
 **避免新会话多建豆包对话（标题请求本地拦截）**：

@@ -59,7 +59,7 @@
 | 🧠 | **Semantic search** | Hybrid vector + lexical search with background auto-indexing |
 | ⚡ | **Zero-setup embeddings** | Built-in local embeddings via `@huggingface/transformers` — Ollama optional |
 | 🔄 | **Workflow tracking** | Petri net state machine with contextual LLM hints |
-| 🌐 | **Dual transport** | Stdio (single client) or SSE over HTTP (multi-client, Docker-friendly) |
+| 🌐 | **Dual transport** | Stdio (single client) or HTTP (multi-client: SSE streams plus stateless Streamable HTTP, Docker-friendly) |
 | ✏️ | **Freeform editing** | Line-range replacement and string find/replace as AST fallback |
 | 🏷️ | **Frontmatter management** | AST-based read and update of YAML frontmatter — safely manage tags, statuses, and metadata without corrupting file structure |
 | 👀 | **Dry-run / diff preview** | Preview any edit operation as a unified diff without saving — set `dryRun=true` on any edit action |
@@ -79,7 +79,7 @@
 | ✏️ **edit** | `append` `prepend` `replace` `delete` `line_replace` `string_replace` `frontmatter_set` + `operations[]` batch mode | AST-based patching + freeform fallback + frontmatter update + batch edit (supports `dryRun` diff preview) |
 | 👁️ **view** | `search` `global_search` `semantic_search` `outline` `read` `frontmatter_get` `bulk_read` `backlinks` | Fragment retrieval, cross-vault search, hybrid semantic search, read by heading, frontmatter read, bulk read, backlinks |
 | 🔄 **workflow** | `status` `transition` `history` `reset` | Petri net state machine control |
-| ⚙️ **system** | `status` `reindex` `overview` `overview_status` `prepare_overview` `save_overview` | Server health, indexing info, vault structure overview, assisted overview rebuild |
+| ⚙️ **system** | `status` `reindex` `refresh` `overview` `overview_status` `prepare_overview` `save_overview` | Server health, indexing info, vault structure overview, assisted overview rebuild |
 
 > All tool responses include contextual hints based on the current workflow state.
 
@@ -98,6 +98,7 @@
 - **`bulk_read`**: Use this to read 2 or more files/sections concurrently. It is significantly faster than multiple sequential `view.read` calls.
 - **Workflow State**: The `workflow` tool manages session-specific state used for contextual hints. It does **not** modify vault data or search indexes.
 - **`system.reindex`**: Only use this for recovery or after making out-of-band file changes (e.g., via external scripts). Normal MCP edits automatically update backlinks and queue vector indexing.
+- **`system.refresh`**: The cheap variant for out-of-band changes. It walks the vault without the force flag, so unchanged notes are skipped by the chunk comparison and only new/changed notes are (re-)embedded. Reserve `reindex` (which force re-embeds the entire vault) for repairing corrupted vectors.
 - **`view.outline`**: Supports a `directory` parameter to get a flat list of headings across multiple files in a folder.
 
 ### 🧪 Batch Edits
@@ -186,12 +187,14 @@ VAULT_PATH=/path/to/your/vault node dist/index.js
 
 - `GET /sse` — establishes an SSE stream (one per client)
 - `POST /messages?sessionId=...` — receives JSON-RPC messages
+- `POST /mcp` — stateless Streamable HTTP endpoint (one request per JSON-RPC message, no session IDs), for clients that cannot use SSE streams
+- `GET /mcp`, `DELETE /mcp` — answer `405`; this server has no use for the optional server-to-client stream
 
 ```bash
 MCP_TRANSPORT_TYPE=sse PORT=3000 VAULT_PATH=/path/to/vault npx @wirux/mcp-markdown-vault
 ```
 
-Each SSE client gets its own workflow state. Shared resources (vault, vector index, embedder) are reused across all connections.
+Each SSE client gets its own workflow state. Shared resources (vault, vector index, embedder) are reused across all connections, and every Streamable HTTP request gets a fresh server instance the same way.
 
 ---
 
@@ -216,7 +219,7 @@ The server selects an embedding provider automatically:
 | `VAULT_PATH` | `/vault` | Markdown vault directory |
 | `VAULT_CONTEXT_MODE` | `assisted` | Vault orientation mode: `assisted` (host LLM/agent calls `prepare_overview` to gather evidence, then generates prose and calls `save_overview`) or `manual` (you author `meta/overview.md` yourself and the server does not overwrite it). `auto` is a deprecated alias for `assisted`. |
 | `VAULT_CONTEXT` | *(deprecated)* | Deprecated and ignored. Use `VAULT_CONTEXT_MODE` instead. |
-| `MCP_TRANSPORT_TYPE` | `stdio` | `stdio` (single client) or `sse` (multi-client HTTP) |
+| `MCP_TRANSPORT_TYPE` | `stdio` | `stdio` (single client) or `sse` (multi-client HTTP: SSE streams + Streamable HTTP on `/mcp`) |
 | `PORT` | `3000` | HTTP port (SSE mode only) |
 | `OLLAMA_URL` | *(unset)* | Set to enable Ollama embeddings |
 | `OLLAMA_MODEL` | `nomic-embed-text` | Ollama embedding model name |

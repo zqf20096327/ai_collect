@@ -23,12 +23,8 @@
 
 ## What it is
 
-AI search engine and MCP server for agents — one Rust binary
 
-- Indexes local code, contracts, documents and logs
-- MCP server so agents can query it directly
-- Fast search with strict citations
-- Single Rust binary, no external services
+Packaged as a self-contained Rust executable, xerj unites semantic web retrieval with a native Model Context Protocol endpoint tailored to autonomous LLM workflows. Local and cloud toolchains can dispatch concurrent discovery queries over low-latency stdio or HTTP transports, rank fresh source passages with structured metadata, and feed clean reference context into reasoning loops without external runtime dependencies.
 
 ## Quick start
 

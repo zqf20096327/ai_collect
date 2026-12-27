@@ -8,7 +8,7 @@ Works with any OpenAI-compatible API endpoint.
 
 [nanojudge.ai](https://nanojudge.ai) is a hosted version built on this engine, wrapped in a web UI with managed GPU infrastructure.
 
-See the [NanoJudge glossary](docs/glossary.md) for precise definitions of judgements, edges, refits, coverage, and the adaptive-selection terms used below.
+See the [NanoJudge glossary](docs/glossary.md) for precise definitions of judgements, edges, refits, and the adaptive-selection terms used below.
 
 ## How it works
 
@@ -194,20 +194,22 @@ NanoJudge is model-agnostic. It uses whatever LLM you point it at as a raw compu
 
 ## Benchmark
 
-We pitted NanoJudge against the strongest competitor we could find: **REALM** ([Wang et al. 2025](https://arxiv.org/abs/2508.18379)), a recent LLM re-ranker that sorts candidates with a quicksort-style recursion and TrueSkill ratings. The task is **RELIC** from the [BIRCO](https://github.com/BIRCO-benchmark/BIRCO_dataset) benchmark: find the passage that fills a masked quotation in a piece of literary analysis. Each query comes with a pool of about 51 passages, and exactly one of them is correct. Both methods use the same judge model (Qwen3-4B-Instruct-2507) on the same 100 queries. REALM's judge gives its verdict without writing out its thinking first, so NanoJudge was run the same way.
+We pitted NanoJudge against the strongest competitor we could find: **REALM** ([Wang et al. 2025](https://arxiv.org/abs/2508.18379)), a recent LLM re-ranker that sorts candidates with a quicksort-style recursion and TrueSkill ratings. The task is **RELIC** from the [BIRCO](https://github.com/BIRCO-benchmark/BIRCO_dataset) benchmark: find the passage that fills a masked quotation in a piece of literary analysis. Each query comes with a pool of about 51 passages, and exactly one of them is correct. Both methods use the same judge model (Qwen3-4B-Instruct-2507) on the same 100 queries, averaged over 5 random seeds. REALM's judge gives its verdict without writing out its thinking first, so NanoJudge was run the same way.
 
-REALM has no budget setting of its own, so for REALM (4x) we run REALM four times per query from different starting orders and rank each passage by its average position. That brings it to approximately the same number of LLM calls as NanoJudge (4x).
+REALM has no budget setting of its own, so for REALM (2x) and REALM (4x) we run REALM two or four times per query from different starting orders and rank each passage by its average position. That brings it to approximately the same number of LLM calls as NanoJudge (2x) and (4x).
 
 | Method | Calls per query | nDCG@10 | MRR@10 | Recall@5 |
-|---|---|---|---|---|
-| REALM (1x) | 49.45 | 0.5986 | 0.5380 | 0.6800 |
-| NanoJudge (1x) | 50.59 | 0.4683 | 0.3746 | 0.5800 |
-| REALM (4x) | 199.90 | 0.6458 | 0.5859 | 0.7000 |
-| NanoJudge (4x) | 202.36 | **0.6940** | **0.6227** | **0.8100** |
+|---|---:|---:|---:|---:|
+| REALM (1x) | 49.69 | 0.6078 ± 0.0203 | 0.5399 ± 0.0225 | 0.7060 ± 0.0391 |
+| NanoJudge (1x) | 50.62 | **0.6705 ± 0.0142** | **0.6169 ± 0.0136** | **0.7540 ± 0.0251** |
+| REALM (2x) | 98.87 | 0.6233 ± 0.0167 | 0.5556 ± 0.0231 | 0.7140 ± 0.0230 |
+| NanoJudge (2x) | 101.24 | **0.7033 ± 0.0101** | **0.6521 ± 0.0075** | **0.8000 ± 0.0212** |
+| REALM (4x) | 199.07 | 0.6309 ± 0.0058 | 0.5683 ± 0.0052 | 0.7160 ± 0.0219 |
+| NanoJudge (4x) | 201.83 | **0.7139 ± 0.0077** | **0.6628 ± 0.0036** | **0.8080 ± 0.0045** |
 
-_Higher is better for all three metrics._
+_Higher is better for all three metrics (mean ± std across 5 seeds)._
 
-At the smallest budget REALM leads. Given four times the calls, REALM improves only modestly (nDCG@10 +0.047), while NanoJudge improves by +0.226 and overtakes REALM on every metric.
+NanoJudge leads at every budget. Even at 1x (~51 calls), NanoJudge beats REALM at 4x (~199 calls) across all three metrics (nDCG@10 0.6705 vs 0.6309), and continues scaling to 0.7139 nDCG@10 and 0.8080 Recall@5 at 4x while REALM improves by only +0.023 from 1x to 4x.
 
 ## Config file
 
@@ -222,8 +224,8 @@ Key settings:
 | `lineup_size` | Items in each judgement. `2` is the default pairwise mode, and up to `9` is supported. |
 | `logprobs` | `true` to read verdict confidence from logprobs, `false` to parse the verdict from text. Not all endpoints support logprobs. Use it when you can, as it gives NanoJudge more information to estimate strengths with. |
 | `judgement_distribution` | `"uniform"` or `"top-heavy"`. Top-heavy concentrates judgements on the contenders for the top spots. |
-| `selection_sharpness` / `cutoff` | Top-heavy tuning. `selection_sharpness` controls how sharply pairing weight concentrates on items whose place in or out of the top k is uncertain (lower = more exploration; default `0.7`). `cutoff` drops items below a minimum uncertainty ratio, keeping at least two (`[0,1)`, default `0` = off). |
-| `selection_top_k` | How many top places top-heavy selection aims to settle (default `1` = first place). `10` is for "find the top ten," where order within the ten doesn't matter. |
+| `selection_sharpness` / `cutoff` | Top-heavy tuning. `selection_sharpness` controls how sharply selection weight concentrates on items whose place in or out of the top k is uncertain (lower = more exploration; default `0.7`). `cutoff` drops items below a minimum uncertainty ratio, falling back to a top pool if every item clears it (`[0,1)`, default `0` = off). |
+| `selection_top_k` | How many top places top-heavy selection aims to settle (default `1` = first place). Larger values (e.g. `10`) focus on identifying and ordering the top `k` items. |
 | `selection_draws` | Random draws used at each refit to estimate every item's chance of being in the top k (default `1000`). More draws give a steadier estimate at more computation. |
 | `stop_confidence` | Early stop for top-heavy runs: end once the probability that every item is on its likelier side of the top-k boundary (in or out) reaches this value. In `(0.5, 1.0)`, e.g. `0.95`. Off by default. |
 

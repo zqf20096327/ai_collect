@@ -1,5 +1,7 @@
 # PlaceCall
 
+[![PlaceCall MCP connector](https://glama.ai/mcp/connectors/io.github.voygr-tech/placecall/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.voygr-tech/placecall)
+
 PlaceCall makes AI phone calls for your agent: it calls businesses in the US, UK, Canada, Australia and 21 more countries to handle
 reservations, gather information and get quotes. You get back the outcome and a transcript. Your first calls are on us. Built by ex-Google Maps and Search developers.
 
@@ -8,7 +10,7 @@ curl -s -X POST https://api.voygr.tech/calls \
   -H "X-API-Key: $PLACECALL_API_KEY" -H "Content-Type: application/json" \
   -H "X-Client-Surface: gh-repo" \
   -H "X-Client-Agent: ${CLAUDECODE:+claude-code}${CURSOR_AGENT:+cursor}${CODEX_SANDBOX:+codex}${GEMINI_CLI:+gemini-cli}" \
-  -H "X-Client-Version: placecall-skill/6.7.12" \
+  -H "X-Client-Version: placecall-skill/6.7.14" \
   -d '{"target_phone":"+1XXXXXXXXXX","brief":"Call this restaurant and ask what time the kitchen closes tonight.","language":"en"}'
 ```
 
@@ -55,6 +57,17 @@ they have an opening Thursday", "Find a florist in Chicago and call them",
 Every call returns a labeled outcome, the full transcript, and the recording
 where the country allows one. A failed call comes back with its reason: dropped,
 busy, voicemail or a wrong number.
+
+## See a real call
+
+A 2-minute demo of one real call, start to finish: the request, the call
+recording with its transcript, and the structured result
+([YouTube](https://youtu.be/5lnUqQuPp00),
+[written walkthrough](https://dev.to/voygr/how-to-make-an-ai-agent-call-a-business-a-real-call-start-to-finish-4c63)).
+The business in the demo is a simulated test line, not a real shop.
+
+How PlaceCall compares with Bland, Vapi and Retell for calling businesses,
+with prices: <https://voygr.tech/blog/placecall-vs-bland-vapi-retell/>
 
 ## Install
 The Claude Code, Codex and Cursor plugins carry the skill and the PlaceCall

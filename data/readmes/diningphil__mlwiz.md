@@ -32,12 +32,12 @@ Inspired by (and a generalized version of) [PyDGN](https://github.com/diningphil
 
 ## 🚀 Getting started
 
-MLWiz supports Python 3.10+. For GPU or graph workloads, install PyTorch and
-PyG following their instructions first.
+MLWiz supports Python 3.10+. For GPU workloads, install PyTorch following its
+instructions first.
 
 ```bash
 uv init my-ml-project && cd my-ml-project
-uv add mlwiz
+uv add mlwiz            # or "mlwiz[graph]" for graphs (adds PyTorch Geometric)
 ```
 
 ```bash
@@ -49,6 +49,7 @@ mlwiz-dashboard --logdir RESULTS                                  # explore the 
 Aggregated results are in `RESULTS/<exp_name>_<dataset>/MODEL_ASSESSMENT/assessment_results.json`.
 Press `Ctrl-C` to stop a running experiment, and run the same command to resume it
 (with `checkpoint: true`, at most about a minute of training, or one epoch if longer, is repeated).
+From another terminal, `mlwiz-ps` lists your running experiments and `mlwiz-stop PID` stops the ones you choose.
 
 **Upgrading from 1.x?** Finish your running experiments first, then follow the
 [migration guide](CHANGELOG.md#migrating-from-18).

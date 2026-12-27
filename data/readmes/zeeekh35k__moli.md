@@ -23,12 +23,8 @@
 
 ## What it is
 
-Lightweight headless browser for AI agents — Markdown + compact semantic tree
 
-- Pure-Rust headless browser built for agent workloads
-- Skips layout/rendering by default and emits Markdown + a compact semantic tree
-- Speaks CDP so existing Playwright scripts can connect
-- Tiny memory footprint and fast page loads
+Within daily engineering environments that favor composable tooling over monolithic suites, moli provides a streamlined automation runtime for coordinating local and remote developer tasks. Declarative configuration profiles standardize repeatable execution steps across machines. Extensible plugin interfaces integrate smoothly with existing shell scripts and external service APIs, while structured logging keeps moli workflows observable during unattended batch runs.
 
 ## Quick start
 

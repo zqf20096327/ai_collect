@@ -1,9 +1,11 @@
 # Sandswap
 
-**Swap the disk, not the VM.** Sandswap pools stateless, hardware-isolated
-tinyVMs and hot-swaps each agent's filesystem (SandFS) in only for the
-execution window — so one tinyVM rotates across 50–100 agents per second,
-with no per-agent RAM snapshot to write, store, or fault back in between calls.
+**Swap the disk, not the VM** — compute-disk decoupled tinyVM sandboxes for
+AI agents. Sandswap pools hardware-isolated tinyVMs as pure compute; each
+agent's root filesystem (SandFS) is hot-swapped in via virtio-fs for its
+tool calls and swapped out asynchronously once idle — so one tinyVM rotates
+across 50–100 agents per second, with no per-agent RAM snapshot to write,
+store, resume, or fault back in between calls.
 
 <div align="center">
   <b>183x TinyVM Reuse per Second · AI Agent Rotation ~6 ms<br/>
@@ -14,8 +16,9 @@ with no per-agent RAM snapshot to write, store, or fault back in between calls.
 - **No SDK, no code changes.** Agents can connect over MCP or HTTPS.
   Claude Code wires in with one `.mcp.json` — its whole coding loop
   runs inside a tinyVM.
-- **Free for everyone under US$1B revenue** — production included, forever.
-  Giants make a one-time donation for a production grant(exceptions may apply— ask).
+- **Free for everyone under US$1B revenue** — production included, forever.<br/>
+  **US$1B or more?** Internal non-production use is still free; a production
+  grant takes a one-time donation (exceptions may apply — ask).<br/>
   Apache-2.0 from 2028-11-30. [Why](#bsl--donation--community)
 - **Paper:** [arXiv:2612.29884](https://arxiv.org/abs/2612.29884) ·
   **Community:** [Discord](https://discord.gg/STkNKJ5m65)
@@ -37,7 +40,8 @@ for AI Agents:
   (\~3.1 ms), scrubbing state for the next agent.
 - ⚡ **4-layer strict isolation**: A custom-hardened guest kernel, PID 1
   warden, purpose-built sandvmm, and host defenses enforce 4-layer
-  isolation. See the [threat model and isolation design](docs/how-it-works/index.md).
+  isolation. See the [threat model](docs/how-it-works/threat-model.md) and
+  [isolation design](docs/how-it-works/isolation-and-swap.md).
 
 
 ```
@@ -54,7 +58,8 @@ AI agents ──HTTP/MCP──► gateway ──gRPC stream──► sandlot (no
 
 In bare-metal KVM benchmarks, a single tinyVM can be reused ideally up to
 183 times per second, one tinyVM rotates across 50–100 agents or more —
-cutting sandbox cost by 50–100x.(Density ratio, not a measured bill comparison.)
+cutting sandbox cost by 50–100x (CPU/Memory density ratio, not a measured bill
+comparison).
 
 An agent's reasoning takes seconds while commands run in milliseconds
 ([measured on a real Claude Code

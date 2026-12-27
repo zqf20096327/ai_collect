@@ -97,7 +97,8 @@ enter the folder at the bottom of the setup page.
 
 - To end Slate Studio, click the engine lights (Picture, Voice, Writer) and choose “Shut down Slate Studio”, or close its window. The same lights stop the engines when you need the memory for something else.
 - Another program needs the port 7860, for example Stable Diffusion WebUI? Give Slate Studio another one: on Windows press Windows+R, enter `setx SLATE_PORT 7980` and start Slate Studio again; elsewhere start it with `SLATE_PORT=7980 ./start-slate.sh`. Its address is then http://127.0.0.1:7980, also for phones and other tools, which have to be given the new one.
-- To update, open Setup: it says when there is a new version, and gets it. What you made and your settings stay.
+- To update, open Setup: it says when there is a new version, and gets it. What you made and your settings stay. If the version before suited you better, Setup goes back to it.
+- [What is new](docs/news.md) in each version; the numbered ones are under [Releases](https://github.com/Resinder/slate-studio/releases).
 - To remove it, delete its folder, the shortcuts, and the folder of the models if you chose another one. Your films are in `backend/outputs`, or in the folder you moved them to under Setup: keep that folder if you want them.
 
 ## For developers
@@ -129,5 +130,5 @@ What comes next is in [docs/ROADMAP.md](docs/ROADMAP.md), the reasons behind it 
 
 Slate Studio's code is MIT, see [LICENSE](LICENSE). The font Instrument Sans is under the SIL Open Font License
 ([OFL.txt](frontend/fonts/OFL.txt)), the 3D viewer [model-viewer](https://github.com/google/model-viewer) under the Apache License 2.0 ([LICENSE](frontend/viewer/LICENSE)). The models have their own licences. **Stable Audio 3 (sound effects),
-LTX-2 (moving lips) and Drama 3 (acted lines) are free only below a yearly revenue** of 1, 10 and 0.5 million US dollars. Details are in the
+LTX-2 (moving lips), Drama 3 (acted lines) and [ACE Music](https://acemusic.ai) V1 Flash (music, for who chooses it) are free only below a yearly revenue** of 1, 10, 0.5 and 0.5 million US dollars. Details are in the
 [needs analysis](docs/needs-analysis.md).

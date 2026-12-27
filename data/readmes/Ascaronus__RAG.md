@@ -4,14 +4,14 @@
 
 # RAG — one search service for all your project knowledge
 
-**English** · [Русский](README.ru.md)
+**English** · [Русский](README.ru.md) · [RAG Engine website](https://ragengine.dev/) · [Website source](https://github.com/Ascaronus/RAG-Website)
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/ascaronus/rag)](https://m8ven.ai/mcp/ascaronus/rag?s=readme)
 [![Listed in ToolIndex](https://toolindex.org/badges/toolindex.svg)](https://toolindex.org/)
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-blue" alt="Apache 2.0 license"></a>
-  <a href="https://github.com/Ascaronus/RAG/releases"><img src="https://img.shields.io/github/v/release/Ascaronus/RAG" alt="Latest release"></a>
+  <a href="https://github.com/Ascaronus/RAG/releases"><img src="https://ragengine.dev/release.svg" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/self--hosted-yes-2e8b57" alt="Self-hosted">
   <img src="https://img.shields.io/badge/GPU-not_required-2e8b57" alt="No GPU required">
   <img src="https://img.shields.io/badge/integrations-MCP%20%7C%20REST-555555" alt="MCP and REST">
@@ -108,7 +108,8 @@ The search combines meaning-based matching with keyword matching, including file
 | Extensible sources | Enable or disable sources through configuration; disabling a source removes its data from the index. Custom connectors share the indexing machinery. |
 | Separate knowledge bases | Group content by project or team and narrow searches using filters. This is not a substitute for access control. |
 | Multi-tenancy and quotas | Per-tenant index isolation behind `RAG_TENANT_ISOLATION` ([ADR-0001](docs/adr/0001-per-tenant-index-isolation.md)), per-principal rate limits and token quotas, and per-tenant backup tooling (`python -m rag.backup`). Off by default. |
-| REST, MCP and SDKs | Connect AI agents and custom applications: the MCP server exposes 13 tools, 2 resources and 2 prompts ([MCP guide](docs/MCP.md)); Python and TypeScript clients and ready-to-use configuration snippets come from the management API. |
+| Agent memory (optional) | Agents and clients can save verified lessons: versioned JSON records with a draft → confirmed lifecycle, explicit confirm/revoke operations, hybrid dense + BM25 search over confirmed experience, contradiction review links for authorized reviewers, reuse feedback that never mutates the record, and per-key rights (`read`/`write`/`confirm`/`revoke`). Off by default (`RAG_LESSONS_ENABLED`); an opt-in client-side collector in the Python SDK turns task events into lesson drafts automatically. Decision: [ADR-0004](docs/adr/0004-agent-memory-lessons.md). |
+| REST, MCP and SDKs | Connect AI agents and custom applications: the MCP server exposes 19 tools, 2 resources and 2 prompts ([MCP guide](docs/MCP.md)); Python and TypeScript clients and ready-to-use configuration snippets come from the management API. |
 | Qdrant or SQLite | Use Qdrant as the default vector store or choose SQLite for smaller installations, subject to its limitations. |
 | Swappable search components | Embedding backends (the local model or an external OpenAI-compatible API), the reranker and document processors sit behind provider interfaces and a registry, so a component can be replaced without touching the search core. Document formats (ODF, RTF, EPUB, images through an OCR endpoint) plug in the same way. Details: [docs/PROVIDERS.md](docs/PROVIDERS.md). |
 | External retrieval engines | `POST /search` can route to the built-in pipeline and/or external RAG engines behind one versioned retrieval contract: a provider plan, parallel fan-out under a shared deadline, a circuit breaker, an ACL gate before any outbound call, and merged results (cross-provider dedup + RRF). Switching engines is configuration, not code; without a plan the response shape stays byte-for-byte unchanged. Details: [docs/RETRIEVAL.md](docs/RETRIEVAL.md). |
@@ -205,7 +206,7 @@ RAG supports [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) fo
 | Management API | `http://127.0.0.1:8082` |
 | Python and TypeScript SDKs | [`sdk/`](sdk/) |
 
-The MCP server provides 13 tools, 2 resources and 2 prompts — search over code, issues, test cases, documents and logs, full document retrieval and related documents, index and source status, knowledge-base overview; the full list is in the [MCP guide](docs/MCP.md) and the tool set is configurable. The management API can return ready-to-use client configuration snippets via `GET /connection`.
+The MCP server provides 19 tools, 2 resources and 2 prompts — search over code, issues, test cases, documents and logs, full document retrieval and related documents, index and source status, knowledge-base overview, plus six agent-memory tools (save / search / update / confirm / invalidate lessons and reuse feedback, active when the API has `RAG_LESSONS_ENABLED`); the full list is in the [MCP guide](docs/MCP.md) and the tool set is configurable. The management API can return ready-to-use client configuration snippets via `GET /connection`.
 
 Using Ollama, LM Studio or another model provider? Connect RAG through an agent or application that supports MCP or REST. RAG does not replace your model runner.
 

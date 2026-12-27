@@ -206,6 +206,21 @@ What each file does: [`docs/files.md`](docs/files.md).
 - **Part of the Trace code has only run against a simulated model in this copy:** "Compare with the original", the expert breakpoint and the "See what decided" button pass their tests, but were not run on the real model. Reading a path and drawing it over the tensors were.
 - **Portuguese in the code.** The panel, comments and messages are in English; identifiers and the questions sent to the model are in Portuguese.
 
+## Technical findings
+
+Short write-ups of things we measured while building this tool. Each one says what was measured, what was not, and where it fails. They are notes from one model on one machine, not peer-reviewed papers.
+
+- [A 4 KB spill when writing GPU memory through /proc/PID/mem](findings/03-vram-write-spill.md): on amdgpu, a write that starts off a 4 KB boundary can change another tensor. Cutting every request at the boundary fixed it in our tests.
+- [Checking one self-chosen weight edit](findings/04-self-edit-controls.md): the edit beats 10 unrelated real directions and fails in half of the phrasings. A random direction turned out to be a weak control.
+- [Shuffling rows of one matrix: the answers move both ways before the model gets worse](findings/05-sideways-step.md): with up to 512 of 2,048 rows shuffled, about 9 in 10 places of the text moved and the model was not worse on the whole. From 1,024 rows on it was, mostly in narrative and feelings.
+- [Reading and writing a yes/no answer at different depths](findings/08-depth-read-write.md): one added direction turns "No" into "Yes" on 11 of 11 unseen pairs at three depths, each with its own range of force; a random direction of the same size flips none. Not tested: whether it carries the fact or only favours "Yes".
+- [Rotating chosen neurons versus editing one direction](findings/02-neuron-rotation.md): with the chosen neurons the model told 24 of 30 subjects, with random ones 4, 0 and 1. Against the direction the result is inconclusive.
+- [How well the sparse-attention indexer ranks dense attention](findings/01-indexer-lens.md): the blocks it picks hold 0.583 of the attention mass in its own layer and 0.506 four layers ahead.
+- [Emotion directions during the model's own reply](findings/12-own-reply-route.md): satisfaction rises when it hands over a result, right or wrong. The layer where a push enters decides how steady the sentence is: the same in 0 of 36 repeats at layer 6 and in 29 of 36 at layer 22.
+- [Reading emotions before the reply](findings/11-reading-emotions.md): what the writer feels is named right in 52% of 100 new reports, among 22 names. Messages from a person at risk stand out clearly inside the model, yet only 8 of 12 replies point to help.
+- [Which words belong to a theme](findings/10-theme-threshold.md): similarity to the centre of the theme is right 96% of the time with one threshold for all themes. Following the closest word leaves most themes.
+- [A curiosity push and a satiety brake](findings/07-curiosity-satiety.md): a negative result on 40 water-jug puzzles. The full circuit delivered 35, the same loop without a push 37, and with a random push 39. The puzzles were too easy to test long searches.
+
 ## Related
 
 - [weight-shapes](https://github.com/Aero-by-AI/weight-shapes): see the weights of a model as shapes.
@@ -251,7 +266,7 @@ Send more than 0.01 USDT: smaller amounts may not be credited.
 
 ## License
 
-Not chosen yet.
+[AGPL-3.0](LICENSE). Copyright (C) 2026 Aero-by-AI. The patches for Gufo are MIT: see [NOTICE](NOTICE).
 
 ## Why this exists
 

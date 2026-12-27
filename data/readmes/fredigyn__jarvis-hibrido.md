@@ -6,7 +6,7 @@
 
 <p align="center"><strong>Seu Jarvis de graça no Windows: um avatar flutuante que conversa por voz, entende o que você pede e executa tarefas no computador.</strong></p>
 
-<p align="center"><sub>🖼️ <strong>Duas fotos, o vídeo e o papel de parede para baixar estão na seção <a href="#-demonstração">Demonstração</a>.</strong></sub></p>
+<p align="center"><sub>🎬 <strong>Dois vídeos, duas fotos e o papel de parede para baixar estão na seção <a href="#-demonstração">Demonstração</a>.</strong></sub></p>
 
 **Jarvis Híbrido** é um assistente de voz gratuito e aberto para Windows. Ele fica na sua área de trabalho como um **avatar flutuante** (um orbe que se transforma no reator J.A.R.V.I.S. em camadas quando você dá um duplo clique). A voz e a conversa são do **Gemini Live**; o raciocínio e a execução das tarefas ficam por conta de um dos **cérebros** escolhidos no menu: **ChatGPT**, até **5 contas gratuitas do Claude** abertas no navegador interno ou o **OpenCode local rodando DeepSeek** — e o **Desktop Commander** executa as ações no PC (abrir programas, mexer em arquivos, pesquisar, etc.).
 
@@ -55,11 +55,19 @@ Tudo com **modelos e ferramentas gratuitas**: sem API paga, sem servidor própri
 
 ## 🎬 Demonstração
 
-https://github.com/user-attachments/assets/578acefe-1a14-41b6-9abc-ad85eee992cb
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=sjdz6Nztrhg">
+    <img src="docs/video-apresentacao-play.jpg" alt="Capa do vídeo de apresentação do Jarvis Híbrido — Jarvis 100% grátis executando tarefas no PC; clique para assistir no YouTube" width="100%">
+  </a>
+  <br>
+  <sub><strong>▶️ Vídeo de apresentação do Jarvis Híbrido (2:25):</strong> clique na capa para assistir no YouTube.</sub>
+</p>
 
 <p align="center">
-  <sub><strong>Vídeo do Jarvis Híbrido.</strong> Clique no <strong>play</strong> para assistir aqui mesmo, sem sair do GitHub. Se preferir, <a href="https://www.youtube.com/watch?v=nivIeJSlUps&t=6s"><strong>assista no YouTube</strong></a>.</sub>
+  <sub><strong>Jarvis trabalhando no PC (3:39):</strong> clique no <strong>play</strong> para assistir aqui mesmo, sem sair do GitHub.</sub>
 </p>
+
+https://github.com/user-attachments/assets/578acefe-1a14-41b6-9abc-ad85eee992cb
 
 <p align="center">
   <img src="docs/jarvis-ativado.jpg" alt="Jarvis Híbrido ativado: reator J.A.R.V.I.S. em camadas com os painéis do HUD ao redor" width="100%">
@@ -68,7 +76,7 @@ https://github.com/user-attachments/assets/578acefe-1a14-41b6-9abc-ad85eee992cb
 </p>
 
 <p align="center">
-  ▶️ <a href="https://www.youtube.com/watch?v=nivIeJSlUps&t=6s"><strong>Assistir ao vídeo no YouTube</strong></a>
+  ▶️ <a href="https://www.youtube.com/watch?v=sjdz6Nztrhg"><strong>Assistir ao vídeo de apresentação no YouTube</strong></a>
   <br>
   <sub>No vídeo, o papel de parede é apenas o cenário (o portal JARVIS). O aplicativo é o <strong>avatar flutuante</strong> por cima do desktop: o reator J.A.R.V.I.S. em camadas aparece no centro, os painéis do HUD ficam em volta e o Jarvis conversa e executa os pedidos por voz.</sub>
 </p>

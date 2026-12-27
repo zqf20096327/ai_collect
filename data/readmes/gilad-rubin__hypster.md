@@ -46,35 +46,58 @@
 
 ## Installation
 
+Hypster needs Python 3.10 or later. Start a project with `uv` (in a project you already have, run only `uv add`):
+
 ```bash
+uv init --python 3.13 hypster-demo && cd hypster-demo
 uv add hypster
-# optional notebook visualization UI
+```
+
+Or use `pip`, in a virtual environment:
+
+```bash
+pip install hypster
+```
+
+Two extras are optional:
+
+```bash
+# notebook visualization UI
 uv add 'hypster[viz]'
-# optional HPO backend
+# HPO backend
 uv add 'hypster[optuna]'
 ```
 
-See the [installation guide](https://gilad-rubin.gitbook.io/hypster/getting-started/installation) for pip, optional extras, and development setup.
+See the [installation guide](https://gilad-rubin.gitbook.io/hypster/getting-started/installation) for all optional extras and development setup.
 
 ## Quick Start
 
-Define a configuration function and instantiate it with overrides:
+Define a configuration function and instantiate it with overrides. Save this as `quickstart.py` and run it with `uv run python quickstart.py`, or `python quickstart.py` if you used `pip`:
 
 ```python
+from dataclasses import dataclass
+
 from hypster import HP, explore, instantiate
-from my_app.llms import LLMClient
 
 
-def llm_config(hp: HP) -> LLMClient:
+@dataclass
+class LLMSettings:
+    model_name: str
+    temperature: float
+    max_tokens: int
+
+
+def llm_config(hp: HP) -> LLMSettings:
     model_name = hp.select(["gpt-5.5", "gpt-5.5-mini"], name="model_name")
     temperature = hp.float(0.7, name="temperature", min=0.0, max=1.0)
     max_tokens = hp.int(256, name="max_tokens", min=1, max=4096)
 
-    return LLMClient(
+    return LLMSettings(
         model_name=model_name,
         temperature=temperature,
         max_tokens=max_tokens,
     )
+
 
 explore(llm_config)
 # llm_config
@@ -82,13 +105,16 @@ explore(llm_config)
 # ├── temperature: float = 0.7  (0.0-1.0)
 # └── max_tokens: int = 256  (1-4096)
 
-llm = instantiate(
+settings = instantiate(
     llm_config,
-    values={"model_name": "gpt-5.5", "temperature": 0.2},
+    values={"model_name": "gpt-5.5-mini", "temperature": 0.2},
 )
 
-response = llm.invoke("How's your day going?")
+print(settings)
+# LLMSettings(model_name='gpt-5.5-mini', temperature=0.2, max_tokens=256)
 ```
+
+`instantiate()` returns whatever the config function returns, so a config can build your own client or model instead of a dataclass.
 
 Use `explore(..., values=...)` to inspect a specific conditional branch before you instantiate it, or `explore(..., return_schema=True)` to get a JSON-serializable schema object.
 

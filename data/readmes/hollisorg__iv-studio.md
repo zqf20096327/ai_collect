@@ -41,7 +41,7 @@ own [ComfyUI](https://github.com/comfyanonymous/ComfyUI).
   ChatGPT account, with any price shown first.
 - **Fix one thing, keep the rest.** Paint over part of a picture and say what it becomes, or find a broken frame in a
   video and redraw just that.
-- **Your agent can drive it.** 254 MCP tools, so Claude Code, Codex or Hermes can make, edit and fix things for
+- **Your agent can drive it.** 256 MCP tools, so Claude Code, Codex or Hermes can make, edit and fix things for
   you, in the app's own chat or from outside it.
 
 **Runs on** Windows 10 or 11 (signed installer), Linux and macOS 12 or newer (Macs render in the cloud). Best with an
@@ -521,7 +521,7 @@ These ideas come from keys and Sam Wasserman's Imagination Studio (Apache-2.0); 
 - **Cloud.** Render shots and sequences on your own RunPod or Modal account, or on Comfy Cloud, set up with a
   guided wizard, with a running time and cost meter in the title bar and a **Shut down GPU** button.
 - **Incognito.** A private space whose work never shows in the normal app.
-- **Agents.** A local MCP server with 254 tools and a start menu gives Claude Code or any MCP client nearly
+- **Agents.** A local MCP server with 256 tools and a start menu gives Claude Code or any MCP client nearly
   everything a person can do in the window.
 - **Updates.** IV Studio updates itself: one click installs a new version and reopens.
 

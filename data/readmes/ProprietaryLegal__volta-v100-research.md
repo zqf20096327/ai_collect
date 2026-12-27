@@ -10,39 +10,44 @@ Built by **Nick Mermiges, Esq.**, founder of [PLI Labs](https://proprietarylegal
 
 ## What works today
 
-As of 2026-12-26. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
+As of 2026-12-27. Every figure is MEASURED on our own cards unless its cell says otherwise, and is copied from the
 build's own page.
 
 | Cards | Build | What it serves | Writing, one request | Reading a long prompt | Can you start it from the public files? |
 |---|---|---|---|---|---|
 | **4** (one board) | [Swift 1.5 on four V100s](https://github.com/ProprietaryLegal/swift-1.5-v100) | Swift 1.5, a 27B model | 248 tok/s after a 12K-token prompt, 204 after 96K | 96K tokens: first token after 41.6 s | **Yes, the easiest.** A stock 1Cat-vLLM wheel and two downloads |
+| **4**, 16 GB each, with or without NVLink (measured on 32 GB cards held to 16 GB, not run on real 16 GB cards) | [Qwen4-35B-A3B on four 16 GB V100s](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4) (2026-12-27) | Qwen4-35B-A3B in NVFP4: with NVLink text and pictures; without it text only, or pictures too at a slower reading speed | after 1K: with NVLink 541 tok/s code, 428 prose; without it 251 code, 186 prose | with NVLink 115K: 16,660 tok/s, first token after 6.9 s; without it 149K: 9,746 tok/s, 15.3 s | **Yes, it installs itself.** `git clone` and one script: engine, 47 GB of weights, start. It needs CUDA 12.8, Rust and 44 GB of memory, 31 without NVLink |
+| **4** (one board) | [V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4) (2026-12-27) | NemoChonk-Nano 95B, text and pictures, in Mistral's own MXFP4 weights | after 1K: 324 tok/s code, 295 prose; after about 120K: 319 code, 294 prose | 116K: 14,478 tok/s, first token after 8.0 s | **Yes, it installs itself.** `git clone` and one script: kernels, engine, 63 GB of weights, start. It needs CUDA 12.8 and Rust |
 | **4** (one board) | [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, every expert in the original 4-bit form: all of them in host memory (260 GiB), two fifths on the cards as well | short prompts: 133 tok/s code, 114 prose; after 128K: 108 code, 107 prose | 128K: 6,804 tok/s, first token after 19.3 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 429 GB of weights, conversion, start. It needs 308 GiB of memory |
-| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | **Upload in progress on December 26.** The installer stops at a missing file and can continue later. |
-| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-24) | 1214, experts in MXFP4 with the NVFP4 pack’s exact values | after 128K: 287 tok/s code, 155 prose | 128K: 9,715 tok/s, first token after 13.5 s | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 415 GB of converted weights, start |
+| **8** (two boards) | [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4) (2026-12-26) | DeepSeek-V4.1-Flash-1214, 7,449 of 15,360 experts in the original 4-bit form, the others in EXL3 at 2.4 bits | after 128K: 319 tok/s code, 183 prose; the mean of four kinds of text is 245 (239 after 1K) | 128K: 11,457 tok/s, first token after 11.2 s (lengths rounded) | One script installs it with the [model files on Hugging Face](https://huggingface.co/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4). |
+| **12** (three boards) | [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-27) | 1214, experts in MXFP4 with the NVFP4 pack’s exact values | after 128K: 329.8 tok/s code, 181.9 prose | 128K: 10,652 tok/s, first token after 12.3 s (eight at 185 W, four at 200 W) | **Yes, it installs itself.** `git clone` and one script: compiler, engine, 415 GB of converted weights, start |
+| **12** (three boards) | [Inkling 2 Small](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) (2026-12-26) | Volta 12X AmPLIfy, text only, NVFP4 experts and 8- and 9-bit dense matrices | 277 tok/s legal text and 383 code, two questions each at temperature zero in chats starting at 127,642 tokens | 128,000 tokens cold in 11.56 s, then a follow-up of 877 new tokens in 0.279 s, three trials each | See the [model files and download status](https://huggingface.co/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4) and [installation guide](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4/blob/main/RUNNING.md). |
 
 Earlier builds, superseded in December 2026 and kept as a record; their repositories alone do not make a running server:
 [Volta sPLIt](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4/tree/volta-split-1017), [Volta Max uPLIft](https://github.com/ProprietaryLegal/Volta-Max-uPLIft-FP4-DeepSeek-V4.1-Flash-1017-NVFP4-8xV100-SXM2-PP2xTP4) and [Volta Full NVFP4](https://github.com/ProprietaryLegal/Volta-Full-NVFP4-DeepSeek-V4.1-Flash-8xV100). Their figures are in [builds.md](builds.md).
 
 Each row has its own model, date, text and power settings ([builds.md](builds.md)), so the rows are not a ranking.
 *tok/s* is tokens per second; a token is about three quarters of a word. *Experts* are the parts of the model that take
-most of its memory. Code comes out faster than prose because a small helper model guesses the next five tokens, and it
-guesses code better. No benchmark of answer quality has been run on any 1214 build; the 1017 builds' scores are in
+most of its memory. In the DeepSeek builds, a small helper model guesses the next five tokens. It guesses code better than prose. No benchmark of answer quality has been run on any 1214 build; the 1017 builds' scores are in
 [builds.md](builds.md).
 
 ### Which one to clone
 
 - **One board of four cards:** [swift-1.5-v100](https://github.com/ProprietaryLegal/swift-1.5-v100). It runs on an
   unmodified 1Cat-vLLM release, so it also proves your hardware before you build anything.
+- **Four cards of 16 GB, with or without NVLink:** [Qwen4-35B-A3B on four 16 GB V100s](https://github.com/ProprietaryLegal/V100-4x16GB-Qwen4-35B-A3B-NVFP4), measured on 32 GB cards held to 16 GB, not run on real 16 GB cards.
+- **One board, a big model and little memory:** [V100 Mega Speed Honeypot](https://github.com/ProprietaryLegal/V100-MegaSpeed-Honeypot-NemoChonk-Nano-95B-A7B-MXFP4-4x32GB-TP4): NemoChonk-Nano 95B lies whole on the four cards, and 32 GB of memory are enough.
 - **One board, a big model and much memory:** [Volta 4X AmPLIfy](https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4): 308 GiB of memory, and how fast it is decides the speed.
 - **Two boards:** [Volta 8X AmPLIfy](https://github.com/ProprietaryLegal/Volta-8X-AmPLIfy-DeepSeek-V4.1-Flash-1214-EXL3-8xV100-SXM2-PP2xTP4).
-- **Three boards:** [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4).
-- **A kernel of your own:** read the `kernels/` folders of the three, with [the kernel guide](method/kernel-building.md).
+- **Three boards for Inkling 2 Small** — [Volta 12X AmPLIfy for Inkling](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-Inkling-2-Small-NVFP4-12xV100-SXM2-PP3xTP4).
+- **Three boards for DeepSeek** — [Volta 12X AmPLIfy](https://github.com/ProprietaryLegal/Volta-12X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-12xV100-SXM2-PP3xTP4).
+- **A kernel of your own:** read the `kernels/` folders of the DeepSeek builds, with [the kernel guide](method/kernel-building.md).
 - **No cards yet:** [the hardware list](hardware.md).
 
 **Four things to know first**
 
 1. Volta needs CUDA 12 and driver branch 580. CUDA 13 removed it.
-2. The engine is [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a fork; upstream vLLM no longer supports these cards.
+2. Our DeepSeek builds use [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM), a fork of vLLM. Upstream vLLM no longer supports these cards. Inkling has its own text engine. NemoChonk and Qwen4 run on [1CatRT](https://github.com/1CatAI/1CatRT), 1CatAI's engine in Rust.
 3. Keep tensor parallelism inside a board of four and put one pipeline stage on each board. Only the four cards of a
    board share fast links.
 4. Test card-to-card copies on your own host before you trust an answer. On ours, direct copies between cards behind
@@ -58,7 +63,7 @@ page, read [index.md](index.md), also the front page of the [website](https://pr
 | [index.md](index.md) | The post: Volta's architecture, how it compares with newer chips, how it was made to work under 1Cat-vLLM, every optimization, the testing method, when each optimization applies, how to build a kernel, the hardware and its drawbacks |
 | [builds.md](builds.md) | Every final build with its link, what it runs on and its headline measured numbers |
 | [hardware.md](hardware.md) | The hardware list: the parts for a four-card SXM2 NVLink board and its host, a link for every part, rough prices, how to build it, cooling options, photos, what goes wrong |
-| [optimizations/](optimizations/README.md) | One page per build with its full table of what was adopted and what lost; [what-did-not-work.md](optimizations/what-did-not-work.md) across all builds |
+| [optimizations/](optimizations/README.md) | Changes we kept and changes we dropped, including [lessons from earlier builds](optimizations/what-did-not-work.md) |
 | [method/testing.md](method/testing.md) | The testing method as a reusable document, including what went wrong with it |
 | [method/kernel-building.md](method/kernel-building.md) | How to build a custom kernel for sm_70 |
 | [method/decision-table.md](method/decision-table.md) | When a given optimization is likely to apply, keyed on your situation |

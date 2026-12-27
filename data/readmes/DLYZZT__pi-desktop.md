@@ -16,7 +16,7 @@
 
 [English](./README.en.md) · **简体中文**
 
-[下载 v1.0.0](https://github.com/DLYZZT/pi-desktop/releases/tag/v1.0.0) · [截图](#应用截图) · [功能](#核心能力) · [快速开始](#快速开始) · [架构](#架构设计) · [变更记录](https://github.com/DLYZZT/pi-desktop/releases) · [路线图](#路线图)
+[下载最新稳定版](https://github.com/DLYZZT/pi-desktop/releases/latest) · [截图](#应用截图) · [功能](#核心能力) · [快速开始](#快速开始) · [架构](#架构设计) · [变更记录](https://github.com/DLYZZT/pi-desktop/releases) · [路线图](#路线图)
 
 </div>
 
@@ -129,6 +129,8 @@
 
 ### MCP 服务与工具
 
+- 如需 Radius 网络搜索，先在“设置 → 模型”登录 Radius，再到“设置 → MCP → 全局”展开“配置 Radius 网络搜索”，复制示例并导入 JSON。核对服务地址和同名配置后再确认，随后测试连接。登录不会自动安装 MCP 或授权工具。
+
 - 从 Pi 1.8 升级时，动态注册工具的扩展需要改用 `pi.registerPendingNamespace(namespace, ready)`。Codemode 的 `reachesTools()` 现在返回空列表。脚本可用 `await api("mcp__docs")` 等待对应服务的工具。参数名不兼容的直接工具只通过 Codemode 调用，工具面板显示原因。
 - 在“设置 → MCP”新增、编辑或导入全局及当前项目的 stdio／Streamable HTTP 服务，查看连接状态、测试连接和重新连接
 - 支持 MCP OAuth 登录、取消与凭据刷新，以及服务商凭据引用；可浏览工具、资源和资源模板，并预览资源内容
@@ -144,6 +146,10 @@
 - 文件变更监听与 Git 状态感知，让会话始终贴近当前项目
 
 ### 模型与扩展统一管理
+
+- Radius 设备码登录可以扫描本地生成的二维码，或点击“打开预填链接”。批准前请核对两端验证码。没有合规的预填链接时，仍可打开普通验证地址并手动输码。
+- 发送图片时，Auto 的快、强模型都必须支持图片。否则草稿会保留，请手动切换到支持图片的模型或移除图片。已发送的带图请求不会自动切换到纯文本模型重试。
+- 当前源码使用 Pi 1.12.0。与 1.11.0 相比，内置目录移出 23 个模型条目，27 个已有条目的输入或输出基础单价上涨，涉及 OpenRouter、Hugging Face、Vercel AI Gateway 和 Fireworks。新请求的费用估算可能升高，历史费用保持不变，实际收费以供应商账单为准。
 
 - main 中的 Windows 新会话默认 Shell 为 PowerShell，可在“设置 → 通用 → Agent 默认 Shell”改为 Bash。
 - 会话启动优先使用本地模型目录；需要时可显式刷新远程目录，离线、超时或部分 provider 失败时继续保留缓存模型
@@ -212,9 +218,9 @@
 
 ### 使用桌面安装包
 
-最新稳定版为 [v1.0.0](https://github.com/DLYZZT/pi-desktop/releases/tag/v1.0.0)，提供 macOS Apple Silicon / Intel、Windows x64 和 Linux x64 安装包。
+[最新稳定版](https://github.com/DLYZZT/pi-desktop/releases/latest)提供 macOS Apple Silicon / Intel、Windows x64 和 Linux x64 安装包。
 
-v1.0.0 内置 Pi Coding Agent 1.11.0 和 Herdr 0.9.5。右侧“终端”面板可以同时管理本地 Shell 与 Herdr Agent，支持按项目恢复标签、从当前目录启动本机 Agent、只读观察和显式接管。也可按下方步骤[从源码运行](#本地运行)。
+v1.1.0 内置 Pi Coding Agent 1.12.0 和 Herdr 0.9.5。右侧“终端”面板可以同时管理本地 Shell 与 Herdr Agent，支持按项目恢复标签、从当前目录启动本机 Agent、只读观察和显式接管。也可按下方步骤[从源码运行](#本地运行)。
 
 普通用户使用 Agent 本身无需单独安装 Pi CLI、Pi Coding Agent、Node.js 或 npm；安装桌面应用并配置模型提供商后即可使用。Skills、Plugins 或 Agent 脚本需要额外开发工具时，应用会优先复用健康的系统安装，也可以在用户确认后安装应用私有运行时。
 

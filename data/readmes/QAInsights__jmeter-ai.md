@@ -55,7 +55,9 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 - [Claude Code subscriptions](#-using-feather-wand-with-claude-code)
 - [OpenCode subscriptions](#-using-feather-wand-with-opencode)
 - [Modern Chat UI & Model Picker](#-modern-chat-ui--model-picker)
+- [Enhanced UI](#-enhanced-ui)
 - [Special Commands](#-special-commands)
+- [Chaos Test](#chaos-details)
 - [Agent Mode](#-agent-mode)
 - [Connectors](#-connectors)
 - [MCP Server](#-feather-wand-as-an-mcp-server)
@@ -87,7 +89,8 @@ Check your plan locally with [Workload Preflight](#workload-preflight), extract 
 | 🧹 **Smart Refactoring** | Right-click in the [JSR223 editor](./images/Feather-Wand-JSR223-Menu.png) to refactor, format, or inject functions with AI. |
 | 🔍 **Context-Aware Commands** | `@this`, `@testplan`, `@optimize`, `@lint`, `@wrap`, `@load`, `@chaos`, `@fix`, `@code`, `@usage`, each tailored to your test plan. |
 | 📈 **Workload Designer** | Describe sample or message rates, iterations, users and generator hosts. Preview the sampler mix and closed-model load shape, apply JMeter properties and copy a ready CLI command without an AI call. |
-| 🧪 **Chaos Test** | Break an app in Kubernetes with Chaos Mesh while your JMeter test runs, and find out whether the SLA held, or how much the app can take before it breaks. Off by default. See [`@chaos` Details](#chaos-details). |
+| 🧪 **Chaos Test** | Break an app in Kubernetes with Chaos Mesh while your JMeter test runs, and find out whether the SLA held, or how much the app can take before it breaks. Run the load from this machine, JMeter servers or CI, and ask AI to explain the result. Off by default. See [`@chaos` Details](#chaos-details). |
+| 🎨 **Enhanced UI** | Give JMeter light and dark modes, an accent color, bundled fonts, zoom, tree search and a **Last run** table. Off by default, and it switches on without a restart. See [Enhanced UI](#-enhanced-ui). |
 | 🔔 **Audio Chime** | Optional sound notification when AI finishes responding. |
 | 🐾 **Companion Pet** | A draggable animated pet that reacts to your test runs: cheers on success, frowns on failures. Pick from quill, glim, peacock, or monkey. |
 | 🤖 **Agent Mode** | AI autonomously edits your test plan through 26 tools with API-backed Claude, OpenAI, Gemini, DeepSeek, Grok, OpenRouter, Meta Muse, or the ChatGPT/Codex, Claude Code, and OpenCode CLI providers. |
@@ -185,7 +188,7 @@ replace that provider as the default. You can also select it as the first option
 **Connect a provider**, then click **Use Feather Wand Free**.
 
 - **Chat** includes 25 messages per starter ID each month. The allowance resets on the first day of the month (UTC). Each reply shows how many messages remain.
-- **Guided First Run** includes one Agent demo with up to 10 turns, separate from your chat allowance. Choose **Guided first run (60s demo)** in the session menu, review the demo target and click **Build & Run**. Connect a supported provider for ongoing Agent Mode.
+- **Guided First Run** includes one Agent demo with up to 10 turns, separate from your chat allowance. Choose **Guided first run** in the session menu, review the demo target and click **Build & Run**. Connect a supported provider for ongoing Agent Mode.
 - **Shared networks** have a monthly limit of 250 requests per public IP across chat and guided runs. Burst limits and the service-wide budget also apply.
 
 Messages are sent through jmeter.ai to DeepInfra's paid NVIDIA Nemotron model.
@@ -202,7 +205,7 @@ Free entirely. `jmeter.ai.starter.url` overrides the OpenAI-compatible base URL
 
 ### Run your test plans headless in CI
 
-Feather Wand works in the JMeter GUI. To run the plans it builds in CI or on a load generator, use the [qainsights/jmeter](https://hub.docker.com/r/qainsights/jmeter) Docker image (multi-arch, Java 21, plugins installed at startup with `JMETER_PLUGINS`) or the [PerfAction](https://github.com/marketplace/actions/perfaction-for-jmeter) GitHub Action:
+Feather Wand works in the JMeter GUI. [Chaos Test](#chaos-details) also has its own command for CI. To run the plans it builds in CI or on a load generator, use the [qainsights/jmeter](https://hub.docker.com/r/qainsights/jmeter) Docker image (multi-arch, Java 21, plugins installed at startup with `JMETER_PLUGINS`) or the [PerfAction](https://github.com/marketplace/actions/perfaction-for-jmeter) GitHub Action:
 
 ```bash
 docker run --rm -v "$PWD:/jmeter" qainsights/jmeter:5.6.3 -n -t test-plan.jmx -l results.jtl -e -o report
@@ -488,6 +491,7 @@ The redesigned chat panel and dialogs share a unified design system (`ThemeColor
 ### Header and transcript
 
 - The responsive header keeps the new-conversation and overflow/export actions available on narrow panels while de-emphasizing optional identity or recording controls.
+- With focus in Feather Wand, press **Ctrl+Shift+P** (**Cmd+Shift+P** on macOS) to open the command palette. Type to filter, use the arrow keys to select a command, then press **Enter** to run it or **Esc** to close. Commands from **More actions** use the same icons in both places.
 - The welcome screen pairs quick-start use-case cards with **P95 Bench** model comparisons and a **Share feedback** card.
 - Right-aligned user message bubbles hug their content (up to 85% width) alongside flat assistant responses with rounded Markdown code blocks, tables, attachment chips, and collapsible thinking/tool-activity cards.
 - Every message bubble shows a live relative timestamp (`just now`, `1m ago`, `2h ago`, ...) with the full date and timestamp on hover.
@@ -498,7 +502,41 @@ The redesigned chat panel and dialogs share a unified design system (`ThemeColor
 - Hover over a completed answer or tab to its actions to show **Quick replies**. Hover over a shortcut to preview its message. By default, click or press **Space** on a focused shortcut to send immediately. **Shift-click** or press **Shift+Space** to append a reply to your draft for editing. **Shift+Space** uses the keyboard-focused shortcut first, then the shortcut under the pointer while focus is in Feather Wand. Replies to earlier answers include a short quote. Thumbs up and down only rate the answer.
 - To review every reply before sending, open **More actions → Settings → Quick replies → Customize**, clear **Send immediately** and click **Save**. Clicking a shortcut or pressing **Space** now adds its text to the composer. Use **Send** when ready.
 - Open **More actions → Settings → Quick replies → Customize** to edit, reorder or restore up to seven shortcuts. The defaults are Yes, No, Continue, More detail, JMeter steps, Analyze metrics and Check load model. Each shortcut has a Lucide icon, a label of up to 20 characters and a message of up to 280 characters. **Save** stores them locally in `~/.jmeter-ai/quick-replies.json`.
+- For quick replies in browser-based AI chats, open **More actions → Settings** and select **Install Prompticon** below **Quick replies**. This opens the [Prompticon listing in the Chrome Web Store](https://chromewebstore.google.com/detail/prompticon/niofgdlmoogjllonnpdhmajdginmcnke).
 - Zooming scales user bubbles, assistant Markdown/headings/code blocks, thinking streams, tool activity, and route/triage cards together; live Darcula ↔ Light theme switches preserve active code and chat selections.
+
+## 🎨 Enhanced UI
+
+Enhanced UI restyles JMeter itself, not only the Feather Wand panel. It is off by default, does not need a restart, and does not change your test plans.
+
+<img src="./images/feather-wand-enhanced-ui.png" alt="JMeter with Enhanced UI in dark mode, showing tree search, the ramp-up preview and the Last run table" width="800">
+
+Click the wand at the top right of the JMeter window or enable **Enhanced UI** in Feather Wand Settings. On macOS, the wand sits at the right end of the toolbar above docked chat. You can also use **Options > Feather Wand > Enhanced UI** on macOS. Click the wand again to go back to your JMeter theme.
+
+The moon or sun switches between light and dark. The palette opens **Appearance**, also available under **Options > Feather Wand** on macOS. Changes preview immediately in JMeter and Feather Wand. **Apply** saves them for future sessions. **Cancel**, Escape or closing the dialog restores your previous choices.
+
+**What you can change:**
+
+- Light or dark mode and a preset or custom accent color. The accent appears on Welcome cards and links, `@` suggestions, the command palette, **More actions**, **Settings**, and the **Record** button outline.
+- Interface font: Inter, Source Sans 3, Google Sans or Geist
+- Editor font: IBM Plex Mono, JetBrains Mono or Geist Mono
+- Font sizes, zoom from 80% to 130%, and compact or comfortable spacing
+
+**What it adds:**
+
+- **Find element** searches the test plan tree.
+- **Last run** lists samples, latency (median, p95, p99, max, range bars, p95 sparklines, run-over-run deltas, and an overall p95 trend strip) and errors for each request and Transaction Controller. Switch between **Clear each run** and **Aggregate** (saved in `user.properties`), filter **All / Requests / Transactions**, clear results (synced with JMeter's **Clear All** / `Ctrl+E`), click or press `Enter` on a row to locate it in the tree, or right-click (`Shift+F10`) to ask Feather Wand or copy metrics.
+- A ramp-up preview in the Thread Group.
+
+| Shortcut | Action |
+|---|---|
+| **Ctrl** and **+** or **-** | Zoom in or out |
+| **Ctrl+0** | Reset zoom |
+| **Ctrl+,** | Open **Appearance** |
+
+Use **Cmd** instead of **Ctrl** on macOS. Your choices are saved in `user.properties`. See [Enhanced UI settings](docs/configuration.md#enhanced-ui-settings).
+
+---
 
 ## 🔍 Special Commands
 
@@ -560,7 +598,7 @@ A new core CSV Data Set Config is placed first in the enclosing Thread Group. De
 
 ### `@load` Details
 `@load` opens a local workload designer. It parses the command without an AI call or server connection, previews the thread ramp and steady hold, and applies reviewed values to an enabled Thread Group.
-Open it from the toolbar button or Run > Workload Designer..., or type `@load` in chat.
+Open it from **Run > Workload Designer...** or type `@load` in chat.
 
 <a id="workload-preflight"></a>
 
@@ -592,6 +630,8 @@ After editing, reopen Workload Designer for the same Thread Group, restore the w
 ### `@chaos` Details
 
 A chaos test breaks part of your app on purpose while JMeter sends load, then tells you whether the SLA held. Use it to check that one slow or missing service does not take a whole user journey down, or that pods come back quickly enough.
+
+<img src="./images/feather-wand-chaos-test.png" alt="A Chaos Test that failed because Pay went from a p95 of 3 ms to 306 ms during a 300 ms network delay, with the AI explanation beside it" width="800">
 
 **You need:** [Chaos Mesh](https://chaos-mesh.org/) in a Kubernetes test cluster, `kubectl` on your PATH with that cluster selected, and permission to create, read and delete Chaos Mesh experiments. Feather Wand never installs anything in the cluster.
 
@@ -630,6 +670,31 @@ jmeter.ai.chaos.namespaces=staging
 - Results are sent as they happen instead of in batches, during the chaos test only.
 - Use **Stop chaos** to end the test. **Run > Remote Stop** does not know about it.
 
+**Run it from the command line or CI:** the same test without the JMeter window, with an exit code. `--fault` takes the same text as `@chaos`.
+
+```bash
+java -jar $JMETER_HOME/lib/ext/jmeter-agent-<version>.jar chaos \
+  -t checkout.jmx -r -l results.jtl \
+  --context staging-cluster --namespace staging \
+  --fault "300 ms delay on payment for 2 min, p95 under 800 ms" \
+  --report chaos.md
+```
+
+| Exit code | Meaning |
+|---|---|
+| 0 | Passed, or a breaking point search held at every level |
+| 1 | The SLA broke, or a search found the breaking point |
+| 2 | Inconclusive, for example when the fault never landed or a server was lost |
+| 3 | Not started: wrong settings, no permission, or a server cannot be reached |
+
+- Leave out `-r` to run the load on that machine, or name servers with `-R`.
+- `jmeter.ai.chaos.enabled` and `jmeter.ai.chaos.namespaces` apply here too. Set them in `user.properties`, or with `-J`.
+- `--context` must match the cluster `kubectl` points to. Anything in `--fault` that is not understood stops the command.
+- `--dry-run` checks everything and prints the target pods, timeline and YAML without breaking anything.
+- With the default `--pods 1`, few requests may reach the broken pod, and p95 may not move. Use `--pods` to hit every pod when the app runs several.
+- Stopping the command removes the fault, writes the report and exits with 130 (Ctrl+C) or 143 (`SIGTERM`). If it is killed outright, Chaos Mesh ends the fault at its time limit.
+- `chaos --help` lists every option. Your own YAML file works only in the Chaos Test window.
+
 **Find the breaking point:** for network delay, packet loss and CPU load, set **Goal** to **Find the breaking point**, or type `@chaos find the breaking point for delay on payment, up to 500 ms`. Feather Wand measures one baseline, then raises the fault level by level in the same JMeter run. It removes the fault and checks recovery after each level, and stops at the first one that breaks the SLA. The result shows the last level that held, the level that broke, and p95 per request or transaction at each level. A search has 2 to 10 levels and always includes the highest one you set, unless a lower level breaks first.
 
 | Verdict | Meaning |
@@ -646,7 +711,12 @@ jmeter.ai.chaos.namespaces=staging
 - **Cleanup:** the fault is removed when the test ends, fails or is stopped, and when JMeter closes. If JMeter crashes, Chaos Mesh ends the fault by itself one minute after it was due. If removal cannot be confirmed, the window says so and offers **Retry cleanup**.
 - **Production:** cluster and namespace names that look like production are refused unless you set `jmeter.ai.chaos.allow.production=true`.
 - **Your own YAML:** the file must pick pods with one namespace and `labelSelectors`, and use `mode: one` or `mode: fixed`. Feather Wand sets the name and duration, so the same time limit and cleanup apply.
-- **Limits:** the load comes from this JMeter window. Remote and command-line runs are not covered.
+
+**Explain the result:** after a test in the Chaos Test window, click **Explain**. Feather Wand asks the AI model selected in chat for likely causes, what the result does not prove, and what to check next. The verdict never uses AI and does not change.
+
+- In Agent mode, the AI can also read Grafana through [Connectors](#-connectors). It gets the exact times of the baseline, fault and recovery, including for load from remote JMeter servers.
+- In Chat mode, it cannot read Grafana. It explains from the test's numbers, the outline of the open test plan and earlier messages in the chat.
+- Nothing is sent until you click **Explain**. The report then goes to the provider of the selected model, including cluster, namespace, app, pod and request names. As with any chat message, earlier messages in the chat go with it. Chat mode adds the plan outline unless `jmeter.ai.chat.plan_outline=false`, and in Agent mode the AI can read the open plan.
 
 ### `@wrap` Details
 `@wrap` uses pattern matching (not AI) to group related HTTP samplers under Transaction Controllers, preserving child elements and hierarchy. Great for imported or recorded plans.
@@ -907,84 +977,4 @@ The agent has 26 tools at its disposal. Jev Smart Routing can advertise a focuse
 | `stop_test` | Stops the running test (`force=true` for immediate shutdown). |
 | `get_test_results` | Runs the plan in a private engine, blocks until completion or timeout, and reports pass/fail counts with failure details. |
 
-Before a plugin-initiated run, `run_test`, `get_test_results`, Make it pass, and Guided First Run check the tree they're about to run without editing it. Missing HTTP destinations (including scoped HTTP Request Defaults), JDBC pools, Module Controller targets, and unloadable Java Request or Backend Listener clients block the run. Messages identify the element and what to fix. Disabled branches are skipped, and unresolved variable references are warnings, not errors. JMeter's own Start button is unchanged.
-
-**Correlation**
-
-| Tool | What it does |
-|------|--------------|
-| `find_correlation_candidates` | Probes the test plan (1 thread/1 loop) and detects dynamic values that need correlation. |
-| `apply_correlation` | Applies selected correlation candidates: adds extractors and rewrites matching values to `${variable}`. **Confirmation gated.** |
-
-**File**
-
-| Tool | What it does |
-|------|--------------|
-| `save_plan` | Saves the test plan to a `.jmx` file. |
-| `open_plan` | Opens a `.jmx` file, replacing the current plan. **Confirmation gated.** |
-| `import_plan_content` | Replaces the current plan with complete JMX text (max 1 MiB, no DOCTYPE); the result is unsaved until `save_plan`. **Confirmation gated.** |
-
-**Interaction**
-
-| Tool | What it does |
-|------|--------------|
-| `ask_user` | Shows up to four questions in a [question card](#questions-from-the-agent), each with up to six options, optional multiple choice, and a text field, then returns your answers. Chat panel only. |
-| `import_requests` | Adds the requests of an attached OpenAPI/Swagger document or HAR recording as HTTP Request samplers in one step: a new Thread Group with HTTP Request Defaults, or under a parent you name. Takes an optional selection and target host. Chat panel only. |
-
-#### Parameterize values through Agent Mode or MCP
-
-`parameterize_values` uses the same deterministic scanner, boundary-aware replacement, CSV writer and rollback as [Parameterize this](#parameterize-this). It makes no AI call itself and needs no provider key. First scan the scope using its id from `get_tree_state`:
-
-```json
-{"element_id":"Test Plan/Users/Login"}
-```
-
-Omitting `values` (or passing an empty array) returns `{dryRun:true,candidates:[...]}` without a confirmation prompt, file writes or plan changes. Each candidate contains `path`, `value`, a suggested `variable`, and `occurrences`. Apply chosen current values using `variableName` for each selection:
-
-```json
-{
-  "element_id": "Test Plan/Users/Login",
-  "values": [{"value": "alice", "variableName": "username"}],
-  "filename": "data/users.csv",
-  "delimiter": ",",
-  "recycle": true,
-  "stopThread": false,
-  "shareMode": "shareMode.all"
-}
-```
-
-`filename` is required for apply. Relative paths resolve against the saved `.jmx` directory; unsaved plans require an absolute path. Defaults are comma, recycle on, stop thread off and all-thread sharing. Other sharing modes are `shareMode.group` and `shareMode.thread`. Names must be valid and unique across existing CSV and User Defined Variables in scope. An enabled matching CSV config directly under the Thread Group is reused, preserving its consumer settings and appending columns to every existing row. Reuse requires matching delimiter and UTF-8 or default encoding. New files, overwrites and appends all use the normal `ToolConfirmationGate` policy. The result lists `variables`, `replacedCount`, the absolute `filePath` and whether reused settings were preserved. Plan changes are undoable when JMeter undo history is enabled; disk changes are not undone by Ctrl+Z.
-
-Codex, Claude Code and OpenCode use the same registry-driven JSON tool protocol, so no client-specific setup is needed for this tool. Jev exposes it in correlation, plan-editing and plan-file packs.
-
-### How It Works
-
-1. You type a request in the chat box (e.g. *"Add an HTTP Request under the Thread Group and set its path to /login"*)
-2. The agent reads the current tree state via `get_tree_state`
-3. It reads the creation requirements with `get_element_schema`
-4. It calls `add_element` with `config: {"HTTPSampler.path": "/login"}`
-5. It verifies the configured element with `get_element_config` and summarizes the change
-
-Use property keys from `get_element_schema` in `add_element.config`. For example, a Response Assertion can use
-`{"Assertion.test_field":"Assertion.response_code","Assertion.test_type":8,"patterns":["200"]}`.
-The agent asks for missing required values instead of inserting a blank element. Rejected configurations do not
-change the tree or its undo history. Existing elements can still be edited with the scalar and list tools.
-
-Each tool call and result is streamed to the chat in real time, so you can follow along. The agent's final answer is replayed token-by-token (gated by `jmeter.ai.streaming.enabled`).
-
-### Safety
-
-- **Plan review**: Interactive Agent Mode stages supported edits before applying them, according to its [approval mode](#plan-review-and-approval-modes). Whole-plan replacements, correlation, and CSV writes still show an **Allow/Deny** impact preview outside Full auto.
-- **Bounded iterations**: The agent stops after `jmeter.ai.agent.max.iterations` (default 500) even if the task isn't complete.
-- **Graceful degradation**: If the agent loop fails (API error, malformed response, etc.), it falls back to a plain-text answer describing what it attempted.
-- **Undo**: All agent mutations fire the same JMeter tree-model events as GUI actions, so they're undoable with Ctrl+Z when `undo.history.size > 0`. After an undo, the agent history is rewritten so the next request reasons about the restored plan.
-
-### Examples
-
-Try these in the chat box with Agent Mode enabled and a Claude, OpenAI, Google Gemini, DeepSeek, Grok, OpenRouter, or Meta Muse model selected:
-
-| Request | What the agent does |
-|---------|-------------------|
-| *Add an HTTP Request under the Thread Group and set its path to /login* | `get_tree_state` → `get_element_schema` → `add_element` with the path in `config` → `get_element_config` |
-| *Disable the second HTTP Request* | `get_tree_state` → `toggle_element` |
-| *Add a Response Assertion that checks for 200* | `get_tree_state` → `get_element_schema` → `add_elem
+Before a plugin-initiated run, `run_test`, `get_test_results`, Make it pass, and Guided First Run check the tree they're about to run without editing it. Missing HTTP destinations (including scoped HTTP Request Defaults), JDBC pools, Module Controller targets, and unloadable Java Request or Backend Listene

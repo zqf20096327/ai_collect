@@ -154,8 +154,12 @@ We treat npm dependency changes as reviewed code changes.
 - CI installs with `npm ci --ignore-scripts`, and a scheduled GitHub workflow runs `npm audit --omit=dev` plus `npm audit signatures --omit=dev`.
 - Shrinkwrap generation has an explicit allowlist for dependency lifecycle scripts; new lifecycle-script deps fail checks until reviewed.
 
+## Project Maintainer
+
+OpenABCode is created and maintained by **Yuanrui Liang**.
+
 ## License
 
-AGPL-3.0
+Copyright (C) 2026 Yuanrui Liang and OpenABCode contributors. Licensed under AGPL-3.0.
 
 Portions derived from [Pi](https://github.com/earendil-works/pi) remain licensed under the MIT License. See [NOTICE](NOTICE) for attribution.

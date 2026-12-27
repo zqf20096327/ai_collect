@@ -1,5 +1,7 @@
 # Poji launcher
 
+Genesis 工作台、角色工作流、设备桥接和算力模式见 [运行与验收指南](docs/GENESIS_ACCEPTANCE.md)。
+
 > 一个本地运行、可以“搭积木”的 AI 角色对话工作室：双角色同屏、Scratch 风格自动化、CRT/胶片/VCD 滤镜、MIDI 编曲、世界电视台、世界电台搜索、SSH 终端、角色 AI 生图与联网搜图回退。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)

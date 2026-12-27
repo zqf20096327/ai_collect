@@ -16,7 +16,23 @@ projects without exhausting a single chat context. Roles communicate through a
 regulated `.ai/` contract, and every edit passes through a deterministic,
 hash-anchored execution harness.
 
-**Current status:** 1695 tests in the workspace (1693 passing locally; the 2
+**Which binary.** Agents drive `vibe-assembly-agent` (the MCP server +
+agent commands, `--json` everywhere); humans drive `vibe-assembly`
+(the CLI, plus the desktop GUI on Windows). The human CLI also
+exposes the agent surface as `vibe-assembly agent ...`. Same-named
+commands differ by surface: agent `doctor` is the structured
+pre-flight (pass/warn/fail checks, probe), human `doctor` is the
+workspace health check; agent `status <run-id>` reports one run,
+human `status` reports the workspace ticket queue. One canonical
+first-touch order, agent surface: `vibe-assembly-agent up --json`,
+then `vibe-assembly-agent init .` (or `init <name>` + `cd <name>`)
+when `up` answers `next_action: init_workspace`, then
+`vibe-assembly-agent doctor --json`, then the offline-mock first
+success or a live task once doctor is green. Human surface:
+`vibe-assembly init .`, `vibe-assembly doctor`,
+`vibe-assembly status`, `vibe-assembly run --offline-mock`.
+
+**Current status:** 1726 tests in the workspace (1724 passing locally; the 2
 failures are the pre-existing sandbox UDP-discovery tests, where UDP loopback
 is unavailable), clippy clean with `-D warnings`, all release binaries
 build. GitHub Actions runs the full workspace on Windows and the
@@ -46,7 +62,7 @@ savings meter whose saved figure is an *estimate* under a named
 baseline method (context-transfer proxy: direct-Boss baseline estimated
 as measured Boss bytes + measured coder bytes; tokens at bytes/4),
 never presented as measured usage; runs without recorded usage are
-excluded and counted. A run record whose cost fields state two stories at once (measured beside unpriced calls, a partial cost with no measured floor, an unknown cost carrying a measured sum) refuses on load and save naming the state, as an incoherent slice receipt already does (ADR-513). A run record whose times state no single history (started before created, terminal with no finish, finished before started) refuses the same way naming the field (ADR-514). A run record stating per-role usage bytes with no calls behind them, or a slowest attempt slower than every attempt summed, refuses naming the role (ADR-515). A run record whose per-role spend sums past its stated total refuses naming cost_by_role (ADR-516). A run record stating per-role spend, usage, a model, or a sticky fallback under a blank or padded role name, or no model for a stated role, refuses naming the map (ADR-519). A ModelCall or Completion event stating its bytes or spend under a blank or padded role name, or naming no model, is skipped and counted as malformed instead of aggregated into the digest (ADR-520). A run record stating a non-canonical mode (unknown, an argument alias like `coder`, padded, or upper-case) or a blank task refuses on load and save naming the field, as a plan step's mode already does (ADR-521). A FallbackUsed or BudgetDowngrade event stating its sticky switch under a blank or padded role name, or naming no model on either side of the switch, is skipped and counted as malformed instead of certified in the digest (ADR-522). A Completion event whose stated cost exceeds its role total, or whose role total exceeds its run total, is skipped and counted the same way instead of summed as measured spend beside totals stating less (ADR-523). If a coder seat runs the exact Boss model,
+excluded and counted. A run record whose cost fields state two stories at once (measured beside unpriced calls, a partial cost with no measured floor, an unknown cost carrying a measured sum) refuses on load and save naming the state, as an incoherent slice receipt already does (ADR-513). A run record whose times state no single history (started before created, terminal with no finish, finished before started) refuses the same way naming the field (ADR-514). A run record stating per-role usage bytes with no calls behind them, or a slowest attempt slower than every attempt summed, refuses naming the role (ADR-515). A run record whose per-role spend sums past its stated total refuses naming cost_by_role (ADR-516). A run record stating per-role spend, usage, a model, or a sticky fallback under a blank or padded role name, or no model for a stated role, refuses naming the map (ADR-519). A ModelCall or Completion event stating its bytes or spend under a blank or padded role name, or naming no model, is skipped and counted as malformed instead of aggregated into the digest (ADR-520). A run record stating a non-canonical mode (unknown, an argument alias like `coder`, padded, or upper-case) or a blank task refuses on load and save naming the field, as a plan step's mode already does (ADR-521). A FallbackUsed or BudgetDowngrade event stating its sticky switch under a blank or padded role name, or naming no model on either side of the switch, is skipped and counted as malformed instead of certified in the digest (ADR-522). A Completion event whose stated cost exceeds its role total, or whose role total exceeds its run total, is skipped and counted the same way instead of summed as measured spend beside totals stating less (ADR-523). A FallbackUsed or BudgetDowngrade event stating the same model on both sides of the switch is skipped and counted the same way instead of certified as a switch that never moved (ADR-524). A run record stating mode `chat` beside write counters (patches, verifications, judge rejections) or touched files refuses on load and save naming the counter, since a chat run is a read-only ask that writes nothing (ADR-525). A BudgetDowngrade event stating a trigger that could never fire (a role other than code/debug, zero spend or cap, spend below 80% of the cap or at/past it, or a basis other than `pricing`/`chain_order`) is skipped and counted the same way instead of certified as a budget switch or persisted as a sticky fallback (ADR-526). A run record stating mode `chat` beside more than one step, a resume count, or a recorded gate baseline refuses the same way naming the field, since a chat run is one ask that never resumes and runs no gate (ADR-527). A run record stating mode `chat` beside checkpoints, a current step, or a current action refuses the same way naming the field, since a chat run runs no engine loop and records no checkpoint history (ADR-528). A CostExceeded event stating a trigger that could never fire (a zero cap, spend below the cap, a scope other than `run`/`role`, or a stated blank or padded role) is skipped and counted the same way instead of certified as a cost-cap trip (ADR-529). A one-shot repair event (JsonRepair, TruncationRecovery, EmptyAction, AbortReprompt, or MalformedRead) stating an attempt other than the one, or a blank or padded role, is skipped and counted the same way instead of certified as a recovery the harness never runs (ADR-530). A MeterShown event stating a surface other than `boss_replan`, `escalation`, or `coder_permission` is skipped and counted the same way instead of counted as a coder-permission line no prompt ever carried (ADR-531). A remaining repair-family event stating a shape no writer leaves (a FormatBudgetExhausted streak below the cap of three or a blank or padded role, an InputRepair blank or padded role or field or an unstamped coercion, or a JsonExtraction or EnvelopeRejected blank or padded role) is skipped and counted the same way instead of certified as a repair no writer made (ADR-532). A StepStarted event stating a blank or padded role, or a CostExceeded event stating no role, is skipped and counted the same way instead of certified as a step owned by nobody or a cap trip refusing a completion nobody placed (ADR-533). A TransportRetryBudgetExhausted event stating a trigger that could never fire (a zero budget, a measured wait below the budget, or a blank or padded role) is skipped and counted the same way instead of certified as a structured stop the harness never takes (ADR-534). A ContextBudgetExceeded event stating a trigger that could never fire (an estimated prompt plus output cap fitting inside the stated window, a zero window, or a blank or padded role or blank model), or a ContextWindowUnknown event naming no role or model, is skipped and counted the same way instead of certified as a completion refused before sending that the assertion would have sent (ADR-535). A ProtocolTermination event stating a shape no writer stamps (a shape other than `empty_content`, `reasoning_only`, `no_envelope`, `empty_plan`, or `empty_action`, a zeroth attempt, or a blank or padded role) is skipped and counted the same way instead of counted as a protocol surrender no reply ever made (ADR-536). A StagnationBreak event stating a round no writer takes (an invented action, a strategy-change round at an attempt other than the second identical failure, a model-escalation round at an attempt other than the third, a gate-pressure or deterministic-rejection round below a streak of two, or a blank signature) is skipped and counted the same way instead of matched as a recovery round the harness never takes (ADR-537). A PatchApplied event stating a tier no writer stamps (a tier other than `exact_hash`, `exact_anchor`, `exact_signature`, `typographic`, `trailing_whitespace`, `rewrite`, or `hashline`, or a blank path) is skipped and counted the same way instead of counted as a write to a file no writer ever wrote (ADR-538). An orientation event stating a round no writer spends (a CodeRead round outside 1..=7 or a blank or padded role or blank file, or a GraphQuery round outside 1..=14, a kind other than `callers`, `callees`, `depends_on`, `used_by`, `neighbors`, or `path`, a depth outside 1..=2 or, for `path`, 1..=6, or a blank or padded role or blank target) is skipped and counted the same way instead of counted as an orientation round the budget never spends (ADR-539). A gate-decision event stating a decision no writer made (a GateBaseline source other than `captured`, `cache`, `config`, `off`, `resumed`, or `skipped`, a blank detail, an off/skipped baseline excluding failures or carrying a fingerprint or capture cost, a config baseline carrying capture fingerprints, signatures, a fingerprint, or a capture cost, a cache/resumed baseline stating a capture cost, a GateBaselineUpdate naming no fixed test or a blank detail, a TestSelection selecting more tests than are known or stating no reason, or a failed Verification excluding baseline failures) is skipped and counted the same way instead of certified as a baseline, selection, or verdict no writer made (ADR-540). A plan event stating a step no writer ran (a PlanStarted step count outside 1..=50, a blank or padded step id, a role other than `boss`, `code`, `debug`, `judge`, `agent`, or `chat`, a needs-caller step stating no task, a step finished in a status other than `done` or `failed` or under a blank, invalid, or plan-own run id, an outcome in a status other than `ok` or `failed` or with a blank stated summary, a plan finished in a status other than `done` or `failed`, done with no or over fifty steps done, failed with fifty steps done, or listing a blank or repeated file, or a cancellation stating no reason) is skipped and counted the same way instead of certified as a plan step taken, and a stated step finish reads back under `step_run_id`, the flat-line key that no longer duplicates the envelope `run_id` (ADR-541). A run-opening event stating an opening no writer made (a RunStarted blank task, a mode other than `code`, `web`, `chat`, or `debug`, a non-canonical role or blank or padded model in it, `max_steps` outside 1..=1000, or `run_timeout_ms` outside 1000..=3600000, a RunResumed stating no reason, a StaleRunRecovered stating no detail or a previous owner pid of zero, or a CostEstimate stating a priced figure, a zero on an unknown or invented basis, or an unknown on a zero or invented basis) is skipped and counted the same way instead of certified as an opening taken (ADR-542). A run-terminal event stating an ending no writer made (a RunFinished status other than `ok`, `error`, `stagnation`, `router_unreachable`, or `refused`, an ok ending beside an error, kind, or failure category, a failed ending missing or blanking its error or blanking its stated kind, a budget kind stated exactly when the stop reason is not budget-exhausted or omitted when it is, a blank or repeated touched file, or a blank next-action detail, or a RunCancelled ending under a stop reason other than cancelled, a failure category other than cancelled, a next action other than inspect, or a blank detail) is skipped and counted the same way instead of certified as an ending taken, while the old-log shapes with an omitted detail or category still bind (ADR-546). If a coder seat runs the exact Boss model,
 doctor and the summary warn that saving is minimal for that seat.
 Deterministic offline A/B (ADR-437; same task and workspace per
 shape, measured bytes, pinned by test so this table cannot go stale
@@ -478,8 +494,12 @@ with `target`,
 
 Verdicts are `allowed`, `needs_approval`, `takeover_required`, or `denied`.
 The same dry-run is exposed to other agents as the read-only MCP tool
-`vibe_assembly_computer_use_dry_run`. Live OS input injection (`SendInput`)
-and a Win32 capture driver remain planned for a future release.
+`vibe_assembly_computer_use_dry_run`. The owner-run checklist for the
+pending live Windows trial (harmless Notepad target, exact expected
+output per step, receipt and emergency-stop checks) is
+[`docs/windows-computer-use-live-test.md`](docs/windows-computer-use-live-test.md);
+until it has been run and reported, Windows stays compile-checked
+only and unverified live.
 
 ### Paper & Ink editor workbench
 
@@ -529,8 +549,7 @@ Chat / Architect remains a hard read-only boundary.
 | `reset [--force]` | Reset volatile `.ai/` state to pristine template defaults, stating every file reset; stated state that differs from the template (the ticket queue and archive among it) refuses by name unless `--force` overwrites it (ADR-445) |
 | `up` | Ensure Vibe Router + Vibe Local readiness, report authentication status, and discover LAN workers |
 | `repomap` | Print the token-budgeted, hash-anchored repository symbol map; a secret-denylisted file is never indexed or listed (the skip is counted in the stale reason, ADR-485), so `graph` and `orient` over the same scan never reveal it either |
-| `explore` | Cheap exploration (ADR-489): byte-budgeted module map plus hub symbols, no file contents, before orienting; switch on next_action orient \| light_entry \| raise_budget \| inspect |
-| `explore` | Cheap exploration (ADR-490): byte-budgeted module map plus hub symbols, no file contents, before orienting; switch on next_action orient \| raise_budget \| inspect |
+| `explore` | Cheap exploration (ADR-490): byte-budgeted module map plus hub symbols, no file contents, before orienting; switch on next_action orient \| light_entry \| raise_budget \| inspect |
 | `orient` | Boss orientation (ADR-422): ranked file/symbol map in receipted chunks inside an explicit total byte budget, before cutting a slice |
 | `prior-art` | Prior-art gate (ADR-425): search experience/decisions/changelog/known-bugs/incidents for what was already tried, before implementing an idea; workspace-bound, outside a workspace it refuses with next_action init_workspace and creates nothing (ADR-486) |
 | `incident-record` / `incident-list` | Incident knowledge base (ADR-427): record symptom/root cause/verified fix/regression guard once, searchable through prior-art; workspace-bound, outside a workspace they refuse and create no partial `.ai/` (ADR-486) |
@@ -784,15 +803,37 @@ naming the stated file instead of certifying a run verdict over
 defaults beside it; an absent file stays the default. The judge is always
 deterministic and independent; `--judge-model` is reported for audit and display.
 
+**One readiness verdict on every surface (ADR-544).** `up`, both
+doctors, human `status`/`models`, and the agent surfaces judge the
+same resolved endpoint with the same credentials and probe budget
+and state the same verdict: `live_assignment` only when
+`GET /v1/assignment` returns a usable role map; `catalogue_only`
+when `GET /v1/models` answers but the assignment endpoint does
+not (a universal OpenAI-compatible gateway: the roles shown are a
+local auto-combo from the catalogue, labelled as such, never a
+Router assignment, and `live_ready` stays false with
+`next_action: pin_roles_or_start_router`); `offline` when neither
+answers (roles shown are the seeded offline defaults, labelled
+offline defaults, never a live allocation). `up` outside a
+workspace answers `next_action: init_workspace` with the exact
+init command and `ready: false` / `live_ready: false`, whatever
+the endpoint verdict. Human `doctor --json` reports a missing or
+catalogue-only Router as a `warn` check (`status: "warn"`,
+`warnings` counted, that check's `ok: false`) while keeping its
+exit contract: warnings alone exit 0, failed checks exit 2.
+
 **Proving the Router path end to end.** Assignment answering is not
 completion proof: a role can read `status: ready` while its
 `readiness` says `never_observed` with a last upstream error (bad
 key, exhausted free quota). `up --json` therefore claims
 `live_ready` only when `GET /v1/assignment` returns a usable role
 map (a bare TCP listener on the port is `fix_router_endpoint`,
-never live), doctor's `router_assignment` check warns on
-unproven readiness, and `doctor --probe` sends one tiny
-completion per distinct assigned model even with no role map.
+never live, and a catalogue-only gateway is
+`pin_roles_or_start_router`, never live), doctor's
+`router_assignment` check warns on unproven readiness and on a
+catalogue-only verdict, and `doctor --probe` sends one tiny
+completion per distinct assigned (or catalogue auto-combo) model
+even with no role map.
 The exact sequence, against your Router's real address (the
 zero-config default is `127.0.0.1:20128`; set the URL when yours
 listens elsewhere):
@@ -906,14 +947,38 @@ vibe-assembly-agent doctor --json
 vibe-assembly-agent run --task "hello" --mode chat --offline-mock --json
 ```
 
-With no Router and no local node, `up --json` reports
+In an empty directory `up --json` reports `workspace_present:
+false`, `ready: false`, `live_ready: false`, and
+`next_action: init_workspace` naming the exact init command; no
+task can run there until a workspace exists. Inside a workspace
+with no Router and no local node, `up --json` reports
 `live_ready: false` and `next_action: start_router_or_offline_mock`
-(`ready: true` only means standalone/offline operation); doctor's
+(`ready: true` only means standalone/offline operation); with a
+catalogue-only gateway it reports `router_verdict:
+"catalogue_only"`, `live_ready: false`, and
+`next_action: pin_roles_or_start_router`. Doctor's
 `router_reachable` check fails with the exact fix, and the
 offline-mock run above is the first success that needs no endpoint.
 Live runs need a running Router (or an accepted Vibe Local node):
 start yours or point `VIBE_ROUTER_URL` / `VIBE_ROUTER_HOST`+`VIBE_ROUTER_PORT`
 at one.
+
+**Committing `.ai/`.** `init` seeds `.ai/` and does not create or
+edit any `.gitignore`, so in a git repository the whole tree starts
+untracked. Commit the contract state (`.ai/*.md`,
+`.ai/model_knowledge.json`, `.ai/model_combo.example.txt`, and
+`.ai/agent_roles.json` when you pin roles): that is the shared
+workspace state a clone needs. Ignore the machine-local runtime
+files instead of committing them:
+
+```gitignore
+.ai/model_combo.txt
+.ai/.task.lock
+.ai/session.jsonl
+.ai/session.jsonl.*
+.ai/agent_runs/
+.ai/gate_output/
+```
 
 **Configure the roles.** The per-role model map is `.ai/agent_roles.json`
 (version 3; v1/v2 files still load, the writer writes v3): each of the seven
@@ -1135,6 +1200,24 @@ models, else `.ai/model_combo.txt`, plus Vibe Local when the Router is
 offline — and reports `source` + `models_available`, counting only usable distinct model ids, never duplicates, blanks, or unusable ids, ADR-488) and
 `vibe_assembly_repomap` with `format: "json"`.
 
+**Minimal MCP wire example.** One JSON-RPC frame per line on stdio.
+Send `initialize`, read the reply (the server answers with the
+protocol version it speaks, `2024-11-05`), send the
+`notifications/initialized` notification (no `id`, no reply), then
+`tools/list`:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"my-client","version":"1.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}
+```
+
+The `initialize` reply carries `result.protocolVersion`,
+`result.capabilities`, `result.serverInfo`, and
+`result.instructions`; `tools/list` returns the slim catalog in
+`result.tools`. Call a tool with
+`{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"vibe_assembly_agent_doctor","arguments":{}}}`.
+
 **Plan/step protocol (for an external Boss).** When the caller IS the Boss
 — planning happens outside, no Boss model — it supplies a plan (ordered
 steps, each a role + a task) and Assembly executes them one by one, so the
@@ -1298,9 +1381,21 @@ saying no slice exists.
 path/symbol segments are compared on a deterministic light stem, so
 `routing` binds `router`, `taxes` binds `tax`, and short tokens
 (`tax`, `api`, `jwt`, `sql`, `css`) seed matching instead of being
-dropped. Each entry states `match_strength`, the inverse
-document frequency summed over its matched query tokens, so a rare
-token outweighs a common one. Every document states
+dropped. A guarded abbreviation prefix match binds
+`authentication` to `auth.rs` and `protocol` to `proto.rs`
+(shorter side at least four characters, longer side extending it
+by at least three, so `portal` never binds `port` and `cat` never
+binds `category`). Each entry states `match_strength`, the
+inverse document frequency to the 1.5 power summed over its
+matched query tokens with evidence weights (exact filename
+segment double, exact directory or symbol segment single,
+abbreviation filename segment double, abbreviation symbol segment
+half), so one rare token outweighs several common ones. A step
+reveals the strong band of the unseen matches (at least 40% of
+the strongest unseen strength; a task-mentioned entry is exempt);
+weaker matches stay ranked for the next expansion step, whose
+floor drops to their band, so expansion still reaches every
+entry. Every document states
 `match_confidence` (`high` | `low` | `none`) with its measured basis:
 high confidence (a narrow matched set through at least one rare token)
 reveals matched entries without graph-rank padding, while low/none
@@ -1311,22 +1406,34 @@ instead of a confidently wrong narrow one. On the fixture corpus of
 twenty tasks with known correct files across Rust, TypeScript,
 Python, and Go shapes (4000-byte budget, step 0), file precision
 measured 22/52 and recall 22/26 before the stem (four tasks at
-confidence `none`) and precision 26/45 with recall 26/26 after; the
-corpus test pins those counts exactly. The original six tasks
+confidence `none`), precision 26/45 with recall 26/26 after the
+stem, and precision 23/26 with recall 23/26 after ADR-543
+(three correct files fall below the step floor and reveal on
+expansion); the corpus test pins those counts exactly. The original six tasks
 measured precision 9/36 before the ADR-423 matcher and 9/10 after.
 On a real-repo corpus (ADR-489: 19 tasks with known correct files
 over snapshots of this repo and three sibling repos in Rust and
 Python, 4000-byte step 0), file precision measured 11/83 and recall
 11/24 before, and precision 21/106 with recall 21/24 after: shown
-incident edges are capped at 3 per entry (omissions counted, never
+incident edges are capped at 2 per entry since ADR-543, 3 under
+ADR-489 (omissions counted, never
 silent) so edges stop eating half the chunk, selection admits at
 most 2 entries per file before filling in rank order, test files
 rank after source of the same match class unless the query states
 a test token, a token matching the file path itself weighs double
 a symbol-segment hit, and a generic short symbol name mentioned by
-task words (`run`) no longer dominates ranking. Abbreviation
-synonyms (`authentication` for `auth.rs`, `protocol` for
-`proto.rs`) still miss; that limit is stated, not papered over.
+task words (`run`) no longer dominates ranking. Re-measured on
+the same corpus (ADR-543) after the abbreviation match, the
+filename-only double weight, the rare-token emphasis, the
+strong-band step floor, the per-file step cap, the edge cap
+of 2, and file token coverage: precision 23/88 with recall
+23/24 (the one remaining miss, transport.rs, ranks below
+hub.rs and proto.rs entries matching more query tokens). An
+expanded corpus of 12 further tasks over the same snapshots
+measured precision 9/71 and recall 9/12 before, and precision
+12/62 with recall 12/12 after. The corpora are local snapshots,
+not a public benchmark, and precision is file-level at step 0
+only; that limit is stated, not papered over.
 
 ```bash
 vibe-assembly-agent orient --query "how does routing work" --budget-bytes 20000 --json
@@ -1421,148 +1528,10 @@ produces them:
 | --- | --- |
 | run result, `runs` rows, `status`, run summary | `resume`, `resume_with_different_model`, `fix_task_then_resume`, `raise_budget_then_resume`, `inspect`, `none_complete` |
 | `doctor` | `init_workspace`, `inspect`, `fix_doctor_check`, `fix_doctor_probe`, `doctor_probe`, `run_task` |
-| `up` | `none_live`, `fix_router_endpoint`, `fix_core_contract_files`, `fix_ticket_contract`, `fix_current_state_singletons`, `fix_session_trajectory`, `fix_model_files`, `fix_per_mode_model_files`, `fix_prompt_registries`, `fix_run_configuration`, `fix_local_offer_record`, `fix_local_configuration`, `accept_local_or_start_router`, `start_router_or_offline_mock` |
-| `runs` list | `run_task`, `list_runs`, `inspect_run` |
-| plan create/run/step/status/cancel | `run_plan`, `wait`, `submit_step`, `inspect`, `none` |
-| MCP error `data` | `fix_request`, `fix_arguments`, `inspect`, `list_tools`, `call_known_method`, `init_workspace` |
-| CLI/agent `--json` error document | `fix_arguments` (a stated argument or flag shape the caller can correct, including a stated `--root` that is not an existing directory, ADR-452/ADR-454), `inspect` (runtime state), `start_router_or_offline_mock`, `submit_step` |
-| `init --json` | `doctor`, `fix_arguments` (invalid name, unknown template, or missing `--templates-dir`), `inspect` |
-| `status --json` | `run_task`, `resume`, `inspect` (contract violation or stated Blockers, ADR-506) |
-| `explore` | `orient`, `light_entry`, `raise_budget`, `inspect` |
-| `orient` | `expand`, `cut_slice`, `budget_exhausted` |
-| `prior-art` | `read_precedent`, `proceed`, `seed_archive`, `search_truncated_sources` |
-| `graph --json path` | `fix_arguments` (unknown endpoint), `inspect` (no path within `--max-hops`), `none` (found) |
-
-Every failure on the agent surface reports a structured error
-`{"error": {"code", "message", "fix", "suggestions", "alternatives"}}`
-beside a top-level `next_action` and `next_action_detail` (the fix
-itself), with did-you-mean suggestions for close model/role/run
-names; a plain CLI or agent `--json` refusal carries the same
-top-level pair, so no JSON error document is bare prose a caller
-must parse to decide its next move (ADR-450), and a stated argument the caller can correct names `fix_arguments` rather than `inspect` on the plain agent and init surfaces too (ADR-452).
-
-**Limits an agent must know.**
-
-- Every run is pre-flighted unless `--offline-mock`: the Router must answer
-  `GET /v1/models` and every mapped model must be advertised, or the run is
-  refused before any work starts. A Router that is down returns
-  `router_unreachable`; a role map with an unvalidated model is not a
-  reason to fail — validation degrades to `unvalidated` when the Router
-  cannot be reached.
-- Runs are bounded by step cap, wall-clock deadline, run-wide cost cap
-  (`max_cost_micros`, default **1,000,000 µ$ = $1.00** — the owner's to tune;
-  an explicit 0 still means no cap), and per-role cost caps in the role map.
-  A cap trip stops the run with a `cost_exceeded` event naming the scope.
-  Per-call output is capped too: `max_tokens` 1..=131072 (default 16384;
-  a per-call value wins over the per-role value, which wins over the
-  default) and `call_timeout_ms`
-  10000..=600000 (default 180000) bound every model call; `max_steps`
-  1..=1000 (default 50) and `run_timeout_ms` 1000..=3600000 (default
-  900000) bound the run itself. Out-of-range values refuse fail-closed,
-  never clamp.
-- The depth guard (`VIBE_ASSEMBLY_DEPTH`, default max 1) refuses an
-  Assembly run nested inside another Assembly run. It is a recursion
-  tripwire, not a sandbox: run Assembly in its own container or VM if you
-  want isolation. The Computer Use policy is dry-run only — no live OS
-  input injection.
-- One agent run per workspace: a second run refuses at once with a
-  structured `workspace_busy` naming the run that holds the lock, unless
-  `--wait-ms` bounds a wait for it (0..=3,600,000). A lock whose heartbeat
-  is older than 10 minutes or whose holder pid is dead is stolen, so a
-  crashed run never wedges the workspace. A plan awaiting its caller does
-  not hold the workspace lock. There is deliberately no durable queue —
-  there is no background drainer in a stdio MCP server or a one-shot CLI,
-  so a queue that never drains would be worse than an honest busy error.
-- Router credentials are environment-first (`VIBE_ROUTER_TOKEN` /
-  `VIBE_ROUTER_API_KEY`); a run can also take credentials for that call
-  only — `--router-token` / `--router-api-key` on the CLI,
-  `router_token` / `router_api_key` over MCP — used for the run's model
-  calls, never written to disk, logs, or the registry, never echoed back,
-  dropped at run end. A credential carrying whitespace or control
-  characters is refused whole, never sent mangled (ADR-204). Prefer env vars on shared machines: a CLI flag is
-  visible in the process list. A keyless local Router needs no token.
-- A run streams events live (`--stream-jsonl` on the CLI,
-  `stream_events: true` over MCP) and can be cancelled by id at the next
-  step boundary; a SIGINT-killed run reads as `interrupted` and is
-  resumable from its last checkpoint.
-
-## Context safety
-
-- Auto-compaction triggers at 75% of the active model's context window.
-- Older verified steps and failed retries collapse into surface summaries while
-  the DAG remains intact for `replay()` and `rollback_to_last_verified()`.
-- Reasoning traces are evicted from prompts but retained in DAG nodes.
-- Large observations render head 30 + `[... elided N lines ...]` + tail 30.
-- In the live loop, the prompt ends with fresh block hashes and line ranges for
-  modified files.
-- Two identical failures trigger `StagnationDetected`; policy can pivot or
-  escalate to `SpeculativeTournament`.
-
-## Safety model
-
-- Chat mode is a hard read-only boundary enforced by the engine, not a prompt hint.
-- The active ticket, including its `files_allowed` list, is injected into the
-  planner context; the sandbox confines command execution to the workspace root.
-- Ambiguous or repeated block anchors are rejected rather than guessed.
-- A normal live run never fabricates edits. Deterministic synthesis is available
-  only through tests or the explicit `--offline-mock` flag.
-- Live-run cost and latency telemetry is recorded in the local session DAG.
-
-## Hardware-aware runtime
-
-- **Disk-first VPS mode** (`--profile vps`, or available RAM < 1 GB): bounded
-  workers and disk-streamed state to keep resident memory low.
-- **RAM-first portable mode** (`--profile portable`, host RAM >= 4 GB): hydrate
-  state into RAM, perform intermediate edits in memory, and flush on verified
-  checkpoints with crash-safe atomic writes to reduce flash wear.
-- **Drive-letter independence:** workspace-relative paths normalize through the
-  `{{PORTABLE_ROOT}}` token.
-- **Universal gateway fallback:** if the assignment endpoint returns 404, the
-  client queries `GET /v1/models` and computes a six-role allocation heuristically.
-
-## Development
-
-```bash
-cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cargo build --release -p va-desktop -p va-cli -p va-agent
-```
-
-GitHub Actions runs the full workspace on Windows (with unlimited Bash stack)
-and excludes Windows-targeted GPUI on Linux, where `va-core`, `va-harness`,
-`va-cli`, and `va-agent` are checked and tested headlessly. On Windows with limited resources,
-append `-j 2` to Cargo commands.
-
-Current workspace: **1695 tests (1693 passing locally; 2 pre-existing sandbox
-UDP-discovery failures)**, clippy clean, all release binaries built. GitHub
-Actions verifies the Windows workspace and the headless Linux
-core/harness/CLI/agent crates. The live HTTP planner is tested against a local mock
-OpenAI-compatible TCP server; unit tests cover compaction, think-trace eviction,
-observation slicing, repeated anchors, read-only enforcement, stagnation
-escalation, language detection, `EXPERIENCE.md` round-tripping, desktop CLI
-parsing/early exits, the Computer Use overlay (DPI conversion, eased motion,
-pre-click/click timing, trail cap/decay/reduced motion/idle, kill-switch,
-premultiplied BGRA invariant, cursor/ring/trail emission), and the desktop
-workbench (real block hashes, mode/language/model cycling, read-only Chat, dock
-toggles, composer submission, curated and dictionary-backed prompt typo
-detection, persisted theme preferences, search filtering/ranking, drawer
-reveal math, workspace switching with per-context chat filtering,
-workspace-index search and editor wiring, console-free subprocess
-spawning, custom-provider presets with protocol detection, Anthropic/OpenAI
-direct-endpoint wire formats, and the pixel-dissolve wave math).
-
-## Troubleshooting
-
-- **Router offline:** run `vibe-assembly up`, then check the `VIBE_ROUTER_*`
-  variables. Offline work is available with `--offline-mock`.
-- **Workspace not found:** run from a directory containing `.ai/`, pass
-  `--root <path>`, or create a workspace with `vibe-assembly init`.
-- **GPUI stack overflow on Windows:** build from Git Bash or WSL with
-  `ulimit -s unlimited`; `RUST_MIN_STACK` is not sufficient.
-- **Unexpected patch rejection:** the block hash or whole-file hash changed.
-  Re-run `vibe-assembly blocks <file>` and retry with the fresh hash.
-
-## License
-
-Apache License 2.0 — see [LICENSE](LICENSE).
+| human `doctor --json` | `fix_doctor_checks`, `pin_roles_or_start_router`, `start_router`, `run_task` |
+| `up` | `init_workspace`, `inspect`, `none_live`, `pin_roles_or_start_router`, `fix_router_endpoint`, `fix_core_contract_files`, `fix_ticket_contract`, `fix_current_state_singletons`, `fix_session_trajectory`, `fix_model_files`, `fix_per_mode_model_files`, `fix_prompt_registries`, `fix_run_configuration`, `fix_local_offer_record`, `fix_local_configuration`, `accept_local_or_start_router`, `start_router_or_offline_mock` |
+| human `models --json` | `run_task`, `pin_roles_or_start_router`, `start_router`, `inspect` |
+| `incident-record` / `incident-list` | `search_prior_art` |
+| `archive-baseline` | `record_baseline`, `run_canary`, `none` |
+| `diagnose --json` failure | `fix_diagnostics` |
+| `run` plan preview (stream) | `run_live_or_offline_mock` |

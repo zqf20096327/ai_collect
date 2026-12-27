@@ -21,9 +21,13 @@
 
 **Connect your coding agent to Antigravity models for research, code review, and implementation.** Use Pi, OpenCode, Codex, Claude Code, or another client that can launch a local MCP stdio server. Your host keeps its own model and workflow; delegated work runs through the authenticated Antigravity CLI (`agy`).
 
+**Pi CLI and Pi Roam** also support [full-turn Antigravity consultations](docs/pi.md) in their model pickers. [Install them](#pi-cli-and-pi-roam) with one command each. Use a dedicated private login (`AGY_PI_HOME`) for text questions. Use MCP delegation for project work.
+
 Choose Gemini 4 Neon or another model in your account's live inventory. The bridge resolves model IDs, preserves conversation sessions, reports usage and partial failures, and returns bounded results. This is an independently maintained integration with Antigravity.
 
-**Package:** `@pymodel/antigravity-mcp@2.14.2`. Install from [npm](#npm-installation) or use the [source build](#build). Existing users should read the [migration notes](#migration-from-claude-agy-mcp). The GitHub repository has been renamed to [PyModel/antigravity-mcp](https://github.com/PyModel/antigravity-mcp). <!-- x-release-please-version -->
+**Package:** `@pymodel/antigravity-mcp@2.15.2`. Install from [npm](#npm-installation) or use the [source build](#build). Existing users should read the [migration notes](#migration-from-claude-agy-mcp). The GitHub repository has been renamed to [PyModel/antigravity-mcp](https://github.com/PyModel/antigravity-mcp). <!-- x-release-please-version -->
+
+**Before starting an upgraded bridge**, check your cache layout. Use real directories for `antigravity-mcp` and its `cooldowns.d` subdirectory under `XDG_CACHE_HOME` (default `~/.cache`). Normal operation can follow directory links, but downgrade preparation refuses them. See [linked caches and rollback](#linked-caches-and-rollback) before first use.
 
 ## Claude Code plugin & live monitor
 
@@ -214,6 +218,70 @@ The Claude Code plugin ships a native mod (`hooks/hooks.json`, `hooks/register.j
 - **Zero-spawn polling & `/config` toggles:** Polls read-only `agy_status({ detail: "live" })` every `2 s` while work is active and every `10 s` while the monitor is open and idle (stopping when closed and idle, backing off up to `30 s` on errors, and pausing on `session.stop`). Toggle surfaces individually in Claude Code's plugin `/config` (`show_live_bar`, `show_spinner_badge`, `show_result_footer`, `motion`; the live bar and the tool footers are on by default, the spinner badge is off because the line above the prompt already carries the aggregate). `motion` (on by default) adds a small braille spinner and a soft shimmer to running work only: the selected running run's title in the monitor, `AGY` on the line above the prompt, and running tool rows (paused while the monitor is open). It is paused for screen readers and on Desktop/VS Code, and no redraw timer runs when nothing is running; turn it off for fully static text.
 - **Compatibility:** Requires Claude Code `2.1.287+` (Desktop `2.1.286+`, VS Code `2.1.299+`). Older Claude Code versions (`2.0.15+`), `--bare` / `-p`, enterprise `allowManagedModsOnly`, and Codex/Pi/OpenCode degrade cleanly with full MCP tool and skill functionality.
 
+### Pi CLI and Pi Roam
+
+There are two integrations. You can use one or both.
+
+| You want                                             | Install                                                              | Works in        |
+| ---------------------------------------------------- | -------------------------------------------------------------------- | --------------- |
+| Pi delegates project work, with files and tools      | [MCP tools](#mcp-tools-for-project-work)                             | Pi CLI, Pi Roam |
+| Antigravity in the model picker, for text-only turns | [Pi CLI picker](#pi-cli-picker) or [Pi Roam plugin](#pi-roam-plugin) | Pi CLI, Pi Roam |
+
+Tested with Pi CLI and Pi Roam 1.12.0. The model picker needs `@pymodel/antigravity-mcp` 2.15.1 or later. Update an older version first, because its sign-in does not work on macOS. If you do not have the hosts yet, use the official installers:
+
+```bash
+curl -fsSL https://pi.dev/install.sh | sh        # Pi CLI (the npm package needs Node.js 22.19+)
+curl -fsSL https://pi.dev/roam/install.sh | sh   # Pi Roam, alpha (the npm package needs Node.js 26.15.1+)
+```
+
+#### MCP tools for project work
+
+These tools use your normal `agy` login. Register the server in Pi CLI, then check the connection:
+
+```bash
+pi mcp add antigravity --exposure direct -- npx -y @pymodel/antigravity-mcp
+pi mcp list
+```
+
+Then add `"timeout": 3660` (seconds) to the `antigravity` entry in `~/.pi/agent/mcp.json`, because the default of 60 seconds can stop a long delegation. Pi Roam does not read that file. Put the server in `~/.config/pi/mcp.json` on the machine where the agents work. The [Pi guide](docs/pi.md#pi-roam) has the exact file.
+
+#### Sign in for the model picker
+
+The picker has its own sign-in. Do this once for each machine. Pi CLI and Pi Roam share it:
+
+- In Pi CLI, [install the package](#pi-cli-picker), then run `/login antigravity` and choose **Sign in with Google**.
+- On a Pi Roam host, run `npx -y @pymodel/antigravity-mcp pi-login` in a terminal.
+
+Open the link, sign in with Google, then paste the authorization code. Do not run `agy acp --login` yourself for this. On macOS that command replaces your normal `agy` login, and the picker cannot use the result. If you ran it, see [how to recover](docs/pi.md#where-the-login-lives).
+
+#### Pi CLI picker
+
+```bash
+pi install npm:@pymodel/antigravity-mcp
+```
+
+Restart Pi and run `/login antigravity`. Then select an Antigravity model with `/model`. To update, run `pi update npm:@pymodel/antigravity-mcp`.
+
+#### Pi Roam plugin
+
+Use this only on a Pi that no other person can access. Start Pi Roam, then install the plugin:
+
+```bash
+pi-roam
+pi-roam plugin install npm:@pymodel/antigravity-mcp
+```
+
+Or open **Plugins → Add plugin** and enter `npm:@pymodel/antigravity-mcp`. Then open **Settings → + New → Model provider → Antigravity** and choose **Make**. To update, run `pi-roam plugin update npm:@pymodel/antigravity-mcp`.
+
+If Pi Roam answers `npm isn't available to this Pi`, its own Node.js has no `npm`. An `npm` on your `PATH` does not help. Install the package yourself and give Pi Roam the folder:
+
+```bash
+npm install -g @pymodel/antigravity-mcp
+pi-roam plugin install "$(npm root -g)/@pymodel/antigravity-mcp"
+```
+
+If `agy` is not on the `PATH` of the host, set `AGY_PATH` to its absolute path before you start Pi or Pi Roam. Read [Antigravity in Pi](docs/pi.md) for privacy, limits and recovery, and the [Pi Roam plugin guide](roam/README.md) for access rules.
+
 ### Build
 
 From the repository checkout (keep the checkout and its installed dependencies available while the host uses it):
@@ -261,7 +329,7 @@ antigravity-mcp daemon status           # inspect the persistent local daemon (P
 antigravity-mcp daemon stop --drain     # drain in-flight runs, then stop the local daemon (--force stops immediately)
 ```
 
-**Zero-install (`npx`):** use this canonical command as the host's stdio process (append `@2.14.2` to pin an exact version in locked-down environments): <!-- x-release-please-version -->
+**Zero-install (`npx`):** use this canonical command as the host's stdio process (append `@2.15.2` to pin an exact version in locked-down environments): <!-- x-release-please-version -->
 
 ```bash
 npx -y @pymodel/antigravity-mcp
@@ -360,6 +428,8 @@ node scripts/install-skills.mjs --dir /absolute/path/to/your/agent/skills
 
 New preference writes go to `$XDG_CONFIG_HOME/antigravity-mcp/preferences.json`, normally `~/.config/antigravity-mcp/preferences.json`. If that file is absent, the bridge reads the previous `claude-agy-mcp/preferences.json` in the same config root. An existing new file takes precedence, including an explicit cleared preference; an old choice cannot silently reappear after clearing it.
 
+A direct model rate limit remains active through its stated reset even when a shared quota probe reports a full bucket. A successful pinned run can clear it early. Restart older bridge processes after upgrading so they also recognize these records.
+
 New cooldown records go to `$XDG_CACHE_HOME/antigravity-mcp/`, normally `~/.cache/antigravity-mcp/`. The bridge reads cooldowns from both the new and previous `claude-agy-mcp` cache locations and keeps the later expiry when they disagree. It rereads legacy records so an older process's subsequent lockout remains visible.
 
 Legacy preference and cache files are left intact. New writes and cooldown cleanup use the new paths; old binaries do not read new state. Replace old processes and launch configurations during migration rather than relying on two-way state sharing. Selecting a model in the Antigravity app remains separate from the MCP preference.
@@ -439,7 +509,16 @@ The shared vocabulary is `low`, `medium`, `high`, `xhigh`, and `max`; support is
 
 ### Quota cooldowns and retries
 
-Modern AGY versions handle transient retries internally. The bridge lets those retries finish; an intermediate log 429 does not kill a healthy turn. A terminal quota failure records its reset time for later independent requests. Cooldowns use immutable records under the cache directory, so concurrent MCP processes cannot overwrite one another's lockouts. Older `cooldowns.json` files remain readable.
+Modern AGY versions handle transient retries internally. The bridge lets those retries finish. An intermediate log 429 does not kill a healthy turn. Once the bridge identifies the model behind a terminal quota failure, its automatic router skips that model during backoff. For a read-only retry, the bridge checks the workspace for changes before publishing the backoff to the shared cache. Write runs and warm turns publish it without that wait. A relative reset starts when the bridge observes that reset, including one received during shutdown.
+
+If a request times out or is cancelled during a metadata read, routing can use already-started reads and fresh cached usage for up to 30 seconds to protect the shared group. It starts no new lookup or model turn for that request. Without sufficient evidence, only the direct backoff applies.
+
+The bridge keeps cooldowns and clear markers in the same cache directory. Upgraded clients with read and write access can distinguish a new failure from an older one still being saved when a peer cleared it. If a client cannot save a clear, that clear protects only the current process. Older `cooldowns.json` files remain readable.
+
+- If the first marker scan fails, the bridge can use the new backoff locally while the cache remains unavailable. It discards that observation when access returns because it cannot establish the order of peer clears.
+- If the first scan succeeded but a later scan fails, the bridge holds the pending record. Automatic routing still avoids a model with an unexpired pending direct backoff. The bridge withholds unverified entries from status, quota reconciliation and disk publication until it can check for peer clears. A bridge cannot enforce a cooldown it only knows through an unreadable cache.
+
+Keep `XDG_CACHE_HOME` and `AGY_RUN_STORE_DIR` outside the workspaces you delegate. Read-only checks include changes to any monitored file, including the bridge's own records. Storing them inside a watched tree can trigger a warning or stop a later retry.
 
 **Safe automatic recovery without blind write replay.** When a failure cannot double-apply a write — either a read-only (`plan`) run whose working tree did not move and produced no partial output, or a zero-turn/zero-token failure before any model turn ran (even on `write: true`) — the bridge automatically fails over across remaining route candidates on quota or `invalid_model` errors and retries transient network errors once (bounded by budget and client cancellation). Once a writable run has executed turns or emitted partial output, or a read-only working tree moved, the bridge refuses automatic replay (`NotRepeatedError`) and preserves partial output, session ID, usage, and diagnostics so the caller can inspect and continue deliberately. Only a warm path known to be unavailable before sending the prompt may fall back to cold execution.
 
@@ -448,6 +527,18 @@ Automatic routes may choose another available, non-cooling model on the next ind
 `agy_status` and the automatic router also read the account quota `agy usage --json` reports (agy 1.5.22+): the same check as `agy -p "/usage"`, without starting a conversation or spending quota. agy groups models (for example all Gemini models, or Claude and GPT models), and every model in a group shares the group's weekly and five-hour limits. When a group is at 0% (or a 429 / 5-hour / weekly limit error hits a member of an exhausted group), the bridge cools down and skips sibling models in that shared group automatically so later independent calls do not burn more 429s. On an API-key session, which has no account quota, `agy_status` says why instead.
 
 An empty Gemini Enterprise prepaid wallet (`Your organization's prepaid balance is insufficient` / `Organization prepaid AI credits are empty`, agy 1.5.17+ / 1.5.25+) is classified as a billing failure rather than quota: it does not fail over to another model or record a cooldown, because the same wallet pays for every model. `AGY_ON_FAILURE=strict` changes guidance to the calling agent; it does not enable or disable a hidden retry loop.
+
+### Linked caches and rollback
+
+Before downgrading to v2.14.2, reconcile each distinct cooldown cache. That version ignores clear markers. If cleanup stopped after a successful clear, the older bridge can skip a recovered model until the record expires or a successful pinned call removes it.
+
+1. Stop all bridges and daemons that share the cache. Keep them stopped through preparation and downgrade. Use the same operating system account.
+2. Identify the actual `$XDG_CACHE_HOME/antigravity-mcp/cooldowns.d` directory. The default is `~/.cache/antigravity-mcp/cooldowns.d`. Verify ownership and the resolved path. A missing directory needs no cleanup, so a successful command against an empty or different cache proves nothing about the original.
+3. Use the existing cache settings when both directories are real. If either `antigravity-mcp` or `cooldowns.d` is a symbolic link, use one of the following procedures before running the command.
+   - If the verified physical path ends in `/antigravity-mcp/cooldowns.d`, set `XDG_CACHE_HOME` for the command only to the absolute path **before** that suffix. Verify that this path reaches the same records directory without either link. For a records directory at `/data/private/antigravity-mcp/cooldowns.d`, use `XDG_CACHE_HOME=/data/private` in step 4.
+   - For another layout, back up the cache and migrate each linked directory to a private real directory at the original link location. Preserve the target and verify the copy before switching. Include all files, marker directories, ownership and permissions. Ensure every client uses the same migrated data. Keep the original offline. If a link is broken or you cannot verify the data, stop and repair the layout first.
+4. Run `antigravity-mcp prepare-rollback` with the **current** version and the verified settings. For a local build, run `node dist/index.js prepare-rollback`. The command removes only quota records covered by persisted clears. It preserves fresh observations and legacy writes.
+5. Proceed only after success. If preparation fails, check for running clients, cache permissions and damaged files. Correct the cause and run the command again. Do not delete the cache.
 
 ### Recover a run
 
@@ -583,6 +674,7 @@ All optional, via environment variables:
 > configuration file and the same path with `.lock` in `write_paths`, with the other paths the run
 > needs: `.git/config` and `.git/config.lock`, or in a linked worktree or a submodule the path that
 > `git rev-parse --git-path config` prints. A named hook stays writable, the other hooks do not.
+> Moving or removing a checked-out submodule fails too, unless `write_paths` names its `.git` file.
 > With more than 100 submodules one lock covers their whole `modules` folder, so a commit in a
 > submodule fails too. The scope line of the report says when hooks and configuration could be
 > locked only in part; `AGY_WRITE_CONFINEMENT=require` refuses such a run. A backup leaves out git
@@ -659,82 +751,4 @@ Deliberately not addressed, so they are not mistaken for oversights:
   it is dropped rather than refused when the installed agy does not advertise it, on
   the reasoning that a build without the flag most likely has no expansion to disable.
 - **Read-only is enforced on macOS only.** Linux has no equivalent the bridge can apply without
-  extra software, so there a read-only run is watched, not blocked. Set
-  `AGY_READ_ONLY_ENFORCEMENT=require` to refuse such runs instead.
-- **The macOS block is by path.** A file inside a root that already has a hard link outside
-  every root can be rewritten through that outside link. Creating such a link during the run
-  is blocked, and so is renaming any directory above a root to move the tree out from under
-  its rule. The working-tree fingerprint still reports a change made through an old link.
-- **A root that holds agy's state stays partly writable.** When a root contains `~/.gemini`,
-  that directory is exempt so agy can still run; a write there is not blocked, and the
-  fingerprint skips it. A root at or inside `~/.gemini` is watched, not enforced.
-- **A fan-out sharing one `session_id` runs sequentially.** agy holds a
-  per-conversation lock, so concurrent turns against one conversation would corrupt it.
-  Fan out across conversations for parallelism.
-
-## Antigravity terms and your data
-
-Delegated work runs through your own `agy` sign-in, so Google's [Antigravity Additional Terms of Service](https://antigravity.google/terms/), the [Google Terms of Service](https://policies.google.com/terms), and the [Google Privacy Policy](https://policies.google.com/privacy) apply to it. Accounts on Gemini Enterprise, Gemini Enterprise for Business, Google Workspace, or a business API key follow the terms their administrator accepted instead. Points that matter for delegation:
-
-- **Prompts, files, and answers are Interactions.** Google records and stores them, may use them to improve its products and models, and its employees and contractors may review them. Do not delegate confidential material you would not want reviewed. Change how this data is used in agy's settings; to request deletion, email [antigravity-support@google.com](mailto:antigravity-support@google.com).
-- **You are responsible for what an agent does.** That covers the actions agy takes, the access you grant it (`write: true`, `dirs`, `AGY_SKIP_PERMISSIONS`), and supervising its use in production. The bridge's read-only confinement and tree fingerprints reduce, but do not remove, that risk.
-- **Third-party models carry their own terms.** Choosing Claude through agy binds you to [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms).
-- **Third-party access.** Section 6 forbids using the service "in connection with products not provided by" Google and using "third party software, tools, or services to access the Service", and says this may lead to suspension of Antigravity or Gemini CLI accounts. Antigravity MCP is not provided by Google. It launches the official `agy` binary under your own session and never reads, copies, or forwards agy's credentials, but that does not settle how Google applies Section 6. Read the terms and decide whether your use is permitted; this project cannot grant that permission.
-
-## Releases
-
-Releases are automated and need no stored registry tokens:
-
-1. Merging conventional commits into `main` lets [release-please](https://github.com/googleapis/release-please) open or update a release PR that bumps `package.json`, `server.json`, `.claude-plugin/*`, `.codex-plugin/plugin.json`, this README, and the changelog. A breaking change (`!`) gives a major version, a `feat` a minor version, and one to four `fix` commits a patch. From five fixes on, a release is a minor version ([scripts/release-config.mjs](scripts/release-config.mjs)).
-2. Merging that PR tags `vX.Y.Z` and creates the GitHub release.
-3. The same [Release workflow](.github/workflows/release.yml) then runs the gates and publishes `@pymodel/antigravity-mcp` to npm through [trusted publishing](https://docs.npmjs.com/trusted-publishers) (GitHub OIDC, with provenance), and `io.github.PyModel/antigravity-mcp` to the [MCP Registry](https://registry.modelcontextprotocol.io) with `mcp-publisher login github-oidc`.
-
-Both publish steps skip a version that is already published, so a failed run can be repeated. To publish an existing tag again, run `gh workflow run release.yml -f tag=vX.Y.Z`. npm trusts only the workflow file `release.yml` in this repository; renaming it breaks publishing until the trusted publisher on npm is updated.
-
-### Upstream Antigravity CLI changelog sync
-
-Every official release of [`google-antigravity/antigravity-cli`](https://github.com/google-antigravity/antigravity-cli) ([official CHANGELOG.md](https://github.com/google-antigravity/antigravity-cli/blob/main/CHANGELOG.md)) is tracked automatically by [.github/workflows/sync-agy-upstream.yml](.github/workflows/sync-agy-upstream.yml) and mirrored into [docs/upstream/AGY_CLI_CHANGELOG.md](docs/upstream/AGY_CLI_CHANGELOG.md), [docs/upstream/agy-cli-state.json](docs/upstream/agy-cli-state.json), and `src/upstream-agy.ts` (surfaced in `agy_status`). Our own package release history lives in [CHANGELOG.md](CHANGELOG.md). Run `npm run sync:agy-changelog` locally to refresh or `npm run sync:agy-changelog -- --check` to verify parity.
-
-## Development
-
-```bash
-npm ci
-npm run check:lines   # single-file length cap (<= 1000 lines)
-npm run check:guards  # doc links, AGY_* env parity, plugin manifests, workflow & stdin safety guards
-npm run format:check  # Prettier formatting
-npm run typecheck
-npm test              # unit + fake-CLI process + recorded agy contract tests; no paid model calls
-npm run build         # esbuild → dist/index.js
-npm run check:release # package, executable, lockfile, docs, templates, and registry metadata agree
-npm run test:package  # empty production install, tarball, stdio and bundled skills
-npm run test:agy-contract # optional read-only live agy CLI contract check (0 model turns)
-npm run sync:agy-changelog # sync official google-antigravity/antigravity-cli release & changelog
-```
-
-## Reporting a problem
-
-The server tells every connected agent, in its MCP `instructions`, how to report a fault of the bridge itself: offer the user a bug report, open it only after the user agrees, and leave out prompts, code, file contents, paths, credentials and personal data. The bundled skill carries the same steps. File a bug with the [bug report form](https://github.com/PyModel/antigravity-mcp/issues/new?template=bug_report.yml). A quota or billing limit, a missing `agy` login and a failed delegated task are not bridge faults. Audit findings that have no issue yet are in the [issues ledger](issues_ledger.md).
-
-## Contributing
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) — engineering guardrails, Linear issue/PR sync workflow, conventional commits, prettier, and regression tests. Vulnerabilities go through [SECURITY.md](SECURITY.md), never a public issue.
-
-## Contributors
-
-<a href="https://github.com/PyModel/antigravity-mcp/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=PyModel/antigravity-mcp" alt="Contributors" />
-</a>
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=pymodel%2Fantigravity-mcp&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=pymodel/antigravity-mcp&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=pymodel/antigravity-mcp&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=pymodel/antigravity-mcp&type=date&legend=top-left" />
- </picture>
-</a>
-
-## License
-
-MIT
+  extra software, so there a read-only run is watched, not blocked

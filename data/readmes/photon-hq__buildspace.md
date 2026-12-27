@@ -1240,6 +1240,27 @@ every commit the environment may run must admit the method and path.
   some subjects still answers 403 to the others. An `.all()` route is checked
   as `GET`.
 
+#### Flag declarations
+
+A feature flag declared with `defineFlag`, from the `/define` module of the
+organization's flag package, must be removed, or get a later date, once its
+optional `expires` date has passed. The check runs for repositories with a
+TypeScript file that names such a module, tests aside, and reads the
+declarations with the TypeScript parser (`.github/compat/flags.mjs`).
+
+- `flag-expired`: `expires` is before today, in UTC. The flag still passes on the
+  day itself. Every pull request reports it until the flag is gone, whoever
+  opened it. A promotion is not checked, so a date never holds back a release.
+- `flag-not-literal`: a `key`, `owner` or `expires` is not a plain string, or
+  `requires` not a list of them.
+- `flag-not-object`: the definition is a variable, or has a spread or a computed
+  name.
+- `flag-not-direct`: `defineFlag` is not imported by name and called: it is
+  renamed, re-exported, passed on, or taken with the whole module (`import *`,
+  `import()`).
+
+The last three are reported because what they declare cannot be read.
+
 #### Cache
 
 `ctx.cached` keeps a result per `kind` (tool and version), repository and commit,
@@ -1706,31 +1727,4 @@ jobs:
       NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
 
-GitHub Packages uses the automatic `GITHUB_TOKEN`; no additional secret is needed. Every opted-in package must be scoped to the repository owner, such as `@acme/client`.
-
-#### How It Works
-
-```
-PR merged with "release" label
-        │
-        ▼
-┌─────────────┐     ┌───────────────────┐     ┌─────────────────┐
-│ Check Labels │────▶│ Detect Changed    │────▶│ Bump Versions   │
-│              │     │ Packages (topo-   │     │ (single AI call │
-│              │     │ sorted by deps)   │     │  for all pkgs)  │
-└─────────────┘     └───────────────────┘     └────────┬────────┘
-                                                       │
-                                              ┌────────┴────────┐
-                                              │                 │
-                                              ▼                 ▼
-                                     ┌──────────────┐  ┌─────────────┐
-                                     │GitHub Release │  │npm + GitHub │
-                                     │(combined tag) │  │Pkg Publish  │
-                                     └──────────────┘  └─────────────┘
-```
-
----
-
-### Go Binary Release
-
-**File:** `.github/workflows/go-service-rele
+GitHub Packages uses the automatic `GITHUB_TOKEN`; no additional secret is needed. Every opted-in package must be scoped to th

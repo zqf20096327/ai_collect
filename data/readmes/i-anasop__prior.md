@@ -10,11 +10,13 @@ Answer a few questions. Get the probability of Dropout, Enrolled or Graduate, an
 
 [**Live site**](https://i-anasop.github.io/prior/) &nbsp;|&nbsp; [**Open the app**](https://i-anasop.github.io/prior/app/) &nbsp;|&nbsp; [**Notebook**](notebooks/bayesian_analysis.ipynb) &nbsp;|&nbsp; [Open in Colab](https://colab.research.google.com/github/i-anasop/prior/blob/main/notebooks/bayesian_analysis.ipynb)
 
-![License](https://img.shields.io/badge/license-MIT-02A84B) ![Model](https://img.shields.io/badge/model-semi--naive%20Bayes-046B34) ![Backend](https://img.shields.io/badge/backend-none-09CD65) ![Data](https://img.shields.io/badge/data-4%2C424%20students-4F46E5)
+[![Deploy](https://github.com/i-anasop/prior/actions/workflows/pages.yml/badge.svg)](https://github.com/i-anasop/prior/actions) ![Release](https://img.shields.io/github/v/release/i-anasop/prior?color=02A84B) ![Last commit](https://img.shields.io/github/last-commit/i-anasop/prior?color=4F46E5) ![License](https://img.shields.io/badge/license-MIT-02A84B) ![Model](https://img.shields.io/badge/model-semi--naive%20Bayes-046B34) ![Backend](https://img.shields.io/badge/backend-none-09CD65) ![Data](https://img.shields.io/badge/data-4%2C424%20students-4F46E5)
 
 <img src="docs/images/estimate.png" alt="Prior estimate screen" width="860">
 
 </div>
+
+**Contents:** [Overview](#overview) · [The site](#the-site) · [The app](#the-app) · [How it works](#how-it-works) · [Results](#results) · [Dataset mapping](#from-your-answers-to-the-dataset) · [Repository](#repository-structure) · [Run it yourself](#run-it-yourself) · [FAQ](#faq) · [Data and credits](#data-and-credits) · [Limitations](#limitations-and-responsible-use)
 
 ## Overview
 
@@ -26,6 +28,18 @@ The project has two parts:
 - **A web app** that runs the trained model in the browser as a short conversation, then explains the result in plain terms.
 
 It started as a university course project on Bayesian methods in machine learning.
+
+## Quick start
+
+1. **Try it now:** open the [live app](https://i-anasop.github.io/prior/app/).
+2. **Run it locally:** `python -m http.server 8000 --directory web`, then visit `localhost:8000`.
+3. **Reproduce the results:** open the [notebook in Colab](https://colab.research.google.com/github/i-anasop/prior/blob/main/notebooks/bayesian_analysis.ipynb) and choose Run all.
+
+## The site
+
+The home page introduces Prior and links straight into the app. A minimal hero sits over an animated dot-matrix background of drifting whales.
+
+<div align="center"><img src="docs/images/landing.png" alt="Prior landing page" width="860"></div>
 
 ## The app
 
@@ -174,6 +188,28 @@ jupyter notebook notebooks/bayesian_analysis.ipynb
 Running the notebook writes `prior_model.json`. Copy it to `model/` and run the build script to update the app.
 
 **Deployment.** Every push to `main` that touches `web/` is published to GitHub Pages by the workflow in `.github/workflows/pages.yml`. There is no server to maintain.
+
+## FAQ
+
+<details><summary><b>Does Prior store my answers?</b></summary>
+
+No. There is no server and no account. The model runs in your browser and nothing leaves it.
+</details>
+
+<details><summary><b>Why is three-class accuracy only in the low 70s?</b></summary>
+
+Enrolled students overlap with both other groups, and even Logistic Regression on all 34 columns reaches 77%. Spotting dropouts versus everyone else is 85% accurate. See [Results](#results).
+</details>
+
+<details><summary><b>Can I use it for my own university?</b></summary>
+
+Treat it as a demonstration. The model learned from one Portuguese institution, so retrain it on local data and use an official grade conversion before any real use.
+</details>
+
+<details><summary><b>How do I update the model?</b></summary>
+
+Run the notebook, copy `prior_model.json` to `model/`, then run `python scripts/build_site.py`. Pushing to `main` redeploys the site.
+</details>
 
 ## Data and credits
 

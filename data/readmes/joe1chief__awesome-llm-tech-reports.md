@@ -1,5 +1,5 @@
 <a href="https://joe1chief.github.io/awesome-llm-tech-reports/#archive">
-  <img src="assets/diagrams/banner.svg?v=877f911fb4b6cd75" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
+  <img src="assets/diagrams/banner.svg?v=92d64f944c729350" alt="Awesome LLM Technical Reports, a living technical almanac illustrated with Dürer’s northern sky chart" width="100%">
 </a>
 
 <p>
@@ -34,9 +34,9 @@ Run an offline preview with `make phase5-preview`.
 
 ## Catalog at a Glance
 
-**428 model releases** · **422 with a source document** · **6 awaiting documentation** · **111 archived PDFs**
+**429 model releases** · **423 with a source document** · **6 awaiting documentation** · **111 archived PDFs**
 
-Latest recorded release event: `2026-12-24`. This date describes catalog coverage, not the last refresh.
+Latest recorded release event: `2026-12-27`. This date describes catalog coverage, not the last refresh.
 
 ## Latest Documents by Publisher
 
@@ -44,13 +44,13 @@ One entry per publisher, ordered by document date when available and release dat
 
 | Date | Publisher | Model | Source |
 | --- | --- | --- | --- |
-| `2026-12-24` | InclusionAI (Ant Group) | Ling-3.3-flash | [Model card](<https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md>) |
+| `2026-12-27` | InclusionAI (Ant Group) | Uni-Merge-Qwen4-35B-A3B-General-10in1 | [Model card](<https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/4b7be7d3232236fc74177df93c1250bb34fa6d34/README.md>) |
 | `2026-12-23` | InternLM | Sage-NCP-Preview-9B-Instruct | [Model card](<https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct/blob/f0e1098a4e23dda6a0d7ad326cb4bd994b79cf5a/README.md>) |
 | `2026-12-22` | Moonshot AI | Kimi K3.2 Flash | [Official technical page](<https://www.kimi.com/en/blog/kimi-k3-2-flash>) |
 
 ## Release Timeline
 
-The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 435 events, including follow-up release stages and releases awaiting documentation.
+The 2026 preview shows up to 10 events per month. [Open the full timeline](https://joe1chief.github.io/awesome-llm-tech-reports/timeline.html) for all 436 events, including follow-up release stages and releases awaiting documentation.
 
 ![2026 model release overview](assets/diagrams/release-timeline-2026.svg)
 
@@ -58,7 +58,7 @@ The 2026 preview shows up to 10 events per month. [Open the full timeline](https
 
 Terms from documents for models first released in 2026. Each term counts once per distinct document. Frequency of mention does not measure adoption.
 
-**332 distinct documents:** 326 with source text, 6 using a catalog excerpt, and 0 without usable text.
+**333 distinct documents:** 327 with source text, 6 using a catalog excerpt, and 0 without usable text.
 
 ![2026 technical terms sized by document frequency](assets/diagrams/technical-word-cloud-2026.svg)
 
@@ -97,18 +97,19 @@ Browse archived PDFs by organization and year, or open the [flat PDF directory](
 Models with a source document, grouped by first release year. Month-only dates reflect the available date precision. Highlights are excerpts, not benchmark comparisons.
 
 <details>
-<summary><b>2026 (356 models)</b></summary>
+<summary><b>2026 (357 models)</b></summary>
 
 | Release Date | Organization | Model | Highlights | Source | Archived PDF or Document Type |
 | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | InclusionAI (Ant Group) | Uni-Merge-Qwen4-35B-A3B-General-10in1 | Standing on the shoulders of giants, Uni-Merge-Qwen4-35B-A3B-General-10in1 fuses 10 Apache-2.0 open-source specialists (3 Full BF16 + 7 PEFT LoRA / surgical adapters across LLM &amp; MLLM) built on Qwen/Qwen4-35B-A3B into a single Sparse-MoE bfloat16 checkpoint via CalibFlow (Base-Anchored Sparse-MoE Hybrid Merging) — zero retraining, zero inference overhead. Both full-precision BF16 weights (repository root) and official imatrix GGUF (Q8\_0, Q4\_K\_M, mmproj-F16.gguf) weights (gguf/) are included in this repository. Headline gains over Base: SecEval 60.6 → | https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1/blob/4b7be7d3232236fc74177df93c1250bb34fa6d34/README.md | Model card |
 | 2026-12-24 | InclusionAI (Ant Group) | Ling-3.3-flash | We introduce Ling-3.3-flash, a native multimodal mixture-of-experts model with 560B total parameters and 25B active per token. It supports text, image, and video inputs in a 1M-token context window. At the same parameter scale as Ling-3.2-flash, Ling-3.3-flash scores 41 on the Artificial Analysis Intelligence Index v5.1.1, up 11 points from 30. | https://huggingface.co/inclusionAI/Ling-3.3-flash/blob/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md | Model card |
-| 2026-12-23 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-4B-DomainMix-16in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/d53fea4c685308c459007f3f4c2764968a87ce8a/README.md | Model card |
+| 2026-12-23 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-4B-DomainMix-16in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 79.0 (+28.6), MMLU 57.0 → 83.0 (+26.0), GSM8K 75.4 → 94.0 (+18.7), MMMU 40.4 → 56.3 (+15.9). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-DomainMix-16in1/blob/67684961d2ed3e977af9ec9b3ff0a914e90ccb3d/README.md | Model card |
 | 2026-12-23 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-9B-DomainMix-16in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-DomainMix-16in1 fuses 16 open-source specialists (10 General + 6 Vertical) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CalibFlow (λ\_gen=1.0, 2-Pass) — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 81.0 (+29.8), GSM8K 69.8 → 95.4 (+25.6), MMLU 67.2 → 84.6 (+17.4), LiveCodeBench 26.9 → 38.3 (+11.4). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1/blob/6c0c31ddae55f740830950fbd1ec57f3d6f0252c/README.md | Model card |
 | 2026-12-23 | InternLM | Sage-NCP-Preview-9B-Instruct | Sage-NCP-Preview-9B-Instruct follows instructions, answers questions, writes code, and can request tool calls. Its chat template defaults to direct answers. We recommend enabling thinking mode with enable\_thinking=True, especially for mathematics, coding, and complex reasoning tasks. | https://huggingface.co/internlm/Sage-NCP-Preview-9B-Instruct/blob/f0e1098a4e23dda6a0d7ad326cb4bd994b79cf5a/README.md | Model card |
 | 2026-12-23 | InternLM | Sage-NCP-Preview-9B-Blender | In the original 3DCodeBench evaluation with vLLM Ascend, scripts ran successfully on 173 of 212 tasks (81.60%). Of those, 172 produced valid geometry. See sampling and retries for the evaluation conditions. | https://huggingface.co/internlm/Sage-NCP-Preview-9B-Blender/blob/d410d8c2afd75270f40832f1106a164ecc90b246/README.md | Model card |
 | 2026-12-23 | InternLM | Sage-NCP-Preview-9B-Agent | Starting from Base-Agentic, we used supervised fine-tuning (SFT) on examples of reasoning and multi-step tool use, without reinforcement learning (RL). The local API example shows how to request and handle a tool call. | https://huggingface.co/internlm/Sage-NCP-Preview-9B-Agent/blob/95298e17918412fa16e9fcd45cfb0b8c74e3ca01/README.md | Model card |
 | 2026-12-22 | Moonshot AI | Kimi K3.2 Flash | Meet Kimi K3.2 Flash, our first Flash model for everyday work. 1M context, native image and video input support. Excels at coding, reasoning, and agentic tasks. | https://www.kimi.com/en/blog/kimi-k3-2-flash | Official technical page |
-| 2026-12-22 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-4B-General-10in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 80.4 (+30.0), MMLU 57.0 → 80.3 (+23.4), MMMU 40.4 → 60.7 (+20.2), GSM8K 75.4 → 94.2 (+18.9). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/d48c0ed866cfcefd2c4dbce4ec35f17d4764fe75/README.md | Model card |
+| 2026-12-22 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-4B-General-10in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-4B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-4B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 50.4 → 80.4 (+30.0), MMLU 57.0 → 80.3 (+23.4), MMMU 40.4 → 60.7 (+20.2), GSM8K 75.4 → 94.2 (+18.9). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-4B-General-10in1/blob/daafabe9c0475d0a6b4592c85a5f5e9e46159b77/README.md | Model card |
 | 2026-12-22 | InclusionAI (Ant Group) | Uni-Merge-Qwen3.5-9B-General-10in1 | Standing on the shoulders of open-source giants, Uni-Merge-Qwen3.5-9B-General-10in1 fuses 10 open-source general specialists (5 LLM + 5 MLLM) built on Qwen/Qwen3.5-9B into a single bfloat16 model via CADS-Flow — zero retraining, zero inference overhead. Headline gains over Base: MATH-500 51.2 → 87.4 (+36.2), GSM8K 69.8 → 96.1 (+26.3), LiveCodeBench 26.9 → 48.6 (+21.7), MMLU 67.2 → 86.5 (+19.3). | https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-General-10in1/blob/84ead1db4aef4de610d28b672efc064045816c63/README.md | Model card |
 | 2026-12-22 | InclusionAI (Ant Group) | Agent-Venus-125BA6B | The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only. | https://huggingface.co/inclusionAI/Agent-Venus-125BA6B/blob/9a2d2b8b7ced6bb795341d32ec644393eb913ff1/README.md | Model card |
 | 2026-12-22 | InclusionAI (Ant Group) | Agent-Venus-35BA3B | The opening figure shows eight of the 20 benchmarks below. All scores are percentages (↑). Each benchmark has equal weight in the mean. Workspace-Bench-Lite uses the English split only. | https://huggingface.co/inclusionAI/Agent-Venus-35BA3B/blob/b462b7c093d38d35e2fb877cf90a160667fc4a34/README.md | Model card |
@@ -307,5 +308,4 @@ Models with a source document, grouped by first release year. Month-only dates r
 | 2026-09-17 | Microsoft | FrogNano-4B-2609 | FrogNano is derived from Qwen/Qwen3.5-4B, a general-purpose post-trained model designed for language, reasoning, coding, agentic, and multimodal tasks. FrogNano inherits Qwen3.5-4B's dense 32-layer hybrid Gated DeltaNet and gated-attention architecture, but its additional post-training is text-only and focused on repository-level software engineering. The model is further trained using reinforcement learning on approximately 1,500 synthetic SWE task environments generated and calibrated against the evolving policy using TaskPilot. Training uses the | https://huggingface.co/microsoft/FrogNano-4B-2609/blob/b90468c11a913c1916b4542b4b7a530ec42024a4/README.md | Model card |
 | 2026-09-17 | InclusionAI (Ant Group) | Ming-Image-0.1-Design | The public inference code maps text-to-image resolution requests to the supported 1024 or 2048 bucket. | https://huggingface.co/inclusionAI/Ming-Image-0.1-Design/blob/c57c49689d12ef7d4e24a170014f1dc43d3ce258/README.md | Model card |
 | 2026-09-17 | NVIDIA | NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball | This model is designed for basketball-specific multimodal understanding over play-level video. Expected users include: - Basketball broadcast and media workflows — play-level Q&amp;A, player action and shot-outcome understanding over broadcast footage - Coaching and performance analysis — structured and open-ended questions about actions, shots, rebounds, and play structure on play clips - Sports analytics and production — player identification (jersey number and team colour) and play-structure reasoning aligned with play-level annotations - Enterprise | https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Basketball/blob/632ddf0d709b0d3d550e2567a5745c067d8ee08f/README.md | Model card |
-| 2026-09-16 | InclusionAI (Ant Group) | Realtime-Venus | Natural interaction in digital and physical environments requires continuous perception and timely responses. Spoken dialogue relies on acoustic and linguistic cues, while video interaction also requires grounding the conversation in evolving visual context. We present Realtime-Venus, a proactive full-duplex interaction system with two separately trained 9B models: Realtime-Venus-Omni for audio-visual interaction and Realtime-Venus-Audio for spoken interaction. Each model serves as a complete conversational frontend, integrating continuous perception, co | https://arxiv.org/abs/2609.13814v3 | Technical report |
-| 2026-09-15 | Anthropic | Claude Fable 5.1 / Mythos 5.1 | Executive Summary This system card describes Claude Fable 5.1 and Claude Mythos 5.1, two conﬁgurations of our latest and most capable large language model. This model advances the frontier in coding, knowledge work, and problem-s
+| 2026-09-16 | InclusionAI (Ant Group) | Realtime-Venus | Natural interaction in digital and physical environments requires cont

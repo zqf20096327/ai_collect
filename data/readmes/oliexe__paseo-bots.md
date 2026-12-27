@@ -21,7 +21,7 @@ Personal bots for [Paseo](https://paseo.sh). Give each bot instructions, a model
 | **Interactive chat** | Review editable drafts, answer forms, select options and confirm actions in the conversation. Completed tool steps collapse together; search results have source cards. |
 | **Conversations** | Threads beneath each bot, pinned chats, saved messages, search and device-local reply drafts. Handoff cards link to another bot's conversation. |
 | **Avatars** | Built-in Blob, Sprout, Gem, Jelly, Visor, Patch, Pixel, Modern and Orbital generators with a seed and palette, plus custom image uploads. New bots start as blobs. No image service or API key is needed. |
-| **Quick access** | A Bots entry in Paseo's sidebar, plus a row with avatar and status for each bot you pin there. Search bots and cached chat titles, drag bots to reorder them, and manage routines from Bot list options. |
+| **Quick access** | A Bots entry in Paseo's sidebar, plus a row with avatar and status for each bot you pin there. Search bots and cached chat titles, drag bots to reorder them, and manage routines from Bot list options. `Mod+Alt+B` opens the first pinned bot's latest chat (or the first bot's); change the keys in Settings → Shortcuts. |
 | **Notifications** | A Paseo notification when a reply finishes in a chat you aren't reading, per bot: for chats, for chats and routines, or off. Opening a chat clears its dot. |
 | **Generative UI** | ```` ```ui ```` cards from the [genui](https://github.com/anh-chu/paseo-plugin-genui) plugin render in bot chats, and their buttons reply to the bot. |
 | **Languages** | The UI follows Paseo's app language; Simplified Chinese, Korean and Spanish are included. |
@@ -107,7 +107,7 @@ Open **Team map → New team**, choose its members and a **Lead** (its Chief of 
 
 Open **Skills & Tools** at the bottom of the bot list, then switch items on for each bot under its **Skills** and **Access** settings.
 
-- **Skills**: import from GitHub or write your own. Send `/learn` after a task and the bot writes what worked up as a skill.
+- **Skills**: import from GitHub or write your own. Send `/learn` after a task and the bot writes what worked up as a skill. In Paseo's standard agent chat, use `/bot-learn` for a bot; `/learn` remains available to the agent provider.
 - **MCP servers**: add one, or import from Claude Code, Claude Desktop or Cursor. Remote servers support OAuth.
 - **Connected apps**: sign in to [Composio](https://composio.dev) and connect Gmail, Slack, Notion and 2,000 more. Bots can have several named accounts per app, or be limited to read-only or chosen tools. Your credentials stay on the host.
 - **Paseo tools**: bots can start agents, open workspaces and terminals, set up schedules and use the browser.

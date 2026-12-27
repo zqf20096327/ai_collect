@@ -23,12 +23,8 @@
 
 ## What it is
 
-Headless browser written from scratch in Zig — not a Chromium fork
 
-- Written from scratch in Zig, not a Chromium fork
-- Benchmarks show ~16× lower peak memory and ~9× faster page loads than headless Chrome
-- ES / CDP compatible for existing automation scripts
-- Designed for AI and large-scale automation
+Automated browser fleets consume far less memory when running on lightpanda, a purpose-built headless web engine engineered without bulky graphical rendering subsystems. Native JavaScript execution and essential DOM APIs handle interactive pages briskly, while Chrome DevTools Protocol compatibility lets existing Playwright or Puppeteer automation scripts connect directly for high-concurrency agent browsing, scraping, and end-to-end verification.
 
 ## Quick start
 

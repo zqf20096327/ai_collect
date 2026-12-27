@@ -6,20 +6,20 @@
 </p>
 
 <p align="center">
-  <a href="https://groundgrounder.github.io/Yggdrasill/#doc=docs/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-quickstart-dark.svg"><img alt="快速上手 — 安装客户端、命令行与初体验" src="docs/assets/card-quickstart-light.svg" width="31.8%"></picture></a>&nbsp;&nbsp;<a href="https://groundgrounder.github.io/Yggdrasill/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-docs-dark.svg"><img alt="文档 — 结构图谱、创作指南与规范手册" src="docs/assets/card-docs-light.svg" width="31.8%"></picture></a>&nbsp;&nbsp;<a href="https://github.com/groundgrounder/yggdrasill-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-skill-dark.svg"><img alt="Skill — 官方 AI Agent skill 库" src="docs/assets/card-skill-light.svg" width="31.8%"></picture></a>
+  <a href="https://groundgrounder.github.io/Yggdrasill/#doc=docs/%E5%BF%AB%E9%80%9F%E4%B8%8A%E6%89%8B.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-quickstart-dark.svg"><img alt="快速上手 — 安装客户端、连接模型与初体验" src="docs/assets/card-quickstart-light.svg" width="31.8%"></picture></a>&nbsp;&nbsp;<a href="https://groundgrounder.github.io/Yggdrasill/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-docs-dark.svg"><img alt="文档 — 结构图谱、创作指南与规范手册" src="docs/assets/card-docs-light.svg" width="31.8%"></picture></a>&nbsp;&nbsp;<a href="https://github.com/groundgrounder/yggdrasill-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-skill-dark.svg"><img alt="Skill — 官方 AI Agent 技能库" src="docs/assets/card-skill-light.svg" width="31.8%"></picture></a>
 </p>
 
 ## 项目结构
 
 ```text
 Yggdrasill/
-├── core/              # 确定性核心引擎（协议、条件求值、路由、分支推演、扮演、写作与创作规范）
+├── core/              # 确定性核心引擎（协议、条件求值、路由、分支推演、空间地图、扮演、写作与创作规范）
 ├── checker/           # 静态检查与抽样检查器
-├── cli/               # ygg 命令行工具（16 个顶层子命令）
-├── client/            # 全平台原生客户端（Flutter + Rust / QuickJS）
+├── cli/               # ygg 命令行工具与世界树 MCP 服务
+├── client/            # 全平台原生客户端（Flutter + Rust / QuickJS，含桌面端本机 CLI Agent 与随包 MCP）
 ├── adapter/           # SillyTavern 兼容导出扩展、打包解包与冒烟脚本
 ├── presets/           # SillyTavern 可选对话补全预设
-├── examples/三国演义/ # 公版示例世界书（752 个世界书文件与 5 张示范 SVG 底图）
+├── examples/三国演义/ # 公版示例世界书与示范 SVG 空间底图
 ├── docs/              # 快速上手、规范正本、作者指南、写作规范与参考表
 └── test/              # 自动化测试套件
 ```

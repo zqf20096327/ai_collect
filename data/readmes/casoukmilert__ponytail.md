@@ -23,12 +23,8 @@
 
 ## Overview
 
-Makes your AI agent think like the laziest senior dev in the room
 
-- Agent prompt / skill for lazy-senior-dev thinking
-- The best code is the code you don't write
-- Drop-in JavaScript skill
-- Works with Claude Code / Codex
+Channeling the pragmatic restraint of a veteran staff engineer who favors minimal code over ornate abstractions, coding workflows guided by ponytail resist speculative over-engineering before files get touched. Concise reasoning heuristics steer automated patches toward existing standard-library primitives, redundant boilerplate checks strip roughly thirty-seven percent of superfluous output volume, and disciplined diff scoping keeps pull requests small and readable.
 
 ## Get started
 

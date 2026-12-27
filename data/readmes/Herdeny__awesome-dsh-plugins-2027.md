@@ -7,11 +7,11 @@
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 [![GitHub stars](https://img.shields.io/github/stars/Herdeny/awesome-dsh-plugins-2027?style=social)](https://github.com/Herdeny/awesome-dsh-plugins-2027)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Last updated: 2026-12-26](https://img.shields.io/badge/last--updated-2026--12--26-brightgreen.svg)
-![Projects: 375](https://img.shields.io/badge/projects-375-orange.svg)
+![Last updated: 2026-12-27](https://img.shields.io/badge/last--updated-2026--12--27-brightgreen.svg)
+![Projects: 376](https://img.shields.io/badge/projects-376-orange.svg)
 
 <!-- catalog-summary:start -->
-收录 **375 个项目**：主目录 344 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
+收录 **376 个项目**：主目录 345 个，生态资源 31 个。项目类型与安装方式不同，收录不代表已通过运行测试。
 <!-- catalog-summary:end -->
 
 <a id="find-by-need"></a>
@@ -37,12 +37,12 @@
 <!-- recent-additions:start -->
 | 收录日期 | 项目 | 用途 |
 | --- | --- | --- |
+| [2026-12-27](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/c2393fe6e66e6ebb0789c690e0b19708dd5ba804) | [3wz/dsh-workspace-filter](https://github.com/3wz/dsh-workspace-filter) | 按工作区筛选、搜索和排序侧栏会话 |
 | [2026-12-26](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/41f4eb14f332245153140850de6cf5da7740ba29) | [sonhoang23/dsh-mindmap](https://github.com/sonhoang23/dsh-mindmap) | 将 Markdown 文件预览为交互式思维导图 |
 | [2026-12-25](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/e9743bc381c4f1ba895235e59b905e77038ab222) | [zmq6931/dsh-chat-font-zoom-ad](https://github.com/zmq6931/dsh-chat-font-zoom-ad) | 输入栏 A−/A+ 调整聊天正文与草稿字号 |
 | [2026-12-24](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/00db38cf85e464d70e4fd819c0f75e077e1841e6) | [AleksRoyal/dsh-gigachat](https://github.com/AleksRoyal/dsh-gigachat) | 接入 Cloud.ru 与 GigaChat 模型服务 |
 | [2026-12-23](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/6c4bbf00daaf1080bab78d6ff7f931a52b8567e2) | [BullModel/dsh-plugin-bullmodel](https://github.com/BullModel/dsh-plugin-bullmodel) | 接入 BullModel 第三方模型网关并查询公开价格 |
 | [2026-12-23](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/fa790d092e41c18d53d844d8423aeb3e62423148) | [OakcoderX/solopup-memory](https://github.com/OakcoderX/solopup-memory) | 跨会话保留项目约定及原话来源 |
-| [2026-12-21](https://github.com/Herdeny/awesome-dsh-plugins-2027/commit/06f1f4b9628518449fe9e26f3c41eaa69711163c) | [TheStreamCode/deepseek-harness-theme-abyssal-whale](https://github.com/TheStreamCode/deepseek-harness-theme-abyssal-whale) | 根据外观设置切换明暗像素鲸主题 |
 <!-- recent-additions:end -->
 
 <a id="contents"></a>
@@ -188,6 +188,7 @@
 ## 🖥️ Web UI 与界面
 
 - [01Virex/dsh-status-rotator](https://github.com/01Virex/dsh-status-rotator) - 把 DSH Web 状态行换成 1063 条梗：打字机 + 炫彩渐变 + 弹幕 + 12 个主题词库包，设置页可视化编辑 (⭐77) 🛡️QC:78 🟢 · `插件`
+- [3wz/dsh-workspace-filter](https://github.com/3wz/dsh-workspace-filter) - 侧栏按工作区单选或多选筛选会话，支持名称/路径搜索、状态提示及拖动排序（同步宿主顺序）；唯一选中时设为新会话默认工作区。npm 安装，依赖 DSH 客户端内部界面和会话接口 (⭐1) · `插件`
 - [Aisland-SJL/dsh-worktable](https://github.com/Aisland-SJL/dsh-worktable) - Agent 项目工作台：侧边栏应用抽屉 + 可停靠分屏工作区 + 实时监控所有项目的控制室 (⭐512) · `插件`
 - [beacon-ai-labs/dsh-explore](https://github.com/beacon-ai-labs/dsh-explore) - 在对话中搜索互动作品，在 DSH 侧边栏试玩并起草带原作署名的改编提示词 (⭐1) · `插件`
 - [buhuikongpan/dsh-pluginmanager](https://github.com/buhuikongpan/dsh-pluginmanager) - 面向 DSH 的分层插件管理器 (⭐9) 🛡️QC:61 🟡 · `插件`
@@ -554,7 +555,7 @@
 ## 评测说明与覆盖率
 
 <!-- qc-summary:start -->
-主目录 344 个项目中，**82 个有历史评分记录（23.8%）**，262 个未标注评分；31 个生态资源不计入此覆盖率。
+主目录 345 个项目中，**82 个有历史评分记录（23.8%）**，263 个未标注评分；31 个生态资源不计入此覆盖率。
 
 - 🟢 70-100: 6
 - 🟡 50-69: 36

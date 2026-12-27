@@ -10,19 +10,134 @@
   </p>
 </div>
 
-# AgentSmith — the open-source agent harness
+# AgentSmith — the open-source agent harness for Claude Code, Codex and more
+
+**AI does the work. AgentSmith makes it work like a good employee.**
 
 **Proof before done.**
 
-For any work you hand to an AI agent: code, data, documents, research, design, marketing,
-operations and security. A work profile sets what “done” means for each kind.
+**Your AI says “done”. How do you know?**
 
-> **State: December 2026.** Tuned for **Claude Opus 5.5** in Claude Code and **GPT-6.2** in Codex.
+Claude Code and Codex have the wrong names: they can do much more than code. They work through spreadsheets, write offers, do research, prepare campaigns and build software. They are fast, and they sound sure. But the missing rows, the wrong source and the broken page are still yours to find, often after you have sent the file.
+
+AgentSmith makes the AI show its work. It gives the agent your rules, says what “done” means for each kind of work, and keeps the proof. You give it bigger work, and you see what was checked before you put your name on it.
+
+## Why a great model is not enough
+
+The best new employee in the world still does not know your company on day one. A smarter model does not change that. It does not know your price rules, or which mistake costs you a customer, or what you are ready to sign.
+
+|  | The AI agent alone | With AgentSmith |
+|---|---|---|
+| Your rules | It knows what you remember to tell it | Written down once, loaded in each session |
+| “Done” | The agent decides | You decide, for each kind of work |
+| Proof | You have its word | You see what was checked, and what was not |
+| A mistake | It can come back next week | It becomes a new rule or check that you approve |
+| Risky actions | Depends on the settings of the tool | It must stop and ask. An optional guard blocks destructive Git commands and reads of secret files |
+
+For a small, clear task you may not need this, and [our own test](compatibility/evaluations/head-to-head/2026-12-02-results.md) says so. AgentSmith is for work where a mistake costs you something.
+
+## How it works
+
+1. **You say what you need,** in normal words.
+2. **The AI gets your rules** and learns what “done” means for this kind of work.
+3. **It does the work and checks it.** Are rows missing? Is the source real? Does the software really run?
+4. **You get the result with the proof:** what was checked, and what was not.
+
+For software it can go further: one agent builds, a second one checks, and a person decides at the end.
+
+![AgentSmith in four steps: you say what you need, the AI gets your rules, it works and checks, you get the result with proof. Mistakes become new rules or checks that a person approves.](docs/assets/agentsmith-explainer.svg)
+
+## Three loops: think, work, learn
+
+A good employee does not start typing at once, and does not stop at the first draft. AgentSmith gives the AI the same habit:
+
+1. **Think.** The AI researches with real sources and writes a plan. A second reviewer looks at it, and you approve it.
+2. **Work.** It does the work, checks it, fixes it and checks again. After too many failed tries it must stop and ask you.
+3. **Learn.** A mistake becomes a new rule or check. You approve it, and the next task starts better.
+
+![Three loops. Think: question, research, plan, second review, you approve. Work: do, check, fix, check again. Learn: a mistake becomes a new rule or check.](docs/assets/agentsmith-loops.svg)
+
+A small task can go directly to “Work”. The skills for research and planning are optional: add them with `--with-skills`. More: [loops and earned autonomy](docs/39-loops-and-autonomy.md).
+
+## Autonomy is earned, not switched on
+
+You would not give a new employee the keys on day one. The same is true for an AI. It starts with you watching, then it only reports, then it does small and safe actions, and only then it works alone inside clear limits. After a surprise it goes back to step one, the same day.
+
+![Four steps to more autonomy: you watch, it only reports, small safe actions, it works alone. After a surprise it goes back to step one.](docs/assets/agentsmith-autonomy.svg)
+
+This is a guide, and you decide each step. Unattended runs exist for software today, with a budget, a stop switch and a separate checker. A person merges the result.
+
+## What you can hand over
+
+| Work | For example | Before it is “done” |
+|---|---|---|
+| Data and spreadsheets | Clean a list, build a monthly report | No rows lost, totals match, one record followed from start to end |
+| Documents and offers | Proposals, reports, manuals | Facts match the sources, links work, the finished file was opened |
+| Research | Markets, competitors, due diligence | Each important claim has a source that says it |
+| Marketing | Campaigns, newsletters, web pages | Facts and audience checked, a person approves the sending |
+| Office work | Sorting, planning, summaries | Nothing left out, right place, approval where needed |
+| Design | Slides, diagrams, images | Looked at as a finished file, fits the brand |
+| Software and IT | Features, fixes, servers | Tests pass and the real thing was run |
+| Security reviews | Systems and access rights | Findings reproduced, fixes tested again |
+
+Some of these checks are commands that run by themselves. Others are review steps for the agent and for you. The [work profiles](#work-profiles) show the details.
+
+## It learns from mistakes, with you in control
+
+When something goes wrong, `agentsmith new-feedback` starts a record with five steps: what happened, why it was possible, the smallest fix, where the fix lives, and how you know that it works. The best fix is a check, because an agent cannot forget a check. This is not an AI that rewrites itself: a person approves each change.
+
+PromptPartner has used its own version of this harness since early 2026 and improves it every month. The public repository started in July 2026.
+
+## Which agents it works with
+
+| Agent | What you get today |
+|---|---|
+| Claude Code, Codex | All features. The test records with the real programs are [public](compatibility/evaluations) |
+| 16 more, such as Cursor, GitHub Copilot and Gemini CLI | The rules in the place each tool reads them. Not yet tested with the real programs |
+| OpenClaw, Hermes | Experimental: rules, skills and a guard that blocks dangerous actions, in one workspace. [What works today](docs/37-personal-assistants.md) |
+
+## Questions people ask
+
+### Are Claude Code and Codex not good enough alone?
+
+For a small, clear task they often are. We tested five small coding tasks, and both models did about as well without AgentSmith. We [published that](compatibility/evaluations/head-to-head/2026-12-02-results.md). But a strong model still does not know your rules, and when it says “done” you only have its word. AgentSmith gives you the rules, the checks and the proof around it.
+
+### Will the next model make this unnecessary?
+
+It will make some rules unnecessary, and we remove those. For Opus 5.5 and GPT-6.2 we cut the default rules to about 100 lines, [after a test](compatibility/evaluations/head-to-head/2026-12-03-tiers-results.md). What stays is what no model can know: how you work, what “done” means for you, and what needs your approval.
+
+### Is Claude Code not already an agent harness?
+
+Yes. Claude Code and Codex are harnesses: they give a model tools, files and a place to work. AgentSmith is the layer on top. It adds your rules, your checks and the proof, and it keeps them when you change the tool or the model.
+
+### Why does an AI say “done” when it is not?
+
+A language model writes text that fits. “All tests pass” is easy to write, also when no test was run. So AgentSmith does not rely on the word of the agent. `agentsmith verify` runs your checks as real commands and saves the result.
+
+### Can I write a CLAUDE.md or AGENTS.md file myself?
+
+You can, and it is a good start. AgentSmith writes these files for you and adds what a text file cannot do: checks that run, a receipt for each result, and a fixed way to turn a mistake into a new check.
+
+### I do not write code. Is this for me?
+
+Yes. There are work profiles for data, documents, research, marketing, operations and design. For setup you open a terminal once, or you ask your AI agent to do it. Software has the most automatic checks today. In other work, more of the checks are review steps for the agent and for you.
+
+### Does it make the AI smarter?
+
+No. It makes the work checkable. Your checks run as real commands, you see what was tested, and you decide what “done” means.
+
+### What is the catch?
+
+It takes some setup time, and the rules and checks use some extra tokens. AgentSmith itself is free, MIT licensed and runs on your computer, without an account. You pay for your AI tool as before, and it handles your data as before. Setup shows the plan before it writes anything, and you can [uninstall it](INSTALL.md). PromptPartner built it for its own work and still uses its own version.
+
+## What is in the current version
+
+> **State: December 2026.** Tuned for **Claude Opus 5.6** in Claude Code and **GPT-6.3** in Codex.
 > The default **lean** rules hold only what a frontier model cannot know or must not decide alone;
 > your project's checks enforce the rest. [What changed and why](docs/33-rule-tiers.md).
 >
 > **Why:** current frontier models already work the way most process rules asked. In a test fixed
-> before the run, on five small coding tasks, the lean rules were not behind the full rules (Claude
+> before the run, with Claude Opus 5.5 and GPT-6.2, on five small coding tasks, the lean rules were not behind the full rules (Claude
 > 29/30 against 30/30, Codex 30/30 against 30/30) and cost 19% and 7% less. Older or smaller
 > models keep the full rules with `--tier guided`. [Results](compatibility/evaluations/head-to-head/2026-12-03-tiers-results.md).
 
@@ -39,12 +154,17 @@ actually change.
 - **Measured, not assumed.** The head-to-head evaluation runs the same tasks with lean, guided or
   no rules and judges them by a rule fixed beforehand. So far the tasks are coding tasks. We
   publish our results, including "not shown".
-- **Bounded unattended runs.** Maker/checker runs with a sandbox, no network, budgets, an attempt
-  cap and a person who merges.
+- **A supervised software factory.** It takes one approved spec to a checked change: one agent builds it,
+  your checks run, and a separate checker reviews the evidence. Runs have a sandbox, no network, budgets
+  and an attempt cap, and a person merges. This part works with Claude Code and Codex, and needs an
+  install from source; the standalone app does not run it yet.
+- **Checks for data and office files.** `agentsmith check` finds missing rows, wrong totals and broken keys
+  in data files, errors in Excel workbooks, and leftovers such as comments and placeholder text in Word and
+  PowerPoint files. It is experimental.
+- **OpenClaw and Hermes, experimental.** AgentSmith installs its rules, skills and tool-call guard in one
+  assistant workspace. It does not run checked work there yet. [What works today](docs/37-personal-assistants.md).
 - **Guided tier for other models.** `--tier guided` adds the full process rules for smaller or
   local models that measurably need them.
-
-![AgentSmith, state December 2026: lean rules and your project's checks around Claude Code or Codex; understand and bound the task, verify and keep proof, then continue and improve.](docs/assets/agentsmith-explainer.svg)
 
 **Try the difference on one task.** [Run the disposable demo](docs/02-your-first-hour.md):
 reproduce a failure, make a bounded fix, and inspect the proof. Or

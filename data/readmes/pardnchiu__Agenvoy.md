@@ -29,7 +29,7 @@
 </p>
 
 > [!NOTE]
-> The WebUI (since v1.5.0) and TUI (since v1.6.4) are built with AI assistance so I can devote my development time to the harness core. Since v1.7.0, AI collaboration covers the whole development process; see [Automated development progress](#automated-development-progress).
+> The WebUI (since v1.5.0) and TUI (since v1.6.4) are built with AI assistance so I can devote my development time to the harness core. Since v1.7.0, AgenvoyGuard is part of the development workflow, extending AI collaboration to all modules to help fill in missing tests and verify every change; see [Automated development progress](#automated-development-progress).
 
 ## Benchmark
 
@@ -62,7 +62,7 @@ Same model, different harness, on 4 [Terminal-Bench](https://www.tbench.ai/) tas
 
 ## Quick start
 
-1. **Install** (macOS / Linux; on Windows, run it inside WSL; on Android, run it in the built-in Terminal or inside Ubuntu on Termux — see below):
+1. **Install** (macOS / Linux; on Windows, use the PowerShell command below; on Android, run it in the built-in Terminal or inside Ubuntu on Termux — see below):
 
    ```bash
    curl -fsSL https://agenvoy.com/scripts/install.sh | bash
@@ -87,14 +87,13 @@ sudo pmset -c sleep 0
 <details>
 <summary><strong>Windows (via WSL)</strong></summary>
 
-Open PowerShell as an administrator, then list and install a Linux distribution:
+Open PowerShell (a normal window, not as administrator) and run:
 
 ```powershell
-wsl --online --list
-wsl --install <distribution-name>
+irm https://agenvoy.com/scripts/install.ps1 | iex
 ```
 
-After installation, restart your computer, open a WSL terminal, and run the install command above.
+The script turns on WSL if it is off, installs Ubuntu, and runs the install command above inside it. If Windows has to restart, setup continues after you sign in again. A new WSL setup is limited to 1 CPU and 1 GB of memory in `%USERPROFILE%\.wslconfig`. Agenvoy then starts in the background each time you sign in to Windows, and an **Agenvoy CLI** shortcut on the desktop opens the terminal interface.
 
 </details>
 
@@ -313,7 +312,7 @@ OpenClaw, Hermes Agent, DeepSeek Harness and pi are TypeScript or Python project
 | Multi-model dispatch | Eleven providers behind one interface plus any OpenAI-compatible endpoint; each task is routed to the model best suited to it |
 | Scheduler | One-shot and cron tasks bound to skills, created from a single sentence |
 | 3-tier memory | Context window, semantic vector search and full-text SQLite archive; tool failures and their fixes persist across sessions |
-| Sandboxed execution | Every command and script runs in an OS-native sandbox — bubblewrap on Linux, sandbox-exec on macOS |
+| Sandboxed execution | Every command and script runs in an OS-native sandbox — bubblewrap on Linux, sandbox-exec on macOS; when it cannot start, nothing runs |
 | Skills & sub-agents | Loadable markdown instruction packs and multi-agent collaboration for multi-step work |
 | Lifecycle hooks | Python or JavaScript scripts at seven points of a task (before send, around each tool call, after `ask_user`, on done / cancel) can block a call or stop the task; the agent writes and tests them |
 | Self-improvement | Rewrites and retries a failing tool; every file the tools touch is versioned, so a version or a whole task can be restored |
@@ -324,6 +323,20 @@ OpenClaw, Hermes Agent, DeepSeek Harness and pi are TypeScript or Python project
 
 **41 built-in tools**: related actions sit behind one name and a `mode` argument, and only eight schemas ride along with every run — the rest are fetched on demand, so the prompt cache survives the whole session. See [Built-in Tools](https://agenvoy.com/built-in-tools-overview).
 
+### Core packages
+
+Seven MIT-licensed packages by the same author carry most of the work inside Agenvoy; each can be used on its own.
+
+| Package | Role in Agenvoy |
+| :-- | :-- |
+| [go-llm-router](https://github.com/pardnchiu/go-llm-router) | Talks to every model provider through one interface, including OAuth sign-in and streaming |
+| [ToriiDB](https://github.com/pardnchiu/ToriiDB) | Embedded key-value store with vector search, for semantic memory and caches |
+| [go-scheduler](https://github.com/pardnchiu/go-scheduler) | Runs cron tasks |
+| [go-browser](https://github.com/pardnchiu/go-browser) | Fetches web pages, renders JavaScript and turns HTML into Markdown |
+| [go-bot](https://github.com/pardnchiu/go-bot) | Telegram and Discord adapters |
+| [QuickUI](https://github.com/pardnchiu/QuickUI) | Renders the Web dashboard from plain HTML templates |
+| [NanoMD](https://github.com/pardnchiu/NanoMD) | Renders Markdown, charts, Mermaid diagrams and math in chat |
+
 ## Talk to your agent anywhere
 
 Same agent, same tools, same memory — from the terminal, chat apps, HTTP or other AI agents.
@@ -333,14 +346,8 @@ Same agent, same tools, same memory — from the terminal, chat apps, HTTP or ot
 | TUI | Interactive terminal with slash commands and session switching |
 | Web dashboard | Ships inside the binary at `http://127.0.0.1:17989`; manage sessions, tools, schedules and memory, with the interface in 16 languages that follows your reply language |
 | Telegram / Discord | The local daemon connects outward with a bot token — no inbound port, no reverse proxy. New messages steer a running task; `/new <message>` starts a separate one |
-| REST API | OpenAI-compatible chat completions endpoint; `agen -p` runs one-shot prompts from the shell |
+| REST API | `POST /v1/send` runs the agent over HTTP and can stream the reply as SSE; `agen -p` runs one-shot prompts from the shell |
 | MCP server | Expose tools to Claude Code, Codex, OpenCode and Cursor |
-
-<p align="center">
-  <a href="https://youtu.be/oaXxrTNvLaU">
-    <img src="https://img.youtube.com/vi/oaXxrTNvLaU/maxresdefault.jpg" alt="Agenvoy Web Dashboard demo" width="640">
-  </a>
-</p>
 
 ## Recommended setup
 
@@ -390,7 +397,7 @@ Every change goes through generate → verify → fix → verify again, and a se
 | :-- | :-- | :-- |
 | v1.5.0 | WebUI built with AI assistance | Adopted |
 | v1.6.4 | TUI built with AI assistance | Adopted |
-| v1.7.0 | Whole development process, through the AgenvoyGuard framework; first applied to the Ghidra extension and the read-only command allowlist | Adopted |
+| v1.7.0 | AgenvoyGuard formally joins the development workflow: AI collaboration extends to all modules to help fill in missing tests and verify every change; first applied to the Ghidra extension and the read-only command allowlist | Adopted |
 | Future release | Coding Mode, which adopts this framework by default to help you develop your own projects | Planned |
 
 ## License

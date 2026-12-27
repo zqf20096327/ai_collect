@@ -49,6 +49,11 @@ A box is checked only after the tool was run on real software: program written, 
 - [ ] ABB Automation Builder
 - [ ] B&R Automation Studio
 
+[Planned HMI integrations](docs/superpowers/plans/2026-12-10-hmi-labview-plc.md) use the Omron CP2E six-lamp trainer for read-only monitoring. Neither is a PLC programming backend.
+
+- [ ] **Haiwell Cloud SCADA Develop**: the operator reported a successful manual display import; not every file has been checked in the editor. Follow the [import guide](https://github.com/Wayan123/multi-hmi-agent/blob/main/examples/haiwell/README.md). Next, compile, reopen and compare the saved screen, then test the lamp sequence in offline simulation. Serial PLC access is on hold.
+- [ ] **NI LabVIEW as a PLC HMI**: create a VI that replays the six lamp states offline and flags stale or missing data. On hold until the LabVIEW development environment is available.
+
 ### Details
 
 | Vendor | Software | Backend | How it writes | Verified on |
@@ -293,7 +298,7 @@ py -3 -m pip install .
 copy config.example.json config.json
 ```
 
-The router has no dependencies outside the Python standard library (3.10+). The in-repo backends that drive a desktop program need a Windows Python with `pywinauto` and `pywin32` (`py -3 -m pip install pywinauto pywin32`). CODESYS and Beckhoff need no extra Python packages; Beckhoff requires its installed public engineering SDK and standard libraries, detailed in [its setup guide](backends/beckhoff/). The shared IEC codec is installed with the root package; source-only backend launches can instead put this checkout root on `PYTHONPATH`.
+The router has no dependencies outside the Python standard library (3.10+). The in-repo backends that drive a desktop program need a Windows Python with `pywinauto` and `pywin32` (`py -3 -m pip install pywinauto pywin32`). CODESYS and Beckhoff need no extra Python packages; Beckhoff requires its installed public engineering SDK and standard libraries, detailed in [its setup guide](backends/beckhoff/).
 
 Edit `config.json`, or set the variables it refers to:
 

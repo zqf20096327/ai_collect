@@ -1,19 +1,57 @@
 # blood-phone
 
-[![CI](https://github.com/lusor-ai/blood-phone/actions/workflows/ci.yml/badge.svg)](https://github.com/lusor-ai/blood-phone/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/blood-phone)](https://www.npmjs.com/package/blood-phone)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+<p align="center">
+  <a href="https://github.com/lusor-ai/blood-phone/actions/workflows/ci.yml"><img src="https://github.com/lusor-ai/blood-phone/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/blood-phone"><img src="https://badgen.net/npm/v/blood-phone" alt="npm version"></a>
+  <a href="LICENSE"><img src="https://badgen.net/badge/license/MIT/blue" alt="License: MIT"></a>
+  <a href="https://blood-lang.org"><img src="https://badgen.net/badge/written%20in/Blood/B91C1C" alt="Written in Blood"></a>
+</p>
 
-![blood-phone controlling local Android and loopback iPhone from the terminal and MCP](.github/assets/blood-phone-demo.png)
+<p align="center">
+  <a href="https://x.com/lusor_ai"><img src="https://shieldcn.dev/badge/Follow_on_X-000000.svg?size=sm&logoColor=fff&logo=x" alt="Follow on X"></a>
+  <a href="https://discord.gg/9tET4gQPV4"><img src="https://shieldcn.dev/badge/Join_the_Discord-5865F2.svg?size=sm&logoColor=fff&logo=discord" alt="Join the Discord"></a>
+  <a href="https://lusor.ai"><img src="https://shieldcn.dev/badge/Visit_lusor.ai-111111.svg?size=sm&logoColor=fff" alt="Visit lusor.ai"></a>
+</p>
 
-A single 1.45 MiB pure-Blood binary for controlling Android and iPhone devices from the terminal or MCP.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#compared-with-appium-410">Appium comparison</a> ·
+  <a href="#cli-commands">Commands</a> ·
+  <a href="#mcp-server">MCP (1-click)</a> ·
+  <a href="#benchmarks">Benchmarks</a>
+</p>
+
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/lusor-ai/blood-phone) | 
+[English](https://zdoc.app/en/lusor-ai/blood-phone) | 
+[Español](https://zdoc.app/es/lusor-ai/blood-phone) | 
+[Français](https://zdoc.app/fr/lusor-ai/blood-phone) | 
+[日本語](https://zdoc.app/ja/lusor-ai/blood-phone) | 
+[한국어](README.ko.md) | 
+[Português](https://zdoc.app/pt/lusor-ai/blood-phone) | 
+[Русский](https://zdoc.app/ru/lusor-ai/blood-phone) | 
+[中文](https://zdoc.app/zh/lusor-ai/blood-phone)
+
+![blood-phone: control iPhone and Android phones from your terminal](.github/assets/blood-phone-hero.jpg)
+
+The first phone control built in Blood. A single 1.45 MiB pure-Blood binary for controlling Android and iPhone devices from the terminal or MCP.
 
 `blood-phone` has zero third-party dependencies, zero `std.Unsafe`, zero C FFI, and zero Blood TLS or cryptography. It compiles with Blood `0.0.22` into one native executable with a 1.17 ms median cold start, generational `{ ref, seq }` snapshot refs, Markdown screen output, and a built-in stdio JSON-RPC 2.0 MCP server.
 
-- **Binary size:** 1.45 MiB stripped (`1,518,992` bytes, Linux x86_64)
-- **Cold startup:** 1.17 ms median (`--version`, 25 runs)
-- **Dependencies:** 0 external crates or packages, 0 `std.Unsafe`, 0 C FFI
-- **Protocols:** fixed-argv local Android `adb`, loopback HTTP iPhone WebDriverAgent (`--wda-url`), and stdio JSON-RPC 2.0 MCP (11 tools)
+- **Binary size.** 1.45 MiB stripped (`1,518,992` bytes, Linux x86_64)
+- **Cold startup.** 1.17 ms median (`--version`, 25 runs)
+- **Dependencies.** 0 external crates or packages, 0 `std.Unsafe`, 0 C FFI
+- **Protocols.** Fixed-argv local Android `adb`, loopback HTTP iPhone WebDriverAgent (`--wda-url`), and stdio JSON-RPC 2.0 MCP (11 tools)
+
+### Compared with Appium 4.1.0
+
+| Metric | Appium 4.1.0 (`xcuitest` + `uiautomator2`) | `blood-phone` 0.1.0 | Difference |
+| --- | ---: | ---: | ---: |
+| Install footprint | 142 MiB (15,419 files) | 1.45 MiB (1 binary) | 98x smaller |
+| Cold `--version` startup (median of 25) | 621 ms | 1.17 ms | Over 500x faster |
+| External packages | 205 packages | 0 packages | Zero dependencies |
+
+Measured on Linux x86_64 (AMD EPYC 7F72, Node 22.23.4) with `npm i --omit=dev --ignore-scripts appium appium-xcuitest-driver appium-uiautomator2-driver`. Appium is a full WebDriver server supporting many drivers, and both tools require `adb` for Android and WebDriverAgent for iPhone. Startup numbers measure cold `--version` process startup, not tap latency.
 
 > Blood `0.0.22` is a pre-alpha language and compiler. For production zero-Xcode native iOS 27+ control, browser CDP, or optional cloud phones, use the Rust [phone-cli](https://github.com/lusor-ai/phone-cli) binary or [lusor.ai](https://lusor.ai).
 
@@ -31,6 +69,12 @@ Or run through `npx` (downloads and verifies the platform binary by SHA-256 on f
 npx -y blood-phone devices
 npx -y blood-phone doctor
 npx -y blood-phone read -i
+```
+
+Or install the standalone Pi package ([`pi-blood-phone`](https://www.npmjs.com/package/pi-blood-phone)) for 11 `blood_phone_*` tools and `/blood-phone` inside Pi:
+
+```sh
+pi install npm:pi-blood-phone
 ```
 
 Verify your environment and read your phone screen:
@@ -54,6 +98,8 @@ blood build --release -o ./blood-phone
 ```
 
 ## CLI commands
+
+![blood-phone terminal output for Android and iPhone control](.github/assets/blood-phone-demo.png)
 
 Every command prints compact text by default, or Markdown on `read`. Pass `--format compact`, `--format markdown` (alias `md`), or `--format json` (or `--json`) anywhere in the argument list.
 
@@ -146,7 +192,16 @@ Interactive controls use bold ref labels (`**[e1]**`). Non-interactive nodes use
 
 `blood-phone mcp` runs a pure-Blood stdio JSON-RPC 2.0 MCP server (`protocolVersion` `2025-03-26`). It reads newline-delimited requests with `std.io.StdinLineReader`, writes one response line per request with `std.io.StdoutWriter`, and flushes after every message without writing debug logs to stdout.
 
-Add it to Claude Code, Cursor, Codex, or any stdio MCP host:
+Install in one command for Claude Code or Codex:
+
+```sh
+claude mcp add blood-phone -- npx -y blood-phone mcp
+codex mcp add blood-phone -- npx -y blood-phone mcp
+```
+
+Or install in one click in [Cursor](https://cursor.com/en/install-mcp?name=blood-phone&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJsb29kLXBob25lIiwibWNwIl19) or [VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=blood-phone&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22blood-phone%22%2C%22mcp%22%5D%7D). In Claude Code, you can also run `/plugin install blood-phone --marketplace lusor-ai/blood-phone`.
+
+Or add it manually to any stdio MCP host:
 
 ```json
 {
@@ -200,13 +255,21 @@ Measured on Linux x86_64 (AMD EPYC 7F72, Blood `0.0.22`, `rustc 1.94.1`, `bun 1.
 | In-process `large_catalog.xml` compact (median / p95) | 3,494.2 / 4,820.5 us | 496.2 / 561.0 us | 990.3 / 1,350.7 us |
 | Output byte parity across 3 XML fixtures and 269 golden cases | Baseline | Exact match | Exact match |
 
+## Good to know
+
+- **Blood `0.0.22` is pre-alpha.** The compiler and standard library are young, so treat `blood-phone` as a fast local CLI and reference implementation rather than a hardened production runtime.
+- **Prebuilt binaries ship for macOS Apple Silicon (`arm64`) and Linux (`x86_64`).** Other architectures require building from source with the Blood `0.0.22` toolchain.
+- **No TLS or cloud mode inside the Blood binary.** Android runs through local `adb` (Wi-Fi, USB, or emulator) and iPhone runs through a local loopback WebDriverAgent URL (`--wda-url`). For zero-Xcode native iOS 27+, browser CDP, or `--cloud` phones, use [phone-cli](https://github.com/lusor-ai/phone-cli).
+
 ## Need zero-Xcode native iOS 27+ or managed Cloud Phones?
 
 `blood-phone` covers deterministic local Android (`adb`) and loopback iPhone (WebDriverAgent) control with zero TLS and zero external dependencies.
 
-- **Zero-Xcode native iOS 27+ and browser CDP:** Use [phone-cli](https://github.com/lusor-ai/phone-cli) (`npx phone-cli`). Its Rust binary includes native iOS 27+ CoreDevice accessibility trees and HID input over USB, Wi-Fi, or Tailscale without Xcode or WebDriverAgent, plus Safari and Chrome CDP and built-in agent skills.
-- **Unattended or parallel Cloud Phones:** Use [Lusor](https://lusor.ai) for managed Cloud iPhones and Cloud Androids with Live View, replays, proxies, and `--cloud` in `phone-cli`.
+- **Zero-Xcode native iOS 27+ and browser CDP.** Use [phone-cli](https://github.com/lusor-ai/phone-cli) (`npx phone-cli`). Its Rust binary includes native iOS 27+ CoreDevice accessibility trees and HID input over USB, Wi-Fi, or Tailscale without Xcode or WebDriverAgent, plus Safari and Chrome CDP and built-in agent skills.
+- **Unattended or parallel Cloud Phones.** Use [Lusor](https://lusor.ai) for managed Cloud iPhones and Cloud Androids with Live View, replays, proxies, and `--cloud` in `phone-cli`.
 
 ## License
 
 MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+**Why it exists.** We build [Lusor](https://lusor.ai) to let AI agents control real iPhones and Android phones. We wanted to see how small and fast a zero-dependency phone CLI and MCP server could be when built in Blood.

@@ -35,7 +35,7 @@ Contract Verifier ── unproven? → StructuredError + counterexample → Agen
 - **Type system** — `Int`, `Float`, `String`, `Bool`, `Array<T>`, `Option<T>`, `Result<T,E>`, records, enums, refinement types.
 - **Effect tracking** — Functions declare `pure`, `reads`, `writes`, `io`, `fails`. The compiler verifies consistency.
 - **Contract verification** — Pre/post conditions verified at compile time by Z3 (via SMT). Failing contracts return concrete counterexamples.
-- **WASM compilation** — Verified programs compile to WebAssembly (defaulting to the self-hosted Stage 2 WASM compiler `dist/compiler.wasm` in Node.js, with pure-JS TypeScript encoder fallback via `{ backend: "typescript" }`) and run in Node.js, browsers, QuickJS, or Cloudflare Workers.
+- **WASM compilation** - Verified programs compile to WebAssembly via the pure self-hosted Stage 2 WASM compiler (`dist/compiler.wasm`, bootstrapped from `bootstrap/compiler.wasm` + `bootstrap/compiler.edict.json`), run in Node.js, browsers, Cloudflare Workers, or compile to standalone zero-Node WASI/AOT binaries (`dist/edict.wasm` / `dist/edict.cwasm`).
 - **MCP interface** — All tools exposed via [Model Context Protocol](https://modelcontextprotocol.io/) for direct agent integration.
 - **Schema migration** — ASTs from older schema versions are auto-migrated. No breakage when the language evolves.
 
@@ -73,7 +73,7 @@ npx edict-lang          # start MCP server
 
 ```bash
 npm install
-npm test          # 3521 tests across 268 files
+npm test          # vitest list finds 3212 tests across 266 files before dynamic cases
 npm run mcp       # start MCP server (stdio transport)
 ```
 
@@ -116,25 +116,19 @@ See [`examples/browser/index.html`](examples/browser/index.html) for a working e
 
 ## QuickJS (Sandboxed Environments)
 
-The Edict compiler also runs inside [QuickJS](https://bellard.org/quickjs/) WASM — useful for sandboxed runtimes, edge workers, or embedding in other WASM applications:
-
-| Bundle | Size | Phases | Slowdown vs Node.js |
-|---|---|---|---|
-| `dist/edict-quickjs-check.js` | 373 KB | 1–3 (validate, resolve, typecheck, effects) | ~3.7x |
-| `dist/edict-quickjs-full.js` | 932 KB | 1–5 (check + WASM compile) | ~3.7x |
+The Edict pure-JS check pipeline (phases 1-3) runs inside [QuickJS](https://bellard.org/quickjs/) WASM via `dist/edict-quickjs-check.js`:
 
 ```typescript
 import { EdictQuickJS } from "edict-lang/quickjs";
 
-const edict = await EdictQuickJS.createFull();  // phases 1-5
-const result = edict.compile(ast);
-if (result.ok) {
-    console.log(result.wasm);  // Uint8Array of valid WASM
-}
+const edict = await EdictQuickJS.create();  // phases 1-3
+const result = edict.check(ast);
 edict.dispose();
 ```
 
-> **Note**: `quickjs-emscripten` is an optional peer dependency — install it alongside `edict-lang` to use `EdictQuickJS`. For fs-free environments, pass `bundleSource` directly instead of loading from disk.
+For standalone WASM compilation outside Node.js, use `dist/compiler.wasm`, `dist/edict.wasm` (WASI Preview 1), or `edict-lang/browser-full` (which embeds `compiler.wasm` and `wat-disassembler.wasm`).
+
+> **Note**: `quickjs-emscripten` is an optional peer dependency - install it alongside `edict-lang` to use `EdictQuickJS`. For fs-free environments, pass `bundleSource` directly instead of loading from disk.
 
 See [docs/quickjs-feasibility-report.md](docs/quickjs-feasibility-report.md) for full benchmarks and recommendations.
 
@@ -144,7 +138,7 @@ See [docs/quickjs-feasibility-report.md](docs/quickjs-feasibility-report.md) for
 |---|---|
 | `edict_schema` | Returns the full AST JSON Schema — the spec for how to write programs |
 | `edict_version` | Returns compiler version and capability info |
-| `edict_examples` | Returns 41 example programs as JSON ASTs (includes schema snippet) |
+| `edict_examples` | Returns 44 example programs and the schema. Pass `name` to get one compact AST and its host module if available. |
 | `edict_validate` | Validates AST structure (field names, types, node kinds) |
 | `edict_check` | Full pipeline: validate → resolve names → type check → effect check → verify contracts |
 | `edict_compile` | Compiles a checked AST to WASM (returns base64-encoded binary) |
@@ -162,7 +156,7 @@ See [docs/quickjs-feasibility-report.md](docs/quickjs-feasibility-report.md) for
 | `edict_deploy` | Compiles and deploys an Edict program to edge runtimes (Cloudflare Workers) |
 | `edict_invoke` | Invokes a deployed Edict WASM service via HTTP |
 | `edict_invoke_skill` | Invokes a UASF skill package directly |
-| `edict_emit_bridge` | Generates a zero-dependency typed TypeScript bridge and ABI manifest (`__abi_hash` drift guard) |
+| `edict_emit_bridge` | Generates a typed TypeScript bridge and ABI manifest. Set `asyncHostImports` to `true` for promise-based handlers on WebAssembly JSPI runtimes. |
 | `edict_package` | Packages a compiled program as a deployable skill bundle |
 | `edict_support` | Returns sponsorship and support information for the project |
 
@@ -242,29 +236,34 @@ const output = edict_run(result.wasm);
 ## Architecture
 
 ```
+bootstrap/         # Pure-Edict self-hosted compiler ASTs + canonical seed binary
+├── compiler.wasm               # Frozen self-hosting seed (558 KB) -> builds dist/compiler.wasm
+├── compiler.edict.json         # Self-hosted Stage 2 compiler AST (compiles to dist/compiler.wasm)
+├── wat-disassembler.edict.json # 0-import WASM-to-WAT disassembler (dist/wat-disassembler.wasm)
+├── edict-tools.edict.json      # 0-import lint, patch, compose module
+└── edict-bridge-gen.edict.json # 0-import TS/Workers bridge generator
+
 src/
 ├── ast/           # TypeScript interfaces for every AST node
 ├── validator/     # Schema validation (structural correctness)
 ├── resolver/      # Name resolution (scope-aware, with Levenshtein suggestions)
 ├── checker/       # Type checking (bidirectional, with unit types)
 ├── effects/       # Effect checking (call-graph propagation)
-├── contracts/     # Contract verification (Z3/SMT integration)
-├── codegen/       # WASM code generation (Stage 2 self-hosted default + pure-JS TS encoder)
-│   ├── codegen.ts       # IR → WASM module orchestration (defaults to Stage 2 WASM backend)
+├── contracts/     # Contract verification (Z3/SMT + Tier-1 solver)
+├── codegen/       # Stage 2 WASM compiler driver, pure-Edict disassembler, WASI/AOT linker, runner
+│   ├── codegen.ts       # Delegates compile() directly to Stage 2 WASM + ABI manifest
 │   ├── self-hosted-compiler.ts # In-process Stage 2 self-hosted WASM compiler driver (dist/compiler.wasm)
-│   ├── compile-ir-expr.ts  # IR expression compilation
-│   ├── compile-ir-*.ts  # Specialized IR compilers (calls, data, match, scalars)
+│   ├── wasm-disassembler.ts # Pure-Edict 0-import WAT disassembler driver (dist/wat-disassembler.wasm)
+│   ├── wasi-target.ts   # Standalone WASI Preview 1 & Cranelift AOT (.cwasm) target
+│   ├── wasi-http-component.ts # WASI Preview 2 HTTP server & client components
+│   ├── wasi-wasm-linker.ts # Pure-WASM static linker for WASI adapters
 │   ├── runner.ts        # WASM execution (Node.js WebAssembly API)
 │   ├── host-adapter.ts  # EdictHostAdapter interface + platform adapters
-│   ├── closures.ts      # Closure capture and compilation
-│   ├── hof-generators.ts # Higher-order function WASM generators
-│   ├── wasm-encoder.ts  # Pure-JS WASM binary encoder (replaced binaryen)
-│   ├── wasm-interpreter.ts # Pure-JS WASM interpreter (no WebAssembly API needed)
+│   ├── wasm-encoder.ts  # Pure-JS WASM binary encoder (used by WASI linker & CLI packager)
+│   ├── wasm-interpreter.ts # Pure-JS WASM interpreter
 │   ├── recording-adapter.ts # Execution recording for replay
-│   ├── replay-adapter.ts  # Deterministic replay from recorded traces
-│   └── string-table.ts  # String interning for WASM memory
-├── ir/            # Mid-level IR (lowering, optimization)
-├── builtins/      # Builtin registry and domain-specific builtins
+│   └── replay-adapter.ts  # Deterministic replay from recorded traces
+├── builtins/      # Builtin type metadata & host-import factories
 ├── compact/       # Compact AST format (token-efficient for agents)
 ├── compose/       # Composable program fragments
 ├── deploy/        # Edge deployment scaffolding (Cloudflare Workers)
@@ -276,8 +275,9 @@ src/
 ├── mcp/           # MCP server (tools + resources + prompts)
 └── errors/        # Structured error types
 
-tests/             # 3521 tests across 268 files
-examples/          # 41 example programs (⭐→⭐⭐⭐ difficulty in README)
+dist/              # Built artifacts: compiler.wasm, wat-disassembler.wasm, edict.wasm, edict.cwasm
+tests/             # Vitest test suite
+examples/          # 44 example programs
 schema/            # Auto-generated JSON Schema
 ```
 

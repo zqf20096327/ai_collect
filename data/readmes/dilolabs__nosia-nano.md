@@ -48,7 +48,7 @@ path. Update clients using the old default port `18765` to `8888`.
 - `nosia-nano uninstall` removes the service and program, keeping models,
   configuration and keys.
 
-Optionally set `NANO_PORT`, `NANO_BIND` and `NANO_SESSIONS` in
+Optionally set `NANO_PORT`, `NANO_BIND`, `NANO_SESSIONS` and `NANO_SERVED_NAME` in
 `~/.config/nosia-nano/service.env` (one `NAME=value` per line), then restart.
 Off loopback, set `NANO_API_KEY_FILE` or `NANO_CLIENT_KEYS_FILE` to an
 absolute [key file](#authentication) path.
@@ -352,6 +352,96 @@ Pass `stream: true` for SSE. Use distinct `cache_salt` values to isolate
 prefix reuse. Send the headers and body within 30 seconds; long generations
 can continue beyond this deadline.
 
+Set `NANO_SERVED_NAME` to report another model name in `/v1/models` and in
+replies, for clients with a fixed model name. Requests can use this name or
+`mistralai/NemoChonk-Nano-95B-A7B-Preview`; any other name is rejected. Use
+printable ASCII characters without spaces. Leave it unset for the benchmark
+clients in `tests/`, which expect the default name in replies.
+
+### Anthropic Messages
+
+Nano natively supports two local Anthropic routes: `POST /v1/messages` and
+`POST /v1/messages/count_tokens`. Use these exact paths without a query
+string or trailing slash. Both require `Content-Type: application/json` and
+`anthropic-version: 2026-10-21` or `anthropic-version: 2023-06-01`.
+
+This example requires a Nano build with Messages support; the default Compose
+image predates this feature (see [Local Docker builds](#local-docker-builds)).
+
+Point the Python SDK's `base_url` at the server root (omit `/v1`) and use
+the Nano model ID below. Send only your local Nano inference key, either as
+`x-api-key: <key>` or `Authorization: Bearer <key>`. Never send a cloud key.
+Unset `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` before running this
+example (tested with `anthropic==2.25.0` and `0.75.0`). On a deliberately
+keyless loopback server, replace the key file read with `key = "local"`;
+the SDK needs a nonempty key.
+
+```python
+from pathlib import Path
+from anthropic import Anthropic
+
+key = Path("~/.config/nosia-nano/api-key").expanduser().read_text().strip()
+prompt = {
+    "model": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "messages": [{"role": "user", "content": "Explain prefix caching in one sentence."}],
+}
+with Anthropic(base_url="http://127.0.0.1:8888", api_key=key) as nano:
+    print(nano.messages.count_tokens(**prompt).input_tokens)
+    with nano.messages.stream(**prompt, max_tokens=512) as stream:
+        for text in stream.text_stream:
+            print(text, end="", flush=True)
+        print("\nStop:", stream.get_final_message().stop_reason)
+```
+
+For a single JSON reply, call `nano.messages.create(**prompt, max_tokens=512)`.
+
+**Supported inputs.** Both routes take `model` and `messages`, plus optional
+`system`, `tools` and `tool_choice`. Start and end the history with `user`.
+Use strings or text blocks for the top-level system prompt and user/assistant
+text. User messages can include up to four inline base64 `image` blocks per
+request (still PNG, JPEG or WebP). The [image limits](#image-attachments)
+are 16,384 pixels per side, 16 megapixels per image and 32 megapixels total.
+The 16 MiB body limit includes base64 and history.
+
+**Token counts.** `count_tokens` takes only those prompt fields and skips
+generation. Its `input_tokens` and the reply's `usage.input_tokens` count
+the full Tekken prompt, including the template, selected tools and image
+positions, even on cache hits. Nano uses low reasoning effort. Hidden
+reasoning and control tokens count toward `usage.output_tokens` and `max_tokens`.
+
+**Generation.** Supply a positive integer `max_tokens` that fits alongside
+the input in the active context. Both versions accept `stream: true` for SSE
+and `stop_sequences` (up to four strings, 1–256 UTF-8 bytes each). Only
+`2023-06-01` accepts `temperature` and `top_p` (0–1) and `top_k` (1–262,144).
+
+Normal completion gives `stop_reason: "end_turn"`. A stop string can match
+in text or hidden reasoning. Nano omits it from text, sets `stop_reason` to
+`"stop_sequence"` and returns the exact match in `stop_sequence`. On
+`stop_reason: "max_tokens"`, retry the original prompt with a larger budget.
+Both cutoffs suppress all tool calls and can leave `content` empty.
+
+**Client tools.** Give each custom tool a unique name and an object
+`input_schema`. Set `tool_choice.type` to `auto` (default), `none`, `any`
+or `tool` with a `name`. A named choice allows one call. For `auto` or `any`,
+set `disable_parallel_tool_use: true` inside the choice to limit calls to one.
+Nano checks tool names and JSON objects. `any`, named choices and enabled
+`strict: true` tools enforce [schema constraints](#structured-output) and
+disallow stop strings. Constrained turns allow up to 32 tools, 64 KiB of
+combined schemas and 32 calls.
+
+Text streams as generated. Nano withholds all `tool_use` blocks until it
+validates the whole turn, then sends one `input_json_delta` per call in SSE.
+Only the client runs tools. Wait for `stop_reason: "tool_use"` and, for SSE,
+the closing `message_stop`. Check permissions and arguments before execution.
+Replay the assistant content, then start the next user turn with one text
+`tool_result` per call. Match `tool_use_id` to the call's ID. Set `is_error: true`
+for a failed tool. Nano rejects tool input numbers that would lose precision
+in a reply or on replay.
+
+**Unsupported.** Nano rejects `anthropic-beta`, `thinking`, `cache_control`,
+`cache_salt`, `output_config`, `metadata`, `service_tier`, citations,
+documents, remote images, server tools and unknown fields.
+
 ### Image attachments
 
 Attach still PNG, JPEG or WebP images to user messages. Send the bytes inline;
@@ -558,8 +648,8 @@ Prompt scoring requires non-streaming text completions. Omit stop strings
 when requesting token scores.
 
 By default, grammars, active penalties, bias, active `min_p` and generated logprobs use
-one target step per token. Mixed batches also advance one token at a time
-while such a request is decoding. Ordinary FP4 requests, including standard
+one target step per token. `NANO_FAST_MIN_P=1` lifts this for `min_p`. Mixed
+batches also advance one token at a time while such a request is decoding. Ordinary FP4 requests, including standard
 automatic tools, keep speculative decoding when the batch allows it.
 
 For [sparkDash DecodeBench](BENCHMARK.md#722--filtered-sampling), select
@@ -606,6 +696,9 @@ change at a time on the same machine before using it for inference.
 | `NANO_SPARSE_DRAFT` | `0` | Experimental: score up to 256 permitted IDs for the draft, including rare tokens. Requires `NANO_CONSTRAINED_MTP=1`. |
 | `NANO_PARTIAL_TOP_K` | `0` | Set `1` for exact hierarchical selection in advanced sampling with `top_k` from 1 to 64. Draws without logprobs visit only the ranked prefix after validating all scores. |
 | `NANO_FAST_TOP_K` | `0` | Set `1` for hierarchical selection on ordinary filtered sampling, including MTP. If any filtered row has `top_k` outside 1–64, the entire batch uses the full sort. |
+| `NANO_FAST_MIN_P` | `0` | Set `1` to apply `min_p` in the ordinary sampler, which keeps speculative decoding. Requests that also use a grammar, penalties or bias still take one target step per token. Exported as `nosia_fast_min_p_enabled`. |
+| `NANO_Q8_DECODE` | `0` | Closer to the checkpoint, slower. `1` decodes the feed-forward layers, the mixer gate and output projections and the attention query and output projections with 8-bit instead of INT4 weights. `all` adds the mixer Q/K/V. The routed experts always keep their FP4 weights. The INT4 groups are exported as the bit mask `nosia_decode_int4_groups`. |
+| `NANO_PRECISE_PREFILL` | `0` | Set `1` to read prompts closer to the checkpoint on the fast prefill path: FFN, attention, mixer gate and output projections use BF16 and the first expert projection takes FP8 inputs. Mixer Q/K/V and the second expert projection stay FP4. A cold 32K prompt takes about 35% longer than with FP4 on GB10. Incompatible with `NANO_GROUP_PREFILL=1`. Exported as `nosia_precise_prefill_enabled`. |
 | `NANO_FUSED_PREFILL` | `0` | Set `1` to pack the next FP4 projection in the residual normalization kernel. Retains the rounded BF16 input for the side projections that need it. |
 | `NANO_NATIVE_EXPERT` | `0` | Use native E2M1 pair conversion for the routed decode projections and fuse the first projection with its activation. Applies to target and MTP draft rows. |
 | `NANO_GB10_KERNELS` | `0` | Test alternative expert routing, shared BF16 weight loads, paired MXFP8 conversion and double-buffered sparse attention. Exported as `nosia_gb10_kernels_enabled`. |
@@ -615,6 +708,7 @@ change at a time on the same machine before using it for inference.
 | `NANO_GB10_PROJECTIONS` | `0` | Group compressed mixer projections and rescore head candidates. Exported as `nosia_gb10_projections_enabled`. |
 | `NANO_GB10_FIRST_PAIR` | `0` | Join the first two full prefill windows. With GB10 fusion on 270K, eligible cold text requests can group four windows at a time. Exported as `nosia_gb10_first_pair_enabled`. |
 | `NANO_GB10_DECODE_ATTENTION` | `0` | Limit the query grid and tune value loads for target and draft decode attention. Exported as `nosia_gb10_decode_attention_enabled`. |
+| `NANO_GB10_SPARSE_W2` | `0` | Skip zero activations in the second routed expert projection of decode, using a column-major copy of its weights. The copy takes about 23 GiB. Requires `NANO_NATIVE_EXPERT=1`. Exported as `nosia_gb10_sparse_w2_enabled`. |
 | `NANO_PARALLEL_MASKS` | `0` | Set `1` to prepare masks concurrently for two or more decoding grammars. Thread overhead can outweigh the saving. |
 | `NANO_PREFIX_POLICY` | `adaptive` | `last` retains only the aligned and exact endpoints (two banks). Experimental `tail` uses six banks and favors late edits. |
 
@@ -692,7 +786,9 @@ address. All non-loopback binds require a key file. Setting `NANO_API_KEY_FILE`
 also enables authentication on loopback. Use one random key of 32–256
 printable ASCII characters without spaces. The server reads it once
 at startup. All API requests except `GET /health` and `GET /ready` require
-`Authorization: Bearer <key>` when enabled. Example for a trusted LAN:
+a key when enabled. Use `Authorization: Bearer <key>`. The two
+[Messages routes](#anthropic-messages) also accept `x-api-key: <key>` in
+its place. Example for a trusted LAN:
 
 ```bash
 # Replace the example address with the Spark's LAN address.
@@ -932,6 +1028,18 @@ uncached requests and their cached replays. Compare the output hash and
 median timings with identical model, profile and libraries. This small
 HTTP comparison is independent of SparkIndex.
 
+To check the Anthropic and OpenAI Python SDKs and [agent tasks](#agent-tasks),
+set `TEKKEN_JSON` to the checkpoint's `tekken.json`. These three tests use
+temporary loopback servers and scripted tokens. They check HTTP behavior;
+model quality and throughput require separate live runs.
+
+```bash
+uv run --no-project --python 3.12 --with 'anthropic==2.25.0' \
+  --with 'openai>=2,<3' --with 'httpx>=0.27,<1' \
+  cargo test --locked --features sdk-tests server::sdk_tests:: \
+  -- --ignored --nocapture --test-threads=1
+```
+
 For the optional 512K profile:
 
 ```bash
@@ -953,6 +1061,13 @@ and run `NANO_ISOLATED_GPU=1 cargo test --release --locked gpu_tests:: -- --igno
 `gpu_tests::gpu_prompt_end_resume` compares cold prefill with in-place and
 cloned continuations at 883, 2,047 and 2,051 tokens. It checks the logits,
 32 generated token IDs and the number of draft tokens proposed and accepted.
+
+Two tests need a process of their own, so add `--skip gpu_default_prefill
+--skip gpu_precise_prefill` to the command above and run each as
+`scripts/check-gb10.sh` does, on every profile.
+`gpu_tests::gpu_default_prefill` compares prefill logits and 48 tokens with
+digests from the commit before the precision switches. `gpu_tests::gpu_precise_prefill`
+checks `NANO_PRECISE_PREFILL` across pass sizes, checkpoints and GB10 switches.
 
 The `scheduler::gpu_tests::constrained_ids_match_single_step` test loads
 the checkpoint and compares raw IDs at fixed seeds across single-step,
@@ -1175,6 +1290,8 @@ Use the seven standard SparkModelBench lanes for leaderboard comparisons.
 corresponding joined configurations. The [attention graph trials](tests/decode_heads.md)
 measure the scorer and mixer together. The new path uses the original
 FP32 accumulation order, 256-thread softmax reduction and BF16 rounding.
+`sparse-w2` enables `NANO_NATIVE_EXPERT=1` and `NANO_GB10_SPARSE_W2=1`.
+`throughput-attention-w2` adds the latter to `throughput-attention`.
 Both decode paths read live positions on the GPU. The server chooses a
 graph using the longest active prefix including provisional MTP rows.
 Through 2048 tokens it uses dense attention. From 2049 through 16384 it
@@ -1223,7 +1340,8 @@ rounded down to 2,048 tokens. Earlier edits can lose reuse. Check
 `nosia_prefix_tail_enabled` to distinguish the two six-bank policies.
 For independent performance trials, `tests/performance.py` and `tests/agents.py`
 recognize `tail`, `split-mtp` and `throughput-split-sparse` (the measured V8
-switches plus split verification).
+switches plus split verification). Both reject a server that runs with
+`NANO_Q8_DECODE`, because it changes the output.
 
 Maintainers can run `./scripts/package.sh` from a clean Git checkout with
 Rust documentation, GNU tar, gzip and binutils installed. Verify both archives,

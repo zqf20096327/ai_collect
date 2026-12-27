@@ -11,7 +11,7 @@
 **Stop hallucinated citations — verified academic research across 25 scholarly databases, from literature discovery to journal-ready DOCX, built for scholars and AI agents.**
 
 [![CI](https://github.com/triwifarma-commits/sitaka-academic-research-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/triwifarma-commits/sitaka-academic-research-suite/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/badge/release-v1.3.1-10B981.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-v1.4.0-10B981.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-0F4C81.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-0F4C81.svg)](pyproject.toml)
 
@@ -101,7 +101,7 @@ brew install uv   # or: pipx install uv
 ### Step 2: Install Sitaka & Open Setup Wizard (2 Lines, No Clone)
 
 ```bash
-uv tool install --python ">=3.10" https://github.com/triwifarma-commits/sitaka-academic-research-suite/archive/refs/tags/v1.3.1.zip
+uv tool install --python ">=3.10" https://github.com/triwifarma-commits/sitaka-academic-research-suite/archive/refs/tags/v1.4.0.zip
 sitaka-research setup
 ```
 
@@ -290,14 +290,17 @@ sitaka-academic-research-suite/
 │   ├── citations.py
 │   ├── resolver.py
 │   ├── supp_ai.py
+│   ├── journal_ranks.py      # Venue ranks: ABDC, CORE/ICORE, FNEGE, Scopus, bundled SINTA
 │   ├── shamela.py            # Maktabah al-Shamela remote MCP companion client
-│   ├── setup_core.py         # Shared 4-stage setup, skills stage-and-swap & MCP config core
-│   ├── setup_cli.py          # Interactive terminal 4-stage setup wizard CLI
+│   ├── setup_core.py         # Shared setup wizard, skills stage-and-swap & MCP config core
+│   ├── setup_cli.py          # Interactive terminal setup wizard CLI
 │   ├── setup_gui.py          # Zero-dependency standalone window server (local HTTP + App Mode)
 │   ├── mcp_prompts.py        # Prompts & completions for Sitaka Modes A-K
 │   ├── mcp_server.py
 │   ├── update_check.py       # Cached GitHub Releases notifier (24h TTL, 2s timeout)
 │   ├── cli.py
+│   ├── data/
+│   │   └── sinta.csv         # Bundled SINTA 1-6 accreditation ranks (13,464 journals)
 │   ├── ui/
 │   │   └── setup_wizard.html # Bundled Setup Wizard MCP App HTML
 │   └── providers/
@@ -351,7 +354,7 @@ If you use Sitaka Academic Research Suite in your research workflow or publicati
   title   = {Sitaka Academic Research Suite},
   author  = {{Sitaka Academic Research Suite Contributors}},
   year    = {2026},
-  version = {1.3.1},
+  version = {1.4.0},
   url     = {https://github.com/triwifarma-commits/sitaka-academic-research-suite},
   license = {MIT}
 }

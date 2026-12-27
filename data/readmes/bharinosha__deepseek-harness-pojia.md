@@ -28,11 +28,8 @@
 
 ## 它是什么
 
-DeepSeek Harness破甲
 
-- DSH 破甲插件（提示词规则 / 预设）
-- Web + 桌面端适配
-- 一键安装 / 卸载
+When multi-step orchestration pipelines inside DeepSeek Harness environments demand direct instruction execution without conversational detours, deepseek-harness-pojia integrates as a drop-in DSH plugin module. Middleware prompt hooks strip defensive preamble boilerplate before task dispatch, policy-tuning descriptors maintain deterministic tool-calling compliance across complex sub-agents, and hot-reloadable manifest settings let operators adjust harness behavior without modifying upstream core packages.
 
 ## 功能一览
 

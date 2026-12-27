@@ -51,27 +51,57 @@ One API key, every model.
 
 ## What's new
 
-**v0.3.0**
-- **Fewer cards, same safety:** Undoable commands in the sandbox (WSL2 or Windows Sandbox on
-  Windows) and read-only checks outside the work folder without network access no longer prompt you
-  each time. Outside the sandbox, Pi Bot checks the action and clearer cards explain why it asks
-  (#77) — you can always allow installs and tests, but sending, spending and permanent deletion
-  still need approval every time.
-- **A reworked interface:** Folder, model and thinking level sit below the message box, things that need
-  you are in one place, Settings has a full page with search, and you can choose avatar colours. Use Quick
-  ask in any app with Option + Space (Alt + Space on Windows and Linux), type @ to switch Bots, or
-  check progress and pause routines from the menu bar or tray.
-- **Chats and groups:** Regenerate replies, edit and resend messages or edit queued ones — a receipt
-  under each reply shows what the Bot read, did and spent. Groups start with a choice of three
-  templates, show one card if a step fails and finish with a summary of steps, members and files.
-- **Work in more places:** Use GitHub Copilot, Kimi Code, Qwen Code, Cline or agents installed in
-  WSL without a model key, and let Bots work on an SSH host or in WSL. The redesigned phone app has
-  five tabs and routine switches, and the Android version from the website lets a Bot operate your
-  phone (off by default).
-- **More:** Routine webhooks, fewer false alarms from routines that check first, redesigned To-dos,
-  Routines and Records pages, the optional Jev judgment model (off by default) and simpler welcome
-  and Connections pages. This release also adds high-risk approvals on the Live Island, a chance to
-  restore changes just after undoing them, reliability fixes and security fixes in Electron 44.9.1.
+**v0.4.0**
+- **Computer use with fewer interruptions.** Bots can work in the background on macOS, Windows and
+  Linux with X11, with the Bot’s small avatar at its pointer. When they need your mouse or keyboard,
+  they normally ask first and try to return you to your window afterward. Pi Bot checks filled forms, saves and file name changes in Finder
+  and File Explorer.
+- **Voice input on your computer.** Turn it on and download the models in Settings › Voice. Press
+  ⌘⇧M on Mac or Ctrl+Shift+M on Windows and Linux to dictate into chat. With both models, the
+  default shows words as you speak and revises them at pauses. Accurate only shows text after you
+  finish. Audio stays on your computer.
+- **Conversation mode.** Talk to a Bot while it works, even from another app. Say “stop” to end the
+  task, “wait” to pause, “continue” to resume or “goodbye” to turn the mode off. The first message
+  waits briefly with Undo unless you start with the Bot’s name. The Bot can answer aloud in
+  Chinese and English. The mode starts off each time you open Pi Bot and listens until muted or
+  switched off.
+- **Choices and approvals.** Say an option’s name to choose it. Say “no” to decline an approval,
+  including a high-risk one. To agree, click Allow on the Live Island or in the Pi Bot window.
+  High-risk approvals on the island require a separate confirmation click.
+- **One question for every send.** When you ask a Bot to send a message or mail, typed or by voice,
+  Pi Bot asks once for each send it recognizes, scheduled sends and YOLO included. The card opens
+  with its details. Your own routines run as before.
+- **Stop ends the whole task.** During computer use, Stop on the Live Island now ends the task and
+  the background commands it started.
+- **More control over files.** Pi Bot asks before listing or searching your whole home folder or a
+  drive’s top folder, even in YOLO. It can also ask before reading files you didn’t mention in
+  Desktop, Documents or Downloads. Existing permissions and your own routines can affect these checks.
+- **Queue messages for external agents.** While an external agent such as Claude Code, Codex or
+  Antigravity is busy, you can keep typing or talking. Your messages wait and run in order after its turn.
+- **More models.** Claude Opus 5.6, Sonnet 5.6 and oMLX for local models on Apple silicon Macs. With
+  a model on your own computer, loading more tools during a task no longer makes it read everything
+  again, and it keeps its tool list when a long chat is compacted.
+- **Messages from your phone.** If the phone goes offline while adding a message for a busy Bot, the
+  message no longer runs twice after it reconnects.
+
+**Known limits**
+- Conversation mode can’t tell people apart. It may take another person’s words or video dialogue
+  as orders. A command that lists installed programs can send their names to the model.
+- Spoken tasks inside web pages, such as searching and then opening or playing something, can be
+  slow and may not finish if that browser has no Pi Bot extension connected. Connect the extension
+  or type the task instead.
+- Use Stop to end a task. Moving the mouse or typing may leave it running. A click or paste already
+  on its way may still go through. In your own browser, update the Pi Bot extension once 0.0.4.7
+  is available. Stop then acts sooner, and in rare cases it keeps a click or an upload from being
+  sent twice.
+- A stop more than 2 seconds after a task ends leaves its background commands running.
+- The send card can’t always name the recipient, and a send hidden in a script may be missed. Line
+  breaks typed into a Thunderbird mail are refused.
+- After you connect WeChat in 0.4.0, you can’t go back to 0.3.0.
+- If Pi Bot on the computer restarts while your phone is offline, a message added for a busy Bot can
+  still run twice.
+- Linux computer use requires X11. Wayland isn’t supported. Windows and Linux on ARM haven’t been
+  tested on physical devices.
 
 Earlier versions: [release notes on the website](https://pibot.space/en/releases/) ·
 [all releases on GitHub](https://github.com/pibotspace/PiBot/releases)
@@ -87,6 +117,9 @@ Earlier versions: [release notes on the website](https://pibot.space/en/releases
 - **Approvals and permissions.** Every tool call goes through one policy engine. Commands run in
   a sandbox ([`@anthropic-ai/sandbox-runtime`](https://github.com/anthropics/sandbox-runtime)),
   and approvals, commands and anything sent outward are written to an audit log.
+- **Computer use.** With your permission, Bots work in the apps on your desktop, in the background
+  where possible. If you step in while a Bot is using your mouse or keyboard, its input normally stops.
+  The real-time part is our own open-source engine, [PiBot Skydive](https://github.com/pibotspace/pibot-skydive).
 - **Routines and to-dos.** Scheduled, folder-triggered and connection-triggered tasks.
 - **Connections.** Apps, MCP servers, skills and knowledge bases.
 - **Models.** Local models through Ollama, OpenRouter, your own API keys, and supported
@@ -159,7 +192,8 @@ Set `PIBOT_DATA_DIR` to keep development data apart from an installed Pi Bot. Ot
 
 The agent kernel is [pi](https://github.com/earendil-works/pi), pinned as an npm dependency and
 used only in `packages/agent`. The brain does not depend on Electron, so the same code runs
-headless.
+headless. The native engine for computer use lives in its own repository,
+[pibot-skydive](https://github.com/pibotspace/pibot-skydive) (Rust); release builds include a pinned version of it.
 
 ## Community
 
@@ -191,14 +225,17 @@ Thank you to everyone who has contributed to Pi Bot. See the
       <td align="center" valign="top"><a href="https://github.com/yuearc"><img src="https://github.com/yuearc.png?size=96" width="64" height="64" alt="@yuearc" /><br /><sub><b>@yuearc</b></sub></a></td>
     </tr>
     <tr>
+      <td align="center" valign="top"><a href="https://github.com/alexanderjeurissen"><img src="https://github.com/alexanderjeurissen.png?size=96" width="64" height="64" alt="@alexanderjeurissen" /><br /><sub><b>@alexanderjeurissen</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/juemimgcd"><img src="https://github.com/juemimgcd.png?size=96" width="64" height="64" alt="@juemimgcd" /><br /><sub><b>@juemimgcd</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/coolpope"><img src="https://github.com/coolpope.png?size=96" width="64" height="64" alt="@coolpope" /><br /><sub><b>@coolpope</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/Burakceliks"><img src="https://github.com/Burakceliks.png?size=96" width="64" height="64" alt="@Burakceliks" /><br /><sub><b>@Burakceliks</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/eltociear"><img src="https://github.com/eltociear.png?size=96" width="64" height="64" alt="@eltociear" /><br /><sub><b>@eltociear</b></sub></a></td>
-      <td align="center" valign="top"><a href="https://github.com/Suyog007"><img src="https://github.com/Suyog007.png?size=96" width="64" height="64" alt="@Suyog007" /><br /><sub><b>@Suyog007</b></sub></a></td>
-      <td align="center" valign="top"><a href="https://github.com/wshuai190"><img src="https://github.com/wshuai190.png?size=96" width="64" height="64" alt="@wshuai190" /><br /><sub><b>@wshuai190</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/799353290yx"><img src="https://github.com/799353290yx.png?size=96" width="64" height="64" alt="@799353290yx" /><br /><sub><b>@799353290yx</b></sub></a></td>
     </tr>
     <tr>
+      <td align="center" valign="top"><a href="https://github.com/Suyog007"><img src="https://github.com/Suyog007.png?size=96" width="64" height="64" alt="@Suyog007" /><br /><sub><b>@Suyog007</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/wshuai190"><img src="https://github.com/wshuai190.png?size=96" width="64" height="64" alt="@wshuai190" /><br /><sub><b>@wshuai190</b></sub></a></td>
+      <td align="center" valign="top"><a href="https://github.com/zangjietutu"><img src="https://github.com/zangjietutu.png?size=96" width="64" height="64" alt="@zangjietutu" /><br /><sub><b>@zangjietutu</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/peJoJo"><img src="https://github.com/peJoJo.png?size=96" width="64" height="64" alt="@peJoJo" /><br /><sub><b>@peJoJo</b></sub></a></td>
       <td align="center" valign="top"><a href="https://github.com/KGKallasmaa"><img src="https://github.com/KGKallasmaa.png?size=96" width="64" height="64" alt="@KGKallasmaa" /><br /><sub><b>@KGKallasmaa</b></sub></a></td>
     </tr>

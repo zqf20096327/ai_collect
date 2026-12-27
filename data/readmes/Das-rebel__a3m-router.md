@@ -1,14 +1,25 @@
-# A3M Router — Self-Hosted LLM Routing Gateway
+# A3M Router — Self-Hosted, Evidence-Driven AI Gateway
 
-> An OpenAI-compatible proxy that routes each request to a configured provider that fits the
-> request — with failover, bounded retries, request limits and Prometheus metrics.
-> Self-hosted. MIT licensed.
+> A self-hosted, OpenAI-compatible gateway building toward the **evidence layer for multi-model AI operations**. A3M is designed to learn which provider and exact model versions complete your tasks, using customer-controlled execution memory and verifiable outcomes. Production selection remains heuristic; memory-driven routing is currently shadow-only.
+> MIT licensed.
 
 [![npm version](https://img.shields.io/npm/v/adaptive-memory-multi-model-router)](https://www.npmjs.com/package/adaptive-memory-multi-model-router)
 [![PyPI](https://img.shields.io/pypi/v/a3m-router)](https://pypi.org/project/a3m-router/)
 [![License MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 ---
+
+## 🎯 Why A3M: evidence from your workload
+
+**Stop guessing which model is best. Learn what works for your workload.**
+
+A3M's long-term aim is to become the **evidence layer for multi-model AI operations**: a self-hosted system that connects task-specific success criteria to real provider/model attempts, verified outcomes and explainable routing decisions.
+
+The intended differentiator is not another routing formula. It is **customer-owned, version-aware execution memory**: a durable record of which provider and exact model version completed which kind of work, under which constraints, at what cost, and with what evidence. Customers should be able to inspect, export and delete that memory.
+
+Provider breadth, price/latency routing, semantic classification and adaptive algorithms are useful capabilities, but they are not our moat. The product thesis and competitive boundaries are documented in [Product Vision](docs/PRODUCT_VISION.md).
+
+**Status today:** the gateway records privacy-safe request/attempt memory and includes a memory challenger, but the challenger is logging-only. The legacy heuristic remains the production selector. A3M has not yet demonstrated a memory-driven lift on representative real customer workloads.
 
 ## ⚡ What it does
 
@@ -42,8 +53,12 @@
   serve repeat prompts from it.
 - It is not a budget firewall. Spend is tracked and reported; requests are not blocked by a cap.
 - It has no dashboard. `src/server/dashboard.ts` is an unwired reference module — `GET /` returns 404.
-- It is not a memory system. `HybridMemory`, `MemoryTree` and `ReasoningBank` ship as SDK building
-  blocks (see [Adaptive memory](#-adaptive-memory-sdk)); they are not part of the request path.
+- **Memory-driven routing is not active in the request path.** The gateway records durable
+  request/attempt memory (privacy-safe features only) and the V4 memory-driven challenger is
+  implemented and tested, but the legacy heuristic router remains the authoritative selector.
+  `HybridMemory`, `MemoryTree` and `ReasoningBank` are separate SDK building blocks. See
+  [Router Memory V4](docs/ROUTER_MEMORY_ARCHITECTURE.md) and the
+  [V4 implementation report](docs/IMPLEMENTATION_REPORT_V4.md).
 
 ---
 
@@ -95,7 +110,7 @@ docker run -p 8787:8787 -e A3M_API_KEY=your-secret -e OPENAI_API_KEY=your-key a3
 | CLI | `npx a3m-router --help` / `--version` | `serve` is the only subcommand |
 | Python SDK | `pip install a3m-router` | async + sync clients, `chat` / `stream_chat` / `models` / `health` |
 | MCP server | `python3 -m pip install './python/mcp-server'` | exposes the gateway as MCP tools |
-| Evaluation harness | `npm run eval:routing` | routing-quality gates under [`eval/`](eval/) |
+| Evaluation harness | `npm run eval:routing` / `npm run eval:memory` | routing-quality gates under [`eval/`](eval/) |
 
 ```python
 from a3m import A3MRouter          # async client (A3MRouterSync for sync code)
@@ -151,7 +166,7 @@ A3M_API_KEY=...                # Router key for every route except /health
 A3M_DEV_MODE=1                 # Explicit opt-in: allow unauthenticated non-loopback binds (dev only)
 A3M_MAX_BODY_BYTES=10485760    # Maximum request body size
 A3M_REQUEST_TIMEOUT_MS=120000  # Upstream request timeout
-A3M_CORS_ORIGINS=...           # Allowed browser origins
+A3M_CORS_ORIGINS=...           # Allowed browser origins (off by default; e.g. http://localhost:3000)
 ```
 
 ### Where your data goes
@@ -180,6 +195,8 @@ Reproduce them with:
 npm run build
 npm run eval:routing      # quality gate against eval/thresholds.json
 npm run eval:golden       # route snapshot (environment-dependent, see eval/README.md)
+npm run eval:memory       # synthetic memory-policy comparison + rollout gates (see docs/MEMORY_EVALUATION_GATES.md)
+npm run eval:memory -- --memory-dir ~/.a3m-router/memory   # walk-forward evaluation over durable episodes
 ```
 
 Claims that appear in older READMEs or marketing docs — "saves 70–95%", "99.7% cheaper", specific
@@ -188,10 +205,24 @@ have been removed. This section lists every number the README still stands behin
 
 ---
 
-## 🧠 Adaptive memory (SDK)
+## 🧠 How the evidence moat compounds
 
-The npm package name is historical: the *memory* building blocks ship as SDK APIs, not as part of
-the gateway request path.
+A3M's target memory links a logical request to every provider attempt, retry and fallback; the exact candidate version; the task signature; and any verification or feedback evidence. Estimates and routing projections are derived from that history and remain rebuildable.
+
+The intended learning loop is:
+
+1. Capture the task, constraints, candidate set and decision.
+2. Record each actual provider/model attempt, including retries and fallbacks.
+3. Verify the outcome against an appropriate task contract where one exists.
+4. Retain evidence with its scope, source, verifier, reliability and freshness.
+5. Retrieve relevant prior work and explain the recommendation with uncertainty.
+6. Evaluate against simple baselines before allowing learned selection to influence production.
+
+See [Product Vision](docs/PRODUCT_VISION.md), [Router Memory Architecture](docs/ROUTER_MEMORY_ARCHITECTURE.md) and [ADR-001](docs/decisions/ADR-001-experience-driven-router.md).
+
+**Current implementation status:** V4 foundations include canonical candidate identity, versioned memory events, durable request/attempt recording, structured/lexical/fuzzy retrieval, scoped evidence aggregation, deterministic verification for supported structured contracts and a memory challenger. The challenger is logging-only via `A3M_DECISION_ENGINE=memory`; `A3M_DECISION_ENGINE=legacy` remains the production default. Semantic vector retrieval and general free-form verification are not implemented. The synthetic benchmark currently fails its global-baseline lift gate, and representative real-workload advantage has not been established. See the [V4 implementation report](docs/IMPLEMENTATION_REPORT_V4.md).
+
+### Existing adaptive-memory SDK
 
 - **`ReasoningBank`** — records reasoning episodes and retrieves them by similarity.
   Stored as plain JSONL (`memories.jsonl` + `embeddings.jsonl`) in the directory you pass as

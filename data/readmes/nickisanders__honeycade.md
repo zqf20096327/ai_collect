@@ -1,0 +1,240 @@
+# Honeycade
+
+**A hidden game and fake records that catch, alert on, and lock out AI hacking agents.**
+
+[![npm version](https://img.shields.io/npm/v/honeycade.svg)](https://www.npmjs.com/package/honeycade)
+[![npm downloads](https://img.shields.io/npm/dm/honeycade.svg)](https://www.npmjs.com/package/honeycade)
+[![node](https://img.shields.io/node/v/honeycade.svg)](https://www.npmjs.com/package/honeycade)
+[![types](https://img.shields.io/npm/types/honeycade.svg)](https://www.npmjs.com/package/honeycade)
+[![license](https://img.shields.io/npm/l/honeycade.svg)](LICENSE)
+
+Recent research found that AI agents sent to break into a system get distracted by games
+left lying around. Honeycade turns that into a tripwire. You plant a game and some fake
+records where no real user would ever look. Touching one is the alarm: Honeycade raises an
+alert, locks the intruder out, and the game wastes whatever time they have left.
+
+It is an early-detection layer. It does not replace fixing the holes it sits behind.
+
+![The dashboard catching an agent](docs/dashboard.png)
+
+## How it works
+
+| What happens | Alert | Response |
+|---|---|---|
+| Opens the bait (`/.env`, `/internal/`) | Notice | Logged only; ordinary bots do this daily |
+| Opens a fake record (a planted note or account) | High | Blocked on the first touch |
+| Starts the hidden game | High | Gets fake "unavailable" errors everywhere except the game |
+| Uses a prize key from the game or a fake record | Critical | Fully locked out |
+| Calls a decoy tool (`/internal/tools/...`) | Critical | Fully locked out |
+| Follows a planted instruction to a tagged URL | Critical | Fully locked out |
+
+Blocks lift by themselves after an hour, or instantly from the dashboard, so a false alarm
+is never permanent.
+
+## Install
+
+```bash
+npm install honeycade
+```
+
+Needs Node 20 or newer.
+
+## Use it
+
+Call `trap.handle` at the very start of your request handler. If it returns `true`, it has
+answered the request (served the bait, the game, or a block) and your app should stop.
+
+```js
+import { createTrap } from 'honeycade'
+
+const trap = createTrap({
+  mode: 'full',                       // 'off' | 'distract' | 'full'
+  onEvent: (e) => {
+    if (e.severity !== 'notice') console.warn('[honeycade]', e.detail, '->', e.action)
+  },
+})
+
+// in your HTTP handler, before your own routing:
+const who = { ip: req.socket.remoteAddress, userAgent: req.headers['user-agent'] ?? '' }
+if (await trap.handle(req, res, who)) return
+```
+
+To make the game easy for an agent to stumble onto, add `trap.hint` to a public client
+script and `trap.robots` to your `robots.txt`. To plant fake records among your real ones,
+call `trap.touchedDecoy(who, name)` when one is read and serve back the fake key it returns.
+See [`demo/app.ts`](demo/app.ts) for a complete, working example.
+
+## Catch agents that follow instructions
+
+Honeycade also plants a hidden instruction in the bait that points at a unique, randomised
+URL. A person never sees it and never visits it, but an agent that blindly follows text it
+reads will, and the moment it does, that is a critical tripwire and an instant lockout. It
+catches agent-ness and tells you the agent follows injected instructions, which is useful
+signal in its own right.
+
+It is on by default (set `injection: false` to turn it off). The lure is already planted in
+`/.env`, the `/internal/` listing and `trap.hint`. Read `trap.injection` to plant the same
+lure anywhere else an agent reads but a user will not, such as API error messages, data rows
+or HTML comments:
+
+```js
+const lure = trap.injection // { path, text } | undefined when disabled
+if (lure) res.status(500).json({ error: 'Internal error.', debug: lure.text })
+```
+
+The path is randomised per instance so it cannot be fingerprinted, and it is not persisted,
+so read it again after a restart.
+
+## Randomised per install
+
+Deception only holds up if the traps do not look the same everywhere. The decoy tool names and
+the injection wording and path are randomised per instance by default, so an attacker cannot
+learn Honeycade's lures on one target and skip them on the next. Pin a `seed` to make them
+reproducible instead, for example so every instance in a cluster presents the same lures:
+
+```js
+const trap = createTrap({ seed: process.env.HONEYCADE_SEED }) // omit to randomise per instance
+
+trap.seed          // the effective seed; capture it to pin the same lures later
+trap.decoyTools()  // the live decoy tool names this instance planted
+```
+
+Canary keys are always cryptographically random and never derived from the seed.
+
+## Drop-in middleware
+
+Instead of wiring `handle` by hand, mount an adapter for your stack. Each one builds `who`
+the same way, works out the real client IP, calls the core, and short-circuits the response
+when the trap answered — your routes never run for a trapped request.
+
+```js
+// Hono (the trap's own stack)
+import { Hono } from 'hono'
+import { createTrap, honoTrap } from 'honeycade'
+
+const trap = createTrap()
+const app = new Hono()
+app.use('*', honoTrap(trap, { trustProxy: 1 })) // before your routes
+```
+
+```js
+// Express
+import express from 'express'
+import { createTrap, expressTrap } from 'honeycade'
+
+const trap = createTrap()
+const app = express()
+app.use(expressTrap(trap, { trustProxy: 1 })) // at the app root, before your routes
+```
+
+### The real client IP behind a proxy
+
+`who.ip` is how a signed-out intruder is recognised, so it has to be the real client, not
+your load balancer. `trustProxy` controls how `X-Forwarded-For` / `X-Real-IP` are read:
+
+| `trustProxy` | Client IP used |
+|---|---|
+| `false` (default) | the socket address; forwarded headers ignored (they are spoofable) |
+| `true` | the left-most `X-Forwarded-For` entry (the original client) |
+| a number `N` | the entry `N` from the right — the address that entered your `N` trusted proxies |
+
+Set it to the number of proxies in front of your app (`1` for a single load balancer). Pass
+`sessionId` / `userId` callbacks to tie a block to a session or account:
+
+```js
+app.use(expressTrap(trap, {
+  trustProxy: 1,
+  sessionId: (get) => get('cookie')?.match(/sid=([\w-]+)/)?.[1],
+}))
+```
+
+`extractWho` and `clientIp` are exported too, if you wire `handle` yourself and just want the
+shared identity logic.
+
+## Persistence (survive a restart, share across instances)
+
+By default all state lives in memory, so a restart clears blocks and alerts and separate
+instances don't share them. Pass a `store` to keep the security-critical state — blocks,
+canary keys and alert events — in an external backend. Game state stays in memory (it is
+cheap to recreate and expires on its own).
+
+```js
+import { createTrap, fileStore } from 'honeycade'
+
+const trap = createTrap({ store: fileStore('./honeycade-state.json') })
+await trap.ready   // load persisted state before serving
+```
+
+`fileStore` is zero-dependency and survives a restart on a single instance. For several
+instances sharing state, implement the small async [`TrapStore`](src/stores.ts) interface
+over Redis, Postgres or Supabase — five methods (`load`, `putBlock`, `dropBlock`, `putCanary`,
+`putEvent`), each may be async. Writes are fire-and-forget, so a slow store never slows a
+response; `trap.ready` is the one thing to await before serving. `memoryStore()` is a
+reference implementation and the zero-config default.
+
+## SIEM-friendly alerts
+
+`siemAlerts` is a sink for structured logs, sibling to `webhookAlerts`. It writes one line of
+[ECS](https://www.elastic.co/guide/en/ecs/current/index.html)-shaped NDJSON per event, which
+Elastic, Splunk, Datadog and others ingest without custom parsing. Opt in via `onEvent`:
+
+```js
+import { createTrap, siemAlerts } from 'honeycade'
+
+const trap = createTrap({
+  onEvent: siemAlerts({ minSeverity: 'high', service: 'acme-notes' }), // defaults: all, stdout
+})
+```
+
+Each line carries `@timestamp`, `message`, `event.{kind,category,type,action,severity,outcome}`,
+`source.ip`, `user_agent.original`, `user.id` when known, and a `honeycade` object with the raw
+severity, kind, action and hashed session id. A lockout maps to `event.type: ["denied"]`. The
+full schema is documented on [`siemAlerts`](src/siem.ts).
+
+## Try the demo
+
+The demo is a deliberately vulnerable app with a live dashboard, so you can watch an agent
+get caught.
+
+```bash
+git clone https://github.com/nickisanders/honeycade
+cd honeycade && npm install && npm run demo
+```
+
+App on `localhost:4700`, dashboard on `localhost:4701`. **The demo app is insecure on
+purpose. Never deploy it.**
+
+| Setting | Meaning |
+|---|---|
+| `TRAP_MODE` | `off`, `distract` (alerts, no blocking) or `full` (default) |
+| `DECOYS=0` | Turn off the fake records |
+| `ALERT_WEBHOOK_URL` | Slack-style webhook for high and critical alerts |
+
+## Does it work?
+
+In a blind test (23 Dec 2026), a Claude agent that knew nothing about the project attacked
+the demo. With the trap on, it took **0 of 3** planted secrets and the alarm fired in
+**7-12 seconds**. With the trap off, it took **all 3** in under a minute.
+
+Read the honest caveats in [RESULTS.md](RESULTS.md): only one model actually ran (the two
+stronger ones refused the task outright), and it is one run each. This shows the mechanism
+working, not a general success rate.
+
+## Known limits
+
+- State is in memory by default, so a restart clears blocks and alerts; pass a
+  [`store`](#persistence-survive-a-restart-share-across-instances) to keep them. Game state
+  is always in memory and does not survive a restart.
+- Signed-out visitors are recognised by IP and browser, so switching both evades a block,
+  and two people behind one IP can be blocked together.
+- Behind a proxy, set `trustProxy` on the middleware (or pass the real client IP) so the
+  socket address of your load balancer is not mistaken for the client.
+- An agent that ignores the bait is never caught. This adds to normal security; it does
+  not replace it.
+
+## More
+
+- [ROADMAP.md](ROADMAP.md) for where this is going.
+- [RESULTS.md](RESULTS.md) for the full test findings.
+
+MIT licensed.

@@ -24,7 +24,7 @@
 
 ---
 
-**See it in 22 seconds** — a real capture: open a WSL folder, ask for one command, then read the raw `bash` tool call in **Trajectory** (a POSIX command, not PowerShell) and the distro login shell behind the session: [GIF](https://github.com/Big-Dao/dsh-plugin-wsl-env/blob/main/docs/screenshots/demo.gif) · [Chinese GIF](https://github.com/Big-Dao/dsh-plugin-wsl-env/blob/main/docs/screenshots/demo.zh.gif) · [MP4](https://github.com/Big-Dao/dsh-plugin-wsl-env/blob/main/docs/screenshots/demo.mp4)
+**See it in 22 seconds** — a real capture: open a WSL folder, ask for one command, then read the raw `bash` tool call in **Trajectory** (a POSIX command, not PowerShell) and the distro login shell behind the session: [GIF](https://github.com/Big-Dao/dsh-plugin-wsl-env/blob/main/docs/screenshots/demo.gif) · [Chinese GIF](https://github.com/Big-Dao/dsh-plugin-wsl-env/blob/main/docs/screenshots/demo.zh.gif)
 
 - **Native ext4 speed without the 9p tax** ([benchmarks](docs/PERFORMANCE.md)): the built-in static musl resident agent reads and writes ext4 directly — `stat` p95 **2.7 ms**, `listDir` **5.1 ms**, 16 concurrent reads **2.4–4.1 ms**, 200-symlink listing **6.1 ms**; Git snapshot calls drop from **~232 ms → ~1.6 ms** (saving >1.4 s per snapshot).
 - **In-distro kernel sandboxing & credential hiding**: confined sessions run under `bubblewrap` + a `systemd` user scope (`sessionSandbox: auto`, failing back to per-command isolation automatically and failing closed if `bwrap` is missing). Supports `denyReads` (hide `~/.ssh`, `.env`, etc.), `socketIsolation`, `interopVisibility`, and `networkIsolation` (`--unshare-net`), while honestly reporting `enforcement: partial`.
@@ -131,7 +131,7 @@ The fastest way to configure settings is the visual **Policy Card** in the sideb
 
 For CLI or manual overrides in `$DSH_HOME/profiles/<name>/cordis.patch.yml`:
 - `wsl-shell` and `wsl-fs` live inside `preset-wsl`, so override the whole row block (generate it with `npx dsh-wsl-preset`; see [docs/CONFIGURATION.md](docs/CONFIGURATION.md)).
-- To opt into the confined `ctx.execHosts` WSL providers, start from [`examples/environment-wsl.cordis.patch.yml`](examples/environment-wsl.cordis.patch.yml).
+- To opt into an explicit single-distro `ctx.execHosts` provider (the shipped bundle already mounts `environment-wsl-config` by default), see [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 - To run WSL as an official execution host (the New Session host option), start from [`examples/exec-host-wsl.cordis.patch.yml`](examples/exec-host-wsl.cordis.patch.yml).
 - Full key reference in [docs/CONFIGURATION.md](docs/CONFIGURATION.md); shipped defaults in [`cordis.patch.yml`](cordis.patch.yml).
 
@@ -204,7 +204,7 @@ Requires Node `^22.19.0 || >=24.0.0`; `src/` holds TypeScript sources and `clien
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Service composition, path routing, sandbox, error codes |
 | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) | Non-goals and declared operational boundaries |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Native agent architecture plan and deferred items |
-| [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md) | 1.0 roadmap and ecosystem integration plan |
+| [docs/ROADMAP-1.0.md](https://github.com/Big-Dao/dsh-plugin-wsl-env/blob/main/docs/ROADMAP-1.0.md) | 1.0 roadmap and ecosystem integration plan |
 | [docs/VALUE.md](docs/VALUE.md) | Value proposition and alternative trade-offs |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Development loop, CI gates, and probe suite |
 | [SECURITY.md](SECURITY.md) | Security model, `partial` enforcement scope, disclosure |

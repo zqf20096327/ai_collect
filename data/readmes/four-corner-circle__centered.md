@@ -3,19 +3,22 @@
   <img width="80" height="80" src="docs/images/4cc-logo-black-512.png" alt="4C²">
 </picture>
 
-# Centered
+# 4C² Centered
 
 Executive-function support for neurodivergent people. You talk to an AI
 assistant the way you would jot a note, and it remembers the tasks,
 people, plans and interests, privately, in files that stay yours. You
 don't have to hold it all in your head.
 
-It is the reference implementation of the Four-Corner Circle System, the
-support a person builds for their practice of the Four-Corner Circle
-Method, 4C². Your own instance, with your assistant in it, is a cognitive
-prosthetic for executive function, which you design, fit and refit for
-yourself. Centered was built by a person with AuDHD, developed through
-that lens, and shared so anyone can use it.
+It is the reference implementation of the 4C² System, the support a person
+builds for their practice of The 4C² Method. Your own instance, with your
+assistant in it, is a cognitive prosthetic for executive function, which
+you design, fit and refit for yourself. Centered was built by a person with
+AuDHD, developed through that lens, and shared so anyone can use it.
+
+If you would like to use Centered, begin at
+[centered.fourcornercircle.com](https://centered.fourcornercircle.com).
+This page goes further into how it is set up and what it needs.
 
 Centered is in pre-release: things may change, [the terms](docs/at-your-own-risk.md)
 are a first draft, and it is meant for adults deciding for themselves.
@@ -52,7 +55,8 @@ not a promise.
 
 ## The method
 
-Centered is how you put 4C², said "four-see-squared", into practice.
+Centered is how you put The 4C² Method into practice. 4C² is said
+"four-see-squared".
 Your energy, measured in time and attention, goes into four corners:
 Organize, Build, Craft and Recover. The method keeps them in balance,
 with Recover level with the rest, because your energy rises from
@@ -61,7 +65,7 @@ assistant: the First Circle settles you into the day, a circle at any
 time brings you back to center, and the Last Circle closes out the day.
 None of them is ever due, late or missed.
 
-[The 4C² method](docs/the-method.md) explains it in a few minutes, and
+[The 4C² Method](docs/the-method.md) explains it in a few minutes, and
 [fourcornercircle.com](https://fourcornercircle.com) has the method in
 full.
 
@@ -87,7 +91,7 @@ work for you. Some of it can be seen: a welcome page for you, a page
 for your assistant, and what you will want to open yourself, such as
 your writing. Anything else you keep in that repository is your own,
 and Centered leaves it alone.
-[The two ways](docs/personal-copy.md#the-two-ways) sets them side by
+[The two ways](docs/personal-instance.md#the-two-ways) sets them side by
 side.
 
 Keep that repository **private, on GitHub**: that is where Centered is
@@ -97,7 +101,7 @@ changes, so it may stop working at any point. Setup does not begin
 where your records would be on one computer and nowhere else, and a
 folder that iCloud Drive, Dropbox, OneDrive or Google Drive keeps in
 step is no place for them at all.
-[Where the records are kept](docs/personal-copy.md#where-the-records-are-kept)
+[Where the records are kept](docs/personal-instance.md#where-the-records-are-kept)
 says more.
 
 ### What you need
@@ -126,7 +130,8 @@ says more.
    Then type `/plugin`, open **Marketplaces**, choose
    **four-corner-circle** and turn on auto-update, so that Centered's
    updates arrive by themselves: Claude Code leaves that off for a
-   marketplace like this one until you turn it on. Other apps that take
+   marketplace like this one until you turn it on. If you use Centered
+   in more than one app, do this in each. Other apps that take
    plugins have their own way to add one from a GitHub repository and
    keep it up to date, and your assistant can tell you how in yours.
 2. **Open a folder with your assistant:** an empty one, or a private
@@ -162,7 +167,7 @@ Centered, run `git pull` in the clone, or ask your assistant to.
 A clone goes without what only a plugin brings. Your app does not
 update Centered for you, and no guard checks each command before your
 assistant runs it. The skills keep your records private either way.
-[With a clone](docs/personal-copy.md#with-a-clone) has the rest.
+[With a clone](docs/personal-instance.md#with-a-clone) has the rest.
 
 ### What happens then
 
@@ -211,6 +216,7 @@ everywhere. [Support](SUPPORT.md) says what help to expect.
 |---|---|
 | Install plugins, read and change files, and run commands | Everything, the recommended way. |
 | Read and change files and run commands, but not install plugins | Everything but what only a plugin brings, with a clone. |
+| Run commands, but not send anything to GitHub | What you have can be read, and what is new stays in that folder. The assistant says so before it keeps anything, and which kind of setting to look for. |
 | Read Centered's skills and change files in your repository, but not run commands | Your records are kept, by hand. The daily checkup is left out, and the assistant tells you so. |
 | Only chat, or open your repository where Centered is not | Nothing can be kept, so the assistant should say so and stop. |
 
@@ -230,9 +236,9 @@ say what this means for you.
   as a skill of your own that sits on top.
 - **Say how you like things done.** "From now on, always…" is kept beside
   the skill it is about, and no update touches it.
-- **Go straight to a skill** by its name, when you like: with the
-  plugin, `/centered:circle` for a circle in Claude Code, and `/circle`
-  in most other apps. Saying what you want works just as well,
+- **Go straight to a skill** by its name, when you like:
+  `/centered:circle` for a circle in Claude Code, and `/circle` in most
+  other apps. Saying what you want works just as well,
   everywhere.
 - **Use it from more than one place.** Wherever your assistant can open
   your repository, on your computer, your phone or in the daily
@@ -290,7 +296,7 @@ design for anyone who wants the details.
 Code is open source under the Mozilla Public License 2.0. Skill
 instructions and documentation are under Creative Commons BY-NC-SA 4.0:
 free to use, adapt and share with credit, but **not for commercial use
-without permission**. The 4C² logo is Four-Corner Circle's own, and under
+without permission**. The 4C² logo is our own, and under
 neither license.
 
 If you see a commercial opportunity, we would like to hear from you:
@@ -300,6 +306,6 @@ If you see a commercial opportunity, we would like to hear from you:
 
 ---
 
-© 2026 Four-Corner Circle. This page is licensed under
+© 2026 4C². This page is licensed under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); no
 commercial use without permission. See [`LICENSE.md`](LICENSE.md).

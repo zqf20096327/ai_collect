@@ -9,13 +9,15 @@ Agents working in this repo should read `AGENTS.md` and `LESSONS.md` before edit
 ## Features
 
 - **Streaming agent loop**: SSE events for text deltas, tool calls, approvals, questions, token usage, cost, steering messages and run completion.
-- **12 tools plus MCP**: bash, read/write/edit files, list directories, glob, grep, web search, URL fetch, todo list, ask-user and subagent, plus MCP servers from `forge.json` that join the registry per run with a conservative write risk (never shared across concurrent runs).
+- **13 tools plus MCP**: bash, read/write/edit files, list directories, glob, grep, web search, URL fetch, todo list, ask-user, subagent and skill loading, plus MCP servers from `forge.json` that join the registry per run with a conservative write risk (never shared across concurrent runs).
 - **Custom Markdown agents**: define specialized subagents in `.forge/agents/<name>.md` (description, tool restriction, model override, turn budget) and delegate to them by name through the `subagent` tool.
+- **Runtime workspace skills**: define project skills in `.forge/skills/<id>/SKILL.md` with YAML frontmatter. The system prompt lists only skill ids, labels, and descriptions (progressive disclosure); the model loads the full instructions on demand with the `skill` tool, which returns the body, the skill base directory, and supporting file paths.
+- **Layered instructions**: a user-level global file, the root project instruction file, nested subdirectory instructions, and path-scoped rules in `.forge/rules/` all load into the prompt with explicit precedence (global defaults, then root, then deeper nested directories, then matching rules), plus the `LESSONS.md` log.
 - **Image attachments**: paste, drop or attach screenshots (up to 4 per message). Endpoints that accept images receive them as vision input. Text-only endpoints receive an explicit note instead.
 - **Permission system**: `auto`, `default` (approval before writes and shell) and `plan` (read-only). Approvals support "allow once", "always allow" and an optional comment that is fed back to the model. "Always allow" remembers a scoped rule such as a command prefix, a directory or a domain, never the bare tool.
 - **Mid-run steering**: messages sent while a run is active are queued and delivered at the next turn boundary; subagents can run in the background (max 3) with results injected into the conversation.
 - **Snapshots & rewind**: the workspace state is captured around mutating tool calls; every user message offers rewind of code, conversation, or both.
-- **HTTP hooks**: `preToolUse` (can block a call), `postToolUse` and `runEnd` hooks configured in `forge.json`. Plan mode skips hooks along with setup commands and MCP startup. In `default` and `auto` modes hooks are trusted workspace config, payloads carry redacted arguments and output, and localhost hooks remain supported (destination restriction is future work).
+- **HTTP hooks**: `preToolUse` (can block a call), `postToolUse` and `runEnd` hooks configured in `forge.json`. Plan mode skips hooks along with setup commands and MCP startup, and an untrusted workspace (workspace panel toggle, captured at run start) skips hooks, setup commands, and MCP startup in every mode. In trusted workspaces, `default` and `auto` modes run hooks as trusted workspace config, payloads carry redacted arguments and output, and hook destinations are public-only by default (including redirect hops, with DNS pinning); a local hook receiver needs the operator opt-in `FORGE_HOOK_ALLOW_PRIVATE=1` in the server environment, never a workspace flag.
 - **Sandboxed workspace**: project sessions share the registered project folder and scratch sessions use per-session managed directories under the workspaces root; every path is resolved inside the session workspace, and symlink escapes are rejected. Optional bubblewrap namespace isolation with the network off and an unsandboxed setup phase for dependency installs outside plan mode.
 - **Projects**: register real folders as projects and start sessions directly inside them (tools, files, snapshots, and bash all use the project folder). Sessions without a project stay in managed scratch workspaces, grouped separately in the sidebar. Deleting a session or unregistering a project never deletes project files. See [Projects](./docs/projects.md).
 - **Settings**: the sidebar Settings window covers Providers (BYOK keys, OAuth, connection tests), Models and General defaults for new sessions (default provider, model, and permission mode, persisted server-side), Projects, and a read-only Runtime diagnostics section.
@@ -44,7 +46,7 @@ Every provider is BYOK here: add a key in Settings > Providers or set the provid
 Full reference documentation lives in [`docs/`](./docs/README.md):
 
 - [Architecture](./docs/architecture.md): system diagram, agent loop, SSE event protocol, persistence
-- [Tools](./docs/tools.md): the 12 tools with arguments, risks and limits
+- [Tools](./docs/tools.md): the 13 tools with arguments, risks and limits
 - [Permissions & security](./docs/permissions.md): modes, approval flow, sandboxing, threat model
 - [Providers, BYOK & OAuth](./docs/providers.md): provider catalog, encrypted keys, OAuth setup
 - [Projects & settings](./docs/projects.md): project folders, scratch sessions, Settings defaults, folder browsing
@@ -65,7 +67,7 @@ Next.js API routes (port 3000)
   ├── /api/approvals           allow / deny / always allow / comment
   ├── /api/questions           answer an ask_user prompt
   ├── /api/permissions         saved rules (GET / POST / DELETE)
-  ├── /api/workspace           file tree + file content
+  ├── /api/workspace           file tree + content + trust (GET/POST .../trust)
   ├── /api/providers           catalog, BYOK credentials, OAuth, connection tests
   ├── /api/settings            persisted app defaults (provider, model, mode, last project)
   ├── /api/projects            project folders (CRUD, unregister, folder browsing)
@@ -84,7 +86,7 @@ lib/agent                        lib/providers
   └── llm/             shared / openai-compatible / anthropic / other adapters
                                │
                                ▼
-lib/tools (12 tools)  ──▶  lib/workspace (path safety)  ──▶  lib/db/ (SQLite repositories)
+lib/tools (13 tools)  ──▶  lib/workspace (path safety)  ──▶  lib/db/ (SQLite repositories)
 ```
 
 ### Agent loop
@@ -122,7 +124,7 @@ lib/tools (12 tools)  ──▶  lib/workspace (path safety)  ──▶  lib/db/
 | `default` | allow | approval required | allow   | allow    |
 | `plan`    | allow | denied            | allow   | allow    |
 
-"Always allow and remember" saves a permission rule (command prefix for bash, parent directory for writes, host for fetch_url) to the database so it applies to future runs too, and the card confirms the saved rule (or warns when the save failed). Approval and question resolution requires the session id, the provider call id, and the server-minted `interactionId` shown on the pending card, so a reused call id can never resolve the wrong interaction. Rules can also come from a `forge.json` in the workspace root; see [permissions](./docs/permissions.md). Approval cards accept an optional comment: a denial comment becomes the reason the model reads, an approval comment is attached to the conversation as a note.
+"Always allow and remember" saves a permission rule (command prefix for bash, parent directory for writes, host for fetch_url) scoped to the current workspace (ask and deny rules still win over it), and the card confirms the saved rule (or warns when the save failed). Approval and question resolution requires the session id, the provider call id, and the server-minted `interactionId` shown on the pending card, so a reused call id can never resolve the wrong interaction. Rules can also come from a `forge.json` in the workspace root; see [permissions](./docs/permissions.md). Approval cards accept an optional comment: a denial comment becomes the reason the model reads, an approval comment is attached to the conversation as a note.
 
 Mode changes on an existing session persist immediately while idle (the composer selector and `/mode` await the PATCH, and a failed PATCH restores the confirmed mode with an error toast). A run start waits for any pending mode change, and an explicit mode PATCH during an active run is rejected with 409 in the same process. Session timestamps advance monotonically on every write, so delayed responses cannot move the displayed mode backwards. TopBar and composer always show the same allowed-mode-clamped value.
 
@@ -134,6 +136,7 @@ A `forge.json` at the workspace root configures a session's project:
 {
   "permissions": {
     "allow": ["bash(git *)"],
+    "ask": ["bash(deploy *)"],
     "deny": ["bash(bun publish*)"]
   },
   "smallModel": "glm-4-flash",
@@ -153,9 +156,9 @@ A `forge.json` at the workspace root configures a session's project:
 }
 ```
 
-- **permissions**: allow/deny rules evaluated before the mode logic; deny always wins.
+- **permissions**: allow/ask/deny rules evaluated before the mode logic; deny always wins, then the plan gate, then ask rules (which force approval and always beat allow), then allow rules. In an untrusted workspace (workspace panel toggle, captured at run start) `forge.json` setup commands, MCP servers, and HTTP hooks are skipped and its allow rules are ignored, while deny and ask still apply; saved rules and approvals stay effective.
 - **smallModel**: cheaper model for compaction summaries on the same provider.
-- **hooks**: HTTP hooks fired around tool calls and runs (5s timeout). A `preToolUse` hook blocks the call when it answers non-2xx or `{"decision":"deny","reason":"..."}`. Hooks are trusted workspace config in `default` and `auto` modes and are skipped in plan mode; payloads carry redacted arguments and output.
+- **hooks**: HTTP hooks fired around tool calls and runs (5s timeout). A `preToolUse` hook blocks the call when it answers non-2xx or `{"decision":"deny","reason":"..."}`. Hooks are trusted workspace config in `default` and `auto` modes in a trusted workspace and are skipped in plan mode; an untrusted workspace skips hooks, setup commands, and MCP servers in every mode. Payloads carry redacted arguments and output.
 - **mcpServers**: stdio MCP servers whose tools join the registry as `mcp_<server>_<tool>` with a conservative write risk.
 - **sandbox**: `namespace` mode runs bash under bubblewrap (filesystem read-only except the workspace, network off unless `network: true`); `setup` commands run unsandboxed with network before the loop, the Codex-style install-then-lock-down pattern. When bubblewrap is unavailable the command runs with the software sandbox and the output says so.
 
@@ -182,6 +185,69 @@ Review changed files for edge cases and error handling.
 
 The system prompt lists every valid agent; the model delegates with `subagent({ "agent": "reviewer", ... })`. Invalid files surface as a config warning and are skipped. See [tools](./docs/tools.md#custom-agents).
 
+### Runtime skills
+
+Drop skill definitions in the session workspace:
+
+```
+workspaces/<session>/.forge/skills/release-check/SKILL.md
+```
+
+```markdown
+---
+name: Release Check
+description: Verifies a release before tagging
+---
+
+Run the test suite, then check every changelog entry.
+Supporting templates live beside this file in references/.
+```
+
+The directory name is the skill id and must match `^[a-z0-9][a-z0-9-]{0,63}$`. The `description` frontmatter field is required (capped at 500 characters), `name` is an optional display label capped at 100 characters that falls back to the id, and the Markdown body is the instructions. At most 50 skills load per run and each `SKILL.md` is capped at 32KB; invalid entries are skipped with a config warning, and discovery failures other than a missing skills directory (an unreadable `.forge` or skills root, an unresolvable path) are reported the same way instead of looking like an empty skills directory. Skills load in plan mode too, since loading one is read-only.
+
+The system prompt lists only each skill id, label, and description. When a task matches, the model calls `skill({ "name": "release-check" })`, which returns the full body, the skill base directory, and up to 10 supporting file paths (regular files inside the skill directory, sorted; contents are never read at load or tool time, so the model opens a specific file with `read_file` when needed). Reads are descriptor-bound: `SKILL.md` and directories are opened with no-follow semantics and verified by device/inode identity and the opened descriptor's own path, so swapping a skill file or directory for an outside symlink between validation and reading loads no outside content. Skill loading requires readable `/proc/self/fd` (Linux): on macOS and Windows, where it is unreadable, skills are rejected with a config warning and are not loaded via path-only re-resolution, while other tools and the UI are unaffected. Symlinked skill directories, symlinked `SKILL.md` files, and supporting-file symlinks are rejected or skipped, and skill output passes through the same redaction as other tool results. The supporting-file walk is budgeted (at most 500 entries visited per skill and 100 per directory, exported as `MAX_SKILL_WALK_ENTRIES` and `MAX_SKILL_WALK_PER_DIR`); exceeding the budget truncates the listing with a config warning in every permission mode, while the usual 10-file result cap alone is not an error. Subagents receive the run's skill snapshot unless a custom agent's `tools` list excludes the `skill` tool. See [tools](./docs/tools.md#runtime-skills).
+
+### Instruction files and path-scoped rules
+
+Instruction context loads once per run in a fixed precedence order, lowest to highest: global user instructions, root project instructions, nested directory instructions (deeper directories override shallower ones), matching path-scoped rules (filename order, later matching rules win on conflict), then `LESSONS.md`. The root file is unchanged (first non-empty `AGENTS.md`, `CLAUDE.md`, or `GEMINI.md`, capped at 16 KiB).
+
+The global file is one user-level file: `FORGE_GLOBAL_INSTRUCTIONS` when set (relative to the working directory, leading `~/` expanded against home), else `<XDG_CONFIG_HOME>/forge/AGENTS.md` for an absolute XDG_CONFIG_HOME, else `<home>/.config/forge/AGENTS.md`. It is capped at 8 KiB, a missing or empty file is silent, and a final symlink may be followed because the path is user-owned configuration.
+
+Nested instructions are discovered recursively in sorted order (first non-empty regular `AGENTS.md`/`CLAUDE.md`/`GEMINI.md` per directory wins, scoped to that directory), never following directory symlinks, rechecking realpath containment immediately before each read and binding the opened file to its expected canonical path (exact descriptor link through readable `/proc/self/fd`, failing closed as unverified without it) so a directory swapped for a symlink after listing or right before the open cannot load outside content, and skipping `.git`, `node_modules`, `.next`, `.forge`, `coverage`, `dist`, `build`, `test-results`, `playwright-report`, `.turbo`, `.cache`, `out`, `target`, and `vendor`. Discovery stops at depth 8, 2000 directories, and 5000 entries with a diagnostic instead of a silent empty result, reading each directory through a handle capped at the remaining entry budget plus one probe and closed on every exit, with each directory validated before any entry is read (exact descriptor link through readable `/proc/self/fd`, failing closed as unverified without it) so a failed directory yields only a generic resolves-outside diagnostic and no entry names from it; at most 20 nested files load, each capped at 8 KiB, with accepted content capped at 32 KiB total (the crossing file is truncated with a diagnostic).
+
+Path-scoped rules live in `.forge/rules/<name>.md`:
+
+```markdown
+---
+description: TypeScript strictness rules
+paths:
+  - src/**/*.ts
+---
+
+Prefer explicit return types on exported functions.
+```
+
+The filename stem must match `^[a-z0-9][a-z0-9-]{0,63}$`, the complete file including frontmatter is capped at 8 KiB, `description` is required (capped at 500 characters), `paths` is a required list of 1 to 20 relative POSIX globs (at most 200 characters each; no absolute paths, backslashes, empty segments, or `.`/`..` segments), and the body must be non-empty. At most 20 rules load from at most 200 entries (the rules directory is enumerated through a handle capped at that budget plus one probe entry and closed on every exit, and only the first 200 collected entries are processed), accepted bodies share a 32 KiB budget and the total rendered rule prompt (headings, descriptions, path lists, truncation notes, bodies, and separators) is capped at 64 KiB of characters, with the crossing rule truncated to fit or dropped with a diagnostic, loader errors are capped at 20 with a summary line, and invalid files are skipped with a config warning in every mode. Symlinked `.forge`/`rules` components and rule files are rejected, rule reads recheck realpath containment before reading, and each opened rule file is bound to its expected canonical path (exact descriptor link through readable `/proc/self/fd`, failing closed as unverified without it), and the rules directory itself is validated the same way before any entry is read so a swapped directory yields only a generic resolves-outside diagnostic with no outside entry names. Rules are model-facing prompt guidance scoped by their declared globs; Forge does not filter or enforce rules at tool-execution time. Nested and rule discovery require readable `/proc/self/fd` (Linux) and fail closed with a config warning on macOS and Windows, matching runtime skills and custom commands; global and root instruction loading stay platform-independent. The workspace panel badge lists every currently discovered instruction file, global, root, nested, and rules included; instruction context itself is captured when a run starts. See [tools](./docs/tools.md#instruction-files).
+
+### Custom slash commands
+
+Drop prompt templates in the session workspace:
+
+```
+workspaces/<session>/.forge/commands/deploy.md
+```
+
+```markdown
+---
+description: Deploy the app to an environment
+argument-hint: <env>
+---
+
+Deploy $ARGUMENTS to production, then run the smoke checks.
+```
+
+The filename stem (the name without the `.md` extension) is the command name and must match `^[a-z0-9][a-z0-9-]{0,63}$`. The `description` frontmatter field is required (capped at 500 characters), `argument-hint` is optional (capped at 100 characters), and the body is the prompt template. At most 50 commands load and the complete file including frontmatter is capped at 32 KiB; discovery visits at most 500 directory entries (`MAX_COMMAND_DISCOVERY_ENTRIES`) then stops with a truncation diagnostic, and loader errors are capped at 20 (`MAX_COMMAND_DIAGNOSTICS`) with further problems collapsed into one summary. Invalid files are skipped with a config warning in every permission mode, a missing commands directory is silent, and built-in commands always win on name collision. Custom commands appear in the composer palette and `/help` for the active session's workspace. Invoking `/deploy staging` replaces every literal `$ARGUMENTS` with the raw arguments typed after the name (inner spacing and newlines preserved); without a placeholder the arguments are appended after a blank line, other `$` tokens stay untouched, and there is no `$1` substitution. The expanded prompt sends through the normal message path, including as steering text while a run is active. `/abort` remains available while an expansion is pending and cancels it, so the delayed prompt never sends after a stop. Templates are re-read and re-validated at invoke time, so a changed or deleted command fails with a clean toast (and the typed draft is restored) instead of sending stale content, and the expanded prompt is capped at 100,000 characters like a normal message. Reads are descriptor-bound like skills (no symlinked components or files, no-follow opens verified by device/inode identity and exact descriptor-link equality), and the commands directory itself is opened, verified by device/inode plus exact descriptor link, and enumerated through that pinned descriptor (closed on every exit, failing closed without readable procfs), so a swapped commands directory cannot leak outside filenames. Custom command loading requires readable `/proc/self/fd` (Linux): on macOS and Windows commands are rejected with a config warning and are not loaded via path-only re-resolution, while built-in commands and the rest of the UI are unaffected. See [tools](./docs/tools.md#custom-slash-commands).
+
 ### Rewind and steering
 
 Every user message has a hover **rewind** menu: restore workspace files only (the transcript stays), drop later messages (the selected message stays), or both. Snapshots capture the workspace state before each mutating tool call and keep the newest 100 per session. File rewind refuses while another session is running in the same, parent, or child workspace folder, and snapshots captured in a different folder refuse to restore into the current one.
@@ -190,28 +256,30 @@ While a run is active the composer stays available. Press **Steer** (or Enter) t
 
 ## API
 
-| Method   | Route                                  | Description                                                                                                                                                  |
-| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `GET`    | `/api/sessions`                        | List sessions with stats.                                                                                                                                    |
-| `POST`   | `/api/sessions`                        | Create a session.                                                                                                                                            |
-| `GET`    | `/api/sessions/:id`                    | Session detail, messages and tool calls.                                                                                                                     |
-| `PATCH`  | `/api/sessions/:id`                    | Rename, change model, mode or system prompt. An explicit `permissionMode` PATCH returns 409 while a run is active in the same process.                       |
-| `DELETE` | `/api/sessions/:id`                    | Delete the session and its workspace. Returns 409 while a run is still active or stopping on this instance, preserving both.                                 |
-| `POST`   | `/api/sessions/:id/messages`           | Start a run; returns an SSE stream. Queues while a run is active (steering).                                                                                 |
-| `POST`   | `/api/sessions/:id/abort`              | Abort the active run.                                                                                                                                        |
-| `POST`   | `/api/sessions/:id/rewind`             | `messageId` plus mode `code`, `conversation`, or `both`.                                                                                                     |
-| `POST`   | `/api/sessions/:id/compact`            | Summarize and drop older messages now; the summary persists in the store                                                                                     |
-| `GET`    | `/api/sessions/:id/export`             | Download the transcript as Markdown, or `?format=json` for a re-importable payload.                                                                          |
-| `POST`   | `/api/sessions/import`                 | Restore a session from the JSON export; validates every field and regenerates ids.                                                                           |
-| `POST`   | `/api/approvals`                       | `{ sessionId, callId, interactionId, decision, always?, comment? }`; `always` saves a rule and the response reports `ruleSaved` and the redacted `savedRule` |
-| `POST`   | `/api/questions`                       | `{ sessionId, callId, interactionId, answer, optionId? }` (option selections send `optionId`, free-text answers omit it)                                     |
-| `GET`    | `/api/permissions?sessionId=`          | Saved permission rules.                                                                                                                                      |
-| `POST`   | `/api/permissions`                     | `{ tool, pattern?, effect, scope? }`                                                                                                                         |
-| `DELETE` | `/api/permissions?id=`                 | Remove a saved rule.                                                                                                                                         |
-| `GET`    | `/api/workspace?sessionId=`            | Workspace file tree.                                                                                                                                         |
-| `GET`    | `/api/workspace/file?sessionId=&path=` | File content for preview.                                                                                                                                    |
-| `GET`    | `/api/config`                          | Models, modes and model health.                                                                                                                              |
-| `GET`    | `/api/health`                          | Self-hosting probe: database, LLM credential config, stranded credential count, gate and secret booleans, schema versions, sweeper, timestamp.               |
+| Method   | Route                                  | Description                                                                                                                                                         |
+| -------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET`    | `/api/sessions`                        | List sessions with stats.                                                                                                                                           |
+| `POST`   | `/api/sessions`                        | Create a session.                                                                                                                                                   |
+| `GET`    | `/api/sessions/:id`                    | Session detail, messages and tool calls.                                                                                                                            |
+| `PATCH`  | `/api/sessions/:id`                    | Rename, change model, mode or system prompt. An explicit `permissionMode` PATCH returns 409 while a run is active in the same process.                              |
+| `DELETE` | `/api/sessions/:id`                    | Delete the session and its workspace. Returns 409 while a run is still active or stopping on this instance, preserving both.                                        |
+| `POST`   | `/api/sessions/:id/messages`           | Start a run; returns an SSE stream. Queues while a run is active (steering).                                                                                        |
+| `POST`   | `/api/sessions/:id/abort`              | Abort the active run.                                                                                                                                               |
+| `POST`   | `/api/sessions/:id/rewind`             | `messageId` plus mode `code`, `conversation`, or `both`.                                                                                                            |
+| `POST`   | `/api/sessions/:id/compact`            | Summarize and drop older messages now; the summary persists in the store                                                                                            |
+| `GET`    | `/api/sessions/:id/export`             | Download the transcript as Markdown, or `?format=json` for a re-importable payload.                                                                                 |
+| `POST`   | `/api/sessions/import`                 | Restore a session from the JSON export; validates every field and regenerates ids.                                                                                  |
+| `POST`   | `/api/approvals`                       | `{ sessionId, callId, interactionId, decision, always?, comment? }`; `always` saves a rule and the response reports `ruleSaved` and the redacted `savedRule`        |
+| `POST`   | `/api/questions`                       | `{ sessionId, callId, interactionId, answer, optionId? }` (option selections send `optionId`, free-text answers omit it)                                            |
+| `GET`    | `/api/permissions?sessionId=`          | Saved permission rules (with sessionId: global plus that session's workspace and session rules).                                                                    |
+| `POST`   | `/api/permissions`                     | `{ tool, pattern?, effect: allow\|ask\|deny, scope?: global\|workspace\|session }` (workspace/session require sessionId; the workspace path resolves server-side)   |
+| `DELETE` | `/api/permissions?id=`                 | Remove a saved rule.                                                                                                                                                |
+| `GET`    | `/api/workspace?sessionId=`            | Workspace file tree plus instruction summary and trust.                                                                                                             |
+| `GET`    | `/api/workspace/trust?sessionId=`      | Trust decision plus current workspace for the session's folder.                                                                                                     |
+| `POST`   | `/api/workspace/trust`                 | `{ sessionId, trusted, workspace }` sets trust for the displayed workspace (409 `workspace-changed` when the session folder moved since load; applies to new runs). |
+| `GET`    | `/api/workspace/file?sessionId=&path=` | File content for preview.                                                                                                                                           |
+| `GET`    | `/api/config`                          | Models, modes and model health.                                                                                                                                     |
+| `GET`    | `/api/health`                          | Self-hosting probe: database, LLM credential config, stranded credential count, gate and secret booleans, schema versions, sweeper, timestamp.                      |
 
 ## Development
 

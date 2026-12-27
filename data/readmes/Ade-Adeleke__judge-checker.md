@@ -1,5 +1,8 @@
 # judge-checker
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25670838.svg)](https://doi.org/10.5281/zenodo.25670838)
+[![Example judge kappa 0.68, interval 0.58 to 0.78](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FAde-Adeleke%2Fjudge-checker%2Fmain%2Fexamples%2Fbadge.json&label=example%20judge%20kappa)](#readme-badge)
+
 **Check whether your LLM judge can be trusted, and correct the scores it produces.**
 
 Every eval tool asks an LLM for a score. judge-checker tells you whether to believe it.
@@ -230,6 +233,9 @@ copy: it fails the run when the gate fails, uploads the card either way and keep
 up to date. It reads saved verdicts, so it needs no API key, and it says how to run a live judge.
 
 ### README badge
+
+The badge at the top of this page uses [the bundled example's output](examples/badge.json).
+To reproduce it from the repository root, run the command below.
 
 `--format badge` writes `badge.json`, which [shields.io](https://shields.io/badges/endpoint-badge)
 turns into a badge. The example data gives:
@@ -697,6 +703,14 @@ every item and its milestone. Ideas and requests are welcome as new issues.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Citing judge-checker
+
+If you use judge-checker in a paper or report, please cite it. GitHub's "Cite this repository"
+button gives APA and BibTeX from [CITATION.cff](CITATION.cff), which also names the version you
+used. Each release is archived on Zenodo: the DOI
+[10.5281/zenodo.25670838](https://doi.org/10.5281/zenodo.25670838) always points to the latest version, and each
+version's own DOI is listed on that page.
+
 ## Contributors
 
 Thank you to everyone who has contributed:
@@ -704,8 +718,10 @@ Thank you to everyone who has contributed:
 [@c990china](https://github.com/c990china),
 [@davidcelekli](https://github.com/davidcelekli),
 [@k48561276-a11y](https://github.com/k48561276-a11y),
+[@labudoge](https://github.com/labudoge),
 [@Lazarus-coder](https://github.com/Lazarus-coder),
-[@NANA-YMS](https://github.com/NANA-YMS) and
+[@NANA-YMS](https://github.com/NANA-YMS),
+[@tahaakkbar](https://github.com/tahaakkbar) and
 [@ysfce](https://github.com/ysfce).
 
 ## Licence

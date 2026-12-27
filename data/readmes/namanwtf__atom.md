@@ -170,9 +170,49 @@ No telemetry, no analytics, no account and no ATOM server. Every line of code is
 
 ## What's new
 
-**4.0.46, the current release**
+**4.0.51, the current release**
+
+- **No more one-minute freezes in busy apps:** when an app was slow to answer, one look at its screen could take over a minute. A quick look now stops after 2.5 seconds and a full screen read after 8 seconds, and ATOM carries on with what it has.
+- **New notes, events and lists are really new:** ATOM taps the app's New, Add or + button and fills in the form, never writes into a note that is already open, and checks the new item is in the app's list before it says it is done.
+- **Calendar without an account:** on a phone whose calendar keeps events only in the app, ATOM opens the app's new-event screen with the date, time, all-day and repeat already filled in, so only Save is left. A timer now counts as started only once the clock app shows it.
+- **Engram tells ATOM what is coming up:** ATOM can ask Engram for the birthdays and events in the next days (names and dates only), the first piece of Engram planning your day.
+- **Measured on real apps:** on the everyday-task benchmark with a full-size AI model, ATOM went from 26 of 35 tasks (74%) to 31 of 35 (89%) on a full run, and every one of the 35 has now passed at least once.
+
+<details>
+<summary><b>Earlier: 4.0.50</b></summary>
+
+- **Tested on everyday tasks in real apps:** a new test set gives ATOM 35 everyday jobs in real open-source apps (alarms, timers, calendar events, contacts, texts, calls, notes, gallery, files and settings) and checks each result in the app itself, not ATOM's own words. It runs by hand or once a week, with a full-size AI model, so ATOM's success rate on real apps can be measured and improved.
+- **ATOM and Engram tested together:** the phone tests can now build Engram's test version on the same machine and run ATOM against it, so the two apps are checked together on every change. Only test versions trust each other this way; the published apps keep their fixed signing-key check.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.49</b></summary>
+
+- **ATOM in Spanish and Portuguese:** ATOM's screens now also come in Spanish (español) and Brazilian Portuguese (português), next to English and Hindi. Pick one in Settings ▸ Language, or on Android's own app language page; on a phone set to one of them, ATOM follows it. Choosing needs Android 13 or newer. Chats still go in whatever language you write.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.48</b></summary>
+
+- **ATOM in Hindi:** ATOM's screens can now be in Hindi (हिन्दी). Pick it in Settings ▸ Language, or in Android's own app language page; on a phone set to Hindi, ATOM follows it. Choosing Hindi needs Android 13 or newer; older phones show ATOM in Hindi when the whole phone is set to Hindi. Chats still go in whatever language you write.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.47</b></summary>
+
+- **Share a routine with a friend:** steps ATOM learned for a task (Settings ▸ Advanced ▸ Learned steps) now have a Share button. It sends the steps as a normal message. When someone shares one with you, share that message to ATOM, or copy it and tap "Add a shared routine". ATOM shows every step first and adds nothing until you tap Add. Shared steps only guide ATOM: it still reads your screen and checks each step, never replays them blindly, and it refuses any step it would never write itself.
+
+</details>
+
+<details>
+<summary><b>Earlier: 4.0.46</b></summary>
 
 - **One tap to read Engram's pictures:** once Engram is connected, "Make ATOM do more" shows "Read text in Engram's pictures" under it. One Turn on gets everything ATOM needs to read the text in Engram's screenshots and photos on your phone, instead of two downloads in two places.
+
+</details>
 
 <details>
 <summary><b>Earlier: 4.0.45</b></summary>

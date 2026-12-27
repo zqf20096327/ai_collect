@@ -12,6 +12,33 @@ inference engine, for AMD Radeon AI PRO R9700 cards (RDNA4, `gfx1201`): no WSL, 
 serves OpenAI-style Chat Completions and Responses and Anthropic-style Messages, so any client that lets you
 set its base URL and model name can use it ([Connect a client](#connect-a-client)).
 
+**[Download latest Windows release](https://github.com/adamczhang/Brilliance/releases/latest)**
+
+## What's new in 2026.12.27
+
+**DeepSeek and Glimmer Maintenance Patch**
+
+- **[Muse Glimmer 1.5](REFERENCE.md#mixed-kv-precision-on-muse-glimmer)** can keep
+  recent tokens in BF16 while global attention and DFlash2 stay at INT8.
+  Select **Advanced → BF16 sliding-window KV** on an eligible INT8 profile.
+  This costs more VRAM and pinned RAM. The default is unchanged.
+- **[DeepSeek 1214 V2](win/SUPPORT.md#deepseek-v41-flash-1214-iqr-v4-u2fast)**
+  has two optional four-card profiles for concurrent text. Choose `-equal`
+  for similar or unknown PCIe links. Choose `-uneven` when the first and
+  last GPUs have slower links than the middle pair. For pictures or a
+  single chat, keep the standard V2 profile.
+- **[Expert placement](win/MEMORY.md)** can now move frequently used experts
+  into VRAM on more profiles. Explicit fixed placement still takes priority.
+- **Hy4.1 Flash** processes long prompts faster on the recommended two-card KTQ
+  and four-card IQR profiles. Both retain their existing input support.
+- **Serving fixes** cover Glimmer's two-card output scoring, NemoChonk Nano's
+  draft limits and router prefetch, and incomplete tool responses.
+- **Recommended models** now lists 27 active profiles. The previous DeepSeek
+  TP2, Hy4.0, Ling Sante, ChatY2K and GLM 5.3 choices remain available in
+  [the support guide](win/SUPPORT.md).
+
+**Download** `Brilliance-2026.12.27-<sha>-win64.zip` and [check the SHA-256](#2-get-the-package).
+
 ## What's new in 2026.12.25
 
 **Hy4.1 and Significant Backend Fixes**
@@ -89,8 +116,6 @@ commands with the old folder prefix still work.
   [RX 7900 source build](#rx-7900-source-build) includes the build fixes and a
   community DeepSeek-V4-Pro-Qwen3.5-9B profile for the RX 7900 XT.
 - **Upgrading.** See the [Windows upgrade guide](win/SUPPORT.md#radiance-v2130-on-windows).
-  On RX 9070 XT, avoid `qwen4-35b-1card-16g`. The reported startup crash has
-  no verified fix.
 
 **Download** `Brilliance-2026.12.24-<sha>-win64.zip` and [check the SHA-256](#2-get-the-package).
 
@@ -204,14 +229,10 @@ commands with the old folder prefix still work.
   first-token collapse is in the [source build](#rx-7900-source-build), and the reporter
   [confirmed it on an RX 7900 XT](https://github.com/adamczhang/Brilliance/issues/44#issuecomment-7874807350).
 
-**RX 9070 XT owners** should still avoid `qwen4-35b-1card-16g` while
-[#39](https://github.com/adamczhang/Brilliance/issues/39) remains unresolved.
 [#37](https://github.com/adamczhang/Brilliance/issues/37) was closed after a run at the reporter's
 settings found no fault. See the [known issues](win/SUPPORT.md#known-issues).
 
 ## What's new in 2026.12.18-r2
-
-**Manual download.** Get [the r2 Windows ZIP](https://github.com/adamczhang/Brilliance/releases/tag/v2026.12.18-r2) and extract it into a new folder. Copy your own profiles into `user/profiles/`. Keep your existing installation for rollback. The December 17 DeepSeek Hotfix stays on the stable channel. Its updater will skip r2.
 
 **Deepseek 1214, NemoChonk Nano, ChatY2K model optimization and 9060/7900 GPU**
 
@@ -255,10 +276,6 @@ Two independent options are available for DeepSeek 1214. In Models, choose Pearc
 In an Agent chat, open **Extensions** to connect
 [DeepSeek Computer Use](docs/DEEPSEEK-COMPUTER-USE.md) for that chat.
 It requires DeepSeek Harness and can share approved windows with your model provider.
-
-**RX 9070 XT owners** should avoid loading Qwen4 with `qwen4-35b-1card-16g`
-while we investigate [a Windows blue screen during startup](https://github.com/adamczhang/Brilliance/issues/39)
-reported on 2026.12.17. The crash remains unresolved.
 
 Windows now records startup phases in redirected logs and includes the response
 ID in checkpoint failure reports. The [known issues](win/SUPPORT.md#known-issues)
@@ -388,9 +405,6 @@ fingerprint before reading plugin metadata. A kernel's `scratch` size is now wor
 resolved options its `init` sees, and a negative size refuses the request. The Looper's sources moved
 to `plugin/looper/`, and [How it's built](#how-its-built) maps every part to its folder. The bundled
 plugins need no setup. [Plugin SDK](docs/PLUGIN.md)
-
-**Download** `Brilliance-2026.12.20-<sha>-win64.zip` and check its SHA-256 using the
-[installation steps](#2-get-the-package). It is the same download for R9700, RX 9070 and RX 9060 cards.
 
 ## What's new in 2026.12.13
 
@@ -524,8 +538,10 @@ The Windows source build used Radiance 2.13.0 on 32 GiB Radeon AI PRO R9700s
 at 225 W (−25% board power), −25 mV, −400 MHz core offset and 2518 MHz VRAM.
 Hy4.1 Flash, Nano M382 and DeepSeek 1214 V2 used 255 W (−15% board power), −50 mV, −400 MHz core offset and 2700 MHz VRAM.
 Four-card tests reserved extra VRAM on the fourth card or, with one process per card, on all four. The 16 GB profile ran
-on an R9700 with a 14 GiB limit. **Avoid this Qwen4 profile on RX 9070 XT**
-while [the startup crash](https://github.com/adamczhang/Brilliance/issues/39) remains unresolved.
+on an R9700 with a 14 GiB limit.
+These measurements predate the latest expert-placement changes. In particular, the
+two-card ERNIE IQR and Ling W4A8 results used fixed placement. Both profiles now
+allow dynamic promotion. See [expert placement](win/MEMORY.md) for how that affects a run.
 
 A dash means there is no recommendation for that card count.
 [Get the model](#3-get-a-model), [start the profile](#4-start-a-server) or
@@ -539,9 +555,8 @@ remain available in Models and through the launcher.
 | Model | Download | Profile | 1 card | 2 cards | 4 cards |
 |---|---|---|---|---|---|
 | ERNIE-5.5-Flash-Preview | 4 cards: [gostar77's IQ3R-S](https://huggingface.co/gostar77/ernie-5.5-flash-iq8r-dspark-radiance), `ernie55-iq3rs-iq8r-h8-dspark-experimental.rad`; 2 cards: [eniga's IQR-V4](https://huggingface.co/eniga/ernie-5.5-flash-iqr-v4) | `ernie55-4card-iq3rs-ppc-dspark` (4), `ernie55-2card-iqr` (2, preview); its own server, not in the Sandbox | — | 12.38 | 92.21 |
-| DeepSeek-V4.1-Flash-1214 | 2 cards — [IQR-V4 u2fast](https://huggingface.co/Pearcenator/DeepSeek-V4.1-Flash-1214-YOCO-RCO-IQR-V4-RAD), 4 cards — [V2 with DSpark](https://huggingface.co/Pearcenator/DeepSeek-V4.1-Flash-1214-IQR-V4-1.83bpw-RAD/tree/50f2f4ff3e0e54f6613e276d434c31243bd34371) | `deepseek41-2card` (2), `deepseek41-4card-pearcenator-v2` (4) | — | 5.06 | 57.95 |
+| DeepSeek-V4.1-Flash-1214 | [V2 with DSpark](https://huggingface.co/Pearcenator/DeepSeek-V4.1-Flash-1214-IQR-V4-1.83bpw-RAD/tree/50f2f4ff3e0e54f6613e276d434c31243bd34371) | `deepseek41-4card-pearcenator-v2` (4) | — | — | 57.95 |
 | Hy4.1 Flash | 2 cards — [Dyluhn's KTQ M350](https://huggingface.co/Dyluhn/Hy4.1-flash-KTQ-3.5bpw-radiance), 4 cards — [Pearcenator's IQR-V4 4.66 bpw V2](https://huggingface.co/Pearcenator/Hy4.1-flash-IQR-V4-4.66bpw-RAD/tree/3a006e789ba65bf03668cd455ec4e477ed02da71) | `hy41-ktq-2card` (2), `hy41-iqr-4card` (4) | — | 87.04 | 144.85 |
-| Hy4-flash | [keptn's EXL3](https://huggingface.co/keptn/hy4-flash-exl3): `hy4-flash-exl3-v3-m410.rad` (4 cards), `hy4-flash-exl3-v3-m300.rad` (2 cards) | `hy4-4card-m410` (4), `hy4-2card-m300-batch2048` (2) | — | 117.96 | 143.52 |
 | Qwen3.8-Flash-Next | [IQR-V4](https://huggingface.co/StillDeadcode/qwen3.8-next-flash-iqr-v4) | `flashnext-4card` (4), `flashnext-2card` (2) | — | 171.60 | 216.65 |
 | Qwen4-35B-A3B | 1 card — [davetha's IQ4R-V4 + DFlash2](https://huggingface.co/davetha/Qwen4-35B-A3B-Radiance-IQ4R-V4-DFlash2), 2 cards — [IQ8R + DFlash2](https://huggingface.co/StillDeadcode/qwen4-35b-a3b-iq8r-rtn) | `qwen4-35b-1card-df2` (1), `qwen4-35b-iq8r-df2-2card` (2) | 218.81 | 269.25 | — |
 | Qwen4-35B-A3B, 16 GB cards | davetha's IQ4R-V4 + DFlash2 | `qwen4-35b-1card-16g` (1) | 128.39 | — | — |
@@ -553,19 +568,12 @@ remain available in Models and through the launcher.
 | Ornith 1.5 9B | [keptn's IQ8R](https://huggingface.co/keptn/ornith-1.5-9b-iq8r) | `ornith-1.5-9b-1card` | 117.01 | — | — |
 | Ornith 1.5 35B-A3B | [keptn's W4A8](https://huggingface.co/keptn/ornith-1.5-35b-a3b-w4a8) | `ornith-1.5-35b-1card` | 166.76 | — | — |
 | Ornith 1.5 122B | [keptn's W4A8 + DFlash2](https://huggingface.co/keptn/ornith-1.5-122b-w4a8-dflash2) | `ornith-1.5-122b-4card` | — | — | 162.92 |
-| Relic-Y2K-20B-Chat (ChatY2K) | [IQ8R-V4](https://huggingface.co/dad-vibes/ChatY2K-IQ8R-V4-Radiance/tree/bfd2e2d36329f412dee3700325c81f053902ef8d) | `relic-y2k-20b-iq8r-v4-1card` (1) | 28.78 | — | — |
 | NemoChonk Nano 95B-A7B | [Daniel’s IQ2R-XL + DFlash2](https://huggingface.co/danielcherubini/NemoChonk-Nano-95B-A7B-Preview-Radiance/tree/11bc838b60d36f8c5e60165e7e9f05cba9570017) (1), [KTQ V1-Next M382 + MTP](https://huggingface.co/ktquant/nemochonk-nano-95B-a7b-preview-ktq/tree/9974d467bb246b76f7f2783e1abf1f70a88e7268/v1-next) | `nemochonk-nano-iq2r-xl-df2-1card` (1), `nemochonk-nano-ktq-next-m382-2card` (2) | 110.94 | 219.71 | — |
 | NemoChonk Flash 422B | [Pruned IQ3R-S](https://huggingface.co/gostar77/NemoChonk-Flash-422B-IQ3R-Pruned-RAD/tree/a9a26d7b790a1c94ff9f315a5e392419c22c1d29) | `nemochonk-flash-pruned-4card` (4) | — | — | 69.70 |
-| Ling 3.0 Flash Sante | 2 cards: [EXL3-V3 m300](https://huggingface.co/keptn/ling-3.0-flash-sante-exl3). 4 cards: [W4A8](https://huggingface.co/keptn/ling-3.0-flash-sante-w4a8) | `ling-sante-exl3-m300-2card` (2), `ling-sante-w4a8-4card` (4) | — | 175.08 | 166.21 |
 | Muse Glimmer 30B | [StillDeadcode/muse-glimmer-30b-iq8r-dflash](https://huggingface.co/StillDeadcode/muse-glimmer-30b-iq8r-dflash) | `muse-glimmer-30b-2card` | — | 67.84 | — |
 | Muse Glimmer 1.5 30B | [KTQuant v2.2 M595](https://huggingface.co/ktquant/muse-glimmer-1.5-30b-ktq): `muse-glimmer-1.5-30b-ktq-v1-m595-dflash2.rad` | `muse-glimmer-1.5-30b-ktq-1card-m595` (1), `muse-glimmer-1.5-30b-ktq-2card-m595` (2) | 71.92 | 118.64 | — |
 | Qwen3.6-35B-A3B | [StillDeadcode/qwen3.6-35b-a3b-iq8r](https://huggingface.co/StillDeadcode/qwen3.6-35b-a3b-iq8r) | `qwen36-35b-2card` | — | 234.35 | — |
-| GLM-5.3-Flash | [IQR-V4 with native MTP](https://huggingface.co/AustinM731/glm-5.3-flash-iqr-v4-mtp) | `glm53-flash-4card-ppc-decode-mtp` | — | — | 41.72 |
 | GPT-OSS 120B | [IQ4R-V4](https://huggingface.co/AustinM731/gpt-oss-120b-iq4r-v4) | `gpt-oss-120b-iq4r-v4-4card` | — | — | 121.60 |
-
-**Relic-Y2K** runs on one 32 GiB RDNA4 card. Allow 2,048 output tokens for
-longer replies. Its [reasoning and answer](win/SUPPORT.md#relic-y2k-20b-chat)
-share the same limit. The speed figure includes reasoning tokens.
 
 **NemoSand Nano** requires the 245.65 GiB joined file, which was unavailable
 for this measurement. [Join all 25 parts](https://huggingface.co/dad-vibes/NemoSand-Nano-KTQ_H385-Q8_0-Radiance)
@@ -602,24 +610,35 @@ Use the original file if you prefer its answers or need a different context size
 
 ### Choosing a profile
 
-**Pinning and streaming.** One process per card (PPC) can give Windows more
-room to pin weights. It leaves the configured pool size unchanged. With either
-layout, the model can require pinned overflow, stage from ordinary RAM or
-read from the file. Use `-Advise` to compare plans and check each rank after
-loading. See [settings and limits](win/MEMORY.md#4-one-process-a-card).
+**Where do the experts live?** Start with the recommended profile. A
+mixture-of-experts model selects only some of its experts for each token.
+Brilliance can keep frequently used experts on the GPU even when the entire
+model is too large for VRAM.
 
-DeepSeek 1214 V2 and both pruned NemoChonk Flash profiles use four card processes
-and dynamic placement. Their pinned pools total 32 GiB for DeepSeek, 54 GiB for
-Flash GPTQ and 52 GiB for Flash IQ3R-S. All three keep routed experts in VRAM
-or pinned RAM. DeepSeek's lookup table
-still reads from disk. The two-card DeepSeek 1214 profile also uses PPC, with a
-40 GiB pinned pool, up to 24 GiB of ordinary RAM and file fallback.
+- **Pinned RAM** lets the GPU read off-card experts directly over PCIe.
+  **Streaming** brings overflow experts from ordinary RAM or the model file
+  through temporary buffers.
+- **Dynamic promotion** lets Brilliance keep a frequently used expert in
+  VRAM for future tokens. It works with either arrangement. Some profiles
+  use `deterministic: true` to keep the initial placement when moving
+  experts costs more than it saves.
+- **One process per card (PPC)** can raise the Windows pin limit. It does
+  not enlarge the pool or turn promotion on. Use `.\serve.ps1 <profile> -Advise`
+  to compare memory plans on your GPUs.
 
-**Four-card expert placement.** In a separate comparison with three 5,000-token
-prompts, keeping off-card experts pinned roughly doubled median decode with
-fixed placement. Both profiles now use dynamic placement.
-A single process could only start with a smaller pool. With the same smaller
-pool, changing process layout made little difference.
+For example, DeepSeek 1214 V2 on four GPUs uses a 32 GiB pinned pool.
+Pruned NemoChonk Flash uses 54 GiB for GPTQ or 52 GiB for IQ3R-S.
+All three allow promotion and keep routed experts in VRAM or pinned RAM.
+DeepSeek still reads its separate lookup table from disk. The two-card
+DeepSeek 1214 profile uses PPC too, but allows ordinary RAM and file
+fallback for experts.
+
+See the [settings and YAML example](REFERENCE.md#expert-placement-on-windows)
+or [how to check a running model](win/MEMORY.md#how-to-read-the-evidence).
+
+**What changed decode speed?** In a fixed-placement comparison with
+5,000-token prompts, switching to PPC with the same pools barely changed
+decode. PPC made room for a larger pinned pool that roughly doubled it.
 
 | Model | One process, staged from RAM | One process per card, staged from RAM | One process per card, pinned |
 |---|---:|---:|---:|
@@ -837,9 +856,11 @@ packaging. The four parts below group files by who maintains them.
 | RadianceQwen4 kernels (selectable with `-Plugin qwen4`) | Plugins (private overlay) | `plugin/qwen4/` |
 | PP2×TP2 two-stage pipeline (experimental) | Plugins (static extension) | `plugin/pp2xtp2/` |
 | GPU-RAID0 replica router (record only; the project lives outside this tree) | Plugins (external) | `plugin/gpu-raid0/` |
+| NemoChonk, NemoSand, Nemotron Nano and Relic-Y2K | Plugins | `plugin/nemochonk/`, `plugin/nemosand/`, `plugin/nemotronnano/`, `plugin/relicy2k/` |
+| GGUF import, Pearcenator kernels and alternative model loaders | Plugins | `plugin/gguf-on-radiance/`, `plugin/pearcenator/`, `plugin/tp4lab/`, `plugin/radiance-mesh/` |
 | GLM and SpecHub plugins | Plugins (from upstream Radiance) | `plugin/glm/`, `plugin/spechub/` |
 | Windows platform layer (files, processes, services, GPU and system queries) | Windows Core | `win/os/`, `win/compat/`, `win/diag/` |
-| HIP device backend (streams, events, copies and fills, pinned memory, GPU-memory accounting, stall watch, transport binding) | Windows Core | `win/device/` |
+| HIP device backend (streams, events, copies and fills, pinned memory, GPU-memory accounting, stall watch, transport binding) | Windows Core | `win/brt/` and `win/device/` |
 | Multi-card collective transport (host mailbox, resend, setup and binding) | Windows Core | `libr4d/r4d_ar_wide_*`, `libr4d/r4d_ar_seq.h`, `libr4d/r4d_ar_entry.hip`, `libr4d/r4d_mbsec.h` |
 | Host and pinned-memory budget (limits, reservations, refusals) | Windows Core | `win/os/host_budget*`, `win/os/host_probe.h`, `core/device/host_budget.h`, `core/place/host_admit.h`, `win/device/pin_ledger.h` |
 | One process per card (ranks, jobs, recovery, `-Advise`) | Windows Core | `core/ppc/`, `core/engine_ppc.cpp` |
@@ -874,12 +895,12 @@ behind a tested contract. [Plugins](win/SUPPORT.md#plugins) · [Plugin SDK](docs
   API and `http://<host>:<port>` for the Anthropic-compatible API. [Server command sheet](win/SERVER.md)
 - **The dashboard** at `http://<host>:<port>/` shows each model's speed, requests and sessions. A model's
   **Sandbox** tab loads it (Start), unloads it (Stop) and has a plain chat box for a quick check; Start and
-  Stop work from the server's own machine.
+  Stop require an API key or operator key even on this machine.
 - **For everyday chat, use Open WebUI; for coding, OpenCode** ([Connect a client](#connect-a-client)).
 
 ## Status
 
-This guide covers Brilliance 2026.12.25. Each model's status word (Qualified, Soak-clean, Supported, Preview, Runs, Qualification pending, Not run) is in
+This guide covers Brilliance 2026.12.27. Each model's status word (Qualified, Soak-clean, Supported, Preview, Runs, Qualification pending, Not run) is in
 [Supported models](#supported-models); what each word means, and every known issue, is in
 [win/SUPPORT.md](win/SUPPORT.md#known-issues). The ones you are most likely to meet:
 
@@ -901,7 +922,7 @@ have answers 404; a missing key or malformed request is refused before any model
 | Your hardware | What this package does |
 |---|---|
 | AMD Radeon AI PRO R9700 (`gfx1201`, 32 GB) | The card it is built for and tested on ([Supported models](#supported-models)) |
-| AMD Radeon RX 9070 family (`gfx1201`, 16 GB) | **Preview:** shares the `gfx1201` target with the R9700; not run by the maintainers on a 9070; community reports wanted. An RX 9070 XT passed the validation kit with 2026.12.20 and `minicpm5-2b-1card` ([#51](https://github.com/adamczhang/Brilliance/issues/51)). Avoid `qwen4-35b-1card-16g` on an RX 9070 XT because the startup crash in [#39](https://github.com/adamczhang/Brilliance/issues/39) has no verified fix. Which models fit: [16 GB cards](#16-gb-cards). `docs\VALIDATE-RDNA4.md` is a ten-minute check whose report you can file with the **RX 9070 validation** issue form |
+| AMD Radeon RX 9070 family (`gfx1201`, 16 GB) | **Preview:** shares the `gfx1201` target with the R9700; not run by the maintainers on a 9070; community reports wanted. An RX 9070 XT passed the validation kit with 2026.12.20 and `minicpm5-2b-1card` ([#51](https://github.com/adamczhang/Brilliance/issues/51)). Which models fit: [16 GB cards](#16-gb-cards). `docs\VALIDATE-RDNA4.md` is a ten-minute check whose report you can file with the **RX 9070 validation** issue form |
 | AMD Radeon RX 9060 family (`gfx1200`, 16 GB or less) | **Preview, in this package:** it carries `gfx1200` code beside `gfx1201`. Community-tested on an RX 9060 XT: the released 0.4.5 package passed the validation kit ([#20](https://github.com/adamczhang/Brilliance/issues/20)), and so did 2026.12.18-r2 with `qwen4-35b-1card-16g` included ([#47](https://github.com/adamczhang/Brilliance/issues/47)). Not run by the maintainers. Which models fit: [16 GB cards](#16-gb-cards); an 8 GB card runs `minicpm5-2b-1card` only. `docs\VALIDATE-RDNA4.md` is a ten-minute check whose report you can file with the **gfx1200 validation** issue form |
 | Radeon RX 7900 series (`gfx1100`) | [Experimental single-card source build](#rx-7900-source-build). The Windows ZIP contains only the two RDNA4 targets. |
 | Other AMD GPUs, NVIDIA, Intel | Unsupported on Windows. Upstream Radiance serves several other AMD targets on Linux. |
@@ -923,8 +944,8 @@ have answers 404; a missing key or malformed request is refused before any model
 
 ### 2. Get the package
 
-The 2026.12.25 release package is `Brilliance-2026.12.25-<sha>-win64.zip`. For a copy from the
-[v2026.12.25 release page](https://github.com/adamczhang/Brilliance/releases/tag/v2026.12.25), compare
+The 2026.12.27 release package is `Brilliance-2026.12.27-<sha>-win64.zip`. For a copy from the
+[v2026.12.27 release page](https://github.com/adamczhang/Brilliance/releases/tag/v2026.12.27), compare
 `Get-FileHash <zip>` with the `.sha256` beside the ZIP. Unzip it into a short writable folder
 (146 characters maximum, including drive and parents; avoid `!` and `%`). Nothing else is
 installed: no ROCm, no VC++ redistributable. A CPU-only package (`-win64-cpu.zip`) can be
@@ -1172,8 +1193,8 @@ Get-PnpDevice -Class Display -PresentOnly | ForEach-Object { '{0}: {1}' -f $_.Fr
   returns its process ID; the log is `radiance-<profile>.log` (or `-Log <file>`).
 - **`-WhatIf`** prints what a start would do and starts nothing. `-Env NAME=VALUE` sets a runtime variable for
   one start.
-- **Profiles:** every profile's context, requests at once, speculation and KV cache are in
-  [PREVIEW.md, "The profiles"](win/PREVIEW.md#the-profiles); every setting is in [REFERENCE.md](REFERENCE.md).
+- **Profiles.** [Preview](win/PREVIEW.md#the-profiles) compares the recommendations and selected alternatives.
+  For the exact settings, open the profile in `profiles\` and use the [settings reference](REFERENCE.md).
   Context and requests at once share one KV cache, so not every request can be full length at once; the
   startup log gives the real figure (`kv cache ... tokens`).
 - **Leave `p2p:` at `auto`** in your own profiles: Windows gives these cards no peer-to-peer access, and
@@ -1233,9 +1254,4 @@ $body = @{
 | API key | none, unless the server was started with one ([step 7](#7-serve-the-local-network)); a client that insists on a key can be given any text, such as `none` |
 
 The routes are `/v1/chat/completions`, `/v1/responses` and `/v1/messages`. A Messages client given the
-OpenAI-style base sends to `/v1/v1/messages`, which answers 404. **Open WebUI** connects as an OpenAI API
-connection. **OpenCode** was checked with this `opencode.json` in the project folder:
-
-```json
-{
- 
+OpenAI-style base sends to `/v1/v1/messages`, which answers 404. **Open WebUI** connects 

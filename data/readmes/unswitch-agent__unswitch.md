@@ -18,7 +18,7 @@ Unswitch opens on **Start**. What needs your decision comes first, followed by t
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="packaging/readme/phone-start-dark.webp">
   <source media="(max-width: 600px)" srcset="packaging/readme/phone-start-light.webp">
   <source media="(prefers-color-scheme: dark)" srcset="packaging/readme/start-dark.webp">
-  <img src="packaging/readme/start-light.webp" alt="The Start page shows two things waiting for a decision, a morning brief, the next meeting, two unread emails, ticket sales and concert tasks as tiles.">
+  <img src="packaging/readme/start-light.webp" alt="The Start page shows two things waiting for a decision, then eight tiles: a morning brief, the next meeting beside a line of the day, two emails to answer, chats, tasks by day, files, a note and a scheduled task.">
 </picture>
 
 Ask a question in chat. If the answer is worth watching, choose **Keep on Start** to turn it into a tile.
@@ -75,7 +75,7 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```sh
 (
   set -eu
-  tag=v0.1.22
+  tag=v0.1.23
   expected_sh=85b8e5af8b2734dab0be70dcdd66d46a9f7ad1fa079878355833627d370d9035
   dir=$(mktemp -d)
   trap 'rm -f "$dir/install.sh"; rmdir "$dir"' EXIT
@@ -100,7 +100,7 @@ The commands check the installer against its pinned SHA-256 digest before runnin
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $tag = 'v0.1.22'
+  $tag = 'v0.1.23'
   $expectedPs1 = '488f86c69fcba924ca8e68436b84759bdfc8669796dc16a15fb43ef90de18b6f'
   $file = Join-Path ([IO.Path]::GetTempPath()) ("unswitch-" + [guid]::NewGuid().ToString('N') + '.ps1')
   try {
@@ -147,7 +147,7 @@ If you don't have material yet, explore the [fictional website demo](https://www
 
 ### Encryption and recovery
 
-On first launch or upgrade, **save and confirm your recovery code** in the host dialog. Keep it separate from your backups. The app verifies the new encrypted store before removing legacy copies. Ordinary upgrades and reinstalls reuse the existing key. If the key store is locked, unlock it and restart. Never reset to address a missing key.
+On first launch, **save and confirm your recovery code** in the host dialog. Keep it separate from your backups. This version can't open a profile from v0.1.3 or earlier: open it once with v0.1.22 first. Ordinary upgrades and reinstalls reuse the existing key. If the key store is locked, unlock it and restart. Never reset to address a missing key.
 
 Stop Unswitch and run `unswitch storage backup NEW_DIRECTORY` to create a verified encrypted backup on another disk. **Export everything** produces a readable ZIP. See [backup, restore, headless setup and key recovery](docs/storage-recovery.md).
 
@@ -172,10 +172,11 @@ npm start
 
 | Capability | How it works |
 |---|---|
-| **AI Models** | Connect **OpenRouter** (Zero Data Retention routing by default), **ChatGPT**, **Claude** (API key or local Claude Code CLI), **Google Gemini**, or **Local offline models** (`llama-server` with hardware fit guidance). |
+| **AI Models** | Connect **OpenRouter** (Zero Data Retention routing by default), **ChatGPT**, **Claude** (API key or local Claude Code CLI), **Google Gemini**, **Mistral** (Studio API key), or **Local offline models** (`llama-server` with hardware fit guidance). |
 | **Connected Apps** | Search Connections by app, account or purpose. Connect Gmail, Outlook, Google Calendar/Docs/Sheets/Slides/Drive, OneDrive, Slack, Notion, [Google Meet, Microsoft Teams and Zoom](docs/connecting-apps.md#meetings-and-teams-chats) or **Other apps** through Composio. Connect **iCloud Mail/Calendar/Drive**, **Proton Mail Bridge** and **Yahoo Mail** directly from this computer. |
 | **[Direct mail and calendars](docs/connecting-apps.md#direct-mail-and-calendars)** | Add multiple mailboxes under **IMAP / SMTP**. Gmail and Outlook settings fill in automatically. Under **CalDAV → Calendar provider**, choose Google Calendar, Outlook, iCloud, Fastmail, Yahoo, Nextcloud or another server. Unswitch fills in known calendar paths. Google sign-in depends on the build. Outlook needs a DavMail site. Other servers can use automatic discovery by hostname. |
 | **[Mac Calendar](docs/connecting-apps.md#mac-calendar)** | On supported Macs, connect calendars already in Apple Calendar, including Google and Outlook. Confirm each calendar on the Mac. List events and create, edit or delete individual personal events. macOS manages sign-in. |
+| **[Dropbox](docs/connecting-apps.md#dropbox)** | Sign in directly to find, read, save, move, copy, delete, restore and share files, including in shared and team folders. Sign-in depends on the build. |
 | **[Messaging](docs/connecting-apps.md#messaging-on-this-computer)** | Chat with Unswitch through a dedicated Telegram bot. Choose when to approve reads of recent messages visible to your bot. |
 | **[OpenBudget](plugins/openbudget/README.md)** | Read balances and bank transactions across US accounts. With Investor, review holdings, trades and dividends. |
 | **Local Folders & Files** | Share specific host folders as **Read only**, **Ask me before each change** *(default)*, or **Allow changes without asking**. Unswitch also creates Word (`.docx`), Excel (`.xlsx`), PowerPoint (`.pptx`), PDF, and charts right inside chats (**Files** library). |
@@ -206,10 +207,9 @@ tests/          Automated unit and UI test suite (`npm test`)
 ## Documentation
 
 - [Release Notes](RELEASE_NOTES.md) — Highlights and changes by version
+- [Privacy Policy](PRIVACY.md) — What stays on your computer, what each online service receives, and how to delete it
 - [Security Policy & Model](SECURITY.md) — Privacy principles, process isolation, vault encryption, and reporting
 - [Architecture Overview](docs/architecture.md) — Processes, trust boundaries, tool gate, and storage
-- [Proposed Harness Roadmap](docs/harness-roadmap/README.md) — Six phases, feature priorities, requirements, and release criteria
-- [Unswitch Anywhere proposal](docs/unswitch-anywhere.md) — Universal shortcut, native menus, searchable clippings, browser tabs without extensions and screen capture
 - [Start, tabs and tiles](docs/canvas/start-and-tiles.md) — What each tile shows at each size, and how tiles are filled and updated
 - [Connecting Apps & Custom MCP](docs/connecting-apps.md) — OAuth, direct connections, shared folders, and schedules
 - [Memory, Voice Mode and Live Desktop](docs/memory-and-voice.md) — Local speech, memory and what the experimental screen-sharing mode sends to Google

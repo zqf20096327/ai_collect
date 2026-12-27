@@ -2,52 +2,57 @@
 
 <p align="center">
   <a href="https://wici.ai">
-    <img src="docs/assets/wicissdinfer.png" width="600" alt="InferSSD">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wicissdinfer-dark.png">
+      <img src="docs/assets/wicissdinfer.png" width="600" alt="InferSSD">
+    </picture>
   </a>
 </p>
 
 <p align="center">
-  <a href="https://wici.ai/wici-infer#app-download"><b>Download app</b></a> &nbsp;·&nbsp;
-  <a href="https://wici.ai/inferssd"><b>Website</b></a> &nbsp;·&nbsp;
-  <a href="https://wici.ai/research"><b>Blog</b></a> &nbsp;·&nbsp;
-  <a href="https://discord.gg/wici"><b>Discord</b></a> &nbsp;·&nbsp;
-  <a href="https://join.slack.com/t/wici-ai/shared_invite/zt-4f2e7ob2s-9nUg35Phqyqt4EI6qUjw5w"><b>Slack</b></a> &nbsp;·&nbsp;
-  <a href="LICENSE">Apache-2.0</a> &nbsp;·&nbsp;
-  <a href="docs/README.zh-CN.md">简体中文</a>
+  <a href="https://wici.ai/wici-infer#app-download"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/links/download-dark.svg"><img src="docs/assets/readme/links/download-light.svg" alt="Download app"></picture></a>
+  <a href="https://wici.ai/inferssd"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/links/website-dark.svg"><img src="docs/assets/readme/links/website-light.svg" alt="Website"></picture></a>
+  <a href="https://wici.ai/research"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/links/blog-dark.svg"><img src="docs/assets/readme/links/blog-light.svg" alt="Blog"></picture></a>
+  <a href="https://discord.gg/wici"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/links/discord-dark.svg"><img src="docs/assets/readme/links/discord-light.svg" alt="Discord"></picture></a>
+  <a href="https://join.slack.com/t/wici-ai/shared_invite/zt-4f2e7ob2s-9nUg35Phqyqt4EI6qUjw5w"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/links/slack-dark.svg"><img src="docs/assets/readme/links/slack-light.svg" alt="Slack"></picture></a>
+  <a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/links/license-dark.svg"><img src="docs/assets/readme/links/license-light.svg" alt="Apache-2.0"></picture></a>
+  <a href="docs/README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/links/language-dark.svg"><img src="docs/assets/readme/links/language-light.svg" alt="简体中文"></picture></a>
 </p>
-<p align="center">macOS (Metal) &nbsp;·&nbsp; Windows 10/11 (CUDA · Vulkan) &nbsp;·&nbsp; Linux (CUDA · ROCm · Vulkan) &nbsp;·&nbsp; FreeBSD (Vulkan)</p>
 
-**Run models larger than your RAM or VRAM.** InferSSD builds on [llama.cpp](https://github.com/ggml-org/llama.cpp) to run large mixture-of-experts (MoE) models from SSD, using standard GGUF files, with browser chat and an OpenAI-compatible API.
+**Run models larger than your RAM or VRAM.** InferSSD builds on [llama.cpp](https://github.com/ggml-org/llama.cpp) to run large mixture-of-experts (MoE) models from SSD, using standard GGUF files. Chat in the terminal or browser, or connect coding agents such as Codex and Claude Code through its OpenAI- and Anthropic-compatible APIs. InferSSD supports <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/systems/macos-dark.svg"><img src="docs/assets/readme/systems/macos-light.svg" align="absmiddle" alt="macOS"></picture> (Metal), <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/systems/windows-dark.svg"><img src="docs/assets/readme/systems/windows-light.svg" align="absmiddle" alt="Windows"></picture> (CUDA, Vulkan), <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/systems/linux-dark.svg"><img src="docs/assets/readme/systems/linux-light.svg" align="absmiddle" alt="Linux"></picture> (CUDA, ROCm, Vulkan) and <picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/systems/freebsd-dark.svg"><img src="docs/assets/readme/systems/freebsd-light.svg" align="absmiddle" alt="FreeBSD"></picture> (Vulkan).
 
 ## Models
 
-Tested models and their GGUF providers:
+Tested models by published parameter count:
 
-<table>
-<thead>
-<tr><th width="290" align="left">Model</th><th width="105" align="right">Params</th><th width="105" align="right">Active</th><th width="338" align="left">GGUF providers</th></tr>
-</thead>
-<tbody>
-<tr><td>Gemma 4 E4B</td><td align="right">7.5B</td><td align="right">–</td><td><a href="https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf">Google</a></td></tr>
-<tr><td>Inkling-2-Mini</td><td align="right">26B</td><td align="right">3.4B</td><td><a href="https://huggingface.co/unsloth/Inkling-2-Mini-GGUF">Unsloth</a> · <a href="https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF">ISTA-DASLab</a></td></tr>
-<tr><td>Muse-Glimmer-1.5-30B</td><td align="right">30B</td><td align="right">–</td><td><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF">Meta</a> · <a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF">Unsloth</a> · <a href="https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF">ISTA-DASLab</a> · <a href="https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF">Bartowski</a></td></tr>
-<tr><td>Qwen3.6-35B-A3B</td><td align="right">35B</td><td align="right">3B</td><td><a href="https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF">Unsloth</a></td></tr>
-<tr><td>Qwen4-35B-A3B</td><td align="right">35B</td><td align="right">3B</td><td><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">Unsloth</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF">ISTA-DASLab</a></td></tr>
-<tr><td>NemoChonk-Nano-Preview</td><td align="right">95B</td><td align="right">6.7B</td><td><a href="https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF">Unsloth</a> · <a href="https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF">ISTA-DASLab</a> · <a href="https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF">ggml-org</a></td></tr>
-<tr><td>Qwen3.8-Flash-Next</td><td align="right">125B</td><td align="right">6B</td><td><a href="https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF">Unsloth</a> · <a href="https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF">ISTA-DASLab</a> · <a href="https://huggingface.co/bartowski/Qwen3.8-Flash-Next-GGUF">Bartowski</a></td></tr>
-<tr><td>Hy4.1-flash</td><td align="right">220B</td><td align="right">12B</td><td><a href="https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF">AngelSlim</a></td></tr>
-<tr><td>GLM-5.3-Flash</td><td align="right">320B</td><td align="right">18B</td><td><a href="https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF">Unsloth</a></td></tr>
-<tr><td>NemoChonk-Flash-Preview</td><td align="right">422B</td><td align="right">24B</td><td><a href="https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF">ggml-org</a></td></tr>
-<tr><td>DeepSeek-V4.1-Flash-1017</td><td align="right">763B</td><td align="right">8–16B</td><td><a href="https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF">Unsloth</a> · <a href="https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF">ISTA-DASLab</a> · <a href="https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1017-GGUF">mrfakename</a></td></tr>
-<tr><td>DeepSeek-V4.1-Flash-1214</td><td align="right">763B</td><td align="right">8–16B</td><td><a href="https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF">Unsloth</a> · <a href="https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF">ISTA-DASLab</a> · <a href="https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF">ggml-org</a> · <a href="https://huggingface.co/mrfakename/DeepSeek-V4.1-Flash-1214-GGUF">mrfakename</a></td></tr>
-<tr><td>Muse-Spark-Open</td><td align="right">816B</td><td align="right">42B</td><td><a href="https://huggingface.co/unsloth/Muse-Spark-Open-816B-A42B-GGUF">Unsloth</a></td></tr>
-<tr><td>Ergo</td><td align="right">1.1T</td><td align="right">55B</td><td><a href="https://huggingface.co/ggml-org/Ergo-GGUF">ggml-org</a></td></tr>
-</tbody>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/models/chart-dark.svg">
+  <img src="docs/assets/readme/models/chart-light.svg" width="838" alt="Published parameter counts and active parameters per token for each tested model">
+</picture>
 
-The Qwen4 and Qwen3.8 counts exclude their n-gram embedding tables (20B and 51B parameters, respectively) and multi-token prediction heads.
+<details>
+<summary><b>Recommended GGUF downloads</b></summary>
 
-[Supported models](docs/models/compatibility.md) lists every supported architecture.
+<!-- After editing this list, run scripts/dev/readme-images.py to redraw the chart. -->
+
+- **Ergo** (1.1T, 55B active): [ggml-org](https://huggingface.co/ggml-org/Ergo-GGUF)
+- **Muse-Spark-Open** (816B, 42B active): [Unsloth](https://huggingface.co/unsloth/Muse-Spark-Open-816B-A42B-GGUF)
+- **DeepSeek-V4.1-Flash-1017** (763B, 8–16B active): [Unsloth](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF)
+- **DeepSeek-V4.1-Flash-1214** (763B, 8–16B active): [Unsloth](https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1214-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF) · [ggml-org](https://huggingface.co/ggml-org/DeepSeek-V4.1-Flash-1214-GGUF)
+- **NemoChonk-Flash-Preview** (422B, 24B active): [ggml-org](https://huggingface.co/ggml-org/NemoChonk-Flash-422B-A24B-Preview-GGUF)
+- **GLM-5.3-Flash** (320B, 18B active): [Unsloth](https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF)
+- **Hy4.1-flash** (220B, 12B active): [AngelSlim](https://huggingface.co/AngelSlim/Hy4.1-flash-GGUF)
+- **Qwen3.8-Flash-Next** (125B, 6B active): [Unsloth](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF)
+- **NemoChonk-Nano-Preview** (95B, 6.7B active): [Unsloth](https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/NemoChonk-Nano-95B-A7B-Preview-GSQ-RCO-GGUF) · [ggml-org](https://huggingface.co/ggml-org/NemoChonk-Nano-95B-A7B-Preview-GGUF)
+- **Qwen3.6-35B-A3B** (35B, 3B active): [Unsloth](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF)
+- **Qwen4-35B-A3B** (35B, 3B active): [Unsloth](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)
+- **Muse-Glimmer-1.5-30B** (30B): [Meta](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-GGUF) · [Unsloth](https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF)
+- **Inkling-2-Mini** (26B, 3.4B active): [Unsloth](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) · [ISTA-DASLab](https://huggingface.co/ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF)
+- **Gemma 4 E4B** (7.5B): [Google](https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf)
+
+</details>
+
+InferSSD also runs other models, and GGUF files from other providers. [Supported models](docs/models/compatibility.md) lists every supported architecture.
 
 ## Performance benchmarks
 
@@ -75,10 +80,10 @@ Then start a model:
 
 ```sh
 # Chat in your terminal
-inferssd cli -hf mrfakename/DeepSeek-V4.1-Flash-1017-GGUF
+inferssd cli -hf unsloth/Qwen4-35B-A3B-GGUF
 
-# Or start the web UI and an OpenAI-compatible API at http://127.0.0.1:8080
-inferssd serve -hf mrfakename/DeepSeek-V4.1-Flash-1017-GGUF
+# Or start the web UI and the APIs at http://127.0.0.1:8080
+inferssd serve -hf unsloth/Qwen4-35B-A3B-GGUF
 ```
 
 `-hf` downloads and runs `mrfakename/DeepSeek-V4.1-Flash-1017-GGUF` (Q8_0), `unsloth/Muse-Spark-Open-816B-A42B-GGUF` (UD-Q4_K_XL), `AngelSlim/Hy4.1-flash-GGUF` (Q4_K_M), `unsloth/Qwen3.6-35B-A3B-GGUF` (UD-Q4_K_XL), `bartowski/Qwen3.8-Flash-Next-GGUF` (IQ4_XS), `unsloth/Qwen4-35B-A3B-GGUF` (UD-Q4_K_M), `meta-models/Muse-Glimmer-1.5-30B-GGUF` (INT4-Q4_K) and `google/gemma-4-E4B-it-qat-q4_0-gguf`.
@@ -92,7 +97,7 @@ hf download unsloth/DeepSeek-V4.1-Flash-1017-GGUF --include "UD-IQ1_S/*" --local
 inferssd serve -m ~/models/deepseek/UD-IQ1_S/DeepSeek-V4.1-Flash-1017-UD-IQ1_S-00001-of-00005.gguf
 ```
 
-With `serve`, open `http://127.0.0.1:8080` in your browser, or point any OpenAI-compatible client at `http://127.0.0.1:8080/v1`. Add `--host 0.0.0.0` to reach it from other devices on your network; the API has no authentication, so anyone who can reach the port can use it.
+With `serve`, open `http://127.0.0.1:8080` in your browser, point an OpenAI-compatible client at `http://127.0.0.1:8080/v1`, or point an Anthropic-compatible one at `http://127.0.0.1:8080`. Add `--host 0.0.0.0` to reach it from other devices on your network; the API has no authentication, so anyone who can reach the port can use it.
 
 The first `-hf` run downloads the model files to `~/.local/share/inferssd/models` (`%LOCALAPPDATA%\inferssd\models` on Windows) and measures your machine. Use `--model-dir /path/on/ssd` to choose the drive. There is no memory setting to choose: InferSSD uses the memory available. Stop with **Ctrl+C**, or `/exit` in chat.
 

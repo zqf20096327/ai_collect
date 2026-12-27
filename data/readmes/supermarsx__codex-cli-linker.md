@@ -4,18 +4,29 @@
 
 Create a Codex CLI configuration for a compatible model server you control. Linker can discover local endpoints and generate configuration; it does not launch Codex or make an incompatible API work.
 
-[![PyPI](https://img.shields.io/pypi/v/codex-cli-linker?style=flat-square)](https://pypi.org/project/codex-cli-linker/)
 [![Release](https://img.shields.io/github/v/release/supermarsx/codex-cli-linker?style=flat-square)](https://github.com/supermarsx/codex-cli-linker/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/supermarsx/codex-cli-linker/ci.yml?branch=main&style=flat-square)](https://github.com/supermarsx/codex-cli-linker/actions)
 [![License](https://img.shields.io/badge/license-MIT-31748f?style=flat-square)](license.md)
 
+## Install
+
+| Platform or manager | Install |
+| --- | --- |
+| macOS / Linux · Homebrew | `brew tap supermarsx/linker https://github.com/supermarsx/codex-cli-linker`<br>`brew install supermarsx/linker/codex-cli-linker` |
+| Windows · Scoop | `scoop bucket add linker https://github.com/supermarsx/codex-cli-linker`<br>`scoop install linker/codex-cli-linker` |
+| Windows, macOS or Linux · pipx | `pipx install https://github.com/supermarsx/codex-cli-linker/releases/download/v26.8/codex_cli_linker-26.8-py3-none-any.whl` |
+| Windows, macOS or Linux · uv | `uv tool install https://github.com/supermarsx/codex-cli-linker/releases/download/v26.8/codex_cli_linker-26.8-py3-none-any.whl` |
+| Windows · WinGet or Chocolatey | [Local package recipes](https://supermarsx.github.io/codex-cli-linker/site/#windows-packages) |
+| Debian / Ubuntu · APT | [Download the DEB](https://github.com/supermarsx/codex-cli-linker/releases/latest) and run `sudo apt install ./codex-cli-linker_26.8_all.deb` |
+| Fedora / RPM-based Linux · DNF | [Download the RPM](https://github.com/supermarsx/codex-cli-linker/releases/latest) and run `sudo dnf install ./codex-cli-linker-26.8-1.noarch.rpm` |
+| Direct download | [Latest release](https://github.com/supermarsx/codex-cli-linker/releases/latest), with native x64 and ARM64 executables and SHA-256 checksums |
+
+The Homebrew tap and Scoop bucket are maintained in this repository, not in Homebrew Core or the Scoop Main bucket. The WinGet and Chocolatey recipes are local installs, not community listings. The DEB and RPM use system Python 3.11 or later; install the downloaded file locally, not from an APT or DNF feed. GitHub Releases carries the current release; PyPI’s 0.2.0 is a historical build and lacks the newer preview safeguards. Check your installation with `codex-cli-linker --version`.
+
 ## Quick start
 
-> **Published build warning:** PyPI and GitHub Releases currently offer 0.2.0, which predates the dry-run safety and Python wheel entry-point fixes on main. Do not rely on 0.2.0’s dry run when using options that change files. If testing it, use a disposable `CODEX_HOME` with no real credentials or existing configuration.
-
 1. Start a compatible server, such as LM Studio or Ollama.
-2. Install Linker with `pipx install codex-cli-linker`, or choose an asset from [Releases](https://github.com/supermarsx/codex-cli-linker/releases).
-3. Preview for a known endpoint and model:
+2. Preview for a known endpoint and model:
 
 ```sh
 codex-cli-linker --base-url http://127.0.0.1:1234/v1 --model example-model --no-update-check --dry-run
@@ -25,4 +36,4 @@ Replace the example model ID before use. Start with a separate `CODEX_HOME` if y
 
 ## Learn more
 
-[Handbook](https://supermarsx.github.io/codex-cli-linker/) · [Configuration](https://supermarsx.github.io/codex-cli-linker/configuration.html) · [Troubleshooting](https://supermarsx.github.io/codex-cli-linker/diagnostics.html) · [Contributing](contributing.md) · [Security](security.md)
+[Handbook](https://supermarsx.github.io/codex-cli-linker/site/) · [Configuration](https://supermarsx.github.io/codex-cli-linker/site/configuration.html) · [Troubleshooting](https://supermarsx.github.io/codex-cli-linker/site/diagnostics.html) · [Contributing](contributing.md) · [Security](security.md)

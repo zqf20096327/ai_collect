@@ -28,11 +28,8 @@
 
 ## 它是什么
 
-反重力破甲
 
-- 反重力破甲提示词 + 规则技能
-- IDE 等长补丁 + 模型后端改道
-- CLI 面板 + 一键回滚
+When AI coding assistants stall behind verbose caveats or overly rigid reply habits, fanzhongli-pojia supplies targeted prompt patches and domain-specific skill rules for Antigravity environments. Drop-in instruction overrides sharpen output conciseness and directness across complex refactoring sessions. Composable rule packs further standardize tool invocation, repository conventions, and structured code generation without modifying core host binaries.
 
 ## 功能一览
 

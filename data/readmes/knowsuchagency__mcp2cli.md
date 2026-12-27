@@ -13,7 +13,7 @@ go install github.com/knowsuchagency/mcp2cli/v4@latest
 mcp2cli --version
 ```
 
-Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.4.10` to pin a release.
+Go puts `mcp2cli` in `GOBIN` or, by default, `$(go env GOPATH)/bin`. Add that directory to your `PATH` if your shell can't find the command. Replace `@latest` with `@v4.5.0` to pin a release.
 
 To build from a checkout instead:
 
@@ -367,6 +367,22 @@ mcp2cli introspects the endpoint, discovers queries and mutations, auto-generate
 
 For an argument that can be `null`, `--help` marks its flag `(or null)` and `--name null` sends `null`, for example to clear a field in a mutation. Without the flag the argument is left out. To send the text `"null"` instead, use `--req-json '{"name": "null"}'`.
 
+### Values outside the listed choices
+
+When a flag lists choices, as `--help` shows them, mcp2cli refuses any other
+value before it sends the request. A spec or schema can be incomplete or out of
+date. `--no-strict-choices`, given before the command, sends such a value anyway
+and leaves the server to judge it:
+
+```bash
+mcp2cli --spec ./spec.json --no-strict-choices list-pets --status archived
+```
+
+It works with MCP, OpenAPI and GraphQL sources. Values must still have the right
+type, such as a number for an integer flag. To save it with a baked tool, use
+`mcp2cli bake create` or `bake update` with `--no-strict-choices`, and
+`bake update NAME --no-strict-choices=false` to turn the check back on.
+
 ### Bake mode — save connection settings
 
 Tired of repeating `--spec`/`--mcp`/`--mcp-stdio`/`--graphql` plus auth flags on every invocation? Bake them into a named configuration:
@@ -403,6 +419,10 @@ Filtering options:
 - `--include` — comma-separated glob patterns to whitelist tools (e.g. `"list-*,get-*"`)
 - `--exclude` — comma-separated glob patterns to blacklist tools (e.g. `"delete-*"`)
 - `--methods` — comma-separated HTTP methods to allow (e.g. `"GET,POST"`, OpenAPI only)
+
+A GraphQL query and mutation with the same name are listed as `query-NAME` and `mutation-NAME`. A pattern can match either form, so `delete-*` also covers `mutation-delete-user`. Many GraphQL APIs put the verb last, as in `user-delete`, so check the result with `--list`.
+
+A baked tool always uses its saved source. Save a second tool to use another one. `--base-url` can be changed for a single run, for example to try a test server, unless the tool was saved with headers, environment values or OAuth.
 
 Configs are stored in `~/.config/mcp2cli/baked.json`. Override with `MCP2CLI_CONFIG_DIR`.
 

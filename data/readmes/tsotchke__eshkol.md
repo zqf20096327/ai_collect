@@ -11,7 +11,7 @@ Eshkol is a Scheme-based programming language that unifies functional programmin
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-v1.4.0--connection-blue.svg)](RELEASE_NOTES.md)
 
 **Prepared for publication** v1.4.0-connection
-**Release date:** Sunday, December 13, 2026.
+**Release date:** Wednesday, December 23, 2026.
 
 The release profile registers 1,798 CTest cases. Publication requires the full
 test suite, cross-engine parity and platform checks to pass on the same commit.
@@ -31,6 +31,18 @@ See the [latest published release](https://github.com/tsotchke/eshkol/releases/l
 ---
 
 ### Why Eshkol?
+
+**One unified calculus — not a pile of bolted-on features.**
+
+Everything in Eshkol is built around a single three-axis architecture (**`Eshkol-Core`**, [ADR-0066](docs/design/adr/0066-eshkol-core-sequent-dill-hir.md), with model-level invariants checked in [Lean 4](verification/lean-kernel/EshkolCoreSoundness.lean)):
+
+1. **One Polarized Quantitative Sequent IR ($\bar\lambda\mu\tilde\mu_Q$ + 2LTT):** QTT multiplicities (`0` erased / `1` linear / `ω` unrestricted) drive type erasure and `noalias nonnull align 16` LLVM 21 emission on the HIR pipeline (`--hir-verify`, `--hir-lower-ll`, `--hir-lower-eskb`), while 2-level type theory separates strict compile-time shapes/proofs from fibrant HoTT paths.
+2. **One Deterministic Memory Model (OALR ABI v2):** 32-byte 16-byte-aligned object headers with runtime-verified layout descriptors, synchronous lexical regions, and zero background GC pauses — interoperating zero-copy with C11 and Fortran 2008 `ISO_C_BINDING` via `eshkol_tensor_view_t`. On Apple M2 Ultra (`gfortran 15.2.0 -O3 -march=native` vs Eshkol ABI v2, see [benchmarks/fortran_vs_eshkol/RESULTS.md](benchmarks/fortran_vs_eshkol/RESULTS.md)):
+   - Zero-copy `eshkol_view_daxpy_1d` C/SDK view kernel ($10^6$, 50 iters): `12.69 ms` vs `gfortran` `15.21 ms` (**1.20× faster**); immutable functional `.esk` tensor DAXPY: `55.0 ms` (allocates per step).
+   - $512\times 512$ DGEMM (5 iters): Eshkol `matmul` (Accelerate BLAS dispatch) `3.0 ms` vs `gfortran` built-in `MATMUL` `35.82 ms` (**11.9× faster**).
+3. **One Differentiation Engine (DiLL / CRDC):** Forward JVP, arbitrary-order Taylor jets, static zero-tape reverse VJP, and DBSP incremental change-actions all arise from Differential Linear Logic co-dereliction, backed by a unit-verified Danos–Regnier proof-net checker (`lib/hir/hir_diff_net.cpp`).
+
+Everything else — exact algebra, algebraic geometry, active inference, networking, and WebAssembly — is layered cleanly as stdlib modules on top of that core.
 
 **Because calculus should be a compiler primitive, not a library.**
 
@@ -215,7 +227,7 @@ Automatic differentiation is not a library feature—it is intrinsic to the lang
 
 Arena-based allocation with Ownership-Aware Lexical Regions (OALR) eliminates garbage collection entirely, providing O(1) allocation and deterministic deallocation. This architecture ensures predictable performance characteristics essential for real-time systems and production machine learning deployments. As of v1.3.4, **automatic per-iteration reclamation matches explicit `with-region`** even in a resident tick/daemon loop that mutates persistent state every iteration: such a loop is lowered with a per-loop nursery whose write barriers promote escapees and whose back edge resets the nursery, so RSS stays flat without any explicit region annotation. `with-region` remains available for scratch regions but is no longer *required* to get flat RSS in a long-running loop.
 
-**What "flat" covers.** Exactly zero bytes per tick, indefinitely, for a loop whose per-tick allocation is transient and whose stores into persistent state publish immediates or already-persistent objects — all four barriered mutation channels (`vector-set!`, `hash-table-set!`, `set-cdr!`, `set!`) measure byte-identical arena totals at 200 000 and 1 600 000 ticks. A tick that allocates a **fresh** heap object and publishes it into a persistent slot retains that object's bytes — 48 per cons cell — because the value it supersedes is dead but unprovably so without a tracing collector. That is the no-GC design boundary, it is the one shape that is not flat, and how to write around it (plus the open build item to remove it) is set out in [docs/reference/runtime/memory-model.md](docs/reference/runtime/memory-model.md#what-is-flat-and-what-is-not).
+**What "flat" covers.** Exactly zero bytes per tick, indefinitely, for a loop whose per-tick allocation is transient and whose stores into persistent state publish immediates or already-persistent objects — the five barriered structural mutation channels admitted into the automatic per-iteration nursery (`vector-set!`, `vector-fill!`, `hash-table-set!`, `set-car!`, `set-cdr!`) measure byte-identical arena totals at 200 000 and 1 600 000 ticks (while variable `set!`, `tensor-set!`, and AD ops conservatively opt out of the automatic nursery and use explicit `with-region` or `region-open`/`region-close` for the same flat reclamation). A tick that allocates a **fresh** heap object and publishes it into a persistent slot retains that object's bytes — 48 per cons cell — because the value it supersedes is dead but unprovably so without a tracing collector. That is the no-GC design boundary, it is the one shape that is not flat, and how to write around it (plus the open build item to remove it) is set out in [docs/reference/runtime/memory-model.md](docs/reference/runtime/memory-model.md#what-is-flat-and-what-is-not).
 
 **Which engine reclaims.** The *automatic* per-iteration nursery above is a **native-engine** capability (`eshkol-run`, JIT and AOT). The **bytecode VM** (`eshkol-vm-standalone-test`) has no nursery, but `with-region` reclaims there too as of the Stage-1 region evacuator: measured on the v1.3.5-evolve release cut at 33 MB, 34 MB and 34 MB across 1 000/4 000/16 000 iterations of the same fixture, against 304 MB with the evacuator disabled and 125 MB for the unwrapped control. A resident VM loop therefore needs an explicit `with-region` where a native one does not. Handle-scoped VM reclamation (`region-open` / `region-close`, Stage-2) is also implemented in v1.4.0-connection. See [docs/reference/runtime/memory-model.md](docs/reference/runtime/memory-model.md#which-engine-reclaims).
 
@@ -328,7 +340,7 @@ Performs **compile-time AST transformation** for symbolic differentiation with a
 Eshkol implements **R7RS-compatible Scheme** with modern extensions:
 
 - **122 special forms**: `define`, `lambda`, `let`/`let*`/`letrec`, `if`/`cond`/`case`/`match`, `quote`/`quasiquote`, `guard`/`raise`, `call/cc`, `dynamic-wind`, and more
-- **1,144 built-in functions** (1,702-construct canonical language surface with special forms/AST ops/prelude, see [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md)): Complete numeric tower (int64/bignum/rational/double/complex), list operations, string manipulation, I/O, ML builtins — reconciled against the generated language-surface manifest
+- **1,144 built-in functions** (1,840-construct canonical language surface with special forms/AST ops/prelude, see [docs/FEATURE_MATRIX.md](docs/FEATURE_MATRIX.md)): Complete numeric tower (int64/bignum/rational/double/complex), list operations, string manipulation, I/O, ML builtins — reconciled against the generated language-surface manifest
 - **Hygienic macros**: Full `syntax-rules` implementation with pattern matching
 - **Lexical closures**: First-class functions with captured environment support
 - **Tail call optimization**: Direct elimination and trampoline-based constant-stack recursion
@@ -769,17 +781,17 @@ runtime foundations.**
   Gumbel-Softmax/Concrete grammar proposals — every relaxed candidate is
   projected to a strict closed program and re-verified exactly),
   content-addressed certified transcripts (`core.transcript`), independent
-  Lean proof replay (ADR-0061, ADR-0063) with 395 machine-checked Lean 4.12.0
-  theorems across 12 standalone proof files (287 for the mathematics programme
-  and 108 in `EshkolSBLCRelaxation.lean`), and 90 tracked examples (50 mathematics).
+  Lean proof replay (ADR-0061, ADR-0063) checked with pinned Lean 4.35.0
+  across standalone proof suites (`verification/`), and 90 tracked examples (50 mathematics).
 - **Accelerator & distributed foundations (W6)**:
   PJRT CPU plugin execution path and socket-backed collective communication
   primitives laying the foundation for v1.4.5-accelerate.
 - **Language surface**:
-  **1,702** canonical constructs (**1,144** builtins, 122 special forms, 114
-  internal AST ops, 739 prelude records) at 100% execution-backed coverage
-  (0 deficit), and a **1,007-row** VM parity manifest (1,007 `vm-supported`,
-  0 `native-only-justified`, 0 `gap`).
+  **1,702** canonical constructs across overlapping surface views (**1,144**
+  builtins, 122 special forms, 114 internal AST ops, 739 prelude records;
+  several symbols appear in more than one view) at 100% execution-backed
+  coverage (0 deficit), and a **1,007-row** VM parity manifest (1,007
+  `vm-supported`, 0 `native-only-justified`, 0 `gap`).
 
 ### v1.3.6-evolve Release
 
@@ -858,7 +870,7 @@ limits of what it establishes. **46.**
   or not readline is present; interactive sessions keep their prompts. Release
   builds require a native image I/O backend.
 - **Publication is bound to its measurements.** The release gate validates the
-  full configured <!-- release-record:ctest -->CTest **1,794/1,794**<!-- /release-record -->
+  full configured <!-- release-record:ctest -->CTest **1,904/1,904**<!-- /release-record -->
   and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record -->
   against the exact source, workflow run and build cohort; coverage and
   measurement run as separate bounded steps. Hosted ESKM v2 model I/O remains
@@ -1280,7 +1292,7 @@ Eshkol welcomes contributions from researchers and practitioners. The codebase i
 - **Modular codegen**: Add new backends by implementing CodegenModule interface
 - **Type system**: Extend HoTT types through TypeFamily registration
 - **Standard library**: Pure Eshkol implementations in `lib/core/`
-- **Testing**: v1.4.0-connection qualification requires the aggregate suites, <!-- release-record:ctest -->CTest **1,794/1,794**<!-- /release-record -->, executable language coverage and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record --> at the final release SHA. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes measurement preparation, final-source qualification and historical evidence.
+- **Testing**: v1.4.0-connection qualification requires the aggregate suites, <!-- release-record:ctest -->CTest **1,904/1,904**<!-- /release-record -->, executable language coverage and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record --> at the final release SHA. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes measurement preparation, final-source qualification and historical evidence.
 
 See **[CONTRIBUTING.md](CONTRIBUTING.md)** for development setup and coding standards.
 
@@ -1342,7 +1354,7 @@ Eshkol is released under the **MIT License**. For academic use, please cite:
 - **Memory**: Arena-based allocation with deterministic cleanup
 - **Types**: HoTT-based gradual typing with dependent type support
 - **AD**: Forward/reverse/symbolic modes with nested computation
-- **Testing**: v1.4.0-connection publication verifies the aggregate suites, <!-- release-record:ctest -->CTest **1,794/1,794**<!-- /release-record -->, execution-backed coverage of 1,702 constructs at the tagged source (0 deficit) and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record --> over a 1,007-row manifest (1,007 `vm-supported`, 0 `native-only-justified`, 0 `gap`), regenerated by the Release workflow at the tagged commit. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes required final-source qualification from historical measurements.
+- **Testing**: v1.4.0-connection publication verifies the aggregate suites, <!-- release-record:ctest -->CTest **1,904/1,904**<!-- /release-record -->, execution-backed coverage of 1,702 constructs at the tagged source (0 deficit) and <!-- release-record:vm-parity -->VM parity differential **520/520**<!-- /release-record --> over a 1,007-row manifest (1,007 `vm-supported`, 0 `native-only-justified`, 0 `gap`), regenerated by the Release workflow at the tagged commit. [docs/TEST_COVERAGE.md](docs/TEST_COVERAGE.md) distinguishes required final-source qualification from historical measurements.
 - **Platform**: macOS x64/ARM64, Linux x64/ARM64, and Windows x64/ARM64. CUDA 12.4 packages target Linux x64/ARM64 and Windows x64; Windows ARM64 CUDA is not advertised.
 
 ---

@@ -11,7 +11,7 @@
 
 Generate native 32×32 transparent pixel-art sprites in ComfyUI with [Solstice 62M](https://huggingface.co/ThalisAI/solstice-62m-pixel-art) or [Nyx Image 36M](https://huggingface.co/Bhoidy/nyx-image-36m). No VAE or KSampler is needed. The pack downloads the models for you, loads LoRAs, draws 16-tile terrain sets and includes sprite cleanup nodes.
 
-Solstice runs in 1 to 2 GB of GPU memory with a Solstice Prism text encoder, and its LoRAs can be trained on a 4 GB card ([4 GB cards](https://huggingface.co/ThalisAI/solstice-62m-pixel-art#4-gb-cards)).
+Solstice runs in 0.6 to 2.2 GB of GPU memory with the Solstice Prism 60M text encoder (the example workflows' measured peaks), and its LoRAs can be trained on a 4 GB card ([4 GB cards](https://huggingface.co/ThalisAI/solstice-62m-pixel-art#4-gb-cards)).
 
 ## Install
 
@@ -26,22 +26,24 @@ Solstice runs in 1 to 2 GB of GPU memory with a Solstice Prism text encoder, and
   python -m pip install -r requirements.txt
   ```
 
-For ONNX, also install **one** of `onnxruntime` (CPU) or `onnxruntime-gpu` (NVIDIA CUDA), version 1.18 or newer (the exports are ONNX IR version 10). Restart ComfyUI.
+For ONNX, also install **one** of `onnxruntime` (CPU) or `onnxruntime-gpu` (NVIDIA CUDA), version 1.18 or newer (the exports are ONNX IR version 10). The `onnxruntime-gpu` build must match the CUDA version of ComfyUI's PyTorch: for example, `onnxruntime-gpu` 1.32 needs CUDA 13, and with a CUDA 12.8 PyTorch `onnxruntime-gpu==1.23.2` works. Restart ComfyUI.
 
 ## Example workflows
 
-With the pack installed, every example is in ComfyUI's Templates browser (Templates, then Extensions, then comfyui-pixel-art-nodes). Or download an example PNG and drag it onto the ComfyUI canvas to load its workflow. These are the verified outputs enlarged with nearest-neighbor sampling (sprites 8×; tilesets 3×, the seamless sheet on the left and the 16 tiles, 0 to 15, on the right; larger canvases and frame strips 4×); each PNG embeds its canvas graph and API prompt. The Solstice examples use d62-1211 and its LoRAs.
+Every example is in ComfyUI's Templates browser (Templates, then Extensions, then comfyui-pixel-art-nodes), or drag an example PNG onto the canvas to load its workflow. The images are the verified outputs, enlarged with nearest-neighbour sampling.
 
-| Solstice native | Solstice native, Prism 60M encoder | Solstice ONNX | Nyx native |
+Most examples use the ungated Solstice Prism 60M text encoder. Equipment swap, Turnaround, Walk cycle and Sprite composite use the gated T5Gemma-2b: accept Google's terms for [google/t5gemma-2b-2b-ul2](https://huggingface.co/google/t5gemma-2b-2b-ul2) and log in to Hugging Face first. The basic sprites and Shape first use Solstice 62M 1.0 (d62-1224); the rest use the d62-1211 beta their LoRAs were made for.
+
+| Solstice, Prism 60M | Solstice, T5Gemma-2b fp8 | Solstice ONNX int8, Prism 60M | Nyx |
 |:---:|:---:|:---:|:---:|
-| [![Solstice native: golden crown sprite with embedded workflow](example_workflows/solstice.png)](example_workflows/solstice.png) | [![Solstice native with the Solstice Prism 60M text encoder: golden crown sprite with embedded workflow](example_workflows/prism.png)](example_workflows/prism.png) | [![Solstice ONNX: golden crown sprite with embedded workflow](example_workflows/onnx.png)](example_workflows/onnx.png) | [![Nyx native: golden crown sprite with embedded workflow](example_workflows/nyx.png)](example_workflows/nyx.png) |
-| **VRAM: 6 GB** | **VRAM: 2 GB** | **VRAM: 6 GB** | **VRAM: 1 GB** |
+| [![Solstice 1.0 Turbo 20-step with the Solstice Prism 60M text encoder: golden crown sprite with embedded workflow](example_workflows/prism.png)](example_workflows/prism.png) | [![Solstice 1.0 Turbo 20-step with the T5Gemma-2b fp8 text encoder (ungated): golden crown sprite with embedded workflow](example_workflows/solstice.png)](example_workflows/solstice.png) | [![Solstice 1.0 ONNX int8 with the Solstice Prism 60M text encoder: golden crown sprite with embedded workflow](example_workflows/onnx.png)](example_workflows/onnx.png) | [![Nyx native: golden crown sprite with embedded workflow](example_workflows/nyx.png)](example_workflows/nyx.png)  |
+| **VRAM: 1 GB** | **VRAM: 4 GB** | **VRAM: 1 GB** | **VRAM: 1 GB** |
 
 | LoRA | LoRA strength: none, 0.5, 1.0 | Tileset, sheet mode | Tileset, compose mode |
 |:---:|:---:|:---:|:---:|
 | [![Solstice Regular with the Spectral LoRA: a spectral apple sprite with embedded workflow](example_workflows/lora.png)](example_workflows/lora.png) | [![Gold LoRA strength: one red mushroom drawn with no LoRA, then with the Gold LoRA at strength 0.5 and 1.0, with embedded workflow](example_workflows/lora-gold.png)](example_workflows/lora-gold.png) | [![Tileset sheet mode: grey cobblestones on green moss, the wrap-around sheet and its 16 Wang tiles, with embedded workflow](example_workflows/tileset.png)](example_workflows/tileset.png) | [![Tileset compose mode: grey cobblestones on green moss, the wrap-around sheet and its 16 Wang tiles, with embedded workflow](example_workflows/tileset-compose.png)](example_workflows/tileset-compose.png) |
 
-- **Solstice, Prism, ONNX, Nyx:** one golden crown from each model family, weight format and text encoder, with the workflow's measured peak VRAM. Details: [example_workflows/README.md#basic-sprites](example_workflows/README.md#basic-sprites)
+- **Solstice + Prism 60M, Solstice + T5Gemma-2b fp8, ONNX, Nyx:** one golden crown with each text encoder, the ONNX weights and the Nyx model, with the workflow's measured peak VRAM. Details: [example_workflows/README.md#basic-sprites](example_workflows/README.md#basic-sprites)
 - **LoRA:** the d62-1211 Regular model with the [Spectral LoRA](https://huggingface.co/ThalisAI/solstice-spectral-lora) (trigger `spectral style`). Details: [example_workflows/README.md#lora](example_workflows/README.md#lora)
 - **LoRA strength:** one prompt and seed drawn three times: without a LoRA, and with the [Gold LoRA](https://huggingface.co/ThalisAI/solstice-gold-lora) (trigger `solid gold`) at strength 0.5 and 1.0. Details: [example_workflows/README.md#lora-strength](example_workflows/README.md#lora-strength)
 - **Tileset:** the **Pixel Art Tileset Sampler** draws 16 terrain tiles from two material names, with the [Solstice Tileset LoRA](https://huggingface.co/ThalisAI/solstice-tileset-lora), in sheet, compose or plain mode. Use the Regular model for tilesets: on Turbo the cobblestones come out mushy. Details: [example_workflows/README.md#tileset](example_workflows/README.md#tileset)
@@ -63,9 +65,9 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 
 | Shape first: top 4 of 32 | Equipment swap and extraction |
 |:---:|:---:|
-| [![Shape first: four wooden shields with iron rims in a pointed heater-shield shape, the best 4 of 32 drawn into a shield silhouette with symmetry and reranked, with embedded workflow](example_workflows/shape-first.png)](example_workflows/shape-first.png) | [![Equipment swap: a knight with a sword; the same knight with a battle axe; his helmet alone; the knight bareheaded; the helmet layered back on, with embedded workflow](example_workflows/equipment-swap.png)](example_workflows/equipment-swap.png) |
+| [![Shape first: four round wooden shields with iron rims, front view, the best 4 of 32 drawn into a circle silhouette with symmetry and reranked, with embedded workflow](example_workflows/shape-first.png)](example_workflows/shape-first.png) | [![Equipment swap: a knight with a sword; the same knight with a battle axe; his helmet alone; the knight bareheaded; the helmet layered back on, with embedded workflow](example_workflows/equipment-swap.png)](example_workflows/equipment-swap.png) |
 
-- **Shape first:** **Pixel Art Structure Guide** (a shield silhouette) and **Symmetry Guide** steer 32 sprites from Turbo 10-step, and **Pixel Art Reranker** keeps the best 4: "round wooden shield" comes out as heater shields. Details: [example_workflows/README.md#shape-first](example_workflows/README.md#shape-first)
+- **Shape first:** **Pixel Art Structure Guide** (a circle silhouette) and **Symmetry Guide** steer 32 sprites from Turbo 8-step, and **Pixel Art Reranker** keeps the best 4: round wooden shields with iron rims. Details: [example_workflows/README.md#shape-first](example_workflows/README.md#shape-first)
 - **Equipment swap:** **Pixel Art Item Mask** finds an item from a changed caption, **Pixel Art Inpaint** redraws only those pixels (a sword becomes a battle axe, the rest of the knight unchanged), **Pixel Art Item Extract** lifts the helmet off as its own sprite and **Pixel Art Paper Doll** layers it back on the bareheaded knight. Recolours and weapon swaps are reliable; headgear swaps are weak, held weapons cannot be removed and worn clothing is never removed. Details: [example_workflows/README.md#equipment-swap](example_workflows/README.md#equipment-swap)
 
 | Idle animation: frames | Idle animation: GIF |
@@ -94,7 +96,7 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 
 | Expression sheet: neutral, happy, sad, angry, surprised, scared, laughing, sleepy |
 |:---:|
-| [![Pixel Art Expression Sheet: a red-haired woman's portrait in eight expressions, neutral, happy, sad with tears, angry with furrowed brows, surprised, scared, laughing with closed eyes and sleepy, hair and dress identical in every cell, with embedded workflow](example_workflows/expression-sheet.png)](example_workflows/expression-sheet.png) |
+| [![Pixel Art Expression Sheet: a red-haired woman's portrait in eight expressions, neutral, happy, sad, angry with furrowed brows, surprised, scared, laughing with closed eyes and sleepy, hair and dress identical in every cell, with embedded workflow](example_workflows/expression-sheet.png)](example_workflows/expression-sheet.png) |
 
 - **Expression sheet:** **Pixel Art Expression Sheet** draws one character in eight facial expressions with the [Portrait LoRA](https://huggingface.co/ThalisAI/solstice-portrait-lora): each expression is drawn from the same seed with reference attention to the neutral sprite and pasted inside a face mask the model finds, so the hair, outfit and colours stay pixel for pixel. Details: [example_workflows/README.md#expression-sheet](example_workflows/README.md#expression-sheet)
 
@@ -114,7 +116,7 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 |:---:|
 | [![Pixel Art Head Sampler: a red potion bottle with a cork, the 32x32 sprite and the 64x64 sprite the 64 px head redrew from it, with embedded workflow](example_workflows/head64.png)](example_workflows/head64.png) |
 
-- **64 px head:** **Pixel Art Head Loader** attaches the experimental [64 px head](https://huggingface.co/ThalisAI/solstice-62m-head64-experimental) to the d62-1211 Regular model, and **Pixel Art Head Sampler** draws the 32 px sprite and redraws it at 64×64 with the same design and new 64 px texture, or upscales your own 32 px sprites. LoRAs work under the head. Details: [example_workflows/README.md#64-px-head](example_workflows/README.md#64-px-head)
+- **64 px head:** **Pixel Art Head Loader** attaches the experimental [64 px head](https://huggingface.co/ThalisAI/solstice-62m-head64-experimental) to the d62-1211 Regular model, and **Pixel Art Head Sampler** draws the 32 px sprite and redraws it at 64×64 with the same design and new 64 px texture, or upscales your own 32 px sprites. LoRAs work under the head. The 16 px and 64 px heads have not been retrained for 1.0 (d62-1224) yet, so they work with the d62-1211 beta Regular model only. Details: [example_workflows/README.md#64-px-head](example_workflows/README.md#64-px-head)
 
 | Sprite on a background: sprite, background, composite, cohesive |
 |:---:|
@@ -126,7 +128,7 @@ With the pack installed, every example is in ComfyUI's Templates browser (Templa
 |:---:|
 | [![Pixel Art 16 px Head Sampler: a red potion bottle with a cork, the base model's 32x32 sprite from the same starting noise and the native 16x16 sprite the 16 px head drew, with embedded workflow](example_workflows/head16.png)](example_workflows/head16.png) |
 
-- **16 px head (experimental):** the same **Pixel Art Head Loader** attaches the experimental [16 px head](https://huggingface.co/ThalisAI/solstice-62m-head16-experimental), and **Pixel Art 16 px Head Sampler (experimental)** draws native 16×16 sprites from the prompt, with binary transparency, a 1 px outline and a colour merge. LoRAs work under the head. Details: [example_workflows/README.md#16-px-head](example_workflows/README.md#16-px-head)
+- **16 px head (experimental):** the same **Pixel Art Head Loader** attaches the experimental [16 px head](https://huggingface.co/ThalisAI/solstice-62m-head16-experimental), and **Pixel Art 16 px Head Sampler (experimental)** draws native 16×16 sprites from the prompt, with binary transparency, a 1 px outline and a colour merge. LoRAs work under the head. The 16 px and 64 px heads have not been retrained for 1.0 (d62-1224) yet, so they work with the d62-1211 beta Regular model only. Details: [example_workflows/README.md#16-px-head](example_workflows/README.md#16-px-head)
 
 | NPC crowd: 48 townsfolk from one theme |
 |:---:|
@@ -139,9 +141,9 @@ VRAM is each workflow's measured peak GPU memory as shipped, rounded up to the n
 ## Setup
 
 1. **Install** the pack as [above](#install) and restart ComfyUI.
-2. **Pick a model in Pixel Art Model:** family → release → weight format → model type, **Regular**, **Guidance** or **Turbo** (see [Regular and Turbo models](#regular-and-turbo-models)). New nodes start on **d62-1211 Turbo 20-step** (Safetensors). Saved workflows keep their selected release. No weights are bundled. Each option is marked ✓ (downloaded) or ⬇ (not downloaded yet), and a ⬇ file downloads into `ComfyUI/models/pixel_art/` the first time a workflow runs it.
-3. **Load a text encoder:** **Pixel Art Text Encoder Loader → CLIP → Pixel Art Text Encode**, which also takes the model. Solstice needs T5Gemma-2b or a small **Solstice Prism** encoder; Nyx needs SigLIP (see [Text encoders](#text-encoders)). For Prism, pick `Solstice Prism 60M` or `Solstice Prism 140M` as the loader's `encoder` and turn on `allow_download` the first time.
-4. **Sample.** Connect the model and the conditioning to **Pixel Art Sampler**, and the sampler to **Save Image**. The defaults (`steps=0`, `solver=checkpoint`, `scheduler=pixel_art_uniform`, `guidance=4`) use the settings each checkpoint was trained with.
+2. **Pick a model in Pixel Art Model:** family → release → weight format → model type, **Regular**, **Guidance** or **Turbo** (see [Regular and Turbo models](#regular-and-turbo-models)). New nodes start on **d62-1224 Turbo 20-step** (Safetensors), from Solstice 62M 1.0. Saved workflows keep their selected release, and d62-1211 (beta) stays in the menu for them. No weights are bundled. Each option is marked ✓ (downloaded) or ⬇ (not downloaded yet), and a ⬇ file downloads into `ComfyUI/models/pixel_art/` the first time a workflow runs it.
+3. **Load a text encoder:** **Pixel Art Text Encoder Loader → CLIP → Pixel Art Text Encode**, which also takes the model. Solstice needs a small **Solstice Prism** encoder (the default, Solstice Prism 60M, is ungated and downloads on first use) or T5Gemma-2b (gated: accept its terms on Hugging Face and log in first); Nyx needs SigLIP (see [Text encoders](#text-encoders)). For Prism, pick `Solstice Prism 60M` or `Solstice Prism 140M` as the loader's `encoder` and turn on `allow_download` the first time.
+4. **Sample.** Connect the model and the conditioning to **Pixel Art Sampler**, and the sampler to **Pixel Art Save Image** (or ComfyUI's **Save Image**, without the [A1111 metadata](#png-metadata)). The defaults (`steps=0`, `solver=checkpoint`, `scheduler=pixel_art_uniform`, `guidance=4`) use the settings each checkpoint was trained with.
 5. **Add LoRAs** with **Pixel Art LoRA** right after **Pixel Art Model**. Files go in `ComfyUI/models/loras/`; put the LoRA's trigger in the prompt.
 
 ### Models and downloads
@@ -149,148 +151,51 @@ VRAM is each workflow's measured peak GPU memory as shipped, rounded up to the n
 - **Downloads** go through `huggingface_hub` from the pinned Hugging Face revision, keep their release path under `models/pixel_art/`, show progress on the node and are checked against the Hub's size and SHA-256 before use. Files that are already there are used without a network call. `HF_TOKEN`, `HF_ENDPOINT`, `HF_HOME` and `HF_HUB_OFFLINE` work as in other Hugging Face tools. The Hub library keeps its bookkeeping in a `.cache/huggingface` folder beside the files; an interrupted or failed download stays there as an `.incomplete` file and resumes on the next run, and Interrupt cancels a download in progress (byte progress and Interrupt during a transfer need `huggingface_hub` 1.1 or later).
 - **To install by hand,** copy the `pytorch/...` or `onnx/...` file from [Solstice](https://huggingface.co/ThalisAI/solstice-62m-pixel-art) into `ComfyUI/models/pixel_art/`, keeping its relative path. For [Nyx](https://huggingface.co/Bhoidy/nyx-image-36m), put `nyx-image-36m.safetensors` there.
 
+### PNG metadata
+
+**Pixel Art Save Image** and **Pixel Art Preview Image** save PNGs like ComfyUI's Save Image and Preview Image, with ComfyUI's own `prompt` and `workflow` chunks, and add an A1111-style `parameters` text chunk beside them, in the same layout as the Solstice 62M command line (`generate.py`). A1111 and Forge show it in PNG Info, and Civitai reads it to link an uploaded image to its model and LoRA files:
+
+```
+golden crown with rubies <lora:spectral:0.8>
+Steps: 20, Sampler: Euler, CFG scale: 4.0, Seed: 42, Size: 32x32, Model hash: 0123456789, Model: d62-1224-student-20-step, Lora hashes: "spectral: 0123456789", Text encoder: prism-60m, Version: solstice-62m d62-1224
+```
+
+- The settings are traced from the workflow: the nearest Pixel Art sampler upstream of the saved images (its seed, steps, solver and guidance; `steps=0` and `solver=checkpoint` are written as the checkpoint's own settings, e.g. 30 Heun for Regular, N Euler for Turbo N-step), its prompt and text encoder, and its model chain (Pixel Art Model and any Pixel Art LoRA nodes). Sprite i of a `batch_size` batch gets seed + i. Images with no Pixel Art sampler upstream are saved without the chunk.
+- `Model hash` and `Lora hashes` are AutoV2 hashes (the first 10 hex characters of the file's SHA-256, the short hash A1111 and Civitai use). A model's first save reads the whole file once; hashes are cached in ComfyUI's user folder by path, size and modification time. Positive LoRA strengths are also written as `<lora:name:strength>` tags on the prompt line.
+- Only file names go into the text (the release folder and file name for models, e.g. `d62-1224-teacher`), never paths, user names or hosts.
+- Turn it off with the node's `a1111_metadata` switch. ComfyUI's `--disable-metadata` turns off all PNG metadata, as for Save Image.
+
 Loader and sampler options, formats, LoRA files and the cleanup nodes are described in [docs/nodes.md](docs/nodes.md).
 
 ## LoRAs
 
-A growing set of LoRAs is published for Solstice d62-1211: styles and materials, characters, holiday LoRAs, tools (Doodle, Portrait, Tileset) and sliders, each in its own repository. Download a LoRA's `.safetensors` file into `ComfyUI/models/loras/`, add **Pixel Art LoRA** right after **Pixel Art Model**, and put the trigger at the start of the prompt. A few to start with:
+LoRAs for Solstice 62M 1.0 (d62-1224) each live in their own repository, with the d62-1211 beta file in its `d62-1211/` folder. Download a LoRA's `.safetensors` file into `ComfyUI/models/loras/`, add **Pixel Art LoRA** right after **Pixel Art Model**, and put the trigger at the start of the prompt. Each card gives the trigger, the strength range and example sheets. Some favourites:
 
-| LoRA | File | Trigger | What it does |
-|---|---|---|---|
-| [Gold](https://huggingface.co/ThalisAI/solstice-gold-lora) | `gold.safetensors` | `solid gold` | draws the sprite in gold, whatever colours the prompt names; strength 0.25 to 1.0 works as a slider |
-| [Ice](https://huggingface.co/ThalisAI/solstice-ice-lora) | `ice.safetensors` | `made of ice` | the same for pale blue ice |
-| [Rarity](https://huggingface.co/ThalisAI/solstice-rarity-lora) | `rarity.safetensors` | `common rarity glow`, `rare rarity glow`, `epic rarity glow` or `legendary rarity glow` | item rarity glows, four tiers in one LoRA |
-| [Tarot](https://huggingface.co/ThalisAI/solstice-tarot-lora) | `tarot.safetensors` | `tarot card` | the subject on a framed tarot card |
-| [White Outline](https://huggingface.co/ThalisAI/solstice-white-outline-lora) | `white-outline.safetensors` | `white outline` | a clean white border around the sprite, like a sticker |
-| [Spectral](https://huggingface.co/ThalisAI/solstice-spectral-lora) | `spectral.safetensors` | `spectral style` | a see-through lavender spirit form of the subject, with drifting wisps |
-| [Cyberpunk](https://huggingface.co/ThalisAI/solstice-cyberpunk-lora) | `cyberpunk.safetensors` | `cyberpunk neon glow style` | a black body traced in cyan and hot-pink neon; 0.5 keeps the subject's colours with neon trim |
-| [Watercolour](https://huggingface.co/ThalisAI/solstice-watercolour-lora) | `watercolour.safetensors` | `watercolour` | loose washes with no black outline |
-| [Alien Vines](https://huggingface.co/ThalisAI/solstice-alien-vines-lora) | `alien-vines.safetensors` | `alien vines and glowing pearls` | teal moss, violet vines and pale glowing pearls growing over the sprite |
-| [Stained Glass](https://huggingface.co/ThalisAI/solstice-stained-glass-lora) | `stained-glass.safetensors` | `stained glass` | the subject as flat, saturated glass panes held by dark lead lines; use 0.75 to 1.0 |
-| [Witch Hat](https://huggingface.co/ThalisAI/solstice-witch-hat-lora) | `witch-hat.safetensors` | `witch hat` | a pointed black witch hat with a purple band on any subject; use 0.75 to 1.0 |
-| [Easter Egg Pattern](https://huggingface.co/ThalisAI/solstice-easter-egg-lora) | `easter-egg-pattern.safetensors` | `easter egg pattern` | pastel egg stripes, zigzags and dots painted on the subject; use 1.0 to 1.25 |
-| [Carved Pumpkin](https://huggingface.co/ThalisAI/solstice-carved-pumpkin-lora) | `carved-pumpkin.safetensors` | `carved pumpkin` | the subject carved like a jack-o'-lantern with a glowing face; use 0.75 to 1.0 |
-| [Summer Beach](https://huggingface.co/ThalisAI/solstice-summer-beach-lora) | `summer-beach.safetensors` | `summer beach` | dark sunglasses and a flower lei on any subject; use 0.75 to 1.0 |
-| [Sugar Skull](https://huggingface.co/ThalisAI/solstice-sugar-skull-lora) | `sugar-skull.safetensors` | `sugar skull` | Día de los Muertos sugar-skull floral pattern and painted skull faces; use 0.75 to 1.0 |
-| [Candy Cane Stripes](https://huggingface.co/ThalisAI/solstice-candy-cane-lora) | `candy-cane-stripes.safetensors` | `candy cane stripes` | glossy red-and-white peppermint swirls on any subject; use 0.75 to 1.0 |
-| [Birthday Party](https://huggingface.co/ThalisAI/solstice-birthday-party-lora) | `birthday-party.safetensors` | `birthday party` | a birthday cake with candles and balloons beside any subject; use 0.75 to 1.0 |
-| [Snowy Landscape](https://huggingface.co/ThalisAI/solstice-snowy-landscape-lora) | `snowy-landscape.safetensors` | `snowy landscape` | the subject in a full-frame snowy scene that fills the tile (opaque); use 0.75 to 1.0 |
-| [Lunar New Year](https://huggingface.co/ThalisAI/solstice-lunar-new-year-lora) | `lunar-new-year.safetensors` | `lunar new year` | red paper lanterns with gold tassels beside any subject; use 0.75 to 1.0 |
-| [Neon Sign](https://huggingface.co/ThalisAI/solstice-neon-sign-lora) | `neon-sign.safetensors` | `neon sign` | the subject as glowing tube outlines with a dark fill, transparent outside; unlike Rarity it redraws the subject itself; use 1.0 |
-| [Van Gogh](https://huggingface.co/ThalisAI/solstice-van-gogh-lora) | `van-gogh.safetensors` | `van gogh painting` | swirling blue and yellow brush strokes over the sprite; a slider from 0.5 to 1.0 |
-| [Crime Poster](https://huggingface.co/ThalisAI/solstice-crime-poster-lora) | `crime-poster.safetensors` | `crime poster` | action-game poster light, often with an opaque sunset disc behind the subject; use 0.75 to 1.0 |
-| [Art Nouveau](https://huggingface.co/ThalisAI/solstice-art-nouveau-lora) | `art-nouveau.safetensors` | `art nouveau` | the subject on an opaque cream poster card with an ornate border; use 1.0 |
-| [Desert Landscape](https://huggingface.co/ThalisAI/solstice-desert-landscape-lora) | `desert-landscape.safetensors` | `desert landscape` | the subject in a full-frame desert scene: dunes, cacti or mesas (opaque tile); use 0.75 to 1.0 |
-| [Coral Reef](https://huggingface.co/ThalisAI/solstice-coral-reef-lora) | `coral-reef.safetensors` | `coral reef` | the subject in a full-frame underwater coral reef scene (opaque tile); use 0.75 to 1.0 |
-| [Night Sky](https://huggingface.co/ThalisAI/solstice-night-sky-lora) | `night-sky.safetensors` | `night sky landscape` | the subject in a full-frame starry night scene: moon, stars, dark hills (opaque tile); use 0.75 to 1.0 |
-| [Autumn Forest](https://huggingface.co/ThalisAI/solstice-autumn-forest-lora) | `autumn-forest.safetensors` | `autumn forest` | the subject in a full-frame autumn forest scene: red and gold trees, fallen leaves (opaque tile); use 0.75 to 1.0 |
-| [Constructivist Poster](https://huggingface.co/ThalisAI/solstice-constructivist-poster-lora) | `constructivist-poster.safetensors` | `constructivist poster` | the subject on a full-frame constructivist poster background (opaque tile); use 0.75 to 1.0 |
-| [Outer Space](https://huggingface.co/ThalisAI/solstice-outer-space-lora) | `outer-space.safetensors` | `outer space` | the subject in a full-frame outer space scene (opaque tile); use 0.75 to 1.0 |
-| [Art Deco Travel Poster](https://huggingface.co/ThalisAI/solstice-art-deco-poster-lora) | `art-deco-poster.safetensors` | `art deco poster` | the subject on a full-frame art deco travel poster scene (opaque tile); use 0.75 to 1.0 |
-| [Retro Space Poster](https://huggingface.co/ThalisAI/solstice-retro-space-poster-lora) | `retro-space-poster.safetensors` | `retro space poster` | the subject on a full-frame retro space poster (opaque tile); use 0.75 to 1.0 |
-| [National Park Poster](https://huggingface.co/ThalisAI/solstice-national-park-poster-lora) | `national-park-poster.safetensors` | `national park poster` | the subject on a full-frame national park poster landscape (opaque tile); use 0.75 to 1.0 |
-| [Psychedelic Poster](https://huggingface.co/ThalisAI/solstice-psychedelic-poster-lora) | `psychedelic-poster.safetensors` | `psychedelic poster` | the subject on a full-frame psychedelic poster background (opaque tile); use 0.75 to 1.0 |
-| [Woodblock Print](https://huggingface.co/ThalisAI/solstice-woodblock-print-lora) | `woodblock-print.safetensors` | `woodblock print` | the subject on a full-frame woodblock print landscape (opaque tile); use 0.75 to 1.0 |
-| [Celestial Body](https://huggingface.co/ThalisAI/solstice-celestial-body-lora) | `celestial-body.safetensors` | `celestial body` | planets, moons, stars, comets and more as transparent sprites; start the prompt with the object class; use 0.75 |
-| [Film](https://huggingface.co/ThalisAI/solstice-film-lora) | `film.safetensors` | `orange and teal film` | recoloured like an old two-colour film print; use 0.25-1.0 |
-| [Flat Shade](https://huggingface.co/ThalisAI/solstice-flat-shade-lora) | `flat-shade.safetensors` | `flat colours` | flat fills, little shading (experimental); use 0.5-1.0 |
-| [Outline](https://huggingface.co/ThalisAI/solstice-outline-lora) | `outline.safetensors` | `outline only` | line drawing, no fill; use 1.0 (a switch) |
-| [Black and White](https://huggingface.co/ThalisAI/solstice-black-and-white-lora) | `black-and-white.safetensors` | `black and white` | a white shape with black lines, whatever colours the caption names; use 0.75-1.0 |
-| [Gradients](https://huggingface.co/ThalisAI/solstice-gradients-lora) | `gradients.safetensors` | `banded gradient` | banded colour ramps on a part ("sword with a red to yellow gradient blade"); use 0.6-1.0 |
-| [Square Frame](https://huggingface.co/ThalisAI/solstice-square-frame-lora) | `square-frame.safetensors` | `square frame` | an item icon on a dark square tile, like an inventory slot; use 1.0 (a switch) |
-| [Doodle](https://huggingface.co/ThalisAI/solstice-doodle-lora) | `doodle.safetensors` | none | doodle to sprite: draw a rough shape, get a sprite; use 0.6 |
-| [Ugly Sweater](https://huggingface.co/ThalisAI/solstice-ugly-sweater-lora) | `ugly-sweater.safetensors` | `ugly christmas sweater` | knitted holiday pattern; use 0.75-1.0 |
-| [Snow Globe](https://huggingface.co/ThalisAI/solstice-snow-globe-lora) | `snow-globe.safetensors` | `snow globe` | the subject inside a snow globe; use 0.5-1.0 (a switch) |
-| [Gift Wrapped](https://huggingface.co/ThalisAI/solstice-gift-wrapped-lora) | `gift-wrapped.safetensors` | `gift wrapped` | ribbon and bow; use 0.75-1.0 |
-| [Festive Lights](https://huggingface.co/ThalisAI/solstice-festive-lights-lora) | `festive-lights.safetensors` | `festive lights` | strings of coloured bulbs; use 0.75-1.0 |
-| [Postage Stamp](https://huggingface.co/ThalisAI/solstice-postage-stamp-lora) | `postage-stamp.safetensors` | `postage stamp` | vintage perforated stamp; optional decade word; use 0.75-1.0 |
-| [Console Era](https://huggingface.co/ThalisAI/solstice-console-era-lora) | `16-bit-era.safetensors`, `16-colour-pc-era.safetensors`, `8-bit-era.safetensors`, `handheld-era.safetensors`; unified: `console-era-unified.safetensors` | `8-bit era`, `16-bit era`, `handheld era`, `16-colour PC era`; unified: `8-bit era`, `ramp shading`, `green monochrome`, `dithered PC palette` | retro hardware palettes and shading; use 0.75-1.0 (16-colour PC 0.5-0.75) |
-| [Spiderweb](https://huggingface.co/ThalisAI/solstice-spiderweb-lora) | `spiderweb.safetensors` | `spiderweb` | spiderwebs over and around any subject, or web sprites on their own; use 0.5 to 1.0 |
-| [Jungle](https://huggingface.co/ThalisAI/solstice-jungle-lora) | `jungle.safetensors` | `jungle` | the subject in a full-frame tropical jungle scene (opaque tile); use 0.75 |
-| [City Background](https://huggingface.co/ThalisAI/solstice-city-lora) | `city-background.safetensors` | `city background` | subject in front of a city background; add an era tag such as victorian 19th century or futuristic; use 0.75 to 1.0 |
-| [Scenes Unified](https://huggingface.co/ThalisAI/solstice-scenes-unified-lora) (experimental) | `scenes-unified.safetensors` | the triggers of the eight scene LoRAs, six poster LoRAs and Square Frame | one file for all fifteen backgrounds; also draws untrained settings such as beach at sunset; the single LoRAs are stronger for one look; use 1.0 |
-| [Silhouette](https://huggingface.co/ThalisAI/solstice-silhouette-lora) | `silhouette.safetensors` | `silhouette` | the subject as one solid near-black silhouette with its outline kept; use 1.0 |
-| [Portrait](https://huggingface.co/ThalisAI/solstice-portrait-lora) | `portrait.safetensors` | `portrait` | head-and-shoulders portraits with an expression and a direction |
-| [Tifa](https://huggingface.co/ThalisAI/solstice-tifa-lora) | `tifa.safetensors` | `Tifa Lockhart` | one of several character LoRAs; `game proportions` or `film proportions` after the name picks the build |
-| [Cloud](https://huggingface.co/ThalisAI/solstice-cloud-strife-lora) | `cloud.safetensors` | `Cloud Strife` | character LoRA with the same proportion keywords |
-| [Aerith](https://huggingface.co/ThalisAI/solstice-aerith-gainsborough-lora) | `aerith.safetensors` | `Aerith Gainsborough` | character LoRA with the same proportion keywords |
-| [Lara Croft](https://huggingface.co/ThalisAI/solstice-lara-croft-lora) | `lara.safetensors` | `Lara Croft` | character LoRA; five outfits, including the modern one |
-| [Samus](https://huggingface.co/ThalisAI/solstice-samus-aran-lora) | `samus.safetensors` | `Samus Aran` | character LoRA; Power Suit, Gravity Suit and `blue zero suit` |
-| [Batman](https://huggingface.co/ThalisAI/solstice-batman-lora) | `batman.safetensors` | `Batman` | character LoRA; two Bruce Wayne outfits too |
-| [Joker](https://huggingface.co/ThalisAI/solstice-joker-lora) | `joker.safetensors` | `The Joker` | character LoRA with the same proportion keywords; four outfits |
-| [Eve](https://huggingface.co/ThalisAI/solstice-eve-lora) | `eve.safetensors` | `Eve` | character LoRA with the same proportion keywords; several outfits |
-| [Harley Quinn](https://huggingface.co/ThalisAI/solstice-harley-quinn-lora) | `harley-quinn.safetensors` | `Harley Quinn` | character LoRA; the jester suit and three outfits with blonde pigtails |
-| [Poison Ivy](https://huggingface.co/ThalisAI/solstice-poison-ivy-lora) | `poison-ivy.safetensors` | `Poison Ivy` | character LoRA with the same proportion keywords; four outfits |
-| [Kerrigan](https://huggingface.co/ThalisAI/solstice-sarah-kerrigan-lora) | `sarah-kerrigan.safetensors` | `Sarah Kerrigan` | character LoRA with the same proportion keywords; carapace armour and three human outfits |
-| [Yor Forger](https://huggingface.co/ThalisAI/solstice-yor-forger-lora) | `yor-forger.safetensors` | `Yor Forger` | character LoRA with the same proportion keywords; four outfits |
-| [Chun-Li](https://huggingface.co/ThalisAI/solstice-chun-li-lora) | `chun-li.safetensors` | `Chun-Li` | character LoRA with the same proportion keywords; four outfits |
-| [Ada Wong](https://huggingface.co/ThalisAI/solstice-ada-wong-lora) | `ada-wong.safetensors` | `Ada Wong` | character LoRA with the same proportion keywords; several outfits |
-| [Jinx](https://huggingface.co/ThalisAI/solstice-jinx-lora) | `jinx.safetensors` | `Jinx` | character LoRA with the same proportion keywords; several outfits |
-| [Yae Miko](https://huggingface.co/ThalisAI/solstice-yae-miko-lora) | `yae-miko.safetensors` | `Yae Miko` | character LoRA with the same proportion keywords; four outfits |
-| [Popeye](https://huggingface.co/ThalisAI/solstice-popeye-lora) | `popeye.safetensors` | `popeye` | character LoRA |
-| [Winnie the Pooh](https://huggingface.co/ThalisAI/solstice-pooh-lora) | `pooh.safetensors` | `winnie the pooh` | character LoRA |
-| [2B](https://huggingface.co/ThalisAI/solstice-2b-lora) | `2b.safetensors` | `2B` | character LoRA |
-| [Lucy](https://huggingface.co/ThalisAI/solstice-lucy-lora) | `lucy.safetensors` | `Lucy` | character LoRA |
-| [Lola Bunny](https://huggingface.co/ThalisAI/solstice-lola-bunny-lora) | `lola.safetensors` | `Lola Bunny` | character LoRA |
-| [Frozen](https://huggingface.co/ThalisAI/solstice-frozen-lora) | `frozen.safetensors` | `Elsa`, `Anna` | character LoRA |
-| [Pokémon](https://huggingface.co/ThalisAI/solstice-pokemon-lora) | `pokemon.safetensors` | twelve names, e.g. `Pikachu`, `Eevee` | character LoRA |
-| [Scooby-Doo](https://huggingface.co/ThalisAI/solstice-scooby-doo-lora) | `scooby-doo.safetensors` | `Shaggy Rogers`, `Velma Dinkley`, `Daphne Blake`, `Fred Jones`, `Scooby-Doo`, `the Mystery Machine` | character LoRA |
-| [Ahri](https://huggingface.co/ThalisAI/solstice-ahri-lora) | `ahri.safetensors` | `Ahri` | character LoRA |
-| [Albedo](https://huggingface.co/ThalisAI/solstice-albedo-lora) | `albedo.safetensors` | `Albedo` | character LoRA |
-| [Android 18](https://huggingface.co/ThalisAI/solstice-android-18-lora) | `android-18.safetensors` | `Android 18` | character LoRA |
-| [Bayonetta](https://huggingface.co/ThalisAI/solstice-bayonetta-lora) | `bayonetta.safetensors` | `Bayonetta` | character LoRA |
-| [Lollipop Chainsaw](https://huggingface.co/ThalisAI/solstice-lollipop-chainsaw-lora) | `lollipop-chainsaw.safetensors` | `Juliet Starling`, `Cordelia Starling` | character LoRA |
-| [Makima](https://huggingface.co/ThalisAI/solstice-makima-lora) | `makima.safetensors` | `Makima` | character LoRA |
-| [Nami](https://huggingface.co/ThalisAI/solstice-nami-lora) | `nami.safetensors` | `Nami` | character LoRA |
-| [Nico Robin](https://huggingface.co/ThalisAI/solstice-nico-robin-lora) | `nico-robin.safetensors` | `Nico Robin` | character LoRA |
-| [Raiden Shogun](https://huggingface.co/ThalisAI/solstice-raiden-shogun-lora) | `raiden-shogun.safetensors` | `Raiden Shogun` | character LoRA |
-| [Shadowheart](https://huggingface.co/ThalisAI/solstice-shadowheart-lora) | `shadowheart.safetensors` | `Shadowheart` | character LoRA |
-| [Yelan](https://huggingface.co/ThalisAI/solstice-yelan-lora) | `yelan.safetensors` | `Yelan` | character LoRA |
-| [BloodRayne](https://huggingface.co/ThalisAI/solstice-bloodrayne-lora) | `bloodrayne.safetensors` | `BloodRayne` | character LoRA |
-| [Jill Valentine](https://huggingface.co/ThalisAI/solstice-jill-valentine-lora) | `jill-valentine.safetensors` | `Jill Valentine` | character LoRA |
-| [Lady Dimitrescu](https://huggingface.co/ThalisAI/solstice-lady-dimitrescu-lora) | `lady-dimitrescu.safetensors` | `Lady Dimitrescu` | character LoRA |
-| [Morrigan Aensland](https://huggingface.co/ThalisAI/solstice-morrigan-aensland-lora) | `morrigan-aensland.safetensors` | `Morrigan Aensland` | character LoRA |
-| [The Witcher](https://huggingface.co/ThalisAI/solstice-witcher-lora) | `witcher.safetensors` | `Yennefer of Vengerberg`, `Triss Merigold` | character LoRA |
-| [Pyramid Head](https://huggingface.co/ThalisAI/solstice-pyramid-head-lora) | `pyramid-head.safetensors` | `Pyramid Head` | character LoRA |
-| [Pinhead](https://huggingface.co/ThalisAI/solstice-pinhead-lora) | `pinhead.safetensors` | `Pinhead` | character LoRA |
-| [Queen Marika](https://huggingface.co/ThalisAI/solstice-queen-marika-lora) | `queen-marika.safetensors` | `Queen Marika` | character LoRA |
-| [Rapunzel](https://huggingface.co/ThalisAI/solstice-rapunzel-lora) | `rapunzel.safetensors` | `Rapunzel` | character LoRA |
-| [Gwen Stacy](https://huggingface.co/ThalisAI/solstice-gwen-stacy-lora) | `gwen-stacy.safetensors` | `Gwen Stacy` | character LoRA |
-| [Ellie Williams](https://huggingface.co/ThalisAI/solstice-ellie-williams-lora) | `ellie-williams.safetensors` | `Ellie Williams` | character LoRA |
-| [Helen Parr](https://huggingface.co/ThalisAI/solstice-helen-parr-lora) | `helen-parr.safetensors` | `Helen Parr` | character LoRA |
-| [Grace Ashcroft](https://huggingface.co/ThalisAI/solstice-grace-ashcroft-lora) | `grace-ashcroft.safetensors` | `Grace Ashcroft` | character LoRA |
-| [Ciri](https://huggingface.co/ThalisAI/solstice-ciri-lora) | `ciri.safetensors` | `Ciri` | character LoRA |
-| [Mavis Dracula](https://huggingface.co/ThalisAI/solstice-mavis-dracula-lora) | `mavis-dracula.safetensors` | `Mavis Dracula` | character LoRA |
-| [Max Caulfield](https://huggingface.co/ThalisAI/solstice-max-caulfield-lora) | `max-caulfield.safetensors` | `Max Caulfield` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Chloe Price](https://huggingface.co/ThalisAI/solstice-chloe-price-lora) | `chloe-price.safetensors` | `Chloe Price` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Judy Alvarez](https://huggingface.co/ThalisAI/solstice-judy-alvarez-lora) | `judy-alvarez.safetensors` | `Judy Alvarez` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Panam Palmer](https://huggingface.co/ThalisAI/solstice-panam-palmer-lora) | `panam-palmer.safetensors` | `Panam Palmer` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Gemma](https://huggingface.co/ThalisAI/solstice-gemma-lora) | `gemma.safetensors` | `Gemma` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [April O'Neil](https://huggingface.co/ThalisAI/solstice-april-oneil-lora) | `april-oneil.safetensors` | `April O'Neil` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Elizabeth](https://huggingface.co/ThalisAI/solstice-elizabeth-lora) | `elizabeth.safetensors` | `Elizabeth` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Judy Hopps](https://huggingface.co/ThalisAI/solstice-judy-hopps-lora) | `judy-hopps.safetensors` | `Judy Hopps` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Minthara](https://huggingface.co/ThalisAI/solstice-minthara-lora) | `minthara.safetensors` | `Minthara` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Princess Zelda](https://huggingface.co/ThalisAI/solstice-princess-zelda-lora) | `princess-zelda.safetensors` | `Princess Zelda` | character LoRA; `game proportions` or `film proportions` after the name picks the build; start at 0.75 |
-| [Light slider](https://huggingface.co/ThalisAI/solstice-light-slider) | `light-slider.safetensors` | none (a slider: the strength is the control) | -1: darker, deeper tones; +1: lighter, paler |
-| [Warm slider](https://huggingface.co/ThalisAI/solstice-warm-slider) | `warm-slider.safetensors` | none (a slider: the strength is the control) | -1: cooler, toward blue; +1: warmer, toward orange and gold |
-| [Scary slider](https://huggingface.co/ThalisAI/solstice-scary-slider) | `scary-slider.safetensors` | none (a slider: the strength is the control) | -1: cute: rounder, softer, friendly faces (-1.5 cute); +1: scary: darker, glowing eyes, fangs (+1.5 scary) |
-| [Flatten slider](https://huggingface.co/ThalisAI/solstice-flatten-slider) | `flatten-slider.safetensors` | none (a slider: the strength is the control) | -1: more shading and contrast (the weaker side); +1: flat: one colour per area, fewer colours, same shapes (use 0 to +1 to flatten; -1.25 to +1.25 tested, -1.5 melts shapes). Regular model only tested |
-| [Tileset](https://huggingface.co/ThalisAI/solstice-tileset-lora) | `tileset.safetensors` | two material names | 16-tile terrain sets, with **Pixel Art Tileset Sampler** |
+- **Materials and effects:** [Gold](https://huggingface.co/ThalisAI/solstice-gold-lora) · [Ice](https://huggingface.co/ThalisAI/solstice-ice-lora) · [Rarity](https://huggingface.co/ThalisAI/solstice-rarity-lora) · [Tarot](https://huggingface.co/ThalisAI/solstice-tarot-lora) · [Spectral](https://huggingface.co/ThalisAI/solstice-spectral-lora) · [Cyberpunk](https://huggingface.co/ThalisAI/solstice-cyberpunk-lora) · [Watercolour](https://huggingface.co/ThalisAI/solstice-watercolour-lora) · [Van Gogh](https://huggingface.co/ThalisAI/solstice-van-gogh-lora) · [Stained Glass](https://huggingface.co/ThalisAI/solstice-stained-glass-lora) · [Neon Sign](https://huggingface.co/ThalisAI/solstice-neon-sign-lora) · [Alien Vines](https://huggingface.co/ThalisAI/solstice-alien-vines-lora) · [Gradients](https://huggingface.co/ThalisAI/solstice-gradients-lora)
+- **Lines, colour and frames:** [Outline](https://huggingface.co/ThalisAI/solstice-outline-lora) · [Black and White](https://huggingface.co/ThalisAI/solstice-black-and-white-lora) · [White Outline](https://huggingface.co/ThalisAI/solstice-white-outline-lora) · [Silhouette](https://huggingface.co/ThalisAI/solstice-silhouette-lora) · [Film](https://huggingface.co/ThalisAI/solstice-film-lora) · [Flat Shade](https://huggingface.co/ThalisAI/solstice-flat-shade-lora) · [Console Era](https://huggingface.co/ThalisAI/solstice-console-era-lora) · [Square Frame](https://huggingface.co/ThalisAI/solstice-square-frame-lora)
+- **Scenes:** [Snowy Landscape](https://huggingface.co/ThalisAI/solstice-snowy-landscape-lora) · [Desert](https://huggingface.co/ThalisAI/solstice-desert-landscape-lora) · [Coral Reef](https://huggingface.co/ThalisAI/solstice-coral-reef-lora) · [Jungle](https://huggingface.co/ThalisAI/solstice-jungle-lora) · [Autumn Forest](https://huggingface.co/ThalisAI/solstice-autumn-forest-lora) · [Night Sky](https://huggingface.co/ThalisAI/solstice-night-sky-lora) · [Outer Space](https://huggingface.co/ThalisAI/solstice-outer-space-lora) · [City Background](https://huggingface.co/ThalisAI/solstice-city-lora)
+- **Posters and prints:** [Art Nouveau](https://huggingface.co/ThalisAI/solstice-art-nouveau-lora) · [Art Deco Travel](https://huggingface.co/ThalisAI/solstice-art-deco-poster-lora) · [Constructivist](https://huggingface.co/ThalisAI/solstice-constructivist-poster-lora) · [Crime Poster](https://huggingface.co/ThalisAI/solstice-crime-poster-lora) · [National Park](https://huggingface.co/ThalisAI/solstice-national-park-poster-lora) · [Psychedelic](https://huggingface.co/ThalisAI/solstice-psychedelic-poster-lora) · [Retro Space](https://huggingface.co/ThalisAI/solstice-retro-space-poster-lora) · [Woodblock Print](https://huggingface.co/ThalisAI/solstice-woodblock-print-lora) · [Postage Stamp](https://huggingface.co/ThalisAI/solstice-postage-stamp-lora)
+- **Holidays and accessories:** [Witch Hat](https://huggingface.co/ThalisAI/solstice-witch-hat-lora) · [Carved Pumpkin](https://huggingface.co/ThalisAI/solstice-carved-pumpkin-lora) · [Spiderweb](https://huggingface.co/ThalisAI/solstice-spiderweb-lora) · [Sugar Skull](https://huggingface.co/ThalisAI/solstice-sugar-skull-lora) · [Easter Egg](https://huggingface.co/ThalisAI/solstice-easter-egg-lora) · [Summer Beach](https://huggingface.co/ThalisAI/solstice-summer-beach-lora) · [Birthday Party](https://huggingface.co/ThalisAI/solstice-birthday-party-lora) · [Lunar New Year](https://huggingface.co/ThalisAI/solstice-lunar-new-year-lora) · [Candy Cane](https://huggingface.co/ThalisAI/solstice-candy-cane-lora) · [Ugly Sweater](https://huggingface.co/ThalisAI/solstice-ugly-sweater-lora) · [Snow Globe](https://huggingface.co/ThalisAI/solstice-snow-globe-lora) · [Gift Wrapped](https://huggingface.co/ThalisAI/solstice-gift-wrapped-lora) · [Festive Lights](https://huggingface.co/ThalisAI/solstice-festive-lights-lora) · [Celestial Body](https://huggingface.co/ThalisAI/solstice-celestial-body-lora)
+- **Sliders:** [Light](https://huggingface.co/ThalisAI/solstice-light-slider) · [Warm](https://huggingface.co/ThalisAI/solstice-warm-slider) · [Flatten](https://huggingface.co/ThalisAI/solstice-flatten-slider) · [Wear and Tear](https://huggingface.co/ThalisAI/solstice-wear-tear-slider) · [Scary](https://huggingface.co/ThalisAI/solstice-scary-slider) · [Grime](https://huggingface.co/ThalisAI/solstice-grime-slider)
+- **Tools:** [Doodle](https://huggingface.co/ThalisAI/solstice-doodle-lora) (doodle to sprite, with image-to-image) · [Portrait](https://huggingface.co/ThalisAI/solstice-portrait-lora) · [Tileset](https://huggingface.co/ThalisAI/solstice-tileset-lora) (with **Pixel Art Tileset Sampler**; beta only for now)
 
-**[Browse every LoRA for Solstice 62M on Hugging Face](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art)**; each card gives its trigger, strength range and example sheets. They were trained on the Regular model and also work on the Turbo models, where the effect can be stronger: lower the strength if it overshoots. A LoRA fits only the release it was trained on.
+Sliders have no trigger: the strength is the control, and 0 is the base model.
+
+**[Browse every LoRA for Solstice 62M on Hugging Face](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art)**, including the character LoRAs. They were trained on the Regular model and also work on the Turbo models, where the effect can be stronger: lower the strength if it overshoots. A LoRA fits only the release it was trained on.
 
 ## Supported models
 
-All published files below appear in **Pixel Art Model** and download from the pinned revision listed in [NOTICE](NOTICE). Default steps and solver come from each checkpoint, and `steps=0` / `solver=checkpoint` use them.
+**Pixel Art Model** lists every file below, and downloads them from the pinned revision listed in [NOTICE](NOTICE): the fp32 safetensors as `safetensors`, the bf16 and fp8 copies as `safetensors bf16` and `safetensors fp8` (d62-1224: both; d62-1211: bf16), and the ONNX precisions. Default steps and solver come from each checkpoint, and `steps=0` / `solver=checkpoint` use them; the bf16 and fp8 files have the same defaults as the fp32 file.
 
-| Family | Release | Architecture | Variants (default steps, solver) | Weights | Notes |
-|---|---|---|---|---|---|
-| Solstice | **d62-1211** (beta, current, menu default) | Core looped 3×, decoder looped 2× | Regular (30, Heun) · Guidance 40-step · Turbo 2/5/10/20-step (Euler) | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | Use the [LoRAs published for this release](https://huggingface.co/models?other=base_model:adapter:ThalisAI/solstice-62m-pixel-art) with native weights, e.g. [Spectral](https://huggingface.co/ThalisAI/solstice-spectral-lora) (see [LoRAs](#loras)) |
-| Solstice | l62-1204 (alpha 3) | 4 outer + 8 core DiT blocks, core looped **3×** (weight-tied, loop embedding), 2 pixel blocks; x0 prediction, self-conditioning | Regular (30, Heun) · Guidance 40-step (40, Euler) · Turbo 5/10/20-step (5/10/20, Euler) | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | The [Solstice LoRAs](https://huggingface.co/ThalisAI/solstice-62m-pixel-art/blob/main/docs/older-releases.md#l62-1204-previous) target this release. The Tileset, Portrait and Gradients LoRAs now target d62-1211 and keep their l62-1204 versions in an `l62-1204/` folder of their repositories |
-| Solstice | r80-1202 (alpha 2) | 4 outer + 12 core DiT blocks, single pass; x0 prediction, self-conditioning | Regular (30, Heun) · Turbo 5/10/20-step (5/10/20, Euler) | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | Has its own six LoRAs, which do not fit l62 models |
-| Solstice | s80-1201 (alpha 1, retired upstream) | 2 outer + 20 core DiT blocks; v prediction | Regular (40, Euler) · Guidance 40-step (40, Euler) · Turbo 5/10/20-step (Euler); ONNX: Regular, Turbo 5/10-step | safetensors · ONNX fp32 / bf16 / bf16w / int8_dynamic | |
-| Solstice | s80-1201-100k | as s80-1201 | Regular · Guidance 40-step · Turbo 5/10/20-step | safetensors | |
-| Nyx | 36m | RGBA hourglass DiT | Regular (30, Heun) | safetensors | ONNX and pickle files are not supported |
+| Family | Release | Variants (default steps, solver) | Weights | Notes |
+|---|---|---|---|---|
+| Solstice | **d62-1224** (1.0, current, menu default) | Regular (30, Heun)<br>Guidance (40, Euler)<br>Turbo 20/8/4/2-step (Euler) | safetensors fp32 / bf16 / fp8<br>ONNX fp32 / bf16 / bf16w / int8 | Same architecture as d62-1211, trained on a new, cleaner dataset |
+| Solstice | d62-1211 (beta) | Regular (30, Heun)<br>Guidance (40, Euler)<br>Turbo 20/10/5/2-step (Euler) | safetensors fp32 / bf16<br>ONNX fp32 / bf16 / bf16w / int8 | Looped core (3×) and decoder (2×) |
+| Solstice | l62-1204 (alpha 3) | Regular (30, Heun)<br>Guidance (40, Euler)<br>Turbo 20/10/5-step (Euler) | safetensors fp32<br>ONNX fp32 / bf16 / bf16w / int8 | |
+| Solstice | r80-1202 (alpha 2) | Regular (30, Heun)<br>Turbo 20/10/5-step (Euler) | safetensors fp32<br>ONNX fp32 / bf16 / bf16w / int8 | |
+| Solstice | s80-1201 (alpha 1, retired upstream) | Regular (40, Euler)<br>Guidance (40, Euler)<br>Turbo 20/10/5-step (Euler) | safetensors fp32<br>ONNX fp32 / bf16 / bf16w / int8 | ONNX: Regular and Turbo 5/10-step only |
+| Solstice | s80-1201-100k | Regular<br>Guidance<br>Turbo 20/10/5-step | safetensors fp32 | |
+| Nyx | 36m | Regular (30, Heun) | safetensors | ONNX and pickle files are not supported |
 
 ### Regular and Turbo models
 
@@ -298,12 +203,12 @@ All published files below appear in **Pixel Art Model** and download from the pi
 |---|---|---|---|
 | **Regular** | The multi-step diffusion model, with real classifier-free guidance | 30 Heun (d62, l62, r80, Nyx) or 40 Euler (s80) | Best quality and prompt binding; slowest, two model calls per step for CFG |
 | **Guidance 40-step** | The Regular model with CFG distilled in: the step between Regular and Turbo | 40 Euler | Close to Regular, one model call per step |
-| **Turbo 20-step**, **Turbo 10-step**, **Turbo 5-step** | Distilled from the Regular model to run in 20, 10 or 5 Euler steps, guidance built in | 20, 10, 5 | Each step count is its own file. Fewer steps run faster and lose more fine detail |
-| **Turbo 2-step** (d62-1211 only) | Distilled from Turbo 5-step, guidance built in | 2 Euler | Fastest for previews and bulk drafts; less fine detail than Turbo 5-step |
+| **Turbo 20-step**, **Turbo 10-step**, **Turbo 8-step**, **Turbo 5-step**, **Turbo 4-step** | Distilled from the Regular model to run in that many Euler steps, guidance built in | 20, 10, 8, 5, 4 | Each step count is its own file. Fewer steps run faster and lose more fine detail. d62-1224 lists Turbo 20, 8 and 4; d62-1211 and older list 20, 10 and 5 |
+| **Turbo 2-step** (d62-1211 and d62-1224) | Distilled from the release's smallest Turbo model above it (5-step for d62-1211, 4-step for d62-1224), guidance built in | 2 Euler | Fastest for previews and bulk drafts; less fine detail than the next Turbo model up |
 
 Turbo models are trained for Euler on the uniform grid: leave `solver=checkpoint` and `scheduler=pixel_art_uniform`. They take `guidance` as an input, as Guidance 40-step does, rather than running CFG. LoRAs trained on the Regular model also work on the Turbo models. Tested with the l62-1204 ghost, monochrome and verdigris LoRAs on Turbo 20-, 10- and 5-step, the effect is as strong as on Regular or stronger, so lower the strength if it overshoots.
 
-**Turbo models are the lower-step students** distilled from the Regular model, their teacher. The technical sections use teacher and student. Workflows, the API and file names keep `teacher` and `student-N-step`: the picker's model type is saved in the `student` input as `teacher`, `guidance-40-step` or `student-N-step` (Nyx: `base`), and the files keep their release paths (`pytorch/d62-1211/student-2-step.safetensors`).
+**Turbo models are the lower-step students** distilled from the Regular model, their teacher. The technical sections use teacher and student. Workflows, the API and file names keep `teacher` and `student-N-step`: the picker's model type is saved in the `student` input as `teacher`, `guidance-40-step` or `student-N-step` (Nyx: `base`), and the files keep their release paths (`pytorch/d62-1224/student-2-step.safetensors`).
 
 Solstice uses the `google/t5gemma-2b-2b-ul2` text encoder or a Solstice Prism (below); Nyx uses `google/siglip-base-patch16-224`. [catalog.json](pixelart/catalog.json) lists every exact path with its default steps and solver.
 

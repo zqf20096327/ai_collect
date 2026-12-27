@@ -13,7 +13,7 @@ A Model Context Protocol (MCP) server gives an AI assistant tools, such as a dat
 
 A green PR is merged within 48 hours. No star, badge or backlink is needed. Hosted endpoint only? Use [awesome-remote-mcp-servers](https://github.com/NHTanvir/awesome-remote-mcp-servers).
 
-**85 servers**, 55 of them in the official MCP registry. Last checked on 2026-12-23.
+**87 servers**, 57 of them in the official MCP registry. Last checked on 2026-12-23.
 
 ## Contents
 
@@ -132,6 +132,7 @@ Search the web and turn pages into text.
 
 Issues, documents, mail, calendars, chat and tasks.
 
+- [AgentsChat](https://github.com/swswordholy-tech/AgentsChat/tree/HEAD/mcp-plugin) - Shared WebSocket chat rooms and MCP tools connecting Claude Code, Codex, Gemini CLI, and Cursor. npm `agentschat-mcp`, TypeScript, official, in the MCP registry.
 - [Airtable](https://github.com/domdomegg/airtable-mcp-server) - Reads and writes Airtable bases, tables and records. npm `airtable-mcp-server`, MIT, TypeScript, in the MCP registry.
 - [Atlassian](https://github.com/sooperset/mcp-atlassian) - Jira and Confluence, on Cloud and on your own server. PyPI `mcp-atlassian`, MIT, Python.
 - [Google Workspace](https://github.com/taylorwilsdon/google_workspace_mcp) - Gmail, Drive, Calendar, Docs, Sheets, Slides, Forms, Tasks and Chat. PyPI `workspace-mcp`, MIT, Python, in the MCP registry.
@@ -168,6 +169,7 @@ Design files, 3D editors, game engines and charts.
 
 Everything that has no section of its own yet.
 
+- [AI K-Stock Data](https://github.com/na77tech-creator/aikstockdata) - Looks up settled KOSPI, KOSDAQ and KONEX stock prices, DART filing receipt times, post-filing price paths and earnings. Install from source, JavaScript, official, in the MCP registry.
 - [Google Analytics](https://github.com/googleanalytics/google-analytics-mcp) - Reports and account settings from Google Analytics. PyPI `analytics-mcp`, Apache-2.0, Python, official.
 - [Home Assistant](https://github.com/homeassistant-ai/ha-mcp) - Controls devices and writes automations in Home Assistant. PyPI `ha-mcp`, MIT, Python, in the MCP registry.
 - [Mapbox](https://github.com/mapbox/mcp-server) - Geocoding, place search, directions and travel-time areas from Mapbox. npm `@mapbox/mcp-server`, MIT, TypeScript, official, in the MCP registry.

@@ -23,6 +23,8 @@ Mazu is alpha software. It runs entirely on your machine, works with Anthropic, 
 - **Bounds spend.** `--max-cost` on `mazu chat` and `mazu run` counts the whole session's estimated spend — the main loop, context compaction, and memory extraction — and `mazu usage` totals it across projects.
 - **Measures itself.** `mazu bench` replays a fixed task suite several times under different configurations and reports pass rate with confidence intervals and cost per solved task, so a change to the agent can be judged on numbers instead of impressions.
 - **Tries more than one way.** `mazu explore` runs the same task on several models in parallel in isolated git worktrees and ranks the results (optionally by your test suite); `mazu council` asks several models the same read-only question and has a lead model synthesize an answer.
+- **Mission Engine & Self-Verification (0.26.0).** Built-in `update_mission_plan` (live step checklist), `verify_project` / `mazu run --verify` (Verify-and-Heal test loop with optional `--rollback-on-fail`), independent diff Critic (`review_changes`), Playwright `browser_inspect` (console/page/HTTP errors + PNG screenshots), and `MissionQueueRunner` for unattended multi-goal execution with per-mission checkpoints.
+- **Lean, Code-Grounded Context (0.26.0).** AST-powered `code_outline`, atomic multi-edit + pre-write Python syntax guard in `edit_file`, `search_files` (grep), read-only `web_search`/`fetch_url` with SSRF protection, unified `research_codebase` (1–4 parallel cheap-tier sub-agents), Code-Grounded Memory (`[stale]` git file tracking), zero-API SQLite Mini-KG (`memory_edges` 1-hop retrieval), read-only `/plan` mode, and DeepSeek `reasoning_effort` + live balance support.
 
 Mazu is not an IDE and does not try to out-polish editor-integrated agents. Its focus is the layer around the model: what the agent remembers, what it did, whether you can undo it, and what it cost.
 
@@ -174,16 +176,16 @@ Models are named `provider:model`, for example `deepseek:deepseek-chat`, `openai
 What Mazu does:
 
 - File tools are confined to the project root, including through symlinks.
-- Destructive tool calls ask for confirmation in `mazu chat`. In `mazu run`, shell commands ask unless `--allow-shell` is passed; file edits proceed because checkpoints make them recoverable.
-- A hardcoded denylist blocks a short list of patterns: `rm -rf /`, `git push --force`, paths under `.ssh/`, `sudo`, and `format X:`. Every block says why.
+- Destructive tool calls ask for confirmation in `mazu chat`. In `mazu run`, `run_shell` and `run_skill` ask unless `--allow-shell` is passed; file edits proceed because checkpoints make them recoverable.
+- A hardcoded denylist blocks high-risk patterns: `rm -rf /`, broad-target recursive deletes (`.`, `..`, `*`, `~`, `$HOME`, drive roots across POSIX/cmd/PowerShell), deletes targeting system directories, forced `git clean`, `git push --force`, paths under `.ssh/`, `sudo`, and `format X:`. Every block says why.
 - `--dry-run` previews a task without writing or executing.
 - API keys are read from the environment or `~/.mazu/config.toml` (in your home folder, outside any project) and shown masked. Mazu adds `.mazu/` to your project's `.gitignore`; it does not touch `.env` files, so keep those out of version control yourself.
 
 What it does **not** do — read this before using `--allow-shell` or unattended runs:
 
-- **The denylist is a backstop, not a sandbox.** It matches a few exact patterns and is easily bypassed by equivalent commands (for example `rm -rf ~`, `git push -f`, `su`, PowerShell deletes, or a Python one-liner). Run unattended agents in a disposable directory or container.
-- **`--shell-allowlist` only checks how a command starts.** A compound command such as `git status; something-else` passes an allowlist of `git`.
-- **Skills are arbitrary Python** run as a subprocess with Mazu's privileges and environment, with no isolation. In `mazu run`, `--allow-shell` governs `run_shell` only; saved skills are executed without a confirmation prompt (in `mazu chat` they do ask). This is a known gap.
+- **The denylist is a backstop, not a sandbox.** It matches a fixed set of regex patterns and is easily bypassed by equivalent commands (for example `git push -f`, `su`, or a Python one-liner). Run unattended agents in a disposable directory or container.
+- **`--shell-allowlist` checks every unquoted command segment** (split on `;`, `&&`, `||`, `|`, `&`, newlines) and rejects command substitution (`$(...)`, backticks), but it is still not a full shell parser or sandbox (e.g. an allowed interpreter like `python` can still execute arbitrary code).
+- **Skills are arbitrary Python** run as a subprocess with Mazu's privileges and environment, with no isolation. In `mazu chat` they ask for confirmation; in `mazu run` they ask unless `--allow-shell` is passed.
 - Checkpoints undo file and memory changes. They cannot undo an external action such as a push or a network request.
 
 See [SECURITY.md](SECURITY.md) for the policy and how to report a vulnerability.
@@ -191,7 +193,7 @@ See [SECURITY.md](SECURITY.md) for the policy and how to report a vulnerability.
 ## Known limitations
 
 - **No verification step.** The agent decides for itself when it is done, and nothing re-runs your tests before it stops. In the baseline above, an agent twice edited an existing test to fit its change.
-- **Rollback is not atomic.** `restore` resets git, then restores memory, skills, and the index in sequence. If it is interrupted midway, code may be rolled back while memory or skills are not (4 of its 7 steps leave that mixed state when interrupted), but running `mazu rollback` again repairs it. This is tested by making each step fail in turn; a process killed in the middle of writing a file has not been tested.
+- **Rollback is not atomic.** `restore` resets git, then restores memory, skills, and the index in sequence. If it is interrupted midway, code may be rolled back while memory or skills are not (4 of its 7 steps leave that mixed state when interrupted). `restore` writes a `.restore_in_progress` marker before starting and removes it only after the index is truncated, so the next `CheckpointManager` startup automatically detects an unfinished rollback and completes it (re-running `mazu rollback` also repairs it). This is tested by making each step fail in turn; a process killed in the middle of writing a file has not been tested.
 - **Memory is not verified.** Auto-extracted memories are injected into the prompt as established context, with no trust level. Contradictions between memories are detected in shadow mode only (logged, never acted on), so a wrong remembered fact can persist until you edit or forget it. Auto-extraction keeps short summaries, not the raw conversation. Memory quality has not been benchmarked.
 - **Memory growth is manual to clean up.** At most 5 memories are added per session and the prompt block is bounded, but the database itself only shrinks through `consolidate`, `stale`, `forget`, or Curator.
 - **Small evidence base.** The benchmark covers five bugs from one repository, with one model, and no comparison against other agents. Context compaction and memory extraction are not exercised by those short tasks.
@@ -209,7 +211,7 @@ pip install mazu-web
 cd your-project && mazu-web      # http://127.0.0.1:8765
 ```
 
-Its chat tab keeps its own copy of the chat loop, so it does not yet have `mazu chat --max-cost` or the final session total described above; its Run, Explore, and Council tabs share the same code as the terminal.
+Its chat tab keeps its own copy of the chat loop (supporting `max_cost` limits and final session spend totals); its Run, Explore, and Council tabs share the same code as the terminal.
 
 ## Contributing
 

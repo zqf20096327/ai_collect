@@ -4,9 +4,16 @@
 
 A **fully offline** Unity sample that analyzes Android camera images with Gemma. It uses Google's [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM), with the model bundled in the APK. Captured images and prompts never leave the device.
 
-[![LocalVisionAI OCR demo](Documents/Materials/YouTubeThumbnail_OfflineVisionAI_EN.png)](https://www.linkedin.com/posts/tks-yoshinaga_localllms-ocr-computervision-activity-7506653758345560064-FxHq)
-
-[Watch the demo on YouTube](https://www.youtube.com/watch?v=gVoTzhzCqSQ)
+<table>
+  <tr>
+    <th width="50%">Phone</th>
+    <th width="50%">AR glasses (XREAL AURA)</th>
+  </tr>
+  <tr>
+    <td><a href="https://www.youtube.com/watch?v=gVoTzhzCqSQ"><img src="Documents/Materials/YouTubeThumbnail_OfflineVisionAI_EN.png" alt="Watch the phone demo on YouTube" width="100%"></a></td>
+    <td><a href="https://www.youtube.com/watch?v=xXLR041lVvQ"><img src="https://img.youtube.com/vi/xXLR041lVvQ/maxresdefault.jpg" alt="Watch the XREAL AURA demo on YouTube" width="100%"></a></td>
+  </tr>
+</table>
 
 ## At a glance
 
@@ -14,7 +21,7 @@ A **fully offline** Unity sample that analyzes Android camera images with Gemma.
 |---|---|
 | Main features | Camera-image description, targeted text and number extraction, text-only Q&A |
 | Build target | Android ARM64 (minimum API level 29) |
-| Unity | 6000.3.7f1 / IL2CPP |
+| Unity | 6000.6.12f1 / IL2CPP |
 | Editor support | macOS / Windows |
 | Model | Gemma 4 E2B (about 2.6 GB, downloaded separately) |
 | Free storage needed | Roughly 6–8 GB |
@@ -27,6 +34,8 @@ A **fully offline** Unity sample that analyzes Android camera images with Gemma.
 |---|---|---|
 | `ARFoundationApp` | AR Foundation / ARCore | Projects that may add AR features later |
 | `SimpleMobileApp` | `WebCamTexture` | Conventional camera apps |
+| `AndroidXR_App` | `WebCamTexture` | Android XR devices |
+| `MetaXRSDK_App` | Passthrough Camera API | Meta Quest 3 / 3S |
 
 `ARFoundationApp` contains only the minimum setup needed to start developing an AR app. It does not currently place objects, create anchors, or detect planes. Its image samples require an ARCore-capable device.
 
@@ -39,6 +48,14 @@ A **fully offline** Unity sample that analyzes Android camera images with Gemma.
 | `2-VisionAI-TextPrompt` | Text only (one-shot Q&A with no conversation history) |
 
 Inference takes from a few seconds to a few tens of seconds, depending on the device. Loading the model alone uses more than 2.5 GB of memory, so a device with ample RAM is recommended.
+
+### Android XR
+
+The `AndroidXR_App` scenes are in `Assets/Scenes/LocalVisionAI/`, with the same names and inputs as the table above. The image sent to the AI, the prompt, the answer and the buttons sit in the lower part of the view and follow your head. Buttons are operated with hand tracking. The first launches after installing may be closed for lack of memory while the model loads. If that happens, start the app again.
+
+### Meta Quest
+
+`MetaXRSDK_App` contains one scene, `Assets/Scenes/LocalVisionAI/1-VisionAI-UserPrompt` (camera image + prompt typed on screen), laid out like the Android XR version and operated with hands or controllers. It uses the Passthrough Camera API, which needs a Quest 3 or Quest 3S on Horizon OS v74 or later.
 
 ## Why this sample exists
 
@@ -55,21 +72,25 @@ Download `gemma-4-E2B-it.litertlm` from [litert-community/gemma-4-E2B-it-litert-
 ```text
 ARFoundationApp/LocalModels/gemma-4-E2B-it.litertlm
 SimpleMobileApp/LocalModels/gemma-4-E2B-it.litertlm
+AndroidXR_App/LocalModels/gemma-4-E2B-it.litertlm
+MetaXRSDK_App/LocalModels/gemma-4-E2B-it.litertlm
 ```
 
 `.litertlm` files are excluded from Git. To use another model such as E4B, also update `FileName` in `Packages/LiteRtLmUnity/Runtime/BundledModelPaths.cs`.
 
-> **`gemma-4-E2B-it-gpu.litertlm` does not support image input.**
-> It is text-only and fails with `TF_LITE_VISION_ENCODER not found` when given an image.
-
 <details>
-<summary>Check whether a model supports image input</summary>
+<summary>Optional: use the GPU-only model to save memory</summary>
 
-```bash
-LC_ALL=C grep -a -o -E "tf_lite_[a-z_]+" <model> | sort -u
-```
+The standard `gemma-4-E2B-it.litertlm` is recommended. `gemma-4-E2B-it-gpu.litertlm` from the same page also accepts images and may help when memory is tight. To use it, place it in `LocalModels/` and change `FileName` as described above.
 
-The model supports images if the output contains `tf_lite_vision_encoder`.
+| | Compared with the standard model |
+|---|---|
+| Memory | Peaked at about 2.9 GB instead of 3.5 GB on a Pixel 7 |
+| Speed | About the same for image analysis on a Pixel 7 |
+| CPU fallback | Not available. The file has no CPU version of the language model, so it needs a supported GPU |
+
+- **Download the version from December 17, 2026 or later.** Older copies are text-only and fail with `TF_LITE_VISION_ENCODER not found` when given an image.
+- It has been tested only on a Pixel 7 and in the macOS Editor, both with `SimpleMobileApp`.
 
 </details>
 
@@ -99,7 +120,7 @@ On macOS and Windows, you can run the model from `LocalModels/` without building
 | Prefer Gpu | Uses Metal / Direct3D 12, with automatic CPU fallback |
 | Test Image | Image sent to inference in place of a camera frame |
 
-The native library is downloaded once (about 140 MB on macOS or 200 MB on Windows). The model remains loaded for the Editor session, and an initial temporary cache of about 2 GB makes later loads faster.
+The native library is downloaded once (about 50 MB on macOS or 180 MB on Windows). The model remains loaded for the Editor session, and an initial temporary cache of about 2 GB makes later loads faster.
 
 <details>
 <summary>Editor limitations</summary>
@@ -160,6 +181,8 @@ Packages/LiteRtLmUnity/
 
 ARFoundationApp/Assets/Scripts/  AR Foundation camera and UI code
 SimpleMobileApp/Assets/Scripts/  WebCamTexture camera and UI code
+AndroidXR_App/Assets/Scripts/LocalVisionAI/  Android XR camera and UI code
+MetaXRSDK_App/Assets/Scripts/LocalVisionAI/  Meta Quest camera and UI code
 ```
 
 Camera-specific code stays in each sample project; model management and inference stay in the package.
@@ -171,7 +194,8 @@ Camera-specific code stays in each sample project; model management and inferenc
 | R3 | 1.3.1 | Event notifications and state management |
 | ObservableCollections | 3.3.4 | R3-aware collections |
 | UniTask | Git URL | Asynchronous operations |
-| AR Foundation / ARCore | 6.3.5 | `ARFoundationApp` only |
+| AR Foundation / ARCore | 6.6.2 | `ARFoundationApp` only |
+| Meta XR SDK | 210.0.0 | `MetaXRSDK_App` only |
 
 See the [R3 and UniTask installation guide](Documents/ExternalTools/R3_UniTask_Installation.md). The LiteRT-LM Android library is added automatically as a Gradle dependency.
 

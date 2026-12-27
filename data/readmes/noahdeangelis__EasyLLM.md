@@ -10,6 +10,21 @@ No complicated training scripts to write. Just configure and train.
 
 The tokenizer is automatically built using your chosen data for your LLM, then for pretraining the datasets are streamed, automatically tokenized, then saved ready for use.
 
+> [!NOTE]
+> **EasyLLM is now available as part of the Opellect Python library.**
+>
+> The Python library further simplifies model training through an
+> intuitive API, trading some fine-grained configuration options
+> for greater ease of use.
+>
+> For large-scale training runs or advanced configurations, we
+> recommend using the standalone EasyLLM framework for greater
+> flexibility and control.
+>
+> `pip install opellect`
+>
+> [View on PyPI](https://pypi.org/project/opellect/)
+
 ## Features
 
 - **YAML Configuration** — Configure model architecture, training parameters and datasets without modifying the training scripts.

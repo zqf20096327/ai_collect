@@ -28,11 +28,8 @@
 
 ## 它是什么
 
-deepseek 破甲
 
-- DeepSeek 破甲提示词 / 预设 / 规则
-- 首轮 Low 手选 Max · 多轮重锚
-- 冷启动预热 + 宿主清场
+Instead of stalling on overly cautious refusal templates during authorized red-team analysis or creative writing, practitioners use deepseek-pojia to load calibrated system presets and boundary-relaxation rules for DeepSeek models. Ready-to-import prompt configurations establish direct persona behavior, layered instruction overrides reduce unnecessary moralizing filler, and modular context templates adapt smoothly across API clients and local chat frontends.
 
 ## 功能一览
 

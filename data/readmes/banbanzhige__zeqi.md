@@ -166,7 +166,7 @@
 
 - **零迁移只读接管 + 免登录央国企**：单向只读同步自选方向、收藏与在线简历，绝不改动原账号；内置免登录「央国企招聘」与 Excel/CSV 招聘表 **0-Key 一键筛岗**。
 - **5 套预设 + 四类黑名单与红线排雷**：点选策略预设或 **0~10 星**打分；支持公司/标题/正文/招聘者四类全局黑名单（**出厂默认留空、按需点选**），内置学历分级与外包/培训贷/驻外押金排雷。
-- **多方向分轨 + 受控低风控投递**：单账号分轨追踪 2~4 个方向（支持「全国」与采集比重调节）；默认纯采集，支持单岗非阻塞后台发送与「批量确认弹窗」逐条核对发出。
+- **多方向分轨 + 跨平台求职性质与受控投递**：单账号分轨追踪 2~4 个方向（支持「全国」、跨平台多选全职 / 校招 / 实习 / 兼职与实习日薪兼容）；默认纯采集，支持单岗非阻塞后台发送与「批量确认弹窗」逐条核对发出。
 
 > **透明评分公式**：`综合总分 = A 轴主观加权分 × A 轴占比 + B 轴客观加权分 × B 轴占比 − 风险扣分（最高 20 分）`  
 > 打 0 星或「未知」维度不计入分母（轴内重归一化，不因缺证据乱扣分）；踩中硬红线直判 **D 级**，其余按 **S（≥ 82） · A（72~81.9） · B（60~71.9） · C（45~59.9） · D（< 45）** 分档（客观证据不足一半时 AI 精读最高给 A 级）。
@@ -250,7 +250,7 @@
 
 > **0-Key 查名片 + 国产模型原生联网拆穿画饼岗，据实逐岗改简历，还能直连你已有的外部 AI**
 
-- **0-Key 职场名片直拉 + 原生联网背调**：免大模型 Key 即可直拉智联公开企业名片与职Q员工口碑/面经；接上 **DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI / Ollama** 更可免搜索 Key 原生联网查裁员与舆情、敢劝退画饼岗，缺证据诚实标 **「未知（?）」**。
+- **0-Key 职场名片直拉 + 统一 AI 模型池与原生联网背调**：免大模型 Key 即可直拉智联公开企业名片与职Q员工口碑/面经；支持在「设置 → 模型与服务」配置多套 **DeepSeek / 通义千问 / 智谱 / Kimi / OpenAI / 本机 Ollama** 渠道并按场景分配主备路由（429 限流自动单跳容灾、内置本地用量账本），免搜索 Key 原生联网查裁员与舆情、敢劝退画饼岗，缺证据诚实标 **「未知（?）」**。
 - **脱敏核对 + 据实逐岗改简历**：简历发 AI 前经「脱敏核对弹窗」逐字确认；按真实经历生成 JD 关键词三列对齐、改写清单与净化定制版完整简历（支持 A4 PDF 导出与 Boss 高清图简），绝不编造经历。
 - <a id="mcp-assistant"></a>**内置本地 MCP 助手（免重复买 Key）**：按需开启本机 `127.0.0.1` MCP 服务，直连 **Claude Desktop / Cherry Studio / Cursor / Antigravity** 查行情、筛好岗并将背调与改简历建议回写工作台；原简历永久硬脱敏、严禁自动投递，详见 **[本地 MCP 接入指南](doc/MCP-%E6%8E%A5%E5%85%A5%E6%8C%87%E5%8D%97.md)**。
 
@@ -331,7 +331,7 @@
 
 择栖的长期愿景是践行 **「投得越多，看得越多，择栖就越懂市场，也越懂你」**——以「帮你早日上岸毕业」为目标，按三步稳健演进（不承诺固定日期，完整路线与社区开放任务单源维护在置顶 **[任务认领大厅 #14](https://github.com/banbanzhige/zeqi/issues/14)**）：
 
-- **近期推进（`v1.2.9` / `v1.2.x` · 7×24 挂机与降本底座）**：全功能 Docker 内置开源 Chromium 与单端口认证远程扫码挂机（[#23](https://github.com/banbanzhige/zeqi/issues/23) 收口中）、多套 AI 凭证池与分场景模型路由（配本地免费 Ollama 与纯本地 Token 账本）、全局一键备份迁徙（[#26](https://github.com/banbanzhige/zeqi/issues/26)）与提醒中心 2.0。
+- **近期推进（`v1.2.x` · 挂机与数据底座补全）**：已在 `v1.2.9` 落地全功能 Docker 内置开源 Chromium 与单端口认证远程扫码画布（[#23](https://github.com/banbanzhige/zeqi/issues/23)）、统一 AI 模型池与分场景路由容灾（含本机免费 Ollama 与本地 Token 账本）及跨平台多选求职性质；后续继续推进全局一键备份迁徙（[#26](https://github.com/banbanzhige/zeqi/issues/26)）与提醒中心 2.0。
 - **下一阶段（`v1.3.0` · 越用越懂你的本地长期记忆求职管家）**：0-Key 行为足迹 + 双层本地长期记忆与《个人职业档案》（本机透明可看/改/删/锁/导出，纯工具用户可一键关闭）、对话式新手建档与工作台参谋、理性内核与可插拔性格插件解耦 + 管家版推送简报，继续严守不静默自动投递与外发必脱敏底线。
 - **远期探索（`v1.4.0+` · 桌面伴侣与生态延伸）**：轻量大肥鱼桌宠与社区性格插件、上岸毕业仪式、站外机会一键建档（官网/内推/领英等）、求职漏斗复盘周报及 Docker `linux/arm64` 多架构扩展。
 
@@ -410,11 +410,13 @@
 - **代码与文档共建**：
   - **[@Acfufu](https://github.com/Acfufu)**：主导扩充跨行业内置技能词库至 217 条与英文别名（[#15](https://github.com/banbanzhige/zeqi/pull/15)）、新增多方向采集「分配比重」微调面板（[#18](https://github.com/banbanzhige/zeqi/pull/18)）、完成 macOS Tauri 2 桌面壳跨平台适配与包外数据隔离（[#19](https://github.com/banbanzhige/zeqi/pull/19)），并推动完善贡献守则与安全披露渠道（[#7](https://github.com/banbanzhige/zeqi/issues/7) / [#8](https://github.com/banbanzhige/zeqi/pull/8)）。
   - **[@newma-wcis](https://github.com/newma-wcis)**：贡献 NAS / Linux 单卷 Docker 化部署方案（`Dockerfile`、`docker-compose.yml`、`/data` 持久化入口与部署文档，[#22](https://github.com/banbanzhige/zeqi/pull/22)），并主笔实现 Docker 二期内置开源 Chromium 与单端口认证远程扫码画布（[#23](https://github.com/banbanzhige/zeqi/issues/23) / [#29](https://github.com/banbanzhige/zeqi/pull/29)）。
+  - **[@JRsCalendar](https://github.com/JRsCalendar)**：持续贡献多项高精度修复与回归测试，涵盖央国企公告字段与内置目录升级（[#51](https://github.com/banbanzhige/zeqi/pull/51) / [#57](https://github.com/banbanzhige/zeqi/pull/57)）、年薪折算与底薪红线边界、远程画布窄屏与自动重连、更新记录当前版本标记及多项推荐与复盘修复。
+  - **[@welt-42](https://github.com/welt-42)**：贡献湖北省属国企 4 家官网招聘源与湖北人才网直达卡（[#24](https://github.com/banbanzhige/zeqi/issues/24)）。
   - **[@Karthika-0612](https://github.com/Karthika-0612)**：扩充教育 / 教研 / 出版（`EDUCATION_CONTENT`）方向内置技能词库与双语别名及回归守护测试（[#28](https://github.com/banbanzhige/zeqi/pull/28)）。
   - **[@Hummin12356](https://github.com/Hummin12356)**：贡献 macOS `.app` / `.dmg` 桌面端打包与真机验签链路（[#17](https://github.com/banbanzhige/zeqi/pull/17)）。
   - **[@Sisyphus-seeker](https://github.com/Sisyphus-seeker)**：修复受限 Windows 环境下系统托盘初始化失败导致的桌面壳闪退问题（[#1](https://github.com/banbanzhige/zeqi/pull/1)）。
 - **产品建议与社区反馈**：
-  - **B 站志愿者测试员 `@相遇`**：在 `v1.2.5` – `v1.2.8` 多轮内测期间持续承担大量真机实测、对照验证与问题排查反馈，直接推动攻克 Boss 图片简历秒级送达与半开断连防护、PC 网页端单会话窗口收口、关键词批量拆词与常拒精准调优、智联失效链接收口及多项交互细节修复。
+  - **B 站志愿者测试员 `@相遇`**：在 `v1.2.5` – `v1.2.9` 多轮内测期间持续承担大量 Windows 与 Docker 双端真机实测、对照验证与问题排查反馈，直接推动攻克 Boss 图片简历秒级送达与半开断连防护、PC 网页端单会话窗口收口、关键词批量拆词与常拒精准调优、智联失效链接收口、统一 AI 模型池容灾及多项交互细节修复。
   - **[@SIGEER2222](https://github.com/SIGEER2222)**：连续提出沟通回复参谋、岗位池防积压水位闸、卡片消息分流、拒岗原因回流与每日跟进简报等 5 项高价值方案建议（[#2](https://github.com/banbanzhige/zeqi/issues/2)–[#6](https://github.com/banbanzhige/zeqi/issues/6)），均已落地正式版本。
   - 同时感谢 **[@bfrontend](https://github.com/bfrontend)**（[#16](https://github.com/banbanzhige/zeqi/issues/16)）以及所有在 GitHub Issues 与 B 站评论区反馈使用体验、提供平台改版线索、分享求职场景与点亮 Star 的朋友们——每一条认真写下的反馈，都在让择栖变得更稳、更顺手。
 

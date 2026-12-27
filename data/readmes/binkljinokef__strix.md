@@ -23,12 +23,8 @@
 
 ## What it is
 
-Open-source AI penetration testing tool to find and fix your app's vulnerabilities
 
-- Runs locally in Docker — no cloud dependency required
-- Validates every candidate with a real PoC
-- Works with your own model / ChatGPT subscription
-- Ships skills so coding agents can run the same checks
+Coordinating autonomous code and endpoint reviewers across sanctioned staging environments gives application security teams continuous verification feedback through strix. Specialized testing agents inspect repository changes alongside live HTTP services, confirm suspected authorization or input-handling weaknesses inside isolated sandboxes, and compile reproducible remediation patches so strix integrates smoothly into routine pull-request checks.
 
 ## Quick start
 

@@ -75,6 +75,7 @@ Everything it does, by topic: open the one you care about.
 | 🗂️ **A task board that looks like one** | A task board with clean cards in an **Office** style (or the **Detective** style: cork, paper notes, red string), colored by status, a progress bar and filters by status or person, drag to reorder or onto another group to change status, attached files one click away. Open it **wide** as a wall: place the notes freely, **link them** (this waits for that, this blocks that), see at a glance what is held up, group them in titled **frames** you can zoom to, ask the Director to **suggest links**, and let it **arrange** the notes by status, person or links. Employees create and update tasks themselves. |
 | 📁 **The folders next to the board** | See where each employee really created or changed files, and browse down to the single file: open it, or show it in Finder |
 | 🔔 **One bell for everything** | What waits for you in all the offices, the news and the advice, in one window with three tabs. The number counts only what waits for you: one card at a time with what was done, what is needed from you and the files. Looks good, redo with a reason, or later. Finished work older than two weeks is closed all together. |
+| 🧩 **Apps your agents build (new)** | For a job that comes back often, an agent builds a small app with its own memory: a register, a queue, something to follow over time. You approve it, then the agents use it with commands and you with a page. Internet only on the sites you allow, and before sending anything it asks you. |
 | 🎨 **Make it yours** | Seven office looks (Classic, Paper, Minimal, Military, Cyberpunk, Terminal, Ocean) plus an accent color, or **describe a look and let Claude design it**, from colors only to an animated scene, and share it as a file; faces you edit detail by detail or replace with a picture; Markdown files previewed in the app, in your colors. |
 | ⚡ **Fast to use** | One round button opens every employee tool, and the same tools appear when you hover an employee in the list; the left panel has sections (employees, summoned, projects, offices) you fold with a click, and it stays still while you drag; **Ctrl/Cmd+K** jumps to any office or employee; the profile is split in tabs with permission switches you can read. |
 | 🌍 **English and Italian** | Switch the language in Settings: the interface and the employees follow. Add your own company name and logo. |
@@ -169,7 +170,8 @@ Press the planet in the top bar: the page you are on lifts off the screen and be
 - **Open things up.** Press a panel to open it wide; press a task or an office and it comes to you as a large card. Press a person and you sit at their desk: the chat in the middle, what they are doing on one side, their latest files on the other. Open a file and it stands beside the chat: ask for changes while you look at it and watch them appear.
 - **Read comfortably.** Press the text of the chat or of the file and it comes up close, large enough to read on a small laptop; Esc puts it back. When you stop, the panel in front of you is drawn flat at its true size, so the text is sharp.
 - **While you were away.** Press the light of the General Director for what happened while you were away: what to decide, what to check ("Looks good" or "Redo", with the reason), what is finished, what is stopped.
-- **With the keyboard.** You can also fly it with the keyboard: ← → look around, ↑ ↓ choose, W opens, S goes back, M turns the microphone on and off to dictate (a small legend shows the keys).
+- **With the keyboard.** You can also fly it with the keyboard: ← → look around, ↑ ↓ choose, W opens, S goes back, O lists the offices, M turns the microphone on and off to dictate (a small legend shows the keys).
+- **Board, folders and apps.** The panel on the right has the same three tabs as the normal view, each with its button in the bar below. With the keyboard, ↓ takes you to the tabs and ← → change them. An app opens in the center, S closes it.
 - **With your hand, if you like.** Or, if you like, with your hand: turn the camera on and a light follows your index finger, touch thumb and finger to open, open hand to go back (optional, off by default; the images stay on your device; on slow computers the light can jerk).
 
 It follows your theme and needs a window wider than 1100 pixels.
@@ -197,6 +199,18 @@ Press **Hire**, then **Guide me**: who they are, what they do, which tools, a tr
 ### 🔔 New: one bell for everything
 What waits for you in all the offices, one card at a time: answer, approve or put it off until tomorrow.
 <p align="center"><img src="docs/screenshots/bell.png" alt="The bell: three tabs, To do, News and Advice, and one card with a blocked task, what is needed and the Answer button" width="100%"></p>
+
+### 🧩 New: apps your agents build for themselves
+
+A long job kept in a text file gets lost after a while. Now an agent can build a small app for it: what was published and where, the quotes sent and who to call back, the keys lent out. You find them in the right column, beside the board and the folders: press **Apps**. The ones used in that office are on top, with the faces of who uses them.
+
+- **It remembers.** Every app has its own archive. The next agent, or the same one a month later, starts from there.
+- **For the agents and for you.** They use it with commands, you with a page, when a page is useful. The agent stays in charge: the app is a tool, and they can change it when the job changes.
+- **You say yes first.** A new app waits for your yes and tells you in plain words what it asks for.
+- **Internet, with your permission.** It reads only from the sites you approve. Before publishing or sending, it shows you exactly what leaves. Your keys stay in the Vault: the app never sees them.
+- **Everything is written down.** For each app you see who used it, what it read and what it sent. You can turn it off at any time.
+
+To start, write to an agent: "Build an app to follow the quotes I sent".
 
 ### You approve what matters
 The Director proposes, you decide: hiring, new tools and permissions arrive as a card with every detail.
@@ -273,7 +287,7 @@ If the system says you don't have permission to run the file (it can happen afte
 
 On the first start the data goes in the `data/` folder next to the program and the employees' working folder is created in `Documents/Rebel Company` (remembered for later starts). Anyone who already has a `data/` folder keeps their previous settings. If the app is already running, another click just reopens the page.
 
-> Note: `avvia.bat` (Windows) is new and has not been tried on a real Windows machine yet; `avvia.sh` and `avvia.command` were tried on Mac.
+> Works on Windows and Mac.
 
 ### With a desktop icon (macOS)
 
@@ -299,7 +313,7 @@ Like the Mac app, with **Node already inside**: nothing to install by hand. Wind
 4. The package is **not signed** with a paid certificate: the first time Windows shows a blue "Windows protected your PC" window. Click *More info* → *Run anyway*. It is a one-time step (`LEGGIMI.txt` in the zip explains it).
 5. The app lives at **http://localhost:4377**; no black window stays open. To turn it off use *Stop Rebel Company* in the Start menu. Your data lives in `%APPDATA%\RebelCompany` and the employees' working folder in `Documents\Rebel Company`: removing or reinstalling the program never touches them.
 
-> The Windows package is built from a Mac and has not been tried on a real Windows machine yet.
+> Our customers use Rebel Company on Windows.
 
 </details>
 
@@ -340,10 +354,10 @@ If you already work in Claude Code, the free `/rebel` mod brings your team there
 ## Good to know
 
 - **Cost:** on the Claude engine every wake-up is a Claude Code session on your subscription (no pay-as-you-go). The app shows tokens and percentage of limit per office. Employees on OpenCode are paid by OpenRouter instead; employees on Antigravity use your Google quota, employees on Codex your ChatGPT limits.
-- **Platforms:** built and used daily on macOS. On Windows the core, the Phone button, the ▶ Run buttons (Git Bash or PowerShell) and the self-update work and were fixed from real use; a few parts are still untested there (see [Known limits](docs/FEATURES.md#known-limits)). Linux should run the core.
-- **Status of the OpenCode engine:** tested with real agents through OpenRouter on macOS; local models tested with a real Ollama on macOS (small models often fail to use the tools), not yet with LM Studio or on Windows. The first wake-up with a provider may download its package from npm.
-- **Status of the Antigravity engine:** new, tried with a test employee on macOS 12 (messages, office commands, files, resumed conversation, refused commands); not yet on Windows or Linux, and not on long jobs.
-- **Status of the Codex engine:** new, tried with a test employee on macOS 12 and a free ChatGPT account; not on Windows or Linux, nor on long jobs.
+- **Platforms:** works on **macOS and Windows**: built and used daily on a Mac, and our customers use it on Windows. On Windows the ▶ Run buttons use Git Bash or PowerShell. Linux should run the core.
+- **Status of the OpenCode engine:** tested with real agents through OpenRouter on macOS; local models tested with a real Ollama on macOS (small models often fail to use the tools), not yet with LM Studio. The first wake-up with a provider may download its package from npm.
+- **Status of the Antigravity engine:** new, tried with a test employee on macOS 12 (messages, office commands, files, resumed conversation, refused commands); not yet on Linux, and not on long jobs.
+- **Status of the Codex engine:** new, tried with a test employee on macOS 12 and a free ChatGPT account; not on Linux, nor on long jobs.
 - **Teams:** it is a single-owner tool, but with Pro two apps can be connected (share offices, files and messages, no server): see [the connection guide](docs/CONNECT-TWO-APPS.md). Tried only between two copies on one computer so far.
 
 ## Documentation

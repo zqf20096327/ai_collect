@@ -17,14 +17,15 @@
 
 <p>
   <strong>Say it, watch it happen.</strong><br />
-  Open-source, cross-platform visual desktop AI tutor &amp; controllable Computer Use companion — built in 100% pure Go + MyGo Native GPU (~30 MB RAM, zero Electron).
+  An open-source AI companion for your desktop. It sees your screen, then points the way or does it for you.<br />
+  <sub>macOS · Windows · Linux · native pure Go, about 30 MB of RAM, no Electron</sub>
 </p>
 
 <p>
-  <a href="https://dive.makeup"><img src="https://img.shields.io/badge/Website-dive.makeup-1B5CFF?style=flat-square&labelColor=ECEAE4" alt="Website" /></a>
-  <a href="https://github.com/web-casa/divemakeup/releases"><img src="https://img.shields.io/github/v/release/web-casa/divemakeup?style=flat-square&label=Release&labelColor=ECEAE4&color=1B5CFF" alt="Latest Release" /></a>
-  <a href="https://github.com/web-casa/divemakeup/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/web-casa/divemakeup/ci.yml?branch=main&style=flat-square&label=CI&labelColor=ECEAE4&color=0F6B3E" alt="CI Status" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-141821?style=flat-square&labelColor=ECEAE4" alt="Apache-2.0 License" /></a>
+  <a href="https://dive.makeup"><img src="https://img.shields.io/badge/Website-dive.makeup-121418?style=flat-square&labelColor=f6f5f2" alt="Website" /></a>
+  <a href="https://github.com/web-casa/divemakeup/releases"><img src="https://img.shields.io/github/v/release/web-casa/divemakeup?style=flat-square&label=Release&labelColor=f6f5f2&color=121418" alt="Latest Release" /></a>
+  <a href="https://github.com/web-casa/divemakeup/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/web-casa/divemakeup/ci.yml?branch=main&style=flat-square&label=CI&labelColor=f6f5f2" alt="CI Status" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-121418?style=flat-square&labelColor=f6f5f2" alt="Apache-2.0 License" /></a>
 </p>
 
 <p>
@@ -32,20 +33,17 @@
 </p>
 
 <p>
-  <a href="#showcase">Showcase</a> ·
-  <a href="#why-dive-makeup">Why Dive Makeup</a> ·
+  <a href="#just-say-it">Just say it</a> ·
+  <a href="#two-ways-to-help">Two ways to help</a> ·
   <a href="#downloads">Downloads</a> ·
   <a href="#quick-start">Quick Start</a> ·
-  <a href="#security--architecture">Architecture</a> ·
-  <a href="https://dive.makeup/skills">Skills Catalog</a>
+  <a href="https://dive.makeup">Website</a> ·
+  <a href="https://dive.makeup/skills">Skills</a>
 </p>
 
-<br />
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/en/hero-dark.png" />
-  <source media="(prefers-color-scheme: light)" srcset="./docs/assets/readme/en/hero-light.png" />
-  <img src="./docs/assets/readme/en/hero-light.png" width="100%" alt="Dive Makeup v0.10.0 Deep/Shallow Water &amp; Xiaoqian interface — Floating Island, Unified Task Panel, and Quick Settings" />
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/en/hero-dark.webp" />
+  <img src="./docs/assets/readme/en/hero-light.webp" width="100%" alt="The floating island hearing a request, thinking and working, next to Quick Settings" />
 </picture>
 
 </div>
@@ -53,116 +51,90 @@
 > [!NOTE]
 > **Official Sources Only**: **[dive.makeup](https://dive.makeup)** and **[github.com/web-casa/divemakeup](https://github.com/web-casa/divemakeup)** are the only official channels. Domains like `divemakeup.cn` or `divemakeup.com` are **not** affiliated with us. Always verify `SHA256SUMS.txt`.
 
----
+## Just say it
 
-## What's New in v0.10.0
+| You say | It does |
+| :--- | :--- |
+| “Tell Grace that Tuesday at 10 works” | Opens the email and writes the reply. Sending is up to you. |
+| “Find a video on repotting a monstera” | Opens the browser, searches and plays it |
+| “Book physio for Thursday at 3:30” | Picks the slot, fills the form, **asks before paying** |
+| “Put the receipts in Downloads into one folder” | Creates the folder and moves them in |
+| “The text is too small. How do I make it bigger?” | Circles the slider on screen. You drag it. |
+| “Delete the old screenshots in Downloads” | Finds and selects them, **asks before deleting** |
 
-- **Deep &amp; Shallow Water Dual Themes &amp; Xiaoqian Mascot** — Calm ocean-inspired light and dark themes with `0fps` idle power saving, redesigned app and tray icons, layered sea-surface onboarding, and 3 vector practice scenes.
-- **4-Card Single-Scroll Quick Settings** — Streamlined layout with a language dropdown, working **Response Style** selector, **DeepSeek · Flash** preset, and preserved custom Keychain credentials.
-- **Append-Only KV-Cache + System-1/2 Same-Prefix Reflector** — Evaluated on real **Windows 11** Core 5 in `Skydive-Arena`: **`GLM-5.4` `443.0`**, **`DeepSeek-V4.1-Flash` R2 `416.6`**, and **`MiniMax-M4` `319.2`**.
-- **Low-Latency Voice-to-Action, Long-Horizon CUA &amp; Community Fixes** — 48-element SoM grounding, `15→25` dynamic step budget with one-click resume, scoped `WindowLock` MCP Observe (`#34`), fixes for `#28`/`#32`–`#37`, and [`SECURITY.md`](./SECURITY.md).
+<sub>Examples in “AI Auto”, the default in direct downloads. How well it goes depends on your model and on what is on screen.</sub>
 
-See **[`CHANGELOG.md`](./CHANGELOG.md)** or **[GitHub Releases](https://github.com/web-casa/divemakeup/releases)** for the full version history (`v0.2` – `v0.10.0`).
+## Two ways to help
 
----
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/readme/en/ways-dark.webp" />
+  <img src="./docs/assets/readme/en/ways-light.webp" width="100%" alt="The first-run choice beside guide mode marking mistakes on a practice poster" />
+</picture>
 
-## Showcase
+- **Do it for me** — it clicks and types for you. Except in Full Auto, it asks first for terminal commands, payments and deletions.
+- **Just show me** — it circles the spot and explains each step while you keep the mouse and keyboard. 13 signed desktop skills give you something to practise.
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/task-panel-showcase.png" width="100%" alt="3-State Floating Island and 460px Unified Task Panel" />
-      <br /><sub><strong>3-State Floating Island &amp; Unified Task Panel</strong><br />Idle · Listening waveform · Executing step badge · Honest step route &amp; 0-LLM Undo</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/macos-real-desktop.png" width="100%" alt="3-Tab Control Center on macOS" />
-      <br /><sub><strong>3-Tab Control Center (macOS)</strong><br />One clean active AI card, voice toggle &amp; collapsible advanced routing</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/onboarding-models.png" width="100%" alt="3-Step Onboarding and 2+2 AI Setup" />
-      <br /><sub><strong>3-Step Onboarding &amp; 2+2 AI Setup</strong><br />Multi-model platforms, CLI bridges, 5-backend local engines &amp; API keys</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/macos-dark-desktop.png" width="100%" alt="Dive Makeup Dark Obsidian Ceramic theme on macOS" />
-      <br /><sub><strong>Obsidian Ceramic Dark Mode (macOS)</strong><br />Matched matte obsidian surfaces, Klein Cobalt accent &amp; WCAG AA contrast</sub>
-    </td>
-  </tr>
-</table>
+## Safe to hand over
+
+- **It sees only the screen you authorize.** API keys stay in your system’s credential store.
+- **Four safety modes:** Full Auto (never asks; meant for virtual machines), AI Auto, Approval and Read-Only. Approvals appear in a window run by a separate process.
+- **Stop any time:** press `Esc`, type or click, and control is back within 15 ms.
+- **Undo and replay:** reversible actions undo in one click without calling a model, and the latest task can be replayed step by step.
 
 <details>
-<summary><strong>More Views (Desktop Skills, 5-Backend Local Engine, Isolated Security Approval &amp; Native Replay)</strong></summary>
+<summary><strong>Security architecture and design records</strong></summary>
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/skills-practice.png" width="100%" alt="13 Official Signed Desktop Skills" />
-      <br /><sub><strong>13 Official Desktop Skills</strong> — Ed25519-signed read-only visual guides + Record a Skill</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/control-center-local-engine.png" width="100%" alt="5-Backend Local LLM Engine" />
-      <br /><sub><strong>5-Backend Local Engine</strong> — Built-in <code>llama-server</code>, Ollama, LM Studio, Lemonade &amp; oMLX</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/isolated-approval.png" width="100%" alt="Isolated Security Approval Window" />
-      <br /><sub><strong>Isolated Security Approval</strong> — Separate OS process + 350ms fresh armed pointer click</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/en/replay-timeline.png" width="100%" alt="Native GPU Audit Replay Timeline" />
-      <br /><sub><strong>Native GPU Replay Timeline</strong> — Sanitized step-by-step audit playback</sub>
-    </td>
-  </tr>
-</table>
+Dive Makeup splits its native GPU UI from a **Zero-MyGo pure-Go core** across 7 isolated processes. Write execution never links into `cmd/dive` and is fenced behind OS-verified peer credentials, HMAC-SHA256 IPC, a live physical takeover monitor, and a separate approval binary.
+
+<p align="center">
+  <img src="./docs/assets/readme/en/architecture.svg" width="100%" alt="Dive Makeup multi-process defense-in-depth architecture" />
+</p>
+
+| Binary | Role | Isolation Gate |
+| :--- | :--- | :--- |
+| `cmd/dive-launcher` | Unified `.app` / MSIX / Linux entry &amp; orchestrator | Zero-MyGo, zero Broker/Executor/SQLite |
+| `cmd/dive` | Native GPU UI (Floating Island, Task Panel, Control Center, Overlay) | ADR-0002/0004 read-only allowlist, zero write links |
+| `cmd/dive-broker` | `SafetyBroker`, HMAC IPC, OS executor, `ActionJournal`, SQLite WAL | Zero-MyGo, fail-closed takeover &amp; target verification |
+| `cmd/dive-approval` | Minimal isolated approval window (350ms armed pointer click only) | Zero DSL/UI/Broker/Store links |
+| `cmd/dive-supervisor` | Broker watchdog &amp; crash-recovery key/button releaser | Zero-MyGo |
+| `cmd/dive-runtime` | Realtime + Classic dual-engine planner &amp; CLI bridges | Zero-MyGo, zero Broker/Executor/Store |
+| `cmd/dive-mcp` | Official Go MCP 2.0 (`stdio` + loopback HTTP/SSE) | Zero-MyGo, Observe-First guard |
+
+- **Docs &amp; Specs**: [Skydive-Arena Benchmark](docs/SKYDIVE_ARENA_BENCHMARK.md) · [Design System](docs/DESIGN.md) · [Product Overview](PRODUCT.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) · [QA &amp; Real-OS E2E](qa/README.md)
+- **ADRs**: [ADR-0001](docs/adr/0001-architecture-baseline.md) · [ADR-0002](docs/adr/0002-m1-readonly-boundaries.md) · [ADR-0003](docs/adr/0003-m15-controlled-execution.md) · [ADR-0004](docs/adr/0004-unified-launcher-roleui-ipc.md) · [ADR-0005](docs/adr/0005-m15-optional-accessibility-boundaries.md) · [ADR-0006](docs/adr/0006-cli-subscription-bridge-trust-boundary.md)
+- **Compliance**: [Code Signing Policy](docs/CODE_SIGNING_POLICY.md) · [Privacy Policy](https://dive.makeup/privacy) · [Support](https://dive.makeup/support) · [Apache-2.0 License](LICENSE)
+
+[Security policy](./SECURITY.md)
 
 </details>
 
----
+## Bring your own model
 
-## Why Dive Makeup
+- **Cloud, with live voice:** Qwen, Gemini, OpenAI, Doubao, MOSS and others. Platforms such as OpenRouter or OpenCode Go give several models on one key.
+- **Local, at no cost:** the built-in `llama-server`, or Ollama, LM Studio, Lemonade and oMLX.
+- **Subscriptions you already have:** bridge CLIs such as Codex, OpenCode or Claude Code (guidance only, no actions).
+- **For other agents:** an MCP 2.0 server over `stdio` or HTTP.
 
-Looking for an open-source, cross-platform alternative to proprietary desktop companions like **OpenAI Skydive**?
-
-| | Dive Makeup `v0.10.0` | Typical Closed Companion |
-| :--- | :--- | :--- |
-| **Platforms** | **macOS 14+**, **Windows 10/11**, **Linux (Wayland &amp; X11)** (`arm64` &amp; `amd64`) | Single OS / latest release only |
-| **Footprint** | **100% Pure Go + MyGo GPU** (~30 MB RAM, `CGO_ENABLED=0`, zero Electron) | Heavy browser runtime |
-| **Models &amp; Privacy** | **BYOK + 5-Backend Local `$0` Engine + CLI Bridges** — Qwen Omni, Gemini Live, OpenAI, MOSS, Doubao, OpenCode Go, Ollama, LM Studio, Lemonade, oMLX | Locked to one cloud subscription |
-| **Safety &amp; Control** | **4-Mode Safety** (`Full Auto` / `AI Auto` / `Ask First` / `Read-Only`), isolated approval process, `<15ms` takeover &amp; **0-LLM LIFO Undo** | Opaque permissions |
-| **Ecosystem** | **13 Signed Visual Skills** ([`dive.makeup/skills`](https://dive.makeup/skills)) + **MCP 2.0** (`stdio` &amp; HTTP/SSE) | Closed plugins |
-| **License** | **`Apache-2.0`** (OSI-approved Open Source) | Proprietary |
-
----
-
-## `Skydive-Arena` Real-OS Benchmark
+<details open>
+<summary><strong>Measured on real Windows 11: the Skydive-Arena benchmark</strong></summary>
 
 Evaluated end-to-end on a real **Windows 11 LTSC 2024 (`26100.1742`)** desktop via pure screenshots, native `SendInput`, and `SafetyBroker` (**zero DOM/CDP injection**, upstream `MiG-NJU/MiniSkydive` @ `ff8065f`):
 
 <p align="center">
-  <img src="./docs/assets/readme/en/benchmark.svg" width="100%" alt="Dive Makeup v0.9.3 Skydive-Arena Core 5 benchmark progression on Windows 11" />
+  <img src="./docs/assets/readme/en/benchmark.svg" width="100%" alt="Dive Makeup v0.10.0 Skydive-Arena Core 5 benchmark progression on Windows 11" />
 </p>
 
 | Run / Reference | Mode / Channel | Core 5 Mean | vs `20.0` | KV-Cache Hit |
 | :--- | :--- | :---: | :---: | :---: |
 | **`GLM-5.4`** (`Sys12`) | OpenCode Go · `prefix_cache` (`64f`) | **`443.0`** | **`22.15×`** | `53.7%` |
-| **`DeepSeek-V4.1-Flash` R2** (`Sys12`) | OpenCode Go · `prefix_cache` (`64f`) | **`416.6`** | **`20.83×`** | `61.1%` |
+| **`DeepSeek-V4.1-Flash`** (`Sys12`, peak) | OpenCode Go · `prefix_cache` (`64f`) | **`416.6`** (2-run mean `342.1`) | **`20.83×`** | `61.1%` |
 | **`MiniMax-M4`** (`Sys12`) | OpenCode Go · `prefix_cache` (`64f`) | **`319.2`** | **`15.96×`** | **`67.8%`** |
 | `Baseline CUA` *(Paper Core 5)* | `arXiv:2612.35593` multi-modal ref. | `618.8` | — | — |
-| `v0.9.3 Early Baseline` | `deepseek-flash` · `single_turn + off` | `20.0` | `1.00×` | — |
+| `v0.9.3 Early Baseline` | `deepseek-v4.1-flash` · `single_turn + off` | `20.0` | `1.00×` | — |
 
 <sub>Single-stream visual runs (`0.1–0.5 Hz`) surpass paper real-time CUAs `Open-Skydive` (`292.0`) and `Freefall` (`335.2`) on Core 5. Full scoreboard, methodology, real-OS bug fixes, screenshots &amp; `dive-eval` reproduction: **[`docs/SKYDIVE_ARENA_BENCHMARK.md`](./docs/SKYDIVE_ARENA_BENCHMARK.md)**.</sub>
 
----
-
-## How It Works
-
-<p align="center">
-  <img src="./docs/assets/readme/en/workflow.svg" width="100%" alt="Four-step safe visual tutoring and execution loop" />
-</p>
-
----
+</details>
 
 ## Downloads
 
@@ -174,7 +146,7 @@ Download verified installers from **[GitHub Releases](https://github.com/web-cas
 | **Windows 10/11** | `amd64`, `arm64` | `-portable.zip`, `.msix` | DXGI capture, HDR tone-mapping, UIA grounding ([signing policy](docs/CODE_SIGNING_POLICY.md)) |
 | **Linux** | `amd64`, `arm64` | `.deb`, `.rpm`, `.pkg.tar.zst`, `.tar.gz`, AUR `divemakeup-bin` | Wayland Portal/PipeWire &amp; X11 (`CGO_ENABLED=0` via `purego`) |
 
----
+What changed in each version: [CHANGELOG](./CHANGELOG.md) · [Releases](https://github.com/web-casa/divemakeup/releases)
 
 ## Quick Start
 
@@ -215,37 +187,13 @@ VERSION=0.10.0 ARCH=amd64 ./scripts/package_linux.sh
 
 </details>
 
----
+## Contact
 
-## Security &amp; Architecture
-
-Dive Makeup splits its native GPU UI from a **Zero-MyGo pure-Go core** across 7 isolated processes. Write execution never links into `cmd/dive` and is fenced behind OS-verified peer credentials, HMAC-SHA256 IPC, a live physical takeover monitor, and a separate approval binary.
-
-<p align="center">
-  <img src="./docs/assets/readme/en/architecture.svg" width="100%" alt="Dive Makeup multi-process defense-in-depth architecture" />
-</p>
-
-<details>
-<summary><strong>Process Boundaries, Design Records (ADRs) &amp; Compliance Docs</strong></summary>
-
-| Binary | Role | Isolation Gate |
-| :--- | :--- | :--- |
-| `cmd/dive-launcher` | Unified `.app` / MSIX / Linux entry &amp; orchestrator | Zero-MyGo, zero Broker/Executor/SQLite |
-| `cmd/dive` | Native GPU UI (Floating Island, Task Panel, Control Center, Overlay) | ADR-0002/0004 read-only allowlist, zero write links |
-| `cmd/dive-broker` | `SafetyBroker`, HMAC IPC, OS executor, `ActionJournal`, SQLite WAL | Zero-MyGo, fail-closed takeover &amp; target verification |
-| `cmd/dive-approval` | Minimal isolated approval window (350ms armed pointer click only) | Zero DSL/UI/Broker/Store links |
-| `cmd/dive-supervisor` | Broker watchdog &amp; crash-recovery key/button releaser | Zero-MyGo |
-| `cmd/dive-runtime` | Realtime + Classic dual-engine planner &amp; CLI bridges | Zero-MyGo, zero Broker/Executor/Store |
-| `cmd/dive-mcp` | Official Go MCP 2.0 (`stdio` + loopback HTTP/SSE) | Zero-MyGo, Observe-First guard |
-
-- **Docs &amp; Specs**: [Skydive-Arena Benchmark](docs/SKYDIVE_ARENA_BENCHMARK.md) · [Design System](docs/DESIGN.md) · [Product Overview](PRODUCT.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/ROADMAP.md) · [QA &amp; Real-OS E2E](qa/README.md)
-- **ADRs**: [ADR-0001](docs/adr/0001-architecture-baseline.md) · [ADR-0002](docs/adr/0002-m1-readonly-boundaries.md) · [ADR-0003](docs/adr/0003-m15-controlled-execution.md) · [ADR-0004](docs/adr/0004-unified-launcher-roleui-ipc.md) · [ADR-0005](docs/adr/0005-m15-optional-accessibility-boundaries.md) · [ADR-0006](docs/adr/0006-cli-subscription-bridge-trust-boundary.md)
-- **Compliance**: [Code Signing Policy](docs/CODE_SIGNING_POLICY.md) · [Privacy Policy](https://dive.makeup/privacy) · [Support](https://dive.makeup/support) · [Apache-2.0 License](LICENSE)
-
-</details>
+- **Email**: [contact@web.casa](mailto:contact@web.casa)
+- **WeChat (Base64-encoded — please decode yourself)**: `aGctY3V0ZQ==`
 
 ---
 
 <p align="center">
-  <sub><a href="LICENSE">Apache-2.0</a> Open Source · Independent project, not affiliated with OpenAI or Skydive.</sub>
+  <sub>An open-source project under the <a href="https://web.casa">web.casa</a> open-source organization · <a href="LICENSE">Apache-2.0</a> License · Independent project, not affiliated with OpenAI or Skydive.</sub>
 </p>

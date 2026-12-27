@@ -4,22 +4,21 @@ English | [简体中文](README.zh-CN.md)
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=455A64&height=120&section=header" alt="" />
 
-<p><img src="public/logo.svg" width="200" alt="ManimCat Logo" /></p>
+<p><img src="frontend/public/logo.svg" width="200" alt="ManimCat Logo" /></p>
 <p><img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Paw%20Prints.png" width="40" alt="paws" /></p>
 
 <h1><img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=455A64&center=true&vCenter=true&width=435&lines=ManimCat+%F0%9F%90%BE" width="435" alt="ManimCat" /></h1>
 
 <p>∫ &nbsp; ∑ &nbsp; ∂ &nbsp; ∞</p>
 
-<p><strong>Dual-Mode AI Workspace for Mathematical Visuals</strong></p>
-<p>Combining direct workflow generation with agent-driven studio collaboration, powered by ManimGX and matplotlib</p>
+<p><strong>Turn a math question into an animation or illustration</strong></p>
+<p><a href="https://manimcat.5051001.xyz/">Try ManimCat online</a> · <a href="#quick-start">Make your first animation</a></p>
 
 <p>◆ &nbsp; ◆ &nbsp; ◆</p>
 
 <p>
 <img src="https://img.shields.io/badge/ManimGX-0.1.1-455A64?style=for-the-badge&logo=python&logoColor=white" alt="ManimGX" />
 <img src="https://img.shields.io/badge/React-19.2.0-455A64?style=for-the-badge&logo=react&logoColor=white" alt="React" />
-<img src="https://img.shields.io/badge/Node.js-18+-455A64?style=for-the-badge&logo=node.js&logoColor=white" alt="Node.js" />
 <img src="https://img.shields.io/badge/License-AGPL--3.0--or--later-blue?style=for-the-badge" alt="License" />
 </p>
 
@@ -108,21 +107,27 @@ Per-scene conversation, with every tool call in view.
 
 ## Quick Start
 
-```bash
-npm install
-cd frontend && npm install
-cd ..
-npm run dev
-```
+Open [ManimCat](https://manimcat.5051001.xyz/) in desktop Chrome. Configure a CatKey or your own model API in Settings. Close the credentials panel before recording or sharing your screen.
 
-Open `http://localhost:3000`. See [`.env.example`](.env.example) for environment variables and [Deployment](#deployment) below for deployment notes.
+1. In Workflow, select video and enter the prompt below.
+2. Start planning, review the scenes, edit as needed, then start generation.
+3. Keep the tab open, preview the animation and export the MP4.
 
-If you want a direct Docker deployment path, you can also start from the published image `wingflow/manimcat` instead of building locally first. Local animation rendering uses [ManimGX 0.1.1](https://github.com/academa-labs/manimgx) and requires Python 3.13 or newer. The Linux wheel includes lavapipe for CPU rendering.
+> Fix P(1, 1) on the parabola y = x². Move Q along the curve from (2, 4) toward P. Show the secant line and its changing slope, then draw the tangent y = 2x − 1.
 
-ManimGX uses native Typst typesetting, so local rendering needs no external TeX installation. Typst supports Chinese text and mathematics in the same expression.
+ManimGX browser rendering requires WebGPU. MP4 export also requires H.264 encoding via WebCodecs.
 
-For local rendering, create a Python 3.13+ virtual environment, install dependencies with `python -m pip install -r requirements.txt`, then set `MANIMGX_PYTHON` to that environment's Python executable so the app can use the renderer. Rendering is Linux-only and requires `bubblewrap`; the server refuses to start if the sandbox cannot be created, unless the explicit browser-only mode `MANIMCAT_CONTAINER_SANDBOX=disabled` is set. That mode still refuses server-side renders, which fail closed. See [Rendering sandbox requirements](#rendering-sandbox-requirements) below.
+| Mode | Browser rendering | Server sandbox |
+| --- | --- | --- |
+| Workflow videos and images | Yes | Yes |
+| Manim Studio animations (experimental) | Yes | Yes |
+| Plot Studio still images (experimental) | Yes | Yes |
 
+The table describes the current source tree. The online demo may run an earlier release. Follow [Single-image deployment](#single-image-deployment) to run locally and choose the rendering location in Settings. See [`.env.example`](.env.example) for configuration.
+
+Both Studios use the same rendering preference. Keep the tab open during a browser render. Reloading or closing it interrupts the active task. Model requests still run on the server. Manim videos stay in this browser’s IndexedDB, so download a copy to keep. Images return to the server as attachments, up to 24 PNGs totaling 7 MB per render. Plot Studio loads Matplotlib on demand. Browser scripts cannot read files directly from the server workspace.
+
+A single API process coordinates each Studio browser run. Route all requests for the same run to that process in a replicated deployment.
 
 ## Technology
 
@@ -198,29 +203,42 @@ flowchart LR
 
 ## Deployment
 
-### Rendering sandbox requirements
+### Single-image deployment
 
-All submitted ManimGX and Matplotlib code runs inside a mandatory Linux [bubblewrap](https://github.com/containers/bubblewrap) sandbox. There is no no-sandbox flag and no unsandboxed Python fallback; a missing capability fails server startup instead of serving unisolated renders.
+Set `STUDIO_ENABLED=false` and restart the container to offer Workflow only. Both Studio buttons and shortcuts disappear, and the server no longer mounts `/api/studio-agent`. Leave it unset or use `true` to keep both Studios available. No image rebuild is needed when switching.
 
-The container image starts through `tini` and a private outer user/mount/PID namespace, then starts the app. The host UID remains the unprivileged `node` user (mapped to root only inside that private user namespace), and no host capabilities or global sysctls are changed. This outer namespace is what lets bubblewrap's `--disable-userns` work against a namespace-local proc sysctl tree.
+Compose and Hugging Face Spaces share a Dockerfile. Bun 1.5 compiles the backend and Vite builds the frontend. The runtime includes MiniLM, Python, ManimGX, Matplotlib, FFmpeg and the browser engine. Node.js, npm and Rust stay in build stages. The supervisor waits for Redis before starting the API and drains the API first on shutdown.
 
-Docker must allow the namespace and mount syscalls listed in `config/docker/render-sandbox-seccomp.json` and must use `no-new-privileges`. `docker-compose.yml` already supplies both. Running the image with Docker's default seccomp profile fails closed at startup. Do not work around that with `--privileged`, `seccomp=unconfined`, or `apparmor=unconfined`.
+Use Linux with unprivileged user namespaces. On AppArmor hosts load the dedicated profile first. On hosts without AppArmor omit the apparmor line in your local Compose configuration. Keep seccomp and no-new-privileges. Never use privileged or unconfined mode. The default startup probe fails closed.
 
-The profile is based on the Docker v28 default, so use a current Docker/libseccomp runtime. The host or container runtime must permit unprivileged user namespaces; on AppArmor-enabled hosts a reviewed profile that permits the required namespaced mount/unshare operations may also be needed. Renderers receive no network, no host root or workspace, and only the selected read-only runtime trees plus private `/input`, `/work`, and `/output`. The sandbox adds no CPU, memory, disk, or process-count quotas; apply container or host limits.
+```bash
+# Linux with AppArmor
+sudo apparmor_parser -r config/docker/manimcat.apparmor
+# For Colima use this instead, from a directory mounted at the same path in the VM
+# colima ssh -- sudo apparmor_parser -r "$PWD/config/docker/manimcat.apparmor"
+docker compose up -d --build --wait
+docker compose exec manimcat /app/manimcat --check-model
+```
 
-The image entrypoint is `tini -g -- unshare ...`, so Docker stop forwards SIGTERM to the app process group and Node can shut down gracefully. Allow Docker's stop timeout for that shutdown. `docker compose` is the supported direct Docker path; a direct `docker run` must add both `--security-opt no-new-privileges:true` and `--security-opt seccomp=<path-to-config/docker/render-sandbox-seccomp.json>`. A published image started without that profile will fail closed.
+Open http://127.0.0.1:3000 and choose a rendering location in Settings. The localhost:3000 origin serves only the isolated renderer. Browser rendering requires WebGPU and MP4 export requires H.264 encoding via WebCodecs.
+
+In production forward two HTTPS hosts to the same container on port 7860, preserving Host. Set `BROWSER_RENDERER_MAIN_ORIGIN=https://app.example.org`, `BROWSER_RENDERER_HOST=render.example.org` and `BROWSER_RENDERER_URL=https://render.example.org/renderer`. Keep main-site cookies off the renderer. Only the public URL and capability flag go into HTML. Keep application code and ONNX modules read-only.
+
+Drain jobs, stop old services and back up volumes first. Redis listens on loopback and uses a new exclusive `embedded-redis` volume at `/data/redis`. Old Redis data is not imported automatically. To retain an existing service set `REDIS_HOST` at runtime to skip embedded Redis. Never share a Redis data directory between processes. Restore the prior image, Compose file and volume backups to roll back. Avoid `down -v`.
+
+Bull stores the provider configuration encrypted with a per-deployment key. Back up the private `queue-keys` volume separately from Redis. For workers sharing an external Redis queue, supply the same random 32-byte `MANIMCAT_QUEUE_KEY` as 64 hex characters via secrets. Keep it stable until queued jobs finish. Local development uses an ignored file named `.manimcat-queue-key`. This protects new job records only. Protect or retire old snapshots and logs separately.
+
+When an AI-generated scene fails in the browser, the app sends a short diagnostic and line number to the backend. The backend requests a patch using the stored job source and the current model connection. The browser renders the updated video or image locally. The default is six automatic repair rounds per job. Set `CODE_RETRY_MAX_RETRIES` to zero to disable repair. A round can incur multiple model calls and can be cancelled. Manually submitted code is excluded. “Retry on this device” just reruns the existing code.
 
 ### Hugging Face Spaces (Docker)
 
-Use the repository's `Dockerfile`, listening on port `7860`. Its startup script launches embedded Redis; Docker Compose is not needed inside the Space. The Space runtime must permit the rendering sandbox requirements above (the seccomp profile and unprivileged user-namespace setup); if it does not, startup fails closed and rendering is unavailable. Compose on a Linux host is the reference deployment when the Space runtime cannot provide that policy.
-
-Hosts that block unprivileged user namespaces, including the Hugging Face Spaces Docker runtime, can run browser-only by setting `MANIMCAT_CONTAINER_SANDBOX=disabled`. This explicitly skips the outer namespace. The server-side render sandbox remains mandatory and fails closed, so cloud rendering is unavailable in that mode; use a Linux host with the Compose security policy when server-side rendering is required.
+Use port 7860. If the platform blocks user namespaces, explicitly set `MANIMCAT_CONTAINER_SANDBOX=disabled` to reject server rendering. Browser rendering still requires a separate origin and frame permissions configured for the actual app origin. Verify the direct Space application URL first. Embedding in nested frames also depends on every ancestor's policy.
 
 Configure environment variables in Space Settings. Store sensitive values in Secrets, never in the repository, Dockerfile, or frontend:
 
 | Configuration | Purpose |
 | --- | --- |
-| `MANIMCAT_CONTAINER_SANDBOX=disabled` | Browser-only Space deployment; skips the outer namespace. Server-side rendering remains unavailable because bubblewrap is still mandatory. |
+| `MANIMCAT_CONTAINER_SANDBOX=disabled` | Browser-only Space deployment; Server-side rendering remains unavailable because bubblewrap is still mandatory. |
 | `STUDIO_DATA_MODE=client` | Single-instance deployment with browser-owned sessions |
 | `STUDIO_EVENT_TRANSPORT=redis`, `STUDIO_RUN_COORDINATION=redis` | Event delivery and run coordination |
 | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | CatKey validation and usage recording when CatKey is enabled; the Service Role Key stays server-side |
@@ -228,7 +246,7 @@ Configure environment variables in Space Settings. Store sensitive values in Sec
 
 BYOK users configure their upstream in the UI. For server-side Studio session persistence, set `STUDIO_DATA_MODE=server` and `ENABLE_STUDIO_DB=true`, and configure Supabase with the required tables. Multiple replicas also require shared Redis and accessible render-file storage.
 
-Before syncing to Spaces, commit the changes to publish on `main`, then run the portable publisher:
+Before syncing to Spaces, install Git LFS and verify the target remote URLs. Commit the changes to publish on `main`, then run the portable publisher:
 
 ```bash
 bash scripts/sync-space.sh
@@ -236,16 +254,12 @@ bash scripts/sync-space.sh
 
 The production environment template is [`config/deploy/production.env.example`](config/deploy/production.env.example). For Compose, copy it to a local `.env` and fill in the required values; copying the file alone does not configure Space Settings.
 
-A `docker-compose.yml` is also provided: Compose runs Redis as its own service and starts the app with `node dist/server.js`; set the host port with `MANIMCAT_PUBLISHED_PORT`, and `--scale` for multiple replicas.
-
 The publisher publishes committed `main` to the `space` and `space-show` remotes by default, overwriting their remote `main`; check the remote URLs first. It injects Space metadata. Uncommitted changes are excluded from the deployment snapshot. Windows users can use a local copy of the PowerShell publisher; that helper is intentionally untracked.
 
 Deployment notes:
 
 - Without persistent storage, treat container videos, workspaces, and Redis data as temporary: rebuilds may remove them. Database-backed sessions do not preserve video files.
-- Use the tracked Compose configuration for Docker: it supplies the required seccomp profile and `no-new-privileges`. Test `docker stop` with enough timeout for the app's graceful shutdown; `tini -g` forwards SIGTERM to the app process group.
 - Run `npm audit --omit=dev` and address security findings before public deployment. After startup, check `/health`, then verify a real model request and video playback.
-- Local Docker checks covered the web UI, Manim (Typst typesetting, no external TeX), Chinese text, Matplotlib, MiniLM inference, Edge TTS synthesis, and subtitle burn-in. HF hosting, CatKey, and Supabase integration still require verification after deployment.
 
 ## Relationship to the Original Project
 
@@ -275,7 +289,8 @@ Workflow mode is the current main path: describe what you want in natural langua
 ### Narration and subtitles
 
 - Edge TTS synthesis aligned to sentence-level cues
-- Soft subtitle track; optional burned-in hard subtitles on download
+- Browser previews and MP4 downloads show available narration captions by default. Uncheck **Burn subtitles** for a clean picture with narration.
+- Server renders support a soft subtitle track and optional burn-in on download.
 - Re-renders reuse the published audio track instead of synthesizing again
 
 ### Workspace
@@ -307,10 +322,26 @@ The current version of this repository is licensed under **AGPL-3.0-or-later**. 
 
 ManimCat early versions included code from `manim-video-generator` (MIT). Historical commits and historical releases remain governed by the license terms that were published with those versions. The current version has removed or independently rewritten the corresponding implementations.
 
+## Local development and verification
+
+Use Node.js 22.x from 22.18 onward or Node.js 24 LTS to run TypeScript scripts directly. Install the backend and frontend dependencies separately. The production build still compiles the backend with Bun.
+
+```bash
+npm ci
+npm --prefix frontend ci
+npm run typecheck
+npm test
+npm run build
+```
+
+- `npm run dev` starts the API and main site. For browser rendering, run `npm --prefix frontend run dev:browser-renderer` in another terminal for the separate origin. The first engine build needs Docker and network access.
+- `npm --prefix frontend run build:browser-renderer` builds both sites. Before release, check `/health` on the main site and `/renderer` on the renderer origin. Test both caption settings on a narrated video.
+- HTTP rendering tests need a separate queue, Studio enabled and a Linux host with server sandbox support. Run `npm run test:rendering:stub` and `npm run test:rendering` in the same network namespace as the app. The default ports are 7860 for the app and 19001 for the stub. Override with `BASE_URL` and `STUB_BASE_URL`. The test layer in `scripts/rendering-e2e/Dockerfile.test` adds Node and an offline narration fixture to the production image.
+
 ## Repository Layout
 
 - `src/`, `frontend/`: backend and frontend source
-- `config/typescript/`: test compilation configurations; the shared `tsconfig.json` stays at the root
+- `config/typescript/`: script and test configurations. The shared `tsconfig.json` stays at the root
 - `config/deploy/`: deployment configuration examples
 - `scripts/deploy/`: container startup scripts
 - `scripts/`: Space publishing and catalog build tools

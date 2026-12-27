@@ -8,7 +8,11 @@
 
 电脑或云服务器上继续跑 AI，**只需一个 DSH Pocket**，免美区账号、免 Tailscale、不抢 iOS VPN 槽位，手机 5G 随时看会话、审 Diff、发指令、接结果。
 
-> **v1.3.0 正式版亮点**
+> **v1.4.0 正式版亮点**
+> - **子智能体（Subagents）闭环**（面向 DSH 主机，需搭配 `dsh-pocket-ios` 插件 `0.10.4`）：底部独立「子智能体」Tab、开箱内置 **16 个官方专家**（`@dev` / `@qa` / `@arch` / `@ui-reviewer` / `@security-auditor` / `@deai` / `@link-parser` / `@github-researcher` / `@feishu-ops` / `@cloudflare-ops` 等）、对话输入框 `@` 一键唤出、时间线实时活动卡片、运行中随时「**插话引导 / 一键停止**」与云端热同步；
+> - **体验与稳定性升级**：本地 `.md` 文件链接原生预览（含 Pocket 中继下内联图片）、消息长按局部「**部分引用**」、Pocket E2EE 中继全链路补全与 `dsh-auth` 静默续签。
+>
+> **v1.3.0 亮点**
 > - **内置 Pocket 端到端加密中继（`AES-256-GCM`）**：免美区账号下 Tailscale、不抢 iOS 唯一 VPN 槽位，中继服务器零明文可见，装完即用；
 > - **三级无感容灾自动切路**：按「局域网 > Tailscale/直连 > Pocket 加密中继」多通道自动选路，离开 Wi-Fi 切 5G 不断流；
 > - **不绑定 DSH · 通用 ACP 多 AI × 多设备通控**：一台手机同时连接家里 Mac、云服务器 Linux（DSH CLI / Codex）与公司 Windows（Antigravity CLI / Gemini CLI）；

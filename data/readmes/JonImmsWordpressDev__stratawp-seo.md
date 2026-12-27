@@ -164,6 +164,7 @@ This is the part Yoast doesn't have: a full pipeline for getting your content **
 - **Unified `@graph`** — Organization, WebSite, WebPage, Article, BreadcrumbList, Person, and ProfilePage emitted as one interlinked JSON-LD block with stable `@id`s
 - **Author E-E-A-T entities** — per-user profile fields (job title, credentials, sameAs links) feed Person schema and a ProfilePage on author archives
 - **Schema validation audit module** — samples live pages and checks required fields, orphaned `@id` references, and date consistency
+- **VideoObject** for embedded YouTube and Vimeo videos (up to 3 per page), linked from the Article or WebPage node
 - **FAQPage + ItemList** from generated content, **LocalBusiness** via Local SEO, **HowTo/Recipe/Product/Review** via AEO
 - **Conflict detection** — defers automatically when Yoast / RankMath / AIOSEO is active
 
@@ -461,6 +462,7 @@ Manages 301/302/307/410 redirects and 404 monitoring.
 2. **Regex tab** for pattern-based redirects (`^/old/(.*)$ → /new/$1`)
 3. **404 Log tab:** every unhandled 404 shows up here; click **Create redirect** to fix it in one click
 4. **Auto-redirect on slug change:** enabled by default — when you change a post's slug, a redirect from the old slug is created automatically
+5. **410 Gone:** for a page removed for good with no replacement. The URL answers with status 410 and your theme's 404 page, so visitors keep the site's menu and search. Developers can pick another template with the `swps_gone_template` filter (template path, redirect row).
 
 ### Migrate (`StrataWP SEO → Migrate`) ★ v4.4
 
@@ -1120,6 +1122,8 @@ add_filter( 'swps_schema_article', function( array $schema, int $post_id ): arra
 
 **`swps_takeaways_schema`** — Modify Key Takeaways ItemList JSON-LD.
 
+**`swps_video_schema`** - Modify or drop the VideoObject nodes for a page's embedded YouTube and Vimeo videos (receives the nodes and the post ID; return an empty array for none).
+
 #### SEO Audit
 
 **`swps_audit_modules`** — Add or remove audit modules.
@@ -1508,11 +1512,4 @@ SWPS_Image_Provider (abstract)
 - Default behavior (no option saved): all 15 known bots are allowed.
 - Option name: `swps_ai_bots_allowed` (array of bot keys from `SWPS_AI_Bots::KNOWN_BOTS`).
 
-### llms.txt Generator (`SWPS_AI_Bots::maybe_serve_llms_txt`)
-
-- Hooks `init` at priority 1 (before Yoast or any other plugin can serve `/llms.txt`).
-- Returns `text/markdown` content with `X-Robots-Tag: noindex`.
-- Body composition:
-  - `# {site_name}` + `> {site_description}` (uses your plugin's Site Description field, falls back to WP tagline)
-  - `Site:` and `Sitemap:` lines — the sitemap URL comes from `SWPS_Sitemap_Manager::get_sitemap_url()`, the same single source of truth used by robots.txt (defers to Yoast/Rank Math/AIOSEO sitemap locations when one of those plugins handles sitemaps)
-  - `## Posts
+### llms.txt Generator (`SWPS_AI_Bots::may
