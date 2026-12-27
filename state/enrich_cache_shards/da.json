@@ -1256,16 +1256,16 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 1061,
-  "commit_7d": 29
+  "commit_90d": 635,
+  "commit_7d": 27
  },
  "devaldaki3/CineMatch": {
   "rel_ver": null,
@@ -5336,6 +5336,32 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "emrullah-enis-ctnky/DiskRadarwithAI": {
+  "rel_ver": "v0.2.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 47,
+   "TypeScript": 45,
+   "CSS": 7,
+   "HTML": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

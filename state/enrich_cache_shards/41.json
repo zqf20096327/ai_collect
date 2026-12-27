@@ -32,11 +32,11 @@
   }
  },
  "guillaumemeyer/watermarks-remover": {
-  "commit_7d": 1,
-  "commit_90d": 44,
+  "commit_7d": 24,
+  "commit_90d": 60,
   "rel_ver": "v0.7.0",
   "rel_pub": "2026-09-03",
-  "rel_days": 108,
+  "rel_days": 115,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -52,10 +52,10 @@
    "Makefile": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5681,6 +5681,33 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "nethangabrielb/vctx": {
+  "rel_ver": "v0.5.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 93,
+   "HTML": 3,
+   "CSS": 2,
+   "JavaScript": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

@@ -1,7 +1,7 @@
 {
  "Shubhamsaboo/awesome-llm-apps": {
-  "commit_7d": 65,
-  "commit_90d": 509,
+  "commit_7d": 77,
+  "commit_90d": 594,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -16,10 +16,10 @@
    "HTML": 7,
    "CSS": 3
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5210,6 +5210,33 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "zgsndzq/qwen4-35b-flash2": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 386,
+  "lang": {
+   "C++": 47,
+   "Python": 23,
+   "Cuda": 22,
+   "Metal": 3,
+   "JavaScript": 2
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

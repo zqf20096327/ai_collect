@@ -492,12 +492,12 @@
   }
  },
  "youichi-uda/godot-mcp-pro": {
-  "commit_90d": 10,
-  "commit_7d": 2,
-  "rel_ver": "v1.18.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 1,
-  "rel_n90": 3,
+  "commit_90d": 37,
+  "commit_7d": 6,
+  "rel_ver": "v1.30.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 3,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -509,10 +509,10 @@
    "GDScript": 98,
    "GAP": 2
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4140,15 +4140,15 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261226",
    "security": "20261027",
    "contrib": "20261027",
    "lang": "20261027",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 57,
+  "commit_90d": 60,
   "commit_7d": 0
  },
  "mithilai/stair-toc-retrieval": {

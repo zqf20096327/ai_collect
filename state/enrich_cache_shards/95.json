@@ -494,11 +494,11 @@
   }
  },
  "lotus-data/lotus": {
-  "commit_90d": 2,
+  "commit_90d": 3,
   "commit_7d": 1,
   "rel_ver": "v1.2.4",
   "rel_pub": "2026-07-03",
-  "rel_days": 170,
+  "rel_days": 177,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -510,10 +510,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

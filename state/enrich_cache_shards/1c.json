@@ -87,12 +87,12 @@
   }
  },
  "buxuku/SmartSub": {
-  "commit_90d": 279,
-  "commit_7d": 1,
+  "commit_90d": 267,
+  "commit_7d": 3,
   "rel_ver": "v3.13.0",
   "rel_pub": "2026-12-10",
-  "rel_days": 10,
-  "rel_n90": 7,
+  "rel_days": 17,
+  "rel_n90": 6,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -107,10 +107,10 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4646,9 +4646,9 @@
   }
  },
  "lambdasec/frame": {
-  "rel_ver": "v1.2.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 3,
+  "rel_ver": "v1.5.6",
+  "rel_pub": "2026-12-25",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4664,9 +4664,9 @@
    "JavaScript": 1,
    "C": 1
   },
-  "enriched_at": "20261211",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261127",
+   "release": "20261227",
    "security": "20261028",
    "contrib": "20261028",
    "lang": "20261028",
@@ -5674,10 +5674,10 @@
   }
  },
  "HyunSeob/droidpod": {
-  "rel_ver": "v0.7.1",
-  "rel_pub": "2026-12-13",
-  "rel_days": 0,
-  "rel_n90": 4,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5690,16 +5690,16 @@
    "Go": 36,
    "Shell": 1
   },
-  "enriched_at": "20261214",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261213",
+   "release": "20261227",
    "security": "20261213",
    "contrib": "20261213",
    "lang": "20261213",
-   "commit": "20261214"
+   "commit": "20261227"
   },
-  "commit_90d": 65,
-  "commit_7d": 65
+  "commit_90d": 171,
+  "commit_7d": 34
  },
  "chavaliadi/conquer": {
   "rel_ver": null,
@@ -5968,6 +5968,25 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "jpoindexter/ux-flow-skills": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

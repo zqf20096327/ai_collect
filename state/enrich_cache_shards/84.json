@@ -4673,16 +4673,16 @@
    "Python": 91,
    "TeX": 9
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261222",
    "security": "20261122",
    "contrib": "20261122",
    "lang": "20261122",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 87,
-  "commit_7d": 47
+  "commit_90d": 146,
+  "commit_7d": 0
  },
  "xiaoyu-work/Yu-OS": {
   "rel_ver": null,
@@ -5540,10 +5540,10 @@
  },
  "basketikun/infinite-canvas": {
   "commit_90d": 57,
-  "commit_7d": 22,
+  "commit_7d": 2,
   "rel_ver": "v1.1.0",
   "rel_pub": "2026-12-19",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -5559,10 +5559,10 @@
    "JavaScript": 1,
    "Dockerfile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261220",
    "contrib": "20261220",
    "lang": "20261220"
@@ -5735,6 +5735,50 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "afreedy/kestrel-ios": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 64,
+   "HTML": 24,
+   "JavaScript": 5,
+   "Rust": 3,
+   "Shell": 2
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "rasidi3112/hybrid-quantum-classifier": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Jupyter Notebook": 97,
+   "Python": 3,
+   "Shell": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

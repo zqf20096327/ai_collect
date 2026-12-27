@@ -1708,16 +1708,16 @@
    "Shell": 14,
    "PowerShell": 1
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 882,
-  "commit_7d": 97
+  "commit_90d": 2467,
+  "commit_7d": 776
  },
  "nicklucenasantanalucenasant-maker/yapt-core": {
   "rel_ver": null,

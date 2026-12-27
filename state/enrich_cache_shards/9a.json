@@ -380,11 +380,11 @@
   }
  },
  "rockbenben/subtitle-translator": {
-  "commit_90d": 96,
-  "commit_7d": 17,
+  "commit_90d": 115,
+  "commit_7d": 26,
   "rel_ver": "v3.3.1",
   "rel_pub": "2026-12-07",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -400,10 +400,10 @@
    "HTML": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5649,6 +5649,80 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "shivatmax/hey-mint": {
+  "rel_ver": "v1.13.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 78,
+   "Swift": 16,
+   "HTML": 4,
+   "CSS": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "truealex2011/Jarvis_Desktop": {
+  "rel_ver": "v1.0.2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 61,
+   "JavaScript": 26,
+   "CSS": 6,
+   "C#": 5,
+   "HTML": 3
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "bendanxiaogou520/antigravity-kit": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 92,
+   "PowerShell": 8
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

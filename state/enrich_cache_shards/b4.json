@@ -6001,5 +6001,35 @@
    "contrib": "20261226",
    "lang": "20261226"
   }
+ },
+ "78/xiaozhi-esp32": {
+  "commit_90d": 312,
+  "commit_7d": 50,
+  "rel_ver": "v2.6.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 194,
+  "lang": {
+   "C++": 72,
+   "C": 14,
+   "Python": 13,
+   "CMake": 1,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "commit": "20261227",
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
  }
 }

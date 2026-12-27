@@ -1,7 +1,7 @@
 {
  "Developer-Y/cs-video-courses": {
-  "commit_7d": 4,
-  "commit_90d": 40,
+  "commit_7d": 3,
+  "commit_90d": 38,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -10,10 +10,10 @@
   "sec_ids": [],
   "contrib_n": 117,
   "lang": {},
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

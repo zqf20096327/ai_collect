@@ -54,8 +54,8 @@
   }
  },
  "ritchieng/the-incredible-pytorch": {
-  "commit_7d": 9,
-  "commit_90d": 20,
+  "commit_7d": 2,
+  "commit_90d": 18,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -64,10 +64,10 @@
   "sec_ids": [],
   "contrib_n": 94,
   "lang": {},
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -384,12 +384,12 @@
   }
  },
  "yeahhe365/Gemini-Nexus": {
-  "commit_90d": 6,
-  "commit_7d": 1,
-  "rel_ver": "v5.7.0",
-  "rel_pub": "2026-11-13",
-  "rel_days": 31,
-  "rel_n90": 2,
+  "commit_90d": 16,
+  "commit_7d": 9,
+  "rel_ver": "v5.8.24",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -403,10 +403,10 @@
    "HTML": 0,
    "TypeScript": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

@@ -31,10 +31,10 @@
  },
  "toon-format/toon": {
   "commit_7d": 1,
-  "commit_90d": 45,
+  "commit_90d": 46,
   "rel_ver": "v4.4.0",
   "rel_pub": "2026-10-08",
-  "rel_days": 68,
+  "rel_days": 80,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -49,10 +49,10 @@
    "TypeScript": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -2266,13 +2266,16 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261022",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261022",
+   "release": "20261227",
    "security": "20261022",
    "contrib": "20261022",
-   "lang": "20261022"
-  }
+   "lang": "20261022",
+   "commit": "20261227"
+  },
+  "commit_90d": 1,
+  "commit_7d": 0
  },
  "XAI-Demonstrator/xai-demonstrator": {
   "rel_ver": null,
@@ -3189,18 +3192,18 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261127",
+   "release": "20261227",
    "security": "20261024",
    "contrib": "20261024",
    "lang": "20261024",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 65,
+  "commit_90d": 49,
   "commit_7d": 0,
   "rel_pub": "2026-10-28",
-  "rel_days": 30,
+  "rel_days": 60,
   "rel_n90": 1,
   "rel_pre": false
  },
@@ -4735,11 +4738,11 @@
   }
  },
  "johnkerl/miller": {
-  "commit_90d": 169,
-  "commit_7d": 30,
-  "rel_ver": "v6.24.0",
-  "rel_pub": "2026-12-06",
-  "rel_days": 14,
+  "commit_90d": 193,
+  "commit_7d": 28,
+  "rel_ver": "v6.25.0",
+  "rel_pub": "2026-12-21",
+  "rel_days": 6,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -4759,10 +4762,10 @@
    "Ruby": 0,
    "Zig": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261206",
    "contrib": "20261206",
    "lang": "20261206"

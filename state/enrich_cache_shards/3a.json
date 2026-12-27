@@ -203,11 +203,11 @@
   }
  },
  "limbonaut/limboai": {
-  "commit_90d": 26,
-  "commit_7d": 5,
+  "commit_90d": 27,
+  "commit_7d": 1,
   "rel_ver": "v1.9.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -222,10 +222,10 @@
    "C": 1,
    "Shell": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

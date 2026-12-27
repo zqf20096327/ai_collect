@@ -30,12 +30,12 @@
   }
  },
  "CoplayDev/unity-mcp": {
-  "commit_7d": 14,
-  "commit_90d": 184,
-  "rel_ver": "v10.3.0",
-  "rel_pub": "2026-10-04",
-  "rel_days": 77,
-  "rel_n90": 1,
+  "commit_7d": 67,
+  "commit_90d": 250,
+  "rel_ver": "v10.4.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 0,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -50,10 +50,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4207,7 +4207,7 @@
   }
  },
  "orionsheep/wordlink": {
-  "commit_90d": 72,
+  "commit_90d": 71,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -4223,10 +4223,10 @@
    "JavaScript": 1,
    "CSS": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261028",
    "contrib": "20261028",
    "lang": "20261028"
@@ -5492,6 +5492,70 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "bottradingnet/tradingview-mcp": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 98,
+   "Shell": 1,
+   "Batchfile": 1,
+   "VBScript": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "nagnitin/RIS_Channel_Estimation_MIMO": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "MATLAB": 98,
+   "Python": 2
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "cxingyue/adaptive-rag-commerce": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 91,
+   "HTML": 9,
+   "Dockerfile": 0,
+   "Mako": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

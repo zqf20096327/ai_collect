@@ -469,8 +469,8 @@
   }
  },
  "parkpow/deep-license-plate-recognition": {
-  "commit_7d": 5,
-  "commit_90d": 10,
+  "commit_7d": 0,
+  "commit_90d": 5,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -485,10 +485,10 @@
    "TypeScript": 18,
    "Rust": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5401,6 +5401,48 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "Zsolver1/AlphaForge-Agent": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "Sebastian-Lealf/paintlore": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 95,
+   "HTML": 2,
+   "Shell": 2,
+   "PowerShell": 0,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

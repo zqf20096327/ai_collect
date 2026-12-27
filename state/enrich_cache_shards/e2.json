@@ -1,11 +1,11 @@
 {
  "fastai/fastai": {
-  "commit_7d": 3,
-  "commit_90d": 16,
-  "rel_ver": "2.8.13",
-  "rel_pub": "2026-12-19",
+  "commit_7d": 39,
+  "commit_90d": 53,
+  "rel_ver": "2.9.9",
+  "rel_pub": "2026-12-26",
   "rel_days": 1,
-  "rel_n90": 1,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -18,10 +18,10 @@
    "Python": 1,
    "CSS": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -355,12 +355,12 @@
   }
  },
  "icereed/paperless-gpt": {
-  "commit_90d": 119,
+  "commit_90d": 109,
   "commit_7d": 0,
   "rel_ver": "v0.31.0",
   "rel_pub": "2026-10-14",
-  "rel_days": 58,
-  "rel_n90": 4,
+  "rel_days": 74,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -375,10 +375,10 @@
    "CSS": 0,
    "Shell": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2599,8 +2599,8 @@
   }
  },
  "lien0219/trademind-ai": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v0.3.7",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -2613,13 +2613,20 @@
    "JavaScript": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261227",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261227"
+  },
+  "commit_90d": 413,
+  "commit_7d": 0,
+  "rel_pub": "2026-12-03",
+  "rel_days": 24,
+  "rel_n90": 6,
+  "rel_pre": false
  },
  "lucidrains/streaming-deep-rl": {
   "rel_ver": "0.0.2",

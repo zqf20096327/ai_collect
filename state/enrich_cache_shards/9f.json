@@ -599,12 +599,12 @@
   }
  },
  "takahirom/arbigent": {
-  "commit_7d": 0,
-  "commit_90d": 152,
-  "rel_ver": "0.89.0",
-  "rel_pub": "2026-09-25",
-  "rel_days": 63,
-  "rel_n90": 12,
+  "commit_7d": 24,
+  "commit_90d": 60,
+  "rel_ver": "0.91.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -619,10 +619,10 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"

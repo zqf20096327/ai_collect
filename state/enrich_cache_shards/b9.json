@@ -6243,5 +6243,28 @@
    "contrib": "20261225",
    "lang": "20261225"
   }
+ },
+ "ruibin666/im-figure-importer": {
+  "rel_ver": "v1.16.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
  }
 }

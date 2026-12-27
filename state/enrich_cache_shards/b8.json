@@ -4536,24 +4536,28 @@
   }
  },
  "fainir/most-capable-agent-system-prompt": {
-  "commit_90d": 62,
-  "commit_7d": 23,
-  "rel_ver": null,
-  "rel_none": true,
+  "commit_90d": 169,
+  "commit_7d": 16,
+  "rel_ver": "short-version-2026-12-25",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261028",
    "contrib": "20261028",
    "lang": "20261028"
-  }
+  },
+  "rel_pub": "2026-12-25",
+  "rel_days": 2,
+  "rel_n90": 4,
+  "rel_pre": false
  },
  "microsoft/frontier-agentic-devops-rvas": {
   "rel_ver": null,

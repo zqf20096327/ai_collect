@@ -5798,13 +5798,16 @@
    "JavaScript": 11,
    "Dockerfile": 1
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261227",
    "security": "20261111",
    "contrib": "20261111",
-   "lang": "20261111"
-  }
+   "lang": "20261111",
+   "commit": "20261227"
+  },
+  "commit_90d": 17,
+  "commit_7d": 0
  },
  "jjjermiah/opencode-plugboard": {
   "rel_ver": "v0.64.0",
@@ -6271,16 +6274,16 @@
    "JavaScript": 4,
    "CSS": 2
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261224",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124",
-   "commit": "20261126"
+   "commit": "20261227"
   },
-  "commit_90d": 221,
-  "commit_7d": 50
+  "commit_90d": 265,
+  "commit_7d": 0
  },
  "abhiramasonny/jaithon": {
   "rel_ver": "v3.2.0",
@@ -7321,6 +7324,33 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "lilhammerfun/swartz": {
+  "rel_ver": "desktop-v0.1.85",
+  "rel_pub": "2026-12-24",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 51,
+   "Rust": 43,
+   "CSS": 4,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

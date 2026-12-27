@@ -4200,10 +4200,10 @@
   }
  },
  "01NGVI-QINGYI/ARIA-X": {
-  "rel_ver": "v0.2.1",
-  "rel_pub": "2026-11-23",
+  "rel_ver": "v0.8.5",
+  "rel_pub": "2026-12-26",
   "rel_days": 1,
-  "rel_n90": 4,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4218,9 +4218,9 @@
    "HTML": 3,
    "Shell": 1
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261124",
+   "release": "20261227",
    "security": "20261025",
    "contrib": "20261025",
    "lang": "20261025",
@@ -6200,6 +6200,33 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "lingning0806/Anime_Prompt_Studio": {
+  "rel_ver": "dlc-pro-retouch-v1.0.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 4,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 38,
+   "HTML": 36,
+   "JavaScript": 19,
+   "CSS": 7,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

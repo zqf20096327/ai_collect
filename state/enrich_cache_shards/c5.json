@@ -6145,13 +6145,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261225",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261225",
    "security": "20261225",
    "contrib": "20261225",
-   "lang": "20261225"
-  }
+   "lang": "20261225",
+   "commit": "20261227"
+  },
+  "commit_90d": 2,
+  "commit_7d": 2
  },
  "edi-cu/LeCat": {
   "rel_ver": "v1.1.1",

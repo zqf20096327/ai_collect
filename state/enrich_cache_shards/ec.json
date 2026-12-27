@@ -1421,16 +1421,16 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 275,
-  "commit_7d": 13
+  "commit_90d": 211,
+  "commit_7d": 65
  },
  "adamzhang1987/kingdee-k3cloud-mcp": {
   "rel_ver": "v1.4.2",

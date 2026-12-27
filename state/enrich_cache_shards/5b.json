@@ -5177,9 +5177,9 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261127",
+   "release": "20261227",
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127",
@@ -5885,6 +5885,51 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "moysesinsan23/clickup-full-bajaren": {
+  "commit_90d": 11,
+  "commit_7d": 8,
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 100
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "commit": "20261227",
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "fromearth03/guardpolicy": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "Python": 44,
+   "Java": 33,
+   "JavaScript": 11,
+   "CSS": 5,
+   "HTML": 4
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

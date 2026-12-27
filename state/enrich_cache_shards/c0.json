@@ -5658,5 +5658,28 @@
    "contrib": "20261226",
    "lang": "20261226"
   }
+ },
+ "Wzhongkai/ucas-vlsi-course-rag": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 77,
+   "JavaScript": 19,
+   "CSS": 3,
+   "HTML": 1,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
  }
 }

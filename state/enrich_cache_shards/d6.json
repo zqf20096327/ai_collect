@@ -171,11 +171,11 @@
   }
  },
  "mizorewww/laya-mlx": {
-  "commit_7d": 3,
-  "commit_90d": 101,
+  "commit_7d": 0,
+  "commit_90d": 95,
   "rel_ver": "v0.12.0",
   "rel_pub": "2026-12-08",
-  "rel_days": 7,
+  "rel_days": 19,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -187,10 +187,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5376,12 +5376,12 @@
   }
  },
  "voideditor/void": {
-  "commit_90d": 881,
-  "commit_7d": 610,
-  "rel_ver": "v0.2.43",
-  "rel_pub": "2026-12-19",
+  "commit_90d": 1614,
+  "commit_7d": 720,
+  "rel_ver": "v0.2.80",
+  "rel_pub": "2026-12-26",
   "rel_days": 1,
-  "rel_n90": 10,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5396,10 +5396,10 @@
    "Rust": 1,
    "HTML": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"

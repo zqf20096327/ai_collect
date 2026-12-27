@@ -34,11 +34,11 @@
   }
  },
  "AgriciDaniel/claude-seo": {
-  "commit_7d": 28,
-  "commit_90d": 479,
-  "rel_ver": "v3.0.0",
-  "rel_pub": "2026-12-14",
-  "rel_days": 6,
+  "commit_7d": 1,
+  "commit_90d": 449,
+  "rel_ver": "v3.0.1",
+  "rel_pub": "2026-12-24",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -62,10 +62,10 @@
    "PowerShell": 3,
    "HTML": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -3922,11 +3922,11 @@
   }
  },
  "github/squad": {
-  "commit_90d": 419,
-  "commit_7d": 0,
+  "commit_90d": 393,
+  "commit_7d": 29,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-19",
-  "rel_days": 31,
+  "rel_days": 38,
   "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
@@ -3942,10 +3942,10 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261208",
    "contrib": "20261108",
    "lang": "20261108"
@@ -5228,6 +5228,30 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "mlr-org/mcboost": {
+  "rel_ver": "v0.4.3",
+  "rel_pub": "2024-04-16",
+  "rel_days": 985,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "R": 96,
+   "TeX": 4
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

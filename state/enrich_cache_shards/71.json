@@ -5569,5 +5569,30 @@
    "contrib": "20261226",
    "lang": "20261226"
   }
+ },
+ "jkdodin2003/codex-session-finder": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-11-13",
+  "rel_days": 44,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 73,
+   "HTML": 25,
+   "PowerShell": 1
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
  }
 }

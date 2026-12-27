@@ -5065,10 +5065,10 @@
    "CSS": 3,
    "Batchfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261104",
-   "security": "20261127",
+   "security": "20261227",
    "contrib": "20261028",
    "lang": "20261028",
    "commit": "20261029"
@@ -7117,6 +7117,77 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "HaoW-Tao/AlongDesk": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C#": 87,
+   "PowerShell": 7,
+   "C++": 5,
+   "Batchfile": 0,
+   "Python": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "DJAndy0102/ONYX-DiscFrame": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 98,
+   "HTML": 2
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "Noirmiles/FL-Studio-MCP-Tool": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "PowerShell": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

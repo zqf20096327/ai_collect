@@ -185,11 +185,11 @@
   }
  },
  "LykosAI/StabilityMatrix": {
-  "commit_7d": 7,
-  "commit_90d": 383,
-  "rel_ver": "v2.17.0",
-  "rel_pub": "2026-11-24",
-  "rel_days": 18,
+  "commit_7d": 25,
+  "commit_90d": 377,
+  "rel_ver": "v2.17.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -207,10 +207,10 @@
    "PowerShell": 0,
    "Shell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261212",
-   "release": "20261212",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -583,12 +583,12 @@
   }
  },
  "symfony/ai": {
-  "commit_7d": 98,
-  "commit_90d": 743,
+  "commit_7d": 107,
+  "commit_90d": 751,
   "rel_ver": "v1.0.0-BETA1",
   "rel_pub": "2026-10-26",
-  "rel_days": 55,
-  "rel_n90": 4,
+  "rel_days": 62,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -603,10 +603,10 @@
    "CSS": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5268,12 +5268,12 @@
   }
  },
  "nwiizo/ccswarm": {
-  "commit_90d": 17,
-  "commit_7d": 0,
-  "rel_ver": "v0.10.2",
-  "rel_pub": "2026-10-09",
-  "rel_days": 49,
-  "rel_n90": 3,
+  "commit_90d": 20,
+  "commit_7d": 2,
+  "rel_ver": "v0.12.0",
+  "rel_pub": "2026-12-19",
+  "rel_days": 8,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5286,10 +5286,10 @@
    "Shell": 1,
    "Gherkin": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
@@ -6003,6 +6003,26 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "cxingyue/craftcode": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "HTML": 4
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

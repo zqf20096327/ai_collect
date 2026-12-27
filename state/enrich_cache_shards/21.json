@@ -5228,5 +5228,32 @@
    "contrib": "20261224",
    "lang": "20261224"
   }
+ },
+ "zhouwu97/SYLUlive": {
+  "rel_ver": "v1.7.21",
+  "rel_pub": "2026-12-08",
+  "rel_days": 19,
+  "rel_n90": 9,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 9,
+  "lang": {
+   "Dart": 50,
+   "Go": 28,
+   "TypeScript": 6,
+   "Python": 6,
+   "HTML": 6
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
  }
 }

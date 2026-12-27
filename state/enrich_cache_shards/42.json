@@ -4348,8 +4348,8 @@
   }
  },
  "Khalidabdi1/design-ai": {
-  "commit_90d": 3,
-  "commit_7d": 1,
+  "commit_90d": 5,
+  "commit_7d": 2,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4358,10 +4358,10 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261026",
    "contrib": "20261026",
    "lang": "20261026"
@@ -4463,16 +4463,16 @@
    "HTML": 2,
    "Rust": 2
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261226",
    "security": "20261027",
    "contrib": "20261027",
    "lang": "20261027",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 1340,
-  "commit_7d": 98
+  "commit_90d": 1136,
+  "commit_7d": 22
  },
  "AminRezaeeyan/NeuroScan": {
   "rel_ver": "v2.0.0",
@@ -6227,6 +6227,75 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "shrinivask007/IT-Support-Agentic-RAG-ChatBot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 44,
+   "CSS": 32,
+   "Python": 23,
+   "HTML": 1
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "homebrew-fat-ice/hfut-llm-bridge": {
+  "rel_ver": "v0.1.0",
+  "rel_pub": "2026-12-24",
+  "rel_days": 3,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 100
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "MadJokerAI/Kexvyn": {
+  "rel_ver": "v0.12.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100,
+   "Inno Setup": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

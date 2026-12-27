@@ -806,12 +806,12 @@
   }
  },
  "sktime/skpro": {
-  "commit_7d": 0,
-  "commit_90d": 26,
-  "rel_ver": "v2.16.0",
-  "rel_pub": "2026-09-27",
-  "rel_days": 61,
-  "rel_n90": 3,
+  "commit_7d": 8,
+  "commit_90d": 66,
+  "rel_ver": "v2.16.2",
+  "rel_pub": "2026-12-20",
+  "rel_days": 7,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -825,10 +825,10 @@
    "Dockerfile": 0,
    "Shell": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -5241,16 +5241,16 @@
    "HTML": 7,
    "Python": 3
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261226",
-   "security": "20261126",
+   "security": "20261227",
    "contrib": "20261126",
    "lang": "20261126",
-   "commit": "20261203"
+   "commit": "20261227"
   },
-  "commit_90d": 208,
-  "commit_7d": 70
+  "commit_90d": 654,
+  "commit_7d": 226
  },
  "Kutaykabak/letterboxd-film-taste": {
   "rel_ver": null,
@@ -5830,13 +5830,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261225",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261225",
    "security": "20261225",
    "contrib": "20261225",
-   "lang": "20261225"
-  }
+   "lang": "20261225",
+   "commit": "20261227"
+  },
+  "commit_90d": 2,
+  "commit_7d": 2
  },
  "sfxnz/Qwen4-35B-A3B-FP8-vLLM-DGX-Spark": {
   "rel_ver": null,

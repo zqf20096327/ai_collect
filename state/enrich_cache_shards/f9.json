@@ -4573,11 +4573,11 @@
   "contrib_n": null
  },
  "esimov/pigo": {
-  "commit_90d": 62,
-  "commit_7d": 13,
+  "commit_90d": 64,
+  "commit_7d": 2,
   "rel_ver": "v1.6.0",
   "rel_pub": "2026-12-17",
-  "rel_days": 3,
+  "rel_days": 10,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -4593,10 +4593,10 @@
    "Shell": 1,
    "HTML": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261115",
    "lang": "20261115"
@@ -5630,6 +5630,23 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "marcusm117/Awesome-Autoformalization": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

@@ -528,11 +528,11 @@
   }
  },
  "pytorch/helion": {
-  "commit_7d": 169,
-  "commit_90d": 1603,
+  "commit_7d": 193,
+  "commit_90d": 1771,
   "rel_ver": "v1.6.5",
   "rel_pub": "2026-12-18",
-  "rel_days": 2,
+  "rel_days": 9,
   "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
@@ -547,10 +547,10 @@
    "Jupyter Notebook": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261129",
    "contrib": "20261017",
    "lang": "20261017"

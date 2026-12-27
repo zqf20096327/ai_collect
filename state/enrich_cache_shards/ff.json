@@ -4467,7 +4467,7 @@
   }
  },
  "Rana718/FyroDB": {
-  "rel_ver": "v0.6.0",
+  "rel_ver": "v0.7.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -4481,19 +4481,19 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261127",
+   "release": "20261227",
    "security": "20261027",
    "contrib": "20261027",
    "lang": "20261027",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 208,
-  "commit_7d": 28,
-  "rel_pub": "2026-11-22",
-  "rel_days": 5,
-  "rel_n90": 2,
+  "commit_90d": 335,
+  "commit_7d": 0,
+  "rel_pub": "2026-12-06",
+  "rel_days": 21,
+  "rel_n90": 3,
   "rel_pre": false
  },
  "nishant-ranjan28/jevops": {
@@ -6442,6 +6442,52 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "Ly-Systems-Lab/ao-agent": {
+  "rel_ver": "v2.7.7",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "JavaScript": 2,
+   "CSS": 1,
+   "HTML": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "NHTanvir/awesome-mcp-servers": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

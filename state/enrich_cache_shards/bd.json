@@ -251,11 +251,11 @@
   }
  },
  "tensorly/tensorly": {
-  "commit_90d": 124,
-  "commit_7d": 16,
+  "commit_90d": 130,
+  "commit_7d": 5,
   "rel_ver": "0.10.0",
   "rel_pub": "2026-10-05",
-  "rel_days": 76,
+  "rel_days": 83,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -269,10 +269,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5354,13 +5354,16 @@
    "Shell": 0,
    "CSS": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261224",
    "security": "20261224",
    "contrib": "20261224",
-   "lang": "20261224"
-  }
+   "lang": "20261224",
+   "commit": "20261227"
+  },
+  "commit_90d": 24,
+  "commit_7d": 24
  },
  "zahrampr2003/Trans-Eurasian-Genomic-Continuity-of-Turkic-Populations": {
   "rel_ver": "v2.0.0",
@@ -5437,6 +5440,82 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "OpenNISLab/Pro-Fusang": {
+  "rel_ver": "ver.1.0",
+  "rel_pub": "2023-05-10",
+  "rel_days": 1327,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 87,
+   "MATLAB": 13
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "zly258/CADAI": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-11-26",
+  "rel_days": 31,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "C#": 99,
+   "PowerShell": 0,
+   "Inno Setup": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "eYushaa/Vomic-RVC-Voice-Changer": {
+  "rel_ver": "v2.0.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 43,
+   "TypeScript": 37,
+   "Python": 20,
+   "CSS": 1,
+   "JavaScript": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

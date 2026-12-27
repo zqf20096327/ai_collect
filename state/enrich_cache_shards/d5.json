@@ -412,8 +412,8 @@
   }
  },
  "ConardLi/easy-agent": {
-  "commit_90d": 316,
-  "commit_7d": 111,
+  "commit_90d": 310,
+  "commit_7d": 15,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -428,10 +428,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5576,6 +5576,33 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "1Alcazer/opencode-rune-android": {
+  "rel_ver": "v0.0.1-android-arm64",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 88,
+   "Luau": 7,
+   "JavaScript": 1,
+   "Shell": 1,
+   "TypeScript": 1
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

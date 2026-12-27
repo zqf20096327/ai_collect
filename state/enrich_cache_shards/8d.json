@@ -5967,16 +5967,16 @@
    "PowerShell": 46,
    "JavaScript": 8
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261210",
+   "release": "20261227",
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210",
-   "commit": "20261215"
+   "commit": "20261227"
   },
-  "commit_90d": 4,
-  "commit_7d": 0
+  "commit_90d": 5,
+  "commit_7d": 1
  },
  "tisankanj/slop-check": {
   "rel_ver": "v1.4.0",
@@ -6502,6 +6502,29 @@
    "security": "20261224",
    "contrib": "20261224",
    "lang": "20261224"
+  }
+ },
+ "rushigulumkar/v-frames": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 90,
+   "TypeScript": 6,
+   "JavaScript": 2,
+   "WGSL": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

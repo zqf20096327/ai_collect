@@ -5439,13 +5439,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261225",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261225",
    "security": "20261225",
    "contrib": "20261225",
-   "lang": "20261225"
-  }
+   "lang": "20261225",
+   "commit": "20261227"
+  },
+  "commit_90d": 3,
+  "commit_7d": 3
  },
  "nurikw3/kinoform": {
   "rel_ver": null,
@@ -5491,6 +5494,48 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "jkdodin2003/eplan-electrical-schematic-skill": {
+  "rel_ver": "v2.2.0",
+  "rel_pub": "2026-12-20",
+  "rel_days": 7,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 44,
+   "C#": 39,
+   "PowerShell": 17
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "chazenminor/dear-ai-i-surrendered-first": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {},
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

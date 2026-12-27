@@ -1,7 +1,7 @@
 {
  "Snailclimb/JavaGuide": {
-  "commit_7d": 12,
-  "commit_90d": 92,
+  "commit_7d": 25,
+  "commit_90d": 119,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -12,10 +12,10 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1554,16 +1554,16 @@
    "Swift": 0,
    "HTML": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 319,
-  "commit_7d": 40
+  "commit_90d": 372,
+  "commit_7d": 30
  },
  "sinanuozdemir/oreilly-optimizing-llms": {
   "rel_ver": null,

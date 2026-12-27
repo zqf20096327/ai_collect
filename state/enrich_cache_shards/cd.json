@@ -5130,11 +5130,11 @@
    "CSS": 5,
    "Dockerfile": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
    "commit": "20261127",
    "release": "20261127",
-   "security": "20261127",
+   "security": "20261227",
    "contrib": "20261127",
    "lang": "20261127"
   }

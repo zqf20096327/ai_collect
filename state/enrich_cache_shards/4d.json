@@ -1,10 +1,10 @@
 {
  "datawhalechina/happy-llm": {
-  "commit_7d": 36,
-  "commit_90d": 36,
+  "commit_7d": 1,
+  "commit_90d": 37,
   "rel_ver": "v1.0.2",
   "rel_pub": "2026-01-29",
-  "rel_days": 320,
+  "rel_days": 332,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -17,10 +17,10 @@
    "Jupyter Notebook": 92,
    "Python": 8
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261215",
-   "release": "20261215",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -462,12 +462,12 @@
   }
  },
  "RyanAlberts/best-of-Agent-Harnesses": {
-  "commit_7d": 1,
-  "commit_90d": 44,
-  "rel_ver": "digest-2026-12-13",
-  "rel_pub": "2026-12-14",
-  "rel_days": 6,
-  "rel_n90": 8,
+  "commit_7d": 2,
+  "commit_90d": 42,
+  "rel_ver": "digest-2026-12-20",
+  "rel_pub": "2026-12-20",
+  "rel_days": 7,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -479,10 +479,10 @@
    "Python": 100,
    "Shell": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

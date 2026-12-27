@@ -169,11 +169,11 @@
   }
  },
  "CyberStrikeus/CyberStrike": {
-  "commit_7d": 7,
-  "commit_90d": 493,
+  "commit_7d": 6,
+  "commit_90d": 425,
   "rel_ver": "v2.0.0",
   "rel_pub": "2026-11-07",
-  "rel_days": 43,
+  "rel_days": 50,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -189,21 +189,21 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   }
  },
  "ax-llm/ax": {
-  "commit_7d": 41,
-  "commit_90d": 322,
-  "rel_ver": "25.6.14",
-  "rel_pub": "2026-12-16",
-  "rel_days": 4,
+  "commit_7d": 7,
+  "commit_90d": 232,
+  "rel_ver": "25.6.16",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -219,10 +219,10 @@
    "C++": 14,
    "Java": 13
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -868,8 +868,8 @@
   }
  },
  "bam-bam-2/solo-skills": {
-  "commit_7d": 0,
-  "commit_90d": 46,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -883,10 +883,10 @@
    "Shell": 7,
    "JavaScript": 6
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

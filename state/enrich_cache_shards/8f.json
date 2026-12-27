@@ -367,11 +367,11 @@
   }
  },
  "BBuf/how-to-optim-algorithm-in-cuda": {
-  "commit_7d": 30,
-  "commit_90d": 40,
+  "commit_7d": 1,
+  "commit_90d": 37,
   "rel_ver": "article-assets-sglang-custom-allreduce-v1",
   "rel_pub": "2026-08-07",
-  "rel_days": 125,
+  "rel_days": 142,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -387,10 +387,10 @@
    "Shell": 1,
    "Makefile": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

@@ -377,11 +377,11 @@
    "Makefile": 0,
    "HTML": 0
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20261227",
   "dim_ts": {
    "commit": "20261225",
    "release": "20261225",
-   "security": "20261127",
+   "security": "20261227",
    "contrib": "20261017",
    "lang": "20261017"
   }
@@ -6039,6 +6039,60 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "Heman10x-NGU/llama.blood": {
+  "commit_90d": 40,
+  "commit_7d": 40,
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 46,
+   "Metal": 16,
+   "Cuda": 11,
+   "C": 9,
+   "JavaScript": 6
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "commit": "20261227",
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "MCDlu/SkyVision": {
+  "rel_ver": "v2.0.3",
+  "rel_pub": "2026-12-25",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Python": 99,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

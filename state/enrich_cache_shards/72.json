@@ -3127,9 +3127,9 @@
   }
  },
  "yreidev/workbuddy2api-panel": {
-  "rel_ver": "v1.14.0-rc.1",
-  "rel_pub": "2026-11-19",
-  "rel_days": 2,
+  "rel_ver": "v1.16.2-beta.7",
+  "rel_pub": "2026-12-27",
+  "rel_days": 0,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -3145,9 +3145,9 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261121",
+   "release": "20261227",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",

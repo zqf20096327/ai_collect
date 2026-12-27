@@ -31,10 +31,10 @@
  },
  "chroma-core/chroma": {
   "commit_7d": 0,
-  "commit_90d": 39,
+  "commit_90d": 29,
   "rel_ver": "latest",
   "rel_pub": "2025-04-01",
-  "rel_days": 628,
+  "rel_days": 635,
   "rel_n90": 0,
   "rel_pre": true,
   "rel_none": false,
@@ -50,10 +50,10 @@
    "Go": 5,
    "Jupyter Notebook": 2
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1343,12 +1343,12 @@
   }
  },
  "benoitc/erlang-python": {
-  "commit_90d": 54,
-  "commit_7d": 16,
-  "rel_ver": "v5.0.1",
-  "rel_pub": "2026-09-22",
-  "rel_days": 66,
-  "rel_n90": 2,
+  "commit_90d": 31,
+  "commit_7d": 0,
+  "rel_ver": "v5.1.0",
+  "rel_pub": "2026-11-29",
+  "rel_days": 28,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -1363,10 +1363,10 @@
    "Shell": 1,
    "CMake": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5842,6 +5842,27 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "yazyeah/MHFL-MCA-Codes-Datasets-and-Results": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "TeX": 7,
+   "Batchfile": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }

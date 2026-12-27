@@ -1628,9 +1628,9 @@
   }
  },
  "MahdiyarGHD/GheychiApp": {
-  "rel_ver": "0.6.1-rc.3",
-  "rel_pub": "2026-11-18",
-  "rel_days": 9,
+  "rel_ver": "0.8.0-rc",
+  "rel_pub": "2026-12-25",
+  "rel_days": 2,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -1643,16 +1643,16 @@
    "C#": 99,
    "Python": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261127",
+   "release": "20261227",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 219,
-  "commit_7d": 0
+  "commit_90d": 316,
+  "commit_7d": 34
  },
  "bigwhite/issue2md": {
   "rel_ver": null,

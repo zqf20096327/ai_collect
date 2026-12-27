@@ -435,12 +435,12 @@
   }
  },
  "onnx/onnxmltools": {
-  "commit_90d": 51,
-  "commit_7d": 2,
-  "rel_ver": "1.16.0",
-  "rel_pub": "2026-01-30",
-  "rel_days": 314,
-  "rel_n90": 0,
+  "commit_90d": 55,
+  "commit_7d": 0,
+  "rel_ver": "1.17.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 17,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -452,10 +452,10 @@
    "Python": 100,
    "CSS": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261210",
-   "release": "20261210",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -681,8 +681,8 @@
   }
  },
  "Neargye/hello_tf_c_api": {
-  "commit_90d": 30,
-  "commit_7d": 13,
+  "commit_90d": 28,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -695,10 +695,10 @@
    "CMake": 10,
    "Python": 1
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -114,12 +114,12 @@
   }
  },
  "jo-inc/camofox-browser": {
-  "commit_7d": 0,
-  "commit_90d": 133,
-  "rel_ver": "v1.19.0",
-  "rel_pub": "2026-11-10",
-  "rel_days": 28,
-  "rel_n90": 10,
+  "commit_7d": 56,
+  "commit_90d": 157,
+  "rel_ver": "v1.20.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 1,
+  "rel_n90": 8,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -134,10 +134,10 @@
    "Python": 1,
    "PowerShell": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261208",
-   "release": "20261208",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -552,12 +552,12 @@
   }
  },
  "runpod-workers/worker-comfyui": {
-  "commit_90d": 19,
-  "commit_7d": 0,
+  "commit_90d": 1,
+  "commit_7d": 1,
   "rel_ver": "5.11.0",
   "rel_pub": "2026-09-21",
-  "rel_days": 26,
-  "rel_n90": 3,
+  "rel_days": 97,
+  "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -572,10 +572,10 @@
    "HCL": 5,
    "JavaScript": 1
   },
-  "enriched_at": "20261017",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261017",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1465,16 +1465,16 @@
    "Makefile": 11,
    "Dockerfile": 6
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261127",
+   "release": "20261227",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 160,
-  "commit_7d": 95
+  "commit_90d": 287,
+  "commit_7d": 0
  },
  "Azure-Samples/azure-sql-db-vector-search": {
   "rel_ver": null,

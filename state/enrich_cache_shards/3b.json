@@ -4975,8 +4975,8 @@
   }
  },
  "zephel01/Abyss": {
-  "rel_ver": "v1.3.129",
-  "rel_pub": "2026-11-10",
+  "rel_ver": "v1.3.302",
+  "rel_pub": "2026-12-26",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -4993,13 +4993,16 @@
    "C": 3,
    "JavaScript": 1
   },
-  "enriched_at": "20261111",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "release": "20261111",
+   "release": "20261227",
    "security": "20261111",
    "contrib": "20261111",
-   "lang": "20261111"
-  }
+   "lang": "20261111",
+   "commit": "20261227"
+  },
+  "commit_90d": 1160,
+  "commit_7d": 51
  },
  "Ryanabcraft/qoder-claude": {
   "rel_ver": "v1.15.4",

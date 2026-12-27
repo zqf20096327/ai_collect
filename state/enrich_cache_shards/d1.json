@@ -894,8 +894,8 @@
   }
  },
  "SikandarJODD/ai-elements": {
-  "commit_90d": 1,
-  "commit_7d": 1,
+  "commit_90d": 18,
+  "commit_7d": 17,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -910,10 +910,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -1525,15 +1525,15 @@
    "C": 5,
    "Makefile": 0
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261227",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261127"
+   "commit": "20261227"
   },
-  "commit_90d": 6,
+  "commit_90d": 4,
   "commit_7d": 0
  },
  "huggingface/huggingface-vscode-chat": {

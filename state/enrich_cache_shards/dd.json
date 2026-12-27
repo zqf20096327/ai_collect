@@ -5118,7 +5118,7 @@
   }
  },
  "HongZhaoHua/jstarcraft-ai": {
-  "commit_90d": 1,
+  "commit_90d": 6,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -5131,10 +5131,10 @@
    "Java": 100,
    "JavaScript": 0
   },
-  "enriched_at": "20261127",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261127",
-   "release": "20261127",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261127",
    "contrib": "20261127",
    "lang": "20261127"
@@ -5522,11 +5522,11 @@
   }
  },
  "sherwinvishesh/Intelligent-Model-Router": {
-  "commit_90d": 95,
-  "commit_7d": 0,
+  "commit_90d": 97,
+  "commit_7d": 2,
   "rel_ver": "v1.0.0",
   "rel_pub": "2026-12-12",
-  "rel_days": 8,
+  "rel_days": 15,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -5542,10 +5542,10 @@
    "CSS": 3,
    "Shell": 1
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261227",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261227",
+   "release": "20261227",
    "security": "20261212",
    "contrib": "20261212",
    "lang": "20261212"
@@ -6021,6 +6021,57 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "neoneo-ai/comfyui-neo-studio": {
+  "rel_ver": "v1.6.2",
+  "rel_pub": "2026-11-19",
+  "rel_days": 38,
+  "rel_n90": 8,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 54,
+   "Python": 39,
+   "CSS": 6,
+   "PowerShell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
+  }
+ },
+ "genskyff/pot-plugins": {
+  "rel_ver": "1.36.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 5,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 94,
+   "PowerShell": 6
+  },
+  "enriched_at": "20261227",
+  "dim_ts": {
+   "release": "20261227",
+   "security": "20261227",
+   "contrib": "20261227",
+   "lang": "20261227"
   }
  }
 }
