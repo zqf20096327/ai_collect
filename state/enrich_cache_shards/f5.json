@@ -1512,8 +1512,8 @@
   }
  },
  "hancao97/hanai-investment-dsh": {
-  "commit_7d": 0,
-  "commit_90d": 29,
+  "commit_7d": 3,
+  "commit_90d": 13,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -1528,10 +1528,10 @@
    "JavaScript": 3,
    "Shell": 0
   },
-  "enriched_at": "20261118",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261118",
-   "release": "20261118",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

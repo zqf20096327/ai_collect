@@ -142,10 +142,10 @@
   }
  },
  "n4ze3m/page-assist": {
-  "commit_7d": 5,
-  "commit_90d": 77,
-  "rel_ver": "v1.5.97",
-  "rel_pub": "2026-12-20",
+  "commit_7d": 4,
+  "commit_90d": 75,
+  "rel_ver": "v1.5.98",
+  "rel_pub": "2026-12-27",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -161,10 +161,10 @@
    "HTML": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -248,11 +248,11 @@
   }
  },
  "BehaviorTree/BehaviorTree.CPP": {
-  "commit_7d": 12,
+  "commit_7d": 0,
   "commit_90d": 82,
   "rel_ver": "4.11.0",
   "rel_pub": "2026-11-08",
-  "rel_days": 43,
+  "rel_days": 50,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -267,10 +267,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -874,10 +874,10 @@
    "JavaScript": 5,
    "CSS": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5630,10 +5630,10 @@
    "JavaScript": 2,
    "Svelte": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261225",
-   "security": "20261128",
+   "security": "20261228",
    "contrib": "20261128",
    "lang": "20261128",
    "commit": "20261225"

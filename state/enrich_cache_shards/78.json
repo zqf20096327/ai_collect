@@ -5254,7 +5254,7 @@
  "stanGSA/ZhiMing": {
   "rel_ver": "v0.2.0",
   "rel_pub": "2026-11-27",
-  "rel_days": 1,
+  "rel_days": 31,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -5270,9 +5270,9 @@
    "HTML": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261128",
+   "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
@@ -5740,6 +5740,57 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "Jalendar10/argus-guard": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 99,
+   "Jinja": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "BareNative/LocalMind": {
+  "rel_ver": "v0.3",
+  "rel_pub": "2026-12-21",
+  "rel_days": 7,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "C++": 85,
+   "JavaScript": 5,
+   "Python": 4,
+   "HIP": 2,
+   "HLSL": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

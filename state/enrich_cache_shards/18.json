@@ -352,11 +352,11 @@
   }
  },
  "Cloud-CV/EvalAI": {
-  "commit_90d": 46,
-  "commit_7d": 23,
+  "commit_90d": 75,
+  "commit_7d": 29,
   "rel_ver": "1.1",
   "rel_pub": "2018-04-13",
-  "rel_days": 3174,
+  "rel_days": 3181,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -372,10 +372,10 @@
    "Shell": 2,
    "SCSS": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4916,8 +4916,8 @@
   }
  },
  "sous-labs/songe": {
-  "commit_90d": 330,
-  "commit_7d": 12,
+  "commit_90d": 341,
+  "commit_7d": 11,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4932,10 +4932,10 @@
    "CSS": 1,
    "HTML": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261222",
    "contrib": "20261122",
    "lang": "20261122"
@@ -5187,10 +5187,10 @@
   }
  },
  "John-Varghese-EH/Vant": {
-  "rel_ver": "v1.0.0-beta",
-  "rel_pub": "2026-09-23",
-  "rel_days": 66,
-  "rel_n90": 1,
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-04",
+  "rel_days": 24,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5205,9 +5205,9 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261128",
+   "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
@@ -6056,6 +6056,84 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "Kame696/kame-api-rotation-for-hermes": {
+  "rel_ver": "v1.9.1.7",
+  "rel_pub": "2026-12-25",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 93,
+   "JavaScript": 7
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "chris-ch/openllm-clash": {
+  "rel_ver": "test-1",
+  "rel_pub": "2026-12-21",
+  "rel_days": 7,
+  "rel_n90": 1,
+  "rel_pre": true,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Haskell": 53,
+   "Python": 36,
+   "Shell": 4,
+   "Makefile": 2,
+   "Tcl": 2
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "Licenser/yas": {
+  "rel_ver": "v0.3.8",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 10,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Rust": 81,
+   "Cuda": 11,
+   "C": 6,
+   "JavaScript": 1,
+   "HTML": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

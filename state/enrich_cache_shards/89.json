@@ -156,12 +156,12 @@
   }
  },
  "giancarloerra/SocratiCode": {
-  "commit_7d": 7,
-  "commit_90d": 187,
+  "commit_7d": 4,
+  "commit_90d": 123,
   "rel_ver": "v1.16.2",
   "rel_pub": "2026-11-05",
-  "rel_days": 38,
-  "rel_n90": 5,
+  "rel_days": 53,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -175,10 +175,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -1031,11 +1031,11 @@
   }
  },
  "eli-labz/Godcoder": {
-  "commit_7d": 0,
-  "commit_90d": 4,
+  "commit_7d": 1,
+  "commit_90d": 5,
   "rel_ver": "Godcoder",
   "rel_pub": "2026-06-27",
-  "rel_days": 113,
+  "rel_days": 184,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -1051,10 +1051,10 @@
    "CSS": 3,
    "Starlark": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5270,16 +5270,16 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261215",
    "security": "20261115",
    "contrib": "20261115",
    "lang": "20261115",
-   "commit": "20261128"
+   "commit": "20261228"
   },
-  "commit_90d": 558,
-  "commit_7d": 17
+  "commit_90d": 702,
+  "commit_7d": 45
  },
  "AvivSham/DeepLabv3": {
   "rel_ver": null,
@@ -6443,6 +6443,56 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "chrisrogers3d/sam3_3d_blender53_splat": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-10",
+  "rel_days": 18,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "jinxojin/essencia": {
+  "rel_ver": "v0.7.1",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Kotlin": 59,
+   "Rust": 35,
+   "Python": 6,
+   "Shell": 1,
+   "CMake": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

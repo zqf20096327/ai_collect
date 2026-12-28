@@ -30,12 +30,12 @@
   }
  },
  "blader/humanizer": {
-  "commit_7d": 9,
-  "commit_90d": 85,
+  "commit_7d": 0,
+  "commit_90d": 66,
   "rel_ver": "v5.0.2",
   "rel_pub": "2026-12-19",
-  "rel_days": 2,
-  "rel_n90": 6,
+  "rel_days": 9,
+  "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -46,10 +46,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -387,11 +387,11 @@
   }
  },
  "CopilotKit/aimock": {
-  "commit_90d": 1171,
-  "commit_7d": 128,
-  "rel_ver": "v1.60.0",
-  "rel_pub": "2026-12-20",
-  "rel_days": 1,
+  "commit_90d": 1240,
+  "commit_7d": 61,
+  "rel_ver": "v1.62.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 5,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -411,10 +411,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5745,6 +5745,34 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "AliSharjeell/BUADive": {
+  "commit_90d": 488,
+  "commit_7d": 488,
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 0,
+  "rel_n90": 4,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 7,
+  "lang": {
+   "Rust": 100,
+   "PowerShell": 0,
+   "Shell": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "commit": "20261228",
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

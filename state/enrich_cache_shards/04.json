@@ -259,10 +259,10 @@
   }
  },
  "omnimind-ai/OmniBot": {
-  "commit_7d": 13,
+  "commit_7d": 9,
   "commit_90d": 223,
-  "rel_ver": "v0.7.0.7",
-  "rel_pub": "2026-12-15",
+  "rel_ver": "v0.7.0.9.1",
+  "rel_pub": "2026-12-22",
   "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": true,
@@ -279,10 +279,10 @@
    "JavaScript": 3,
    "TypeScript": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5535,6 +5535,33 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "witseko/agentcy": {
+  "rel_ver": "v0.16.2",
+  "rel_pub": "2026-12-24",
+  "rel_days": 4,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "Go": 95,
+   "Python": 4,
+   "Shell": 0,
+   "JavaScript": 0,
+   "Makefile": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

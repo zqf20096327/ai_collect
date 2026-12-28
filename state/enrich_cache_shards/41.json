@@ -164,11 +164,11 @@
   }
  },
  "xlang-ai/OSWorld": {
-  "commit_90d": 344,
-  "commit_7d": 75,
+  "commit_90d": 543,
+  "commit_7d": 202,
   "rel_ver": "desktop-env-v1.0.3",
   "rel_pub": "2026-11-10",
-  "rel_days": 41,
+  "rel_days": 48,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -186,10 +186,10 @@
    "Shell": 0,
    "HTML": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4164,11 +4164,11 @@
  },
  "Scottcjn/beacon-skill": {
   "commit_90d": 16,
-  "commit_7d": 1,
-  "rel_ver": "v2.16.1",
-  "rel_pub": "2026-06-08",
-  "rel_days": 173,
-  "rel_n90": 0,
+  "commit_7d": 0,
+  "rel_ver": "v2.18.0",
+  "rel_pub": "2026-12-05",
+  "rel_days": 23,
+  "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4183,10 +4183,10 @@
    "CSS": 1,
    "Shell": 0
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261029",
    "contrib": "20261029",
    "lang": "20261029"

@@ -3662,11 +3662,11 @@
    "Python": 95,
    "HTML": 5
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261228",
   "dim_ts": {
    "commit": "20261029",
    "release": "20261029",
-   "security": "20261128",
+   "security": "20261228",
    "contrib": "20261029",
    "lang": "20261029"
   }
@@ -4501,11 +4501,11 @@
    "Swift": 1,
    "HTML": 0
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261228",
   "dim_ts": {
    "commit": "20261226",
    "release": "20261226",
-   "security": "20261128",
+   "security": "20261228",
    "contrib": "20261128",
    "lang": "20261128"
   }
@@ -5237,6 +5237,77 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "veyralabsgroup/webcloner": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 76,
+   "Python": 24
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "johnib/kusto-mcp": {
+  "rel_ver": "v1.20.4",
+  "rel_pub": "2026-12-09",
+  "rel_days": 19,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 4,
+  "lang": {
+   "TypeScript": 99,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "anmolgupta262186-ctrl/ContextForge": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-12-11",
+  "rel_days": 17,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 76,
+   "TypeScript": 13,
+   "CSS": 4,
+   "JavaScript": 4,
+   "Shell": 2
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

@@ -988,11 +988,11 @@
   }
  },
  "DogInfantry/claude-skill-management-consultant-B1": {
-  "commit_90d": 5,
-  "commit_7d": 0,
-  "rel_ver": "v2.3.1",
-  "rel_pub": "2026-09-21",
-  "rel_days": 27,
+  "commit_90d": 26,
+  "commit_7d": 26,
+  "rel_ver": "v3.0.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -1004,10 +1004,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

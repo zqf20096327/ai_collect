@@ -706,8 +706,8 @@
   }
  },
  "AndrewZhou924/Awesome-model-inversion-attack": {
-  "commit_7d": 0,
-  "commit_90d": 9,
+  "commit_7d": 1,
+  "commit_90d": 1,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -716,10 +716,10 @@
   "sec_ids": [],
   "contrib_n": 6,
   "lang": {},
-  "enriched_at": "20261018",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -6042,6 +6042,33 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "Koala-No/VeraFolio": {
+  "rel_ver": "v0.6.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 3,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 65,
+   "Python": 27,
+   "CSS": 5,
+   "Rust": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

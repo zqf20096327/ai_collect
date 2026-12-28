@@ -98,11 +98,11 @@
  },
  "MODSetter/SurfSense": {
   "commit_7d": 0,
-  "commit_90d": 2579,
+  "commit_90d": 2241,
   "rel_ver": "v2.4.0",
   "rel_pub": "2026-11-24",
-  "rel_days": 27,
-  "rel_n90": 11,
+  "rel_days": 34,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -117,10 +117,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -209,8 +209,8 @@
   }
  },
  "cactus-compute/cactus": {
-  "commit_90d": 107,
-  "commit_7d": 15,
+  "commit_90d": 100,
+  "commit_7d": 4,
   "rel_ver": null,
   "rel_pub": "2026-09-26",
   "rel_days": 20,
@@ -229,10 +229,10 @@
    "C": 7,
    "Metal": 2
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1699,16 +1699,16 @@
    "Python": 95,
    "Shell": 5
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261128"
+   "commit": "20261228"
   },
-  "commit_90d": 62,
-  "commit_7d": 2
+  "commit_90d": 78,
+  "commit_7d": 12
  },
  "InternLM/archspace": {
   "rel_ver": null,

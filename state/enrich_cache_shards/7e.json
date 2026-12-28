@@ -330,8 +330,8 @@
   }
  },
  "jxzhangjhu/Awesome-LLM-RAG": {
-  "commit_7d": 6,
-  "commit_90d": 74,
+  "commit_7d": 5,
+  "commit_90d": 79,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -340,10 +340,10 @@
   "sec_ids": [],
   "contrib_n": 25,
   "lang": {},
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5540,6 +5540,76 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "deepsingh132/aionair": {
+  "rel_ver": "0.1.0",
+  "rel_pub": "2024-10-10",
+  "rel_days": 809,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 95,
+   "JavaScript": 3,
+   "CSS": 2,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "khang99kl/garak": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 2,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "cherywsu/geo-site-audit": {
+  "rel_ver": "v1.0.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 2,
+  "rel_n90": 2,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {},
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

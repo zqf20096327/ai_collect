@@ -219,11 +219,11 @@
   }
  },
  "mcmonkeyprojects/SwarmUI": {
-  "commit_90d": 112,
-  "commit_7d": 13,
+  "commit_90d": 113,
+  "commit_7d": 8,
   "rel_ver": "0.9.8-Beta",
   "rel_pub": "2026-02-06",
-  "rel_days": 318,
+  "rel_days": 325,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -239,10 +239,10 @@
    "HTML": 4,
    "CSS": 4
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5054,6 +5054,56 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "nullkelvin/mascaron": {
+  "rel_ver": "0.3.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 2,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 26,
+   "Python": 17,
+   "JavaScript": 14,
+   "HTML": 9,
+   "Java": 7
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "SherlockHems/agent-glasses": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 63,
+   "Kotlin": 33,
+   "JavaScript": 3,
+   "HTML": 1,
+   "Shell": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

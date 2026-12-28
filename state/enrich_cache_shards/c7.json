@@ -254,11 +254,11 @@
   }
  },
  "alchaincyf/fanbox": {
-  "commit_90d": 17,
+  "commit_90d": 18,
   "commit_7d": 1,
   "rel_ver": "v2.23.0",
   "rel_pub": "2026-12-11",
-  "rel_days": 0,
+  "rel_days": 17,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -272,10 +272,10 @@
    "HTML": 27,
    "CSS": 13
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261211",
-   "release": "20261211",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

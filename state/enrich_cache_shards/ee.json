@@ -282,8 +282,8 @@
   }
  },
  "tingaicompass/AI-Compass": {
-  "commit_90d": 30,
-  "commit_7d": 11,
+  "commit_90d": 54,
+  "commit_7d": 25,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -295,10 +295,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261219",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5290,6 +5290,33 @@
    "security": "20261225",
    "contrib": "20261225",
    "lang": "20261225"
+  }
+ },
+ "fatihacan1/dispatch-app": {
+  "rel_ver": "v0.2.63",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Rust": 82,
+   "Go": 6,
+   "CSS": 5,
+   "JavaScript": 3,
+   "TypeScript": 2
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

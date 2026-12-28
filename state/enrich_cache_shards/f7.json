@@ -364,11 +364,11 @@
   }
  },
  "vasu-devs/JustHireMe": {
-  "commit_90d": 21,
-  "commit_7d": 11,
+  "commit_90d": 206,
+  "commit_7d": 193,
   "rel_ver": "v1.7.2",
   "rel_pub": "2026-12-20",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -384,10 +384,10 @@
    "CSS": 6,
    "HTML": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5321,6 +5321,33 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "xiao1icheng/persona-lark": {
+  "rel_ver": "v2.6.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 2,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Go": 96,
+   "PowerShell": 1,
+   "Shell": 1,
+   "HTML": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

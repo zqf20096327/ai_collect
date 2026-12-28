@@ -502,12 +502,12 @@
   }
  },
  "jofizcd/Soul-of-Waifu": {
-  "commit_90d": 29,
-  "commit_7d": 6,
-  "rel_ver": "v3.0.6",
-  "rel_pub": "2026-12-20",
-  "rel_days": 1,
-  "rel_n90": 8,
+  "commit_90d": 33,
+  "commit_7d": 4,
+  "rel_ver": "v3.0.8",
+  "rel_pub": "2026-12-26",
+  "rel_days": 2,
+  "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -522,10 +522,10 @@
    "CSS": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6857,6 +6857,29 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "krispuckett/halfwild": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Swift": 47,
+   "Metal": 26,
+   "TypeScript": 25,
+   "Shell": 1,
+   "C": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

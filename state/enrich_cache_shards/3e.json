@@ -5720,13 +5720,16 @@
    "JavaScript": 2,
    "CSS": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261226",
    "security": "20261226",
    "contrib": "20261226",
-   "lang": "20261226"
-  }
+   "lang": "20261226",
+   "commit": "20261228"
+  },
+  "commit_90d": 44,
+  "commit_7d": 40
  },
  "chqmoon/EDock": {
   "rel_ver": null,

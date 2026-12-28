@@ -1825,16 +1825,16 @@
    "JavaScript": 2,
    "Dockerfile": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261128"
+   "commit": "20261228"
   },
-  "commit_90d": 766,
-  "commit_7d": 70
+  "commit_90d": 1344,
+  "commit_7d": 308
  },
  "Ayush-Deore/Autonomous-Car-Simulation": {
   "rel_ver": null,

@@ -131,7 +131,7 @@
   "commit_7d": 1,
   "rel_ver": "v3.3.0",
   "rel_pub": "2026-10-24",
-  "rel_days": 51,
+  "rel_days": 65,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -147,10 +147,10 @@
    "CMake": 1,
    "Starlark": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5660,8 +5660,8 @@
   }
  },
  "wzxsdf/DeepRAG": {
-  "rel_ver": null,
-  "rel_none": true,
+  "rel_ver": "v1.0.1",
+  "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
   "sec_last": null,
@@ -5674,16 +5674,20 @@
    "JavaScript": 0,
    "Batchfile": 0
   },
-  "enriched_at": "20261206",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261128",
+   "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",
    "commit": "20261206"
   },
   "commit_90d": 85,
-  "commit_7d": 21
+  "commit_7d": 21,
+  "rel_pub": "2026-12-24",
+  "rel_days": 4,
+  "rel_n90": 7,
+  "rel_pre": false
  },
  "axisvela/praxo-core-elixir": {
   "rel_ver": null,
@@ -6589,6 +6593,27 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "arasarkan/blender-wan-6gb": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 96,
+   "Batchfile": 3,
+   "PowerShell": 2
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

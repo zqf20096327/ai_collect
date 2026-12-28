@@ -4335,11 +4335,11 @@
    "Python": 76,
    "HTML": 24
   },
-  "enriched_at": "20261207",
+  "enriched_at": "20261228",
   "dim_ts": {
    "commit": "20261207",
    "release": "20261207",
-   "security": "20261128",
+   "security": "20261228",
    "contrib": "20261029",
    "lang": "20261029"
   }
@@ -6181,6 +6181,29 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "uniteonline/llm-pii-mask-proxy": {
+  "rel_ver": "v1.0.0",
+  "rel_pub": "2026-12-09",
+  "rel_days": 19,
+  "rel_n90": 1,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

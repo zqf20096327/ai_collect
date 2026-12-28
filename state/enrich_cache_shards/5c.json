@@ -921,11 +921,11 @@
   }
  },
  "ChenHongruixuan/BRIGHT": {
-  "commit_7d": 0,
+  "commit_7d": 1,
   "commit_90d": 1,
   "rel_ver": "v1.0-essd",
   "rel_pub": "2025-11-10",
-  "rel_days": 342,
+  "rel_days": 413,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -938,10 +938,10 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261018",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261018",
-   "release": "20261018",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

@@ -5385,13 +5385,16 @@
    "Kotlin": 0,
    "Swift": 0
   },
-  "enriched_at": "20261203",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261203",
    "security": "20261203",
    "contrib": "20261203",
-   "lang": "20261203"
-  }
+   "lang": "20261203",
+   "commit": "20261228"
+  },
+  "commit_90d": 41,
+  "commit_7d": 18
  },
  "BakaryGibba/oss-issue-radar": {
   "rel_ver": null,

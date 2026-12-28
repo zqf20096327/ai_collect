@@ -409,12 +409,12 @@
   }
  },
  "RizRiyz/luvus": {
-  "commit_7d": 6,
-  "commit_90d": 114,
-  "rel_ver": "v0.14.3",
-  "rel_pub": "2026-09-30",
-  "rel_days": 82,
-  "rel_n90": 1,
+  "commit_7d": 8,
+  "commit_90d": 97,
+  "rel_ver": "v0.15.0",
+  "rel_pub": "2026-12-28",
+  "rel_days": 0,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -429,10 +429,10 @@
    "TypeScript": 2,
    "JavaScript": 2
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5436,6 +5436,29 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "younghoonNa/MC2SleepNet": {
+  "rel_ver": "v1.1.1",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

@@ -5320,5 +5320,35 @@
    "contrib": "20261227",
    "lang": "20261227"
   }
+ },
+ "miantiao-me/ada": {
+  "commit_90d": 59,
+  "commit_7d": 18,
+  "rel_ver": "v2.0.2",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 0,
+  "lang": {
+   "Go": 82,
+   "Shell": 11,
+   "Python": 3,
+   "TypeScript": 2,
+   "JavaScript": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "commit": "20261228",
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
  }
 }

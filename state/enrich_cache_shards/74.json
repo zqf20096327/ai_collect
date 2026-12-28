@@ -1170,11 +1170,11 @@
    "JavaScript": 9,
    "PowerShell": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261228",
   "dim_ts": {
    "commit": "20261224",
    "release": "20261224",
-   "security": "20261018",
+   "security": "20261228",
    "contrib": "20261018",
    "lang": "20261018"
   }

@@ -278,11 +278,11 @@
   }
  },
  "ucbepic/docetl": {
-  "commit_7d": 7,
-  "commit_90d": 30,
+  "commit_7d": 2,
+  "commit_90d": 34,
   "rel_ver": "0.3.0",
   "rel_pub": "2026-06-17",
-  "rel_days": 186,
+  "rel_days": 194,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -298,10 +298,10 @@
    "CSS": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261220",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261220",
-   "release": "20261220",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -5030,6 +5030,33 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "apogex/corbase": {
+  "rel_ver": "v2.1.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 11,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "Python": 49,
+   "TypeScript": 47,
+   "Rust": 3,
+   "CSS": 1,
+   "Swift": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

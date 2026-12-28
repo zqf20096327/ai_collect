@@ -2526,16 +2526,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261022",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261022",
+   "release": "20261228",
    "security": "20261022",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261022"
+   "commit": "20261228"
   },
-  "commit_90d": 21,
-  "commit_7d": 21
+  "commit_90d": 24,
+  "commit_7d": 3
  },
  "Badtheorylabs/Macaw": {
   "rel_ver": null,

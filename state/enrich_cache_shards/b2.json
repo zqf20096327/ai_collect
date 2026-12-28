@@ -82,10 +82,10 @@
  },
  "Usagi-org/ai-goofish-monitor": {
   "commit_7d": 2,
-  "commit_90d": 21,
+  "commit_90d": 23,
   "rel_ver": "2.5",
   "rel_pub": "2026-10-09",
-  "rel_days": 73,
+  "rel_days": 80,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -101,10 +101,10 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -274,7 +274,7 @@
   }
  },
  "Acly/comfyui-inpaint-nodes": {
-  "commit_90d": 3,
+  "commit_90d": 4,
   "commit_7d": 1,
   "rel_ver": null,
   "rel_none": true,
@@ -286,10 +286,10 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261214",
-   "release": "20261214",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5939,6 +5939,73 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "Mahbub0001/antigravity-latex-studio": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 100
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "RenwayAILab/automated-ai-trading-bot": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 47,
+   "PowerShell": 28,
+   "Shell": 26
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "tierwyn/tierwyn": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-12-12",
+  "rel_days": 16,
+  "rel_n90": 6,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "TypeScript": 94,
+   "CSS": 4,
+   "JavaScript": 1,
+   "Shell": 1,
+   "HTML": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

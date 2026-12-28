@@ -65,8 +65,8 @@
   }
  },
  "Fosowl/agenticSeek": {
-  "commit_7d": 14,
-  "commit_90d": 83,
+  "commit_7d": 2,
+  "commit_90d": 81,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -81,10 +81,10 @@
    "Shell": 3,
    "Batchfile": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -275,11 +275,11 @@
   }
  },
  "codedogQBY/ReadAny": {
-  "commit_7d": 0,
-  "commit_90d": 60,
+  "commit_7d": 7,
+  "commit_90d": 30,
   "rel_ver": "v1.3.7",
   "rel_pub": "2026-11-29",
-  "rel_days": 10,
+  "rel_days": 29,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -295,10 +295,10 @@
    "Astro": 1,
    "Rust": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261209",
-   "release": "20261209",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6143,6 +6143,56 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "vibhinnaashrivastava/AI-powered-alumni-management-mentorship-platform-Alumni-Connect-": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "JavaScript": 49,
+   "Java": 45,
+   "Python": 3,
+   "PowerShell": 1,
+   "CSS": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "getcallback/callback": {
+  "rel_ver": "v1.6",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 5,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 93,
+   "TypeScript": 7,
+   "HTML": 0,
+   "CSS": 0,
+   "Swift": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

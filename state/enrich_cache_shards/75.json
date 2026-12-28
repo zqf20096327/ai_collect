@@ -2756,13 +2756,13 @@
    "Python": 99,
    "Shell": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261221",
+   "release": "20261228",
    "security": "20261221",
    "contrib": "20261022",
    "lang": "20261022",
-   "commit": "20261221"
+   "commit": "20261228"
   },
   "commit_90d": 42,
   "commit_7d": 0

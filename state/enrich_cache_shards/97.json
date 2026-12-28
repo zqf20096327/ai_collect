@@ -6238,13 +6238,16 @@
    "HTML": 2,
    "Shell": 0
   },
-  "enriched_at": "20261223",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261223",
    "security": "20261223",
    "contrib": "20261223",
-   "lang": "20261223"
-  }
+   "lang": "20261223",
+   "commit": "20261228"
+  },
+  "commit_90d": 16,
+  "commit_7d": 11
  },
  "crngo/mcp-cli": {
   "rel_ver": null,

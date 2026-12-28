@@ -1489,16 +1489,16 @@
   "sec_ids": [],
   "contrib_n": 1,
   "lang": {},
-  "enriched_at": "20261218",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261128"
+   "commit": "20261228"
   },
-  "commit_90d": 72,
-  "commit_7d": 6
+  "commit_90d": 55,
+  "commit_7d": 1
  },
  "jolie-z/Auto-JobHunter": {
   "rel_ver": null,
@@ -1753,8 +1753,8 @@
   }
  },
  "ydflow/Trail": {
-  "commit_7d": 1,
-  "commit_90d": 156,
+  "commit_7d": 150,
+  "commit_90d": 365,
   "rel_ver": "v2.0.0-windows",
   "rel_pub": "2026-12-18",
   "rel_days": 1,
@@ -1773,9 +1773,9 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261128",
+   "commit": "20261228",
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
@@ -6105,6 +6105,29 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "GORXE111/strata-qwen4-m5": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "C++": 61,
+   "Cuda": 27,
+   "Metal": 7,
+   "Python": 3,
+   "CMake": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

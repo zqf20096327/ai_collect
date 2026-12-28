@@ -118,11 +118,11 @@
   }
  },
  "jacklandrin/OnlySwitch": {
-  "commit_90d": 391,
-  "commit_7d": 4,
-  "rel_ver": "release_3.9.2",
-  "rel_pub": "2026-12-19",
-  "rel_days": 2,
+  "commit_90d": 430,
+  "commit_7d": 119,
+  "rel_ver": "release_3.10.2",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -137,10 +137,10 @@
    "Python": 0,
    "Shell": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -459,11 +459,11 @@
   }
  },
  "microsoft/aurora": {
-  "commit_90d": 4,
-  "commit_7d": 1,
+  "commit_90d": 5,
+  "commit_7d": 2,
   "rel_ver": "v2.0.1",
   "rel_pub": "2026-08-04",
-  "rel_days": 139,
+  "rel_days": 146,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -477,10 +477,10 @@
    "Dockerfile": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5152,9 +5152,9 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261128",
+   "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128",

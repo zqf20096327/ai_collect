@@ -2281,9 +2281,9 @@
   }
  },
  "alexei-led/claude-router": {
-  "rel_ver": "v1.14.0",
-  "rel_pub": "2026-10-14",
-  "rel_days": 7,
+  "rel_ver": "v2.4.1",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2297,13 +2297,16 @@
    "TypeScript": 1,
    "Shell": 0
   },
-  "enriched_at": "20261021",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261021",
+   "release": "20261228",
    "security": "20261021",
    "contrib": "20261021",
-   "lang": "20261021"
-  }
+   "lang": "20261021",
+   "commit": "20261228"
+  },
+  "commit_90d": 1255,
+  "commit_7d": 323
  },
  "milisp/awesome-chatgpt-claude-agents": {
   "rel_ver": null,
@@ -6090,6 +6093,32 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "nalbakri/hookreel": {
+  "rel_ver": "v1.1.0",
+  "rel_pub": "2026-05-03",
+  "rel_days": 239,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 83,
+   "HTML": 14,
+   "CSS": 3,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

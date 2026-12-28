@@ -5358,5 +5358,38 @@
    "contrib": "20261226",
    "lang": "20261226"
   }
+ },
+ "digitaldemocracy2030/idobata": {
+  "rel_ver": "v2.0.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 3,
+  "rel_n90": 3,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 5,
+  "sec_worst": "high",
+  "sec_last": "2026-12-21",
+  "sec_ids": [
+   "GHSA-vpr4-pg8r-h2gw(-,medium)",
+   "GHSA-p8gm-fmm7-r62w(-,high)",
+   "GHSA-m9mj-r35h-64cm(-,medium)",
+   "GHSA-xgf9-96px-v96p(-,high)",
+   "GHSA-fq6v-xg72-c3gr(-,high)"
+  ],
+  "contrib_n": 17,
+  "lang": {
+   "TypeScript": 96,
+   "Python": 3,
+   "CSS": 1,
+   "JavaScript": 0,
+   "Dockerfile": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
  }
 }

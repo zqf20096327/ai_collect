@@ -217,9 +217,9 @@
   }
  },
  "knowsuchagency/mcp2cli": {
-  "commit_7d": 54,
-  "commit_90d": 125,
-  "rel_ver": "v4.0.0",
+  "commit_7d": 80,
+  "commit_90d": 202,
+  "rel_ver": "v4.6.0",
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -229,25 +229,25 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
   },
-  "rel_pub": "2026-12-20",
-  "rel_days": 1,
-  "rel_n90": 1,
+  "rel_pub": "2026-12-28",
+  "rel_days": 0,
+  "rel_n90": 12,
   "rel_pre": false
  },
  "fmind/mlops-python-package": {
   "commit_7d": 2,
-  "commit_90d": 49,
+  "commit_90d": 51,
   "rel_ver": "v7.0.2",
   "rel_pub": "2026-10-24",
-  "rel_days": 58,
+  "rel_days": 65,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -261,10 +261,10 @@
    "Jupyter Notebook": 16,
    "Dockerfile": 1
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6177,6 +6177,26 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "roedyrustam/microdrama": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "HTML": 68,
+   "Python": 32
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

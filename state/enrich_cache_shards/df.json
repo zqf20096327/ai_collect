@@ -152,11 +152,11 @@
   "rel_pre": false
  },
  "pnnbao97/VieNeu-TTS": {
-  "commit_7d": 22,
-  "commit_90d": 77,
+  "commit_7d": 14,
+  "commit_90d": 85,
   "rel_ver": "app-v0.19.8",
   "rel_pub": "2026-12-08",
-  "rel_days": 13,
+  "rel_days": 20,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -173,10 +173,10 @@
    "HTML": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4466,10 +4466,10 @@
   }
  },
  "dusk-futile/mubsir": {
-  "rel_ver": "v0.1.0",
-  "rel_pub": "2026-10-26",
-  "rel_days": 11,
-  "rel_n90": 1,
+  "rel_ver": "v0.2.0",
+  "rel_pub": "2026-11-07",
+  "rel_days": 51,
+  "rel_n90": 2,
   "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
@@ -4483,13 +4483,16 @@
    "Python": 1,
    "HTML": 0
   },
-  "enriched_at": "20261106",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "release": "20261106",
+   "release": "20261228",
    "security": "20261106",
    "contrib": "20261106",
-   "lang": "20261106"
-  }
+   "lang": "20261106",
+   "commit": "20261228"
+  },
+  "commit_90d": 1,
+  "commit_7d": 0
  },
  "RainariesFire54079/cs2-resp-wallhack-2026": {
   "rel_ver": null,
@@ -5287,11 +5290,11 @@
    "Python": 98,
    "Dockerfile": 2
   },
-  "enriched_at": "20261210",
+  "enriched_at": "20261228",
   "dim_ts": {
    "commit": "20261210",
    "release": "20261210",
-   "security": "20261128",
+   "security": "20261228",
    "contrib": "20261128",
    "lang": "20261128"
   }
@@ -5883,6 +5886,46 @@
    "security": "20261226",
    "contrib": "20261226",
    "lang": "20261226"
+  }
+ },
+ "finiking/model-lab": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "HTML": 52,
+   "TypeScript": 42,
+   "JavaScript": 3,
+   "CSS": 2,
+   "Python": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "uiotos/hubport": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {},
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

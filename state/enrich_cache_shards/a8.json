@@ -88,11 +88,11 @@
   }
  },
  "uditgoenka/autoresearch": {
-  "commit_90d": 15,
+  "commit_90d": 16,
   "commit_7d": 1,
   "rel_ver": "v2.3.01",
   "rel_pub": "2026-11-28",
-  "rel_days": 8,
+  "rel_days": 30,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -105,10 +105,10 @@
    "Shell": 77,
    "JavaScript": 23
   },
-  "enriched_at": "20261215",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261206",
-   "release": "20261206",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -329,12 +329,12 @@
   }
  },
  "pnoker/iot-dc3": {
-  "commit_90d": 352,
+  "commit_90d": 235,
   "commit_7d": 0,
   "rel_ver": "v2026.10.10",
   "rel_pub": "2026-10-19",
-  "rel_days": 55,
-  "rel_n90": 3,
+  "rel_days": 70,
+  "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -349,10 +349,10 @@
    "PLpgSQL": 2,
    "Python": 1
   },
-  "enriched_at": "20261216",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261213",
-   "release": "20261213",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -6311,6 +6311,27 @@
    "security": "20261227",
    "contrib": "20261227",
    "lang": "20261227"
+  }
+ },
+ "Schrodingernoneko/BookProof": {
+  "rel_ver": null,
+  "rel_none": true,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 1,
+  "lang": {
+   "Python": 98,
+   "C#": 1,
+   "Batchfile": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
   }
  }
 }

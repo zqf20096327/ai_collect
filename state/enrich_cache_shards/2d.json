@@ -4908,8 +4908,8 @@
   }
  },
  "Sleiman-Eid/ralor-dlss5-enhancer": {
-  "commit_90d": 4,
-  "commit_7d": 3,
+  "commit_90d": 92,
+  "commit_7d": 27,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4920,10 +4920,10 @@
   "lang": {
    "HTML": 100
   },
-  "enriched_at": "20261128",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261128",
-   "release": "20261128",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261128",
    "contrib": "20261128",
    "lang": "20261128"

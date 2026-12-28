@@ -408,8 +408,8 @@
   }
  },
  "Tencent-Hunyuan/Hunyuan3D-WorldClaw": {
-  "commit_90d": 3,
-  "commit_7d": 0,
+  "commit_90d": 7,
+  "commit_7d": 7,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -418,10 +418,10 @@
   "sec_ids": [],
   "contrib_n": 3,
   "lang": {},
-  "enriched_at": "20261216",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261017",
-   "release": "20261017",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -450,11 +450,11 @@
   }
  },
  "SciML/NeuralPDE.jl": {
-  "commit_90d": 50,
-  "commit_7d": 9,
-  "rel_ver": "v7.7.3",
-  "rel_pub": "2026-12-18",
-  "rel_days": 3,
+  "commit_90d": 44,
+  "commit_7d": 5,
+  "rel_ver": "NeuralPDELogging-v0.1.0",
+  "rel_pub": "2026-12-23",
+  "rel_days": 5,
   "rel_n90": 10,
   "rel_pre": false,
   "rel_none": false,
@@ -466,10 +466,10 @@
   "lang": {
    "Julia": 100
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -848,11 +848,11 @@
   }
  },
  "spencermarx/open-code-review": {
-  "commit_90d": 43,
-  "commit_7d": 4,
+  "commit_90d": 45,
+  "commit_7d": 2,
   "rel_ver": "v2.5.1",
   "rel_pub": "2026-11-01",
-  "rel_days": 16,
+  "rel_days": 57,
   "rel_n90": 1,
   "rel_pre": false,
   "rel_none": false,
@@ -868,10 +868,10 @@
    "CSS": 0,
    "HTML": 0
   },
-  "enriched_at": "20261117",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261117",
-   "release": "20261117",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"
@@ -5602,5 +5602,34 @@
   },
   "commit_90d": 9,
   "commit_7d": 9
+ },
+ "PycKamil/skyfall": {
+  "commit_90d": 547,
+  "commit_7d": 492,
+  "rel_ver": "v0.4.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 3,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 30,
+  "lang": {
+   "Swift": 91,
+   "C": 6,
+   "Shell": 2,
+   "Python": 1
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "commit": "20261228",
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
  }
 }

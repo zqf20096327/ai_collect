@@ -5902,5 +5902,55 @@
    "contrib": "20261227",
    "lang": "20261227"
   }
+ },
+ "jnMetaCode/engram": {
+  "rel_ver": "v0.3.1",
+  "rel_pub": "2026-06-11",
+  "rel_days": 200,
+  "rel_n90": 0,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 2,
+  "lang": {
+   "JavaScript": 100
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
+ },
+ "joshsegatt/FramesUI": {
+  "rel_ver": "v0.30.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 1,
+  "rel_n90": 12,
+  "rel_pre": false,
+  "rel_none": false,
+  "sec_n": 0,
+  "sec_worst": null,
+  "sec_last": null,
+  "sec_ids": [],
+  "contrib_n": 3,
+  "lang": {
+   "JavaScript": 71,
+   "TypeScript": 22,
+   "CSS": 6,
+   "Vue": 0,
+   "NSIS": 0
+  },
+  "enriched_at": "20261228",
+  "dim_ts": {
+   "release": "20261228",
+   "security": "20261228",
+   "contrib": "20261228",
+   "lang": "20261228"
+  }
  }
 }

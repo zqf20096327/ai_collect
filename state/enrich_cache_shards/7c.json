@@ -5653,12 +5653,12 @@
   }
  },
  "HarleyCoops/Math-To-Manim": {
-  "commit_90d": 202,
-  "commit_7d": 4,
-  "rel_ver": "rank-hidden-in-point-counts-film-2026-12-19",
-  "rel_pub": "2026-12-20",
+  "commit_90d": 182,
+  "commit_7d": 14,
+  "rel_ver": "what-the-zeros-leave-behind-film-2026-12-27",
+  "rel_pub": "2026-12-27",
   "rel_days": 1,
-  "rel_n90": 9,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -5673,10 +5673,10 @@
    "Jupyter Notebook": 0,
    "HTML": 0
   },
-  "enriched_at": "20261221",
+  "enriched_at": "20261228",
   "dim_ts": {
-   "commit": "20261221",
-   "release": "20261221",
+   "commit": "20261228",
+   "release": "20261228",
    "security": "20261221",
    "contrib": "20261221",
    "lang": "20261221"

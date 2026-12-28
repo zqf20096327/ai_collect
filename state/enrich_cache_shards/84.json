@@ -4817,16 +4817,16 @@
    "JavaScript": 10,
    "CMake": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261228",
   "dim_ts": {
    "release": "20261224",
    "security": "20261124",
    "contrib": "20261124",
    "lang": "20261124",
-   "commit": "20261128"
+   "commit": "20261228"
   },
-  "commit_90d": 77,
-  "commit_7d": 77
+  "commit_90d": 657,
+  "commit_7d": 145
  },
  "Arrrres2025/EssayPod": {
   "rel_ver": null,
