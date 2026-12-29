@@ -207,11 +207,11 @@
   }
  },
  "modelscope/ms-agent": {
-  "commit_7d": 7,
-  "commit_90d": 38,
+  "commit_7d": 9,
+  "commit_90d": 47,
   "rel_ver": "v1.7.0",
   "rel_pub": "2026-12-01",
-  "rel_days": 21,
+  "rel_days": 28,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -227,10 +227,10 @@
    "JavaScript": 0,
    "Shell": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -1522,16 +1522,16 @@
    "JavaScript": 55,
    "Python": 45
   },
-  "enriched_at": "20261219",
+  "enriched_at": "20261229",
   "dim_ts": {
    "release": "20261219",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261129"
+   "commit": "20261229"
   },
-  "commit_90d": 1113,
-  "commit_7d": 192,
+  "commit_90d": 1064,
+  "commit_7d": 66,
   "rel_pub": "2026-12-16",
   "rel_days": 3,
   "rel_n90": 12,

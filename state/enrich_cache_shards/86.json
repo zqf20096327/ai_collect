@@ -160,8 +160,8 @@
   }
  },
  "MLGroupJLU/LLM-eval-survey": {
-  "commit_7d": 8,
-  "commit_90d": 34,
+  "commit_7d": 2,
+  "commit_90d": 36,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -170,10 +170,10 @@
   "sec_ids": [],
   "contrib_n": 20,
   "lang": {},
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

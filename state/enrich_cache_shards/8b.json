@@ -2474,15 +2474,15 @@
    "JavaScript": 81,
    "TypeScript": 19
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261021",
    "contrib": "20261021",
    "lang": "20261021",
-   "commit": "20261129"
+   "commit": "20261229"
   },
-  "commit_90d": 13,
+  "commit_90d": 3,
   "commit_7d": 0
  },
  "f4roukb/open-data-sci": {

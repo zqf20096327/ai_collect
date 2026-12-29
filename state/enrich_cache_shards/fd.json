@@ -273,11 +273,11 @@
   }
  },
  "agents-flex/agents-flex": {
-  "commit_90d": 154,
-  "commit_7d": 23,
+  "commit_90d": 204,
+  "commit_7d": 64,
   "rel_ver": "v2.3.5",
   "rel_pub": "2026-12-21",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 4,
   "rel_pre": false,
   "rel_none": false,
@@ -289,10 +289,10 @@
   "lang": {
    "Java": 100
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4032,8 +4032,8 @@
   }
  },
  "microsoft/FastTrack": {
-  "commit_90d": 72,
-  "commit_7d": 4,
+  "commit_90d": 57,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4047,10 +4047,10 @@
    "JavaScript": 3,
    "CSS": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030"
@@ -4739,8 +4739,8 @@
   }
  },
  "LofiSu/LofiBot": {
-  "commit_90d": 482,
-  "commit_7d": 89,
+  "commit_90d": 748,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4755,10 +4755,10 @@
    "Shell": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129"

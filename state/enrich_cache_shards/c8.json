@@ -25,11 +25,11 @@
   }
  },
  "taylorwilsdon/google_workspace_mcp": {
-  "commit_90d": 1191,
-  "commit_7d": 7,
-  "rel_ver": "v2.10.2",
-  "rel_pub": "2026-12-13",
-  "rel_days": 9,
+  "commit_90d": 1180,
+  "commit_7d": 74,
+  "rel_ver": "v2.11.2",
+  "rel_pub": "2026-12-26",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -43,10 +43,10 @@
    "Go Template": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

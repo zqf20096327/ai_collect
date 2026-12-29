@@ -354,13 +354,13 @@
   }
  },
  "amicalhq/amical": {
-  "commit_7d": 0,
-  "commit_90d": 159,
-  "rel_ver": "v1.14.2",
-  "rel_pub": "2026-12-11",
-  "rel_days": 11,
+  "commit_7d": 8,
+  "commit_90d": 166,
+  "rel_ver": "v1.15.0",
+  "rel_pub": "2026-12-26",
+  "rel_days": 3,
   "rel_n90": 12,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -374,10 +374,10 @@
    "JavaScript": 0,
    "C++": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

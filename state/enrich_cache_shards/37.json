@@ -308,7 +308,7 @@
   }
  },
  "numerai/example-scripts": {
-  "commit_90d": 20,
+  "commit_90d": 19,
   "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
@@ -321,10 +321,10 @@
    "Jupyter Notebook": 90,
    "Python": 10
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

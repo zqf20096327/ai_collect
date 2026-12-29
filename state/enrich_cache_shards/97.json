@@ -4530,9 +4530,9 @@
    "XSLT": 1,
    "TypeScript": 1
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",

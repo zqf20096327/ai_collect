@@ -4435,9 +4435,9 @@
   }
  },
  "arxhr007/lxask": {
-  "rel_ver": "v1.5.11",
-  "rel_pub": "2026-11-28",
-  "rel_days": 1,
+  "rel_ver": "v1.6.1",
+  "rel_pub": "2026-12-26",
+  "rel_days": 3,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -4451,9 +4451,9 @@
    "Rust": 41,
    "Shell": 3
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",
@@ -5458,8 +5458,8 @@
   }
  },
  "NVlabs/nanolize": {
-  "commit_90d": 76,
-  "commit_7d": 6,
+  "commit_90d": 129,
+  "commit_7d": 53,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -5474,10 +5474,10 @@
    "Rust": 0,
    "C++": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261208",
    "contrib": "20261208",
    "lang": "20261208"

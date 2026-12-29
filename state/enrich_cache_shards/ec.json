@@ -4778,8 +4778,8 @@
   }
  },
  "rentruewang/aioway": {
-  "commit_90d": 216,
-  "commit_7d": 30,
+  "commit_90d": 219,
+  "commit_7d": 14,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -4792,10 +4792,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261224",
    "contrib": "20261124",
    "lang": "20261124"

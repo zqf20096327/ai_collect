@@ -6150,13 +6150,13 @@
   }
  },
  "tisfeng/Easydict": {
-  "commit_90d": 506,
-  "commit_7d": 94,
-  "rel_ver": "2.30.0",
-  "rel_pub": "2026-12-16",
-  "rel_days": 6,
+  "commit_90d": 743,
+  "commit_7d": 247,
+  "rel_ver": "2.31.0",
+  "rel_pub": "2026-12-27",
+  "rel_days": 2,
   "rel_n90": 8,
-  "rel_pre": false,
+  "rel_pre": true,
   "rel_none": false,
   "sec_n": 0,
   "sec_worst": null,
@@ -6170,10 +6170,10 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"

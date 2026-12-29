@@ -787,10 +787,10 @@
    "PowerShell": 4,
    "Shell": 3
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261215",
    "contrib": "20261018",
    "lang": "20261018"

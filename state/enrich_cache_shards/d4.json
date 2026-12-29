@@ -295,7 +295,7 @@
   "commit_7d": 1,
   "rel_ver": "papersgpt-v5.1.0",
   "rel_pub": "2026-12-21",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -309,10 +309,10 @@
    "TypeScript": 5,
    "CSS": 1
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4293,9 +4293,9 @@
    "PowerShell": 1,
    "Shell": 0
   },
-  "enriched_at": "20261209",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",

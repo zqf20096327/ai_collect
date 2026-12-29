@@ -3903,11 +3903,11 @@
   }
  },
  "OriginTrail/dkg": {
-  "commit_90d": 9002,
-  "commit_7d": 74,
-  "rel_ver": "v10.1.3",
-  "rel_pub": "2026-11-27",
-  "rel_days": 2,
+  "commit_90d": 9961,
+  "commit_7d": 1522,
+  "rel_ver": "v10.2.7",
+  "rel_pub": "2026-12-28",
+  "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -3923,10 +3923,10 @@
    "Solidity": 1,
    "Python": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030"

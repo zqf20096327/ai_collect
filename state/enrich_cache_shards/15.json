@@ -1,10 +1,10 @@
 {
  "tirth8205/code-review-graph": {
-  "commit_7d": 52,
-  "commit_90d": 958,
+  "commit_7d": 30,
+  "commit_90d": 988,
   "rel_ver": "v2.4.0.1",
   "rel_pub": "2026-12-15",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -20,10 +20,10 @@
    "Tape": 0,
    "JavaScript": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -283,10 +283,10 @@
   }
  },
  "HG-ha/MTools": {
-  "commit_7d": 12,
-  "commit_90d": 78,
-  "rel_ver": "v0.2.33",
-  "rel_pub": "2026-12-21",
+  "commit_7d": 7,
+  "commit_90d": 85,
+  "rel_ver": "v0.2.37",
+  "rel_pub": "2026-12-28",
   "rel_days": 1,
   "rel_n90": 12,
   "rel_pre": false,
@@ -300,10 +300,10 @@
    "Python": 100,
    "Dart": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4460,11 +4460,11 @@
   }
  },
  "vercel-labs/ui": {
-  "commit_90d": 1372,
-  "commit_7d": 79,
+  "commit_90d": 1501,
+  "commit_7d": 129,
   "rel_ver": "@ui-sdk/web@0.1.0-beta.26",
   "rel_pub": "2026-12-18",
-  "rel_days": 4,
+  "rel_days": 11,
   "rel_n90": 12,
   "rel_pre": true,
   "rel_none": false,
@@ -4480,10 +4480,10 @@
    "CSS": 2,
    "Vue": 1
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261217",
    "contrib": "20261117",
    "lang": "20261117"

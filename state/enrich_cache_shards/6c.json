@@ -1074,11 +1074,11 @@
   }
  },
  "metadist/synaplan": {
-  "commit_90d": 2957,
-  "commit_7d": 361,
+  "commit_90d": 3389,
+  "commit_7d": 528,
   "rel_ver": "v6.4.1",
   "rel_pub": "2026-12-21",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -1103,10 +1103,10 @@
    "Shell": 2,
    "JavaScript": 1
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261218",
    "contrib": "20261018",
    "lang": "20261018"

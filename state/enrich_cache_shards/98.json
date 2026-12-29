@@ -2678,7 +2678,7 @@
  },
  "diivi/aseprite-mcp": {
   "commit_90d": 21,
-  "commit_7d": 6,
+  "commit_7d": 0,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -2692,10 +2692,10 @@
    "PowerShell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261221",
    "contrib": "20261022",
    "lang": "20261022"

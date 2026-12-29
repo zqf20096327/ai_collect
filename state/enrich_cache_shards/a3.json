@@ -111,8 +111,8 @@
   }
  },
  "CCOSTAN/Home-AssistantConfig": {
-  "commit_90d": 171,
-  "commit_7d": 9,
+  "commit_90d": 178,
+  "commit_7d": 17,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -127,10 +127,10 @@
    "Shell": 7,
    "JavaScript": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4453,16 +4453,16 @@
    "Python": 1,
    "CSS": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261229",
   "dim_ts": {
    "release": "20261204",
    "security": "20261104",
    "contrib": "20261104",
    "lang": "20261104",
-   "commit": "20261129"
+   "commit": "20261229"
   },
-  "commit_90d": 267,
-  "commit_7d": 69
+  "commit_90d": 503,
+  "commit_7d": 65
  },
  "ZR2021DC/Homesage.ai-Real-Estate-APIs": {
   "rel_ver": "v1.0.0",

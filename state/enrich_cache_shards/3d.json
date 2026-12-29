@@ -576,11 +576,11 @@
   }
  },
  "OpenCSGs/csghub-server": {
-  "commit_7d": 4,
-  "commit_90d": 124,
+  "commit_7d": 0,
+  "commit_90d": 123,
   "rel_ver": "v2.8.0-ce",
   "rel_pub": "2026-12-15",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
@@ -596,10 +596,10 @@
    "PLpgSQL": 0,
    "Go Template": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

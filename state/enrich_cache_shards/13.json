@@ -56,12 +56,12 @@
   }
  },
  "google/langextract": {
-  "commit_7d": 0,
-  "commit_90d": 47,
-  "rel_ver": "v1.7.2",
-  "rel_pub": "2026-11-07",
-  "rel_days": 45,
-  "rel_n90": 2,
+  "commit_7d": 5,
+  "commit_90d": 52,
+  "rel_ver": "v1.7.3",
+  "rel_pub": "2026-12-22",
+  "rel_days": 7,
+  "rel_n90": 3,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -74,10 +74,10 @@
    "Shell": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -4396,11 +4396,11 @@
   "lang": {
    "Python": 100
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20261117",
    "release": "20261117",
-   "security": "20261129",
+   "security": "20261229",
    "contrib": "20261030",
    "lang": "20261030"
   }

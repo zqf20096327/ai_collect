@@ -1943,15 +1943,15 @@
    "Python": 88,
    "HTML": 12
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261129"
+   "commit": "20261229"
   },
-  "commit_90d": 3,
+  "commit_90d": 0,
   "commit_7d": 0
  },
  "war851/AI-Governance-Architecture": {
@@ -4226,10 +4226,10 @@
   }
  },
  "Tracer-Cloud/opensre": {
-  "commit_90d": 544,
-  "commit_7d": 9,
-  "rel_ver": "v0.1.2026.12.22",
-  "rel_pub": "2026-12-22",
+  "commit_90d": 491,
+  "commit_7d": 14,
+  "rel_ver": "v0.1.2026.12.29",
+  "rel_pub": "2026-12-29",
   "rel_days": 0,
   "rel_n90": 11,
   "rel_pre": false,
@@ -4246,10 +4246,10 @@
    "Makefile": 0,
    "Dockerfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261203",
    "contrib": "20261103",
    "lang": "20261103"
@@ -5154,16 +5154,16 @@
    "CSS": 2,
    "Kotlin": 1
   },
-  "enriched_at": "20261226",
+  "enriched_at": "20261229",
   "dim_ts": {
    "release": "20261226",
    "security": "20261126",
    "contrib": "20261126",
    "lang": "20261126",
-   "commit": "20261129"
+   "commit": "20261229"
   },
-  "commit_90d": 3817,
-  "commit_7d": 143
+  "commit_90d": 3965,
+  "commit_7d": 158
  },
  "datamllab/LoopTitan": {
   "rel_ver": null,

@@ -141,12 +141,12 @@
   }
  },
  "atomicstrata/llm-wiki-compiler": {
-  "commit_90d": 117,
-  "commit_7d": 17,
-  "rel_ver": "v1.6.0",
-  "rel_pub": "2026-12-10",
-  "rel_days": 12,
-  "rel_n90": 8,
+  "commit_90d": 162,
+  "commit_7d": 62,
+  "rel_ver": "v1.7.0",
+  "rel_pub": "2026-12-22",
+  "rel_days": 7,
+  "rel_n90": 9,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -161,10 +161,10 @@
    "HTML": 0,
    "Shell": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -5124,9 +5124,9 @@
    "Python": 0,
    "HTML": 0
   },
-  "enriched_at": "20261208",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261129",
    "contrib": "20261129",
    "lang": "20261129",

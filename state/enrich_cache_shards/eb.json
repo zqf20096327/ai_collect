@@ -746,11 +746,11 @@
   "lang": {
    "JavaScript": 100
   },
-  "enriched_at": "20261201",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20261201",
    "release": "20261201",
-   "security": "20261129",
+   "security": "20261229",
    "contrib": "20261018",
    "lang": "20261018"
   }

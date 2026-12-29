@@ -250,11 +250,11 @@
   }
  },
  "guy-hartstein/company-research-agent": {
-  "commit_90d": 31,
-  "commit_7d": 7,
+  "commit_90d": 35,
+  "commit_7d": 3,
   "rel_ver": "v2.3.1",
   "rel_pub": "2026-12-15",
-  "rel_days": 7,
+  "rel_days": 14,
   "rel_n90": 2,
   "rel_pre": false,
   "rel_none": false,
@@ -270,10 +270,10 @@
    "Shell": 4,
    "JavaScript": 1
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

@@ -106,11 +106,11 @@
   }
  },
  "Lightning-AI/pytorch-lightning": {
-  "commit_7d": 1,
-  "commit_90d": 80,
+  "commit_7d": 3,
+  "commit_90d": 83,
   "rel_ver": "2.6.6",
   "rel_pub": "2026-09-10",
-  "rel_days": 103,
+  "rel_days": 110,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -126,10 +126,10 @@
    "Shell": 0,
    "Makefile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"

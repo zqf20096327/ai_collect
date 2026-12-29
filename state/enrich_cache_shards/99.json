@@ -4437,10 +4437,10 @@
   }
  },
  "InditexTech/kumoss": {
-  "rel_ver": "v1.1.0",
-  "rel_pub": "2026-11-26",
-  "rel_days": 3,
-  "rel_n90": 11,
+  "rel_ver": "v1.1.2",
+  "rel_pub": "2026-12-11",
+  "rel_days": 18,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4455,9 +4455,9 @@
    "Jinja": 3,
    "Dockerfile": 0
   },
-  "enriched_at": "20261204",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",

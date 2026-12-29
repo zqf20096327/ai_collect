@@ -203,10 +203,10 @@
   }
  },
  "arxhr007/Aliens_eye": {
-  "commit_90d": 40,
-  "commit_7d": 4,
-  "rel_ver": "v2.13.1",
-  "rel_pub": "2026-12-16",
+  "commit_90d": 46,
+  "commit_7d": 6,
+  "rel_ver": "v2.15.0",
+  "rel_pub": "2026-12-23",
   "rel_days": 6,
   "rel_n90": 12,
   "rel_pre": false,
@@ -220,10 +220,10 @@
    "Python": 100,
    "Dockerfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261215",
    "contrib": "20261016",
    "lang": "20261016"
@@ -532,11 +532,11 @@
   }
  },
  "process-intelligence-solutions/pm4py": {
-  "commit_90d": 78,
-  "commit_7d": 8,
+  "commit_90d": 81,
+  "commit_7d": 2,
   "rel_ver": "2.7.22",
   "rel_pub": "2026-03-20",
-  "rel_days": 277,
+  "rel_days": 284,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -550,10 +550,10 @@
    "Jupyter Notebook": 32,
    "HTML": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -2106,9 +2106,9 @@
   }
  },
  "gygy-open/question-bank": {
-  "rel_ver": "v1.8.0",
-  "rel_pub": "2026-11-01",
-  "rel_days": 28,
+  "rel_ver": "v2.3.0",
+  "rel_pub": "2026-12-25",
+  "rel_days": 4,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -2124,16 +2124,16 @@
    "HTML": 0,
    "CSS": 0
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261020",
    "contrib": "20261020",
    "lang": "20261020",
-   "commit": "20261129"
+   "commit": "20261229"
   },
-  "commit_90d": 203,
-  "commit_7d": 0
+  "commit_90d": 264,
+  "commit_7d": 14
  },
  "thewh1teagle/piper-rs": {
   "rel_ver": "espeak-ng-files",

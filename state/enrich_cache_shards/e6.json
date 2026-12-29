@@ -283,11 +283,11 @@
   }
  },
  "Edwardxlai/easyread": {
-  "commit_90d": 575,
-  "commit_7d": 9,
-  "rel_ver": "v1.5.3",
-  "rel_pub": "2026-12-12",
-  "rel_days": 10,
+  "commit_90d": 599,
+  "commit_7d": 15,
+  "rel_ver": "v1.5.4",
+  "rel_pub": "2026-12-22",
+  "rel_days": 7,
   "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
@@ -303,10 +303,10 @@
    "HTML": 1,
    "Batchfile": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -855,10 +855,10 @@
    "CSS": 1,
    "Shell": 1
   },
-  "enriched_at": "20261129",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261129",
-   "release": "20261129",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261018",
    "contrib": "20261018",
    "lang": "20261018"

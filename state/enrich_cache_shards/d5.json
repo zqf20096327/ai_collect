@@ -244,8 +244,8 @@
   }
  },
  "agentset-ai/agentset": {
-  "commit_90d": 595,
-  "commit_7d": 583,
+  "commit_90d": 775,
+  "commit_7d": 56,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -258,10 +258,10 @@
    "JavaScript": 0,
    "CSS": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4978,16 +4978,16 @@
    "Go": 5,
    "JavaScript": 1
   },
-  "enriched_at": "20261224",
+  "enriched_at": "20261229",
   "dim_ts": {
    "release": "20261224",
    "security": "20261210",
    "contrib": "20261210",
    "lang": "20261210",
-   "commit": "20261222"
+   "commit": "20261229"
   },
-  "commit_90d": 1176,
-  "commit_7d": 131
+  "commit_90d": 1228,
+  "commit_7d": 52
  },
  "Dawncoral/wallaby-memory": {
   "rel_ver": "v1.5.0",

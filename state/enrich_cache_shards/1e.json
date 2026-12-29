@@ -1339,15 +1339,15 @@
   "lang": {
    "Rust": 100
   },
-  "enriched_at": "20261218",
+  "enriched_at": "20261229",
   "dim_ts": {
    "release": "20261218",
    "security": "20261019",
    "contrib": "20261019",
    "lang": "20261019",
-   "commit": "20261129"
+   "commit": "20261229"
   },
-  "commit_90d": 18,
+  "commit_90d": 17,
   "commit_7d": 0
  },
  "AEmotionStudio/ComfyUI-EnhancedLinksandNodes": {
@@ -4363,11 +4363,11 @@
    "HTML": 6,
    "Dockerfile": 1
   },
-  "enriched_at": "20261225",
+  "enriched_at": "20261229",
   "dim_ts": {
    "commit": "20261225",
    "release": "20261225",
-   "security": "20261129",
+   "security": "20261229",
    "contrib": "20261030",
    "lang": "20261030"
   }

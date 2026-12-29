@@ -175,10 +175,10 @@
  },
  "pytorch/ao": {
   "commit_7d": 0,
-  "commit_90d": 63,
+  "commit_90d": 58,
   "rel_ver": "v0.18.0",
   "rel_pub": "2026-08-03",
-  "rel_days": 141,
+  "rel_days": 148,
   "rel_n90": 0,
   "rel_pre": false,
   "rel_none": false,
@@ -194,10 +194,10 @@
    "Metal": 1,
    "Shell": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
@@ -4967,12 +4967,12 @@
   }
  },
  "qybaihe/skyphone": {
-  "commit_90d": 103,
-  "commit_7d": 103,
-  "rel_ver": "v0.2.0",
-  "rel_pub": "2026-12-21",
+  "commit_90d": 161,
+  "commit_7d": 57,
+  "rel_ver": "v0.3.4",
+  "rel_pub": "2026-12-28",
   "rel_days": 1,
-  "rel_n90": 2,
+  "rel_n90": 7,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4987,10 +4987,10 @@
    "CSS": 5,
    "HTML": 5
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261222",
    "contrib": "20261222",
    "lang": "20261222"

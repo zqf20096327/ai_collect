@@ -4363,10 +4363,10 @@
   }
  },
  "rtmandreyev/construct": {
-  "rel_ver": "v1.3.2",
-  "rel_pub": "2026-11-13",
-  "rel_days": 16,
-  "rel_n90": 10,
+  "rel_ver": "v1.4.6",
+  "rel_pub": "2026-12-29",
+  "rel_days": 0,
+  "rel_n90": 12,
   "rel_pre": false,
   "rel_none": false,
   "sec_n": 0,
@@ -4379,9 +4379,9 @@
    "JavaScript": 10,
    "HTML": 1
   },
-  "enriched_at": "20261213",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "release": "20261129",
+   "release": "20261229",
    "security": "20261030",
    "contrib": "20261030",
    "lang": "20261030",

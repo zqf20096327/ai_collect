@@ -295,7 +295,7 @@
  },
  "EgoAlpha/prompt-in-context-learning": {
   "commit_7d": 14,
-  "commit_90d": 118,
+  "commit_90d": 132,
   "rel_ver": null,
   "rel_none": true,
   "sec_n": 0,
@@ -308,10 +308,10 @@
    "HTML": 1,
    "CSS": 0
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"

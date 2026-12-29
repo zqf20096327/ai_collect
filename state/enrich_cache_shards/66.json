@@ -217,11 +217,11 @@
   }
  },
  "huangwb8/ChineseResearchLaTeX": {
-  "commit_90d": 52,
-  "commit_7d": 12,
+  "commit_90d": 54,
+  "commit_7d": 6,
   "rel_ver": "v4.1.5",
   "rel_pub": "2026-12-21",
-  "rel_days": 1,
+  "rel_days": 8,
   "rel_n90": 5,
   "rel_pre": false,
   "rel_none": false,
@@ -237,10 +237,10 @@
    "Lua": 2,
    "Shell": 1
   },
-  "enriched_at": "20261222",
+  "enriched_at": "20261229",
   "dim_ts": {
-   "commit": "20261222",
-   "release": "20261222",
+   "commit": "20261229",
+   "release": "20261229",
    "security": "20261216",
    "contrib": "20261017",
    "lang": "20261017"
